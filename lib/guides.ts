@@ -27,16 +27,20 @@ export interface Guide extends ContentDoc {
   sourceLinks: GuideSource[];
   /** A recorded walkthrough of this guide. Only date and device are public. */
   deviceTest?: { date: string; device: string; record: string };
+  /** Browser tab, link-preview and calendar-reminder title, when the page heading could give away a watched child
+   * (Astra roll-11 Q04 J01-1). The page heading stays `title`. */
+  tabTitle?: string;
 }
 
 const GUIDES_DIR = path.join(process.cwd(), "content", "guides");
 
-function extras(slug: string): Pick<Guide, "kind" | "areaSlug" | "sourceLinks" | "deviceTest"> {
+function extras(slug: string): Pick<Guide, "kind" | "areaSlug" | "sourceLinks" | "deviceTest" | "tabTitle"> {
   const file = path.join(GUIDES_DIR, `${slug}.mdx`);
   const data = fs.existsSync(file) ? parseFrontmatter(fs.readFileSync(file, "utf8")).data : {};
   const links = Array.isArray(data.sourceLinks) ? data.sourceLinks : [];
   return {
     kind: typeof data.kind === "string" ? data.kind : "Guide",
+    tabTitle: typeof data.tabTitle === "string" && data.tabTitle.trim() ? data.tabTitle.trim() : undefined,
     areaSlug: typeof data.area === "string" ? data.area : "",
     deviceTest: readRecord<NonNullable<Guide["deviceTest"]>>(data.deviceTest, {
       date: validDay, device: text(100), record: text(500),
@@ -59,6 +63,9 @@ export function getGuides(): Guide[] {
   const scamTexts = publishedScamTexts();
   return scamTexts.length ? [...cache, ...scamTexts] : cache;
 }
+
+/** The title for the browser tab, link previews and calendar reminders. */
+export const guideTabTitle = (guide: Guide) => guide.tabTitle ?? guide.title;
 
 export function getGuide(slug: string): Guide | undefined {
   return getGuides().find((g) => g.slug === slug);

@@ -5,7 +5,7 @@ import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { GuidePage } from "../../../components/guides/GuidePage";
-import { getGuide, getGuides } from "../../../lib/guides";
+import { getGuide, getGuides, guideTabTitle } from "../../../lib/guides";
 import { ChristmasPhone, christmasPhoneOpen } from "../ChristmasPhone";
 import { christmasCopy, christmasSlug } from "../christmasCopy";
 
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
   const guide = getGuide(slug);
   if (!guide) return { robots: { index: false, follow: false } };
-  return { ...searchMetadata(`/guides/${guide.slug}`), title: guide.title, description: guide.summary };
+  return { ...searchMetadata(`/guides/${guide.slug}`), title: guideTabTitle(guide), description: guide.summary };
 }
 
 export default async function GuideRoute({ params }: Props) {

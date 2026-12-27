@@ -8,7 +8,7 @@ import { FreshnessMark } from "./FreshnessMark";
 import { WhatNext } from "../free-tools/WhatNext";
 import { GuideDetails, checkedLabel, recordedDay } from "./GuideLabels";
 import { RecheckReminder } from "../notices/RecheckReminder";
-import { guideArea, type Guide } from "../../lib/guides";
+import { guideArea, guideTabTitle, type Guide } from "../../lib/guides";
 import { Research } from "../trust/Research";
 import { trustClaim } from "../../lib/trust/claims";
 import { WhyWeAdvise } from "../trust/WhyWeAdvise";
@@ -40,7 +40,7 @@ export function GuidePage({ guide, showFreshness }: { guide: Guide; showFreshnes
   const area = guideArea(guide);
   return (
     <>
-      <SearchArticle path={`/guides/${guide.slug}`} headline={guide.title} dateModified={guide.updatedAt}
+      <SearchArticle path={`/guides/${guide.slug}`} headline={guideTabTitle(guide)} dateModified={guide.updatedAt}
         parent={{ path: "/guides", name: "Free guides" }} />
       <SiteHeader descriptor={guide.kind === "Family guide" ? "Free family guide" : guide.kind} />
       <main className={styles.page}>
@@ -87,7 +87,7 @@ export function GuidePage({ guide, showFreshness }: { guide: Guide; showFreshnes
           )}
 
           <div className={`kw-glass ${styles.sources}`}>
-            <RecheckReminder title={guide.title} path={`/guides/${guide.slug}`} />
+            <RecheckReminder title={guideTabTitle(guide)} path={`/guides/${guide.slug}`} />
           </div>
 
           <WhyWeAdvise

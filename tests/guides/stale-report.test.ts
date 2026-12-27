@@ -46,7 +46,7 @@ describe("editorial calendar", () => {
       ...allContent().map(d => `${d.type}/${d.slug}`),
       ...getAddedGuides().map(g => `app/${g.id}`),
     ].sort());
-    expect(report).toContain("guide/deepfake-of-your-child | Family guide");
+    expect(report).toContain("guide/picture-help | Family guide");
     expect(report).toContain("platform/ai-chatbots | AI guide");
     expect(report).toContain("platform/apple-screen-time | Setup guide");
     expect(report).toContain("playbook/scams-money-muling | Scam guide");

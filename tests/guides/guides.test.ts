@@ -26,7 +26,7 @@ function routeExists(href: string): boolean {
 }
 
 describe("free guides", () => {
-  const aiGuides = ["/guides/ai-companions", "/guides/nudify-apps", "/guides/deepfake-of-your-child"];
+  const aiGuides = ["/guides/ai-companions", "/guides/ai-photo-apps", "/guides/picture-help"];
 
   afterEach(() => vi.unstubAllGlobals());
 
@@ -152,7 +152,7 @@ describe("free guides", () => {
     ["code-word-never-replaces-the-callback", "hi-mum-texts", "growing-up-online"],
     ["dont-trust-how-it-looks-or-sounds", "first-android", "instagram-teen-accounts", "tiktok-family-pairing", "what-a-photo-gives-away"],
     ["limit-in-game-spending", "fortnite-settings", "game-consoles", "mac-screen-time", "minecraft-settings", "tablets"],
-    ["make-it-easy-to-tell-you", "ai-companions", "cyberbullying", "deepfake-of-your-child", "nudify-apps", "twitch-settings"],
+    ["make-it-easy-to-tell-you", "ai-companions", "cyberbullying", "picture-help", "ai-photo-apps", "twitch-settings"],
     ["passkeys-first-then-a-password-manager", "hacked-account-or-lost-phone"],
     ["phones-out-of-bedrooms-at-night", "screen-time-agreement", "smartwatches"],
     ["settings-help-talking-matters-more", "broadband-router", "chromebook", "school-devices", "windows-pc", "youtube-settings"],

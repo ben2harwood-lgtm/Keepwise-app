@@ -45719,8 +45719,8 @@
       "sources": [
         "content/guides/cyberbullying.mdx",
         "content/playbooks/cyberbullying.mdx",
-        "content/guides/deepfake-of-your-child.mdx",
-        "content/guides/nudify-apps.mdx",
+        "content/guides/picture-help.mdx",
+        "content/guides/ai-photo-apps.mdx",
         "content/guides/ai-companions.mdx",
         "content/guides/hacked-account-or-lost-phone.mdx",
         "content/guides/hi-mum-texts.mdx",
@@ -45731,8 +45731,8 @@
       "surfaces": [
         "/guides/cyberbullying",
         "/library/playbooks/cyberbullying",
-        "/guides/deepfake-of-your-child",
-        "/guides/nudify-apps",
+        "/guides/picture-help",
+        "/guides/ai-photo-apps",
         "/guides/ai-companions",
         "/guides/hacked-account-or-lost-phone",
         "/guides/hi-mum-texts",
@@ -46211,12 +46211,12 @@
       "sources": [
         "content/guides/cyberbullying.mdx",
         "content/playbooks/cyberbullying.mdx",
-        "content/guides/deepfake-of-your-child.mdx"
+        "content/guides/picture-help.mdx"
       ],
       "surfaces": [
         "/guides/cyberbullying",
         "/library/playbooks/cyberbullying",
-        "/guides/deepfake-of-your-child"
+        "/guides/picture-help"
       ],
       "kind": "sources",
       "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A21 J01-6 replacement (https://help.snapchat.com/hc/en-gb/articles/7012377007508-How-to-Report-a-Snapchat-Account-from-Search). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
@@ -46527,14 +46527,14 @@
       "sources": [
         "content/guides/cyberbullying.mdx",
         "content/playbooks/cyberbullying.mdx",
-        "content/guides/nudify-apps.mdx",
-        "content/guides/deepfake-of-your-child.mdx"
+        "content/guides/ai-photo-apps.mdx",
+        "content/guides/picture-help.mdx"
       ],
       "surfaces": [
         "/guides/cyberbullying",
         "/library/playbooks/cyberbullying",
-        "/guides/nudify-apps",
-        "/guides/deepfake-of-your-child"
+        "/guides/ai-photo-apps",
+        "/guides/picture-help"
       ],
       "kind": "sources",
       "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Sources: https://www.iwf.org.uk/en/uk-report/ Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) part 7, IWF line; covers Astra A21 J01-8 (https://www.iwf.org.uk/en/uk-report/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
@@ -46907,10 +46907,10 @@
       "id": "CLM-7484",
       "wording": "Report Remove (Childline + Internet Watch Foundation) can help under-18s remove a sexual image or video of themselves that is online.",
       "sources": [
-        "content/guides/deepfake-of-your-child.mdx"
+        "content/guides/picture-help.mdx"
       ],
       "surfaces": [
-        "/guides/deepfake-of-your-child"
+        "/guides/picture-help"
       ],
       "kind": "sources",
       "evidence": "Added 20 Dec 2026 after Astra's round 5 review. Sources: https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/ Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) part 7, signed Report Remove line (https://www.iwf.org.uk/our-technology/report-remove/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
@@ -47653,10 +47653,10 @@
       "id": "CLM-8173",
       "wording": "\"Nudify\" and AI image apps: what to say to your child",
       "sources": [
-        "content/guides/nudify-apps.mdx"
+        "content/guides/ai-photo-apps.mdx"
       ],
       "surfaces": [
-        "/guides/nudify-apps"
+        "/guides/ai-photo-apps"
       ],
       "kind": "sources",
       "evidence": "Existing guide title, unchanged by PR 366 apart from YAML quoting, registered 20 Dec 2026 so that every sentence in a changed file is in the register (Astra round 6, B5). Ben has not checked it yet.",
@@ -47749,12 +47749,12 @@
       "id": "CLM-8264",
       "wording": "Stop replying. Don't pay, don't send any more images or videos, and don't agree to meet. You can report what happened without seeing or copying the picture or video.",
       "sources": [
-        "content/guides/deepfake-of-your-child.mdx",
-        "content/guides/nudify-apps.mdx"
+        "content/guides/picture-help.mdx",
+        "content/guides/ai-photo-apps.mdx"
       ],
       "surfaces": [
-        "/guides/deepfake-of-your-child",
-        "/guides/nudify-apps"
+        "/guides/picture-help",
+        "/guides/ai-photo-apps"
       ],
       "kind": "sources",
       "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A21 J01-1 replacement opening (https://www.gov.uk/contact-police). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 26 Dec 2026 after review: Final shared words (chosen-words-2026-12-26.md, changed 23:20) part 6 stop line, then Astra A21 J01-1's last sentence. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
@@ -47767,10 +47767,10 @@
       "id": "CLM-8281",
       "wording": "If you want to close your child's account, ask the police first about preserving evidence. Only deactivate it if the app lets you do that without starting permanent deletion.",
       "sources": [
-        "content/guides/deepfake-of-your-child.mdx"
+        "content/guides/picture-help.mdx"
       ],
       "surfaces": [
-        "/guides/deepfake-of-your-child"
+        "/guides/picture-help"
       ],
       "kind": "sources",
       "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 27 Dec 2026 after Astra rolling recheck: Astra R15 W5.2 J01-4 (https://help.snapchat.com/hc/en-gb/articles/7012328360596-How-do-I-deactivate-or-delete-my-Snapchat-account). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
@@ -47783,10 +47783,10 @@
       "id": "CLM-8294",
       "wording": "They can report a link they already have instead of a copy.",
       "sources": [
-        "content/guides/deepfake-of-your-child.mdx"
+        "content/guides/picture-help.mdx"
       ],
       "surfaces": [
-        "/guides/deepfake-of-your-child"
+        "/guides/picture-help"
       ],
       "kind": "sources",
       "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
@@ -47799,10 +47799,10 @@
       "id": "CLM-8295",
       "wording": "ID is optional: without it, images can still be removed, but from fewer places, and under-13s skip the ID step.",
       "sources": [
-        "content/guides/deepfake-of-your-child.mdx"
+        "content/guides/picture-help.mdx"
       ],
       "surfaces": [
-        "/guides/deepfake-of-your-child"
+        "/guides/picture-help"
       ],
       "kind": "sources",
       "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
@@ -47815,10 +47815,10 @@
       "id": "CLM-8296",
       "wording": "Childline says fake and AI-made images that could be your child are assessed as though they were real.",
       "sources": [
-        "content/guides/deepfake-of-your-child.mdx"
+        "content/guides/picture-help.mdx"
       ],
       "surfaces": [
-        "/guides/deepfake-of-your-child"
+        "/guides/picture-help"
       ],
       "kind": "sources",
       "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
@@ -47831,10 +47831,10 @@
       "id": "CLM-8297",
       "wording": "The Internet Watch Foundation assesses the report and can seek removal from public sites. Don't wait for a response before reporting threats or suspected abuse to the police.",
       "sources": [
-        "content/guides/deepfake-of-your-child.mdx"
+        "content/guides/picture-help.mdx"
       ],
       "surfaces": [
-        "/guides/deepfake-of-your-child"
+        "/guides/picture-help"
       ],
       "kind": "sources",
       "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A21 J01-10 replacement, with no time given (sorted overview GROUP-A: Report Remove timing, give no time) (https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
@@ -47847,10 +47847,10 @@
       "id": "CLM-8298",
       "wording": "It can't remove copies saved on phones or inside encrypted chats such as WhatsApp.",
       "sources": [
-        "content/guides/deepfake-of-your-child.mdx"
+        "content/guides/picture-help.mdx"
       ],
       "surfaces": [
-        "/guides/deepfake-of-your-child"
+        "/guides/picture-help"
       ],
       "kind": "sources",
       "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
@@ -47863,10 +47863,10 @@
       "id": "CLM-366-708",
       "wording": "Childline (0800 1111) is there for anyone under 19, free and at any time, day or night.",
       "sources": [
-        "content/guides/deepfake-of-your-child.mdx"
+        "content/guides/picture-help.mdx"
       ],
       "surfaces": [
-        "/guides/deepfake-of-your-child"
+        "/guides/picture-help"
       ],
       "kind": "sources",
       "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
@@ -47895,12 +47895,12 @@
       "id": "CLM-8396",
       "wording": "Call 999 now if there may have been an overdose or serious self-injury, or if you can't keep them from harm.",
       "sources": [
-        "content/guides/deepfake-of-your-child.mdx",
+        "content/guides/picture-help.mdx",
         "content/guides/ai-companions.mdx",
         "content/playbooks/gambling-loot-boxes.mdx"
       ],
       "surfaces": [
-        "/guides/deepfake-of-your-child",
+        "/guides/picture-help",
         "/guides/ai-companions",
         "/library/playbooks/gambling-loot-boxes"
       ],
@@ -48177,7 +48177,7 @@
     },
     {
       "id": "CLM-366-826",
-      "wording": "If your child is under 18 and a nude or sexual picture or video of them is online, including a realistic fake, offer to sit with them while they use Report Remove. They can report a link they already have. Don't look for a copy or ask them to send you one. If they're 18 or older now, see the [advice for young people aged 18](/guides/deepfake-of-your-child).",
+      "wording": "If your child is under 18 and a nude or sexual picture or video of them is online, including a realistic fake, offer to sit with them while they use Report Remove. They can report a link they already have. Don't look for a copy or ask them to send you one. If they're 18 or older now, see the [advice for young people aged 18](/guides/picture-help).",
       "sources": [
         "content/guides/cyberbullying.mdx",
         "content/playbooks/cyberbullying.mdx"
@@ -48215,12 +48215,12 @@
       "sources": [
         "content/guides/cyberbullying.mdx",
         "content/playbooks/cyberbullying.mdx",
-        "content/guides/deepfake-of-your-child.mdx"
+        "content/guides/picture-help.mdx"
       ],
       "surfaces": [
         "/guides/cyberbullying",
         "/library/playbooks/cyberbullying",
-        "/guides/deepfake-of-your-child"
+        "/guides/picture-help"
       ],
       "kind": "boundary",
       "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A21 J01-1: a crime happening now is a reason to call 999 (https://www.gov.uk/contact-police). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
@@ -48233,10 +48233,10 @@
       "id": "CLM-366-901",
       "wording": "Call 999 too if a crime is happening now or you can't keep your child from harm.",
       "sources": [
-        "content/guides/nudify-apps.mdx"
+        "content/guides/ai-photo-apps.mdx"
       ],
       "surfaces": [
-        "/guides/nudify-apps"
+        "/guides/ai-photo-apps"
       ],
       "kind": "boundary",
       "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A21 J01-1 replacement opening, with \"keep your child safe\" reworded to \"from harm\" (https://www.gov.uk/contact-police). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
@@ -48251,15 +48251,15 @@
       "sources": [
         "content/guides/cyberbullying.mdx",
         "content/playbooks/cyberbullying.mdx",
-        "content/guides/deepfake-of-your-child.mdx",
-        "content/guides/nudify-apps.mdx",
+        "content/guides/picture-help.mdx",
+        "content/guides/ai-photo-apps.mdx",
         "content/playbooks/gambling-loot-boxes.mdx"
       ],
       "surfaces": [
         "/guides/cyberbullying",
         "/library/playbooks/cyberbullying",
-        "/guides/deepfake-of-your-child",
-        "/guides/nudify-apps",
+        "/guides/picture-help",
+        "/guides/ai-photo-apps",
         "/library/playbooks/gambling-loot-boxes"
       ],
       "kind": "boundary",
@@ -48275,12 +48275,12 @@
       "sources": [
         "content/guides/cyberbullying.mdx",
         "content/playbooks/cyberbullying.mdx",
-        "content/guides/deepfake-of-your-child.mdx"
+        "content/guides/picture-help.mdx"
       ],
       "surfaces": [
         "/guides/cyberbullying",
         "/library/playbooks/cyberbullying",
-        "/guides/deepfake-of-your-child"
+        "/guides/picture-help"
       ],
       "kind": "boundary",
       "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) part 6, if money has gone too; covers Astra A21 J01-3. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
@@ -48333,13 +48333,13 @@
       "sources": [
         "content/guides/cyberbullying.mdx",
         "content/playbooks/cyberbullying.mdx",
-        "content/guides/deepfake-of-your-child.mdx",
+        "content/guides/picture-help.mdx",
         "content/guides/ai-companions.mdx"
       ],
       "surfaces": [
         "/guides/cyberbullying",
         "/library/playbooks/cyberbullying",
-        "/guides/deepfake-of-your-child",
+        "/guides/picture-help",
         "/guides/ai-companions"
       ],
       "kind": "boundary",
@@ -48371,14 +48371,14 @@
       "sources": [
         "content/guides/cyberbullying.mdx",
         "content/playbooks/cyberbullying.mdx",
-        "content/guides/nudify-apps.mdx",
-        "content/guides/deepfake-of-your-child.mdx"
+        "content/guides/ai-photo-apps.mdx",
+        "content/guides/picture-help.mdx"
       ],
       "surfaces": [
         "/guides/cyberbullying",
         "/library/playbooks/cyberbullying",
-        "/guides/nudify-apps",
-        "/guides/deepfake-of-your-child"
+        "/guides/ai-photo-apps",
+        "/guides/picture-help"
       ],
       "kind": "boundary",
       "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) part 7, IWF line; covers Astra A21 J01-8 (https://www.iwf.org.uk/faqs/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
@@ -48393,12 +48393,12 @@
       "sources": [
         "content/guides/cyberbullying.mdx",
         "content/playbooks/cyberbullying.mdx",
-        "content/guides/deepfake-of-your-child.mdx"
+        "content/guides/picture-help.mdx"
       ],
       "surfaces": [
         "/guides/cyberbullying",
         "/library/playbooks/cyberbullying",
-        "/guides/deepfake-of-your-child"
+        "/guides/picture-help"
       ],
       "kind": "boundary",
       "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) part 7, no address; covers Astra A21 J01-8. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
@@ -48411,12 +48411,12 @@
       "id": "CLM-366-910",
       "wording": "For suspected online child sexual abuse or grooming, you can also report to [CEOP](https://www.ceop.police.uk/Safety-Centre/Should-I-make-a-report-to-CEOP-YP/Should-I-make-a-report-to-CEOP-parent/).",
       "sources": [
-        "content/guides/deepfake-of-your-child.mdx",
+        "content/guides/picture-help.mdx",
         "content/guides/ai-companions.mdx",
         "content/guides/what-a-photo-gives-away.mdx"
       ],
       "surfaces": [
-        "/guides/deepfake-of-your-child",
+        "/guides/picture-help",
         "/guides/ai-companions",
         "/guides/what-a-photo-gives-away"
       ],
@@ -48431,12 +48431,12 @@
       "id": "CLM-366-911",
       "wording": "If someone is threatening, blackmailing or sexually pressuring your child and there is no emergency, call 101 now.",
       "sources": [
-        "content/guides/deepfake-of-your-child.mdx",
-        "content/guides/nudify-apps.mdx"
+        "content/guides/picture-help.mdx",
+        "content/guides/ai-photo-apps.mdx"
       ],
       "surfaces": [
-        "/guides/deepfake-of-your-child",
-        "/guides/nudify-apps"
+        "/guides/picture-help",
+        "/guides/ai-photo-apps"
       ],
       "kind": "boundary",
       "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A21 J01-1 replacement opening (https://www.scotland.police.uk/about-us/how-we-do-it/call-handling/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
@@ -48449,10 +48449,10 @@
       "id": "CLM-366-912",
       "wording": "This guide is for when someone has made, shared or threatened to share a fake picture or video of your child.",
       "sources": [
-        "content/guides/deepfake-of-your-child.mdx"
+        "content/guides/picture-help.mdx"
       ],
       "surfaces": [
-        "/guides/deepfake-of-your-child"
+        "/guides/picture-help"
       ],
       "kind": "boundary",
       "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Kept the earlier opening context after the 999 lines moved first (Astra A21 J01-1); \"image\" changed to \"picture or video\" (shared words part 5). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
@@ -48465,10 +48465,10 @@
       "id": "CLM-366-913",
       "wording": "Stay with your child. If there is no emergency, call 101 now about a suspected fake nude or sexual picture or video of your child, threats, blackmail or sexual pressure. Then report the post or account and ask for removal.",
       "sources": [
-        "content/guides/deepfake-of-your-child.mdx"
+        "content/guides/picture-help.mdx"
       ],
       "surfaces": [
-        "/guides/deepfake-of-your-child"
+        "/guides/picture-help"
       ],
       "kind": "boundary",
       "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Page summary brought into line with Astra A21 J01-1 (999 first, 101 for threats with no emergency). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026 after Astra rolling recheck: Astra R15 W5.10 J01-1 (https://www.ceopeducation.co.uk/parents/articles/deepfake-nudes/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
@@ -48481,10 +48481,10 @@
       "id": "CLM-366-914",
       "wording": "If someone is asking for sexual pictures, money or a meeting, making threats, or you suspect grooming or sexual abuse, and there is no emergency, call the police on **101** now.",
       "sources": [
-        "content/guides/deepfake-of-your-child.mdx"
+        "content/guides/picture-help.mdx"
       ],
       "surfaces": [
-        "/guides/deepfake-of-your-child"
+        "/guides/picture-help"
       ],
       "kind": "boundary",
       "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A21 J01-1: apply the same 999/101 distinction wherever repeated (https://www.gov.uk/contact-police). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
@@ -48497,10 +48497,10 @@
       "id": "CLM-366-915",
       "wording": "Don't ask them to show or send the picture or video, and don't search for it, reopen it, download it, screenshot it or forward it to anyone, including the school or the police.",
       "sources": [
-        "content/guides/deepfake-of-your-child.mdx"
+        "content/guides/picture-help.mdx"
       ],
       "surfaces": [
-        "/guides/deepfake-of-your-child"
+        "/guides/picture-help"
       ],
       "kind": "boundary",
       "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): \"image\" changed to \"picture or video\" (shared words part 5); otherwise unchanged (Astra A21 answer 2 called this section the best model). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
@@ -48513,10 +48513,10 @@
       "id": "CLM-366-916",
       "wording": "Report the post or account using the app's report button, whether the picture or video is sexual or otherwise abusive.",
       "sources": [
-        "content/guides/deepfake-of-your-child.mdx"
+        "content/guides/picture-help.mdx"
       ],
       "surfaces": [
-        "/guides/deepfake-of-your-child"
+        "/guides/picture-help"
       ],
       "kind": "boundary",
       "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): \"image\" changed to \"picture or video\" (shared words part 5). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
@@ -48529,10 +48529,10 @@
       "id": "CLM-366-917",
       "wording": "Describe what happened without sending the picture or video.",
       "sources": [
-        "content/guides/deepfake-of-your-child.mdx"
+        "content/guides/picture-help.mdx"
       ],
       "surfaces": [
-        "/guides/deepfake-of-your-child"
+        "/guides/picture-help"
       ],
       "kind": "boundary",
       "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): \"image\" changed to \"picture or video\" (shared words part 5). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
@@ -48545,10 +48545,10 @@
       "id": "CLM-366-918",
       "wording": "If the sexual picture or video shows them as a child and you already know its public web address, it can still be reported to the [IWF](https://www.iwf.org.uk/en/uk-report/).",
       "sources": [
-        "content/guides/deepfake-of-your-child.mdx"
+        "content/guides/picture-help.mdx"
       ],
       "surfaces": [
-        "/guides/deepfake-of-your-child"
+        "/guides/picture-help"
       ],
       "kind": "boundary",
       "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): \"image\" changed to \"picture or video\" (shared words part 5) (https://www.iwf.org.uk/en/uk-report/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
@@ -48561,10 +48561,10 @@
       "id": "CLM-366-919",
       "wording": "These tools can be advertised on social media. The fake pictures they produce can spread quickly in group chats. Someone may call it a joke, but the harm to the person in the picture is real.",
       "sources": [
-        "content/guides/nudify-apps.mdx"
+        "content/guides/ai-photo-apps.mdx"
       ],
       "surfaces": [
-        "/guides/nudify-apps"
+        "/guides/ai-photo-apps"
       ],
       "kind": "boundary",
       "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A21 J01-13 replacement (https://assets.childrenscommissioner.gov.uk/wpuploads/2025/04/Children-nudification-tools-and-sexually-explicit-deepfakes-April-2025.pdf). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
@@ -48577,10 +48577,10 @@
       "id": "CLM-366-920",
       "wording": "You can report what you have been told without seeing the picture or video or waiting for school.",
       "sources": [
-        "content/guides/nudify-apps.mdx"
+        "content/guides/ai-photo-apps.mdx"
       ],
       "surfaces": [
-        "/guides/nudify-apps"
+        "/guides/ai-photo-apps"
       ],
       "kind": "boundary",
       "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): \"image\" changed to \"picture or video\" (shared words part 5). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
@@ -48593,11 +48593,11 @@
       "id": "CLM-366-921",
       "wording": "Don't open, save, screenshot, copy, download or forward it, or ask your child to show or resend it.",
       "sources": [
-        "content/guides/nudify-apps.mdx",
+        "content/guides/ai-photo-apps.mdx",
         "content/guides/what-a-photo-gives-away.mdx"
       ],
       "surfaces": [
-        "/guides/nudify-apps",
+        "/guides/ai-photo-apps",
         "/guides/what-a-photo-gives-away"
       ],
       "kind": "boundary",
@@ -48611,10 +48611,10 @@
       "id": "CLM-366-922",
       "wording": "If the app lets you report the sender or account without reopening the picture or video, do that. Use any username, time or link you already have. If you can't report it without opening it, stop and ask the police for advice.",
       "sources": [
-        "content/guides/nudify-apps.mdx"
+        "content/guides/ai-photo-apps.mdx"
       ],
       "surfaces": [
-        "/guides/nudify-apps"
+        "/guides/ai-photo-apps"
       ],
       "kind": "boundary",
       "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): \"image\" changed to \"picture or video\" (shared words part 5). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026 after Astra rolling recheck: Astra R16 W4.5 J01-7 (https://discord.com/safety/360044103651-reporting-abusive-behavior-to-discord/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
@@ -48627,10 +48627,10 @@
       "id": "CLM-366-923",
       "wording": "**If it is another pupil,** contact the school's child-protection lead today, without sending the picture or video.",
       "sources": [
-        "content/guides/nudify-apps.mdx"
+        "content/guides/ai-photo-apps.mdx"
       ],
       "surfaces": [
-        "/guides/nudify-apps"
+        "/guides/ai-photo-apps"
       ],
       "kind": "boundary",
       "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): \"image\" changed to \"picture or video\" (shared words part 5). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
@@ -49232,13 +49232,13 @@
       "wording": "If you've already told the police or children's social services, you don't need to tell CEOP as well.",
       "sources": [
         "content/guides/cyberbullying.mdx",
-        "content/guides/deepfake-of-your-child.mdx",
+        "content/guides/picture-help.mdx",
         "content/guides/ai-companions.mdx",
         "content/guides/what-a-photo-gives-away.mdx"
       ],
       "surfaces": [
         "/guides/cyberbullying",
-        "/guides/deepfake-of-your-child",
+        "/guides/picture-help",
         "/guides/ai-companions",
         "/guides/what-a-photo-gives-away"
       ],
@@ -49254,12 +49254,12 @@
       "wording": "Is the abuse happening now, or is your child going to meet them, already with them, or missing? Call 999 now. Don't confront the person, and don't arrange a meeting yourself.",
       "sources": [
         "content/guides/cyberbullying.mdx",
-        "content/guides/deepfake-of-your-child.mdx",
+        "content/guides/picture-help.mdx",
         "content/guides/ai-companions.mdx"
       ],
       "surfaces": [
         "/guides/cyberbullying",
-        "/guides/deepfake-of-your-child",
+        "/guides/picture-help",
         "/guides/ai-companions"
       ],
       "kind": "boundary",
@@ -49274,11 +49274,11 @@
       "wording": "If a child may be unsafe, don't wait for a helpline to open. Call 999 if they're in immediate danger. Otherwise call the police on 101, or contact children's social services where the child lives. In Northern Ireland, that's the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times.",
       "sources": [
         "content/guides/cyberbullying.mdx",
-        "content/guides/deepfake-of-your-child.mdx"
+        "content/guides/picture-help.mdx"
       ],
       "surfaces": [
         "/guides/cyberbullying",
-        "/guides/deepfake-of-your-child"
+        "/guides/picture-help"
       ],
       "kind": "boundary",
       "evidence": "Added 26 Dec 2026 (urgent guides, final shared words): Final shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md, final set for the recheck) part 11, children's services at night; placed after the NSPCC helpline hours. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
@@ -49293,8 +49293,8 @@
       "sources": [
         "content/guides/cyberbullying.mdx",
         "content/playbooks/cyberbullying.mdx",
-        "content/guides/deepfake-of-your-child.mdx",
-        "content/guides/nudify-apps.mdx",
+        "content/guides/picture-help.mdx",
+        "content/guides/ai-photo-apps.mdx",
         "content/guides/what-a-photo-gives-away.mdx",
         "content/guides/ai-companions.mdx",
         "content/guides/hacked-account-or-lost-phone.mdx",
@@ -49304,8 +49304,8 @@
       "surfaces": [
         "/guides/cyberbullying",
         "/library/playbooks/cyberbullying",
-        "/guides/deepfake-of-your-child",
-        "/guides/nudify-apps",
+        "/guides/picture-help",
+        "/guides/ai-photo-apps",
         "/guides/what-a-photo-gives-away",
         "/guides/ai-companions",
         "/guides/hacked-account-or-lost-phone",
@@ -49391,13 +49391,13 @@
       "id": "CLM-366-969",
       "wording": "Stop replying. Don't pay, don't send any more images or videos, and don't agree to meet.",
       "sources": [
-        "content/guides/deepfake-of-your-child.mdx",
-        "content/guides/nudify-apps.mdx",
+        "content/guides/picture-help.mdx",
+        "content/guides/ai-photo-apps.mdx",
         "content/guides/ai-companions.mdx"
       ],
       "surfaces": [
-        "/guides/deepfake-of-your-child",
-        "/guides/nudify-apps",
+        "/guides/picture-help",
+        "/guides/ai-photo-apps",
         "/guides/ai-companions"
       ],
       "kind": "boundary",
@@ -49427,12 +49427,12 @@
       "id": "CLM-366-971",
       "wording": "If someone who works at the school may be involved, don't tell the school first. Call 999 now if anyone is in immediate danger or someone is threatening violence. Otherwise call the police on 101 now.",
       "sources": [
-        "content/guides/deepfake-of-your-child.mdx",
-        "content/guides/nudify-apps.mdx"
+        "content/guides/picture-help.mdx",
+        "content/guides/ai-photo-apps.mdx"
       ],
       "surfaces": [
-        "/guides/deepfake-of-your-child",
-        "/guides/nudify-apps"
+        "/guides/picture-help",
+        "/guides/ai-photo-apps"
       ],
       "kind": "boundary",
       "evidence": "Added 26 Dec 2026 (urgent guides, after review): Final shared words (chosen-words-2026-12-26.md, changed 23:20) part 4, where a sexual picture is involved and staff might be too. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026 after Astra rolling recheck: Astra R16 W6.3 J01-6: 999 first. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
@@ -49445,10 +49445,10 @@
       "id": "CLM-366-972",
       "wording": "Don't confront the person.",
       "sources": [
-        "content/guides/deepfake-of-your-child.mdx"
+        "content/guides/picture-help.mdx"
       ],
       "surfaces": [
-        "/guides/deepfake-of-your-child"
+        "/guides/picture-help"
       ],
       "kind": "boundary",
       "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21): split out of the deepfake guide's existing advice not to contact the person responsible; matches the shared words' 'don't speak to that person about it' (chosen-words-2026-12-26.md part 3 and 4). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
@@ -49589,10 +49589,10 @@
       "id": "CLM-366-981",
       "wording": "It can help your child understand that it isn't their fault and that they can come to you.",
       "sources": [
-        "content/guides/nudify-apps.mdx"
+        "content/guides/ai-photo-apps.mdx"
       ],
       "surfaces": [
-        "/guides/nudify-apps"
+        "/guides/ai-photo-apps"
       ],
       "kind": "boundary",
       "evidence": "Added 27 Dec 2026: Astra R26 W11.1 J01-7 (https://www.iwf.org.uk/resources/ai-child-abuse-imagery-parent-guide/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
@@ -49600,6 +49600,38 @@
       "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
       "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-982",
+      "wording": "AI photo apps",
+      "sources": [
+        "content/guides/ai-photo-apps.mdx"
+      ],
+      "surfaces": [
+        "/guides/ai-photo-apps"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 27 Dec 2026: neutral tab title (frontmatter tabTitle) so the address and tab can't give away a watched child, Astra roll-11 Q04 J01-1. Needs Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "Browser tab, link-preview and calendar-reminder title of this guide only. The page heading is unchanged.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "The guide's address or title changes again, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-983",
+      "wording": "Picture help",
+      "sources": [
+        "content/guides/picture-help.mdx"
+      ],
+      "surfaces": [
+        "/guides/picture-help"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 27 Dec 2026: neutral tab title (frontmatter tabTitle) so the address and tab can't give away a watched child, Astra roll-11 Q04 J01-1. Needs Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "Browser tab, link-preview and calendar-reminder title of this guide only. The page heading is unchanged.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "The guide's address or title changes again, or Ben's sign-off changes the words."
     }
   ]
 }
