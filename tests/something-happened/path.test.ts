@@ -164,7 +164,7 @@ describe("closed, and sending nothing", () => {
     expect(capabilityVisible(manifest, false) && pictureHelpHeld()).toBe(false);
   });
   it("tells readers what it keeps in the privacy notice", () => {
-    expect(read("app/privacy/page.tsx")).toMatch(/const incidentNotice = \(\) => capabilityVisible\(somethingHappened, false\);[\s\S]*\{incidentNotice\(\) && <>\s*<p>In “Something’s happened”, if you choose to save a problem, this browser keeps/);
+    expect(read("app/privacy/page.tsx")).toMatch(/capabilityVisible\(somethingHappened, false\) && <p>If you choose to keep a record in Something’s happened/);
   });
   it("stores what is typed in one file only, and has no way to send it", () => {
     // state.ts would join the member's saved choices and backup file.

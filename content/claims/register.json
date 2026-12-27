@@ -17074,14 +17074,14 @@
     },
     {
       "id": "CLM-9869",
-      "wording": "If you choose to keep a record in Something’s happened, its dates, ticks, choices and reference numbers stay in this browser. We don’t receive them. They are deleted when you press delete, when you sign out here, or when another account signs in here. Being signed out automatically, or signing out from another device, hides them but doesn’t delete them. They are also deleted 30 days after you finish or 12 months after your last change, the next time you open your library or account on this device. Your device’s own backup may include them.",
+      "wording": "If you choose to keep a record in Something’s happened, this browser stores which kind of problem it is, with your dates, ticks, choices and reference numbers. Later changes are saved automatically. We don’t receive them. For a picture of a child, we never keep what the picture shows or your answers about threats. Anyone using this browser may be able to see a record, and your dashboard may show a link to carry on, with a date but not the subject. You can delete a record at any time. We also try to delete it when you sign out here or another account signs in here. Being signed out automatically, or signing out from another device, hides it but doesn’t delete it. It is due to be deleted 30 days after you finish or 12 months after your last change, whichever comes first. That happens the next time you open your library or account on this device, so it stays if you don’t come back. Deleting it doesn’t remove printouts, calendar reminders or your device’s own backups.",
       "sources": ["app/privacy/page.tsx"],
       "surfaces": ["/privacy"],
       "kind": "privacy",
-      "evidence": "Marked: privacy. Describes what the feature stores and when it is deleted, tested in tests/something-happened/kept.test.ts and browser.mjs. Not yet passed by the outside check, and Ben has not read it. Withdrawn 26 Dec 2026: the outside check A16 replaced this line.",
+      "evidence": "Marked: privacy. Describes what the feature stores and when it is deleted, tested in tests/something-happened/kept.test.ts and browser.mjs. Not yet passed by the outside check, and Ben has not read it. Changed again on 27 December 2026 after the outside check's second set of answers (B28 to B30).",
       "scope": "Something's happened (KW077), the privacy notice line about kept records. Shows only when the feature itself is open. Switched off: nobody can see it yet.",
       "owner": "KW077 / Something's happened",
-      "status": "withdrawn",
+      "status": "pending-ben",
       "withdrawWhen": "This wording, the feature, or a phone number, opening time, time limit or rule it relies on changes."
     },
     {
@@ -25662,22 +25662,6 @@
       ],
       "kind": "access",
       "evidence": "app/account/delete/page.tsx. Outside check, then Ben, due before merge.",
-      "scope": "The opening privacy notice and terms.",
-      "owner": "KW-PRIVACY-OPENING",
-      "status": "pending-ben",
-      "withdrawWhen": "The law, a provider or what the site collects changes."
-    },
-    {
-      "id": "CLM-8632",
-      "wording": "If your sign-in ends by itself, or you sign out from another device, they are hidden but not deleted.",
-      "sources": [
-        "app/privacy/page.tsx"
-      ],
-      "surfaces": [
-        "/privacy"
-      ],
-      "kind": "privacy",
-      "evidence": "lib/household/browser-privacy.ts openBrowser returns \"expired\" and clears nothing; features/something-happened/browser.ts needs the owner. Outside check, then Ben, due before merge.",
       "scope": "The opening privacy notice and terms.",
       "owner": "KW-PRIVACY-OPENING",
       "status": "pending-ben",
@@ -53026,28 +53010,7 @@
     },
     {
       "id": "CLM-8669",
-      "wording": "In “Something’s happened”, if you choose to save a problem, this browser keeps which problem it was, your dates, ticks, choices and reference numbers.",
-      "lines": [
-        "They are not sent to us.",
-        "Someone who can use this device or its backups may see them.",
-        "Avoid saving them on an unsafe device."
-      ],
-      "sources": ["app/privacy/page.tsx"],
-      "surfaces": ["/privacy"],
-      "kind": "privacy",
-      "evidence": "Words from the outside check A16, 26 Dec 2026 (J01-21). Checked against the code in this branch. Its recheck, then Ben, due before merge.",
-      "scope": "The opening privacy notice, terms and account deletion.",
-      "owner": "KW-PRIVACY-OPENING",
-      "status": "pending-ben",
-      "withdrawWhen": "The law, a provider or what the site collects changes."
-    },
-    {
-      "id": "CLM-8670",
-      "wording": "We try to remove them on your next visit to a page that checks saved information, once 30 days have passed since you finished or 12 months since your last change, whichever comes first.",
-      "lines": [
-        "You can delete them earlier.",
-        "Check that deletion worked."
-      ],
+      "wording": "Avoid saving a record on a device that isn’t safe, and check that deleting it worked.",
       "sources": ["app/privacy/page.tsx"],
       "surfaces": ["/privacy"],
       "kind": "privacy",

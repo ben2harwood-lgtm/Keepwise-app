@@ -27,7 +27,6 @@ const storageNotice = () => groupApproved("storage");
 // What approved adults see about each child (CLM-7823): its own group, opened with the sharing screens' lines.
 const sharingDetails = () => groupApproved("sharing-details");
 // The records an adult chooses to keep in "Something's happened": described whenever that tool is open.
-const incidentNotice = () => capabilityVisible(somethingHappened, false);
 
 export const metadata: Metadata = { ...searchMetadata("/privacy"), title: "Privacy notice, in plain English" };
 // Built on each request, to match the release, contact settings and household sharing.
@@ -190,10 +189,8 @@ function AccountPrivacy({ checked, membership, course, email }: { checked: boole
         <p>When you first sign in on a browser with saved answers, we may ask whether they are yours. Only choose to keep them if you made them.</p>
         <p>Signing out here, deleting your account here or signing in with a different account normally clears the plans and progress linked to your account in this browser. Answers saved before signing in may still be here. If clearing fails, use this browser’s site-data settings.</p>
         <p>If your sign-in expires, or you sign out elsewhere, saved information can remain here. Deletion by email does not clear your devices. Files, printouts and device backups can also remain.</p>
-        {incidentNotice() && <>
-          <p>In “Something’s happened”, if you choose to save a problem, this browser keeps which problem it was, your dates, ticks, choices and reference numbers. They are not sent to us. Someone who can use this device or its backups may see them. Avoid saving them on an unsafe device.</p>
-          <p>We try to remove them on your next visit to a page that checks saved information, once 30 days have passed since you finished or 12 months since your last change, whichever comes first. You can delete them earlier. Check that deletion worked. If your sign-in ends by itself, or you sign out from another device, they are hidden but not deleted.</p>
-        </>}
+        {/* The Something's happened thread's words (CLM-9869, 39713f90), plus the outside check's warning (A16, J01-21). */}
+        {capabilityVisible(somethingHappened, false) && <p>If you choose to keep a record in Something’s happened, this browser stores which kind of problem it is, with your dates, ticks, choices and reference numbers. Later changes are saved automatically. We don’t receive them. For a picture of a child, we never keep what the picture shows or your answers about threats. Anyone using this browser may be able to see a record, and your dashboard may show a link to carry on, with a date but not the subject. You can delete a record at any time. We also try to delete it when you sign out here or another account signs in here. Being signed out automatically, or signing out from another device, hides it but doesn’t delete it. It is due to be deleted 30 days after you finish or 12 months after your last change, whichever comes first. That happens the next time you open your library or account on this device, so it stays if you don’t come back. Deleting it doesn’t remove printouts, calendar reminders or your device’s own backups. Avoid saving a record on a device that isn’t safe, and check that deleting it worked.</p>}
         {appOfflineEnabled() && <p>{OFFLINE_NOTICE.privacy.wording}</p>}
         <p>Safari can remove saved website information after seven days of using Safari without interacting with KeepWise. Other browsers can remove saved information too. A valid household backup can help you restore your choices while you can still sign in to the same account. Keep the file somewhere private.</p>
       </section>
