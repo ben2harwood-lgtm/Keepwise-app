@@ -22,7 +22,7 @@ import { renewSession } from "./lib/auth/renewal";
 import { stripeConfig, stripeRequest } from "./lib/billing/fulfilment";
 import { getDb } from "./lib/db";
 import { getAuthClient, revokeProviderSession, verifyProviderIdentity } from "./lib/auth/session";
-import { isTemporaryAuthFailure } from "./lib/auth/policy";
+import { isTemporaryEmailFailure } from "./lib/auth/policy";
 import { resendSender } from "./lib/notices/provider";
 export default { async fetch(request) {
   const settle = async work => { try { return { value: await work() }; } catch (error) { return { error: String(error?.message ?? error) }; } };
@@ -42,7 +42,7 @@ export default { async fetch(request) {
     case "/code": case "/link": return Response.json(await settle(async () => {
       const { data, error } = await getAuthClient().auth.verifyOtp(new URL(request.url).pathname === "/code"
         ? { email: "adult@example.test", token: "12345678", type: "email" } : { token_hash: "a".repeat(40), type: "email" });
-      return error ? (isTemporaryAuthFailure(error) ? "unavailable" : "refused") : data.session?.access_token;
+      return error ? (isTemporaryEmailFailure(error) ? "unavailable" : "refused") : data.session?.access_token;
     }));
     case "/email": return Response.json(await settle(() => resendSender({ from: "a@example.test", apiKey: "madeup" })
       .send({ to: "adult@example.test", subject: "Made up", text: "Made up", html: "<p>Made up</p>", idempotencyKey: "once" })));

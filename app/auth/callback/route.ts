@@ -3,7 +3,7 @@ import { getDb } from "../../../lib/db";
 import { getAuthClient } from "../../../lib/auth/session";
 import { completeSignIn } from "../../../lib/auth/complete";
 import {
-  appOrigin, AUTH_HEADERS, clearFlow, EMAIL_COOKIE, FLOW_COOKIE, isTemporaryAuthFailure, matchesFlowNonce, safeReturnPath, validEmail,
+  appOrigin, AUTH_HEADERS, clearFlow, EMAIL_COOKIE, FLOW_COOKIE, isTemporaryEmailFailure, matchesFlowNonce, safeReturnPath, validEmail,
 } from "../../../lib/auth/policy";
 import { KEEP_COOKIE } from "../../../lib/auth/renewal";
 
@@ -30,7 +30,8 @@ export async function GET(request: NextRequest) {
   if (!validEmail(email) || !matchesFlowNonce(request.cookies.get(FLOW_COOKIE)?.value, params.get("state"))) return failure("invalid");
   const tokenHash = params.get("token_hash");
   if (params.get("type") !== "email" || !tokenHash || !/^[A-Za-z0-9_=-]{20,1024}$/.test(tokenHash)) {
-    return failure("invalid", true);
+    // Nothing was checked, so the code in the same email still works. Keep this browser's request for it (R69 J01-3).
+    return failure("invalid");
   }
   let providerAcceptedOtp = false;
   try {
@@ -38,7 +39,7 @@ export async function GET(request: NextRequest) {
     const db = getDb();
     if (!client || !db) return failure("unavailable");
     const { data, error } = await client.auth.verifyOtp({ token_hash: tokenHash, type: "email" });
-    if (error) return isTemporaryAuthFailure(error) ? failure("unavailable") : failure("invalid", true);
+    if (error) return isTemporaryEmailFailure(error) ? failure("unavailable") : failure("invalid", true);
     providerAcceptedOtp = true;
     const result = await completeSignIn(client, db, data.session?.access_token, email, new URL(next, origin),
       request.cookies.get(KEEP_COOKIE)?.value === "1" ? data.session?.refresh_token : undefined);

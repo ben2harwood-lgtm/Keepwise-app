@@ -84,27 +84,33 @@ export function readSignInCode(value: unknown): string | null {
 }
 
 /**
- * The sign-in service's codes that refuse the credential itself (supabase.com/docs/guides/auth/debugging/error-codes):
- * the emailed code or link is wrong, expired or used; the token is bad or its session or user is gone.
+ * The sign-in service's codes that refuse the credential itself (supabase.com/docs/guides/auth/debugging/error-codes).
+ * An emailed code or link: wrong, expired or used, or the account is gone or blocked. `bad_jwt` isn't here, because it
+ * would be about our own key.
  */
-export const CREDENTIAL_REFUSALS = new Set([
-  "otp_expired", "bad_jwt", "session_not_found", "session_expired", "user_not_found", "user_banned",
-  "refresh_token_not_found", "refresh_token_already_used",
-]);
+const EMAIL_REFUSALS: ReadonlySet<string> = new Set(["otp_expired", "user_not_found", "user_banned"]);
+/** A sign-in we already hold: the token is bad, or its session or user is gone. */
+const SESSION_REFUSALS: ReadonlySet<string> = new Set(["bad_jwt", "session_not_found", "session_expired", "user_not_found", "user_banned"]);
 
+type AuthFailure = { name?: string; status?: number; code?: unknown };
 /**
  * Supabase can return transport and service failures, and redirects we don't follow, instead of throwing them. Only a
- * 4xx that names one of CREDENTIAL_REFUSALS is a refusal. Everything else is temporary: no status (an answer it can't
+ * 4xx that names one of the codes above is a refusal. Everything else is temporary: no status (an answer it can't
  * read), a timeout (408), a limit (429), a fault (5xx), and a 4xx without such a code, such as a readable 401 about our
  * key or a gateway's JSON 403, so a sign-in request is never spent on our own or the network's fault.
- * Its client turns session_not_found (signed out on another device) into an error with that name and no code.
  */
-export function isTemporaryAuthFailure(error: { name?: string; status?: number; code?: unknown }): boolean {
-  if (error.name === "AuthSessionMissingError") return false;
-  const refusal = error.status !== undefined && error.status >= 400 && error.status < 500 && error.status !== 408 &&
-    error.status !== 429 && typeof error.code === "string" && CREDENTIAL_REFUSALS.has(error.code);
-  return !refusal;
-}
+const refusedWith = (codes: ReadonlySet<string>, error: AuthFailure) =>
+  error.status !== undefined && error.status >= 400 && error.status < 500 && error.status !== 408 &&
+  error.status !== 429 && typeof error.code === "string" && codes.has(error.code);
+
+/** For an emailed code or link. */
+export const isTemporaryEmailFailure = (error: AuthFailure): boolean => !refusedWith(EMAIL_REFUSALS, error);
+/**
+ * For an existing sign-in. Supabase's client turns session_not_found (signed out on another device) into an error with
+ * this name and no code. A timeout, limit or fault never gets that name: createAuthClient (./session.ts) sees to it.
+ */
+export const isTemporarySessionFailure = (error: AuthFailure): boolean =>
+  error.name !== "AuthSessionMissingError" && !refusedWith(SESSION_REFUSALS, error);
 
 export function validEmail(value: unknown): value is string {
   return typeof value === "string" && value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
