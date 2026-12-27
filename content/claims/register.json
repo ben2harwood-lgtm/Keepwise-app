@@ -30,12 +30,10 @@
         "/"
       ],
       "kind": "privacy",
-      "evidence": "Launch rule 3; questionnaire fields in lib/first-phone and components/FirstPhoneQuestions.tsx; tests/questionnaire-pii.test.ts and tests/no-child-pii.test.ts enforce no child identifiers.",
+      "evidence": "Launch rule 3; questionnaire fields in lib/first-phone and components/FirstPhoneQuestions.tsx; tests/questionnaire-pii.test.ts and tests/no-child-pii.test.ts enforce no child identifiers. Withdrawn 27 Dec 2026: replaced by CLM-1227-024, which says these are the first-phone questions. Ben approved the old words on 12 Dec 2026.",
       "scope": "The first-phone questions only.",
       "owner": "FIN-CLAIMS",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-12",
+      "status": "withdrawn",
       "withdrawWhen": "Any question is added that asks for more than age band, devices or apps."
     },
     {
@@ -27050,13 +27048,13 @@
         "/privacy"
       ],
       "kind": "privacy",
-      "evidence": "CLM-002 and tests/questionnaire-pii.test.ts cover the first-phone inputs.",
+      "evidence": "CLM-1227-024 and tests/questionnaire-pii.test.ts cover the first-phone inputs. CLM-1227-024 replaced CLM-002 on 27 Dec 2026.",
       "scope": "Free first-phone questions and plan only. No claim about contact messages, downloads or member records.",
       "owner": "KW-TRUST-B",
       "status": "approved",
       "approvedBy": "Ben",
       "approvedOn": "2026-12-19",
-      "withdrawWhen": "CLM-002 is withdrawn or the questions accept names or uploads."
+      "withdrawWhen": "CLM-1227-024 is withdrawn or the questions accept names or uploads."
     },
     {
       "id": "CLM-878",
@@ -27106,7 +27104,7 @@
       "status": "approved",
       "approvedBy": "Ben",
       "approvedOn": "2026-12-19",
-      "withdrawWhen": "CLM-002 or CLM-877 is withdrawn or the first-phone plan can store names or screenshots."
+      "withdrawWhen": "CLM-1227-024 or CLM-877 is withdrawn or the first-phone plan can store names or screenshots."
     },
     {
       "id": "CLM-732",
@@ -89716,6 +89714,132 @@
       "owner": "Content: free guides from the answer-bank review (PR 430)",
       "status": "pending-ben",
       "withdrawWhen": "The app maker, regulator or service changes the setting, rule or wording this relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-1227-021",
+      "wording": "If anyone is in immediate danger or someone is threatening violence, call 999 now. KeepWise is for prevention planning, not emergency help.",
+      "lines": ["If you suspect online child sexual abuse or grooming and it isn’t an emergency, call the police on 101 now.", "In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.", "For suspected online child sexual abuse or grooming, you can also report to CEOP.", "If you’ve already told the police or children’s social services, you don’t need to tell CEOP as well.", "For a worry about a child, contact the NSPCC.", "For anything else, see our emergency help page."],
+      "sources": [
+        "components/BuyBox.tsx"
+      ],
+      "surfaces": [
+        "/",
+        "/pricing",
+        "/what-you-get",
+        "/how-it-works",
+        "/plan",
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency and child-safety wording: Ben reads it before it is used. Corrects home page wording after the outside checks of 26 and 27 Dec 2026 (run-28-dec/R12, roll-8/Q01). Words only: the layout is unchanged (Ben, 27 Dec 2026).",
+      "scope": "The line beside the free and buying buttons.",
+      "owner": "Project review: home page words",
+      "status": "pending-ben",
+      "withdrawWhen": "The page, the service named or the behaviour described changes."
+    },
+    {
+      "id": "CLM-1227-022",
+      "wording": "Even if the voice sounds right. Even if they know the family code word. A real person will understand. If you use the landline they rang, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes after hanging up, because the line can stay connected to the scammer.",
+      "sources": [
+        "app/page.tsx"
+      ],
+      "surfaces": [
+        "/"
+      ],
+      "kind": "boundary",
+      "evidence": "Age UK and Report Fraud, on landlines staying connected. Corrects home page wording after the outside checks of 26 and 27 Dec 2026 (run-28-dec/R12, roll-8/Q01). Words only: the layout is unchanged (Ben, 27 Dec 2026).",
+      "scope": "The callback band on the home page.",
+      "owner": "Project review: home page words",
+      "status": "pending-ben",
+      "withdrawWhen": "The page, the service named or the behaviour described changes."
+    },
+    {
+      "id": "CLM-1227-023",
+      "wording": "Stop. Don’t reply or send money. Call them on the number you already have.",
+      "sources": [
+        "app/page.tsx"
+      ],
+      "surfaces": [
+        "/"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces “Hang up. Call back on the number you already have.” Corrects home page wording after the outside checks of 26 and 27 Dec 2026 (run-28-dec/R12, roll-8/Q01). Words only: the layout is unchanged (Ben, 27 Dec 2026).",
+      "scope": "The first rule on the home page.",
+      "owner": "Project review: home page words",
+      "status": "pending-ben",
+      "withdrawWhen": "The page, the service named or the behaviour described changes."
+    },
+    {
+      "id": "CLM-1227-024",
+      "wording": "The first-phone questions ask for an age band, devices and apps only. No child names, no school, no screenshots. Your answers and your plan stay on your own device.",
+      "sources": [
+        "lib/offer.ts"
+      ],
+      "surfaces": ["/", "/how-it-works"],
+      "kind": "privacy",
+      "evidence": "Replaces CLM-002. Questionnaire fields in lib/first-phone and components/FirstPhoneQuestions.tsx; tests/questionnaire-pii.test.ts and tests/no-child-pii.test.ts enforce no child identifiers. Corrects home page wording after the outside checks of 26 and 27 Dec 2026 (run-28-dec/R12, roll-8/Q01). Words only: the layout is unchanged (Ben, 27 Dec 2026).",
+      "scope": "The first-phone questions only.",
+      "owner": "Project review: home page words",
+      "status": "pending-ben",
+      "withdrawWhen": "The page, the service named or the behaviour described changes."
+    },
+    {
+      "id": "CLM-1227-025",
+      "wording": "Scams have changed. It’s worth checking your family’s rules.",
+      "sources": [
+        "components/marketing/Sections.tsx"
+      ],
+      "surfaces": ["/", "/what-you-get"],
+      "kind": "boundary",
+      "evidence": "Replaces a line that said most family rules had not changed, which no source showed. Corrects home page wording after the outside checks of 26 and 27 Dec 2026 (run-28-dec/R12, roll-8/Q01). Words only: the layout is unchanged (Ben, 27 Dec 2026).",
+      "scope": "Home page heading.",
+      "owner": "Project review: home page words",
+      "status": "pending-ben",
+      "withdrawWhen": "The page, the service named or the behaviour described changes."
+    },
+    {
+      "id": "CLM-1227-026",
+      "wording": "A fake family message or parcel text can look convincing and put you under pressure to pay, click or give details.",
+      "sources": [
+        "components/marketing/Sections.tsx"
+      ],
+      "surfaces": ["/", "/what-you-get"],
+      "kind": "boundary",
+      "evidence": "Replaces a line on perfect English and timing, which no source showed. Corrects home page wording after the outside checks of 26 and 27 Dec 2026 (run-28-dec/R12, roll-8/Q01). Words only: the layout is unchanged (Ben, 27 Dec 2026).",
+      "scope": "Home page.",
+      "owner": "Project review: home page words",
+      "status": "pending-ben",
+      "withdrawWhen": "The page, the service named or the behaviour described changes."
+    },
+    {
+      "id": "CLM-1227-027",
+      "wording": "The main things to decide before you hand a phone over, free to use with no sign-in.",
+      "sources": [
+        "components/marketing/product.ts"
+      ],
+      "surfaces": ["/", "/what-you-get"],
+      "kind": "boundary",
+      "evidence": "Describes /checklist: free, no sign-in. Corrects home page wording after the outside checks of 26 and 27 Dec 2026 (run-28-dec/R12, roll-8/Q01). Words only: the layout is unchanged (Ben, 27 Dec 2026).",
+      "scope": "The First Phone checklist entry.",
+      "owner": "Project review: home page words",
+      "status": "pending-ben",
+      "withdrawWhen": "The page, the service named or the behaviour described changes."
+    },
+    {
+      "id": "CLM-1227-028",
+      "wording": "Does your child have a new phone? Know what to set up, what to check and what to talk about together.",
+      "sources": [
+        "lib/offer.ts"
+      ],
+      "surfaces": [
+        "/"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces a Christmas line that is out of date from 26 Dec 2026. Corrects home page wording after the outside checks of 26 and 27 Dec 2026 (run-28-dec/R12, roll-8/Q01). Words only: the layout is unchanged (Ben, 27 Dec 2026).",
+      "scope": "Home page headline.",
+      "owner": "Project review: home page words",
+      "status": "pending-ben",
+      "withdrawWhen": "The page, the service named or the behaviour described changes."
     }
   ]
 }

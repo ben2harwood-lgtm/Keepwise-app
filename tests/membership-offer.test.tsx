@@ -189,7 +189,8 @@ describe("KW-A1 membership offer", () => {
     expect(text(renderToStaticMarkup(HomePage()))).toContain("KeepWise Family Plus costs £199 a year.");
     for (const html of [homeHtml, pricingHtml]) {
       const t = text(html);
-      expect(t).toContain("Prevention planning, not emergency help");
+      expect(t).toContain("KeepWise is for prevention planning, not emergency help.");
+      expect(t).toContain("call 999 now");
       expect(html).toContain("https://www.nspcc.org.uk/");
       expect(html).toContain("https://www.ceop.police.uk/ceop-reporting/");
       expect(html).toContain('href="/emergency"');

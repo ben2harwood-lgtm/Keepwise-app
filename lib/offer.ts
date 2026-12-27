@@ -46,7 +46,7 @@ export const comparison = {
 };
 
 export const offer = {
-  headline: "Giving a phone this Christmas? Know what to set, check and say before they unwrap it.",
+  headline: "Does your child have a new phone? Know what to set up, what to check and what to talk about together.",
   whatItIs:
     "One household membership. Answer a few questions and get your first-phone plan straight away: what to set up, what to check and what to agree, in order, before you hand the phone over.",
   price,
@@ -64,7 +64,7 @@ export const offer = {
   },
   refund: "14-day refund if it isn't for you.",
   data:
-    "We ask for age band, devices and apps only. No child names, no school, no screenshots. Your answers and your plan stay on your own device.",
+    "The first-phone questions ask for an age band, devices and apps only. No child names, no school, no screenshots. Your answers and your plan stay on your own device.",
   isnt: "It isn't monitoring software, emergency help, or a guarantee.",
   boundary: "Prevention planning, not emergency help",
   buyButton: `Get the membership, ${price} a year`,

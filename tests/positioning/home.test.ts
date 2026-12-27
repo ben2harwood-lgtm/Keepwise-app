@@ -53,7 +53,7 @@ function checkPositioning(html: string, styles = sheet) {
     if (path.startsWith("/guides/")) expect(getGuide(path.slice("/guides/".length))?.body.trim()).toBeTruthy();
   }
   expect(main.querySelector(".kw-home-urgent").getAttribute("href")).toBe("/first-hour");
-  expect(main.querySelector('a[href="/emergency"]').text).toMatch(/emergency signpost/i);
+  expect(main.querySelector('a[href="/emergency"]').text).toMatch(/emergency help page/i);
   expect(servedPath("/emergency")).toBe("/emergency");
   const hidden = hiddenSelectors(styles);
   const cues = ".kw-home-hero h1, .kw-home-hero a, .kw-home-hero__copy .kw-home-lede, .kw-home-trust p, a[href='/emergency']";

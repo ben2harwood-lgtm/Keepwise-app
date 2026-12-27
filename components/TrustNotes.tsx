@@ -75,7 +75,7 @@ export function PrivacySummary({ accounts, membership }: { accounts: boolean; me
     accounts && account,
     membership && payments,
     claims.some(c => c.id === "CLM-001" && confirmed(c)) && device,
-    claims.some(c => c.id === "CLM-002" && confirmed(c)) && phone,
+    claims.some(c => c.id === "CLM-1227-024" && confirmed(c)) && phone,
     ads,
     sale,
   ].filter((line): line is string => !!line && approved(line));

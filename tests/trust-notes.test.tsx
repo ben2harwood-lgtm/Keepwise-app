@@ -53,6 +53,9 @@ function approve(...lines: string[]) {
     expect(i, wording).toBeGreaterThan(-1);
     claims[i] = Object.assign({}, claims[i], { status: "approved", approvedBy: "Ben", approvedOn: "2026-12-12" });
   }
+  // The phone line also needs the claim it rests on.
+  const base = claims.findIndex(c => c.id === "CLM-1227-024");
+  if (lines.includes(phone)) claims[base] = Object.assign({}, claims[base], { status: "approved", approvedBy: "Ben", approvedOn: "2026-12-12" });
 }
 
 // Start every test from pending, so each one proves its own approval gate,
@@ -140,7 +143,7 @@ it("keeps renewal and refund together, links the terms and avoids repeating pric
   expect(render(<Home />)).not.toContain(refund);
 });
 
-it("gates each privacy line independently, following the release and the scope of CLM-001 and CLM-002", async () => {
+it("gates each privacy line independently, following the release and the scope of CLM-001 and CLM-1227-024", async () => {
   vi.stubEnv("KEEPWISE_RELEASE", "r0");
   approve(visits, account, payments, phone, device, ads);
   const free = await privacy();
@@ -157,7 +160,7 @@ it("gates each privacy line independently, following the release and the scope o
   });
   const paid = await privacy();
   for (const line of [account, payments, sale]) expect(paid).toContain(line);
-  for (const [id, line] of [["CLM-001", device], ["CLM-002", phone]]) {
+  for (const [id, line] of [["CLM-001", device], ["CLM-1227-024", phone]]) {
     const i = claims.findIndex(c => c.id === id);
     claims[i] = { ...claims[i], status: "withdrawn" };
     expect(await privacy()).not.toContain(line);
@@ -170,7 +173,7 @@ it("only explains what the plan never saves alongside the corresponding question
   expect(await privacy()).not.toContain(storage);
   approve(phone);
   expect(await privacy()).toContain(phone + " " + storage);
-  const i = claims.findIndex(c => c.id === "CLM-002");
+  const i = claims.findIndex(c => c.id === "CLM-1227-024");
   claims[i] = { ...claims[i], status: "withdrawn" };
   expect(await privacy()).not.toContain(storage);
 });

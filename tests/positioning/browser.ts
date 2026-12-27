@@ -59,7 +59,7 @@ try {
         }
       }
       if (media === "screen") {
-        const emergency = page.getByRole("main").getByRole("link", { name: "emergency signpost" }).first();
+        const emergency = page.getByRole("main").getByRole("link", { name: "emergency help page" }).first();
         await emergency.click();
         assert.equal(await page.locator("body").getAttribute("data-clicked"), "/emergency");
       }
