@@ -178,4 +178,15 @@ public class StoreRulesTest {
         // Can't tell which providers are the app's own: refuse.
         assertFalse(StoreRules.isSaveTarget("content", downloads, true, true, null));
     }
+
+    @Test
+    public void aPrintWithNoFinalCallbackIsStillAnswered() {
+        // The job has moved on (queued, printing, cancelled, failed): answer at once.
+        assertTrue(StoreRules.settlePrintNow(false, 1));
+        // Still only created: check again, but never for ever.
+        assertFalse(StoreRules.settlePrintNow(true, 1));
+        assertFalse(StoreRules.settlePrintNow(true, StoreRules.PRINT_CHECKS - 1));
+        assertTrue(StoreRules.settlePrintNow(true, StoreRules.PRINT_CHECKS));
+        assertTrue(StoreRules.settlePrintNow(true, StoreRules.PRINT_CHECKS + 1));
+    }
 }

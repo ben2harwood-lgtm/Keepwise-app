@@ -578,7 +578,7 @@ public class StoreRulesPlugin extends Plugin {
             PrintManager manager = getContext().getSystemService(PrintManager.class);
             if (manager == null) { call.reject("Print unavailable"); return; }
             String jobName = "KeepWise";
-            PrintDocumentAdapter adapter = new FinishingAdapter(view().createPrintDocumentAdapter(jobName));
+            PrintDocumentAdapter adapter = new FinishingAdapter(view().createPrintDocumentAdapter(jobName), call);
             printing = call;
             PrintJob job;
             try {
@@ -599,14 +599,17 @@ public class StoreRulesPlugin extends Plugin {
         });
     }
 
-    /** The print sheet has closed (onFinish), or we are back and it never said so: answer from the job's state. */
-    private void printFinished() {
-        PluginCall call = printing;
+    /**
+     * The print sheet for this call has closed (its own onFinish), or we are back and it never said so: answer from
+     * its job's state. J08-5: settles once, and only for the call it belongs to; a late callback from an earlier
+     * print never answers a newer one.
+     */
+    private void printFinished(PluginCall call) {
+        if (call == null || printing != call) return;
         PrintJob job = printJob;
         printing = null;
         printJob = null;
-        if (call == null) return;
-        if (job != null && job.isFailed()) { call.reject("Print failed"); return; }
+        if (job != null && job.isFailed()) { call.reject("failed"); return; }
         boolean sent = job != null && (job.isQueued() || job.isStarted() || job.isBlocked() || job.isCompleted());
         JSObject response = new JSObject();
         response.put("outcome", sent ? "opened" : "cancelled");
@@ -616,14 +619,23 @@ public class StoreRulesPlugin extends Plugin {
     @Override protected void handleOnResume() {
         super.handleOnResume();
         // Fallback only: if the print sheet has closed but the adapter never finished, don't stay "busy" for good.
-        if (printing != null) {
-            PluginCall call = printing;
-            view().postDelayed(() -> {
-                if (printing != call) return;
-                PrintJobInfo info = printJob == null ? null : printJob.getInfo();
-                if (info == null || info.getState() != PrintJobInfo.STATE_CREATED) printFinished();
-            }, 3_000);
-        }
+        if (printing != null) checkPrintLater(printing, 1);
+    }
+
+    /**
+     * J08-5: back in the app with this print still open. A job still only "created" (the sheet may be closing) is
+     * checked again; after the last check the call is answered from the job's state, so a missing final callback
+     * never leaves save and print busy.
+     */
+    private void checkPrintLater(PluginCall call, int check) {
+        view().postDelayed(() -> {
+            // Answered already, or the app was left again (its next return starts a new check).
+            if (printing != call || away) return;
+            PrintJobInfo info = printJob == null ? null : printJob.getInfo();
+            boolean stillCreated = info != null && info.getState() == PrintJobInfo.STATE_CREATED;
+            if (StoreRules.settlePrintNow(stillCreated, check)) printFinished(call);
+            else checkPrintLater(call, check + 1);
+        }, 3_000);
     }
 
     @Override protected void handleOnDestroy() {
@@ -638,8 +650,12 @@ public class StoreRulesPlugin extends Plugin {
     /** Passes everything to the web view's adapter and tells us when the print sheet has finished with it. */
     private final class FinishingAdapter extends PrintDocumentAdapter {
         private final PrintDocumentAdapter inner;
+        private final PluginCall call;
 
-        FinishingAdapter(PrintDocumentAdapter inner) { this.inner = inner; }
+        FinishingAdapter(PrintDocumentAdapter inner, PluginCall call) {
+            this.inner = inner;
+            this.call = call;
+        }
 
         @Override public void onStart() { inner.onStart(); }
 
@@ -655,7 +671,7 @@ public class StoreRulesPlugin extends Plugin {
 
         @Override public void onFinish() {
             inner.onFinish();
-            getActivity().runOnUiThread(StoreRulesPlugin.this::printFinished);
+            getActivity().runOnUiThread(() -> printFinished(call));
         }
     }
 }

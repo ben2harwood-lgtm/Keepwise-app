@@ -143,4 +143,12 @@ final class StoreRules {
         return "content".equals(scheme) && authority != null && !authority.isEmpty() && documentUri && writeGranted &&
             ownAuthorities != null && !ownAuthorities.contains(authority);
     }
+
+    /** J08-5: how many times a print still open after returning to the app is checked before it is answered. */
+    static final int PRINT_CHECKS = 3;
+
+    /** J08-5: answer a print now (its job has moved on, or this was the last check), or check again later. */
+    static boolean settlePrintNow(boolean jobStillCreated, int check) {
+        return !jobStillCreated || check >= PRINT_CHECKS;
+    }
 }
