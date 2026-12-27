@@ -734,7 +734,7 @@ describe("KW-A2 /plan", () => {
     expect(v.match(/data-buy-box/g)).toHaveLength(1);
     expect(v).toContain('href="/checkout/system"');
     expect(v).not.toContain('href="/library/first-phone"');
-    expect(text(v)).toContain("Prevention planning, not emergency help");
+    expect(text(v)).toContain("KeepWise is for prevention planning, not emergency help");
     const m = member(good);
     expect(m).toContain('href="/library/first-phone"');
     expect(m).not.toContain("data-buy-box");
