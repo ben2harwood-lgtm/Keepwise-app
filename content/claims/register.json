@@ -53935,7 +53935,7 @@
     },
     {
       "id": "CLM-366-676",
-      "wording": "If they already have a Google account, add supervision together.",
+      "wording": "If they already have a Google account, check this before you add supervision: for an under-13, adding supervision to an existing account deletes their YouTube videos, chats, comments, posts, playlists and subscriptions, and videos they bought or rented.",
       "sources": [
         "content/guides/chromebook.mdx"
       ],
@@ -53943,7 +53943,7 @@
         "/guides/chromebook"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (free guides, after Astra's 26 Dec answers, B56 J01-14, J01-15; GROUP-B changed fact (Family Link and YouTube under-13 data)): Astra's words (J01-14, J01-15); own words for the YouTube warning; source https://support.google.com/chromebook/answer/1059256?hl=en-GB, https://support.google.com/families/answer/9055704?hl=en-GB, https://support.google.com/families/answer/10495678?hl=en-GB (opened by us 26 Dec). Ben has not read this wording.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (free guides, after Astra's 26 Dec answers, B56 J01-14, J01-15; GROUP-B changed fact (Family Link and YouTube under-13 data)): Astra's words (J01-14, J01-15); own words for the YouTube warning; source https://support.google.com/chromebook/answer/1059256?hl=en-GB, https://support.google.com/families/answer/9055704?hl=en-GB, https://support.google.com/families/answer/10495678?hl=en-GB (opened by us 26 Dec). Ben has not read this wording. Reworded 26 Dec 2026 (free guides, after Astra's 26 Dec answers, coordinator 27 Dec (Family Link facts re-read)): own words from Google's page; warning moved before the step; source https://support.google.com/families/answer/10495678?hl=en-GB (opened by us 26 Dec; re-read by the first-phone thread 27 Dec, lib/first-phone/facts.ts a91d24c60). Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -55500,7 +55500,7 @@
       "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Sources: https://digprjsurvey.amazon.co.uk/csad/help/node/GPUCQ6PMPMENG8FA Ben has not checked it yet.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The platform, regulator or government changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
     },
     {
@@ -57329,7 +57329,7 @@
     },
     {
       "id": "CLM-430-105",
-      "wording": "- **Before you add supervision to an under-13's existing account:** Google deletes their YouTube videos, comments, playlists, subscriptions, purchases and rentals.",
+      "wording": "- **Before you add supervision to an under-13's existing account:** Google deletes their YouTube videos, chats, comments, posts, playlists and subscriptions, and videos they bought or rented.",
       "sources": [
         "content/guides/first-android.mdx"
       ],
@@ -57337,7 +57337,7 @@
         "/guides/first-android"
       ],
       "kind": "sources",
-      "evidence": "Added 26 Dec 2026 (free guides, after Astra's 26 Dec answers, B56 J01-14; GROUP-B changed fact (Family Link and YouTube under-13 data)): Astra's words (J01-14), own words for the YouTube warning from Google's page; source https://support.google.com/families/answer/9055704?hl=en-GB and https://support.google.com/families/answer/10495678?hl=en-GB (opened by us 26 Dec). Ben has not read this wording.",
+      "evidence": "Added 26 Dec 2026 (free guides, after Astra's 26 Dec answers, B56 J01-14; GROUP-B changed fact (Family Link and YouTube under-13 data)): Astra's words (J01-14), own words for the YouTube warning from Google's page; source https://support.google.com/families/answer/9055704?hl=en-GB and https://support.google.com/families/answer/10495678?hl=en-GB (opened by us 26 Dec). Ben has not read this wording. Reworded 26 Dec 2026 (free guides, after Astra's 26 Dec answers, coordinator 27 Dec (Family Link facts re-read); B60 J05-22): own words from Google's page; warning moved before the step; source https://support.google.com/families/answer/10495678?hl=en-GB (opened by us 26 Dec; re-read by the first-phone thread 27 Dec, lib/first-phone/facts.ts a91d24c60). Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings, UK rules or where to get help as at 26 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: free guides from the answer-bank review (PR 430)",
       "status": "pending-ben",
@@ -57345,7 +57345,7 @@
     },
     {
       "id": "CLM-430-106",
-      "wording": "Download anything they want to keep first.",
+      "wording": "Google says to download their data first.",
       "sources": [
         "content/guides/first-android.mdx"
       ],
@@ -57353,7 +57353,7 @@
         "/guides/first-android"
       ],
       "kind": "sources",
-      "evidence": "Added 26 Dec 2026 (free guides, after Astra's 26 Dec answers, B56 J01-14; GROUP-B changed fact (Family Link and YouTube under-13 data)): Astra's words (J01-14), own words for the YouTube warning from Google's page; source https://support.google.com/families/answer/9055704?hl=en-GB and https://support.google.com/families/answer/10495678?hl=en-GB (opened by us 26 Dec). Ben has not read this wording.",
+      "evidence": "Added 26 Dec 2026 (free guides, after Astra's 26 Dec answers, B56 J01-14; GROUP-B changed fact (Family Link and YouTube under-13 data)): Astra's words (J01-14), own words for the YouTube warning from Google's page; source https://support.google.com/families/answer/9055704?hl=en-GB and https://support.google.com/families/answer/10495678?hl=en-GB (opened by us 26 Dec). Ben has not read this wording. Reworded 26 Dec 2026 (free guides, after Astra's 26 Dec answers, coordinator 27 Dec (Family Link facts re-read)): own words from Google's page; source https://support.google.com/families/answer/10495678?hl=en-GB (opened by us 26 Dec; re-read by the first-phone thread 27 Dec, lib/first-phone/facts.ts a91d24c60). Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings, UK rules or where to get help as at 26 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: free guides from the answer-bank review (PR 430)",
       "status": "pending-ben",
@@ -57425,7 +57425,7 @@
     },
     {
       "id": "CLM-430-111",
-      "wording": "Add trusted emergency contacts yourself.",
+      "wording": "Add the other people your child would need in an emergency as approved contacts.",
       "sources": [
         "content/guides/first-android.mdx"
       ],
@@ -57433,7 +57433,7 @@
         "/guides/first-android"
       ],
       "kind": "sources",
-      "evidence": "Added 26 Dec 2026 (free guides, after Astra's 26 Dec answers, B56 J01-1): Astra's words; source https://support.google.com/families/answer/15843584?hl=en-GB. Ben has not read this wording.",
+      "evidence": "Added 26 Dec 2026 (free guides, after Astra's 26 Dec answers, B56 J01-1): Astra's words; source https://support.google.com/families/answer/15843584?hl=en-GB. Ben has not read this wording. Reworded 26 Dec 2026 (free guides, after Astra's 26 Dec answers, coordinator 27 Dec (Family Link facts re-read); B56 J01-1): words agreed for the first-phone steps (A6.91); source https://support.google.com/families/answer/15843584?hl=en-GB. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings, UK rules or where to get help as at 26 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: free guides from the answer-bank review (PR 430)",
       "status": "pending-ben",
@@ -57889,7 +57889,7 @@
     },
     {
       "id": "CLM-430-140",
-      "wording": "Adding supervision to an under-13's existing account deletes their YouTube videos, comments, playlists, subscriptions, purchases and rentals, so download anything they want to keep first.",
+      "wording": "Google says to download their data first. Then add supervision together.",
       "sources": [
         "content/guides/chromebook.mdx"
       ],
@@ -57897,7 +57897,7 @@
         "/guides/chromebook"
       ],
       "kind": "sources",
-      "evidence": "Added 26 Dec 2026 (free guides, after Astra's 26 Dec answers, B56 J01-14, J01-15; GROUP-B changed fact (Family Link and YouTube under-13 data)): Astra's words (J01-14, J01-15); own words for the YouTube warning; source https://support.google.com/chromebook/answer/1059256?hl=en-GB, https://support.google.com/families/answer/9055704?hl=en-GB, https://support.google.com/families/answer/10495678?hl=en-GB (opened by us 26 Dec). Ben has not read this wording.",
+      "evidence": "Added 26 Dec 2026 (free guides, after Astra's 26 Dec answers, B56 J01-14, J01-15; GROUP-B changed fact (Family Link and YouTube under-13 data)): Astra's words (J01-14, J01-15); own words for the YouTube warning; source https://support.google.com/chromebook/answer/1059256?hl=en-GB, https://support.google.com/families/answer/9055704?hl=en-GB, https://support.google.com/families/answer/10495678?hl=en-GB (opened by us 26 Dec). Ben has not read this wording. Reworded 26 Dec 2026 (free guides, after Astra's 26 Dec answers, coordinator 27 Dec (Family Link facts re-read)): own words from Google's page; source https://support.google.com/families/answer/10495678?hl=en-GB (opened by us 26 Dec; re-read by the first-phone thread 27 Dec, lib/first-phone/facts.ts a91d24c60). Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings, UK rules or where to get help as at 26 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: free guides from the answer-bank review (PR 430)",
       "status": "pending-ben",
@@ -60305,7 +60305,7 @@
     },
     {
       "id": "CLM-430-298",
-      "wording": "For under-13s, this can delete YouTube content, subscriptions, purchases and rentals. Download anything you need to keep first.",
+      "wording": "For under-13s, it deletes their YouTube videos, chats, comments, posts, playlists and subscriptions, and videos they bought or rented.",
       "sources": [
         "content/guides/youtube-settings.mdx"
       ],
@@ -60313,7 +60313,7 @@
         "/guides/youtube-settings"
       ],
       "kind": "sources",
-      "evidence": "Added 26 Dec 2026 (free guides, after Astra's 26 Dec answers, B60 J05-22; GROUP-B changed fact (Family Link and YouTube under-13 data)): Astra's words; source https://support.google.com/families/answer/10495678?hl=en-GB (opened by us 26 Dec) and https://support.google.com/youtube/answer/10314074?hl=en-GB. Ben has not read this wording.",
+      "evidence": "Added 26 Dec 2026 (free guides, after Astra's 26 Dec answers, B60 J05-22; GROUP-B changed fact (Family Link and YouTube under-13 data)): Astra's words; source https://support.google.com/families/answer/10495678?hl=en-GB (opened by us 26 Dec) and https://support.google.com/youtube/answer/10314074?hl=en-GB. Ben has not read this wording. Reworded 26 Dec 2026 (free guides, after Astra's 26 Dec answers, coordinator 27 Dec (Family Link facts re-read); B60 J05-22): own words from Google's page; source https://support.google.com/families/answer/10495678?hl=en-GB (opened by us 26 Dec; re-read by the first-phone thread 27 Dec, lib/first-phone/facts.ts a91d24c60). Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings, UK rules or where to get help as at 26 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: free guides from the answer-bank review (PR 430)",
       "status": "pending-ben",
@@ -60599,6 +60599,54 @@
       "owner": "Store apps thread: Astra B13 fixes for /apps pages",
       "status": "pending-ben",
       "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-430-307",
+      "wording": "It works on Android phones and tablets, Chromebooks, Googlebooks and some Fitbit devices.",
+      "sources": [
+        "content/guides/first-android.mdx"
+      ],
+      "surfaces": [
+        "/guides/first-android"
+      ],
+      "kind": "sources",
+      "evidence": "Added 26 Dec 2026 (free guides, after Astra's 26 Dec answers, coordinator 27 Dec (Family Link facts re-read: Googlebooks can be supervised)): own words; the earlier sentence with Googlebooks added; source https://support.google.com/families/answer/7101025 (re-read 27 Dec by the first-phone thread, lib/first-phone/facts.ts a91d24c60). Ben has not read this wording.",
+      "scope": "Guide copy describing third-party settings, UK rules or where to get help as at 26 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: free guides from the answer-bank review (PR 430)",
+      "status": "pending-ben",
+      "withdrawWhen": "The app maker, regulator or service changes the setting, rule or wording this relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-430-308",
+      "wording": "Calls to 999 are not affected.",
+      "sources": [
+        "content/guides/first-android.mdx"
+      ],
+      "surfaces": [
+        "/guides/first-android"
+      ],
+      "kind": "sources",
+      "evidence": "Added 26 Dec 2026 (free guides, after Astra's 26 Dec answers, coordinator 27 Dec (Family Link facts re-read); B56 J01-1): words agreed for the first-phone steps (A6.91); source https://support.google.com/families/answer/15843584?hl=en-GB. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "Guide copy describing third-party settings, UK rules or where to get help as at 26 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: free guides from the answer-bank review (PR 430)",
+      "status": "pending-ben",
+      "withdrawWhen": "The app maker, regulator or service changes the setting, rule or wording this relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-430-309",
+      "wording": "Google says to download their data first.",
+      "sources": [
+        "content/guides/youtube-settings.mdx"
+      ],
+      "surfaces": [
+        "/guides/youtube-settings"
+      ],
+      "kind": "sources",
+      "evidence": "Added 26 Dec 2026 (free guides, after Astra's 26 Dec answers, coordinator 27 Dec (Family Link facts re-read); B60 J05-22): own words from Google's page; source https://support.google.com/families/answer/10495678?hl=en-GB (opened by us 26 Dec; re-read by the first-phone thread 27 Dec, lib/first-phone/facts.ts a91d24c60). Ben has not read this wording.",
+      "scope": "Guide copy describing third-party settings, UK rules or where to get help as at 26 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: free guides from the answer-bank review (PR 430)",
+      "status": "pending-ben",
+      "withdrawWhen": "The app maker, regulator or service changes the setting, rule or wording this relies on, or a recheck finds it no longer matches."
     }
   ]
 }
