@@ -16,6 +16,14 @@ describe("gate: sentences missing from the claims register", () => {
       .toEqual(["Open the family settings on your phone.", "Then choose who can call."]);
   });
 
+  it("reads a sentence whole across a phone link, in the page and in the register", () => {
+    const line = 'If anyone is in danger or being threatened,\n  call <Tel n="999" /> now.';
+    expect(words(`<p>${line}</p><p>Call <Tel n={number} /> for help with money today.</p>`))
+      .toEqual(["If anyone is in danger or being threatened, call 999 now.", "Call … for help with money today."]);
+    const sentence = "If anyone is in danger or being threatened, call 999 now.";
+    expect(registeredBy([{ status: "approved", wording: line }])(sentence)).toBe(true);
+    expect(registeredBy([{ status: "withdrawn", wording: line }])(sentence)).toBe(false);
+  });
   it("leaves out labels, buttons and messages only a developer sees", () => {
     expect(words(`<button>Save changes</button><h2>Your account</h2>`)).toEqual([]);
     expect(copyBlocks("lib/x.ts", `if (a) throw new Error("The payment provider did not answer in time."); console.warn("This is only a log message."); db.query("SELECT id FROM purchases WHERE status = 'paid' AND intent = $1"); s.replace("you have a gift for your own family now", "");`, { whole: true })).toEqual([]);
@@ -31,6 +39,24 @@ describe("gate: sentences missing from the claims register", () => {
   it("finds words in props, conditions and data", () => {
     expect(words(`{open ? "Your plan is saved on this phone." : null}<Note text="Nobody else can see this plan." />`))
       .toEqual(["Your plan is saved on this phone.", "Nobody else can see this plan."]);
+  });
+
+  it("leaves out code that a script tag runs, but still reads real wording in the same file and in the script itself", () => {
+    const text = (source: string) => copyBlocks("components/Leave.tsx", source, { whole: true }).map((b: { text: string }) => b.text.trim());
+    const code = "window.leave=function(e){\nif(e.button||!e.target.closest)return;\nvar a=e.target.closest('a[href^=\"#\"],a[data-leave]');\nif(!a||e.metaKey||e.altKey)return;\nlocation.replace(a?\"/\":${JSON.stringify(TO)});\n};";
+    const tag = "<script dangerouslySetInnerHTML={{ __html: script }} />";
+    const page = (script: string, use = tag) => `const script = \`${script}\`;\nexport const Leave = () => <>${use}<p>This page leaves nothing in your history.</p></>;`;
+    const shown = "This page leaves nothing in your history.";
+    expect(text(page(code))).toEqual([shown]);
+    expect(text(`export const Leave = () => <><script dangerouslySetInnerHTML={{ __html: \`${code}\` }} /><p>${shown}</p></>;`)).toEqual([shown]);
+    // A message that the script shows is wording, and keeps its line.
+    const blocks = copyBlocks("components/Leave.tsx", page(`${code}\nalert("Your plan was not saved on this phone.");`), { whole: true });
+    expect(blocks[0]).toEqual({ text: "Your plan was not saved on this phone.", line: 7 });
+    expect(blocks).toHaveLength(2);
+    // The same const shown anywhere else, sent out of the file, or used as data for search engines is still read.
+    const words = "Nobody else can see the plan you make here";
+    for (const source of [page(words, `${tag}<p>{script}</p>`), `export ${page(words)}`, page(words).replace("const script", "let script"), page(words, "<div dangerouslySetInnerHTML={{ __html: script }} />"),
+      page(words, `<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: script }} />`), page(words, `${tag}<Note text={script} />`), page(words, "")]) expect(text(source)).toContain(words);
   });
 
   it("leaves out hidden search words, but not a sentence kept under the same name", () => {
@@ -138,6 +164,36 @@ describe("gate: comparing with the main branch", () => {
     expect(stderr).toContain("This short brief was closed to every reader.");
     rmSync(join(root, "app/research"), { recursive: true });
     writeFileSync(join(root, "lib/launch.ts"), launch);
+  });
+
+  it("reads a feature page once it is switched on, though its index isn't committed", () => {
+    page("This line is in the register.");
+    const manifest = (status: string, release: string) => {
+      mkdirSync(join(root, "features/lost-phone/ui"), { recursive: true });
+      writeFileSync(join(root, "features/lost-phone/manifest.ts"), `export const manifest = { slug: "lost-phone", reviewStatus: "${status}", release: "${release}", limitations: ["We can't ring the phone for you."] };`);
+    };
+    const index = join(root, "features/_shell/generated-index.ts");
+    mkdirSync(join(root, "features/_shell"), { recursive: true });
+    writeFileSync(join(root, "features/_shell/.gitignore"), "/generated-index.ts\n/generated-state.ts\n");
+    manifest("draft", "dark");
+    writeFileSync(join(root, "features/lost-phone/ui/index.tsx"), `import { FIRST } from "../words";\nexport default function S() { return <p>{FIRST}</p>; }`);
+    writeFileSync(join(root, "features/lost-phone/words.ts"), `export const FIRST = "Lock the phone from another one first.";`);
+    git("add", "."); git("commit", "-qm", "a feature, switched off");
+    expect(run().status).toBe(0); // Nobody can see it yet.
+
+    manifest("published", "enabled");
+    rmSync(index, { force: true }); // As on a fresh checkout.
+    const { status, stderr } = run();
+    expect(status).toBe(1);
+    expect(stderr).toContain("Lock the phone from another one first.");
+    expect(stderr).toContain("We can't ring the phone for you.");
+
+    git("add", "."); git("commit", "-qm", "switched on");
+    expect(run().status).toBe(0); // Already open on the base.
+    writeFileSync(join(root, "features/lost-phone/words.ts"), `export const FIRST = "Then tell your bank about it today.";`);
+    rmSync(index, { force: true });
+    expect(run().stderr).toContain("Then tell your bank about it today.");
+    rmSync(join(root, "features"), { recursive: true });
   });
 
   it("stops a line whose claim was taken out of the register", async () => {

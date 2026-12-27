@@ -6,7 +6,7 @@
  *   add --list to print every one, old and new
  * It reads source files, so it needs no build and also sees states a crawl misses, such as errors and closed panels.
  * What already sits anywhere on the base branch is reported but doesn't fail, so moving code never does. Opening a page
- * is different: its unregistered sentences count as new, because readers see them for the first time. Comparing with
+ * or a feature is different: its unregistered sentences count as new, because readers see them for the first time. Comparing with
  * the base, not a saved list, means nobody can add a sentence to an exceptions file, and pull requests never clash.
  * To fix a failure, add the sentence to content/claims/register.json as pending. Only its approver marks it approved.
  */
@@ -19,6 +19,7 @@ import { copyBlocks } from "./copy-text.mjs";
 import { ROOT, importClosure, pageFiles, routeEntryFiles, routeFromPageFile } from "./routes.mjs";
 import { visibleText } from "./visible-text.mjs";
 import { claimText } from "../approved-wording.mjs";
+import { generateCapabilityIndex } from "../../features/_shell/generate-index.mjs";
 
 /** Folders shown to readers that pages load by name, so imports don't lead to them. */
 export const CONTENT_DIRS = ["content/evidence", "lib/member/data", "content/guides", "content/playbooks", "content/platforms", "content/agebands", "content/currency", "content/research/library", "content/research/digests", "content/research/briefs"];
@@ -100,10 +101,27 @@ export function filesFor(pages, root = ROOT) {
   return copyFiles(new Set(pages.flatMap((page) => [...importClosure(routeEntryFiles(page, root), root, cache)])));
 }
 
-/** Every file whose words can show at launch: the pages, the content they load by name, and HTML sent by a route. */
+/**
+ * The features switched on for release. Pages reach them only through features/_shell/generated-index.ts, which isn't
+ * committed, so a fresh checkout has none: write it first, or every word on a feature page would be missed.
+ */
+export async function openFeatures(root = ROOT) {
+  if (!existsSync(join(root, "features/_shell"))) return [];
+  const index = readFileSync(await generateCapabilityIndex(pathToFileURL(join(root, "features/"))), "utf8");
+  return [...index.matchAll(/directory: "([^"]+)"/g)].map((m) => m[1]);
+}
+
+/** Every file whose words can show in these features, whether or not a launch page imports them. */
+function featureFiles(features, root) {
+  const entries = features.flatMap((name) => [`features/${name}/manifest.ts`, `features/${name}/ui/index.tsx`]);
+  return copyFiles(importClosure(entries.filter((f) => existsSync(join(root, f))), root));
+}
+
+/** Every file whose words can show at launch: the pages, features, content loaded by name, and HTML sent by a route. */
 export async function launchFiles(root = ROOT) {
+  const features = featureFiles(await openFeatures(root), root); // First, because it writes the index the pages import.
   const html = tree(root, "app").filter((f) => /\/route\.tsx?$/.test(f) && readFileSync(join(root, f), "utf8").includes("text/html"));
-  return copyFiles(new Set([...filesFor(await launchPages(root), root), ...html, ...(await contentDirs(root)).flatMap((dir) => tree(root, dir))]));
+  return copyFiles(new Set([...filesFor(await launchPages(root), root), ...features, ...html, ...(await contentDirs(root)).flatMap((dir) => tree(root, dir))]));
 }
 
 /** Every sentence in these files, keyed by its normalised words. */
@@ -136,7 +154,9 @@ export async function compare(ref, root = ROOT) {
     const before = new Set(await launchPages(base));
     const dirsBefore = await contentDirs(base);
     const openedDirs = (await contentDirs(root)).filter((dir) => !dirsBefore.includes(dir));
-    const opened = new Set([...filesFor(pages.filter((page) => !before.has(page)), root), ...copyFiles(openedDirs.flatMap((dir) => tree(root, dir)))]
+    const featuresBefore = await openFeatures(base);
+    const openedFeatures = (await openFeatures(root)).filter((name) => !featuresBefore.includes(name));
+    const opened = new Set([...filesFor(pages.filter((page) => !before.has(page)), root), ...featureFiles(openedFeatures, root), ...copyFiles(openedDirs.flatMap((dir) => tree(root, dir)))]
       .filter((f) => !shown.includes(f)));
     const there = sentencesIn(shown, base);
     const anywhere = sentencesIn(copyFiles(["app", "components", "features", "lib", "content"].flatMap((dir) => tree(base, dir))), base);

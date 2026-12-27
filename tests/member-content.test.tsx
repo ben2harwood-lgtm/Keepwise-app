@@ -5,7 +5,9 @@ import { createHash } from "node:crypto";
 import { readFileSync, existsSync } from "node:fs";
 import path from "node:path";
 import ts from "typescript";
-import { getCourses, getCourse, getTools, getConversations, getAddedGuides, getMemberSchema, existingToolRoutes } from "../lib/member/content";
+import { getCourses, getCourse, getTools, getConversations, getAddedGuides, getMemberSchema, existingToolRoutes, publicCourse } from "../lib/member/content";
+import { isLaunchPath } from "../lib/launch";
+import type { PreparedCourse } from "../lib/member/types";
 import { getPlatformCatalogue, catalogueFromGuides } from "../lib/catalogue";
 import { byType } from "../lib/content";
 import { toolDefaults, toolPrint } from "../lib/member/state";
@@ -36,6 +38,19 @@ describe("prepared member content and single catalogue", () => {
     expect(JSON.stringify([courses, getMemberSchema(), catalogue])).not.toMatch(/recognising-pressure-and-manipulation|Recognising Pressure and Manipulation|Name the behaviour/);
     expect(getCourse("../their-first-phone")).toBeUndefined();
     for (const course of courses) expect(getTools().some((tool) => tool.id === course.toolId)).toBe(true);
+  });
+  it("gives a parent real pages and our own guides, never the drafts a course came from", () => {
+    const raw = JSON.parse(readFileSync("lib/member/data/courses.json", "utf8")) as PreparedCourse[];
+    for (const course of getCourses()) {
+      const prepared = raw.find((item) => item.id === course.id)!.sources;
+      const guides = prepared.flatMap(({ file }) => file?.startsWith("content/") ? file.replace("content", "/library").replace(".mdx", "") : []);
+      expect(course.sources.map((source) => source.url).sort(), course.id)
+        .toEqual([...prepared.flatMap(({ url }) => url ?? []), ...guides.filter((href) => isLaunchPath(href))].sort());
+      for (const { url } of course.sources) if (url.startsWith("/")) expect(existsSync(`content${url.replace("/library", "")}.mdx`), url).toBe(true);
+    }
+    expect(JSON.stringify([getCourses(), getConversations()])).not.toMatch(/\.mdx?\b|_DRAFT/);
+    const [first] = getCourses();
+    expect(publicCourse({ ...first, sources: [{ title: "Draft", file: "1_Draft.md" }] }).sources).toEqual([]);
   });
   it("keeps raw prepared data and server loaders out of every member client import graph", () => {
     const seen = new Set<string>();
