@@ -52,8 +52,7 @@ it("requires a complete register, Ben and a dated editor for every section", () 
   // 26 Dec, Astra's group B answers: the rows below were replaced by CLM-422-301 to 334 (each in its own closed group).
   const replaced26 = ["CLM-3987","CLM-3989","CLM-3993","CLM-7400","CLM-7403","CLM-7405","CLM-7406","CLM-7407","CLM-7408","CLM-7409","CLM-7410",
     "CLM-7411","CLM-7412","CLM-7414","CLM-7415","CLM-7416","CLM-7417","CLM-7418","CLM-7419","CLM-7426","CLM-7428","CLM-7433","CLM-7434","CLM-7435",
-    "CLM-7604","CLM-7605","CLM-7606","CLM-7608",
-    "CLM-422-311"]; // 27 Dec: the carer brief leads with Ben's signed 999 line instead (Astra B46, B47).
+    "CLM-7604","CLM-7605","CLM-7606","CLM-7608"];
   expect(rows.every(c => c.status === "approved" || c.status === "pending-ben" || (c.status === "withdrawn" && ["CLM-7601", "CLM-3887", ...replaced26].includes(c.id)))).toBe(true);
   expect(dashboardApprovals(undefined,"2026-12-21")).toBe("dashboard,times,child");
   const sign = (c: typeof rows[number]) => c.status === "withdrawn" ? c : ({...c,status:"approved",approvedBy:"Ben",approvedOn:"2026-12-11",editor:"fixture",editedOn:"2026-12-10"});

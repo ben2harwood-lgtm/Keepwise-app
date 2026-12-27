@@ -206,15 +206,15 @@ describe("carer and two-home views", () => {
     expect(page).not.toMatch(/\bYou\b(?! don't| did the right thing)|your child/);
   });
 
-  it("leads with Ben's signed 999 line under Emergency, keeps the safeguarding lines in order, and adds Childline (Astra B46, B47)", () => {
+  it("leads with one 999 line under Emergency, covering someone seriously hurt or ill, keeps the safeguarding lines in order, and adds Childline (Astra B46, B47)", () => {
     vi.stubEnv("KEEPWISE_DASHBOARD_COPY", CARER);
     const plain = (line: string) => line.replace(/[’‘]/g, "'");
     const page = plain(brief(timed(family())));
-    const signed = "If anyone is in immediate danger or someone is threatening violence, call 999 now.";
-    expect(CARER_SAFETY.first).toBe(signed);
-    expect(page).toContain("While you're looking after the children Emergency " + signed);
+    const first = "Call 999 now if anyone is in immediate danger, a crime is happening now, or someone is seriously hurt or dangerously ill. Tell them where you are. Follow their instructions.";
+    expect(CARER_SAFETY.first).toBe(first);
+    expect(page).toContain("While you're looking after the children Emergency " + first);
     // One 999 instruction at the top: no second, older 999 line beside it.
-    expect(page).not.toMatch(/badly hurt|call 999 first|dangerously ill/);
+    expect(page).not.toMatch(/badly hurt|call 999 first|threatening violence, call 999/);
     // Nothing tells the carer to call the parent first; the disclosure line comes before the night route.
     expect(page.indexOf(plain(CARER_SAFETY.tells))).toBeLessThan(page.indexOf(plain(CARER_SAFETY.night)));
     expect(page).toContain("Regional Emergency Social Work Service on 0800 197 9995 at other times.");

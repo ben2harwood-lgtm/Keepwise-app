@@ -29714,7 +29714,7 @@
       "evidence": "Withdrawn 27 Dec when the B46/B47 carer fixes were joined: the brief leads with Ben's signed 999 line (CLM-421-001, URGENT_LINE.signed) word for word instead, under the heading Emergency (CLM-422-258). Astra B04 J04-1 (26 Dec). components/household/CarerBrief.tsx (CARER_SAFETY); tests/household/carer-homes.test.tsx. Group carer-safety, which w3-carer and w3-two-homes need; closed, the brief stays closed as before. Astra's words; the first instruction under the title, before any routine or call-back line. Emergency and safeguarding wording: flagged for Ben's page.",
       "scope": "Adult-held carer brief, on screen or printed on its own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/carer-safety",
-      "status": "withdrawn",
+      "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {

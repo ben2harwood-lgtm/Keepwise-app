@@ -14,7 +14,6 @@ import { servedPath } from "../../lib/release";
 import { spokenTime } from "./HouseholdGlance";
 import { useViewer } from "./viewer";
 import { printPage } from "../../lib/files/output";
-import { URGENT_LINE } from "../../lib/safety/line-fixes";
 import styles from "./household.module.css";
 
 const SHEET_HREF = "/library/tools/caregiver-sheet";
@@ -37,8 +36,11 @@ function useFocus() {
  * routine; the 101, children's services and picture lines are the shared words (emergency-pages chosen words, 26 Dec).
  */
 export const CARER_SAFETY = {
-  /** Ben's signed 999 line (CLM-421-001, lib/safety/line-fixes.ts), word for word, first on the sheet (Astra B46, B47). */
-  first: URGENT_LINE.signed,
+  /**
+   * One 999 line, first on the sheet (Astra B46, B47): Astra B04 J04's words (CLM-422-311). Unlike Ben's signed
+   * CLM-421-001 it covers a babysitter's most common case, someone seriously hurt or ill, and says to give the address.
+   */
+  first: "Call 999 now if anyone is in immediate danger, a crime is happening now, or someone is seriously hurt or dangerously ill. Tell them where you are. Follow their instructions.",
   emergency: "Emergency",
   childline: "If you’re under 19, you can call Childline free, any time, on 0800 1111, or chat at childline.org.uk.",
   picksHeading: "Who goes on the sheet",
