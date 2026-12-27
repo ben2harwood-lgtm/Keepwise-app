@@ -23,11 +23,19 @@ The seller is a limited company. Its verified particulars are outstanding. Check
 
 A £99 gift uses a one-time GBP Stripe price (`STRIPE_PRICE_GIFT`, matching `offer.giftPence`). No founding coupon applies. Neither party enters a subscription. The recipient’s household gets 365 days from redemption. Separate subscriptions continue independently. The page and POST stay closed in both modes while `SUBSCRIPTION_BILLING_READY` is false.
 
-Apply `kws_gift.sql` before the plan migrations, then `kws_gift_confirmation.sql` after `kws_plus_upgrade.sql`. Verified capture sets the minimum refund period. Until the buyer saves the plain-text confirmation on `/gift`, the unused gift stays refundable and the database blocks issue, replacement and redemption. The first save records the copy and release date. Retries return the original copy. No usable code or access comes with the confirmation.
+**Gift buying has its own switch**, `GIFT_SALES_READY` in `lib/account-release.mjs`, off by default. While it is off nobody can buy a gift, whatever is open for memberships, but gift holders can still redeem, cancel, download a code and save their record. A payment page someone opened before it was switched off can still be paid for up to a day, and that gift is honoured. For real money, the gift lines in `lib/notices/wording.ts` must be approved too.
 
-Use the one-off receipt rule for late cancellation information, including after 1 January. `giftDeadlines` uses capture as the gift purchase date and the first save as receipt. Release follows the later of the cancellation deadline and the promised refund deadline, including UK working-day extensions. Check the purchase-date assumption, gift classification and evidence of receipt before sale.
+Apply `kws_gift.sql` before the plan migrations, then `kws_gift_confirmation.sql` after `kws_plus_upgrade.sql`. Verified capture sets the minimum refund period. Until the buyer saves the plain-text confirmation on `/gift`, the unused gift stays refundable and the database blocks issue, replacement and redemption. A download alone counts for nothing (`kws_gift_fixes.sql`): the buyer then says the file arrived, and only that records the copy and the release date in it. Until then a new download on a later day starts the dates afresh. No usable code or access comes with the confirmation.
+
+Use the one-off receipt rule for late cancellation information, including after 1 January. `giftDeadlines` uses capture as the gift purchase date. The legal period counts from the delivered email, or from the saved file if no email arrived. Our promise counts from the file. Release follows the later of the cancellation deadline and the promised refund deadline, including UK working-day extensions. Check the purchase-date assumption, gift classification and evidence of receipt before sale.
 
 A refund request closes the unused gift before contacting Stripe. The buyer can save a dated cancellation record and retry the same request after the deadline. Only a verified refund event marks the payment refunded. Refunds invalidate unused codes. PR 87 preserves a year already redeemed if the provider later reverses the payment. Confirm that distinction before release. Replacement invalidates the previous code. Only the code hash is stored.
+
+**A gift cancelled by email or post.** It counts from when the buyer sent it, however late we read it (regulation 32(5)), so go by the date on the email or the postmark.
+
+1. Check the sender is the buyer. Find the gift: `select i.id, i.payment_id, i.paid_at, g.payment_until, g.refund_until, g.redeemed_at from kws_gifts g join billing_intents i on i.id = g.intent_id where i.id = '<reference>';`. An unsaved gift shows `infinity` for `refund_until`, which means it can still be cancelled.
+2. If it was sent before `refund_until`, refund the whole payment in Stripe the same day, even if the gift has since unlocked. Stripe's message then stops the code within a minute. If the code has been used, the recipient keeps their year and the buyer still gets the money.
+3. Reply to the buyer with the date you received it, the amount, and that refunds usually take 5 to 10 working days to arrive.
 
 ## Pricing page and checkout
 
