@@ -107,7 +107,7 @@ You sign in with a code we email to you, so keep access to that email address. T
 
 **8. Your answers and progress.**
 
-You can choose to keep your first-phone answers for later. Your answers, plan and progress are held in your browser on the device you used, not on our servers. [Confirm at build: while household sharing is served (or paused), the page adds after "servers": ", unless you choose to share your household plan with other adults in your household: then it is locked on your device and shared through our servers, as our privacy notice explains, and later changes to the household map are sent automatically while sharing is on", and the next sentence starts "Otherwise they".] They do not move to your other devices and we cannot recover them. If you clear your browser's data they are gone, so print or download your plan if you want to keep it. Signing out here, or signing in with a different account, normally clears the plans and progress linked to your account in this browser. Answers saved before signing in may still be here. Answers you load from a file stay in this tab and do not replace the answers saved here. To save them instead, untick “Keep my answers on this device”, then tick it again.
+You can choose to keep your first-phone answers for later. Your answers, plan and progress are held in your browser on the device you used, not on our servers. [Confirm at build: while household sharing is served (or paused), the page adds after "servers": ", unless you choose to share your household plan with other adults in your household: then it is locked on your device and shared through our servers, as our privacy notice explains, and later changes to the household map are sent automatically while sharing is on", and the next sentence starts "Otherwise they".] They do not move to your other devices and we cannot recover them. If you clear your browser's data they are gone. For your first-phone plan, choose “Download my answers” on its page. That file makes the plan again, but not your ticks. Print the plan if you want to keep a copy of it. Signing out here, or signing in with a different account, normally clears the plans and progress linked to your account in this browser. Answers saved before signing in may still be here. Answers you load from a file stay in this tab and do not replace the answers saved here. To save them instead, untick “Keep my answers on this device”, then tick it again.
 
 **9. What [NAME] is not.**
 
@@ -218,7 +218,7 @@ _Your free year._ Your invitation works once and expires 60 days after we make i
 
 We remove the coded version of an unused invitation within 60 days of it expiring. Deleting your account removes its link to the invitation. We remove or combine remaining details when we no longer need them to manage invitations and prevent reuse, and at the latest 24 months after the free year ends.
 
-_Feedback._ We would like to ask for feedback about 2, 6 and 12 weeks after you join. You can decline these messages or stop them at any time without losing your free year. You never have to reply. To stop them, email hello@keepwise.uk. We will send a separate service message before your free year ends. It will not renew or charge you.
+_Feedback._ We would like to email you for feedback about 2, 6 and 12 weeks after you join. Our legal basis for contacting you is our legitimate interest in improving KeepWise. You can decline these messages or stop them at any time without losing your free year. You never have to reply. To stop them, email hello@keepwise.uk. We will send a separate service message before your free year ends. It will not renew or charge you.
 
 We use what you tell us to improve KeepWise, which is our legitimate interest. Please leave out children’s personal details. We delete your feedback 24 months after your free year ends, or sooner if you ask.
 
@@ -230,7 +230,7 @@ Emails we send then adds: “If you join as a Founding Family, we would also lik
 
 The first-phone questions do not ask for a child's name, date of birth, school, photos, messages or account names. The family course certificate has an optional box for names: you can leave it blank, and names typed there stay on that page and are only used to print it. Anyone with access to the PDF or printer may see them.
 
-The household map can hold, for each child, fixed choices you pick: an age band and when you last confirmed it, devices, apps and AI tools, phone times and where their phone charges, when their phone was last replaced, the school’s rules on AI and devices at home, spending rules, and whether they live across two homes. It has no space for names, dates of birth, schools or addresses. It stays in your browser. Accounts and memberships are for adults. Children do not sign in. For each child, it can also hold what kind of main account they have, such as Apple or Google, who can get them back into it and who they check with.
+The household map can hold, for each child, fixed choices you pick: an age band and when you last confirmed it, devices, apps and AI tools, phone times and where their phone charges, when their phone was last replaced, the school’s rules on AI and devices at home, spending rules, and whether they live across two homes. It has no space for names, dates of birth, schools or addresses. It stays in your browser. Accounts and memberships are for adults. Only adults may sign in. We ask you to confirm that you are 18 or over. For each child, it can also hold what kind of main account they have, such as Apple or Google, who can get them back into it and who they check with.
 
 **Emails we send.**
 
@@ -256,7 +256,7 @@ If you tick it, another cookie remembers your choice for up to ten minutes. When
 
 **Signing out**
 
-Signing out removes these sign-in cookies from this browser. “Sign out everywhere” asks our sign-in service to end your sessions on every device. Another device may still show an open page or retain access until its current sign-in expires, normally within an hour.
+Signing out removes these sign-in cookies from this browser. “Sign out everywhere” asks our sign-in service to end your sessions on every device. Another device may retain access until its current sign-in expires, normally within an hour. A page already open there may stay visible for longer.
 
 Saved plans on other devices are not removed. Sign out on each device you can safely use. If you are already signed out, clear KeepWise’s site data in that browser.
 
@@ -268,7 +268,7 @@ While account deletion is unfinished, we keep a coded receipt, the time and the 
 
 **Keeping one adult’s choices apart from another’s**
 
-We keep a reference to the signed-in account in this browser so one person’s saved choices do not open for someone else. When you sign out everywhere, we also remember when you asked. When you sign out everywhere or confirm account deletion, this tab briefly keeps the account reference so we clear the right person’s choices. We remove that temporary reference when the check finishes. If the check is interrupted, it may stay until the tab closes.
+To keep one adult’s saved choices apart from another’s, this browser keeps a coded reference to the signed-in account. It is removed or replaced after you sign out here or another account signs in here. If your sign-in simply expires, it stays. When you sign out everywhere, this browser also keeps the time you asked. It removes that when KeepWise next opens here and finds that the sign-out has finished or failed. Clearing KeepWise’s site data removes both. When you sign out everywhere or confirm account deletion, this tab briefly keeps the account reference so we clear the right person’s choices. We remove that temporary reference when the check finishes. If the check is interrupted, it may stay until the tab closes.
 
 We do not use advertising or tracking cookies.
 
@@ -276,7 +276,7 @@ We do not use advertising or tracking cookies.
 
 We use your account details to provide the account and any free membership you have requested, under our agreement with you. We use technical information to deliver pages, protect accounts and prevent misuse. These are our legitimate interests.
 
-We use your email choices to send reminders you ask for. We use delivery records to check that messages work and prevent duplicate sends. We also use information when the law requires us to handle complaints or requests about your rights.
+We use your email choices to send reminders you ask for. [Confirm at build, while Founding Families is open: We have a legitimate interest in improving Keepwise, so we may email Founding Families to ask for optional feedback. You can stop these requests at any time. We send the message before your free year ends as part of our agreement with you.] We have a legitimate interest in delivering emails reliably and avoiding duplicate or unwanted messages. We use delivery records to check this. If your email provider permanently rejects a message or reports a spam complaint, Resend can keep your address and the reason on a separate list. This stops further emails, including sign-in codes. The entry can remain after the delivery logs expire. We remove it when you ask us to start emailing you again or to delete your information. If you need help receiving a code, email [EMAIL] from an address only you can open. We also use information when the law requires us to handle complaints or requests about your rights.
 
 We use your account details to provide your membership under our contract with you. We keep payment records to track charges and refunds. We use email records to check reported delivery and work out cancellation deadlines. We send no marketing emails.
 
@@ -312,7 +312,7 @@ We keep the date household cover ends. This includes leaving a household, being 
 
 **If you asked for a code but never signed in**
 
-We still hold the email address you entered. We remove these unused sign-in records automatically 30 days after you last asked for a code.
+We still hold the email address you entered. We remove these unused sign-in records automatically within 30 days of when you last asked for a code.
 
 To ask us to remove your address sooner, email [EMAIL] from an address that is safe for you. We will check who is asking before deleting anything.
 
@@ -332,9 +332,9 @@ If someone tells us about you in a message, we may receive your contact details 
 
 The companies we name, and suppliers they authorise, help us provide this service. They handle information for us under written agreements. Some also have legal duties of their own.
 
-We may give necessary information to the police, emergency services or safeguarding authorities when the law requires it or when this is necessary to protect a child or someone at risk. We share only what is needed. Our inbox is not an emergency service.
+We may give necessary information to the police, emergency services or safeguarding authorities when the law requires it or when this is necessary to protect a child or someone at risk. We share only what is needed. Our inbox is not an emergency service. How long we keep safeguarding records depends on any continuing risk, the need for follow-up, any investigation or legal claim and any legal duty to keep them. We review these records and delete them when we no longer need them for those reasons.
 
-When the law requires it, that is our legal basis. Otherwise it is the legitimate interest the law recognises in protecting children and adults at risk, or protecting someone’s life.
+When the law requires it, that is our legal basis. Otherwise, we may rely on a recognised legitimate interest when sharing information is necessary to safeguard a child or an adult at risk. You can object to this use. Where sharing is necessary to protect someone’s life, we may rely on a separate legal basis called vital interests.
 
 You can ask us for copies of the safeguards we use when information goes abroad. Email [EMAIL].
 

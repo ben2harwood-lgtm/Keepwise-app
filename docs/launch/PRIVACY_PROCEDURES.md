@@ -39,9 +39,15 @@ Our inbox isn't an emergency service, and the notice says so. We don't investiga
 5. Record what was shared, with whom, why it was necessary and when to delete it.
 
 **Our legal reason.** A legal duty where one applies. Otherwise the recognised legitimate interest in safeguarding children and adults at risk, or
-protecting someone's life. For sensitive details, the safeguarding condition in Schedule 1, paragraph 18 of the Data Protection Act 2018. This section is the
-policy document that condition asks for. If sensitive details are needed for a legal claim, we rely on the legal claims condition. Otherwise we delete them, or ask the
-person's clear permission before using them. We keep these records for 12 months after the matter ends, unless a claim needs them, and review this section every year.
+vital interests, where sharing is needed to protect someone's life.
+
+For sensitive details, the condition is Schedule 1, paragraph 18 of the Data Protection Act 2018. We use the safeguarding condition only where necessary to protect a child or a qualifying adult at risk, necessary for substantial public interest, and consent cannot be given, cannot reasonably be obtained or would undermine protection. We record the reason and have the required policy document in place. An adult qualifies only if they need care and support, are at risk of neglect or harm, and can't protect themselves because of those needs. This section is
+that policy document. If sensitive details are needed for a legal claim, we rely on the legal claims condition. Otherwise we delete them, or obtain explicit consent before
+using them. If a message names someone who may have committed an offence, record only what the police or children's services need, pass it on, and don't use it for anything else.
+Paragraph 18 also has to apply to that information.
+
+How long we keep these records depends on any continuing risk, the need for follow-up, any investigation or legal claim and any legal duty. Look at each one at the monthly clear-out,
+and delete it when none of those applies. Review this section every year.
 
 ## Information about someone who didn't write to us
 
@@ -73,7 +79,9 @@ say that the guides are free to read without an account, and don't ask for proof
 | Messages to us | Legitimate interests. Legal duty for complaints and rights | People expect an answer. We ask them to leave out children's details, and clear messages within 12 months |
 | Account, sign-in codes and a free year | The agreement with the adult | Nothing works without an email address. Children have no accounts |
 | Email delivery records | Legitimate interests | Shows whether an email arrived. Kept with the account and deleted with it |
-| Founding Family feedback | Legitimate interests, for improving KeepWise. It isn't marketing, so those emails never sell anything | They can say no at the start or later, and keep the free year |
+| Inviting Founding Families to give feedback, and using their replies | Legitimate interests, for improving KeepWise. It isn't marketing, so those emails never sell anything | We need to hear what doesn't work, and asking is the only way. At most three short emails, only to adults who joined. They can say no at the start or later, and keep the free year |
+| Resend's list of addresses it can't send to | Legitimate interests, for reliable email | It stops emails to an address that refused them. We remove the entry when the person asks us to start again, after checking who is asking, and whenever an account is deleted by email |
+| Safeguarding records | Legal duty, the recognised legitimate interest in safeguarding, or vital interests | See "Someone may be in danger". At each monthly clear-out, look at every safeguarding record. Keep it only while there is a continuing risk, follow-up still to do, an investigation or legal claim, or a legal duty. Otherwise delete it, and write down that you did and why |
 | Quotes | Permission | Asked for each quote, with the words, the place and how long |
 | Reminder emails | Permission | Not offered yet |
 

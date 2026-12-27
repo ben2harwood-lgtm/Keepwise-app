@@ -18,13 +18,13 @@ We don't know which visitors are children, and we don't try to find out. Checkin
 
 | What | What is involved | Who can see it | How long |
 | --- | --- | --- | --- |
-| Opening any page | Internet address, page address and time | Cloudflare, which runs the site. We can see some security and visit records | Up to 31 days for us. Cloudflare keeps its own records for longer in some cases |
-| First-phone questions and plan | Age band, the child's phone, the parent's phone, chosen apps. No name, birthday or school | Only this browser. We never receive it | The open tab, unless the adult ticks "Keep my answers on this device" |
+| Opening any page | Internet address, page address and time | Cloudflare, which runs the site. We can see some security and visit records | Not proved yet. The figure we publish will be the one seen on our own Cloudflare account for each kind of record. Cloudflare's guide gives at least 31 days for some of them, not a maximum. It keeps its own records for longer in some cases |
+| First-phone questions and plan | Age band, the child's phone, the parent's phone, chosen apps. No name, birthday or school | Only this browser. We never receive it | The open tab. If someone ticks "Keep my answers on this device", they stay with no end date, until that person unticks the box, chooses "Clear my answers from this device", replaces them or clears the site's data. Safari can remove them sooner. We checked this in the code. It is storage the person asks for, so it needs no separate consent |
 | First-phone answers file, if someone downloads it | The four answers | Anyone who has the file | Until deleted |
 | Callback card | Names and phone numbers of trusted people. It tells people not to type the code word | Only this page and any printout | Until the page closes. Printouts last |
 | Guide reminders | A calendar file with the guide's name | Whoever can see the calendar | Until removed there |
 | Emergency and first-hour pages | Links, numbers and steps. No form | Anyone who sees the screen, browser history or call log | Browser history |
-| Email to hello@keepwise.uk | The address and whatever the person writes | Ben, and Zoho, which runs the inbox | Within 12 months of the last message, then Zoho's copies |
+| Email to hello@keepwise.uk | The address and whatever the person writes | Ben, and Zoho, which runs the inbox | Within 12 months of the last message. Zoho then keeps recovery copies for 30 days and backups for three months. Safeguarding messages have their own rule |
 
 A page address can hint at a worry, such as a page about blackmail. We treat that as sensitive, although it carries no name.
 
@@ -51,7 +51,7 @@ Household sharing, the course, the academy, the family pact, the school challeng
 
 ## 3. Who we have asked
 
-**Nobody outside yet.** No child or parent has been asked about privacy, because contacting families needs Ben's yes and none has been approached. Our reasons for opening without it:
+**Nobody outside yet.** No child or parent has been asked about privacy, because contacting families needs Ben's yes and none has been approached. Asking a charity that speaks for vulnerable children would take longer than we have before 3 January, for a site that asks children for nothing. We think that is out of proportion now, and right before anything made for children opens. Our reasons for opening without it:
 
 - the site gives children no account and asks them for nothing, though anyone can use the first-phone questions
 - the choices that matter are already the most private ones
@@ -64,29 +64,29 @@ We have no data protection officer. We are a very small company and don't watch 
 ## 4. Is it necessary and fair?
 
 - **Reason in law.** Running and protecting the site, and answering messages, are our legitimate interests. An adult's account is part of our agreement with them. The reasons, weighed with children in mind, are in [how we handle people's information](PRIVACY_PROCEDURES.md).
-- **Sensitive details.** We don't ask for health or other sensitive details. If someone sends them and a child or adult is at risk, we rely on the safeguarding condition in Schedule 1, paragraph 18 of the Data Protection Act 2018. If they are needed for a legal claim, we rely on the legal claims condition. Otherwise we delete them, or ask the person's clear permission before using them.
-- **Extra care for children.** The law asks online services likely to be used by children to think about their higher need for protection when a service is designed. Sections 5 and 6 do that.
-- **Why it is needed.** No page can be delivered without an internet address. Everything else in Part A stays with the reader. Part B needs an email address to sign an adult in.
-- **Less would not work.** We considered keeping household plans on our servers, so they could be recovered. We chose not to, because we would then hold information about children. The cost is that a lost phone can mean a lost plan. The site says so.
+- **Sensitive details.** We don't ask for health or other sensitive details. We use the safeguarding condition only where necessary to protect a child or a qualifying adult at risk, necessary for substantial public interest, and consent cannot be given, cannot reasonably be obtained or would undermine protection. We record the reason and have the required policy document in place. An adult qualifies only if they need care and support, are at risk of neglect or harm, and can't protect themselves because of those needs. The condition is Schedule 1, paragraph 18 of the Data Protection Act 2018. If sensitive details are needed for a legal claim, we rely on the legal claims condition. Otherwise we delete them, or obtain explicit consent before using them. Information about someone who may have committed an offence follows the same paragraph and goes only to the police or children's services.
+- **Extra care for children.** The law asks online services likely to be used by children to think about their higher need for protection when a service is designed. Sections 5 and 6 do that. Younger children may not understand what a device remembers. Older children may deliberately seek help without someone at home knowing. We assess the danger to children whose devices are monitored separately, as risk 1a.
+- **Why it is needed.** No page can be delivered without an internet address. First-phone answers, the callback card and guide reminders stay with the reader. Emails reach us, and Cloudflare keeps records of visits. Part B needs an email address to sign an adult in.
+- **Less would not work.** In Part B the household plan saves by itself, because it is built over many visits and a parent who lost it each time could not use it. The notice says so before sign-in and on the page. We considered keeping household plans on our servers, so they could be recovered. We chose not to, because we would then hold information about children. The cost is that a lost phone can mean a lost plan. The site says so.
 - **Not used for anything else.** No adverts, no profiles, no selling, no automatic decisions about anyone, no location and no training of AI models with visitors' information.
 
 ## 5. The fifteen standards
 
 | Standard | How the opening build meets it | Gap |
 | --- | --- | --- |
-| 1. Best interests of the child | Guides put a child's safety first and send urgent worries to real services | Help for abuse at home, with its button to leave quickly, won't be there on 3 January (risk 1). The other emergency words in section 7 must be in |
+| 1. Best interests of the child | Guides put a child's safety first and send urgent worries to real services | Help for abuse at home, with its button to leave quickly, won't be there on 3 January (risk 1a). The other emergency words in section 7 must be in |
 | 2. This assessment | This page | Ben's signature |
 | 3. Right for their age | Everyone gets the most private version. No age check | We can't tell who is a child. Accepted |
 | 4. Clear explanations | A short children's part in the privacy notice, with Childline and 999 | Not yet tried with children |
 | 5. No harmful use | No adverts, streaks, rewards or endless feeds | None known |
 | 6. Keep our own promises | Unapproved words and unproved facts keep the notice in Draft | Five company facts still to prove |
-| 7. Private by default | Nothing saved unless an adult ticks the box in Part A. In Part B, plans save in the browser because that is what the tool is for | Shared devices, risk 1 |
+| 7. Private by default | Nothing saved unless an adult ticks the box in Part A. In Part B, plans save in the browser because that is what the tool is for | Shared devices, risks 1 and 1a |
 | 8. Collect little | Age bands, numbered children, no names | Free writing in emails, risk 4 |
 | 9. Don't share | Only the companies that run the site and email. Others only for the law or safety | None known |
 | 10. Location | Never asked for or used by us. An internet address can suggest a rough area to Cloudflare | None known |
 | 11. Parental controls | Some guides tell parents to explain any monitoring to their child. KeepWise itself monitors nobody | None known |
 | 12. Profiling | None | None |
-| 13. No nudging | Saving is off until ticked, and the box says what it does | None known |
+| 13. No nudging | In Part A, saving is off until ticked, and the box says what it does. In Part B, the household plan saves by itself | None known |
 | 14. Toys and devices | Not a connected device | Doesn't apply |
 | 15. Tools to use their rights | A child can email us themselves, or ask someone they trust. Complaints are confirmed within 30 days | Someone has to run the inbox |
 
@@ -96,10 +96,11 @@ We have no data protection officer. We are a very small company and don't watch 
 
 | # | What could go wrong for a child | Part | Chance and harm before | What we do | Left over |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Someone at home sees which pages a child read, or opens a saved plan or problem on a shared device | A and B | Medium, and serious if that person is the danger | Saving is off by default on the free site. Help for abuse at home, with a button to leave quickly, is built but hidden. It waits for fixes the outside check asked for, and then for Ben to sign its words. The children's part says pages and calls can be seen, and gives Childline and 999. We don't tell a child to delete history, because someone controlling may notice. Signing out normally clears the account's plans in that browser. If the sign-in just runs out, they stay there, hidden but not deleted. In Part B, plans save without a tick | **Medium.** Chance low, harm serious. Browser history is kept by the browser for every website, not by us. What we add is saved plans and problem records. On the free site nothing is saved unless someone ticks the box. In Part B, a problem is kept only if the adult chooses. No website can hide a browser's history or protect an unsafe phone |
-| 2 | Page visits are linked to a child, or show a private worry | A | Low, serious | No request logs of our own, no visitor counting, no adverts, no outside scripts. Links to other sites pass on only our address, not the page | Low, once Cloudflare's own visitor counting is checked as off |
+| 1 | Someone at home opens a plan saved on a shared device | A and B | Medium, moderate | In Part A nothing is saved unless someone ticks the box, and it holds four answers with no names. In Part B, plans save without a tick and hold numbered children, not names. Signing out normally clears the account's plans in that browser. If the sign-in just runs out, they stay there, hidden but not deleted | **Part A: low. Part B: medium**, because plans save by themselves and can stay after a sign-in runs out |
+| 1a | A child whose phone is watched, or who lives with someone controlling or abusive, is found out through their browser history, a call log or a saved "Something's happened" record | A and B | Medium, very serious | Beside sensitive help we say, before anything else on the page: "If you're in immediate danger, call 999. Someone who checks this device may see pages you visit or calls you make. If you can, use a device they can't check. If you're under 19, you can call Childline free on 0800 1111, day or night." It must show even when the page is reached directly. The children's part of the notice says the same. We don't tell a child to delete history, because someone controlling may notice. Browser history still shows these pages, and the warning says so. We looked at each title and address on 27 December (section 7). Links to other sites pass on only our address. Help for abuse at home, with a button to leave quickly, stays hidden until its way out is reliable. In Part B a problem is saved only if the adult chooses | **Medium.** The harm would be very serious. We think it is unlikely that our pages are what gives a child away, because the same is true of every website, the warning comes first, and we add no record of our own on the free site. We accept it because the alternative is that the child finds no route to 999 or Childline here. If the warning isn't live, this risk is high and Part A doesn't open |
+| 2 | Page visits are linked to a child, or show a private worry | A | Low, serious | No request logs of our own, no visitor counting, no adverts, no outside scripts. Links to other sites pass on only our address, not the page | Low, once Cloudflare's own visitor counting is checked as off. Its other hosting figures stay on, and hold no names |
 | 3 | A parent's household map identifies a child, or is used to control them | B | Medium, moderate | Numbers and fixed choices, not names. It never leaves the browser. Sharing is closed. Guides ask parents to agree settings with their child | Low to medium |
-| 4 | A parent or child writes something very sensitive in an email | A and B | Medium, serious | The notice asks people to leave children's details out and says we aren't an emergency service. Written steps cover danger, safe replies and a 12-month clear-out | **Medium until the inbox routine starts**, then low |
+| 4 | A parent or child writes something very sensitive in an email | A and B | Medium, serious | The notice asks people to leave children's details out and says we aren't an emergency service. Written steps cover danger, safe replies and a 12-month clear-out | **Medium** until the inbox routine has started, then low. Ben is asked to accept it as medium, because it won't have run once by 3 January |
 | 5 | A child in danger waits for our reply | A and B | Low, very serious | We say the inbox isn't an emergency service. Every help page puts 999 and real services first | Low |
 | 6 | A child signs in by pretending to be an adult | B | Medium, minor | The tick says adults only. The account holds an email address, dates and any free-year record. A free year needs an invitation. We delete a child's account when we learn of it (a new step in the procedures) | Low |
 | 7 | Deleting an account warns someone dangerous, or the wrong person asks | B | Low, serious | Written steps ask about safety before anything else, and Ben decides every request that a code can't confirm. They must be rehearsed first (section 7) | Low, once rehearsed |
@@ -113,7 +114,8 @@ We have no data protection officer. We are a very small company and don't watch 
 **Part A, the free site**
 
 1. The privacy notice and terms are signed by Ben and no longer show Draft, which needs the free-site company facts proved (Cloudflare and Zoho).
-2. A real page has been checked for cookies and scripts, with Cloudflare's own visitor counting off.
+2. A real page has been checked for cookies, scripts and what it saves in the browser, with Cloudflare's own visitor counting off. The number of days Cloudflare keeps each kind of record has been seen on our account and matches the notice.
+   The warning in risk 1a shows beside sensitive help on /emergency, /first-hour, /topics/online-harms and the guides about bullying, pictures, blackmail and AI companions, including when the page is opened directly. The titles and addresses were looked at on 27 December. /emergency and /first-hour don't say what happened. /topics/online-harms is general. /guides/ai-companions names a kind of app. /guides/cyberbullying names the problem and is written to parents. /guides/nudify-apps and /guides/deepfake-of-your-child give the most away, so plainer addresses are on the later list. They stay for opening, because a new address needs redirects and its own test, and the warning shows near the top of both.
 3. The corrected emergency and child-safety words are signed and live. This includes the words about pictures of under-18s, and the new line on the online harms page, which still says "keep the evidence" today. New cards stay hidden until signed, but old lines stay on show until their replacements are signed. Help for abuse at home is not on this list. We are choosing to open without it, because a way out that might fail could be worse than none. Until it is ready, the emergency page still gives 999, Childline and the NSPCC, but it has no button to leave quickly.
 4. Ben has adopted the inbox steps, with a date for the first monthly clear-out, and either someone named for when Ben is away or a notice on the site that replies will be slower.
 5. Ben has adopted the steps for a leak of information.
@@ -124,7 +126,7 @@ We have no data protection officer. We are a very small company and don't watch 
 7. The sign-in, database and email company facts are proved.
 8. Automatic deletion is switched on and has worked once on a made-up account.
 9. The steps for deleting an account by email have been rehearsed on made-up accounts.
-10. Two made-up households have used the same browser, one after the other, and neither saw the other's plan.
+10. Two made-up households have used the same browser, one after the other, and neither saw the other's plan. The same test is repeated after a sign-in has run out, after the browser is closed and opened again, and when switching straight from one account to another.
 
 ## 8. When we look again
 
@@ -137,7 +139,7 @@ We have no data protection officer. We are a very small company and don't watch 
 | | Part A: free site | Part B: sign-in |
 | --- | --- | --- |
 | Open once its list in section 7 is done? | | |
-| Risks left over accepted (1 and 4 are medium) | | |
+| Risks left over accepted (Part A: 1a and 4 are medium. Part B: 1, 1a and 4) | | |
 | Name and date | | |
 | Next review | 3 April 2027 | 3 April 2027 |
 

@@ -80,7 +80,7 @@ function FreeTerms({ accounts, membershipProposed, email }: { accounts: boolean;
           can have paid, so it goes when live buying is built (SUBSCRIPTION_BILLING_READY). */}
       {membershipProposed && !SUBSCRIPTION_BILLING_READY && <section>
         <h2>Cancelling and refunds</h2>
-        <p>Paid membership is not on sale yet. We have taken no membership payments, so there are no payments to refund. We will publish the cancellation and refund terms before selling membership.</p>
+        <p>Paid membership is not on sale yet. We will publish the cancellation and refund terms before selling membership.</p>
       </section>}
       {accounts && foundingDisclosed() && <section id="founding-families">
         <h2>If you join as a Founding Family</h2>
@@ -119,7 +119,7 @@ const Complaints = ({ email }: { email: string | null }) => <p>If something is w
 const LegalRights = () => <p>Nothing in these terms takes away rights you have under UK consumer law. The law of England and Wales applies to these terms. You still have the consumer protections that apply where you live. Nothing here prevents you from bringing a claim in a court available to you under the law.</p>;
 
 function DeviceTerms() {
-  return <p>You can choose to keep your first-phone answers for later. Your answers, plan and progress are held in your browser on the device you used, not on our servers{syncLive() ? ", unless you choose to share your household plan with other adults in your household: then it is locked on your device and shared through our servers, as our privacy notice explains, and later changes to the household map are sent automatically while sharing is on" : ""}. {syncLive() ? "Otherwise they" : "They"} do not move to your other devices and we cannot recover them. If you clear your browser&apos;s data they are gone, so print or download your plan if you want to keep it. Signing out here, or signing in with a different account, normally clears the plans and progress linked to your account in this browser. Answers saved before signing in may still be here. Answers you load from a file stay in this tab and do not replace the answers saved here. To save them instead, untick “Keep my answers on this device”, then tick it again.</p>;
+  return <p>You can choose to keep your first-phone answers for later. Your answers, plan and progress are held in your browser on the device you used, not on our servers{syncLive() ? ", unless you choose to share your household plan with other adults in your household: then it is locked on your device and shared through our servers, as our privacy notice explains, and later changes to the household map are sent automatically while sharing is on" : ""}. {syncLive() ? "Otherwise they" : "They"} do not move to your other devices and we cannot recover them. If you clear your browser&apos;s data they are gone. For your first-phone plan, choose “Download my answers” on its page. That file makes the plan again, but not your ticks. Print the plan if you want to keep a copy of it. Signing out here, or signing in with a different account, normally clears the plans and progress linked to your account in this browser. Answers saved before signing in may still be here. Answers you load from a file stay in this tab and do not replace the answers saved here. To save them instead, untick “Keep my answers on this device”, then tick it again.</p>;
 }
 
 function MembershipTerms({ identity, email }: { identity: string; email: string | null }) {

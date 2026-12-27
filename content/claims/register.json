@@ -17072,7 +17072,7 @@
     },
     {
       "id": "CLM-9869",
-      "wording": "If you choose to keep a record in Something’s happened, this browser stores which kind of problem it is, with your dates, ticks, choices and reference numbers. Later changes are saved automatically. We don’t receive them. For a picture of a child, we never keep what the picture shows or your answers about threats. Anyone using this browser may be able to see a record, and your dashboard may show a link to carry on, with a date but not the subject. You can delete a record at any time. We also try to delete it when you sign out here or another account signs in here. Being signed out automatically, or signing out from another device, hides it but doesn’t delete it. It is due to be deleted 30 days after you finish or 12 months after your last change, whichever comes first. That happens the next time you open your library or account on this device, so it stays if you don’t come back. Deleting it doesn’t remove printouts, calendar reminders or your device’s own backups.",
+      "wording": "If you choose to keep a record in Something’s happened, this browser stores which kind of problem it is, with your dates, ticks, choices and reference numbers. Later changes are saved automatically. We don’t receive them. For a picture of a child, we never keep what the picture shows or your answers about threats. Anyone using this browser may be able to see a record, and your dashboard may show a link to carry on, with a date but not the subject. You can delete a record at any time. We also try to delete it when you sign out here or another account signs in here. When your sign-in expires, the record is hidden but not deleted. If you choose ‘Sign out everywhere’ on another device, this browser may still show the record until its current sign-in expires, normally within an hour. An open page may still be visible. It is due to be deleted 30 days after you finish or 12 months after your last change, whichever comes first. That happens the next time you open your library or account on this device, so it stays if you don’t come back. Deleting it doesn’t remove printouts, calendar reminders or your device’s own backups.",
       "sources": ["app/privacy/page.tsx"],
       "surfaces": ["/privacy"],
       "kind": "privacy",
@@ -52793,6 +52793,7 @@
       "id": "CLM-8645",
       "wording": "We may give necessary information to the police, emergency services or safeguarding authorities when the law requires it or when this is necessary to protect a child or someone at risk.",
       "lines": [
+        "How long we keep safeguarding records depends on any continuing risk, the need for follow-up, any investigation or legal claim and any legal duty to keep them. We review these records and delete them when we no longer need them for those reasons.",
         "We share only what is needed.",
         "Our inbox is not an emergency service."
       ],
@@ -52807,7 +52808,7 @@
     },
     {
       "id": "CLM-8646",
-      "wording": "Otherwise it is the legitimate interest the law recognises in protecting children and adults at risk, or protecting someone’s life.",
+      "wording": "Otherwise, we may rely on a recognised legitimate interest when sharing information is necessary to safeguard a child or an adult at risk. You can object to this use. Where sharing is necessary to protect someone’s life, we may rely on a separate legal basis called vital interests.",
       "lines": ["When the law requires it, that is our legal basis."],
       "sources": ["app/privacy/page.tsx"],
       "surfaces": ["/privacy"],
@@ -52903,7 +52904,7 @@
     },
     {
       "id": "CLM-8653",
-      "wording": "If you email us, we will see your email address and message.",
+      "wording": "If you email us, we will see your email address and message. Use an email account only you can open. Someone who can read your emails could see your message and our reply. If the law says we must, or we need to protect someone, we may tell the police, emergency services or people whose job is to protect children and adults at risk. We share only what they need to know. We cannot give emergency help by email.",
       "lines": [
         "You can ask what we know about you.",
         "You can ask us to correct it, delete it or stop using it.",
@@ -53075,7 +53076,7 @@
     },
     {
       "id": "CLM-8664",
-      "wording": "After a household backup download, it can remember the date and which account downloaded it.",
+      "wording": "After a household backup download, it remembers the date and a coded reference to the account that downloaded it, so we can show how old your last backup is. Signing out here normally removes both.",
       "sources": ["app/privacy/page.tsx"],
       "surfaces": ["/privacy"],
       "kind": "privacy",
@@ -53208,7 +53209,7 @@
       "id": "CLM-8674",
       "wording": "You can decline these messages or stop them at any time without losing your free year.",
       "lines": [
-        "We would like to ask for feedback about 2, 6 and 12 weeks after you join.",
+        "We would like to email you for feedback about 2, 6 and 12 weeks after you join. Our legal basis for contacting you is our legitimate interest in improving KeepWise.",
         "You never have to reply.",
         "To stop them, email hello@keepwise.uk.",
         "We will send a separate service message before your free year ends.",
@@ -53258,7 +53259,7 @@
     {
       "id": "CLM-8677",
       "wording": "Accounts and memberships are for adults.",
-      "lines": ["Children do not sign in."],
+      "lines": ["Only adults may sign in. We ask you to confirm that you are 18 or over."],
       "sources": ["app/privacy/page.tsx"],
       "surfaces": ["/privacy"],
       "kind": "privacy",
@@ -53368,7 +53369,7 @@
     },
     {
       "id": "CLM-8685",
-      "wording": "Another device may still show an open page or retain access until its current sign-in expires, normally within an hour.",
+      "wording": "Another device may retain access until its current sign-in expires, normally within an hour. A page already open there may stay visible for longer.",
       "lines": [
         "Signing out removes these sign-in cookies from this browser.",
         "“Sign out everywhere” asks our sign-in service to end your sessions on every device."
@@ -53446,8 +53447,8 @@
       "id": "CLM-8690",
       "wording": "When you sign out everywhere or confirm account deletion, this tab briefly keeps the account reference so we clear the right person’s choices.",
       "lines": [
-        "We keep a reference to the signed-in account in this browser so one person’s saved choices do not open for someone else.",
-        "When you sign out everywhere, we also remember when you asked.",
+        "To keep one adult’s saved choices apart from another’s, this browser keeps a coded reference to the signed-in account. It is removed or replaced after you sign out here or another account signs in here. If your sign-in simply expires, it stays.",
+        "When you sign out everywhere, this browser also keeps the time you asked. It removes that when KeepWise next opens here and finds that the sign-out has finished or failed. Clearing KeepWise’s site data removes both.",
         "We remove that temporary reference when the check finishes.",
         "If the check is interrupted, it may stay until the tab closes."
       ],
@@ -53480,8 +53481,12 @@
       "id": "CLM-8692",
       "wording": "We also use information when the law requires us to handle complaints or requests about your rights.",
       "lines": [
+        "Quarterly email reminders are switched off.",
+        "email … from an address only you can open.",
+        "If your email provider permanently rejects a message or reports a spam complaint, … can keep your address and the reason on a separate list.",
         "We use your email choices to send reminders you ask for.",
-        "We use delivery records to check that messages work and prevent duplicate sends."
+        "We have a legitimate interest in improving KeepWise, so we may email Founding Families to ask for optional feedback. You can stop these requests at any time. We send the message before your free year ends as part of our agreement with you.",
+        "We have a legitimate interest in delivering emails reliably and avoiding duplicate or unwanted messages. We use delivery records to check this. If your email provider permanently rejects a message or reports a spam complaint, Resend can keep your address and the reason on a separate list. This stops further emails, including sign-in codes. The entry can remain after the delivery logs expire. We remove it when you ask us to start emailing you again or to delete your information. If you need help receiving a code, email hello@keepwise.uk from an address only you can open."
       ],
       "sources": ["app/privacy/page.tsx"],
       "surfaces": ["/privacy"],
@@ -53662,7 +53667,7 @@
     },
     {
       "id": "CLM-8706",
-      "wording": "We remove these unused sign-in records automatically 30 days after you last asked for a code.",
+      "wording": "We remove these unused sign-in records automatically within 30 days of when you last asked for a code.",
       "sources": ["app/privacy/page.tsx"],
       "surfaces": ["/privacy"],
       "kind": "privacy",
@@ -53714,8 +53719,7 @@
       "id": "CLM-8710",
       "wording": "We will publish the cancellation and refund terms before selling membership.",
       "lines": [
-        "Paid membership is not on sale yet.",
-        "We have taken no membership payments, so there are no payments to refund."
+        "Paid membership is not on sale yet."
       ],
       "sources": ["app/terms/page.tsx"],
       "surfaces": ["/terms"],
@@ -54057,7 +54061,7 @@
     },
     {
       "id": "CLM-8733",
-      "wording": "To remove them, use this browser’s site-data settings.",
+      "wording": "Clear this site’s data in your browser settings. If you used an installed web app, you may need to clear its data separately too.",
       "lines": [
         "Some saved plans or answers may still be in this browser or app.",
         "Copies on your other devices, and files you downloaded, stay there."
@@ -54134,6 +54138,31 @@
       "owner": "KW-TRUST-B",
       "status": "pending-ben",
       "withdrawWhen": "Loading a file replaces or removes saved answers."
+    },
+    {
+      "id": "CLM-8739",
+      "wording": "Print the plan if you want to keep a copy of it.",
+      "lines": ["If you clear your browser's data they are gone."],
+      "sources": ["app/terms/page.tsx"],
+      "surfaces": ["/terms"],
+      "kind": "privacy",
+      "evidence": "Follows the outside check R08, 27 Dec 2026: the downloaded file makes the plan again without its ticks. See lib/first-phone. Its recheck, then Ben, due before merge.",
+      "scope": "The opening terms.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "First-phone answers are kept anywhere other than the browser."
+    },
+    {
+      "id": "CLM-8740",
+      "wording": "We would like to ask for feedback about 2, 6 and 12 weeks after you join.",
+      "sources": ["lib/billing/founding.ts"],
+      "surfaces": ["/account"],
+      "kind": "privacy",
+      "evidence": "The invitation's own words. The privacy notice now says email you for feedback (outside check R07, 27 Dec 2026).",
+      "scope": "Founding Families, closed on 3 January 2027.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The feedback dates change."
     }
   ]
 }

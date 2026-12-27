@@ -231,14 +231,15 @@ describe("legal notices by release", () => {
     expect(terms + privacy).not.toMatch(/cancellation-form|Your purchase and membership|Stripe/);
   });
 
-  it.each([false, true])("says there is nothing to cancel only while nobody can have paid (live buying built: %s)", async ready => {
+  it.each([false, true])("never makes a promise about past payments, whether or not buying is built (live buying built: %s)", async ready => {
     fixture();
     vi.stubEnv("BILLING_MODE", "off");
     vi.doMock("../lib/checkout", async original => ({ ...await original<typeof import("../lib/checkout")>(), SUBSCRIPTION_BILLING_READY: ready }));
     try {
       const { terms } = await notices();
       expect(terms).toContain("Checkout is closed");
-      expect(terms.includes("so there are no payments to refund")).toBe(!ready);
+      // Cut on 27 Dec 2026: nobody outside had confirmed it (outside check R08).
+      expect(terms).not.toContain("no payments to refund");
       // One anchor either way: the "Checkout is closed" line carries it (gift email), so price pages can link here.
       expect(terms.match(/id="cancelling"/g)?.length ?? 0).toBe(1);
     } finally { vi.doUnmock("../lib/checkout"); }
@@ -552,7 +553,7 @@ describe("what the practice review asked the notice to say", () => {
     fixture();
     const { privacy } = await notices(), page = text(privacy);
     expect(page).toContain("We can see some records for up to 14 days.");
-    expect(page).toContain("We remove these unused sign-in records automatically 30 days after you last asked for a code.");
+    expect(page).toContain("We remove these unused sign-in records automatically within 30 days of when you last asked for a code.");
     vi.stubEnv("RETENTION_ERASE", "");
     const off = text((await notices()).privacy);
     expect(off).toContain("That automatic deletion is not running yet.");
