@@ -60,9 +60,10 @@ function checkExample(example: string) {
 // The drafts still use the earlier routes. The two live guides use Astra A22 J02-16's wording and shared words part 11.
 const draftRoutes = [/England, Wales and Northern Ireland, [^.]*Report Fraud.*0300 123 2040/, /In Scotland, call Police Scotland on 101\b/];
 const liveRoutes = [
-  /Otherwise, in England, Wales or Northern Ireland, use Report Fraud at reportfraud\.police\.uk or call 0300 123 2040\./,
-  /If you live in Scotland or the crime happened there, report it to Police Scotland on 101\./,
-  /In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours/,
+  /Otherwise, in England, Wales or Northern Ireland, report it to Report Fraud at reportfraud\.police\.uk or on 0300 123 2040\./,
+  /If you live in Scotland or it happened there, call Police Scotland on 101\./,
+  /In Northern Ireland, call the police on 101 if it happened in the last 24 hours/,
+  /In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101\./,
 ];
 
 async function checkGuide(guide: Guide, action: RegExp, routes: RegExp[] = draftRoutes) {
@@ -81,10 +82,13 @@ it.each(Object.entries(merged))("%s has its own first steps and reporting option
   // The page now opens with the 999 line and the bank-first lines (shared words part 1; Astra A22 J02-12), which carry
   // numbers on purpose. The scam described in the opening paragraph still mustn't: check the last paragraph before the first heading.
   const intro = guide.body.trim().split(/\n## /)[0].split("\n\n");
-  expect(intro[0]).toMatch(/^If anyone is in immediate danger or someone is threatening violence, call 999 now\./);
+  // Rolling shared words item 2: a scam that is still happening comes first, and it is a 999 line.
+  expect(intro[0]).toMatch(/^Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables\./);
+  expect(intro[0]).toContain("If anyone is in immediate danger or someone is threatening violence, call 999 now.");
   checkExample(intro[intro.length - 1]);
   const body = await checkGuide(guide, action, liveRoutes);
-  expect(body).toMatch(/Only forward a scam text to 7726 if it has no pictures or videos\./);
+  // Astra R15 W7.10 and R16 W1.8: only a plain SMS goes to 7726.
+  expect(body).toMatch(slug === "hi-mum-texts" ? /Forward it to 7726 for free if it has no pictures or videos\./ : /Forward a plain SMS text to 7726 for free\. Don(?:'|&#x27;)t forward pictures, videos or other attachments\./);
   expect(body).toMatch(/dial 159 yourself if your bank and phone provider support it/i);
   if (slug === "hi-mum-texts") expect(body).toMatch(/In WhatsApp: .*choose Report, then block/i);
 });
