@@ -6,7 +6,7 @@
  *
  * Methods used (named for the review note): retrieval practice (the recall prompt in each last step), worked
  * example then a changed setting (transfer cases), implementation intentions (“If ..., then I ...”, Gollwitzer),
- * and teach-back to another adult. Same copy rules as tracks.ts: calm, no fear as the lever, no statistics, no
+ * and teach-back, alone or with someone. Same copy rules as tracks.ts: calm, no fear as the lever, no statistics, no
  * held topics (G2). Facts about guidance from NCSC, Apple and Google are in the claims register (CLM-2900 to
  * CLM-2907) with a dated source. CLM-2908 to CLM-2912 cover the password mission and spare tablet scenario.
  *
@@ -17,43 +17,44 @@ import type { Activity } from "./tracks";
 
 export const L2_ADULTS: Activity[] = [{
   id: "one-password-each", title: "Give each account its own password", pillar: "setup", minutes: 7,
-  summary: "After this, you can give each account its own password, choose what to do on a shared computer, and stop when your password manager doesn’t fill something in.",
+  summary: "Already typed a password into a page you don’t trust? Open “Hacked account or lost phone”, linked under the mission, now. After this, you can give each account its own password, choose what to do on a shared computer, and stop when your password manager doesn’t fill something in.",
   practice: [
-    { kind: "choice", title: "Two accounts, one password", lead: "A made-up person, Sam, uses the same password for an email account and a photo account. What should Sam do first?", options: [
+    { kind: "choice", title: "Two accounts, one password", lead: "A made-up person, Sam, uses the same password for an email account and a photo account. Which plan sorts out both accounts?", options: [
       no("Keep the shared password but add a different number on the end of it for each account, so they are all slightly different", "The two passwords would still be close cousins. Someone who learns one can guess the other. Try giving each account a password that has nothing in common with the others."),
       hmm("Start with the email account, because it can be used to reset the others", "A good place to begin. The photo account still needs its own password after that."),
-      ok("Give each account its own long password, starting with email, and let a password manager make and remember them", "Yes. Then one leak does not open every account, and Sam does not have to remember each one."),
+      ok("Give each account its own long password, starting with email, and let a password manager make and remember them", "Yes. If one password leaks, it won’t work on Sam’s other accounts. Email still needs extra care, because it can reset the others. And Sam doesn’t have to remember each password."),
     ] },
     { kind: "read", title: "What you just did", body: [
-      "The rule: one password for each account, and email first.",
+      "The rule: one password for each account, and email first. Take extra care of your email and your password manager, because either could open the way to other accounts.",
       "NCSC, the UK’s National Cyber Security Centre, says a password manager can help you create and store strong, unique passwords.",
       "Email matters most because many services send a reset link to it. A password manager may already be built into your phone or browser. Menus move, so search for “passwords” in your settings.",
       "Some accounts offer a passkey. NCSC says passkeys are an easier and more secure way to sign in than passwords.",
     ] },
     { kind: "choice", title: "A computer other people use", lead: "Sam is on a shared family computer. Everyone uses the same profile. The browser asks: “Save this password?”", options: [
-      ok("Choose not to save, then sign in later from a device only Sam can open", "Yes. Saving on a profile others can open could let them in. If you’ve already signed in here, sign out before you leave the computer."),
-      no("Save it, because it will be quicker next time and nobody else is likely to look at the saved list", "Quicker, but anyone who opens that profile could use it. Say no to the offer, then sign in from a device you control."),
-      hmm("Ask whoever owns the computer if Sam can have a separate profile", "A good idea for next time. For today, choose not to save."),
+      ok("Choose not to save, sign out before leaving, and next time use a device only Sam can open", "Yes. Saving on a profile others can open could let them in. If you’ve already signed in here, sign out before you leave the computer."),
+      no("Save it, because it will be quicker next time and nobody else is likely to look at the saved list", "Quicker, but anyone who opens that profile could use it. Choose not to save. If you’ve already signed in, sign out before you leave the computer. Next time, use a device only you can open."),
+      hmm("Ask if Sam can have a separate profile on this computer", "A good idea for next time, though someone else on the computer may still be able to open it. For today, choose not to save. If you’ve already signed in, sign out before you leave the computer."),
     ] },
     { kind: "choice", title: "The manager does not fill it in", lead: "Later Sam opens a link in an email. It looks like the photo site, but the password manager does not offer to fill in anything.", options: [
-      no("Type the password in by hand this once, because the manager must be broken and the page is probably just slow", "There can be other reasons. One is that the page is not the site you saved. Stop before you type anything."),
-      ok("Pause, close the page and open the photo site the way Sam normally does, then see if the manager fills it in", "Yes. If it fills in there, the email link was the odd one. If not, check the manager’s settings."),
+      no("Type the password in by hand this once, because the manager must be broken and the page is probably just slow", "There can be other reasons. One is that the page is not the site you saved. Stop before you type anything, close the page and open the site yourself."),
+      ok("Pause, close the page and open the photo site the way Sam normally does, then see if the manager fills it in", "Yes. That way Sam doesn’t rely on the email’s link. A manager can stay quiet for several reasons, so it can’t tell you if a page is real. Still not sure? Don’t type the password. Already typed it into a page you don’t trust? Open “Hacked account or lost phone”, linked under the mission, now."),
       hmm("Look at the web address for odd spellings first", "A good habit. Add one more step: open the site yourself rather than from the email."),
     ] },
-    { kind: "say", title: "Teach it back", prompt: "Say to another adult: why does each account get its own password? Then finish: “If a site or the manager acts oddly, then I ...” Listener: ask “what would you check first?”", example: ["Example: “If the manager does not fill something in, then I stop, open the site myself, and only then type anything.”"] },
-    end("make one account’s password its own, starting with email.", ["Recall first: without looking up, say which account to change first and why.", "Next month, check one more account. Nothing is stored."]),
+    { kind: "say", title: "Teach it back", prompt: "Say it aloud, or think it through on your own. Why does each account get its own password? Then finish: “If a site or the manager acts oddly, then I ...”", example: ["Example: “If the manager does not fill something in, then I stop and open the site myself. If I’m still not sure, I don’t type my password.”"] },
+    end("plan Sam’s new passwords first. Changing one of your own is up to you.", ["Recall, aloud or in your head: which account would you change first, and why?", "If a password may have leaked, don’t wait to change it anywhere else you used it. If not, you can check one more account next month. Your practice answers aren’t saved."]),
   ],
   mission: { title: "One account, one new password", steps: [
-    "Name one person you will do this with, such as a partner, friend or sibling, and pick a day this week.",
-    "On that day, open your email provider’s app or website. In your account settings, change your email password to a long one you use nowhere else.",
+    "Practise first with Sam’s made-up accounts. Which one would Sam change first? What could get Sam back in without the usual phone? You can stop there.",
+    "If anyone is in immediate danger or someone is threatening violence, call 999 now. Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check.",
+    "If you choose to change a real password, do it in private, on a device only you control. First check that only you can open your password manager, and that you could get back in without your usual device. Never show anyone your password, codes or way back in.",
+    "Then open your email provider’s app or website. In your account settings, change your email password to a long one you use nowhere else.",
     "Then save the new password in your password manager. Keep it off this page and out of messages.",
-    "Check how you would get back into the password manager if you lost your device, and write that route down on paper.",
-    "Agree one if-then: “If I am on a computer other people use, then I do not save the password.”",
+    "Choose one if-then: “If I use a computer other people use, then I don’t save my password, and I sign out when I finish.”",
   ], link: { href: "/guides/hacked-account-or-lost-phone", label: "Read: hacked account or lost phone" } },
-  talk: ["Which account would be hardest to lose?", "How would you get back into your password manager?", "Facilitator: if they pick a wrong option, say “that one is tempting, what would you look at next?” and move on. Never ask anyone to say or type a real password. Stop if it becomes a test."],
+  talk: ["Which account would Sam most need to get back into?", "What could get Sam back in if the usual phone was missing?", "Facilitator: if they pick a wrong option, say “that one is tempting, what would you look at next?” and move on. Never ask anyone to say or type a real password. Stop if it becomes a test."],
 }, {
   id: "updates-and-backup", title: "Check updates, backups and the way back in", pillar: "setup", minutes: 7,
-  summary: "After this, you can let a backup finish and then update soon, name a way back into your account without your usual phone, and say who to ask about a work device.",
+  summary: "Lost your phone for real? Open “Hacked account or lost phone”, linked under the mission, now. After this, you can let a backup finish and then update soon, name a way back into your account without your usual phone, and say who to ask about a work device.",
   practice: [
     { kind: "choice", title: "An update is waiting", lead: "A made-up Mac owner, Priya, sees “An update is available”. She opens the backup menu. It says a backup is in progress. What does she do?", options: [
       no("Install the update now to get it over with, since the backup can finish by itself afterwards", "If the update goes wrong, the latest copy of her files may not be finished. Wait for the backup to finish first."),
@@ -61,14 +62,14 @@ export const L2_ADULTS: Activity[] = [{
       hmm("Let the backup finish, and leave the update until things are quieter", "Letting it finish is right. But updates often fix security problems, so a long wait has its own risk. When could she do it today?"),
     ] },
     { kind: "read", title: "What you just did", body: [
-      "The rule: let the backup finish, then update soon. NCSC says to install updates as soon as they’re available. If you have no backup, start one today or ask someone to help, and don’t put the update off for long.",
-      "On a Mac, the Time Machine menu shows how much of the current backup is done, or the date and time of the latest one. Apple’s Software Update guide is where updates are found: System Settings, then General, then Software Update.",
-      "A date is only what the menu says. It does not show that a restore would work. That is the next activity.",
-      "Menus move between versions, so search the setting name if you cannot find it. Your phone or another device has its own maker’s guide. A work device belongs to the people who manage it.",
+      "The rule: let the backup finish, then update soon. NCSC says to install updates as soon as they’re available. If you have no backup, start one today, somewhere only you can open. If a backup fails or gets stuck, use the device maker’s help, and don’t put the update off for long.",
+      "On a Mac, the Time Machine menu shows how much of the current backup is done, or the date and time of the latest one. If you can’t see that menu, search for Time Machine in System Settings. To find updates on a recent Mac, open System Settings, then General, then Software Update. Older Macs may look different.",
+      "A date is only what the menu says. It does not show that a restore would work. The lesson “What a restore test shows” covers that.",
+      "Menus move between versions, so search the setting name if you cannot find it. Your phone or another device has its own maker’s guide. If your workplace manages a device, follow its instructions.",
     ] },
-    { kind: "choice", title: "Locked out of the usual phone", lead: "Priya’s Apple Account normally approves sign-ins on her phone. The phone is in a bag on a train she has just left. Her laptop asks for approval. What helps most?", options: [
-      hmm("Wait for the phone to turn up", "It may. If it does not, she needs a route that does not depend on it. Ask what else is set up."),
-      ok("Use another route she set up earlier, such as another trusted device or a recovery contact", "Yes. If nothing else is set up, Apple says account recovery may take several days or more, so setting it up first is the kinder plan."),
+    { kind: "choice", title: "Priya has lost her phone", lead: "Priya has just left her iPhone on a train. She had already switched on Find My, so she uses it on another device to mark the phone as lost. Then she calls her mobile network. That phone normally approves sign-ins to her Apple Account, and now her laptop asks for approval. What should she try?", options: [
+      hmm("Wait for the phone to turn up", "She may get it back, but she can’t count on it. Marking it as lost came first. Now she needs a way in that doesn’t use that phone. What else has she set up?"),
+      ok("Use another trusted Apple device, or a trusted phone number she can still use", "Yes. Either one can give her a sign-in code. If she has neither, she can follow Apple’s own account recovery steps. Apple says account recovery may take several days or more. If she had set up a recovery contact, they could help with those steps, but not with an ordinary sign-in."),
       no("Ask a helper online who says they can get her back into the account if she shares a few details", "Anyone who offers to get into an account for you may be after it. Use the provider’s own recovery steps."),
     ] },
     { kind: "choice", title: "A different device", lead: "Priya’s brother has a work laptop. His IT team looks after it, and it asks for an update. He wants to just follow Priya’s steps.", options: [
@@ -76,17 +77,19 @@ export const L2_ADULTS: Activity[] = [{
       hmm("Leave it alone, because the IT team will sort it out", "They may do. Some updates wait for the person to restart or say yes, though. One message to the team would tell him."),
       ok("Ask the IT team, who manage that laptop and its updates", "Yes. Asking is never wrong, and here it is the right route."),
     ] },
-    { kind: "say", title: "Teach it back", prompt: "Say to another adult: the three checks are the backup date, the update, and the way back in. Then finish: “If an update is waiting and my backup isn’t finished, then I ...”", example: ["Example: “If an update is waiting and my backup isn’t finished, then I let it finish and update the same day.”"] },
-    end("find the date of your last completed backup and name one way back in.", ["Recall first: without looking, name the three checks.", "Check again next month. Nothing is stored."]),
+    { kind: "say", title: "Teach it back", prompt: "Say it aloud, or think it through on your own. The three checks are the backup date, the update, and the way back in. Then finish: “If an update is waiting and my backup isn’t finished, then I ...”", example: ["Example: “If an update is waiting and my backup isn’t finished, then I let it finish and update the same day.”"] },
+    end("practise the three checks with Priya’s made-up Mac. Checking your own device is up to you.", ["Recall, aloud or in your head: what are the three checks?", "Check again next month. Your practice answers aren’t saved."]),
   ],
   mission: { title: "Three checks", steps: [
-    "Choose one person to do this with, such as a friend or relative, and a day this week. Leave managed work devices alone.",
-    "Find the date of your last completed backup. If there is none, start one today, or ask someone to help you set one up.",
-    "Check whether an update is waiting. Do it this week, after a completed backup if you can.",
-    "Read your account provider’s recovery guide and note one way back in that does not need your usual phone. Write the route on paper and keep codes off this page.",
-    "Agree one if-then: “If an update is waiting, then I let my backup finish and update the same day.”",
+    "Practise first with Priya’s made-up Mac and phone. What would she check, and in what order? You can stop there.",
+    "If anyone is in immediate danger or someone is threatening violence, call 999 now. Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check.",
+    "If you choose to check your own device, do it in private, on one only you control. If your workplace manages it, ask the IT team instead.",
+    "Find the date of your last completed backup. If there is none, start one today, somewhere only you can open. The device maker’s help guide shows how.",
+    "Check whether an update is waiting. Let a running backup finish, then update the same day. If the backup fails or gets stuck, use the device maker’s help, and don’t put the update off for long.",
+    "In private, read your account provider’s recovery guide. Check you have one way back in that does not need your usual phone. Keep it, and any codes, to yourself.",
+    "Choose one if-then: “If an update is waiting, then I let my backup finish and update the same day.”",
   ], link: { href: "/guides/hacked-account-or-lost-phone", label: "Read: hacked account or lost phone" } },
-  talk: ["What would you lose if your device broke today?", "Who could you reach if your phone was gone?", "Facilitator: if they get it wrong, say “not yet, what would you check first?” Keep it light. Stop if anyone starts changing real settings without a completed backup."],
+  talk: ["What might Priya lose if her Mac broke today?", "How could Priya reach someone if her phone was gone?", "Facilitator: if they get it wrong, say “not yet, what would you check first?” Keep it light. Stay with Priya’s made-up Mac. Don’t ask to see anyone’s screen, backup or way back in. Real checks are private and up to them."],
 }, {
   id: "circular-recovery", title: "Spot a recovery circle", pillar: "setup", minutes: 7,
   summary: "After this, you can follow a recovery route step by step, without any passwords or codes, and spot when it loops back to the missing item.",
