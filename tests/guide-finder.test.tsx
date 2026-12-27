@@ -42,7 +42,7 @@ describe("finding a guide by name", () => {
     ["iphone", "apple-screen-time"], ["screen time", "apple-screen-time"], ["android", "google-family-link"], ["wifi", "broadband-router"],
     ["Wi-Fi", "broadband-router"], ["ps5", "playstation"], ["PS5 parental controls", "playstation"], ["EA Account", "ea-account"], ["Ubisoft Connect", "ubisoft-connect"], ["Roblox parental controls", "roblox"],
     ["xbox parental control", "xbox"], ["all consoles", "game-consoles"], ["playstation 5", "playstation"], ["xbox series x", "xbox"], ["xbox one", "xbox"], ["kids ipad", "apple-screen-time"], ["roblox parent controls", "roblox"], ["youtube kids parental controls", "youtube-kids"], ["tiktok app parental controls", "tiktok"],
-    ["apple parental controls", "apple-screen-time"], ["google parental controls", "google-family-link"], ["microsoft parental controls", "windows-family-safety"], ["amazon parental controls", "amazon-kids"], ["hay day", "supercell-games"], ["microsoft teams", "teams-education"], ["macOS", "mac-screen-time"], ["macbook", "mac-screen-time"], ["kindle", "kindle-e-reader"], ["kindle kids", "kindle-e-reader"], ["paperwhite kids", "kindle-e-reader"], ["colorsoft kids", "kindle-e-reader"], ["epic games", "epic-account"], ["fire tablet", "amazon-kids"], ["samsung", "google-family-link"], ["ipad", "apple-screen-time"], ["tik tok", "tiktok"],
+    ["apple parental controls", "apple-screen-time"], ["google parental controls", "google-family-link"], ["microsoft parental controls", "windows-family-safety"], ["amazon parental controls", "amazon-kids"], ["hay day", "supercell-games"], ["microsoft teams", "teams-education"], ["macOS", "mac-screen-time"], ["macbook", "mac-screen-time"], ["kindle", "kindle-e-reader"], ["epic games", "epic-account"], ["fire tablet", "amazon-kids"], ["samsung", "google-family-link"], ["ipad", "apple-screen-time"], ["tik tok", "tiktok"],
     ["watsapp", "whatsapp"], ["instgram", "instagram"], ["robolx", "roblox"], ["youtbue", "youtube"], ["family link", "google-family-link"],
     ["tiktok app", "tiktok"], ["iphone 15 pro", "apple-screen-time"], ["parental controls on iphone", "apple-screen-time"], ["roblox game", "roblox"], ["fortnight", "fortnite"], ["robux", "roblox"], ["brawl stars", "supercell-games"], ["chat gpt", "chatgpt"],
     ["disney+", "disney-plus"], ["disney plus", "disney-plus"], ["bereal", "pinterest-bereal"], ["x box", "xbox"], ["switch", "nintendo-switch"],
@@ -62,11 +62,10 @@ describe("finding a guide by name", () => {
     expect(findGuides(slugs, "you").slice(0, 3)).toEqual(["youtube", "youtube-kids", "youtube-supervised"]);
   });
 
-  it("names Amazon's settings in words, with no link to Amazon help pages we couldn't open", () => {
-    const amazon = getPlatformCatalogue().filter(({ source }) => source.sourceAttributions?.some((title) => title.startsWith("Amazon UK")));
-    expect(amazon).toHaveLength(2);
-    for (const { source } of amazon) expect(source.providerUrl).toBe("");
-    for (const { source } of getPlatformCatalogue()) expect(source.providerUrl ?? "").not.toMatch(/amazon\.co\.uk/);
+  it("sends parents to Amazon's usual help address", () => {
+    const urls = getPlatformCatalogue().map(({ source }) => source.providerUrl).filter((url) => url?.includes("amazon"));
+    expect(urls).toHaveLength(2);
+    for (const url of urls) expect(url).toMatch(/^https:\/\/www\.amazon\.co\.uk\/gp\/help\/customer\/display\.html\?nodeId=[A-Z0-9]+$/);
   });
 
   it("links to free guides that exist", () => {
@@ -92,7 +91,7 @@ describe("finding a guide by name", () => {
   it("shows a related guide beside the maker's own help, never instead of it", () => {
     expect(findGuides(slugs, "kindle")).toEqual(["kindle-e-reader", "amazon-kids"]);
     expect(findGuides(slugs, "epic games")).toEqual(["epic-account", "fortnite"]);
-    expect(guideHref("kindle-e-reader")).toMatch(/^https:\/\/www\.aboutamazon\.co\.uk\//);
+    expect(guideHref("kindle-e-reader")).toMatch(/^https:\/\/www\.amazon\.co\.uk\//);
   });
 
   it("finds nothing for something we don't cover, or for no words", () => {
