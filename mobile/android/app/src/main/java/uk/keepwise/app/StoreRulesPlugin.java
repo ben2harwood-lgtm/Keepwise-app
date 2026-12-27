@@ -32,7 +32,10 @@ import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.ActivityCallback;
 import com.getcapacitor.annotation.CapacitorPlugin;
-import java.io.OutputStream;
+import android.database.Cursor;
+import android.provider.DocumentsContract;
+import java.io.FileOutputStream;
+import java.io.IOException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -429,7 +432,7 @@ public class StoreRulesPlugin extends Plugin {
         PluginCall call = saving;
         saving = null;
         // The activity was rebuilt while the picker was open, so its save is gone: write nothing. The chosen
-        // document is left alone (it may be an existing file the person chose to overwrite).
+        // document is left alone.
         if (call == null) return;
         if (result.getResultCode() == Activity.RESULT_CANCELED) {
             JSObject response = new JSObject();
@@ -444,24 +447,9 @@ public class StoreRulesPlugin extends Plugin {
         saving = call;
         ContentResolver resolver = getContext().getContentResolver();
         fileWriter.execute(() -> {
-            boolean written = false;
-            try {
-                byte[] bytes = StoreRules.decodeFile(call.getString("base64"));
-                call.getData().remove("base64");
-                if (bytes != null) {
-                    try (OutputStream out = resolver.openOutputStream(target, "wt")) {
-                        if (out != null) {
-                            out.write(bytes);
-                            written = true;
-                        }
-                    }
-                }
-            } catch (Exception | OutOfMemoryError e) {
-                written = false;
-            }
-            // On failure nothing is deleted: the picker can return an existing file the person chose to replace,
-            // and the app can't tell that apart from a new one. The call just rejects.
-            boolean done = written;
+            String base64 = call.getString("base64");
+            call.getData().remove("base64");
+            boolean done = writeNewDocument(resolver, target, base64);
             getActivity().runOnUiThread(() -> {
                 if (saving == call) saving = null;
                 if (done) {
@@ -469,10 +457,58 @@ public class StoreRulesPlugin extends Plugin {
                     response.put("outcome", "shared");
                     call.resolve(response);
                 } else {
-                    call.reject("Save failed");
+                    call.reject("failed");
                 }
             });
         });
+    }
+
+    /**
+     * J08-1: writes only into a new, empty document, so an existing backup is never truncated or overwritten (the
+     * picker can hand back an existing file). Opened with "w", never "wt". On a failed write the provider is told
+     * (closeWithError, where it supports it) and the call fails; nothing is deleted. Worker thread only.
+     */
+    private static boolean writeNewDocument(ContentResolver resolver, Uri target, String base64) {
+        if (!StoreRules.isFreshDocument(documentSize(resolver, target))) return false;
+        byte[] bytes;
+        try {
+            bytes = StoreRules.decodeFile(base64);
+        } catch (OutOfMemoryError e) {
+            bytes = null;
+        }
+        if (bytes == null) return false;
+        ParcelFileDescriptor file = null;
+        boolean written = false;
+        try {
+            file = resolver.openFileDescriptor(target, "w");
+            if (file != null) {
+                // Not closed itself: the descriptor stays owned by `file`, which is closed (or closed with an error) below.
+                FileOutputStream out = new FileOutputStream(file.getFileDescriptor());
+                out.write(bytes);
+                out.flush();
+                written = true;
+            }
+        } catch (Exception | OutOfMemoryError e) {
+            written = false;
+        }
+        if (file == null) return false;
+        try {
+            if (written) file.close();
+            else file.closeWithError("Save failed");
+        } catch (IOException e) {
+            written = false;
+        }
+        return written;
+    }
+
+    /** The document's size in bytes, or null if the provider doesn't say. */
+    private static Long documentSize(ContentResolver resolver, Uri target) {
+        try (Cursor cursor = resolver.query(target, new String[] { DocumentsContract.Document.COLUMN_SIZE }, null, null, null)) {
+            if (cursor == null || !cursor.moveToFirst() || cursor.isNull(0)) return null;
+            return cursor.getLong(0);
+        } catch (RuntimeException e) {
+            return null;
+        }
     }
 
     /** Prints the page on screen with the system print sheet. Creates no file of its own. */

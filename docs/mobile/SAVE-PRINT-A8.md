@@ -34,9 +34,7 @@ One sheet at a time: a second save or print while one is open rejects with "busy
   swept on start and whenever the app becomes active, never while a sheet is open. On iPad the sheet points at the
   middle of the page. Print uses the system print sheet with the page itself; no file.
 - **Android.** Only the system "save to" picker (`ACTION_CREATE_DOCUMENT`). No temporary file, no FileProvider: the
-  base64 is decoded only after a place is chosen, written straight there (truncating, so replacing a larger file
-  leaves no old tail), then dropped. Nothing is ever deleted: the picker may return an existing file the person chose
-  to replace. If the app is killed while the picker is open, the save is lost and nothing is written later. Print uses the system print sheet with
+  base64 is decoded only after a place is chosen, written straight there, then dropped. A failed save may leave an empty or incomplete file. Keep your previous backup until you have checked the new one. If the app is killed while the picker is open, the save is lost and nothing is written later. Print uses the system print sheet with
   the page itself; no file.
 
 ## Manual device test (both apps)
@@ -47,8 +45,7 @@ Use a signed-in member on the KeepWise site, with the web side's save and print 
    then Mail. Android: pick a Downloads folder, then Drive. Expect "shared"; the file opens with the right content.
 2. **Cancelled.** Open the sheet or picker and close it without choosing. Expect "cancelled"; no "saved" message.
    iPhone: open an extension (for example Mail), cancel it, then pick Save to Files: expect "shared".
-3. **Failed.** Android: save to a provider that refuses writes (or with no space). Expect a rejection. Also replace a
-   larger existing backup with a smaller one: the result must open cleanly (no old tail). iPhone: start a share to an extension and make it fail; expect "cancelled" or a rejection.
+3. **Failed.** Android: save to a provider that refuses writes (or with no space). Expect a rejection. iPhone: start a share to an extension and make it fail; expect "cancelled" or a rejection.
 4. **Busy.** Tap save twice quickly, or print while a save sheet is open. The second rejects with "busy".
 5. **Kill and relaunch.** Open the sheet or picker, then kill the app from the app switcher and open it again.
    iPhone: `tmp/KeepWiseFiles` is gone (check with the Xcode container download or the Files debug build).

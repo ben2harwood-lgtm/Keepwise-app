@@ -149,4 +149,14 @@ public class StoreRulesTest {
             assertNull(String.valueOf(value), StoreRules.decodeFile(value));
         }
     }
+
+    @Test
+    public void savesOnlyIntoANewEmptyDocument() {
+        assertTrue(StoreRules.isFreshDocument(0L));
+        // An existing backup (anything in it) is never truncated or overwritten.
+        assertFalse(StoreRules.isFreshDocument(1L));
+        assertFalse(StoreRules.isFreshDocument(4096L));
+        // A provider that won't say how big the file is: not known to be new, so not written.
+        assertFalse(StoreRules.isFreshDocument(null));
+    }
 }

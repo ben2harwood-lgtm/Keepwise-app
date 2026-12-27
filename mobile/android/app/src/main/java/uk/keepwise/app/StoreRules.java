@@ -124,4 +124,12 @@ final class StoreRules {
             return null;
         }
     }
+
+    /**
+     * J08-1: the save writes only into a document that is new and empty. The picker can hand back an existing file;
+     * one with anything in it (or whose size the provider won't say) is never written over.
+     */
+    static boolean isFreshDocument(Long size) {
+        return size != null && size == 0L;
+    }
 }
