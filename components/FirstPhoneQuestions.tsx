@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { changeAnswers, readAnswers } from "../lib/first-phone/browser";
+import { changeAnswers, readAnswers, startingRecord } from "../lib/first-phone/browser";
 import React, { useEffect, useReducer, useRef, useState } from "react";
 import { OFFLINE_QUESTIONS } from "./OfflineNote";
 import {
@@ -239,10 +239,14 @@ export function FirstPhoneQuestions() {
     dispatch(action);
   }
 
+  // The kept answers this parent began from. Only those may be replaced at the end.
+  const started = useRef<string | null>(null);
+
   // Start from the answers already kept on this device, if there are any.
   useEffect(() => {
     try {
       const saved = readAnswers();
+      started.current = startingRecord();
       if (saved) dispatch({ type: "restore", choices: saved });
     } catch {
       // Blocked storage does not prevent making a temporary plan.
@@ -260,7 +264,7 @@ export function FirstPhoneQuestions() {
 
   function finish(choices: FirstPhoneChoices) {
     try {
-      changeAnswers(choices);
+      changeAnswers(choices, started.current);
     } catch {
       // The answers are still available in memory when storage is blocked.
     }

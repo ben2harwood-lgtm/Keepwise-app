@@ -84,6 +84,39 @@ describe("Restoring a household copy keeps first-phone answers kept on this devi
     expect(data.has(STORAGE_KEY)).toBe(false);
     expect(answers.readAnswers()).toBeNull();
   });
+
+  it("changes nothing when the browser won't say what is kept (roll-6 J01-2)", async () => {
+    const { answers, member } = await modules();
+    answers.setAnswers(kept, true);
+    const before = new Map(data);
+    const get = window.localStorage.getItem;
+    window.localStorage.getItem = () => { throw new Error("blocked"); };
+    expect(() => member.restoreBackup({ ...emptyBackup(schema), choices: other }, schema)).toThrow("blocked");
+    window.localStorage.getItem = get;
+    expect(data).toEqual(before);
+    expect(answers.readAnswers()).toEqual(kept);
+  });
+
+  it("puts everything back when a removal does nothing (roll-6 J01-3)", async () => {
+    const { answers, member } = await modules();
+    answers.setAnswers(kept, true);
+    data.set(PROGRESS_KEY, JSON.stringify({ version: 2, activeStage: "today", completed: {} }));
+    const before = new Map(data);
+    window.localStorage.removeItem = (k) => { if (k !== STORAGE_KEY) data.delete(k); };
+    expect(() => member.restoreBackup(emptyBackup(schema), schema, { clear: true })).toThrow("did not change");
+    expect(data).toEqual(before);
+    expect(answers.readAnswers()).toEqual(kept);
+  });
+
+  it("says so when putting things back fails too (roll-6 J01-3)", async () => {
+    const { answers, member } = await modules();
+    answers.setAnswers(kept, true);
+    let writes = 0;
+    const set = window.localStorage.setItem;
+    window.localStorage.setItem = (k, v) => { if (++writes > 1) throw new Error("full"); set(k, v); };
+    window.localStorage.removeItem = (k) => { data.delete(k); if (k === STORAGE_KEY) throw new Error("blocked"); };
+    expect(() => member.restoreBackup(emptyBackup(schema), schema, { clear: true })).toThrow(member.NotPutBack);
+  });
 });
 
 describe("The restore preview stays truthful while answers are kept here (review, 25 Dec)", () => {

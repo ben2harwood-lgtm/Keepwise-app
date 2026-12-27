@@ -41,13 +41,26 @@ Our inbox isn't an emergency service, and the notice says so. We don't investiga
 **Our legal reason.** A legal duty where one applies. Otherwise the recognised legitimate interest in safeguarding children and adults at risk, or
 vital interests, where sharing is needed to protect someone's life.
 
-For sensitive details, the condition is Schedule 1, paragraph 18 of the Data Protection Act 2018. We use the safeguarding condition only where necessary to protect a child or a qualifying adult at risk, necessary for substantial public interest, and consent cannot be given, cannot reasonably be obtained or would undermine protection. We record the reason and have the required policy document in place. An adult qualifies only if they need care and support, are at risk of neglect or harm, and can't protect themselves because of those needs. This section is
-that policy document. If sensitive details are needed for a legal claim, we rely on the legal claims condition. Otherwise we delete them, or obtain explicit consent before
+For sensitive details, the condition is Schedule 1, paragraph 18 of the Data Protection Act 2018. We use the safeguarding condition only where necessary to protect a child or a qualifying adult at risk, necessary for substantial public interest, and consent cannot be given, cannot reasonably be obtained or would undermine protection. We record the reason and have the required policy document in place. An adult qualifies where we have reasonable cause to suspect that they need care and support, that they are experiencing or at risk of neglect or harm, and that they can't protect themselves because of those needs. We act on that suspicion and don't wait for proof. This section is
+that policy document, with the table below. If sensitive details are needed for a legal claim, we rely on the legal claims condition. Otherwise we delete them, or obtain explicit consent before
 using them. If a message names someone who may have committed an offence, record only what the police or children's services need, pass it on, and don't use it for anything else.
 Paragraph 18 also has to apply to that information.
 
 How long we keep these records depends on any continuing risk, the need for follow-up, any investigation or legal claim and any legal duty. Look at each one at the monthly clear-out,
-and delete it when none of those applies. Review this section every year.
+and delete it when none of those applies. Review this section every year. Keep it, and every
+older version, for six months after we stop handling this kind of information.
+
+**How we keep to each principle.** This applies to every safeguarding record.
+
+| Principle | What we do |
+| --- | --- |
+| Lawful, fair and open | Use the legal reasons above and write down which one applied. The privacy notice says that we may share information when someone could be in danger. We tell the person what we did, unless that could put someone at risk |
+| Used for one purpose | Protect the person, or answer the police, children's services or a court. Never for anything else |
+| Only what's needed | Note who told us, when, the worry in as few words as possible, what we shared, with whom and why. No pictures and no copies of a whole conversation. If someone sends a sexual picture of a child, don't open, copy or forward it. Call the police and do what they say |
+| Accurate | Write "they told us" for something a person said, and keep it apart from what we know ourselves. Never write that someone committed an offence unless a court has decided it. If a detail is wrong, correct it the same day, with the date and what changed, and tell anyone we shared it with. If someone disputes it, note that beside the record |
+| Kept no longer than needed | Look at each record at the monthly clear-out. We expect most to go within 12 months of the last contact. Keeping one longer needs a written reason and a date to look again |
+| Kept secure | One folder that only Ben can open, or the stand-in while they stand in, on an account with a strong password and a second sign-in step. Record each time the stand-in opens it, and take the access away afterwards. Share by phone, or by the secure route the police or the council give us. Check the number on their official website first. Nothing in chat apps, on paper or in a shared document |
+| Able to show it | Keep a dated list of decisions, corrections and deletions, with no detail about the worry itself. Ben checks it at each clear-out |
 
 ## Information about someone who didn't write to us
 
@@ -80,7 +93,7 @@ say that the guides are free to read without an account, and don't ask for proof
 | Account, sign-in codes and a free year | The agreement with the adult | Nothing works without an email address. Children have no accounts |
 | Email delivery records | Legitimate interests | Shows whether an email arrived. Kept with the account and deleted with it |
 | Inviting Founding Families to give feedback, and using their replies | Legitimate interests, for improving KeepWise. It isn't marketing, so those emails never sell anything | We need to hear what doesn't work, and asking is the only way. At most three short emails, only to adults who joined. They can say no at the start or later, and keep the free year |
-| Resend's list of addresses it can't send to | Legitimate interests, for reliable email | It stops emails to an address that refused them. We remove the entry when the person asks us to start again, after checking who is asking, and whenever an account is deleted by email |
+| Resend's list of addresses it can't send to | Legitimate interests, for reliable email | It stops emails to an address that refused them. We remove the entry when the person asks us to start again, after checking who is asking, and whenever an account is deleted, by email or automatically. For automatic deletion, compare the list with our live accounts at each monthly clear-out and remove every address that no longer has one |
 | Safeguarding records | Legal duty, the recognised legitimate interest in safeguarding, or vital interests | See "Someone may be in danger". At each monthly clear-out, look at every safeguarding record. Keep it only while there is a continuing risk, follow-up still to do, an investigation or legal claim, or a legal duty. Otherwise delete it, and write down that you did and why |
 | Quotes | Permission | Asked for each quote, with the words, the place and how long |
 | Reminder emails | Permission | Not offered yet |

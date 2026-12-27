@@ -17,7 +17,7 @@ import { fileDone } from "../lib/files/output";
 import { copyIsOlder } from "../lib/member/copy-date";
 import { formatDay } from "../lib/first-phone/assemble";
 import { keptOnDevice } from "../lib/first-phone/browser";
-import { MEMBER_CHANGE_EVENT, downloadBackup, readBackup, restoreBackup, updateMember } from "../lib/member/browser";
+import { MEMBER_CHANGE_EVENT, NotPutBack, downloadBackup, readBackup, restoreBackup, updateMember } from "../lib/member/browser";
 import { recordBackup } from "../lib/household/storage-keep";
 import { deleteRecords } from "../features/something-happened/browser";
 import { INCIDENT_KEYS } from "../features/something-happened/key";
@@ -27,6 +27,10 @@ import { COPY_ALSO, COPY_HOLDS, COPY_OTHERS, COPY_PARTS, PRACTICE_NONE, PRACTICE
 
 type ClearScope = "all" | "map";
 
+/** A failed restore changes nothing, unless putting things back failed too. Then the parent is told to look. */
+const restoreProblem = (error: unknown) => (error instanceof NotPutBack
+  ? "Could not restore the file. We couldn’t verify your previous data. Reload to check your saved choices."
+  : "Could not restore the file. Check that browser storage is available.");
 function hasIncidents() {
   try { return INCIDENT_KEYS.some((key) => window.localStorage.getItem(key) !== null); } catch { return false; }
 }
@@ -294,7 +298,7 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
               setOverwriteAsked(false);
               setMessage("Download ready to preview.");
             } else if (!await refusedWhileSharing() && sequence === selection.current) applyBackup(parsed);
-          } catch { if (sequence === selection.current) setMessage("Could not restore the file. Check that browser storage is available."); }
+          } catch (error) { if (sequence === selection.current) setMessage(restoreProblem(error)); }
         }} />
       </label>
       {pendingBackup && <div>
@@ -317,7 +321,7 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
             }
           }
           try { applyBackup(pendingBackup); }
-          catch { setMessage("Could not restore the file. Check that browser storage is available."); }
+          catch (error) { setMessage(restoreProblem(error)); }
         }}>Replace saved choices</button>{" "}
         <button type="button" style={memberButton} className="button button-secondary" onClick={() => {
           setPendingBackup(null); setMessage("Preview closed.");
