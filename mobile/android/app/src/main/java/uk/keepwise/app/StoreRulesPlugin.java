@@ -26,6 +26,7 @@ import android.webkit.WebView;
 import androidx.activity.result.ActivityResult;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.webkit.WebViewFeature;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -392,9 +393,30 @@ public class StoreRulesPlugin extends Plugin {
 
     private boolean sheetOpen() { return saving != null || printing != null; }
 
+    /**
+     * J08-3: plugin calls can only have come from the main frame of an allowed origin. Capacitor delivers them that
+     * way only through the WebMessageListener bridge (it drops sub-frame messages and checks the sender's origin).
+     * The older JavascriptInterface bridge is reachable from every frame and says nothing about the sender, so save
+     * and print are refused there.
+     */
+    private boolean mainFrameOnlyBridge() {
+        return WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER) &&
+            !getBridge().getConfig().isUsingLegacyBridge();
+    }
+
+    /** J08-3: the app is covered, the lock screen is up or on its way, or a locked page is on screen. UI thread. */
+    private boolean filesBlocked() {
+        return away || awaitingLockPage || prompt != null || view().getVisibility() != View.VISIBLE || lockedHere();
+    }
+
+    /** Save and print may start: main-frame bridge, the KeepWise site on screen, nothing locked or covered. */
+    private boolean filesAllowed() {
+        return mainFrameOnlyBridge() && onKeepWiseSite() && !filesBlocked();
+    }
+
     @PluginMethod public void fileSupport(PluginCall call) {
         getActivity().runOnUiThread(() -> {
-            if (!onKeepWiseSite()) { call.reject("Not available here"); return; }
+            if (!mainFrameOnlyBridge() || !onKeepWiseSite()) { call.reject("unavailable"); return; }
             JSObject response = new JSObject();
             response.put("save", true);
             response.put("print", true);
@@ -408,7 +430,7 @@ public class StoreRulesPlugin extends Plugin {
      */
     @PluginMethod public void saveFile(PluginCall call) {
         getActivity().runOnUiThread(() -> {
-            if (!onKeepWiseSite()) { call.reject("Not available here"); return; }
+            if (!filesAllowed()) { call.reject("unavailable"); return; }
             if (sheetOpen()) { call.reject("busy"); return; }
             String name = call.getString("name");
             String type = StoreRules.fileMimeType(name, call.getString("type"));
@@ -514,7 +536,7 @@ public class StoreRulesPlugin extends Plugin {
     /** Prints the page on screen with the system print sheet. Creates no file of its own. */
     @PluginMethod public void print(PluginCall call) {
         getActivity().runOnUiThread(() -> {
-            if (!onKeepWiseSite()) { call.reject("Not available here"); return; }
+            if (!filesAllowed()) { call.reject("unavailable"); return; }
             if (sheetOpen()) { call.reject("busy"); return; }
             PrintManager manager = getContext().getSystemService(PrintManager.class);
             if (manager == null) { call.reject("Print unavailable"); return; }

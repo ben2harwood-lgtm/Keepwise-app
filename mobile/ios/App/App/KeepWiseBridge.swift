@@ -28,6 +28,8 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     override func capacitorDidLoad() {
         super.capacitorDidLoad()
         bridge?.registerPluginInstance(rules)
+        // A8 (J08-3): save and print only from the main frame on the KeepWise site.
+        if let capacitor = bridge as? CapacitorBridge { FileCallGate.install(on: capacitor, site: site) }
     }
 
     /// A6: sign-in that stays. The site's sign-in cookie lives in the persistent default store, so it survives the
@@ -558,6 +560,14 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
         pending = nil
         guard let view = bridge?.webView else { return }
         view.isHidden = covered || (HouseholdLock.requiresUnlock(view.url) && !session.unlocked && enabled)
+    }
+
+    /// A8 (J08-3): no save or print while the app is covered, the lock screen is up or on its way, an unlock
+    /// prompt is open, or a locked page is on screen.
+    var filesBlocked: Bool {
+        guard let view = bridge?.webView else { return true }
+        return covered || awaitingLockPage || prompt != nil || view.isHidden ||
+            (HouseholdLock.requiresUnlock(view.url) && !session.unlocked && enabled)
     }
 
     func cover() {

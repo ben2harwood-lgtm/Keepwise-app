@@ -27,6 +27,21 @@ enum FileRules {
         return failed ? .failed : .cancelled
     }
 
+    /// J08-3: the StoreRules calls that only the KeepWise site's own main frame may make.
+    static func isGuardedCall(plugin: String?, method: String?) -> Bool {
+        plugin == "StoreRules" && (method == "saveFile" || method == "print" || method == "fileSupport")
+    }
+
+    /// J08-3: a bridge message came from the main frame, and that frame's origin is exactly the KeepWise site
+    /// (scheme, host and port; WebKit gives port 0 for the default port).
+    static func trustedSender(mainFrame: Bool, scheme: String, host: String, port: Int, site: String?) -> Bool {
+        guard mainFrame, let site, let url = URL(string: site), let siteScheme = url.scheme, let siteHost = url.host else {
+            return false
+        }
+        return scheme.lowercased() == siteScheme.lowercased() && host.lowercased() == siteHost.lowercased() &&
+            port == (url.port ?? 0)
+    }
+
     /// The page is on the KeepWise site: the site half of householdUnlocked's check.
     static func isSite(_ page: URL?, site: String?) -> Bool {
         guard let page, let site, !site.isEmpty else { return false }
@@ -136,13 +151,61 @@ final class FileSheets {
     }
 }
 
+/// J08-3: WebKit says which frame sent each bridge message, but Capacitor doesn't look. This sits in front of
+/// Capacitor's "bridge" message handler: save, print and fileSupport go through only from the main frame on the
+/// KeepWise site. A sub-frame's call is dropped (no Capacitor runs there to answer); the main frame on any other
+/// origin gets "unavailable". Everything else is passed to Capacitor unchanged.
+final class FileCallGate: NSObject, WKScriptMessageHandler {
+    private static let name = "bridge"
+    private weak var inner: WebViewDelegationHandler?
+    private weak var bridge: CapacitorBridge?
+    private let site: String?
+
+    private init(inner: WebViewDelegationHandler, bridge: CapacitorBridge, site: String?) {
+        self.inner = inner
+        self.bridge = bridge
+        self.site = site
+    }
+
+    static func install(on bridge: CapacitorBridge, site: String?) {
+        let handler = bridge.webViewDelegationHandler
+        let controller = handler.contentController
+        controller.removeScriptMessageHandler(forName: name)
+        controller.add(FileCallGate(inner: handler, bridge: bridge, site: site), name: name)
+    }
+
+    func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
+        if let body = message.body as? [String: Any], (body["type"] as? String) == "message",
+           FileRules.isGuardedCall(plugin: body["pluginId"] as? String, method: body["methodName"] as? String) {
+            let frame = message.frameInfo
+            let origin = frame.securityOrigin
+            guard FileRules.trustedSender(mainFrame: frame.isMainFrame, scheme: origin.protocol, host: origin.host,
+                                          port: origin.port, site: site) else {
+                if frame.isMainFrame { refuse(body) }
+                return
+            }
+        }
+        inner?.userContentController(controller, didReceive: message)
+    }
+
+    private func refuse(_ body: [String: Any]) {
+        guard let id = body["callbackId"] as? String, let plugin = body["pluginId"] as? String,
+              let method = body["methodName"] as? String else { return }
+        let reply: [String: Any] = ["callbackId": id, "pluginId": plugin, "methodName": method, "success": false,
+                                    "error": ["message": "unavailable"]]
+        guard let data = try? JSONSerialization.data(withJSONObject: reply),
+              let json = String(data: data, encoding: .utf8) else { return }
+        bridge?.eval(js: "window.Capacitor.fromNative(\(json))")
+    }
+}
+
 extension StoreRulesPlugin {
     private var keepWiseSite: String? { Bundle.main.object(forInfoDictionaryKey: "KWSite") as? String }
 
     @objc func fileSupport(_ call: CAPPluginCall) {
         DispatchQueue.main.async {
             guard FileRules.isSite(self.bridge?.webView?.url, site: self.keepWiseSite) else {
-                return call.reject("Not available here")
+                return call.reject("unavailable")
             }
             call.resolve(["save": true, "print": true])
         }
@@ -152,8 +215,9 @@ extension StoreRulesPlugin {
     @objc func saveFile(_ call: CAPPluginCall) {
         DispatchQueue.main.async {
             guard let webView = self.bridge?.webView, let presenter = self.bridge?.viewController,
-                  presenter.viewIfLoaded?.window != nil, FileRules.isSite(webView.url, site: self.keepWiseSite) else {
-                return call.reject("Not available here")
+                  presenter.viewIfLoaded?.window != nil, FileRules.isSite(webView.url, site: self.keepWiseSite),
+                  !self.filesBlocked else {
+                return call.reject("unavailable")
             }
             guard let name = call.getString("name"), FileRules.mimeType(name: name, type: call.getString("type")) != nil,
                   FileRules.base64Size(call.getString("base64")) != nil else {
@@ -208,8 +272,9 @@ extension StoreRulesPlugin {
     /// Prints the page on screen with the system print sheet. Creates no file.
     @objc func print(_ call: CAPPluginCall) {
         DispatchQueue.main.async {
-            guard let webView = self.bridge?.webView, FileRules.isSite(webView.url, site: self.keepWiseSite) else {
-                return call.reject("Not available here")
+            guard let webView = self.bridge?.webView, FileRules.isSite(webView.url, site: self.keepWiseSite),
+                  !self.filesBlocked else {
+                return call.reject("unavailable")
             }
             guard UIPrintInteractionController.isPrintingAvailable else { return call.reject("Print unavailable") }
             guard self.bridge?.viewController?.presentedViewController == nil, FileSheets.shared.claim() else {

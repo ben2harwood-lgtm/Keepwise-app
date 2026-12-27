@@ -69,6 +69,30 @@ final class FileRulesTests: XCTestCase {
         XCTAssertFalse(FileRules.isSite(URL(string: "https://keepwise.uk/"), site: nil))
     }
 
+    func testOnlyTheSiteMainFrameMayCallSaveOrPrint() {
+        let site = "https://keepwise.uk"
+        XCTAssertTrue(FileRules.trustedSender(mainFrame: true, scheme: "https", host: "keepwise.uk", port: 0, site: site))
+        XCTAssertTrue(FileRules.trustedSender(mainFrame: true, scheme: "HTTPS", host: "KeepWise.UK", port: 0, site: site))
+        // A frame inside the site's page, even one on the site itself.
+        XCTAssertFalse(FileRules.trustedSender(mainFrame: false, scheme: "https", host: "keepwise.uk", port: 0, site: site))
+        XCTAssertFalse(FileRules.trustedSender(mainFrame: false, scheme: "https", host: "ads.example", port: 0, site: site))
+        // The main frame on anything else: bundled pages, look-alike hosts, other schemes or ports.
+        XCTAssertFalse(FileRules.trustedSender(mainFrame: true, scheme: "capacitor", host: "localhost", port: 0, site: site))
+        XCTAssertFalse(FileRules.trustedSender(mainFrame: true, scheme: "https", host: "www.keepwise.uk", port: 0, site: site))
+        XCTAssertFalse(FileRules.trustedSender(mainFrame: true, scheme: "https", host: "keepwise.uk.example", port: 0, site: site))
+        XCTAssertFalse(FileRules.trustedSender(mainFrame: true, scheme: "http", host: "keepwise.uk", port: 0, site: site))
+        XCTAssertFalse(FileRules.trustedSender(mainFrame: true, scheme: "https", host: "keepwise.uk", port: 8443, site: site))
+        XCTAssertFalse(FileRules.trustedSender(mainFrame: true, scheme: "https", host: "keepwise.uk", port: 0, site: nil))
+        XCTAssertFalse(FileRules.trustedSender(mainFrame: true, scheme: "https", host: "keepwise.uk", port: 0, site: ""))
+        // Only save, print and fileSupport are gated; the rest of the bridge is untouched.
+        XCTAssertTrue(FileRules.isGuardedCall(plugin: "StoreRules", method: "saveFile"))
+        XCTAssertTrue(FileRules.isGuardedCall(plugin: "StoreRules", method: "print"))
+        XCTAssertTrue(FileRules.isGuardedCall(plugin: "StoreRules", method: "fileSupport"))
+        XCTAssertFalse(FileRules.isGuardedCall(plugin: "StoreRules", method: "openEmergency"))
+        XCTAssertFalse(FileRules.isGuardedCall(plugin: "Other", method: "saveFile"))
+        XCTAssertFalse(FileRules.isGuardedCall(plugin: nil, method: nil))
+    }
+
     func testTemporaryFolderIsEmptiedAndNeverSweptWhileOpen() throws {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent("FileRulesTests-" + UUID().uuidString)
         let sheets = FileSheets(root: root)
