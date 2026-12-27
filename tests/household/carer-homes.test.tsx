@@ -4,7 +4,7 @@ import { CARER_SAFETY, CarerBrief, SharedRules, TWO_HOMES_SAFETY } from "../../c
 import { Glance } from "../../components/household/HouseholdGlance";
 import { MapHome } from "../../components/household/MapHome";
 import { ViewerProvider } from "../../components/household/viewer";
-import { CARER_HEADING, GIVER, carerBrief, sharedRules, sheetLines, twoHomeChildren } from "../../lib/household/carer";
+import { CARER_HEADING, GIVER, carerBrief, defaultPicks, sharedRules, sheetLines, twoHomeChildren } from "../../lib/household/carer";
 import {
   MARKS_SLICE, MAX_MAP_CHARS, SLICE, joinHousehold, markDone, portableMap, readHouseholdMap, readHouseholdMarks, setFamilyTime, setHomes,
   splitHousehold, startMap, toggleFree, updatePerson, type HouseholdMap, type PersonId,
@@ -90,6 +90,11 @@ describe("carer brief data", () => {
 
   it("names children as a carer reads them, and lists no adult from the map to call (Astra B04 J04-6)", () => {
     const brief = carerBrief(family(), day);
+    // The other adults are only offered in the screen-only picker, unticked (Astra B46 J13-B4, B47 J14-B6).
+    expect(brief.adults).toEqual([{ id: "p1", label: GIVER, giver: true },
+      { id: "p2", label: "Co-parent", giver: false }, { id: "p5", label: "Grandparent", giver: false }]);
+    expect(defaultPicks(brief)).toEqual(["p1"]);
+    expect(defaultPicks(carerBrief(family(), day, "p2"))).toEqual(["p2"]);
     // Being on the map says nothing about whether an adult is one to call: only the adult who printed it.
     expect(brief.ask).toEqual([GIVER]);
     expect(carerBrief(family(), day, "p2").ask).toEqual([GIVER]);
@@ -97,7 +102,7 @@ describe("carer brief data", () => {
       ["Child 1", "11 to 12", ["iPhone", "Nintendo Switch"], "the kitchen"],
       ["Child 2", "13 to 14", ["Android phone"], undefined],
     ]);
-    expect(JSON.stringify(brief)).not.toMatch(/"You"|your child|Co-parent|Grandparent/);
+    expect(JSON.stringify({ ...brief, adults: [] })).not.toMatch(/"You"|your child|Co-parent|Grandparent/);
   });
 
   it("never says whether a code word exists (Astra B04 J04-7)", () => {
@@ -168,7 +173,9 @@ describe("carer and two-home views", () => {
   it("puts 999 first, before any routine, and prints no names, numbers, code word status or call-back to a parent", () => {
     vi.stubEnv("KEEPWISE_DASHBOARD_COPY", CARER);
     const plain = (line: string) => line.replace(/[’‘]/g, "'");
-    const page = plain(brief(markDone(timed(family()), "codeword", 1, day)));
+    const whole = plain(brief(markDone(timed(family()), "codeword", 1, day)));
+    // What prints: from the kicker on. The picker above it is screen only (Astra B46, B47).
+    const page = whole.slice(whole.indexOf("Carer brief ·"));
     // J04-1: the first instruction under the title, before the phone rules and anything about calls.
     const first = page.indexOf(plain(CARER_SAFETY.first));
     expect(first).toBeGreaterThan(page.indexOf("While you're looking after the children"));
@@ -177,7 +184,8 @@ describe("carer and two-home views", () => {
     expect(page).toContain("Phones away by 8.30 pm.");
     expect(page).toContain(plain(CARER_SAFETY.morning) + " 7.15 am.");
     expect(page).toContain("The dinner table");
-    expect(page).toContain("Child 1 · Age 11 to 12 Devices: iPhone, Nintendo Switch Phone charges overnight in the kitchen.");
+    // No child is printed until the adult ticks them (Astra B46 J13-B5, B47 J14-B6; tests/household/carer-picks.test.tsx).
+    expect(page).not.toContain("Child 1 · Age");
     // J04-2, J04-7: one line for every family; no code word status.
     expect(page).toContain(plain(CARER_SAFETY.callsHeading) + " " + plain(CARER_SAFETY.calls));
     expect(page).not.toMatch(/We have a family code word|haven't agreed a family code word|call us back|Family code word/);
@@ -188,8 +196,8 @@ describe("carer and two-home views", () => {
     expect(page).toContain(`${GIVER} Write their name and number here`);
     expect(page).not.toMatch(/Co-parent|Grandparent/);
     // J04-8, J04-10: the privacy and printer notes, never "sends nothing".
-    expect(page).toContain(plain(CARER_SAFETY.privacy));
-    expect(page).toContain(plain(CARER_SAFETY.printer));
+    expect(whole).toContain(plain(CARER_SAFETY.privacy));
+    expect(whole).toContain(plain(CARER_SAFETY.printer));
     expect(page).not.toMatch(/sends nothing|one-page/);
     expect(page).toContain("You don't need to look through anyone's phone or messages.");
     expect(page).not.toMatch(/href=|https?:/);
@@ -198,13 +206,31 @@ describe("carer and two-home views", () => {
     expect(page).not.toMatch(/\bYou\b(?! don't| did the right thing)|your child/);
   });
 
+  it("leads with Ben's signed 999 line under Emergency, keeps the safeguarding lines in order, and adds Childline (Astra B46, B47)", () => {
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", CARER);
+    const plain = (line: string) => line.replace(/[’‘]/g, "'");
+    const page = plain(brief(timed(family())));
+    const signed = "If anyone is in immediate danger or someone is threatening violence, call 999 now.";
+    expect(CARER_SAFETY.first).toBe(signed);
+    expect(page).toContain("While you're looking after the children Emergency " + signed);
+    // One 999 instruction at the top: no second, older 999 line beside it.
+    expect(page).not.toMatch(/badly hurt|call 999 first|dangerously ill/);
+    // Nothing tells the carer to call the parent first; the disclosure line comes before the night route.
+    expect(page.indexOf(plain(CARER_SAFETY.tells))).toBeLessThan(page.indexOf(plain(CARER_SAFETY.night)));
+    expect(page).toContain("Regional Emergency Social Work Service on 0800 197 9995 at other times.");
+    expect(page).toContain("If you're under 19, you can call Childline free, any time, on 0800 1111, or chat at childline.org.uk.");
+    // One callback rule only.
+    expect(page.match(/number you already know is theirs/g)).toHaveLength(1);
+    expect(page).not.toMatch(/Unusual request\?|number in the message/);
+  });
+
   it("says tonight's time isn't shown when none is agreed, or while the times wording is closed (J04-11, J05-24)", () => {
     vi.stubEnv("KEEPWISE_DASHBOARD_COPY", CARER);
     const one = updatePerson(startMap({ adults: [], children: ["5-10"], older: [] }, day), "p2", { devices: [] });
     const page = brief(one);
     expect(page).toContain("While you're looking after our child");
     expect(page).toContain(CARER_SAFETY.noTime.replace(/’/g, "'"));
-    expect(page).toContain(CARER_SAFETY.noDevices);
+    // A child prints only once ticked; "No devices listed for this child." is checked in carer-picks.test.tsx.
     expect(page).not.toMatch(/No phone time is set|No devices on our map|Phone-free places|phones stay away until/);
     vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,w3-carer,carer-safety");
     const closed = brief(timed(family()));

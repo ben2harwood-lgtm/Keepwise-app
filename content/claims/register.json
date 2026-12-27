@@ -29711,10 +29711,10 @@
         "/library/household"
       ],
       "kind": "boundary",
-      "evidence": "Astra B04 J04-1 (26 Dec). components/household/CarerBrief.tsx (CARER_SAFETY); tests/household/carer-homes.test.tsx. Group carer-safety, which w3-carer and w3-two-homes need; closed, the brief stays closed as before. Astra's words; the first instruction under the title, before any routine or call-back line. Emergency and safeguarding wording: flagged for Ben's page.",
+      "evidence": "Withdrawn 27 Dec when the B46/B47 carer fixes were joined: the brief leads with Ben's signed 999 line (CLM-421-001, URGENT_LINE.signed) word for word instead, under the heading Emergency (CLM-422-258). Astra B04 J04-1 (26 Dec). components/household/CarerBrief.tsx (CARER_SAFETY); tests/household/carer-homes.test.tsx. Group carer-safety, which w3-carer and w3-two-homes need; closed, the brief stays closed as before. Astra's words; the first instruction under the title, before any routine or call-back line. Emergency and safeguarding wording: flagged for Ben's page.",
       "scope": "Adult-held carer brief, on screen or printed on its own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/carer-safety",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -29945,6 +29945,44 @@
         "Carers and other homes",
         "Open the carer brief",
         "Homes"
+      ]
+    },
+    {
+      "id": "CLM-422-255",
+      "wording": "If you’re under 19, you can call Childline free, any time, on 0800 1111, or chat at childline.org.uk.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/CarerBrief.tsx (CARER_SAFETY) and tests/household/carer-homes.test.tsx, carer-picks.test.tsx (Astra B46, B47, 26 Dec). Group carer-safety, which w3-carer and w3-two-homes need; closed, the brief stays closed as before. Child-safety wording: the shared Childline line, word for word (emergency-pages chosen words, helpline list), for a carer under 19, after the picture lines (B47 J14-B4). Flagged for Ben's page.",
+      "scope": "Adult-held carer brief, on screen or printed on its own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/carer-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-258",
+      "wording": "Tick only the adults the carer can contact tonight, and the children they’re looking after. Your ticks aren’t saved.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "components/household/CarerBrief.tsx (CARER_SAFETY) and tests/household/carer-homes.test.tsx, carer-picks.test.tsx (Astra B46, B47, 26 Dec). Group carer-safety, which w3-carer and w3-two-homes need; closed, the brief stays closed as before. Who goes on tonight's sheet (B46 J13-B4, J13-B5, B47 J14-B6): only the printing adult is ticked at first and no child; the ticks are React state only (no storage key) and never printed. lib/household/carer.ts defaultPicks. \"Emergency\" is the heading over Ben's signed 999 line (CLM-421-001), first on the sheet (B46 J13-B1, B47 J14-B2).",
+      "scope": "Adult-held carer brief, on screen or printed on its own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/carer-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Who goes on the sheet",
+        "Call first",
+        "Backup adult, if available",
+        "Emergency"
       ]
     },
     {

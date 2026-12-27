@@ -5,15 +5,16 @@
  * Adults write names and numbers on the printout by hand. The print itself goes wherever the adult's printer sends it.
  */
 import NextLink from "next/link";
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { approved } from "../../lib/household/copy";
-import { NIGHT_WORDS, carerBrief, sharedRules } from "../../lib/household/carer";
+import { NIGHT_WORDS, carerBrief, defaultPicks, sharedRules } from "../../lib/household/carer";
 import { NIGHTS } from "../../lib/household/routine";
-import type { HouseholdMap } from "../../lib/household/state";
+import type { HouseholdMap, PersonId } from "../../lib/household/state";
 import { servedPath } from "../../lib/release";
 import { spokenTime } from "./HouseholdGlance";
 import { useViewer } from "./viewer";
 import { printPage } from "../../lib/files/output";
+import { URGENT_LINE } from "../../lib/safety/line-fixes";
 import styles from "./household.module.css";
 
 const SHEET_HREF = "/library/tools/caregiver-sheet";
@@ -36,7 +37,13 @@ function useFocus() {
  * routine; the 101, children's services and picture lines are the shared words (emergency-pages chosen words, 26 Dec).
  */
 export const CARER_SAFETY = {
-  first: "Call 999 now if anyone is in immediate danger, a crime is happening now, or someone is seriously hurt or dangerously ill. Tell them where you are. Follow their instructions.",
+  /** Ben's signed 999 line (CLM-421-001, lib/safety/line-fixes.ts), word for word, first on the sheet (Astra B46, B47). */
+  first: URGENT_LINE.signed,
+  emergency: "Emergency",
+  childline: "If you’re under 19, you can call Childline free, any time, on 0800 1111, or chat at childline.org.uk.",
+  picksHeading: "Who goes on the sheet",
+  picks: "Tick only the adults the carer can contact tonight, and the children they’re looking after. Your ticks aren’t saved.",
+  blankRows: ["Call first", "Backup adult, if available"],
   callsHeading: "Unexpected calls and messages",
   calls: "If someone may be in immediate danger, call 999 yourself. For any other unusual request, hang up or stop replying. Don’t send money or give out details. Check with an adult you trust using a number you already know is theirs.",
   tells: "If a child tells you something worrying, listen. Say ‘You did the right thing telling me. It isn’t your fault. I need to tell someone who can help.’ Don’t promise to keep it secret. Don’t contact anyone who may be involved. Get help straight away, even if you can reach a parent.",
@@ -58,8 +65,16 @@ const briefDay = (day: string) => new Date(day + "T12:00:00Z").toLocaleDateStrin
 export function CarerBrief({ map, today, onClose }: { map: HouseholdMap; today: string; onClose: () => void }) {
   const { viewer } = useViewer(map);
   const top = useFocus();
-  if (!approved("w3-carer") || !approved("carer-safety")) return null;
   const brief = carerBrief(map, today, viewer);
+  // Who goes on tonight's sheet: on screen only, never saved or printed (Astra B46 J13-B4/B5, B47 J14-B6).
+  const [picked, setPicked] = useState<PersonId[]>(() => defaultPicks(brief));
+  if (!approved("w3-carer") || !approved("carer-safety")) return null;
+  const toggle = (id: PersonId) => setPicked((now) => now.includes(id) ? now.filter((p) => p !== id) : [...now, id]);
+  const adults = brief.adults.filter((a) => picked.includes(a.id));
+  const children = brief.children.filter((c) => picked.includes(c.id));
+  const pick = ({ id, label }: { id: PersonId; label: string }) => <label key={id} className={styles.briefPick}>
+    <input type="checkbox" checked={picked.includes(id)} onChange={() => toggle(id)} /> {label}
+  </label>;
   // A saved time shows only with its wording (group times); otherwise the brief says it isn't shown, never "not set".
   const times = approved("times");
   return <section className={styles.brief} data-carer-brief aria-labelledby="carer-title">
@@ -67,10 +82,19 @@ export function CarerBrief({ map, today, onClose }: { map: HouseholdMap; today: 
     <p className={`${styles.muted} ${styles.noPrint}`}>{CARER_SAFETY.privacy} Add names and numbers by hand once it’s printed.</p>
     <p className={`${styles.muted} ${styles.noPrint}`}>{CARER_SAFETY.contacts}</p>
     <p className={`${styles.muted} ${styles.noPrint}`}>{CARER_SAFETY.printer}</p>
+    <fieldset className={`${styles.briefPicks} ${styles.noPrint}`} data-carer-picks>
+      <legend className={styles.h3}>{CARER_SAFETY.picksHeading}</legend>
+      <p className={styles.briefLine}>{CARER_SAFETY.picks}</p>
+      {brief.adults.map(pick)}
+      {brief.children.map(pick)}
+    </fieldset>
     <p className={styles.briefKicker}>Carer brief · {NIGHT_WORDS[brief.night]} · {briefDay(today)}</p>
     <h2 id="carer-title" ref={top} tabIndex={-1} className={styles.briefTitle}>{brief.children.length > 1
       ? "While you’re looking after the children" : "While you’re looking after our child"}</h2>
-    <p className={styles.briefBig} data-carer-first>{CARER_SAFETY.first}</p>
+    <div className={styles.briefPart} data-carer-emergency>
+      <h3 className={styles.h3}>{CARER_SAFETY.emergency}</h3>
+      <p className={styles.briefBig} data-carer-first>{CARER_SAFETY.first}</p>
+    </div>
     <p className={styles.briefLine}>{CARER_SAFETY.intro} You don’t need to look through anyone’s phone or messages.</p>
 
     <div className={styles.briefPart}>
@@ -86,9 +110,9 @@ export function CarerBrief({ map, today, onClose }: { map: HouseholdMap; today: 
       <ul className={styles.briefList}>{brief.free.map((place) => <li key={place}>{place}</li>)}</ul>
     </div>}
 
-    {brief.children.length > 0 && <div className={styles.briefPart}>
-      <h3 className={styles.h3}>{brief.children.length > 1 ? "The children" : "Our child"}</h3>
-      <ul className={styles.briefList}>{brief.children.map((child) => <li key={child.id}>
+    {children.length > 0 && <div className={styles.briefPart}>
+      <h3 className={styles.h3}>{children.length > 1 ? "The children" : "Our child"}</h3>
+      <ul className={styles.briefList}>{children.map((child) => <li key={child.id}>
         <strong>{child.label}</strong> · Age {child.age}
         <br />{child.devices.length ? <>Devices: {child.devices.join(", ")}</> : CARER_SAFETY.noDevices}
         {child.charge && <><br />Phone charges overnight in {child.charge}.</>}
@@ -103,13 +127,14 @@ export function CarerBrief({ map, today, onClose }: { map: HouseholdMap; today: 
     <div className={styles.briefPart}>
       <h3 className={styles.h3}>Who to ask</h3>
       <dl className={styles.relativeNumbers}>
-        {brief.ask.map((label, i) => <div key={i}><dt>{label}</dt><dd><span className="visually-hidden">Write their name and number here</span></dd></div>)}
+        {(adults.length ? adults.map((a) => a.label) : CARER_SAFETY.blankRows).map((label, i) => <div key={i}><dt>{label}</dt><dd><span className="visually-hidden">Write their name and number here</span></dd></div>)}
       </dl>
     </div>
 
     <p className={styles.briefLine}>{CARER_SAFETY.tells}</p>
     <p className={styles.briefLine}>{CARER_SAFETY.night}</p>
     <p className={styles.briefLine}>{CARER_SAFETY.picture} {CARER_SAFETY.already}</p>
+    <p className={styles.briefLine}>{CARER_SAFETY.childline}</p>
   </section>;
 }
 

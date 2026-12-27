@@ -7,7 +7,7 @@
 import { AGE_BAND_LABELS, CHARGE_PLACES, DEVICES, FREE_PLACES } from "./catalogue";
 import type { ToolField } from "../member/types";
 import { modeOf, nightOf, type Night } from "./routine";
-import { OUTSIDE_VIEWER, personLabel, type HouseholdMap, type Person, type PersonId } from "./state";
+import { OUTSIDE_VIEWER, isViewer, personLabel, type HouseholdMap, type Person, type PersonId } from "./state";
 
 /** The kind of night, as the brief says it. */
 export const NIGHT_WORDS: Record<Night, string> = { school: "School night", weekend: "Weekend", holiday: "Holiday" };
@@ -19,6 +19,7 @@ export const SHEET = "caregiver-sheet";
 const agreed = (time: string | undefined) => time && time !== "not-decided" ? time : undefined;
 const chargePlace = (person: Person) => person.charge && person.charge !== "not-decided" ? CHARGE_PLACES[person.charge] : undefined;
 
+export type BriefAdult = { id: PersonId; label: string; giver: boolean };
 export type BriefChild = { id: PersonId; label: string; age: string; devices: string[]; charge?: string };
 
 /** Children as a carer reads them: "Child 1" or "The child", never the parent's "your child". */
@@ -38,8 +39,14 @@ function carerChildren(map: HouseholdMap): BriefChild[] {
  * adult who printed it only, with space to write others by hand: being on the map says nothing about whether an adult is
  * someone the carer should call, or is available (J04-6). Whether a code word exists is not printed (J04-7).
  */
-export function carerBrief(map: HouseholdMap, today: string, _viewer?: PersonId | null) {
+export function carerBrief(map: HouseholdMap, today: string, viewer?: PersonId | null) {
   const night = nightOf(today, modeOf(map));
+  // The adults on the map, the printing adult first, for the screen-only picker (Astra B46 J13-B4, B47 J14-B6). Only the
+  // printing adult is ticked at first (defaultPicks); the parent chooses anyone else. Never a child.
+  const grown = map.people.filter((p) => p.role !== "child");
+  const adults: BriefAdult[] = [...grown.filter((p) => isViewer(map, p, viewer)), ...grown.filter((p) => !isViewer(map, p, viewer))]
+    .map((p) => ({ id: p.id, giver: isViewer(map, p, viewer),
+      label: isViewer(map, p, viewer) ? GIVER : personLabel(map, p, p.role === "you" ? viewer : OUTSIDE_VIEWER) }));
   return {
     night,
     tonight: agreed(map.times?.[night]),
@@ -47,8 +54,16 @@ export function carerBrief(map: HouseholdMap, today: string, _viewer?: PersonId 
     free: (map.free ?? []).map((f) => FREE_PLACES[f]),
     children: carerChildren(map),
     ask: [GIVER],
+    adults,
   };
 }
+
+/**
+ * Who goes on tonight's printed sheet (Astra B46 J13-B4/B5, B47 J14-B6). Being on the map says neither that an adult
+ * may be contacted tonight nor that a child is in the carer's care, so only the printing adult is ticked at first and
+ * the children are left out until ticked. The ticks live only on screen and are never saved.
+ */
+export const defaultPicks = (brief: { adults: BriefAdult[] }): PersonId[] => brief.adults.filter((a) => a.giver).map((a) => a.id);
 
 /** Children marked as also spending time in another home. */
 export const twoHomeChildren = (map: HouseholdMap) => map.people.filter((p) => p.role === "child" && p.homes === "two");
