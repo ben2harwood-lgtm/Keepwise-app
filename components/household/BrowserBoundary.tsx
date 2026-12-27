@@ -76,6 +76,9 @@ export function BrowserGate({ children, checkAction }: Props) {
     let gone = false;
     let unwatch: (() => void) | undefined;
     let leaving = false;
+    // Whose page this is, and whether a sign-out in another tab has locked it.
+    let opened: Awaited<ReturnType<CheckSession>> = null;
+    let locked = false;
     let cancel: (() => void) | undefined;
     const timers = new Set<number>();
     const later = (run: () => void, ms: number) => { timers.add(window.setTimeout(run, ms)); };
@@ -125,9 +128,13 @@ export function BrowserGate({ children, checkAction }: Props) {
           const refused = window.localStorage.getItem(PENDING_KEY) === null;
           if (now === null) reload();
           else if (signedOutHere()) { if (over) reload(); else wait(started); }
-          // Still the same sign-in: it was refused, or it failed. What was typed here is kept.
-          else if (now && (over || refused)) { cover("other", false); askNow.current?.(); }
-          else if (over) reload();
+          else if (over || refused) {
+            // Refused or failed. Only the same adult's page, never locked, comes back, with what was typed here.
+            const same = now && opened && !locked && now.owner === opened.owner && now.member === opened.member &&
+              window.localStorage.getItem(OWNER_KEY) === opened.owner;
+            if (same) cover("other", false);
+            else reload();
+          }
           else wait(started);
         });
       }, ASK_MS);
@@ -137,10 +144,14 @@ export function BrowserGate({ children, checkAction }: Props) {
     }
     function changed(event: StorageEvent) {
       // This tab is waiting for its own answer. A reload would cancel it.
-      if (leaving || covers.has("other")) return;
-      if (event.key === OWNER_KEY && signedOutHere()) { lockBrowser(); wait(Date.now()); }
-      else if (event.key === OWNER_KEY || event.key === null) reload();
-      else if (event.key === PENDING_KEY && event.newValue) wait(Date.now());
+      if (leaving) return;
+      const waiting = covers.has("other");
+      if (event.key === OWNER_KEY && signedOutHere()) {
+        locked = true;
+        lockBrowser();
+        if (!waiting) wait(Date.now());
+      } else if (event.key === OWNER_KEY || event.key === null) reload();
+      else if (event.key === PENDING_KEY && event.newValue && !waiting) wait(Date.now());
     }
     async function enter() {
       if (gone) return;
@@ -149,7 +160,8 @@ export function BrowserGate({ children, checkAction }: Props) {
       // Where the server sends a browser once it has signed out everywhere or finished a deletion. A plain sign-out needs
       // no address: it marks this browser for clearing when pressed.
       const checkNow: CheckSession = inTime(() => check.current());
-      const watch = (account: Parameters<typeof watchSession>[0]) => {
+      const watch = (account: NonNullable<typeof opened>) => {
+        opened = account;
         unwatch = watchSession(account, checkNow, reload, {
           cover: (covered) => cover("time", covered), ending: setEnding, ask: (now) => { askNow.current = now; },
         });
@@ -158,6 +170,7 @@ export function BrowserGate({ children, checkAction }: Props) {
         const account = await checkNow();
         if (gone) return;
         if (account) watch(account);
+        setSignOut({ signedIn: !!account });
         release();
         setState("ready");
         return;
@@ -165,7 +178,9 @@ export function BrowserGate({ children, checkAction }: Props) {
       const everywhere = pathname === "/sign-in" && params.get("signed_out") === "everywhere" && answersPress(params.get("press"));
       const left = everywhere || (pathname === "/account/delete" && params.get("state") === "done");
       // Any other answer from the deletion page is a refusal, except "retry", which may have gone through.
-      if (saysStillSignedIn(window.location) || (pathname === "/account/delete" && !["done", "retry", null].includes(params.get("state")))) signOutFailed();
+      if (saysStillSignedIn(window.location) || (pathname === "/account/delete" && !["done", "retry", null].includes(params.get("state"))) ||
+        // Sent to sign in again: nothing was deleted.
+        (pathname === "/sign-in" && params.get("next") === "/account/delete")) signOutFailed();
       const account = await openBrowser(checkNow, () => new Promise((resolve, reject) => {
         cancel = reject;
         setChoose(() => (answer: Choice) => { setChoose(null); resolve(answer); });
