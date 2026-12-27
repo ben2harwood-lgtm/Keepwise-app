@@ -77,4 +77,12 @@ public class WidgetDataTest {
         assertFalse(WidgetData.freshHandOff(WidgetData.HAND_OFF_MS));
         assertFalse(WidgetData.freshHandOff(-1));
     }
+
+    @Test public void aStoredValueOfAnotherTypeIsOffNotACrash() {
+        assertEquals(WidgetData.OFF, WidgetData.stored(Integer.valueOf(3)));
+        assertEquals(WidgetData.OFF, WidgetData.stored(Boolean.TRUE));
+        assertEquals(WidgetData.OFF, WidgetData.stored(Long.valueOf(1L)));
+        assertEquals(WidgetData.OFF, WidgetData.stored(Collections.singleton("monthly")));
+        assertEquals("quarterly", WidgetData.stored((Object) "quarterly"));
+    }
 }

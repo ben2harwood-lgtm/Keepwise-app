@@ -31,7 +31,18 @@ final class Widgets {
     }
 
     static String checkIn(Context context) {
-        return WidgetData.stored(prefs(context).getString(WidgetData.KEY, WidgetData.OFF));
+        // J09-7: read the raw value. getString would throw ClassCastException on a value of another type and stop
+        // every widget redraw; anything that isn't one of the three choices counts as off and is cleared.
+        SharedPreferences prefs = prefs(context);
+        Object raw;
+        try {
+            raw = prefs.getAll().get(WidgetData.KEY);
+        } catch (RuntimeException unreadable) {
+            raw = null;
+        }
+        String choice = WidgetData.stored(raw);
+        if (raw != null && !choice.equals(raw)) prefs.edit().remove(WidgetData.KEY).apply();
+        return choice;
     }
 
     /** The tap for one widget. Its own request code, so the three never replace each other. */

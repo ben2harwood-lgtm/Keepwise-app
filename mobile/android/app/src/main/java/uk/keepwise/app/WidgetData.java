@@ -33,9 +33,12 @@ final class WidgetData {
         return value instanceof String && isChoice(value) ? (String) value : null;
     }
 
-    /** What was stored, read back. Anything unexpected counts as off. */
-    static String stored(String value) {
-        return isChoice(value) ? value : OFF;
+    /**
+     * What was stored, read back. Anything unexpected counts as off, including a value that isn't a string at all
+     * (J09-7: read raw, so a malformed preference can't throw before it gets here).
+     */
+    static String stored(Object value) {
+        return isChoice(value) ? (String) value : OFF;
     }
 
     /**
