@@ -179,6 +179,18 @@ test("widgets stay on the Home Screen, read no network and add no permissions", 
   }
 });
 
+test("widgets are big enough for their words and count at larger text sizes (J09-10)", () => {
+  const dp = (xml, name) => Number(xml.match(new RegExp(`android:${name}="(\\d+)dp"`))[1]);
+  for (const dir of ["xml", "xml-v36"]) {
+    // Label: 12dp padding each side, a 28dp icon and 10dp gap leave room for the title (was 48dp at 110dp wide).
+    for (const info of ["widget_contact.xml", "widget_code_word.xml"]) {
+      assert.ok(dp(res(`${dir}/${info}`), "minWidth") - 12 * 2 - 28 - 10 >= 110, `${dir}/${info}`);
+    }
+    // Check-in: two title lines and the large count, with padding, at 1.3 times the text size.
+    assert.ok(dp(res(`${dir}/widget_check_in.xml`), "minHeight") >= 110, dir);
+  }
+});
+
 test("the code word widget has no word to show, and Who to contact shows no names or numbers", () => {
   assert.match(java("CodeWordWidget"), /R\.string\.widget_code_word/);
   assert.match(java("ContactWidget"), /R\.string\.widget_contact/);
