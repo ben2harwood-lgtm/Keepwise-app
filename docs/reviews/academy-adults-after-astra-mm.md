@@ -1,0 +1,205 @@
+Reviewer: Claude Opus 5.6 reviewer MM
+Author: Claude writers, Academy thread
+Date: 2026-12-27
+
+- CLM-9228 approved for Academy adults: Yes. Your employer decides which tool you may use for this, and what may go in it. Even in a tool that’s allowed, leave out personal details it doesn’t need.
+- CLM-9228 approved for Academy adults: It feels like tidying up. The company that runs the chatbot may still have a copy, and it isn’t your information. Ask at work before you delete anything. Who would you tell?
+- CLM-9228 approved for Academy adults: It’s natural to hope it blows over. This is your colleague’s health information, and your workplace may have only a short time to act. Who looks after personal data where you work?
+- CLM-9228 approved for Academy adults: Report it at work now, without repeating what the note says
+- CLM-9228 approved for Academy adults: Yes. Tell the person or team who looks after personal data. If you don’t know who that is, tell your manager now. Say which tool, when, and that it was health information. Then ask what to do about the chat.
+- CLM-9228 approved for Academy adults: Your employer provides an AI tool. The policy says it’s fine for general wording, with no personal details. You want plainer words for a public notice about an open day. You’ve read it through. It names nobody, and there are no personal phone numbers or private plans in it. What do you do?
+- CLM-9228 approved for Academy adults: Yes. The policy allows this job, it’s the right tool, and you’ve checked the notice for private details. Go ahead.
+- CLM-9228 approved for Academy adults: Say your three checks before you paste, aloud or in your head. Then finish: “If I want to paste work text into a chatbot, then I ...” If you’re with someone, they can ask “what if there isn’t a rule?”
+- CLM-9228 approved for Academy adults: Come back in a week and think of who at work you’d ask about AI tools. Your practice answers aren’t saved.
+- CLM-9228 approved for Academy adults: Use the paste rule at home
+- CLM-9228 approved for Academy adults: Pick a day this week. Find your workplace’s rules on AI tools, or work out which job or team to ask.
+- CLM-9228 approved for Academy adults: Choose your own rule for home: no passwords, bank details or other people’s private information in a chatbot.
+- CLM-9228 approved for Academy adults: If you like, explain the idea to someone in your own words. Work papers, real examples and colleagues’ names stay at work.
+- CLM-9228 approved for Academy adults: What kinds of things should stay out of a chatbot?
+- CLM-9228 approved for Academy adults: Which job or team at work would you ask about the rules?
+- CLM-9228 approved for Academy adults: Facilitator: if someone says they’ve pasted something private, say “thank you for saying, please don’t tell us what was in it”. If it was work information, they should report it at work now, in the way their employer asks. Stop if it turns into a story about one named colleague.
+- CLM-9229 approved for Academy adults: Find each source yourself, and look for the line that backs it
+- CLM-9229 approved for Academy adults: Yes. Look up the organisation’s own site, not the chatbot’s link, as a link may not go where you expect. A page can be real and still not say what the summary says.
+- CLM-9229 approved for Academy adults: You went to the source by your own route, and you looked for the line, not only the link.
+- CLM-9229 approved for Academy adults: Say, aloud or in your head, how you’d check a chatbot’s summary when it has links, and when it doesn’t. Then finish: “If a chatbot gives me an answer I’ll rely on, then I ...” If you’re with someone, they can ask “what if you can’t check part of it?”
+- CLM-9229 approved for Academy adults: Without scrolling up, what do you look for in a source: a page that exists, or a line that backs the answer?
+- CLM-9229 approved for Academy adults: Come back in a week and try the check on another everyday question. You don’t need to open an old chat. Your practice answers aren’t saved.
+- CLM-9229 approved for Academy adults: Try a check
+- CLM-9229 approved for Academy adults: Pick an evening this week. Choose an everyday question you already know the answer to, with nothing private in it. You can do this on your own.
+- CLM-9229 approved for Academy adults: Ask a chatbot you’re allowed to use. If a child joins in, you do the typing, and don’t open old chats.
+- CLM-9229 approved for Academy adults: Find the original source yourself. Does it really say what the chatbot said?
+- CLM-9229 approved for Academy adults: Choose one thing you will always check before relying on a chatbot answer.
+- CLM-9229 approved for Academy adults: Say it as an if-then: “If it matters, then I look it up somewhere else.”
+- CLM-9230 approved for Academy adults: Hang up, keep the code to yourself, and ring Ruth on her staff list number
+- CLM-9230 approved for Academy adults: Yes. Use a different phone if you can. Even if it was Ruth, don’t read out the code. If someone rings you back, that doesn’t prove who it is, so make your own call. Then tell IT that a code turned up.
+- CLM-9230 approved for Academy adults: It may sound exactly like her. A voice can be copied, so it can’t be the check. A code like that isn’t for reading out, whoever asks. How else could you reach Ruth?
+- CLM-9230 approved for Academy adults: Look at the ask, not the sound: money, a code or something private means you hang up and check. Never read out a sign-in code, even after you’ve checked. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.
+- CLM-9230 approved for Academy adults: If you’re afraid of someone who may be watching your accounts or phone, get domestic abuse advice first, from a device they can’t check. Otherwise, if it has really happened, act now. For your own money or a bank code, contact your bank first, on the number on your card. For work money, tell the people who handle payments, so the bank hears straight away. For a work code, tell IT. If you think someone at work is involved, use another way to report it there. Then report it. In England, Wales or Northern Ireland, call Report Fraud on 0300 123 2040. In Scotland, call Police Scotland on 101. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going. If the code was for another account of your own, use the real app or site’s official help to change your password and sign out other devices.
+- CLM-9230 approved for Academy adults: Next day, Ruth’s voice asks you to pay a pool repair firm today. You hang up. From another phone, you ring the number in the staff list. She answers. It was her. The order and the sign-off are in the system too. What do you do?
+- CLM-9230 approved for Academy adults: A second look can help, if it’s someone whose job it is. You’ve reached Ruth, and the paperwork is there. What do your normal steps ask for?
+- CLM-9230 approved for Academy adults: Say, aloud or in your head, what you’d tell a boss who sounds cross about being called back. Then finish: “If a call asks for money or a code, then I ...” If you’re with someone and you’re both happy to, they can say “there’s no time!”
+- CLM-9230 approved for Academy adults: Example: “If a call asks for money or a code, then I hang up. I never read out a code. For money, I ring a number I already had, from a different phone if I can. I do this with everyone.”
+- CLM-9230 approved for Academy adults: Come back in a week and practise your call-back line again, aloud or in your head. Your practice answers aren’t saved.
+- CLM-9230 approved for Academy adults: Choose your callback rule
+- CLM-9230 approved for Academy adults: Pick a day this week. Choose your own rule for calls that ask for money: hang up, then call back on a number you already had. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.
+- CLM-9230 approved for Academy adults: Think through how you’d check a request from someone you know. Your contacts stay private. Nobody has to swap, save or show numbers.
+- CLM-9230 approved for Academy adults: If you like, let people close to you know that you check every time, whoever is asking.
+- CLM-9230 approved for Academy adults: Say it as an if-then: “If a call asks for money, then I hang up and check on a number I already had, before I pay.”
+- CLM-9230 approved for Academy adults: What kinds of request at work should always go through the normal steps?
+- CLM-9230 approved for Academy adults: Where could the person in the story find a number to trust?
+- CLM-9230 approved for Academy adults: Facilitator: if this has really happened to you or anyone here, stop the practice and get help first. If you’re afraid of someone who may be watching your accounts or phone, get domestic abuse advice first, from a device they can’t check. Otherwise, if your own money or bank details may be at risk, contact your bank now, on the number on your card. For work money, tell the people who handle payments now, so they can contact the bank. For a work code, tell IT now. In the practice, if someone says they’d know the voice, say “you might, and what’s your check if you’re wrong?” Don’t play fake voices to anyone. Stop if it’s upsetting anyone.
+- CLM-9231 approved for Academy adults: Yes. That number was on file before the email came. Make sure it’s Marek you’re speaking to, and check the new details with him. Then follow your employer’s steps for changing them.
+- CLM-9231 approved for Academy adults: Checking is right. A reply could reach whoever is using his email, though. What other way have you got to reach him?
+- CLM-9231 approved for Academy adults: It’s the same for a supplier, a landlord or a colleague. A new account means a check, on a contact you already had, before anything changes. At work, the call doesn’t replace the sign-off.
+- CLM-9231 approved for Academy adults: If you’re afraid of someone who may be watching your accounts or phone, get domestic abuse advice first, from a device they can’t check. Otherwise, if it has really happened, act now. If your own money has gone, contact your bank first, on the number on your card. If work bank details have been changed or work money has gone, tell the people who handle payments, so they can stop what hasn’t gone and contact the bank. If you think someone at work is involved, use another way to report it there. Then report it. In England, Wales or Northern Ireland, call Report Fraud on 0300 123 2040. In Scotland, call Police Scotland on 101. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going.
+- CLM-9231 approved for Academy adults: It feels like the only way through. The number came in the same email you’re trying to check. Where might an older number be?
+- CLM-9231 approved for Academy adults: Hold the change, and find a number on an old contract
+- CLM-9231 approved for Academy adults: Yes. You need a route the email didn’t give you. The firm’s website works too, if you look it up yourself. If you still can’t check, don’t pay yet, and tell whoever handles payments that it will be late.
+- CLM-9231 approved for Academy adults: Get the change signed off before it goes live
+- CLM-9231 approved for Academy adults: Yes. You checked on your own route and it held up. Nothing changes, and nothing is paid, until the second person has said yes.
+- CLM-9231 approved for Academy adults: The call was a strong check. The second person can catch slips that you might miss. What has to happen before the change goes live?
+- CLM-9231 approved for Academy adults: Say, aloud or in your head, why replying to the email isn’t a check. Then finish: “If someone sends me new bank details, then I ...” If you’re with someone, they can ask “what if the number doesn’t work?”
+- CLM-9231 approved for Academy adults: Example: “If someone sends me new bank details, then I check with them on a number I had before the email came. At work, I wait for the sign-off too.”
+- CLM-9231 approved for Academy adults: Come back in a week and try the same question on a made-up bill. Your practice answers aren’t saved.
+- CLM-9231 approved for Academy adults: Pick a day this week. Make up a bill from a builder who says his bank details have changed. Work out how you’d check. You can do this on your own.
+- CLM-9231 approved for Academy adults: Think of places to find a number you already had, such as an old bill or a contract.
+- CLM-9231 approved for Academy adults: Keep real bills, payments and contacts private. Nobody needs to see them for this.
+- CLM-9231 approved for Academy adults: Say it as an if-then: “If the account changes, then I check on a number I already had, before I pay.”
+- CLM-9231 approved for Academy adults: What kinds of bill could someone try to redirect?
+- CLM-9231 approved for Academy adults: Facilitator: if this has really happened to you or anyone here, stop the practice and get help first. If you’re afraid of someone who may be watching your accounts or phone, get domestic abuse advice first, from a device they can’t check. Otherwise, if your own money or bank details may be at risk, contact your bank now, on the number on your card. For work money, or work bank details that have been changed, tell the people who handle payments now, so they can contact the bank. In the practice, if someone would have paid, say “it was a very ordinary email, how else could you reach him?” Don’t ask anyone about their own bank details. Stop if it’s upsetting anyone.
+- CLM-9232 approved for Academy adults: After this, you can get useful help from a chatbot and leave out anything private or that points to a real person.
+- CLM-9232 approved for Academy adults: Keep your own health, money and family details out of public chatbots. Ask a general question instead.
+- CLM-9232 approved for Academy adults: It’s a start. The address and patient number still point to you, and what the letter says about your health is private too. Who else could explain it?
+- CLM-9232 approved for Academy adults: It is up to you. Once it’s sent, you may not be able to take it back. Who already knows what those lines mean?
+- CLM-9232 approved for Academy adults: Ask the clinic to explain the three lines
+- CLM-9232 approved for Academy adults: Yes. They know your knee, and your letter stays private. If you’re stuck on one general word, you can look up that word by itself, without copying the letter.
+- CLM-9232 approved for Academy adults: You asked the people who wrote the letter, and kept it out of the chatbot.
+- CLM-9232 approved for Academy adults: The test: is it private, or could someone tell who it’s about? If so, leave it out. Taking off the name isn’t enough.
+- CLM-9232 approved for Academy adults: Yes. It has what it needs for the plan, without names or addresses. Enjoy the help.
+- CLM-9232 approved for Academy adults: Say, aloud or in your head, what you’d do with the knee letter, and why. Then finish: “If I want help with something private, then I ...” If you’re with someone, they can ask “what if you took your name off?”
+- CLM-9232 approved for Academy adults: Example: “If I want help with something private, then I ask the right person, such as the clinic. If I use a chatbot, I ask a general question and leave the private part out.”
+- CLM-9232 approved for Academy adults: Without scrolling up, say the test question for deciding what to leave out.
+- CLM-9232 approved for Academy adults: Come back in a week and try the test on a made-up question. Your practice answers aren’t saved.
+- CLM-9232 approved for Academy adults: Choose what stays out
+- CLM-9232 approved for Academy adults: Pick a day this week. Choose what you’ll keep out of chatbots: passwords, bank details, health details and other people’s information. Think of the kinds of thing, not the real ones.
+- CLM-9232 approved for Academy adults: If you like, read what a chatbot company’s own help page says about privacy. Nobody needs to open or show an account.
+- CLM-9232 approved for Academy adults: Think of who you’d ask when something is private, such as the clinic or your bank.
+- CLM-9232 approved for Academy adults: Say it as an if-then: “If it’s private, or someone could tell who it’s about, then it stays out.”
+- CLM-9232 approved for Academy adults: What kinds of information might belong to someone else?
+- CLM-9233 approved for Academy adults: The habits from work help at home: keep private details back, check what it says, and use a number you already had to check before you pay.
+- CLM-9233 approved for Academy adults: Ask if they’d like to tell you one thing they use it for
+- CLM-9233 approved for Academy adults: Yes. They get to go first, and they choose what to share. Nobody has to show a phone or a chat.
+- CLM-9233 approved for Academy adults: The rules may be good ones. They were written for work, and may not be yours to share. Nobody at home has had a say. What could you ask first?
+- CLM-9233 approved for Academy adults: You asked before you told, and you left them to choose what to share.
+- CLM-9233 approved for Academy adults: Perhaps you were. It leaves out the useful part, though. What would you do next time?
+- CLM-9233 approved for Academy adults: Say the three habits in your own words, aloud or in your head. Then finish: “If someone at home shows me something from a chatbot, then I ...” If you’re with someone, they can say which habit they’d like to try.
+- CLM-9233 approved for Academy adults: Example: “If someone at home shows me something from a chatbot, then I listen first. If they’d like to, we check one thing together.”
+- CLM-9233 approved for Academy adults: Come back in a month and see which habit has stuck. Your practice answers aren’t saved.
+- CLM-9233 approved for Academy adults: Choose one habit
+- CLM-9233 approved for Academy adults: Pick a meal this week, or a quiet moment on your own. Think about how you use chatbots. Anyone with you can join in, or not.
+- CLM-9233 approved for Academy adults: Go over the three habits: keep private details back, check what it says, and use a number you already had to check before you pay.
+- CLM-9233 approved for Academy adults: Choose one habit to try this week. You don’t need to write it down.
+- CLM-9233 approved for Academy adults: Say it as an if-then: “If I’m not sure, then I stop and ask someone I trust.”
+- CLM-9233 approved for Academy adults: Facilitator: if someone gets lectured, say “let’s hear how they use it first”. Nobody has to show a phone, a chat or an account. Keep the first talk to ten minutes. Stop if anyone feels under pressure, and only come back to it if everyone wants to.
+- CLM-9235 approved for Academy adults: It feels like a check. It tells a stranger Lily’s name, though, and answers can be guessed or found out. You don’t have to reply at all. Which number do you already have?
+- CLM-9235 approved for Academy adults: You didn’t have to work out if the text was real. You chose a separate way to check.
+- CLM-9235 approved for Academy adults: If Lily asks why you rang, you can say, “I do this with everyone.”
+- CLM-9235 approved for Academy adults: If you’re afraid of someone who may be watching your accounts or phone, get domestic abuse advice first, from a device they can’t check. Otherwise, if you’ve already paid or shared bank or card details, contact your bank straight away, on the number on your card, before you tell anyone else. Then report it. In England, Wales or Northern Ireland, call Report Fraud on 0300 123 2040. In Scotland, call Police Scotland on 101. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going.
+- CLM-9235 approved for Academy adults: Half feels like a fair middle. You still don’t know who’s asking. If you’ve really sent money, ring your bank first. In this story, who else could you ring?
+- CLM-9235 approved for Academy adults: Don’t pay, and ring someone you and Lily both trust
+- CLM-9235 approved for Academy adults: Yes. Being hurried and asked to keep a secret are good reasons to stop and check. If Lily might be afraid of someone at home, don’t tell that person. Ring someone else.
+- CLM-9235 approved for Academy adults: Your money stays put. A reply keeps the chat going, though, and you still don’t know who it is. Who could you ring now?
+- CLM-9235 approved for Academy adults: Say, aloud or in your head, what you’d do about a new number. Then finish: “If a new number says it’s family, then I ...” If you’re with someone, they can ask “what if nobody picks up?”
+- CLM-9235 approved for Academy adults: Example: “If a new number says it’s family, then I ring the number I already have. If nobody answers, I ring someone else I trust. I don’t pay while I’m not sure.”
+- CLM-9235 approved for Academy adults: Without scrolling up, say what you’d do if a grandchild didn’t answer.
+- CLM-9235 approved for Academy adults: Come back in a week and go over your plan again. Your practice answers aren’t saved.
+- CLM-9235 approved for Academy adults: Plan how you’d check
+- CLM-9235 approved for Academy adults: Pick a day this week. Think of two ways you could check on a grandchild, such as their own number and someone you both trust.
+- CLM-9235 approved for Academy adults: If you’d like a number saved, use a phone only you control. You don’t have to share or show your contacts.
+- CLM-9235 approved for Academy adults: Decide that a text is never enough for you to send money. Check first, on a number you had before the text came.
+- CLM-9235 approved for Academy adults: A family code word is up to you. Keep it private, and still check before you send money.
+- CLM-9235 approved for Academy adults: Say it as an if-then: “If it’s a new number, then I check on one I already had.”
+- CLM-9235 approved for Academy adults: Facilitator: if this has really happened to you or anyone here, stop the practice. If you’re afraid of someone who may be watching your accounts or phone, get domestic abuse advice first, from a device they can’t check. Otherwise, if money, bank details or card details may be at risk, contact your bank first, on the number on your card, before you tell anyone else. In the practice, if someone would have saved it or paid, say “it was written to sound like her, who could you ring?” Never laugh at an answer. Stop if it’s upsetting anyone.
+- CLM-9236 approved for Academy adults: After this, you can answer a surprise call or message by using a number or website you already trust.
+- CLM-9236 approved for Academy adults: Calls saying they are from your bank or a delivery firm can be a trick. Hang up. Use a different phone if you can, and a number you already trust.
+- CLM-9236 approved for Academy adults: Yes. Go to the shop’s own site or app, the way you usually do. You can check without the caller.
+- CLM-9236 approved for Academy adults: A small amount is easy to say yes to, and the timing fits. He’d still have your card number. If you’ve really done this, ring your bank first. In this story, where could you check the order?
+- CLM-9236 approved for Academy adults: Good, that ends the hurry. He could give you a number that reaches him, though. Where could you find one yourself?
+- CLM-9236 approved for Academy adults: It works for a real call too. You can always end it and check. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.
+- CLM-9236 approved for Academy adults: Hanging up is right, and talking can help. Your money may be at risk, though, so the bank comes first. Where is its number?
+- CLM-9236 approved for Academy adults: Yes. He can’t change the number on your card, and a bank won’t ring you out of the blue and ask you to move your money. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.
+- CLM-9236 approved for Academy adults: It’s good to be careful. Some surprise messages are real, though. How could you find out from the surgery?
+- CLM-9236 approved for Academy adults: That works, and you’d get a real answer. Is there a quicker way that you already trust?
+- CLM-9236 approved for Academy adults: Ring the surgery on the number you know, and ask
+- CLM-9236 approved for Academy adults: Yes. The surgery can tell you if your jab is due, and book it. You used the number you already knew, not the text.
+- CLM-9236 approved for Academy adults: Practise ending a call politely, aloud or in your head. Then finish: “If someone rings me out of the blue, then I ...” If you’re with someone and you’re both happy to, they can say “please don’t hang up”.
+- CLM-9236 approved for Academy adults: Example: “No thank you, I’ll ring you back myself.” “If someone rings me out of the blue, then I hang up. I use a different phone if I can, and a number I already trust.”
+- CLM-9236 approved for Academy adults: Come back in a week and practise your polite goodbye once more. Your practice answers aren’t saved.
+- CLM-9236 approved for Academy adults: Make a callback list
+- CLM-9236 approved for Academy adults: Pick a day this week. Choose the few numbers you’d need most, such as your bank’s number from your card.
+- CLM-9236 approved for Academy adults: Keep them somewhere private that you can reach quickly. Your phone’s contacts can do the job.
+- CLM-9236 approved for Academy adults: Leave out card numbers, passwords and PINs.
+- CLM-9236 approved for Academy adults: If you like, explain the rule to a grandchild with a made-up call. You don’t need to show anyone your list.
+- CLM-9236 approved for Academy adults: Say it as an if-then: “If a call surprises me, then I hang up and use my own list, from a different phone if I can.”
+- CLM-9236 approved for Academy adults: Facilitator: if this has really happened to you or anyone here, stop the practice. If you’re afraid of someone who may be watching your accounts or phone, get domestic abuse advice first, from a device they can’t check. Otherwise, if money, bank details or card details may be at risk, contact your bank first, on the number on your card, before you tell anyone else. In the practice, if someone would have paid, say “he sounded very helpful, where could you check?” Play the caller kindly, not as a villain. Stop if it’s upsetting anyone.
+- CLM-9237 approved for Academy adults: After this, you can answer something on a grandchild’s phone with a question, and work out who to turn to if it’s a worry.
+- CLM-9237 approved for Academy adults: When a grandchild shows you their phone, ask questions rather than taking it over. Leave everyday settings to their parents.
+- CLM-9237 approved for Academy adults: Yes. He gets to think, and the phone stays in his hands. The quiz doesn’t need his name or birthday, so leave both blank. If it won’t work without them, close it together.
+- CLM-9237 approved for Academy adults: That’s a good tip, and his name can stay blank too. A question gives him a chance to work out why. What could you ask?
+- CLM-9237 approved for Academy adults: You asked a question and gave him a chance to think it through. His name and birthday stayed out of the quiz.
+- CLM-9237 approved for Academy adults: Everyday settings and apps are for his parents to decide. If you’re worried that someone is using the phone to frighten or control him, get advice before you change anything, and don’t tell that person.
+- CLM-9237 approved for Academy adults: Your granddaughter has a drawing app that her mum set up for her. Her mum is happy for her to send you pictures with it. She’s drawn a horse and wants to send it to your phone. What do you do?
+- CLM-9237 approved for Academy adults: Fine if you’re not sure. Her mum has already said she can send you pictures, though. What could you ask about the horse?
+- CLM-9237 approved for Academy adults: Yes. Her mum has agreed, and it’s only going to you. There’s nothing to fix here.
+- CLM-9237 approved for Academy adults: Yes. You’ve been kind and honest. If anyone is in immediate danger or someone is threatening violence, call 999 now. Otherwise, listen, and don’t ask to see the messages. Then help him tell a parent or another adult he trusts. If he’s frightened of someone at home or school, find another trusted adult together. Don’t tell the person he fears.
+- CLM-9237 approved for Academy adults: You want him to feel he can talk. Don’t promise a secret, though, because you may need to get him help. What could you say that’s kind and still true?
+- CLM-9237 approved for Academy adults: A hug can help, if he’d like one. He’s told you something that matters, though. What could you say when he’s ready?
+- CLM-9237 approved for Academy adults: Say, aloud or in your head, what you’d say to Noah. Then finish: “If a grandchild shows me something on their phone, then I ...” If you’re with someone, they can ask “when wouldn’t you tell a parent first?”
+- CLM-9237 approved for Academy adults: Example: “If a grandchild shows me something on their phone, then I ask about it before I say what I think. If it’s a worry, I get help, even if they seem calm. I don’t tell anyone who could put them at risk.”
+- CLM-9237 approved for Academy adults: Come back after your next visit and think about which question you liked asking. Your practice answers aren’t saved.
+- CLM-9237 approved for Academy adults: Pick a day this week and ask the parents what they’d like you to do about everyday things, such as a new app. If you’re worried a child is being harmed, you don’t need a parent’s permission to get help.
+- CLM-9237 approved for Academy adults: Know who to call. If anyone is in immediate danger or someone is threatening violence, call 999 now. If you suspect abuse, or a child has been hurt or threatened, call the police on 101 or contact children’s services where the child lives. Do this even if you’ve told a parent. In Scotland, children’s services means council social work. In Northern Ireland, it’s the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times. For advice, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm. If you suspect abuse, don’t wait for the helpline to open: use 999 in immediate danger, otherwise the police on 101 or children’s services.
+- CLM-9237 approved for Academy adults: When would it be wrong to tell a parent first, and who could help instead?
+- CLM-9237 approved for Academy adults: Facilitator: if anyone is in immediate danger or someone is threatening violence, call 999 now. If any other real worry about a child comes up, stop the practice and go straight to “Know who to call”, in the steps under “Practise asking” on this page. In the practice, if someone would take the phone, say “you’d want to help, what could you ask first?” Keep it to made-up children. Stop if it gets close to something real.
+- CLM-9238 approved for Academy adults: Ask the child and their parent or carer before you share a photo of them, even with family. A no counts at any age.
+- CLM-9238 approved for Academy adults: Good thought. It won’t show where you’re staying while you’re there. The sign still shows where he stayed, and nobody has asked Sol or his parents. What could you ask them?
+- CLM-9238 approved for Academy adults: Keep it private for now. Ask Sol and his parents
+- CLM-9238 approved for Academy adults: Yes. Tell them what’s in it and who would see it. You don’t need to send it. If they all say yes, wait until you’re home and leave the sign out. If anyone says no, or you’re not sure, don’t post it.
+- CLM-9238 approved for Academy adults: You asked the people whose choice it is: the child, in a way they understand, and a parent or carer who looks after them.
+- CLM-9238 approved for Academy adults: A yes covers one photo in one place. Ask again if different people would see it, or if anyone changes their mind.
+- CLM-9238 approved for Academy adults: Yes. It’s a photo of her, and she said no. You listened.
+- CLM-9238 approved for Academy adults: Sol’s parents have set up a private album for the family. They’ve said, “Put anything you like in there.” You know everyone who can see it. You’ve just taken a photo of Sol with his first lost tooth, and he wants it in the album. What do you do?
+- CLM-9238 approved for Academy adults: You can always ask. Here, Sol is happy, and his parents have already said yes to this album. What did they say about the album?
+- CLM-9238 approved for Academy adults: Yes. Sol is happy, his parents have agreed, and you know who’ll see it. Keep it to the album.
+- CLM-9238 approved for Academy adults: Say, aloud or in your head, whose yes you need for a photo of an 8-year-old, and of a 13-year-old. Then finish: “If I want to share a photo of a grandchild, then I ...” If you’re with someone, they can ask “what if one of them says no?”
+- CLM-9238 approved for Academy adults: Example: “If I want to share a photo of a grandchild, then I ask them and their parent or carer. If anyone says no, I don’t share it. If they all say yes, I stick to the place we agreed.”
+- CLM-9238 approved for Academy adults: Without scrolling up, what would make you ask again before sharing?
+- CLM-9238 approved for Academy adults: Come back in a week and go over your photo rule again. Your practice answers aren’t saved.
+- CLM-9238 approved for Academy adults: If you like, look at your own last few posts in private, and check who can see them. If one goes further than you agreed, take it down or limit who sees it. Other people may still have copies.
+- CLM-9238 approved for Academy adults: Ask the grandchild too, whatever their age, in a way they understand.
+- CLM-9238 approved for Academy adults: Say it as an if-then: “If I want to share a photo of them, then I ask first.”
+- CLM-9239 approved for Academy adults: Agree the everyday phone rules before a visit, with the adult who arranged it. A child can always use a phone to get help.
+- CLM-9239 approved for Academy adults: Yes. You asked two clear questions. Wait for the answers before Friday.
+- CLM-9239 approved for Academy adults: You turned a vague “whatever” into two clear questions, before anyone was tired.
+- CLM-9239 approved for Academy adults: Yes. You keep to the plan, and you’ve said when you’ll ask. If Eli needs the phone because he’s worried or wants help, that’s different. Let him have it.
+- CLM-9239 approved for Academy adults: Say, aloud or in your head, the two questions you’d ask before a visit. Then finish: “If a grandchild says the rule is different at home, then I ...” If you’re with someone, they can say “but Dad lets me”.
+- CLM-9239 approved for Academy adults: Example: “If a grandchild says the rule is different at home, then I keep to what we agreed tonight, and we ask tomorrow. If they need help, they can use the phone straight away.”
+- CLM-9239 approved for Academy adults: Come back after the next visit and think about which rule needs another look. Your practice answers aren’t saved.
+- CLM-9239 approved for Academy adults: If it helps, keep a short reminder of the rules. Leave off anything private about either home.
+- CLM-9239 approved for Academy adults: Tell the grandchild which rules you’ve agreed for the visit, and that they can always use a phone to get help, day or night.
+- CLM-9239 approved for Academy adults: Say it as an if-then: “If it isn’t on the list, then we ask before we change it, unless someone needs help.”
+- CLM-9239 approved for Academy adults: Facilitator: if someone would give in, say “you’d want a nice evening, what did you agree?” Some children have two homes with different rules. Agree what applies for this visit with the adult who arranged it, and don’t ask the child to explain the other home. Stop if it turns into blaming a parent.
+- CLM-9240 approved for Academy adults: A grandchild may ask you to pay for something in a game. You can always say no. If you’d like to pay, check with their parents first.
+- CLM-9240 approved for Academy adults: Baking sounds good, and nothing gets paid. You can always say no to spending your money. If you’d be happy to pay, who could you check with first?
+- CLM-9240 approved for Academy adults: It says free, so it’s tempting. A free trial can turn into a payment if you don’t cancel in time. Who could you ask first?
+- CLM-9240 approved for Academy adults: Yes. You haven’t said no to the dragon. Her dad can say if the game is all right, and it’s still up to you if you pay.
+- CLM-9240 approved for Academy adults: You checked with her parents, so you don’t have to know about every game. Even if they say yes, you can still say no to spending your money.
+- CLM-9240 approved for Academy adults: Your card stayed out of it. If a card is saved, it may be used again, even on your own tablet.
+- CLM-9240 approved for Academy adults: If you’ve already started a trial, look in the account or app store you used, and cancel it there if you don’t want it. Deleting the app may not cancel it. If you see a payment you didn’t agree to, contact your bank straight away.
+- CLM-9240 approved for Academy adults: Yes. She may be cross for a bit. You’ve been kind, and nothing gets bought in a hurry.
+- CLM-9240 approved for Academy adults: Asking Mum is right. Ava doesn’t know when that will be, though. What could you tell her?
+- CLM-9240 approved for Academy adults: Say, aloud or in your head, what you’d tell Ava. Then finish: “If a grandchild asks me to pay in a game, then I ...” If you’re with someone, they can say “but it ends tonight!”
+- CLM-9240 approved for Academy adults: Example: “If a grandchild asks me to pay in a game, then I don’t pay straight away. I can say no. If I’d like to say yes, I ask their mum or dad first.”
+- CLM-9240 approved for Academy adults: Come back before the next birthday and go over what you’re happy to give. Your practice answers aren’t saved.
+- CLM-9240 approved for Academy adults: Don’t leave your card saved where a child can use it: in a game, on their phone or on your own tablet.
+- CLM-9240 approved for Academy adults: Say it as an if-then: “If you ask me to buy something, then I decide if I’m happy to pay, and I check with your parents first.”

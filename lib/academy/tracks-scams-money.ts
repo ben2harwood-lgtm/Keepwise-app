@@ -224,7 +224,7 @@ export const L1_ADULTS: Activity[] = [{
       ok("Pay the new account, and tell the choir how you checked", "Yes. It was confirmed on a number you already had. Real changes happen, and a good check lets you get on with it."),
     ] },
     { kind: "say", title: "Say it aloud", prompt: "Say it aloud, or think it through on your own. How would you check a change of account? Then finish: “If someone changes where I should pay, then I ...”", example: ["Example: “If someone changes where I should pay, then I hold the payment and check through a contact I already trust. If I can’t check, I wait.”"] },
-    end("write down the real number for the next firm you’re due to pay.", ["Recall, aloud or in your head: where should the number you check with come from?", "Next time a bill arrives, glance at the account first. Your practice answers aren’t saved.", "Is it still happening? Call 999 if someone is coming to collect cash or a card, and don’t hand anything over. If it’s still happening but nobody is coming, call the police on 101.", "Has this really happened? Call your bank first, then report it. In England, Wales and Northern Ireland, call Report Fraud on 0300 123 2040. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going. In Scotland, call Police Scotland on 101."]),
+    end("write down the real number for the next firm you’re due to pay.", ["Recall, aloud or in your head: where should the number you check with come from?", "Next time a bill arrives, glance at the account first. Your practice answers aren’t saved.", "Is a scam still happening? Call 999 if someone is coming to collect cash or a card, and don’t hand anything over. If it’s still happening but nobody is coming, call the police on 101.", "Has this really happened? Call your bank first, then report it. In England, Wales and Northern Ireland, call Report Fraud on 0300 123 2040. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going. In Scotland, call Police Scotland on 101."]),
   ],
   mission: { title: "Know the number before you need it", steps: [
     "Pick a day this week, and one person or firm you’ll pay in the next month.",
@@ -245,7 +245,7 @@ export const L1_ADULTS: Activity[] = [{
     ] },
     { kind: "read", title: "What you just did", body: [
       "People who have lost money can be targeted again. An unexpected offer to get your money back for a fee is a warning sign of another scam.",
-      "Is it still happening? Call 999 if someone is coming to collect cash or a card, and don’t hand anything over. If it’s still happening but nobody is coming, call the police on 101.",
+      "Is a scam still happening? Call 999 if someone is coming to collect cash or a card, and don’t hand anything over. If it’s still happening but nobody is coming, call the police on 101.",
       "The sooner your bank knows, the more it may be able to do. 159 connects you to your own bank, if your bank takes part. Dial it yourself: 159 will never call you. Real help doesn’t start with a fee to a stranger.",
     ] },
     { kind: "choice", title: "Which route?", lead: "You paid the bike seller by bank transfer. You live in Wales. After you call the bank, who do you report it to?", options: [
@@ -268,7 +268,7 @@ export const L1_ADULTS: Activity[] = [{
     end("open the first-hour guide and find your bank’s phone number.", ["Recall, aloud or in your head: who do you call first after a loss?", "Come back in a month and check the number you found is still right. Your practice answers aren’t saved.", "If you may hurt yourself, call 999 now. If this has left you very low, you can call Samaritans free, any time, on 116 123."]),
   ],
   mission: { title: "Your first-hour page", steps: [
-    "Has this really happened? If your bank doesn’t know yet, call it now, before anything else. For practice, choose a time this week and open the first-hour guide.",
+    "Has this really happened? If you’re in danger, or afraid of someone who may be watching your accounts, start with “Need help now?” on this page. Otherwise, if your bank doesn’t know yet, call it now. The practice can wait. For practice, choose a time this week and open the first-hour guide.",
     "Find your bank’s customer service phone number on your card or statement. If you save it, save only that phone number, never your card number, PIN or security code. You can also dial 159 yourself, if your bank takes part. 159 will never call you.",
     "You can keep this to yourself, or choose to tell someone where the guide is. No blame: these scams are built to fool careful people.",
     "Choose one if-then: “If a stranger offers to get my money back, then I stop, don’t pay, and call my bank on the number on my card.”",

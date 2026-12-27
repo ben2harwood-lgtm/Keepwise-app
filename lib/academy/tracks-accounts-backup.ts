@@ -41,7 +41,7 @@ export const L2_ADULTS: Activity[] = [{
       hmm("Look at the web address for odd spellings first", "A good habit. Add one more step: open the site yourself rather than from the email."),
     ] },
     { kind: "say", title: "Teach it back", prompt: "Say it aloud, or think it through on your own. Why does each account get its own password? Then finish: “If a site or the manager acts oddly, then I ...”", example: ["Example: “If the manager does not fill something in, then I stop and open the site myself. If I’m still not sure, I don’t type my password.”"] },
-    end("plan Sam’s new passwords first. Changing one of your own is up to you.", ["Recall, aloud or in your head: which account would you change first, and why?", "If a password may have leaked, don’t wait to change it anywhere else you used it. If not, you can check one more account next month. Your practice answers aren’t saved."]),
+    end("plan Sam’s new passwords first. Changing one of your own is up to you.", ["Recall, aloud or in your head: which account would you change first, and why?", "Might a password have leaked? If you’re afraid of someone who may be watching your accounts, start with “Need help now?” on this page. Otherwise, change it now on that account, and anywhere else you used it. If nothing has leaked, you can check one more account next month. Your practice answers aren’t saved."]),
   ],
   mission: { title: "One account, one new password", steps: [
     "Practise first with Sam’s made-up accounts. Which one would Sam change first? What could get Sam back in without the usual phone? You can stop there.",
@@ -125,7 +125,7 @@ export const L2_ADULTS: Activity[] = [{
     "Otherwise, if you’d like to, think through your own routes privately, on a device only you control. Use your provider’s own help pages. Don’t write or draw your real routes for anyone else. Stop if a change could put you at risk or tip someone off.",
     "Choose one if-then: “If every route needs the same item, then I look for one that does not.”",
   ], link: { href: "/guides/hacked-account-or-lost-phone", label: "Read: hacked account or lost phone" } },
-  talk: ["What could leave Jo with only one way back in?", "Where could Jo look for help with getting back in?", "Facilitator: if they get stuck, say “follow it one step, what does this need?” Use Jo’s account only. If anyone starts reading out a real password or code, stop. They can change that password themselves, privately, in the provider’s own app or website. If they’re afraid of someone who may be watching the account, they should get domestic abuse advice first, from a device that person can’t check."],
+  talk: ["What could leave Jo with only one way back in?", "Where could Jo look for help with getting back in?", "Facilitator: if they get stuck, say “follow it one step, what does this need?” Use Jo’s account only. If anyone starts reading out a real password or code, stop. If they’re afraid of someone who may be watching the account, they should get domestic abuse advice before changing anything, from a device that person can’t check. Otherwise, they can change that password themselves, privately, in the provider’s own app or website."],
 }, {
   id: "restore-test", title: "What a restore test shows", pillar: "setup", minutes: 7,
   summary: "After this, you can say what a sample restore showed and what it did not, and choose a harmless file for your own test.",
@@ -139,7 +139,7 @@ export const L2_ADULTS: Activity[] = [{
     { kind: "read", title: "What you just did", body: [
       "The rule: say what was tested, and name what was not.",
       "NCSC’s guide to backing up says to learn how to restore a backup and check it holds your important data. One sample does not do that for everything.",
-      "A good restore note names the sample, the date and the kind of backup, such as an external drive. If another file, another date or the path you used to find it was not part of the test, those stay “not tested”.",
+      "A good restore note names the sample, the date and the kind of backup, such as an external drive. If you didn’t test another file, or a backup from another date, write “not tested” next to it.",
     ] },
     { kind: "choice", title: "A different file comes back", lead: "In a second drill, the file that came back is different from the reference. The receipt says the backup location is “reported by the adult”.", options: [
       no("Try restoring over the original file to see if that fixes the mismatch and move on", "That could replace a real file. Stop before anything is overwritten."),
@@ -147,8 +147,8 @@ export const L2_ADULTS: Activity[] = [{
       no("Delete the odd one and try again", "Deleting might remove the only copy. Keep all copies until you know why they differ."),
       hmm("Write down “did not match” and leave it for now", "An honest note, and nothing gets replaced. Keep both copies. Add which sample, which reference and what date, so you can find out why."),
     ] },
-    { kind: "choice", title: "Your own device", lead: "Dee, a made-up Mac owner, wants to try a Time Machine restore. Her only copy of one file is the one on her Mac.", options: [
-      no("Restore it over the original, to make sure it works on the file she cares about most", "Time Machine can return items to their original place. Overwriting your only copy is a risk. Use a test file instead."),
+    { kind: "choice", title: "Your own device", lead: "Dee, a made-up Mac owner, wants to try a Time Machine restore. The file she cares about most has changed since her last backup. The newest version is only on her Mac.", options: [
+      no("Restore it over the original, to make sure it works on the file she cares about most", "Time Machine can return items to their original place. The older copy could replace her newest version. Use a test file instead."),
       ok("Make a test file, check it’s in the backup, and restore a separate copy without replacing anything", "Yes. If the two copies match, she knows it worked for that file, that time. If she can’t tell whether something would be replaced, she should cancel."),
       hmm("Ask a friend to do it for her", "Asking how to do it is fine. A friend doing it could see her private files. She can keep control of her own Mac and use a test file."),
     ] },

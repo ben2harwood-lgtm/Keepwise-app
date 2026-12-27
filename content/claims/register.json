@@ -10496,11 +10496,11 @@
     },
     {
       "id": "CLM-2550",
-      "wording": "an Apple Recovery Contact, who can give her a code to reset her password but can’t open her account",
+      "wording": "an Apple Recovery Contact. They can give her a code to reset her password, but can’t open her account.",
       "sources": ["lib/academy/tracks-17-adults.ts"],
       "surfaces": ["/library/academy/adults/[activity]"],
       "kind": "sources",
-      "evidence": "https://support.apple.com/en-gb/102641 (Apple Support, “recovery contact”), read 2026-12-18: a recovery contact gives a six-digit code to enter on your own device; they can’t access the account directly.",
+      "evidence": "https://support.apple.com/en-gb/102641 (Apple Support, “recovery contact”), read 2026-12-18: a recovery contact gives a six-digit code to enter on your own device; they can’t access the account directly. Changed 27 December 2026 after Astra’s review (runs D03 to D12).",
       "scope": "Describes Apple’s Recovery Contact only. Other accounts use their own recovery options, which the practice round says to agree together.",
       "owner": "KW-EDU-K4",
       "status": "pending-ben",
@@ -10508,11 +10508,11 @@
     },
     {
       "id": "CLM-2551",
-      "wording": "Purchases need my OK so nothing gets bought by accident.",
+      "wording": "I’ve switched on purchase approval to help stop accidental spending. Let’s check which purchases it covers.",
       "sources": ["lib/academy/tracks-17-adults.ts"],
       "surfaces": ["/library/academy/adults/[activity]"],
       "kind": "sources",
-      "evidence": "No external source. Example of one parent’s own reason for a setting, written as a made-up example in a say step; makes no claim about apps or how they work.",
+      "evidence": "No external source. Example of one parent’s own reason for a setting, written as a made-up example in a say step; makes no claim about apps or how they work. Changed 27 December 2026 after Astra’s review (runs D03 to D12).",
       "scope": "Example only. Not a statement about how in-game buying works.",
       "owner": "KW-EDU-K4",
       "status": "pending-ben",
@@ -10520,11 +10520,11 @@
     },
     {
       "id": "CLM-2552",
-      "wording": "Some children have photos online before they own a phone, shared by the adults around them.",
+      "wording": "A child’s photo can be online long before they have a phone of their own.",
       "sources": ["lib/academy/tracks-17-adults.ts"],
       "surfaces": ["/library/academy/adults/[activity]"],
       "kind": "sources",
-      "evidence": "No statistic and no source consulted. Softened to “some”, as an everyday observation prompting a choice; no figure given.",
+      "evidence": "No statistic and no source consulted. Softened to “some”, as an everyday observation prompting a choice; no figure given. Changed 27 December 2026 after Astra’s review (runs D03 to D12).",
       "scope": "Soft statement for a reflection prompt only. Withdraw if challenged or if a figure is added.",
       "owner": "KW-EDU-K4",
       "status": "pending-ben",
@@ -10532,11 +10532,11 @@
     },
     {
       "id": "CLM-2553",
-      "wording": "if anyone asks for money or a code, hang up. Call back from a different phone, on a number you found yourself, such as the one on your card.",
+      "wording": "If a caller asks for money or a code, hang up. Don’t pay, and don’t share the code. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then ring a number you found yourself, such as the one on your card.",
       "sources": ["lib/academy/tracks-17-adults.ts"],
       "surfaces": ["/library/academy/adults/[activity]"],
       "kind": "sources",
-      "evidence": "https://www.takefive-stopfraud.org.uk/advice/ (Take Five, Stop Fraud), read 2026-12-18: its check asks whether you can verify the request using contact details you found yourself.",
+      "evidence": "https://www.takefive-stopfraud.org.uk/advice/ (Take Five, Stop Fraud), read 2026-12-18: its check asks whether you can verify the request using contact details you found yourself. Changed 27 December 2026 after Astra’s review (runs D03 to D12).",
       "scope": "Advice to hang up and use contact details you found yourself. Takes no position on any one bank or number.",
       "owner": "KW-EDU-K4",
       "status": "pending-ben",
@@ -11078,11 +11078,11 @@
     },
     {
       "id": "CLM-2906",
-      "wording": "If nothing else is set up, Apple says account recovery may take several days or more",
+      "wording": "Apple says account recovery may take several days or more.",
       "sources": ["lib/academy/tracks-accounts-backup.ts"],
       "surfaces": ["/library/academy/adults"],
       "kind": "sources",
-      "evidence": "https://support.apple.com/en-gb/102656 read by builder 18 Dec 2026 (account recovery could take 'several days or more'; recovery factors listed).",
+      "evidence": "https://support.apple.com/en-gb/102656 read by builder 18 Dec 2026 (account recovery could take 'several days or more'; recovery factors listed). Changed 27 December 2026 after Astra’s review (runs D03 to D12).",
       "scope": "Adults activity updates-and-backup, Apple Account only. No statistic.",
       "owner": "KW-EDU-L2",
       "status": "pending-ben",
@@ -11102,11 +11102,11 @@
     },
     {
       "id": "CLM-2908",
-      "wording": "On that day, open your email provider’s app or website. In your account settings, change your email password to a long one you use nowhere else.",
+      "wording": "Then open your email provider’s app or website. In your account settings, change your email password to a long one you use nowhere else.",
       "sources": ["lib/academy/tracks-accounts-backup.ts"],
       "surfaces": ["/library/academy/adults/one-password-each"],
       "kind": "sources",
-      "evidence": "PR 335 review cites https://support.apple.com/en-bw/guide/iphone/iph9e39791bd/ios for changing the password on the website or in the app. See CLM-2900 for password storage. Links not rechecked offline.",
+      "evidence": "PR 335 review cites https://support.apple.com/en-bw/guide/iphone/iph9e39791bd/ios for changing the password on the website or in the app. See CLM-2900 for password storage. Links not rechecked offline. Changed 27 December 2026 after Astra’s review (runs D03 to D12).",
       "scope": "Change the password in the email account settings.",
       "owner": "KW-EDU-L2",
       "status": "pending-ben",
@@ -11258,11 +11258,11 @@
     },
     {
       "id": "CLM-2958",
-      "wording": "Disconnect each account in the AI app’s settings before you delete the app. Some services need you to remove access on their side too.",
+      "wording": "Taking an app off your phone isn’t the same as disconnecting it. Open each account you linked, on its own website or app, and remove the helper there. If you can still sign in to the AI service, check its list of connections too.",
       "sources": ["lib/academy/tracks-privacy-ai.ts"],
       "surfaces": ["/library/academy/adults"],
       "kind": "sources",
-      "evidence": "https://help.openai.com/en/articles/20001494-connecting-and-managing-app-accounts-in-chatgpt read in full in a browser 2026-12-21: “Disconnecting stops future access through that account.” For iCloud, disconnecting does not revoke the app-specific password at Apple. The page does not say what deleting the app does, so the wording makes no claim about it.",
+      "evidence": "https://help.openai.com/en/articles/20001494-connecting-and-managing-app-accounts-in-chatgpt read in full in a browser 2026-12-21: “Disconnecting stops future access through that account.” For iCloud, disconnecting does not revoke the app-specific password at Apple. The page does not say what deleting the app does, so the wording makes no claim about it. Changed 27 December 2026 after Astra’s review (runs D03 to D12).",
       "scope": "Adults, “What an AI helper may do”. General caution, not a statement about any one provider.",
       "owner": "KW-EDU-L3",
       "status": "pending-ben",
@@ -26747,7 +26747,7 @@
     },
     {
       "id": "CLM-1624",
-      "wording": "Your own health, money and family details are worth keeping back from chatbots unless you’re sure where they go.",
+      "wording": "Keep your own health, money and family details out of public chatbots. Ask a general question instead.",
       "sources": [
         "content/academy-advanced/ai-at-work.ts"
       ],
@@ -26756,7 +26756,7 @@
         "/library/advanced/ai-at-work/your-own-details"
       ],
       "kind": "boundary",
-      "evidence": "Draft session summary (KW-ADVLIB). Practice advice consistent with the existing course and programmes in this repo (callback on a number you already have: components/course/hints.ts; lib/programmes/catalogue.ts). No statistics and no effectiveness claim.",
+      "evidence": "Draft session summary (KW-ADVLIB). Practice advice consistent with the existing course and programmes in this repo (callback on a number you already have: components/course/hints.ts; lib/programmes/catalogue.ts). No statistics and no effectiveness claim. Changed 27 December 2026 after Astra’s review (runs D03 to D12).",
       "scope": "Advanced library session “Your own details in chatbots”: made-up practice scenario only.",
       "owner": "KW-ADVLIB",
       "status": "pending-ben",
@@ -26764,7 +26764,7 @@
     },
     {
       "id": "CLM-1625",
-      "wording": "The habits from work help at home: keep private details back, check what it says, and call back before you pay.",
+      "wording": "The habits from work help at home: keep private details back, check what it says, and use a number you already had to check before you pay.",
       "sources": [
         "content/academy-advanced/ai-at-work.ts"
       ],
@@ -26773,7 +26773,7 @@
         "/library/advanced/ai-at-work/bring-it-home"
       ],
       "kind": "boundary",
-      "evidence": "Draft session summary (KW-ADVLIB). Practice advice consistent with the existing course and programmes in this repo (callback on a number you already have: components/course/hints.ts; lib/programmes/catalogue.ts). No statistics and no effectiveness claim.",
+      "evidence": "Draft session summary (KW-ADVLIB). Practice advice consistent with the existing course and programmes in this repo (callback on a number you already have: components/course/hints.ts; lib/programmes/catalogue.ts). No statistics and no effectiveness claim. Changed 27 December 2026 after Astra’s review (runs D03 to D12).",
       "scope": "Advanced library session “Bring it home”: made-up practice scenario only.",
       "owner": "KW-ADVLIB",
       "status": "pending-ben",
@@ -26798,7 +26798,7 @@
     },
     {
       "id": "CLM-1631",
-      "wording": "Calls saying they are from your bank or a delivery firm can be a trick. Hang up and use a number you trust.",
+      "wording": "Calls saying they are from your bank or a delivery firm can be a trick. Hang up. Use a different phone if you can, and a number you already trust.",
       "sources": [
         "content/academy-advanced/grandparent.ts"
       ],
@@ -26807,7 +26807,7 @@
         "/library/advanced/grandparent/calls-aimed-at-you"
       ],
       "kind": "boundary",
-      "evidence": "Draft session summary (KW-ADVLIB). Practice advice consistent with the existing course and programmes in this repo (callback on a number you already have: components/course/hints.ts; lib/programmes/catalogue.ts). No statistics and no effectiveness claim.",
+      "evidence": "Draft session summary (KW-ADVLIB). Practice advice consistent with the existing course and programmes in this repo (callback on a number you already have: components/course/hints.ts; lib/programmes/catalogue.ts). No statistics and no effectiveness claim. Changed 27 December 2026 after Astra’s review (runs D03 to D12).",
       "scope": "Advanced library session “Calls and messages aimed at you”: made-up practice scenario only.",
       "owner": "KW-ADVLIB",
       "status": "pending-ben",
@@ -26815,7 +26815,7 @@
     },
     {
       "id": "CLM-1632",
-      "wording": "When a grandchild shows you their phone, ask questions rather than taking it over. Leave the settings to their parents.",
+      "wording": "When a grandchild shows you their phone, ask questions rather than taking it over. Leave everyday settings to their parents.",
       "sources": [
         "content/academy-advanced/grandparent.ts"
       ],
@@ -26824,7 +26824,7 @@
         "/library/advanced/grandparent/ask-dont-fix"
       ],
       "kind": "boundary",
-      "evidence": "Draft session summary (KW-ADVLIB). Practice advice consistent with the existing course and programmes in this repo (callback on a number you already have: components/course/hints.ts; lib/programmes/catalogue.ts). No statistics and no effectiveness claim.",
+      "evidence": "Draft session summary (KW-ADVLIB). Practice advice consistent with the existing course and programmes in this repo (callback on a number you already have: components/course/hints.ts; lib/programmes/catalogue.ts). No statistics and no effectiveness claim. Changed 27 December 2026 after Astra’s review (runs D03 to D12).",
       "scope": "Advanced library session “Ask, don’t fix”: made-up practice scenario only.",
       "owner": "KW-ADVLIB",
       "status": "pending-ben",
@@ -26832,7 +26832,7 @@
     },
     {
       "id": "CLM-1633",
-      "wording": "Ask the parents, and the grandchild if they’re old enough, before sharing their photo with anyone beyond the family.",
+      "wording": "Ask the child and their parent or carer before you share a photo of them, even with family. A no counts at any age.",
       "sources": [
         "content/academy-advanced/grandparent.ts"
       ],
@@ -26841,7 +26841,7 @@
         "/library/advanced/grandparent/photos-of-grandchildren"
       ],
       "kind": "boundary",
-      "evidence": "Draft session summary (KW-ADVLIB). Practice advice consistent with the existing course and programmes in this repo (callback on a number you already have: components/course/hints.ts; lib/programmes/catalogue.ts). No statistics and no effectiveness claim.",
+      "evidence": "Draft session summary (KW-ADVLIB). Practice advice consistent with the existing course and programmes in this repo (callback on a number you already have: components/course/hints.ts; lib/programmes/catalogue.ts). No statistics and no effectiveness claim. Changed 27 December 2026 after Astra’s review (runs D03 to D12).",
       "scope": "Advanced library session “Photos of the grandchildren”: made-up practice scenario only.",
       "owner": "KW-ADVLIB",
       "status": "pending-ben",
@@ -26849,7 +26849,7 @@
     },
     {
       "id": "CLM-1634",
-      "wording": "It’s simpler for everyone when the phone rules at your house match home. Agree them with the parents beforehand.",
+      "wording": "Agree the everyday phone rules before a visit, with the adult who arranged it. A child can always use a phone to get help.",
       "sources": [
         "content/academy-advanced/grandparent.ts"
       ],
@@ -26858,7 +26858,7 @@
         "/library/advanced/grandparent/rules-at-your-house"
       ],
       "kind": "boundary",
-      "evidence": "Draft session summary (KW-ADVLIB). Practice advice consistent with the existing course and programmes in this repo (callback on a number you already have: components/course/hints.ts; lib/programmes/catalogue.ts). No statistics and no effectiveness claim.",
+      "evidence": "Draft session summary (KW-ADVLIB). Practice advice consistent with the existing course and programmes in this repo (callback on a number you already have: components/course/hints.ts; lib/programmes/catalogue.ts). No statistics and no effectiveness claim. Changed 27 December 2026 after Astra’s review (runs D03 to D12).",
       "scope": "Advanced library session “Rules at your house”: made-up practice scenario only.",
       "owner": "KW-ADVLIB",
       "status": "pending-ben",
@@ -26866,7 +26866,7 @@
     },
     {
       "id": "CLM-1635",
-      "wording": "A grandchild may ask you to pay for something in a game. Check with their parents first, every time.",
+      "wording": "A grandchild may ask you to pay for something in a game. You can always say no. If you’d like to pay, check with their parents first.",
       "sources": [
         "content/academy-advanced/grandparent.ts"
       ],
@@ -26875,7 +26875,7 @@
         "/library/advanced/grandparent/buying-in-games"
       ],
       "kind": "boundary",
-      "evidence": "Draft session summary (KW-ADVLIB). Practice advice consistent with the existing course and programmes in this repo (callback on a number you already have: components/course/hints.ts; lib/programmes/catalogue.ts). No statistics and no effectiveness claim.",
+      "evidence": "Draft session summary (KW-ADVLIB). Practice advice consistent with the existing course and programmes in this repo (callback on a number you already have: components/course/hints.ts; lib/programmes/catalogue.ts). No statistics and no effectiveness claim. Changed 27 December 2026 after Astra’s review (runs D03 to D12).",
       "scope": "Advanced library session “When they ask you to buy something”: made-up practice scenario only.",
       "owner": "KW-ADVLIB",
       "status": "pending-ben",
@@ -44963,12 +44963,10 @@
         "/library/academy/adults"
       ],
       "kind": "sources",
-      "evidence": "https://www.financial-ombudsman.org.uk/consumers/log-ombudsman-connect/how-to-complain read 2026-12-21 (read as a page summary by the builder).",
+      "evidence": "https://www.financial-ombudsman.org.uk/consumers/log-ombudsman-connect/how-to-complain read 2026-12-21 (read as a page summary by the builder). Withdrawn 27 December 2026: Astra’s review changed these words. CLM-398-018 replaces it.",
       "scope": "Adults, money-back-and-routes. Other time limits can also apply; the letter gives the limit.",
       "owner": "KW-EDU-ACADEMY",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "withdrawWhen": "The source page or its advice changes, or the wording changes.",
       "audienceReviews": [
         {
@@ -44982,6 +44980,22 @@
           "on": "2026-12-22"
         }
       ]
+    },
+    {
+      "id": "CLM-398-018",
+      "wording": "You normally have 6 months from the date on your bank’s final letter.",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": [
+        "/library/academy/adults"
+      ],
+      "kind": "sources",
+      "evidence": "https://www.financial-ombudsman.org.uk/consumers/log-ombudsman-connect/how-to-complain read 2026-12-21 (read as a page summary by the builder). Replaces CLM-9023, which Ben approved. Changed 27 December 2026 after Astra’s review (runs D03 to D12).",
+      "scope": "Adults, money-back-and-routes. Other time limits can also apply; the letter gives the limit.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page or its advice changes, or the wording changes."
     },
     {
       "id": "CLM-9024",
@@ -45317,12 +45331,10 @@
         "/library/advanced/grandparent"
       ],
       "kind": "sources",
-      "evidence": "NSPCC Learning, https://learning.nspcc.org.uk/child-abuse-and-neglect/bullying-cyberbullying, read 2026-12-21: inform parents unless that puts the child at further risk; 999 for immediate danger. Number: https://www.nspcc.org.uk/about-us/contact-us/ (10am to 4pm, Monday to Friday). Reworded 2026-12-21 after the outside check: 999 first, and parents are not told first when that could put the child at risk.",
+      "evidence": "NSPCC Learning, https://learning.nspcc.org.uk/child-abuse-and-neglect/bullying-cyberbullying, read 2026-12-21: inform parents unless that puts the child at further risk; 999 for immediate danger. Number: https://www.nspcc.org.uk/about-us/contact-us/ (10am to 4pm, Monday to Friday). Reworded 2026-12-21 after the outside check: 999 first, and parents are not told first when that could put the child at risk. Withdrawn 27 December 2026: Astra’s review changed these words. CLM-398-017 replaces it.",
       "scope": "Same session, the plan at the end. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
       "owner": "KW-EDU-ACADEMY",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "withdrawWhen": "The guidance, a number or the wording changes.",
       "audienceReviews": [
         {
@@ -45336,6 +45348,22 @@
           "on": "2026-12-22"
         }
       ]
+    },
+    {
+      "id": "CLM-398-017",
+      "wording": "Say it as an if-then: “If a child is in danger now, then I call 999. If I suspect abuse, I call the police on 101 or children’s services. If something else worries me, I tell their parents that day. If the worry is about a parent or someone at home, or telling them could put the child at risk, I don’t tell them. I ask children’s services what to do.”",
+      "sources": [
+        "content/academy-advanced/grandparent.ts"
+      ],
+      "surfaces": [
+        "/library/advanced/grandparent"
+      ],
+      "kind": "sources",
+      "evidence": "NSPCC Learning, https://learning.nspcc.org.uk/child-abuse-and-neglect/bullying-cyberbullying, read 2026-12-21: inform parents unless that puts the child at further risk; 999 for immediate danger. Number: https://www.nspcc.org.uk/about-us/contact-us/ (10am to 4pm, Monday to Friday). Reworded 2026-12-21 after the outside check: 999 first, and parents are not told first when that could put the child at risk. Replaces CLM-9038, which Ben approved. Changed 27 December 2026 after Astra’s review (runs D03 to D12).",
+      "scope": "Same session, the plan at the end. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The guidance, a number or the wording changes."
     },
     {
       "id": "CLM-9039",
@@ -45448,7 +45476,7 @@
     },
     {
       "id": "CLM-9043",
-      "wording": "new chats aren’t used to improve the model",
+      "wording": "OpenAI says that with this off, new chats aren’t used to train its models.",
       "sources": [
         "lib/academy/tracks-privacy-ai.ts"
       ],
@@ -45456,7 +45484,7 @@
         "/library/academy/adults"
       ],
       "kind": "sources",
-      "evidence": "Read 2026-12-21 by the adults age-group reviewer. OpenAI data controls (help.openai.com/en/articles/7730893-data-controls-faq): with the setting off, new conversations are not used for training. A second reviewer could not open the page, so it needs one more look before approval.",
+      "evidence": "Read 2026-12-21 by the adults age-group reviewer. OpenAI data controls (help.openai.com/en/articles/7730893-data-controls-faq): with the setting off, new conversations are not used for training. A second reviewer could not open the page, so it needs one more look before approval. Changed 27 December 2026 after Astra’s review (runs D03 to D12).",
       "scope": "Adults academy lesson, a made-up ChatGPT setting change.",
       "owner": "KW-EDU",
       "status": "pending-ben",
@@ -45472,12 +45500,10 @@
         "/library/advanced/grandparent"
       ],
       "kind": "sources",
-      "evidence": "Read 2026-12-21. NSPCC Helpline (nspcc.org.uk/about-us/our-services/nspcc-helpline and /keeping-children-safe/reporting-abuse/report): 0808 800 5000, 10am to 4pm, Monday to Friday; if concerns increase, contact the police or local children’s services directly. GOV.UK report child abuse (gov.uk/report-child-abuse): local council children’s social care, police on 101 if not an emergency, 999 if at immediate risk. Northern Ireland: nidirect.gov.uk/articles/reporting-child-abuse-and-neglect, the Gateway teams at the Health and Social Care Trusts, and the same NSPCC hours. Scotland: council social work as named on the KeepWise emergency page.",
+      "evidence": "Read 2026-12-21. NSPCC Helpline (nspcc.org.uk/about-us/our-services/nspcc-helpline and /keeping-children-safe/reporting-abuse/report): 0808 800 5000, 10am to 4pm, Monday to Friday; if concerns increase, contact the police or local children’s services directly. GOV.UK report child abuse (gov.uk/report-child-abuse): local council children’s social care, police on 101 if not an emergency, 999 if at immediate risk. Northern Ireland: nidirect.gov.uk/articles/reporting-child-abuse-and-neglect, the Gateway teams at the Health and Social Care Trusts, and the same NSPCC hours. Scotland: council social work as named on the KeepWise emergency page. Withdrawn 27 December 2026: Astra’s review changed these words. CLM-398-016 replaces it.",
       "scope": "Longer session for grandparents, the plan at the end. Safeguarding wording: needs an outside check and Ben’s sign-off.",
       "owner": "KW-EDU-ACADEMY",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "withdrawWhen": "The number, hours, routes or wording change.",
       "audienceReviews": [
         {
@@ -45491,6 +45517,22 @@
           "on": "2026-12-22"
         }
       ]
+    },
+    {
+      "id": "CLM-398-016",
+      "wording": "Know who to call. If anyone is in immediate danger or someone is threatening violence, call 999 now. If you suspect abuse, or a child has been hurt or threatened, call the police on 101 or contact children’s services where the child lives. Do this even if you’ve told a parent. In Scotland, children’s services means council social work. In Northern Ireland, it’s the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times. For advice, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm. If you suspect abuse, don’t wait for the helpline to open: use 999 in immediate danger, otherwise the police on 101 or children’s services.",
+      "sources": [
+        "content/academy-advanced/grandparent.ts"
+      ],
+      "surfaces": [
+        "/library/advanced/grandparent"
+      ],
+      "kind": "sources",
+      "evidence": "Read 2026-12-21. NSPCC Helpline (nspcc.org.uk/about-us/our-services/nspcc-helpline and /keeping-children-safe/reporting-abuse/report): 0808 800 5000, 10am to 4pm, Monday to Friday; if concerns increase, contact the police or local children’s services directly. GOV.UK report child abuse (gov.uk/report-child-abuse): local council children’s social care, police on 101 if not an emergency, 999 if at immediate risk. Northern Ireland: nidirect.gov.uk/articles/reporting-child-abuse-and-neglect, the Gateway teams at the Health and Social Care Trusts, and the same NSPCC hours. Scotland: council social work as named on the KeepWise emergency page. Replaces CLM-398-001, which Ben approved. Changed 27 December 2026 after Astra’s review (runs D03 to D12).",
+      "scope": "Longer session for grandparents, the plan at the end. Safeguarding wording: needs an outside check and Ben’s sign-off.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The number, hours, routes or wording change."
     },
     {
       "id": "CLM-372-001",
@@ -45564,12 +45606,10 @@
         "/library/academy/adults"
       ],
       "kind": "sources",
-      "evidence": "KeepWise’s own suggestion for what an adult can say. CLM-372-004 always follows it on the page. Outside check: Gemini, 21 Dec 2026, clean.",
+      "evidence": "KeepWise’s own suggestion for what an adult can say. CLM-372-004 always follows it on the page. Outside check: Gemini, 21 Dec 2026, clean. Withdrawn 27 December 2026: Astra’s review changed these words. CLM-398-012 replaces it.",
       "scope": "Adults activity talk-without-a-row. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
       "owner": "KW-EDU-ACADEMY",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "withdrawWhen": "The source page changes, a number or opening hours change, or the wording changes.",
       "audienceReviews": [
         {
@@ -45583,6 +45623,22 @@
           "on": "2026-12-22"
         }
       ]
+    },
+    {
+      "id": "CLM-398-012",
+      "wording": "Tell your child, in your own words, “If anything online feels odd, you can tell me. I won’t blame you for telling me, and I’ll help you.”",
+      "sources": [
+        "lib/academy/tracks-17-adults.ts"
+      ],
+      "surfaces": [
+        "/library/academy/adults"
+      ],
+      "kind": "sources",
+      "evidence": "KeepWise’s own suggestion for what an adult can say. CLM-372-004 always follows it on the page. Outside check: Gemini, 21 Dec 2026, clean. Replaces CLM-372-003, which Ben approved. Changed 27 December 2026 after Astra’s review (runs D03 to D12).",
+      "scope": "Adults activity talk-without-a-row. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page changes, a number or opening hours change, or the wording changes."
     },
     {
       "id": "CLM-372-004",
@@ -45594,12 +45650,10 @@
         "/library/academy/adults"
       ],
       "kind": "sources",
-      "evidence": "999 when a child is in danger now: as in the shared wording for when a child says something worrying (CLM-9032 to CLM-9034 in the next change). Outside check: Gemini, 21 Dec 2026, clean.",
+      "evidence": "999 when a child is in danger now: as in the shared wording for when a child says something worrying (CLM-9032 to CLM-9034 in the next change). Outside check: Gemini, 21 Dec 2026, clean. Withdrawn 27 December 2026: Astra’s review changed these words. CLM-398-013 replaces it.",
       "scope": "Adults activity talk-without-a-row. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
       "owner": "KW-EDU-ACADEMY",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "withdrawWhen": "The source page changes, a number or opening hours change, or the wording changes.",
       "audienceReviews": [
         {
@@ -45615,6 +45669,22 @@
       ]
     },
     {
+      "id": "CLM-398-013",
+      "wording": "If anyone is in immediate danger or someone is threatening violence, call 999 now. If a child may be unsafe, don’t promise to keep it secret. Tell them who you’ll tell, and what happens next.",
+      "sources": [
+        "lib/academy/tracks-17-adults.ts"
+      ],
+      "surfaces": [
+        "/library/academy/adults"
+      ],
+      "kind": "sources",
+      "evidence": "999 when a child is in danger now: as in the shared wording for when a child says something worrying (CLM-9032 to CLM-9034 in the next change). Outside check: Gemini, 21 Dec 2026, clean. Replaces CLM-372-004, which Ben approved. Changed 27 December 2026 after Astra’s review (runs D03 to D12).",
+      "scope": "Adults activity talk-without-a-row. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page changes, a number or opening hours change, or the wording changes."
+    },
+    {
       "id": "CLM-372-005",
       "wording": "A friend, your child’s school safeguarding lead, or the NSPCC helpline on 0808 800 5000 (Monday to Friday, 10am to 4pm).",
       "sources": [
@@ -45624,12 +45694,10 @@
         "/library/academy/adults"
       ],
       "kind": "sources",
-      "evidence": "NSPCC, Helpline page (nspcc.org.uk/keeping-children-safe/our-services/nspcc-helpline), number and hours read 2026-12-21. Outside check: Gemini, 21 Dec 2026, clean.",
+      "evidence": "NSPCC, Helpline page (nspcc.org.uk/keeping-children-safe/our-services/nspcc-helpline), number and hours read 2026-12-21. Outside check: Gemini, 21 Dec 2026, clean. Withdrawn 27 December 2026: Astra’s review changed these words. CLM-398-014 replaces it.",
       "scope": "Who an adult can talk to, in three adult activities. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
       "owner": "KW-EDU-ACADEMY",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "withdrawWhen": "The source page changes, a number or opening hours change, or the wording changes.",
       "audienceReviews": [
         {
@@ -45646,6 +45714,22 @@
           ]
         }
       ]
+    },
+    {
+      "id": "CLM-398-014",
+      "wording": "Who could I talk to? For everyday worries, choose someone you trust who isn’t part of the problem. For advice about a child, try the school’s safeguarding lead, unless someone at the school may be involved. Or call the NSPCC helpline on 0808 800 5000 (Monday to Friday, 10am to 4pm). If you suspect abuse, don’t wait for it to open.",
+      "sources": [
+        "lib/academy/tracks-17-adults.ts"
+      ],
+      "surfaces": [
+        "/library/academy/adults"
+      ],
+      "kind": "sources",
+      "evidence": "NSPCC, Helpline page (nspcc.org.uk/keeping-children-safe/our-services/nspcc-helpline), number and hours read 2026-12-21. Outside check: Gemini, 21 Dec 2026, clean. Replaces CLM-372-005, which Ben approved. Changed 27 December 2026 after Astra’s review (runs D03 to D12).",
+      "scope": "Who an adult can talk to, in three adult activities. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page changes, a number or opening hours change, or the wording changes."
     },
     {
       "id": "CLM-372-006",
@@ -45718,12 +45802,10 @@
         "/library/academy/adults"
       ],
       "kind": "sources",
-      "evidence": "Bank first, then the callback rule spelled out in the same activity (CLM-2501 has the landline step).",
+      "evidence": "Bank first, then the callback rule spelled out in the same activity (CLM-2501 has the landline step). Withdrawn 27 December 2026: Astra’s review changed these words. CLM-398-015 replaces it.",
       "scope": "Adults activity help-without-taking-over, who the adult can talk to. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
       "owner": "KW-EDU-ACADEMY",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "withdrawWhen": "The activity’s callback rule or the wording changes.",
       "audienceReviews": [
         {
@@ -45737,6 +45819,22 @@
           "on": "2026-12-22"
         }
       ]
+    },
+    {
+      "id": "CLM-398-015",
+      "wording": "Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check. Otherwise, if money or bank details may be at risk, call your bank now. Did a scammer ring you? Hang up. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then ring the number on your card.",
+      "sources": [
+        "lib/academy/tracks-17-adults.ts"
+      ],
+      "surfaces": [
+        "/library/academy/adults"
+      ],
+      "kind": "sources",
+      "evidence": "Bank first, then the callback rule spelled out in the same activity (CLM-2501 has the landline step). Replaces CLM-372-007, which Ben approved. Changed 27 December 2026 after Astra’s review (runs D03 to D12).",
+      "scope": "Adults activity help-without-taking-over, who the adult can talk to. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The activity’s callback rule or the wording changes."
     },
     {
       "id": "CLM-9611",

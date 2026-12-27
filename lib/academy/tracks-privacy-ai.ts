@@ -305,7 +305,7 @@ export const L3_ADULTS: Activity[] = [{
       ok("Make the same four checks herself, using the help menu inside her own tool", "Yes. The four checks are a list she can take to any tool. She can do them privately."),
     ] },
     { kind: "say", title: "Teach it back", prompt: "Say it aloud, or think it through: what are the four privacy checks for an AI tool? Then finish: “If I’m about to paste something into an AI tool, then I ...” If someone is with you, they can ask “which check would you make?”", example: ["Example: “If I’m about to paste something into an AI tool, then I leave out names and private details, and I know where the chat may be kept.”"] },
-    end("leave out the private details next time you paste something, and learn the four checks.", ["Recall: without scrolling up, name the four privacy checks.", "Come back in a month and try it again. Your practice answers aren’t saved."]),
+    end("cross out the private details in a made-up school email, and write down the four checks.", ["Recall: without scrolling up, name the four privacy checks.", "Come back in a month and try it again. Your practice answers aren’t saved."]),
   ],
   mission: { title: "Four privacy checks, one tool", steps: [
     "Pick a day this week. You can do this alone, or with someone else if you’d like to. Use a made-up school email, not a real one. Cross out what you’d leave out.",

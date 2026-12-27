@@ -196,7 +196,7 @@ export const AI_AT_WORK: AdvancedTrack = {
       "Say it as an if-then: “If it’s private, or someone could tell who it’s about, then it stays out.”",
     ] },
     talk: ["What would you never type into a chatbot?", "What kinds of information might belong to someone else?"],
-    facilitator: "Facilitator: if someone has shared something private already, say “thank you for saying, you don’t need to show us”. If it was bank details, they should contact their bank now. If it was a password, change it on a device only they control. If changing it could put them at risk, get advice first. If it was about work, report it at work. Stop if the talk moves on to someone’s real health or money worries.",
+    facilitator: "Facilitator: if someone has shared something private already, say “thank you for saying, you don’t need to show us”. If they’re afraid of someone who may be watching their accounts or phone, they should get domestic abuse advice first, from a device that person can’t check. Otherwise, if it was bank details, they should contact their bank now, on the number on their card. If it was a password, they should change it on a device only they control. If it was about work, report it at work. Stop if the talk moves on to someone’s real health or money worries.",
   }, {
     id: "bring-it-home", title: "Bring it home", minutes: 6, claim: "CLM-1625",
     aim: "After this, you can open a calm talk about chatbots at home, and weigh up one real use with the habits you’ve learned.",

@@ -26,7 +26,8 @@ export function AdultHelp({ child = false }: { child?: boolean }) {
           <ul className={styles.steps}>{LINES.map((line) => <li key={line}>{line}</li>)}</ul>
         </details>
       </li>
-      <li><strong>Already paid, or shared bank details or a code?</strong> If money or bank details may be at risk, call your bank now. Use the number on your card. <a href="/first-hour">See the first steps after a scam</a>.</li>
+      <li><strong>Is a scam still happening?</strong> Call 999 if someone is coming to collect cash or a card, and don’t hand anything over. If it’s still happening but nobody is coming, call the police on 101.</li>
+      <li><strong>Already paid, or shared bank details or a code?</strong> If money or bank details may be at risk, call your bank now. Did a scammer ring you? Hang up. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then use the number on your card. <a href="/first-hour">See the first steps after a scam</a>.</li>
       <li><strong>Lost your phone, or locked out?</strong> <a href="/guides/hacked-account-or-lost-phone">See what to do about a hacked account or lost phone</a>.</li>
       {child && <li><strong>Worried about a child?</strong> <a href="#if-something-real">See what to say and who to call</a>.</li>}
     </ul>

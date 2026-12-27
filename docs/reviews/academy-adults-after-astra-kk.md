@@ -1,0 +1,191 @@
+Reviewer: Claude Opus 5.6 reviewer KK
+Author: Claude writers, Academy thread
+Date: 2026-12-27
+
+- CLM-9139 approved for Academy adults: You can do all of this alone, aloud or in your head. You can skip any question.
+- CLM-9139 approved for Academy adults: Stop if it feels too close to something that happened to you. “Need help now?” on this page has places to start.
+- CLM-9140 approved for Academy adults: After this, you can open a chat calmly, leave the door open when they say “it’s nothing”, and bring up something you’ve seen.
+- CLM-9140 approved for Academy adults: Wanting to see it is natural. But asking for the chat can feel like an inspection. Try asking what happened. They can tell you in their own words. They don’t need to show you the chat or any pictures.
+- CLM-9140 approved for Academy adults: Yes. Thanks makes telling feel worth it, and “what happened?” is open. It can feel less like blame.
+- CLM-9140 approved for Academy adults: They came to you, so they need to be heard first. Ask what happened before you give advice. If anyone is in immediate danger or someone is threatening violence, call 999 now. If there are other threats, frightening messages keep coming or you suspect abuse, call the police on 101. For anything else, help them report it in the app and block the person.
+- CLM-9140 approved for Academy adults: Try three things. Talk little and often, not one big talk. Ask open questions, like “what happened?”, rather than “why did you do that?”. And say, “I’m glad you told me. I won’t blame you for telling me.”
+- CLM-9140 approved for Academy adults: If anyone is in immediate danger or someone is threatening violence, call 999 now. If a child may be unsafe, don’t promise to keep it secret. Tell them who you’ll tell, and what happens next.
+- CLM-9140 approved for Academy adults: You’ll try the hard moments next. You can get any of them wrong here. Your practice answers aren’t saved.
+- CLM-9140 approved for Academy adults: Yes. You didn’t push, and you told them they’re not in trouble. That can make it easier to talk later.
+- CLM-9140 approved for Academy adults: Yes. Saying sorry can help them trust you with things again. A car journey, with no eye contact, can make talking easier.
+- CLM-9140 approved for Academy adults: Your worry is real. But everyone at the table would hear, and one of them may be part of it. Find a private moment soon, where nobody can overhear.
+- CLM-9140 approved for Academy adults: It breaks trust, and they may hide things better next time. Try again: find a private moment soon and tell them what you saw.
+- CLM-9140 approved for Academy adults: Giving them room can be kind. But they may be dealing with it alone. Find a private moment soon and say what you saw.
+- CLM-9140 approved for Academy adults: Find a private moment soon. Say what you saw, and that they’re not in trouble
+- CLM-9140 approved for Academy adults: Yes. Telling them honestly beats saying nothing. Here the thank-you line doesn’t fit, because they didn’t tell you. So you start with what you saw. If anyone is in immediate danger or someone is threatening violence, call 999 now. That can’t wait for a private moment.
+- CLM-9143 approved for Academy adults: Practise what you’d say
+- CLM-9140 approved for Academy adults: Say your opener for tonight, aloud or in your head, as you’d say it to your child. Then finish: “If my child says ‘it’s nothing’, then I ...”
+- CLM-9140 approved for Academy adults: Recall, without looking back: what were the three things that help? (Little and often. Open questions. “I won’t blame you for telling me.”)
+- CLM-9140 approved for Academy adults: If anyone is in immediate danger or someone is threatening violence, call 999 now. If your child tells you about something real, stop the practice and listen. Then follow “If your child tells you something worrying” on this page.
+- CLM-9140 approved for Academy adults: Come back next week and try it again. If you do this with a partner or friend, keep it light: if an answer misses, just ask, “What would that sound like to a twelve-year-old?”
+- CLM-9140 approved for Academy adults: Pick a day this week and a relaxed moment alone with your child: a car journey, cooking, a walk.
+- CLM-9140 approved for Academy adults: Just listen. Everyday rules can wait for another day. A worry that they may be unsafe can’t. If anyone is in immediate danger or someone is threatening violence, call 999 now. For anything else, follow “If your child tells you something worrying” on this page.
+- CLM-9140 approved for Academy adults: Tell your child, in your own words, “If anything online feels odd, you can tell me. I won’t blame you for telling me, and I’ll help you.”
+- CLM-9140 approved for Academy adults: Agree one if-then for yourself: “If my child says ‘it’s nothing’, then I say they’re not in trouble and check in again soon. If I’m worried they’re unsafe, I get help now.”
+- CLM-9142 approved for Academy adults: If a child may be unsafe, don’t wait for a helpline to open. Call 999 if they’re in immediate danger. Otherwise call the police on 101, or contact children’s social services where the child lives. In Northern Ireland, that’s the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times.
+- CLM-9142 approved for Academy adults: Who could I talk to? For everyday worries, choose someone you trust who isn’t part of the problem. For advice about a child, try the school’s safeguarding lead, unless someone at the school may be involved. Or call the NSPCC helpline on 0808 800 5000 (Monday to Friday, 10am to 4pm). If you suspect abuse, don’t wait for it to open.
+- CLM-9141 approved for Academy adults: It can feel like closing a gap. But changing things in secret can make it harder for them to talk to you. Try again: say what you noticed, and ask about it.
+- CLM-9141 approved for Academy adults: Yes. You find out what got in the way, and they get a say in what happens next.
+- CLM-9141 approved for Academy adults: That may stop the game for now. But they may need the phone to get help or reach someone, and you still don’t know what happened. Ask one calm question instead: “What was it getting in the way of?”
+- CLM-9141 approved for Academy adults: Family controls are useful, especially early on. But they can’t cover everything. Explain why each one is there, and listen to what your child thinks.
+- CLM-9141 approved for Academy adults: Talking about a limit together gives them a chance to say what gets in the way. You can listen and still keep a limit they need.
+- CLM-9141 approved for Academy adults: Somewhere with different settings
+- CLM-9141 approved for Academy adults: Your 11-year-old is sleeping at a friend’s house. The filter on your home Wi-Fi won’t cover the Wi-Fi there. Some settings on their own phone and apps may still work. Other devices may have different ones. What do you do before they go?
+- CLM-9141 approved for Academy adults: Yes. Your settings may not cover every device there. Knowing who to tell goes with them. Check they know how to reach you too.
+- CLM-9141 approved for Academy adults: “Fair. Let’s talk, just us, about what’s on, why, and who can see it.”
+- CLM-9141 approved for Academy adults: Yes. They get a say, and you find out who else can see where they are. If someone may be using a setting to track or control either of you, get advice before you change it. A change could alert them.
+- CLM-9141 approved for Academy adults: It shows you listened. But some of it may still be needed. And if someone is using a setting to track or control either of you, a sudden change could alert them. Try again: talk privately first about what’s on, why, and who can see it.
+- CLM-9141 approved for Academy adults: Choose one setting you use. Say why, aloud or in your head, as you’d say it to your child. Then finish: “If my child gets round a limit, then I ...”
+- CLM-9141 approved for Academy adults: Example: “I’ve switched on purchase approval to help stop accidental spending. Let’s check which purchases it covers.”
+- CLM-9141 approved for Academy adults: Example plan: “If my child gets round a limit, then I ask what it was getting in the way of, and we talk about whether to keep it or change it.”
+- CLM-9141 approved for Academy adults: Recall, without looking back: what do you ask when a limit isn’t working, and what do you check before you change location sharing? (What it’s getting in the way of. Who can see the location, and whether a change could put anyone at risk.)
+- CLM-9141 approved for Academy adults: Come back in a month and ask which setting still feels fair. If it gets heated, stop and come back another day. Everyday limits can wait.
+- CLM-9141 approved for Academy adults: If anyone is in immediate danger or someone is threatening violence, call 999 now. If someone may be tracking or controlling you or your child, get advice before you change any settings, from a device they can’t check. The numbers are under “Talk about it” on this page.
+- CLM-9141 approved for Academy adults: Before then, look in private at the controls you’ve turned on for them. You don’t need to write a list. If someone could be using one to track or control either of you, stop there and get advice before you change it, from a device they can’t check.
+- CLM-9141 approved for Academy adults: Choose one setting to look at again, and a date to do it. You may decide to keep it or change it. You don’t have to relax anything to finish.
+- CLM-9141 approved for Academy adults: Agree one if-then: “If you find a way round a limit, then you tell me, and we talk about whether to keep it or change it.”
+- CLM-9143 approved for Academy adults: Domestic abuse advice, free, any time: England, for women: 0808 2000 247. England, for anyone, including men: Victim Support, 0808 168 9111. Scotland, for anyone: 0800 027 1234. Wales, for anyone: 0808 80 10 800. Northern Ireland, for anyone aged 18 or over: 0808 802 1414.
+- CLM-9142 approved for Academy adults: After this, you can ask before you post a photo of your child, agree who to send it to, and put it right when they want one gone.
+- CLM-9142 approved for Academy adults: It might be funny today. It’s also a hard moment for them, and other people can copy it or pass it on. Try again: keep this one private.
+- CLM-9142 approved for Academy adults: That helps a little. A photo can still show clues, like a school badge or a street, if they’re in the picture. And people who know your child will still know it’s them. Keep this one private.
+- CLM-9142 approved for Academy adults: Asking first is a good habit. But they were upset here, and even a family group can pass a photo on. Keep this one private, and ask about a different photo.
+- CLM-9142 approved for Academy adults: Don’t share it. Put the phone away and check they’re all right
+- CLM-9142 approved for Academy adults: Yes. A hard moment deserves privacy. Later, ask if they want the photo deleted, and do what they ask. If you’d like to share something, choose a different photo and ask them first.
+- CLM-9142 approved for Academy adults: Aim: after this, you can decide with your child which photos to share, and who to send them to.
+- CLM-9142 approved for Academy adults: A child’s photo can be online long before they have a phone of their own.
+- CLM-9142 approved for Academy adults: Some photos they’ll be glad of. Others they may not want classmates to see in five years. So ask first, and agree who you’ll send it to. If they say no or aren’t sure, don’t share it.
+- CLM-9142 approved for Academy adults: If they say yes, check that sharing it won’t put anyone at risk, such as by showing a school or a home. Other people can copy a photo or pass it on, even in a family group.
+- CLM-9142 approved for Academy adults: You’re right that it should come down now. But she may not know what’s wrong with it. Ask her to take it down, and tell her what it shows.
+- CLM-9142 approved for Academy adults: Ask her to take it down now, because it shows their name and school
+- CLM-9142 approved for Academy adults: Yes. You’ve asked for it to come down, and she knows why. Check that it’s gone, and don’t repost it. If asking her could put anyone at risk, or the post stays up, report it in the app instead.
+- CLM-9142 approved for Academy adults: A public page isn’t only family, and this post shows their name and school. Try again: ask her to take it down now, and tell her why.
+- CLM-9142 approved for Academy adults: Yes. Doing it quickly shows them they can ask. If anyone else shared it, ask them to take it down too, unless asking could put someone at risk. You can also report it in the app.
+- CLM-9142 approved for Academy adults: Say your family rule for photos of your children, aloud or in your head, as you’d tell them. Then finish: “If I want to post a photo of my child, then I ...”
+- CLM-9142 approved for Academy adults: Example: “We ask first. If you say no or aren’t sure, we won’t share it. If you say yes, other people could still pass it on.”
+- CLM-9142 approved for Academy adults: Example plan: “If I want to post a photo of my child, then I ask them first. If they say yes, we agree who I’ll send it to, and I check it won’t put anyone at risk.”
+- CLM-9142 approved for Academy adults: Recall, without looking back: what do you do before you share a photo of your child, and what if they aren’t sure? (Ask them, and check it won’t put anyone at risk. If they say no or aren’t sure, don’t share it.)
+- CLM-9142 approved for Academy adults: Before then, look back in private at your last ten posts with your children in them. Check who can see each one, and whether it shows a school, an address, a place or another child.
+- CLM-9142 approved for Academy adults: If changing a post could put anyone at risk, get advice first, from a device the person you’re worried about can’t check. Otherwise, take down any they ask you to, and check who can see the rest.
+- CLM-9142 approved for Academy adults: Agree one if-then: “If I want to post a photo of you, then I ask you first. If you say no or aren’t sure, I won’t share it.”
+- CLM-9143 approved for Academy adults: After this, you can help an older relative with a login or a worrying call, and still leave them in charge. If money or bank details are at risk, contact the bank first, before telling anyone else.
+- CLM-9143 approved for Academy adults: Yes. For example, she could choose someone she trusts as an Apple Recovery Contact. They can give her a code to reset her password, but can’t open her account. Or she could use a recovery email or phone number that only she controls.
+- CLM-9143 approved for Academy adults: A list in your hands could let you into her accounts. If it’s lost, it could let others in too. Try again: help her set up a way back in that she controls. She doesn’t need to show you a password.
+- CLM-9143 approved for Academy adults: If someone gets hold of that password, several of her accounts could be at risk. Try again: suggest a different long password for each account, starting with her email. She makes them up and types them in privately.
+- CLM-9143 approved for Academy adults: If money has already gone, or someone has their bank details or a code, contact the bank first, before telling anyone else.
+- CLM-9143 approved for Academy adults: Helping can drift into doing everything for them. Show, don’t do. They decide who helps, and “no” is a complete answer. Don’t ask for, watch or keep their passwords or codes.
+- CLM-9143 approved for Academy adults: Tell them the callback rule. If a caller asks for money or a code, hang up. Don’t pay, and don’t share the code. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then ring a number you found yourself, such as the one on your card.
+- CLM-9143 approved for Academy adults: That can sound like blame, and he may not want to ring you next time. Try again: tell him what to do right now.
+- CLM-9143 approved for Academy adults: Yes. A real bank won’t mind. His mobile is a separate line, so he can ring the bank now. If he has already paid or shared anything, he should tell them. He can talk to you afterwards, if he wants to.
+- CLM-9143 approved for Academy adults: Slowing down is right, and so is listening. But the caller is still waiting. Ask him to hang up and ring his bank now, on his mobile, using the number on his card. You can listen afterwards.
+- CLM-9143 approved for Academy adults: “Of course. You’re in charge. If you ever want a second opinion, I’m here.”
+- CLM-9143 approved for Academy adults: Yes. You’ve respected his choice. He decides whether to ask for help, and who to ask.
+- CLM-9143 approved for Academy adults: Say how you’d describe your role, aloud or in your head, as you would to your relative. Then finish: “If they ask me to do it all for them, then I ...”
+- CLM-9143 approved for Academy adults: Example: “You’re in charge. I’m here to show you things when you’d like that. If you want a second opinion, you can ask me or anyone else you trust.”
+- CLM-9143 approved for Academy adults: Come back next month and ask if they’d like to try anything else. If they don’t want help, that’s a complete answer. Only leave a callback card if they’ve said they want one.
+- CLM-9143 approved for Academy adults: Money gone? What to do now
+- CLM-9143 approved for Academy adults: Make a callback card
+- CLM-9143 approved for Academy adults: Ask if they’d like a callback card. If they would, make one together and let them choose where to keep it. The rule is: if a caller asks for money or a code, hang up. Then use another phone to ring a number you found yourself, such as the one on your card.
+- CLM-9143 approved for Academy adults: If they’d like one, help them choose an if-then: “If I’m unsure about a call or message, then I pause and check with someone I choose. If my money or bank details are at risk, I contact my bank first.”
+- CLM-9143 approved for Academy adults: What help have they asked for, and where would they like me to step back?
+- CLM-9143 approved for Academy adults: If anyone is in immediate danger or someone is threatening violence, call 999 now. Is a scam still happening? Call 999 if someone is coming to collect cash or a card, and don’t hand anything over. If it’s still happening but nobody is coming, call the police on 101.
+- CLM-9143 approved for Academy adults: After the bank, report it. In England, Wales or Northern Ireland, use Report Fraud on 0300 123 2040. In Scotland, call Police Scotland on 101. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going.
+- CLM-9143 approved for Academy adults: Who else could I talk to? Someone you choose and trust. It doesn’t have to be a relative, and you don’t have to tell anyone else.
+- CLM-9144 approved for Academy adults: Already paid, or shared bank details? Call your bank now on the number on your card. This lesson can wait. After this, you can check a request to pay a different account before any money moves, and pay once it’s confirmed.
+- CLM-9144 approved for Academy adults: Hold the payment and ring the builder on a number you’ve reached them on before
+- CLM-9144 approved for Academy adults: Yes. You already know that number reaches the builder, and it didn’t come from this email. Ask them to confirm both the old and the new account details. A number on an emailed quote is weaker, because someone may have changed that too.
+- CLM-9144 approved for Academy adults: A reply can reach the scammer, even in an email thread you know. Leave the email, and ring them on a number you’ve used before.
+- CLM-9144 approved for Academy adults: A good thing to compare. A copy can look the same, so ring them too, on a number you’ve used before.
+- CLM-9144 approved for Academy adults: Check it using a phone number you already trust, such as one you’ve reached them on before. Don’t use one from the message. If the message came from that number, find another way to check.
+- CLM-9144 approved for Academy adults: Ask the firm to confirm both the old and the new details. If you can’t check, wait.
+- CLM-9144 approved for Academy adults: A number can be copied, and phones get taken over. The text doesn’t show who sent it. What could she do that doesn’t use his phone?
+- CLM-9144 approved for Academy adults: Suggest she holds the payment until she can ask him in person
+- CLM-9144 approved for Academy adults: Yes. She knows him, so asking him face to face doesn’t depend on his phone. It’s her money, so she decides when to pay.
+- CLM-9144 approved for Academy adults: It feels like checking. But if someone else has his phone, they can text back too. She could wait and ask him in person.
+- CLM-9144 approved for Academy adults: It’s natural to want to hear his voice. But this number may be the problem, and a voice can be copied. How could she check without using his phone?
+- CLM-9144 approved for Academy adults: Knowing the case details doesn’t show who is calling. Hang up and call the firm on a number you already had. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.
+- CLM-9144 approved for Academy adults: Yes. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. You can also use the number on the firm’s own website, if you type the address in yourself. Already paid, or shared bank details? Call your bank first, straight away, on the number on your card, or dial 159 yourself if your bank takes part. 159 will never call you. Then report it. The last step says who to call.
+- CLM-9144 approved for Academy adults: That adds another message from the same source. Hang up and call the firm on a number you already had. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.
+- CLM-9144 approved for Academy adults: Say it aloud, or think it through on your own. How would you check a change of account? Then finish: “If someone changes where I should pay, then I ...”
+- CLM-9144 approved for Academy adults: Example: “If someone changes where I should pay, then I hold the payment and check through a contact I already trust. If I can’t check, I wait.”
+- CLM-9144 approved for Academy adults: Recall, aloud or in your head: where should the number you check with come from?
+- CLM-9144 approved for Academy adults: Next time a bill arrives, glance at the account first. Your practice answers aren’t saved.
+- CLM-9144 approved for Academy adults: On that day, find a number for them that you trust, such as one you’ve reached them on before or the one on their own website. Type the address in yourself.
+- CLM-9144 approved for Academy adults: You can keep this plan to yourself. If you choose to practise with someone, use the made-up builder and leave out your own payments.
+- CLM-9144 approved for Academy adults: Choose one if-then: “If someone changes where I should pay, then I hold the payment and check through a contact I already trust. If I can’t check, I wait.”
+- CLM-9144 approved for Academy adults: What would help you pause before paying a changed account?
+- CLM-9144 approved for Academy adults: How could someone check a bill without sharing private details?
+- CLM-9145 approved for Academy adults: Lost money, or shared bank details? If your bank doesn’t know yet, call it now on the number on your card. This lesson can wait. After this, you can say who to contact first after a loss, turn down a stranger’s offer to get money back, and use a real route when there is one.
+- CLM-9145 approved for Academy adults: Asking keeps the conversation going, and they have answers ready. Stop replying and don’t pay. If your bank doesn’t know about the £120 yet, call it now on the number on your card.
+- CLM-9145 approved for Academy adults: Details like these can come from many places. They don’t show who is writing. Stop replying and don’t pay. If your bank doesn’t know about the £120 yet, call it now on the number on your card.
+- CLM-9145 approved for Academy adults: Yes. An unexpected offer to get your money back for a fee is a warning sign of another scam. Real help starts with your bank.
+- CLM-9145 approved for Academy adults: Blocking is a good step. If your bank doesn’t know about the £120 yet, call it now on the number on your card.
+- CLM-9145 approved for Academy adults: People who have lost money can be targeted again. An unexpected offer to get your money back for a fee is a warning sign of another scam.
+- CLM-9145 approved for Academy adults: Report Fraud, at reportfraud.police.uk or on 0300 123 2040
+- CLM-9145 approved for Academy adults: Yes. In England, Wales and Northern Ireland, report fraud to Report Fraud at reportfraud.police.uk or on 0300 123 2040. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going. In Scotland, call Police Scotland on 101. Some bank transfer scams are covered by refund rules, with limits and exceptions. Ask your bank to explain its decision. If you disagree, you can complain.
+- CLM-9145 approved for Academy adults: Reporting helps police link cases, and your bank may ask for the reference. An online report can take around 20 minutes. Call your bank first.
+- CLM-9145 approved for Academy adults: It’s natural to want to warn others. A review doesn’t report it, though, and scammers can read what you post. Keep your payment and case details private, and use the reporting route.
+- CLM-9145 approved for Academy adults: Yes. Your bank doesn’t need to wait. You live in Wales, so start with Report Fraud, at reportfraud.police.uk or on 0300 123 2040. What the seller says about where they are doesn’t prove where the crime happened. If you live in Scotland, or know the crime happened there, call Police Scotland on 101.
+- CLM-9145 approved for Academy adults: That rule was for strangers who want a fee. This letter is about a complaint you made, and it asks for no money. If you’re not sure it’s real, ring your bank on the number on your card. Then go to the ombudsman’s own website yourself.
+- CLM-9145 approved for Academy adults: Go to financial-ombudsman.org.uk yourself and send your complaint there
+- CLM-9145 approved for Academy adults: Yes. The Financial Ombudsman Service is free to use. You normally have 6 months from the date on your bank’s final letter. If you’ve missed it, ask if an exception applies. It may or may not agree with you.
+- CLM-9145 approved for Academy adults: Say it aloud, or think it through on your own. What would you do after a loss, in order? Then finish: “If a stranger offers to get my money back, then I ...”
+- CLM-9145 approved for Academy adults: Example: “If a stranger offers to get my money back, then I stop, don’t pay, and call my bank on the number on my card. Then I report it.”
+- CLM-9145 approved for Academy adults: Recall, aloud or in your head: who do you call first after a loss?
+- CLM-9145 approved for Academy adults: Come back in a month and check the number you found is still right. Your practice answers aren’t saved.
+- CLM-9145 approved for Academy adults: If you may hurt yourself, call 999 now. If this has left you very low, you can call Samaritans free, any time, on 116 123.
+- CLM-9145 approved for Academy adults: Your mission: open the first-hour guide and find your bank’s phone number. The steps are below this practice round.
+- CLM-9145 approved for Academy adults: Find your bank’s customer service phone number on your card or statement. If you save it, save only that phone number, never your card number, PIN or security code. You can also dial 159 yourself, if your bank takes part. 159 will never call you.
+- CLM-9145 approved for Academy adults: You can keep this to yourself, or choose to tell someone where the guide is. No blame: these scams are built to fool careful people.
+- CLM-9145 approved for Academy adults: Choose one if-then: “If a stranger offers to get my money back, then I stop, don’t pay, and call my bank on the number on my card.”
+- CLM-9145 approved for Academy adults: After your bank, who or what could support you?
+- CLM-9145 approved for Academy adults: What would help you feel OK asking for support?
+- CLM-9145 approved for Academy adults: Facilitator: if someone shares a loss, say “Thank you for telling me. You haven’t done anything wrong. Would you like help to call your bank now? You stay in charge.” Don’t ask how it happened. If it feels too heavy, stop the practice, but still make that offer.
+- CLM-9146 approved for Academy adults: Already typed a password into a page you don’t trust? Open “Hacked account or lost phone”, linked under the mission, now. After this, you can give each account its own password, choose what to do on a shared computer, and stop when your password manager doesn’t fill something in.
+- CLM-9146 approved for Academy adults: A made-up person, Sam, uses the same password for an email account and a photo account. Which plan sorts out both accounts?
+- CLM-9146 approved for Academy adults: Yes. If one password leaks, it won’t work on Sam’s other accounts. Email still needs extra care, because it can reset the others. And Sam doesn’t have to remember each password.
+- CLM-9146 approved for Academy adults: The rule: one password for each account, and email first. Take extra care of your email and your password manager, because either could open the way to other accounts.
+- CLM-9146 approved for Academy adults: Choose not to save, sign out before leaving, and next time use a device only Sam can open
+- CLM-9146 approved for Academy adults: Quicker, but anyone who opens that profile could use it. Choose not to save. If you’ve already signed in, sign out before you leave the computer. Next time, use a device only you can open.
+- CLM-9146 approved for Academy adults: Ask if Sam can have a separate profile on this computer
+- CLM-9146 approved for Academy adults: A good idea for next time, though someone else on the computer may still be able to open it. For today, choose not to save. If you’ve already signed in, sign out before you leave the computer.
+- CLM-9146 approved for Academy adults: There can be other reasons. One is that the page is not the site you saved. Stop before you type anything, close the page and open the site yourself.
+- CLM-9146 approved for Academy adults: Yes. That way Sam doesn’t rely on the email’s link. A manager can stay quiet for several reasons, so it can’t tell you if a page is real. Still not sure? Don’t type the password. Already typed it into a page you don’t trust? Open “Hacked account or lost phone”, linked under the mission, now.
+- CLM-9146 approved for Academy adults: Say it aloud, or think it through on your own. Why does each account get its own password? Then finish: “If a site or the manager acts oddly, then I ...”
+- CLM-9146 approved for Academy adults: Example: “If the manager does not fill something in, then I stop and open the site myself. If I’m still not sure, I don’t type my password.”
+- CLM-9146 approved for Academy adults: Recall, aloud or in your head: which account would you change first, and why?
+- CLM-9146 approved for Academy adults: Your mission: plan Sam’s new passwords first. Changing one of your own is up to you. The steps are below this practice round.
+- CLM-9146 approved for Academy adults: Practise first with Sam’s made-up accounts. Which one would Sam change first? What could get Sam back in without the usual phone? You can stop there.
+- CLM-9147 approved for Academy adults: If anyone is in immediate danger or someone is threatening violence, call 999 now. Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check.
+- CLM-9146 approved for Academy adults: If you choose to change a real password, do it in private, on a device only you control. First check that only you can open your password manager, and that you could get back in without your usual device. Never show anyone your password, codes or way back in.
+- CLM-9146 approved for Academy adults: Then open your email provider’s app or website. In your account settings, change your email password to a long one you use nowhere else.
+- CLM-9146 approved for Academy adults: Choose one if-then: “If I use a computer other people use, then I don’t save my password, and I sign out when I finish.”
+- CLM-9146 approved for Academy adults: Which account would Sam most need to get back into?
+- CLM-9146 approved for Academy adults: What could get Sam back in if the usual phone was missing?
+- CLM-9147 approved for Academy adults: Lost your phone for real? Open “Hacked account or lost phone”, linked under the mission, now. After this, you can let a backup finish and then update soon, name a way back into your account without your usual phone, and say who to ask about a work device.
+- CLM-9147 approved for Academy adults: The rule: let the backup finish, then update soon. NCSC says to install updates as soon as they’re available. If you have no backup, start one today, somewhere only you can open. If a backup fails or gets stuck, use the device maker’s help, and don’t put the update off for long.
+- CLM-9147 approved for Academy adults: On a Mac, the Time Machine menu shows how much of the current backup is done, or the date and time of the latest one. If you can’t see that menu, search for Time Machine in System Settings. To find updates on a recent Mac, open System Settings, then General, then Software Update. Older Macs may look different.
+- CLM-9147 approved for Academy adults: A date is only what the menu says. It does not show that a restore would work. The lesson “What a restore test shows” covers that.
+- CLM-9147 approved for Academy adults: Menus move between versions, so search the setting name if you cannot find it. Your phone or another device has its own maker’s guide. If your workplace manages a device, follow its instructions.
+- CLM-9147 approved for Academy adults: Priya has lost her phone
+- CLM-9147 approved for Academy adults: Priya has just left her iPhone on a train. She had already switched on Find My, so she uses it on another device to mark the phone as lost. Then she calls her mobile network. That phone normally approves sign-ins to her Apple Account, and now her laptop asks for approval. What should she try?
+- CLM-9147 approved for Academy adults: She may get it back, but she can’t count on it. Marking it as lost came first. Now she needs a way in that doesn’t use that phone. What else has she set up?
+- CLM-9147 approved for Academy adults: Use another trusted Apple device, or a trusted phone number she can still use
+- CLM-9147 approved for Academy adults: Yes. Either one can give her a sign-in code. If she has neither, she can follow Apple’s own account recovery steps. Apple says account recovery may take several days or more. If she had set up a recovery contact, they could help with those steps, but not with an ordinary sign-in.
+- CLM-9147 approved for Academy adults: Say it aloud, or think it through on your own. The three checks are the backup date, the update, and the way back in. Then finish: “If an update is waiting and my backup isn’t finished, then I ...”
+- CLM-9147 approved for Academy adults: Recall, aloud or in your head: what are the three checks?
+- CLM-9147 approved for Academy adults: Check again next month. Your practice answers aren’t saved.
+- CLM-9147 approved for Academy adults: Your mission: practise the three checks with Priya’s made-up Mac. Checking your own device is up to you. The steps are below this practice round.
+- CLM-9147 approved for Academy adults: Practise first with Priya’s made-up Mac and phone. What would she check, and in what order? You can stop there.
+- CLM-9147 approved for Academy adults: If you choose to check your own device, do it in private, on one only you control. If your workplace manages it, ask the IT team instead.
+- CLM-9147 approved for Academy adults: Find the date of your last completed backup. If there is none, start one today, somewhere only you can open. The device maker’s help guide shows how.
+- CLM-9147 approved for Academy adults: Check whether an update is waiting. Let a running backup finish, then update the same day. If the backup fails or gets stuck, use the device maker’s help, and don’t put the update off for long.
+- CLM-9147 approved for Academy adults: In private, read your account provider’s recovery guide. Check you have one way back in that does not need your usual phone. Keep it, and any codes, to yourself.
+- CLM-9147 approved for Academy adults: Choose one if-then: “If an update is waiting, then I let my backup finish and update the same day.”
+- CLM-9147 approved for Academy adults: What might Priya lose if her Mac broke today?
+- CLM-9147 approved for Academy adults: How could Priya reach someone if her phone was gone?
+- CLM-9147 approved for Academy adults: Facilitator: if they get it wrong, say “not yet, what would you check first?” Keep it light. Stay with Priya’s made-up Mac. Don’t ask to see anyone’s screen, backup or way back in. Real checks are private and up to them.
