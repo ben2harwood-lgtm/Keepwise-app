@@ -49708,6 +49708,31 @@
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
+      "id": "CLM-422-361",
+      "wording": "Where the phone stays overnight",
+      "sources": [
+        "components/household/MapHome.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "London Fire Brigade advises not leaving phones charging overnight; the first-phone steps, pack and programmes now say where the phone stays overnight (review thread, Astra J02-41, 27 Dec). The saved field (charge) is unchanged. The same words go in components/household/CarerBrief.tsx (overnightLine) and lib/household/plan.ts (the bedtime action title). Shown only when group overnight-place is open; closed, the earlier charging words stay.",
+      "scope": "Member household page and carer brief. Adult-held; local record only.",
+      "owner": "KW-352/overnight-place",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "lines": [
+        "Phone away at <time> on school nights, overnight in <place>",
+        "Phone stays overnight in <place>.",
+        "Where will the phone stay overnight?"
+      ],
+      "fixedParts": [
+        "Where the phone stays overnight",
+        "overnight in"
+      ]
+    },
+    {
       "id": "CLM-417-001",
       "wording": "Add the apps your child uses. If we have a guide, it will appear here at the top.",
       "sources": [

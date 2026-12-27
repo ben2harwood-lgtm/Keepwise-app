@@ -206,15 +206,17 @@ describe("carer and two-home views", () => {
     expect(page).not.toMatch(/\bYou\b(?! don't| did the right thing)|your child/);
   });
 
-  it("leads with one 999 line under Emergency, covering someone seriously hurt or ill, keeps the safeguarding lines in order, and adds Childline (Astra B46, B47)", () => {
+  it("leads with Ben's signed 999 line, then the line for someone seriously hurt or ill, keeps the safeguarding lines in order, and adds Childline (Astra B46, B47)", () => {
     vi.stubEnv("KEEPWISE_DASHBOARD_COPY", CARER);
     const plain = (line: string) => line.replace(/[’‘]/g, "'");
     const page = plain(brief(timed(family())));
     const first = "Call 999 now if anyone is in immediate danger, a crime is happening now, or someone is seriously hurt or dangerously ill. Tell them where you are. Follow their instructions.";
+    const signed = "If anyone is in immediate danger or someone is threatening violence, call 999 now.";
     expect(CARER_SAFETY.first).toBe(first);
-    expect(page).toContain("While you're looking after the children Emergency " + first);
-    // One 999 instruction at the top: no second, older 999 line beside it.
-    expect(page).not.toMatch(/badly hurt|call 999 first|threatening violence, call 999/);
+    expect(CARER_SAFETY.signed).toBe(signed);
+    // Ben's signed line leads, Astra's line (seriously hurt or ill) follows it (shared words part 1).
+    expect(page).toContain("While you're looking after the children Emergency " + signed + " " + first);
+    expect(page).not.toMatch(/badly hurt|call 999 first/);
     // Nothing tells the carer to call the parent first; the disclosure line comes before the night route.
     expect(page.indexOf(plain(CARER_SAFETY.tells))).toBeLessThan(page.indexOf(plain(CARER_SAFETY.night)));
     expect(page).toContain("Regional Emergency Social Work Service on 0800 197 9995 at other times.");
@@ -280,5 +282,16 @@ describe("carer and two-home views", () => {
     const adults = startMap({ adults: ["partner"], children: [], older: [] }, day);
     expect(home(adults)).not.toContain("Carers and other homes");
     expect(renderToStaticMarkup(<Glance map={adults} viewer={null} today={day} />)).not.toContain("carer-brief");
+  });
+});
+
+describe("Where the phone stays overnight (fire advice, CLM-422-361)", () => {
+  it("says stays, not charges, once overnight-place opens; closed, the earlier words", async () => {
+    const { overnightLine } = await import("../../components/household/CarerBrief");
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,child");
+    expect(overnightLine("the kitchen")).toBe("Phone charges overnight in the kitchen.");
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,child,overnight-place");
+    expect(overnightLine("the kitchen")).toBe("Phone stays overnight in the kitchen.");
+    vi.unstubAllEnvs();
   });
 });

@@ -7,6 +7,7 @@
 import NextLink from "next/link";
 import React, { useEffect, useRef, useState } from "react";
 import { approved } from "../../lib/household/copy";
+import { URGENT_LINE } from "../../lib/safety/line-fixes";
 import { NIGHT_WORDS, carerBrief, defaultPicks, sharedRules } from "../../lib/household/carer";
 import { NIGHTS } from "../../lib/household/routine";
 import type { HouseholdMap, PersonId } from "../../lib/household/state";
@@ -35,11 +36,21 @@ function useFocus() {
  * The brief's safety lines (Astra B04, 26 Dec; group carer-safety, which w3-carer needs). 999 comes first, before any
  * routine; the 101, children's services and picture lines are the shared words (emergency-pages chosen words, 26 Dec).
  */
+/**
+ * Where the phone stays overnight (CLM-422-361, group overnight-place, pending): London Fire Brigade advises against
+ * charging overnight, so the sheet no longer says the phone charges there (review thread, Astra J02-41). Closed: as before.
+ */
+export function overnightLine(place: string): string {
+  return approved("overnight-place") ? `Phone stays overnight in ${place}.` : `Phone charges overnight in ${place}.`;
+}
+
 export const CARER_SAFETY = {
   /**
    * One 999 line, first on the sheet (Astra B46, B47): Astra B04 J04's words (CLM-422-311). Unlike Ben's signed
    * CLM-421-001 it covers a babysitter's most common case, someone seriously hurt or ill, and says to give the address.
    */
+  /** Ben's signed 999 line (CLM-421-001) leads, as the shared words say; Astra's line follows "as well" (review, 27 Dec). */
+  signed: URGENT_LINE.signed,
   first: "Call 999 now if anyone is in immediate danger, a crime is happening now, or someone is seriously hurt or dangerously ill. Tell them where you are. Follow their instructions.",
   emergency: "Emergency",
   childline: "If you’re under 19, you can call Childline free, any time, on 0800 1111, or chat at childline.org.uk.",
@@ -95,6 +106,7 @@ export function CarerBrief({ map, today, onClose }: { map: HouseholdMap; today: 
       ? "While you’re looking after the children" : "While you’re looking after our child"}</h2>
     <div className={styles.briefPart} data-carer-emergency>
       <h3 className={styles.h3}>{CARER_SAFETY.emergency}</h3>
+      <p className={styles.briefBig} data-carer-signed>{CARER_SAFETY.signed}</p>
       <p className={styles.briefBig} data-carer-first>{CARER_SAFETY.first}</p>
     </div>
     <p className={styles.briefLine}>{CARER_SAFETY.intro} You don’t need to look through anyone’s phone or messages.</p>
@@ -117,7 +129,7 @@ export function CarerBrief({ map, today, onClose }: { map: HouseholdMap; today: 
       <ul className={styles.briefList}>{children.map((child) => <li key={child.id}>
         <strong>{child.label}</strong> · Age {child.age}
         <br />{child.devices.length ? <>Devices: {child.devices.join(", ")}</> : CARER_SAFETY.noDevices}
-        {child.charge && <><br />Phone charges overnight in {child.charge}.</>}
+        {child.charge && <><br />{overnightLine(child.charge)}</>}
       </li>)}</ul>
     </div>}
 
@@ -169,7 +181,7 @@ export function SharedRules({ map, onClose, sheet }: { map: HouseholdMap; onClos
       <h3 className={styles.h3}>Living in both homes</h3>
       <ul className={styles.briefList}>{rules.children.map(({ person, age, charge }) => <li key={person.id}>
         <strong>{label(person)}</strong> · Age {age}
-        {charge && <><br />Phone charges overnight in {charge}.</>}
+        {charge && <><br />{overnightLine(charge)}</>}
       </li>)}</ul>
     </div>
 

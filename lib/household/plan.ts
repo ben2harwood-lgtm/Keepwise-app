@@ -275,7 +275,7 @@ function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | nu
       link: { href: "/library/first-phone", label: "Open the set-up walkthrough" },
     }, {
       key: `bedtime:${person.id}`, programme: "new-device", v: 1, pillar: "setup", people, weight: 65, review: 120, minutes: 5,
-      title: `${Label} · Where will the phone charge overnight?`,
+      title: `${Label} · ${approved("overnight-place") ? "Where will the phone stay overnight?" : "Where will the phone charge overnight?"}`,
       why: "Agreeing a bedtime rule doesn’t change the phone’s settings.",
       steps: ["Choose a place and a time together.", "Check the school-night schedule on the phone."],
       link: phone === "iphone"

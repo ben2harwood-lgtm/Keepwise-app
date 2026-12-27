@@ -378,10 +378,13 @@ function BedtimeRule({ map, action, save }: Omit<ActionProps, "today">) {
   const away = familyTimes ? map.times?.school : person.away;
   const time = away === "not-decided" ? "Not decided yet" : away ?? "Not answered yet";
   const place = charge ? CHARGE_PLACES[charge] : "Not answered yet";
+  // Where the phone stays overnight, not where it charges (CLM-422-361, group overnight-place; fire advice). Closed: as before.
+  const stays = approved("overnight-place");
+  const placeLabel = stays ? "Where the phone stays overnight" : "Overnight charging place";
   return <div>
     <div className={styles.noPrint}>
       <div className={styles.row}>
-        <label className={styles.field}>Overnight charging place
+        <label className={styles.field}>{placeLabel}
           <select className={styles.select} value={charge ?? ""} onChange={e => save(updatePerson(map, person.id, { charge: e.target.value as Person["charge"] }))}>
             <option disabled value="">Choose a place</option>
             {keys(CHARGE_PLACES).map(id => <option key={id} value={id}>{CHARGE_PLACES[id]}</option>)}
@@ -396,10 +399,10 @@ function BedtimeRule({ map, action, save }: Omit<ActionProps, "today">) {
       </div>
     </div>
     {away && away !== "not-decided" && charge && charge !== "not-decided"
-      ? <div>Phone away at {time} on school nights, charging in {place}</div>
+      ? <div>Phone away at {time} on school nights, {stays ? "overnight in" : "charging in"} {place}</div>
       // With household-wide times (group times) the time is set once, in Routines on this page: while it is unset, the
       // row's own words link there, so a parent can answer it (flow review, 23 Dec). No new words.
-      : <div>{familyTimes && (!away || away === "not-decided") ? <a href="#routines" onClick={toRoutines}>Phone away on school nights</a> : "Phone away on school nights"} · {time}<br />Overnight charging place · {place}</div>}
+      : <div>{familyTimes && (!away || away === "not-decided") ? <a href="#routines" onClick={toRoutines}>Phone away on school nights</a> : "Phone away on school nights"} · {time}<br />{placeLabel} · {place}</div>}
     <strong>{action.status === "done" ? `Bedtime schedule checked on ${formatDay(action.doneOn!)}` : "Bedtime schedule still to check"}</strong>
   </div>;
 }
