@@ -128,7 +128,7 @@ export function BrowserGate({ children, checkAction }: Props) {
           const refused = window.localStorage.getItem(PENDING_KEY) === null;
           if (now === null) reload();
           else if (signedOutHere()) { if (over) reload(); else wait(started); }
-          else if (over || refused) {
+          else if (over || (now && refused)) {
             // Refused or failed. Only the same adult's page, never locked, comes back, with what was typed here.
             const same = now && opened && !locked && now.owner === opened.owner && now.member === opened.member &&
               window.localStorage.getItem(OWNER_KEY) === opened.owner;
