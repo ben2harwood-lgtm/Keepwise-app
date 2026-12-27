@@ -138,7 +138,7 @@ describe("programmes record", () => {
     expect(finish(stored, stored.runs[0], "")).toBe(stored);
   });
 
-  it("keeps room by letting the oldest finished programme go, never a running one", () => {
+  it("never drops a saved programme to make room: one has to be removed first", () => {
     const map = family();
     let stored: StoredProgrammes = EMPTY;
     for (let i = 0; i < MAX_RUNS; i++) {
@@ -146,11 +146,19 @@ describe("programmes record", () => {
       stored = start(stored, map, "travel", "home", undefined, day);
       stored = finish(stored, stored.runs.at(-1)!, day);
     }
-    stored = start(stored, map, "travel", "home", undefined, "2027-01-05");
-    expect(stored.runs).toHaveLength(MAX_RUNS);
-    expect(stored.runs[0].on).toBe("2026-12-02");
-    const full: StoredProgrammes = { version: 1, runs: Array.from({ length: MAX_RUNS }, () => ({ p: "travel", who: "home", on: today, done: {} })) };
-    expect(start(full, map, "new-console", "p3", "xbox", today)).toBe(full);
+    expect(start(stored, map, "travel", "home", undefined, "2027-01-05")).toBe(stored);
+    const after = start(remove(stored, stored.runs[3]), map, "travel", "home", undefined, "2027-01-05");
+    expect(after.runs).toHaveLength(MAX_RUNS);
+    expect(after.runs[0].on).toBe("2026-12-01");
+  });
+
+  it("keeps a secondary school run when the child moves up an age band", () => {
+    const map = family();
+    const stored = start(EMPTY, map, "secondary-school", "p3", undefined, today);
+    const older = { ...map, people: map.people.map((p) => p.id === "p3" ? { ...p, ageBand: "13-14" as const } : p) };
+    expect(forMap(stored, older)).toHaveLength(1);
+    expect(pruneRuns(stored, older)).toBe(stored);
+    expect(start(EMPTY, older, "secondary-school", "p3", undefined, today)).toBe(EMPTY);
   });
 
   it("drops runs for people no longer on the map, from view and from what is stored", () => {
@@ -172,7 +180,9 @@ describe("programmes record", () => {
     let stored = start(EMPTY, map, "new-console", "p3", "switch", today);
     stored = markStep(stored, stored.runs[0], "child-account", true, today);
     stored = finish(stored, stored.runs[0], today);
-    const xbox = start(stored, map, "new-console", "p3", "xbox", today);
+    // Another console would overwrite today's finished marks, so it has to be confirmed.
+    expect(start(stored, map, "new-console", "p3", "xbox", today)).toBe(stored);
+    const xbox = start(stored, map, "new-console", "p3", "xbox", today, true);
     expect(xbox.runs).toEqual([{ p: "new-console", who: "p3", pick: "xbox", on: today, done: {} }]);
     const again = start(stored, map, "new-console", "p3", "switch", today);
     expect(again.runs[0].done).toEqual({ "child-account": today });
@@ -238,6 +248,34 @@ describe("programme steps", () => {
     const ai = PROGRAMMES["first-ai-app"].steps({ map, person: people[2], pick: "chatgpt" });
     expect(ai.map((s) => s.id)).toContain("pact");
     expect(ai.map((s) => s.id)).toContain("school");
+  });
+});
+
+describe("corrected programme words", () => {
+  const map = family();
+  const text = (id: ProgrammeId, who: string | undefined, pick?: string) =>
+    PROGRAMMES[id].steps(context(map, { who: (who ?? "home") as never, pick })).flatMap((s) => [s.title, ...s.steps]).join(" ");
+
+  it("never offers a helper's own details as an older relative's recovery", () => {
+    const older = map.people.find((p) => p.role === "older")!.id;
+    expect(text("relative-online", older)).toContain("Don’t add your own email or phone for recovery.");
+    expect(text("relative-online", older)).not.toMatch(/agree together whether your email/);
+    expect(text("relative-online", older)).toContain("wait at least 10 to 15 minutes");
+  });
+
+  it("checks the school's AI rule for every child, before first use", () => {
+    const young = { ...map, people: map.people.map((p) => p.id === "p3" ? { ...p, ageBand: "5-10" as const } : p) };
+    const ids = PROGRAMMES["first-ai-app"].steps(context(young, { who: "p3", pick: "claude" })).map((s) => s.id);
+    expect(ids.indexOf("school")).toBeGreaterThanOrEqual(0);
+    expect(ids.indexOf("school")).toBeLessThan(ids.indexOf("together"));
+    expect(text("first-ai-app", "p3", "claude")).not.toContain("use it only together");
+  });
+
+  it("gives a Fire tablet words that are true for it, and a basic mobile no app steps", () => {
+    expect(text("new-device", "p3", "android-tablet")).toContain("Amazon Kids child profile on a Fire tablet");
+    const basic = PROGRAMMES["new-device"].steps(context(map, { who: "p3", pick: "basic-phone" })).map((s) => s.id);
+    expect(basic).not.toContain("apps");
+    expect(basic).not.toContain("controls");
   });
 });
 
