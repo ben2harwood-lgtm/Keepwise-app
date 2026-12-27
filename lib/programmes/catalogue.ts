@@ -391,7 +391,7 @@ function secondarySchool(context: Context): ProgrammeStep[] {
     id: "quiet-hours", phase: "day-one", pillar: "setup", minutes: 10,
     title: "Set quiet hours for school nights",
     why: "Late messages from a big new chat are a common reason for tired mornings.",
-    steps: ["Choose a time phones go quiet, and where they charge overnight.", "Agree a rule for the adults too."],
+    steps: ["Choose a time phones go quiet, and where they stay overnight.", "Agree a rule for the adults too."],
     link: { href: "/guides/screen-time-agreement", label: "Open the screen time agreement guide" },
   }, {
     id: "school-device", phase: "first-weeks", pillar: "setup", minutes: 10,
