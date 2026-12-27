@@ -148,13 +148,15 @@ who says their inbox isn't safe. Include a free year, an address that never sign
 
 1. Write down the day the request arrived.
 2. Someone else may read any inbox we write to. So the first reply never mentions an account or deleting, and never quotes their message.
-3. Send it only to the address that asked: "Thank you for your message. Is this address safe for us to write to, or can anyone
+3. If their message suggests someone else reads that inbox, checks their phone or controls the account, don't reply to it. Tell Ben.
+   Write only to another address they've told us is safe. If there isn't one, wait, and delete nothing.
+4. Otherwise, send it only to the address that asked: "Thank you for your message. Is this address safe for us to write to, or can anyone
    else read it? If it isn't safe, tell us a safe way to reach you. Please don't send passwords, sign-in codes or details about children."
-4. If the account is at another address, don't write there yet. When the first address is safe, ask: "We can't say whether an
+5. If the account is at another address, don't write there yet. When the first address is safe, ask: "We can't say whether an
    account exists. Is it safe for us to write to the email address you'd have used for one? Can anyone else read it?"
    Send the same words whether or not there is an account.
-5. If they say it isn't safe, or you aren't sure, never write to the account's address. Go to "Another check" below.
-6. If nobody answers, delete nothing.
+6. If they say it isn't safe, or you aren't sure, never write to the account's address. Go to "Another check" below.
+7. If nobody answers, delete nothing.
 
 **2. Check that the account holder wants this**
 
@@ -171,7 +173,8 @@ who says their inbox isn't safe. Include a free year, an address that never sign
 5. If nobody answers in 14 days, delete nothing and close the request. They can ask again at any time.
 
 **Another check.** Use this when the address isn't safe or they can't use it. Ask for a few things only the account holder is
-likely to know, such as roughly when they joined. A partner may know them too, so one is never enough. Never ask for a passport
+likely to know, such as roughly when they joined. A partner may know them too, so one is never enough,
+and the joining date and an invitation together aren't enough either. Never ask for a passport
 or for details about children. Ben decides every time. Write down what he approved and give it a reference with a number in it.
 If there's any doubt, delete nothing.
 
@@ -191,6 +194,8 @@ If there's any doubt, delete nothing.
 4. Write down the reference before you type the address again. Nothing is deleted before that.
 5. If it says NOT FINISHED or NOT CONFIRMED, wait a minute, run it again and type that reference,
    then the same address. Don't tell them it's done.
+   A finished deletion's reference is cleared after a day or two. If the script no longer knows it, run it again and type new.
+   If it finds no account or sign-in, only the forms are left to check.
 6. If it finds a new sign-in at the same address, stop. That may be another person. It needs its own request and its own check.
 7. Don't just remove the person in the Supabase dashboard. That leaves their address in our own records.
 

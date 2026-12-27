@@ -327,4 +327,15 @@ describe("deleting an account asked for by email", () => {
     const who = await person({ joined: false }); const later = await run(who.email, ...sure, who.email, "later");
     expect(later.result).toBe("unfinished"); expect(later.text).toContain("Deleted."); expect(later.text).not.toContain("You can tell them");
   });
+
+  it("still leads to the forms after the finished deletion's record has been cleared", async () => {
+    const who = await person({ joined: false }); await stack.sql("insert into enquiries (kind, contact_name, email) values ('concierge', 'Made-up Person', $1)", [who.email]);
+    const first = await run(who.email, ...sure, who.email, "later"); const reference = referenceIn(first.text);
+    await stack.sql("update kwe_erasure_jobs set finished_at = now() - interval '2 days' where subject is null");
+    await stack.sql("select kws_clear_short_records(now())");
+    const back = await talk(reference, who.email);
+    expect(back.result).toBe("stopped"); expect(back.text).toContain("Run this again and type new."); expect(back.text).not.toMatch(/Deleted\.|You can tell them/);
+    const again = await run(who.email, ...sure, async () => { await stack.sql("delete from enquiries where email = $1", [who.email]); return "cleared"; });
+    expect(again.result).toBe("deleted"); expect(await traces(who.email)).toEqual([]);
+  });
 });

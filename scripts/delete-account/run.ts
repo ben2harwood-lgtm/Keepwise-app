@@ -252,7 +252,9 @@ async function resume(run: Run, typed: string): Promise<Outcome> {
   }
   if (!(await jobsOf(db, typed)).length) {
     talk.say("\nStopped. Nothing was found with this reference in this project. That doesn't show that anything was deleted.");
-    talk.say("Check the reference and the project, wait a minute and try again. If it still finds nothing, tell Ben.");
+    talk.say("Check the project, wait a minute and try again.");
+    // kws_clear_short_records removes a finished deletion, and its reference with it, after 24 hours.
+    talk.say("If it's a day or more since you wrote the reference down, the deletion may have finished and its record been cleared. Run this again and type new. If it finds no account or sign-in, only the forms are left to check. Otherwise tell Ben.");
     return "stopped";
   }
   run.reference = typed;
