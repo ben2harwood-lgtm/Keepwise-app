@@ -51,5 +51,7 @@ describe("help for a missing child", () => {
     expect(page.querySelector("nav[aria-labelledby=situations-title] a").getAttribute("href")).toBe("#missing");
     expect(text(page.querySelector('nav a[href="#missing"]'))).toBe(H.TITLE);
     expect(page.querySelectorAll(".two-card-grid article")[0].getAttribute("id")).toBe("missing");
+    // The top of the page leads to it, whether or not the longer line there is approved yet.
+    expect(page.querySelector('.page-hero a[href="#missing"]')).toBeTruthy();
   });
 });

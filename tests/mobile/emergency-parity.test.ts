@@ -4,11 +4,15 @@ import { afterAll, describe, expect, it, vi } from "vitest";
 import { pictureHelpHeld } from "../../lib/safety/picture-help";
 import { helpPageLinesHeld } from "../../lib/safety/help-page-lines";
 import { missingChildHelpHeld } from "../../lib/safety/missing-child-help";
+import { watchedDeviceHeld } from "../../lib/safety/watched-device";
 import { parsePage } from "../../scripts/content/free-launch-link-audit.mjs";
 
-/** The website's page with the picture and bullying help, the missing child help, and the corrections, held or on. */
-async function website(held: boolean, missingHeld: boolean, linesHeld: boolean) {
+/** The website's page with the picture and bullying help, the missing child help, the corrections and the watched device warning, held or on. */
+async function website(held: boolean, missingHeld: boolean, linesHeld: boolean, warningHeld: boolean) {
   vi.resetModules();
+  vi.doMock("../../lib/safety/watched-device", async (original) => ({
+    ...(await original<typeof import("../../lib/safety/watched-device")>()), watchedDeviceHeld: () => warningHeld,
+  }));
   vi.doMock("../../lib/safety/help-page-lines", async (original) => ({
     ...(await original<typeof import("../../lib/safety/help-page-lines")>()), helpPageLinesHeld: () => linesHeld,
   }));
@@ -21,14 +25,14 @@ async function website(held: boolean, missingHeld: boolean, linesHeld: boolean) 
   const { default: EmergencyPage } = await import("../../app/emergency/page");
   return parsePage(renderToStaticMarkup(EmergencyPage()));
 }
-afterAll(() => { vi.doUnmock("../../lib/safety/help-page-lines"); vi.doUnmock("../../lib/safety/picture-help"); vi.doUnmock("../../lib/safety/missing-child-help"); vi.resetModules(); });
+afterAll(() => { vi.doUnmock("../../lib/safety/watched-device"); vi.doUnmock("../../lib/safety/help-page-lines"); vi.doUnmock("../../lib/safety/picture-help"); vi.doUnmock("../../lib/safety/missing-child-help"); vi.resetModules(); });
 
 const shipped = "mobile/www/emergency.html";
 const next = "mobile/held/emergency.html";
 const versions = [
-  { name: "the page in the apps", file: shipped, web: await website(pictureHelpHeld(), missingChildHelpHeld(), helpPageLinesHeld()), count: 8 + Number(!helpPageLinesHeld()) + Number(!pictureHelpHeld()) + Number(!missingChildHelpHeld()) },
+  { name: "the page in the apps", file: shipped, web: await website(pictureHelpHeld(), missingChildHelpHeld(), helpPageLinesHeld(), watchedDeviceHeld()), count: 8 + Number(!helpPageLinesHeld()) + Number(!pictureHelpHeld()) + Number(!missingChildHelpHeld()) },
   // Checked now so it's ready to replace the shipped page in the same change that takes the hold off. Then delete it.
-  { name: "the next page, with every held card and correction on", file: next, web: await website(false, false, false), count: 11 },
+  { name: "the next page, with every held card and correction on", file: next, web: await website(false, false, false, false), count: 11 },
 ];
 
 type Element = (typeof versions)[number]["web"];
@@ -49,11 +53,11 @@ for (const { name, file, web, count } of versions) describe(name, () => {
     expect(cards.map(heading)).toEqual(articles.map(heading));
   });
 
-  it("leads each jump link to a card that is already open, because older phones can't open one from a link", () => {
+  it("leads each jump link to a card that is always open, because older phones can't open one from a link", () => {
     for (const link of offline.querySelectorAll('a[href^="#"]')) {
       const card = offline.querySelector(link.getAttribute("href"));
-      expect(card?.tagName).toBe("DETAILS");
-      expect(card?.hasAttribute("open")).toBe(true);
+      expect(card?.tagName).toBe("SECTION");
+      expect(card?.closest("details")).toBeNull();
     }
   });
 
@@ -71,7 +75,8 @@ for (const { name, file, web, count } of versions) describe(name, () => {
           "If anyone is in immediate danger or someone is threatening violence, call 999 now.",
           "If anyone is in immediate danger, call 999 now. If someone is threatening violence, call 999 now.",
         );
-        expect(card.querySelectorAll('a[href^="tel:"]').map(text)).toEqual(["999", "999", "999", "116 123", "101", "0800 1111", "0345 6000 459"]);
+        const warned = instructions[2].includes("Someone who checks this device");
+        expect(card.querySelectorAll('a[href^="tel:"]').map(text)).toEqual(["999", "999", ...(warned ? ["999", "0800 1111"] : []), "999", "116 123", "101", "0800 1111", "0345 6000 459"]);
       } else {
         expect(hrefs(card, 'a[href^="tel:"]')).toEqual(hrefs(article, 'a[href^="tel:"]'));
       }
@@ -86,7 +91,7 @@ for (const { name, file, web, count } of versions) describe(name, () => {
       }
       expect(card.querySelectorAll("p").map(text)).toEqual(instructions);
       // Offline, a link opens a whole card. The website can go straight to the domestic abuse numbers on that card.
-      const links = (selector: string) => hrefs(article, selector).map(([words, to]: string[]) => [words, to === "#abuse-lines" ? "#scam" : to]);
+      const links = (selector: string) => hrefs(article, selector).map(([words, to]: string[]) => [words, to === "#support-options" ? "#scam" : to]);
       for (const selector of ['a[href^="https:"]', 'a[href^="#"]']) expect(hrefs(card, selector)).toEqual(links(selector));
     });
   }

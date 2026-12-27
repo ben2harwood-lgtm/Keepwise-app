@@ -249,7 +249,7 @@ export default function FirstHourPage() {
               {fixed ? <>
                 <p><strong><Line text={NEW.THEFT} /></strong></p>
                 <p>{NEW.WATCHED}</p>
-                <p>{NEW.LOCK} {NEW.PHONE_BANK} {NEW.SIM}</p>
+                <p>{NEW.LOCK} {NEW.PHONE_BANK} {NEW.PHONE_CODES} {NEW.SIM}</p>
                 <p><Line text={NEW.THEFT_REPORT} /></p>
               </> : <p>
                 From another device you trust, try to lock the phone. Open Find My for an iPhone or Find Hub for Android and mark the phone as lost. Call your mobile network to block the SIM even if you couldn&apos;t lock the phone. If it was stolen, report it to the police on <Tel n="101" />. Then change your email and banking passwords.

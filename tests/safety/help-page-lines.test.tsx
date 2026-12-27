@@ -78,7 +78,7 @@ describe("corrections to /emergency and /first-hour after Astra's answers of 26 
     // A missing phone may belong to someone whose partner is watching it: the question comes before locking it or calling the bank.
     expect(text(firstHour)).toContain(`${F.THEFT}${F.WATCHED}${F.LOCK} ${F.PHONE_BANK}`);
     expect(text(firstHour.querySelector("#family-title"))).toBe(`Step 7: ${F.TELL_TITLE}`);
-    inOrder(text(firstHour), [F.HACKED_WATCHED, F.HACKED, F.THEFT, F.LOCK, F.PHONE_BANK, F.SIM, F.THEFT_REPORT]);
+    inOrder(text(firstHour), [F.HACKED_WATCHED, F.HACKED, F.THEFT, F.LOCK, F.PHONE_BANK, F.PHONE_CODES, F.SIM, F.THEFT_REPORT]);
   });
 
   it("dial the number shown, and lead every card link to a card", async () => {

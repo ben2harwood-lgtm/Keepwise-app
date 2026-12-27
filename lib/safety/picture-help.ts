@@ -30,7 +30,7 @@ export const PICTURE_HELP = {
   HARM_ROUTE: "It is not the route for sexual images of under-18s; use the picture help for that.",
   /** On the school card, in place of its line about pupils. */
   SCHOOL_CARD: { ask: "If pupils are sharing a picture of a child,", link: "go to the picture help", rest: "For other concerns involving pupils, talk to your child about telling the school's safeguarding or child-protection lead today. If any child may be unsafe, tell the lead today, even if your child doesn't agree. If it can't wait, call the police on 101, or 999 if anyone is in immediate danger." },
-  SCHOOL_STAFF: "If someone who works at the school may be involved, don't speak to that person about it. If a child is in immediate danger or someone is threatening violence, call 999. If you suspect abuse, there are other threats, a child may be unsafe, or there may be a nude or sexual picture of a child, call the police on 101 first. Otherwise tell the head teacher. If the head teacher may be involved, use the school's published complaints steps for that, or contact the council or education authority for your area.",
+  SCHOOL_STAFF: "If someone who works at the school may be involved, don't speak to that person about it. If a child is in immediate danger or someone is threatening violence, call 999. If you suspect abuse, there are other threats, a child may be unsafe, or there may be a nude or sexual picture of a child, call the police on 101 first. Otherwise tell the head teacher. If the head teacher may be involved, follow the school's published steps for complaints about the head. In Scotland, you can also contact your council's education department.",
 } as const;
 
 /**

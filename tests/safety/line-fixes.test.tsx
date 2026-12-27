@@ -75,31 +75,28 @@ describe("corrections to safety lines on the site", () => {
     for (const line of words(QUICK_EXIT_LINE)) expect(panel.includes(line)).toBe(!held);
     expect(panel.includes("opens a weather page at once")).toBe(held);
 
-    const replace = vi.fn(), preventDefault = vi.fn();
+    const replace = vi.fn();
     const { LeavePage } = await import("../../components/free-tools/LeavePage");
-    const exit = QuickExit() as React.ReactElement<{ href: string; onClick(event: object): void }>;
-    // Once on, it is the same link as on /emergency, which calls leaveNow. tests/free-tools/leave-page.mjs tries it in a browser.
-    expect(exit.type).toBe(held ? "a" : LeavePage);
-    if (held) {
-      // A link, so it leaves the page even before the scripts load.
-      expect(exit.props.href).toBe(to);
-      vi.stubGlobal("window", { location: { replace } });
-      exit.props.onClick({ preventDefault });
-      expect(preventDefault).toHaveBeenCalled();
-    } else {
-      const link = { focus: vi.fn(), addEventListener: vi.fn(), href: "" };
-      const body = { childNodes: [{}, {}], firstChild: {}, replaceChildren: vi.fn() };
-      const page = { documentElement: { dataset: { app } }, title: "Emergency help", body, createElement: () => link };
-      vi.stubGlobal("document", page);
-      vi.stubGlobal("window", { location: { replace } });
-      vi.stubGlobal("MutationObserver", class { observe() {} });
-      const { leaveNow, STALLED_LINK } = await import("../../components/free-tools/leave");
-      leaveNow();
-      // The words and the tab's title go at once, before the next page has loaded.
-      expect(body.replaceChildren).toHaveBeenCalledWith(link);
-      expect(page.title).toBe(STALLED_LINK);
-      expect(link.href).toBe(to);
-    }
+    const exit = QuickExit() as React.ReactElement<{ to?: string }>;
+    // The same link as on /emergency, which calls leaveNow. While its line is held it goes where that line says, in the apps
+    // too. tests/free-tools/leave-page.mjs tries it in a browser.
+    expect(exit.type).toBe(LeavePage);
+    expect(exit.props.to).toBe(held ? to : undefined);
+    const link = { focus: vi.fn(), addEventListener: vi.fn(), href: "" };
+    const body = { childNodes: [{}, {}], firstChild: {}, replaceChildren: vi.fn() };
+    const page = { documentElement: { dataset: { app } }, title: "Emergency help", body, createElement: () => link };
+    vi.stubGlobal("document", page);
+    vi.stubGlobal("window", { location: { replace } });
+    vi.stubGlobal("MutationObserver", class { observe() {} });
+    const { leaveNow, STALLED_LINK } = await import("../../components/free-tools/leave");
+    leaveNow(exit.props.to);
+    // The words and the tab's title go at once, before the next page has loaded.
+    expect(body.replaceChildren).toHaveBeenCalledWith(link);
+    expect(page.title).toBe(STALLED_LINK);
+    // In the apps the page stays open behind the browser, so the link left on it leads back into KeepWise.
+    expect(link.href).toBe(app ? "/" : to);
+    // A second handler hearing the same press does nothing.
+    leaveNow(exit.props.to);
     vi.unstubAllGlobals();
     expect(replace.mock.calls).toEqual([[to]]);
   });

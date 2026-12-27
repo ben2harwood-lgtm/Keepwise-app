@@ -13,6 +13,7 @@ var a=e.target.closest('a[href^="#"],a[data-leave]');
 if(!a||!a.hasAttribute("data-leave")&&(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey))return;
 e.preventDefault();
 if(!a.hasAttribute("data-leave"))return location.replace(a.getAttribute("href"));
+if(window.kwLeaving)return;window.kwLeaving=true;
 var to=document.documentElement.dataset.app==="1"?"/":${JSON.stringify(LEAVE_TO)},l=document.createElement("a");
 l.href=to;l.rel="noreferrer";l.textContent=${JSON.stringify(STALLED_LINK)};
 l.addEventListener("click",function(e){e.preventDefault();location.replace(to)},{once:true});

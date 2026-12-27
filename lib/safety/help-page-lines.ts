@@ -88,13 +88,15 @@ export const FIRST_HOUR_LINES = {
   THEFT: "Call 999 now if the theft is happening or has just happened, the person who took the phone may still be nearby, someone has been hurt or threatened, or anyone feels unsafe.",
   LOCK: "From another device you trust, try to lock the phone. Open Find My for an iPhone or Find Hub for Android and mark the phone as lost.",
   PHONE_BANK: "If the missing phone has banking apps or payment cards on it, or a bank card was with it, contact each bank, card and payment provider linked to it straight away, whether the phone was lost or stolen. Use another phone and the number on your card or statement. Ask them to secure banking access on the missing phone and suspend its wallet payments. If a physical card is missing too, report it lost or stolen and ask them to block it. Report any payment you don't recognise. Don't wait for the lock to work.",
+  /** Many accounts are tied only to the number. */
+  PHONE_CODES: "Contact any other bank or payment provider linked to the phone or its number too, such as one that sends codes to it.",
   SIM: "Call your mobile network to block the SIM even if you couldn't lock the phone. Then change your email and banking passwords.",
   THEFT_REPORT: "For a theft that isn't an emergency, call 101 or report it on your police force's website. Don't go to a place shown on the map yourself.",
   // The easy-read version.
   EASY_DISCONNECT: "Can they see or control your phone or computer? Did you install an app they asked you to use? If the answer to either is yes, and nobody who might hurt you is watching the device, disconnect it from the internet now. Turn off its Wi-Fi and mobile data, or unplug its network cable.",
   EASY_COLLECT: "Is the scammer there now? Is someone coming to collect cash, a card or valuables? If yes to either question, hang up on the scammer. Use another phone line if you can. Phone 999 now. Do not give them anything.",
   EASY_WATCHED: "Could someone who hurts you or controls you check your phone, computer or online accounts? If yes, do not change anything yet. Use a phone or computer they can't check. Get domestic abuse advice first.",
-  EASY_IMAGE: "Never open, screenshot, record, save or send a nude or sexual picture or video of anyone who may have been under 18. Not even as proof.",
+  EASY_IMAGE: "Never open, screenshot, record, save or send a nude or sexual picture or video of anyone who may have been under 18 when it was taken. That includes fakes. Do not do it even as proof.",
   EASY_SCOTLAND: "If you live in Scotland, or it happened there, phone Police Scotland. In Scotland, phone 101. Anywhere else in the UK, phone 0300 426 0101.",
   EASY_NI: "Northern Ireland: phone the police on 101 if any of these is true. It happened in the last 24 hours. You know who did it and they live in Northern Ireland. The victim may be vulnerable because of their age, health or need for care or support. The police could save evidence, stop a payment or help get money back quickly. On Tesco Mobile or giffgaff, phone 028 9065 0222, not 101.",
   EASY_7726: "Only forward a scam text to 7726 if it has no pictures or videos. It is free.",

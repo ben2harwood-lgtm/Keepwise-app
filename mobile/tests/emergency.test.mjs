@@ -34,7 +34,8 @@ for (const [name, offline] of pages) {
   });
 
   test(`999 comes first wherever a card gives both 999 and a slower route (${name})`, () => {
-    const cards = [...offline.matchAll(/<section class="card">([\s\S]*?)<\/section>/g)].map((m) => m[1]);
+    const cards = [...offline.matchAll(/<section class="card"[^>]*>([\s\S]*?)<\/section>/g)].map((m) => m[1]);
+    assert.equal(cards.length, cardCount(offline));
     for (const card of cards) {
       const first999 = card.indexOf('href="tel:999"');
       if (first999 < 0) continue;
@@ -77,7 +78,9 @@ for (const [name, offline] of pages) {
   test(`the offline chip and 999 stay outside every script-free disclosure (${name})`, () => {
     assert.match(offline, /Works offline[\s\S]*href="tel:999"[\s\S]*<details/);
     const cards = [...offline.matchAll(/<details[^>]*>\s*<summary>([^<]+)<\/summary>\s*<section class="card">\s*<h2>([^<]+)<\/h2>[\s\S]*?<\/section>\s*<\/details>/g)];
-    assert.equal(cards.length, cardCount(offline));
+    // On the held page, a card that a link leads to is never folded away.
+    const open = [...offline.matchAll(/^ {4}<section class="card" id="[a-z-]+">\s*<h2>/gm)];
+    assert.equal(cards.length + open.length, cardCount(offline));
     for (const [, label, heading] of cards) assert.equal(label, heading);
   });
 }
@@ -85,7 +88,7 @@ for (const [name, offline] of pages) {
 test("every bundled contact card has its exact wording in the claims register", () => {
   const { claims } = JSON.parse(readFileSync(new URL("../../content/claims/register.json", import.meta.url), "utf8"));
   const entries = claims.filter(c => c.sources.includes("mobile/www/emergency.html") && c.status !== "withdrawn");
-  const cards = [...shipped.matchAll(/<section class="card">([\s\S]*?)<\/section>/g)];
+  const cards = [...shipped.matchAll(/<section class="card"[^>]*>([\s\S]*?)<\/section>/g)];
   assert.equal(cards.length, cardCount(shipped));
   for (const [, card] of cards) {
     assert.ok(entries.some(c => c.wording === card.trim()), card.trim().split("\n")[0]);

@@ -48,6 +48,8 @@ try {
     const hurt = await page.locator("#hurt").count();
     const banner = page.locator(firstHour ? '[aria-label="Urgent help"]' : ".emergency-band");
     const urgentText = await banner.innerText();
+    // The warning about a checked device is for screens only. The hero keeps its copy, which print must hide.
+    await sections.locator("p.no-print").evaluateAll((lines) => lines.forEach((line) => line.remove()));
     const screenText = await sections.allInnerTexts();
     if (firstHour) {
       const ids = await sections.evaluateAll(nodes => nodes.map(node => node.id || node.getAttribute("aria-labelledby")));
@@ -63,7 +65,7 @@ try {
     assert.match(text, /^If [^\n]+call 999/, route);
     assert.match(text, firstHour ? /Stop all contact.*Call your bank.*159/s : /Sextortion or blackmail in progress.*Stop replying\. Don't pay,(?: and)? don't send any more images or videos.*101 now/s);
     assert.match(text, /Last checked/);
-    assert.doesNotMatch(text, /Afraid of someone at home/, route);
+    assert.doesNotMatch(text, /Afraid of someone at home|Someone who checks this device/, route);
     if (firstHour) {
       assert.match(text, /Never (?:screenshot, save or forward a nude or sexual image or video of anyone under 18|open, screenshot, record, save or share a nude or sexual image or video of anyone who may have been under 18).*Only if no image or video is visible, and never an image or video of anyone under 18: screenshot the messages/s);
     }

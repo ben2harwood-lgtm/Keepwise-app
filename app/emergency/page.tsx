@@ -93,7 +93,7 @@ const LINKS: Record<string, string> = {
   "bullying help": "#bullying",
   "harmful content help": "#platform",
   "missing child help": "#missing",
-  "domestic abuse advice": "#abuse-lines",
+  "domestic abuse advice": "#support-options",
 };
 
 /** Numbers that take texts here, so tapping one never starts a call. */
@@ -180,7 +180,7 @@ export default function EmergencyPage() {
               to the services set up to help. We don&apos;t monitor, investigate,
               or intervene.
             </p>
-            {fixed && !missingChildHelpHeld() && <p><strong><Tappable line={NEW.MISSING} /></strong></p>}
+            {!missingChildHelpHeld() && <p><strong>{fixed ? <Tappable line={NEW.MISSING} /> : <a href="#missing">{MISSING_CHILD_HELP.TITLE}</a>}</strong></p>}
             {fixed && <p><Tappable line={NEW.NI_101} /></p>}
             <WatchedDevice />
           </div>
@@ -203,6 +203,8 @@ export default function EmergencyPage() {
                   violence, call <Tel n="999" /> now.
                 </strong>
               </p>
+              {/* Again here, because links from other pages go straight to this card. */}
+              <WatchedDevice />
               <p><Tappable line={COPY.SUPPORT} /> {COPY.NOT_FAULT}</p>
               <p><strong>{COPY.STOP}</strong> Paying tends to invite more demands.</p>
               {fixed && <p><Tappable line={NEW.PAID} /></p>}
@@ -334,7 +336,8 @@ export default function EmergencyPage() {
                 <p><strong><Tappable line={NEW.STILL_HAPPENING} /></strong></p>
                 <p>{NEW.SCAM_STOP}</p>
                 <p>{NEW.WATCHED}</p>
-                <p id="abuse-lines"><Tappable line={NEW.ABUSE_LINES} /></p>
+                {/* A neutral name, because it shows in the address bar and the browser history. */}
+                <p id="support-options"><Tappable line={NEW.ABUSE_LINES} /></p>
               </>}
               <p>{COPY.SCAM_SCREEN}</p>
               <p>{fixed ? NEW.SCAM_PHONE : COPY.SCAM_PHONE}</p>

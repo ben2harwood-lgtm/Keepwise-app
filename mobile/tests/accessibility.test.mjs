@@ -37,12 +37,16 @@ test("bundled text scales and reflows, with roomy footer and emergency targets",
 });
 
 // The held page has every held card and correction on: lib/safety/picture-help.ts, missing-child-help.ts and
-// help-page-lines.ts. It isn't in the apps yet, and the three go on together.
+// help-page-lines.ts, and the warning in watched-device.ts. It isn't in the apps yet, and the four go on together, so
+// this page can't ship while any of them is still held.
 /** Read as text, because these tests run without a build step. */
 const held = /pictureHelpHeld = \(\): boolean => true;/.test(read("../lib/safety/picture-help.ts"));
 const missingHeld = /missingChildHelpHeld = \(\): boolean => true;/.test(read("../lib/safety/missing-child-help.ts"));
 const linesHeld = /helpPageLinesHeld = \(\): boolean => true;/.test(read("../lib/safety/help-page-lines.ts"));
-test("the held cards and corrections go on together", () => assert.ok(held === missingHeld && held === linesHeld));
+const warningHeld = /watchedDeviceHeld = \(\): boolean => true;/.test(read("../lib/safety/watched-device.ts"));
+test("the held cards, corrections and warning go on together", () => assert.ok([missingHeld, linesHeld, warningHeld].every((one) => one === held)));
+test("the page in the apps has the warning only once it is off hold", () =>
+  assert.equal(read("www/emergency.html").includes("Someone who checks this device"), !warningHeld));
 for (const [name, help] of [["in the apps", read("www/emergency.html")], ["held", read("held/emergency.html")]])
 test(`the whole top instruction calls 999 and every number has a service name (${name})`, () => {
   const next = name === "held" || !held;
@@ -53,13 +57,13 @@ test(`the whole top instruction calls 999 and every number has a service name ($
     "08082000247": "National Domestic Abuse", "08081689111": "Victim Support", "08000271234": "Scottish domestic abuse", "08088010800": "Welsh domestic abuse", "08088021414": "Northern Ireland domestic abuse", "03456000459": "Revenge Porn Helpline" };
   const contact = /<a href="(?:tel|sms):(\d+)[^"]*"([^>]*)>([^<]+)<\/a>/g;
   // Count each service once per incident, then check every action including both renewed calls.
-  const links = help.split('<section class="card">').flatMap(section =>
+  const links = help.split(/<section class="card"[^>]*>/).flatMap(section =>
     [...new Set([...section.matchAll(contact)].map(match => match[1]))]);
   assert.equal(links.length, next ? 48 : 19);
   const actions = [...help.matchAll(contact)];
   assert.deepEqual(actions.map(match => match[1]), next ? [
     "999", "999", "101", "02890650222", "999", "08001111",
-    "999", "999", "999", "116123", "101", "08001111", "03456000459",
+    "999", "999", "999", "08001111", "999", "116123", "101", "08001111", "03456000459",
     "999", "999", "999", "101", "999", // Missing.
     "999", "08001111", "101", // Hurt.
     "999", "999", "08001111", "999", "101", "101", "101", "101", "999", "101", "101", "101", "999", // A picture.

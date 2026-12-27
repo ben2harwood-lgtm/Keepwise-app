@@ -14,6 +14,7 @@ const { outputFiles } = await build({
       <a href="#other">Other help</a> <a href="#card">This help</a>
       <p id="other" style={{ marginTop: 3000 }}>Other card</p>
       <div id="card" style={{ marginTop: 3000 }}><LeavePage>Leave</LeavePage></div>
+      <LeavePage to="https://www.bbc.co.uk/weather">Weather exit</LeavePage>
     </>);
   ` },
 });
@@ -136,6 +137,47 @@ try {
     await page.waitForURL(exit);
     await page.goBack();
     assert.equal(page.url(), `${site}/before`, "Back skips the help page after the link");
+    await page.close();
+  }
+
+  // Both handlers hear one press while the scripts take over. Only one may act, or each keeps replacing the other's link.
+  for (const first of ["early", "page"]) {
+    const page = await browser.newPage({ viewport: { width: 390, height: 700 } });
+    const both = `<!doctype html><html lang="en-GB"><head><script>${earlyScript}</script></head><body><div id="root"></div><script>${outputFiles[0].text.replaceAll("</script", "<\\/script")}</script></body></html>`;
+    await page.route("**/*", (route) => (route.request().url() === `${site}/help`
+      ? route.fulfill({ contentType: "text/html", body: both }) : route.fulfill({ status: 204 })));
+    await page.goto(`${site}/help`);
+    await page.getByText("Leave", { exact: true }).waitFor();
+    const drawn = await page.evaluate(async (capture) => {
+      document.addEventListener("click", window.kwEarlyLeave, capture);
+      let changes = 0;
+      new MutationObserver((list) => { changes += list.length; }).observe(document.body, { childList: true });
+      [...document.querySelectorAll("a")].find((a) => a.textContent === "Leave").click();
+      await new Promise((done) => setTimeout(done, 300));
+      return { changes, words: document.body.innerText.trim() };
+    }, first === "early");
+    assert.deepEqual(drawn, { changes: 1, words: "Open another page" }, `the neutral screen settles when both hear the press (${first} first)`);
+    await page.close();
+  }
+
+  // An exit whose words name the weather page opens it in the apps too. The link left behind leads back into KeepWise.
+  {
+    const page = await browser.newPage({ viewport: { width: 390, height: 700 } });
+    const asked = [];
+    await page.route("**/*", (route) => {
+      const url = route.request().url();
+      asked.push(url);
+      return url === `${site}/help` ? route.fulfill({ contentType: "text/html", body: help }) : route.fulfill({ status: 204 });
+    });
+    await page.goto(`${site}/help`);
+    await page.evaluate(() => document.documentElement.setAttribute("data-app", "1"));
+    asked.length = 0;
+    await page.getByText("Weather exit").click({ noWaitAfter: true });
+    await page.waitForTimeout(500);
+    assert.deepEqual(asked, ["https://www.bbc.co.uk/weather"]);
+    await page.evaluate(() => document.querySelector("a").click());
+    await page.waitForTimeout(500);
+    assert.deepEqual(asked, ["https://www.bbc.co.uk/weather", `${site}/`]);
     await page.close();
   }
 

@@ -39,14 +39,18 @@ describe("the warning for someone whose device is being checked", () => {
     for (const [route, page] of Object.entries(sensitive)) expect(text(page), route).not.toContain("Someone who checks this device");
   });
 
-  it("shows once, in the first section of each sensitive page, with both numbers to tap", async () => {
+  it("shows in the first section of each sensitive page, and again on the blackmail card, with both numbers to tap", async () => {
     const { sensitive, other } = await load(false);
     for (const [route, page] of Object.entries(sensitive)) {
       const lines = page.querySelectorAll("p").filter((p: Node) => text(p) === WATCHED_DEVICE);
-      expect(lines, route).toHaveLength(1);
+      expect(lines, route).toHaveLength(route === "/emergency" ? 2 : 1);
       expect(text(page.querySelector("main section")), route).toContain(WATCHED_DEVICE);
-      expect(lines[0].querySelectorAll("a").map((a: Node) => a.getAttribute("href")), route).toEqual(["tel:999", "tel:08001111"]);
+      for (const line of lines) expect(line.querySelectorAll("a").map((a: Node) => a.getAttribute("href")), route).toEqual(["tel:999", "tel:08001111"]);
     }
+    // The start page links straight to this card. Its own 999 line stays first.
+    const card = text(sensitive["/emergency"].querySelector("#child-threatened"));
+    expect(card.indexOf("If anyone is in immediate danger or someone is threatening violence, call 999 now.")).toBeGreaterThan(-1);
+    expect(card.indexOf(WATCHED_DEVICE)).toBeGreaterThan(card.indexOf("threatening violence, call 999 now."));
     expect(text(other)).not.toContain(WATCHED_DEVICE);
     expect(text(parsePage(readFileSync("mobile/held/emergency.html", "utf8")))).toContain(WATCHED_DEVICE);
   });
