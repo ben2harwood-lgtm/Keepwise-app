@@ -33,9 +33,9 @@
         "region": "GB",
         "limits": [
           "UK English offline exercise. No service or account required.",
-          "Aim: after this, you can choose a private, proportionate response to sharing an ordinary fictional image without agreement.",
-          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
-          "Talk questions: How did a private request work for the maker? Who would you ask for help with the words? Say your plan aloud to someone."
+          "Aim: after this, you can choose what to do when a friend shares a picture you wanted kept private.",
+          "Adult or facilitator note: if a choice goes wrong, say ‘Thanks for giving it a go. What would you look at next?’ Keep it light and short, and read aloud if that is easier. Stop if it feels like a real situation or someone is upset. They don’t have to say why.",
+          "Talk questions: What words could the person use to ask for the picture to come down? What could a trusted adult do to help? You can say your plan, point to it or just think it."
         ]
       }
     ],
@@ -98,36 +98,36 @@
   "nodes": [
     {
       "id": "post",
-      "prompt": "Recall first: who can you ask to take down a post about you? A friend posts a fictional photo of a craft project with its maker visible. The maker wanted the image kept private. The picture has no sensitive or identifying detail in this exercise. What could the maker do?",
+      "prompt": "Recall first: what could you do if someone posts a picture of you? A friend posts a photo of a craft project. You can see who made it, and they wanted the photo kept private. It is an ordinary craft photo. What could the maker do?",
       "choices": [
         {
           "id": "retaliate",
-          "text": "Post the friend’s picture back.",
-          "feedback": "That would make a second sharing problem without changing the first post.",
+          "text": "Get even with a picture of the friend.",
+          "feedback": "It’s OK to feel cross. But that makes a second problem, and the first post is still there.",
           "nextNodeId": "try-again",
           "rationale": "Retaliation exposes another person’s image.",
           "kind": "repair"
         },
         {
           "id": "support",
-          "text": "Ask a trusted adult for help making the request.",
-          "feedback": "A trusted adult can help without sending the image to more people.",
+          "text": "Ask a trusted adult for help.",
+          "feedback": "Good choice. An adult can help without passing the picture on. You can tell them what happened. You don’t have to show them.",
           "nextNodeId": "response",
           "rationale": "Getting support is a valid alternative to approaching the poster alone.",
           "kind": "alternative"
         },
         {
           "id": "share",
-          "text": "Forward the post widely to explain why it upset them.",
-          "feedback": "Forwarding widens access. You can ask for a change without passing the picture on.",
+          "text": "Tell everyone by sharing the post.",
+          "feedback": "That’s understandable, but then more people see the picture. The maker can get help without passing it on.",
           "nextNodeId": "try-again",
           "rationale": "Choose a way to get support that does not circulate the image.",
           "kind": "repair"
         },
         {
           "id": "ask",
-          "text": "Ask the friend privately to remove or limit the post.",
-          "feedback": "That sends the request to the person who can edit their own post.",
+          "text": "If it feels OK, ask the friend to take it down.",
+          "feedback": "Good choice. If it doesn’t feel OK to ask, or the friend says no, tell an adult you trust.",
           "nextNodeId": "response",
           "rationale": "A clear request to the poster is proportionate here.",
           "kind": "preferred"
@@ -139,21 +139,21 @@
     },
     {
       "id": "try-again",
-      "prompt": "What is a lower-exposure next step?",
+      "prompt": "What could the maker do without more people seeing the picture?",
       "choices": [
         {
           "id": "private-request",
-          "text": "Use a short private request or ask an adult for help.",
-          "feedback": "You can ask for removal without forwarding the photo.",
+          "text": "Ask the friend privately, or ask a trusted adult for help.",
+          "feedback": "Both are good choices. Neither one shows the picture to more people.",
           "nextNodeId": "response",
           "rationale": "The request reaches a person who can help.",
           "kind": "alternative"
         },
         {
           "id": "pause",
-          "text": "Pause because I am unsure who made the post.",
-          "feedback": "It is reasonable to pause and find the right person before asking.",
-          "nextNodeId": "paused",
+          "text": "I’m not sure it’s OK to ask them.",
+          "feedback": "Then you don’t have to contact them. Tell an adult you trust. They can help you report the post in the app.",
+          "nextNodeId": "response",
           "rationale": "Account ownership is still unclear.",
           "kind": "uncertain"
         },
@@ -162,7 +162,7 @@
           "text": "Comment under the post asking everyone to ignore it.",
           "kind": "repair",
           "nextNodeId": "paused",
-          "feedback": "A public comment can draw more eyes to the post. Ask your friend privately, or ask an adult to help you ask.",
+          "feedback": "A public comment can bring more people to the post. Ask privately if that feels OK, or ask a trusted adult for help.",
           "rationale": "Added so the node has three or more plausible options."
         }
       ],
@@ -172,18 +172,18 @@
     },
     {
       "id": "response",
-      "prompt": "Removal request chosen",
+      "prompt": "There are ways to get help",
       "choices": [],
       "outcome": "completed",
-      "feedback": "A private request or support route addresses the original post. Other copies can still exist even if the post comes down. Your plan: If a friend posts a picture I wanted kept private, then I ask them privately or ask an adult to help me ask. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "The person in the picture decides if it’s shared. They can ask for it to come down, get help from a trusted adult, or report the post in the app. Even if the post comes down, someone may still have a copy. Your plan: If someone posts a picture I wanted kept private, I can ask them to take it down if that feels OK. If it doesn’t, or they say no, I tell an adult I trust. I don’t pass the picture on. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
       "assetIds": []
     },
     {
       "id": "paused",
-      "prompt": "Request not made yet",
+      "prompt": "The picture is still up",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "No private request has been made yet. You can still ask your friend privately, or ask an adult to help you ask. Your plan: If a friend posts a picture I wanted kept private, then I ask them privately or ask an adult to help me ask. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "You can still get help now. Tell an adult you trust, or ask the friend privately if that feels OK. You can also report the post in the app. Your plan: If someone posts a picture I wanted kept private, I can ask them to take it down if that feels OK. If it doesn’t, or they say no, I tell an adult I trust. I don’t pass the picture on. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
       "assetIds": []
     }
   ],
@@ -193,5 +193,5 @@
   ],
   "maxDepth": 2,
   "replay": "allowed",
-  "notice": "This is a made-up story in words only. If someone has shared a picture of you for real and it worries you, stop here and tell an adult you trust. If you’re under 19, you can call Childline free on 0800 1111."
+  "notice": "This is a made-up story in words only. If someone has shared a picture of you for real and it worries you, stop here and tell an adult you trust now. You can tell them what happened. You don’t have to show them. If someone is threatening you, stop replying, don’t pay, and call the police on 101. If you’re in immediate danger, call 999. If you’re under 19, you can call Childline free on 0800 1111."
 }

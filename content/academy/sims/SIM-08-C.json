@@ -34,8 +34,8 @@
         "limits": [
           "UK English offline exercise. No service or account required.",
           "Aim: after this, you can explain why a permission is needed for the task or leave optional access off.",
-          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
-          "Talk questions: Why did a unit converter not need Contacts? Which other apps have you seen ask for a lot? Say your plan aloud to someone."
+          "Adult or facilitator note: if a choice goes wrong, say ‘Thanks for giving it a go. What would you look at next?’ Keep it light and short, and read aloud if that is easier. Stop if it feels like a real situation or someone is upset. They don’t have to say why.",
+          "Talk questions: Why doesn’t a unit converter need Contacts? Can you make up another app that asks for something it doesn’t need? You can say your plan, point to it or just think it."
         ]
       }
     ],
@@ -93,12 +93,12 @@
   "nodes": [
     {
       "id": "permissions",
-      "prompt": "Recall first: what is one question to ask when an app asks for a permission? A fictional converter turns centimetres into inches. It asks for Contacts to suggest sharing. The example contains no device, permission prompt or contact data. What do you try?",
+      "prompt": "Recall first: what is one question to ask when an app asks for a permission? Imagine an app that turns centimetres into inches. It asks to see your contacts, so it can suggest people to share with. What do you try?",
       "choices": [
         {
           "id": "inspect",
           "text": "Read what Contacts is used for.",
-          "feedback": "The prompt says it helps suggest who to share with. That differs from converting units.",
+          "feedback": "It says your contacts help it suggest people to share with. Does that help it turn centimetres into inches?",
           "nextNodeId": "scope",
           "rationale": "Match access to the selected purpose.",
           "kind": "preferred"
@@ -106,7 +106,7 @@
         {
           "id": "accept",
           "text": "Accept every permission so it can get started.",
-          "feedback": "The conversion and the sharing feature have separate purposes. Check what the converter can do with Contacts off.",
+          "feedback": "That’s a tempting one, because it gets you started. But your contacts hold other people’s names and numbers. This app only needs to change a measurement. Try it with Contacts off.",
           "nextNodeId": "scope",
           "rationale": "Broad access is unnecessary for the described task.",
           "kind": "repair"
@@ -114,15 +114,15 @@
         {
           "id": "optional",
           "text": "Decline Contacts and do the conversion alone.",
-          "feedback": "That matches the stated task, as long as the converter still works.",
+          "feedback": "Good choice. Changing a measurement doesn’t need your contacts.",
           "nextNodeId": "done",
           "rationale": "An optional grant can remain off.",
           "kind": "preferred"
         },
         {
           "id": "accuse",
-          "text": "Say the app must be malicious because it asked.",
-          "feedback": "A broad request is a reason to inspect or decline. The facts given cannot establish anyone’s intent.",
+          "text": "Decide the app must be trying to trick me.",
+          "feedback": "You can’t tell that from one question. You don’t have to know why it asked. You can just say no.",
           "nextNodeId": "scope",
           "rationale": "Avoid assigning intent from one permission request.",
           "kind": "repair"
@@ -134,7 +134,7 @@
     },
     {
       "id": "scope",
-      "prompt": "The fictional app still opens but it is unclear if it can convert without requesting access again. What next?",
+      "prompt": "In the story, Contacts is now off. The app opens, but you can’t tell yet if it will work without your contacts. What next?",
       "choices": [
         {
           "id": "try-off",
@@ -146,8 +146,8 @@
         },
         {
           "id": "defer",
-          "text": "Defer until I can learn what access is needed.",
-          "feedback": "A pause is appropriate if the access requirement is unclear.",
+          "text": "Wait until I know what the app needs.",
+          "feedback": "Waiting is a good choice. Leave Contacts off while you find out.",
           "nextNodeId": "unknown",
           "rationale": "The app’s actual dependency is unresolved.",
           "kind": "uncertain"
@@ -167,18 +167,18 @@
     },
     {
       "id": "done",
-      "prompt": "Minimum access chosen",
+      "prompt": "You kept Contacts off",
       "choices": [],
       "outcome": "completed",
-      "feedback": "You matched access to the task instead of making a judgement about the developer. Your plan: If an app asks for access it does not need, then I say no and see if it still does the job. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "The app only got what it needed for the job. No real setting changed in this story. Your plan: If an app asks for access it does not need, I say no and see if it still does the job. If I already said yes, I can change my mind. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
       "assetIds": []
     },
     {
       "id": "unknown",
-      "prompt": "Permission requirement unclear",
+      "prompt": "There’s more to find out",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "You left the fictional permission unchanged. No real permission was granted. Your plan: If an app asks for access it does not need, then I say no and see if it still does the job. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "No real setting changed in this story. Leave Contacts off until you know why an app needs it. If you said yes for real, a trusted adult can help you check the app’s permissions. Your plan: If an app asks for access it does not need, I say no and see if it still does the job. If I already said yes, I can change my mind. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
       "assetIds": []
     }
   ],
@@ -188,5 +188,5 @@
   ],
   "maxDepth": 2,
   "replay": "allowed",
-  "notice": null
+  "notice": "This is a made-up story. Already let a real app see your contacts? You can turn that off in the phone’s settings, or ask an adult you trust to help. It may not take back what the app has already seen. If you’re afraid of someone who checks your phone, get help with that first."
 }
