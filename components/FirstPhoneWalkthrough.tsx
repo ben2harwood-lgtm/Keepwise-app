@@ -11,7 +11,7 @@ import {
   type FirstPhonePlan as Plan,
   type PublicStep,
 } from "../lib/first-phone/assemble";
-import { answersAreFor } from "../lib/first-phone/browser";
+import { answersAreFor, answersNow, sameChoices } from "../lib/first-phone/browser";
 import { STORAGE_KEY } from "../lib/first-phone/choices";
 import type { Step } from "../lib/first-phone/facts";
 import {
@@ -29,7 +29,7 @@ import {
   type Progress,
   type StageId,
 } from "../lib/first-phone/progress";
-import { NO_PLANS, answersBelong, changeProgress, readSavedPlan, readSavedProgress, type ProgressChange } from "../lib/member/first-phone";
+import { NO_PLANS, ProgressCleared, answersBelong, changeProgress, readSavedPlan, readSavedProgress, type ProgressChange } from "../lib/member/first-phone";
 
 /**
  * The members' set-up steps (KW-A3). The steps come from the family's plan, made in this browser from
@@ -313,21 +313,7 @@ export function FirstPhoneWalkthroughView({
     <div className="first-phone-tool" data-walkthrough>
       <ChildSelect label="Save ticks for" child={child} onChild={onChild} />
       <p className="fine">Choose a different number for each child, even if their answers are the same.</p>
-      {unsaved === "blank" && (
-        <div role="alert" data-unsaved>
-          <p>Ticks you make here last only while this page is open. We couldn’t read your saved ticks, and we have not changed them.</p>
-          <button type="button" className="button button-secondary" onClick={onReload}>Try to read the saved ticks again</button>
-          {reloadFailed && <p>We still couldn’t read your saved ticks. The ones on this page are still here.</p>}
-        </div>
-      )}
-      {unsaved === "failed" && (
-        <div role="alert" data-unsaved>
-          <p>Changes on this page have not been saved. Leaving this page will lose them. Try saving again, or go back to the saved ticks before you open the printable pack.</p>
-          <button type="button" className="button button-primary" onClick={onRetry}>Try saving again</button>{" "}
-          <button type="button" className="button button-secondary" onClick={onReload}>Go back to the saved ticks</button>
-          {reloadFailed && <p>We couldn’t read your saved ticks. The ones on this page are still here, but they are not saved.</p>}
-        </div>
-      )}
+      <UnsavedNote unsaved={unsaved} reloadFailed={reloadFailed} onRetry={onRetry} onReload={onReload} />
       <p className="fp-summary">
         {plan.summary} <Link href="/start">Change my answers</Link>
       </p>
@@ -478,7 +464,7 @@ export function CannotRead({ what, onRetry, onBlank, blankLabel }: {
   return (
     <div role="alert" data-cannot-read={what}>
       {what === "answers"
-        ? <p>We couldn’t open your saved answers. We have not changed them. Try again, or <Link href="/start">answer the four questions again</Link>. New answers replace the saved ones.</p>
+        ? <p>We couldn’t open your saved answers. We have not changed them. Try again, or <Link href="/start">answer the four questions again</Link>. New answers stay in this tab. To save them in place of the old ones, tick “Keep my answers on this device” on your plan.</p>
         : <p>We couldn’t read your saved ticks. We have not changed them. Try again, or carry on without them.</p>}
       <button type="button" className="button button-primary" onClick={onRetry}>Try again</button>{" "}
       {onBlank && <button type="button" className="button button-secondary" onClick={onBlank}>{blankLabel}</button>}
@@ -486,13 +472,39 @@ export function CannotRead({ what, onRetry, onBlank, blankLabel }: {
   );
 }
 
-/** Asked before a plan can carry another child's ticks. */
-export function WhoseAnswers({ summary, child, onChild, onConfirm }: {
-  summary: string; child: ChildNumber; onChild: (child: ChildNumber) => void; onConfirm: () => void;
+/** Says that ticks aren't saved, on every screen that can show while they aren't. */
+function UnsavedNote({ unsaved, reloadFailed, onRetry, onReload }: {
+  unsaved?: "failed" | "blank"; reloadFailed?: boolean; onRetry?: () => void; onReload?: () => void;
 }) {
+  if (unsaved === "blank") return (
+    <div role="alert" data-unsaved>
+      <p>Ticks you make here last only while this page is open. We couldn’t read your saved ticks, and we have not changed them.</p>
+      <button type="button" className="button button-secondary" onClick={onReload}>Try to read the saved ticks again</button>
+      {reloadFailed && <p>We still couldn’t read your saved ticks. The ones on this page are still here.</p>}
+    </div>
+  );
+  if (unsaved === "failed") return (
+    <div role="alert" data-unsaved>
+      <p>Changes on this page have not been saved. Leaving this page will lose them. Try saving again, or go back to the saved ticks before you open the printable pack.</p>
+      <button type="button" className="button button-primary" onClick={onRetry}>Try saving again</button>{" "}
+      <button type="button" className="button button-secondary" onClick={onReload}>Go back to the saved ticks</button>
+      {reloadFailed && <p>We couldn’t read your saved ticks. The ones on this page are still here, but they are not saved.</p>}
+    </div>
+  );
+  return null;
+}
+
+/** Asked before a plan can carry another child's ticks. Children goes first: a note that some ticks aren't saved. */
+export function WhoseAnswers({ summary, child, onChild, onConfirm, children }: {
+  summary: string; child: ChildNumber; onChild: (child: ChildNumber) => void; onConfirm: () => void; children?: React.ReactNode;
+}) {
+  const heading = useRef<HTMLHeadingElement>(null);
+  // It takes the place of the steps, so a screen reader is told once, from the top.
+  useEffect(() => { heading.current?.focus(); }, []);
   return (
-    <div className="first-phone-tool" role="alert" data-whose-answers>
-      <h2>Which child are these answers for?</h2>
+    <div className="first-phone-tool" data-whose-answers>
+      {children}
+      <h2 ref={heading} tabIndex={-1}>Which child are these answers for?</h2>
       <p className="fp-summary">{summary}</p>
       <ChildSelect label="These answers are for" child={child} onChild={onChild} />
       <p>If they’re for another child, answer the four questions again for that child.</p>
@@ -536,26 +548,46 @@ export function FirstPhoneWalkthrough({ facts }: { facts: FactSet<Step> }) {
   const saving = useRef(false);
   const show = useCallback((next: Shown | null) => { latest.current = next; setShown(next); }, []);
 
+  // Whether this page has seen a saved record, so a late save never brings back ticks that were cleared.
+  const known = useRef(false);
+  // Something to do once the save in hand has finished: another tab changed something, or the adult asked for the saved ticks.
+  const next = useRef<"look" | "drop" | null>(null);
+  const reload = useRef<() => void>(() => undefined);
+
   /** Puts the waiting changes into the saved record, on top of whatever another tab has saved by then. */
   const save = useCallback(async () => {
     if (saving.current) return;
     saving.current = true;
+    let failed: unknown = null;
     try {
       while (waiting.current.length) {
         const batch = [...waiting.current];
         const phone = latest.current!.plan!.choices.childPhone;
-        const saved = await changeProgress(allKeys(facts), phone, batch);
+        const saved = await changeProgress(allKeys(facts), phone, batch, known.current);
+        known.current = true;
         waiting.current.splice(0, batch.length);
         const now = latest.current!;
         show({ plan: now.plan, belong: now.belong, plans: waiting.current.reduce((plans, change) => change(plans), { ...saved, child: now.plans.child }) });
       }
-    } catch {
-      show({ ...latest.current!, unsaved: "failed" });
-    }
+    } catch (error) { failed = error; }
     saving.current = false;
+    const after = next.current;
+    next.current = null;
+    if (failed instanceof ProgressCleared || (failed && after === "drop")) {
+      // The ticks were cleared, or the adult asked for the saved ones while a save was still being tried.
+      reload.current();
+    } else if (failed) {
+      if (after) next.current = after;
+      show({ ...latest.current!, unsaved: "failed" });
+    } else {
+      // The answers may have changed in another tab while these ticks were on their way.
+      const { choices, problem } = answersNow();
+      if (after || (!problem && !sameChoices(choices, latest.current!.plan!.choices))) reload.current();
+    }
   }, [facts, show]);
 
   const load = useCallback(() => {
+    if (saving.current) { next.current = "drop"; return; }
     let what: "answers" | "ticks" = "answers";
     let plan: Plan<Step> | null = null;
     try {
@@ -563,24 +595,29 @@ export function FirstPhoneWalkthrough({ facts }: { facts: FactSet<Step> }) {
       what = "ticks";
       const saved = plan ? readSavedProgress(allKeys(facts), plan.choices.childPhone) : null;
       waiting.current = [];
+      next.current = null;
+      known.current = saved?.known ?? false;
       setUnreadable(null);
       const plans = saved?.plans ?? NO_PLANS;
-      show({ plan, plans, belong: answersBelong(plans) });
+      show({ plan, plans, belong: plan !== null && answersBelong(plans, plan.choices) });
       // An older record is split by phone once, while the phone is known.
       if (saved?.older) { waiting.current = [(plans) => plans]; void save(); }
     } catch {
       // Nothing on the page is dropped until its replacement has been read.
-      if (latest.current?.unsaved) show({ ...latest.current, reloadFailed: true });
+      if (latest.current?.unsaved || waiting.current.length) show({ ...latest.current!, unsaved: latest.current!.unsaved ?? "failed", reloadFailed: true });
       else { show(null); setUnreadable({ what, plan }); }
     }
   }, [facts, save, show]);
+  useEffect(() => { reload.current = load; }, [load]);
 
   useEffect(() => {
     load();
-    // Another tab changed the answers or ticks: show the saved version, unless this tab holds unsaved changes.
+    // Another tab changed the answers or ticks: show the saved version. While this tab holds unsaved changes, that waits
+    // until they are saved.
     const changed = (event: StorageEvent) => {
-      if ((event.key === null || event.key === STORAGE_KEY || event.key === PROGRESS_KEY)
-        && !latest.current?.unsaved && !waiting.current.length) load();
+      if (event.key !== null && event.key !== STORAGE_KEY && event.key !== PROGRESS_KEY) return;
+      if (latest.current?.unsaved || waiting.current.length) next.current ??= "look";
+      else load();
     };
     window.addEventListener("storage", changed);
     return () => window.removeEventListener("storage", changed);
@@ -604,12 +641,12 @@ export function FirstPhoneWalkthrough({ facts }: { facts: FactSet<Step> }) {
   const phone = plan.choices.childPhone;
   const { child } = plans;
   /** Shows a change at once, then saves it. Ticks made because the saved ones can't be read are never saved. */
-  const change = (next: ProgressChange) => {
+  const change = (edit: ProgressChange) => {
     const now = latest.current!;
-    const plans = next(now.plans);
+    const plans = edit(now.plans);
     if (now.unsaved === "blank") return show({ ...now, plans });
-    waiting.current.push(next);
-    show({ ...now, plans, belong: plans.child === now.plans.child && now.belong ? true : answersBelong(plans) });
+    waiting.current.push(edit);
+    show({ ...now, plans, belong: (plans.child === now.plans.child && now.belong) || answersBelong(plans, now.plan!.choices) });
     void save();
   };
   /** One child's own ticks, whichever child the saved record is open at. */
@@ -618,11 +655,16 @@ export function FirstPhoneWalkthrough({ facts }: { facts: FactSet<Step> }) {
   });
   const onChild = (next: ChildNumber) => change((saved) => ({ ...saved, child: next }));
 
+  /** Says whose answers these are. When they aren't the saved answers any more, the page looks again once it can. */
+  const name = () => {
+    if (unsaved !== "blank" && !answersAreFor(child, plan.choices)) next.current ??= "look";
+  };
+  const onRetry = () => { void save(); };
+
   if (!belong) {
-    return <WhoseAnswers summary={plan.summary} child={child} onChild={onChild} onConfirm={() => {
-      answersAreFor(child);
-      onChild(child);
-    }} />;
+    return <WhoseAnswers summary={plan.summary} child={child} onChild={onChild} onConfirm={() => { name(); onChild(child); }}>
+      <UnsavedNote unsaved={unsaved} reloadFailed={reloadFailed} onRetry={onRetry} onReload={load} />
+    </WhoseAnswers>;
   }
 
   return (
@@ -633,11 +675,11 @@ export function FirstPhoneWalkthrough({ facts }: { facts: FactSet<Step> }) {
       onChild={onChild}
       unsaved={unsaved}
       reloadFailed={reloadFailed}
-      onRetry={() => { void save(); }}
+      onRetry={onRetry}
       onReload={load}
       onToggle={(key, checked) => {
         // Ticking under a child's number says whose answers these are.
-        answersAreFor(child);
+        name();
         change(forChild((progress) => setTick(progress, key, checked, todayLocal())));
       }}
       onStage={(stage) => {

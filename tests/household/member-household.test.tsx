@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MemberHousehold } from "../../components/MemberHousehold";
 import { MemberChanges } from "../../components/MemberChanges";
 import { hasLibraryAccess, type AccessUser } from "../../lib/access";
-import { setAnswers } from "../../lib/first-phone/browser";
+import { answersAreFor, setAnswers } from "../../lib/first-phone/browser";
 import { sliceReaders } from "../../features/_shell/generated-state";
 import { ACADEMY_SLICE, ACTIVITY_KEYS } from "../../lib/academy/progress";
 import { COURSE_PROGRESS_KEY } from "../../lib/course/progress";
@@ -185,6 +185,8 @@ describe("first-phone re-check date on the household page", () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date(isoTime));
     restoreBackup({ ...readBackup(schema), choices: family, progress }, schema);
+    // An adult has said that these answers are for both children.
+    for (const child of [1, 2]) answersAreFor(child, family);
     hooks.slots = [];
     hooks.cursor = 0;
     screen();

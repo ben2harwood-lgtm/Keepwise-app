@@ -158,19 +158,23 @@ describe("first-phone plans in this browser", () => {
       setAnswers(null);
       setAnswers(choices, keep);
       // Nothing to mix up yet: one child, no ticks.
-      expect(answersBelong(readSavedProgress(facts, "iphone").plans)).toBe(true);
-      answersAreFor(1);
+      expect(answersBelong(readSavedProgress(facts, "iphone").plans, choices)).toBe(true);
+      expect(answersAreFor(1, choices)).toBe(true);
       const second = await change("iphone", (plans) => ({ ...withProgress(plans, "iphone", complete), child: 2 }));
-      expect(answersBelong(second)).toBe(false);
-      answersAreFor(2);
+      expect(answersBelong(second, choices)).toBe(false);
+      answersAreFor(2, choices);
       expect(answersFor()).toEqual([1, 2]);
-      expect(answersBelong(second)).toBe(true);
+      expect(answersBelong(second, choices)).toBe(true);
       expect(readAnswers()).toEqual(choices);
       // Other answers belong to nobody until an adult says, whichever child is open.
-      setAnswers({ ...choices, apps: ["roblox"] }, keep);
+      const others = { ...choices, apps: ["roblox" as const] };
+      setAnswers(others, keep);
       expect(answersFor()).toEqual([]);
-      expect(answersBelong(second)).toBe(false);
-      expect(answersBelong({ ...second, child: 1 })).toBe(false);
+      expect(answersBelong(second, others)).toBe(false);
+      expect(answersBelong({ ...second, child: 1 }, others)).toBe(false);
+      // A page still showing the first answers can't name its child on these.
+      expect(answersAreFor(1, choices)).toBe(false);
+      expect(answersFor()).toEqual([]);
     }
   });
 

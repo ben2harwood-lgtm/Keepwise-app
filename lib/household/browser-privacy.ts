@@ -256,7 +256,8 @@ async function clearSavedChoices() {
   // The sharing database also holds a readable merge base, a viewer and this browser's keys.
   if (marked === "marked") await records.forgetDevice();
   if (owner() !== CLEARING) throw new Error("Account changed");
-  for (const key of savedKeys(records)) window.localStorage.removeItem(key);
+  // In turn with ticks being saved, so none is written just after its record has gone.
+  await records.inTurn(() => { for (const key of savedKeys(records)) window.localStorage.removeItem(key); });
   // The last adult's backup date (lib/household/storage-keep.ts) goes with their choices. The plan-here mark stays:
   // this clear was on purpose, so no adult is later told their plan has gone.
   window.localStorage.removeItem("keepwise:backup-at:v1");

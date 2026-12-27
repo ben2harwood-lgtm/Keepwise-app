@@ -256,3 +256,89 @@ describe("answers or ticks that can't be read (J01-12)", () => {
     expect(html(walk())).not.toContain("couldn’t");
   });
 });
+
+describe("saves and answers that change while a page is open (fresh review, 27 Dec)", () => {
+  /** Another tab holds the lock until the returned function is called. */
+  const hold = () => {
+    let open!: () => void;
+    const held = new Promise<void>((done) => { open = done; });
+    vi.stubGlobal("navigator", { locks: { request: async (_name: string, work: () => unknown) => { await held; return work(); } } });
+    return open;
+  };
+  const steps = () => walk().props as unknown as {
+    plan?: { choices: { ageBand: string } }; progress?: { completed: object }; unsaved?: string;
+    onToggle: (key: string, on: boolean) => void; onRetry: () => void; onReload: () => void; onBlank: () => void;
+  };
+  const kept = () => JSON.parse(data.get(STORAGE_KEY)!);
+  const saved = () => JSON.parse(data.get(PROGRESS_KEY)!).completed["1:iphone"].completed;
+  const [first, second, third] = keysFor(buildFirstPhonePlan({ ageBand: "11-12", childPhone: "iphone", parentPhone: "iphone", apps: [] }, tick));
+  const noLocks = () => vi.stubGlobal("navigator", {});
+  const locks = () => vi.stubGlobal("navigator", { locks: { request: async (_name: string, work: () => unknown) => work() } });
+
+  it("asks whose the new answers are once a save in flight, or a retry, is done", async () => {
+    for (const retry of [false, true]) {
+      hooks.slots = []; hooks.effects = [];
+      answers("11-12", [1]); ticks(1, { 1: { [first]: tick } }); walk();
+      if (retry) noLocks();
+      const open = retry ? () => {} : hold();
+      steps().onToggle(second, true);
+      await settle();
+      answers("15-16", []); listeners.storage({ key: STORAGE_KEY });
+      if (retry) { expect(steps().unsaved).toBe("failed"); locks(); steps().onRetry(); }
+      open(); await settle();
+      expect(html(walk())).toContain("Which child are these answers for?");
+      expect(Object.keys(saved()).sort()).toEqual([first, second].sort());
+      expect(kept().children).toBeUndefined();
+    }
+  });
+
+  it("never puts a child's number on answers this page isn't showing", async () => {
+    answers("11-12", [1]); ticks(1, { 1: {} }); walk();
+    answers("15-16", []); // No storage event has come yet.
+    steps().onToggle(first, true); await settle();
+    expect(kept().children).toBeUndefined();
+    expect(html(walk())).toContain("Which child are these answers for?");
+  });
+
+  it("names no child from ticks that last only for this visit", async () => {
+    answers("15-16", []); data.set(PROGRESS_KEY, "{");
+    walk(); steps().onBlank(); steps().onToggle(first, true); await settle();
+    expect(kept().children).toBeUndefined();
+    expect(data.get(PROGRESS_KEY)).toBe("{");
+  });
+
+  it("goes back to the saved ticks only when a save being tried has finished, and loses no newer tick", async () => {
+    answers("11-12", [1]); ticks(1, { 1: {} }); walk();
+    noLocks(); steps().onToggle(first, true); await settle();
+    const open = hold(); steps().onRetry(); steps().onReload(); steps().onToggle(second, true);
+    open(); await settle();
+    expect(Object.keys(saved()).sort()).toEqual([first, second].sort());
+    expect(Object.keys(steps().progress!.completed).sort()).toEqual([first, second].sort());
+    // When the retry fails, the adult's choice stands and the page isn't left saying "not saved".
+    noLocks(); steps().onToggle(third, true); await settle();
+    steps().onRetry(); steps().onReload(); await settle();
+    expect(steps().unsaved).toBeUndefined();
+    expect(Object.keys(steps().progress!.completed).sort()).toEqual([first, second].sort());
+  });
+
+  it("never brings back ticks that were cleared while a save waited", async () => {
+    answers("11-12", [1]); ticks(1, { 1: { [first]: tick } }); walk();
+    const open = hold(); steps().onToggle(second, true);
+    data.delete(PROGRESS_KEY); open(); await settle();
+    expect(data.has(PROGRESS_KEY)).toBe(false);
+    expect(steps().progress!.completed).toEqual({});
+  });
+
+  it("keeps unsaved ticks when one look at the saved answers fails, and shows the note above the question", async () => {
+    answers("11-12", [1]); ticks(1, { 1: {} }); walk();
+    noLocks(); steps().onToggle(first, true); await settle();
+    const { localStorage: store } = window as unknown as { localStorage: { getItem: (key: string) => string | null } };
+    const get = store.getItem;
+    let looks = 0;
+    store.getItem = (key) => { if (key === STORAGE_KEY && looks++ === 0) throw new Error("blocked"); return get(key); };
+    steps().onReload();
+    expect(Object.keys(steps().progress!.completed)).toEqual([first]);
+    (walk().props as unknown as { onChild: (child: number) => void }).onChild(2); await settle();
+    expect(html(walk())).toMatch(/Changes on this page have not been saved.*Which child are these answers for\?/);
+  });
+});

@@ -56442,7 +56442,7 @@
     },
     {
       "id": "CLM-499-073",
-      "wording": "New answers replace the saved ones.",
+      "wording": "New answers stay in this tab. To save them in place of the old ones, tick “Keep my answers on this device” on your plan.",
       "sources": ["components/FirstPhoneWalkthrough.tsx"],
       "surfaces": ["/library/first-phone"],
       "kind": "boundary",

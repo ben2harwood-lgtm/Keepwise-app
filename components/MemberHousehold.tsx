@@ -18,7 +18,8 @@ import { copyIsOlder } from "../lib/member/copy-date";
 import { formatDay } from "../lib/first-phone/assemble";
 import { keptOnDevice } from "../lib/first-phone/browser";
 import { MEMBER_CHANGE_EVENT, NotPutBack, downloadBackup, readBackup, restoreBackup, updateMember } from "../lib/member/browser";
-import { withoutTicking } from "../lib/member/first-phone";
+import { inTurn } from "../lib/first-phone/lock";
+import { answersBelong } from "../lib/member/first-phone";
 import { recordBackup } from "../lib/household/storage-keep";
 import { deleteRecords } from "../features/something-happened/browser";
 import { INCIDENT_KEYS } from "../features/something-happened/key";
@@ -132,7 +133,10 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
   const pendingSlices = pendingBackup?.version === 2 ? Object.keys(pendingBackup.member.slices) : [];
   const phone = backup.choices?.childPhone;
   const plans = backup.progress.version === 3 ? backup.progress : phone && migrateProgress(backup.progress, phone);
-  const progress = plans && phone ? progressFor(plans, phone) : EMPTY_PROGRESS;
+  // No child's number or ticks until an adult has said that these answers are for that child (R38 J01-1).
+  const belong = !!plans && !!backup.choices && answersBelong(plans, backup.choices);
+  const progress = plans && phone && belong ? progressFor(plans, phone) : EMPTY_PROGRESS;
+  const stepsTitle = belong ? <>Your set-up and conversation steps for Child {plans?.child}</> : "Your set-up and conversation steps";
   const review = plan ? recheckFor(plan, progress) : null;
   /** A shared household plan is never replaced from a file: the next sync would read it as edits for every adult. */
   async function refusedWhileSharing(): Promise<boolean> {
@@ -147,8 +151,9 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
     return true;
   }
   async function applyBackup(incoming: MemberBackup) {
-    await withoutTicking(() => restoreBackup(incoming, schema));
-    setBackup(incoming);
+    await inTurn(() => restoreBackup(incoming, schema));
+    // As saved: answers kept on this device stay, whatever the file held.
+    setBackup(readBackup(schema));
     setPendingBackup(null);
     setReady(true);
     setMessage("Household choices restored in this browser.");
@@ -190,7 +195,7 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
           return { ...member, slices };
         });
       } else {
-        await withoutTicking(() => restoreBackup(emptyBackup(schema), schema, { clear: true }));
+        await inTurn(() => restoreBackup(emptyBackup(schema), schema, { clear: true }));
         // Cleared on purpose: no note later saying the plan has gone.
         void forgetKept?.().catch(() => undefined);
       }
@@ -337,9 +342,9 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
         <p>{plan.summary}</p>
         {folded ? <Fold id="first-phone-pairing" level={3} title="How your phones work together" hint={plan.pairing.title}>{pairing}</Fold> : pairing}
         <p>Sources last checked {plan.lastChecked}. {review?.finishedOn ? `30-day re-check on ${review.recheck}.` : `30-day re-check — ${review?.recheck}${review?.recheck.endsWith(".") ? "" : "."}`}</p>
-        {folded ? <Fold id="first-phone-steps" level={3} title={<>Your set-up and conversation steps for Child {plans?.child}</>}
+        {folded ? <Fold id="first-phone-steps" level={3} title={stepsTitle}
           hint={`${keysFor(plan).filter((key) => isTicked(progress, key)).length} of ${keysFor(plan).length} done`}>{stepList(plan)}</Fold>
-          : <><h3>Your set-up and conversation steps for Child {plans?.child}</h3>{stepList(plan)}</>}
+          : <><h3>{stepsTitle}</h3>{stepList(plan)}</>}
       </>}
       <p><Link prefetch={false} href="/plan">Open your plan</Link> · <Link prefetch={false} href="/library/first-phone">Continue set-up</Link> · <Link prefetch={false} href="/library/first-phone/pack">Print the unified handover pack</Link></p>
       <p>The pack keeps its agreement checkboxes for that printout only. {folded

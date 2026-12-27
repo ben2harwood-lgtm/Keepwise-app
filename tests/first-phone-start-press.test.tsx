@@ -53,7 +53,7 @@ describe("/start: a quick double press answers one question (testers, 23 Dec)", 
     expect(view().props.state).toMatchObject({ step: 3, ageBand: "11-12", childPhone: "iphone", parentPhone: "android", apps: ["roblox", "whatsapp"] });
   });
 
-  it("takes a deliberate See my plan press straight after the last answer, and drops only a double press's second press", () => {
+  it("takes a deliberate See my plan press straight after the last answer, and drops only a double press's second press", async () => {
     const choices = { ageBand: "11-12", childPhone: "iphone", parentPhone: "android", apps: [] };
     press({ type: "age", value: "11-12" });
     vi.advanceTimersByTime(SETTLE_MS);
@@ -67,6 +67,7 @@ describe("/start: a quick double press answers one question (testers, 23 Dec)", 
     // A separate press, even within the settle time: the plan opens.
     vi.advanceTimersByTime(200);
     view().props.onFinish(choices, { detail: 1 });
+    await vi.advanceTimersByTimeAsync(0);
     expect(push).toHaveBeenCalledWith("/plan");
   });
 });

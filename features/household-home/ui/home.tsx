@@ -36,7 +36,7 @@ export function HouseholdHome({ baseSchema, facts, consultations }: Pick<PhoneCo
         const choices = readAnswers();
         const plans = choices && readSavedProgress(allKeys(facts), choices.childPhone).plans;
         // No ticks until an adult has said that these answers are for the child they belong to.
-        setPhone({ choices, progress: plans && answersBelong(plans) ? progressFor(plans, choices.childPhone) : EMPTY_PROGRESS });
+        setPhone({ choices, progress: plans && answersBelong(plans, choices) ? progressFor(plans, choices.childPhone) : EMPTY_PROGRESS });
       } catch {
         setPhone(emptyPhone);
       }

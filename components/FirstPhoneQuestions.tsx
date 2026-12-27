@@ -1,7 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { changeAnswers, readAnswers, startingRecord } from "../lib/first-phone/browser";
+import { answersNow, changeAnswers } from "../lib/first-phone/browser";
+import { inTurn } from "../lib/first-phone/lock";
 import React, { useEffect, useReducer, useRef, useState } from "react";
 import { OFFLINE_QUESTIONS } from "./OfflineNote";
 import {
@@ -246,13 +247,10 @@ export function FirstPhoneQuestions() {
 
   // Start from the answers already kept on this device, if there are any.
   useEffect(() => {
-    try {
-      const saved = readAnswers();
-      started.current = startingRecord();
-      if (saved) dispatch({ type: "restore", choices: saved });
-    } catch {
-      // Blocked storage does not prevent making a temporary plan.
-    }
+    // Storage that can't be read does not prevent making a temporary plan.
+    const now = answersNow();
+    started.current = now.started;
+    if (now.choices) dispatch({ type: "restore", choices: now.choices });
   }, []);
 
   // Move focus to the new question when the screen changes.
@@ -264,9 +262,9 @@ export function FirstPhoneQuestions() {
 
   const [problem, setProblem] = useState<string | null>(null);
 
-  function finish(choices: FirstPhoneChoices) {
+  async function finish(choices: FirstPhoneChoices) {
     try {
-      changeAnswers(choices, started.current);
+      await inTurn(() => changeAnswers(choices, started.current));
     } catch {
       // The answers are still available in memory when storage is blocked.
     }
@@ -282,5 +280,5 @@ export function FirstPhoneQuestions() {
   // Only the second press of a double press on the last answer is dropped (it lands on See my plan as the screen
   // changes). A separate press, however soon, opens the plan.
   return <FirstPhoneQuestionsView state={state} onAction={act}
-    onFinish={(choices, press) => { if (!(settling.current && (press?.detail ?? 1) > 1)) finish(choices); }} problem={problem} />;
+    onFinish={(choices, press) => { if (!(settling.current && (press?.detail ?? 1) > 1)) void finish(choices); }} problem={problem} />;
 }

@@ -246,7 +246,7 @@ export function readPack(facts: FactSet<Step>): Loaded {
     if (loaded.plan) {
       loaded.onMap = mapChildNumber(storedHouseholdMap(), loaded.plan.choices.ageBand);
       const { plans } = readSavedProgress(allKeys(facts), loaded.plan.choices.childPhone);
-      loaded.belong = answersBelong(plans);
+      loaded.belong = answersBelong(plans, loaded.plan.choices);
       loaded.plans = plans;
     }
     loaded.unreadable = null;
@@ -315,6 +315,8 @@ export function FirstPhonePack({ facts, signpost }: { facts: FactSet<Step>; sign
   const plans = blank ? null : loaded.plans;
   // Everything the pack is made from. A choice or a ticked promise ends when any of it changes.
   const from = JSON.stringify([plans?.child ?? null, plan.choices]);
+  // Cleared, not hidden: they never come back when the answers do.
+  if (agreement.for !== from) setAgreement({ for: from, ticks: {} });
   if (plans && !belong) return <CheckChild child={plans.child} onMap={onMap} />;
   if (plans && onMap !== null && onMap !== plans.child && checked !== `${from} ${onMap}`) {
     return <CheckChild child={plans.child} onMap={onMap} onPrint={() => setChecked(`${from} ${onMap}`)} />;

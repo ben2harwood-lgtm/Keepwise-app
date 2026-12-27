@@ -25,10 +25,11 @@ vi.mock("react", async original => ({
 afterEach(() => { vi.unstubAllGlobals(); vi.clearAllMocks(); });
 const choices: FirstPhoneChoices = { ageBand: "11-12", childPhone: "iphone", parentPhone: "android", apps: [] };
 
-it("makes a plan without writing answers across visits", () => {
+it("makes a plan without writing answers across visits", async () => {
   const localStorage = { setItem: vi.fn(), removeItem: vi.fn(), getItem: () => null };
   vi.stubGlobal("window", { localStorage, location: { assign: vi.fn() } });
   FirstPhoneQuestions().props.onFinish(choices);
+  await vi.waitFor(() => expect(push).toHaveBeenCalled());
   expect(localStorage.setItem).not.toHaveBeenCalled();
   expect(push).toHaveBeenCalledWith("/plan");
 });
@@ -134,15 +135,20 @@ it("a loaded file is never saved and leaves the kept answers alone; the account 
   vi.mocked(useState).mockReturnValueOnce([plan, vi.fn()]);
   const [view, input] = FirstPhonePlan({ facts: publicFacts, isMember: false, sales: true }).props.children;
   view.props.onKeep(true);
-  expect(JSON.parse(data.get(STORAGE_KEY)!)).toEqual({ keep: true, choices });
+  await vi.waitFor(() => expect(JSON.parse(data.get(STORAGE_KEY)!)).toEqual({ keep: true, choices }));
   const replacement = { ...choices, childPhone: "android" };
   const file = new File([JSON.stringify(replacement)], "answers.json");
   input.props.onChange({ target: { files: [file] } });
   await vi.waitFor(() => expect(readAnswers()).toEqual(replacement));
   expect(JSON.parse(data.get(STORAGE_KEY)!)).toEqual({ keep: true, choices });
   BrowserPrivacy().props.children.find((child: React.ReactElement) => child.type === "button").props.onClick();
-  expect(readAnswers()).toBeNull();
+  await vi.waitFor(() => expect(readAnswers()).toBeNull());
   expect(data.size).toBe(0);
+  // It still works, and still says so when it can't, in a browser that refuses the lock.
+  setAnswers(choices, true);
+  vi.stubGlobal("navigator", { locks: { request: async () => { throw new Error("SecurityError"); } } });
+  BrowserPrivacy().props.children.find((child: React.ReactElement) => child.type === "button").props.onClick();
+  await vi.waitFor(() => expect(data.size).toBe(0));
 });
 
 it("keeps only an explicit choice, forgets it on withdrawal, and resets for replacements", async () => {

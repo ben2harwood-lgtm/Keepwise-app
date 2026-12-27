@@ -46,6 +46,7 @@ async function answerAgain(choices: unknown) {
   const { FirstPhoneQuestions } = await import("../components/FirstPhoneQuestions");
   hooks.cursor = 0;
   (FirstPhoneQuestions() as unknown as { props: { onFinish: (c: unknown) => void } }).props.onFinish(choices);
+  await vi.waitFor(() => expect(push).toHaveBeenCalled());
 }
 
 describe("Change my answers keeps the Keep choice (flow review, 23 Dec)", () => {
