@@ -248,6 +248,21 @@ describe("KW-S2 subscription webhooks", () => {
     expect((await POST(signed(ended()))).status).toBe(204); // Delivered again: nothing left to clear.
     expect(voids(f)).toHaveLength(1);
   });
+  it.each(["customer.subscription.deleted", "customer.subscription.updated", "invoice.payment_failed"])("clears the bill before %s records the ending, so nobody can buy again beside it", async type => {
+    const f = endedUnpaid();
+    const event = () => type.startsWith("invoice") ? notification(type, { object: "invoice", id: "in_fixture", livemode: false }, "evt_ended")
+      : notification(type, { object: "subscription", id: "sub_fixture", livemode: false }, "evt_ended");
+    f.fetcher.mockImplementation(async (input, init) => String(input).endsWith("/void") ? new Response("{}", { status: 500 }) : f.real(input, init));
+    expect((await POST(signed(event()))).status).toBe(503);
+    expect(f.rpc).not.toHaveBeenCalled();
+    f.fetcher.mockImplementation(async (input, init) => {
+      if (String(input).endsWith("/void")) { f.invoice.status = "void"; return Response.json(f.invoice); }
+      return f.real(input, init);
+    });
+    expect((await POST(signed(event()))).status).toBe(204);
+    expect(f.invoice.status).toBe("void");
+    expect(f.rpc.mock.calls[0][1].e).toMatchObject({ status: "canceled" });
+  });
   it("clears a bill Stripe has marked uncollectible too, because it can still be paid", async () => {
     const f = endedUnpaid(); f.invoice.status = "uncollectible";
     f.fetcher.mockImplementation(async (input, init) => {

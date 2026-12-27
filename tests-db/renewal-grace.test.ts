@@ -19,10 +19,10 @@ afterAll(async () => { await stack?.stop(); });
 
 const HOUR = 3_600_000;
 const ago = (hours: number) => new Date(Date.now() - hours * HOUR);
-interface Case { hoursAgo: number; status?: string; cancelled?: "before" | "in the gap"; ended?: boolean; refunded?: boolean; paid?: boolean }
+interface Case { hoursAgo: number; status?: string; cancelled?: "before" | "in the gap"; ended?: boolean; refunded?: boolean; paid?: boolean; older?: boolean }
 
 /** A confirmed monthly member whose paid period ended some hours ago. Stripe has already started the next one. */
-async function member({ hoursAgo, status = "active", cancelled, ended, refunded, paid }: Case) {
+async function member({ hoursAgo, status = "active", cancelled, ended, refunded, paid, older }: Case) {
   const subject = randomUUID(); const tag = subject.replace(/-/g, ""); const end = ago(hoursAgo); const start = new Date(end.getTime() - 31 * 24 * HOUR);
   const next = new Date(end.getTime() + 31 * 24 * HOUR);
   const one = async (sql: string, args: unknown[]) => (await stack.sql(sql, args)).rows[0].id as string;
@@ -39,6 +39,8 @@ async function member({ hoursAgo, status = "active", cancelled, ended, refunded,
     [invoice, sub, `pi_${invoice}`, renewal, from, to, back]);
   await pay(`in_${tag}`, false, start, end, false);
   if (paid || refunded) await pay(`in_2${tag}`, true, end, next, Boolean(refunded));
+  // A renewal further back, refunded a moment ago: Stripe has not reported the end yet.
+  if (older) await pay(`in_0${tag}`, true, new Date(start.getTime() - 24 * HOUR), start, true);
   await stack.sql(`insert into notice_sends(user_id, kind, key, state, attempts, claimed_at, first_claimed_at, sent_at, provider_id)
     values ($1, 'purchase_confirmation_copy', $2, 'sent', 1, $3, $3, $3, 'on_screen')`, [user, `in_${tag}`, start]);
   await stack.sql(`insert into kws_start_requests(intent_id, requested_at, wording) values ($1, $2::timestamptz - interval '1 minute',
@@ -63,6 +65,7 @@ it.each<[string, Case, boolean]>([
   ["it was cancelled while being taken, three days on", { hoursAgo: 73, cancelled: "in the gap" }, false],
   ["it was cancelled while being taken, then failed", { hoursAgo: 1, cancelled: "in the gap", status: "past_due" }, false],
   ["the renewal was refunded", { hoursAgo: 1, refunded: true }, false],
+  ["an earlier payment was refunded and the end has not arrived", { hoursAgo: -1, older: true }, false],
   ["the membership ended", { hoursAgo: 1, status: "canceled", ended: true }, false],
 ])("when %s, access open is as expected", async (_name, facts, expected) => {
   expect(await open(await member(facts))).toBe(expected);

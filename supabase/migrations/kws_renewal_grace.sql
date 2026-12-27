@@ -24,6 +24,10 @@ language sql stable set search_path = public, pg_temp as $$
         and not exists(select 1 from billing_payments r where r.subscription_id = s.id and r.refunded) as collecting
     from billing_subscriptions s
     join billing_payments p on p.subscription_id = s.id and not p.refunded
+      -- A refund ends the membership, so no later payment keeps it open while Stripe's report of the end is on its way.
+      -- A refunded Plus upgrade is different: ended_at then says whether Family carries on (kws_plus_upgrade.sql).
+      and not exists(select 1 from billing_payments r where r.subscription_id = s.id and r.refunded and r.period_end < p.period_end
+        and r.invoice_id is distinct from s.upgrade_invoice)
     where s.user_id = adult
       and exists(select 1 from billing_payments f where f.subscription_id = s.id and not f.renewal and not f.refunded
         and kwn_confirmation_given(f.invoice_id)
