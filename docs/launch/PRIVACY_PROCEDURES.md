@@ -40,7 +40,8 @@ Our inbox isn't an emergency service, and the notice says so. We don't investiga
 
 **Our legal reason.** A legal duty where one applies. Otherwise the recognised legitimate interest in safeguarding children and adults at risk, or
 protecting someone's life. For sensitive details, the safeguarding condition in Schedule 1, paragraph 18 of the Data Protection Act 2018. This section is the
-policy document that condition asks for. We keep these records for 12 months after the matter ends, unless a claim needs them, and review this section every year.
+policy document that condition asks for. If sensitive details are needed for a legal claim, we rely on the legal claims condition. Otherwise we delete them, or ask the
+person's clear permission before using them. We keep these records for 12 months after the matter ends, unless a claim needs them, and review this section every year.
 
 ## Information about someone who didn't write to us
 
@@ -50,6 +51,13 @@ A parent may name a child or a relative in an email. The website's tools don't s
 - Tell the person we have it within one month, unless they already know, it would take effort out of proportion, or telling them could put someone in danger.
   For a passing mention in an email, the notice on the website is usually enough. Write down the reason when it isn't obvious.
 - Never contact a member of the household on our own initiative.
+
+## If information is lost, seen or sent by mistake
+
+1. Tell Ben at once and write down what happened. Stop it spreading.
+2. Ben decides whether it could harm anyone. Unless a risk to people is unlikely, tell the ICO without undue delay, and within 72 hours of finding out.
+3. If the risk to people is high, tell them without undue delay too, but check first that it is safe to contact them.
+4. Keep a record of every case, including those we don't report.
 
 ## If we learn that an account belongs to a child
 
