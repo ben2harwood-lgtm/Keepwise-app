@@ -26,38 +26,41 @@ export const L3_13_14: Activity[] = [{
     { kind: "choice", title: "A photo of a new bike", lead: "Mia has a new bike. She takes a photo of it on her driveway and is about to post it to a chat with 40 people. Her phone camera is set to save where photos are taken. What should she check first?", options: [
       hmm("Whether anything in the picture shows where she lives, like a house number or a street sign", "A good place to look. The picture is only one of the places a clue can hide. Where else could a place be written down?"),
       no("Nothing. It’s only a bike, and no one’s face is in it", "A bike photo can still show a house number, a car, a school bag or a street. Look at the whole picture, then at the words, then ask where else a place could be saved."),
-      ok("The picture, the words she types with it, and whether the camera saved the place", "Yes. That’s three places. Mia can check all three in under a minute."),
+      ok("The picture, the words she types with it, and whether the camera saved the place", "Yes. That’s three places. Mia can take her time and check all three. She can also decide not to share it."),
     ] },
     { kind: "read", title: "What you just did", body: [
       "You looked in three places for a clue to where a photo was taken: the picture, the words, and the file itself.",
       "A phone camera can save where a photo was taken along with the photo.",
-      "Apps are not all the same. Some may take that saved place out when you post and some may not, so you can’t count on it. The rule: check the picture, the words and the saved place, then choose who sees it.",
+      "Don’t count on an app to take that saved place out when you post. The rule: check the picture, the words and the saved place, then choose who sees it. Not posting is always fine too.",
+      "Already posted something that shows where you live? If someone is coming, nearby or threatening violence, call 999 first. Otherwise, take it down now and tell an adult you trust. It can be someone outside home, such as a teacher.",
     ] },
     { kind: "choice", title: "The place is off, but the caption isn’t", lead: "Mia turns the camera’s location setting off. The first photo still has its saved location. Mia retakes the bike photo and checks that it has no saved location. She posts the new photo with the caption “Home sweet home, 7 Oak Road”. The school bus stop sign is clear behind the bike. Has she hidden where she lives?", options: [
-      no("Yes. The saved place is off, so the photo doesn’t say where it is", "The new photo has no saved location. The caption and the sign still say where it is. Read the three places again and find the two that are left."),
-      ok("No. The caption and the sign still give the place away", "Yes. Each of the three places can give a clue by itself. She can take the post down first. Then she can take the address out of the words, crop out the sign, and choose who sees it before she posts again."),
-      hmm("Nearly. She only needs to crop out the sign", "Cropping fixes the sign. The caption still has the address on it. What would you change in the words?"),
+      no("Yes. The saved place is off, so the photo doesn’t say where it is", "The new photo has no saved location. But something else still shows where she lives, so Mia should take the post down now and tell an adult she trusts. Then look again at the words and the picture."),
+      ok("No. The caption and the sign still give the place away", "That’s right, she hasn’t. Mia should take the post down now and tell an adult she trusts, because someone may have seen or copied it. If someone is coming, nearby or threatening violence, call 999 first. She doesn’t have to post it again."),
+      hmm("Nearly. She only needs to crop out the sign", "The sign is one clue. Mia should take the post down now and tell an adult she trusts. What else still gives away where she lives?"),
     ] },
-    { kind: "choice", title: "Small clues that add up", lead: "A made-up account posts three things in one week. Monday: a photo at the school gate. Wednesday: a caption, “Bus at 8:05 as always”. Friday: a photo with a bag that shows the name of a sports club. What can a stranger put together?", options: [
-      ok("Roughly where this person is, and at what time, by joining the three posts", "Yes. Small clues add up. If this was your account, you could take down the posts that show a school, a time or a place you go, and check who can see the rest."),
-      no("Nothing, because each post alone doesn’t say much, and none of them has an address in it", "Each post alone is small. Together they can say where and when. Add them up and see what the three give."),
-      hmm("Only the Wednesday caption matters, because it has a time", "The time is a big clue. The gate and the club name add the place. What is the easiest one to change?"),
+    { kind: "choice", title: "Small clues that add up", lead: "A made-up account posts three things in one week. Monday: a photo at the school gate. Wednesday: a caption, “Bus at 8:05 as always”. Friday: a photo with a bag that shows the name of a sports club. Which clues would you take out, so a stranger couldn’t work out this person’s week?", options: [
+      ok("The school, the bus time and the club name, because they add up", "Yes. Small clues add up. If this was your account, you could take those posts down and check who can see the rest. If someone has already used clues like these to find you or worry you, tell an adult you trust now."),
+      no("None, because each post alone doesn’t say much, and none of them has an address in it", "Each post alone is small. Together they can show where someone is, and when. Which clues would you take out?"),
+      hmm("Only the Wednesday caption, because it has a time", "The time is a big clue, so that helps. The school gate and the club name still show places. What would you do about those?"),
     ] },
-    { kind: "choice", title: "Your friend posts you", lead: "Your friend posts a photo of you outside your front door and tags you. Their camera saves the place. You’d rather it wasn’t up. Your adult isn’t home. What do you do?", options: [
-      no("Do nothing. It’s their photo and their account", "It is their account, and you can still ask. Message them and say what bothers you. If they say no, you can show an adult."),
-      ok("Ask your friend to take it down or limit who sees it, and show an adult if they say no", "Yes. Asking first is quick and keeps the friendship. An adult is the next step if it doesn’t work."),
-      hmm("Wait until your adult is home, show them the post, and ask them to sort it out with your friend’s family", "Asking an adult is never wrong. Here you can also message your friend first. Many friends take it down when they’re asked."),
+    { kind: "choice", title: "Your friend posts you", lead: "Your friend posts a photo of you outside your front door and tags you. Their camera saves the place. You’d rather it wasn’t up. There’s no adult at home right now. What do you do?", options: [
+      no("Do nothing. It’s their photo and their account", "It’s their account, but it’s you and your home in the photo, so you get a say. Tell an adult you trust now. You can ring them if they aren’t with you."),
+      ok("Ask your friend to take it down, and tell an adult you trust now", "Yes. You can tell them what happened. You don’t have to show them. If your friend says no, or doesn’t reply, the adult can help you report the post. If someone is coming, nearby or threatening violence, call 999 first."),
+      hmm("Wait until an adult is home before you do anything", "Getting help is right, and you don’t have to wait for it. Ring an adult you trust now, or tell a different one, such as a teacher. You can also ask your friend to take it down."),
+      ok("Ring an adult you trust, and leave the message to your friend for now", "Yes. Asking for help is always right. You can tell them what happened. You don’t have to show them, and you don’t have to message your friend yourself."),
     ] },
-    { kind: "say", title: "Teach it back", prompt: "Teen, show your adult the three places a photo can give away where it was taken, using Mia’s bike. Then finish: “If I’m about to post a photo, then I ...” Adult: just listen, then ask “which one is easiest to change?”", example: ["Example: “If I’m about to post a photo, then I check the picture, the words and the saved place, and I choose who sees it.”"] },
-    end("check one photo you were going to share, in all three places.", ["Recall: without scrolling up, name the three places a clue can hide.", "Come back in a week and check one more real photo. Nothing is stored."]),
+    { kind: "say", title: "Teach it back", prompt: "Mia’s made-up photo shows her new bike on the driveway, with a bus stop sign behind it. The caption is “Home sweet home, 7 Oak Road”. Which three places would you check for a clue? Say it, point to it or think it. Then finish: “If I’m about to post a photo, then I ...” Adult: just listen, then ask “which one is easiest to change?”", example: ["Example: “If I’m about to post a photo, then I check the picture, the words and the saved place, and I choose who sees it.”"] },
+    end("check Mia’s made-up photo in all three places.", ["Recall: without scrolling up, think of the three places a clue can hide.", "Come back in a week and try the recall again. Your practice answers aren’t saved."]),
   ],
   mission: { title: "Three places, one photo", steps: [
-    "Pick an adult you will do this with, such as a parent or carer, and pick a day this week.",
-    "On that day, open your camera settings. Search for “location” if you can’t find it. Decide together whether the camera should save where photos are taken.",
-    "Pick one photo you might share. Check the picture, the words and the saved place. Say each one aloud.",
-    "Agree one if-then: “If I want to post a photo, then I check the picture, the words and the saved place first.”",
+    "Use Mia’s made-up bike photo. There’s a bus stop sign behind the bike, the caption is “Home sweet home, 7 Oak Road”, and the camera saved the place.",
+    "Find the clue in each of the three places. What would you change, or would you not post it at all? Say it, point to it or think it.",
+    "If you want to, check one of your own photos in private. You don’t have to say the place or show anyone the photo. If you can’t tell what it gives away, don’t share it.",
+    "Your phone’s camera settings may let you stop saving the place on new photos. Older photos can still have it. If changing a setting could cause trouble, leave it and ask an adult you trust for help first.",
+    "Make one if-then plan: “If I want to post a photo, then I check the picture, the words and the saved place first.”",
   ] },
-  talk: ["Which of the three places surprised you most?", "Who would you ask before a photo of you goes up?", "Adult: if your teen picks a wrong option, say “that one is tempting, where else could a clue be?” and move on. Don’t look through their real photos unless they choose to show you. Stop if it turns into a test."],
+  talk: ["Which of the three places surprised you most?", "How would you like someone to ask before they post a photo of you?", "Adult: if your teen picks a wrong option, say “that one is tempting, where else could a clue be?” and move on. Don’t look through their real photos or ask to see them. Stop if it turns into a test."],
 }];
 
 /* ---------- Ages 15 to 16 ---------- */
