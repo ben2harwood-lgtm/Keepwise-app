@@ -50383,7 +50383,7 @@
       "withdrawWhen": "The browser stores saved work separately for each adult."
     },
     {
-      "id": "CLM-400-091",
+      "id": "CLM-400-095",
       "wording": "Check this browser again",
       "sources": ["lib/household/gate-words.ts"],
       "surfaces": ["/library", "/account", "/account/delete", "/sign-in", "/plan", "/start", "/course", "/checkout/[tier]"],
@@ -50395,7 +50395,7 @@
       "withdrawWhen": "The button does anything else."
     },
     {
-      "id": "CLM-400-092",
+      "id": "CLM-400-096",
       "wording": "“Sign out everywhere” is for all your devices. The other sign-out button only signs you out on this browser.",
       "sources": ["lib/household/gate-words.ts"],
       "surfaces": ["/library", "/account", "/account/delete", "/sign-in", "/plan", "/start", "/course", "/checkout/[tier]"],

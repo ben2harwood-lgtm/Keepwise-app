@@ -71,7 +71,7 @@ export default async function SignInPage(props: {
                   <button className="button button-primary" type="submit">Sign out everywhere</button>
                 </form>}
                 <p><Link className={`button button-${stillSignedIn ? "secondary" : "primary"}`} href={next} prefetch={false}>Continue</Link></p>
-                {stillSignedIn && claimSignedOff("CLM-400-092") && <p>{LOCAL_SIGN_OUT}</p>}
+                {stillSignedIn && claimSignedOff("CLM-400-096") && <p>{LOCAL_SIGN_OUT}</p>}
                 <form method="post" action="/auth/sign-out"><AdultField id={session.user.id} />
                   <button className="button button-secondary" type="submit">Sign out and clear saved choices</button>
                 </form>
