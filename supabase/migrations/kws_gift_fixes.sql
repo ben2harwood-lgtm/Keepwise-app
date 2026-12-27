@@ -1,6 +1,6 @@
 -- Faults in gifts found by the outside checks of 26 December 2026. Apply after kwn_sending_fixes.sql, together with the gift
 -- page and the notices code. Rollback: put back kws_gifts_for and kws_save_gift_confirmation from kws_gift_confirmation.sql and
--- kwn_due_gift_confirmations from kws_gift_email.sql.
+-- kwn_due_gift_confirmations from kws_gift_email.sql, kws_gift_refund_work from kws_gift_refund.sql and kwn_due_acks from kwn_sending_fixes.sql.
 begin;
 
 -- 1. A download proves only that we started sending the file. The copy is kept here first, and nothing else changes: the gift
@@ -85,10 +85,62 @@ language sql stable set search_path = public, pg_temp as $$
   order by i.paid_at, i.id;
 $$;
 
+-- 4. The same for a cancelled gift: a test one is never put to live Stripe, or in the way of a real refund. As in kws_gift_refund.sql.
+drop function kws_gift_refund_work(timestamptz);
+create function kws_gift_refund_work(at timestamptz, mode text)
+returns table (intent uuid, payment text, amount integer, requested_at timestamptz, refund_due boolean, ack_state text, retry_unconfirmed boolean)
+language sql stable set search_path = public, pg_temp as $$
+  select i.id, i.payment_id, i.amount_pence, g.refund_requested_at, not i.refunded and h.closed_at is null,
+    case when a.key is null then 'none' when n.delivered_at is not null then 'delivered'
+      when n.state = 'claimed' and n.claimed_at < at - interval '15 minutes' then 'unknown'
+      else coalesce(n.state, 'queued') end,
+    coalesce(n.ambiguous or n.attempts > 1, false)
+  from kws_gifts g join billing_intents i on i.id = g.intent_id
+  left join kws_refund_holds h on h.payment_id = i.payment_id and h.amount_pence >= i.amount_pence
+  left join notice_acknowledgements a on a.key = 'gift:' || i.id::text
+  left join notice_sends n on n.kind = 'acknowledgement' and n.key = a.key
+  where starts_with(i.session_id, 'cs_' || mode || '_') and g.refund_requested_at is not null and i.payment_id is not null
+    and ((not i.refunded and h.closed_at is null) or (a.key is not null and n.delivered_at is null))
+  order by i.refunded, g.refund_requested_at;
+$$;
+
+-- Nor is its record emailed as a real one. As in kwn_sending_fixes.sql. Without a mode, only real gifts.
+drop function kwn_due_acks(timestamptz,text);
+create function kwn_due_acks(at timestamptz, only_key text, mode text default 'live')
+returns table (key text, user_id uuid, email text, action text, ends_at timestamptz, past_due boolean, amount_pence integer,
+  ended_on timestamptz, upgrade boolean, family_end timestamptz, family_kept boolean, later_payments boolean)
+language sql stable set search_path = public, pg_temp as $$
+  select a.key, a.user_id, u.email, a.action, a.ends_at, a.past_due, a.amount_pence,
+    -- A refund ends the contract on the day it was asked for, unless it had already ended.
+    least(s.ended_at, a.ends_at),
+    coalesce(p.invoice_id = s.upgrade_invoice, false),
+    -- Once Family carries on, its own cutoff. That moves earlier if the Family payment goes back too.
+    case when p.refunded and s.plan = s.family_plan and s.ended_at > p.refunded_at then s.ended_at else family.period_end end,
+    -- Null until the refund of a Plus upgrade is confirmed. Only then is it settled whether Family carries on.
+    case when p.invoice_id = s.upgrade_invoice and p.refunded then coalesce(s.plan = s.family_plan and s.ended_at > p.refunded_at, false) end,
+    coalesce(p.invoice_id is distinct from s.upgrade_invoice and exists (select 1 from billing_payments q
+      where q.subscription_id = s.id and q.invoice_id <> p.invoice_id and q.paid_at >= p.paid_at), false)
+  from notice_acknowledgements a join users u on u.id = a.user_id
+  left join billing_subscriptions s on s.id = a.subscription_id and a.action = 'refund'
+  left join billing_payments p on p.invoice_id = a.invoice_id
+  left join billing_payments family on family.invoice_id = s.family_invoice
+  left join notice_sends n on n.kind = 'acknowledgement' and n.key = a.key
+  where (only_key is null or a.key = only_key) and u.email is not null
+    and n.delivered_at is null and n.state is distinct from 'sent'
+    and (a.key not like 'gift:%' or exists (select 1 from billing_intents i
+      where a.key = 'gift:' || i.id::text and starts_with(i.session_id, 'cs_' || mode || '_')))
+    -- Give the initial provider attempt a chance to confirm the live renewal date.
+    and (only_key is not null or a.action <> 'cancel' or a.channel is distinct from 'account'
+      or a.completed_at is not null or a.recorded_at <= at - interval '1 minute')
+  order by a.recorded_at;
+$$;
+
 revoke all on function kws_gift_confirmation_downloaded(uuid,uuid,text,timestamptz,timestamptz,text),
-  kws_gift_confirmation_saved(uuid,uuid,text), kws_gifts_for(uuid,text), kwn_due_gift_confirmations(timestamptz,text)
+  kws_gift_confirmation_saved(uuid,uuid,text), kws_gifts_for(uuid,text), kwn_due_gift_confirmations(timestamptz,text),
+  kws_gift_refund_work(timestamptz,text), kwn_due_acks(timestamptz,text,text)
   from public, anon, authenticated;
 grant execute on function kws_gift_confirmation_downloaded(uuid,uuid,text,timestamptz,timestamptz,text),
-  kws_gift_confirmation_saved(uuid,uuid,text), kws_gifts_for(uuid,text), kwn_due_gift_confirmations(timestamptz,text)
+  kws_gift_confirmation_saved(uuid,uuid,text), kws_gifts_for(uuid,text), kwn_due_gift_confirmations(timestamptz,text),
+  kws_gift_refund_work(timestamptz,text), kwn_due_acks(timestamptz,text,text)
   to service_role;
 commit;

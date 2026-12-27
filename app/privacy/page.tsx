@@ -229,7 +229,7 @@ function AccountPrivacy({ checked, membership, course, email }: { checked: boole
       <section>
         <h2>Emails we send.</h2>
         {membership ? <>
-          <p>{claimSignedOff("CLM-400-175") ? "We use your email address for sign-in codes, membership and gift purchase confirmations, cancellation records, refund notices, renewal reminders and notices about your cancellation rights."
+          <p>{claimSignedOff("CLM-400-175") ? "We use your email address for sign-in codes, membership and gift purchase confirmations, cancellation records, refund notices, renewal reminders, notices about failed payments and notices about your cancellation rights."
             : "We use your email address for sign-in codes, subscription confirmations, renewal reminders and notices about your cancellation rights."} We send no marketing emails.</p>
           <p>We record your current choices and when you opted in. We send optional emails only with your consent. You can choose quarterly check-in reminders when available. Weekly scam radar sign-up is closed. To stop either email, use its unsubscribe link or your email settings.</p>
           <p>For membership notices, we record the message reference and any reports of sending, delivery or failure. We use these to retry failed notices and calculate cancellation and refund deadlines. Deleting your account removes your email choices and linked delivery history. The date we gave you cancellation information can stay on the payment record.</p>

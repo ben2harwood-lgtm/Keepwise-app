@@ -50770,7 +50770,7 @@
     },
     {
       "id": "CLM-400-175",
-      "wording": "We use your email address for sign-in codes, membership and gift purchase confirmations, cancellation records, refund notices, renewal reminders and notices about your cancellation rights.",
+      "wording": "We use your email address for sign-in codes, membership and gift purchase confirmations, cancellation records, refund notices, renewal reminders, notices about failed payments and notices about your cancellation rights.",
       "sources": ["app/privacy/page.tsx"],
       "surfaces": ["/privacy"],
       "kind": "access",

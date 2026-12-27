@@ -1248,6 +1248,12 @@ it("synthetic purchase-expiry-renewal journey through the existing checkout and 
 
 describe("prepaid gift memberships", () => {
   const hash = (code: string) => createHash("sha256").update(code).digest("hex");
+  /** Only a site taking test payments emails about a test gift. */
+  const testBilling = () => {
+    for (const [key, value] of Object.entries({ BILLING_MODE: "test", STRIPE_SECRET_KEY: "sk_test_fixture", STRIPE_WEBHOOK_SECRET: "whsec_" + "f".repeat(40),
+      STRIPE_PRICE_SYSTEM: "price_system" })) vi.stubEnv(key, value);
+    onTestFinished(() => { vi.unstubAllEnvs(); });
+  };
   async function giftPayment(daysAgo = 0) {
     const buyerSession = await signIn(newEmail());
     const buyer = (await adultFor(buyerSession))!;
@@ -1320,10 +1326,7 @@ describe("prepaid gift memberships", () => {
   });
 
   it("emails the buyer their contract once, without changing the lock, the refund or the release", async () => {
-    // Only a site taking test payments confirms a test gift.
-    for (const [key, value] of Object.entries({ BILLING_MODE: "test", STRIPE_SECRET_KEY: "sk_test_fixture", STRIPE_WEBHOOK_SECRET: "whsec_" + "f".repeat(40),
-      STRIPE_PRICE_SYSTEM: "price_system" })) vi.stubEnv(key, value);
-    onTestFinished(() => { vi.unstubAllEnvs(); });
+    testBilling();
     const [email, saved, asked, erased, test] = [await giftPayment(), await giftPayment(), await giftPayment(), await giftPayment(), await giftPayment()];
     expect((await saved.save(saved.paid)).error).toBeNull();
     expect((await db.rpc("kws_refund_gift", asked.details)).error).toBeNull();
@@ -1410,6 +1413,28 @@ describe("prepaid gift memberships", () => {
     expect(posted.filter(m => m.text.includes(test.details.intent))).toHaveLength(0);
   });
 
+  it("never emails a cancelled test gift as a real refund, or lists it among real money owed", async () => {
+    const [real, test] = [await giftPayment(), await giftPayment()];
+    await stack.sql("update billing_intents set session_id = replace(session_id, 'cs_test_', 'cs_live_') where id=$1", [real.details.intent]);
+    expect((await db.rpc("kws_refund_gift", { ...real.details, mode: "live" })).error).toBeNull();
+    expect((await db.rpc("kws_refund_gift", test.details)).error).toBeNull();
+    const mine = (ids: string[]) => ids.filter(id => [real, test].some(g => id.endsWith(g.details.intent)));
+    const at = new Date().toISOString();
+    const work = async (mode: string | null) => mine((await db.rpc("kws_gift_refund_work", { at, mode })).data.map((r: { intent: string }) => r.intent));
+    const acks = async (more: object) => mine((await db.rpc("kwn_due_acks", { at, only_key: null, ...more })).data.map((r: { key: string }) => r.key));
+    expect(await work("live")).toEqual([real.details.intent]);
+    expect(await work("test")).toEqual([test.details.intent]);
+    expect(await work(null)).toEqual([]);
+    expect(await acks({ mode: "live" })).toEqual([`gift:${real.details.intent}`]);
+    expect(await acks({ mode: "test" })).toEqual([`gift:${test.details.intent}`]);
+    expect(await acks({})).toEqual([`gift:${real.details.intent}`]);
+    // Through the job itself, asked for that one record. No billing settings here, so only real ones go.
+    const posted: EmailMessage[] = [];
+    for (const g of [test, real]) await runNotices(db, { name: "outbox", send: async m => { posted.push(m); return { id: `em_ackmode_${g.details.intent.slice(0, 8)}` }; } },
+      { origin: "https://keepwise.test", now: new Date(), dryRun: false, only: { acknowledgement: `gift:${g.details.intent}` } });
+    expect(posted.map(m => m.text.includes(real.details.intent))).toEqual([true]);
+  });
+
   it("lets an unconfirmed gift be used after its buyer erases their account", async () => {
     const { details, digest, issue, redeem } = await giftPayment(30);
     const other = (await adultFor(await signIn(newEmail())))!;
@@ -1492,6 +1517,7 @@ describe("prepaid gift memberships", () => {
   });
 
   it("reserves an unused gift for its buyer's refund before the provider call and never reopens it", async () => {
+    testBilling();
     const { details, redeem, terms, digest } = await paidGift();
     const other = (await adultFor(await signIn(newEmail())))!;
     expect((await db.rpc("kws_refund_gift", { ...details, buyer: other.id })).error).toBeTruthy();
@@ -1503,7 +1529,7 @@ describe("prepaid gift memberships", () => {
     expect((await db.rpc("kws_issue_gift", { ...details, digest, replacing: false })).error).toBeTruthy();
     expect((await db.rpc("kws_refund_gift", details)).data).toEqual(refund.data);
     // Both the money and the buyer's record are now owed, once each, and neither touches a membership.
-    const work = async () => (await db.rpc("kws_gift_refund_work", { at: new Date().toISOString() })).data.filter((row: { intent: string }) => row.intent === details.intent);
+    const work = async () => (await db.rpc("kws_gift_refund_work", { at: new Date().toISOString(), mode: "test" })).data.filter((row: { intent: string }) => row.intent === details.intent);
     expect(await work()).toEqual([expect.objectContaining({ ...refund.data, refund_due: true, ack_state: "queued" })]);
     const posted: EmailMessage[] = [];
     const sender: EmailSender = { name: "outbox", send: async m => { posted.push(m); return { id: `em_gift_${details.intent.slice(0, 8)}`, delivered: true }; } };
@@ -1586,7 +1612,7 @@ describe("prepaid gift memberships", () => {
     const erase = () => stack.sql("select kwe_erase_account($1,$2)", [subject, hash(`erase-${details.intent}`)]);
     const close = async (case_ref: string | null, id = payment) => (await db.rpc("kws_close_refund", { payment: id, case_ref })).error?.message;
     const holds = async () => (await db.from("kws_refund_holds").select("payment_id,refund_id,case_ref").eq("payment_id", payment)).data;
-    const work = async () => (await db.rpc("kws_gift_refund_work", { at: new Date().toISOString() })).data.filter((row: { intent: string }) => row.intent === details.intent);
+    const work = async () => (await db.rpc("kws_gift_refund_work", { at: new Date().toISOString(), mode: "test" })).data.filter((row: { intent: string }) => row.intent === details.intent);
     expect(await close("case-1")).toMatch(/refund_not_open/); // Nobody has asked for this one.
     expect((await db.rpc("kws_refund_gift", details)).error).toBeNull();
     const hold = (gave_up: boolean) => db.rpc("kws_hold_refund", { payment, refund: "re_gift", amount: 9900, gave_up });

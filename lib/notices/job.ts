@@ -129,6 +129,8 @@ function readable<T extends { key: string }>(report: RunReport, now: Date, kind:
 
 /** A cancelled gift has no subscription, so its record is known by this key (kws_gift_refund.sql). */
 const GIFT_ACK = "gift:";
+/** Gifts of the kind this site takes payment for. With billing off, only real ones, so a test gift is never taken for one. */
+export const giftMode = () => stripeConfig()?.mode ?? "live";
 
 export async function runNotices(db: SupabaseClient, sender: EmailSender | null, options: RunOptions): Promise<RunReport> {
   const { origin, now, dryRun } = options;
@@ -152,7 +154,7 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
     due.push(...readable(report, now, "purchase_confirmation", bought, (r) => ({ kind: "purchase_confirmation", userId: r.user_id, email: r.email, key: r.key,
       lastSafeDay: ukDate(new Date(r.paid_at)), render: (basis) => confirmationFor(origin, r, basis) })));
     const gifts = await listOf<{ user_id: string; email: string; key: string; amount_pence: number; paid_at: string; payment_until: string; ordered_at?: string }>(
-      "gift_confirmation", "kwn_due_gift_confirmations", { at, mode: stripeConfig()?.mode ?? "live" });
+      "gift_confirmation", "kwn_due_gift_confirmations", { at, mode: giftMode() });
     due.push(...readable(report, now, "gift_confirmation", gifts, (r) => ({ kind: "gift_confirmation", userId: r.user_id, email: r.email, key: r.key,
       lastSafeDay: ukDate(new Date(r.paid_at)), render: (basis) => giftPurchaseConfirmation({ origin, reference: r.key, pence: r.amount_pence,
         paidAt: new Date(r.paid_at), ...(r.ordered_at ? { orderedAt: new Date(r.ordered_at) } : {}), refundUntil: new Date(r.payment_until), asOf: basis }) })));
@@ -169,7 +171,7 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
   type Ack = { user_id: string; email: string; key: string; action: "cancel" | "end-now" | "refund";
     ends_at: string; past_due: boolean; amount_pence: number | null;
     ended_on?: string | null; upgrade?: boolean; family_end?: string | null; family_kept?: boolean | null; later_payments?: boolean };
-  const ackArgs = { at, only_key: options.only?.acknowledgement ?? null };
+  const ackArgs = { at, only_key: options.only?.acknowledgement ?? null, mode: giftMode() };
   const acks = options.only ? await rpc<Ack>(db, "kwn_due_acks", ackArgs) : await listOf<Ack>("acknowledgement", "kwn_due_acks", ackArgs);
   for (const r of acks) due.push({ kind: "acknowledgement", userId: r.user_id, email: r.email, key: r.key,
     render: () => r.key.startsWith(GIFT_ACK) ? giftCancelled({ reference: r.key.slice(GIFT_ACK.length), askedAt: new Date(r.ends_at), pence: r.amount_pence })

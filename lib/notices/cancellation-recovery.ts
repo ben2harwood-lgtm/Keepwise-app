@@ -5,7 +5,7 @@ import { refundPayment } from "../billing/subscription-events";
 import { memberSubscription } from "../billing/membership-account";
 import { addDays, endOfUkDay, ukDate, workingDayFrom } from "../billing/uk-days.mjs";
 import { processCancellation, type Cancellation } from "./acknowledgement";
-import { runNotices } from "./job";
+import { giftMode, runNotices } from "./job";
 import type { EmailSender } from "./provider";
 
 interface Work extends Cancellation {
@@ -56,7 +56,7 @@ const GIFTS_PER_RUN = 10;
 
 /** Cancelled gifts whose money or record is still owed. Never lets a fault here hold back a membership. */
 async function recoverGifts(db: SupabaseClient, now: Date, dryRun: boolean) {
-  const { data, error } = await db.rpc("kws_gift_refund_work", { at: now.toISOString() });
+  const { data, error } = await db.rpc("kws_gift_refund_work", { at: now.toISOString(), mode: giftMode() });
   if (error || !Array.isArray(data)) return { outstanding: 0, alerts: ["gift refunds: the list could not be read, check kws_gift_refund_work"] };
   const alerts: string[] = []; let tried = 0;
   for (const row of data as GiftWork[]) {

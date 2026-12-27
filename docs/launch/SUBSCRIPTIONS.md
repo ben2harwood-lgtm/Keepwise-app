@@ -33,9 +33,11 @@ A refund request closes the unused gift before contacting Stripe. The buyer can 
 
 **A gift cancelled by email or post.** It counts from when the buyer sent it, however late we read it (regulation 32(5)), so go by the date on the email or the postmark.
 
-1. Check the sender is the buyer. Find the gift: `select i.id, i.payment_id, i.paid_at, g.payment_until, g.refund_until, g.redeemed_at from kws_gifts g join billing_intents i on i.id = g.intent_id where i.id = '<reference>';`. An unsaved gift shows `infinity` for `refund_until`, which means it can still be cancelled.
-2. If it was sent before `refund_until`, refund the whole payment in Stripe the same day, even if the gift has since unlocked. Stripe's message then stops the code within a minute. If the code has been used, the recipient keeps their year and the buyer still gets the money.
-3. Reply to the buyer with the date you received it, the amount, and that refunds usually take 5 to 10 working days to arrive.
+1. Check the sender is the buyer. Find the gift: `select i.id, i.payment_id, i.paid_at, i.refunded, i.erased_at, g.refund_requested_at, h.closed_at, h.amount_pence, h.case_ref, g.payment_until, g.refund_until, g.confirmed_at, g.redeemed_at from kws_gifts g join billing_intents i on i.id = g.intent_id left join kws_refund_holds h on h.payment_id = i.payment_id where i.id = '<reference>';`.
+2. **Stop if the money has already gone back.** That is `refunded` true, or `closed_at` filled in for the whole amount paid, which means someone returned it another way. Tell the buyer when it went. If only `refund_requested_at` is filled in, the buyer has already cancelled and the refund is under way: don't ask for a second one, check it in Stripe. If `closed_at` is empty but `amount_pence` is not, a refund failed: follow "A refund that failed" below instead.
+3. Check the date. An unsaved gift shows `infinity` for `refund_until`, which means it can still be cancelled. The exception is a buyer who deleted their account before saying the file arrived (`erased_at` filled in, `confirmed_at` empty). Their `refund_until` is counted from the payment alone, but the law gives longer if our email came late or never: 14 days from the day it arrived, or up to 12 months more if it never did. Their delivery record went with the account, so look for the email in Resend. If you can't show it arrived on the day they paid, count from the day it did, or treat the cancellation as in time.
+4. If it was sent in time, refund the whole payment in Stripe the same day, even if the gift has since unlocked. Stripe's message then stops the code within a minute. If the code has been used, the recipient keeps their year and the buyer still gets the money.
+5. Reply to the buyer with the date you received it, the amount, and that refunds usually take 5 to 10 working days to arrive.
 
 ## Pricing page and checkout
 

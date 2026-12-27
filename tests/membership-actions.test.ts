@@ -1107,6 +1107,7 @@ describe("scheduled cancellation recovery", () => {
       requested_at: new Date(now - 60_000).toISOString(), refund_due: true, ack_state: "delivered", retry_unconfirmed: false }] : [] }));
     expect(await (await scheduled()).json()).toMatchObject({ outstanding: 1, needsSupport: down ? 1 : 0 });
     expect(f.calls.map(c => [c.path, c.key, c.body.get("amount")])).toEqual([["/v1/refunds", "kws-gift-refund-pi_gift", "9900"]]);
+    expect(f.rpc).toHaveBeenCalledWith("kws_gift_refund_work", expect.objectContaining({ mode: "test" }));
     if (down) expect(send.mock.calls[0][0].text).toContain("gift:gift-1");
   });
   it("tells support how many failed refunds are open on every run until each is closed", async () => {
