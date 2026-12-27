@@ -60209,7 +60209,7 @@
     },
     {
       "id": "CLM-430-292",
-      "wording": "If anyone is in immediate danger or someone is threatening violence, call **999** now. If you suspect abuse, blackmail or sexual pressure, call the police on **101** now. In Northern Ireland, Tesco Mobile and giffgaff customers should call [028 9065 0222](tel:02890650222) instead of 101.",
+      "wording": "If anyone is in immediate danger or someone is threatening violence, call **999** now. Call **999** if a serious crime is happening now or has just happened. In a non-emergency, if you suspect abuse, blackmail or sexual pressure, call the police on **101** now. In Northern Ireland, Tesco Mobile and giffgaff customers should call [028 9065 0222](tel:02890650222) instead of 101.",
       "sources": [
         "content/guides/twitch-settings.mdx"
       ],
@@ -60217,7 +60217,7 @@
         "/guides/twitch-settings"
       ],
       "kind": "sources",
-      "evidence": "Added 26 Dec 2026 (free guides, after Astra's 26 Dec answers, B60 J05-21): shared words (part 1 signed 999 line; part 4 police first; part 6 evidence line ending) with Astra's \"report and block together\"; source chosen-words-2026-12-26.md parts 1, 4, 6; https://www.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Merged 27 Dec with CLM-430-293 into one entry (review: a lone line matched approved /emergency wording). Reworded 26 Dec 2026 (free guides, after Astra's 26 Dec answers, Astra 28 Dec R20 W6.14 (shared words part 4)): Astra's words; source https://www.nidirect.gov.uk/contacts/police-service-northern-ireland. Ben has not read this wording.",
+      "evidence": "Added 26 Dec 2026 (free guides, after Astra's 26 Dec answers, B60 J05-21): shared words (part 1 signed 999 line; part 4 police first; part 6 evidence line ending) with Astra's \"report and block together\"; source chosen-words-2026-12-26.md parts 1, 4, 6; https://www.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Merged 27 Dec with CLM-430-293 into one entry (review: a lone line matched approved /emergency wording). Reworded 26 Dec 2026 (free guides, after Astra's 26 Dec answers, Astra 28 Dec R20 W6.14 (shared words part 4)): Astra's words; source https://www.nidirect.gov.uk/contacts/police-service-northern-ireland. Ben has not read this wording. Reworded 27 Dec 2026: the police sentence Astra failed now gives 999 for a serious crime and 101 for a non-emergency.",
       "scope": "Guide copy describing third-party settings, UK rules or where to get help as at 26 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: free guides from the answer-bank review (PR 430)",
       "status": "pending-ben",
