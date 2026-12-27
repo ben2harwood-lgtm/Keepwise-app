@@ -9,7 +9,7 @@ export const LINE_FIXES = {
   /** /topics/online-harms. The old line said "keep the evidence" beside fake images, which could mean saving one. Until this one is signed, the page shows only its first sentence. */
   ONLINE_HARMS: {
     held: true as boolean,
-    text: "AI has added new forms of old harms, such as fake images of real people. If anyone is in immediate danger, call 999 now. Otherwise, get help from a trusted adult and use the emergency signpost to find the right service. You don't need to collect evidence before you report it. Never open, screenshot, save or forward a nude or sexual picture or video of someone who was under 18 when it was made, even as evidence. That includes fakes.",
+    text: "AI has added new forms of old harms, such as fake images of real people. If anyone is in immediate danger, call 999 now. Otherwise, get help from a trusted adult and use the emergency signpost to find the right service. You don't need to collect evidence before you report it. Never open, screenshot, record, save or share a nude or sexual picture or video of anyone who may have been under 18 when it was made, even as evidence. That includes fakes.",
   },
 } as const;
 

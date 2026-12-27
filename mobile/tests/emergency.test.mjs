@@ -69,7 +69,7 @@ for (const [name, offline] of pages) {
     assert.ok(raw.includes('If you become unsure you can keep them from harm, call <a href="tel:999" aria-label="999 emergency services">999</a>.'));
     const distress = raw.replaceAll(' aria-label="999 emergency services"', "");
     assert.match(distress, /life is at risk[\s\S]*stay with them and seek urgent advice today[\s\S]*If you become unsure you can keep them from harm, call <a href="tel:999">999<\/a>\./);
-    for (const contact of ["tel:08001111", "sms:85258?body=SHOUT", "tel:116123"]) {
+    for (const contact of ["tel:08001111", "sms:85258", "tel:116123"]) {
       assert.ok(distress.indexOf(contact) > distress.lastIndexOf('href="tel:999"'), contact);
     }
   });

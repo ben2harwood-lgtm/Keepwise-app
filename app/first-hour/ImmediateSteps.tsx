@@ -6,17 +6,17 @@ type Precautions = {
   disconnect: string;
   /** The bank lines. On the page these are the approved 21 Dec lines, passed in word for word. */
   bank: React.ReactNode;
-  /** What to do if someone is on their way. */
-  collect?: React.ReactNode;
+  /** What comes before the device: someone on their way, or an abuser watching it. */
+  first?: React.ReactNode;
   beforePasswords: React.ReactNode;
 };
 
-export function ImmediateSteps({ titles, disconnect, bank, collect, beforePasswords }: Precautions) {
+export function ImmediateSteps({ titles, disconnect, bank, first, beforePasswords }: Precautions) {
   return (
     <>
       <h3>1. {titles[0]}</h3>
       <ul>
-        {collect}
+        {first}
         <li>{disconnect}</li>
         <li>Stop talking to them.</li>
         <li>Do not send more money.</li>

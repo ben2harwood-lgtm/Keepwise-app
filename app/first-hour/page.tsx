@@ -125,11 +125,12 @@ export default function FirstHourPage() {
 
         <div className={`narrow ${styles.stack}`}>
           <Step n={1} id="stop" title="Stop all contact">
-            {!fixed && <p className={styles.doFirst}>{COPY.SCREEN}</p>}
+            {fixed ? <p className={styles.doFirst}><Line text={NEW.STILL_HAPPENING} /></p> : <p className={styles.doFirst}>{COPY.SCREEN}</p>}
             <p className={styles.doFirst}>Hang up, stop replying, and don&apos;t send any more money.</p>
             {fixed && <>
+              <p>{NEW.WATCHED}</p>
+              <p><Line text={NEW.ABUSE_LINES} /></p>
               <p className={styles.doFirst}>{NEW.SCREEN}</p>
-              <p className={styles.doFirst}><Line text={NEW.STILL_HAPPENING} /></p>
             </>}
             <ul>
               <li>Don&apos;t argue or tell them you know. Just stop.</li>
@@ -158,7 +159,7 @@ export default function FirstHourPage() {
             <ul>
               <li>{COPY.CODE}</li>
               <li>{fixed ? NEW.EMAIL_FIRST : "Your email can reset everything else, so do it first. Then banking, then anything that uses the same password."}</li>
-              <li>Turn on 2-step verification wherever you can.</li>
+              {!fixed && <li>Turn on 2-step verification wherever you can.</li>}
               <li>{REMOVE_APP}</li>
               <li>{COPY.CARD}</li>
             </ul>
@@ -167,7 +168,7 @@ export default function FirstHourPage() {
           <Step n={4} id="evidence" title={STEPS[3].title}>
             <div className={styles.callout}>
               <p>
-                <strong>{IMAGE_WARNING}</strong> Go to the <Link href="/emergency">emergency signpost</Link> instead.
+                <strong>{fixed ? NEW.IMAGE_WARNING : IMAGE_WARNING}</strong> Go to the <Link href="/emergency">emergency signpost</Link> instead.
               </p>
             </div>
             <p className={styles.doFirst}>Don&apos;t delete other evidence yet. Write down what happened while it&apos;s fresh.</p>
@@ -190,7 +191,7 @@ export default function FirstHourPage() {
                 <strong>Scotland:</strong> call Police Scotland on <Tel n="101" />.
               </li>
               {fixed && <li><Line text={NEW.NI_POLICE} /> <Line text={NEW.NI_101} /></li>}
-              <li><strong>{IMAGE_WARNING}</strong> Only forward messages that contain text alone.</li>
+              <li><strong>{fixed ? NEW.IMAGE_WARNING : IMAGE_WARNING}</strong> Only forward messages that contain text alone.</li>
               <li>Forward a scam text to <span className={styles.number}>7726</span>. It&apos;s free.</li>
               <li>Forward a scam email to <a href="mailto:report@phishing.gov.uk">report@phishing.gov.uk</a>.</li>
               <li>If it started on a website, app or social media, report the account there too.</li>
@@ -255,8 +256,9 @@ export default function FirstHourPage() {
               <p>
                 {"If you're under 18, anyone in it was under 18 when it was taken, or someone is making threats, use the routes on the"} <Link href="/emergency">emergency signpost</Link>.
               </p>
+              {fixed && <p>{NEW.ORDINARY_IMAGE}</p>}
               <p>
-                {"If you're 18 or over and everyone in it was 18 or over when it was taken, report it to police on"} <Tel n="101" /> and contact the <a href="https://revengepornhelpline.org.uk/">Revenge Porn Helpline</a> (<Tel n="0345 6000 459" />); if the person pictured already has a copy, they can also use <a href="https://stopncii.org/">StopNCII</a> to help stop it spreading on platforms that take part.
+                {fixed ? <Line text={NEW.ADULT_IMAGE} /> : <>{"If you're 18 or over and everyone in it was 18 or over when it was taken, report it to police on"} <Tel n="101" /> and contact the <a href="https://revengepornhelpline.org.uk/">Revenge Porn Helpline</a> (<Tel n="0345 6000 459" />); if the person pictured already has a copy, they can also use <a href="https://stopncii.org/">StopNCII</a> to help stop it spreading on platforms that take part.</>}
               </p>
             </div>
           </section>
@@ -268,12 +270,12 @@ export default function FirstHourPage() {
               titles={[STEPS[0].title, STEPS[1].title, STEPS[2].title]}
               disconnect={fixed ? NEW.EASY_DISCONNECT : precautions.disconnect}
               bank={<>{fixed && <li>{COPY.LANDLINE}</li>}<li><Line text={COPY.CALL_BANK} /></li>{!fixed && <li>{COPY.LANDLINE}</li>}<li>{COPY.ABOUT_159}</li></>}
-              collect={fixed && <li><strong><Line text={NEW.EASY_COLLECT} /></strong></li>}
-              beforePasswords={<>{fixed && <li><Line text={NEW.EASY_WATCHED} /></li>}{precautions.beforePasswords}</>}
+              first={fixed && <><li><strong><Line text={NEW.EASY_COLLECT} /></strong></li><li>{NEW.EASY_WATCHED}</li><li><Line text={NEW.ABUSE_LINES} /></li></>}
+              beforePasswords={precautions.beforePasswords}
             />
             <h3>4. {STEPS[3].title}</h3>
             <ul>
-              <li>Never screenshot, save or send a nude or sexual picture or video of anyone under 18. Not even as proof.</li>
+              <li>{fixed ? NEW.EASY_IMAGE : "Never screenshot, save or send a nude or sexual picture or video of anyone under 18. Not even as proof."}</li>
               <li>Write down the time and the phone number.</li>
               <li>Keep your emails and receipts.</li>
             </ul>
@@ -282,7 +284,7 @@ export default function FirstHourPage() {
               <li><Line text="England, Wales and Northern Ireland: Report Fraud. Phone 0300 123 2040." /></li>
               <li><Line text="Scotland: phone Police Scotland on 101." /></li>
               {fixed && <li><Line text={NEW.EASY_NI} /></li>}
-              <li>{fixed ? NEW.EASY_7726 : "Forward scam texts to 7726. It is free."}</li>
+              <li>{fixed ? NEW.EASY_7726 : "Only forward messages that contain text alone. Forward scam texts to 7726. It is free."}</li>
             </ul>
             <ul className={styles.easyReadAfter}>
               <li>We can&apos;t tell you whether you&apos;ll get money back.</li>

@@ -43,7 +43,7 @@ describe("help for a shared picture, and for bullying", () => {
         "Are you the child in the picture? If someone shared it without your permission, that isn't your fault, even if you took it or sent it to one person. You can ask the police for help. They're there to protect you.",
         "If someone who works at the school may be involved, don't tell the school first. Call the police on 101 now, or 999 if anyone is in immediate danger.",
         "If other children are sharing it, talk to your child about telling the school's safeguarding or child-protection lead today. Explain that the school may tell the police or social services. In Northern Ireland, the school has to get safeguarding advice about a nude or semi-nude picture. If your child agrees, tell the lead together. Don't send anyone the picture or video.",
-        "If your child says no, nobody is at risk and none of the reasons above to call the police applies, ask what worries them, remind them about Childline and ask again soon. You can still call 101 for advice. If any child may be unsafe, tell the school today, even if your child says no, and explain who you're telling and why. If it can't wait, call the police on 101, or 999 if anyone is in immediate danger.",
+        "If your child says no, nobody is at risk and none of the reasons above to call the police applies, ask what worries them, remind them about Childline and ask again soon. In Northern Ireland, call 101 for advice if a child has shared a nude or semi-nude picture or video, even if everyone agreed. Elsewhere, you can still call 101 for advice. If any child may be unsafe, tell the school today, even if your child says no, and explain who you're telling and why. If it can't wait, call the police on 101, or 999 if anyone is in immediate danger.",
         "Report Remove can't delete copies on other people's phones or in encrypted chats such as WhatsApp.",
         "It is not your child's fault. If you're under 18, tell an adult you trust, such as a teacher. If they don't help, or you're afraid of someone at home or school, tell a different adult you trust. Don't tell the person you're afraid of. Childline (under-19s): 0800 1111.",
         "It is not the route for sexual images of under-18s; use the picture help for that.",
@@ -93,7 +93,7 @@ describe("help for a shared picture, and for bullying", () => {
     expect(order).not.toContain(-1);
     expect(order).toEqual([...order].sort((a, b) => a - b));
     expect(card.querySelectorAll('a[href^="tel:"]').map((a: { getAttribute(name: string): string }) => a.getAttribute("href")))
-      .toEqual(["tel:999", "tel:999", "tel:08001111", "tel:999", "tel:101", "tel:101", "tel:101", "tel:101", "tel:999", "tel:101", "tel:101", "tel:999"]);
+      .toEqual(["tel:999", "tel:999", "tel:08001111", "tel:999", "tel:101", "tel:101", "tel:101", "tel:101", "tel:999", "tel:101", "tel:101", "tel:101", "tel:999"]);
     for (const href of ["#distress", "#child-threatened", "#bullying"]) expect(card.querySelector(`a[href="${href}"]`)).toBeTruthy();
     expect(page.querySelector("#bullying")).toBeTruthy();
 

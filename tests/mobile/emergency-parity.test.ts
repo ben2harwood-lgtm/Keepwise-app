@@ -74,13 +74,18 @@ for (const { name, file, web, count } of versions) describe(name, () => {
         expect(hrefs(card, 'a[href^="tel:"]')).toEqual(hrefs(article, 'a[href^="tel:"]'));
       }
       if (title === "A scam, fraud, or money lost") {
+        // With the corrections on, 999 and the question about a controlling partner come before anything on the device.
         // Disconnect, then the bank (money sent or received), then the fraud report.
-        const order = ["Disconnect that device", "different phone", "Call your bank", "Don't send it", "Report Fraud"].map(s => instructions.findIndex(p => p.includes(s)));
+        const corrected = instructions.some((p) => p.includes("Could someone who hurts or controls you"));
+        const order = [...(!corrected ? [] : ["Call 999 now if the scammer is there", "Could someone who hurts"]), "Disconnect that device", "use a different phone for your bank", "Call your bank", "Don't send it", "Report Fraud"].map(s => instructions.findIndex(p => p.includes(s)));
         expect(order).toEqual([...order].sort((a, b) => a - b));
+        expect(order).not.toContain(-1);
         expect(order[0]).toBe(0);
       }
       expect(card.querySelectorAll("p").map(text)).toEqual(instructions);
-      for (const selector of ['a[href^="https:"]', 'a[href^="#"]']) expect(hrefs(card, selector)).toEqual(hrefs(article, selector));
+      // Offline, a link opens a whole card. The website can go straight to the domestic abuse numbers on that card.
+      const links = (selector: string) => hrefs(article, selector).map(([words, to]: string[]) => [words, to === "#abuse-lines" ? "#scam" : to]);
+      for (const selector of ['a[href^="https:"]', 'a[href^="#"]']) expect(hrefs(card, selector)).toEqual(links(selector));
     });
   }
 });

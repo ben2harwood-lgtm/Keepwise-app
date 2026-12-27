@@ -7,12 +7,12 @@ import styles from "./sharing.module.css";
 
 /**
  * One small control, always first on the page, reachable by keyboard. It is the same link as on /emergency, so it works before
- * the scripts load. Until its new line is signed it stays the old button, which opens the weather page the old line names, in the apps too.
+ * the scripts load. Until its new line is signed it opens the weather page the old line names, in the apps too.
  */
 export function QuickExit() {
   const className = `button button-secondary ${styles.button} ${styles.quickExit}`;
   if (!QUICK_EXIT_LINE.held) return <LeavePage className={className}>Quick exit</LeavePage>;
-  return <button type="button" className={className} onClick={() => window.location.replace(LEAVE_TO)}>Quick exit</button>;
+  return <a className={className} href={LEAVE_TO} rel="noreferrer" onClick={(event) => { event.preventDefault(); window.location.replace(LEAVE_TO); }}>Quick exit</a>;
 }
 
 /**

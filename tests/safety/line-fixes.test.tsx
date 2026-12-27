@@ -38,7 +38,7 @@ describe("corrections to safety lines on the site", () => {
     const { LINE_FIXES, QUICK_EXIT_LINE } = await import("../../lib/safety/line-fixes");
     expect([...Object.values(LINE_FIXES), QUICK_EXIT_LINE].flatMap(words)).toMatchInlineSnapshot(`
       [
-        "AI has added new forms of old harms, such as fake images of real people. If anyone is in immediate danger, call 999 now. Otherwise, get help from a trusted adult and use the emergency signpost to find the right service. You don't need to collect evidence before you report it. Never open, screenshot, save or forward a nude or sexual picture or video of someone who was under 18 when it was made, even as evidence. That includes fakes.",
+        "AI has added new forms of old harms, such as fake images of real people. If anyone is in immediate danger, call 999 now. Otherwise, get help from a trusted adult and use the emergency signpost to find the right service. You don't need to collect evidence before you report it. Never open, screenshot, record, save or share a nude or sexual picture or video of anyone who may have been under 18 when it was made, even as evidence. That includes fakes.",
         "Use Quick exit to leave this page. It doesn’t erase your browser history or call log, and Back may still bring you here.",
         "Calls can show in your phone’s call log. If someone checks your phone, use one they can’t check, if you can.",
         "In danger now? Call 999. Listen to the operator. Speak, whisper, cough or tap only if nobody who might hurt you can hear. On a mobile, press 55 when you’re asked to. On a landline, stay on the line.",
@@ -64,10 +64,10 @@ describe("corrections to safety lines on the site", () => {
   });
 
   it.each([
-    { held: true, app: "1", to: "https://www.bbc.co.uk/weather", display: "" },
-    { held: false, app: "1", to: "/", display: "none" },
-    { held: false, app: undefined, to: "https://www.bbc.co.uk/weather", display: "none" },
-  ])("leaves the sharing page the way its line says (held: $held, app: $app)", async ({ held, app, to, display }) => {
+    { held: true, app: "1", to: "https://www.bbc.co.uk/weather" },
+    { held: false, app: "1", to: "/" },
+    { held: false, app: undefined, to: "https://www.bbc.co.uk/weather" },
+  ])("leaves the sharing page the way its line says (held: $held, app: $app)", async ({ held, app, to }) => {
     await fixes(held);
     const { QUICK_EXIT_LINE } = await import("../../lib/safety/line-fixes");
     const { HelpIfWorried, QuickExit } = await import("../../components/sync/HelpIfWorried");
@@ -75,18 +75,32 @@ describe("corrections to safety lines on the site", () => {
     for (const line of words(QUICK_EXIT_LINE)) expect(panel.includes(line)).toBe(!held);
     expect(panel.includes("opens a weather page at once")).toBe(held);
 
-    const replace = vi.fn(), setTimeout = vi.fn();
-    const documentElement = { dataset: { app }, style: { display: "" } };
-    vi.stubGlobal("document", { documentElement });
-    vi.stubGlobal("window", { location: { replace }, setTimeout });
+    const replace = vi.fn(), preventDefault = vi.fn();
     const { LeavePage } = await import("../../components/free-tools/LeavePage");
-    const { leaveNow } = await import("../../components/free-tools/leave");
-    const exit = QuickExit() as React.ReactElement<{ onClick(): void }>;
+    const exit = QuickExit() as React.ReactElement<{ href: string; onClick(event: object): void }>;
     // Once on, it is the same link as on /emergency, which calls leaveNow. tests/free-tools/leave-page.mjs tries it in a browser.
-    expect(exit.type).toBe(held ? "button" : LeavePage);
-    if (held) exit.props.onClick(); else leaveNow();
+    expect(exit.type).toBe(held ? "a" : LeavePage);
+    if (held) {
+      // A link, so it leaves the page even before the scripts load.
+      expect(exit.props.href).toBe(to);
+      vi.stubGlobal("window", { location: { replace } });
+      exit.props.onClick({ preventDefault });
+      expect(preventDefault).toHaveBeenCalled();
+    } else {
+      const link = { focus: vi.fn(), addEventListener: vi.fn(), href: "" };
+      const body = { childNodes: [{}, {}], firstChild: {}, replaceChildren: vi.fn() };
+      const page = { documentElement: { dataset: { app } }, title: "Emergency help", body, createElement: () => link };
+      vi.stubGlobal("document", page);
+      vi.stubGlobal("window", { location: { replace } });
+      vi.stubGlobal("MutationObserver", class { observe() {} });
+      const { leaveNow, STALLED_LINK } = await import("../../components/free-tools/leave");
+      leaveNow();
+      // The words and the tab's title go at once, before the next page has loaded.
+      expect(body.replaceChildren).toHaveBeenCalledWith(link);
+      expect(page.title).toBe(STALLED_LINK);
+      expect(link.href).toBe(to);
+    }
     vi.unstubAllGlobals();
     expect(replace.mock.calls).toEqual([[to]]);
-    expect(documentElement.style.display).toBe(display);
   });
 });

@@ -39,7 +39,7 @@ const SERVICES = [
 
 describe("Shout", () => {
   it("can be texted from /emergency", () => {
-    expect(pages["/emergency"].querySelectorAll('a[href="sms:85258?body=SHOUT"]').length).toBe(1);
+    expect(pages["/emergency"].querySelectorAll('a[href="sms:85258"]').length).toBe(1);
   });
 });
 
@@ -66,7 +66,7 @@ describe.each(Object.entries(pages))("%s phone numbers", (route, page) => {
 
   it("opens a text, never a call, for a number that takes texts", () => {
     for (const link of page.querySelectorAll("a") as Node[]) {
-      if (/\b(85258|7726)\b/.test(text(link))) expect(link.getAttribute("href")).toBe("sms:85258?body=SHOUT");
+      if (/\b(85258|7726)\b/.test(text(link))) expect(link.getAttribute("href")).toBe("sms:85258");
     }
   });
 

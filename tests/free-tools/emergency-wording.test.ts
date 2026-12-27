@@ -111,8 +111,10 @@ describe("emergency signpost and offline help", () => {
 
   it("leads with the same immediate action", () => {
     const banner = text(web.querySelector(".emergency-band"));
-    expect(banner).toBe("If a child is in immediate danger, call 999 now.");
-    expect(text(offline.querySelector(".band"))).toBe(banner);
+    expect(banner).toBe("If anyone is in immediate danger or someone is threatening violence, call 999 now.");
+    // The next offline page has the same line. The page in the apps keeps its approved line (CLM-971) until that one replaces it.
+    expect(text(parsePage(readFileSync("mobile/held/emergency.html", "utf8")).querySelector(".band"))).toBe(banner);
+    expect(["If a child is in immediate danger, call 999 now.", banner]).toContain(text(offline.querySelector(".band")));
   });
 
   it("keeps the same urgent instructions in the printable markup of both pages", () => {

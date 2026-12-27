@@ -53,10 +53,10 @@ try {
     assert.deepEqual(await page.evaluate(() => history.state), { router: "kept" }, "Next can still come Back to this page");
 
     // Asked from inside the page, because the browser can't be questioned while the next page is loading.
-    const display = page.waitForEvent("console", (message) => message.text().startsWith("display:"));
-    await page.evaluate(() => window.addEventListener("click", () => console.log(`display:${getComputedStyle(document.documentElement).display}`)));
+    const words = page.waitForEvent("console", (message) => message.text().startsWith("words:"));
+    await page.evaluate(() => window.addEventListener("click", () => console.log(`words:${document.title}|${document.body.innerText.trim()}`)));
     await page.getByText("Leave", { exact: true }).click({ noWaitAfter: true });
-    assert.equal((await display).text(), "display:none", "clears before the next page loads");
+    assert.equal((await words).text(), "words:Open another page|Open another page", "clears before the next page loads");
     release();
     await page.waitForURL(exit);
     await page.goBack();
@@ -120,10 +120,7 @@ try {
     await page.getByText("Leave", { exact: true }).click({ noWaitAfter: true });
     // Asked from inside the page, because Playwright's own locators wait for the page that never comes.
     const seen = () => page.evaluate(() => document.documentElement.innerText.trim());
-    await page.waitForTimeout(1000);
-    assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).display), "none", "still blank while it waits");
-    await page.waitForTimeout(4000);
-    assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).display), "block");
+    await page.waitForTimeout(500);
     assert.equal(await seen(), "Open another page", "only the link shows");
     assert.equal(await page.evaluate(() => document.title), "Open another page");
     // The page's own scripts arrive now and draw the whole page again.

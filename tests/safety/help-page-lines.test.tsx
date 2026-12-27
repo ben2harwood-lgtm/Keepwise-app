@@ -63,7 +63,7 @@ describe("corrections to /emergency and /first-hour after Astra's answers of 26 
     expect(text(emergency.querySelector(".emergency-band"))).toBe(urgentLine());
     inOrder(text(emergency.querySelector("#sextortion")), [E.WHO, urgentLine(), E.SUPPORT, E.STOP, E.PAID, E.PROOF, "police on 101 now", E.IMG_WARNING, E.TELL_ADULT, E.OWN_COPY]);
     inOrder(text(emergency.querySelector("#grooming")), [E.GROOMING_NOW, E.ARE_YOU_THE_CHILD, "call 101", "report to CEOP"]);
-    inOrder(text(emergency.querySelector("#scam")), [E.SCAM_SCREEN, "wait at least 10 to 15 minutes", "Call your bank", E.STILL_HAPPENING, "Report Fraud", E.NI_POLICE]);
+    inOrder(text(emergency.querySelector("#scam")), [E.STILL_HAPPENING, E.SCAM_STOP, E.WATCHED, E.ABUSE_LINES, E.SCAM_SCREEN, "wait at least 10 to 15 minutes", "Call your bank", "Report Fraud", E.NI_POLICE]);
     inOrder(text(emergency.querySelector("#platform")), [E.HARM_FIRST, E.HARM_OTHER]);
     inOrder(text(emergency.querySelector("#worried")), [E.NIGHT, "0808 800 5000", "Email sent outside those hours will not be received."]);
     inOrder(text(emergency.querySelector("#hurt")), [H.EMERGENCY, E.ARE_YOU_THE_CHILD, H.OTHERWISE, H.CHILD]);
@@ -71,9 +71,9 @@ describe("corrections to /emergency and /first-hour after Astra's answers of 26 
     inOrder(text(emergency.querySelector("#school")), ["If someone who works at the school may be involved", "telling the school's safeguarding"]);
     inOrder(text(emergency.querySelector("#image-shared")), ["If someone who works at the school may be involved", "telling the school's safeguarding"]);
     // A bank's number, or 159, never comes before the warning about the landline, in the page or its easy-read version.
-    inOrder(text(firstHour.querySelector("#stop")), ["Hang up", F.SCREEN, F.STILL_HAPPENING]);
+    inOrder(text(firstHour.querySelector("#stop")), [F.STILL_HAPPENING, "Hang up", F.WATCHED, F.ABUSE_LINES, F.SCREEN]);
     inOrder(text(firstHour.querySelector("#bank")), ["wait at least 10 to 15 minutes", "Call your bank on the number"]);
-    inOrder(text(firstHour.querySelector("#easy-read")), [F.EASY_COLLECT, F.EASY_DISCONNECT, "wait at least 10 to 15 minutes", "Call your bank on the number", F.EASY_WATCHED, "remove it", F.EASY_NI, F.EASY_7726, F.EASY_LOW, "Samaritans"]);
+    inOrder(text(firstHour.querySelector("#easy-read")), [F.EASY_COLLECT, F.EASY_WATCHED, F.ABUSE_LINES, F.EASY_DISCONNECT, "wait at least 10 to 15 minutes", "Call your bank on the number", "remove it", F.EASY_NI, F.EASY_7726, F.EASY_LOW, "Samaritans"]);
     inOrder(text(firstHour.querySelector("#secure")), [F.WATCHED, "If you gave away a password", F.EMAIL_FIRST]);
     expect(text(firstHour.querySelector("#family-title"))).toBe(`Step 7: ${F.TELL_TITLE}`);
     inOrder(text(firstHour), [F.HACKED_WATCHED, F.HACKED, F.THEFT, F.LOCK, F.PHONE_BANK, F.SIM, F.THEFT_REPORT]);

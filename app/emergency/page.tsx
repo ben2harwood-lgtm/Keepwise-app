@@ -91,18 +91,20 @@ const LINKS: Record<string, string> = {
   "picture help": "#image-shared",
   "bullying help": "#bullying",
   "harmful content help": "#platform",
+  "missing child help": "#missing",
+  "domestic abuse advice": "#abuse-lines",
 };
 
 /** Numbers that take texts here, so tapping one never starts a call. */
 const TEXTS: Record<string, string> = {
-  "85258": "sms:85258?body=SHOUT",
+  "85258": "sms:85258",
   "07860 077333": "sms:07860077333",
   "07401 288595": "sms:07401288595",
 };
 
 /** One of the lines above, word for word, with its phone numbers and official sites made tappable. */
 function Tappable({ line }: { line: string }) {
-  return line.split(/\b(999|101|111|116 123|0345 6000 459|0808 808 8000|0800 1111|0808 800 5000|0808 2000 247|0800 027 1234|0808 80 10 800|0808 802 1414|0808 801 0327|0808 168 9111|0800 197 9995|028 9065 0222|07860 077333|07401 288595|85258|check its website|StopNCII|Take It Down|victimsupport\.org\.uk|dsahelpline\.org|childline\.org\.uk|Internet Watch Foundation|picture help|bullying help|harmful content help)\b/).map((part, i) => {
+  return line.split(/\b(999|(?<!instead of |, not )101|111|116 123|0345 6000 459|0808 808 8000|0800 1111|0808 800 5000|0808 2000 247|0800 027 1234|0808 80 10 800|0808 802 1414|0808 801 0327|0808 168 9111|0800 197 9995|028 9065 0222|07860 077333|07401 288595|85258|check its website|StopNCII|Take It Down|victimsupport\.org\.uk|dsahelpline\.org|childline\.org\.uk|Internet Watch Foundation|picture help|bullying help|harmful content help|missing child help|domestic abuse advice)\b/).map((part, i) => {
     if (i % 2 === 0) return part;
     if (TEXTS[part]) return <a key={i} className={styles.tel} href={TEXTS[part]}>{part}</a>;
     return LINKS[part] ? <a key={i} href={LINKS[part]}>{part}</a> : <Tel key={i} n={part} />;
@@ -158,7 +160,7 @@ export default function EmergencyPage() {
 
       <div className={`emergency-band ${styles.urgent}`} role="region" aria-labelledby="danger-now">
         <div className="container" id="danger-now">
-          {fixed ? <Tappable line={urgentLine()} /> : <>If a child is in immediate danger, call <Tel n="999" /> now.</>}
+          <Tappable line={urgentLine()} />
         </div>
       </div>
 
@@ -177,6 +179,7 @@ export default function EmergencyPage() {
               to the services set up to help. We don&apos;t monitor, investigate,
               or intervene.
             </p>
+            {fixed && <p><strong><Tappable line={NEW.MISSING} /></strong></p>}
             {fixed && <p><Tappable line={NEW.NI_101} /></p>}
           </div>
         </section>
@@ -200,7 +203,7 @@ export default function EmergencyPage() {
               </p>
               <p><Tappable line={COPY.SUPPORT} /> {COPY.NOT_FAULT}</p>
               <p><strong>{COPY.STOP}</strong> Paying tends to invite more demands.</p>
-              {fixed && <p>{NEW.PAID}</p>}
+              {fixed && <p><Tappable line={NEW.PAID} /></p>}
               <p>{COPY.PROOF}</p>
               <p>
                 If there is no immediate danger, report the blackmail to police on{" "}
@@ -325,13 +328,18 @@ export default function EmergencyPage() {
 
             <article id="scam" className="emergency-card">
               <h3>A scam, fraud, or money lost</h3>
+              {fixed && <>
+                <p><strong><Tappable line={NEW.STILL_HAPPENING} /></strong></p>
+                <p>{NEW.SCAM_STOP}</p>
+                <p>{NEW.WATCHED}</p>
+                <p id="abuse-lines"><Tappable line={NEW.ABUSE_LINES} /></p>
+              </>}
               <p>{COPY.SCAM_SCREEN}</p>
               <p>{COPY.SCAM_PHONE}</p>
               <p>
                 <strong>{COPY.SCAM_BANK}</strong>
               </p>
               <p>{COPY.SCAM_RECEIVED}</p>
-              {fixed && <p><Tappable line={NEW.STILL_HAPPENING} /></p>}
               <p>
                 Then report it:{" "}
                 <a href="https://www.reportfraud.police.uk/">

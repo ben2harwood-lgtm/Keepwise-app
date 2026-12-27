@@ -1,0 +1,20 @@
+/**
+ * The next words for the "If something is happening right now" block on the printed first-phone pack, after Astra's answers
+ * of 26 and 27 December 2026. Reasons: emergency-pages/after-astra-26-dec/final-words.md, part E.
+ *
+ * HELD, and used by no page. The pack keeps the locked block in lib/signpost.ts until the outside check is clean and Ben has
+ * signed every line here. The change that moves these words into lib/signpost.ts also updates its hash, then deletes this file.
+ */
+export const PRINTED_PACK_LINES: readonly string[] = [
+  "Immediate danger, a risk to life or a serious crime happening now: call 999. Can’t speak? Call 999 from a mobile, listen, and press 55 when you’re asked to. To report a crime that isn’t an emergency, call the police on 101. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 wherever this sheet says 101.",
+  "Thinking about suicide or self-harm, or worried about someone who is? Call 999 now if there may have been an overdose or serious self-injury, or you can’t keep yourself or them from harm. For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000. To talk to someone, any time: Samaritans 116 123, or text SHOUT to 85258.",
+  "Being blackmailed? If anyone is in immediate danger or someone is threatening violence, call 999 now. Otherwise call the police on 101 now. Don’t pay.",
+  "Suspected online child sexual abuse or grooming? If a child is in immediate danger, call 999. Otherwise call the police on 101 now. You can also report to CEOP: www.ceop.police.uk/ceop-reporting. If you’ve already told the police or children’s social services, you don’t need to tell CEOP as well.",
+  "A nude or sexual picture or video of you online, and you’re under 18? That includes fakes. Use Report Remove: childline.org.uk. Worried it will be shared? takeitdown.ncmec.org. Report Remove can’t remove copies on other people’s phones or in encrypted chats. An adult can sit with you while you do it. Never open, save, copy or forward a picture like this, or get another copy, to report it.",
+  "Found a sexual picture or video of a child online? Don’t open, save or share it. If you already know the public web address, report it to the Internet Watch Foundation at iwf.org.uk/report. Don’t search for it or open it to find the address. If you don’t have the address, report the account in the app. You can still tell the police without a link or a copy.",
+  "Worried about a child? NSPCC Helpline 0808 800 5000, Monday to Friday, 10am to 4pm. Email help@nspcc.org.uk only between 11am and 4pm, any day. Email sent outside those hours will not be received. If it can’t wait, call the police on 101 or your local children’s social services.",
+  "If you’re under 19, you can call Childline free, any time, on 0800 1111, even if the person worrying you is a parent or someone at home. You don’t need anyone’s permission. You can ask what Childline keeps confidential and when it may need to tell someone.",
+  "Lost money or shared bank details in a scam? Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. Don’t hand anything over. Otherwise, end the call. Use a different phone if you can. If you must use the same landline, wait at least 10 to 15 minutes after hanging up. Call your bank on the number on your card or statement.",
+  "Reporting a scam: if it is still happening and it isn’t an emergency, call the police on 101. If you live in Scotland or it happened there, call Police Scotland on 101. In Northern Ireland, call the police on 101 if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss. Otherwise, in England, Wales or Northern Ireland, report it to Report Fraud at reportfraud.police.uk or on 0300 123 2040.",
+  "KeepWise can’t receive reports or give emergency help. Contact these services directly.",
+];
