@@ -46155,12 +46155,14 @@
       "sources": [
         "content/guides/cyberbullying.mdx",
         "content/playbooks/cyberbullying.mdx",
-        "content/guides/ai-companions.mdx"
+        "content/guides/ai-companions.mdx",
+        "content/guides/what-a-photo-gives-away.mdx"
       ],
       "surfaces": [
         "/guides/cyberbullying",
         "/library/playbooks/cyberbullying",
-        "/guides/ai-companions"
+        "/guides/ai-companions",
+        "/guides/what-a-photo-gives-away"
       ],
       "kind": "sources",
       "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Sources: https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/ Ben has not checked it yet. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) part 7, signed Report Remove line; covers Astra A21 J01-7 and A22 J02-4 (https://www.iwf.org.uk/our-technology/report-remove/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
@@ -48410,11 +48412,13 @@
       "wording": "For suspected online child sexual abuse or grooming, you can also report to [CEOP](https://www.ceop.police.uk/Safety-Centre/Should-I-make-a-report-to-CEOP-YP/Should-I-make-a-report-to-CEOP-parent/).",
       "sources": [
         "content/guides/deepfake-of-your-child.mdx",
-        "content/guides/ai-companions.mdx"
+        "content/guides/ai-companions.mdx",
+        "content/guides/what-a-photo-gives-away.mdx"
       ],
       "surfaces": [
         "/guides/deepfake-of-your-child",
-        "/guides/ai-companions"
+        "/guides/ai-companions",
+        "/guides/what-a-photo-gives-away"
       ],
       "kind": "boundary",
       "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) part 7, signed CEOP line; covers Astra A21 J01-9 and A22 J02-3 (https://www.ceop.police.uk/Safety-Centre/Should-I-make-a-report-to-CEOP-YP/Should-I-make-a-report-to-CEOP-parent/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
@@ -49245,12 +49249,14 @@
       "sources": [
         "content/guides/cyberbullying.mdx",
         "content/guides/deepfake-of-your-child.mdx",
-        "content/guides/ai-companions.mdx"
+        "content/guides/ai-companions.mdx",
+        "content/guides/what-a-photo-gives-away.mdx"
       ],
       "surfaces": [
         "/guides/cyberbullying",
         "/guides/deepfake-of-your-child",
-        "/guides/ai-companions"
+        "/guides/ai-companions",
+        "/guides/what-a-photo-gives-away"
       ],
       "kind": "boundary",
       "evidence": "Added 26 Dec 2026 (urgent guides, final shared words): Final shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md, final set for the recheck) part 7, straight after the CEOP line; covers Astra A21 J01-9 and A22 J02-3. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
@@ -49447,6 +49453,70 @@
       "kind": "boundary",
       "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21): split out of the deepfake guide's existing advice not to contact the person responsible; matches the shared words' 'don't speak to that person about it' (chosen-words-2026-12-26.md part 3 and 4). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-973",
+      "wording": "If a photo of your child is being shared without their agreement, report it to the site.",
+      "sources": [
+        "content/guides/what-a-photo-gives-away.mdx"
+      ],
+      "surfaces": [
+        "/guides/what-a-photo-gives-away"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 27 Dec 2026: Ben's page item 67, words drafted by the platforms branch (guide-fixes/astra-26-dec/platforms-words.md) from Astra B12 D35.24; Astra's words. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 27 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-974",
+      "wording": "Is a real or AI-made picture or video being shared that might show someone under 18 nude or sexually?",
+      "sources": [
+        "content/guides/what-a-photo-gives-away.mdx"
+      ],
+      "surfaces": [
+        "/guides/what-a-photo-gives-away"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 27 Dec 2026: Ben's page item 67, words drafted by the platforms branch (guide-fixes/astra-26-dec/platforms-words.md) from Astra B12 D35.24; same words as the platforms branch's pending CLM-366-859/860. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 27 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-975",
+      "wording": "If you suspect online child sexual abuse or grooming, call 999 if a child is in immediate danger. Otherwise call the police on 101 now.",
+      "sources": [
+        "content/guides/what-a-photo-gives-away.mdx"
+      ],
+      "surfaces": [
+        "/guides/what-a-photo-gives-away"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 27 Dec 2026: Final shared words part 7, before CEOP; Ben's page item 67, words drafted by the platforms branch (guide-fixes/astra-26-dec/platforms-words.md) from Astra B12 D35.24. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 27 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-976",
+      "wording": "For anything else, go to the [emergency signpost](/emergency).",
+      "sources": [
+        "content/guides/what-a-photo-gives-away.mdx"
+      ],
+      "surfaces": [
+        "/guides/what-a-photo-gives-away"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 27 Dec 2026: Ben's page item 67, words drafted by the platforms branch (guide-fixes/astra-26-dec/platforms-words.md) from Astra B12 D35.24; own words. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 27 December 2026. Not legal advice.",
       "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
       "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
