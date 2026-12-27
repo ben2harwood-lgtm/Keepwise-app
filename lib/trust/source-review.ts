@@ -74,11 +74,18 @@ const plain = (text: string) => text.replace(/\*\*|__|[*_`]/g, "").trim();
 /** Reads the header lines and every table of one review record. */
 export function parseReview(markdown: string): SourceReview {
   const lines = markdown.replace(/\r\n/g, "\n").split("\n");
-  // One field per line: [ \t] never runs on into the next line, so an empty field stays empty.
+  // A header field counts only when it is named once, as "- Name: value" on one line, and the next line starts
+  // something new (blank, another "- " item, a heading or a table). A repeated field or a continuation line makes it
+  // unreadable, so the review confirms nothing (review of 5f9e0a5f).
   const field = (name: string) => {
-    const m = new RegExp(`^-[ \\t]+${name}:[ \\t]*(.*)$`, "m").exec(markdown);
-    const value = m ? plain(m[1]) : "";
-    return value || null;
+    const named = lines.map((line, i) => ({ line, i }))
+      .filter(({ line }) => new RegExp(`^[\\s>*+\\-]*(?:\\*\\*|__)?${name}(?:\\*\\*|__)?[ \\t]*:`, "i").test(line));
+    if (named.length !== 1) return null;
+    const { line, i } = named[0];
+    const m = new RegExp(`^-[ \\t]+${name}:[ \\t]*(.*)$`).exec(line);
+    const next = lines[i + 1] ?? "";
+    if (!m || !(next.trim() === "" || /^(?:- |#|\|)/.test(next))) return null;
+    return plain(m[1]) || null;
   };
   const date = field("Date");
   const result = field("Result");
@@ -86,7 +93,8 @@ export function parseReview(markdown: string): SourceReview {
   const fingerprint = /^sha256 ([0-9a-f]{64})$/.exec(field("Guide text") ?? "")?.[1] ?? null;
 
   let steps = 0;
-  let openSteps = 0;
+  // A fenced or indented code block, or an HTML comment, can hide or fake a step table: treat it as unresolved.
+  let openSteps = lines.filter((line) => /^\s*(?:```|~~~)|<!--/.test(line) || (/^(?: {4}|\t)/.test(line) && line.includes("|"))).length;
   for (let i = 1; i < lines.length; i++) {
     if (!isDelimiter(lines[i]) || endsTable(lines[i - 1])) continue;
     const header = cells(lines[i - 1]).map((c) => plain(c).toLowerCase());

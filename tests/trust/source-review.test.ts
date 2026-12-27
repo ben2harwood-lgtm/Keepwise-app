@@ -68,6 +68,22 @@ describe("confirmed source checks", () => {
     expect(check(review() + "\n\n| Source | Notes |\n|---|---|\n| Help 1 | — |\n")).toBeUndefined();
   });
 
+  it("refuses a header field that runs on, or is given twice (review of 5f9e0a5f)", () => {
+    expect(check(review().replace("- Result: PASS after corrections\n", "- Result: PASS\npending verification\n"))).toBeUndefined();
+    expect(check(review().replace("through a web reader\n", "through a web reader\n  and Ben checked manually.\n"))).toBeUndefined();
+    expect(check(review() + "\n- Result: FAIL\n")).toBeUndefined();
+    expect(check(review() + "\nReviewer: Ben\n")).toBeUndefined();
+  });
+
+  it("refuses a step table hidden in a code block or a comment", () => {
+    const table = "| Step | Says | Source | Result |\n|---|---|---|---|\n| 2 | Tap Family | Help 2 | Match. |";
+    const noSteps = review().replace(/\| Step[^]*$/, "");
+    for (const wrap of [`\`\`\`\n${table}\n\`\`\``, `~~~\n${table}\n~~~`, `<!--\n${table}\n-->`, table.split("\n").map((l) => `    ${l}`).join("\n")]) {
+      expect(check(`${noSteps}\n${wrap}\n`), wrap).toBeUndefined();
+      expect(check(`${review()}\n${wrap}\n`), wrap).toBeUndefined();
+    }
+  });
+
   it("refuses an older version of the guide and a source read on another day", () => {
     expect(check(review(), "2026-12-21", raw.replace("Open Settings", "Open Settings, then Family"))).toBeUndefined();
     expect(check(review(), "2026-12-21", raw, [{ consultedOn: "2026-12-21" }, { consultedOn: "2026-12-12" }])).toBeUndefined();
