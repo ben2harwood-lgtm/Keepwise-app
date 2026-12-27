@@ -40,3 +40,5 @@ public/ocr/
 /lib/mdx.generated.mjs
 /lib/content.generated.mjs
 /lib/frontmatter.generated.json
+/lib/evidence.generated.json
+/lib/pwa/worker-source.generated.json

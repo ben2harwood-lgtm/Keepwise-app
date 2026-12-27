@@ -1,6 +1,6 @@
 // Precompiles the library and guide MDX at build time, so the Worker ships neither the MDX compiler
 // (next-mdx-remote, @mdx-js/mdx, micromark, acorn, remark-gfm) nor gray-matter's YAML parser, and reads no
-// content file at run time (a Worker has no project files). Writes three gitignored files, rebuilt by build, dev,
+// content file at run time (a Worker has no project files). Writes five gitignored files, rebuilt by build, dev,
 // test and typecheck (and by next.config.mjs):
 //  - lib/content.generated.mjs: the frontmatter, body and compiled body (`mdx`) of the published legacy library MDX
 //    (the same contentTrace() filter the build trace used) and of the public guides in content/guides
@@ -10,6 +10,10 @@
 //  - lib/frontmatter.generated.json: the parsed frontmatter of every content/ MDX file and every published
 //    blocks/ file (the blocks contentTrace ships), keyed by the SHA-256 of the whole file (lib/frontmatter.ts).
 //    It is read from disk at run time by the block desk and scripts, so it does not add to the server bundle.
+//  - lib/evidence.generated.json: every "Why we advise this" card in content/evidence, as stored, in file-name order
+//    (lib/trust/evidence.ts). Guide pages show these cards, and a Worker can't read content/evidence.
+//  - lib/pwa/worker-source.generated.json: lib/pwa/worker.js as one string, byte for byte, for the /kw-offline.js
+//    route (app/kw-offline.js/route.ts), which a Worker can't read from disk either.
 // A compiled body is the element tree that @mdx-js/mdx's output builds, compiled with the exact options
 // next-mdx-remote/rsc used at request time and stored as JSON (see mdxTree below). lib/mdx.ts turns it back into
 // the same React elements, so nothing is evaluated from a string at run time. Each document's compiled body sits
@@ -28,6 +32,10 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 export const COMPILED_FILE = "lib/mdx.generated.mjs";
 export const CONTENT_FILE = "lib/content.generated.mjs";
 export const FRONTMATTER_FILE = "lib/frontmatter.generated.json";
+/** The "Why we advise this" cards (content/evidence/*.json), for lib/trust/evidence.ts: a Worker has no file system. */
+export const EVIDENCE_FILE = "lib/evidence.generated.json";
+/** lib/pwa/worker.js as a string, for app/kw-offline.js/route.ts: a Worker has no file system. */
+export const WORKER_SOURCE_FILE = "lib/pwa/worker-source.generated.json";
 
 export const sha256 = (text) => createHash("sha256").update(text, "utf8").digest("hex");
 
@@ -221,6 +229,13 @@ export async function collectMdx({ check = false } = {}) {
   return { frontmatter, docs, bodies: [...bodies] };
 }
 
+/** Every evidence card, parsed as stored, in file-name order. lib/trust/evidence.ts sorts and checks them. */
+function evidenceCards() {
+  const dir = path.join(root, "content", "evidence");
+  return readdirSync(dir).filter((f) => f.endsWith(".json")).sort()
+    .map((f) => ({ file: f, card: JSON.parse(readFileSync(path.join(dir, f), "utf8")) }));
+}
+
 async function render({ check = false } = {}) {
   const { frontmatter, docs, bodies } = await collectMdx({ check });
   const options = await mdxCompileOptions();
@@ -236,6 +251,8 @@ async function render({ check = false } = {}) {
     [COMPILED_FILE]: `${header}export default ${JSON.stringify(Object.fromEntries(others))};\n`,
     [CONTENT_FILE]: `${header}export default [\n${docLines}];\n`,
     [FRONTMATTER_FILE]: `${JSON.stringify(sortedFrontmatter)}\n`,
+    [EVIDENCE_FILE]: `${JSON.stringify(evidenceCards())}\n`,
+    [WORKER_SOURCE_FILE]: `${JSON.stringify({ source: readFileSync(path.join(root, "lib", "pwa", "worker.js"), "utf8") })}\n`,
   };
 }
 

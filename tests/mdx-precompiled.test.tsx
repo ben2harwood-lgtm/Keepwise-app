@@ -43,7 +43,8 @@ describe("precompiled MDX", () => {
   });
 
   // A Worker has no project files and refuses code built from strings, so the member pages' loaders do neither.
-  it.each(["lib/content.ts", "lib/mdx.ts", "lib/guides.ts", "lib/member/content.ts", "features/library-search/index-source.ts"])(
+  it.each(["lib/content.ts", "lib/mdx.ts", "lib/guides.ts", "lib/member/content.ts", "features/library-search/index-source.ts",
+    "lib/trust/evidence.ts", "app/kw-offline.js/route.ts"])(
     "%s reads no file and builds no code at run time", (file) => {
       expect(readFileSync(file, "utf8")).not.toMatch(/node:fs|from "fs"|new Function|eval\(|process\.cwd\(\)/);
     });
