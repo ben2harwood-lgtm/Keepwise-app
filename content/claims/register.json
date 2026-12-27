@@ -50860,7 +50860,7 @@
     },
     {
       "id": "CLM-415-041",
-      "wording": "If an adult asked a child for the picture or video, or you suspect pressure, blackmail or abuse, contact the police now, even if the child says they agreed. Contact the police too if it shows another child or was shared without everyone pictured agreeing. Call 999 in immediate danger, otherwise 101 in the UK. You can report without seeing the picture or video.",
+      "wording": "If an adult asked a child for the picture or video, or you suspect pressure, blackmail or abuse, contact the police now, even if the child says they agreed. Contact the police too if it shows another child or was shared without everyone pictured agreeing. In the UK, call 999 if anyone is in immediate danger or the abuse is happening now or about to happen. Otherwise call 101. You can report without seeing the picture or video.",
       "sources": [
         "app/library/tools/family-worries/words.ts"
       ],
