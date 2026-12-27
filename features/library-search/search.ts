@@ -47,11 +47,11 @@ const HAPPENED = SOMETHING_HAPPENED;
 const GROUPS: readonly HelpGroup[] = [
   { name: "threatened", pages: ["/emergency"],
     words: "blackmail, blackmailed, blackmailing, sextortion, extortion, threat, threats, threaten, threatening, threatened, demanding money, pay or share" },
-  { name: "nude", pages: ["/emergency", HAPPENED, "/guides/nudify-apps"],
+  { name: "nude", pages: ["/emergency", HAPPENED, "/guides/ai-photo-apps"],
     words: "nude, nudes, naked, topless, sexual picture, sexual, sext, sexting, leaked, leaking, nudify, nudified, undress app, noodz, noods, nudez" },
   { name: "shared", pages: ["/emergency", HAPPENED, "/guides/cyberbullying"],
     words: "photo going round, picture going around, picture going round, photo going around, pic going round, video going round, shared, sharing, spreading, sent round, passed round, group chat, posted without permission" },
-  { name: "deepfake", pages: ["/emergency", "/guides/deepfake-of-your-child"],
+  { name: "deepfake", pages: ["/emergency", "/guides/picture-help"],
     words: "deepfake, deepfakes, fake picture, fake photo, fake video, ai picture, ai photo, edited picture, edited photo, edited pic, edited image, edited video, photoshopped, face swap, face swapped, swapped face" },
   { name: "bullying", pages: ["/guides/cyberbullying", HAPPENED], officialSecond: true,
     words: "bully, bullied, bullies, bullying, cyberbully, cyberbullying, cyberbullied, picked on, nasty messages, left out, embarrassing photo" },
@@ -190,7 +190,7 @@ const OWN_FIRST = new Set(["bullying", "hacked", "scam"]);
  * The nudify and deepfake guides answer image abuse. Catch-all picture words ("photo cleaner") and "leak" ("leak watch")
  * don't list them on their own: they need one of these words, or "ai" beside a picture word (After Astra).
  */
-const IMAGE_PAGES = new Set(["/guides/nudify-apps", "/guides/deepfake-of-your-child"]);
+const IMAGE_PAGES = new Set(["/guides/ai-photo-apps", "/guides/picture-help"]);
 const IMAGE_ABUSE = new Set(("nude nudes naked topless sexual sext sexting nudify nudified undress undressed undressing deepfake "
   + "deepfakes fake faked explicit blackmail blackmailed blackmailing sextortion porn "
   // Eighth review (25 Dec): "edited picture of my son", "leaked photos".

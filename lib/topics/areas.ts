@@ -77,7 +77,7 @@ export const AREAS: readonly TopicArea[] = [
     ],
     pillar: "Grow up AI-wise and online-wise",
     aiAge: "Children meet AI in homework, chat apps and photo apps, often before the family has agreed any rules. The place to start is rules you write together.",
-    links: { "Homework rules": "/family-pact", Deepfakes: "/guides/deepfake-of-your-child", "Chatbots and AI companions": "/guides/ai-companions", "Image apps and “nudify” apps": "/guides/nudify-apps" },
+    links: { "Homework rules": "/family-pact", Deepfakes: "/guides/picture-help", "Chatbots and AI companions": "/guides/ai-companions", "Image apps and “nudify” apps": "/guides/ai-photo-apps" },
     free: [
       PACT,
       { href: "/course", label: "AI, Fakes and What to Trust", note: "Try the first session of the family course together." },

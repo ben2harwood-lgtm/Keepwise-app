@@ -221,7 +221,7 @@ describe("rendered results", () => {
     expect(html).toContain(askCopy.sourcesHeading);
     expect(html).toContain(askCopy.boundary);
     expect(html).toContain('href="/guides/whatsapp-settings"');
-    expect(html).toContain(reusedCopy.lastChecked.text);
+    expect(html).toContain(reusedCopy.updated.text);
   });
 
   it("every decline reason has its own message", () => {

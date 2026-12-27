@@ -30,8 +30,8 @@ const EVERYDAY: Record<string, string> = {
   "/guides/hacked-account-or-lost-phone": "hacked hack locked password stolen lost police two factor 2fa authentication",
   "/guides/cyberbullying": "bully bullying bullied bullies abuse picked on left out nasty messages",
   // No catch-all picture words: "photo cleaner" is not image abuse (After Astra). search.ts IMAGE_ABUSE gates both guides.
-  "/guides/deepfake-of-your-child": "deepfake deepfakes blackmail sextortion nude nudes naked threat police fake ai",
-  "/guides/nudify-apps": "blackmail sextortion nude nudes naked threat nudify undress",
+  "/guides/picture-help": "deepfake deepfakes blackmail sextortion nude nudes naked threat police fake ai",
+  "/guides/ai-photo-apps": "blackmail sextortion nude nudes naked threat nudify undress",
   // Device guides with no member platform guide of their own, by their names (After Astra, flow review).
   "/guides/smartwatches": "smartwatch smartwatches watch watches apple watch kids watch",
   "/guides/smart-speakers": "alexa echo echo dot google home nest smart speaker speakers",
@@ -96,8 +96,8 @@ const CARER_BRIEF = "/library/household#carer-brief";
  * (placement/test-place.js: "which ai" has no open page of its own while ai-apps-compared is dark). Every other free
  * guide stays a public page, found from /guides, not from the member search.
  */
-export const SEARCH_GUIDES: ReadonlySet<string> = new Set(["cyberbullying", "hacked-account-or-lost-phone", "nudify-apps",
-  "deepfake-of-your-child", "ai-chatbots",
+export const SEARCH_GUIDES: ReadonlySet<string> = new Set(["cyberbullying", "hacked-account-or-lost-phone", "ai-photo-apps",
+  "picture-help", "ai-chatbots",
   // After Astra (flow review): App, device and console guides is a launch feature, and /library/platforms has no guide
   // for these devices, so search lists their free device guides; and the two scam-text guides parents name.
   "smartwatches", "smart-speakers", "mac-screen-time", "hi-mum-texts", "parcel-texts"]);

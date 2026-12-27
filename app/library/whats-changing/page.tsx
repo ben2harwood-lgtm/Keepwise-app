@@ -14,7 +14,7 @@ export default async function WhatsChangingPage() {
   const changes = familyChanges();
   const guides = (
     <MemberChanges consultations={getHouseholdConsultations()}>
-      <MemberGuideChanges />
+      <MemberGuideChanges route="/library/whats-changing" />
     </MemberChanges>
   );
   return (

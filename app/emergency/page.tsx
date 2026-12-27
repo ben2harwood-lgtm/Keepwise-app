@@ -484,8 +484,8 @@ export default function EmergencyPage() {
             </p>
             <p>
               When you&apos;re ready, you can read about{" "}
-              <Link href="/guides/deepfake-of-your-child">fake pictures or videos of your child</Link>,{" "}
-              <Link href="/guides/nudify-apps">“nudify” apps</Link> or{" "}
+              <Link href="/guides/picture-help">fake pictures or videos of your child</Link>,{" "}
+              <Link href="/guides/ai-photo-apps">“nudify” apps</Link> or{" "}
               <Link href="/guides/ai-companions">AI companions</Link>.
             </p>
             <WhatNext page="/emergency" />

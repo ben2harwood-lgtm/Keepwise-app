@@ -22,7 +22,7 @@ const load = async (held: boolean) => {
       "/emergency": parsePage(renderToStaticMarkup(<Emergency />)),
       "/first-hour": parsePage(renderToStaticMarkup(<FirstHour />)),
       "/topics/online-harms": parsePage(renderToStaticMarkup(<OnlineHarms />)),
-      ...Object.fromEntries(["cyberbullying", "nudify-apps", "deepfake-of-your-child", "ai-companions"].map((slug) => [`/guides/${slug}`, guide(slug)])),
+      ...Object.fromEntries(["cyberbullying", "ai-photo-apps", "picture-help", "ai-companions"].map((slug) => [`/guides/${slug}`, guide(slug)])),
     } as Record<string, Node>,
     other: guide("first-iphone"),
   };

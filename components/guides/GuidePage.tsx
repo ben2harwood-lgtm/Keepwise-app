@@ -8,14 +8,17 @@ import { FreshnessMark } from "./FreshnessMark";
 import { WhatNext } from "../free-tools/WhatNext";
 import { GuideDetails, checkedLabel, recordedDay } from "./GuideLabels";
 import { RecheckReminder } from "../notices/RecheckReminder";
-import { guideArea, type Guide } from "../../lib/guides";
+import { guideArea, guideTabTitle, type Guide } from "../../lib/guides";
 import { Research } from "../trust/Research";
-import { trustClaim } from "../../lib/trust/claims";
+import { guideTemplateClaim } from "../../lib/trust/claims";
 import { WhyWeAdvise } from "../trust/WhyWeAdvise";
 import { TwoPhoneTest } from "./TwoPhoneTest";
 import { WatchedDevice } from "../safety/WatchedDevice";
 import { guideNeedsWarning } from "../../lib/safety/watched-device";
 import styles from "./GuidePage.module.css";
+
+const CHECKED = "AI checked the product instructions against official sources on [date].";
+const UNCONFIRMED = "No full source check confirmed for this version.";
 
 function SourceList({ heading, links, showDates = true }: { heading: string; links: Guide["sourceLinks"]; showDates?: boolean }) {
   if (!links.length) return null;
@@ -42,7 +45,7 @@ export function GuidePage({ guide, showFreshness }: { guide: Guide; showFreshnes
   const area = guideArea(guide);
   return (
     <>
-      <SearchArticle path={`/guides/${guide.slug}`} headline={guide.title} dateModified={guide.updatedAt}
+      <SearchArticle path={`/guides/${guide.slug}`} headline={guideTabTitle(guide)} dateModified={guide.updatedAt}
         parent={{ path: "/guides", name: "Free guides" }} />
       <SiteHeader descriptor={guide.kind === "Family guide" ? "Free family guide" : guide.kind} />
       <main className={styles.page}>
@@ -79,7 +82,9 @@ export function GuidePage({ guide, showFreshness }: { guide: Guide; showFreshnes
                 <SourceList heading="Further reading" links={guide.sourceLinks} showDates={false} />
               ) : (
                 <>
-                  <SourceList heading="Checked against" links={guide.sourceLinks.filter((s) => recordedDay(s.consultedOn))} />
+                  {/* "Checked against" only after a recorded full check; a single consulted date is not a full check. */}
+                  <SourceList heading={recordedDay(guide.sourcesCheckedOn) ? "Checked against" : "Sources consulted"}
+                    links={guide.sourceLinks.filter((s) => recordedDay(s.consultedOn))} />
                   <SourceList heading="Further reading" links={guide.sourceLinks.filter((s) => !recordedDay(s.consultedOn))} />
                 </>
               )}
@@ -90,7 +95,7 @@ export function GuidePage({ guide, showFreshness }: { guide: Guide; showFreshnes
           )}
 
           <div className={`kw-glass ${styles.sources}`}>
-            <RecheckReminder title={guide.title} path={`/guides/${guide.slug}`} />
+            <RecheckReminder title={guideTabTitle(guide)} path={`/guides/${guide.slug}`} />
           </div>
 
           <WhyWeAdvise
@@ -100,8 +105,16 @@ export function GuidePage({ guide, showFreshness }: { guide: Guide; showFreshnes
             listClassName={styles.sourceList}
           />
 
-          {recordedDay(guide.updatedAt) && trustClaim("Last checked [date]", "/guides/[slug]") && (
-            <p className={styles.note}>Last checked <time dateTime={guide.updatedAt}>{checkedLabel(guide.updatedAt)}</time></p>
+          {/* An edit is not a source check. sourcesCheckedOn is set only when a review record confirms this version
+              (lib/trust/source-review.ts), and the line says an AI model did the checking (Astra B61, J01-2, J01-6). */}
+          {recordedDay(guide.updatedAt) && guideTemplateClaim("Updated [date]", guide.slug) && (
+            <p className={styles.note}>Updated <time dateTime={guide.updatedAt}>{checkedLabel(guide.updatedAt)}</time></p>
+          )}
+          {recordedDay(guide.sourcesCheckedOn) && guideTemplateClaim(CHECKED, guide.slug) && (
+            <p className={styles.note}>AI checked the product instructions against official sources on <time dateTime={guide.sourcesCheckedOn}>{checkedLabel(guide.sourcesCheckedOn!)}</time>.</p>
+          )}
+          {!recordedDay(guide.sourcesCheckedOn) && guideTemplateClaim(UNCONFIRMED, guide.slug) && (
+            <p className={styles.note}>{UNCONFIRMED}</p>
           )}
           <Research surface="/guides/[slug]" />
           <p className={styles.back}>

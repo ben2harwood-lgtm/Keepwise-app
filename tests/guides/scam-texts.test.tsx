@@ -91,7 +91,9 @@ it.each(Object.entries(claimStatuses))("renders a short answer and practical nex
   expect(html).toContain("mailto:report@phishing.gov.uk");
   expect(html).toMatch(/England, Wales and Northern Ireland.*reportfraud.police.uk.*0300 123 2040/);
   expect(html).toMatch(/Scotland.*Police Scotland.*101/);
-  expect(html).toContain(guide.updatedAt);
+  // One stamp only: the guide template prints "Updated [date]" from updatedAt, so the body carries none (Astra B61, J01-1).
+  expect(html).not.toMatch(/Updated|<time/);
+  expect(guide.updatedAt).toBe("2026-12-17");
   expect(guide.title + guide.summary + html.replace(/<[^>]+>/g, "")).not.toMatch(/\b(safe|genuine|protected|guarantee)\b|checker/i);
   expect(html).not.toMatch(/<form|<input|<textarea|scam-checker/i);
   const registered = claims.filter(c => c.surfaces.includes(`/guides/${slug}`));
@@ -104,8 +106,12 @@ it.each(Object.entries(claimStatuses))("renders a short answer and practical nex
   const footer = registered.find(c => c.id === "CLM-233")!.wording;
   const wording = registered.map(c => c.wording);
   expect(wording).toContain(guide.title);
-  expect(guide.body.endsWith("\n\n" + footer)).toBe(true);
-  const copy = guide.summary + "\n\n" + guide.body.slice(0, -footer.length - 2);
+  // The approved block ends with its own dated stamp, which the page leaves out: the template prints the one stamp.
+  const stamp = /\n\nUpdated <time dateTime="2026-12-16">16 December 2026<\/time>$/;
+  expect(footer).toMatch(stamp);
+  const shown = footer.replace(stamp, "");
+  expect(guide.body.endsWith("\n\n" + shown)).toBe(true);
+  const copy = guide.summary + "\n\n" + guide.body.slice(0, -shown.length - 2);
   expect(wording).toContain(slug === "hi-mum-new-number" ? copy : copy
     .replace(/^## (.+)$/gm, "**$1**").replace(/\n/g, "<br>"));
 });

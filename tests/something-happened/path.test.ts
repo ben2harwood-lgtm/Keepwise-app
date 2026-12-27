@@ -197,7 +197,7 @@ describe("wording", () => {
     expect(`${urgent} ${guide}`).toContain(line);
   });
   it.each(Object.entries(pictureWords.PICTURE_COPIED))("picture: %s matches the live page or guide word for word", (_, line) => {
-    expect(`${emergency} ${guideText("deepfake-of-your-child")}`).toContain(line);
+    expect(`${emergency} ${guideText("picture-help")}`).toContain(line);
   });
   it.each(Object.entries(phoneWords.PHONE_COPIED))("phone: %s matches the live page or guide word for word", (_, line) => {
     expect(`${urgent} ${guideText("hacked-account-or-lost-phone")}`).toContain(line);

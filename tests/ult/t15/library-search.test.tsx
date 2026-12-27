@@ -107,8 +107,8 @@ const links = (query: string, entries: readonly SearchEntry[] = index, kind?: "l
   searchLibrary(entries, query, kind).map(({ href }) => href);
 
 /** Pages that answer a worried parent: every result before the first guide, lesson or tool that isn't one of these. */
-const HELP = new Set(["/emergency", "/first-hour", "/guides/cyberbullying", "/guides/hacked-account-or-lost-phone", "/guides/nudify-apps",
-  "/guides/deepfake-of-your-child", SOMETHING_HAPPENED]);
+const HELP = new Set(["/emergency", "/first-hour", "/guides/cyberbullying", "/guides/hacked-account-or-lost-phone", "/guides/ai-photo-apps",
+  "/guides/picture-help", SOMETHING_HAPPENED]);
 
 describe("Something's happened is listed only when it's open", () => {
   it("leaves it out while its manifest is dark or its route is closed", () => {
@@ -244,8 +244,8 @@ describe("the child-picture draft's search words", () => {
   });
 
   it("shows the then-pages after the first", () => {
-    expect(links("nudes").slice(0, 2)).toEqual(["/emergency", "/guides/nudify-apps"]);
-    expect(links("deepfake").slice(0, 2)).toEqual(["/emergency", "/guides/deepfake-of-your-child"]);
+    expect(links("nudes").slice(0, 2)).toEqual(["/emergency", "/guides/ai-photo-apps"]);
+    expect(links("deepfake").slice(0, 2)).toEqual(["/emergency", "/guides/picture-help"]);
     expect(links("scam").slice(0, 2)).toEqual(["/first-hour", "/emergency"]);
   });
 
@@ -548,7 +548,7 @@ describe("what the search index may hold (dashboard/placement/PLAN.md, 23 Dec)",
     /^\/library\/programmes$/, /^\/library\/first-phone$/, /^\/plan$/, /^\/code-word$/, /^\/account$/, /^\/library\/emails$/,
     /^\/library\/whats-changing$/, /^\/library\/household(#(routines|carer-brief|keep-a-copy|check-in))?$/,
     /^\/library\/tools\/(gaming-spending|ai-homework-agreement|independence-review|new-app-decision|first-device-decision|caregiver-sheet)$/,
-    /^\/guides\/(cyberbullying|hacked-account-or-lost-phone|nudify-apps|deepfake-of-your-child|ai-chatbots|smartwatches|smart-speakers|mac-screen-time|hi-mum-texts|parcel-texts)$/,
+    /^\/guides\/(cyberbullying|hacked-account-or-lost-phone|ai-photo-apps|picture-help|ai-chatbots|smartwatches|smart-speakers|mac-screen-time|hi-mum-texts|parcel-texts)$/,
     /^\/library\/x\/(something-happened|ai-apps-compared|monitoring-apps|clean-up-whats-public)$/];
 
   it("lists only open launch features, kept pages and help pages", () => {
@@ -563,8 +563,8 @@ describe("what the search index may hold (dashboard/placement/PLAN.md, 23 Dec)",
     // Each kept guide is opened by a help-word group or a plan phrase.
     expect(links("cyberbullying")[0]).toBe("/guides/cyberbullying");
     expect(links("hacked")[0]).toBe("/guides/hacked-account-or-lost-phone");
-    expect(links("nudes")).toContain("/guides/nudify-apps");
-    expect(links("deepfake")).toContain("/guides/deepfake-of-your-child");
+    expect(links("nudes")).toContain("/guides/ai-photo-apps");
+    expect(links("deepfake")).toContain("/guides/picture-help");
     expect(links("which ai")[0]).toBe("/guides/ai-chatbots");
   });
 

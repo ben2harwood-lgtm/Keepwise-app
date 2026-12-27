@@ -174,5 +174,5 @@ export const picture: Plan<PictureRecord, PictureStep, PictureNextId> = {
   bodies: { child: Child, what: What, remove: Remove, school: School, after: After },
   contactSteps: { police: "what", removal: "remove", school: "school" },
   rows, sources: PICTURE_SOURCES,
-  sourceNote: <>Last checked 22 December 2026. Many lines come from our <a href="/emergency">emergency signpost</a> and <Link href="/guides/deepfake-of-your-child">guide to fake pictures</Link>. The rest comes from:</>,
+  sourceNote: <>Last checked 22 December 2026. Many lines come from our <a href="/emergency">emergency signpost</a> and <Link href="/guides/picture-help">guide to fake pictures</Link>. The rest comes from:</>,
 };

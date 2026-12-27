@@ -134,8 +134,8 @@ describe("After Astra (astra-freeze.md)", () => {
 
   it("B6: lists the nudify and deepfake guides only for image abuse", () => {
     for (const query of ["help", "photo cleaner", "leak watch", "photos"]) expect(links(query).join(" "), query).not.toMatch(/nudify|deepfake/);
-    expect(links("nudes")).toContain("/guides/nudify-apps");
-    expect(links("ai picture of my daughter")).toContain("/guides/deepfake-of-your-child");
+    expect(links("nudes")).toContain("/guides/ai-photo-apps");
+    expect(links("ai picture of my daughter")).toContain("/guides/picture-help");
   });
 
   it("B7: puts Something's happened first for a stolen phone or hacked account, and second for bullying", () => {

@@ -21,19 +21,20 @@ describe("off-launch content safety wording", () => {
     ]) {
       const lines = read(rel).split("\n").filter((l) => /screenshot/i.test(l));
       expect(lines.length, rel).toBeGreaterThan(0);
-      for (const line of lines) expect(line, `${rel}: ${line}`).toMatch(/never|do not save/i);
+      // The cyberbullying playbook uses the shared warning ("Don't open, save, screenshot…") and Astra A21 J01-5's text-only condition.
+      for (const line of lines) expect(line, `${rel}: ${line}`).toMatch(/never|do not save|don't open, save, screenshot, copy, download or forward|free of nude or sexual pictures, videos, thumbnails and previews/i);
     }
   });
 
   it.each(["guides", "playbooks"])("puts the image exception before screenshot advice in cyberbullying %s", (folder) => {
     const body = read(`content/${folder}/cyberbullying.mdx`);
-    const warning = body.indexOf("nude or sexual image of anyone under 18");
+    // Shared words part 5 (final) and Astra A21 J01-5.
+    const warning = body.indexOf("Don't open, save, screenshot, copy, download or forward a nude or sexual image or video of an under-18, and don't ask a child to show or resend it.");
     expect(warning).toBeGreaterThan(-1);
     expect(warning).toBeLessThan(body.search(/screenshot/i));
-    expect(body).toMatch(/do not save, screenshot, copy, download or forward/i);
-    expect(body).toMatch(/take screenshots/i);
     expect(body.slice(0, warning)).not.toMatch(/keep the evidence|show you anything/i);
-    expect(body).toMatch(/For text-only messages[^.]*take screenshots/i);
+    expect(body).toMatch(/For ordinary bullying messages, you can screenshot text if the whole screen is free of nude or sexual pictures, videos, thumbnails and previews\./);
+    expect(body.indexOf("you can screenshot text")).toBeGreaterThan(warning);
   });
 
   it.each([
@@ -95,7 +96,7 @@ describe("off-launch content safety wording", () => {
     expect(band).toContain("childline.org.uk/remove");
     expect(band).toContain("ceop.police.uk");
     expect(band).toContain("Report Fraud (formerly Action Fraud)");
-    expect(read("content/playbooks/cyberbullying.mdx")).toContain("if it is your child's image");
+    expect(read("content/playbooks/cyberbullying.mdx")).toContain("If your child is under 18 and a nude or sexual picture or video of them is online");
   });
 
   it("(c) age bands do not call 13 the legal social-media age and note the 26 May 2027 rules", () => {

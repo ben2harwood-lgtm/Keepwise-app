@@ -26,7 +26,7 @@ export function Result({ result, signpost }: { result: AskResult; signpost: stri
         <h2>{askCopy.sourcesHeading}</h2>
         <ol>{result.sources.map(src => <li key={src.id} id={src.id.replace(/[^a-z0-9-]/gi, "-")}>
           <a href={src.url}>{src.title}</a>: {src.heading}
-          {src.checkedOn && <> ({reusedCopy.lastChecked.text} {src.checkedOn})</>}
+          {src.checkedOn && <> ({reusedCopy.updated.text} {src.checkedOn})</>}
           {src.official.length > 0 && <><br />{askCopy.officialSources}:{" "}
             {src.official.map((o, i) => <span key={o.url}>{i > 0 && ", "}<a href={o.url} rel="noreferrer">{o.title}</a></span>)}</>}
         </li>)}</ol>

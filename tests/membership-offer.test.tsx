@@ -250,7 +250,7 @@ describe("KW-A1 membership offer", () => {
       expect(hrefs.length).toBeGreaterThan(0);
       for (const h of hrefs) expect(isLaunchPath(h), `${file} -> ${h}`).toBe(true);
     }
-    expect(homeHtml).toContain(">Start your check</a>");
+    expect(homeHtml).toContain(">First-phone plan</a>");
   });
 });
 

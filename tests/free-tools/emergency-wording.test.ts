@@ -71,10 +71,10 @@ function compareGuides(compare: Compare) {
   for (const slug of ["hi-mum-texts", "parcel-texts"]) {
     compare(slug, scotland, guide(slug).match(/[^.\n]*\bScotland\b[^.\n]*\./g)?.join(" ").trim() ?? "Absent");
   }
-  for (const slug of ["cyberbullying", "deepfake-of-your-child"]) {
+  for (const slug of ["cyberbullying", "picture-help"]) {
     compare(`${slug} • Helpline`, phone, guide(slug).match(/0808 800 5000[^.\n]*/g)?.join(" ") ?? "Absent");
   }
-  for (const slug of ["cyberbullying", "nudify-apps", "ai-companions", "deepfake-of-your-child"]) {
+  for (const slug of ["cyberbullying", "ai-photo-apps", "ai-companions", "picture-help"]) {
     // Select the police paragraph, not an earlier 999 instruction about medical help.
     const body = guide(slug);
     const line = body.split("\n").find(p => p.includes(slug === "cyberbullying" ? "999" : "101")) ?? "";
@@ -82,7 +82,7 @@ function compareGuides(compare: Compare) {
     if (slug !== "cyberbullying") {
       expect(body.indexOf(line) + line.indexOf("999"), slug).toBeLessThan(body.indexOf("101"));
     }
-    const deepfake = slug === "deepfake-of-your-child";
+    const deepfake = slug === "picture-help";
     const advice = line.replace(/^- /, "").split(/(?<=[.!?])\s+/)
       .filter(sentence => sentence.includes("999") || (deepfake && sentence.includes("101"))).join(" ");
     const police = "If there is no immediate danger, contact the police on 101 now.";
@@ -172,12 +172,13 @@ describe("shared instructions in first-hour help and free guides", () => {
 
   it("keeps the incident-specific emergency instructions", () => {
     expect(instructions(web, blackmail)[0].startsWith(danger)).toBe(true);
-    expect(guide("nudify-apps")).toContain("If someone is blackmailing, sexually pressuring or threatening a child and there is no immediate danger, contact the police on 101 now.");
+    expect(guide("ai-photo-apps")).toContain("If someone is blackmailing, sexually pressuring or threatening a child and there is no immediate danger, contact the police on 101 now.");
     expect(guide("ai-companions")).toContain("If someone may be sexually pressuring, threatening or grooming your child, contact the police on 101 if there is no immediate danger.");
-    expect(guide("hacked-account-or-lost-phone")).toContain("If anyone is in immediate danger, call 999.");
+    expect(guide("hacked-account-or-lost-phone")).toContain("If anyone is in immediate danger or someone is threatening violence, call 999 now.");
+    expect(guide("hacked-account-or-lost-phone")).toContain("Call 999 now if the theft is happening or has just happened, the person who took the phone may still be nearby, someone has been hurt or threatened, or anyone feels unsafe.");
     expect(text(firstHour.querySelector('[aria-labelledby="other"]'))).toContain("If it was stolen, report it to the police on 101.");
-    expect(guide("deepfake-of-your-child")).toContain("Call 999 now if someone is in immediate danger or your child needs an emergency ambulance.");
-    expect(guide("ai-companions")).toContain("If they may have taken an overdose, have seriously hurt themselves, or you cannot keep them from harm, call 999 and ask for an ambulance now.");
+    expect(guide("picture-help")).toContain("Call 999 now if there may have been an overdose or serious self-injury, or if you can't keep them from harm.");
+    expect(guide("ai-companions")).toContain("Call 999 now if there may have been an overdose or serious self-injury, or if you can't keep them from harm.");
     expect(guide("ai-companions")).toContain("call 999 if their life may be at risk.");
     const followUp = "If you become unsure you can keep them from harm, call 999.";
     expect(instructions(web, distress).join(" ")).toContain(followUp);
