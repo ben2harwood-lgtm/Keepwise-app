@@ -3,7 +3,7 @@
  "note": "Full rendered course copy for CLM-232, kept out of register.json so it is not bundled into the worker. Checked by tests/course/publication.test.ts.",
  "courseCopy": [
   {
-   "fingerprint": "9249aa31e11095ef1dca461b0e5b725f3e272e6809f5239876594966346e47cc",
+   "fingerprint": "6674bcc8bfe293f74b7f3d93ab4017eb46ed0f957f1dca05f300be15083bb381",
    "surfaces": [
     "/course/the-voice-and-the-ask",
     "/course/the-voice-and-the-ask/paper"
@@ -825,6 +825,7 @@
     "Let the youngest player choose first, then talk it through together. You can switch routes, but switching starts this session again.",
     "Before you start:",
     "any of you can skip a step or stop at any time. Every message is made up. If they get stuck, ask what changed. Offer to show one example, take a break or stop.",
+    "For the adult: what to do if a child tells you something worrying",
     "If a child tells you something worrying",
     "If anyone is in immediate danger or someone is threatening violence, call 999 now. Call 999 now if there may have been an overdose or serious self-injury, or if you can’t keep them from harm.",
     "If you can keep them from harm for now, stay with them and get urgent advice today. For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000.",
@@ -890,7 +891,6 @@
     "App message? Report it in the app, then block the sender.",
     "You can report now. A reply may take time. Don’t wait for a website or helpline if someone is in danger.",
     "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, you can dial 159 yourself if your bank and phone provider take part. Otherwise, use the number on your card or statement. Your phone provider sets the call charge. 159 will never call you.",
-    "For the adult: if a child tells you something worrying",
     "See what to do next, including pressure or threats:",
     "keepwise.uk/emergency",
     "Read together",
@@ -916,6 +916,7 @@
     "Fictional practice. No call or message is sent. You can read silently, point and think through any spoken lines.",
     "You can stop, skip, point, speak, think or pass. All cases are pretend.",
     "Adult, after a tricky choice, say: “That was a tricky choice. What changed? You can point, try again, ask for an example or stop.”",
+    "For the adult: if a child tells you something worrying",
     "Fictional practice. No call or message is sent. Both of you decide privately before each choice. Adult, read without hints. Young player, choose first. You can read silently and point.",
     "Cover the next step until you’ve both chosen. Keep the adult key separate.",
     "What would you do first?",
@@ -1003,7 +1004,7 @@
     "· Try the saved number. No answer, or someone else may have the phone? Ask another trusted person. Don’t pay while checking.",
     "· A reply goes back to the same sender. Which number do you already have for him?"
    ],
-   "coreFingerprint": "405a4d2d87ed12cddb8fbc7faffdc3fb3d9f89e11c8b47579ff9953cf9987538",
+   "coreFingerprint": "1425ac6c5626fb7e2659a81a9eb3cf9d594258c9a029a233e60d34d04b86917c",
    "coreOnly": [
     {
      "route": "together",
@@ -1049,7 +1050,7 @@
    ]
   },
   {
-   "fingerprint": "a5dbb60c8a5f2df17241fd476eb2a1e43d179351d5d8bc026f23d244fe5809f2",
+   "fingerprint": "a6d02955ca7a7b6417fb65e5bbc0599644fd05dd5ab6b9c9fe0b725685e92f92",
    "surfaces": [
     "/course/ai-writes-it-doesnt-know",
     "/course/ai-writes-it-doesnt-know/paper"
@@ -2024,6 +2025,7 @@
     ".",
     "Before you start:",
     "any of you can skip a step or stop at any time. Every message is made up. If they get stuck, ask what changed. Offer to show one example, take a break or stop.",
+    "For the adult: what to do if a child tells you something worrying",
     "If a child tells you something worrying",
     "If anyone is in immediate danger or someone is threatening violence, call 999 now. Call 999 now if there may have been an overdose or serious self-injury, or if you can’t keep them from harm.",
     "If you can keep them from harm for now, stay with them and get urgent advice today. For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000.",
@@ -2089,7 +2091,6 @@
     "App message? Report it in the app, then block the sender.",
     "You can report now. A reply may take time. Don’t wait for a website or helpline if someone is in danger.",
     "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, you can dial 159 yourself if your bank and phone provider take part. Otherwise, use the number on your card or statement. Your phone provider sets the call charge. 159 will never call you.",
-    "For the adult: if a child tells you something worrying",
     "See what to do next, including pressure or threats:",
     "keepwise.uk/emergency",
     "Read together",
@@ -2098,7 +2099,8 @@
     "as you take turns, or ask someone to read to you.",
     "Print the session on paper",
     "For the adult running it",
-    "Every case here is made up. Any of you can skip a step or stop at any time."
+    "Every case here is made up. Any of you can skip a step or stop at any time.",
+    "If anyone is in immediate danger or someone is threatening violence, call 999 now."
    ],
    "paper": [
     "Help now: something real has happened",
@@ -2113,6 +2115,7 @@
     "Fictional practice. No call or message is sent. You can read silently, point and think through any spoken lines.",
     "You can stop, skip, point, speak, think or pass. All cases are pretend.",
     "Adult, after a tricky choice, say: “That was a tricky choice. What changed? You can point, try again, ask for an example or stop.”",
+    "For the adult: if a child tells you something worrying",
     "Together: ages 8 to 11",
     "Last time, what did we do when the message arrived? Why? You can pass or ask for an example.",
     "Quiz chatbot (made up)",
@@ -2181,7 +2184,7 @@
     "· It may just say yes. Where could you see the guide’s own page?",
     "· Naming a guide isn’t the guide’s words. Can you find the page?"
    ],
-   "coreFingerprint": "74ed3cd77fb08bac26cbc121e7bb5bf8130e350946bd67fd588b8249427e1265",
+   "coreFingerprint": "1b11cfdeb4e5f31fba79fa4bf806b17a0cf0c113c12ebfb5b2963dd489f848e8",
    "coreOnly": [
     {
      "route": "together",
@@ -2220,7 +2223,7 @@
    ]
   },
   {
-   "fingerprint": "9cf62e13b3feba362de823c537dbc99e1f9e37109b96bf385ae90ba71c710867",
+   "fingerprint": "3c8b6ff65fda3f70231c2bf66512bebd2d8ee0ee6e2200a80796b666706cf800",
    "surfaces": [
     "/course/a-source-can-exist",
     "/course/a-source-can-exist/paper"
@@ -3203,6 +3206,7 @@
     ".",
     "Before you start:",
     "any of you can skip a step or stop at any time. Every message is made up. If they get stuck, ask what changed. Offer to show one example, take a break or stop.",
+    "For the adult: what to do if a child tells you something worrying",
     "If a child tells you something worrying",
     "If anyone is in immediate danger or someone is threatening violence, call 999 now. Call 999 now if there may have been an overdose or serious self-injury, or if you can’t keep them from harm.",
     "If you can keep them from harm for now, stay with them and get urgent advice today. For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000.",
@@ -3268,7 +3272,6 @@
     "App message? Report it in the app, then block the sender.",
     "You can report now. A reply may take time. Don’t wait for a website or helpline if someone is in danger.",
     "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, you can dial 159 yourself if your bank and phone provider take part. Otherwise, use the number on your card or statement. Your phone provider sets the call charge. 159 will never call you.",
-    "For the adult: if a child tells you something worrying",
     "See what to do next, including pressure or threats:",
     "keepwise.uk/emergency",
     "Read together",
@@ -3277,7 +3280,8 @@
     "as you take turns, or ask someone to read to you.",
     "Print the session on paper",
     "For the adult running it",
-    "Every case here is made up. Any of you can skip a step or stop at any time."
+    "Every case here is made up. Any of you can skip a step or stop at any time.",
+    "If anyone is in immediate danger or someone is threatening violence, call 999 now."
    ],
    "paper": [
     "Help now: something real has happened",
@@ -3292,6 +3296,7 @@
     "Fictional practice. No call or message is sent. You can read silently, point and think through any spoken lines.",
     "You can stop, skip, point, speak, think or pass. All cases are pretend.",
     "Adult, after a tricky choice, say: “That was a tricky choice. What changed? You can point, try again, ask for an example or stop.”",
+    "For the adult: if a child tells you something worrying",
     "Together: ages 8 to 11",
     "Last time, a chatbot gave us a fact and a book. What did we do before we used the fact? Say it, point or write it. The grown-up listens. You can pass or ask for an example.",
     "From session 1: A message asks for money, a code or a password, and gives a deadline. What do you do? Try first, or pass. You can pass or ask for an example.",
@@ -3387,7 +3392,7 @@
     "· A link isn’t the words. What do the swap’s own rules say?",
     "· The rules say ‘one free plant for each plant you bring’. Tell people that, or nothing."
    ],
-   "coreFingerprint": "8e4d2038e7ad2079447866d75d752ce80c5ddaf2bc67d5c439ed3526d963c8e0",
+   "coreFingerprint": "ae3b7daa7c8fe54de5cd7def4cbc15e2057bd0a4f361b866e218db9c31b7c7ad",
    "coreOnly": [
     {
      "route": "together",
@@ -3426,7 +3431,7 @@
    ]
   },
   {
-   "fingerprint": "3a0d553d1fc839728b215fa997e4f2fcc47e935237915cbeb7e224f4fe131cd5",
+   "fingerprint": "b56be7a65aad8a6da573e1d95c01f87201e66a6cceff6642421d4109b4828c9f",
    "surfaces": [
     "/course/what-never-goes-in",
     "/course/what-never-goes-in/paper"
@@ -4303,6 +4308,7 @@
     ".",
     "Before you start:",
     "any of you can skip a step or stop at any time. Every message is made up. If they get stuck, ask what changed. Offer to show one example, take a break or stop.",
+    "For the adult: what to do if a child tells you something worrying",
     "If a child tells you something worrying",
     "If anyone is in immediate danger or someone is threatening violence, call 999 now. Call 999 now if there may have been an overdose or serious self-injury, or if you can’t keep them from harm.",
     "If you can keep them from harm for now, stay with them and get urgent advice today. For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000.",
@@ -4368,7 +4374,6 @@
     "App message? Report it in the app, then block the sender.",
     "You can report now. A reply may take time. Don’t wait for a website or helpline if someone is in danger.",
     "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, you can dial 159 yourself if your bank and phone provider take part. Otherwise, use the number on your card or statement. Your phone provider sets the call charge. 159 will never call you.",
-    "For the adult: if a child tells you something worrying",
     "See what to do next, including pressure or threats:",
     "keepwise.uk/emergency",
     "Read together",
@@ -4392,6 +4397,7 @@
     "Fictional practice. No call or message is sent. You can read silently, point and think through any spoken lines.",
     "You can stop, skip, point, speak, think or pass. All cases are pretend.",
     "Adult, after a tricky choice, say: “That was a tricky choice. What changed? You can point, try again, ask for an example or stop.”",
+    "For the adult: if a child tells you something worrying",
     "Together: ages 8 to 11",
     "Last time a post made a claim. What did we do next? Why? You can pass or ask for an example.",
     "From session 2: A chatbot gives you a fact and names a book. What do you do before you use the fact? Try first, or pass. You can pass or ask for an example.",
@@ -4453,7 +4459,7 @@
     "· A bedroom photo can still show private things. What could stand in for it?",
     "· The story still works, and nothing private goes in."
    ],
-   "coreFingerprint": "71fe781d61a77bd58cf15137f70314409029ff8ae1043aeafc6fb516a82620e0",
+   "coreFingerprint": "b00790afad401556cd2d782b62dd42a78c224ade8aa9d27724fbbd48ef8ba730",
    "coreOnly": [
     {
      "route": "together",
@@ -4492,7 +4498,7 @@
    ]
   },
   {
-   "fingerprint": "1e750b4c3ca794c04e65b8c4bf2cff543b02ad9cf294cb8803fde63238c77cc9",
+   "fingerprint": "000348436ccd99ca0d681327bdcdc1e8f08bf9f56471c1d92acb988ac7fc6dee",
    "surfaces": [
     "/course/ai-and-schoolwork",
     "/course/ai-and-schoolwork/paper"
@@ -5348,6 +5354,7 @@
     ".",
     "Before you start:",
     "any of you can skip a step or stop at any time. Every message is made up. If they get stuck, ask what changed. Offer to show one example, take a break or stop.",
+    "For the adult: what to do if a child tells you something worrying",
     "If a child tells you something worrying",
     "If anyone is in immediate danger or someone is threatening violence, call 999 now. Call 999 now if there may have been an overdose or serious self-injury, or if you can’t keep them from harm.",
     "If you can keep them from harm for now, stay with them and get urgent advice today. For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000.",
@@ -5413,7 +5420,6 @@
     "App message? Report it in the app, then block the sender.",
     "You can report now. A reply may take time. Don’t wait for a website or helpline if someone is in danger.",
     "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, you can dial 159 yourself if your bank and phone provider take part. Otherwise, use the number on your card or statement. Your phone provider sets the call charge. 159 will never call you.",
-    "For the adult: if a child tells you something worrying",
     "See what to do next, including pressure or threats:",
     "keepwise.uk/emergency",
     "Read together",
@@ -5422,7 +5428,8 @@
     "as you take turns, or ask someone to read to you.",
     "Print the session on paper",
     "For the adult running it",
-    "Every case here is made up. Any of you can skip a step or stop at any time."
+    "Every case here is made up. Any of you can skip a step or stop at any time.",
+    "If anyone is in immediate danger or someone is threatening violence, call 999 now."
    ],
    "paper": [
     "Help now: something real has happened",
@@ -5437,6 +5444,7 @@
     "Fictional practice. No call or message is sent. You can read silently, point and think through any spoken lines.",
     "You can stop, skip, point, speak, think or pass. All cases are pretend.",
     "Adult, after a tricky choice, say: “That was a tricky choice. What changed? You can point, try again, ask for an example or stop.”",
+    "For the adult: if a child tells you something worrying",
     "Together: ages 8 to 11",
     "Last time you had an AI prompt. What did you leave out? Why? You can pass or ask for an example.",
     "From session 3: A post gives a link as its proof. What do you do? Try first, or pass. You can pass or ask for an example.",
@@ -5492,7 +5500,7 @@
     "· That could break the rule for this task. Who sets the rule?",
     "· Changed words are still AI work handed in as yours. What does the teacher allow for this task?"
    ],
-   "coreFingerprint": "e90864f46ef21aa493e76f5187a1df48cf0e00b08c5f0d3a26d3812c026bd810",
+   "coreFingerprint": "93b6818da0dc4c4d81163e77cc40ca88744bf2a70ab573415a902f73354634f1",
    "coreOnly": [
     {
      "route": "together",
@@ -5531,7 +5539,7 @@
    ]
   },
   {
-   "fingerprint": "e68dfd2ee14ecacb1109bffb124b4a00982aae273b91dc17c12dce17c2360ad4",
+   "fingerprint": "5eb94db1c6b6179551054f2fcfa83f57ce9a946e33684ed79113cd80181f1699",
    "surfaces": [
     "/course/real-changed-or-cant-tell-yet",
     "/course/real-changed-or-cant-tell-yet/paper"
@@ -6537,6 +6545,7 @@
     ".",
     "Before you start:",
     "any of you can skip a step or stop at any time. Every message is made up. If they get stuck, ask what changed. Offer to show one example, take a break or stop.",
+    "For the adult: what to do if a child tells you something worrying",
     "If a child tells you something worrying",
     "If anyone is in immediate danger or someone is threatening violence, call 999 now. Call 999 now if there may have been an overdose or serious self-injury, or if you can’t keep them from harm.",
     "If you can keep them from harm for now, stay with them and get urgent advice today. For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000.",
@@ -6602,7 +6611,6 @@
     "App message? Report it in the app, then block the sender.",
     "You can report now. A reply may take time. Don’t wait for a website or helpline if someone is in danger.",
     "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, you can dial 159 yourself if your bank and phone provider take part. Otherwise, use the number on your card or statement. Your phone provider sets the call charge. 159 will never call you.",
-    "For the adult: if a child tells you something worrying",
     "See what to do next, including pressure or threats:",
     "keepwise.uk/emergency",
     "Read together",
@@ -6626,6 +6634,7 @@
     "Fictional practice. No call or message is sent. You can read silently, point and think through any spoken lines.",
     "You can stop, skip, point, speak, think or pass. All cases are pretend.",
     "Adult, after a tricky choice, say: “That was a tricky choice. What changed? You can point, try again, ask for an example or stop.”",
+    "For the adult: if a child tells you something worrying",
     "Together: ages 8 to 11",
     "Last time we had homework. What did we need to know before using AI? Why? You can pass or ask for an example.",
     "From session 4: An AI app asks for something private. What do you do? Try first, or pass. You can pass or ask for an example.",
@@ -6716,7 +6725,7 @@
     "· Use only this pretend case. Don’t search online, upload a picture or contact anyone. The prepared clue shows the same photo in another town two years ago. Don’t pass it on as today’s.",
     "· Possible isn’t the same as here and today. Where else could you look?"
    ],
-   "coreFingerprint": "bd28ed3d86186e453914a07c4a99b3c838eb2369de67aac891f7bc476df1f499",
+   "coreFingerprint": "ccc6beb4eac50788f6044590af25eea3bb6054e3ca3af68a370e74c0e881b8f1",
    "coreOnly": [
     {
      "route": "together",
@@ -6755,7 +6764,7 @@
    ]
   },
   {
-   "fingerprint": "1960840f4e86008847c5b570428369751840d06e04b2e802aa4b94aefc69c73b",
+   "fingerprint": "ccd6fb34e56de52f01c5c1357c5de7e1e7a0925a2ad5856d29e252e0ef34620e",
    "surfaces": [
     "/course/who-posted-it-first",
     "/course/who-posted-it-first/paper"
@@ -7820,6 +7829,7 @@
     ".",
     "Before you start:",
     "any of you can skip a step or stop at any time. Every message is made up. If they get stuck, ask what changed. Offer to show one example, take a break or stop.",
+    "For the adult: what to do if a child tells you something worrying",
     "If a child tells you something worrying",
     "If anyone is in immediate danger or someone is threatening violence, call 999 now. Call 999 now if there may have been an overdose or serious self-injury, or if you can’t keep them from harm.",
     "If you can keep them from harm for now, stay with them and get urgent advice today. For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000.",
@@ -7885,7 +7895,6 @@
     "App message? Report it in the app, then block the sender.",
     "You can report now. A reply may take time. Don’t wait for a website or helpline if someone is in danger.",
     "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, you can dial 159 yourself if your bank and phone provider take part. Otherwise, use the number on your card or statement. Your phone provider sets the call charge. 159 will never call you.",
-    "For the adult: if a child tells you something worrying",
     "See what to do next, including pressure or threats:",
     "keepwise.uk/emergency",
     "Read together",
@@ -7909,6 +7918,7 @@
     "Fictional practice. No call or message is sent. You can read silently, point and think through any spoken lines.",
     "You can stop, skip, point, speak, think or pass. All cases are pretend.",
     "Adult, after a tricky choice, say: “That was a tricky choice. What changed? You can point, try again, ask for an example or stop.”",
+    "For the adult: if a child tells you something worrying",
     "Together: ages 8 to 11",
     "Last time we saw a picture. What could we tell about it? Why? You can pass or ask for an example.",
     "From session 5: Before you use AI for schoolwork, what do you check? Try first, or pass. You can pass or ask for an example.",
@@ -7988,7 +7998,7 @@
     "· The clip might be old. When did it first appear?",
     "· Someone may know, but who posted it first?"
    ],
-   "coreFingerprint": "ef0ea7b159be150357b45b6a9caee4b38b9397b608cdbdc53ba67b3e9e60cebc",
+   "coreFingerprint": "5e731e4288b1db5831c96e0dc6a117372c2c70dce808972efe9484b067d3b4d3",
    "coreOnly": [
     {
      "route": "together",
@@ -8027,7 +8037,7 @@
    ]
   },
   {
-   "fingerprint": "d37cb4d5805d63ebe19582f0660d61d0684201faae034873d8961d276846edc3",
+   "fingerprint": "4b7db1f0418ab3a1649098b3fd7a4073c98213da439ab329d7bb756d4a112d76",
    "surfaces": [
     "/course/the-code-on-your-phone",
     "/course/the-code-on-your-phone/paper"
@@ -9042,6 +9052,7 @@
     ".",
     "Before you start:",
     "any of you can skip a step or stop at any time. Every message is made up. If they get stuck, ask what changed. Offer to show one example, take a break or stop.",
+    "For the adult: what to do if a child tells you something worrying",
     "If a child tells you something worrying",
     "If anyone is in immediate danger or someone is threatening violence, call 999 now. Call 999 now if there may have been an overdose or serious self-injury, or if you can’t keep them from harm.",
     "If you can keep them from harm for now, stay with them and get urgent advice today. For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000.",
@@ -9107,7 +9118,6 @@
     "App message? Report it in the app, then block the sender.",
     "You can report now. A reply may take time. Don’t wait for a website or helpline if someone is in danger.",
     "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, you can dial 159 yourself if your bank and phone provider take part. Otherwise, use the number on your card or statement. Your phone provider sets the call charge. 159 will never call you.",
-    "For the adult: if a child tells you something worrying",
     "See what to do next, including pressure or threats:",
     "keepwise.uk/emergency",
     "Read together",
@@ -9131,6 +9141,7 @@
     "Fictional practice. No call or message is sent. You can read silently, point and think through any spoken lines.",
     "You can stop, skip, point, speak, think or pass. All cases are pretend.",
     "Adult, after a tricky choice, say: “That was a tricky choice. What changed? You can point, try again, ask for an example or stop.”",
+    "For the adult: if a child tells you something worrying",
     "Together: ages 8 to 11",
     "Last time we saw a surprising post. What did we do next? Why? You can pass or ask for an example.",
     "From session 6: A picture might have been changed. What do you do before you share it? Try first, or pass. You can pass or ask for an example.",
@@ -9200,7 +9211,7 @@
     "· You call the centre. Staff confirm your original slot. Never read out or send a sign-in code.",
     "· Already shared it? Tell a trusted adult now. Show which service sent the code. Use Help now to get the account back. Someone could use it to sign in. How could you reach the centre another way?"
    ],
-   "coreFingerprint": "451e94678c4eb0f63822f6748bc44420df8fc86a48263e09a9438e24ef775373",
+   "coreFingerprint": "c8bdb2db0759cb8e81c40ce8c115b3aff79131f2bdf3358f1182d8f1aeb113ef",
    "coreOnly": [
     {
      "route": "together",
@@ -9239,7 +9250,7 @@
    ]
   },
   {
-   "fingerprint": "1248a92eed45301caf3e286b7f16de2ce9e48968ff91b3cff8e41fbdeadbe682",
+   "fingerprint": "737688d154c9446ff814bebce55063e5e7a1d64b99168351f5803a91f6d1f4f8",
    "surfaces": [
     "/course/when-you-cant-tell",
     "/course/when-you-cant-tell/paper"
@@ -10297,6 +10308,7 @@
     ".",
     "Before you start:",
     "any of you can skip a step or stop at any time. Every message is made up. If they get stuck, ask what changed. Offer to show one example, take a break or stop.",
+    "For the adult: what to do if a child tells you something worrying",
     "If a child tells you something worrying",
     "If anyone is in immediate danger or someone is threatening violence, call 999 now. Call 999 now if there may have been an overdose or serious self-injury, or if you can’t keep them from harm.",
     "If you can keep them from harm for now, stay with them and get urgent advice today. For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000.",
@@ -10362,7 +10374,6 @@
     "App message? Report it in the app, then block the sender.",
     "You can report now. A reply may take time. Don’t wait for a website or helpline if someone is in danger.",
     "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, you can dial 159 yourself if your bank and phone provider take part. Otherwise, use the number on your card or statement. Your phone provider sets the call charge. 159 will never call you.",
-    "For the adult: if a child tells you something worrying",
     "See what to do next, including pressure or threats:",
     "keepwise.uk/emergency",
     "Read together",
@@ -10386,6 +10397,7 @@
     "Fictional practice. No call or message is sent. You can read silently, point and think through any spoken lines.",
     "You can stop, skip, point, speak, think or pass. All cases are pretend.",
     "Adult, after a tricky choice, say: “That was a tricky choice. What changed? You can point, try again, ask for an example or stop.”",
+    "For the adult: if a child tells you something worrying",
     "Together: ages 8 to 11",
     "Last time a message wanted a code or money. What did we do to keep the code private? Tell us what you did, point to an answer or pass. Never say or write a real code. The grown-up listens. You can pass or ask for an example.",
     "From session 7: A clip looks new. What do you check first? Try first, or pass. You can pass or ask for an example.",
@@ -10487,7 +10499,7 @@
     "· A reply can’t prove who sent it. The club page confirms where training is, but we still don’t know who sent the text. You don’t need to reply.",
     "· Agree the journey with a trusted adult who knows the plan. Decide who will meet you and what to do if they aren’t there. If you’re already with staff, stay with them until they confirm the change. If nobody answers, stay with them and tell another adult if you’re worried."
    ],
-   "coreFingerprint": "7c6cd9c2bd3960dbcf547cc8185cc36f4796dec1294d365cd6fbf23e82c36135",
+   "coreFingerprint": "6ad1d8cdbcb7f8efc97379d384b363f58c9a490bf883359608bbb1e98e0c0c1c",
    "coreOnly": [
     {
      "route": "together",
@@ -10526,7 +10538,7 @@
    ]
   },
   {
-   "fingerprint": "a4c55ee8ea1e99aa01fc68720adf60ca6ca7337989cddaed435b991913fcfe3a",
+   "fingerprint": "4ef7951486fa2352a5c95c05ef0d297f7d5f470363c68fa550d28848a675a541",
    "surfaces": [
     "/course/our-family-plan",
     "/course/our-family-plan/paper"
@@ -10993,7 +11005,7 @@
       "App message? Report it in the app, then block the sender.",
       "You can report now. A reply may take time. Don’t wait for a website or helpline if someone is in danger.",
       "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, you can dial 159 yourself if your bank and phone provider take part. Otherwise, use the number on your card or statement. Your phone provider sets the call charge. 159 will never call you.",
-      "For the adult: if a child tells you something worrying",
+      "For the adult: what to do if a child tells you something worrying",
       "If anyone is in immediate danger or someone is threatening violence, call 999 now. Call 999 now if there may have been an overdose or serious self-injury, or if you can’t keep them from harm.",
       "If you can keep them from harm for now, stay with them and get urgent advice today. For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000.",
       "Stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing. If someone has hurt you, it isn’t your fault.”",
@@ -11430,7 +11442,7 @@
       "App message? Report it in the app, then block the sender.",
       "You can report now. A reply may take time. Don’t wait for a website or helpline if someone is in danger.",
       "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, you can dial 159 yourself if your bank and phone provider take part. Otherwise, use the number on your card or statement. Your phone provider sets the call charge. 159 will never call you.",
-      "For the adult: if a child tells you something worrying",
+      "For the adult: what to do if a child tells you something worrying",
       "If anyone is in immediate danger or someone is threatening violence, call 999 now. Call 999 now if there may have been an overdose or serious self-injury, or if you can’t keep them from harm.",
       "If you can keep them from harm for now, stay with them and get urgent advice today. For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000.",
       "Stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing. If someone has hurt you, it isn’t your fault.”",
@@ -11855,7 +11867,7 @@
       "App message? Report it in the app, then block the sender.",
       "You can report now. A reply may take time. Don’t wait for a website or helpline if someone is in danger.",
       "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, you can dial 159 yourself if your bank and phone provider take part. Otherwise, use the number on your card or statement. Your phone provider sets the call charge. 159 will never call you.",
-      "For the adult: if a child tells you something worrying",
+      "For the adult: what to do if a child tells you something worrying",
       "If anyone is in immediate danger or someone is threatening violence, call 999 now. Call 999 now if there may have been an overdose or serious self-injury, or if you can’t keep them from harm.",
       "If you can keep them from harm for now, stay with them and get urgent advice today. For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000.",
       "Stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing. If someone has hurt you, it isn’t your fault.”",
@@ -11915,6 +11927,7 @@
     "Fictional practice. No call or message is sent. You can read silently, point and think through any spoken lines.",
     "You can stop, skip, point, speak, think or pass. All cases are pretend.",
     "Adult, after a tricky choice, say: “That was a tricky choice. What changed? You can point, try again, ask for an example or stop.”",
+    "For the adult: if a child tells you something worrying",
     "Together: ages 8 to 11",
     "Last time, what did we do when the message arrived? Why? You can pass or ask for an example.",
     "From session 8: What would you do if someone asked you to read out a sign-in code? Try first, or pass. You can pass or ask for an example.",
@@ -12017,7 +12030,7 @@
     "If a clip or photo claims to be happening now, then I leave it unshared if I can’t verify its date and place.",
     "If someone asks to move money through my account, or money arrives that I didn’t expect, then I stop contact and tell my bank now. I don’t wait for money to arrive. I don’t spend, withdraw or send it on, even “back”. I tell an adult I trust about any pressure."
    ],
-   "coreFingerprint": "ca428e78fdd5afe55422ff5c1f3ac7dab70b822df37731b3ffd7aacf4cb09a10",
+   "coreFingerprint": "bb4fae62cb8ed40f52546446de696c36e007be402d86cd3662e774e46a2ed666",
    "coreOnly": [
     {
      "route": "together",

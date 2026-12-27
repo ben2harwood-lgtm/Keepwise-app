@@ -76,6 +76,8 @@ export const PRETEND_NUMBERS = "The contacts on the pretend phone and in the pra
 
 /** What the adult says and does if a child tells them something worrying (NSPCC guidance on responding to a disclosure). */
 export const DISCLOSURE_SAY = "Thank you for telling me. I’m listening. You did the right thing. If someone has hurt you, it isn’t your fault.";
+/** Opens the adult's script on screen (academy group F review: ages 8 to 12 can take the adult's job as theirs). */
+export const DISCLOSURE_OPENER = "For the adult: what to do if a child tells you something worrying";
 /** The lines before the spoken words: 999 first (shared script, course/drafts/disclosure-script-2026-12-27.md). */
 export const DISCLOSURE_FIRST = [
   "If anyone is in immediate danger or someone is threatening violence, call 999 now. Call 999 now if there may have been an overdose or serious self-injury, or if you can’t keep them from harm.",
@@ -124,6 +126,13 @@ export function HelpStrip({ id, className, headingClass, onHear, brief = false, 
   id?: string; className?: string; headingClass?: string; onHear?: (text: string, index: number) => void;
   brief?: boolean; activeSection?: number; controls?: React.ReactNode;
 }) {
+  const disclosureLines = (
+    <>
+      {DISCLOSURE_FIRST.map(line => <p key={line}>{line}</p>)}
+      <p>Stop the activity and say: &ldquo;{DISCLOSURE_SAY}&rdquo;</p>
+      {DISCLOSURE_STEPS.map(line => <p key={line}>{line}</p>)}
+    </>
+  );
   return (
     <aside id={id} className={className} aria-labelledby={id ? `${id}-title` : undefined}>
       <h2 id={id ? `${id}-title` : undefined} className={headingClass}>Help now</h2>
@@ -155,10 +164,17 @@ export function HelpStrip({ id, className, headingClass, onHear, brief = false, 
         );
       })}
       <p>{PRETEND_NUMBERS}</p>
-      <p><strong>For the adult: if a child tells you something worrying</strong></p>
-      {DISCLOSURE_FIRST.map(line => <p key={line}>{line}</p>)}
-      <p>Stop the activity and say: &ldquo;{DISCLOSURE_SAY}&rdquo;</p>
-      {DISCLOSURE_STEPS.map(line => <p key={line}>{line}</p>)}
+      {brief ? (
+        <details>
+          <summary>{DISCLOSURE_OPENER}</summary>
+          {disclosureLines}
+        </details>
+      ) : (
+        <>
+          <p><strong>For the adult: if a child tells you something worrying</strong></p>
+          {disclosureLines}
+        </>
+      )}
       <p>See what to do next, including pressure or threats: <a href="/emergency">{EMERGENCY_ADDRESS}</a></p>
     </aside>
   );
