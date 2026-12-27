@@ -94,20 +94,37 @@ const marked = (text) => text.replace(/<sup\b[^>]*>(.*?)<\/sup>/gis, "^$1^").rep
 /** Without invisible characters and odd spaces, which would hide a word or make identical lines look different. */
 const clean = (text) => String(text ?? "").normalize("NFKC").replace(/[\u00ad\u200b-\u200f\u2060\ufeff]/g, "").replace(/\s+/g, " ").trim();
 const ENTITIES = { quot: "\"", apos: "'", lsquo: "\u2018", rsquo: "\u2019", ldquo: "\u201c", rdquo: "\u201d", ndash: "\u2013", mdash: "\u2014", hellip: "\u2026", pound: "\u00a3", nbsp: " ", ensp: " ", emsp: " ", thinsp: " ", zwnj: "", zwj: "", shy: "", lt: "<", gt: ">", amp: "&" };
-/** A phone or text link shows only its words, so where it leads is kept beside them, unless it leads to the number shown. */
-const DIALS = /^(?:tel|sms):/i;
-const dialled = (words, to) => DIALS.test(to) && to.replace(DIALS, "").replace(/[^\d+*#]/g, "").replace(/^\+44/, "0") === rendered(words).replace(/[^\d+*#]/g, "").replace(/^\+44/, "0");
+/** What closes a tag, which looks like an address noted in a job. */
 const CLOSING = /^\/(?:a|b|br|div|em|h\d|i|li|ol|p|span|strong|sub|sup|u|ul)$/i;
-const HREF = /<a\b[^>]*?\bhref=(?:"([^"]*)"|'([^']*)'|\{["'`]([^"'`]*)["'`]\})[^>]*>(.*?)<\/a>/gis;
-/** Every link in the text that doesn't dial the number it shows. */
-const links = (text) => {
-  const raw = String(text ?? "");
-  const from = [...raw.matchAll(HREF)].map(([, a, b, c, words]) => [words, a ?? b ?? c]);
-  // An address noted beside the words in a job, such as "999 <tel:999>". A closing tag isn't one.
-  const noted = [...raw.matchAll(/([^<>]*)<((?:[/#]|https?:|tel:|sms:|mailto:)[^>]*)>/gi)].filter(([, , to]) => !CLOSING.test(to))
-    .map(([, words, to]) => [/\d[\d ]*$/.exec(words.trim())?.[0] ?? words, to]);
-  return [...from, ...noted].filter(([words, to]) => !dialled(words, to)).map(([, to]) => to.trim());
-};
+const ANCHOR = /<a((?:\s+[\w:-]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|\{[^{}]*\}))?)*)\s*>(.*?)<\/a>/gis;
+/** Where the one address in a link's tag leads, or null when it isn't written out in full. */
+function address(tag) {
+  const all = [...tag.matchAll(/\s([\w:-]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|\{\s*(["'`])([^"'`{}]*)\4\s*\}|(\{[^{}]*\})))?/g)].filter(([, name]) => name.toLowerCase() === "href");
+  return all.length === 1 ? all[0][2] ?? all[0][3] ?? all[0][5] ?? null : null;
+}
+/**
+ * Every link as the words up to its end and where it leads, or null when one can't be read. A page shows only the words, so a link
+ * must stand after the same words in the job. One that rings the very number before it needs no note.
+ */
+function links(text) {
+  const mark = (to) => `\u0001${to.trim()}\u0002`;
+  let unread = false;
+  const raw = String(text ?? "").replace(ANCHOR, (_all, tag, words) => {
+    const to = address(tag);
+    unread ||= to === null;
+    return `${words}${mark(to ?? "")}`;
+  }).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_all, words, to) => `${words}${mark(to)}`)
+    .replace(/ ?<((?:[/#]|https?:|tel:|sms:|mailto:)[^>]*)>/gi, (all, to) => (CLOSING.test(to) ? all : mark(to)));
+  if (unread || /<a\b/i.test(raw)) return null;
+  const digits = (number) => number.replace(/[^\d+*#]/g, "").replace(/^\+44/, "0");
+  const parts = raw.split(/\u0001([^\u0002]*)\u0002/);
+  return parts.flatMap((to, i) => {
+    if (i % 2 === 0) return [];
+    const words = rendered(parts.slice(0, i).filter((_, at) => at % 2 === 0).join("")).trimEnd();
+    if (/^tel:/i.test(to) && digits(to.slice(4)) === digits(/\d[\d ]*$/.exec(words)?.[0] ?? "")) return [];
+    return [`${letters(words)} ${to}`];
+  });
+}
 /** As a page shows it: no tags, the number in a <Tel n="999" /> link, and "9&#57;9" reads as 999. */
 const rendered = (text) => marked(String(text ?? "")).replace(/<Tel n="([\d ]+)" ?\/>/g, "$1").replace(/<\/?(?:br|div|h\d|li|ol|p|ul)\b[^>]*>/gi, " ").replace(/<\/?(?:a|b|em|i|span|strong|u)\b[^>]*>/gi, "")
   .replace(/&(?:#(\d+)|#x([\da-f]+)|([a-z]+));/gi, (all, n, hex, name) => name ? ENTITIES[name] ?? all : String.fromCodePoint(n ? +n : parseInt(hex, 16)));
@@ -118,9 +135,9 @@ const shown = remember((text) => clean(rendered(text)));
 const letters = remember((text) => text.toLowerCase().replace(/(\d),(?=\d{3}(?!\d))/g, "$1").replace(/(?<=\d)\.(?=\d)/g, "\u00b7").replace(/[^\p{L}\p{N}\u00b7]+/gu, ""));
 
 let ordinary;
-/** Whether a page is a guide, playbook or platform page that isn't listed as ordinary. A pattern such as /guides/[slug] covers them all. */
+/** Whether a page is a guide, playbook or platform page that isn't listed as ordinary. A pattern such as /guides/[slug] or /guides/*, or a description such as "Every guide", covers them all. */
 function unlisted(place) {
-  if (/^\/(?:guides|library|playbooks|platforms)\/.*\[/.test(place)) return true;
+  if (/^\/(?:guides|library|playbooks|platforms)\/.*[[*]/.test(place)) return true;
   const [, kind, name] = /(?:^\/|^https?:\/\/[^/]+\/|\/library\/|^content\/(?=.*\.mdx))(guides|playbooks|platforms)\/([\w-]+)/.exec(place) ?? [];
   ordinary ??= new Set(JSON.parse(readFileSync(join(HERE, "../docs/astra-ordinary-pages.json"), "utf8")).pages);
   return Boolean(kind) && !ordinary.has(`${kind}/${name}`);
@@ -131,7 +148,7 @@ export function benReads(claim) {
   if (!claim.surfaces?.length) return "it doesn't say where it appears";
   if (claim.reader !== undefined) return "it is marked for Ben to read"; // For meaning that no word list can spot.
   const text = claimText(claim).map(shown).join("\n");
-  const rule = BEN_READS.find(({ words, places, ids, pages }) => words?.test(text) || ids?.has(claim.id) || (pages && [...claim.surfaces, ...(claim.sources ?? [])].some(unlisted))
+  const rule = BEN_READS.find(({ words, places, ids, pages }) => words?.test(text) || ids?.has(claim.id) || (pages && ([...claim.surfaces, ...(claim.sources ?? [])].some(unlisted) || claim.surfaces.some((place) => /^[^/]*\b(?:guide|playbook|platform)s?\b[^/]*$/i.test(place))))
     || (places && [...claim.surfaces, ...(claim.sources ?? [])].some((place) => places.test(place))));
   return rule ? `it is ${rule.why}` : null;
 }
@@ -198,7 +215,9 @@ function verdicts(answer) {
   const anyRun = () => new RegExp(`\\b${ID}(?:\\s*(?:[-\u2010-\u2015]|to)\\s*(?:${ID}|\\d+))?(?![\\w-])`, "g");
   /** Outside the lists people also write "d1.1", so small letters before a number with a point count too. Addresses of web pages don't. */
   const spoken = (text) => text.replace(/\]\([^)]*\)/g, "] ").replace(/https?:\/\/\S+/g, " ").replace(/\bJ\d+[-\u2010-\u2015]\d+\b/gi, " ")
-    .replace(/\b[a-z]+\d+\.\d+[a-z]?\b/gi, (one) => one.slice(0, -1).toUpperCase() + one.slice(-1).toLowerCase()).replace(/\bpages?\s+([a-z]+\d+)\b/gi, (all) => all.toUpperCase().replace(/^PAGES?/, "page"));
+    .replace(/\b[a-z]+\d+\.\d+[a-z]?\b/gi, (one) => one.slice(0, -1).toUpperCase() + one.slice(-1).toLowerCase()).replace(/\b([a-z]) ?(\d+(?:\.\d+)?)\b/gi, (_all, prefix, number) => `${prefix.toUpperCase()}${number}`);
+  /** Short forms that leave out part of a line's number, such as "D1.2, .1", "line 1.1" or "pages D2, 1". */
+  const SHORT = /\b[A-Z]+\d+\.\d+[a-z]?\s*(?:,|and|&)\s*\.\d|\blines?\s+\.?\d+\.\d|\bpages?\s+[A-Z]+\d+\s*(?:,|and|&)\s*\d/i;
   // A run stays a pair until read() has the lines sent, because D1.1-D1.2 also holds D1.1a, and one can cross pages or go backwards.
   const named = (text) => { const items = run(text); return items?.length === 1 ? items : [items ? [items[0], items.at(-1)] : text.match(new RegExp(ID, "g"))]; };
   let label = null;
@@ -228,6 +247,9 @@ function verdicts(answer) {
     else if (label && !ended && !/^\s*#/.test(raw)) lists[label] += ` ${line.replace(/^\d+[.)]\s+/, "")}`;
     else if ((label || /^(?:PASSED|FAILED|NOT CHECKED)\b/.test(line)) && anyRun().test(spoken(line))) found.unclear.push(line);
     if (!label && !NO_FAULT.test(part) && !ownLine && !/^LINE RECORD\b/i.test(line)) {
+      if (SHORT.test(spoken(line))) found.unclear.push(line);
+      // MISSING may name a page by its address alone.
+      if (/^MISSING$/i.test(part) && !anyRun().test(spoken(line))) for (const [address] of spoken(line).matchAll(/(?<![\w.:/])\/[\w[\]/-]*/g)) found.remarked.push(["not checked", { address }]);
       for (const one of spoken(line).match(anyRun()) ?? []) for (const item of named(one)) found.remarked.push([/^MISSING$/i.test(part) ? "not checked" : /^ANSWERS$/i.test(part) ? "answers" : "findings", item]);
     }
   }
@@ -303,8 +325,10 @@ function read(root, path) {
   }
   for (const part of answer.unclear) need(false, `has an answer that can't be read: "${part}"`);
   const order = [...sent.matchAll(new RegExp(`^\\[(${ID})\\] `, "gm"))].map(([, item]) => item);
+  const onPage = (address) => [...sent.matchAll(/^#+ Page ([A-Z]+\d+): (.+?)\s*$/gm)].filter(([, , list]) => list.split("; ").includes(address)).flatMap(([, id]) => order.filter((item) => item.startsWith(`${id}.`)));
   const prefixes = new Set(order.map((item) => /^[A-Z]+/.exec(item)[0]));
   answer.remarked = answer.remarked.flatMap(([verdict, one]) => {
+    if (one.address) return onPage(one.address).map((item) => [verdict, item]);
     // A page number, such as D1, stands for all its lines.
     const inside = (item) => (order.includes(item) ? [item] : order.filter((line) => line.startsWith(`${item}.`)));
     if (!Array.isArray(one)) {
@@ -319,7 +343,7 @@ function read(root, path) {
   });
   need(!order.some((item) => /^J\d/.test(item)), "was sent with lines numbered J, which is kept for finding numbers");
   const items = new Map();
-  let [pages, page, claims] = [[], "", []];
+  let [pages, page, claims, place, open] = [[], "", [], 0, false];
   for (const line of sent.split(/\r?\n/)) {
     if (/^#+ Page [A-Z]+\d/.test(line)) {
       const [, id, list] = /^#+ Page ([A-Z]+\d+): (.+?)\s*$/.exec(line) ?? [];
@@ -329,6 +353,12 @@ function read(root, path) {
     // The note above a line names its claim. A note that names none starts words that had no claim yet.
     if (/^\(/.test(line) && !/^\(unchanged words, sent for the record\)$/.test(line)) claims = /^\(((?:CLM-\d+(?:-\d+)?(?:, | and )?)*)/.exec(line)[1].match(/CLM-\d+(?:-\d+)?/g) ?? [];
     const [, item, words] = new RegExp(`^\\[(${ID})\\] (?:\\((?:heading|title)\\) )?(.+)$`).exec(line) ?? [];
+    const note = /^[(#]/.test(line);
+    // Words with no number of their own may change the line above them, and nobody gave a verdict on them.
+    need(!open || !line.trim() || item || note, `sent words with no number under a line: "${line.slice(0, 80)}"`);
+    if (line.trim()) open = Boolean(item);
+    else open = false;
+    if (item || (line.trim() && !note)) place += 1; // Lines on either side of other words don't follow one another.
     if (!item) continue;
     const text = words.replace(/ ?<(?:[/#]|https?:|tel:|sms:|mailto:)[^>]*>/g, ""); // Link addresses noted beside the words.
     need(!page || !item.includes(".") || item.split(".")[0] === page, `sent ${item} under the heading of page ${page}`);
@@ -338,7 +368,7 @@ function read(root, path) {
     const failed = answer.failed.has(item);
     // Astra must sort every line. One it left out may hide a fault, so it blocks like a failure until it is sent again.
     const missed = !failed && !answer.passed.has(item) && !answer["not checked"].has(item);
-    items.set(item, { text: spaced(text), links: links(words), claims, pages, place: items.size, failed: failed || missed, missed, passed: answer.passed.has(item) && !failed && !answer["not checked"].has(item) });
+    items.set(item, { text: spaced(text), raw: words, claims, pages, place, failed: failed || missed, missed, passed: answer.passed.has(item) && !failed && !answer["not checked"].has(item) });
   }
   for (const item of [...answer.passed, ...answer.failed, ...answer["not checked"]]) need(items.has(item), `has a verdict on ${item}, which wasn't sent`);
   need(Array.isArray(record.claims) && (record.replaces === undefined || Array.isArray(record.replaces)), "needs a list of claims, and replaces must be a list");
@@ -431,7 +461,11 @@ function passProblems(claim, all, name) {
     for (const surface of claim.surfaces) {
       const whole = parts.find((run) => covers(run, words, surface, claim));
       if (!whole) out.push(`${file}: "${text}" has no pass as whole lines on ${surface}`);
-      else for (const to of links(text)) if (!whole.some((line) => line.links.includes(to))) out.push(`${file}: "${text}" leads to ${to}, which Astra wasn't shown`);
+      else {
+        const [here, sent] = [links(text), links(whole.map((line) => line.raw).join(" "))];
+        if (!here) out.push(`${file}: "${text}" has a link whose address can't be read`);
+        else for (const one of here) if (!sent?.includes(one)) out.push(`${file}: "${text}" leads to ${one.split(" ").slice(1).join(" ")}, which Astra wasn't shown there`);
+      }
     }
   }
   if (!decidedAfter(claim.approvedOn, claim.approvedAt, record.compared.at)) out.push(`the approval must not come before ${file} was compared. If both were on one day, give approvedAt`);

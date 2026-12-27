@@ -543,6 +543,37 @@ describe("ways round the check that Astra found on 27 December", () => {
     expect(check({ wording: read })).toBe("");
   });
 
+  it.each([
+    ["Call 999 <tel:999>.", "Call <a href=tel:101>999</a>.", "can't be read"],
+    ["Call 999 <tel:999>.", 'Call <a href={"tel:" + "101"}>999</a>.', "can't be read"],
+    ["Call 999 <tel:999>.", 'Call <a {...link}>999</a>.', "can't be read"],
+    ["Call 999 <tel:999>.", 'Call <a data-href="tel:999" href = "tel:101">999</a>.', "leads to tel:101"],
+    ["Call 999 <tel:999>.", 'Call <a href="sms:999">999</a>.', "leads to sms:999"],
+    ["Call 999 <tel:999>, or contact your local police <tel:101>.", 'Call <a href="tel:101">999</a>, or contact <a href="tel:101">your local police</a>.', "leads to tel:101"],
+    ["In danger, ring us <tel:999>. Otherwise ring the police <tel:101>.", 'In danger, <a href="tel:101">ring us</a>. Otherwise ring <a href="tel:999">the police</a>.', "leads to tel:101"],
+    ["Call 999 <tel:999>, or contact your local police <tel:101>.", 'Call <a href="tel:999" aria-label="999 emergency services">999</a>, or contact <a href="tel:101">your local police</a>.', ""],
+  ])("with %j sent, reads %j", (words, text, problem) => {
+    put("guide.mdx", text);
+    record("one", { sent: page(`[D1.1] ${words}`), answer: "PASSED: D1.1", ...lines(line(text, "D1.1")) });
+    const said = check({ ...mine, astraReview: base.astraReview, wording: text });
+    if (problem) expect(said).toContain(problem);
+    else expect(said).toBe("");
+  });
+
+  it("stops at words with no number of their own beside a line", () => {
+    record("one", { sent: page(`[D1.1] ${wording}`, "Only if you asked for this."), answer: "PASSED: D1.1" });
+    expect(check()).toContain("sent words with no number under a line");
+    const both = "Open Settings. Then stop.";
+    put("guide.mdx", both);
+    record("one", { sent: page("[D1.1] Open Settings.", "", "Only if you asked for this.", "", "[D1.2] Then stop."), answer: "PASSED: D1.1-D1.2", ...lines(line(both, "D1.1", "D1.2")) });
+    expect(check({ wording: both })).toContain("has no pass as whole lines");
+  });
+
+  it.each(["D1.2, .1", "line 1.1", "D 1.1", "d1", "pages D2, 1", "/guides/tablets"])("doesn't let the short form %s under MISSING leave a pass", (named) => {
+    record("one", { answer: `MISSING: ${named}\n\nLINE RECORD\nPASSED: D1.1-D1.4, D2.1` });
+    expect(check()).not.toBe("");
+  });
+
   it("never lets one sentence of a line stand alone", () => {
     put("guide.mdx", "Only continue if you requested this sign-in. Tap Approve.");
     record("one", { sent: page("[D1.1] Only continue if you requested this sign-in. Tap Approve."), answer: "PASSED: D1.1", ...lines(line("Tap Approve.", "D1.1")) });
@@ -565,7 +596,7 @@ describe("ways round the check that Astra found on 27 December", () => {
 
   it("sends running away, missing people and every guide not listed as ordinary to Ben", () => {
     for (const change of [{ wording: "If you’ve run away, call Missing People on 116 000." }, { wording: "Ring 116 000 at any time." }, { wording: "They may be thinking of running away." },
-      { surfaces: ["/guides/running-away"] }, { surfaces: ["/guides/a-new-guide"] }, { surfaces: ["/library/playbooks/parasocial"] }, { surfaces: ["https://keepwise.uk/guides/a-new-guide"] }, { surfaces: ["/guides/[slug]"] }, { sources: ["content/playbooks/parasocial.mdx"] }]) {
+      { surfaces: ["/guides/running-away"] }, { surfaces: ["/guides/a-new-guide"] }, { surfaces: ["/library/playbooks/parasocial"] }, { surfaces: ["https://keepwise.uk/guides/a-new-guide"] }, { surfaces: ["/guides/[slug]"] }, { surfaces: ["/guides/*"] }, { surfaces: ["/library/*"] }, { surfaces: ["Every guide page"] }, { sources: ["content/playbooks/parasocial.mdx"] }]) {
       expect(benReads({ ...base, ...change })).not.toBeNull();
     }
     for (const change of [{}, { wording: "Lesson 101 is about search." }, { surfaces: ["/guides"] }, { surfaces: ["/library/platforms/steam"] }, { sources: ["app/guides/page.tsx"] }]) expect(benReads({ ...base, ...change })).toBeNull();

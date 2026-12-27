@@ -42,7 +42,6 @@
     "guides/whatsapp-settings",
     "guides/windows-pc",
     "guides/youtube-settings",
-    "platforms/ai-chatbots",
     "platforms/apple-screen-time",
     "platforms/broadband-router",
     "platforms/discord",
@@ -63,9 +62,7 @@
     "platforms/youtube",
     "playbooks/age-up-cards",
     "playbooks/critical-thinking",
-    "playbooks/crypto-finance",
     "playbooks/dark-patterns",
-    "playbooks/gambling-loot-boxes",
     "playbooks/privacy-footprint",
     "playbooks/room-by-room",
     "playbooks/screen-time-sleep"
