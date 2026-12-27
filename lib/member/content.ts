@@ -16,10 +16,10 @@ export function getCourses(): Course[] {
 export function getCourse(id: string) { return getCourses().find((course) => course.id === id); }
 export function getTools(): Tool[] { return load<Tool[]>("tools.json"); }
 export function getConversations(): Conversation[] { return load<Conversation[]>("conversations.json"); }
-/** The prepared file stays exactly as delivered. Its two Amazon links used another address for the same help pages. */
+/** The prepared file stays exactly as delivered. Its two Amazon links go to help pages we couldn't open (27 Dec 2026), so they're dropped and the setting is named in words by the source title. */
 export function getAddedGuides(): Guide[] {
   return load<Guide[]>("app-guides.json").map((guide) => ({ ...guide, source: { ...guide.source,
-    url: guide.source.url.replace("https://digprjsurvey.amazon.co.uk/csad/help/node/", "https://www.amazon.co.uk/gp/help/customer/display.html?nodeId=") } }));
+    url: guide.source.url.startsWith("https://digprjsurvey.amazon.co.uk/") ? "" : guide.source.url } }));
 }
 
 export function getMemberSchema(): MemberSchema {

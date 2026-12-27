@@ -45282,8 +45282,7 @@
         "Smartwatches",
         "Other AI apps",
         "AI companions",
-        "Which tablet do they use?",
-        "Kindle e-reader (Amazon’s help)"
+        "Which tablet do they use?"
       ]
     },
     {
@@ -57083,7 +57082,7 @@
     },
     {
       "id": "CLM-429-113",
-      "wording": "Before adding supervision to an existing under-13 account, review Google's account changes and download anything you want to keep.",
+      "wording": "Before adding supervision to an existing account for a child under 13, download anything you want to keep.",
       "sources": [
         "content/platforms/google-family-link.mdx"
       ],
@@ -57091,7 +57090,7 @@
         "/library/platforms/google-family-link"
       ],
       "kind": "sources",
-      "evidence": "Astra's 26 Dec answer on PR 429 at 83f0c51f: B52 J01-14, source https://support.google.com/families/answer/9468477?hl=en-GB (opened 27 Dec: data can be downloaded within 30 days, then lost). Astra's replacement wording, adjusted only to fit the page. Factual fix, 27 Dec 2026. Ben has not read this wording.",
+      "evidence": "Astra's 26 Dec answer on PR 429 at 83f0c51f: B52 J01-14, source https://support.google.com/families/answer/9468477?hl=en-GB (opened 27 Dec: data can be downloaded within 30 days, then lost). Astra's replacement wording, adjusted only to fit the page. Factual fix, 27 Dec 2026. Ben has not read this wording. Reworded again 27 Dec 2026 to match Google's page as re-read by the first-phone thread (lib/first-phone/facts.ts at a91d24c60): adding supervision to an existing under-13 account deletes their YouTube videos, chats, comments, posts, playlists, subscriptions and bought or rented videos; download the data first, so the warning now comes before the step. Source https://support.google.com/families/answer/9468477?hl=en-GB.",
       "scope": "Guide copy describing a third-party app's settings or age rules as at 27 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: members' app guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
@@ -57099,7 +57098,7 @@
     },
     {
       "id": "CLM-429-114",
-      "wording": "Existing YouTube content and other data can be lost.",
+      "wording": "Adding supervision deletes their YouTube videos, chats, comments, posts, playlists, subscriptions, and videos they bought or rented.",
       "sources": [
         "content/platforms/google-family-link.mdx"
       ],
@@ -57107,7 +57106,7 @@
         "/library/platforms/google-family-link"
       ],
       "kind": "sources",
-      "evidence": "Astra's 26 Dec answer on PR 429 at 83f0c51f: B52 J01-14, source https://support.google.com/families/answer/9468477?hl=en-GB (opened 27 Dec: data can be downloaded within 30 days, then lost). Astra's replacement wording, adjusted only to fit the page. Factual fix, 27 Dec 2026. Ben has not read this wording.",
+      "evidence": "Astra's 26 Dec answer on PR 429 at 83f0c51f: B52 J01-14, source https://support.google.com/families/answer/9468477?hl=en-GB (opened 27 Dec: data can be downloaded within 30 days, then lost). Astra's replacement wording, adjusted only to fit the page. Factual fix, 27 Dec 2026. Ben has not read this wording. Reworded again 27 Dec 2026 to match Google's page as re-read by the first-phone thread (lib/first-phone/facts.ts at a91d24c60): adding supervision to an existing under-13 account deletes their YouTube videos, chats, comments, posts, playlists, subscriptions and bought or rented videos; download the data first, so the warning now comes before the step. Source https://support.google.com/families/answer/9468477?hl=en-GB.",
       "scope": "Guide copy describing a third-party app's settings or age rules as at 27 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: members' app guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
