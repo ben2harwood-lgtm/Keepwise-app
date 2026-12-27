@@ -44,9 +44,9 @@ export interface Index { search(question: string, limit?: number): Hit[] }
 export function buildIndex(passages: readonly AskPassage[]): Index {
   const docs = passages.map(p => {
     // Title and heading count once alongside the body, so a question naming the app or device finds its page.
-    // So do a page's search keywords (lib/ask/library.ts ASK_KEYWORDS). None of these can be quoted.
+    // So do a page's extra search terms (lib/ask/library.ts ASK_SEARCH_TERMS). None of these can be quoted.
     const body = new Set(terms(p.text));
-    const tokens = [...terms(p.title), ...terms(p.heading), ...terms((p.keywords ?? []).join(" ")), ...terms(p.text)];
+    const tokens = [...terms(p.title), ...terms(p.heading), ...terms((p.searchTerms ?? []).join(" ")), ...terms(p.text)];
     const tf = new Map<string, number>();
     for (const t of tokens) tf.set(t, (tf.get(t) ?? 0) + 1);
     return { passage: p, tf, length: tokens.length, body };

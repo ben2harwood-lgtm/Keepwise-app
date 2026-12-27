@@ -11,7 +11,7 @@ import { SHARE_METADATA } from "../../lib/search";
 import { generateMetadata } from "../../app/guides/[slug]/page";
 import { GuidePage } from "../../components/guides/GuidePage";
 import { answerOffline } from "../../lib/ask/answer";
-import { ASK_KEYWORDS } from "../../lib/ask/library";
+import { ASK_SEARCH_TERMS } from "../../lib/ask/library";
 
 // The live address, as tests/search-go-live.test.tsx sets it, so the search tags can switch on.
 vi.mock("../../lib/brand", async (importOriginal) => {
@@ -77,18 +77,18 @@ describe("renamed guides", () => {
     expect(guideMetaDescription(guide)).toBe(guide.summary);
   });
 
-  // Ask still finds the renamed guides from the subject words, through server-side keywords only (lib/ask/library.ts).
+  // Ask still finds the renamed guides from the subject words, through server-side search terms only (lib/ask/library.ts).
   it.each([["What are nudify apps?", "ai-photo-apps"], ["What are undress apps?", "ai-photo-apps"]])("Ask: %s cites %s", async (q, slug) => {
     const result = await answerOffline(q);
     expect(result.status).toBe("answer");
     if (result.status === "answer") {
       expect(result.sentences.some(s => s.cite.startsWith(`guide:${slug}#`))).toBe(true);
-      expect(JSON.stringify(result)).not.toContain("keywords");
+      expect(JSON.stringify(result)).not.toContain("searchTerms");
     }
   });
 
-  it("keeps the Ask keywords out of the guide files, so no page or head tag can show them", () => {
-    for (const [slug, words] of Object.entries(ASK_KEYWORDS)) {
+  it("keeps the Ask search terms out of the guide files, so no page or head tag can show them", () => {
+    for (const [slug, words] of Object.entries(ASK_SEARCH_TERMS)) {
       const file = fs.readFileSync(path.join(process.cwd(), "content", "guides", `${slug}.mdx`), "utf8");
       const head = file.slice(0, file.indexOf("\n---", 4));
       for (const word of words) expect(head.toLowerCase()).not.toContain(word.toLowerCase());

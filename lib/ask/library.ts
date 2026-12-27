@@ -25,8 +25,8 @@ export interface AskPassage {
   /** The library's own "last checked" date for that page (YYYY-MM-DD) or "" when none is recorded. */
   checkedOn: string;
   official: AskSource[];
-  /** Extra search words, never quoted or shown (ASK_KEYWORDS). */
-  keywords?: string[];
+  /** Extra search words, never quoted or shown (ASK_SEARCH_TERMS). */
+  searchTerms?: string[];
 }
 
 /**
@@ -35,7 +35,7 @@ export interface AskPassage {
  * only here, on the server, inside the Ask answer route: no page, head tag, link preview or browser file holds them,
  * and citations (citedSources) never include them.
  */
-export const ASK_KEYWORDS: Readonly<Record<string, readonly string[]>> = {
+export const ASK_SEARCH_TERMS: Readonly<Record<string, readonly string[]>> = {
   "ai-photo-apps": ["nudify apps", "undress apps"],
   "picture-help": ["deepfake"],
 };
@@ -113,7 +113,7 @@ export function buildLibrary(): AskPassage[] {
     sections(guide.body).forEach((s, i) => passages.push({
       id: `guide:${guide.slug}#${i + 1}`, kind: "guide", slug: guide.slug, title: guide.title, heading: s.heading,
       text: s.text, url: `/guides/${guide.slug}`, checkedOn: guide.updatedAt, official,
-      ...(ASK_KEYWORDS[guide.slug] && { keywords: [...ASK_KEYWORDS[guide.slug]] }),
+      ...(ASK_SEARCH_TERMS[guide.slug] && { searchTerms: [...ASK_SEARCH_TERMS[guide.slug]] }),
     }));
   }
   for (const platform of byType("platform")) {
