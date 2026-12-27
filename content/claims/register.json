@@ -52230,7 +52230,7 @@
     },
     {
       "id": "CLM-6181",
-      "wording": "Agree where devices stay overnight, outside bedrooms if you can, for the adults' devices too.",
+      "wording": "Agree where devices stay overnight: in one place outside bedrooms if you can, for the adults' devices too.",
       "sources": [
         "content/guides/screen-time-agreement.mdx"
       ],
@@ -52238,7 +52238,7 @@
         "/guides/screen-time-agreement"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Sources: https://www.london-fire.gov.uk/safety/the-home/electrical-items/batteries-and-chargers/ Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Sources: https://www.london-fire.gov.uk/safety/the-home/electrical-items/batteries-and-chargers/ Ben has not checked it yet. Reworded 26 Dec 2026 (free guides, after Astra's 26 Dec answers, coordinator 27 Dec: no overnight charging): own words matching first-phone; London Fire Brigade page opened 27 Dec; source https://www.london-fire.gov.uk/safety/the-home/electrical-items/batteries-and-chargers/. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -52246,7 +52246,7 @@
     },
     {
       "id": "CLM-6182",
-      "wording": "Charge them uncovered while someone is awake and unplug them when full:",
+      "wording": "Charge them uncovered earlier in the evening, while someone is awake, and unplug them before bed:",
       "sources": [
         "content/guides/screen-time-agreement.mdx"
       ],
@@ -52254,7 +52254,7 @@
         "/guides/screen-time-agreement"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Sources: https://www.london-fire.gov.uk/safety/the-home/electrical-items/batteries-and-chargers/ Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Sources: https://www.london-fire.gov.uk/safety/the-home/electrical-items/batteries-and-chargers/ Ben has not checked it yet. Reworded 26 Dec 2026 (free guides, after Astra's 26 Dec answers, coordinator 27 Dec: no overnight charging): own words matching first-phone; London Fire Brigade page opened 27 Dec; source https://www.london-fire.gov.uk/safety/the-home/electrical-items/batteries-and-chargers/. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -52262,7 +52262,7 @@
     },
     {
       "id": "CLM-6183",
-      "wording": "Write down exceptions for health, access and calling for help.",
+      "wording": "Write down exceptions for health and access.",
       "sources": [
         "content/guides/screen-time-agreement.mdx"
       ],
@@ -52270,7 +52270,7 @@
         "/guides/screen-time-agreement"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Sources: https://www.gov.uk/government/publications/uk-cmo-commentary-on-screen-time-and-social-media-map-of-reviews Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Sources: https://www.gov.uk/government/publications/uk-cmo-commentary-on-screen-time-and-social-media-map-of-reviews Ben has not checked it yet. Reworded 26 Dec 2026 (free guides, after Astra's 26 Dec answers, coordinator 27 Dec: no overnight charging): own words matching first-phone; London Fire Brigade page opened 27 Dec; source https://www.london-fire.gov.uk/safety/the-home/electrical-items/batteries-and-chargers/. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -52550,7 +52550,7 @@
     },
     {
       "id": "CLM-6262",
-      "wording": "Choose a time to charge it while someone is awake.",
+      "wording": "Charge it earlier in the evening, while someone is awake, and take it off the charger before bed.",
       "sources": [
         "content/guides/smartwatches.mdx"
       ],
@@ -52558,7 +52558,7 @@
         "/guides/smartwatches"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Sources: https://www.london-fire.gov.uk/safety/the-home/electrical-items/batteries-and-chargers/ Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 4 review. Sources: https://www.london-fire.gov.uk/safety/the-home/electrical-items/batteries-and-chargers/ Ben has not checked it yet. Reworded 26 Dec 2026 (free guides, after Astra's 26 Dec answers, coordinator 27 Dec: no overnight charging): own words matching first-phone; London Fire Brigade page opened 27 Dec; source https://www.london-fire.gov.uk/safety/the-home/electrical-items/batteries-and-chargers/. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -60627,6 +60627,22 @@
       ],
       "kind": "sources",
       "evidence": "Added 26 Dec 2026 (free guides, after Astra's 26 Dec answers, B60 J05-22; coordinator 27 Dec): link label, registered like CLM-7639; source https://support.google.com/families/answer/10495678?hl=en-GB. Ben has not read this wording.",
+      "scope": "Guide copy describing third-party settings, UK rules or where to get help as at 26 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: free guides from the answer-bank review (PR 430)",
+      "status": "pending-ben",
+      "withdrawWhen": "The app maker, regulator or service changes the setting, rule or wording this relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-430-311",
+      "wording": "Your child must still be able to reach a phone at night to get help.",
+      "sources": [
+        "content/guides/screen-time-agreement.mdx"
+      ],
+      "surfaces": [
+        "/guides/screen-time-agreement"
+      ],
+      "kind": "sources",
+      "evidence": "Added 26 Dec 2026 (free guides, after Astra's 26 Dec answers, coordinator 27 Dec: no overnight charging): own words matching first-phone; London Fire Brigade page opened 27 Dec; source https://www.london-fire.gov.uk/safety/the-home/electrical-items/batteries-and-chargers/. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings, UK rules or where to get help as at 26 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: free guides from the answer-bank review (PR 430)",
       "status": "pending-ben",
