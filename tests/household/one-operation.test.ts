@@ -1,0 +1,86 @@
+// One sign-out or deletion is one record, for one adult and one press (Astra R73, 28 Dec). Nothing else clears a plan.
+import { IDBFactory } from "fake-indexeddb";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { answersPress, beginLeaving, beginSignOut, beginSignOutEverywhere, CHECK_MS, LEAVING_KEY, openBrowser, OWNER_KEY, PENDING_KEY, PENDING_MS } from "../../lib/household/browser-privacy";
+import { MEMBER_KEY } from "../../lib/member/state";
+import * as sync from "../../lib/sync/client";
+
+const adult = (owner: string, life = 3_600_000) => ({ owner, backup: btoa(owner.repeat(32)), expires: Date.now() + life });
+const choose = vi.fn(async () => "attach" as const);
+const visit = (id: string | null, left = false) => openBrowser(async () => id ? adult(id) : null, choose, left);
+const plan = () => window.localStorage.getItem(MEMBER_KEY);
+const own = () => JSON.parse(window.sessionStorage.getItem(LEAVING_KEY)!) as { press: string };
+const storage = () => {
+  const map = new Map<string, string>();
+  return {
+    get length() { return map.size; }, key: (i: number) => [...map.keys()][i] ?? null,
+    getItem: (key: string) => map.get(key) ?? null,
+    setItem: (key: string, value: string) => { map.set(key, value); }, removeItem: (key: string) => { map.delete(key); },
+  };
+};
+/** Turns of the Web Lock, held back until the test lets one through. */
+let turn: () => Promise<void>;
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ["Date", "setTimeout", "clearTimeout"] });
+  vi.stubGlobal("window", { dispatchEvent: () => true, localStorage: storage(), sessionStorage: storage() });
+  vi.stubGlobal("indexedDB", new IDBFactory());
+  turn = async () => {};
+  vi.stubGlobal("navigator", { userAgent: "Safari", onLine: true, locks: { request: async (_: string, run: () => unknown) => { await turn(); return run(); } } });
+  choose.mockReset().mockResolvedValue("attach");
+});
+afterEach(() => { vi.useRealTimers(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
+/** Timers and the module imports behind them. */
+const settle = async (ms = 0) => { await vi.advanceTimersByTimeAsync(ms); await new Promise(resolve => setImmediate(resolve)); await vi.advanceTimersByTimeAsync(0); };
+
+it.each([["sign out", beginSignOut], ["sign out everywhere", beginSignOutEverywhere], ["deletion", beginLeaving]])(
+  "keeps a new tab locked while a %s is on its way, then gives the plan back if it failed (J01-3)", async (_, begin) => {
+    await visit("a"); window.localStorage.setItem(MEMBER_KEY, "mine");
+    begin();
+    let opened: unknown;
+    void visit("a").then(account => { opened = account; });
+    await settle(PENDING_MS - 3_000);
+    expect(opened).toBeUndefined(); expect(plan()).toBe("mine");
+    await settle(5_000);
+    expect(opened).toMatchObject({ owner: "a" }); expect(plan()).toBe("mine");
+    expect(window.localStorage.getItem(PENDING_KEY)).toBeNull();
+  });
+it("clears nothing when a sign-out failed and the hour later runs out (J01-3)", async () => {
+  await visit("a"); window.localStorage.setItem(MEMBER_KEY, "mine");
+  beginSignOut();
+  await settle(PENDING_MS);
+  expect(await visit(null)).toBe("expired"); expect(plan()).toBe("mine");
+});
+it("takes only the answer to the same press, the same kind and the same adult (J01-2, J01-6)", async () => {
+  await visit("a");
+  beginSignOutEverywhere();
+  const { press } = own();
+  expect(answersPress("everywhere", press, "a")).toBe(true);
+  for (const [type, value, whose] of [["delete", press, "a"], ["sign-out", press, "a"], ["everywhere", press, "b"], ["everywhere", press, null], ["everywhere", "f".repeat(32), "a"], ["everywhere", null, "a"]] as const)
+    expect(answersPress(type, value, whose)).toBe(false);
+  await settle(11 * 60_000); // Abandoned.
+  expect(answersPress("everywhere", press, "a")).toBe(false);
+});
+it("asks whose choices they are when they were saved while waiting for the lock (J01-5)", async () => {
+  turn = async () => { turn = async () => {}; window.localStorage.setItem(MEMBER_KEY, "somebody's"); };
+  choose.mockImplementation(async () => { expect(window.localStorage.getItem(OWNER_KEY)).toBeNull(); return "attach"; });
+  await visit("b");
+  expect(choose).toHaveBeenCalledTimes(1);
+  expect(window.localStorage.getItem(OWNER_KEY)).toBe("b");
+});
+it("clears nothing for an adult whose sign-in ended while waiting for the lock (J01-7)", async () => {
+  await visit("a"); window.localStorage.setItem(MEMBER_KEY, "mine");
+  turn = async () => { vi.setSystemTime(Date.now() + 10_000); };
+  await expect(openBrowser(async () => adult("b", 5_000), choose)).rejects.toThrow();
+  expect(plan()).toBe("mine"); expect(window.localStorage.getItem(OWNER_KEY)).toBe("a");
+});
+it("stops a clear that has run out of time before it removes anything (J01-7)", async () => {
+  await visit("a"); window.localStorage.setItem(MEMBER_KEY, "mine");
+  let answer!: (state: "private") => void;
+  vi.spyOn(sync, "markClearedHere").mockImplementationOnce(() => new Promise(resolve => { answer = resolve; }));
+  const late = expect(visit("b")).rejects.toThrow();
+  await settle(); await settle();
+  await settle(CHECK_MS); await late;
+  answer("private");
+  await settle();
+  expect(plan()).toBe("mine");
+});

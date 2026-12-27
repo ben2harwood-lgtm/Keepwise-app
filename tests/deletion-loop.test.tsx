@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import Page from "../app/account/delete/page";
 import { POST } from "../app/auth/delete-account/route";
 import { serve as middleware } from "../middleware";
+import { adultTag } from "../lib/household/adult-tag";
 import { freshForDeletion } from "../lib/account-erasure";
 
 const mocks = vi.hoisted(() => ({ db: vi.fn(), cancel: vi.fn(), session: vi.fn() }));
@@ -35,7 +36,7 @@ afterEach(() => { vi.unstubAllEnvs(); vi.clearAllMocks(); });
 const page = async () => renderToStaticMarkup(await Page({}));
 const submit = (confirm: string, extra = {}) => POST(new NextRequest(origin + "/auth/delete-account", {
   method: "POST", headers: { origin, "content-type": "application/x-www-form-urlencoded" },
-  body: new URLSearchParams({ confirm, ...extra }),
+  body: new URLSearchParams({ confirm, owner: adultTag(user.id), ...extra }),
 }));
 
 for (const ua of ["Safari", "KeepWiseApp/1 (ios)", "KeepWiseApp/1 (android)"]) {
@@ -130,4 +131,12 @@ it("does not show destructive controls on a stale sign-in and offers email reaut
   const signIn = renderToStaticMarkup(await SignIn({ searchParams: Promise.resolve({ next: "/account/delete" }) }));
   expect(signIn).toContain('action="/auth/request"');
   expect(signIn).toContain('name="next" value="/account/delete"');
+});
+
+it("changes nothing for an adult the page was not made for (R73 J01-2)", async () => {
+  for (const [confirm, extra] of [["delete", {}], ["queue", { period }], ["end-now", {}], ["unqueue", {}]] as const) {
+    for (const owner of [adultTag("someone-else"), ""]) expect((await submit(confirm, { ...extra, owner })).headers.get("location")).toBe(origin + "/account/delete?state=confirm");
+  }
+  expect(rpc).not.toHaveBeenCalled(); expect(mocks.cancel).not.toHaveBeenCalled();
+  expect(await page()).toContain(`name="owner" value="${adultTag(user.id)}"`);
 });

@@ -2,6 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { AccessUser } from "../../../lib/access";
 import { NextRequest, NextResponse } from "next/server";
 import { getAdultSession, getAuthClient, verifyProviderIdentity } from "../../../lib/auth/session";
+import { adultTag } from "../../../lib/household/adult-tag";
 import { getDb } from "../../../lib/db";
 import { canEndNow, memberSubscription } from "../../../lib/billing/membership-account";
 import { requestCancellation } from "../../../lib/notices/acknowledgement";
@@ -42,9 +43,12 @@ export async function POST(request: NextRequest) {
   try {
     const form = await readAuthForm(request);
     const action = form.get("confirm");
-    const keys = [...form.keys()];
+    // Whose page this was, and the press made in the tab that asked (components/household/BrowserBoundary.tsx).
+    const [owner, press] = [form.get("owner"), form.get("press")];
+    const keys = [...form.keys()].filter(key => key !== "owner" && key !== "press");
     if (!action || !["delete", "queue", "unqueue", "end-now"].includes(action) ||
         (action === "queue" ? keys.length !== 2 || !form.has("period") : keys.length !== 1)) return back("confirm");
+    let adultHere = "";
     const db = getDb();
     if (!db) return back("retry");
     // The retry receipt is issued only after a freshly verified adult requests erasure.
@@ -54,6 +58,9 @@ export async function POST(request: NextRequest) {
         (!receipt && (session.status === "expired" || session.status === "absent")))) return reauthenticate();
     if (session.status === "authenticated") {
       const adult = session.user.id;
+      // Another adult may have signed in here since the page was made. Nothing of theirs changes (R73 J01-2).
+      if (owner !== adultTag(adult)) return back("confirm");
+      adultHere = `&adult=${encodeURIComponent(owner)}`;
       if (action === "unqueue") {
         const result = await db.rpc("kwe_cancel_deletion", { adult });
         return back(!result.error && result.data === true ? "cancelled" : "held");
@@ -90,7 +97,7 @@ export async function POST(request: NextRequest) {
       receipt = expected;
     }
     await finishErasure(db, receipt!);
-    const response = back("done");
+    const response = back(`done${press && /^[a-f0-9]{32}$/.test(press) ? `&press=${press}${adultHere}` : ""}`);
     clearSession(response);
     clearFlow(response);
     // Keep the opaque completed receipt briefly so a repeated POST is harmless.

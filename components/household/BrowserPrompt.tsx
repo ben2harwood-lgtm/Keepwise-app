@@ -1,8 +1,11 @@
 import React from "react";
 import { ClearSavedChoices, saysStillSignedIn, StillSignedIn } from "./ClearSavedChoices";
+import type { GateWords } from "../../lib/household/gate-words";
 import type { Choice } from "../../lib/household/browser-privacy";
 
 export default function BrowserPrompt({ choose }: {
+  /** Only for the screen shown when this one can't be loaded. */
+  words?: GateWords;
   choose: ((answer: Choice) => void) | null;
 }) {
   return <main className="section"><div className="container narrow">

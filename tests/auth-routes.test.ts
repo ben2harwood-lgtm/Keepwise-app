@@ -5,7 +5,7 @@ import { ERASURE_COOKIE } from "../lib/account-erasure";
 
 const mocks = vi.hoisted(() => ({
   getAuthClient: vi.fn(), verifyProviderIdentity: vi.fn(), ensureAdultIdentity: vi.fn(),
-  identityStore: vi.fn(), revokeProviderSession: vi.fn(), getDb: vi.fn(),
+  identityStore: vi.fn(), revokeProviderSession: vi.fn(), tokenAdult: vi.fn(), getDb: vi.fn(),
   signInWithOtp: vi.fn(), verifyOtp: vi.fn(),
 }));
 vi.mock("../lib/auth/session", () => mocks);
@@ -14,10 +14,13 @@ import { POST as requestLink } from "../app/auth/request/route";
 import { GET as callback } from "../app/auth/callback/route";
 import { POST as signOut } from "../app/auth/sign-out/route";
 import { POST as signOutEverywhere } from "../app/auth/sign-out-everywhere/route";
+import { adultTag } from "../lib/household/adult-tag";
 import { KEEP_COOKIE, KEPT_COOKIE, RENEW_COOKIE } from "../lib/auth/renewal";
 import { POST as typeCode } from "../app/auth/code/route";
 
 const ORIGIN = "https://keepwise.example";
+/** As the account page's forms carry it: the adult the page was made for. */
+const OWNER = `owner=${encodeURIComponent(adultTag("app-adult"))}`;
 const NONCE = "a".repeat(64);
 const HASH = "b".repeat(64);
 const NOW = Date.parse("2026-10-31T09:00:00Z");
@@ -44,6 +47,7 @@ beforeEach(() => {
   mocks.verifyProviderIdentity.mockResolvedValue({ id: "verified-adult", email: "adult@example.test" });
   mocks.ensureAdultIdentity.mockResolvedValue({ id: "app-adult", auth_subject: "verified-adult" });
   mocks.revokeProviderSession.mockResolvedValue(undefined);
+  mocks.tokenAdult.mockResolvedValue("app-adult");
 });
 afterEach(() => { vi.useRealTimers(); vi.unstubAllEnvs(); });
 
@@ -283,28 +287,44 @@ describe("sign out", () => {
   it("signs out everywhere only when the provider confirms it", async () => {
     vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "made-up-service-key");
     mocks.revokeProviderSession.mockResolvedValueOnce(false);
-    const failed = await signOutEverywhere(post("/auth/sign-out-everywhere"));
+    const failed = await signOutEverywhere(post("/auth/sign-out-everywhere", OWNER));
     expect(failed.headers.get("location")).toBe(`${ORIGIN}/account?result=still-signed-in`);
     expect(failed.headers.get("set-cookie")).toBeNull();
     mocks.revokeProviderSession.mockResolvedValueOnce(true);
     const press = "0123456789abcdef".repeat(2);
-    const done = await signOutEverywhere(post("/auth/sign-out-everywhere", `press=${press}`));
+    const done = await signOutEverywhere(post("/auth/sign-out-everywhere", `${OWNER}&press=${press}`));
     expect(mocks.revokeProviderSession).toHaveBeenLastCalledWith(TOKEN, "global");
     const landed = new URL(done.headers.get("location")!);
-    expect(landed.pathname + landed.search).toBe(`/sign-in?signed_out=everywhere&press=${press}`);
+    expect(landed.pathname + landed.search).toBe(`/sign-in?signed_out=everywhere&press=${press}&adult=${encodeURIComponent(adultTag("app-adult"))}`);
     // Anything else in that field is dropped, and with no sign-in here nothing has been ended (A05 J03-5, A06 J01-4).
     for (const body of ["", "press=x%26next%3Dhttps://evil.test"]) {
       mocks.revokeProviderSession.mockResolvedValueOnce(true);
-      expect((await signOutEverywhere(post("/auth/sign-out-everywhere", body))).headers.get("location")).toBe(`${ORIGIN}/sign-in?signed_out=everywhere`);
+      expect((await signOutEverywhere(post("/auth/sign-out-everywhere", `${OWNER}&${body}`))).headers.get("location")).toBe(`${ORIGIN}/sign-in?signed_out=everywhere`);
     }
     const nobody = new NextRequest(`${ORIGIN}/auth/sign-out-everywhere`, { method: "POST", headers: { origin: ORIGIN } });
     expect((await signOutEverywhere(nobody)).headers.get("location")).toBe(`${ORIGIN}/sign-in?reason=still-signed-in&next=/account`);
     expect(done.cookies.get(SESSION_COOKIE)?.maxAge).toBe(0); expect(done.cookies.get(RENEW_COOKIE)?.maxAge).toBe(0); expect(done.cookies.get(KEPT_COOKIE)?.maxAge).toBe(0);
     expect((await signOutEverywhere(post("/auth/sign-out-everywhere", "", "https://evil.test"))).status).toBe(403);
   });
+  it("never signs out an adult the page was not made for (R73 J01-2)", async () => {
+    mocks.revokeProviderSession.mockResolvedValue(true);
+    mocks.tokenAdult.mockResolvedValue("app-other");
+    for (const body of [OWNER, ""]) {
+      const everywhere = await signOutEverywhere(post("/auth/sign-out-everywhere", body));
+      expect(everywhere.headers.get("location")).toBe(`${ORIGIN}/account?result=still-signed-in`);
+      expect(everywhere.headers.get("set-cookie")).toBeNull();
+    }
+    const here = await signOut(post("/auth/sign-out", OWNER));
+    expect(here.headers.get("location")).toBe(`${ORIGIN}/sign-in`); expect(here.headers.get("set-cookie")).toBeNull();
+    mocks.tokenAdult.mockRejectedValue(new Error("auth_unavailable"));
+    expect((await signOutEverywhere(post("/auth/sign-out-everywhere", OWNER))).headers.get("location")).toBe(`${ORIGIN}/account?result=still-signed-in`);
+    expect(mocks.revokeProviderSession).not.toHaveBeenCalled();
+    // Clearing this browser never waits for a provider that is down.
+    expect((await signOut(post("/auth/sign-out", `${OWNER}&press=${"c".repeat(32)}`))).headers.get("location")).toBe(`${ORIGIN}/sign-in?signed_out=1&press=${"c".repeat(32)}`);
+  });
   describe("after the hour is over, with only the renewal cookie left", () => {
     const FRESH = `header.${Buffer.from(JSON.stringify({ exp: NOW / 1000 + 3600, amr: [{ method: "otp", timestamp: NOW / 1000 - 7200 }] })).toString("base64url")}.signature`;
-    const kept = (path: string) => new NextRequest(`${ORIGIN}${path}`, { method: "POST", headers: { origin: ORIGIN, cookie: `${RENEW_COOKIE}=${"0123456789abcdef".repeat(2)}.renew-token` } });
+    const kept = (path: string) => new NextRequest(`${ORIGIN}${path}`, { method: "POST", body: OWNER, headers: { origin: ORIGIN, "content-type": "application/x-www-form-urlencoded", cookie: `${RENEW_COOKIE}=${"0123456789abcdef".repeat(2)}.renew-token` } });
     const provider = (status: number) => vi.stubGlobal("fetch", vi.fn(async () =>
       new Response(JSON.stringify({ access_token: FRESH, refresh_token: "next-renew-token" }), { status })));
     beforeEach(() => { vi.stubEnv("SUPABASE_URL", "https://supabase.example"); vi.stubEnv("SUPABASE_ANON_KEY", "sb_publishable_synthetic"); });

@@ -858,3 +858,8 @@ html:not([data-app="1"]) [data-kw-app-only] { display: none !important; }
 /* Saving and printing in the apps (brief A8): hidden unless the native bridge says it can (components/FileSupport). */
 html[data-app="1"]:not([data-files-save="1"]) [data-kw-save],
 html[data-app="1"]:not([data-files-print="1"]) [data-kw-print] { display: none !important; }
+
+/* What the server made for one adult stays hidden until the browser check says they are still the one signed in
+   (components/household/AdultPage.tsx). Without scripts nothing would ever show it, and the page has just been made. */
+[data-kw-checking] [data-kw-adult] { visibility: hidden; }
+@media (scripting: none) { [data-kw-checking] [data-kw-adult] { visibility: visible; } }

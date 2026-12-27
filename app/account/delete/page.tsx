@@ -13,6 +13,9 @@ import { deletionRollback } from "../../../lib/release";
 import { brand } from "../../../lib/brand";
 import { DELETED_COPIES, DELETION_COPIES, SHARED_COPIES } from "../../../lib/deletion-copies";
 import { PAYMENT_RETENTION } from "../../../lib/payment-retention";
+import { AdultField } from "../../../components/household/AdultField";
+import { AdultPage } from "../../../components/household/AdultPage";
+import { adultTag } from "../../../lib/household/adult-tag";
 import { ScheduledDeletion } from "../ScheduledDeletion";
 
 export const dynamic = "force-dynamic";
@@ -28,13 +31,14 @@ const explanation = <>
   <p>{DELETION_COPIES}</p>
 </>;
 const finishing = <p role="status">We are finishing your cancellation. Try again in a few minutes. <Link prefetch={false} href="/account/delete">Check again</Link></p>;
-const confirm = <form action="/auth/delete-account" method="post">
+const confirm = (adult?: string) => <form action="/auth/delete-account" method="post">{adult && <AdultField id={adult} />}
   <p><label><input type="checkbox" name="confirm" value="delete" required /> I understand and want to permanently delete my account.</label></p>
   <button className="button button-primary" type="submit">Permanently delete my account</button>
 </form>;
 
 async function membershipOptions(session: Awaited<ReturnType<typeof getAdultSession>>, state?: string) {
-  if (session.status !== "authenticated") return confirm; // Previously accepted receipt only.
+  if (session.status !== "authenticated") return confirm(); // Previously accepted receipt only.
+  const adult = session.user.id;
   const db = getDb();
   if (!db) throw new Error("unavailable");
   const [sub, queue] = await Promise.all([memberSubscription(db, session.user), deletionState(db, session.user.id)]);
@@ -50,21 +54,21 @@ async function membershipOptions(session: Awaited<ReturnType<typeof getAdultSess
       : <p>{membership.message || "You have no membership of your own."}</p>}
     {eligible && <p>For a faster option, <Link prefetch={false} href="/account">ask for a refund</Link> now. You have a payment within the 14-day refund window or an extension. Check how a refund affects your access before confirming.</p>}
     {state === "cancelled" && !queue.due && <p role="status">There is no scheduled deletion for your account.</p>}
-    {queue.due && <ScheduledDeletion due={queue.due} />}
+    {queue.due && <ScheduledDeletion due={queue.due} adult={adult} />}
     {queue.pending || (immediate && state === "ending") ? finishing
       : !fresh ? <p><Link prefetch={false} href="/sign-in?next=/account/delete">Sign in again</Link> to review and confirm deletion within ten minutes.</p>
-      : immediate ? <form action="/auth/delete-account" method="post">
+      : immediate ? <form action="/auth/delete-account" method="post"><AdultField id={adult} />
         <p>Ending now stops access and cancels outstanding invoices. This does not refund earlier payments. Once billing is settled, confirm deletion here.</p>
         <button className="button button-primary" type="submit" name="confirm" value="end-now">End my membership now and continue</button>
       </form>
       : queue.due && running ? null
-      : running ? <form action="/auth/delete-account" method="post">
+      : running ? <form action="/auth/delete-account" method="post"><AdultField id={adult} />
         <p>{!sub.cancelAtPeriodEnd && "This stops renewal. "}You keep access for the rest of your paid period. You can cancel scheduled deletion in Account until it runs.</p>
         <input type="hidden" name="period" value={sub.currentPeriodEnd} />
         <label><input type="checkbox" required name="confirm" value="queue" /> I understand deletion is permanent.</label>
         <button className="button button-primary" type="submit">Delete my account when my membership ends on {ukDay(sub.currentPeriodEnd)}</button>
       </form>
-      : <><p>Access ends straight away. No email is sent.</p>{confirm}</>}
+      : <><p>Access ends straight away. No email is sent.</p>{confirm(adult)}</>}
   </>;
 }
 
@@ -87,7 +91,7 @@ export default async function DeleteAccountPage({ searchParams }: { searchParams
   // Only this address clears the plans saved here, and only after deletion was confirmed in this browser
   // (components/household/BrowserBoundary.tsx), so never say they were cleared anywhere else.
   if (done && state !== "done") redirect("/account/delete?state=done");
-  return <main className={`kw-backdrop ${styles.screen}`}>
+  const content = <main className={`kw-backdrop ${styles.screen}`}>
   <div className="container narrow"><div className="kw-glass">
     <h1 className="page-title">{done ? "Your account has been deleted" : "Delete your KeepWise account"}</h1>
     {!done && covers}
@@ -113,4 +117,5 @@ export default async function DeleteAccountPage({ searchParams }: { searchParams
         <p><Link prefetch={false} href="/library">Return to member area</Link></p>
       </>}
   </div></div></main>;
+  return session.status === "authenticated" ? <AdultPage owner={adultTag(session.user.id)}>{content}</AdultPage> : content;
 }

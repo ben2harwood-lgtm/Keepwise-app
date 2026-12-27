@@ -23,6 +23,8 @@ const nextReact: Plugin = { name: "next-react", setup(b) {
 const tree = `
   import React, { useEffect, useState } from "react";
   import { BrowserGate } from "./components/household/BrowserBoundary";
+  import { AdultPage } from "./components/household/AdultPage";
+  import { SignedOutNotice } from "./components/household/ClearSavedChoices";
   function Busy() {
     const [n, setN] = useState(0);
     useEffect(() => { if (n < 30) setN(n + 1); }, [n]);
@@ -31,8 +33,9 @@ const tree = `
     return React.createElement("p", null, "Header");
   }
   export const tree = () => React.createElement(React.Fragment, null, React.createElement(Busy),
-    React.createElement(BrowserGate, { checkAction: async () => null },
-      React.createElement("main", { id: "held" }, React.createElement("h1", null, "Held page"))));
+    React.createElement(BrowserGate, { checkAction: async () => ({ owner: "a", backup: "key", expires: Date.now() + 3600000 }) },
+      React.createElement(AdultPage, { owner: "a" }, React.createElement("main", { id: "held" }, React.createElement("h1", null, "Held page"),
+        React.createElement(SignedOutNotice, { everywhereLine: null })))));
 `;
 const bundle = async (contents: string, platform: "node" | "browser") => (await build({
   absWorkingDir: root, bundle: true, write: false, platform, format: platform === "node" ? "cjs" : "iife",
@@ -63,7 +66,7 @@ describe.skipIf(!existsSync(chrome))("the saved-choices check keeps the server-r
 
   it("hydrates the held page in place once the check passes, without drawing it again", async () => {
     // Nothing is usable while the check runs.
-    expect(html).toMatch(/<div style="display:contents" inert="">.*<main id="held"><h1>Held page<\/h1><\/main>/);
+    expect(html).toMatch(/<div style="display:contents" inert="" data-kw-checking="true">.*<div data-kw-adult="a"[^>]*><main id="held"><h1>Held page<\/h1><\/main>/);
     for (let i = 0; i < 5; i++) {
       const page = await browser.newPage();
       // A real origin, so the check can use storage as on the site. Nothing leaves the browser.

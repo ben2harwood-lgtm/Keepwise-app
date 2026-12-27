@@ -1,7 +1,7 @@
 // An open page closes when its check runs out, and a plan opened offline is checked once the phone reconnects.
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { OFFLINE_KEY } from "../../lib/household/browser-privacy";
-import { ENDING_MS, RECHECK_MS, RENEW_MS, SEEN_MS, watchSession } from "../../lib/household/session-watch";
+import { ENDING_MS, RECHECK_MS, RENEW_MS, watchSession } from "../../lib/household/session-watch";
 
 // The bound account is covered with the real functions in offline-reconnect.test.ts.
 const [confirm, extend] = vi.hoisted(() => [vi.fn(), vi.fn()]);
@@ -119,14 +119,11 @@ it("closes on waking after its time ran out, when timers stood still", async () 
   const hour = answer();
   const check = vi.fn(async () => hour); // Not renewed: no "Keep me signed in".
   watch(check, "key", HOUR);
-  page.dispatchEvent(new Event("visibilitychange"));
-  expect(reload).not.toHaveBeenCalled();
   vi.setSystemTime(Date.now() + 2 * DAY); // Moves the clock without firing timers.
   page.visibilityState = "hidden";
   page.dispatchEvent(new Event("visibilitychange"));
   expect(reload).not.toHaveBeenCalled();
   page.visibilityState = "visible";
-  expect(check).not.toHaveBeenCalled(); // An online page isn't asked about early.
   page.dispatchEvent(new Event("visibilitychange"));
   expect(covered).toEqual([true]); // Nothing shows while the server is asked.
   await settle();
@@ -154,10 +151,12 @@ it("carries on after a sleep past the end when the kept sign-in renews", async (
 });
 
 it.each([
-  ["another adult, or access that changed", async () => answer(), false],
-  ["no answer", offline, true],
-])("closes at the end, not before, on %s", async (_, check, same) => {
-  extend.mockReturnValue(same);
+  ["another adult, or access that changed", async () => answer()],
+  ["the end confirmed", async () => null],
+])("closes at the end, not before, on %s", async (what, reply) => {
+  extend.mockReturnValue(false);
+  const end = Date.now() + HOUR;
+  const check = async () => what === "the end confirmed" && Date.now() < end ? offline() : reply();
   watch(check, "key", HOUR);
   await vi.advanceTimersByTimeAsync(HOUR - 1);
   expect(reload).not.toHaveBeenCalled();
@@ -179,22 +178,14 @@ it.each([
   watch(check, "key", HOUR);
   page.dispatchEvent(new Event("visibilitychange"));
   await settle();
-  expect(reload).not.toHaveBeenCalled(); // Only just asked.
-  await vi.advanceTimersByTimeAsync(SEEN_MS);
-  page.dispatchEvent(new Event("visibilitychange"));
-  await settle();
   expect(covered).toEqual([true]);
   expect(reload).toHaveBeenCalledTimes(1);
 });
 
-it("keeps the page when it is looked at again and there is no answer, or the same one", async () => {
-  for (const check of [offline, async () => answer()]) {
-    watch(check, "key", HOUR);
-    await vi.advanceTimersByTimeAsync(SEEN_MS);
-    page.dispatchEvent(new Event("visibilitychange"));
-    await settle();
-    stop?.();
-  }
+it("keeps the page when it is looked at again and the answer is the same", async () => {
+  watch(async () => answer(), "key", HOUR);
+  page.dispatchEvent(new Event("visibilitychange"));
+  await settle();
   expect(covered).toEqual([]);
   expect(reload).not.toHaveBeenCalled();
 });
@@ -204,7 +195,9 @@ it("never asks in a loop when the last questions fail (A06 J01-10)", async () =>
   watch(check, "key", HOUR);
   await vi.advanceTimersByTimeAsync(HOUR);
   expect(check).toHaveBeenCalledTimes(4); // 45, 30 and 15 seconds before, and at the end.
-  expect(reload).toHaveBeenCalledTimes(1);
+  await vi.advanceTimersByTimeAsync(HOUR);
+  expect(check).toHaveBeenCalledTimes(7); // Three more, then only when asked.
+  expect(reload).not.toHaveBeenCalled();
 });
 
 it("asks a last time at the end, because a clock running fast asks before the server will renew", async () => {
@@ -260,4 +253,50 @@ it("does nothing after the page has gone", async () => {
   window.dispatchEvent(new Event("online"));
   await vi.advanceTimersByTimeAsync(8 * DAY);
   expect(reload).not.toHaveBeenCalled();
+});
+
+it("asks on every return, however soon (R73 J01-4)", async () => {
+  let session: ReturnType<typeof answer> | null = answer();
+  const check = vi.fn(async () => session);
+  watch(check, "key", HOUR);
+  await vi.advanceTimersByTimeAsync(10_000);
+  session = null; // Signed out on another device.
+  await vi.advanceTimersByTimeAsync(10_000);
+  page.dispatchEvent(new Event("visibilitychange"));
+  expect(covered).toEqual([]); // Agreed: it stays on show while the answer is awaited.
+  await settle();
+  expect(covered).toEqual([true]);
+  expect(reload).toHaveBeenCalledTimes(1);
+});
+it.each([["on return (R73 J01-4)", 90_000], ["at the end (R73 J01-8)", HOUR]])("hides the page when a check fails %s, retries a few times, and gives the same page back", async (_, at) => {
+  let up = false;
+  const check = vi.fn(async () => { if (!up) throw new TypeError("Load failed"); return answer(); });
+  let again: (() => void) | null = null;
+  stop = watchSession({ owner: "a", backup: "key", expires: Date.now() + HOUR }, check, reload as () => void,
+    { cover: (hidden) => covered.push(hidden), offer: (retry) => { again = retry; } });
+  await vi.advanceTimersByTimeAsync(at);
+  page.dispatchEvent(new Event("visibilitychange"));
+  await settle();
+  expect(covered).toEqual([true]); expect(again).toBeTypeOf("function");
+  await vi.advanceTimersByTimeAsync(10 * 60_000);
+  const asked = check.mock.calls.length;
+  await vi.advanceTimersByTimeAsync(10 * 60_000);
+  expect(check).toHaveBeenCalledTimes(asked); // Bounded.
+  expect(reload).not.toHaveBeenCalled();
+  up = true;
+  again!();
+  await settle();
+  expect(covered).toEqual([true, false]); expect(again).toBeNull();
+  expect(reload).not.toHaveBeenCalled();
+});
+it("closes a hidden page once the retry finds another adult or nobody (R73 J01-8)", async () => {
+  for (const found of [null, answer("b")]) {
+    let up = false; reload.mockClear(); stop?.(); covered = [];
+    watch(async () => { if (!up) throw new TypeError("Load failed"); return found; }, "key", HOUR);
+    page.dispatchEvent(new Event("visibilitychange"));
+    await settle();
+    up = true;
+    await vi.advanceTimersByTimeAsync(3_000);
+    expect(covered).toEqual([true]); expect(reload).toHaveBeenCalledTimes(1);
+  }
 });

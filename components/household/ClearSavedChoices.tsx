@@ -2,8 +2,10 @@
 
 import React, { createContext, useContext } from "react";
 
-/** What the browser check found. Set by BrowserBoundary.tsx, and empty until it has passed. */
+/** What the browser check found. Set by BrowserBoundary.tsx, and empty until it has passed and the page is running. */
 export type SignOut = {
+  /** The browser has been checked. Until then nothing is said about signing out (R73 J01-10). */
+  checked?: boolean;
   /** This browser holds an adult's saved plans and nobody is signed in. */
   hidden?: boolean;
   signedIn?: boolean;
@@ -25,8 +27,8 @@ export function StillSignedIn() {
 }
 /** After a sign-out. Nothing when another tab has signed in since. */
 export function SignedOutNotice({ everywhereLine }: { everywhereLine: string | null }) {
-  const { signedIn, everywhere } = useContext(SignOutState);
-  return signedIn ? null : <p className="memo" role="status">{(everywhere && everywhereLine) || "You are signed out on this browser."}</p>;
+  const { checked, signedIn, everywhere } = useContext(SignOutState);
+  return signedIn || !checked ? null : <p className="memo" role="status">{(everywhere && everywhereLine) || "You are signed out on this browser."}</p>;
 }
 
 export function ClearSavedChoices() {

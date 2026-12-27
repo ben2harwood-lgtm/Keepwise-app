@@ -18,10 +18,13 @@ it("says a deletion asked for by email leaves the household plan on every browse
 });
 it("says every sign-in has ended only in the tab that asked, and nothing once someone has signed in (A05 J03-1, J03-4)", () => {
   const says = (state: SignOut, line: string | null = "Ended.") => renderToStaticMarkup(<SignOutState.Provider value={state}><SignedOutNotice everywhereLine={line} /></SignOutState.Provider>);
-  expect(says({ everywhere: true })).toContain("Ended.");
-  expect(says({ everywhere: true }, null)).toContain("You are signed out on this browser.");
-  expect(says({})).toContain("You are signed out on this browser.");
-  expect(says({ signedIn: true, everywhere: true })).toBe("");
+  expect(says({ checked: true, everywhere: true })).toContain("Ended.");
+  expect(says({ checked: true, everywhere: true }, null)).toContain("You are signed out on this browser.");
+  expect(says({ checked: true })).toContain("You are signed out on this browser.");
+  expect(says({ checked: true, signedIn: true, everywhere: true })).toBe("");
+});
+it("says nothing about signing out until the browser has been checked (R73 J01-10)", () => {
+  expect(renderToStaticMarkup(<SignedOutNotice everywhereLine="Ended." />)).toBe("");
 });
 it("warns about another account only while someone's choices are hidden and the words are approved", () => {
   const warns = (hidden: boolean, line: string | false) => renderToStaticMarkup(<SignOutState.Provider value={{ hidden }}><OtherAccountClears line={line} /></SignOutState.Provider>);

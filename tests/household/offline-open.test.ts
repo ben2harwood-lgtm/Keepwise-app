@@ -2,7 +2,7 @@
 // passed, until the window from the last online check ends, and never on a clock wound back past the check.
 import { IDBFactory } from "fake-indexeddb";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { beginSignOut, beginSignOutEverywhere, checkMember, openBrowser, OFFLINE_KEY, OWNER_KEY, PENDING_KEY, PENDING_MS, signOutFailed, verifyAccount } from "../../lib/household/browser-privacy";
+import { beginSignOut, beginSignOutEverywhere, checkMember, openBrowser, OFFLINE_KEY, OWNER_KEY, PENDING_KEY, signOutFailed, verifyAccount } from "../../lib/household/browser-privacy";
 import { OFFLINE_KEPT_WINDOW_MS } from "../../lib/household/offline-window";
 import { updateMember } from "../../lib/member/browser";
 import { MEMBER_KEY } from "../../lib/member/state";
@@ -88,8 +88,8 @@ it.each([
   ["after sign-out started", async () => { beginSignOut(); }],
   ["after Sign out everywhere was pressed", async () => { beginSignOutEverywhere(); }],
   ["after a check that crossed Sign out everywhere", async () => {
-    beginSignOutEverywhere();
-    await openBrowser(async () => adult("a"), choose);
+    // Pressed in another tab while this one was checking.
+    await expect(openBrowser(async () => { beginSignOutEverywhere(); return adult("a"); }, choose)).rejects.toThrow();
   }],
   ["after a signed-out check", async () => { await openBrowser(async () => null, choose, true); }],
   ["after the server says the sign-in expired or was revoked", async () => {
@@ -200,7 +200,7 @@ it("allows offline opening again once Sign out everywhere has failed", async () 
   await openBrowser(async () => adult("a"), choose);
   expect(window.localStorage.getItem(OFFLINE_KEY)).not.toBeNull();
   beginSignOutEverywhere();
-  window.localStorage.setItem(PENDING_KEY, String(Date.now() - PENDING_MS));
+  window.localStorage.setItem(PENDING_KEY, JSON.stringify({ ...JSON.parse(window.localStorage.getItem(PENDING_KEY)!), expires: Date.now() - 1 }));
   await openBrowser(async () => adult("a"), choose);
   expect(window.localStorage.getItem(OFFLINE_KEY)).not.toBeNull();
 });
