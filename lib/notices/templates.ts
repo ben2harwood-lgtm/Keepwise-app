@@ -9,14 +9,14 @@
 import { expectedPence, gbpPence, plans, type Plan } from "../pricing";
 import { giftContract, legal, libraryRequirements, MEMBERSHIP_INCLUDES, paymentMethod, sellerDisclosure, supplyLimits, syncLive } from "../legal";
 import { followingRenewal, cancelDeadlines, underDmcc, startOfUkDay, DMCC_SUBSCRIPTIONS_START } from "../billing/subscription";
-import { GIFT_REFUNDS, GIFT_TERMS } from "../billing/gift";
+import { GIFT_CANCEL_LAW, GIFT_CANCEL_SENT, GIFT_TERMS, giftRefunds } from "../billing/gift";
 import { ukDate } from "../billing/uk-days.mjs";
 import { CANCEL_NOTICE, MINIMUM_COMMITMENT, PRICE_CHANGES, START_NOW_VERSIONS } from "../checkout";
 import { MONTHLY_REMINDERS, yearlyReminderTiming } from "./schedule";
 import { MONTHLY_BILLING, offer } from "../offer";
 import { RECHECK_EMAIL } from "../recheck/copy";
 import { claimSignedOff } from "../trust/claims";
-import { UPGRADE_REFUND_CLAIMS } from "./wording";
+import { giftWordingReady, UPGRADE_REFUND_CLAIMS } from "./wording";
 
 export { followingRenewal };
 export type { Plan } from "../pricing";
@@ -343,26 +343,32 @@ export function purchaseConfirmation(f: ConfirmationFacts): Rendered {
  * never carries the code or a release date: the copy saved on the gift page still sets that date and closes the refund.
  */
 export function giftPurchaseConfirmation(f: { origin: string; reference: string; pence: number; paidAt: Date;
+  /** When the buyer asked for it at checkout. It can be the day before the money was taken. */
+  orderedAt?: Date;
   /** End of the refund window counted from payment alone (exclusive). Saving the copy later only makes it longer. */
   refundUntil: Date; asOf: Date }): Rendered {
   const paid = ukDay(f.paidAt); const price = gbpPence(f.pence); const contract = giftContract();
+  const ready = giftWordingReady();
   const until = f.refundUntil > f.asOf ? ` That is at least until the end of ${ukDay(new Date(f.refundUntil.getTime() - 1))} (UK time).` : "";
   return render("Your KeepWise gift: confirmation and what to do next", "Your gift purchase is confirmed", [
     { p: `Thank you. You paid ${price} on ${paid} for a year of KeepWise to give to another household. It is a single payment and it does not renew. Reference: ${f.reference}.`, strong: true },
     { p: "What to do next: open your gift page and choose “Save gift confirmation”. The gift stays locked until you do. The file you save shows the day the code will be ready.", strong: true },
+    ...(ready ? [{ p: "Once the file has arrived, choose “I have my gift confirmation” on the same page. If the download fails, choose “Save gift confirmation” again to retrieve your copy." }] : []),
     { link: `${f.origin}/gift`, label: "Open your gift page" },
     { p: "This email does not contain the gift code. Once the gift unlocks, download the code from your gift page and give it privately to an adult parent or carer." },
-    { p: contract.service },
+    ...contract.service.split("\n\n").map(p => ({ p })),
     { p: `How the gift works: ${GIFT_TERMS}` },
     { p: "Your right to cancel", strong: true },
     { p: `You can cancel without giving a reason and get the whole ${price} back while the gift is locked.${until}`, strong: true },
-    { p: GIFT_REFUNDS },
-    { p: `How to cancel: choose “Refund this unused gift” on your gift page, or tell us clearly that you want to cancel, by email to ${legal.supportEmail} or by post to ${legal.name}, ${legal.address}. You can use the form below, but you don't have to.` },
-    { p: `Model cancellation form. To ${legal.name}, ${legal.address}, ${legal.supportEmail}: I hereby give notice that I cancel my contract for the supply of the following service: KeepWise gift membership. Ordered on: ${paid}. Reference: ${f.reference}. Name: ______. Address: ______. Signature (only if you send this form on paper): ______. Date: ______.` },
+    ...(ready ? [{ p: GIFT_CANCEL_LAW }] : []),
+    { p: giftRefunds() },
+    { p: `How to cancel: choose “Refund this unused gift” on your gift page, or tell us clearly that you want to cancel, by email to ${legal.supportEmail} or by post to ${legal.name}, ${legal.address}. You can use the form below, but you don't have to.${ready ? ` ${GIFT_CANCEL_SENT}` : ""}` },
+    { p: `Model cancellation form. To ${legal.name}, ${legal.address}, ${legal.supportEmail}: I hereby give notice that I cancel my contract for the supply of the following service: KeepWise gift membership. Ordered on: ${ukDay(f.orderedAt ?? f.paidAt)}. Reference: ${f.reference}. Name: ______. Address: ______. Signature (only if you send this form on paper): ______. Date: ______.` },
     { p: contract.complaints },
     { link: `${f.origin}/terms#cancelling`, label: "Full cancellation and refund terms" },
     { link: `${f.origin}/terms#consumer-rights`, label: "Your consumer rights" },
-  ], footer("We send this email because you have just bought a KeepWise gift. Please keep it: it confirms your contract and your right to cancel."));
+  ], footer(ready ? `We send this email because you bought a KeepWise gift on ${paid}. Please keep it as your purchase record.`
+    : "We send this email because you have just bought a KeepWise gift. Please keep it: it confirms your contract and your right to cancel."));
 }
 
 /** A declined renewal: how to pay, or stop owing it. Sent apart from the notice of the 14 days (lib/notices/job.ts). */
@@ -420,7 +426,8 @@ export function giftCancelled(f: { reference: string; askedAt: Date; pence: numb
   if (f.pence === null) throw new Error("notices_refund_amount");
   return render("KeepWise: your gift is cancelled", "We received your cancellation", [
     { p: `On ${ukDay(f.askedAt)} you asked us to cancel your KeepWise gift. Reference: ${f.reference}. The gift code can’t be used.`, strong: true },
-    { p: `We are refunding the full ${gbpPence(f.pence)} to the card you paid with. Once issued, refunds usually take 5 to 10 working days to arrive.` },
+    { p: giftWordingReady() ? `We have accepted your request for a full refund of ${gbpPence(f.pence)} to your original card. This email confirms your request. Once issued, refunds usually take 5 to 10 working days to appear.`
+      : `We are refunding the full ${gbpPence(f.pence)} to the card you paid with. Once issued, refunds usually take 5 to 10 working days to arrive.` },
   ], footer("Please keep this email as a record of your cancellation."));
 }
 

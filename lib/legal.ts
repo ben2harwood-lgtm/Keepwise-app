@@ -10,6 +10,7 @@ import { approved as groupApproved } from "./household/copy";
 import { checkoutOpenNow } from "./checkout";
 import { getDb } from "./db";
 import { senderSettings } from "./notices/provider";
+import { giftWordingReady } from "./notices/wording";
 import { PRIVACY_VERIFICATION, VERIFIED_DATABASE, VERIFIED_EMAIL_SENDER, VERIFIED_HOST, verificationComplete, type NoticeScope } from "./privacy-verification";
 import { syncLive as sharingLive, syncDisclosed } from "./sync/switch";
 
@@ -56,9 +57,17 @@ export const sellerDisclosure = companyDisclosure(legal.supportEmail);
 /** What the membership is, as terms s2 sells it. A test checks it matches the terms. */
 export const MEMBERSHIP_INCLUDES = "One membership for your household. It opens the member library: a first-phone plan made from your answers, with set-up steps for iPhone and Android that link to Apple's and Google's own instructions; a printable pack with a checklist, a family agreement, conversation openers and a re-check date; guides to apps, games and devices; short parent courses and practice conversations with fictional replies; household tools and a household planner; guides to common risks; and dated updates on what has changed. Updates to your plan are included while you are a member.";
 
+/** The same membership as MEMBERSHIP_INCLUDES, told to a buyer who is giving it away. Change both together. */
+const GIFT_INCLUDES = "The recipient gets one membership for their household. It opens the member library: a first-phone plan made from their answers, with set-up steps for iPhone and Android that link to Apple's and Google's own instructions; a printable pack with a checklist, a family agreement, conversation openers and a re-check date; guides to apps, games and devices; short parent courses and practice conversations with fictional replies; household tools and a household planner; guides to common risks; and dated updates on what has changed. Updates to their plan are included while their membership lasts.";
+const GIFT_REQUIREMENTS = "The recipient needs an up-to-date web browser and an internet connection to use the library, and access to their email for sign-in codes.";
+const GIFT_STORAGE = "The recipient’s answers, plan and progress are stored in their browser on the device they use. Clearing that browser’s data can delete them. We cannot recover them. They should print or download any plan they want to keep.";
+const GIFT_SHARED = " The exception is the household plan, if they choose to share it with other adults in their household: it is locked on their device and shared through our servers, as our privacy notice explains.";
+
 /** What a gift buyer's contract says beyond the gift rules, in the saved copy (lib/billing/gift.ts) and the email. */
 export const giftContract = () => ({
-  service: `What the recipient gets: ${MEMBERSHIP_INCLUDES} ${paymentMethod} ${supplyLimits} ${libraryRequirements}`,
+  service: giftWordingReady()
+    ? `${GIFT_INCLUDES} ${paymentMethod} ${supplyLimits} ${GIFT_REQUIREMENTS}\n\n${GIFT_STORAGE}${syncLive() ? GIFT_SHARED : ""}`
+    : `What the recipient gets: ${MEMBERSHIP_INCLUDES} ${paymentMethod} ${supplyLimits} ${libraryRequirements}`,
   complaints: `Complaints: if something is wrong, email ${legal.supportEmail} and tell us what happened. We will look into it and reply. If our content is wrong or does not work properly, we will put it right, or give you some or all of your money back, as UK consumer law provides.`,
 });
 // The same supply conditions appear before payment and in the buyer's saved copy.

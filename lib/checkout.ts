@@ -1,4 +1,4 @@
-import { SUBSCRIPTION_BILLING_READY } from "./account-release.mjs";
+import { GIFT_SALES_READY, SUBSCRIPTION_BILLING_READY } from "./account-release.mjs";
 import { appOrigin } from "./auth/policy";
 import { configuredHost, LIVE_HOST, siteHost } from "./holding";
 import { MONTHLY_REMINDERS, yearlyReminderTiming } from "./notices/schedule";
@@ -52,7 +52,7 @@ export interface CheckoutIo {
 }
 /** Redirect only after durable session binding. The native adapter verifies provider mode and terms. */
 export async function prepareCheckout(tier: BillingTier, io: CheckoutIo, startWording = startNowWording().version, now = new Date(), plan: Plan = "family-year"): Promise<string> {
-  if (tier === "gift" && !SUBSCRIPTION_BILLING_READY) throw new Error("checkout_denied");
+  if (tier === "gift" && !(SUBSCRIPTION_BILLING_READY && GIFT_SALES_READY)) throw new Error("checkout_denied");
   // The tick must be in the wording in force now (startNowWording), and the checkout must close before the contract
   // rules change at the next boundary (checkoutOpenNow), so a buyer always pays under the words they were shown.
   if (!isOfferedPlan(plan)) throw new Error("checkout_denied");
@@ -156,7 +156,7 @@ export function databaseCheckoutIo(db: SupabaseClient, adult: AccessUser,
 }
 
 /** Live sales stay closed pending the 8 January readiness review (lib/account-release.mjs). */
-export { SUBSCRIPTION_BILLING_READY };
+export { GIFT_SALES_READY, SUBSCRIPTION_BILLING_READY };
 const isLiveHost = (host: string) => host === LIVE_HOST || host === `www.${LIVE_HOST}`;
 /**
  * Test keys never sell on the real address: a public test card would open a real membership. Rehearse on another one.

@@ -9,7 +9,7 @@ import { SiteFooter } from "../../components/SiteFooter";
 import { getAdultSession } from "../../lib/auth/session";
 import { getDb } from "../../lib/db";
 import { foundingEnds, giftCoversAccess } from "../../lib/billing/founding";
-import { START_NOW_FIELD, SUBSCRIPTION_BILLING_READY, upgradeStartWording } from "../../lib/checkout";
+import { START_NOW_FIELD, GIFT_SALES_READY, SUBSCRIPTION_BILLING_READY, upgradeStartWording } from "../../lib/checkout";
 import { accountPurchases, refundEligible, type AccountPurchase } from "../../lib/billing/account";
 import { localBillingRequest, localBillingUrl } from "../../lib/billing/local";
 import { salesOpen } from "../../lib/sales-open";
@@ -233,7 +233,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     </p>}
     <div className={styles.actions}>
       <p><Link prefetch={false} href="/library">{state.kind === "waiting" && state.source !== "covered" ? "Check your confirmation" : "Open your membership"}</Link></p>
-      {SUBSCRIPTION_BILLING_READY && sales && <p data-kw-buy><Link prefetch={false} href="/gift">Give a membership or use a gift code</Link></p>}
+      {SUBSCRIPTION_BILLING_READY && sales && <p data-kw-buy><Link prefetch={false} href="/gift">{GIFT_SALES_READY ? "Give a membership or use a gift code" : "Gift membership"}</Link></p>}
       <p><Link prefetch={false} href="/library/emails">Choose your emails</Link></p>
     </div>
     {membership && <Membership sub={membership} state={own} progress={progress} storeApp={storeApp} payments={payments}

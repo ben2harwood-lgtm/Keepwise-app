@@ -12,6 +12,7 @@
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { expectedPence, isPlan } from "../pricing";
+import { stripeConfig } from "../billing/fulfilment";
 import { cancelDeadlines } from "../billing/subscription";
 import { addDays, ukDate } from "../billing/uk-days.mjs";
 import { SendFailed, type EmailSender, type SendResult } from "./provider";
@@ -143,11 +144,11 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
       start_wording: string | null; start_requested_at: string | null }>("purchase_confirmation", "kwn_due_confirmations", { at });
     due.push(...readable(report, now, "purchase_confirmation", bought, (r) => ({ kind: "purchase_confirmation", userId: r.user_id, email: r.email, key: r.key,
       lastSafeDay: ukDate(new Date(r.paid_at)), render: (basis) => confirmationFor(origin, r, basis) })));
-    const gifts = await listOf<{ user_id: string; email: string; key: string; amount_pence: number; paid_at: string; payment_until: string }>(
-      "gift_confirmation", "kwn_due_gift_confirmations", { at });
+    const gifts = await listOf<{ user_id: string; email: string; key: string; amount_pence: number; paid_at: string; payment_until: string; ordered_at?: string }>(
+      "gift_confirmation", "kwn_due_gift_confirmations", { at, mode: stripeConfig()?.mode ?? "live" });
     due.push(...readable(report, now, "gift_confirmation", gifts, (r) => ({ kind: "gift_confirmation", userId: r.user_id, email: r.email, key: r.key,
       lastSafeDay: ukDate(new Date(r.paid_at)), render: (basis) => giftPurchaseConfirmation({ origin, reference: r.key, pence: r.amount_pence,
-        paidAt: new Date(r.paid_at), refundUntil: new Date(r.payment_until), asOf: basis }) })));
+        paidAt: new Date(r.paid_at), ...(r.ordered_at ? { orderedAt: new Date(r.ordered_at) } : {}), refundUntil: new Date(r.payment_until), asOf: basis }) })));
     if (options.only === "confirmations") return send(db, sender, due, report, options);
   }
 

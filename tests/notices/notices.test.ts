@@ -539,6 +539,7 @@ describe("the gift buyer's confirmation email", () => {
     expect(sent[0]).toMatchObject({ to: "buyer@example.test", headers: undefined });
     expect(sent[0].text).toContain(reference);
     expect(calls.find((c) => c.name === "kwn_claim")!.args).toMatchObject({ adult: USER, what: "gift_confirmation", send_key: reference });
+    expect(calls.find((c) => c.name === "kwn_due_gift_confirmations")!.args).toMatchObject({ mode: "live" });
   });
 
   it("still sends membership confirmations, and tells support, when the gifts can't be read", async () => {
