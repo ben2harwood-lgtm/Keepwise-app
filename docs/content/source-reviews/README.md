@@ -26,9 +26,14 @@ record for that guide confirms it (lib/trust/source-review.ts). All of these
 must hold, or the guide shows no check date:
 
 - `- Date:` is the same day as `sourcesCheckedOn`.
-- `- Result:` starts with `PASS`, and no step's result starts with "Open" or
-  "Unverified".
-- `- Reviewer:` names who did the checking.
+- `- Result:` is exactly `PASS` or `PASS after corrections`.
+- `- Reviewer:` is exactly `AI model (Claude <model> <version>), reading official
+  pages through a web reader` (or `official help pages`, or `official pages and
+  legislation`). Any other wording confirms nothing.
+- Every table is a step table: its header has a `Step` and a `Result` column.
+  Each row has a step and a result that is exactly one of Match, Corrected,
+  Removed, Reworded, Restored, Rewritten, Added or Advice. Put explanations in a
+  separate `Notes` column. At least one row must be a product result, not Advice.
 - `- Guide text: sha256 <hash>` matches the guide as it is now. The hash covers
   the whole guide file except its `updatedAt` and `sourcesCheckedOn` lines, so
   any edit to the steps, summary or source links needs a new review. Print it
@@ -38,6 +43,7 @@ must hold, or the guide shows no check date:
 The review covers product instructions. Family advice is marked "advice" and
 recorded separately; it isn't checked against a maker's page.
 
-None of the records below has a `Guide text` line yet: each was written for an
+None of the records below has a `Guide text` line yet, and their result cells
+carry notes, so they need the format above when they're redone: each was written for an
 earlier version of its guide, so no guide shows a check date until it is
 reviewed again.

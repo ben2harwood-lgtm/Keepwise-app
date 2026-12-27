@@ -36,19 +36,27 @@ function isoDay(text: string): string | null {
 
 export interface SourceReview {
   date: string | null;
+  /** The overall result is exactly "PASS" or "PASS after corrections": nothing qualified or pending. */
   passed: boolean;
   reviewer: string | null;
-  /** True only when the reviewer is named as an AI model and no human (the public lines say so). */
+  /** True only for the one reviewer wording an AI-only review uses (Astra Q08, J01-3). */
   aiOnly: boolean;
   fingerprint: string | null;
-  /** Step rows whose result isn't a recognised, resolved one. Any at all and the review confirms nothing. */
+  /** Rows that aren't a step with a resolved result, and tables that aren't step tables. Any at all confirms nothing. */
   openSteps: number;
+  /** Steps with a resolved product result (Advice rows not counted). */
   steps: number;
 }
 
-/** Resolved results a step can have. Anything else, or any mention of an open question, is unresolved (Astra R21, J01-2). */
-const RESOLVED = /^(?:match|matches|corrected|removed|reworded|restored|rewritten|added|detail added|advice|—|-)(?![a-z])/i;
-const UNRESOLVED = /\b(?:open|unverified|unreadable|not readable|unconfirmed|unchecked|pending|todo|fail(?:ed)?)\b/i;
+/**
+ * A review confirms a date only in this exact shape (Astra Q08). Every table is a step table whose header names a
+ * "Step" and a "Result" column; notes go in their own column. Each row has a step and a result that is exactly one
+ * resolved status, nothing added. Anything else, including a table of another kind, means the review confirms nothing.
+ */
+const RESOLVED = new Set(["match", "corrected", "removed", "reworded", "restored", "rewritten", "added"]);
+const ADVICE = "advice";
+const PASSED = /^PASS(?: after corrections)?\.?$/;
+const AI_REVIEWER = /^AI model \(Claude [A-Za-z]+ \d+(?:\.\d+)?\), reading official (?:help )?pages(?: and legislation)? through a web reader\.?$/;
 
 /** Splits a GFM table row, with or without its outer pipes. */
 function cells(line: string): string[] {
@@ -57,13 +65,16 @@ function cells(line: string): string[] {
   if (row.endsWith("|") && !row.endsWith("\\|")) row = row.slice(0, -1);
   return row.split(/(?<!\\)\|/).map((c) => c.trim());
 }
-const DELIMITER = /^\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)+\|?\s*$/;
+/** A GFM delimiter row: cells of hyphens with optional colons, such as | :-: | --- | (GFM example 199). */
+const isDelimiter = (line: string) => line.includes("|") && cells(line).every((c) => /^:?-+:?$/.test(c));
+/** A line that starts another block ends a table (GFM); any other non-blank line is a row. */
+const endsTable = (line: string) => !line.trim() || /^\s*(?:#|>|```|~~~|[-*+] |\d+[.)] )/.test(line);
 const plain = (text: string) => text.replace(/\*\*|__|[*_`]/g, "").trim();
 
-/** Reads the header lines and every step table of one review record. */
+/** Reads the header lines and every table of one review record. */
 export function parseReview(markdown: string): SourceReview {
   const lines = markdown.replace(/\r\n/g, "\n").split("\n");
-  // One field per line: [ \t] never runs on into the next line, so an empty field stays empty (J01-3).
+  // One field per line: [ \t] never runs on into the next line, so an empty field stays empty.
   const field = (name: string) => {
     const m = new RegExp(`^-[ \\t]+${name}:[ \\t]*(.*)$`, "m").exec(markdown);
     const value = m ? plain(m[1]) : "";
@@ -77,18 +88,26 @@ export function parseReview(markdown: string): SourceReview {
   let steps = 0;
   let openSteps = 0;
   for (let i = 1; i < lines.length; i++) {
-    if (!DELIMITER.test(lines[i]) || !lines[i - 1].includes("|")) continue;
+    if (!isDelimiter(lines[i]) || endsTable(lines[i - 1])) continue;
     const header = cells(lines[i - 1]).map((c) => plain(c).toLowerCase());
+    const step = header.indexOf("step");
     const at = header.indexOf("result");
-    const column = at >= 0 ? at : header.length - 1;
-    for (let j = i + 1; j < lines.length && lines[j].trim() && lines[j].includes("|"); j++) {
-      const cell = plain(cells(lines[j])[column] ?? "");
-      steps++;
-      if (!RESOLVED.test(cell) || UNRESOLVED.test(cell)) openSteps++;
+    if (step < 0 || at < 0 || header.length !== cells(lines[i]).length) {
+      openSteps++; // A table that isn't a step table, or whose header doesn't match its columns.
+      continue;
     }
+    let rows = 0;
+    for (let j = i + 1; j < lines.length && !endsTable(lines[j]); j++) {
+      const row = cells(lines[j]).map(plain);
+      const status = row[at]?.replace(/\.$/, "").toLowerCase() ?? "";
+      rows++;
+      if (!row[step] || !(RESOLVED.has(status) || status === ADVICE)) openSteps++;
+      else if (status !== ADVICE) steps++;
+    }
+    if (rows === 0) openSteps++;
   }
-  const aiOnly = !!reviewer && /^AI model\b/i.test(reviewer) && !/\b(?:human|person|editor|people)\b/i.test(reviewer);
-  return { date: date ? isoDay(date) : null, passed: /^PASS\b/.test(result ?? ""), reviewer, aiOnly, fingerprint, openSteps, steps };
+  const aiOnly = !!reviewer && AI_REVIEWER.test(reviewer);
+  return { date: date ? isoDay(date) : null, passed: PASSED.test(result ?? ""), reviewer, aiOnly, fingerprint, openSteps, steps };
 }
 
 /**
