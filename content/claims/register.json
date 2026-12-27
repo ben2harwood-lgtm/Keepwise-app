@@ -46525,7 +46525,7 @@
     },
     {
       "id": "CLM-366-853",
-      "wording": "If a child may be unsafe for another reason and it can't wait, contact the police or your local children's social services. In Northern Ireland, that's the Gateway team at your Health and Social Care Trust.",
+      "wording": "If a child may be unsafe for another reason and it can't wait, contact the police or children's social services where the child lives. In Northern Ireland, that's the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times.",
       "sources": [
         "content/platforms/school-devices.mdx"
       ],
@@ -46533,7 +46533,7 @@
         "/library/platforms/school-devices"
       ],
       "kind": "boundary",
-      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), part 4. Astra A20 J01-10 (26 Dec 2026). nidirect (https://www.nidirect.gov.uk/articles/reporting-child-abuse-and-neglect); GOV.UK (https://www.gov.uk/report-child-abuse). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), part 4. Astra A20 J01-10 (26 Dec 2026). nidirect (https://www.nidirect.gov.uk/articles/reporting-child-abuse-and-neglect); GOV.UK (https://www.gov.uk/report-child-abuse). Reworded to Astra R13 J01-1 (28 Dec 2026), exact words: Gateway is office hours only (https://www.nidirect.gov.uk/articles/reporting-child-abuse-and-neglect; https://belfasttrust.hscni.net/service/regional-emergency-social-work-service/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
       "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
       "status": "pending-ben",
@@ -46557,7 +46557,7 @@
     },
     {
       "id": "CLM-366-855",
-      "wording": "If any child may be unsafe, tell the school's safeguarding or child-protection lead today as well, even if your child says no. Explain who you're telling and why.",
+      "wording": "If any child may be unsafe, tell a safeguarding or child-protection lead who isn't involved today as well, even if your child says no. If you're unsure who you can tell at school without risk, ask the police or children's social services first. Explain who you're telling and why.",
       "sources": [
         "content/platforms/school-devices.mdx"
       ],
@@ -46565,7 +46565,7 @@
         "/library/platforms/school-devices"
       ],
       "kind": "boundary",
-      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), part 4, school. Astra A20 J01-10 (26 Dec 2026). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), part 4, school. Astra A20 J01-10 (26 Dec 2026). Reworded to Astra R13 J01-2 (28 Dec 2026), with 'who it's safe to tell' reworded as 'who you can tell at school without risk' (banned word). KCSIE 2026 paras 77-79 (https://assets.publishing.service.gov.uk/media/6afb3830ba92e447920a6559/Keeping_children_safe_in_education_2026.pdf#page=25). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
       "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
       "status": "pending-ben",
@@ -46589,7 +46589,7 @@
     },
     {
       "id": "CLM-366-857",
-      "wording": "The limits you meet on a school device are the school meeting those requirements — not the school being unhelpful.",
+      "wording": "Some limits on a school device help the school meet those requirements. If something your child needs is blocked, ask the school to check.",
       "sources": [
         "content/platforms/school-devices.mdx"
       ],
@@ -46597,7 +46597,7 @@
         "/library/platforms/school-devices"
       ],
       "kind": "boundary",
-      "evidence": "Follows Astra A20 J01-11 (26 Dec 2026): 'that guidance' became 'those requirements' so the sentence fits all four nations. Own words, no new fact. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "evidence": "Follows Astra A20 J01-11 (26 Dec 2026): 'that guidance' became 'those requirements' so the sentence fits all four nations. Own words, no new fact. Reworded to Astra R13 J01-3 (28 Dec 2026), exact words. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
       "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
       "status": "pending-ben",
@@ -47137,9 +47137,29 @@
     },
     {
       "id": "CLM-366-875",
-      "wording": "In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of **101**.",
+      "wording": "In Northern Ireland, Tesco Mobile and giffgaff customers should call [028 9065 0222](tel:02890650222) instead of 101.",
       "sources": [
+        "content/guides/ai-chatbots.mdx",
+        "content/guides/broadband-router.mdx",
+        "content/guides/chromebook.mdx",
+        "content/guides/discord-family-center.mdx",
+        "content/guides/growing-up-online.mdx",
+        "content/guides/instagram-teen-accounts.mdx",
+        "content/guides/mac-screen-time.mdx",
+        "content/guides/minecraft-settings.mdx",
+        "content/guides/other-ai-apps.mdx",
+        "content/guides/pinterest-and-bereal.mdx",
+        "content/guides/reddit-for-teens.mdx",
+        "content/guides/roblox-chat-and-spending.mdx",
+        "content/guides/school-devices.mdx",
+        "content/guides/screen-time-agreement.mdx",
+        "content/guides/smart-speakers.mdx",
         "content/guides/smartwatches.mdx",
+        "content/guides/snapchat-family-center.mdx",
+        "content/guides/tiktok-family-pairing.mdx",
+        "content/guides/twitch-settings.mdx",
+        "content/guides/whatsapp-settings.mdx",
+        "content/guides/youtube-settings.mdx",
         "content/platforms/ai-chatbots.mdx",
         "content/platforms/apple-screen-time.mdx",
         "content/platforms/broadband-router.mdx",
@@ -47161,7 +47181,27 @@
         "content/platforms/youtube.mdx"
       ],
       "surfaces": [
+        "/guides/ai-chatbots",
+        "/guides/broadband-router",
+        "/guides/chromebook",
+        "/guides/discord-family-center",
+        "/guides/growing-up-online",
+        "/guides/instagram-teen-accounts",
+        "/guides/mac-screen-time",
+        "/guides/minecraft-settings",
+        "/guides/other-ai-apps",
+        "/guides/pinterest-and-bereal",
+        "/guides/reddit-for-teens",
+        "/guides/roblox-chat-and-spending",
+        "/guides/school-devices",
+        "/guides/screen-time-agreement",
+        "/guides/smart-speakers",
         "/guides/smartwatches",
+        "/guides/snapchat-family-center",
+        "/guides/tiktok-family-pairing",
+        "/guides/twitch-settings",
+        "/guides/whatsapp-settings",
+        "/guides/youtube-settings",
         "/library/platforms/ai-chatbots",
         "/library/platforms/apple-screen-time",
         "/library/platforms/broadband-router",
@@ -47183,7 +47223,7 @@
         "/library/platforms/youtube"
       ],
       "kind": "boundary",
-      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) (final), part 11, Northern Ireland 101 (Astra A09 to A12). Also in the ten member platform guides that had no emergency route (Astra B52 J01-1, B53 J02-1 to J02-5, B54 J03-1, B55 J04-1 to J04-3, B22 J07-2 to J07-8). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) (final), part 11, Northern Ireland 101 (Astra A09 to A12). Rolling shared words 4 (27 Dec 13:20): once near the first 101, only 028 9065 0222 a link, 101 plain. Added after the 101 line in the free-guide endings for Astra R13 J01-5 (28 Dec 2026), W17.1 (https://www.nidirect.gov.uk/articles/reporting-crime). Also in the ten member platform guides that had no emergency route (Astra B52 J01-1, B53 J02-1 to J02-5, B54 J03-1, B55 J04-1 to J04-3, B22 J07-2 to J07-8). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
       "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
       "status": "pending-ben",
@@ -47281,7 +47321,7 @@
     },
     {
       "id": "CLM-366-878",
-      "wording": "If someone who works at the school may be involved, don't tell the school first. Call the police on **101** now, or **999** if anyone is in immediate danger.",
+      "wording": "If someone who works at the school may be involved, don't tell the school first. If anyone is in immediate danger or someone is threatening violence, call **999** now. Otherwise call the police on **101** now.",
       "sources": [
         "content/platforms/school-devices.mdx"
       ],
@@ -47289,7 +47329,7 @@
         "/library/platforms/school-devices"
       ],
       "kind": "boundary",
-      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) (final, 23:20), part 4, a sexual picture where school staff may be involved. Astra A18 J01-23, A20 J01-10. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "evidence": "Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) (final, 23:20), part 4, a sexual picture where school staff may be involved. Astra A18 J01-23, A20 J01-10. Reworded to Astra R13 J01-4 (28 Dec 2026), exact words: 999 before 101 (https://www.gov.uk/report-child-abuse). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
       "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
       "status": "pending-ben",
@@ -47429,7 +47469,7 @@
         "/library/platforms/youtube"
       ],
       "kind": "boundary",
-      "evidence": "Shared words part 6 (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), pointer to the blackmail card; link target /emergency#child-threatened given by the emergency thread 26 Dec 23:34. Also added to the item 61/62 and other ending pointers in the free guides and to the ten member platform guides that had no emergency route (Astra B52 J01-1, B53 J02-1, B54 J03-1, B55 J04-1, B57 J02-2, J02-3, B59 J04-14, B60 J05-1). Also added to the item 61/62 and other ending pointers in the free guides and to the ten member platform guides that had no emergency route (Astra B52 J01-1, B53 J02-1, B54 J03-1, B55 J04-1, B57 J02-2, J02-3, B59 J04-14, B60 J05-1). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "evidence": "Shared words part 6 (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), pointer to the blackmail card; link target /emergency#child-threatened given by the emergency thread 26 Dec 23:34. Also added to the item 61/62 and other ending pointers in the free guides and to the ten member platform guides that had no emergency route (Astra B52 J01-1, B53 J02-1, B54 J03-1, B55 J04-1, B57 J02-2, J02-3, B59 J04-14, B60 J05-1). Also added to the item 61/62 and other ending pointers in the free guides and to the ten member platform guides that had no emergency route (Astra B52 J01-1, B53 J02-1, B54 J03-1, B55 J04-1, B57 J02-2, J02-3, B59 J04-14, B60 J05-1). Also added to the item 61/62 and other ending pointers in the free guides and to the ten member platform guides that had no emergency route (Astra B52 J01-1, B53 J02-1, B54 J03-1, B55 J04-1, B57 J02-2, J02-3, B59 J04-14, B60 J05-1). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "UK emergency and reporting routes as at 26 December 2026. Not legal advice.",
       "owner": "Content: emergency fixes after Astra's 26 Dec answers (platforms thread)",
       "status": "pending-ben",
