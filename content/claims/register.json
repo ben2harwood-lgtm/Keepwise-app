@@ -45845,7 +45845,7 @@
     },
     {
       "id": "CLM-7494",
-      "wording": "An AI model checked the product instructions against official pages.",
+      "wording": "We use AI to help compare product instructions with official pages.",
       "sources": [
         "app/trust/page.tsx"
       ],
@@ -45853,7 +45853,7 @@
         "/trust"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review (B4): the trust page describes what a dated link and a full source check mean, and the recheck windows in lib/trust/freshness.ts (FRESHNESS_DAYS). Ben has not checked it yet. Reworded 27 Dec 2026 after Astra B61 J01-6 (moved under question 3). Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/docs/content/source-reviews/README.md. Ben has not read this wording.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review (B4): the trust page describes what a dated link and a full source check mean, and the recheck windows in lib/trust/freshness.ts (FRESHNESS_DAYS). Ben has not checked it yet. Reworded 27 Dec 2026 after Astra B61 J01-6 (moved under question 3). Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/docs/content/source-reviews/README.md. Ben has not read this wording. Reworded 28 Dec 2026 to Astra's words after R21 J01-1 (W4.9). Source checked: https://www.gov.uk/government/publications/unfair-commercial-practices-cma207/unfair-commercial-practices. Ben has not read this wording.",
       "scope": "How KeepWise records guide source checks, as of the trust page edition date.",
       "owner": "Team 10 Trust and sources",
       "status": "pending-ben",
@@ -46214,6 +46214,38 @@
       "owner": "KW-TRUST-A",
       "status": "pending-ben",
       "withdrawWhen": "The template changes or the line no longer describes what the page does."
+    },
+    {
+      "id": "CLM-433-012",
+      "wording": "A guide may still need a full source check for its current version.",
+      "sources": [
+        "app/trust/page.tsx"
+      ],
+      "surfaces": [
+        "/trust"
+      ],
+      "kind": "sources",
+      "evidence": "Added 28 Dec 2026 after Astra R21 J01-1 (W4.9), using Astra's words. Source checked: https://www.gov.uk/government/publications/unfair-commercial-practices-cma207/unfair-commercial-practices. Ben has not read this wording.",
+      "scope": "How KeepWise records guide source checks, as of the trust page edition date.",
+      "owner": "Team 10 Trust and sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The way source checks are recorded or the recheck windows change."
+    },
+    {
+      "id": "CLM-433-013",
+      "wording": "The guide check list is not available yet.",
+      "sources": [
+        "app/trust/page.tsx"
+      ],
+      "surfaces": [
+        "/trust"
+      ],
+      "kind": "sources",
+      "evidence": "Added 28 Dec 2026 after Astra R21 J01-4 (W4.7, W4.15), using Astra's words. Shown on /trust only while /trust/freshness is not served. Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/5474396e/lib/trust/freshness-page.ts. Ben has not read this wording.",
+      "scope": "Shown only while the guide check list isn't served.",
+      "owner": "Team 10 Trust and sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The guide check list opens, or the way source checks are recorded changes."
     }
   ]
 }

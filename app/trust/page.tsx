@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 import { Research } from "../../components/trust/Research";
 import { TrustShell } from "../../components/trust/TrustShell";
 import { claimSignedOff, trustPageClaim } from "../../lib/trust/claims";
-import { freshnessPageReady } from "../../lib/trust/freshness-page";
+import { freshnessListAvailable } from "../../lib/trust/freshness-page";
 import { salesShown, servedPath } from "../../lib/release";
 import { brand } from "../../lib/brand";
 import { legal } from "../../lib/legal";
@@ -24,7 +24,8 @@ const AIM = "We aim to compare each product instruction with the maker's officia
 const SCREEN = "If a screen differs, follow the maker's current help.";
 const AUTO = "Our automatic checks look for certain unsupported promises and unregistered figures.";
 const BROWSER = "We also run accessibility and layout checks on selected pages before release.";
-const AI_CHECK = "An AI model checked the product instructions against official pages.";
+const AI_CHECK = "We use AI to help compare product instructions with official pages.";
+const MAY_NEED = "A guide may still need a full source check for its current version.";
 const NOT_HUMAN = "A human editor did not carry out those checks.";
 const BEN = "Ben approves the wording separately.";
 const SHOWN = "We show confirmed check dates and any gaps in our guide list.";
@@ -32,16 +33,21 @@ const EDIT = "Editing a guide doesn't renew its source check.";
 const WINDOWS = "We aim to review AI guides every 60 days and setup, scam and family guides every 90 days.";
 const OVERDUE = "We show when a review is overdue.";
 const SEE_GAPS = "See guide check dates and gaps.";
+const NO_LIST = "The guide check list is not available yet.";
 
 /**
  * Question 4's lines wait for Ben. Until one of them is signed the question isn't shown, the rest are numbered
  * without a gap and the intro drops its promise of seven answers (review of 56b8772f).
  */
 function currentAnswers() {
-  const shown = trustPageClaim("CLM-7492", SHOWN);
-  const windows = trustPageClaim("CLM-7493", EDIT) && trustPageClaim("CLM-7495", WINDOWS) && trustPageClaim("CLM-433-004", OVERDUE);
-  const gaps = trustPageClaim("CLM-7488", SEE_GAPS) && freshnessPageReady();
-  return { shown, windows, gaps, any: shown || windows || gaps };
+  // The list must really be open before anything promises it or links to it (Astra R21, J01-4).
+  const list = freshnessListAvailable();
+  const shown = list && trustPageClaim("CLM-7492", SHOWN);
+  const windows = trustPageClaim("CLM-7493", EDIT) && trustPageClaim("CLM-7495", WINDOWS);
+  const overdue = list && windows && trustPageClaim("CLM-433-004", OVERDUE);
+  const gaps = list && trustPageClaim("CLM-7488", SEE_GAPS);
+  const noList = !list && trustPageClaim("CLM-433-013", NO_LIST);
+  return { shown, windows, overdue, gaps, noList, any: shown || windows || gaps || noList };
 }
 
 export const metadata: Metadata = {
@@ -105,8 +111,8 @@ export default function TrustPage() {
             <div className={styles.prose}>
               {trustPageClaim("CLM-7489", AIM) && trustPageClaim("CLM-7490", SCREEN) && <p>{AIM} {SCREEN}</p>}
               {/* Who did the checking sits with how it is checked (Astra B61, J01-6). Signed as one statement. */}
-              {trustPageClaim("CLM-7494", AI_CHECK) && trustPageClaim("CLM-433-002", NOT_HUMAN) && trustPageClaim("CLM-433-003", BEN) &&
-                <p>{AI_CHECK} {NOT_HUMAN} {BEN}</p>}
+              {trustPageClaim("CLM-7494", AI_CHECK) && trustPageClaim("CLM-433-002", NOT_HUMAN) && trustPageClaim("CLM-433-012", MAY_NEED) &&
+                trustPageClaim("CLM-433-003", BEN) && <p>{AI_CHECK} {NOT_HUMAN} {MAY_NEED} {BEN}</p>}
               {/* The old list promised a check of every claim and every changed page. Both overstated it (Astra B61, J01-7). */}
               {trustPageClaim("CLM-366-821", AUTO) && trustPageClaim("CLM-7491", BROWSER) && <p>{AUTO} {BROWSER}</p>}
               <p>
@@ -121,7 +127,8 @@ export default function TrustPage() {
             <h2 id="q-current" className={styles.h2}>4. How do you know it&rsquo;s still right?</h2>
             <div className={styles.prose}>
               {current.shown && <p>{SHOWN}</p>}
-              {current.windows && <p>{EDIT} {WINDOWS} {OVERDUE}</p>}
+              {current.windows && <p>{EDIT} {WINDOWS}{current.overdue && ` ${OVERDUE}`}</p>}
+              {current.noList && <p>{NO_LIST}</p>}
               {current.gaps && <p><Link href="/trust/freshness">{SEE_GAPS}</Link></p>}
             </div>
           </section>

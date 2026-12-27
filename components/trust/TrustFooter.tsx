@@ -4,7 +4,7 @@ import { company } from "../../lib/company";
 import { servedPath } from "../../lib/release";
 import { trustClaim } from "../../lib/trust/claims";
 import { freshnessSummary } from "../../lib/trust/freshness";
-import { freshnessPageReady } from "../../lib/trust/freshness-page";
+import { freshnessListAvailable } from "../../lib/trust/freshness-page";
 import { checkedLabel, recordedDay } from "../guides/GuideLabels";
 
 const corrections = "Report a mistake / see corrections";
@@ -31,7 +31,7 @@ function SourceDate() {
   if (!trustClaim(sources, "footer")) return null;
   const today = new Date().toISOString().slice(0, 10);
   const latest = freshnessSummary(today).guides.map(g => g.checkedOn).filter(recordedDay).sort().at(-1);
-  if (!latest || !freshnessPageReady()) return null;
+  if (!latest || !freshnessListAvailable()) return null;
   return (
     <> · <Link href="/trust/freshness">Sources checked <time dateTime={latest}>{checkedLabel(latest)}</time></Link></>
   );

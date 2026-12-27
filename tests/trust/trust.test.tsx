@@ -144,18 +144,25 @@ describe("pages shown whole while wording waits for Ben", () => {
     return found.map((m) => ({ n: Number(m[1]), answer: m[2].replace(/<[^>]+>/g, "").trim() }));
   }
 
-  it.each([["pending", []], ["question 4 signed", ["CLM-7492"]], ["question 4 link only, freshness page closed", ["CLM-7488"]]] as const)(
-    "/trust never shows a question without an answer, and the intro's count matches (%s)", (_, ids) => {
-      sign(ids);
-      const html = renderToStaticMarkup(<TrustPage />);
-      const shown = questions(html);
-      expect(shown.map((q) => q.n)).toEqual(shown.map((_, i) => i + 1));
-      for (const q of shown) expect(q.answer, `question ${q.n}`).not.toBe("");
-      const lede = html.match(/<p class="[^"]*lede[^"]*">([^<]*)<\/p>/)?.[1] ?? "";
-      const count = NUMBERS.findIndex((word) => new RegExp(`^${word}\\b`, "i").test(lede));
-      if (count >= 0) expect(count).toBe(shown.length);
-      expect(shown.length).toBe((ids as readonly string[]).includes("CLM-7492") ? 7 : 6);
-    });
+  // While the guide check list isn't served, nothing on /trust promises it (Astra R21, J01-4).
+  it.each([
+    ["pending", [], 6, []],
+    ["the list promise signed, list closed", ["CLM-7492", "CLM-7488", "CLM-433-004"], 6, []],
+    ["the not-available line signed", ["CLM-433-013"], 7, ["The guide check list is not available yet."]],
+    ["the review windows signed", ["CLM-7493", "CLM-7495", "CLM-433-004"], 7, ["Editing a guide doesn&#x27;t renew its source check."]],
+  ] as const)("/trust never shows a question without an answer, and the intro's count matches (%s)", (_, ids, count, contains) => {
+    sign(ids);
+    const html = renderToStaticMarkup(<TrustPage />);
+    const shown = questions(html);
+    expect(shown.map((q) => q.n)).toEqual(shown.map((_, i) => i + 1));
+    for (const q of shown) expect(q.answer, `question ${q.n}`).not.toBe("");
+    const lede = html.match(/<p class="[^"]*lede[^"]*">([^<]*)<\/p>/)?.[1] ?? "";
+    const said = NUMBERS.findIndex((word) => new RegExp(`^${word}\\b`, "i").test(lede));
+    if (said >= 0) expect(said).toBe(shown.length);
+    expect(shown.length).toBe(count);
+    for (const words of contains) expect(html).toContain(words);
+    expect(html).not.toMatch(/We show confirmed check dates|We show when a review is overdue|href="\/trust\/freshness"/);
+  });
 
   it("/trust/freshness is either shown whole or not served, and nothing links to it until then", () => {
     expect(() => renderToStaticMarkup(<FreshnessPage />)).toThrow(/NEXT_HTTP_ERROR_FALLBACK;404|NEXT_NOT_FOUND/);
@@ -181,7 +188,9 @@ describe("pages shown whole while wording waits for Ben", () => {
     expect(html).toContain("Free guides, confirmed source checks and next review dates.");
     expect(html.match(/No full source check confirmed for this version\./g)).toHaveLength(getGuides().length);
     expect(html.match(/Review date not confirmed\./g)).toHaveLength(getGuides().length);
-    expect(renderToStaticMarkup(<ReportPage />)).toContain('href="/trust/freshness"');
+    // Signed but still switched off in middleware: the page renders for previews, but nothing links to it yet.
+    expect(FRESHNESS_OPEN).toBe(false);
+    expect(renderToStaticMarkup(<ReportPage />)).not.toContain('href="/trust/freshness"');
   });
 });
 

@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { FRESHNESS_PATH, freshnessPageReady } from "../../lib/trust/freshness-page";
+import { FRESHNESS_PATH, freshnessListAvailable } from "../../lib/trust/freshness-page";
 import { SiteHeader } from "../SiteHeader";
 import { SiteFooter } from "../SiteFooter";
 import styles from "./Trust.module.css";
@@ -16,8 +16,8 @@ export const TRUST_PAGES = [
 ] as const;
 
 /** The sub-navigation as served: the freshness page only once it is shown whole (lib/trust/freshness-page.ts). */
-export function trustPages() {
-  return TRUST_PAGES.filter((p) => p.href !== FRESHNESS_PATH || freshnessPageReady());
+export function trustPages(current?: string) {
+  return TRUST_PAGES.filter((p) => p.href !== FRESHNESS_PATH || current === FRESHNESS_PATH || freshnessListAvailable());
 }
 
 export type TrustHref = (typeof TRUST_PAGES)[number]["href"];
@@ -52,7 +52,7 @@ export function TrustShell({ current, title, lede, children, crumb }: {
             <p className={styles.lede}>{lede}</p>
             <nav className={styles.subnav} aria-label="Trust centre">
               <ul>
-                {trustPages().map((p) => (
+                {trustPages(current).map((p) => (
                   <li key={p.href}>
                     <Link href={p.href} aria-current={p.href === current && !crumb ? "page" : undefined}>{p.label}</Link>
                   </li>

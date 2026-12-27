@@ -6,7 +6,7 @@ import { syncDisclosed } from "../../lib/sync/switch";
 import { getCorrections } from "../../lib/trust/corrections";
 import { freshnessSummary } from "../../lib/trust/freshness";
 import { templateClaim } from "../../lib/trust/claims";
-import { freshnessPageReady } from "../../lib/trust/freshness-page";
+import { freshnessListAvailable } from "../../lib/trust/freshness-page";
 import { checkedLabel } from "./GuideLabels";
 import { NextHouseholdTask } from "./NextHouseholdTask";
 
@@ -105,7 +105,7 @@ function RecentChecks({ checkedGuides, ok }: { checkedGuides: Guide[]; ok: (word
           </ol>
         </>
       )}
-      {ok(SEE) && freshnessPageReady() && <p><a href="/trust/freshness">{SEE}</a></p>}
+      {ok(SEE) && freshnessListAvailable() && <p><a href="/trust/freshness">{SEE}</a></p>}
     </>
   );
 }

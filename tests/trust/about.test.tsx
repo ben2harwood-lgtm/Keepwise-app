@@ -20,6 +20,7 @@ import people from "../../content/trust/people.json";
 import { claims } from "../../lib/trust/claims-slim.generated.json";
 import { addPendingClaims } from "../setup/pending-claims";
 import * as guides from "../../lib/guides";
+import * as freshnessPage from "../../lib/trust/freshness-page";
 import { getGuides } from "../../lib/guides";
 import { freshnessSummary } from "../../lib/trust/freshness";
 import * as release from "../../lib/release";
@@ -176,6 +177,9 @@ it("links the reachable page, research, company and recorded checks only after c
   expect(freshnessSummary(today).guides.every(g => !g.checkedOn)).toBe(true);
   expect(footer).not.toContain("Sources checked");
   vi.spyOn(guides, "getGuides").mockReturnValue([{ ...guide, sourcesCheckedOn: "2026-12-01" }, { ...guide, slug: "later", sourcesCheckedOn: "2999-01-01" }]);
+  // The date links to the guide check list, so it waits for that list to be served (Astra R21, J01-4).
+  expect(render(<SiteFooter />)).not.toContain("Sources checked");
+  vi.spyOn(freshnessPage, "freshnessListAvailable").mockReturnValue(true);
   expect(render(<SiteFooter />)).toContain('Sources checked <time dateTime="2026-12-01"');
   vi.mocked(guides.getGuides).mockRestore();
   expect(footer).toContain("KeepWise is a trading name of FRM SYSTEMS LTD, registered in England and Wales, no. 17364736");

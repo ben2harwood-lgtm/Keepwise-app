@@ -3,7 +3,7 @@ import { brand } from "./brand";
 import { isLaunchPath, isStudyBuild } from "./launch";
 import { isPreviewSite } from "./preview";
 import { isFreeSitePath } from "./release";
-import { FRESHNESS_PATH, freshnessPageReady } from "./trust/freshness-page";
+import { FRESHNESS_PATH, freshnessListAvailable } from "./trust/freshness-page";
 
 /** Search candidates exclude the personalised plan, even though R0 serves it. */
 export const PUBLIC_PAGES = [
@@ -47,7 +47,7 @@ const searchPages = new Set<string>([
 ]);
 
 export function isSearchPage(path: string): boolean {
-  return searchPages.has(path) && isFreeSitePath(path) && isLaunchPath(path) && (path !== FRESHNESS_PATH || freshnessPageReady());
+  return searchPages.has(path) && isFreeSitePath(path) && isLaunchPath(path) && (path !== FRESHNESS_PATH || freshnessListAvailable());
 }
 
 export const SEARCH_ORIGIN = "https://keepwise.uk";

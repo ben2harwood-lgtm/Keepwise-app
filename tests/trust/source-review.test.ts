@@ -18,6 +18,7 @@ const check = (md: string | null, claimed: unknown = "2026-12-21", text = raw, l
 describe("confirmed source checks", () => {
   it("accepts a passing review of this version, on the same day, with every dated source read that day", () => {
     expect(check(review())).toBe("2026-12-21");
+    expect(check(review({}, "| 1 | Open Settings | Help 1 | Match. |\n2 | Tap Family | Help 2 | **Corrected** to the page's path\n| 3 | Talk first | — | Advice |"))).toBe("2026-12-21");
   });
 
   it("ignores edits to the date lines only", () => {
@@ -33,6 +34,15 @@ describe("confirmed source checks", () => {
     ["no version recorded", review({ "Guide text": null }), undefined],
     ["an open step", review({}, "| 1 | Open Settings | Help 1 | Open: page didn't load. |"), undefined],
     ["an unverified step", review({}, "| 1 | Open Settings | Help 1 | Unverified, kept. |"), undefined],
+    // Astra R21, J01-2 and J01-3.
+    ["a bold open step", review({}, "| 1 | Open Settings | Help 1 | **Open** |"), undefined],
+    ["an open step after other words", review({}, "| 1 | Open Settings | Help 1 | Unreadable. OPEN. |"), undefined],
+    ["an unverified row without outer pipes", review({}, "| 1 | Open Settings | Help 1 | Match. |\n2 | Tap Family | Help 2 | Unverified"), undefined],
+    ["an unrecognised result", review({}, "| 1 | Open Settings | Help 1 | See that review. |"), undefined],
+    ["a review with no step rows", review({}, "").replace(/\| Step[^]*$/, ""), undefined],
+    ["a blank reviewer", review({ Reviewer: "" }), undefined],
+    ["a human reviewer", review({ Reviewer: "Human editor only" }), undefined],
+    ["an AI model and a person", review({ Reviewer: "AI model, then checked by an editor" }), undefined],
   ])("refuses %s", (_, md, claimed) => {
     expect(check(md, claimed ?? "2026-12-21")).toBeUndefined();
   });
@@ -50,6 +60,7 @@ describe("confirmed source checks", () => {
       const parsed = parseReview(fs.readFileSync(path.join(REVIEWS_DIR, f), "utf8"));
       expect(parsed.date, f).toMatch(/^2026-12-\d{2}$/);
       expect(parsed.reviewer, f).toMatch(/AI model/);
+      expect(parsed.aiOnly, f).toBe(true);
     }
     expect(getGuides().filter((g) => g.sourcesCheckedOn)).toEqual([]);
   });

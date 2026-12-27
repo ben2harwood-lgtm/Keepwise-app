@@ -18,4 +18,13 @@ export function freshnessPageReady(): boolean {
   return FRESHNESS_PAGE_CLAIMS.every((id) => claimSignedOff(id));
 }
 
+import { FRESHNESS_OPEN } from "../launch";
 export { FRESHNESS_PATH } from "../launch";
+
+/**
+ * Whether a visitor can actually open the guide check list: every line signed and middleware serving it. Anything
+ * that promises the list, or links to it, shows only then (Astra R21, J01-4).
+ */
+export function freshnessListAvailable(): boolean {
+  return FRESHNESS_OPEN && freshnessPageReady();
+}

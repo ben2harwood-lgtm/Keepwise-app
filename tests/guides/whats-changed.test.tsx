@@ -188,7 +188,7 @@ describe("member guide changes", () => {
     expect(html).toContain('href="/trust/corrections"');
     // The link waits for the freshness page itself to open.
     expect(html).not.toContain('href="/trust/freshness"');
-    vi.spyOn(freshnessPage, "freshnessPageReady").mockReturnValue(true);
+    vi.spyOn(freshnessPage, "freshnessListAvailable").mockReturnValue(true);
     expect(await renderChanges(register)).toContain('<a href="/trust/freshness">See confirmed guide checks and gaps.</a>');
     expect(html).toContain("These dates show when the product instructions were checked against their sources. Editing a guide doesn&#x27;t count.");
     expect(html).toContain('AI checked the product instructions against official sources on <time dateTime="2025-02-11">11 February 2025</time>.');
@@ -247,7 +247,7 @@ describe("member guide changes", () => {
     expect(new Set(check.mock.calls.map((call) => call[2]))).toEqual(new Set(["/library/whats-changing"]));
     // A line signed for one route doesn't show on the other.
     signOff(["CLM-433-011"]);
-    vi.spyOn(freshnessPage, "freshnessPageReady").mockReturnValue(true);
+    vi.spyOn(freshnessPage, "freshnessListAvailable").mockReturnValue(true);
     expect(renderToStaticMarkup(await WhatsChangedPage())).toContain("See confirmed guide checks and gaps.");
     expect(renderToStaticMarkup(await WhatsChangingPage())).not.toContain("See confirmed guide checks and gaps.");
   });
