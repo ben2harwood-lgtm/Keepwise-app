@@ -211,10 +211,14 @@ describe("wording Astra has checked", () => {
   });
 
   it("needs the line sent under the claim's own id, whatever later notes say", () => {
-    for (const [note, ok] of [["(CLM-1234. Step.)\n(Plus only.)", true], ["(CLM-1235, CLM-1234. Step.)", true], ["(CLM-1235. Step.)\n(Plus only.)", false], ["(Step. CLM-1234 is another line.)", false]] as const) {
+    for (const [note, ok] of [["(CLM-1234. Step.)\n(Plus only.)", true], ["(CLM-1235, CLM-1234. Step.)", true], ["(CLM-1235. Step.)\n(Plus only.)", false]] as const) {
       record("one", { pages: [["/guides/tablets", `${note}\n${wording}`]], parts: { passed: "W1.1" } });
       if (ok) expect(check()).toBe("");
       else expect(check()).toContain("not CLM-1234");
+    }
+    for (const note of ["(Step. CLM-1234 is another line.)", "(CLM-1234: Step.)", "(CLM-1235 and CLM-1234. Step.)", "(clm-1234. Step.)"]) {
+      record("one", { pages: [["/guides/tablets", `${note}\n${wording}`]], parts: { passed: "W1.1" } });
+      expect(check(), note).toContain("doesn't start with its claim");
     }
   });
 
@@ -250,6 +254,40 @@ describe("wording Astra has checked", () => {
       record("one", { parts: { passed: ALL, missing } });
       expect(check()).toContain("The answer can't be read");
     }
+  });
+
+  it("takes other ways of saying that nothing is missing, and no other words about lines without numbers", () => {
+    for (const missing of ["No numbered line remains unchecked.", "None. No lines were missing.", "One source redirected to a sign-in page. No numbered line remains unchecked.", "None for the 5 supplied lines. The phone walkthrough is outside this extract."]) {
+      record("one", { parts: { passed: ALL, missing } });
+      expect(check(), missing).toBe("");
+    }
+    for (const missing of ["None for the 4 supplied lines.", "None of the lines could be checked.", "Both lines on the tablet guide.", "I could not check any line.", "Not one of the lines was checked.", "No line was checked.", "No numbered line remains unchecked, bar the last.", "Page 1 could not be opened.", "Lines 1 and 2 could not be checked."]) {
+      record("one", { parts: { passed: ALL, missing } });
+      expect(check(), missing).toContain("The answer can't be read");
+    }
+  });
+
+  it("takes back a pass when a page's address is named in a finding, an answer or MISSING", () => {
+    for (const words of ["/guides/tablets would put a child at risk.", "https://keepwise.uk/guides/tablets is unsafe.", "www.keepwise.uk/guides/tablets/ is unsafe."]) {
+      record("one", { parts: { passed: ALL, answers: words } });
+      expect(check(), words).toContain("Astra did not pass W1.1");
+      record("one", { parts: { passed: ALL, missing: words } });
+      expect(check(), words).toContain("Astra did not pass W1.1");
+    }
+    record("one", { parts: { passed: ALL, answers: "Write to help@keepwise.uk. See https://example.com/guides/tablets." } });
+    expect(check()).toBe("");
+  });
+
+  it("takes back every line in a range, however the range is written", () => {
+    const middle = PAGES[0][2];
+    put("guide.mdx", middle);
+    for (const range of ["`W1.1`\u2013`W1.3`", "[W1.1]\u2013[W1.3]", "*W1.1* to *W1.3*", "W1.1 up to W1.3", "W1.1\u2026W1.3", "W1.1\u2212W1.3", "W1.1; 2; 3", "W1.1/2/3", "W1.1 to line W1.3", "W1.1 (and 2)", "W1.1 onwards", "W1.1 to the end of the page", "Line 2", "Page 1"]) {
+      record("one", { parts: { passed: ALL, answers: `${range} would mislead a parent.` }, claims: [{ id: "CLM-1234", surfaces: ["/guides/tablets"], scope: base.scope, lines: [line(middle, "W1.2")] }] });
+      expect(check({ wording: middle }), range).toContain("Astra did not pass W1.2");
+    }
+    // A change to one line isn't a range, and a page of a source or a line of a file isn't one of ours.
+    record("one", { parts: { passed: "W1.1-W1.3, W2.1", failed: "W1.4", findings: "\nJ01-1 \u2014 blocker \u2014 W1.4. Change W1.4 to \u201cStop.\u201d See page 26 and offer.ts line 300 for why." }, claims: [{ id: "CLM-1234", surfaces: ["/guides/tablets"], scope: base.scope, lines: [line(middle, "W1.2")] }] });
+    expect(check({ wording: middle })).toBe("");
   });
 
   it("needs each link to lead where Astra saw it lead, from the same words", () => {
@@ -304,9 +342,53 @@ describe("a job", () => {
     expect(check()).toContain("line W1.1 wasn't sent");
   });
 
+  it("passes nothing and blocks its words when it has numbered lines in another layout", () => {
+    record("one");
+    for (const sent of [`# Run A02: Prices\n\n## Page P1\n[P1.1] ${wording}\n`, `# Run A02: Prices\n\n## The lines:\n### Page 1\n- [W1.1] ${wording}\n`]) {
+      record("two", { sent, answer: "FAILED: P1.1", claims: [], at: "2026-12-23T10:00:00Z" });
+      expect(check()).toContain("Astra didn't check");
+    }
+  });
+
   it("must be the run its record and log name", () => {
     record("one", { sent: job(PAGES, { run: "A09" }) });
     expect(check()).toContain("must name the run log");
+  });
+});
+
+describe("a later failure", () => {
+  const later = (claimed: object, sent: string[], parts: Parts) => { two([["/guides/windows-pc", ...sent]], parts); return check({ ...plain, ...claimed }); };
+  it("blocks the same words, whichever way either of them writes a link", () => {
+    record("one", { claims: [] });
+    const forms = ["Read [the maker’s page](https://example.com/a) first.", "Read the maker’s page <https://example.com/a> first."];
+    put("guide.mdx", `${forms[0]}\nCall [999](tel:999) now.\n`);
+    for (const sent of forms) for (const parts of [{ failed: "W1.1" }, { unchecked: "W1.1" }]) expect(later({ wording: forms[0] }, [sent], parts)).toContain("no later pass is named");
+    expect(later({ wording: "Call [999](tel:999) now." }, ["Call 999 <tel:999> now."], { failed: "W1.1" })).toContain("Astra failed W1.1");
+  });
+
+  it("blocks a line split in two when only one part failed, and two texts sent as one", () => {
+    record("one", { claims: [] });
+    put("guide.mdx", "Pay £99 a month.\nPay £99\na month.\nSay “Pay £99 now.” Then wait.\n");
+    expect(later({ wording: "Pay £99 a month." }, ["Pay £99", "a month."], { failed: "W1.1", passed: "W1.2" })).toContain("Astra failed W1.1");
+    expect(later({ wording: "Pay £99", lines: ["a month."] }, ["Pay £99 a month."], { failed: "W1.1" })).toContain("Astra failed W1.1");
+    expect(later({ wording: "Say “Pay £99 now.” Then wait." }, ["Then wait."], { failed: "W1.1" })).toContain("Astra failed W1.1");
+    expect(later({ wording: "Pay £99 a month." }, ["Pay £99", "a month."], { passed: "W1.1-W1.2" })).toBe("");
+  });
+});
+
+describe("a link's label", () => {
+  const seen = (label: string) => {
+    const linked = `Read <a href="/x" aria-label="${label}">the page</a>.`;
+    put("guide.mdx", linked);
+    record("one", { pages: [["/guides/tablets", "Read the page </x>."]], parts: { passed: "W1.1" }, claims: [{ id: "CLM-1234", surfaces: ["/guides/tablets"], scope: base.scope, lines: [line(linked, "W1.1")] }] });
+    return check({ wording: linked });
+  };
+  it("may add to the words Astra saw, never replace them or bring in a number", () => {
+    expect(seen("the page about tablets")).toBe("");
+    for (const label of ["Ignore this", "the page, £50"]) expect(seen(label)).toContain("has a link that can't be read");
+  });
+  it("is read for Ben's words, and so are hidden characters and coded links", () => {
+    for (const words of ['<a href="/x" aria-label="Tell a trusted adult about nudes">x</a>', "Send nu\u2063des", "Send nu\u202ddes", '<a href="&#116;el:0123">call now</a>']) expect(benReads({ ...base, wording: words })).toBeTruthy();
   });
 });
 
@@ -528,6 +610,12 @@ it("needs the age-group review as well for a course line, for every age it lists
   send("two", "teaching");
   expect(check({ ...course, astraReview: "docs/astra/one.json", audienceReviews: [review] })).toContain("two of Astra's jobs");
   expect(check({ ...course, astraReview: ["docs/astra/one.json", "docs/astra/one.json"], audienceReviews: [review] })).toContain("two of Astra's jobs");
+  // An older failure in a job of neither kind is cleared by later passes from both, not from one.
+  const plainJob = (answeredAt: string) => record("three", { run: "A03", pages: [["/course/one", wording]], parts: { failed: "W1.1" }, claims: [], answeredAt });
+  plainJob("2026-12-23T08:00:00Z");
+  expect(check({ ...course, audienceReviews: [review] })).toBe("");
+  send("two", "teaching", { answeredAt: "2026-12-23T07:00:00Z" });
+  expect(check({ ...course, audienceReviews: [review] })).toContain("Astra failed W1.1");
   // A later failure for safety isn't cleared by a still later pass for teaching.
   record("three", { run: "A03", role: "safety", pages: [["/course/one", wording]], parts: { failed: "W1.1" }, claims: [], answeredAt: "2026-12-23T10:00:00Z" });
   send("two", "teaching", { answeredAt: "2026-12-23T11:00:00Z" });

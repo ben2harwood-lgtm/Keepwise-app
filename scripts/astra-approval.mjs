@@ -18,7 +18,8 @@
  *     (CLM-1234. Our note.)                     the note above a line names its claim, until another note on that page does
  *     [W1.1] The exact words                    lines count up from 1 on each page
  *     [W1.2] Words <https://example.com>        a link's address stands straight after its words, or as [Words](https://example.com)
- * Between the first page and the next "## " heading only those three kinds of line and empty ones may stand.
+ * Between the first page and the next "## " heading only those three kinds of line and empty ones may stand. A note that names a
+ * claim starts with its id. A job with numbered lines and no "## The lines" passes nothing, and its words count as unchecked.
  *
  * THE ANSWER. These parts, once each and in this order: VERDICT, FINDINGS, ANSWERS, MISSING, perhaps LATER, then
  *     LINE RECORD
@@ -27,7 +28,8 @@
  *     NOT CHECKED: none
  * Every line sent is in one list, once. VERDICT is CLEAN only when nothing failed or went unchecked. Each finding starts J01-1
  * and names a line that failed. An answer that breaks any of this passes nothing. A line that passed is taken back when a
- * finding, an answer or MISSING names it, a range or page it is in, or its page's address. LATER isn't read.
+ * finding, an answer or MISSING names it, a range or page it is in, or its page's address. LATER isn't read, so it may stand only
+ * straight before LINE RECORD.
  *
  * A CLAIM needs one whole numbered line for each of its texts, with the same words and link addresses, sent under its own id
  * and for every page it lists. docs/astra/<name>.json ties them together:
@@ -46,7 +48,7 @@
  *
  * THE LATEST ANSWER COUNTS. When an answer fails, doesn't check or can't be read on the same words, on any page, every approved
  * claim with those words is blocked, whoever approved it, until a later answer passes them and the claim names that one. The same
- * words include a sentence of a longer line, a line with a value left out, and lines next to each other that make up the claim.
+ * words include a sentence of a longer line, a line with a value left out, and up to four lines next to each other that make up the claim.
  * Nobody can explain that away or overrule it here, Ben included: change the words, or send them again.
  * Ben's approvals from before this rule are in docs/astra-before.json, with a fingerprint of their words, their pages and
  * their scope. A new page or scope is a new use, and needs Astra's pass.
@@ -99,8 +101,11 @@ const digits = (from, mark) => (run) => `${mark}${[...run].map((one) => from.ind
 const marked = (text) => text.replace(/<sup\b[^>]*>(.*?)<\/sup>/gis, "^$1^").replace(/<sub\b[^>]*>(.*?)<\/sub>/gis, "~$1~")
   .replace(new RegExp(`[${RAISED}]+`, "g"), digits(RAISED, "^")).replace(new RegExp(`[${LOWERED}]+`, "g"), digits(LOWERED, "~"));
 /** Without invisible characters and odd spaces, which would hide a word or make identical lines look different. */
-const clean = (text) => String(text ?? "").normalize("NFKC").replace(/[\u00ad\u200b-\u200f\u2060\ufeff]/g, "").replace(/\s+/g, " ").trim();
+const clean = (text) => String(text ?? "").normalize("NFKC").replace(/\p{Cf}/gu, "").replace(/\s+/g, " ").trim();
 const ENTITIES = { quot: "\"", apos: "'", lsquo: "\u2018", rsquo: "\u2019", ldquo: "\u201c", rdquo: "\u201d", ndash: "\u2013", mdash: "\u2014", hellip: "\u2026", pound: "\u00a3", nbsp: " ", ensp: " ", emsp: " ", thinsp: " ", zwnj: "", zwj: "", shy: "", lt: "<", gt: ">", amp: "&" };
+const decoded = (text) => text.replace(/&(?:#(\d+)|#x([\da-f]+)|([a-z]+));/gi, (all, n, hex, name) => name ? ENTITIES[name] ?? all : String.fromCodePoint(n ? +n : parseInt(hex, 16)));
+/** What a tag says only to a screen reader or in a pop-up. Null for one that isn't written out in full. */
+const labels = (tag) => [...tag.matchAll(/\s(?:aria-label|aria-description|title|alt)\s*=\s*(?:"([^"]*)"|'([^']*)'|\{\s*(["'`])([^"'`{}]*)\3\s*\})?/gi)].map(([, a, b, , c]) => a ?? b ?? c ?? null);
 const ANCHOR = /<a((?:\s+[\w:-]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|\{[^{}]*\}))?)*)\s*>(.*?)<\/a>/gis;
 /** Where the one address in a link's tag leads, or null when it isn't written out in full. */
 function address(tag) {
@@ -114,27 +119,32 @@ function address(tag) {
 function sentForm(text) {
   let unread = false;
   const digits = (number) => number.replace(/[^\d+*#]/g, "").replace(/^\+44/, "0");
-  const link = (words, to) => {
+  const link = (words, to, tag = "") => {
     const plain = shown(words);
+    // Astra sees only the words shown. A label may add to them, never replace them or bring in another number.
+    if (labels(tag).some((label) => label === null || !letters(shown(label)).includes(letters(plain)) || (shown(label).match(/\d+/g) ?? []).some((number) => !plain.includes(number)))) unread = true;
     if (to === null || !to.trim() || !plain) unread = true;
     else if (/^\s*tel:/i.test(to)) unread ||= !/^[\d ()+*#-]+$/.test(plain) || digits(plain) !== digits(to.replace(/^\s*tel:/i, ""));
     else return `${words} \u0001${to.trim()}\u0002`;
     return words;
   };
-  const raw = String(text ?? "").replace(ANCHOR, (_all, tag, words) => link(words, address(tag))).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_all, words, to) => link(words, to));
-  if (unread || /<a\b/i.test(raw)) return null;
+  const raw = String(text ?? "").replace(ANCHOR, (_all, tag, words) => link(words, address(tag), tag)).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_all, words, to) => link(words, to));
+  if (unread || /<a\b/i.test(raw) || [...raw.matchAll(/<[a-z][^>]*>/gi)].some(([tag]) => labels(tag).length)) return null;
   return spaced(rendered(raw)).replace(/\u0001/g, "<").replace(/\u0002/g, ">");
 }
 /** A numbered line, with a link written [words](address) in the same form as a claim's. */
 const asSent = (text) => (/\[[^\]]+\]\([^)\s]+\)/.test(text) && sentForm(text)) || spaced(text);
 /** As a page shows it: no tags, the number in a <Tel n="999" /> link, and "9&#57;9" reads as 999. */
 const rendered = (text) => marked(String(text ?? "")).replace(/<Tel n="([\d ]+)" ?\/>/g, "$1").replace(/<\/?(?:br|div|h\d|li|ol|p|ul)\b[^>]*>/gi, " ").replace(/<\/?(?:a|b|em|i|span|strong|u)\b[^>]*>/gi, "")
-  .replace(/&(?:#(\d+)|#x([\da-f]+)|([a-z]+));/gi, (all, n, hex, name) => name ? ENTITIES[name] ?? all : String.fromCodePoint(n ? +n : parseInt(hex, 16)));
+  .replace(/[\s\S]+/, decoded);
 /** Keeps each answer, because every approved claim is compared with every line Astra failed. */
 const remember = (make) => { const kept = new Map(); return (text) => { if (!kept.has(text)) kept.set(text, make(text)); return kept.get(text); }; };
 const shown = remember((text) => clean(rendered(text)));
 /** Letters and digits only. A point inside a number stays, so £9.99 is never £999. */
 const letters = remember((text) => text.toLowerCase().replace(/(\d),(?=\d{3}(?!\d))/g, "$1").replace(/(?<=\d)\.(?=\d)/g, "\u00b7").replace(/[^\p{L}\p{N}\u00b7]+/gu, ""));
+
+/** The words people see, with no link addresses, however a job or a claim writes its links. Failures are matched on these. */
+const plainly = remember((text) => shown(text.replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1").replace(/ <(?:[/#]|https?:|sms:|tel:|mailto:)[^<> ]*>/g, "")));
 
 let ordinary;
 /** Whether a page is a guide, playbook or platform page that isn't listed as ordinary. A pattern such as /guides/[slug] or /guides/*, or a description such as "Every guide", covers them all. */
@@ -149,13 +159,14 @@ function unlisted(place) {
 export function benReads(claim) {
   if (!claim.surfaces?.length) return "it doesn't say where it appears";
   if (claim.reader !== undefined) return "it is marked for Ben to read"; // For meaning that no word list can spot.
-  const text = claimText(claim).map(shown).join("\n");
-  const rule = BEN_READS.find(({ words, places, ids, pages, raw }) => words?.test(raw ? `${text}\n${claimText(claim).join("\n")}` : text) || ids?.has(claim.id) || (pages && ([...claim.surfaces, ...(claim.sources ?? [])].some(unlisted) || claim.surfaces.some((place) => /^(?!\/|https?:).*\b(?:guide|playbook|platform)s?\b/i.test(place))))
+  const own = claimText(claim);
+  const text = [...own, ...own.flatMap((one) => [...one.matchAll(/<[a-z][^>]*>/gi)].flatMap(([tag]) => labels(tag)))].filter((one) => one !== null).map(shown).join("\n");
+  const rule = BEN_READS.find(({ words, places, ids, pages, raw }) => words?.test(raw ? `${text}\n${decoded(own.join("\n"))}` : text) || ids?.has(claim.id) || (pages && ([...claim.surfaces, ...(claim.sources ?? [])].some(unlisted) || claim.surfaces.some((place) => /^(?!\/|https?:).*\b(?:guide|playbook|platform)s?\b/i.test(place))))
     || (places && [...claim.surfaces, ...(claim.sources ?? [])].some((place) => places.test(place))));
   return rule ? `it is ${rule.why}` : null;
 }
 
-const sentences = remember((text) => text.split(/(?<=[.?!])\s+/));
+const sentences = remember((text) => text.split(/(?<=[.?!][\u201d"'\u2019)]?)\s+/));
 /** For failures only: whether the text is the whole line, or whole sentences of it in order. */
 function within(line, text, same = (value) => value) {
   const [all, part] = [sentences(line).map(same), sentences(text).map(same)];
@@ -194,8 +205,15 @@ function sentJob(text) {
   const items = new Map();
   if (!title) return { problem: 'must start "# Run A01: what it is"', items };
   const job = { run: title[1], items, role: /\(safety\)$/.test(title[2]) ? "safety" : /\(teaching\)$/.test(title[2]) ? "teaching" : null };
-  // A job about code has no lines. Nothing in it can pass wording.
-  if (!starts.length) return { ...job, code: true, ...(all.some((line) => /^\[W\d+\.\d+\] /.test(line)) && { problem: `has numbered lines but no "${LINES}"` }) };
+  if (!starts.length) {
+    // A job about code has no lines, and passes no words. One that does hold numbered lines isn't in the layout, so none of
+    // them passes, and each blocks its words until a job in the layout passes them.
+    for (const line of all) {
+      const [, item, words] = /^\s*(?:[-*>]\s+)?\[([A-Z]\d+\.\d+)\] (?:\((?:heading|title)\) )?(\S.*)$/.exec(line) ?? [];
+      if (item) items.set(`${item}#${items.size}`, { text: words, pages: [], claims: [] });
+    }
+    return { ...job, code: true, ...(items.size && { unlaid: `the job has numbered lines but no "${LINES}"` }) };
+  }
   if (starts.length > 1) return { ...job, problem: `has "${LINES}" twice` };
   const end = all.findIndex((line, i) => i > starts[0] && /^##? /.test(line));
   const body = all.slice(starts[0] + 1, end < 0 ? undefined : end);
@@ -215,6 +233,7 @@ function sentJob(text) {
     } else if (page && /^\(.*\)$/.test(line)) {
       const ids = /^\((CLM-\d+(?:-\d+)?(?:, CLM-\d+(?:-\d+)?)*)[.)]/.exec(line)?.[1].split(", ") ?? [];
       // Every note since the last line belongs to the next one. Notes with no id keep the claim of the line above.
+      if (!ids.length && /CLM-/i.test(line)) return { ...job, problem: `has a note that doesn't start with its claim: "${line.slice(0, 60)}"` };
       if (ids.length) [claims, noted] = [noted ? [...claims, ...ids] : ids, true];
     } else if (page) return { ...job, problem: `has words with no number: "${line.slice(0, 60)}"` };
     else if (/^[[(#]/.test(line)) return { ...job, problem: `has "${line.slice(0, 60)}" before its first page` };
@@ -236,11 +255,13 @@ function span(text, order) {
 function verdict(answer, job) {
   const order = [...job.items.keys()];
   const none = (unread) => ({ passed: new Set(), failed: new Set(), unread });
+  if (job.unlaid) return none(job.unlaid);
   const text = answer.replace(/\r/g, "").replace(/\*\*/g, "").replace(/^#+ +/gm, "");
-  const labels = [...text.matchAll(/^(VERDICT|FINDINGS|ANSWERS|MISSING|LINE RECORD|PASSED|FAILED|NOT CHECKED|LATER)\b/gm)];
-  if (labels.filter(([label]) => label !== "LATER").map(([label]) => label).join() !== PARTS.join()) return none("its parts aren't the eight asked for, once each and in order");
-  const part = Object.fromEntries(labels.map((found, i) => [found[0], text.slice(found.index + found[0].length, labels[i + 1]?.index).replace(/^:/, "").trim()]));
-  if (labels.filter(([label]) => label === "LATER").length > 1 || part["LINE RECORD"]) return none("it has more under LINE RECORD than three lists");
+  const heads = [...text.matchAll(/^(VERDICT|FINDINGS|ANSWERS|MISSING|LINE RECORD|PASSED|FAILED|NOT CHECKED|LATER)\b/gm)];
+  if (heads.filter(([label]) => label !== "LATER").map(([label]) => label).join() !== PARTS.join()) return none("its parts aren't the eight asked for, once each and in order");
+  const part = Object.fromEntries(heads.map((found, i) => [found[0], text.slice(found.index + found[0].length, heads[i + 1]?.index).replace(/^:/, "").trim()]));
+  if (heads.some(([label], i) => label === "LATER" && heads[i + 1]?.[0] !== "LINE RECORD")) return none("LATER may stand only straight before LINE RECORD");
+  if (heads.filter(([label]) => label === "LATER").length > 1 || part["LINE RECORD"]) return none("it has more under LINE RECORD than three lists");
   const lists = {};
   for (const name of ["PASSED", "FAILED", "NOT CHECKED"]) {
     const runs = part[name] === "none" ? [] : part[name].split(", ").map((one) => span(one, order));
@@ -252,11 +273,15 @@ function verdict(answer, job) {
   const faults = new Set([...lists.FAILED, ...lists["NOT CHECKED"]]);
   if (!["CLEAN", "FIX FIRST", "INCOMPLETE"].includes(part.VERDICT) || (part.VERDICT === "CLEAN") !== !faults.size) return none(`its verdict is ${part.VERDICT}, and its lists say something else`);
   // Lines named in the words. An address of a web page holds no line number.
+  const [pageCount, lineCount] = [new Set(order.map((item) => item.split(".")[0])).size, Math.max(...order.map((item) => +item.split(".")[1]))];
   const named = (words) => {
-    const plain = words.replace(/\[([^\]]*)\]\([^)]*\)/g, (_all, label) => (/w\d/i.test(label) ? label : " ")).replace(/https?:\/\/[^\s)]+/g, " ").toUpperCase();
-    if (/\bW\d+(?:\.\d+)?\s*(?:,|&|AND|OR|TO|THROUGH|[-\u2010-\u2015])\s*\.?\d|\b(?:LINES?|PAGES?)\s+\.?\d+\b(?!\s+[A-Z])/.test(plain)) return null;
+    const plain = words.replace(/\[([^\]]*)\]\([^)]*\)/g, (_all, label) => (/w\d/i.test(label) ? label : " ")).replace(/https?:\/\/[^\s)]+/g, " ")
+      .replace(/[`_*()[\]]/g, " ").replace(/\u2212/g, "-").toUpperCase();
+    if (/\bW\d+(?:\.\d+)?\s*(?:[,;/+&]|AND|OR|UP TO|UNTIL|TO|THROUGH|\.{2,3}|\u2026|[-\u2010-\u2015])\s*(?:LINES?\s+)?\.?\d|\bW\d+(?:\.\d+)?\s+(?:ONWARDS?|UPWARDS?|DOWNWARDS?|AND (?:ON|UP|AFTER|BELOW|ABOVE|DOWN)|(?:UP )?TO THE (?:END|LAST|BOTTOM|FINAL|REST))\b|\bW\s+\d+\.\d|\b(?:LINES?|PAGES?)\s+\.?\d+\b(?!\s+[A-Z])/.test(plain)) return null;
+    // "Line 1 is wrong" or "page 2 is unsafe", with a number this job has. Page 26 of a source, or line 300 of a file, is something else.
+    if ([...plain.matchAll(/\b(LINE|PAGE)S?\s+(\d+)/g)].some(([, kind, n]) => +n <= (kind === "LINE" ? lineCount : pageCount))) return null;
     const out = [];
-    for (const [, from, to] of plain.matchAll(/\b(W\d+(?:\.\d+)?)(?:\s*(?:TO|THROUGH|[-\u2010-\u2015])\s*(W\d+(?:\.\d+)?))?/g)) {
+    for (const [, from, to] of plain.matchAll(/\b(W\d+(?:\.\d+)?)(?:\s*(?:(?:UP TO|UNTIL|TO|THROUGH)\b[^.\n]{0,25}?|\.{2,3}|\u2026|[-\u2010-\u2015])\s*(W\d+(?:\.\d+)?))?/g)) {
       const at = [from, to].flatMap((one) => (one ? order.flatMap((item, i) => (item === one || item.startsWith(`${one}.`) ? [i] : [])) : []));
       if (!at.length || (to && !order.some((item) => item === to || item.startsWith(`${to}.`)))) return null;
       out.push(...order.slice(Math.min(...at), Math.max(...at) + 1));
@@ -266,15 +291,19 @@ function verdict(answer, job) {
   const findings = /^none\.?$/i.test(part.FINDINGS) ? [] : part.FINDINGS.split(/^(?=J\d+-\d+\b)/m).filter((one) => one.trim());
   if (lists.FAILED.length && !findings.length) return none("it fails lines and has no findings");
   for (const one of findings) if (!/^J\d+-\d+\b/.test(one) || !named(one)?.some((item) => faults.has(item))) return none(`a finding names no line that failed: "${one.slice(0, 60)}"`);
-  if (/\b(?:all|every|each|most|many|some|several|remaining|other|rest|first|last|above|below|these|those|following|whole|entire)\b[^.]{0,40}\blines?\b/i.test(part.MISSING === `None. All ${order.length} numbered lines checked.` ? "" : part.MISSING)) return none("MISSING points at lines without their numbers");
+  // The ways Astra says that nothing is missing, with this job's own count. Any other words about lines must give their numbers.
+  const gapsNamed = part.MISSING === `None. All ${order.length} numbered lines checked.` ? "" : part.MISSING
+    .replace(new RegExp(`^None for the ${order.length} (?:supplied|numbered) lines\\.`), "").replace(/(?<=^|[.)]\s+)No (?:numbered )?lines? (?:remains?|is|are|was|were) (?:unchecked|missing)(?:\.(?=\s|$)|$)/gi, "");
+  if (/\b(?:all|every|each|both|any|none|no|neither|not one|most|many|some|several|remaining|other|rest|first|last|above|below|these|those|following|whole|entire)\b[^.]{0,40}\blines?\b/i.test(gapsNamed)) return none("MISSING points at lines without their numbers");
   const doubts = new Set();
-  for (const words of [text.slice(0, labels[0].index), part.FINDINGS, part.ANSWERS, part.MISSING]) {
+  const addresses = new Set();
+  for (const words of [text.slice(0, heads[0].index), part.FINDINGS, part.ANSWERS, part.MISSING]) {
     const items = named(words);
     if (!items) return none("its words name lines in a way that can't be read");
     items.forEach((item) => doubts.add(item));
+    for (const [, path] of words.matchAll(/(?:(?<![\w@.-])(?:https?:\/\/)?(?:[\w-]+\.)*(?:keepwise\.uk|workers\.dev)|(?<![\w./:]))(\/(?:[\w[\]-][\w/[\]-]*)?)/g)) addresses.add(path.replace(/(?<=.)\/$/, "").toLowerCase());
   }
-  const missing = new Set([...part.MISSING.matchAll(/(?:https?:\/\/(?:[\w-]+\.)*(?:keepwise\.uk|workers\.dev)|(?<![\w./:]))(\/[\w[\]-][\w/[\]-]*)/g)].map(([, path]) => path.replace(/\/$/, "").toLowerCase()));
-  for (const [item, { pages }] of job.items) if (pages.some((page) => missing.has(page.toLowerCase()))) doubts.add(item);
+  for (const [item, { pages }] of job.items) if (pages.some((page) => addresses.has(page.toLowerCase()))) doubts.add(item);
   return { passed: new Set(lists.PASSED.filter((item) => !doubts.has(item))), failed: new Set(lists.FAILED), unread: null };
 }
 
@@ -386,13 +415,14 @@ function passProblems(claim, all, name) {
   return out;
 }
 
-/** Runs of up to four lines next to each other on one page that didn't pass, because a job can split a sentence. */
+/** Runs of up to four lines next to each other on one page, at least one of which didn't pass, because a job can split a sentence. */
 function* unpassed(items) {
   const all = [...items];
   for (let i = 0; i < all.length; i += 1) {
     let text = "";
-    for (let j = i; j < Math.min(i + 4, all.length) && !all[j][1].passed && all[j][0].split(".")[0] === all[i][0].split(".")[0]; j += 1) {
-      text = `${text} ${shown(all[j][1].text.replace(/ <(?:[/#]|https?:|sms:|mailto:)[^<> ]*>/g, ""))}`.trim();
+    for (let j = i; j < Math.min(i + 4, all.length) && all[j][0].split(".")[0] === all[i][0].split(".")[0]; j += 1) {
+      text = `${text} ${plainly(all[j][1].text)}`.trim();
+      if (all.slice(i, j + 1).every(([, line]) => line.passed)) continue;
       yield { text, item: all[i][0], failed: all.slice(i, j + 1).some(([, line]) => line.failed), alone: i === j };
     }
   }
@@ -423,14 +453,18 @@ export function astraProblems(claim, { root, today, files: cache = new Map(), be
   }
   problems.push(...pass);
 
-  const texts = claimText(claim).map(shown);
+  // A page can also show a claim's texts one after the other, as one line.
+  const parts = claimText(claim).map(plainly);
+  const texts = parts.flatMap((_, i) => [1, 2, 3, 4].flatMap((n) => (i + n <= parts.length ? [parts.slice(i, i + n).join(" ")] : [])));
   // Joined lines only count when they make up whole sentences of the claim, so most are ruled out by their first one.
   const known = new Set(texts.flatMap((one) => [one, ...sentences(one)]).map(letters));
   const same = (text, alone) => (alone ? texts.some((one) => within(one, text, letters) || within(text, one, letters) || filled(one, text) || filled(text, one))
     : (known.has(letters(text)) || known.has(letters(sentences(text)[0]))) && texts.some((one) => within(one, text, letters)));
   for (const [file, { role, items, at, unread }] of all) {
     // Only a later pass clears it, and for a course line, one that read it for the same thing.
-    if (own.some((one) => one.at > at && (!both || one.role === role))) continue;
+    // A course line's failure in a job of neither kind takes a later pass from both.
+    const later = own.filter((one) => one.at > at);
+    if (!both ? later.length : role ? later.some((one) => one.role === role) : own.length && later.length === own.length) continue;
     if (!cache.has(items)) cache.set(items, [...unpassed(items)]);
     for (const { text, item, failed, alone } of cache.get(items)) if (same(text, alone)) problems.push(`Astra ${failed ? "failed" : "didn't check"} ${item} in ${file}, and no later pass is named: "${text}"${unread ? `. The answer can't be read: ${unread}` : ""}`);
   }
