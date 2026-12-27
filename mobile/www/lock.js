@@ -5,12 +5,20 @@
   const callback = document.getElementById("callback");
   const status = document.getElementById("lock-status");
   const link = document.getElementById("make-card");
-  const card = location.hash === "#card";
+  const subject = document.getElementById("subject");
+  const heading = document.getElementById("heading");
+  const plainSubject = subject.textContent;
+  const plainLabel = heading.getAttribute?.("aria-label");
+  let card = false;
   let revision = 0;
-  if (card) {
-    document.getElementById("subject").textContent = "Your code word card";
-    document.getElementById("heading").setAttribute("aria-label", "Your code word card is locked.");
+  // Worked out again on every #fragment change: a code word widget tap while this page is already open only changes
+  // the fragment, and the card must still show after a successful unlock.
+  function mode() {
+    card = location.hash === "#card";
+    subject.textContent = card ? "Your code word card" : plainSubject;
+    heading.setAttribute("aria-label", card ? "Your code word card is locked." : plainLabel);
   }
+  mode();
 
   function reset() {
     revision++;
@@ -42,7 +50,7 @@
   window.addEventListener("online", connection);
   window.addEventListener("offline", connection);
   window.addEventListener("pagehide", reset);
-  window.addEventListener("hashchange", reset);
+  window.addEventListener("hashchange", () => { mode(); reset(); });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden && !callback.hidden) reset();
   });

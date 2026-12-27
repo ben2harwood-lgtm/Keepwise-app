@@ -54,6 +54,27 @@ test("a fragment, cancellation and a stale result cannot reveal the callback car
   assert.equal(node("callback").hidden, true);
 });
 
+test("a code word widget tap on an open lock page (a #fragment change only) still shows the card after unlock", async () => {
+  let resolve;
+  const { node, listeners, context } = screen("", { unlock: () => new Promise(done => { resolve = done; }) });
+  assert.equal(node("subject").textContent, undefined);
+  context.location.hash = "#card";
+  listeners.hashchange();
+  assert.equal(node("subject").textContent, "Your code word card");
+  assert.equal(node("heading")["aria-label"], "Your code word card is locked.");
+  // The fragment change still resets anything in progress.
+  assert.equal(node("callback").hidden, true);
+  const attempt = node("unlock").click();
+  resolve({ success: true });
+  await attempt;
+  assert.equal(node("callback").hidden, false);
+  // And back to the plain lock page: the card mode goes with it.
+  context.location.hash = "";
+  listeners.hashchange();
+  assert.equal(node("callback").hidden, true);
+  assert.notEqual(node("subject").textContent, "Your code word card");
+});
+
 test("client navigation to the plan goes through a document load, including encoded history writes", async () => {
   const navigations = [], writes = [], listeners = {};
   const location = new URL("https://keepwise.uk/guides");
