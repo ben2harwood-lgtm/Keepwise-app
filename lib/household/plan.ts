@@ -69,6 +69,8 @@ const safer = () => approved("plan-safety");
  * earlier guidance come back as "updated" (Astra R40 J01-13).
  */
 const corrected = () => safer() ? 2 : 1;
+/** The account action's reason, also the recovery check's while plan-safety is closed (R40 J01-12). */
+const ACCOUNT_WHY = "The main account unlocks email, photos and backups. It’s the first thing to know if a phone is lost or taken over.";
 /**
  * An instruction to call back: only with the safety wording open, and always after Ben's signed landline line (CLM-3635),
  * because the line they rang may still be connected. Closed, nothing (Astra R40 J01-11).
@@ -94,8 +96,12 @@ const ACCOUNT_STEPS: Record<Exclude<AccountId, "none" | "unsure">, string[]> = {
     "Remove any that are out of date.",
   ],
 };
-/** The closed plan's removal steps: never shown, because they remove a method before a replacement works (R40 J01-11). */
-const REMOVES = /^Remove any /;
+/**
+ * Closed-plan steps never shown: the removal steps remove a method before a replacement works (R40 J01-11), and two menu
+ * paths are out of date: Google's section is now Security & sign-in, and Apple lists trusted numbers a level further in,
+ * under Two-Factor Authentication (R40 J01-12). The corrected paths open with plan-safety.
+ */
+const REMOVES = /^Remove any |^Sign in at myaccount\.google\.com and choose Security\.$|^On the iPhone or iPad, open Settings, tap the name at the top, then Sign-In & Security\.$/;
 /**
  * Astra B38 J04-B6: removing an old method before a new one works can lock the owner out, and details nobody added are a
  * sign of takeover, not housekeeping. The owner checks privately. Open: the shared abuse question first (R39 J01-1, W2.7),
@@ -167,7 +173,7 @@ function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | nu
   if (person.account === "unsure" && person.devices.some((d) => d !== "landline" && d !== "basic-phone")) actions.push({
     key: `account:${person.id}`, v: 1, pillar: "setup", people, weight: 60, review: 365, minutes: 2,
     title: `Note which account ${their} devices sign in with`,
-    why: "The main account unlocks email, photos and backups. It’s the first thing to know if a phone is lost or taken over.",
+    why: ACCOUNT_WHY,
     steps: [safer() ? `On an iPhone or iPad it’s an Apple Account. On Android it’s a Google Account. ${P.whichAccount}`
       : "On an iPhone or iPad it’s an Apple Account. On Android it’s a Google Account. Windows uses a Microsoft account."],
     answer: { person: person.id, field: "account" },
@@ -176,8 +182,9 @@ function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | nu
   if (person.account !== "unsure" && person.account !== "none" && person.recovery === "unsure") actions.push({
     key: `recovery:${person.id}`, v: 1, pillar: "setup", people, weight: you ? 74 : 68, review: 365, minutes: 10,
     title: `Check how ${who} would get back into ${you ? "your" : "their"} ${ACCOUNTS[person.account]}`,
-    // Not every account recovers by phone and email (Astra R40 J01-12). Closed: as before.
-    why: safer() ? P.recoveryWhy : "If a phone is lost or an account is taken over, the recovery phone and email are how you get it back.",
+    // Not every account recovers by phone and email (Astra R40 J01-12). Closed, the account action's existing reason,
+    // which makes no claim about how an account is recovered.
+    why: safer() ? P.recoveryWhy : ACCOUNT_WHY,
     steps: accountSteps(person.account),
     answer: { person: person.id, field: "recovery" },
   });
@@ -202,7 +209,8 @@ function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | nu
     // on a line that may still be connected (Astra R40 J01-11, "require the safety wording before these instructions").
     steps: [
       "Your bank or the police will never ask you to move money to a “safe account”.",
-      ...(safer() ? [P.bankHangUp, LANDLINE, BANK] : []),
+      // The shared abuse question after hanging up and before any call to the bank (shared words item 1; CLM-422-401).
+      ...(safer() ? [P.bankHangUp, P.watched, LANDLINE, BANK] : []),
       "Keep the first-hour steps somewhere you’ll find them.",
     ],
     link: { href: "/first-hour", label: "Open the first-hour steps" },

@@ -17,7 +17,7 @@ import { fileDone } from "../lib/files/output";
 import { copyIsOlder } from "../lib/member/copy-date";
 import { formatDay } from "../lib/first-phone/assemble";
 import { keptOnDevice } from "../lib/first-phone/browser";
-import { MEMBER_CHANGE_EVENT, SavedChoicesChanged, downloadBackup, readBackup, restoreBackup, savedState, updateMember } from "../lib/member/browser";
+import { MEMBER_CHANGE_EVENT, SavedChoicesChanged, downloadBackup, readBackup, restoreBackup, savedState, updateMember, withHouseholdLock } from "../lib/member/browser";
 import { recordBackup } from "../lib/household/storage-keep";
 import { deleteRecords } from "../features/something-happened/browser";
 import { INCIDENT_KEYS } from "../features/something-happened/key";
@@ -241,10 +241,19 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
     confirmed.current = null; previewFor.current = null;
     setPendingBackup(null); setRecovering(false);
   }
-  /** `expected` is what the adult confirmed: restoreBackup checks it in the step that writes (Astra R40 J01-1). */
-  function applyBackup(incoming: MemberBackup, expected: string) {
+  /**
+   * `expected` is what the adult confirmed: restoreBackup checks it in the step that writes, while this browser's other
+   * tabs wait on the household lock (Astra R40 J01-1). `still` is checked again once the lock is held: a Cancel, a later
+   * press or a change of adult while waiting writes nothing (R40 J01-2). False when nothing was written.
+   */
+  async function applyBackup(incoming: MemberBackup, expected: string, still: () => boolean): Promise<boolean> {
     const keptAnswers = !!incoming.choices && keptOnDevice();
-    restoreBackup(incoming, schema, { expected });
+    const written = await withHouseholdLock(() => {
+      if (!still()) return false;
+      restoreBackup(incoming, schema, { expected });
+      return true;
+    });
+    if (!written) return false;
     // A second press still waiting on its sharing check (a double click) must not report on this finished restore.
     dropPreview();
     forgetSelections();
@@ -252,10 +261,11 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
     // can't be read back, no plan shows, never the file's (Astra R40 J01-3), and the page says the choices can't be read.
     let saved: MemberBackup;
     try { saved = readBackup(schema); }
-    catch { setBackup(emptyBackup(schema)); setReady(false); setMessage(UNREADABLE); return; }
+    catch { setBackup(emptyBackup(schema)); setReady(false); setMessage(UNREADABLE); return true; }
     setBackup(saved);
     setReady(true);
     setMessage(restoredMessage(keptAnswers));
+    return true;
   }
   async function download() {
     if (downloading) return;
@@ -297,24 +307,31 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
         setMessage("Nothing was cleared. We couldn’t check or pause sharing here. Try again or stop sharing on the Sharing page first.");
         return;
       }
-      if (scope === "map") {
-        // Match storeHousehold(slices, null) without importing the plan's corrections JSON into this client.
-        updateMember(schema, (member) => {
-          if (member.version !== 2) return member;
-          const slices = { ...member.slices };
-          delete slices[SLICE];
-          delete slices[MARKS_SLICE];
-          delete slices[PROGRAMMES_SLICE];
-          return { ...member, slices };
-        });
-      } else {
-        restoreBackup(emptyBackup(schema), schema, { clear: true });
-        // Cleared on purpose: no note later saying the plan has gone.
-        void forgetKept?.().catch(() => undefined);
-      }
-      dropPreview();
-      forgetSelections();
-      const left = scope === "all" ? clearRest(forgetCourseProgress, hasIncidents, () => deleteRecords(), incidents !== null) : [];
+      // The writes hold the household lock, so a restore or clear in another tab waits; the adult is checked again once
+      // it is held (Astra R40 J01-1, J01-2). Without Web Locks this runs at once, as before.
+      const cleared = await withHouseholdLock(() => {
+        if (!sameAdult(adult)) return null;
+        if (scope === "map") {
+          // Match storeHousehold(slices, null) without importing the plan's corrections JSON into this client.
+          updateMember(schema, (member) => {
+            if (member.version !== 2) return member;
+            const slices = { ...member.slices };
+            delete slices[SLICE];
+            delete slices[MARKS_SLICE];
+            delete slices[PROGRAMMES_SLICE];
+            return { ...member, slices };
+          });
+        } else {
+          restoreBackup(emptyBackup(schema), schema, { clear: true });
+          // Cleared on purpose: no note later saying the plan has gone.
+          void forgetKept?.().catch(() => undefined);
+        }
+        dropPreview();
+        forgetSelections();
+        return scope === "all" ? clearRest(forgetCourseProgress, hasIncidents, () => deleteRecords(), incidents !== null) : [];
+      });
+      if (cleared === null) { setMessage(""); return; }
+      const left = cleared;
       if (left.length) { setMessage(left.join(" ") + pause); return; }
       setMessage((scope === "map"
         ? "Household map, done marks and programme progress cleared. Your other choices are still here."
@@ -430,7 +447,7 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
               const now = savedNow(schema);
               if (!unchanged(before, now)) preview();
               else {
-                try { applyBackup(parsed, before); }
+                try { await applyBackup(parsed, before, stillHere); }
                 catch (error) { if (error instanceof SavedChoicesChanged) preview(); else throw error; }
               }
             }
@@ -465,7 +482,12 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
             setMessage(line);
           };
           if (expected === null || (!recovery && !unchanged(expected, now))) { changed(); return; }
-          try { applyBackup(pendingBackup, expected); }
+          try {
+            const still = () => sequence === selection.current && sameAdult(owner.adult);
+            if (!await applyBackup(pendingBackup, expected, still) && !sameAdult(owner.adult)) {
+              dropPreview(); setMessage("Sign in again before restoring a download.");
+            }
+          }
           catch (error) {
             if (error instanceof SavedChoicesChanged) changed();
             else setMessage("Could not restore the file. Check that browser storage is available.");

@@ -49834,6 +49834,38 @@
       ]
     },
     {
+      "id": "CLM-422-407",
+      "wording": "Agree where it stays overnight. Outside the bedroom is easiest to keep to.",
+      "sources": [
+        "lib/programmes/catalogue.ts"
+      ],
+      "surfaces": [
+        "/library/programmes"
+      ],
+      "kind": "boundary",
+      "evidence": "London Fire Brigade advises against leaving phones charging overnight (Astra R40 J01-10, 28 Dec; review on b-join2). Programmes, the family controls step, in place of \"Agree where it charges overnight. Outside the bedroom is easiest to keep to.\". lib/programmes/catalogue.ts (OVERNIGHT). Group overnight-place; closed, the step shows no line about where the phone goes overnight and nothing about charging. tests/household/astra-r40.test.tsx.",
+      "scope": "Member household programmes, adult-held. Fixed words only.",
+      "owner": "KW-352/overnight-place",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-408",
+      "wording": "Choose a time phones go quiet, and where they stay overnight.",
+      "sources": [
+        "lib/programmes/catalogue.ts"
+      ],
+      "surfaces": [
+        "/library/programmes"
+      ],
+      "kind": "boundary",
+      "evidence": "London Fire Brigade advises against leaving phones charging overnight (Astra R40 J01-10, 28 Dec; review on b-join2). Programmes, Set quiet hours for school nights step, in place of \"Choose a time phones go quiet, and where they charge overnight.\". lib/programmes/catalogue.ts (OVERNIGHT). Group overnight-place; closed, the step shows no line about where the phone goes overnight and nothing about charging. tests/household/astra-r40.test.tsx.",
+      "scope": "Member household programmes, adult-held. Fixed words only.",
+      "owner": "KW-352/overnight-place",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
       "id": "CLM-417-001",
       "wording": "Add the apps your child uses. If we have a guide, it will appear here at the top.",
       "sources": [

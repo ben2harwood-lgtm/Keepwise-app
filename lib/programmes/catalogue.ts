@@ -7,8 +7,18 @@
  * "protected" or "guarantee", no claims that an app or tool suits an age, and no names.
  */
 import { AI_TOOLS, CONSOLES, DEVICES, PHONES, type AiToolId, type DeviceId } from "../household/catalogue";
+import { approved } from "../household/copy";
 import type { Pillar } from "../household/plan";
 import { isViewer, personPhrase, type HouseholdMap, type Person, type PersonId } from "../household/state";
+
+/**
+ * Where a phone stays overnight, not where it charges: London Fire Brigade advises against charging overnight (Astra R40
+ * J01-10). CLM-422-407 and 408, group overnight-place, pending; closed, neither line shows and nothing about charging does.
+ */
+export const OVERNIGHT = {
+  controls: "Agree where it stays overnight. Outside the bedroom is easiest to keep to.",
+  quiet: "Choose a time phones go quiet, and where they stay overnight.",
+} as const;
 
 export const PROGRAMME_IDS = ["new-device", "first-ai-app", "secondary-school", "relative-online", "travel", "new-console"] as const;
 export type ProgrammeId = (typeof PROGRAMME_IDS)[number];
@@ -158,7 +168,8 @@ function newDevice(context: Context): ProgrammeStep[] {
     steps: [
       "Open the guide next to the device and go through it together.",
       "Check content limits, purchases (ask before buying) and who can contact them.",
-      "Agree where it charges overnight. Outside the bedroom is easiest to keep to.",
+      // Where it stays overnight, never where it charges (London Fire Brigade; Astra R40 J01-10). Closed: no line.
+      ...(approved("overnight-place") ? [OVERNIGHT.controls] : []),
     ],
     link: controlsLink(device),
   });
@@ -325,7 +336,8 @@ function secondarySchool(context: Context): ProgrammeStep[] {
     id: "quiet-hours", phase: "day-one", pillar: "setup", minutes: 10,
     title: "Set quiet hours for school nights",
     why: "Late messages from a big new chat are a common reason for tired mornings.",
-    steps: ["Choose a time phones go quiet, and where they charge overnight.", "Agree a rule for the adults too."],
+    // Never where phones go to charge (Astra R40 J01-10). Closed: only the adults' rule.
+    steps: [...(approved("overnight-place") ? [OVERNIGHT.quiet] : []), "Agree a rule for the adults too."],
     link: { href: "/guides/screen-time-agreement", label: "Open the screen time agreement guide" },
   }, {
     id: "school-ai", phase: "first-weeks", pillar: "grow", minutes: 10,

@@ -56,12 +56,12 @@ describe("J01-1: unreadable storage never passes the replacement check", () => {
     const picker = between(household, "const sequence = ++selection.current;", "Could not restore the file.");
     expect(picker).toContain('needsPreview(schema, parsed, current) || before === "unreadable"');
     expect(picker).toContain("if (!unchanged(before, now)) preview();");
-    expect(picker).toContain("applyBackup(parsed, before)");
+    expect(picker).toContain("await applyBackup(parsed, before, stillHere)");
     expect(household).toContain("{recovering && <p>{UNREADABLE}</p>}");
     const replace = between(household, "const owner = previewFor.current;", "Replace saved choices</button>");
     expect(replace).toContain('const recovery = recovering && expected === "unreadable" && now === "unreadable";');
     expect(replace).toContain("(!recovery && !unchanged(expected, now))");
-    expect(replace).toContain("applyBackup(pendingBackup, expected)");
+    expect(replace).toContain("await applyBackup(pendingBackup, expected, still)");
     expect(household).not.toMatch(/savedNow\(schema\) !== before|now !== confirmed\.current/);
   });
 });
@@ -85,7 +85,7 @@ describe("J01-2: replacing and clearing check the same adult at the end", () => 
     const picker = between(household, "const sequence = ++selection.current;", "Could not restore the file.");
     expect(picker).toContain("const adult = accountNow();");
     expect(picker.match(/if \(!stillHere\(\)\) return;/g)).toHaveLength(2);
-    expect(picker.indexOf("if (!sameAdult(adult))")).toBeLessThan(picker.indexOf("applyBackup(parsed, before)"));
+    expect(picker.indexOf("if (!sameAdult(adult))")).toBeLessThan(picker.indexOf("applyBackup(parsed, before"));
     const replace = between(household, "const owner = previewFor.current;", "Replace saved choices</button>");
     expect(replace.indexOf("await refusedWhileSharing()")).toBeLessThan(replace.indexOf("!sameAdult(owner.adult)"));
     expect(replace.indexOf("!sameAdult(owner.adult)")).toBeLessThan(replace.indexOf("applyBackup("));
@@ -102,7 +102,7 @@ describe("J01-3, J01-4: the screen never shows the file, or choices cleared else
   it("withholds the plan when a restore can't be read back", () => {
     const apply = between(household, "function applyBackup(", "async function download(");
     expect(apply).not.toMatch(/let saved = incoming|saved = incoming/);
-    expect(apply).toContain("catch { setBackup(emptyBackup(schema)); setReady(false); setMessage(UNREADABLE); return; }");
+    expect(apply).toContain("catch { setBackup(emptyBackup(schema)); setReady(false); setMessage(UNREADABLE); return true; }");
   });
   it("never sets the screen back when a download finishes", () => {
     expect(between(household, "async function download()", "function askToClear")).not.toContain("setBackup(");
@@ -201,5 +201,57 @@ describe("J01-16: search keeps keyboard focus", () => {
     expect(row).toContain('if (query) setQuery(""); else close();');
     expect(row).toContain("ref={opener}");
     expect(row).toContain("onFocus={(event) => { if (event.target === event.currentTarget && !open) start(); }}");
+  });
+});
+
+describe("b-join2 review: programmes, the bank-call rule and the closed recovery check", () => {
+  const child = () => updatePerson(startMap({ adults: [], children: ["11-12"], older: ["grandparent"] }, "2026-12-11"), "p2", { devices: ["iphone"] });
+
+  it("J01-10: programmes never say where a phone charges; the overnight lines wait for overnight-place", async () => {
+    const { OVERNIGHT } = await import("../../lib/programmes/catalogue");
+    expect(read("lib/programmes/catalogue.ts")).not.toMatch(/charges overnight|charge overnight/);
+    const { PROGRAMMES } = await import("../../lib/programmes/catalogue");
+    const map = child();
+    const shown = () => JSON.stringify([PROGRAMMES["new-device"].steps({ map, person: map.people[1], pick: "iphone" }),
+      PROGRAMMES["secondary-school"].steps({ map, person: map.people[1] })]);
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,child");
+    const closed = shown();
+    expect(closed).toContain("Set up family controls with");
+    expect(closed).toContain("Agree a rule for the adults too.");
+    expect(closed).not.toMatch(/charg|stays? overnight/);
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,child,overnight-place");
+    const open = shown();
+    expect(open).toContain(OVERNIGHT.controls);
+    expect(open).toContain(OVERNIGHT.quiet);
+    expect(open).not.toMatch(/charg/);
+    expect(OVERNIGHT).toEqual({
+      controls: "Agree where it stays overnight. Outside the bedroom is easiest to keep to.",
+      quiet: "Choose a time phones go quiet, and where they stay overnight.",
+    });
+  });
+
+  it("shared words item 1: the bank-call rule asks the abuse question before any call to the bank", async () => {
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,plan-safety");
+    const { buildPlan } = await import("../../lib/household/plan");
+    const { PLAN_SAFETY: P } = await import("../../lib/household/plan-safety-copy");
+    const { BANK, LANDLINE } = await import("../../lib/free-tools/code-word-fixes");
+    const map = updatePerson(child(), "p3", { apps: ["banking"] });
+    const steps = buildPlan(map, "2027-01-04").actions.find((a) => a.key === "bank:p3")!.steps;
+    expect(steps.indexOf(P.bankHangUp)).toBeLessThan(steps.indexOf(P.watched));
+    expect(steps.indexOf(P.watched)).toBeLessThan(steps.indexOf(LANDLINE));
+    expect(steps.indexOf(LANDLINE)).toBeLessThan(steps.indexOf(BANK));
+  });
+
+  it("J01-12: closed, the recovery check shows no out-of-date menu path and no claim that phone and email recover every account", async () => {
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times");
+    const { buildPlan } = await import("../../lib/household/plan");
+    for (const account of ["apple", "google"] as const) {
+      const map = updatePerson(child(), "p1", { account, recovery: "unsure", devices: ["iphone"] });
+      const recovery = buildPlan(map, "2027-01-04").actions.find((a) => a.key === "recovery:p1")!;
+      expect(recovery.why).not.toContain("the recovery phone and email are how you get it back");
+      expect(recovery.why).toBe("The main account unlocks email, photos and backups. It’s the first thing to know if a phone is lost or taken over.");
+      expect(recovery.steps.join(" ")).not.toMatch(/choose Security\.|then Sign-In & Security\.$/);
+      expect(recovery.steps.length).toBeGreaterThan(0);
+    }
   });
 });

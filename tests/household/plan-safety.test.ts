@@ -38,7 +38,8 @@ describe("closed", () => {
     }
     // What stays: the parts that were never unsafe, as before.
     expect(find(household(), "bank:p2").steps).toEqual(["Your bank or the police will never ask you to move money to a “safe account”.", "Keep the first-hour steps somewhere you’ll find them."]);
-    expect(find(household("google"), "recovery:p2").steps).toEqual(["Sign in at myaccount.google.com and choose Security.", "Check the recovery phone and recovery email. Each should still be in use."]);
+    // Google's out-of-date "choose Security" path is left out too (R40 J01-12).
+    expect(find(household("google"), "recovery:p2").steps).toEqual(["Check the recovery phone and recovery email. Each should still be in use."]);
     expect(find(household(), "checks:p2").steps).toHaveLength(2);
   });
 

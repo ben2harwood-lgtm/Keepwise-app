@@ -555,3 +555,52 @@ describe("Astra R40 (28 Dec): restores and downloads in the real controls", () =
     expect(screen().html).toContain("No lessons marked complete in this browser.");
   });
 });
+
+describe("Astra R40 J01-1 (b-join2 review): restores and clears hold the household Web Lock", () => {
+  it("writes only while holding 'keepwise-household', and re-checks once the lock is held", async () => {
+    let held = false;
+    const request = vi.fn(async (name: string, _options: unknown, work: () => unknown) => {
+      expect(name).toBe("keepwise-household");
+      // Another tab holds it first: the work runs later, never straight away.
+      await Promise.resolve();
+      held = true;
+      try { return work(); } finally { held = false; }
+    });
+    vi.stubGlobal("navigator", { locks: { request } });
+    const write = (key: string, value: string) => { bytes.set(key, value); };
+    const remove = (key: string) => { bytes.delete(key); };
+    const outside: string[] = [];
+    storage.setItem.mockReset().mockImplementation((key: string, value: string) => { if (!held) outside.push(key); write(key, value); });
+    storage.removeItem.mockReset().mockImplementation((key: string) => { if (!held) outside.push(key); remove(key); });
+    try {
+      const file = new File([JSON.stringify(readBackup(schema))], "household-choices.json");
+      screen().click(all);
+      await screen().click("Confirm clear everything");
+      expect(request).toHaveBeenCalledTimes(1);
+      expect(readBackup(schema)).toEqual(emptyBackup(schema));
+      await screen().restore(file);
+      await screen().click("Replace saved choices");
+      expect(request).toHaveBeenCalledTimes(2);
+      expect(readBackup(schema).member).toEqual(JSON.parse(await file.text()).member);
+      // Cancel pressed while the lock is still held elsewhere: nothing is written once it is granted.
+      const before = new Map(bytes);
+      await screen().restore(new File([JSON.stringify(emptyBackup(schema))], "household-choices.json"));
+      const pending = screen().click("Replace saved choices");
+      screen().click("Cancel restore");
+      await pending;
+      expect(bytes).toEqual(before);
+      expect(outside).toEqual([]);
+    } finally {
+      storage.setItem.mockImplementation(write);
+      storage.removeItem.mockImplementation(remove);
+    }
+  });
+
+  it("runs at once, with nothing awaited, where the browser has no Web Locks", async () => {
+    const { withHouseholdLock } = await import("../../lib/member/browser");
+    vi.stubGlobal("navigator", {});
+    let ran = false;
+    expect(withHouseholdLock(() => { ran = true; return 7; })).toBe(7);
+    expect(ran).toBe(true);
+  });
+});
