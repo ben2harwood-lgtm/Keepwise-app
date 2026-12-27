@@ -151,6 +151,7 @@ export function CheckIn({ map, plan, today, save, onEdit, onConfirmed }: {
     setFinishedOn(today);
     if (!fuller) return;
     clearTicks(Y.recordedNotCleared);
+    show(false);
     // The steps have gone, so the page is much shorter: take the adult to the top of the card, where it says so.
     requestAnimationFrame(() => {
       const heading = document.getElementById("check-in");

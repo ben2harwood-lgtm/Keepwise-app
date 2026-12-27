@@ -45338,7 +45338,7 @@
     },
     {
       "id": "CLM-416-021",
-      "wording": "We use this browser to remember which check-in steps you tick, whether the steps are open and when you started. We also keep the date of your last check-in or, before your first, the day you made your plan. These ticks are separate from your household plan and are not sent to us. They stop being used 30 days after you start, and are deleted the next time you open your household page. Finishing the check-in or signing out deletes them sooner, and you can clear them without deleting your plan. Someone using your signed-in browser could see them.",
+      "wording": "We use this browser to remember which check-in steps you tick, whether the steps are open and when you started. It also keeps the date of your last check-in or, before your first, the day you made your plan. These ticks are separate from your household plan and are not sent to us. They stop being used 30 days after you start, and are deleted the next time you open your household page. Finishing the check-in or signing out deletes them sooner, and you can clear them without deleting your plan. Someone using your signed-in browser could see them.",
       "sources": [
         "app/privacy/page.tsx"
       ],
