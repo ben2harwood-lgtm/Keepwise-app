@@ -67692,11 +67692,11 @@
     },
     {
       "id": "CLM-423-126",
-      "wording": "Call 999 now if they're seriously hurt or anyone is in danger.",
+      "wording": "Call 999 now if they're seriously hurt, anyone is in danger, or a sexual assault is happening now or has just happened.",
       "sources": ["lib/safety/help-page-lines.ts"],
       "surfaces": ["/emergency"],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line EMERGENCY.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPageLinesHeld() keeps it off every page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line EMERGENCY. Reworded 27 Dec 2026 after the pre-launch checks: https://www.gov.uk/report-rape-sexual-assault says to call 999 to report a rape or attempted sexual assault, as soon as possible after the crime.",
       "scope": "Help for a child who has been hurt, held card.",
       "owner": "Team 6 Free tools",
       "status": "pending-ben",

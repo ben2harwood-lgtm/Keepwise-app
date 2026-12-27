@@ -335,9 +335,9 @@ export default function EmergencyPage() {
               {fixed && <>
                 <p><strong><Tappable line={NEW.STILL_HAPPENING} /></strong></p>
                 <p>{NEW.SCAM_STOP}</p>
-                <p>{NEW.WATCHED}</p>
                 {/* A neutral name, because it shows in the address bar and the browser history. */}
-                <p id="support-options"><Tappable line={NEW.ABUSE_LINES} /></p>
+                <p id="support-options">{NEW.WATCHED}</p>
+                <p><Tappable line={NEW.ABUSE_LINES} /></p>
               </>}
               <p>{COPY.SCAM_SCREEN}</p>
               <p>{fixed ? NEW.SCAM_PHONE : COPY.SCAM_PHONE}</p>

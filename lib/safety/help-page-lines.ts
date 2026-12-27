@@ -57,7 +57,8 @@ export const EMERGENCY_LINES = {
 /** A situation the page had no card for. It opens with the lines above. */
 export const HURT_CHILD_HELP = {
   TITLE: "Your child has been hurt or sexually assaulted",
-  EMERGENCY: "Call 999 now if they're seriously hurt or anyone is in danger.",
+  /** GOV.UK, report a rape or sexual assault: call 999 as soon as possible after the crime. */
+  EMERGENCY: "Call 999 now if they're seriously hurt, anyone is in danger, or a sexual assault is happening now or has just happened.",
   OTHERWISE: "Otherwise, get medical help today, and call the police on 101 or your local children's social services now. After a sexual assault, ask them about specialist medical care. You don't need evidence, and don't wait for the school.",
   CHILD: "Tell your child you believe them and it isn't their fault. Don't promise to keep it secret, and don't speak to the person who did it.",
 } as const;
