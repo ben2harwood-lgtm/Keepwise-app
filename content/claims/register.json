@@ -16173,7 +16173,7 @@
         "Were you tricked into sending money? Go back and choose “Money was sent to a scammer” instead.",
         "Do these together. Thank them for telling you, and don't take the device away as a punishment, so they tell you next time.",
         "You don't need to check payments first. If you're not sure, choose Yes.",
-        "Open the service's app, or type its address yourself, then try to sign in. Never use a link from a message.",
+        "Open the service's app, or type its address yourself, then try to sign in. Don't use links from unexpected messages.",
         "Only add a passkey on a device only you can unlock."
       ],
       "sources": ["features/something-happened/words-account.ts"],
