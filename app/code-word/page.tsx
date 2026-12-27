@@ -9,7 +9,7 @@ import { SiteFooter } from "../../components/SiteFooter";
 import { CodeWordBuilder } from "../../components/free-tools/CodeWordBuilder";
 import { TryIt } from "../../components/free-tools/TryIt";
 import { WhatNext } from "../../components/free-tools/WhatNext";
-import { BANK, CODE_WORD_FIXES as FIX, LANDLINE, SIGNED_999, codeWordFixesHeld } from "../../lib/free-tools/code-word-fixes";
+import { BANK, CODE_WORD_FIXES as FIX, LANDLINE, SIGNED_999, SIGN_IN_CODE, codeWordFixesHeld } from "../../lib/free-tools/code-word-fixes";
 import styles from "../../components/free-tools/FreeTools.module.css";
 
 export const metadata: Metadata = {
@@ -40,23 +40,31 @@ export default function CodeWordPage() {
             <ul className={styles.meta} aria-label="About this tool">
               <li>{CODE_WORD_SHARE ? "KeepWise uses what you type only to make your printable callback cards." : "Nothing saved or sent"}</li>
               <li>Your word stays off the card</li>
-              {!fixed && <li>Prints on one page</li>}
             </ul>
           </div>
         </section>
 
         <div className={`narrow ${styles.stack}`}>
-          {fixed && (
-            <section className={`kw-glass ${styles.panel} ${styles.screenOnly}`} aria-labelledby="do-now" data-kw-code-word-now="">
-              <h2 id="do-now" className={styles.panelTitle}>{FIX.NOW_TITLE}</h2>
+          {/* Held, only Ben's signed 999 line shows here (Astra R41 J01-7): the rest waits for his approval. */}
+          <section className={`kw-glass ${styles.panel} ${styles.screenOnly}`} aria-labelledby="do-now" data-kw-code-word-now="">
+            <h2 id="do-now" className={styles.panelTitle}>{FIX.NOW_TITLE}</h2>
+            {fixed ? (
               <div className={styles.panelBody}>
-                <p><strong>{SIGNED_999}</strong></p>
-                <p className={styles.doFirst}>{FIX.ON_A_CALL}</p>
+                {/* W6.1: 999 first, then hang up and call back, then the landline check (Astra R39 J01-4, R41 J01-8). */}
+                <p className={styles.doFirst}><strong>{SIGNED_999}</strong>{FIX.ON_A_CALL.slice(SIGNED_999.length)}</p>
                 <p>{LANDLINE}</p>
+                {/* The bank and a lost password, near the top, after the watching question (Astra R41 J01-10). */}
                 <p>{FIX.ALREADY.ask} <Link href="/first-hour">{FIX.ALREADY.link}</Link>.</p>
+                <p>{FIX.WATCHING}</p>
+                <p>{FIX.OTHERWISE} {BANK}</p>
+                <p>{SIGN_IN_CODE}</p>
               </div>
-            </section>
-          )}
+            ) : (
+              <div className={styles.panelBody}>
+                <p className={styles.doFirst}><strong>{SIGNED_999}</strong></p>
+              </div>
+            )}
+          </section>
           <CodeWordBuilder fixed={fixed} />
 
           <section className={`kw-glass ${styles.panel} ${styles.screenOnly}`} aria-labelledby="try-it">
@@ -82,7 +90,8 @@ export default function CodeWordPage() {
                 ] : [
                   { label: "Send the money. He knew our word.", right: false, why: "The word can be overheard, guessed or said under pressure, and he said it before you asked. A request for money is the signal to stop, whatever they know. Hang up and call back on his saved number, then on someone who's with him." },
                   { label: "Keep him talking and ask more questions.", right: false, why: "Questions buy the caller time to build pressure, and a cloned voice can be convincing. Ending the call takes the pressure off: then call back on a number you already have." },
-                  { label: "Say you'll call straight back, hang up, and ring his saved number.", right: true, why: "If it's really him, a two-minute delay costs nothing. If you can't reach him, call the backup person on your card. A real emergency survives a callback. A scam usually doesn't." },
+                  // The "two-minute delay" and "a real emergency survives a callback" are gone from both versions (Astra R41 J01-7).
+                  { label: "Say you'll call straight back, hang up, and ring his saved number.", right: true, why: `If you can't reach him, call the backup person on your card. ${SIGNED_999}` },
                 ]}
               />
             </div>
@@ -104,9 +113,7 @@ export default function CodeWordPage() {
               <p>
                 Children and teenagers get these too: a text from &ldquo;Mum&rdquo; on a new number, or a voice note from a friend asking for a code that just arrived. The same rule fits every age: stop, hang up, call back on the number you already have.
               </p>
-              <p>
-                Older relatives may be targeted most. Give them a card, and agree that calling back is never rude. No one in the family gets told off for checking.
-              </p>
+              {/* No ranking of who is targeted most, and no promise about being told off (Astra R41 J01-15, J01-12). */}
             </div>
             )}
           </section>
@@ -117,12 +124,6 @@ export default function CodeWordPage() {
               Money sent, or details given? Go to <Link href="/first-hour">the first hour after a scam</Link>.
               {servedPath("/family-pact") && <> Next, try the <Link href="/family-pact">Family AI &amp; Trust Pact</Link>.</>}
             </p>
-            {fixed && (
-              <>
-                <p>{FIX.WATCHING}</p>
-                <p>{FIX.OTHERWISE} {BANK}</p>
-              </>
-            )}
             <p className={styles.source}>
               Phone numbers checked 6 December 2026 against Stop Scams UK (159), Report Fraud and Police Scotland. This is general guidance, not legal or financial advice.
             </p>
