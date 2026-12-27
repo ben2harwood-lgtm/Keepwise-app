@@ -48,10 +48,10 @@ function fixture(opts: { renewal?: boolean; plan?: string; amount?: number; boun
     provider_subscription: "sub_fixture", upgrade_request_id: null as number | null };
   const family = { invoice_id: "in_family", paid_at: "2026-12-01T11:00:00Z", period_end: "2027-01-01T11:00:00Z",
     cancel_info_at: "2026-12-01T11:01:00Z" as string | null, refunded: false, renewal: false };
-  const recorded = new Set<string>(); const closed = new Set<string>(); // Closed: support returned that payment another way.
+  const recorded = new Set<string>(); const closed = new Map<string, number>(); // Closed: support returned this much of that payment another way.
   const from = vi.fn((table: string) => ({ select: vi.fn(() => ({ eq: vi.fn((_k: string, value: string) => ({
     maybeSingle: vi.fn(async () => ({ error: null, data: table === "billing_payments" && recorded.has(value) ? { invoice_id: value } :
-      table === "kws_refund_holds" && closed.has(value) ? { closed_at: iso(seconds) } : null })),
+      table === "kws_refund_holds" && closed.has(value) ? { closed_at: iso(seconds), amount_pence: closed.get(value), refund_id: "re_closed" } : null })),
     single: vi.fn(async () => bound
       ? { error: null, data: table === "kwn_payment_dates" ? family : { ...binding, provider_subscription: value } }
       : { error: { message: "no rows" }, data: null }),
@@ -514,11 +514,20 @@ describe("a renewal collected across a refund made outside the account is refund
     for (let n = 0; n < 3; n++) expect((await tell("refund.failed", settle(n, "failed"))).status).toBe(503);
     expect((await POST(signed(renewalPaid()))).status).toBe(503);
     expect(f.keys).toEqual(["kws-refund-pi_renew", "kws-refund-pi_renew-1", "kws-refund-pi_renew-2"]);
-    expect(f.rpc).toHaveBeenLastCalledWith("kws_hold_refund", { payment: "pi_renew", refund: "re_r0", gave_up: true });
-    f.closed.add("pi_renew");
+    expect(f.rpc).toHaveBeenLastCalledWith("kws_hold_refund", { payment: "pi_renew", refund: "re_r0", amount: 9900, gave_up: true });
+    f.closed.set("pi_renew", 9900);
     expect((await tell("refund.failed", "re_r2")).status).toBe(204);
     expect((await POST(signed(renewalPaid()))).status).toBe(204);
     expect(f.keys).toHaveLength(3);
+  });
+  it("closing a small failed refund settles only that one, never the whole payment", async () => {
+    const f = lateRenewal(); const { stripe, tell } = refundsAtStripe(f, "succeeded");
+    f.closed.set("pi_renew", 1000);
+    stripe.made.set("goodwill", { ...f.refund, id: "re_closed", charge: "ch_renew", payment_intent: "pi_renew", amount: 1000, status: "failed" });
+    expect((await tell("refund.failed", "re_closed")).status).toBe(204);
+    expect(f.keys).toEqual([]);
+    expect((await POST(signed(renewalPaid()))).status).toBe(204);
+    expect(f.keys).toEqual(["kws-refund-pi_renew-1"]); // The full refund still goes to Stripe.
   });
   it("keeps a refund Stripe refuses outright for support, but not one it could not be asked for", async () => {
     const f = lateRenewal(); refundsAtStripe(f, "pending"); const real = f.fetcher.getMockImplementation()!;
@@ -527,15 +536,15 @@ describe("a renewal collected across a refund made outside the account is refund
       expect((await POST(signed(renewalPaid()))).status).toBe(503);
       expect(f.rpc).toHaveBeenCalledTimes(held);
     }
-    expect(f.rpc).toHaveBeenCalledWith("kws_hold_refund", { payment: "pi_renew", refund: null, gave_up: true });
+    expect(f.rpc).toHaveBeenCalledWith("kws_hold_refund", { payment: "pi_renew", refund: null, amount: 9900, gave_up: true });
   });
   it("keeps a gift refund that fails after it was recorded, before answering", async () => {
     const f = lateRenewal(); const { stripe, tell } = refundsAtStripe(f, "succeeded");
     f.invoicePayments.data = []; // No invoice: a gift or other one-off payment.
     stripe.made.set("gift", { ...f.refund, id: "re_gift", charge: "ch_renew", payment_intent: "pi_renew", status: "failed" });
     expect((await tell("refund.failed", "re_gift")).status).toBe(503);
-    expect(f.rpc.mock.calls).toEqual([["kws_hold_refund", { payment: "pi_renew", refund: "re_gift", gave_up: false }]]);
-    f.closed.add("pi_renew");
+    expect(f.rpc.mock.calls).toEqual([["kws_hold_refund", { payment: "pi_renew", refund: "re_gift", amount: 9900, gave_up: false }]]);
+    f.closed.set("pi_renew", 9900);
     expect((await tell("refund.failed", "re_gift")).status).toBe(204);
   });
   it.each(["refund", "renewal"])("holds the %s message while a renewal taken across a refund is still being returned", async (first) => {
@@ -555,7 +564,7 @@ describe("a renewal collected across a refund made outside the account is refund
       stripe.made.set("dashboard", { ...f.refund, id: "re_hand", charge: "ch_renew", payment_intent: "pi_renew", status: "failed" });
       expect((await tell("refund.failed", "re_hand")).status).toBe(503);
       expect(f.keys).toEqual([]);
-      expect(f.rpc.mock.calls).toEqual([["kws_hold_refund", { payment: "pi_renew", refund: "re_hand", gave_up: false }]]);
+      expect(f.rpc.mock.calls).toEqual([["kws_hold_refund", { payment: "pi_renew", refund: "re_hand", amount: 9900, gave_up: false }]]);
     });
   it("asks again for a payment the account's own refund ended the membership for", async () => {
     const f = lateRenewal(); const { stripe, tell } = refundsAtStripe(f, "succeeded");

@@ -25,7 +25,7 @@ export interface MemberPayment {
 }
 export interface MemberSubscription {
   id: string; intentId: string; providerSubscription: string; plan: Plan; status: string; cancelAtPeriodEnd: boolean;
-  checkoutPlan?: Plan; upgradeInvoice?: string | null;
+  checkoutPlan?: Plan; upgradeInvoice?: string | null; upgradeRequest?: number | null;
   accessStarts: string; currentPeriodEnd: string; endedAt: string | null; payments: MemberPayment[];
 }
 
@@ -36,7 +36,7 @@ type SubscriptionDetails = Omit<MemberSubscription, "payments">;
 /** The adult's latest subscription. */
 async function subscriptionDetails(db: SupabaseClient, adult: Pick<AccessUser, "id">, subscriptionId?: string): Promise<SubscriptionDetails | null> {
   const subs = await db.from("billing_subscriptions")
-    .select("id,user_id,intent_id,provider_subscription,plan,checkout_plan,upgrade_invoice,status,cancel_at_period_end,access_starts,current_period_end,ended_at,created_at")
+    .select("id,user_id,intent_id,provider_subscription,plan,checkout_plan,upgrade_invoice,upgrade_request_id,status,cancel_at_period_end,access_starts,current_period_end,ended_at,created_at")
     .eq("user_id", adult.id);
   if (subs.error || !Array.isArray(subs.data)) throw new Error("membership_unavailable");
   const rows = subs.data.filter((row) => row.user_id === adult.id && (!subscriptionId || row.id === subscriptionId))
@@ -47,6 +47,7 @@ async function subscriptionDetails(db: SupabaseClient, adult: Pick<AccessUser, "
   return {
     id: row.id, intentId: row.intent_id, providerSubscription: row.provider_subscription, plan: row.plan, status: row.status,
     checkoutPlan: row.checkout_plan ?? row.plan, upgradeInvoice: row.upgrade_invoice ?? null,
+    upgradeRequest: row.upgrade_request_id ?? null,
     cancelAtPeriodEnd: row.cancel_at_period_end === true, accessStarts: row.access_starts, currentPeriodEnd: row.current_period_end,
     endedAt: row.ended_at ?? null,
   };
@@ -257,4 +258,12 @@ export async function refundRequested(db: SupabaseClient, adult: string, invoice
   const { data, error } = await db.from("notice_acknowledgements").select("action,completed_at").eq("user_id", adult).eq("invoice_id", invoice);
   if (error || !data) throw new Error("billing_unavailable");
   return data.some((row) => row.action === "refund" && !!row.completed_at);
+}
+
+/** True while this membership's own upgrade was asked for in the last hour and its payment is not recorded yet. */
+export async function upgradeRequested(db: SupabaseClient, sub: MemberSubscription, now = new Date()): Promise<boolean> {
+  if (!sub.upgradeRequest || sub.upgradeInvoice) return false;
+  const { data, error } = await db.from("kws_start_requests").select("requested_at").eq("id", sub.upgradeRequest).maybeSingle();
+  if (error) throw new Error("billing_unavailable");
+  return !!data && +now - Date.parse(data.requested_at) < 3_600_000;
 }

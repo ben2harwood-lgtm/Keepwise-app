@@ -25,7 +25,7 @@ import { gbp, gbpPence, plans } from "../../lib/pricing";
 import { followingRenewal } from "../../lib/billing/subscription";
 import { upgradeAvailable, upgradeQuote } from "../../lib/billing/upgrade";
 import { stripeConfig } from "../../lib/billing/fulfilment";
-import { memberSubscription, pastMemberships, needsEndNowCheck, settledAtStripe, ukDay, paymentRefund, endNowProgress, refundRequested, type MemberSubscription } from "../../lib/billing/membership-account";
+import { memberSubscription, pastMemberships, needsEndNowCheck, settledAtStripe, ukDay, paymentRefund, endNowProgress, refundRequested, upgradeRequested, type MemberSubscription } from "../../lib/billing/membership-account";
 import { OFFLINE_NOTICE } from "../../lib/household/offline-copy";
 import { appOfflineEnabled } from "../../lib/pwa/app-offline";
 import { ScheduledDeletion } from "./ScheduledDeletion";
@@ -188,13 +188,17 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   const refundResult = result === "past-refund" || result === "plus-refund";
   const refundDb = refundResult && !unavailable && searchParams?.invoice ? getDb() : null;
   const refundAsked = !!refundDb && await refundRequested(refundDb, session.user.id, searchParams!.invoice!).catch(() => false);
+  const upgradeDb = result === "upgrading" && !unavailable && membership ? getDb() : null;
+  const upgradeAsked = !!upgradeDb && await upgradeRequested(upgradeDb, membership!).catch(() => false);
   // Informational only: these promise no outcome.
   const progressNotes: Record<string, string> = {
-    upgrading: "We are checking your upgrade payment. Reload your account in a moment. You do not need to pay again.",
+    ...(upgradeAsked && { upgrading: "We are checking your upgrade payment. Reload your account in a moment. You do not need to pay again." }),
     ...(refundAsked && claimSignedOff("CLM-400-006") && { "past-refund": "We have requested your refund. Refunds usually take 5 to 10 working days to arrive." }),
-    "pay-held": "We could not open the payment page. If you have just paid, wait a moment and check your account again.",
+    ...(claimSignedOff("CLM-400-067") && { "pay-held": "We could not open the payment page. If you have just paid, wait a moment and check your account again." }),
     ...(refundAsked && [membership, ...past].some(sub => sub?.upgradeInvoice === searchParams?.invoice) && { "plus-refund": "We have requested your Family Plus refund. Reload your account to check your Family access." }),
   };
+  // An upgrade already on record needs no line: the membership below shows it.
+  const noteMissing = (refundResult || result === "pay-held" || (result === "upgrading" && !membership?.upgradeInvoice)) && !progressNotes[result];
   const unconfirmed = result && Object.prototype.hasOwnProperty.call(messages, result) && !confirmed;
   const earlier = past.map(sub => ({ sub, state: membershipState(session.user, sub, { purchase: purchases.find(p => p.id === sub.intentId), own: true }) }));
   if (membership) purchases = purchases.filter(p => p.id !== membership.intentId && !past.some(sub => sub.intentId === p.id));
@@ -213,10 +217,10 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     </div>}
     {confirmed && <p role="status">{messages[result]}</p>}
     {result && Object.prototype.hasOwnProperty.call(progressNotes, result) && <p role="status">{progressNotes[result]}</p>}
-    {(unavailable || result === "held" || (refundResult && !progressNotes[result]) || unconfirmed || (result === "ended" && !progress)) && <p role="status" data-unconfirmed>
-      {/* Until the words are approved, only the address, so nobody is left with nothing after a request that failed. */}
+    {(unavailable || result === "held" || noteMissing || unconfirmed || (result === "ended" && !progress)) && <p role="status" data-unconfirmed>
+      {/* Until the words are approved, the line from /account/delete, so nobody is left with nothing after a request that failed. */}
       {claimSignedOff("CLM-400-014") ? <>{unconfirmedBefore}<a href={`mailto:${brand.supportEmail}`}>email us</a>{unconfirmedAfter}</>
-        : <a href={`mailto:${brand.supportEmail}`}>{brand.supportEmail}</a>}
+        : <>Need help? Email <a href={`mailto:${brand.supportEmail}`}>{brand.supportEmail}</a>.</>}
       {claimSignedOff("CLM-400-066") && claimSignedOff("CLM-400-054") && <> <Link prefetch={false} href="/account">Check your account again</Link> in a few minutes before you try again.</>}
     </p>}
     <div className={styles.actions}>

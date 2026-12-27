@@ -188,9 +188,11 @@ and the s266 notice for contracts from 1 January 2027. Delivery of cancellation 
 
 The support email says how many refunds the card would not take back. It keeps saying so until each one is closed. A stuck refund request also blocks account deletion.
 
-1. Run `select payment_id, refund_id from kws_refund_holds where closed_at is null;` and open each payment in Stripe. If a refund there is pending, wait. If one has gone through, go to step 3.
-2. Return the money another way and note it in the support case.
-3. Run `select kws_close_refund('<payment id>', '<case reference>');` in the database. The reference is letters, numbers, `-` or `_`, never a name or email. We never ask Stripe for that refund again. A gift buyer can then delete their account at once. A member can after the next notices run, usually within five minutes.
+1. Run `select payment_id, refund_id, amount_pence from kws_refund_holds where closed_at is null;` and open each payment in Stripe. If a refund there is pending, wait. If one for that amount has gone through, close the hold (step 2) and stop there.
+2. Close the hold first: `select kws_close_refund('<payment id>', '<case reference>');` in the database. The reference is letters, numbers, `-` or `_`, never a name or email. If it answers `refund_not_open`, send nothing: someone else has closed it.
+3. Then return the money another way: `amount_pence`, less anything Stripe already shows as refunded when that amount is the whole payment. Note it in the support case. If you can't send it, keep the case open, because the support email no longer lists it.
+
+Once a refund of the whole payment is closed, we never ask Stripe for it again. Closing a smaller one settles only that one. A gift buyer can then delete their account at once. A member can after the next notices run, usually within five minutes.
 
 ### As built: step 4 and erasure
 

@@ -10,6 +10,13 @@ export async function readChoices(db: SupabaseClient, userId: string): Promise<N
   return { checkin: Boolean(data?.checkin_since), radar: Boolean(data?.radar_since) };
 }
 
+/** The sender's own rule: these emails go only while the adult's own membership is open (kwn_member_open). */
+export async function optInOpen(db: SupabaseClient, userId: string, now = new Date()): Promise<boolean> {
+  const { data, error } = await db.rpc("kwn_member_open", { adult: userId, at: now.toISOString() });
+  if (error || typeof data !== "boolean") throw new Error("notices_choices");
+  return data;
+}
+
 export async function saveCheckin(db: SupabaseClient, userId: string, checkin: boolean, now = new Date()): Promise<void> {
   if (!checkin) return unsubscribe(db, userId, "checkin", now);
   const current = await readChoices(db, userId);

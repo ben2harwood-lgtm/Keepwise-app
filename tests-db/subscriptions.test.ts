@@ -623,8 +623,26 @@ describe("requested erasure (migration 32)", () => {
     expect(await rows("select 1 from users where id=$1", [m.user])).toHaveLength(0);
   });
 
+  it("holds a larger or a later failed refund afresh after a small one is closed", async () => {
+    const payment = "pi_" + randomUUID().replace(/-/g, "");
+    const hold = (refund: string, amount: number) => rows("select kws_hold_refund($1,$2,$3,true)", [payment, refund, amount]);
+    const held = async () => (await rows<{ held: string }>(
+      "select concat_ws(' ', refund_id, amount_pence, case_ref) as held from kws_refund_holds where payment_id=$1", [payment]))[0].held;
+    await hold("re_small", 1000);
+    await rows("select kws_close_refund($1,'case-1')", [payment]);
+    await hold("re_small", 1000);
+    expect(await held()).toBe("re_small 1000 case-1"); // The same message again.
+    await hold("re_other", 1000);
+    expect(await held()).toBe("re_other 1000");
+    await rows("select kws_close_refund($1,'case-2')", [payment]);
+    await hold("re_full", 9900);
+    expect(await held()).toBe("re_full 9900");
+    await hold("re_small", 1000);
+    expect(await held()).toBe("re_full 9900");
+  });
+
   it("keeps failed refunds to the service role alone", async () => {
-    for (const fn of ["kws_hold_refund(text,text,boolean)", "kws_release_refund(text)", "kws_close_refund(text,text)"]) {
+    for (const fn of ["kws_hold_refund(text,text,integer,boolean)", "kws_release_refund(text)", "kws_close_refund(text,text)"]) {
       expect(await rows(`select has_function_privilege('anon',$1,'execute') as anon,
         has_function_privilege('authenticated',$1,'execute') as signed_in, has_function_privilege('service_role',$1,'execute') as service`, [fn]))
         .toEqual([{ anon: false, signed_in: false, service: true }]);

@@ -196,6 +196,26 @@ describe("kwn_notices", () => {
     expect(await claim(never, "renewal_late", `${never}:R1`)).not.toBeNull();
   });
 
+  it("a claim waits for a deletion or an unsubscribe under way, without a deadlock, and then sends nothing", async () => {
+    const waiting = () => vi.waitFor(async () => expect(await rows(
+      "select 1 from pg_stat_activity where wait_event_type='Lock' and query like '%kwn_claim%' and pid <> pg_backend_pid()")).toHaveLength(1));
+    for (const steps of [["select 1 from users where id=$1 for update", "delete from notice_choices where user_id=$1"],
+      ["select kwn_unsubscribe($1, 'checkin', now())"]]) {
+      const u = await optedIn();
+      const [other, sender] = [await stack.connect(), await stack.connect()];
+      try {
+        await other.query("begin");
+        await other.query(steps[0], [u]);
+        const claiming = sender.query("select * from kwn_claim($1, 'checkin', $2, $3, 15, 23)", [u, `${u}:P1`, NOW.toISOString()])
+          .then((r: { rowCount: number }) => r.rowCount, (error: Error) => error.message);
+        await waiting();
+        if (steps[1]) await other.query(steps[1], [u]);
+        await other.query("commit");
+        expect(await claiming).toBe(0);
+      } finally { await other.end(); await sender.end(); }
+    }
+  });
+
   it("waits longer between each retry, so a burst of runs during an outage can't use up the tries", async () => {
     const u = await adult(); const key = `test:${pid("k")}`;
     const mins = (m: number) => new Date(NOW.getTime() + m * 60_000).toISOString();
