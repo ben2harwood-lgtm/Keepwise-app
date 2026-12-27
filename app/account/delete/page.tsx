@@ -10,10 +10,14 @@ import { ERASURE_COOKIE, deletionState, freshForDeletion, receiptHash } from "..
 import { canEndNow, memberSubscription, paymentRefund, ukDay } from "../../../lib/billing/membership-account";
 import { membershipState } from "../../../lib/billing/membership-state";
 import { deletionRollback } from "../../../lib/release";
+import { salesOpen } from "../../../lib/sales-open";
 import { brand } from "../../../lib/brand";
 import { DELETED_COPIES, DELETION_COPIES, SHARED_COPIES } from "../../../lib/deletion-copies";
 import { PAYMENT_RETENTION } from "../../../lib/payment-retention";
 import { ScheduledDeletion } from "../ScheduledDeletion";
+import { buyerGifts } from "../../../lib/billing/gift";
+import { stripeConfig } from "../../../lib/billing/fulfilment";
+import { claimSignedOff } from "../../../lib/trust/claims";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Delete your KeepWise account" };
@@ -37,7 +41,10 @@ async function membershipOptions(session: Awaited<ReturnType<typeof getAdultSess
   if (session.status !== "authenticated") return confirm; // Previously accepted receipt only.
   const db = getDb();
   if (!db) throw new Error("unavailable");
-  const [sub, queue] = await Promise.all([memberSubscription(db, session.user), deletionState(db, session.user.id)]);
+  const [sub, queue, gifts] = await Promise.all([memberSubscription(db, session.user), deletionState(db, session.user.id),
+    // Only a warning, so a list that can't be read never stops anyone deleting their account.
+    claimSignedOff("CLM-400-174") ? buyerGifts(db, session.user.id, stripeConfig()?.mode ?? "live").catch(() => []) : []]);
+  const giftPage = gifts.length > 0 && await salesOpen();
   const membership = membershipState(session.user, sub, { own: true });
   const immediate = sub && !sub.endedAt && canEndNow(sub.status);
   const running = sub && !sub.endedAt && ["active", "trialing"].includes(sub.status);
@@ -49,6 +56,7 @@ async function membershipOptions(session: Awaited<ReturnType<typeof getAdultSess
       : running ? <p>{sub.cancelAtPeriodEnd ? "Your membership will not renew." : queue.due ? "We are checking that renewal has stopped." : "Your membership is set to renew."} Your current period ends on {ukDay(sub.currentPeriodEnd)}.</p>
       : <p>{membership.message || "You have no membership of your own."}</p>}
     {eligible && <p>For a faster option, <Link prefetch={false} href="/account">ask for a refund</Link> now. You have a payment within the 14-day refund window or an extension. Check how a refund affects your access before confirming.</p>}
+    {gifts.some(gift => !gift.redeemed && !gift.refunded && !gift.pending) && <p role="status">You bought a gift that has not been used. If you delete your account, you can no longer save its confirmation, download its code or ask for its refund from your gift page.{giftPage && <> <Link prefetch={false} data-kw-buy href="/gift">Open your gift page</Link></>}</p>}
     {state === "cancelled" && !queue.due && <p role="status">There is no scheduled deletion for your account.</p>}
     {queue.due && <ScheduledDeletion due={queue.due} />}
     {queue.pending || (immediate && state === "ending") ? finishing
