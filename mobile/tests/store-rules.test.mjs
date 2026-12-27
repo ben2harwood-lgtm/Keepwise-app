@@ -321,3 +321,20 @@ test("only the exact wake-up reaches the inbox, and the extension offers a persi
   assert.match(ext, /Tap Done, then open KeepWise\.[\s\S]{0,130}done\.isHidden = false\s*return/);
   assert.match(ext, /done\.addTarget[\s\S]*@objc private func dismissShare\(\) \{\s*extensionContext\?\.completeRequest/);
 });
+
+test("A8 (J08-11): Capacitor never logs plugin calls, in any build (recovery codes and backups pass through saveFile)", () => {
+  const config = JSON.parse(read("capacitor.config.json"));
+  // "none" turns Capacitor's logging off in debug and release builds alike (Android Logger.shouldLog, iOS CAPLog).
+  assert.equal(config.loggingBehavior, "none");
+  assert.equal(config.android?.loggingBehavior, undefined, "no Android override of the logging setting");
+  assert.equal(config.ios?.loggingBehavior, undefined, "no iPhone override of the logging setting");
+  assert.equal(config.android?.webContentsDebuggingEnabled, false);
+  // The app's own native code writes nothing to the device log either.
+  const java = readdirSync(new URL("../android/app/src/main/java/uk/keepwise/app", import.meta.url));
+  for (const file of java) {
+    assert.doesNotMatch(read(`android/app/src/main/java/uk/keepwise/app/${file}`), /\bLog\.[vdiwe]\(|\bLogger\.|System\.out/, file);
+  }
+  for (const file of ["FileSave.swift", "KeepWiseBridge.swift"]) {
+    assert.doesNotMatch(read(`ios/App/App/${file}`), /\bCAPLog\.|\bNSLog\(|\bprint\("/, file);
+  }
+});
