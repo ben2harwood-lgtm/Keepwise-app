@@ -2051,7 +2051,7 @@
     },
     {
       "id": "CLM-435-001",
-      "wording": "One membership for your whole household",
+      "wording": "One adult plans for the whole household",
       "sources": [
         "lib/offer.ts"
       ],
@@ -2059,7 +2059,7 @@
         "/pricing"
       ],
       "kind": "access",
-      "evidence": "One membership covers the household (supplyLimits: \"for one household\"; terms, CLM-028). Ben has not read this wording. Pricing copy: needs Astra's check before it shows.",
+      "evidence": "One adult signs in while household sharing is held (lib/sync/held.ts). The whole new page stands down once sharing opens (lib/pricing-page.ts). Astra's words, 27 December 2026 (R23 J01-1). Ben has not read this wording. Pricing copy: needs Astra's check before it shows.",
       "scope": "Pricing page heading.",
       "owner": "Pricing page: the whole membership",
       "status": "pending-ben",
@@ -2160,9 +2160,6 @@
     {
       "id": "CLM-435-007",
       "wording": "Everything that’s free, and these for your household.",
-      "lines": [
-        "First-phone set-up and pack"
-      ],
       "sources": [
         "lib/offer.ts"
       ],
@@ -2170,7 +2167,7 @@
         "/pricing"
       ],
       "kind": "access",
-      "evidence": "The free pages stay open to members. The set-up steps and pack are /library/first-phone and /library/first-phone/pack. Ben has not read this wording. Pricing copy: needs Astra's check before it shows.",
+      "evidence": "The free pages stay open to members. Ben has not read this wording. Pricing copy: needs Astra's check before it shows.",
       "scope": "What membership adds, on the pricing page.",
       "owner": "Pricing page: the whole membership",
       "status": "pending-ben",
@@ -2178,7 +2175,7 @@
     },
     {
       "id": "CLM-435-008",
-      "wording": "Up to three steps for this week, with about how long each one takes. You can choose which adult is doing each step.",
+      "wording": "Up to three steps for this week, with about how long each one takes. You can note which adult will do each step. KeepWise doesn’t send them the step.",
       "lines": [
         "Your family dashboard"
       ],
@@ -2189,7 +2186,7 @@
         "/pricing"
       ],
       "kind": "access",
-      "evidence": "components/household/HouseholdGlance.tsx shows plan.thisWeek (at most 3, lib/household/plan.ts THIS_WEEK), \"About N min\" and the owner chosen in components/household/MapHome.tsx OwnerSelect. Ben has not read this wording. Pricing copy: needs Astra's check before it shows.",
+      "evidence": "components/household/HouseholdGlance.tsx shows plan.thisWeek (at most 3, lib/household/plan.ts THIS_WEEK), \"About N min\" and the owner chosen in components/household/MapHome.tsx OwnerSelect. The name is saved in the browser only, and nothing is sent. The line shows only while the dashboard copy is approved (lib/household/copy.ts). Ben has not read this wording. Pricing copy: needs Astra's check before it shows.",
       "scope": "What membership adds, on the pricing page.",
       "owner": "Pricing page: the whole membership",
       "status": "pending-ben",
@@ -2254,7 +2251,7 @@
     },
     {
       "id": "CLM-435-012",
-      "wording": "Step-by-step plans for a new device, a first AI app, starting secondary school, a relative going online, a trip away and a new games console.",
+      "wording": "Step-by-step plans for a new phone, tablet or computer, a first AI app and a trip away. There are also plans for starting secondary school (children aged 5 to 12), a child’s new games console and helping another adult or older relative get online.",
       "lines": [
         "Plans for big changes"
       ],
@@ -2265,7 +2262,7 @@
         "/pricing"
       ],
       "kind": "access",
-      "evidence": "lib/programmes/catalogue.ts: six programmes, named here in order. tests/pricing-page.test.tsx checks the six. Ben has not read this wording. Pricing copy: needs Astra's check before it shows.",
+      "evidence": "lib/programmes/catalogue.ts: six programmes. \"fits\" limits secondary school to the 5-10 and 11-12 bands, the console to a child, and going online to another adult or older relative. tests/pricing-page.test.tsx checks them. Ben has not read this wording. Pricing copy: needs Astra's check before it shows.",
       "scope": "What membership adds, on the pricing page.",
       "owner": "Pricing page: the whole membership",
       "status": "pending-ben",
@@ -2388,7 +2385,7 @@
     },
     {
       "id": "CLM-435-019",
-      "wording": "One adult signs in. Your household map and plan are kept in the browser you use, so they won’t appear on your other devices or on other adults’ phones.",
+      "wording": "Only one adult signs in. Your household map and plan stay in the browser where you make them, on that device. Other adults don’t get a copy. Signing out, or clearing KeepWise’s site data, can erase your saved plan. You can download a copy first.",
       "sources": [
         "lib/offer.ts"
       ],
@@ -2396,8 +2393,59 @@
         "/pricing"
       ],
       "kind": "access",
-      "evidence": "Household sharing is held (lib/sync/held.ts), and the map says \"Kept in this browser only\" (MapHome.tsx). Matches CLM-028. The page drops the line once sharing is live. Ben has not read this wording. Pricing copy: needs Astra's check before it shows.",
-      "scope": "Limits a buyer should know before paying, while household sharing is off.",
+      "evidence": "One adult signs in while household sharing is held (lib/sync/held.ts). The whole new page stands down once sharing opens (lib/pricing-page.ts). The map says \"Kept in this browser only\" (MapHome.tsx). Signing out clears it (lib/household/browser-privacy.ts), and the account page offers a download first. Matches CLM-028. Ben has not read this wording. Pricing copy: needs Astra's check before it shows.",
+      "scope": "Limits a buyer should know, shown under the price.",
+      "owner": "Pricing page: the whole membership",
+      "status": "pending-ben",
+      "withdrawWhen": "The feature it names closes, moves between free and member access, or changes what it does."
+    },
+    {
+      "id": "CLM-435-020",
+      "wording": "Step-by-step set-up for an iPhone or Android phone, with links to Apple’s or Google’s own instructions. Then print a pack: your dated checklist, a family agreement, conversation openers and a date to check again in 30 days.",
+      "lines": [
+        "First-phone set-up and pack"
+      ],
+      "sources": [
+        "lib/offer.ts"
+      ],
+      "surfaces": [
+        "/pricing"
+      ],
+      "kind": "access",
+      "evidence": "app/library/first-phone gives the steps, each with the maker's own link; app/library/first-phone/pack prints the checklist, agreement, openers and 30-day re-check date (lib/first-phone/assemble.ts). Shows only while the pack is open. Ben has not read this wording. Pricing copy: needs Astra's check before it shows.",
+      "scope": "What membership adds, on the pricing page.",
+      "owner": "Pricing page: the whole membership",
+      "status": "pending-ben",
+      "withdrawWhen": "The feature it names closes, moves between free and member access, or changes what it does."
+    },
+    {
+      "id": "CLM-435-021",
+      "wording": "Need help now?",
+      "sources": [
+        "lib/offer.ts"
+      ],
+      "surfaces": [
+        "/pricing"
+      ],
+      "kind": "access",
+      "evidence": "Leads to /emergency and /first-hour, named as in CLM-435-005 and 006. Gives no instruction. Ben has not read this wording. Pricing copy: needs Astra's check before it shows.",
+      "scope": "Help links near the top of the pricing page and under its buy buttons.",
+      "owner": "Pricing page: the whole membership",
+      "status": "pending-ben",
+      "withdrawWhen": "The feature it names closes, moves between free and member access, or changes what it does."
+    },
+    {
+      "id": "CLM-435-022",
+      "wording": "Make your free first-phone plan",
+      "sources": [
+        "lib/offer.ts"
+      ],
+      "surfaces": [
+        "/pricing"
+      ],
+      "kind": "access",
+      "evidence": "/start makes the plan with no account (lib/release.ts FREE_SITE_PATHS). Ben has not read this wording. Pricing copy: needs Astra's check before it shows.",
+      "scope": "Free button on the pricing page.",
       "owner": "Pricing page: the whole membership",
       "status": "pending-ben",
       "withdrawWhen": "The feature it names closes, moves between free and member access, or changes what it does."

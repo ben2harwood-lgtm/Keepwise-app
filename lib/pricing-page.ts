@@ -1,32 +1,34 @@
 import { availability } from "../components/marketing/product";
 import { displayItems } from "../components/marketing/served";
-import { comparison, offer, pricingComparisonEnabled, wholeOffer } from "./offer";
-import { syncLive } from "./sync/switch";
+import { approved } from "./household/copy";
+import { canSell, libraryRequirements, paymentMethod, supplyLimits } from "./legal";
+import { offer, wholeOffer } from "./offer";
+import { syncDisclosed } from "./sync/switch";
 import { wordingSignedOff } from "./trust/claims";
 
-type Line = { needs: keyof typeof availability; name: string; what: string };
+/** "copy" names an approval of its own, as components/household/HouseholdGlance.tsx asks for the dashboard. */
+type Line = { needs: keyof typeof availability; copy?: "dashboard"; name: string; what: string };
 export type OfferLine = { name: string; what: string; href?: string };
+
+/** Who can buy, and what they need. The same words as checkout and the terms. */
+export const buyerNeeds = [supplyLimits, libraryRequirements, paymentMethod];
 
 /** Only what a visitor or member can open in this release. */
 const open = (lines: readonly Line[]): OfferLine[] =>
-  displayItems(lines.map(({ needs, ...line }) => ({ ...line, ...availability[needs] })), true)
+  displayItems(lines.filter(({ copy }) => !copy || approved(copy)).map(({ needs, ...line }) => ({ ...line, ...availability[needs] })), true)
     .map(({ item, href }) => ({ name: item.name, what: item.what, href }));
 
 /** The whole offer as it stands today, or null while any line it would show still waits for sign-off. */
 export function wholeOfferToday() {
-  const { title, lede, memberIntro, setUpName, yearTitle, oneAdult } = wholeOffer;
+  // The seller must be named beside the price. The words say one adult signs in, so they stop once sharing has been open.
+  if (!canSell() || syncDisclosed()) return null;
+  const { title, lede, helpLead, freeButton, memberIntro, yearTitle, oneAdult } = wholeOffer;
   const free = open(wholeOffer.free);
   const member = open(wholeOffer.member);
   const year = open(wholeOffer.year);
-  // While adults can share a plan, this line would be wrong.
-  const single = syncLive() ? null : oneAdult;
-  // offer.isnt is signed off for the home page. It needs its own sign-off here.
-  const lines = [title, lede, memberIntro, setUpName, yearTitle, offer.isnt, ...(single ? [single] : []),
+  // Every sentence the new layout adds goes in this list. Nothing may be added to the page after the check.
+  const lines = [title, lede, helpLead, freeButton, memberIntro, yearTitle, oneAdult, offer.isnt, ...buyerNeeds,
     ...[...free, ...member, ...year].flatMap(({ name, what }) => [name, what])];
   if (!wordingSignedOff(lines, "/pricing")) return null;
-  // The first-phone plan itself is free, so membership lists only what it adds to it.
-  const [, steps, pack] = offer.youGet;
-  const know: string[] = single ? [single, offer.isnt] : [offer.isnt];
-  const setUp: OfferLine = { name: setUpName, what: [pricingComparisonEnabled() && comparison.guided, steps, pack].filter(Boolean).join(" ") };
-  return { title, lede, free, memberIntro, member: [...member, setUp], yearTitle, year, know };
+  return { title, lede, helpLead, freeButton, free, memberIntro, member, yearTitle, year, oneAdult, isnt: offer.isnt };
 }
