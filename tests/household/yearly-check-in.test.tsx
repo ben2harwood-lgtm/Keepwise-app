@@ -6,9 +6,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CheckIn } from "../../components/household/CheckIn";
 import { MapHome } from "../../components/household/MapHome";
 import { Glance } from "../../components/household/HouseholdGlance";
-import { readTicks, startTicks, STEPS } from "../../lib/household/check-in-ticks";
+import { loadTicks, readTicks, startTicks, withChanges, STEPS, TICKS_KEY } from "../../lib/household/check-in-ticks";
 import { anniversary, buildPlan, checkInState, yearlyCheckIn } from "../../lib/household/plan";
-import { addDays, confirmBand, finishCheckIn, setLater, startMap, updatePerson, type HouseholdMap } from "../../lib/household/state";
+import { MARKS_SLICE, SLICE, addDays, addPerson, confirmBand, finishCheckIn, joinHousehold, markDone, readHouseholdMap, readHouseholdMarks, setLater, startMap, tagEveryone, updatePerson, type HouseholdMap } from "../../lib/household/state";
+import { stillStored, storeHousehold } from "../../lib/household/store";
+import * as corrections from "../../lib/trust/corrections";
 import { YEARLY } from "../../lib/household/yearly-copy";
 
 const made = "2027-01-03";
@@ -30,7 +32,7 @@ function onTime(map: HouseholdMap, day: string) {
 }
 
 beforeEach(() => { vi.stubEnv("KEEPWISE_RELEASE", "r1"); vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,yearly-check-in"); });
-afterEach(() => { vi.unstubAllEnvs(); });
+afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
 describe("which check-in is the yearly one", () => {
   it("is exactly one a year for a family that always checks in on time", () => {
@@ -67,9 +69,9 @@ describe("on the household page", () => {
   const { map } = onTime(family(), addDays(due, -1));
   it("shows the fuller one in place of that quarter's, with one date", () => {
     const html = show(map, due);
-    for (const line of [YEARLY.due, YEARLY.intro, YEARLY.ticks, YEARLY.plan.title, YEARLY.phones.title, YEARLY.agreement.title]) expect(text(html)).toContain(words(line));
+    for (const line of [YEARLY.due, YEARLY.intro, YEARLY.freely, YEARLY.danger, YEARLY.told, YEARLY.ticks, YEARLY.ai.private, YEARLY.plan.title, YEARLY.phones.title, YEARLY.agreement.title]) expect(text(html)).toContain(words(line));
     expect(html.match(/type="checkbox"/g)).toHaveLength(7);
-    for (const href of ["#whole-plan", "/library/first-phone", "/library/tools/family-agreement"]) expect(html).toContain(`href="${href}"`);
+    for (const href of ["tel:999", "/emergency", "#whole-plan", "/library/first-phone", "/library/tools/family-agreement"]) expect(html).toContain(`href="${href}"`);
     expect(html).not.toContain("Four steps");
   });
   it("says beforehand that the next one is longer, and then goes back to the usual one", () => {
@@ -78,7 +80,7 @@ describe("on the household page", () => {
     expect(before).toContain(words(YEARLY.next));
     const after = text(show(confirmBand(finishCheckIn(map, due), "p2", due), addDays(due, 1)));
     expect(after).not.toContain(YEARLY.heading);
-    expect(after).toContain("fifteen minutes together");
+    expect(after).toContain(words(YEARLY.usual));
   });
   it("asks about a child's age group in the same visit, not the day after", () => {
     expect(text(show(map, due))).toContain("Yes, still right");
@@ -94,6 +96,21 @@ describe("on the household page", () => {
     const tablet = show(updatePerson(map, "p2", { devices: ["ipad"] }), due);
     expect(tablet).not.toContain("/library/first-phone");
   });
+  it("asks nothing about children or schoolwork in a home without children", () => {
+    const adults = show(onTime(alone(), addDays(due, -1)).map, due);
+    expect(adults).not.toContain("schoolwork");
+    expect(text(adults)).toContain(words(YEARLY.freely));
+  });
+  it("sends nobody to a withdrawn guide, open or closed", () => {
+    vi.spyOn(corrections, "getCorrections").mockReturnValue(["/guides/ai-and-schoolwork", "/library/first-phone"].map(page =>
+      ({ page, action: "withdrawn", fixedOn: made } as unknown as corrections.Correction)));
+    const html = show(map, due);
+    expect(html).not.toContain('href="/guides/ai-and-schoolwork"');
+    expect(html).not.toContain('href="/library/first-phone"');
+    expect(text(html).split(words(YEARLY.withdrawn))).toHaveLength(3);
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times");
+    expect(show(map, due)).not.toContain('href="/guides/ai-and-schoolwork"');
+  });
   it("links to nothing that is off at launch", () => {
     expect(show(map, due)).not.toMatch(/href="[^"]*(?:\/library\/x\/|recovery|spending|\/library\/school|leak|device|\/ask|\/circle|age-up|band-review)/);
   });
@@ -101,7 +118,7 @@ describe("on the household page", () => {
     const page = text(renderToStaticMarkup(<Glance map={map} viewer={null} today={due} />));
     expect(page).toContain(YEARLY.heading);
     expect(page).toContain(YEARLY.minutes);
-    expect(page.match(/check-in/gi)!.length).toBeLessThanOrEqual(3);
+    expect(page.match(/family check-in/gi)!.length).toBeLessThanOrEqual(3);
   });
   it("asks a child's age group on its own as one question, on both pages, without opening a check-in", () => {
     // A child added in October: their age group comes round before the yearly check-in does.
@@ -144,6 +161,10 @@ describe("on the household page", () => {
       expect(page).not.toContain("Next family check-in");
     }
   });
+  it("uses the 999 line word for word as Ben signed it", () => {
+    const page = readFileSync("app/emergency/page.tsx", "utf8").split('<Tel n="999" />').join("999").replace(/\s+/g, " ");
+    expect(page).toContain(YEARLY.danger);
+  });
   it("changes nothing at all until its wording is approved", () => {
     vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times");
     const html = show(map, due);
@@ -152,7 +173,10 @@ describe("on the household page", () => {
     expect(html).not.toContain("checkbox");
     const page = renderToStaticMarkup(<Glance map={map} viewer={null} today={due} />);
     expect(text(page)).toContain("About 15 min");
-    for (const line of [YEARLY.heading, YEARLY.next, YEARLY.minutes, YEARLY.ageGroup]) expect(html + page).not.toContain(line);
+    const lines = (part: object): string[] => Object.values(part).flatMap(v => typeof v === "string" ? [v] : lines(v));
+    const shown = text(html + show(finishCheckIn(map, due), addDays(due, 1)) + page);
+    // The usual heading was approved on its own before this group.
+    for (const line of lines(YEARLY).filter(l => l !== YEARLY.usualDue)) expect(shown).not.toContain(words(line));
   });
 });
 
@@ -171,10 +195,47 @@ describe("ticks", () => {
   it.each([null, 3, "x", {}, { ...ticks, name: "Ellie" }, { ...ticks, done: ["other"] }, { ...ticks, done: ["ai", "ai"] }, { ...ticks, v: 2 }, { ...ticks, day: "soon" }])("ignore a damaged record: %j", (bad) => {
     expect(readTicks(bad, map, "2027-04-04")).toBeNull();
   });
+  it("are described in the privacy notice as soon as they can be saved, and not before", () => {
+    const page = readFileSync("app/privacy/page.tsx", "utf8");
+    expect(page).toContain('const ticksNotice = () => groupApproved("yearly-check-in");');
+    expect(page).toContain("{ticksNotice() && <p>We use this browser to remember which check-in steps you tick,");
+  });
   it("are listed for the privacy check and cleared at sign-out", () => {
     const source = readFileSync("lib/household/check-in-ticks.ts", "utf8");
     expect(source).toContain('"member:check-in:v1"');
     expect(readFileSync("scripts/gate/privacy-allow.json", "utf8")).toContain("member:check-in:v1");
     expect(STEPS).toHaveLength(7);
+  });
+  it("keep every change that couldn't be saved, on top of what was", () => {
+    const saved = { ...ticks, done: ["changed" as const, "ai" as const] };
+    expect(withChanges(saved, { again: true, practice: true, ai: false }).done).toEqual(["changed", "again", "practice"]);
+  });
+  it.each([
+    ["too old", ticks, map, "2027-05-04", true],
+    ["damaged", "{oops", map, "2027-04-04", true],
+    ["from a finished check-in", ticks, finishCheckIn(map, "2027-04-05"), "2027-04-05", true],
+    ["from a newer check-in in another tab", { ...ticks, since: "2027-04-04" }, map, "2027-04-04", false],
+    ["from a later day, in a tab whose date has moved on", { ...ticks, day: "2027-04-05" }, map, "2027-04-04", false],
+    ["still in use", ticks, map, "2027-04-04", false],
+  ] as const)("are deleted from the browser when they're of no more use: %s", (_, record, plan, day, gone) => {
+    const kept = new Map([[TICKS_KEY, typeof record === "string" ? record : JSON.stringify(record)]]);
+    vi.stubGlobal("window", { localStorage: { getItem: (k: string) => kept.get(k) ?? null, removeItem: (k: string) => kept.delete(k) } });
+    loadTicks(plan, day);
+    expect(kept.has(TICKS_KEY)).toBe(!gone);
+  });
+});
+
+describe("an edit made from an older copy of the plan", () => {
+  const map = tagEveryone(markDone(family(), "agreement:p2", 1, made)) as HouseholdMap;
+  const shownOf = (slices: ReturnType<typeof storeHousehold>) => joinHousehold(readHouseholdMap(slices[SLICE])!, readHouseholdMarks(slices[MARKS_SLICE]));
+  const slices = storeHousehold({}, map);
+  it("is recognised, whatever changed, and an unchanged plan isn't refused", () => {
+    const shown = shownOf(slices);
+    expect(stillStored(slices, shown)).toBe(true);
+    // As it comes back from the browser's storage.
+    expect(stillStored(JSON.parse(JSON.stringify(slices)), shown)).toBe(true);
+    for (const next of [addPerson(shown, "child", made, "5-10"), finishCheckIn(shown, "2027-04-04"), updatePerson(shown, "p2", { devices: [] })])
+      expect(stillStored(storeHousehold(slices, next), shown)).toBe(false);
+    expect(stillStored(storeHousehold(slices, null), shown)).toBe(false);
   });
 });

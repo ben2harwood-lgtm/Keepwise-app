@@ -23,6 +23,8 @@ const approved = (id: string) => claims.some(c => c.id === id && c.status === "a
 const toolsNotice = () => groupApproved("notice");
 // Safari's seven-day rule and the cookie that remembers a saved plan (lib/household/plan-kept-cookie.ts).
 const storageNotice = () => groupApproved("storage");
+// The ticks in the family check-in and the lines about them open together (lib/household/approval.mjs, "yearly-check-in").
+const ticksNotice = () => groupApproved("yearly-check-in");
 // What approved adults see about each child (CLM-7823): its own group, opened with the sharing screens' lines.
 const sharingDetails = () => groupApproved("sharing-details");
 
@@ -147,6 +149,7 @@ function AccountPrivacy({ checked, membership, course, email }: { checked: boole
         <h2>What stays on your device.</h2>
         <FirstPhonePrivacy />
         <p>Your progress in the library{course && ", including which family course sessions you chose to mark finished,"} and anything you note in the household planner are kept in your browser on your device. They are not sent to us and we cannot see them{syncLive() ? ", with one exception: if you share your household plan, it is sent to us locked, and while sharing is on every later change you make to the household map is sent automatically, so check before you change something like a recovery contact (see below)" : ""}. Clearing this site&apos;s data in your browser removes what is kept there.</p>
+        {ticksNotice() && <p>We use this browser to remember which check-in steps you tick, whether the steps are open and when you started. It also keeps the date of your last check-in or, before your first, the day you made your plan. These ticks are separate from your household plan and are not sent to us. They stop being used 30 days after you start, and are deleted the next time you open your household page. Finishing the check-in or signing out deletes them sooner, and you can clear them without deleting your plan. Someone using your signed-in browser could see them.</p>}
         {toolsNotice() && <>
           <p>That includes your household map and what you save in the member tools: plan steps and who does them, agreements and dates, checklists, which recovery option and storage place you chose, and your format and support preferences. They are tied to the account signed in on this browser and removed when you sign out or another account signs in.</p>
           <p>Some tools only work on something while the tab is open: a photo or QR image you choose, a web address or text you paste, or files you pick for a backup check. Your browser does the work. Nothing is saved or sent to us, and it is gone when you clear the tool or close the tab.</p>
