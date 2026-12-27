@@ -110,7 +110,7 @@ export const advancedCopy = {
   draft: "Draft for testing. The wording here may change.",
   answers: "Every case is made up. Your answers aren’t saved or sent.",
   end: "Your family action is below this practice round.",
-  talk: "Anyone can skip a question.",
+  talk: "Anyone can skip a question. Nobody has to say who they would tell.",
 } as const;
 
 export const advancedCopyClaims: Record<keyof typeof advancedCopy, string> = {

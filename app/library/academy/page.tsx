@@ -5,6 +5,8 @@ import { requireLibraryAccess } from "../../../lib/guard";
 import { getMemberSchema } from "../../../lib/member/content";
 import { MemberFrame } from "../../../lib/member/ui";
 import { AcademyStatus } from "../../../components/academy/AcademyProgress";
+import { ProgressNote } from "../../../components/academy/DoneNote";
+import { HelpFirst } from "../../../components/academy/HelpFirst";
 import { advancedTracks } from "../../../lib/academy/advanced";
 import { openTracks } from "../../../lib/academy/open-tracks";
 import { openPractice } from "../../../lib/academy/practice-library";
@@ -22,6 +24,7 @@ export default async function AcademyPage() {
   return <MemberFrame title="Academy">
     <div className={styles.stack}>
       <p className={styles.lede}>Pick your age to find a mission to try together at home.</p>
+      <HelpFirst script={false} />
       <ul className={styles.grid}>{tracks.map((track) => <li key={track.id}>
         <article className={`${styles.glass} ${styles.card}`}>
           <h2 className={styles.h3}><Link className={styles.cardLink} href={`/library/academy/${track.id}`}>{track.name}</Link></h2>
@@ -46,9 +49,10 @@ export default async function AcademyPage() {
           </article></li>)}
         </ul>
       </section>}
+      <ProgressNote />
       <AcademyStatus baseSchema={getMemberSchema()} tracks={tracks.map(trackSummary)} />
       <FamilyCourseLink />
-      <p className={styles.small}>Every case is made up. Practice answers aren’t saved or sent. If you mark an activity done, that and the day are kept in this browser only.</p>
+      <p className={styles.small}>Every case is made up.</p>
     </div>
   </MemberFrame>;
 }

@@ -7,7 +7,8 @@ import { MemberFrame } from "../../../../../lib/member/ui";
 import { SessionPlayer } from "../../../../../components/course/SessionPlayer";
 import { SessionData, summaries } from "../../../../../components/course/SessionData";
 import { ActivityDone } from "../../../../../components/academy/AcademyProgress";
-import { AdultHelp, DoneNote } from "../../../../../components/academy/AdultHelp";
+import { DoneNote } from "../../../../../components/academy/DoneNote";
+import { HelpFirst } from "../../../../../components/academy/HelpFirst";
 import { PaperActivity } from "../../../../../components/academy/PaperActivity";
 import { SomethingReal } from "../../../../../components/academy/SomethingReal";
 import { openPractice, relatedTo } from "../../../../../lib/academy/practice-library";
@@ -28,7 +29,7 @@ export default async function ActivityPage({ params }: { params: Promise<{ track
   return <MemberFrame title={activity.title}>
     <div className={styles.stack}>
       <p className={styles.small} style={{ margin: 0 }}><a href={`/library/academy/${track.id}`}>{track.name}</a> · {PILLARS[activity.pillar]} · about {activity.minutes} minutes</p>
-      {track.id === "adults" && <AdultHelp child />}
+      <HelpFirst track={track.id} />
       <div className={`${styles.row} ${styles.noPrint}`}>
         <a className={`button button-primary ${styles.button}`} href="#mission">Your mission · {activity.mission.title}</a>
         <span className={styles.small}>
@@ -44,7 +45,6 @@ export default async function ActivityPage({ params }: { params: Promise<{ track
           <li><strong>To keep it easy:</strong> {track.adult.easy}</li>
           <li><strong>When to stop:</strong> {track.adult.stop}</li>
         </ul>
-        {track.id !== "adults" && <p className={styles.small} style={{ margin: "var(--kw-space-3) 0 0" }}><a href="#if-something-real">If a child tells you about something real</a></p>}
       </section>
       <div id="practice" tabIndex={-1} className={styles.noPrint}>
         <SessionData id="activity-data" routes={[route]} />
@@ -59,10 +59,10 @@ export default async function ActivityPage({ params }: { params: Promise<{ track
       <section className={styles.glass} aria-labelledby="talk-title">
         <h2 id="talk-title" className={styles.h2}>Talk about it</h2>
         <ul className={styles.steps}>{activity.talk.map((q, i) => <li key={i}>{q}</li>)}</ul>
-        <p className={styles.small} style={{ margin: "var(--kw-space-3) 0 0" }}>Anyone can skip a question. Every case here is made up.</p>
+        <p className={styles.small} style={{ margin: "var(--kw-space-3) 0 0" }}>Anyone can skip a question. Nobody has to say who they would tell. Every case here is made up.</p>
         <SomethingReal />
       </section>
-      <div className={styles.noPrint}>{track.id === "adults" && <DoneNote />}<ActivityDone baseSchema={getMemberSchema()} track={track.id} activity={activity.id} /></div>
+      <div className={styles.noPrint}><DoneNote /><ActivityDone baseSchema={getMemberSchema()} track={track.id} activity={activity.id} /></div>
       {related.length > 0 && <section className={`${styles.glass} ${styles.noPrint}`} aria-labelledby="related-title">
         <h2 id="related-title" className={styles.h2}>Keep going</h2>
         <ul className={styles.steps}>{related.map(({ href, title, kind }) => <li key={href}>{kind}: <Link href={href}>{title}</Link></li>)}</ul>

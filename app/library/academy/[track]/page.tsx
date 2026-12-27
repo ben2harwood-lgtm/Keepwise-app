@@ -5,7 +5,8 @@ import { notFound } from "next/navigation";
 import { requireLibraryAccess } from "../../../../lib/guard";
 import { getMemberSchema } from "../../../../lib/member/content";
 import { MemberFrame } from "../../../../lib/member/ui";
-import { AdultHelp } from "../../../../components/academy/AdultHelp";
+import { ProgressNote } from "../../../../components/academy/DoneNote";
+import { HelpFirst } from "../../../../components/academy/HelpFirst";
 import { TrackStatus } from "../../../../components/academy/AcademyProgress";
 import { openTracks } from "../../../../lib/academy/open-tracks";
 import { itemPath, openPractice } from "../../../../lib/academy/practice-library";
@@ -28,7 +29,8 @@ export default async function TrackPage({ params }: { params: Promise<{ track: s
   return <MemberFrame title={`Academy: ${track.name}`}>
     <div className={styles.stack}>
       <p className={styles.lede}>{track.how}</p>
-      {track.id === "adults" && <AdultHelp />}
+      <HelpFirst track={track.id} script={false} />
+      <ProgressNote />
       <TrackStatus baseSchema={getMemberSchema()} track={trackSummary(track)} />
       <ol className={styles.list}>{track.activities.map((a) => <li key={a.id}>
         <article className={`${styles.glass} ${styles.card}`}>
@@ -43,6 +45,7 @@ export default async function TrackPage({ params }: { params: Promise<{ track: s
           ? <p style={{ margin: 0 }}><Link href={`/library/academy/${kind}`}>{kind === "practice" ? "See practice stories" : "See missions to do at home"}</Link></p>
           : <ul className={styles.grid}>{items.map((item) => <li key={item.id}>
             <article className={`${styles.glass} ${styles.card}`}>
+              <span className={styles.tag}>{item.who}</span>
               <h3 className={styles.h3}><Link prefetch={false} className={styles.cardLink} href={itemPath(kind, track.id, item.slug)}>{item.title}</Link></h3>
               <p className={styles.muted} style={{ margin: 0 }}>{item.summary}</p>
             </article>

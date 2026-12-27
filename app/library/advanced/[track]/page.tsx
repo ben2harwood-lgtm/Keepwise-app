@@ -5,6 +5,8 @@ import { requireLibraryAccess } from "../../../../lib/guard";
 import { MemberFrame } from "../../../../lib/member/ui";
 import { advancedCopy, tapTarget, advancedLibraryEnabled, findAdvancedTrack } from "../../../../lib/academy/advanced";
 import { academyOpens } from "../../../../lib/academy/open.mjs";
+import { AdultHelp } from "../../../../components/academy/AdultHelp";
+import { ChildHelp } from "../../../../components/academy/ChildHelp";
 import styles from "../../../../components/academy/academy.module.css";
 
 export const dynamic = "force-dynamic";
@@ -20,6 +22,7 @@ export default async function AdvancedTrackPage({ params }: { params: Promise<{ 
     <div className={styles.stack}>
       {!academyOpens("/library/advanced") && <p className={styles.small} style={{ margin: 0 }}>{advancedCopy.draft}</p>}
       <p className={styles.lede}>{track.how}</p>
+      {track.id === "teens" ? <ChildHelp script={false} /> : <AdultHelp />}
       <ol className={styles.list}>{track.sessions.map((s) => <li key={s.id}>
         <article className={`${styles.glass} ${styles.card}`}>
           <span className={styles.tag}>About {s.minutes} minutes, then a family action</span>

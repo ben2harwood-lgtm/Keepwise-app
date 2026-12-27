@@ -56,14 +56,22 @@ it("offers the course in the study without advertising it through Academy", asyn
   }
 });
 
+/** The help box comes first on every page on purpose; what follows it is the page's own first step. */
+const afterHelp = (html: string) => {
+  const [before, box] = html.split('<section id="help-now"');
+  expect(before).not.toContain("href=");
+  expect(box).toContain("call 999 now");
+  return html.slice(html.indexOf("</section>", before.length));
+};
+
 it("puts a ten-year-old’s age link first, then one mission ahead of the activity list and course", async () => {
   vi.stubEnv("LAUNCH_ALL", "1");
-  const hub = renderToStaticMarkup(await AcademyPage()).split("</h1>")[1];
+  const hub = afterHelp(renderToStaticMarkup(await AcademyPage()).split("</h1>")[1]);
   expect(hub.match(/href="([^"]+)"/)?.[1]).toBe("/library/academy/8-10");
   expect(hub.indexOf("Check that buying needs a grown-up")).toBeGreaterThan(0);
   expect(hub).toContain('href="/course"');
   const track = renderToStaticMarkup(await trackPage("8-10"));
-  const first = track.split("</h1>")[1].split("<ol")[0];
+  const first = afterHelp(track.split("</h1>")[1]).split("<ol")[0];
   expect(first.match(/href="[^"]+"/g)).toEqual(['href="/library/academy/8-10/ask-before-you-tap#mission"']);
   expect(first).toContain("Check that buying needs a grown-up");
   expect(track).toContain('href="/course"');

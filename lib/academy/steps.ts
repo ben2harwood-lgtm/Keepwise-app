@@ -7,7 +7,7 @@ export { hmm, ok };
 export const no = (label: string, feedback: string): Option => ({ label, outcome: "retry", feedback });
 
 export const end = (mission: string, extra: string[] = []): Step => ({
-  kind: "end", title: "Now do it for real",
+  kind: "end", title: "What to do next",
   body: [...extra, `Your mission: ${mission} The steps are below this practice round.`],
   links: [{ label: "See the mission", href: "#mission" }],
 });

@@ -98,8 +98,7 @@ describe("advanced library content", () => {
     if (end.kind !== "end") throw new Error("Missing end");
     expect(end.body).toEqual([s.recall, s.back, advancedCopy.end]);
     expect(s.recall).toMatch(/^Without scrolling up, /);
-    // The teens' sessions change with the other pages for children, after their own outside check.
-    expect(s.back).toMatch(track.id === "teens" ? /^Come back .+Nothing is stored\.$/ : /^Come back .+Your practice answers aren’t saved\.$/);
+    expect(s.back).toMatch(/^Come back .+Your practice answers aren’t saved\.$/);
   });
 
   it.each(everySession)("$at: has a changed case and one where the answer is yes", ({ s }) => {

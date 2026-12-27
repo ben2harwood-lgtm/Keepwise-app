@@ -1,0 +1,30 @@
+import React from "react";
+import { PrintOpen } from "./PrintOpen";
+import styles from "./academy.module.css";
+
+/**
+ * First thing on every page a child or teenager can open: 999, always in view, then who a child can tell, including when
+ * the adult beside them is the worry. Nobody is asked to say who that is. The rest opens on a tap.
+ */
+export function ChildHelp({ younger = false, script = true }: { younger?: boolean; script?: boolean }) {
+  return <section id="help-now" tabIndex={-1} className={styles.glass} aria-labelledby="help-now-title">
+    <h2 id="help-now-title" className={styles.h2}>Need help now?</h2>
+    <p style={{ margin: 0 }}><strong>If anyone is in immediate danger or someone is threatening violence, call 999 now.</strong></p>
+    {younger
+      ? <p style={{ margin: "var(--kw-space-3) 0 0" }}>Has something like this happened to you, or does something worry you? Stop here and tell a grown-up you trust. If they don’t help, or the grown-up with you is the worry, tell a different one, like a teacher. You don’t have to tell the person you’re afraid of.</p>
+      : <p style={{ margin: "var(--kw-space-3) 0 0" }}>Has something like this happened to you, or does something worry you? You can stop here and tell an adult you trust. If they don’t help, or you’re afraid of someone at home or school, tell a different adult you trust. Don’t tell the person you’re afraid of.</p>}
+    <p style={{ margin: "var(--kw-space-3) 0 0" }}>If you’re under 19, you can call Childline free, any time, on 0800 1111, or chat at childline.org.uk.</p>
+    <details className={styles.help} data-print-open>
+      <summary>Already paid, sent a code or lost a phone?</summary>
+      <p>Don’t wait until the end of this page. Tell an adult you trust now. It’s always right to ask for help.</p>
+      <p>If you’re afraid of someone who may be watching the account or phone, get help with that first, from a device they can’t check.</p>
+      <p>If money or bank details may be at risk, whoever the account belongs to should call the bank now, using the number on their card. <a href="/first-hour">See the first steps after a scam</a></p>
+      <p>If someone may be in your account, or a phone is missing, <a href="/guides/hacked-account-or-lost-phone">see what to do about a hacked account or lost phone</a>.</p>
+    </details>
+    <details className={styles.help} data-print-open>
+      <summary>For the adult: has a child told you something worrying?</summary>
+      <p>Stop and listen now. The activity can wait. <a href={script ? "#if-something-real" : "/emergency"}>See what to say and who to call</a></p>
+    </details>
+    <PrintOpen />
+  </section>;
+}

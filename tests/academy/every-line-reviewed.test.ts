@@ -7,12 +7,13 @@ import { academyPages, componentProps, componentWords, passedLines, unreviewed }
 const passed = passedLines();
 const tsx = (dir: string) => readdirSync(dir, { recursive: true, encoding: "utf8" }).filter((file) => file.endsWith(".tsx")).map((file) => `${dir}/${file}`);
 
-/** Only on the pages for adults: the help box and what marking a lesson done saves. */
-const ADULTS_ONLY = "components/academy/AdultHelp.tsx";
+/** The help boxes, each with the ages who meet it. HelpFirst and the longer sessions choose between them. */
+const ADULT_HELP = "components/academy/AdultHelp.tsx";
+const CHILD_HELP = "components/academy/ChildHelp.tsx";
 
 /** Every file that puts its own words on an academy page: buttons, headings, status lines, paper and spoken labels. */
 const SHARED = [
-  ...tsx("components/academy").filter((file) => file !== ADULTS_ONLY), ...tsx("app/library/academy"), ...tsx("features/academy/sim/ui"),
+  ...tsx("components/academy").filter((file) => file !== ADULT_HELP && file !== CHILD_HELP), ...tsx("app/library/academy"), ...tsx("features/academy/sim/ui"),
   "components/course/SessionPlayer.tsx", "lib/academy/steps.ts", "lib/member/ui.tsx", "lib/member/browser.ts",
 ];
 /** Only a parent with a teenager and adults see the longer sessions. */
@@ -59,10 +60,11 @@ describe("every line the academy can show has an age-group review", () => {
 
   it("in the buttons, headings, status lines, paper versions and spoken labels", () => {
     expect(missing(SHARED, TRACK_IDS)).toEqual([]);
-    expect(missing([ADULTS_ONLY], ["adults"])).toEqual([]);
-    for (const file of [...tsx("app/library/academy"), ...LONGER]) {
-      for (const use of readFileSync(file, "utf8").match(/.*<(AdultHelp|DoneNote)\b.*/g) ?? []) expect(use, file).toMatch(/track\.id === "adults" &&|track\.id !== "teens" &&/);
-    }
+    expect(missing([ADULT_HELP], ["17-18", "adults"])).toEqual([]);
+    expect(missing([CHILD_HELP], TRACK_IDS)).toEqual([]);
+    for (const file of tsx("app/library/academy")) expect(readFileSync(file, "utf8"), file).not.toMatch(/<(AdultHelp|ChildHelp)\b/);
+    expect(readFileSync("components/academy/HelpFirst.tsx", "utf8").match(/if \(track === "(adults|17-18)"\) return <AdultHelp/g)).toHaveLength(2);
+    for (const use of readFileSync("app/library/advanced/[track]/[session]/page.tsx", "utf8").match(/.*<AdultHelp\b.*/g) ?? []) expect(use).toContain('track.id === "teens" ? <ChildHelp');
     expect(missing(LONGER, ["13-14", "15-16", "17-18", "adults"])).toEqual([]);
   });
 

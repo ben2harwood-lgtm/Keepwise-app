@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import React from "react";
+import { HelpFirst } from "../../../../../../components/academy/HelpFirst";
 import { BeforeYouStart, OfficialHelp, TalkAboutIt } from "../../../../../../components/academy/ItemNotes";
 import styles from "../../../../../../components/academy/academy.module.css";
 import { findItem, openPractice } from "../../../../../../lib/academy/practice-library";
@@ -20,7 +21,14 @@ export default async function MissionPage({ params }: { params: Promise<{ track:
     <div className={styles.stack}>
       <p className={styles.small} style={{ margin: 0 }}><Link href="/library/academy/missions">Missions</Link> · {item.who}</p>
       <p className={styles.lede}>{item.summary}</p>
+      <HelpFirst track={item.tracks.find((id) => id === track)} />
       <BeforeYouStart item={item} />
+      <section className={styles.glass} aria-labelledby="stop-title">
+        <h2 id="stop-title" className={styles.h2}>When to stop</h2>
+        <p style={{ margin: 0 }}>{safeStop}</p>
+        <h2 className={styles.h2} style={{ marginTop: "var(--kw-space-4)" }}>Keep it private</h2>
+        <p style={{ margin: 0 }}>{privacyBoundary}</p>
+      </section>
       <section className={styles.glass} aria-labelledby="steps-title">
         <h2 id="steps-title" className={styles.h2}>What to do</h2>
         <ol className={styles.missionSteps}>{steps.map(({ id, instruction, alternative }) => <li key={id}>
@@ -32,15 +40,9 @@ export default async function MissionPage({ params }: { params: Promise<{ track:
         <h2 id="end-title" className={styles.h2}>What you’ll have at the end</h2>
         <p style={{ margin: 0 }}>{expectedOutput}</p>
       </section>
-      <section className={styles.glass} aria-labelledby="stop-title">
-        <h2 id="stop-title" className={styles.h2}>When to stop</h2>
-        <p style={{ margin: 0 }}>{safeStop}</p>
-        <h2 className={styles.h2} style={{ marginTop: "var(--kw-space-4)" }}>Keep it private</h2>
-        <p style={{ margin: 0 }}>{privacyBoundary}</p>
-      </section>
       <TalkAboutIt item={item} />
       <OfficialHelp routes={content.helpRoutes} />
-      <p className={`${styles.small} ${styles.noPrint}`} style={{ margin: 0 }}>You can print this page and do it on paper. Nothing you do here is saved or sent.</p>
+      <p className={`${styles.small} ${styles.noPrint}`} style={{ margin: 0 }}>You can print this page and do it on paper. KeepWise doesn’t save what you do in a mission. Your browser may remember that you opened this page, and other people may see anything you print or write down.</p>
     </div>
   </MemberFrame>;
 }

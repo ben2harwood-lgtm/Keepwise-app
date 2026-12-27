@@ -1,4 +1,5 @@
 import React from "react";
+import { PrintOpen } from "./PrintOpen";
 import styles from "./academy.module.css";
 
 /** Free lines, open any time. The same list as every KeepWise page that names them. */
@@ -11,15 +12,16 @@ const LINES = [
 ];
 
 /**
- * First thing on every page for adults: 999, always in view, then the first step for someone who came here because it
+ * First thing on every page for adults and 17 to 18 year olds: 999, always in view, then the first step for someone who came here because it
  * has already happened. Each question opens on a tap, so the lesson stays close. The abuse advice comes before the
  * bank, because a call or a changed password can alert the other person.
  */
-export function AdultHelp({ child = false }: { child?: boolean }) {
+export function AdultHelp({ child = false, young = false }: { child?: boolean; young?: boolean }) {
   return <section id="help-now" tabIndex={-1} className={styles.glass} aria-labelledby="help-now-title">
     <h2 id="help-now-title" className={styles.h2}>Need help now?</h2>
     <p style={{ margin: 0 }}><strong>If anyone is in immediate danger or someone is threatening violence, call 999 now.</strong></p>
     <p style={{ margin: "var(--kw-space-3) 0 0" }}>If you’re afraid of someone who may be watching your accounts or phone, open the first question below before you call your bank or change a password.</p>
+    {young && <p style={{ margin: "var(--kw-space-3) 0 0" }}>You can stop this activity at any point. You don’t have to tell the person with you why. If you’re under 19, you can call Childline free, any time, on 0800 1111, or chat at childline.org.uk.</p>}
     <details className={styles.help} data-print-open>
       <summary>Afraid of someone close to you?</summary>
       <p>Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check.</p>
@@ -44,10 +46,6 @@ export function AdultHelp({ child = false }: { child?: boolean }) {
       <summary>Worried about a child?</summary>
       <p><a href="#if-something-real">See what to say and who to call</a></p>
     </details>}
+    <PrintOpen />
   </section>;
-}
-
-/** Beside "Mark this activity done": what it saves, before anyone presses it. */
-export function DoneNote() {
-  return <p className={styles.small} style={{ margin: "0 0 var(--kw-space-2)" }}>You can finish without marking this done. Marking it done saves the activity and the date in this browser, where anyone else using it may see them.</p>;
 }
