@@ -118,8 +118,8 @@ describe("shared rules data", () => {
     expect(sheetLines(sheetFields, undefined)).toEqual([]);
     expect(sheetLines(undefined, { handover: "travel" })).toEqual([]);
     expect(sheetLines(sheetFields, { handover: "travel", requests: "made-up", same: "money" })).toEqual([
-      ["When should adults coordinate?", "Before the child travels between homes"],
-      ["What should work the same way in both homes?", "What to do when asked to pay"],
+      ["If coordination is safe and allowed, when would it help?", "Before the child travels between homes"],
+      ["What would you like to handle the same way, where safe?", "What to do when asked to pay"],
     ]);
   });
 });
@@ -207,7 +207,7 @@ describe("carer and two-home views", () => {
     expect(empty).toContain("Fill in the caregiver and two-home sheet");
     expect(empty).not.toMatch(FORBIDDEN);
     const filled = rules(map, sheetLines(sheetFields, { handover: "travel", requests: "joint", same: "help", change: "tell" }));
-    expect(filled).toContain("When should adults coordinate? Before the child travels between homes");
+    expect(filled).toContain("If coordination is safe and allowed, when would it help? Before the child travels between homes");
     expect(filled).toContain("Change the caregiver and two-home sheet");
     const alone = rules(setHomes(timed(startMap({ adults: [], children: ["11-12"], older: [] }, day)), "p2", "two"));
     expect(alone).toContain("Go through them with the adult in the other home at handover");

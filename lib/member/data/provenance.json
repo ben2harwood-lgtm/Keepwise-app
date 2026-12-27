@@ -8,7 +8,9 @@
     },
     "tools.json": {
       "sourcePath": "~/Claude/Projects/Next Gen Learning Platform/drafts/keepwise-completion-2026-11-12/tools.json",
-      "sha256": "6be9796074eab1e6a73d0f46229bfe1db4e07031ea124a46b319064a82bd8bbd"
+      "sha256": "844241d7bb7727e4691f7d3be70906decf7c82b285ac8bcde8313d4a41688e24",
+      "deliveredSha256": "6be9796074eab1e6a73d0f46229bfe1db4e07031ea124a46b319064a82bd8bbd",
+      "correctedOn": "2026-12-27"
     },
     "app-guides.json": {
       "sourcePath": "~/Claude/Projects/Next Gen Learning Platform/drafts/keepwise-completion-2026-11-12/app-guides.json",

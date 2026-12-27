@@ -98,7 +98,13 @@ describe.each([["closed", "", false], ["open", "off", true]])("with sales built 
     request.purchase.mockResolvedValue({ invoice: "in_1" });
     const buyer = await render();
     expect(buyer).toContain("A confirmation straight after you buy");
-    expect(buyer).not.toContain("Nothing here is being bought");
+    expect(buyer).not.toContain("Buying is closed here");
+  });
+  it("your emails never tells a buyer there are no purchase emails, even if the confirmation can't be read", async () => {
+    request.session.mockResolvedValue({ status: "authenticated", user: { ...user, hasPaidPurchase: true }, expiresAt: Date.now() / 1000 + 600 });
+    const html = renderToStaticMarkup(await EmailsPage({}));
+    expect(html).toContain("A confirmation straight after you buy");
+    expect(html).not.toContain("Buying is closed here");
   });
   it("the terms and privacy notice say membership is on sale only when it is", async () => {
     request.session.mockResolvedValue({ status: "absent", user: null });

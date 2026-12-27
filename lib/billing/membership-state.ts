@@ -57,7 +57,7 @@ export function refundMessage(payment: MemberPayment | string) {
   if (typeof payment !== "string" && payment.refunded) return null;
   const until = typeof payment === "string" ? commercialRefundEnds(new Date(payment)) : cancelEnds(paymentPeriod(payment));
   const pending = typeof payment !== "string" && !payment.cancelInfoAt;
-  return `Refund deadline: ${refundDeadline(until)}.${pending ? " This date applies if you never receive or save the cancellation information. Check your account again once you have it." : ""}`;
+  return `Refund deadline: ${refundDeadline(until)}.${pending ? " We have no record yet that you have your cancellation details. Once you have them, check your account again, as this date can change." : ""}`;
 }
 
 function renewalAmount(sub: MemberSubscription): string | null {

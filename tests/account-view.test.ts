@@ -203,7 +203,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
   it("identifies the signed-in adult and explains what sign-out leaves on a shared browser", async () => {
     const html = await account();
     expect(html).toContain(`Signed in as ${member.email}.`);
-    expect(html).toContain("Signing out clears them from this browser");
+    expect(html).toContain("Signing out normally clears them from this browser, but it can fail.");
     expect(html).toContain("anyone using this browser can see your saved plans and progress.");
     expect(html).toContain("Remove downloaded copies separately.");
   });
@@ -562,7 +562,8 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
       expect(page).toContain('data-membership-state="waiting"');
       expect(page).toContain("Your membership is waiting for confirmation.");
       expect(page).toContain(`the end of ${lastDay} (UK time)`);
-      expect(page.includes("if you never receive or save")).toBe(cancelInfoAt === null);
+      // The locked pages say it in StandingNote's words, the account and receipt in refundMessage's.
+      expect(/if you never receive or save|We have no record yet that you have your cancellation details\./.test(page)).toBe(cancelInfoAt === null);
       expect(page).not.toMatch(/data-buy-box|href="\/checkout\/|data-member-home/);
     }
     expect(await account()).toContain("Refund this payment");
@@ -985,6 +986,13 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     const html = await account();
     expect(html).toContain(`It renews on ${date} at £99 a year unless you cancel.`);
     expect(html).toContain(`between ${DEFAULT_WINDOWS.earlyDays} and ${DEFAULT_WINDOWS.lateDays + 1} days before each yearly renewal, and again in the ${DEFAULT_WINDOWS.lateDays} days before it`);
+  });
+  it("states no legal cancellation date while there is no record the details arrived", async () => {
+    vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ payments: [{ ...sub().payments[0], cancelInfoAt: null }] }));
+    const html = await account();
+    expect(html).not.toContain("Legal cancellation deadline");
+    expect(html).toContain("Refund deadline:");
+    expect(html).toContain("We have no record yet that you have your cancellation details.");
   });
   it("separates the statutory end from the later payment promise", async () => {
     vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ payments: [{ ...sub().payments[0],

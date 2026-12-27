@@ -31,7 +31,7 @@
   {
     "id": "ai-homework-agreement",
     "title": "AI Homework Agreement Maker",
-    "summary": "Choose what help your household can ask for after following the school’s instructions.",
+    "summary": "Check the rules for this task before deciding whether AI can help. For assessed work, check the qualification rules with the teacher.",
     "fields": [
       {
         "key": "permission",
@@ -39,7 +39,7 @@
         "choices": [
           [
             "ask",
-            "Ask before using any AI"
+            "Ask the teacher and wait for a yes before using AI"
           ],
           [
             "none",
@@ -47,7 +47,7 @@
           ],
           [
             "bounded",
-            "Only the help the teacher allows"
+            "Only use help allowed by both the teacher and the rules for this task"
           ]
         ]
       },
@@ -71,7 +71,7 @@
       },
       {
         "key": "help",
-        "label": "What is the most useful kind of permitted help?",
+        "label": "If AI is allowed for this task, what kind of help?",
         "choices": [
           [
             "hint",
@@ -83,7 +83,7 @@
           ],
           [
             "feedback",
-            "Feedback on work they have already done"
+            "Feedback on a practice example the teacher lets us share"
           ]
         ]
       },
@@ -101,7 +101,7 @@
           ],
           [
             "redo",
-            "Try the next example without the tool"
+            "Try another example on your own"
           ]
         ]
       }
@@ -109,23 +109,23 @@
     "print": [
       [
         "School instruction",
-        "{permission}."
+        "{permission}. If the rules are unclear, do not use AI. Check the tool’s age and account rules first."
       ],
       [
         "Before asking for help",
         "{first}."
       ],
       [
-        "Help we can ask for if allowed",
+        "AI help",
         "{help}."
       ],
       [
         "Afterwards",
-        "{verification}. Keep the learner’s own work and follow the teacher’s disclosure instructions."
+        "{verification}. Submit your own work. Tell your teacher what AI you used and how. For work that counts towards a qualification, follow the exam rules. Keep your prompts, the answers and your original work."
       ],
       [
-        "Personal information",
-        "Keep names, school records, images and other people’s work out of prompts."
+        "Privacy",
+        "Keep personal details, school records, pictures, other people’s work and confidential assessment material out of prompts. Check before uploading any draft."
       ]
     ]
   },
@@ -192,7 +192,7 @@
           ],
           [
             "together",
-            "Try the agreed use together, if the account is eligible"
+            "Try it together, after an adult checks the age and account rules, content, privacy, contact, location and spending settings"
           ]
         ]
       },
@@ -202,7 +202,7 @@
         "choices": [
           [
             "after",
-            "After the first shared use"
+            "After the first shared use, or in a week if we haven’t tried it"
           ],
           [
             "week",
@@ -241,7 +241,7 @@
     "fields": [
       {
         "key": "amount",
-        "label": "Household limit for the period (£)",
+        "label": "Maximum gaming spend (£). Enter 0 for no spending. Check the pounds and pence.",
         "type": "currency",
         "min": 0,
         "max": 10000,
@@ -250,7 +250,7 @@
       },
       {
         "key": "period",
-        "label": "What period is this for?",
+        "label": "What does this limit cover?",
         "choices": [
           [
             "week",
@@ -272,21 +272,21 @@
         "choices": [
           [
             "adult",
-            "The adult responsible for the store account"
+            "The adult responsible for the store account checks the total and decides"
           ],
           [
             "together",
-            "The parent and child look at the total together"
+            "The child and adult check the total together, then the responsible adult decides"
           ]
         ]
       },
       {
         "key": "rule",
-        "label": "What happens when the limit is reached?",
+        "label": "What will we do if a payment would take us over the limit?",
         "choices": [
           [
             "stop",
-            "Wait until the next agreed period"
+            "Skip this purchase and wait until we agree a new limit"
           ],
           [
             "compare",
@@ -294,7 +294,7 @@
           ],
           [
             "pause",
-            "Pause and talk about what the purchase would add"
+            "Leave it and talk about whether to buy it another time"
           ]
         ]
       }
@@ -302,19 +302,19 @@
     "print": [
       [
         "Spending limit",
-        "£{amount}. {period}."
+        "Maximum agreed spend: £{amount}. Applies to: {period}. This sheet does not set a spending limit in the store."
       ],
       [
         "Before paying",
-        "{approver}. Read the price in pounds, including any bundle or recurring charge."
+        "{approver}. Check the full cost in pounds, including bundles, in-game money and repeat charges. Only the responsible adult can approve payment. Keep passwords and payment codes private."
       ],
       [
-        "At the limit",
-        "{rule}."
+        "Over the limit",
+        "If a payment would take us over the limit, we don’t buy it. Instead: {rule}. At £0, we make no paid purchases."
       ],
       [
         "Store settings",
-        "Check which account makes purchases and set the approval controls for that account."
+        "Check every way the game can take payment. Turn on adult approval or block purchases where you can. Check subscriptions separately, and cancel any you don’t want. If a child buys something by mistake, find the receipt and quickly ask the store or seller for a refund. A refund isn’t certain. If you didn’t agree to a payment, contact your bank or card provider straight away."
       ]
     ]
   },
@@ -329,7 +329,7 @@
         "choices": [
           [
             "contact",
-            "Contact an adult on the way home"
+            "Reach a trusted adult on an agreed journey, with the right supervision and a backup plan if the phone fails"
           ],
           [
             "school",
@@ -337,7 +337,7 @@
           ],
           [
             "family",
-            "Keep in touch across homes"
+            "Keep in touch across homes, only where contact is safe and allowed by any court order or safety plan"
           ],
           [
             "creative",
@@ -351,7 +351,7 @@
         "choices": [
           [
             "shared",
-            "Use an existing shared device for the agreed purpose"
+            "Use a shared device with an adult there and adult accounts protected"
           ],
           [
             "basic",
@@ -365,7 +365,7 @@
       },
       {
         "key": "support",
-        "label": "What should the adult prepare?",
+        "label": "What else should the adult prepare?",
         "choices": [
           [
             "contact",
@@ -387,11 +387,11 @@
         "choices": [
           [
             "before",
-            "Before handover"
+            "Before handover, or before we next decide about a device"
           ],
           [
             "week",
-            "A week after the trial starts"
+            "A week after the trial starts, or in a week if it hasn’t started"
           ],
           [
             "end",
@@ -411,18 +411,18 @@
       ],
       [
         "What the adult will do",
-        "{support}."
+        "Before use, check readiness, supervision, age rules, contacts, privacy and purchases. Protect adult accounts. Practise asking for help. Also: {support}."
       ],
       [
         "When we’ll talk again",
-        "{date}."
+        "{date}. Talk sooner if anything feels unsafe or isn’t working."
       ]
     ]
   },
   {
     "id": "screen-routine",
     "title": "Screen-Routine Builder",
-    "summary": "Make one routine that fits the day and name the exception before it happens.",
+    "summary": "Choose one routine and agree what to do if the day goes differently.",
     "fields": [
       {
         "key": "moment",
@@ -456,7 +456,7 @@
           ],
           [
             "round",
-            "Finish the current round without starting another"
+            "Finish the current round if there’s time. Otherwise pause or stop at the agreed time"
           ],
           [
             "event",
@@ -523,11 +523,11 @@
   {
     "id": "caregiver-sheet",
     "title": "Caregiver and Two-Home Sheet",
-    "summary": "Agree how adults handle the device across homes without collecting anyone’s contact details.",
+    "summary": "Use this sheet only where it is safe and allowed for adults to coordinate. Follow any court order, contact restriction or safety plan. You don’t have to contact another adult or share this sheet.",
     "fields": [
       {
         "key": "handover",
-        "label": "When should adults coordinate?",
+        "label": "If coordination is safe and allowed, when would it help?",
         "choices": [
           [
             "travel",
@@ -539,7 +539,11 @@
           ],
           [
             "change",
-            "Whenever an account or device setting changes"
+            "When an agreed change affects the child’s safe use, if sharing it is safe"
+          ],
+          [
+            "none",
+            "No direct contact between the adults"
           ]
         ]
       },
@@ -553,17 +557,17 @@
           ],
           [
             "home",
-            "The adult on duty asks the account holder first"
+            "The adult caring for the child handles it within their authority, and leaves any purchase unapproved if need be"
           ],
           [
             "joint",
-            "The adults agree together before changing a rule"
+            "The adult caring for the child handles the request. Any purchase needs the responsible adult’s approval"
           ]
         ]
       },
       {
         "key": "same",
-        "label": "What should work the same way in both homes?",
+        "label": "What would you like to handle the same way, where safe?",
         "choices": [
           [
             "help",
@@ -589,31 +593,39 @@
           ],
           [
             "decide",
-            "Agree a temporary rule until the next adult conversation"
+            "Use a safe temporary routine in this home and review it later"
           ],
           [
             "write",
-            "Keep the same rule for the shared account and agree different routines locally"
+            "Use separate adult sign-ins and safe routines in each home. Never require shared passwords, location, messages or access to the other home’s accounts"
           ]
         ]
       }
     ],
     "print": [
       [
+        "Safety first",
+        "If anyone is in immediate danger or someone is threatening violence, call 999 now. Use this sheet only where it is safe and allowed. Follow any court order, contact restriction or safety plan. You don’t have to share it."
+      ],
+      [
         "Adult handover",
-        "{handover}."
+        "{handover}. Use only safe, allowed arrangements. Never use a child to carry messages or report on the other home. If contact is unsafe or restricted, don’t use this arrangement. Get specialist advice from a safe device."
       ],
       [
         "App and spending requests",
         "{requests}."
       ],
       [
-        "Shared rule",
-        "{same}."
+        "Handle the same way, where safe",
+        "{same}. The child can always ask a trusted adult for help. Stop and ask before paying or downloading anything."
       ],
       [
         "When homes do things differently",
         "{change}."
+      ],
+      [
+        "Monitoring",
+        "If someone may be monitoring a device, get specialist safety advice before changing settings. Changes can alert them."
       ]
     ]
   },
@@ -640,13 +652,13 @@
           ],
           [
             "privacy",
-            "Explain who can see something before posting"
+            "Explain who could see a pretend post, without posting it"
           ]
         ]
       },
       {
         "key": "trial",
-        "label": "What will the child do on their own?",
+        "label": "What can the child practise safely, with an adult nearby?",
         "choices": [
           [
             "show",
@@ -664,19 +676,19 @@
       },
       {
         "key": "support",
-        "label": "When should the adult step in?",
+        "label": "Which situation will we practise getting help with?",
         "choices": [
           [
             "ask",
-            "When the child asks for help"
+            "Asking for help"
           ],
           [
             "change",
-            "When there is a new app, payment or account"
+            "A new app, payment or account"
           ],
           [
             "uncomfortable",
-            "When something feels difficult, confusing or pressured"
+            "Something that feels difficult, confusing or pressured"
           ]
         ]
       },
@@ -706,11 +718,11 @@
       ],
       [
         "The trial",
-        "{trial}."
+        "{trial}. Practise without posting, paying, downloading or opening an account alone. An adult checks the rules and gives any approval first."
       ],
       [
-        "Support is available",
-        "{support}."
+        "Help is always there",
+        "Ask a trusted adult straight away if anything feels wrong, confusing or pressured. Get adult approval before a new app, payment or account. We’ll especially practise this: {support}."
       ],
       [
         "When we’ll talk",

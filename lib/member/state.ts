@@ -113,7 +113,16 @@ export function toolDefaults(tool: Tool): Record<string, string> {
 export function toolPrint(tool: Tool, values: Record<string, string>) {
   const labels = Object.fromEntries((tool.fields ?? []).map((field) => [field.key,
     field.choices?.find(([id]) => id === values[field.key])?.[1] ?? values[field.key]]));
-  return (tool.print ?? []).map(([title, text]) => [title, text.replace(/\{([a-z]+)\}/g, (_, key: string) => labels[key] ?? "")]);
+  const fill = (text: string) => text.replace(/\{([a-z]+)\}/g, (_, key: string) => labels[key] ?? "");
+  // AI homework: the sheet lists no AI help, and says nothing about using it, until the teacher has said yes.
+  const noAiYet = tool.id === "ai-homework-agreement" && values.permission !== "bounded";
+  const instead: Record<string, string> = noAiYet ? {
+    "AI help": values.permission === "none"
+      ? "We will not use AI for this task. We can ask the teacher what other help is allowed."
+      : "We will wait for the teacher’s yes before using AI.",
+    "Afterwards": "{verification}. Submit your own work.",
+  } : {};
+  return (tool.print ?? []).map(([title, text]) => [title, fill(instead[title] ?? text)]);
 }
 export function parseMember(value: unknown, schema: MemberSchema): MemberState | null {
   if (!record(value)) return null;

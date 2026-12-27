@@ -14,10 +14,7 @@ import { salesOpen } from "../../../lib/sales-open";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Your emails" };
 
-const RESULTS: Record<string, string> = {
-  saved: "Saved. Your email choices are updated.",
-  held: "We couldn’t save that just now. Nothing has changed. Please try again in a few minutes.",
-};
+const HELD = "We couldn’t confirm whether your change was saved. Reload this page to check your current choice. You can also use the unsubscribe link in a reminder, or email hello@keepwise.uk.";
 
 /** Radar stays unsubscribe-only until an editor, the next issue and cover are confirmed. */
 export default async function EmailsPage(props: { searchParams?: Promise<{ result?: string }> }) {
@@ -29,24 +26,39 @@ export default async function EmailsPage(props: { searchParams?: Promise<{ resul
   const purchase = await latestPurchaseCopyFor(session.user.id);
   const stopRadar = choices?.radar && unsubscribeQuery(session.user.id, "radar");
   // Someone who has bought still gets these emails while buying is closed.
-  const buyer = purchase !== null || await salesOpen();
+  const buyer = purchase !== null || session.user.hasPaidPurchase || await salesOpen();
+  const eligible = Boolean(CHECKINS_FOR_FREE_ACCOUNTS || purchase || session.user.hasPaidPurchase);
+  const ready = optInEmailsReady();
+  // "Saved" comes from the address, so say what is on only once the stored choice has been read.
+  const result = params.result === "held" || (params.result === "saved" && !choices) ? HELD
+    : params.result === "saved" ? `Saved. Quarterly reminders are ${choices!.checkin ? "on" : "off"}.` : null;
   const founding = session.user.viaGift === true && foundingDisclosed();
   // The same two lines whether or not anything can be bought.
   const foundingMessage = founding && <li>A message before your free year ends. It will not renew or charge you.</li>;
   const foundingFeedback = founding && <p>We may also ask for feedback. You can stop those messages at any time by emailing hello@keepwise.uk.</p>;
   return <MemberFrame title="Your emails">
-    {params.result && RESULTS[params.result] && <p role="status">{RESULTS[params.result]}</p>}
+    {result && <p role="status">{result}</p>}
     <p>We email {session.user.email}. We never send marketing, and no email says anything about what’s in your household plan.</p>
-    {!optInEmailsReady() || !(CHECKINS_FOR_FREE_ACCOUNTS || purchase || session.user.hasPaidPurchase || choices?.checkin) ? <article className="card"><h2>Emails you can choose</h2>
-      <p>Quarterly check-in reminders are unavailable just now.</p></article>
-    : choices ? <form action="/api/notices/choices" method="post" className="card">
+    {!choices ? <p role="status">We couldn’t load your choices. Try again shortly. To stop an optional email, use its unsubscribe link or email hello@keepwise.uk.</p>
+    : !ready ? <article className="card"><h2>Emails you can choose</h2>
+      <p>{choices.checkin ? "New quarterly reminders are unavailable just now." : "Quarterly check-in reminders are unavailable just now."}</p>
+      {/* Stopping never depends on the sender: an unticked (absent) box turns reminders off. */}
+      {choices.checkin && <form action="/api/notices/choices" method="post">
+        <input type="hidden" name="form" value="emails" />
+        <p>Your quarterly reminders are on.</p>
+        <button className="button" type="submit">Stop quarterly reminders</button>
+      </form>}</article>
+    : !eligible && !choices.checkin ? <article className="card"><h2>Emails you can choose</h2>
+      <p>Quarterly check-in reminders are only for adults with their own paid membership.</p></article>
+    : <form action="/api/notices/choices" method="post" className="card">
       <input type="hidden" name="form" value="emails" />
       <h2>Emails you can choose</h2>
-      <p><label><input type="checkbox" name="checkin" defaultChecked={choices.checkin} /> A reminder at the start of each quarter to do your family check-in.</label></p>
-      <p>Your first reminder comes at the start of the next quarter. Each reminder has a link to stop it.</p>
+      <p><label><input type="checkbox" name="checkin" defaultChecked={choices.checkin} /> Email me a family check-in reminder each quarter, while I have my own paid membership.</label></p>
+      <p>This is optional. We save your choice and when you made it with your account. If you stay eligible, your first reminder comes at the start of the next quarter. Each reminder has a link to stop it, and you can untick the box here.</p>
       <button className="button" type="submit">Save my choices</button>
-    </form> : <p role="status">We couldn’t load your choices just now. Please try again in a few minutes.</p>}
-    {stopRadar && <p><a href={`/emails/unsubscribe?${stopRadar}`}>Stop the weekly scam radar</a></p>}
+    </form>}
+    {stopRadar ? <p><a href={`/emails/unsubscribe?${stopRadar}`}>Stop my weekly scam radar emails</a></p>
+      : choices?.radar && <p>To stop your weekly scam radar emails, email hello@keepwise.uk.</p>}
     {buyer ? <article className="card">
       <h2>Emails we always send</h2>
       <ul>
@@ -68,7 +80,7 @@ export default async function EmailsPage(props: { searchParams?: Promise<{ resul
         {foundingMessage}
       </ul>
       {foundingFeedback}
-      <p>Nothing here is being bought, so there are no purchase or renewal emails. You can manage your account from <a href="/account">your account page</a>.</p>
+      <p>Buying is closed here. If you have bought a membership, we still send the emails that go with it. You can check this on <a href="/account">your account page</a>.</p>
     </article>}
   </MemberFrame>;
 }
