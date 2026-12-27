@@ -71,10 +71,10 @@ describe("yearly re-check email", () => {
     expect(sent[0].text).toContain(`https://keepwise.uk/emails/unsubscribe?${unsubscribeQuery(USER, "recheck", { NOTICES_TOKEN_SECRET: SECRET })}`);
   });
 
-  it("goes after every other email and counts against the shared daily cap", async () => {
+  it("goes after every other email and counts against the shared daily cap, half of which optional emails leave alone", async () => {
     const { db } = fakeDb([row, { ...row, key: `${USER}:x` }]);
     const { sent, sender } = outbox();
-    const report = await runNotices(db, sender, { origin: "https://keepwise.uk", now: NOW, dryRun: false, env: ON, cap: 1 });
+    const report = await runNotices(db, sender, { origin: "https://keepwise.uk", now: NOW, dryRun: false, env: ON, cap: 2 });
     expect(sent).toHaveLength(1);
     expect(report.backlog.recheck).toBe(1);
     expect(report.skipped.capped).toBe(1);

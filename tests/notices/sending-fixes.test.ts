@@ -35,8 +35,9 @@ describe("one record never stops the rest", () => {
     expect(w.sent.map((m) => m.to)).toEqual(expect.arrayContaining(["p2@example.test", "p4@example.test"]));
     expect(w.sent.map((m) => m.to)).not.toContain("a@example.test");
     expect(report.exceptions.filter((e) => e.reason === "badRecord").map((e) => e.key)).toEqual(expect.arrayContaining(["sub1:x", "ack"]));
-    // Written after its claim, so the claim is closed as not sent.
-    expect(w.finishes().find((a) => a.outcome === "failed")).toMatchObject({ claimed_try: 3 });
+    // It can't be written, so it never takes one of the day's places.
+    expect(w.calls.some((c) => c.name === "kwn_claim" && c.args.send_key === "ack")).toBe(false);
+    expect(w.finishes().every((a) => a.claimed_try === 3 && a.outcome === "sent")).toBe(true);
   });
   it("when the ledger refuses its claim, until it refuses several in a row", async () => {
     const one = world({ kwn_due_renewals: [1, 2, 3].map((i) => reminder(i)) }, (name, args) => name === "kwn_claim" && args.send_key === "sub1:x" ? broken : undefined);
@@ -63,6 +64,23 @@ describe("the day's limit", () => {
     expect(w.calls.filter((c) => c.name === "kwn_claim").map((c) => c.args.day_cap)).toEqual([7]);
     expect(report.skipped.capped).toBe(2);
   });
+  it("still lets a send that already holds a place be tried again", async () => {
+    // An outage: every place is held by a send whose outcome is unknown, and a new reminder comes first in the queue.
+    const w = world({ kwn_due_renewals: [reminder(1), reminder(2), reminder(3)], kwn_retry_keys: [{ kind: "renewal_late", key: "sub3:x" }] },
+      (name, args) => name === "kwn_claim" && args.send_key !== "sub3:x" ? { data: [{ id: null, attempt: null, basis_at: null, capped: true }], error: null } : undefined);
+    const report = await runNotices(w.db, { ...w.sender, name: "resend" }, options);
+    expect(w.sent.map((m) => m.to)).toEqual(["p3@example.test"]);
+    expect(w.calls.filter((c) => c.name === "kwn_claim").map((c) => c.args.send_key)).toEqual(["sub1:x", "sub3:x"]);
+    expect(report.skipped.capped).toBe(2);
+  });
+  it("leaves half of itself to required emails", async () => {
+    const checkin = Array.from({ length: 5 }, (_, i) => ({ user_id: USER, email: `c${i}@example.test`, key: `${USER}:${i}` }));
+    const w = world({ checkin, kwn_due_renewals: [reminder(1)] });
+    const report = await runNotices(w.db, { ...w.sender, name: "resend" }, { ...options, cap: 6 });
+    expect(w.sent.map((m) => m.to)).toEqual(["p1@example.test", "c0@example.test", "c1@example.test"]);
+    expect(w.calls.filter((c) => c.name === "kwn_claim").map((c) => c.args.day_cap)).toEqual([6, 3, 3]);
+    expect(report.backlog.checkin).toBe(3);
+  });
   it("is kept for required emails while one of their lists can't be read", async () => {
     const lists = { checkin: [{ user_id: USER, email: "c@example.test", key: `${USER}:2027-Q4` }], kwn_due_renewals: [reminder(1)] };
     const well = world(lists); await runNotices(well.db, well.sender, options);
@@ -71,6 +89,50 @@ describe("the day's limit", () => {
     const report = await runNotices(w.db, w.sender, options);
     expect(w.sent.map((m) => m.to)).toEqual(["p1@example.test"]);
     expect(report.backlog.checkin).toBe(1);
+  });
+});
+
+describe("a retry whose facts have changed", () => {
+  const paid = { user_id: USER, email: "r@example.test", plan: "family-year", renewed_at: "2027-12-20T09:00:00Z", period_end: "2028-12-19T09:00:00Z", key: "sub:r",
+    contract_made: "2027-01-05T09:00:00Z", dispatched_at: null, cancel_info_at: null, info_duty_met: null, paid_at: "2027-12-20T11:30:00Z", amount_pence: 9900 };
+  const earlier = "2027-12-20T10:00:00.000Z";
+  /** First run: not paid, and its answer is lost. The second sees `row`, with the ledger as the first run left it. */
+  async function retried(row: object, lists = "kwn_due_cooling_off", first: object = { ...paid, paid_at: null, amount_pence: null }) {
+    vi.setSystemTime(new Date(earlier));
+    const one = world({ [lists]: [first] }); await runNotices(one.db, one.sender, { ...options, now: new Date(earlier) });
+    vi.setSystemTime(NOW);
+    const words = one.calls.find((c) => c.name === "kwn_claim")!.args.new_words;
+    const w = world({ [lists]: [row] }, (name) => name === "kwn_claim" ? { data: [{ id: "c1", attempt: 2, basis_at: earlier, capped: false, words }], error: null }
+      : name === "kwn_reword" ? { data: true, error: null } : undefined);
+    return { one, w, report: await runNotices(w.db, w.sender, options) };
+  }
+  it("repeats the same email under the same key while nothing changed", async () => {
+    const { one, w } = await retried({ ...paid, paid_at: null, amount_pence: null });
+    expect(w.sent).toEqual([{ ...one.sent[0], idempotencyKey: `c1:${Date.parse(earlier)}` }]);
+    expect(w.calls.some((c) => c.name === "kwn_reword")).toBe(false);
+  });
+  it("sends what is true now under a new key, with the same day's dates and no extension", async () => {
+    const { one, w } = await retried(paid);
+    expect(one.sent[0].subject).toContain("payment is pending");
+    expect(w.sent).toHaveLength(1);
+    expect(w.sent[0].idempotencyKey).toBe(`c1:${NOW.getTime()}`);
+    expect(w.sent[0].text).toContain("£99 was paid on 20 December 2027");
+    expect(w.sent[0].text).not.toContain("extended");
+    const args = w.calls.find((c) => c.name === "kwn_reword")!.args;
+    expect(args).toEqual({ send: "c1", claimed_try: 2, at: NOW.toISOString(), new_words: expect.stringMatching(/^[0-9a-f]{64}$/) });
+  });
+  it("does the same for an upgrade refund once Family's outcome is settled", async () => {
+    const ack = { user_id: USER, email: "a@example.test", key: "ack", action: "refund", ends_at: earlier, past_due: false, amount_pence: 11000, ended_on: earlier,
+      upgrade: true, family_end: "2028-06-01T12:00:00Z", family_kept: null, later_payments: false };
+    const { w } = await retried({ ...ack, family_kept: true }, "kwn_due_acks", ack);
+    expect(w.sent[0].text).toContain("Your KeepWise Family access continues until 1 June 2028 and will not renew.");
+    expect(w.sent[0].idempotencyKey).toBe(`c1:${NOW.getTime()}`);
+  });
+  it("sends no second copy of an optional email", async () => {
+    const row = { user_id: USER, email: "c@example.test", key: `${USER}:2027-Q4` };
+    const { w } = await retried({ ...row, email: "new@example.test" }, "checkin", row);
+    expect(w.sent).toHaveLength(0);
+    expect(w.finishes()).toEqual([expect.objectContaining({ outcome: "unknown" })]);
   });
 });
 
@@ -84,7 +146,7 @@ describe("wording waiting for approval", () => {
     f.approved = true;
     expect(refund()).toContain("The membership that payment was for ended on 1 February 2028 and will not renew.");
     expect(refund()).not.toContain("later payment");
-    expect(refund({ laterPayments: true })).toContain("We also refund any later payment this cancellation covers. Your account page shows every payment.");
+    expect(refund({ laterPayments: true })).toContain("We also refund any later payment this cancellation covers.");
     expect(refund({ upgrade: { familyEnd, kept: null } })).toContain("Your Family Plus upgrade ended on 3 February 2028. If your Family payment is still inside its refund period when we refund Plus, your Family access continues until 1 June 2028 and will not renew. Otherwise, your membership ended with Family Plus.");
     expect(refund({ upgrade: { familyEnd, kept: true } })).toContain("Your KeepWise Family access continues until 1 June 2028 and will not renew.");
     // Family's own time was already over, or the refund did not bring it back.

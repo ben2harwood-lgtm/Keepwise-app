@@ -1,5 +1,5 @@
 -- Faults in sending found by the outside checks of 26 December 2026. Apply after kws_buying_fixes.sql, with the notices code
--- that passes day_cap to kwn_claim, claimed_try to kwn_finish and calls kwn_confirmation_downloaded.
+-- that passes day_cap and new_words to kwn_claim, claimed_try to kwn_finish and calls kwn_confirmation_downloaded.
 -- Rollback: apply again the blocks named "As in" below from the files they name, after dropping the changed kwn_finish
 -- and kwn_due_acks. Then apply kwn_claim_token.sql again. Keep notice_renewals: it is the only record of a renewal nobody paid for.
 begin;
@@ -268,23 +268,50 @@ begin
   if claimed is not null then id := claimed; attempt := tries; basis_at := basis; return next; end if;
 end $$;
 
+-- A fingerprint of the exact email the current key was used for, never its words. A retry with other words needs a new key.
+alter table notice_sends add column words text check (words ~ '^[0-9a-f]{64}$');
+
 -- The same claim within the day's sending limit, counted and taken as one step so two runs can't spend the same place.
--- Emails still being sent, and those whose outcome is unknown, count too. day_cap null means no limit.
-create function kwn_claim(adult uuid, what text, send_key text, at timestamptz, lease_minutes integer, window_hours integer, day_cap integer)
-returns table (id uuid, attempt integer, basis_at timestamptz, capped boolean)
+-- Emails still being sent, and those whose outcome is unknown, count too, but never the one being claimed: a retry already
+-- has its place. day_cap null means no limit. new_words is the email written for now. words is the one the key belongs to.
+create function kwn_claim(adult uuid, what text, send_key text, at timestamptz, lease_minutes integer, window_hours integer, day_cap integer, new_words text)
+returns table (id uuid, attempt integer, basis_at timestamptz, capped boolean, words text)
 language plpgsql set search_path = public, pg_temp as $$
-declare midnight timestamptz := date_trunc('day', at at time zone 'UTC') at time zone 'UTC';
+#variable_conflict use_column
+declare midnight timestamptz := date_trunc('day', at at time zone 'UTC') at time zone 'UTC'; c record;
 begin
   if day_cap is not null then
     perform pg_advisory_xact_lock(hashtext('kwn_day_cap'));
     if (select count(*) from notice_deliveries d where d.accepted_at >= midnight)
       + (select count(*) from notice_sends n where n.state in ('claimed','unknown') and n.claimed_at >= midnight
-          and n.kind <> 'purchase_confirmation_copy') >= day_cap then
-      capped := true; return next; return;
+          and n.kind <> 'purchase_confirmation_copy' and (n.kind, n.key) is distinct from (what, send_key)) >= day_cap then
+      return query select null::uuid, null::integer, null::timestamptz, true, null::text; return;
     end if;
   end if;
-  return query select c.id, c.attempt, c.basis_at, false from kwn_claim(adult, what, send_key, at, lease_minutes, window_hours) c;
+  select k.id, k.attempt, k.basis_at into c from kwn_claim(adult, what, send_key, at, lease_minutes, window_hours) k;
+  if not found then return; end if;
+  -- A new basis is a new key, so it takes the new words.
+  return query update notice_sends n set words = case when c.basis_at = at then new_words else n.words end
+    where n.id = c.id returning n.id, c.attempt, c.basis_at, false, n.words;
 end $$;
+
+-- The facts have changed since the words this key was used for. The claim starts again with the new words and a new key.
+create function kwn_reword(send uuid, claimed_try integer, at timestamptz, new_words text) returns boolean
+language plpgsql set search_path = public, pg_temp as $$
+begin
+  update notice_sends n set basis_at = at, words = new_words where n.id = send and n.state = 'claimed' and n.attempts = claimed_try;
+  return found;
+end $$;
+
+-- Once the day looks full: the sends that already hold a place and are ready to be tried again, oldest first.
+create function kwn_retry_keys(at timestamptz, lease_minutes integer) returns table (kind text, key text)
+language sql stable set search_path = public, pg_temp as $$
+  select n.kind, n.key from notice_sends n
+  where n.claimed_at >= date_trunc('day', at at time zone 'UTC') at time zone 'UTC' and n.kind <> 'purchase_confirmation_copy'
+    and ((n.state = 'unknown' and n.claimed_at <= at - least(make_interval(mins => 5 * power(2, least(n.attempts, 10) - 1)::integer), interval '6 hours'))
+      or (n.state = 'claimed' and n.claimed_at < at - make_interval(mins => lease_minutes)))
+  order by n.claimed_at limit 200;
+$$;
 
 -- As in kwn_cancellation_dates.sql, but a slow run can no longer finish a claim another run has since taken. claimed_try is the
 -- attempt number kwn_claim gave. It also replaces the function in kwn_claim_token.sql, which matched the claim's time and
@@ -394,11 +421,11 @@ begin
 end $$;
 
 revoke all on function kwn_note_renewal(), kwn_last_reminder_renewal(timestamptz,timestamptz), kwn_period_edges(uuid),
-  kwn_claim(uuid,text,text,timestamptz,integer,integer,integer), kwn_finish(uuid,text,text,timestamptz,integer),
+  kwn_claim(uuid,text,text,timestamptz,integer,integer,integer,text), kwn_reword(uuid,integer,timestamptz,text), kwn_retry_keys(timestamptz,integer), kwn_finish(uuid,text,text,timestamptz,integer),
   kwn_due_acks(timestamptz,text), kwn_due_payment_failed(timestamptz), kwn_confirmation_downloaded(uuid,text,timestamptz)
   from public, anon, authenticated;
 grant execute on function kwn_last_reminder_renewal(timestamptz,timestamptz), kwn_period_edges(uuid),
-  kwn_claim(uuid,text,text,timestamptz,integer,integer,integer), kwn_finish(uuid,text,text,timestamptz,integer),
+  kwn_claim(uuid,text,text,timestamptz,integer,integer,integer,text), kwn_reword(uuid,integer,timestamptz,text), kwn_retry_keys(timestamptz,integer), kwn_finish(uuid,text,text,timestamptz,integer),
   kwn_due_acks(timestamptz,text), kwn_due_payment_failed(timestamptz), kwn_confirmation_downloaded(uuid,text,timestamptz)
   to service_role;
 

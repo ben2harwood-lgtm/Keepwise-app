@@ -77,7 +77,8 @@ The job subtracts earlier Resend acceptances in `notice_deliveries` since midnig
 the payment webhook and confirmation retries. Each claim uses one slot during this run, even on failure.
 The [free plan](https://resend.com/pricing) allows 100 emails per UTC day. The margin is shared with other
 traffic such as sign-in codes. `kwn_claim` counts again as it takes each place, with sends under way and unknown
-outcomes, so runs that overlap can't go over 90. Mail outside this ledger can still hit the provider limit. The job spaces Resend requests at
+outcomes, so runs that overlap can't go over 90. The send being retried is not counted, so an outage at Resend never
+blocks its own retries. Check-ins, radar and yearly re-check emails stop at half of the 90, so required emails keep the rest. Mail outside this ledger can still hit the provider limit. The job spaces Resend requests at
 least 125 ms apart within a run, below the default [team limit of 10 per second](https://resend.com/docs/api-reference/rate-limit).
 A 429 stops further attempts in that run.
 
@@ -92,7 +93,9 @@ notice `cooling_off`) is the exception: no attempt cap, and past the 23 hours it
 timeout can be retried while the notice remains due. A second copy does no harm; a missing
 one does. The purchase confirmation and renewal notice give a deadline counted from the UK day they go. A retry that day
 keeps the words and key. On a later day it works them out afresh (new key), and none starts in the last 10 minutes of a UK
-day. `kwn_finish` takes the attempt number, so a slow run can't close a send that another run has since taken over. A renewal notice
+day. If the facts changed before a retry (a payment arrived, a Plus refund settled), the notice goes again at once with
+what is true now and a new key. `notice_sends.words` holds only a SHA-256 fingerprint of each email, to tell. An optional
+email that would differ isn't sent again. `kwn_finish` takes the attempt number, so a slow run can't close a send that another run has since taken over. A renewal notice
 stays due from the renewal date until it is sent; a late one states the later cancellation deadline. A refused
 key also stops the run.
 
