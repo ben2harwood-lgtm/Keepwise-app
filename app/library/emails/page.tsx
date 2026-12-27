@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { getAdultSession } from "../../../lib/auth/session";
 import { foundingDisclosed } from "../../../lib/billing/founding";
 import { getDb } from "../../../lib/db";
+import { claimSignedOff } from "../../../lib/trust/claims";
 import { MemberFrame } from "../../../lib/member/ui";
 import { MONTHLY_REMINDERS, YEARLY_REMINDERS } from "../../../lib/notices/schedule";
 import { optInOpen, readChoices, type NoticeChoices } from "../../../lib/notices/choices";
@@ -11,7 +12,6 @@ import { unsubscribeQuery } from "../../../lib/notices/tokens";
 import { latestPurchaseCopyFor } from "../../../lib/notices/waiting";
 import { ConfirmationDownload } from "../../../components/notices/ConfirmationGate";
 import { salesOpen } from "../../../lib/sales-open";
-import { claimSignedOff } from "../../../lib/trust/claims";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Your emails" };
 
@@ -62,7 +62,7 @@ export default async function EmailsPage(props: { searchParams?: Promise<{ resul
         {claimSignedOff("CLM-400-017") && <li>A confirmation of your household membership purchase, explaining your 14 days to cancel and how to do it.</li>}
         <li>{YEARLY_REMINDERS}</li>
         <li>Monthly memberships only. {MONTHLY_REMINDERS}</li>
-        <li>A note on the day your membership renews, saying you have 14 days to cancel and get that payment back.</li>
+        <li>{claimSignedOff("CLM-400-138") ? "A note on the day your membership renews, or as soon as we can after it, saying you have 14 days to cancel and get that payment back." : "A note on the day your membership renews, saying you have 14 days to cancel and get that payment back."}</li>
         {claimSignedOff("CLM-400-018") && <li>A record of your cancellation or refund request once we receive it. A refund request can be acknowledged before the money is returned.</li>}
       </ul>
       {foundingFeedback}

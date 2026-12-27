@@ -15,6 +15,8 @@ import { CANCEL_NOTICE, MINIMUM_COMMITMENT, PRICE_CHANGES, START_NOW_VERSIONS } 
 import { MONTHLY_REMINDERS, yearlyReminderTiming } from "./schedule";
 import { MONTHLY_BILLING, offer } from "../offer";
 import { RECHECK_EMAIL } from "../recheck/copy";
+import { claimSignedOff } from "../trust/claims";
+import { UPGRADE_REFUND_CLAIMS } from "./wording";
 
 export { followingRenewal };
 export type { Plan } from "../pricing";
@@ -145,7 +147,7 @@ export function coolingOffNotice(f: CoolingOffFacts): Rendered {
   const body: Block[] = [
     { p: f.paidAt
       ? `Your ${plans[f.plan].name} membership renewed on ${renewed} and ${price} was paid on ${ukDay(f.paidAt)}. It continues until ${ukDay(f.periodEnd)}.`
-      : `Your ${plans[f.plan].name} membership renewed on ${renewed}, for ${price}. We are still collecting that payment from your card. When it goes through, your membership continues until ${ukDay(f.periodEnd)}.` },
+      : `Your ${plans[f.plan].name} membership renewed on ${renewed}, for ${price}. ${claimSignedOff("CLM-400-134") ? "We have not received that payment yet." : "We are still collecting that payment from your card."} When it goes through, your membership continues until ${ukDay(f.periodEnd)}.` },
   ];
   if (extended) body.push({ p: `We should have sent you this notice on ${renewed}. Your legal cancellation period has been extended.` });
   if (statutory) {
@@ -166,23 +168,26 @@ export function coolingOffNotice(f: CoolingOffFacts): Rendered {
   body.push(
     { p: f.paidAt
       ? 'To cancel, open your account page and choose "Refund this payment" next to this renewal. It takes one step.'
-      : `To cancel this renewal, open your account page. If the payment has failed, choose "End now". This ends your membership straight away and stops future renewals, and you no longer owe this payment. If the payment has gone through, choose "Refund this payment" instead. If you see neither button, email ${legal.supportEmail} and tell us you want to cancel.` },
+      : `${claimSignedOff("CLM-400-135")
+        ? 'To cancel this renewal, open your account page. If the payment has not gone through yet, choose "End now". This ends your membership straight away and stops future renewals, and you no longer owe this payment. If the payment has gone through, choose "Refund this payment" instead.'
+        : 'To cancel this renewal, open your account page. If the payment has failed, choose "End now". This ends your membership straight away and stops future renewals, and you no longer owe this payment. If the payment has gone through, choose "Refund this payment" instead.'} If you see neither button, email ${legal.supportEmail} and tell us you want to cancel.` },
     { link: `${f.origin}/account`, label: "Open your account" },
   );
   if (f.paidAt) {
     body.push({ p: `If you cancel by the end of ${promiseDay}, you get the whole ${price} back, with nothing taken off, to the card you paid with. Your membership ends when you cancel. Refunds usually take 5 to 10 working days to arrive.` });
   } else {
     body.push(
-      { p: 'If your card was declined and you want to keep your membership, open your account page and choose "Pay with another card".' },
       { p: '"Cancel renewal" only stops future renewals. This payment is still due if you use that button alone.' },
       { p: `If the payment goes through while we end your membership, we automatically refund the full ${price} to your card.` },
       { p: `If you have already paid by the time you open your account, find the renewal payment. To cancel, choose "Refund this payment" next to it on your account page within 14 days of the day it is taken (your account page shows the last day). You get the whole ${price} back, with nothing taken off, and your membership ends then.` },
     );
   }
   if (statutory) body.push({ p: "Under the law alone a refund could be reduced for the days you have used; our promise gives you the whole renewal payment back." });
-  body.push({ p: "If you want to keep your membership, you don't need to do anything." });
+  // While payment is outstanding, keeping the membership may take a new card. That goes in paymentFailed's own email: nothing
+  // but this notice belongs here (DMCC s266(3)(b)).
+  if (f.paidAt) body.push({ p: "If you want to keep your membership, you don't need to do anything." });
   const subject = f.paidAt ? `Your KeepWise membership has renewed: you can cancel until ${promiseDay}`
-    : "Your KeepWise membership has renewed and payment is pending";
+    : claimSignedOff("CLM-400-133") ? "Your KeepWise renewal and your 14 days to cancel" : "Your KeepWise membership has renewed and payment is pending";
   return render(subject, "Your membership has renewed", body,
     footer(statutory
       ? "We send this email because your membership has just renewed. The law requires it."
@@ -360,9 +365,24 @@ export function giftPurchaseConfirmation(f: { origin: string; reference: string;
   ], footer("We send this email because you have just bought a KeepWise gift. Please keep it: it confirms your contract and your right to cancel."));
 }
 
+/** A declined renewal: how to pay, or stop owing it. Sent apart from the notice of the 14 days (lib/notices/job.ts). */
+export function paymentFailed(f: { origin: string; plan: Plan; renewedAt: Date; pence: number }): Rendered {
+  return render("KeepWise: your renewal payment has not gone through", "Your renewal payment has not gone through", [
+    { p: `Your ${plans[f.plan].name} membership renewed on ${ukDay(f.renewedAt)}. We have not been able to take the ${gbpPence(f.pence)} payment.` },
+    { p: 'If your card was declined and you want to keep your membership, open your account page and choose "Pay with another card".' },
+    { link: `${f.origin}/account`, label: "Open your account" },
+    { p: 'If you do not want to keep it, choose "End now" on the same page. Your membership ends straight away and you no longer owe this payment.' },
+    { p: `If you have paid since we wrote this, you don't need to do anything. If you cannot see the button you need, email ${legal.supportEmail}.` },
+  ], footer("We send this email because we could not take a payment for your membership."));
+}
+
 /** A durable record of the action as accepted, independent of later changes or delivery time. */
 export function acknowledgement(f: {
   action: "cancel" | "end-now" | "refund"; endsAt: Date; pastDue: boolean; amountPence: number | null;
+  /** Refunds only, from kwn_due_acks. */
+  endedOn?: Date; laterPayments?: boolean;
+  /** Set when this payment bought a Family Plus upgrade. kept is null until its refund is confirmed. */
+  upgrade?: { familyEnd: Date | null; kept: boolean | null } | null;
 }): Rendered {
   const day = ukDay(f.endsAt);
   const foot = footer("Please keep this email as a record of your cancellation.");
@@ -376,10 +396,16 @@ export function acknowledgement(f: {
   }
   if (f.action === "refund") {
     if (f.amountPence === null) throw new Error("notices_refund_amount");
-    // An upgrade payment is the Plus price less a credit, so a whole plan price can't be one.
-    const maybeUpgrade = !(Object.keys(plans) as Plan[]).some(plan => expectedPence(plan) === f.amountPence);
+    // The law asks for the day the contract ends (DMCC s261(3)(a)). For an upgrade that depends on whether Family carries on.
+    const ended = f.endedOn && claimSignedOff("CLM-400-130") ? `The membership that payment was for ended on ${ukDay(f.endedOn)} and will not renew.` : "The membership that payment was for has ended and will not renew.";
+    const { familyEnd = null, kept = false } = f.upgrade ?? {};
+    const outcome = !f.upgrade || kept === false || !familyEnd || familyEnd <= f.endsAt ? ended
+      : kept ? `Your KeepWise Family access continues until ${ukDay(familyEnd)} and will not renew.`
+      : UPGRADE_REFUND_CLAIMS.every(claimSignedOff) ? `Your Family Plus upgrade ended on ${day}. If your Family payment is still inside its refund period when we refund Plus, your Family access continues until ${ukDay(familyEnd)} and will not renew. Otherwise, your membership ended with Family Plus.`
+      : "The membership that payment was for has ended and will not renew. The one exception is a refund for a Family Plus upgrade: your account page shows whether your Family membership carries on.";
+    const later = f.laterPayments && claimSignedOff("CLM-400-132") ? " We also refund any later payment this cancellation covers. Your account page shows every payment." : "";
     return render("KeepWise: your cancellation and refund", "We received your cancellation", [
-      { p: `On ${day} you asked us to cancel with a full refund of ${gbpPence(f.amountPence)} to the card you paid with. The membership that payment was for has ended and will not renew.${maybeUpgrade ? " The one exception is a refund for a Family Plus upgrade: your account page shows whether your Family membership carries on." : ""}`, strong: true },
+      { p: `On ${day} you asked us to cancel with a full refund of ${gbpPence(f.amountPence)} to the card you paid with. ${outcome}${later}`, strong: true },
       { p: `This confirms your request. Once issued, refunds usually take 5 to 10 working days to arrive. No future renewal payments are due for that membership. If you have started a new membership since, it carries on. Your account page shows it.` },
     ], foot);
   }

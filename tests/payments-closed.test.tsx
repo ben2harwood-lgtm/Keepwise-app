@@ -83,6 +83,9 @@ describe("pay, resume and upgrade share one rule in every release", () => {
     vi.stubEnv("KEEPWISE_RELEASE", release); vi.stubEnv("KEEPWISE_HOLDING", holding ? "1" : "off"); vi.stubEnv("BILLING_MODE", mode);
     if (mode === "live") for (const [key, value] of Object.entries({ APP_URL: "https://keepwise.uk", STRIPE_SECRET_KEY: "sk_live_fixture" })) vi.stubEnv(key, value);
     f.ready = ready; f.host = mode === "live" ? "keepwise.uk" : "keepwise.test";
+    // Real money also waits for the wording the law asks for in our emails.
+    if (mode === "live") expect(paymentsAvailable(f.host)).toBeNull();
+    f.approved = true;
     const open = release === "r1" && !holding && (mode === "test" || ready);
     expect(!!paymentsAvailable(f.host)).toBe(open);
     const send = async (action: string) => (await post(manage, "/api/account/membership", { action, quote: "q", start_now: "1" }, f.host!)).status;

@@ -9,12 +9,13 @@ What KeepWise emails, why, and how to switch it on. Code: `lib/notices/**`, rout
 | --- | --- | --- | --- |
 | Sign-in code | Anyone signing in | No (they asked for it) | Sent by the sign-in provider from its own template (`sign-in-email.html` here) |
 | Cancellation acknowledgement | The paying adult on cancelling renewal, ending immediately or requesting a refund, and a gift buyer on cancelling an unused gift | No | A record of the end date and what happens to payments (CCR reg 32(4), DMCC s261) |
-| Purchase confirmation | Every buyer, straight after the first payment (the webhook asks for it; a 15-minute run retries; it stays due until sent, even after a refund) | No | CCR 2013 reg 16: what the membership is (terms s2), prices, the request to start straight away in the words the buyer ticked, the 14-day cancellation period with its last day, how to cancel, the model cancellation form, limits and complaints. The membership opens only once it has been delivered, or the buyer has saved the copy the library shows while it waits (reg 16(4)(b)). Without it the cancellation period can run for up to 12 months |
+| Purchase confirmation | Every buyer, straight after the first payment (the webhook asks for it; a 15-minute run retries; it stays due until sent, even after a refund) | No | CCR 2013 reg 16: what the membership is (terms s2), prices, the request to start straight away in the words the buyer ticked, the 14-day cancellation period with its last day, how to cancel, the model cancellation form, limits and complaints. The membership opens only once it has been delivered, or the buyer has downloaded the copy the library shows and pressed "open your library" (the download alone opens nothing, because it can break off) (reg 16(4)(b)). Without it the cancellation period can run for up to 12 months |
 | Gift confirmation | Every gift buyer, straight after payment (`kwn_due_gift_confirmations`; the same retries), unless they have already saved the copy on the gift page, or the gift is refunded or used | No | CCR 2013 reg 16. It never carries the code, and changes no lock, refund or release date |
 | Renewal reminder, early | Yearly members, on the first reminder day below (or the next eligible run) | No, while the membership renews | DMCC Act 2024 s259 (extra notice for 12-month contracts) |
 | Renewal reminder, second | Yearly members, on the second reminder day below (or the next eligible run) | No, while the membership renews | DMCC Act 2024 s259 |
-| Renewal reminder, monthly | Monthly members, in the 7 days before a renewal, before every sixth renewal payment | No, while the membership renews | DMCC Act 2024 s258 (the last payment in each six months from the contract) |
+| Renewal reminder, monthly | Monthly members, in the 7 days before a renewal, before the last renewal in each six months | No, while the membership renews | DMCC Act 2024 s258 (the last payment in each six months from the contract) |
 | Renewal cooling-off notice | Anyone whose membership has just renewed, from the renewal date (paid yet or not) until the notice is sent; never once the renewal is refunded or the membership has ended | No | DMCC Act 2024 s266 for yearly contracts made from 1 Jan 2027 (a separate notice on the first day of the cooling-off period); our own promise for earlier contracts and monthly renewals, and the email says so |
+| Declined renewal payment | Anyone whose renewal payment Stripe says is past due, once, within 14 days of the renewal. Not sent until its wording is approved (`lib/notices/wording.ts`) | No | Not required. Kept apart from the cooling-off notice, which must be given separately from other information (s266) |
 | Family check-in reminder | Members who ticked it, once a quarter | Yes: `/library/emails` or the link in each email (RFC 8058 one-click) | Opt-in |
 | Weekly scam radar | Sign-up closed. Existing choices are retained. The job requires a valid issue for the current UK week. | Yes, as above | Opt-in |
 | Yearly re-check reminder (dark, [KW-RECHECK](../YEARLY-RECHECK.md)) | Members who ticked it on the household page, once a year from opting in. Never queried while `KEEPWISE_YEARLY_RECHECK` is off, and off in production | Yes: the card on the household page or the link in each email (RFC 8058 one-click) | Opt-in |
@@ -34,7 +35,7 @@ Use `kwn_payment_dates` to check the original order, renewal liability, capture,
 A recorded determination in `info_duty_met` takes precedence over timing. With no determination, the
 calculation protects the extended period unless there is evidence of timely provision. Investigate missing
 dispatch events, bounces and corrections sent on a different UK date from the dated notice. An on-screen
-copy counts when saved. A later delivery can extend the commercial promise within the correction window.
+copy counts once it has been downloaded and the buyer says so. A later delivery can extend the commercial promise within the correction window.
 
 We email you between 30 and 8 days before each yearly renewal, and again in the 7 days before it, with the date, the price and how to cancel.
 Both emails come from KeepWise. The job uses UK calendar days and `DEFAULT_WINDOWS` in `lib/notices/schedule.ts`.
@@ -47,10 +48,12 @@ upcoming-renewal and trial-ending emails are off in the target account. A paymen
 If a reminder fails, use the recovery steps below. Do not switch on a second sender.
 
 Standard yearly memberships use the same two windows. Monthly memberships use only the final window, and only
-before the 6th, 12th, 18th renewal payment and so on, counted from the contract (`kwn_reminder_rules.sql`). That is
-the government's example: a contract made on 1 June needs a reminder before 1 December and before 1 June
+before the last renewal in each six months. The first six months start the day after the contract, and each later six
+months the day after the renewal the last reminder was for (s258; `kwn_last_reminder_renewal` in `kwn_sending_fixes.sql`).
+Days are UK days, so it is usually every sixth renewal, but a contract made late on a winter evening can have five.
+The government's example: a contract made on 1 June needs a reminder before 1 December and before 1 June
 ([final guidance, December 2026, section 4.4](https://www.gov.uk/government/publications/subscription-contracts)).
-If the reminder for a sixth renewal never arrives, the next payment gets one instead.
+If that reminder never arrives, the next payment gets one instead.
 
 Members whose renewal is cancelled, ended, past due or incomplete get no reminders. Both annual plans follow the yearly schedule. Monthly Family uses the monthly schedule. The job reads the renewal amount from the stored plan and the last payment from the verified invoice.
 
@@ -59,7 +62,9 @@ Members whose renewal is cancelled, ended, past due or incomplete get no reminde
 `POST /api/ops/notices` with `Authorization: Bearer $NOTICES_JOB_SECRET` and `{"mode":"dry-run"}`
 or `{"mode":"send"}`. Dry runs read the queue without claiming or sending. Purchase confirmations go first.
 Then the job works by earliest last safe UK day. On a tie, cooling-off notices go before final reminders,
-then early reminders. Opt-ins come last.
+then early reminders. Opt-ins come last, and wait while a list of required emails can't be read.
+A record that can't be read or written up is reported and skipped (`badRecord`), and so is one the ledger refuses (`ledger`).
+The route then answers 503, so the timer tells support.
 
 | Notice | First due | Last safe day used by the job |
 | --- | --- | --- |
@@ -71,22 +76,23 @@ then early reminders. Opt-ins come last.
 The job subtracts earlier Resend acceptances in `notice_deliveries` since midnight UTC from 90, including
 the payment webhook and confirmation retries. Each claim uses one slot during this run, even on failure.
 The [free plan](https://resend.com/pricing) allows 100 emails per UTC day. The margin is shared with other
-traffic such as sign-in codes. Usage is a snapshot, so avoid overlapping runs. Concurrent sends, unknown
-outcomes and mail outside this ledger can still hit the provider limit. The job spaces Resend requests at
+traffic such as sign-in codes. `kwn_claim` counts again as it takes each place, with sends under way and unknown
+outcomes, so runs that overlap can't go over 90. Mail outside this ledger can still hit the provider limit. The job spaces Resend requests at
 least 125 ms apart within a run, below the default [team limit of 10 per second](https://resend.com/docs/api-reference/rate-limit).
 A 429 stops further attempts in that run.
 
 Every send is claimed in `notice_sends` before the provider is called. The ledger id and attempt basis
 form the provider's `Idempotency-Key`. Opt-in emails get up to 5 attempts:
-a send the provider refused (`failed`, any 4xx) is retried by any later run. A send whose outcome is unknown (no
-answer, timeout, 5xx, or a run that crashed and left a claim older than 15 minutes) is retried only within 23
+a send the provider refused (`failed`, any 4xx except 409) is retried by any later run. A send whose outcome is unknown (409, because
+the key is already in use, no answer, timeout, 5xx, or a run that crashed and left a claim older than 15 minutes) is retried only within 23
 hours of the first attempt, inside Resend's 24-hour idempotency window, so a retry of an email that did go is
 dropped by Resend. After that the row stays `unknown` or `claimed` for a person to check in the ledger, rather
 than risk a second copy. Every notice the law requires (purchase confirmation, renewal reminders, renewal
 notice `cooling_off`) is the exception: no attempt cap, and past the 23 hours it is retried under a new key, so a
 timeout can be retried while the notice remains due. A second copy does no harm; a missing
-one does. The purchase confirmation and renewal notice give a deadline counted from the day they arrive, so every
-try works its words out afresh (new key), and none starts in the last 10 minutes of a UK day. A renewal notice
+one does. The purchase confirmation and renewal notice give a deadline counted from the UK day they go. A retry that day
+keeps the words and key. On a later day it works them out afresh (new key), and none starts in the last 10 minutes of a UK
+day. `kwn_finish` takes the attempt number, so a slow run can't close a send that another run has since taken over. A renewal notice
 stays due from the renewal date until it is sent; a late one states the later cancellation deadline. A refused
 key also stops the run.
 
@@ -151,7 +157,7 @@ The site only answers requests, so a second small Worker, `keepwise-timer` (`wor
 | --- | --- |
 | Every 5 minutes | Cancellation follow-up, then purchase confirmations still to send |
 | Every 15 minutes, 8am to 8pm | Reminders, renewal notices and opt-in emails |
-| Every 5 minutes, 8pm to midnight | Renewal notices only, so a late renewal still gets its notice that day. A notice waits until the payment is taken or has failed, two hours have passed, or it is the last half hour of the renewal day |
+| Every 5 minutes, 8pm to 8am | Renewal notices only, so a late renewal still gets its notice that day, or minutes after midnight. A notice waits until the payment is taken or has failed, two hours have passed, or it is the last half hour of the renewal day |
 | 5pm | The same run also emails support about failed, late or missed reminders |
 | 3am, only with `RETENTION_JOB_SECRET` | Automatic deletion (does nothing until `RETENTION_ERASE=1`) |
 

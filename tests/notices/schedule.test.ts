@@ -48,7 +48,7 @@ describe("one yearly renewal schedule", () => {
       expect(doc).toContain("Keep Stripe’s upcoming-renewal and trial-ending emails off");
       expect(doc).not.toMatch(/\b15[ -]days?\b/i);
     }
-    expect(notices).toContain(`in the ${lateDays} days before a renewal, before every sixth renewal payment`);
+    expect(notices).toContain(`in the ${lateDays} days before a renewal, before the last renewal in each six months`);
   });
 
   it.each([
