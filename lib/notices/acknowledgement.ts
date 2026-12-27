@@ -44,15 +44,15 @@ async function applyCancellation(db: SupabaseClient, sub: MemberSubscription, re
   if (request.action === "cancel") {
     renewal = await setRenewal(config, sub, true, fetch, attempt);
     // A webhook can advance the local period after notification, even before the first billing read.
-    if (!await refundPaymentsSince(sub.providerSubscription, original, config, fetch, "new-renewals")) return false;
+    if (!await refundPaymentsSince(sub.providerSubscription, original, config, db, fetch, "new-renewals")) return false;
   } else if (request.action === "end-now") {
-    await endNow(config, sub, original, fetch, attempt);
+    await endNow(db, config, sub, original, fetch, attempt);
   } else {
     const payment = sub.payments.find(p => p.invoice === request.invoice_id);
     if (!payment) throw new Error("payment_unknown");
     // A pending refund stays on the work list until success or a verified refund webhook.
-    if (!payment.refunded && !await refundAndEnd(config, sub, payment, original)) return false;
-    if (!await refundPaymentsSince(sub.providerSubscription, original, config, fetch)) return false;
+    if (!payment.refunded && !await refundAndEnd(db, config, sub, payment, original)) return false;
+    if (!await refundPaymentsSince(sub.providerSubscription, original, config, db, fetch)) return false;
   }
   const { error, data } = await db.rpc("kwn_complete_cancellation", {
     request_key: request.key, live_end: renewal?.endsAt ?? null, unpaid: renewal?.pastDue ?? false,

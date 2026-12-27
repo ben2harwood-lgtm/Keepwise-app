@@ -3,7 +3,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { sendAcknowledgement } from "../notices/quick-send";
 import { refundModeMatches, stripeRequest, type StripeConfig } from "./fulfilment";
 
-/** One refund per gift: Stripe replays the same key, and refuses a second full refund after that. */
+/** The buyer's own first try. One refund per gift: Stripe replays the same key, and refuses a second full refund after that. */
 export async function refundGift(config: StripeConfig, payment: string, amount: number, fetcher: typeof fetch = fetch) {
   const result = await stripeRequest(config, "/v1/refunds", new URLSearchParams({
     payment_intent: payment, amount: String(amount), reason: "requested_by_customer",

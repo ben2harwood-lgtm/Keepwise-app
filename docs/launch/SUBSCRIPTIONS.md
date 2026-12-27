@@ -180,14 +180,23 @@ and the s266 notice for contracts from 1 January 2027. Delivery of cancellation 
   - `invoice.payment_failed` records the subscription's state.
   - `customer.subscription.updated` and `customer.subscription.deleted` record the subscription's state.
   - Refunds of subscription payments are resolved through `invoice_payments`, and only full refunds are recorded.
+  - A refund we owe on an ended membership counts only once Stripe reports it as succeeded. Until then the message is held. If the refund later fails, `refund.failed` or `refund.updated` brings it back and it is asked for again with a new key. After three failures, or when it is not clear the money is owed, it is held for a person (next section).
   Anything unexplained is held with a 503 response.
 - **Access.** `lib/auth/session.ts` reads the window. `lib/access.ts` keeps the library closed until access starts.
+
+### A refund that failed
+
+The support email says how many refunds the card would not take back. It keeps saying so until each one is closed. A stuck refund request also blocks account deletion.
+
+1. Run `select payment_id, refund_id from kws_refund_holds where closed_at is null;` and open each payment in Stripe. If a refund there is pending, wait. If one has gone through, go to step 3.
+2. Return the money another way and note it in the support case.
+3. Run `select kws_close_refund('<payment id>', '<case reference>');` in the database. The reference is letters, numbers, `-` or `_`, never a name or email. We never ask Stripe for that refund again. A gift buyer can then delete their account at once. A member can after the next notices run, usually within five minutes.
 
 ### As built: step 4 and erasure
 
 - **Account page and `POST /api/account/membership`.** The membership card on the account page offers three actions: one-step cancel (`cancel_at_period_end`), undo, and refund-and-end for any payment still inside a right.
   - Check both the payment-based refund promise and the legal period for the original contract and qualifying renewal. Include late information and the [breach cancellation procedure](BREACH_CANCELLATION.md). For an unpaid renewal use **End now**. Cancelling future renewal alone leaves the current payment outstanding.
-  - Refund-and-end first ends the subscription, recording `cancellation_details[comment]=kws-refund:<pi>` at Stripe. It then refunds the payment in full with the key `kws-refund-<pi>`.
+  - Refund-and-end first ends the subscription, recording `cancellation_details[comment]=kws-refund:<pi>` at Stripe. It then refunds the payment in full with the key `kws-refund-<pi>` (`kws-refund-<pi>-<n>` after n failed tries).
   - A retry of an accepted request finishes after the deadline, and the card offers "Finish my refund" for that case.
   - The account records a cancellation, immediate end or refund request before contacting Stripe. The notices job retries the acknowledgement and unfinished billing independently. Verified billing webhooks update the payment and subscription records.
 - **Erasure** (`kws_erasure.sql`, apply after `kws_subscriptions.sql`). Erasure is refused while a membership can still renew (`subscription_live`). Once the membership has ended, the adult's id and subject are removed from `billing_subscriptions`, and the financial rows stay.

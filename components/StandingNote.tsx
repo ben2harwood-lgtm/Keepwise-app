@@ -6,7 +6,7 @@ import { refundDeadline, refundMessage } from "../lib/billing/membership-state";
 import { paymentRefund, ukDay, type MemberPayment } from "../lib/billing/membership-account";
 import { cancelEnds } from "../lib/billing/subscription";
 import { salesOpen } from "../lib/sales-open";
-import { lockedMembership, STANDING_WORDS, type Standing, type StandingDetails } from "../lib/billing/standing";
+import { lockedMembership, standingWords, type Standing, type StandingDetails } from "../lib/billing/standing";
 
 /**
  * The next step for a parent whose membership was refunded (KW-STAGE-END N2): the support contact from
@@ -39,12 +39,13 @@ function WaitingDeadline({ payment }: { payment: MemberPayment }) {
 export function StandingNote({ standing, state, payment, rejoin, sales }: StandingDetails & { sales: boolean }) {
   if (standing === "none") return null;
   const showMessage = state?.kind === "waiting" || state?.kind === "expired";
+  const words = showMessage ? state.message : standingWords({ standing, state });
   const paidAt = typeof payment === "string" ? payment : payment?.paidAt;
   const showDeadline = showMessage || ((standing === "past_due" || state?.kind === "ended") &&
     typeof payment === "object" && paymentRefund(payment).right);
   return (
     <div data-standing={standing} data-membership-state={state?.kind ?? (standing === "waiting" ? "waiting" : undefined)}>
-      <p role="status">{showMessage ? state.message : STANDING_WORDS[standing]}</p>
+      {words && <p role="status">{words}</p>}
       {state?.kind === "ended" && state.endedAt && <p>Access ended on {ukDay(state.endedAt)}.</p>}
       {paidAt && <p>Paid: {ukDay(paidAt)}.</p>}
       {standing === "waiting" && typeof payment === "object" && !payment.cancelInfoAt && !payment.refunded

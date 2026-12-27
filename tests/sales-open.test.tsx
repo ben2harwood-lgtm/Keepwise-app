@@ -24,6 +24,7 @@ import { LibraryLocked } from "../components/LibraryLocked";
 import { renewalNotice } from "../components/RenewalNotice";
 import { isLaunchPath } from "../lib/launch";
 import { salesOpen } from "../lib/sales-open";
+import { claimSignedOff } from "../lib/trust/claims";
 import EmailsPage from "../app/library/emails/page";
 import PlanPage from "../app/plan/page";
 
@@ -69,8 +70,14 @@ describe.each([["closed", "", false], ["open", "off", true]])("with sales built 
     expect(html.includes('href="/founding"')).toBe(!open);
   });
   it("a stopped renewal can be restarted, or not", async () => {
+    if (open) { request.host = "keepwise.test"; vi.stubEnv("APP_URL", "https://keepwise.test"); } // Test keys never sell on the live address.
+    vi.resetModules(); // The seller's details are read when the file loads.
+    const { renewalNotice } = await import("../components/RenewalNotice");
     request.own.mockResolvedValue({ sub: {}, state: { kind: "cancelling", source: "automatic", message: "It ends soon.", control: { value: "resume", label: "Keep my membership" } } });
     expect(renderToStaticMarkup(await renewalNotice(user)).includes("Keep my membership")).toBe(open);
+    // The same check as the POST behind the button: no payments here, no link.
+    request.host = "keepwise.uk";
+    expect(renderToStaticMarkup(await renewalNotice(user))).not.toContain("Keep my membership");
   });
   it("an old subscription window links the account once: never again under the dashboard's own link", async () => {
     request.own.mockResolvedValue({ sub: null, state: { kind: "unpaid" } });
@@ -94,14 +101,17 @@ describe.each([["closed", "", false], ["open", "off", true]])("with sales built 
   });
   it("your emails lists purchase emails when buying is open, and always for a buyer", async () => {
     const render = async () => renderToStaticMarkup(await EmailsPage({}));
-    expect((await render()).includes("A confirmation straight after you buy")).toBe(open);
+    expect((await render()).includes("Monthly memberships only.")).toBe(open);
     request.purchase.mockResolvedValue({ invoice: "in_1" });
     const buyer = await render();
-    expect(buyer).toContain("A confirmation straight after you buy");
+    expect(buyer).toContain("Monthly memberships only.");
+    expect(buyer.includes("A confirmation of your household membership purchase")).toBe(claimSignedOff("CLM-400-017"));
+    expect(buyer.includes("A refund request can be acknowledged before the money is returned.")).toBe(claimSignedOff("CLM-400-018"));
     expect(buyer).not.toContain("Nothing here is being bought");
   });
   it("the terms and privacy notice say membership is on sale only when it is", async () => {
     request.session.mockResolvedValue({ status: "absent", user: null });
+    if (open) { request.host = "keepwise.test"; vi.stubEnv("APP_URL", "https://keepwise.test"); } // Test keys never sell on the live address.
     vi.resetModules(); // The seller's details are read when the file loads.
     const { noticeDetails } = await import("../lib/legal");
     const { default: TermsPage } = await import("../app/terms/page");
@@ -124,7 +134,7 @@ const SHARED = ["components/SiteHeader.tsx", "components/TrustNotes.tsx", "compo
 /** Only on buying routes, which middleware closes to everyone (isSalesPath). */
 const BUYING_ONLY = ["lib/plus-interest.ts"];
 /** The helpers themselves, and code that refuses a purchase rather than offering one. */
-const RULES = ["lib/release.ts", "lib/sales-open.ts", "lib/account-release.mjs", "middleware.ts", "app/api/account/membership/route.ts"];
+const RULES = ["lib/release.ts", "lib/sales-open.ts", "lib/account-release.mjs", "middleware.ts", "lib/billing/available.ts"];
 
 /** Not on the launch list, so never served in a release. */
 const NOT_SERVED = ["app/concierge/page.tsx"];

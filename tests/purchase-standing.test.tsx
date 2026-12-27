@@ -1,9 +1,11 @@
 /** KW-A9: what a signed-in adult is told about their purchase, and when no checkout is offered. Fakes only, no network. */
+import { stubSender } from "./helpers/sender-env";
 import React from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
+vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
 vi.mock("../lib/legal", async importOriginal => ({ ...(await importOriginal<typeof import("../lib/legal")>()), canSell: () => true }));
 vi.mock("../lib/auth/session", () => ({ getAdultSession: vi.fn(async () => ({ status: "authenticated", user: { id: "adult" } })) }));
 vi.mock("../lib/billing/standing", async importOriginal => {
@@ -27,6 +29,7 @@ const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&#x27;|&ap
 
 function configure() {
   vi.stubEnv("BILLING_MODE", "test"); vi.stubEnv("STRIPE_SECRET_KEY", "sk_test_fixture");
+  stubSender();
   vi.stubEnv("STRIPE_WEBHOOK_SECRET", "whsec_" + "f".repeat(40)); vi.stubEnv("STRIPE_PRICE_SYSTEM", "price_fixture");
 }
 function fakes(rows: Record<string, unknown>[], session: Record<string, unknown> = {}, payment: Record<string, unknown> = {}) {
@@ -129,11 +132,13 @@ describe("KW-A9 locked library: pending and confirming are told apart, with no b
         for (const line of NEW) expect(page).not.toContain(line);
         expect(page).toContain("This is part of the household membership.</h1>");
       }
-      // A buyer whose payment we can't see yet still gets the warning and no buy box.
-      const buyer = view(true, { returned: true });
-      expect(text(buyer)).toContain("There is no need to pay again."); expect(buyer).not.toContain("data-buy-box"); expect(text(buyer)).not.toContain("no membership yet");
-      // With checkout closed, an old link is just the ordinary locked page.
-      expect(text(view(false, { returned: true }))).toContain("This account has no membership yet. Nothing is being charged.");
+      // A return proves no payment. Until the words are approved it says neither that there is one nor that there isn't,
+      // and offers no purchase.
+      for (const sales of [true, false]) for (const standing of ["none", "closed", "ended"] as const) {
+        const page = view(sales, { returned: true, standing, rejoin: true, endsAt: "2026-12-01T00:00:00Z" });
+        expect(page).toContain('href="/account"');
+        expect(page).not.toMatch(/We are confirming|no need to pay again|no membership yet|Nothing is being charged|data-buy-box|href="\/(checkout|pricing)/);
+      }
     } finally { signed.yes = true; }
   });
   it.each([["003 alone", ["CLM-400-003"]], ["003 missing", ["CLM-400-007", "CLM-400-008", "CLM-400-009"]], ["009 missing", ["CLM-400-003", "CLM-400-007", "CLM-400-008"]]])(
@@ -150,6 +155,29 @@ describe("KW-A9 locked library: pending and confirming are told apart, with no b
     expect(renderToStaticMarkup(<LibraryLockedView sales={salesShown()} email="adult@example.test" standing="refunded" />)).not.toContain("data-buy-box");
     const visitor = renderToStaticMarkup(<LibraryLockedView sales={salesShown()} email={null} standing="pending" />);
     expect(visitor).toContain("data-buy-box"); expect(text(visitor)).not.toContain(STANDING_WORDS.pending);
+  });
+});
+
+describe("until the pending payment words are approved", () => {
+  const RECEIVED = "Payment received. Your membership is waiting for confirmation.";
+  it.each([["confirming", RECEIVED], ["pending", null]] as const)("%s shows an approved true line or none, and no purchase", async (standing, line) => {
+    signed.only = ["CLM-043"]; configure(); vi.stubEnv("STRIPE_PRICE_MEMBERSHIP", "price_more");
+    try {
+      const pages = [
+        renderToStaticMarkup(<LibraryLockedView sales email="adult@example.test" standing={standing} returned />),
+        renderToStaticMarkup(<>{await planNotice(adult, async () => standing)}</>),
+      ];
+      for (const tier of ["system", "stay-current"]) {
+        vi.mocked(purchaseDetails).mockResolvedValueOnce({ standing });
+        pages.push(renderToStaticMarkup(await CheckoutPage({ params: Promise.resolve({ tier }) })));
+      }
+      for (const page of pages) {
+        expect(text(page)).not.toContain(STANDING_WORDS[standing]);
+        expect(text(page)).not.toMatch(/We are confirming your payment|still being processed|no need to pay again/);
+        expect(text(page).includes(RECEIVED)).toBe(line !== null);
+        expect(page).not.toContain("data-buy-box"); expect(page).not.toMatch(/href="\/checkout\/|action="\/api\/billing\/checkout"/);
+      }
+    } finally { signed.only = null; }
   });
 });
 
@@ -211,7 +239,8 @@ describe("KW-STAGE-END: /plan, refunded next step and closed-sale wording", () =
   });
   it("N3: a refusal while checkout is not open does not say to try again in a few minutes", async () => {
     const html = renderToStaticMarkup(await CheckoutPage({ params: Promise.resolve({ tier: "system" }), searchParams: Promise.resolve({ refused: "1" }) })); // no payment settings
-    expect(text(html)).toContain("Nothing was charged. Checkout is closed. We plan to offer membership, but you cannot buy it here yet.");
+    expect(text(html)).toContain("Checkout is closed. We plan to offer membership, but you cannot buy it here yet.");
+    expect(text(html)).not.toContain("Nothing was charged"); // Anyone can open this address, and the page has not looked at their payments.
     expect(text(html)).not.toContain("try again in a few minutes");
     expect(html).not.toContain('action="/api/billing/checkout"');
   });

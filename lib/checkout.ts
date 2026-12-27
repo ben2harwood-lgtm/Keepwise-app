@@ -1,5 +1,6 @@
 import { SUBSCRIPTION_BILLING_READY } from "./account-release.mjs";
-import { configuredHost, LIVE_HOST } from "./holding";
+import { appOrigin } from "./auth/policy";
+import { configuredHost, LIVE_HOST, siteHost } from "./holding";
 import { MONTHLY_REMINDERS, yearlyReminderTiming } from "./notices/schedule";
 import { gbpPence, isOfferedPlan, isPlan, offer, plans, type Plan } from "./pricing";
 import { MONTHLY_BILLING } from "./offer";
@@ -28,13 +29,9 @@ export function checkoutConfig(tier: BillingTier, plan: Plan = "family-year") {
   };
   const { name, pence, interval } = plans[plan];
   const price = gbpPence(pence);
-  const reminders = interval === "month" ? MONTHLY_REMINDERS : `We email you ${yearlyReminderTiming("each renewal")}.`;
   return {
     tier, label: tier === "system" ? name : "Membership renewal",
     price: tier === "system" ? `${price} for a ${interval}` : `${price}, one payment`,
-    note: tier === "system"
-      ? `One membership for the whole household. It starts the day you pay and renews automatically at ${price} a ${interval} unless you cancel. ${reminders} You can cancel any time from your account in one step.`
-      : "One more year of the same household membership.",
     amountPence: pence,
     // Legacy STRIPE_PAYMENT_LINK_SYSTEM / STRIPE_PAYMENT_LINK_STAY_CURRENT cannot authenticate an adult.
     available: false,
@@ -160,10 +157,15 @@ export function databaseCheckoutIo(db: SupabaseClient, adult: AccessUser,
 
 /** Live sales stay closed pending the 8 January readiness review (lib/account-release.mjs). */
 export { SUBSCRIPTION_BILLING_READY };
-/** Test keys never sell on the real address: a public test card would open a real membership. Rehearse on another one. */
-export function liveCheckoutAllowed(mode: "test" | "live" | undefined): boolean {
-  if (mode === "test") return configuredHost() !== LIVE_HOST;
-  return mode !== "live" || SUBSCRIPTION_BILLING_READY;
+const isLiveHost = (host: string) => host === LIVE_HOST || host === `www.${LIVE_HOST}`;
+/**
+ * Test keys never sell on the real address: a public test card would open a real membership. Rehearse on another one.
+ * Both the address this site is set up for and the one asked for must be known not to be it. A caller without a request
+ * (a page built in advance) is judged by the first alone.
+ */
+export function liveCheckoutAllowed(mode: "test" | "live" | undefined, host?: string | null): boolean {
+  if (mode === "test") return appOrigin() !== null && !isLiveHost(configuredHost()) && !isLiveHost(siteHost(host));
+  return mode === "live" && SUBSCRIPTION_BILLING_READY;
 }
 
 export const RENEWAL_REMINDER_LINE = `Reminder: we email you ${yearlyReminderTiming("each yearly renewal")}, with the date, the price and how to cancel.`;
@@ -275,11 +277,11 @@ const MIN_SESSION_MINUTES = 45;
 /**
  * The rules for a new contract change at UK midnight starting 1 January 2027. A checkout started before then must be
  * paid before then, under the words it showed: its Stripe session expires at that midnight (checkoutSessionExpiry),
- * and checkout is refused in the last 45 minutes (false), so nobody is caught across the line.
+ * and checkout is refused from 45 minutes before it (false), so nobody is caught across the line.
  */
 export function checkoutOpenNow(now = new Date()): boolean {
   const boundary = startOfUkDay(DMCC_SUBSCRIPTIONS_START).getTime();
-  return now.getTime() >= boundary || boundary - now.getTime() >= MIN_SESSION_MINUTES * 60_000;
+  return now.getTime() >= boundary || boundary - now.getTime() > MIN_SESSION_MINUTES * 60_000;
 }
 /** The Stripe session expiry (unix seconds) for a session created at createdAt, when it must close early; else null. */
 export function checkoutSessionExpiry(createdAt: Date): number | null {

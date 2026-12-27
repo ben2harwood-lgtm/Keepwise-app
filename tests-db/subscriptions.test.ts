@@ -606,6 +606,34 @@ describe("requested erasure (migration 32)", () => {
     expect(await rows("select 1 from users where id=$1", [m.user])).toHaveLength(0);
   });
 
+  it("lets support close a membership refund request returned another way, with a case reference", async () => {
+    const m = await member("active");
+    const [{ payment }] = await rows<{ payment: string }>("select payment_id as payment from billing_payments where subscription_id=$1", [m.sub]);
+    const close = () => rows("select kws_close_refund($1,'case-1')", [payment]);
+    await expect(close()).rejects.toThrow(/refund_not_open/);
+    await rows(`select a.key from billing_payments p cross join lateral
+      kwn_request_cancellation($1,$2,'refund','account',now(),p.invoice_id,null,true) a where p.subscription_id=$2`, [m.user, m.sub]);
+    await close(); // Stripe may refuse outright, so there need be no failed refund on record.
+    expect(await rows("select refund_id, case_ref, closed_at is not null as closed from kws_refund_holds where payment_id=$1", [payment]))
+      .toEqual([{ refund_id: null, case_ref: "case-1", closed: true }]);
+    await m.ended();
+    await expect(m.erase()).rejects.toThrow(/cancellation_pending/);
+    await m.finish(); // The notices job does this once every payment is settled (tests/membership-actions.test.ts).
+    await m.erase();
+    expect(await rows("select 1 from users where id=$1", [m.user])).toHaveLength(0);
+  });
+
+  it("keeps failed refunds to the service role alone", async () => {
+    for (const fn of ["kws_hold_refund(text,text,boolean)", "kws_release_refund(text)", "kws_close_refund(text,text)"]) {
+      expect(await rows(`select has_function_privilege('anon',$1,'execute') as anon,
+        has_function_privilege('authenticated',$1,'execute') as signed_in, has_function_privilege('service_role',$1,'execute') as service`, [fn]))
+        .toEqual([{ anon: false, signed_in: false, service: true }]);
+    }
+    expect(await rows(`select has_table_privilege('anon','kws_refund_holds','select') as anon,
+      has_table_privilege('authenticated','kws_refund_holds','select') as signed_in,
+      has_table_privilege('service_role','kws_refund_holds','update') as edit`)).toEqual([{ anon: false, signed_in: false, edit: false }]);
+  });
+
   it("holds a queued erasure through a pending refund and removes only matching contact data", async () => {
     const m = await member("active", true);
     await m.queue();
@@ -629,15 +657,39 @@ describe("requested erasure (migration 32)", () => {
     }
   });
 
-  it("requires the exact billing-off proof and retains the provider id", async () => {
+  it("takes a billing-off proof only for a checkout with no Stripe session, which can never be given one afterwards", async () => {
     const subject = randomUUID();
-    const { intent } = await adultWithIntent(subject);
+    const { user, intent } = await adultWithIntent(subject);
     const [{ session_id }] = await rows("select session_id from billing_intents where id=$1", [intent]);
     const erase = (provider_session: unknown) => rows("select kwe_erase_account($1,$2,$3::jsonb)",
       [subject, digest(randomUUID()), JSON.stringify([{ intent, billing_off: true, provider_session }])]);
     await expect(erase(null)).rejects.toThrow(/payment_in_progress/);
-    await erase(session_id);
+    await expect(erase(session_id)).rejects.toThrow(/payment_in_progress/);
+    expect(await rows("select 1 from users where id=$1", [user])).toHaveLength(1);
+    // The other order: Stripe answers a slow first request only after the account has gone.
+    await rows("update billing_intents set session_id=null where id=$1", [intent]);
+    await expect(erase(session_id)).rejects.toThrow(/payment_in_progress/);
+    await erase(null);
+    await expect(rows("select kw005_bind_session($1,$2)", [intent, session_id])).rejects.toThrow(/session_conflict/);
     expect(await rows("select user_id, session_id, retired_at is not null as retired from billing_intents where id=$1", [intent]))
-      .toEqual([{ user_id: null, session_id, retired: true }]);
+      .toEqual([{ user_id: null, session_id: null, retired: true }]);
+  });
+
+  it("never binds a session to an erased checkout that was not set aside", async () => {
+    const { intent } = await adultWithIntent();
+    await rows("update billing_intents set session_id=null, user_id=null, auth_subject=null, erased_at=now() where id=$1", [intent]);
+    await expect(rows("select kw005_bind_session($1,$2)", [intent, id("cs_test")])).rejects.toThrow(/session_conflict/);
+  });
+
+  it.each([
+    ["active with an end date", "active", "now() - interval '1 day'"], ["active with a future end date", "active", "now() + interval '1 day'"],
+    ["cancelled with a future end date", "canceled", "now() + interval '1 day'"], ["cancelled with no end date", "canceled", "null"],
+  ])("holds a membership that contradicts itself: %s", async (_, status, endedAt) => {
+    const m = await member("active");
+    await rows(`update billing_subscriptions set status=$2, ended_at=${endedAt} where id=$1`, [m.sub, status]);
+    await expect(m.erase()).rejects.toThrow(/subscription_live/);
+    expect(await rows("select 1 from users where id=$1", [m.user])).toHaveLength(1);
+    await rows("update billing_subscriptions set status='canceled', ended_at=now() - interval '1 day' where id=$1", [m.sub]);
+    await m.erase();
   });
 });

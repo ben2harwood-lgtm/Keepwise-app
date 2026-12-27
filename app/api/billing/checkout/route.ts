@@ -2,10 +2,11 @@ import { sameOriginPost, readAuthForm, AUTH_HEADERS, appOrigin } from "../../../
 import { PAY_FRESH_SECONDS, recentlyProved } from "../../../../lib/auth/renewal";
 import { getAdultSession } from "../../../../lib/auth/session";
 import { isOfferedPlan, plans } from "../../../../lib/pricing";
-import { checkoutPath, isCheckoutTier, prepareCheckout, databaseCheckoutIo, liveCheckoutAllowed, START_NOW_FIELD, START_NOW_VERSIONS, startNowWording, checkoutOpenNow } from "../../../../lib/checkout";
+import { checkoutPath, isCheckoutTier, prepareCheckout, databaseCheckoutIo, START_NOW_FIELD, START_NOW_VERSIONS, startNowWording, checkoutOpenNow } from "../../../../lib/checkout";
 import { getDb } from "../../../../lib/db";
 import { canSell } from "../../../../lib/legal";
-import { stripeConfig, stripePriceId, nativeCheckoutSession, nativeTerminalUnpaid, checkoutContext } from "../../../../lib/billing/fulfilment";
+import { paymentsAvailable, requestHost } from "../../../../lib/billing/available";
+import { stripePriceId, nativeCheckoutSession, nativeTerminalUnpaid, checkoutContext } from "../../../../lib/billing/fulfilment";
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 /** A refusal a parent can reach lands on the checkout page, which explains it in plain words (KW-A9). */
@@ -29,13 +30,12 @@ export async function POST(request: Request): Promise<Response> {
     back = refusal + "1";
     // Server-side sale gate: no seller details, no sale, before any database or provider call.
     if (!canSell()) return refused(back);
+    // Live payments also wait for subscription billing: the offer promises renewal and cancel (lib/checkout.ts).
     const session = await getAdultSession();
     if (session.status !== "authenticated") return refused(`/sign-in?next=${encodeURIComponent(path)}`);
-    const config = stripeConfig(); const priceId = stripePriceId(tier, plan); const origin = appOrigin();
-    const db = config?.webhookSecret && priceId && origin ? getDb() : null;
-    if (!config?.webhookSecret || !priceId || !origin || !db) return refused(back);
-    // Live payments wait for subscription billing: the offer promises renewal and cancel (lib/checkout.ts).
-    if (!liveCheckoutAllowed(config.mode)) return refused(back);
+    const config = paymentsAvailable(requestHost(request)); const priceId = stripePriceId(tier, plan); const origin = appOrigin();
+    const db = config && priceId && origin ? getDb() : null;
+    if (!config || !priceId || !origin || !db) return refused(back);
     // The buyer's express request to start inside the cancellation period (CCR 2013 reg 36): no tick, no checkout.
     // The box posts the version of the words it showed; words from before a change send the buyer back to read the new
     // ones, and the last minutes before the contract rules change refuse (lib/checkout.ts checkoutOpenNow).

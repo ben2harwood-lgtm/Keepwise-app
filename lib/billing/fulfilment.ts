@@ -9,7 +9,7 @@ import { membershipAccessDays } from "../membership";
 import { isPreviewSite } from "../preview";
 import { expectedPence, gbpPence, isPlan, plans, type Plan } from "../pricing";
 import { STRIPE_API_VERSION } from "./stripe-api-version.mjs";
-import { isSubscriptionEventType, subscriptionProjection, subscriptionRefundProjection, subscriptionEventDigest, endRefundedSubscription, settleRenewalAfterRefund, voidOpenInvoices, returnLateRenewal, lateRenewalRefunded,
+import { isSubscriptionEventType, subscriptionProjection, subscriptionRefundProjection, subscriptionEventDigest, endRefundedSubscription, settleRenewalAfterRefund, voidOpenInvoices, returnLateRenewal, lateRenewalRefunded, retryFailedRefund,
   persistSubscriptionEvent, completeSubscriptionCheckout } from "./subscription-events";
 export const BILLING_KINDS = ["paid", "refunded", "failed", "abandoned", "canceled", "reactivated"] as const;
 export interface BillingEvent {
@@ -143,13 +143,28 @@ export async function stripeRequest(config: StripeConfig, path: string, body?: U
       ...(idempotencyKey ? { "Idempotency-Key": idempotencyKey } : {}),
     }, ...(body ? { body: body.toString() } : {}),
   });
-  if (!response.ok) throw new Error("stripe_unavailable");
+  // 400 is Stripe's answer to the request itself, so asking again won't help.
+  if (!response.ok) throw new Error(response.status === 400 ? "stripe_refused" : "stripe_unavailable");
   return object(await response.json());
 }
 export function list(value: unknown): Record<string, unknown>[] {
   const result = object(value);
   if (result.object !== "list" || result.has_more !== false || !Array.isArray(result.data)) throw new Error("stripe_list");
   return result.data.map(object);
+}
+/**
+ * Every refund asked for on one charge or payment. Failed and cancelled ones returned nothing. Anything else that has
+ * not succeeded may still go through, so the caller waits.
+ */
+export async function refundsFor(on: "charge" | "payment_intent", id: string, config: StripeConfig, fetcher: typeof fetch, expand = "") {
+  const refunds = list(await stripeRequest(config, `/v1/refunds?${on}=${id}&limit=100${expand}`, undefined, undefined, fetcher));
+  if (new Set(refunds.map(r => providerId(r.id, "re"))).size !== refunds.length || refunds.some(r => r.object !== "refund" ||
+      !refundModeMatches(r, config) || r[on] !== id || r.currency !== "gbp" || typeof r.amount !== "number" ||
+      !Number.isSafeInteger(r.amount) || r.amount <= 0)) throw new Error("stripe_refund");
+  const succeeded = refunds.filter(r => r.status === "succeeded");
+  const failed = refunds.filter(r => r.status === "failed" || r.status === "canceled").map(r => String(r.id));
+  return { succeeded, failed, waiting: refunds.length > succeeded.length + failed.length,
+    returned: succeeded.reduce((sum, r) => sum + Number(r.amount), 0) };
 }
 export function validatePrice(value: unknown, intent: Pick<CheckoutIntent, "plan" | "priceId" | "amountPence">, config: StripeConfig, recurring: boolean, requireActive = false): void {
   const price = modeObject(value, "price", config);
@@ -375,11 +390,9 @@ async function nativeProjection(event: Record<string, unknown>, config: StripeCo
     capturedAt = timestamp(balance.created);
     if (charge.amount_refunded !== 0) {
       if (charge.amount_refunded !== intent.amountPence || charge.refunded !== true) throw new Error("stripe_partial_refund_held");
-      const refunds = list(await stripeRequest(config, `/v1/refunds?charge=${chargeId}&limit=100`, undefined, undefined, fetcher));
-      if (!refunds.length || new Set(refunds.map(r => providerId(r.id, "re"))).size !== refunds.length || refunds.some(r => r.object !== "refund" || !refundModeMatches(r, config) || r.status !== "succeeded" || r.charge !== chargeId ||
-          r.payment_intent !== paymentId || r.currency !== "gbp" || typeof r.amount !== "number" || !Number.isSafeInteger(r.amount) || r.amount <= 0) ||
-          refunds.reduce((sum, r) => sum + Number(r.amount), 0) !== intent.amountPence) throw new Error("stripe_refund");
-      kind = "refunded"; occurredAt = timestamp(Math.max(...refunds.map(r => Number(r.created))));
+      const { succeeded, waiting, returned } = await refundsFor("charge", chargeId, config, fetcher);
+      if (waiting || returned !== intent.amountPence || succeeded.some(r => r.payment_intent !== paymentId)) throw new Error("stripe_refund");
+      kind = "refunded"; occurredAt = timestamp(Math.max(...succeeded.map(r => Number(r.created))));
     } else {
       if (charge.refunded !== false || refundEvents.includes(type)) throw new Error("stripe_refund");
       // Stale failure/expiry after actual capture is reconciled to verified payment.
@@ -419,16 +432,17 @@ export async function receiveStripeEvent(request: Request, config: StripeConfig,
       if (projection) await persistSubscriptionEvent(db, projection, subscriptionEventDigest(event));
       if (event.type === "customer.subscription.deleted") await voidOpenInvoices(config, providerId(object(object(event.data).object).id, "sub"), fetcher);
       // A renewal collected across a refund made outside the account: recorded first, then refunded (Astra round 6).
-      if (projection?.kind === "invoice_paid") await settleRenewalAfterRefund(projection, config, fetcher);
+      if (projection?.kind === "invoice_paid") await settleRenewalAfterRefund(projection, config, db, fetcher);
       return new Response(null, { status: 204, headers });
     }
+    if (await retryFailedRefund(event, config, db, fetcher)) return new Response(null, { status: 204, headers });
     const subscriptionRefund = await subscriptionRefundProjection(event, config, db, fetcher);
     if (subscriptionRefund) {
       if (await lateRenewalRefunded(subscriptionRefund, config, db, fetcher)) return new Response(null, { status: 204, headers });
       await persistSubscriptionEvent(db, subscriptionRefund, subscriptionEventDigest(event));
       // Recorded first, then the subscription ends: a failure here answers 503, Stripe retries, and the record is
       // the same event again (no-op).
-      await endRefundedSubscription(subscriptionRefund, config, fetcher);
+      await endRefundedSubscription(subscriptionRefund, config, db, fetcher);
       return new Response(null, { status: 204, headers });
     }
     const projection = await nativeProjection(event, config, db, fetcher);

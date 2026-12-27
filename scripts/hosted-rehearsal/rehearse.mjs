@@ -392,11 +392,15 @@ async function run(settings, authOnly, cohort, steps) {
       await page.waitForURL(url => isRehearsalSignIn(url, settings.appUrl), { timeout: 180000 });
     }
     check(isRehearsalSignIn(new URL(page.url()), settings.appUrl), "browser did not reach the sandbox sign-in page");
-    if (authOnly) {
+    // Yearly and monthly, before and after signing in.
+    const closedCheckout = async () => {
       reason = "closed checkout could not be confirmed";
-      const checkout = await context.request.get(`${settings.appUrl}/checkout/system`, { maxRedirects: 0 });
-      requireTest(checkout.ok() && isClosedCheckoutPage(await checkout.text()), "sign-in-only rehearsal requires a closed checkout");
-    }
+      for (const path of ["/checkout/system", "/checkout/system?plan=family-month"]) {
+        const checkout = await context.request.get(`${settings.appUrl}${path}`, { maxRedirects: 0 });
+        requireTest(checkout.ok() && isClosedCheckoutPage(await checkout.text()), "sign-in-only rehearsal requires a closed checkout");
+      }
+    };
+    if (authOnly) await closedCheckout();
     reason = "app sign-in controls unavailable";
     await page.locator("#adult-email").fill(settings.email);
     await page.locator('input[name="adult"]').check();
@@ -422,6 +426,8 @@ async function run(settings, authOnly, cohort, steps) {
     check(account.ok() && (await account.text()).includes('action="/auth/sign-out"'), "signed-in account was not confirmed");
     report("PASS", steps[step++], `email ${authOnly === "code" ? "code" : "link"} authenticated the sandbox account`);
     if (authOnly) {
+      await closedCheckout();
+      console.log("Closed wording found. Payment blocking has not been verified.");
       while (step < steps.length) report("SKIP", steps[step++], "sign-in-only rehearsal");
       return;
     }

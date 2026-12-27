@@ -181,6 +181,21 @@ begin
         where c.plan = 'family-year' and not c.refunded and c.membership = 'ending' and c.membership_until = ends) then
         raise exception 'Family confirmation must show access through the restored term';
       end if;
+      -- Its end is still to come, but Stripe has already cancelled it, so the account can be deleted. Undone at once.
+      begin
+        perform kwe_erase_account(subject, repeat('b',64));
+        raise exception 'erased';
+      exception when raise_exception then
+        if sqlerrm <> 'erased' then raise; end if;
+      end;
+      -- The same date without the Plus refund behind it is unexplained, so it is held.
+      begin
+        update billing_payments set refunded = false, refunded_at = null where invoice_id = plus;
+        perform kwe_erase_account(subject, repeat('b',64));
+        raise exception 'erased';
+      exception when raise_exception then
+        if sqlerrm <> 'subscription_live' then raise; end if;
+      end;
       perform kws_apply_event(refund || jsonb_build_object('id','evt_refund' || family,'invoice',family,'paymentId','pi_' || family), repeat('f',64));
       if exists(select 1 from kws_access_window(adult)) then raise exception 'refunded Family still open'; end if;
       if not exists(select 1 from kwn_due_confirmations(refunded) c

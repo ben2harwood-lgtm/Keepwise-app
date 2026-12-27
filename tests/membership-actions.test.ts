@@ -1,4 +1,5 @@
 /** KW-S2 step 4: one-step cancel, undo and refund-and-end through the real route (mocked Stripe, session and database). */
+import { stubSender } from "./helpers/sender-env";
 import * as legalChecks from "../lib/legal";
 import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -6,6 +7,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { after } from "next/server";
 import { senderFromEnv } from "../lib/notices/provider";
+import { recurringPrice, subscriptionLine } from "./helpers/subscription-line";
 import { coolingOffNotice } from "../lib/notices/templates";
 const requestHeaders = vi.hoisted(() => new Headers());
 vi.mock("next/headers", () => ({ headers: async () => requestHeaders }));
@@ -56,7 +58,8 @@ function fixture(opts: { paidAt?: string; renewal?: boolean; otherAdult?: boolea
   const fetcher = vi.fn(async (input: string | URL | Request, init?: RequestInit) => {
     const path = new URL(String(input)).pathname; const method = init?.method ?? "GET";
     const body = new URLSearchParams(String(init?.body ?? ""));
-    calls.push({ method, path, body, key: new Headers(init?.headers).get("Idempotency-Key") });
+    // Looking at past refunds is not a refund: keep the two apart, so the lists below hold only what was asked for.
+    calls.push({ method, path: path === "/v1/refunds" && method === "GET" ? "/v1/refunds (read)" : path, body, key: new Headers(init?.headers).get("Idempotency-Key") });
     if (failures.has(`${method} ${path}`)) return new Response("timeout", { status: 500 });
     if (path === "/v1/subscriptions/sub_mine") {
       if (capture && method === "GET") vi.setSystemTime(now + 2000);
@@ -106,16 +109,23 @@ function fixture(opts: { paidAt?: string; renewal?: boolean; otherAdult?: boolea
       return Response.json({ ...invoice, status: "void" });
     }
     if (path === "/v1/refunds" && method === "POST" && refundFails) { refundFails = false; return new Response("timeout", { status: 500 }); }
-    if (path === "/v1/refunds" && method === "GET") return Response.json({ object: "list", has_more: false, data: renewalRefunded ? [
-      { object: "refund", id: "re_1", livemode: false, charge: "ch_renew", status: "succeeded", created: Math.floor(Date.now() / 1000), currency: "gbp", amount: 9900 },
+    if (path === "/v1/refunds" && method === "GET") return Response.json({ object: "list", has_more: false,
+      data: renewalRefunded && !["pi_first", "pi_older"].includes(new URL(String(input)).searchParams.get("payment_intent")!) ? [
+      { object: "refund", id: "re_1", livemode: false, charge: "ch_renew", payment_intent: "pi_renew", status: "succeeded", created: Math.floor(Date.now() / 1000), currency: "gbp", amount: 9900 },
     ] : [] });
     if (path === "/v1/refunds" && method === "POST" && body.get("payment_intent") === "pi_renew") renewalRefunded = true;
     if (path === "/v1/refunds" && method === "POST") return Response.json({ object: "refund", id: "re_1", payment_intent: body.get("payment_intent"),
       amount: Number(body.get("amount")), currency: "gbp", status: failures.has("pending") ? "pending" : "succeeded" });
     throw new Error(`unexpected ${method} ${path}`);
   });
-  const from = vi.fn((table: string) => ({ select: vi.fn(() => ({ eq: vi.fn(async (_k: string, _v: string) =>
-    ({ error: null, data: table === "billing_subscriptions" ? [subRow] : [payRow, ...extraPay] })) })) }));
+  const binding = { provider_subscription: "sub_mine", plan: "family-year", checkout_plan: "family-year", access_starts: subRow.access_starts,
+    contract_made: "2026-02-01T12:00:00Z", billing_intents: { price_id: "price_year" } };
+  const holds: { payment_id: string; closed_at: string | null }[] = []; // Failed refunds support must return by hand.
+  const from = vi.fn((table: string) => ({ select: vi.fn(() => ({
+    is: async () => ({ error: null, data: holds.filter((h) => !h.closed_at) }), eq: vi.fn((_k: string, v: string) => Object.assign(
+    Promise.resolve({ error: null, data: table === "billing_subscriptions" ? [subRow] : [payRow, ...extraPay] }),
+    { single: async () => ({ error: null, data: binding }),
+      maybeSingle: async () => ({ error: null, data: holds.find((h) => h.payment_id === v) ?? null }) })) })) }));
   let original: string | undefined;
   const rpc = vi.fn().mockImplementation(async (name, args) => {
     if (name === "kws_prepare_upgrade") return { data: { attempt: "42", retry: false } };
@@ -130,7 +140,7 @@ function fixture(opts: { paidAt?: string; renewal?: boolean; otherAdult?: boolea
   vi.stubGlobal("fetch", fetcher);
   vi.mocked(getAdultSession).mockResolvedValue({ status: "authenticated", signedInAt: Math.floor(Date.now() / 1000), expiresAt: now / 1000 + 600,
     user: { id: "adult", email: "a@example.test", hasPaidPurchase: true, isCurrent: true, isAdmin: false } });
-  return { provider, calls, fetcher, subRow, payRow, extraPay, invoices, failures, rpc };
+  return { holds, provider, calls, fetcher, subRow, payRow, extraPay, invoices, failures, rpc };
 }
 function pastDue(capture?: RenewalCapture) {
   const f = fixture({ capture });
@@ -169,6 +179,7 @@ beforeEach(() => {
   requestHeaders.set("user-agent", "Mozilla/5.0 Safari/604.1");
   vi.useFakeTimers(); vi.setSystemTime(now); vi.stubEnv("NODE_ENV", "test"); vi.stubEnv("APP_URL", APP);
   vi.stubEnv("BILLING_MODE", "test"); vi.stubEnv("STRIPE_PRICE_SYSTEM", "price_year");
+  stubSender(); vi.spyOn(legalChecks, "canSell").mockReturnValue(true);
   vi.stubEnv("STRIPE_SECRET_KEY", "sk_test_fixture"); vi.stubEnv("STRIPE_WEBHOOK_SECRET", "whsec_" + "f".repeat(40));
 });
 afterEach(() => { vi.useRealTimers(); vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.clearAllMocks(); });
@@ -239,7 +250,7 @@ describe("KW-S2 account membership actions", () => {
     expect(response.status).toBe(303);
     expect(response.headers.get("location")).toBe("/account?result=held");
     expect(f.rpc.mock.calls.map(([name]) => name)).toEqual(["kwn_request_cancellation"]);
-    expect(await follow(response)).toContain("We could not confirm this yet");
+    expect(await follow(response)).toContain("data-unconfirmed");
   });
   it("does not confirm a cancellation superseded before the renewal claim", async () => {
     const f = fixture();
@@ -250,7 +261,7 @@ describe("KW-S2 account membership actions", () => {
     expect(f.calls).toHaveLength(0);
     // The page asks Stripe, which still has renewal on.
     const html = await follow(response);
-    expect(html).toContain("We could not confirm this yet");
+    expect(html).toContain("data-unconfirmed");
     expect(html).not.toContain("Done. Your");
   });
   it("tells an adult who pressed cancel twice that it worked", async () => {
@@ -268,12 +279,12 @@ describe("KW-S2 account membership actions", () => {
     const render = async () => renderToStaticMarkup(await AccountPage({ searchParams: Promise.resolve({ result }) }));
     const stale = await render();
     expect(stale).not.toContain("Done. Your");
-    expect(stale).toContain("We could not confirm this yet");
+    expect(stale).toContain("data-unconfirmed");
     f.subRow.cancel_at_period_end = f.provider.cancel_at_period_end = result === "cancelled";
     f.payRow.refunded = result === "refunded";
     const confirmed = await render();
     expect(confirmed).toContain("Done. Your");
-    expect(confirmed).not.toContain("We could not confirm this yet");
+    expect(confirmed).not.toContain("data-unconfirmed");
   });
   it("believes Stripe over our own record when a cancel and an undo cross, and confirms nothing while Stripe is down", async () => {
     const f = fixture();
@@ -283,12 +294,12 @@ describe("KW-S2 account membership actions", () => {
     f.provider.cancel_at_period_end = false;
     const crossed = await render();
     expect(crossed).not.toContain("Done. Your");
-    expect(crossed).toContain("We could not confirm this yet");
+    expect(crossed).toContain("data-unconfirmed");
     expect(crossed).toContain("Cancel renewal");
     f.fetcher.mockRejectedValue(new Error("down"));
     const down = await render();
     expect(down).not.toContain("Done. Your");
-    expect(down).toContain("We could not confirm this yet");
+    expect(down).toContain("data-unconfirmed");
   });
   it("offers no way to undo a cancellation while buying is closed (r0m)", async () => {
     vi.stubEnv("KEEPWISE_RELEASE", "r0m");
@@ -331,7 +342,7 @@ describe("KW-S2 account membership actions", () => {
     f.fetcher.mockImplementation(async (input, init) => String(input).includes("/v1/refunds?payment_intent=pi_first")
       ? Response.json({ object: "list", has_more: false, data: [refund] }) : answer(input, init));
     const partial = await follow(response);
-    expect(partial).toContain("We could not confirm this yet");
+    expect(partial).toContain("data-unconfirmed");
     expect(partial).not.toContain("Done. Your refund");
     refund.amount = 9900;
     const html = await follow(response);
@@ -340,7 +351,7 @@ describe("KW-S2 account membership actions", () => {
     expect(html).not.toMatch(/We could not confirm this yet|It renews on|Refund this payment|Cancel renewal/);
     // The link alone proves nothing for an adult who never asked.
     f.provider.cancellation_details.comment = null;
-    expect(await follow(response)).toContain("We could not confirm this yet");
+    expect(await follow(response)).toContain("data-unconfirmed");
   });
   describe.each(["past_due", "waiting", "expired"])("renewal while access is %s", kind => {
     it.each(["cancel", "resume"])("confirms %s from Stripe before the webhook arrives, and from our record after it", async action => {
@@ -354,7 +365,7 @@ describe("KW-S2 account membership actions", () => {
         if (recorded) f.subRow.cancel_at_period_end = f.provider.cancel_at_period_end;
         const html = await follow(response);
         expect(html).toContain(`data-membership-state="${kind}"`);
-        expect(html).not.toContain("We could not confirm this yet");
+        expect(html).not.toContain("data-unconfirmed");
         expect(html).toContain(action === "cancel" ? "Done. Your automatic renewal is off." : "Done. Your automatic renewal is on.");
         expect(html).not.toMatch(/It stays open|will renew as before/);
         if (kind === "past_due") expect(html).toContain("We may still take the payment already due.");
@@ -362,7 +373,7 @@ describe("KW-S2 account membership actions", () => {
       // A failed read claims nothing.
       f.subRow.cancel_at_period_end = action === "resume";
       f.failures.add("GET /v1/subscriptions/sub_mine");
-      expect(await follow(response)).toContain("We could not confirm this yet");
+      expect(await follow(response)).toContain("data-unconfirmed");
     });
   });
   it.each(["ended", "refunded", "incomplete", "another adult"])("rejects renewal redirects for %s", async reason => {
@@ -373,7 +384,7 @@ describe("KW-S2 account membership actions", () => {
     for (const result of ["cancelled", "resumed"]) {
       f.subRow.cancel_at_period_end = result === "cancelled";
       const html = renderToStaticMarkup(await AccountPage({ searchParams: Promise.resolve({ result }) }));
-      expect(html).toContain("We could not confirm this yet");
+      expect(html).toContain("data-unconfirmed");
       expect(html).not.toContain("Done. Your");
     }
   });
@@ -552,7 +563,11 @@ describe("KW-S2 account membership actions", () => {
     const HOSTED = "https://invoice.stripe.com/i/acct_1/test_x";
     function failed(over: Record<string, unknown> = {}) {
       const f = pastDue(); Object.assign(f.provider, { latest_invoice: "in_renewal" }); f.invoices[1].status = "void";
-      Object.assign(f.invoices[0], { currency: "gbp", hosted_invoice_url: HOSTED, ...over });
+      const start = now / 1000 - 3600; const end = start + 365 * 86400;
+      Object.assign(f.provider, { currency: "gbp", items: { object: "list", has_more: false,
+        data: [{ current_period_start: start, current_period_end: end, price: recurringPrice("price_year", 9900, "year"), quantity: 1 }] } });
+      Object.assign(f.invoices[0], { currency: "gbp", hosted_invoice_url: HOSTED, amount_due: 9900, amount_paid: 0, amount_remaining: 9900,
+        lines: { object: "list", has_more: false, data: [subscriptionLine("price_year", 9900, start, end)] }, ...over });
       f.rpc.mockImplementation(async () => ({ data: { due: null, pending: false }, error: null }));
       return f;
     }
@@ -568,6 +583,23 @@ describe("KW-S2 account membership actions", () => {
       const f = failed(over); if ("older" in over) f.invoices[1].status = "open";
       expect((await post("action=pay")).headers.get("location")).toBe("/account?result=pay-held");
       expect(f.calls.every(c => c.method === "GET")).toBe(true);
+    });
+    const line = (price: string, amount: number, from: number, to: number) =>
+      ({ lines: { object: "list", has_more: false, data: [subscriptionLine(price, amount, now / 1000 + from, now / 1000 + to)] } });
+    it.each([["another currency", { currency: "usd" }], ["another amount", { amount_due: 8900, amount_remaining: 8900 }],
+      ["a part-paid bill", { amount_paid: 900, amount_remaining: 9000 }],
+      ["another price", line("price_other", 9900, -3600, 365 * 86400)], ["another line amount", line("price_year", 8900, -3600, 365 * 86400)],
+      ["a period already over", line("price_year", 9900, -366 * 86400, -86400)],
+      ["an added line", { lines: { object: "list", has_more: false, data: Array(2).fill(line("price_year", 9900, -3600, 365 * 86400).lines.data[0]) } }],
+    ])("never sends anyone to pay a bill with %s, which the payment record would refuse", async (_, over) => {
+      const f = failed(over);
+      expect((await post("action=pay")).headers.get("location")).toBe("/account?result=pay-held");
+      expect(f.calls.every(c => c.method === "GET")).toBe(true);
+    });
+    it("lets a renewal be paid while the only thing unfinished is a gift refund", async () => {
+      const f = failed();
+      f.rpc.mockImplementation(async () => ({ data: { due: null, pending: true, gift_only: true }, error: null }));
+      expect((await post("action=pay")).headers.get("location")).toBe(HOSTED);
     });
     it("refuses a membership Stripe says is not overdue, one being ended, and an account waiting for deletion", async () => {
       const f = failed(); f.provider.status = "active";
@@ -680,7 +712,7 @@ describe("KW-S2 account membership actions", () => {
     expect(f.subRow).toMatchObject({ status: "past_due", ended_at: null });
     expect(f.payRow.refunded).toBe(false);
     const html = await follow(response);
-    expect(html).toContain("We could not confirm this yet");
+    expect(html).toContain("data-unconfirmed");
     expect(html).not.toContain("Nothing more will be taken");
   });
   it("holds a failed void and retries just the outstanding invoice after the cancellation webhook", async () => {
@@ -962,7 +994,7 @@ describe("scheduled cancellation recovery", () => {
     expect(send).not.toHaveBeenCalled();
     expect(f.calls).toHaveLength(0);
     expect((await scheduled()).status).toBe(200);
-    expect(f.calls.map(c => c.method)).toEqual(["GET", "DELETE", "POST"]);
+    expect(f.calls.map(c => c.method)).toEqual(["GET", "DELETE", "GET", "POST"]); // Earlier refunds are read before one is asked for.
     expect(send).toHaveBeenCalledWith(expect.objectContaining({ to: "hello@keepwise.uk" }));
     const body = send.mock.calls[0][0].text;
     expect(body).toMatch(/case1.*unknown/i);
@@ -995,6 +1027,7 @@ describe("scheduled cancellation recovery", () => {
     const send = vi.fn().mockResolvedValue({ id: "alert" });
     vi.mocked(senderFromEnv).mockReturnValue({ name: "outbox", send });
     f.fetcher.mockImplementation(async (input, init) => {
+      if (init?.method !== "POST") return Response.json({ object: "list", has_more: false, data: [] }); // No refund yet.
       f.calls.push({ method: init?.method ?? "GET", path: new URL(String(input)).pathname, body: new URLSearchParams(String(init?.body ?? "")), key: new Headers(init?.headers).get("Idempotency-Key") });
       return down ? new Response("timeout", { status: 500 }) : Response.json({ object: "refund", payment_intent: "pi_gift", amount: 9900, currency: "gbp", status: "pending" });
     });
@@ -1003,6 +1036,47 @@ describe("scheduled cancellation recovery", () => {
     expect(await (await scheduled()).json()).toMatchObject({ outstanding: 1, needsSupport: down ? 1 : 0 });
     expect(f.calls.map(c => [c.path, c.key, c.body.get("amount")])).toEqual([["/v1/refunds", "kws-gift-refund-pi_gift", "9900"]]);
     if (down) expect(send.mock.calls[0][0].text).toContain("gift:gift-1");
+  });
+  it("tells support how many failed refunds are open on every run until each is closed", async () => {
+    const f = fixture();
+    const send = vi.fn().mockResolvedValue({ id: "alert" });
+    vi.mocked(senderFromEnv).mockReturnValue({ name: "outbox", send });
+    f.rpc.mockImplementation(async () => ({ data: [] }));
+    f.holds.push({ payment_id: "pi_a", closed_at: null }, { payment_id: "pi_b", closed_at: null });
+    for (let run = 0; run < 2; run++) expect(await (await scheduled()).json()).toMatchObject({ needsSupport: 1 });
+    f.holds[0].closed_at = new Date(now).toISOString();
+    await scheduled();
+    expect(send.mock.calls.map(([m]) => /failed refunds: (\d+)/.exec(m.text)?.[1])).toEqual(["2", "2", "1"]);
+    f.holds[1].closed_at = new Date(now).toISOString();
+    expect(await (await scheduled()).json()).toMatchObject({ needsSupport: 0 });
+    expect(send).toHaveBeenCalledTimes(3);
+  });
+  it("gives a gift refund up after three failures, holding it for support", async () => {
+    const f = fixture();
+    vi.mocked(senderFromEnv).mockReturnValue({ name: "outbox", send: vi.fn().mockResolvedValue({ id: "alert" }) });
+    const failed = ["re_1", "re_2", "re_3"].map((id) => ({ object: "refund", id, livemode: false, payment_intent: "pi_gift", amount: 9900, currency: "gbp", status: "failed" }));
+    const posts: (string | null)[] = []; let shown = 1;
+    f.fetcher.mockImplementation(async (_input, init) => {
+      if (init?.method !== "POST") return Response.json({ object: "list", has_more: false, data: failed.slice(0, shown) });
+      posts.push(new Headers(init.headers).get("Idempotency-Key"));
+      return Response.json({ ...failed[0], id: "re_new", status: "pending" });
+    });
+    f.rpc.mockImplementation(async name => ({ data: name === "kws_gift_refund_work" ? [{ intent: "gift-1", payment: "pi_gift", amount: 9900,
+      requested_at: new Date(now - 60_000).toISOString(), refund_due: true, ack_state: "delivered", retry_unconfirmed: false }] : [] }));
+    await scheduled();
+    expect(posts).toEqual(["kws-gift-refund-pi_gift-1"]);
+    shown = 3; await scheduled();
+    expect(posts).toHaveLength(1);
+    expect(f.rpc).toHaveBeenCalledWith("kws_hold_refund", { payment: "pi_gift", refund: "re_1", gave_up: true });
+  });
+  it("finishes a refund request support has returned another way, without asking Stripe again", async () => {
+    const f = fixture({ paidAt: "2027-01-15T00:00:00Z" });
+    vi.mocked(senderFromEnv).mockReturnValue({ name: "outbox", send: vi.fn().mockResolvedValue({ id: "alert" }) });
+    f.holds.push({ payment_id: "pi_first", closed_at: new Date(now).toISOString() });
+    f.rpc.mockImplementation(async name => ({ data: name === "kwn_cancellation_work" ?
+      [{ ...work, ack_state: "delivered" }] : ["kwn_due_acks", "kws_gift_refund_work"].includes(name) ? [] : true }));
+    expect(await (await scheduled()).json()).toMatchObject({ recovered: 1, needsSupport: 0 });
+    expect(f.calls.filter(c => c.path === "/v1/refunds")).toHaveLength(0);
   });
   it("tracks a pending refund until the verified payment changes, without another POST after success", async () => {
     const f = fixture({ paidAt: "2027-01-15T00:00:00Z" });
@@ -1237,7 +1311,7 @@ describe("Family to Family Plus", () => {
     f.extraPay.push({ ...f.payRow, invoice_id: "in_first", payment_id: "pi_first", renewal: false });
     Object.assign(f.subRow, { plan: "plus-year", checkout_plan: "family-month", upgrade_invoice: "in_upgrade" });
     Object.assign(f.payRow, { invoice_id: "in_upgrade", payment_id: "pi_upgrade", amount_pence: 19350 });
-    expect((await post("action=refund&invoice=in_upgrade")).headers.get("location")).toBe("/account?result=plus-refund");
+    expect((await post("action=refund&invoice=in_upgrade")).headers.get("location")).toBe("/account?result=plus-refund&invoice=in_upgrade");
     expect(f.calls.find(c => c.method === "POST")?.body.get("amount")).toBe("19350");
     Object.assign(f.subRow, { status: "canceled", plan: "family-month", ended_at: f.payRow.period_end, cancel_at_period_end: true });
     f.payRow.refunded = true;

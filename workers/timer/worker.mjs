@@ -64,13 +64,15 @@ async function tellSupport(env, failures, now, fetcher) {
   const text = ["The KeepWise timer could not finish these jobs, after trying twice:", "",
     ...failures.map((f) => `${f.name}: ${f.problem}`), "",
     "It tries again every five minutes. See docs/notices/NOTICES.md, The timer."].join("\n");
-  await fetcher("https://api.resend.com/emails", {
+  const response = await fetcher("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json",
       "Idempotency-Key": `timer:${now.toISOString().slice(0, 10)}:${names}` },
     body: JSON.stringify({ from: env.NOTICES_FROM, to: [SUPPORT], subject: "KeepWise membership emails are not running", text }),
     redirect: "manual", signal: AbortSignal.timeout(TIMEOUT_MS),
   });
+  await response.body?.cancel();
+  if (!response.ok) throw new Error(`status ${response.status}`);
 }
 
 /** Runs one tick and returns the failures. `wait` and `fetcher` are replaced in tests. */
@@ -81,7 +83,11 @@ export async function tick(env, now, { wait = (ms) => new Promise((done) => setT
     if (problem) { await wait(RETRY_AFTER_MS); problem = await call(env, job); }
     if (problem) failures.push({ name: job.name, problem });
   }
-  if (failures.length) { try { await tellSupport(env, failures, now, fetcher); } catch { /* the failed run below still shows */ } }
+  if (failures.length) {
+    // Added to the failed run, which is then the only sign of it.
+    try { await tellSupport(env, failures, now, fetcher); }
+    catch (error) { failures.push({ name: "support alert", problem: /^status \d+$/.test(error?.message) ? error.message : "no answer" }); }
+  }
   return failures;
 }
 

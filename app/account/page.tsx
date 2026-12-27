@@ -13,6 +13,7 @@ import { START_NOW_FIELD, SUBSCRIPTION_BILLING_READY, upgradeStartWording } from
 import { accountPurchases, refundEligible, type AccountPurchase } from "../../lib/billing/account";
 import { localBillingRequest, localBillingUrl } from "../../lib/billing/local";
 import { salesOpen } from "../../lib/sales-open";
+import { paymentsHere } from "../../lib/billing/available";
 import { canRejoin } from "../../lib/billing/standing";
 import { servedPath } from "../../lib/release";
 import { brand } from "../../lib/brand";
@@ -24,7 +25,7 @@ import { gbp, gbpPence, plans } from "../../lib/pricing";
 import { followingRenewal } from "../../lib/billing/subscription";
 import { upgradeAvailable, upgradeQuote } from "../../lib/billing/upgrade";
 import { stripeConfig } from "../../lib/billing/fulfilment";
-import { memberSubscription, pastMemberships, needsEndNowCheck, settledAtStripe, ukDay, paymentRefund, endNowProgress, type MemberSubscription } from "../../lib/billing/membership-account";
+import { memberSubscription, pastMemberships, needsEndNowCheck, settledAtStripe, ukDay, paymentRefund, endNowProgress, refundRequested, type MemberSubscription } from "../../lib/billing/membership-account";
 import { OFFLINE_NOTICE } from "../../lib/household/offline-copy";
 import { appOfflineEnabled } from "../../lib/pwa/app-offline";
 import { ScheduledDeletion } from "./ScheduledDeletion";
@@ -37,6 +38,7 @@ export const dynamic = "force-dynamic";
 export const metadata = { title: "Your account" };
 
 const PLUS_REFUND = "A full refund of what you paid to upgrade ends Plus. Family returns only if, when the refund goes through, your original Family payment is still within its refund window, hasn’t been refunded and still covers you. Family then runs to its original end date without renewing. Otherwise your membership ends.";
+const [unconfirmedBefore, unconfirmedAfter] = "We couldn’t confirm what happened. If you asked to cancel or for a refund, this message doesn’t confirm that we received your request. If a deadline is close, email us now and keep a copy.".split("email us");
 type EndProgress = Awaited<ReturnType<typeof endNowProgress>>;
 function Upgrade({ sub, now }: { sub: MemberSubscription; now: Date }) {
   const quote = upgradeQuote(sub, now);
@@ -55,8 +57,8 @@ function Upgrade({ sub, now }: { sub: MemberSubscription; now: Date }) {
   </form>;
 }
 
-function Membership({ sub, state, progress, canUpgrade, queued, storeApp, sales }: {
-  queued: boolean; sub: MemberSubscription; state: MembershipState; progress: EndProgress; canUpgrade: boolean; storeApp: boolean; sales: boolean;
+function Membership({ sub, state, progress, canUpgrade, queued, storeApp, payments }: {
+  queued: boolean; sub: MemberSubscription; state: MembershipState; progress: EndProgress; canUpgrade: boolean; storeApp: boolean; payments: boolean;
 }) {
   const renews = state.kind === "active" && state.source === "automatic";
   const now = new Date();
@@ -64,11 +66,13 @@ function Membership({ sub, state, progress, canUpgrade, queued, storeApp, sales 
     <h2>{plans[sub.plan].name}</h2>
     {state.kind === "unpaid" && <p>{unpaidMessage()}</p>}
     {state.message && !renews && state.kind !== "past_due" && <p>{state.message}</p>}
-    {state.kind === "past_due" && !queued && !storeApp && sales && <>
+    {state.kind === "past_due" && !queued && !storeApp && payments && <>
       <p>To keep your membership, pay with another card. It opens again once the payment goes through.{state.control.value === "cancel" && " We then use that card for your later renewals."}</p>
       <form action="/api/account/membership" method="post" data-kw-buy><input type="hidden" name="action" value="pay" />
         <button className="button button-primary" type="submit">Pay with another card</button></form>
     </>}
+    {state.kind === "past_due" && !queued && !storeApp && !payments && claimSignedOff("CLM-400-081") &&
+      <p>Payments are currently closed. You can still cancel your membership.</p>}
     {state.kind === "past_due" && <>
       <p>{state.message} Choose “End now” to end your membership straight away and cancel the unpaid renewal.</p>
       <form action="/api/account/membership" method="post"><input type="hidden" name="action" value="end-now" />
@@ -77,8 +81,8 @@ function Membership({ sub, state, progress, canUpgrade, queued, storeApp, sales 
     </>}
     {renews && <p data-kw-commitment>{state.message} {plans[sub.plan].interval === "month" ? MONTHLY_REMINDERS : YEARLY_REMINDERS}</p>}
     {renews && sub.plan === "family-month" && <p>{MONTHLY_BILLING}</p>}
-    {renews && canUpgrade && !storeApp && sales && <Upgrade sub={sub} now={now} />}
-    {!queued && state.control && ((!storeApp && sales) || state.control.value === "cancel") && <form action="/api/account/membership" method="post">
+    {renews && canUpgrade && !storeApp && payments && <Upgrade sub={sub} now={now} />}
+    {!queued && state.control && ((!storeApp && payments) || state.control.value === "cancel") && <form action="/api/account/membership" method="post">
       <input type="hidden" name="action" value={state.control.value} />
       <button className="button button-secondary" type="submit">{state.control.label}</button>
     </form>}
@@ -118,7 +122,7 @@ function Membership({ sub, state, progress, canUpgrade, queued, storeApp, sales 
     })}</ul>
   </article>;
 }
-export default async function AccountPage(props: { searchParams?: Promise<{ result?: string }> }) {
+export default async function AccountPage(props: { searchParams?: Promise<{ result?: string; invoice?: string }> }) {
   const searchParams = await props.searchParams;
   const session = await getAdultSession();
   if (session.status !== "authenticated") redirect(searchParams?.result === "still-signed-in" ? "/sign-in?reason=still-signed-in&next=/account" : "/sign-in?next=/account");
@@ -136,7 +140,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     if (membership) past = await pastMemberships(db, session.user, membership.id);
     if (membership && needsEndNowCheck(membership, searchParams?.result)) {
       const config = stripeConfig();
-      if (config) progress = await endNowProgress(config, membership);
+      if (config) progress = await endNowProgress(db, config, membership);
     } else if (membership && searchParams?.result) {
       const config = stripeConfig();
       if (config) membership = await settledAtStripe(config, membership, searchParams.result).catch(() => { settled = false; return membership; });
@@ -157,6 +161,8 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   const storeApp = (membership !== null || purchases.length > 0) && isStoreApp((await headers()).get("user-agent"));
   // During the quiet opening buying and restarting a renewal are closed, as in r0m (app/api/account/membership/route.ts).
   const sales = await salesOpen();
+  // The same check as the POST behind each button that starts or restarts a charge.
+  const payments = !!(await paymentsHere());
   // A covered adult can still manage their own previous subscription. Never borrow the payer's controls.
   const own = membership && state.source === "covered"
     ? membershipState(session.user, membership, { purchase, own: true, endedNow: !!progress }) : state;
@@ -172,20 +178,23 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     (result === "refunded" && own.source === "automatic" && own.kind === "refunded")
   );
   const messages: Record<string, string> = {
-    cancelled: own.kind === "cancelling" && !storeApp && sales
+    cancelled: own.kind === "cancelling" && !storeApp && payments
       ? "Done. Your membership will not renew. It stays open until the end of the period you have paid for, and you can undo this until then."
       : "Done. Your automatic renewal is off.",
     resumed: own.kind === "active" ? "Done. Your membership will renew as before." : "Done. Your automatic renewal is on.",
     left: "Done. This account has left every shared household and its browsers are no longer listed on our server. The other adults keep their copy of the shared plan. The plan and keys stay on each of your browsers until you stop sharing there with “Also remove the household plan from this browser” ticked, or clear this site's data there.",
     refunded: "Done. Your refund is on its way to the card you paid with and your membership has ended. Refunds usually take 5 to 10 working days to arrive.",
   };
-  // Informational only: these promise no outcome, so they need no confirmation from our records.
+  // The address can be reopened or typed, so a refund is only called requested when this adult's own request is on record.
+  const refundResult = result === "past-refund" || result === "plus-refund";
+  const refundDb = refundResult && !unavailable && searchParams?.invoice ? getDb() : null;
+  const refundAsked = !!refundDb && await refundRequested(refundDb, session.user.id, searchParams!.invoice!).catch(() => false);
+  // Informational only: these promise no outcome.
   const progressNotes: Record<string, string> = {
     upgrading: "We are checking your upgrade payment. Reload your account in a moment. You do not need to pay again.",
-    // Only for an adult whose records could hold that request: an address alone shows nothing.
-    ...(claimSignedOff("CLM-400-006") && past.some(sub => sub.payments.length) && { "past-refund": "We have requested your refund. Refunds usually take 5 to 10 working days to arrive." }),
+    ...(refundAsked && claimSignedOff("CLM-400-006") && { "past-refund": "We have requested your refund. Refunds usually take 5 to 10 working days to arrive." }),
     "pay-held": "We could not open the payment page. If you have just paid, wait a moment and check your account again.",
-    ...(membership?.upgradeInvoice && { "plus-refund": "We have requested your Family Plus refund. Reload your account to check your Family access." }),
+    ...(refundAsked && [membership, ...past].some(sub => sub?.upgradeInvoice === searchParams?.invoice) && { "plus-refund": "We have requested your Family Plus refund. Reload your account to check your Family access." }),
   };
   const unconfirmed = result && Object.prototype.hasOwnProperty.call(messages, result) && !confirmed;
   const earlier = past.map(sub => ({ sub, state: membershipState(session.user, sub, { purchase: purchases.find(p => p.id === sub.intentId), own: true }) }));
@@ -205,15 +214,20 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     </div>}
     {confirmed && <p role="status">{messages[result]}</p>}
     {result && Object.prototype.hasOwnProperty.call(progressNotes, result) && <p role="status">{progressNotes[result]}</p>}
-    {(unavailable || result === "held" || (result === "past-refund" && !progressNotes[result]) || unconfirmed || (result === "ended" && !progress)) && <p role="status">We could not confirm this yet, so we can’t say it is done. If you asked to cancel or for a refund and we have your request, we keep trying and email you. <Link prefetch={false} href="/account">Check your account again</Link> in a few minutes before you try again.</p>}
+    {(unavailable || result === "held" || (refundResult && !progressNotes[result]) || unconfirmed || (result === "ended" && !progress)) && <p role="status" data-unconfirmed>
+      {/* Until the words are approved, only the address, so nobody is left with nothing after a request that failed. */}
+      {claimSignedOff("CLM-400-014") ? <>{unconfirmedBefore}<a href={`mailto:${brand.supportEmail}`}>email us</a>{unconfirmedAfter}</>
+        : <a href={`mailto:${brand.supportEmail}`}>{brand.supportEmail}</a>}
+      {claimSignedOff("CLM-400-066") && claimSignedOff("CLM-400-054") && <> <Link prefetch={false} href="/account">Check your account again</Link> in a few minutes before you try again.</>}
+    </p>}
     <div className={styles.actions}>
       <p><Link prefetch={false} href="/library">{state.kind === "waiting" && state.source !== "covered" ? "Check your confirmation" : "Open your membership"}</Link></p>
       {SUBSCRIPTION_BILLING_READY && sales && <p data-kw-buy><Link prefetch={false} href="/gift">Give a membership or use a gift code</Link></p>}
       <p><Link prefetch={false} href="/library/emails">Choose your emails</Link></p>
     </div>
-    {membership && <Membership sub={membership} state={own} progress={progress} storeApp={storeApp} sales={sales}
+    {membership && <Membership sub={membership} state={own} progress={progress} storeApp={storeApp} payments={payments}
       queued={!!queue?.due} canUpgrade={!queue?.due && !unavailable && !session.user.viaHousehold && session.user.isCurrent && session.user.hasPaidPurchase && searchParams?.result !== "upgrading"} />}
-    {earlier.map(({ sub, state }) => <Membership key={sub.id} sub={sub} state={state} progress={null} storeApp={storeApp} sales={sales} queued={false} canUpgrade={false} />)}
+    {earlier.map(({ sub, state }) => <Membership key={sub.id} sub={sub} state={state} progress={null} storeApp={storeApp} payments={payments} queued={false} canUpgrade={false} />)}
     {rejoin && <p data-kw-buy><Link prefetch={false} href="/checkout/system">See the membership</Link></p>}
     {founding && <p>Your free Founding Families year runs until {ukDay(founding)}. It ends by itself and never charges you.</p>}
     {session.user.viaGift && session.user.accessEndsAt && giftCoversAccess(session.user.accessEndsAt, founding) &&

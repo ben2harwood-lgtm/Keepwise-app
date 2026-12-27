@@ -23,6 +23,13 @@ export async function saveCheckin(db: SupabaseClient, userId: string, checkin: b
   if (error) throw new Error("notices_choices");
 }
 
+/** Whether this email is off now, read again from the saved choice. Throws when it can't be read. */
+export async function optedOut(db: SupabaseClient, userId: string, kind: OptInKind): Promise<boolean> {
+  const { data, error } = await db.from("notice_choices").select(`${kind}_since`).eq("user_id", userId).maybeSingle();
+  if (error) throw new Error("notices_choices");
+  return !(data as Record<string, unknown> | null)?.[`${kind}_since`];
+}
+
 export async function unsubscribe(db: SupabaseClient, userId: string, kind: OptInKind, now = new Date()): Promise<void> {
   const { error } = await db.rpc("kwn_unsubscribe", { adult: userId, what: kind, at: now.toISOString() });
   if (error) throw new Error("notices_unsubscribe");

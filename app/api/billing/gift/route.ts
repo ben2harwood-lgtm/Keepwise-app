@@ -2,8 +2,9 @@ import { createHash, randomBytes } from "node:crypto";
 import { PAY_FRESH_SECONDS, recentlyProved } from "../../../../lib/auth/renewal";
 import { getAdultSession } from "../../../../lib/auth/session";
 import { appOrigin, AUTH_HEADERS, readAuthForm, sameOriginPost } from "../../../../lib/auth/policy";
-import { checkoutOpenNow, databaseCheckoutIo, liveCheckoutAllowed, prepareCheckout, START_NOW_FIELD, startNowWording, SUBSCRIPTION_BILLING_READY } from "../../../../lib/checkout";
+import { checkoutOpenNow, databaseCheckoutIo, prepareCheckout, START_NOW_FIELD, startNowWording, SUBSCRIPTION_BILLING_READY } from "../../../../lib/checkout";
 import { checkoutContext, nativeCheckoutSession, nativeTerminalUnpaid, stripeConfig, stripePriceId } from "../../../../lib/billing/fulfilment";
+import { paymentsAvailable, requestHost } from "../../../../lib/billing/available";
 import { brand } from "../../../../lib/brand";
 import { getDb } from "../../../../lib/db";
 import { giftConfirmation } from "../../../../lib/billing/gift";
@@ -26,7 +27,7 @@ export async function POST(request: Request): Promise<Response> {
         form.size !== fields.length + 1 || fields.some(key => form.getAll(key).length !== 1)) return invalid();
 
     const config = stripeConfig(); const origin = appOrigin();
-    if (!config || !origin || (action === "buy" && !(canSell() && liveCheckoutAllowed(config.mode)))) return redirect("/gift?result=held");
+    if (!config || !origin || (action === "buy" && !paymentsAvailable(requestHost(request)))) return redirect("/gift?result=held");
     const session = await getAdultSession();
     if (session.status !== "authenticated") return redirect("/sign-in?next=%2Fgift");
     const db = getDb();

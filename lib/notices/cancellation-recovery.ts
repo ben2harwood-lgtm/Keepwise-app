@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { stripeConfig } from "../billing/fulfilment";
-import { refundGift } from "../billing/gift-refund";
+import { refundPayment } from "../billing/subscription-events";
 import { memberSubscription } from "../billing/membership-account";
 import { addDays, endOfUkDay, ukDate, workingDayFrom } from "../billing/uk-days.mjs";
 import { processCancellation, type Cancellation } from "./acknowledgement";
@@ -70,7 +70,8 @@ async function recoverGifts(db: SupabaseClient, now: Date, dryRun: boolean) {
         try {
           const config = stripeConfig();
           if (!config) throw new Error("billing_unavailable");
-          await refundGift(config, row.payment, row.amount); sent = true;
+          // The first key is the buyer's own (lib/billing/gift-refund.ts). A closed one is never asked for again.
+          await refundPayment(row.payment, row.amount, config, db, fetch, `kws-gift-refund-${row.payment}`); sent = true;
         } catch { /* Told below, and tried again on the next run. */ }
       }
       // Stripe's own message marks it refunded, usually within a minute.
@@ -83,6 +84,13 @@ async function recoverGifts(db: SupabaseClient, now: Date, dryRun: boolean) {
     if (issues.length) alerts.push(`gift:${row.intent} — ${issues.join(". ")}`);
   }
   return { outstanding: data.length, alerts };
+}
+
+/** Refunds the card would not take back. Told on every run until someone closes each one (docs/launch/SUBSCRIPTIONS.md). */
+async function heldRefunds(db: SupabaseClient): Promise<string[]> {
+  const { data, error } = await db.from("kws_refund_holds").select("payment_id").is("closed_at", null);
+  if (error || !Array.isArray(data)) return ["failed refunds: the list could not be read, check kws_refund_holds"];
+  return data.length ? [`failed refunds: ${data.length} to return by hand, check kws_refund_holds and "A refund that failed" in docs/launch/SUBSCRIPTIONS.md`] : [];
 }
 
 /** Only opaque request keys go to support. Repeated identical alerts share a key for six hours. */
@@ -120,7 +128,7 @@ export async function recoverCancellations(db: SupabaseClient, sender: EmailSend
     if (issue) alerts.push(issue);
   }
   const gifts = await recoverGifts(db, now, dryRun);
-  alerts.push(...gifts.alerts);
+  alerts.push(...gifts.alerts, ...await heldRefunds(db));
   if (!dryRun && alerts.length) {
     console.error("cancellation_needs_support", { count: alerts.length });
     if (sender) await alertBen(sender, alerts, now);

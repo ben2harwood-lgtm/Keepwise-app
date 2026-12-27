@@ -8,14 +8,16 @@ import { SiteFooter } from "../../../components/SiteFooter";
 import { SiteHeader } from "../../../components/SiteHeader";
 import { canSell, legalReady, libraryRequirements, paymentMethod, sellerDisclosure, supplyLimits } from "../../../lib/legal";
 import { brand } from "../../../lib/brand";
-import { checkoutConfig, checkoutPath, keyInfo, isCheckoutTier, liveCheckoutAllowed, START_NOW_FIELD, startNowWording, checkoutOpenNow } from "../../../lib/checkout";
+import { checkoutConfig, checkoutPath, keyInfo, isCheckoutTier, START_NOW_FIELD, startNowWording, checkoutOpenNow } from "../../../lib/checkout";
 
 import { gbpPence, isOfferedPlan, plans } from "../../../lib/pricing";
 import { localBillingUrl } from "../../../lib/billing/local";
 import { getAdultSession } from "../../../lib/auth/session";
 import { ownEndsAt } from "../../../lib/access";
-import { offer, concernLinks, paymentTerms } from "../../../lib/offer";
-import { stripeConfig, stripePriceId } from "../../../lib/billing/fulfilment";
+import { offer, concernLinks } from "../../../lib/offer";
+import { stripePriceId } from "../../../lib/billing/fulfilment";
+import { paymentsHere } from "../../../lib/billing/available";
+import { familyNote, plannedTerms, renewalNote as oneOffNote } from "../../../lib/billing/checkout-copy";
 import { claimSignedOff } from "../../../lib/trust/claims";
 import { purchaseDetails, standingWords, type StandingDetails } from "../../../lib/billing/standing";
 import { RefundedHelp } from "../../../components/StandingNote";
@@ -52,9 +54,9 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
   const plan = selectedPlan(params.tier, searchParams?.plan);
   if (!plan) notFound();
   const config = checkoutConfig(params.tier, plan);
-  const billing = stripeConfig();
+  const billing = await paymentsHere();
   const local = Boolean(localBillingUrl()) && params.tier === "system" && plan === "family-year";
-  const ready = canSell() && (Boolean(billing) || local) && (local || stripePriceId(params.tier, plan) !== null) && (local || liveCheckoutAllowed(billing?.mode));
+  const ready = local ? canSell() : billing !== null && stripePriceId(params.tier, plan) !== null;
   let found: StandingDetails = { standing: "none" };
   // KW-A8D renewal: why it is not offered (null when it is), and when access ends (only while the setting is on).
   let renewalNote: string | null = null;
@@ -83,26 +85,32 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
   // A membership that is over and can be bought again gets the same checkout as a first one.
   const standing = found.rejoin ? "none" : found.standing;
   const recurring = !local && params.tier === "system";
-  const available = ready && standing === "none" && !renewalNote;
+  // One reading of the clock for the pause, the key information and the tick, so the page shows one set of words.
+  const now = new Date();
+  const offered = ready && standing === "none" && !renewalNote;
+  const paused = offered && !checkoutOpenNow(now);
+  const available = offered && !paused;
+  const testing = ready && (local || billing?.mode === "test");
+  const note = params.tier === "system" ? familyNote(plan) : oneOffNote();
+  const testNote = claimSignedOff("CLM-400-082") ? "Test checkout. No real money has been taken." : "Test mode. No real money is taken.";
   const refused = searchParams?.refused === "1";
   const startMissing = searchParams?.refused === "start";
   const wordingChanged = searchParams?.refused === "changed";
-  // One reading of the clock for the key information and the tick, so the page shows one set of words.
-  const now = new Date();
   const startNow = startNowWording(now, plan);
   const renewalStart = endsAt && available ? (accessOpen(endsAt)
     ? `Your membership runs until ${endDateWords(endsAt)}. The new period starts on that date.`
     : `Your membership ended on ${endDateWords(endsAt)}. The new period starts when you pay.`) : null;
   const lede = standing !== "none" ? standingWords({ ...found, standing })
     : renewalNote ? renewalNote
+    : paused ? (claimSignedOff("CLM-400-086") ? "Checkout is paused. Please come back after midnight UK time. Nothing has been charged."
+      : "Checkout pauses from 11.15pm on 31 December while the new year’s terms start. Please come back after midnight. Nothing has been charged.")
     // A refusal while the sale is closed is not a passing fault, so it does not say to try again (KW-STAGE-END N3).
     : startMissing && ready ? "Nothing was charged. To continue, tick the box to say you want your membership to start straight away."
-    : wordingChanged && ready ? (checkoutOpenNow(now)
-      ? "Nothing was charged. The words below changed since this page opened. Please read them and tick the box again."
-      : "Nothing was charged. Checkout pauses from 11.15pm on 31 December while the new year’s terms start. Please come back after midnight.")
+    : wordingChanged && ready ? "Nothing was charged. The words below changed since this page opened. Please read them and tick the box again."
     : refused && ready ? "We could not start checkout just now. Nothing was charged. Please try again in a few minutes."
-    : refused ? `Nothing was charged. ${CLOSED}`
-    : available ? ((local || billing?.mode === "test") ? "Test mode. No real money is taken." : "Continue to payment for your household membership.")
+    // Anyone can open this address, so it speaks only for this page.
+    : refused ? `${claimSignedOff("CLM-400-088") ? "No payment was taken through this page. " : ""}${CLOSED}`
+    : available ? (testing ? testNote : "Continue to payment for your household membership.")
     : CLOSED;
 
   return (
@@ -113,7 +121,8 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
           <div className={`kw-glass kw-glass--tinted ${styles.intro}`}>
             <p className="eyebrow">Checkout</p>
             <h1 className="page-title">{config.label} checkout</h1>
-            <p className="page-lede" role={standing !== "none" || renewalNote || refused || startMissing || wordingChanged ? "status" : undefined}>{lede}</p>
+            {lede && <p className="page-lede" role={standing !== "none" || renewalNote || paused || refused || startMissing || wordingChanged ? "status" : undefined}>{lede}</p>}
+            {testing && lede !== testNote && <p data-test-billing>{testNote}</p>}
             <div className="trust-rail">
               <span className="chip chip-green" data-kw-buy>{config.price}</span>
               {ready && <><span className="chip">Sign-in required</span>
@@ -136,7 +145,7 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
               </p>
             </article> : <article className="kw-glass">
               <h2>{available ? "Your membership" : config.label}</h2>
-              {available && params.tier === "system" && <>
+              {available && <>
                 <p>{paymentMethod} {supplyLimits}</p>
                 <p>{libraryRequirements}</p>
               </>}
@@ -147,10 +156,8 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
                   </Link>
                 </p>)}
               </nav>}
-              <p data-kw-buy>{config.note}</p>
-              {!available && params.tier === "system" && <p data-kw-buy>
-                {paymentTerms}
-              </p>}
+              {note && <p data-kw-buy>{note}</p>}
+              {!available && params.tier === "system" && plannedTerms() && <p data-kw-buy>{plannedTerms()}</p>}
               {renewalStart && <p data-renewal-start>{renewalStart}</p>}
               {available ? <>
                 <p>{offer.refund}</p>
@@ -159,6 +166,8 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
                     {index > 0 && " or "}<a href={link.href} rel="noopener noreferrer">{link.label}</a>
                   </span>)}.
                 </p>
+                {params.tier !== "system" && <p>Read the full terms on <Link href="/terms#cancelling">cancelling and refunds</Link> and{" "}
+                  <Link href="/terms#consumer-rights">your consumer rights</Link>.</p>}
                 <p>By continuing you agree to the <Link href="/terms">terms</Link>. Read our <Link href="/privacy">privacy notice</Link>.</p>
               </> : null}
               {claimSignedOff("CLM-400-005") && <p className="fine">
@@ -171,8 +180,7 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
                 <p>Read the full terms on <Link href="/terms#cancelling">cancelling and refunds</Link> and{" "}
                   <Link href="/terms#consumer-rights">your consumer rights</Link>.</p>
               </section>}
-              {available && !checkoutOpenNow(now) && <p data-checkout-paused>Checkout pauses from 11.15pm on 31 December while the new year’s terms start. Please come back after midnight. Nothing has been charged.</p>}
-              {available && checkoutOpenNow(now) && <form action={local ? "/api/billing/local" : "/api/billing/checkout"} method="post" data-kw-buy>
+              {available && <form action={local ? "/api/billing/local" : "/api/billing/checkout"} method="post" data-kw-buy>
                 <input type="hidden" name={local ? "action" : "tier"} value={local ? "start" : params.tier} />
                 {recurring && <input type="hidden" name="plan" value={plan} />}
                 <p className="start-now">
@@ -182,7 +190,7 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
                 <button className="button button-primary" type="submit"
                   name={recurring ? "interval" : undefined} value={recurring ? plans[plan].interval : undefined}
                   aria-describedby={recurring ? "billing-interval" : undefined}>
-                  {(local || billing?.mode === "test") ? "Continue to test checkout" : "Continue to checkout"}
+                  {testing ? "Continue to test checkout" : "Continue to checkout"}
                 </button>
                 {recurring && <strong id="billing-interval"> · {gbpPence(plans[plan].pence)} a {plans[plan].interval}</strong>}
               </form>}

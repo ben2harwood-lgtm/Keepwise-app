@@ -262,6 +262,13 @@ it("retires even unbound pending checkouts only in explicit off mode", async () 
   }));
 });
 
+it("never takes billing being off as proof about a checkout Stripe knows", async () => {
+  vi.stubEnv("BILLING_MODE", "off");
+  pending = [pendingIntent];
+  await expect(eraseAccount(db, "server-adult", SUBJECT, receipt)).rejects.toThrow("payment_in_progress");
+  expect(rpc).not.toHaveBeenCalled();
+});
+
 it("replays a lost completion redirect from its one-hour receipt without a second erase", async () => {
   const response = await POST(request());
   const ticket = response.cookies.get(ERASURE_COOKIE)!;

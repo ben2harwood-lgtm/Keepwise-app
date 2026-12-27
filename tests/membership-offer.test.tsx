@@ -1,4 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { stubSender } from "./helpers/sender-env";
+import { familyNote } from "../lib/billing/checkout-copy";
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -18,6 +20,7 @@ import { LAUNCH_PATHS, isLaunchPath, shouldServe } from "../lib/launch";
 
 // Seller details (KW-D2P canSell) are a separate gate, covered in tests/launch-legal.test.tsx; these checkout tests
 // exercise the payment configuration with seller details present.
+vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
 vi.mock("../lib/legal", async importOriginal => ({ ...(await importOriginal<typeof import("../lib/legal")>()), canSell: () => true }));
 vi.mock("../lib/auth/session", () => ({ getAdultSession: vi.fn(async () => ({ status: "authenticated", user: { id: "adult" } })) }));
 import { getAdultSession } from "../lib/auth/session";
@@ -340,6 +343,7 @@ describe("KW-A8B checkout page", () => {
   function configure(mode: "test" | "live") {
     vi.stubEnv("BILLING_MODE", mode); vi.stubEnv("NODE_ENV", "production");
     vi.stubEnv("STRIPE_SECRET_KEY", `sk_${mode}_fixture`);
+    stubSender(); vi.stubEnv("APP_URL", "https://keepwise.test");
     vi.stubEnv("STRIPE_WEBHOOK_SECRET", "whsec_" + "f".repeat(40));
     vi.stubEnv("STRIPE_PRICE_SYSTEM", "price_fixture");
   }
@@ -355,7 +359,7 @@ describe("KW-A8B checkout page", () => {
       vi.stubEnv("STRIPE_PRICE_MONTH", "price_month"); vi.stubEnv("STRIPE_PRICE_PLUS_YEAR", "price_plus");
       const html = renderToStaticMarkup(await CheckoutPage(props));
       expect(text(html)).toContain(`${name} checkout`);
-      expect(text(html)).toContain(`renews automatically at ${amount} a ${interval}`);
+      expect(text(html)).toContain(familyNote(plan)); expect(text(html)).toContain(`${amount} for a ${interval}`);
       if (mode === "live") {
         expect(html).not.toContain("<form");
         expect(html).toContain("Checkout is closed. We plan to offer membership, but you cannot buy it here yet.");
@@ -397,8 +401,8 @@ describe("KW-A8B checkout page", () => {
     configure(mode);
     const html = renderToStaticMarkup(await CheckoutPage({ params: Promise.resolve({ tier: "system" }) }));
     const t = text(html);
-    expect(t).toContain(offer.refund); expect(t).toContain(`renews automatically at ${gbp(pricing.system)} a year unless you cancel`);
-    expect(t).toContain("cancel any time from your account in one step"); expect(t).not.toMatch(/does not renew/i);
+    expect(t).toContain(offer.refund); expect(t).toContain(familyNote("family-year")); expect(t).toContain(`at ${gbp(pricing.system)} (about £8.25 a month). It then renews automatically every year unless you cancel`);
+    expect(t).toContain("Cancel: any time, in one step, from your account page."); expect(t).not.toMatch(/does not renew/i);
     expect(t).toContain(checkoutConfig("system").price);
     expect(t).toContain("By continuing you agree to the terms");
     for (const href of ["/terms", "/privacy", ...["https://www.nspcc.org.uk/", "https://www.ceop.police.uk/ceop-reporting/"]]) {
