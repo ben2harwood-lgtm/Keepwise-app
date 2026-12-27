@@ -218,6 +218,40 @@ describe("wording Astra has checked", () => {
     }
   });
 
+  it("keeps the claim of the line above when a note names none, on the same page only", () => {
+    const failed = "(You failed: Turn on the timer.)";
+    const pages = (second: string): Page[] => [["/guides/windows-pc", price, `${second}\n${price}`], ["/guides/tablets", `${second}\n${wording}`]];
+    const seen = (sent: Page[], item: string, passed: string) => {
+      record("one", { pages: sent, parts: { passed }, claims: [{ id: "CLM-1234", surfaces: ["/guides/tablets"], scope: base.scope, lines: [line(wording, item)] }] });
+      return check();
+    };
+    expect(seen([["/guides/tablets", price, `${failed}\n${wording}`]], "W1.2", "W1.1-W1.2")).toBe("");
+    // A note that does name one replaces it, whichever note comes first.
+    expect(seen([["/guides/tablets", price, `${failed}\n(CLM-1235. Another.)\n${wording}`]], "W1.2", "W1.1-W1.2")).toContain("CLM-1234");
+    // It never carries over to the next page.
+    expect(seen(pages(failed), "W2.1", "W1.1-W1.2, W2.1")).toContain("CLM-1234");
+  });
+
+  it("reads a sent link in either form, and still needs the same words and address", () => {
+    const linked = "Read [the maker’s page](https://example.com/a) first.";
+    put("guide.mdx", linked);
+    const seen = (sent: string) => {
+      record("one", { pages: [["/guides/tablets", sent]], parts: { passed: "W1.1" }, claims: [{ id: "CLM-1234", surfaces: ["/guides/tablets"], scope: base.scope, lines: [line(linked, "W1.1")] }] });
+      return check({ wording: linked });
+    };
+    for (const sent of [linked, "Read the maker’s page <https://example.com/a> first."]) expect(seen(sent)).toBe("");
+    for (const sent of ["Read [the maker’s page](https://example.com/b) first.", "Read [the page](https://example.com/a) first.", "Read [the maker’s page first](https://example.com/a)."]) expect(seen(sent)).toContain("with its links");
+  });
+
+  it("takes \"None. All 5 numbered lines checked.\" as nothing missing, only for its own count", () => {
+    record("one", { parts: { passed: ALL, missing: "None. All 5 numbered lines checked." } });
+    expect(check()).toBe("");
+    for (const missing of ["None. All 4 numbered lines checked.", "None. All 5 numbered lines checked, bar one.", "All 5 numbered lines checked."]) {
+      record("one", { parts: { passed: ALL, missing } });
+      expect(check()).toContain("The answer can't be read");
+    }
+  });
+
   it("needs each link to lead where Astra saw it lead, from the same words", () => {
     const text = 'Read <a href="https://example.com/a">the maker’s page</a> first.';
     put("guide.mdx", text);

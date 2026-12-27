@@ -15,9 +15,9 @@
  *     ... ([W1.1] and so on, 2 in this job) ...
  *     ## The lines
  *     ### Page W1: /guides/x; /guides/y         pages count up from W1
- *     (CLM-1234. Our note.)                     the note above a line names its claim
+ *     (CLM-1234. Our note.)                     the note above a line names its claim, until another note on that page does
  *     [W1.1] The exact words                    lines count up from 1 on each page
- *     [W1.2] Words <https://example.com>        a link's address stands straight after its words
+ *     [W1.2] Words <https://example.com>        a link's address stands straight after its words, or as [Words](https://example.com)
  * Between the first page and the next "## " heading only those three kinds of line and empty ones may stand.
  *
  * THE ANSWER. These parts, once each and in this order: VERDICT, FINDINGS, ANSWERS, MISSING, perhaps LATER, then
@@ -125,6 +125,8 @@ function sentForm(text) {
   if (unread || /<a\b/i.test(raw)) return null;
   return spaced(rendered(raw)).replace(/\u0001/g, "<").replace(/\u0002/g, ">");
 }
+/** A numbered line, with a link written [words](address) in the same form as a claim's. */
+const asSent = (text) => (/\[[^\]]+\]\([^)\s]+\)/.test(text) && sentForm(text)) || spaced(text);
 /** As a page shows it: no tags, the number in a <Tel n="999" /> link, and "9&#57;9" reads as 999. */
 const rendered = (text) => marked(String(text ?? "")).replace(/<Tel n="([\d ]+)" ?\/>/g, "$1").replace(/<\/?(?:br|div|h\d|li|ol|p|ul)\b[^>]*>/gi, " ").replace(/<\/?(?:a|b|em|i|span|strong|u)\b[^>]*>/gi, "")
   .replace(/&(?:#(\d+)|#x([\da-f]+)|([a-z]+));/gi, (all, n, hex, name) => name ? ENTITIES[name] ?? all : String.fromCodePoint(n ? +n : parseInt(hex, 16)));
@@ -212,8 +214,8 @@ function sentJob(text) {
       noted = false;
     } else if (page && /^\(.*\)$/.test(line)) {
       const ids = /^\((CLM-\d+(?:-\d+)?(?:, CLM-\d+(?:-\d+)?)*)[.)]/.exec(line)?.[1].split(", ") ?? [];
-      claims = noted ? [...claims, ...ids] : ids; // Every note since the last line belongs to the next one.
-      noted = true;
+      // Every note since the last line belongs to the next one. Notes with no id keep the claim of the line above.
+      if (ids.length) [claims, noted] = [noted ? [...claims, ...ids] : ids, true];
     } else if (page) return { ...job, problem: `has words with no number: "${line.slice(0, 60)}"` };
     else if (/^[[(#]/.test(line)) return { ...job, problem: `has "${line.slice(0, 60)}" before its first page` };
   }
@@ -264,7 +266,7 @@ function verdict(answer, job) {
   const findings = /^none\.?$/i.test(part.FINDINGS) ? [] : part.FINDINGS.split(/^(?=J\d+-\d+\b)/m).filter((one) => one.trim());
   if (lists.FAILED.length && !findings.length) return none("it fails lines and has no findings");
   for (const one of findings) if (!/^J\d+-\d+\b/.test(one) || !named(one)?.some((item) => faults.has(item))) return none(`a finding names no line that failed: "${one.slice(0, 60)}"`);
-  if (/\b(?:all|every|each|most|many|some|several|remaining|other|rest|first|last|above|below|these|those|following|whole|entire)\b[^.]{0,40}\blines?\b/i.test(part.MISSING)) return none("MISSING points at lines without their numbers");
+  if (/\b(?:all|every|each|most|many|some|several|remaining|other|rest|first|last|above|below|these|those|following|whole|entire)\b[^.]{0,40}\blines?\b/i.test(part.MISSING === `None. All ${order.length} numbered lines checked.` ? "" : part.MISSING)) return none("MISSING points at lines without their numbers");
   const doubts = new Set();
   for (const words of [text.slice(0, labels[0].index), part.FINDINGS, part.ANSWERS, part.MISSING]) {
     const items = named(words);
@@ -314,7 +316,7 @@ function read(root, path) {
   need(handed === "Codex run" && own.length === 1 && own[0].run === run && run === job.run, "must name the run log that ties this answer to the text sent, in one entry, and the run the job names");
   need(own.every((row) => row.answeredAt === record.answeredAt), "must give answeredAt as the log does");
   need(Array.isArray(record.claims), "needs a list of claims");
-  const items = new Map([...job.items].map(([item, line]) => [item, { ...line, text: spaced(line.text), passed: answer.passed.has(item), failed: answer.failed.has(item) }]));
+  const items = new Map([...job.items].map(([item, line]) => [item, { ...line, text: asSent(line.text), passed: answer.passed.has(item), failed: answer.failed.has(item) }]));
   return { record, items, at, problems, rows, role: job.role, unread: answer.unread };
 }
 
