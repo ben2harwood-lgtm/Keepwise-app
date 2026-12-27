@@ -46,6 +46,8 @@ export interface SourceReview {
   openSteps: number;
   /** Steps with a resolved product result (Advice rows not counted). */
   steps: number;
+  /** Each step's "Says" cell. confirmedCheck requires every one to appear word for word in the guide. */
+  says: string[];
 }
 
 /**
@@ -68,6 +70,10 @@ const PASSED = /^PASS(?: after corrections)?\.?$/;
 const AI_REVIEWER = /^AI model \(Claude [A-Za-z]+ \d+(?:\.\d+)?\), reading official (?:help )?pages(?: and legislation)? through a web reader\.?$/;
 const TITLE = /^# Source review: [a-z0-9-]+$/;
 const STEP = /^\d+[a-z]?$/;
+/** The Source cell is one https link, bare or as [title](https://…), and nothing else (review of 8f37d599). */
+const SOURCE = /^(?:https:\/\/\S+|\[[^\]]+\]\(https:\/\/[^\s)]+\))$/;
+/** The Says cell quotes the guide: no brackets, semicolons or colons to hang a qualification on. */
+const SAYS_BANNED = /[();:]/;
 const ROW = /^\|.*\|$/;
 const DELIMITER = /^\|(?:[ \t]*:?-+:?[ \t]*\|)+$/;
 
@@ -84,19 +90,22 @@ export function parseReview(markdown: string): SourceReview {
   const values = new Map<string, string | null>();
   const fieldAt: number[] = [];
   let titled = false;
+  let tables = 0;
+  const says: string[] = [];
 
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
     if (line === "") continue;
     const field = /^- (Date|Reviewer|Result|Guide text): (.+)$/.exec(line);
     if (field) {
+      if (tables > 0) unreadable++; // The fields come before any table.
       // A field named twice is unreadable.
       values.set(field[1], values.has(field[1]) ? null : plain(field[2]) || null);
       if (values.get(field[1]) === null) unreadable++;
       fieldAt.push(i);
       continue;
     }
-    if (TITLE.test(line) && !titled && fieldAt.length === 0 && steps === 0) {
+    if (TITLE.test(line) && !titled && fieldAt.length === 0 && tables === 0) {
       titled = true;
       continue;
     }
@@ -106,7 +115,13 @@ export function parseReview(markdown: string): SourceReview {
       const step = header.indexOf("step");
       const result = header.indexOf("result");
       const notes = header.indexOf("notes");
+      const quote = Math.max(header.indexOf("says"), header.indexOf("what the guide says"));
+      const source = Math.max(header.indexOf("source"), header.indexOf("source read"));
+      tables++;
+      // Every step table names the step, what the guide says, the source read and the result.
       if (!DELIMITER.test(delimiter) || cells(delimiter).length !== header.length || step < 0 || result < 0 ||
+        quote < 0 || source < 0 || (header.includes("says") && header.includes("what the guide says")) ||
+        (header.includes("source") && header.includes("source read")) ||
         new Set(header).size !== header.length || header.some((c) => !COLUMNS.has(c))) {
         unreadable++;
         continue;
@@ -115,11 +130,19 @@ export function parseReview(markdown: string): SourceReview {
       let j = i + 2;
       for (; j < lines.length && lines[j] !== ""; j++) {
         rows++;
-        const row = ROW.test(lines[j]) ? cells(lines[j]).map(plain) : [];
+        const rawRow = ROW.test(lines[j]) ? cells(lines[j]) : [];
+        const row = rawRow.map(plain);
         const status = row[result]?.replace(/\.$/, "").toLowerCase() ?? "";
+        const advice = status === ADVICE;
+        const sourceOk = SOURCE.test(rawRow[source] ?? "") || (advice && rawRow[source] === "—");
+        const quoted = rawRow[quote] ?? "";
         if (row.length !== header.length || !STEP.test(row[step] ?? "") || /[<>]/.test(lines[j]) ||
-          (notes >= 0 && row[notes] !== "" && row[notes] !== "—") || !(RESOLVED.has(status) || status === ADVICE)) unreadable++;
-        else if (status !== ADVICE) steps++;
+          (notes >= 0 && row[notes] !== "" && row[notes] !== "—") || !(RESOLVED.has(status) || advice) ||
+          !sourceOk || !quoted || SAYS_BANNED.test(quoted)) unreadable++;
+        else {
+          says.push(quoted);
+          if (!advice) steps++;
+        }
       }
       if (rows === 0) unreadable++;
       i = j - 1;
@@ -137,7 +160,7 @@ export function parseReview(markdown: string): SourceReview {
   const reviewer = value("Reviewer");
   const fingerprint = /^sha256 ([0-9a-f]{64})$/.exec(value("Guide text") ?? "")?.[1] ?? null;
   const aiOnly = !!reviewer && AI_REVIEWER.test(reviewer);
-  return { date: date ? isoDay(date) : null, passed: PASSED.test(value("Result") ?? ""), reviewer, aiOnly, fingerprint, openSteps: unreadable, steps };
+  return { date: date ? isoDay(date) : null, passed: PASSED.test(value("Result") ?? ""), reviewer, aiOnly, fingerprint, openSteps: unreadable, steps, says };
 }
 
 /**
@@ -157,6 +180,9 @@ export function confirmedCheck(
   const review = parseReview(markdown);
   if (review.date !== claimed || !review.passed || !review.aiOnly || review.steps === 0 || review.openSteps > 0) return undefined;
   if (review.fingerprint !== guideFingerprint(raw)) return undefined;
+  // Each step quotes the guide word for word, so the table can't describe a different or unfinished check.
+  const words = (text: string) => text.replace(/\s+/g, " ");
+  if (!review.says.every((quoted) => words(raw).includes(words(quoted)))) return undefined;
   const dated = links.filter((l) => l.consultedOn);
   if (!dated.length || !dated.every((l) => l.consultedOn === claimed)) return undefined;
   return claimed;

@@ -46,10 +46,15 @@ recorded separately; it isn't checked against a maker's page.
 A record that confirms a date holds only these lines, and nothing else:
 
 - one title, `# Source review: <slug>`, before the header lines;
+- the header lines come before any table;
 - the four header lines (`- Date:`, `- Reviewer:`, `- Result:`, `- Guide text:`),
   together, each once, with a blank line after them;
-- step tables with outer pipes. The Step cell is a number such as `3` or `3a`.
-  A Notes column is allowed, but each Notes cell is empty or `—`;
+- step tables with outer pipes and Step, Says (or What the guide says), Source
+  (or Source read) and Result columns. The Step cell is a number such as `3` or
+  `3a`. The Says cell quotes the guide word for word, with no brackets,
+  semicolons or colons. The Source cell is one https link, bare or as
+  `[title](https://…)` (`—` only for Advice). A Notes column is allowed, but each
+  Notes cell is empty or `—`;
 - blank lines.
 
 No prose, no other headings and no notes text. Keep explanations in a separate
