@@ -45130,7 +45130,7 @@
       ]
     },
     {
-      "id": "CLM-416-010",
+      "id": "CLM-437-001",
       "wording": "Allow about 15 minutes for the conversation. Some checks take longer and can be done another day.",
       "sources": [
         "lib/household/yearly-copy.ts"
@@ -45150,7 +45150,7 @@
       ]
     },
     {
-      "id": "CLM-416-011",
+      "id": "CLM-437-002",
       "wording": "If someone tells you something worrying, stop the check-in and listen. Tell them it isn’t their fault.",
       "sources": [
         "lib/household/yearly-copy.ts"
@@ -45169,7 +45169,7 @@
       ]
     },
     {
-      "id": "CLM-416-012",
+      "id": "CLM-437-003",
       "wording": "Your check-in was recorded, but we couldn’t clear its ticks from this browser. Try clearing them again.",
       "sources": [
         "lib/household/yearly-copy.ts"
@@ -45188,7 +45188,7 @@
       ]
     },
     {
-      "id": "CLM-416-013",
+      "id": "CLM-437-004",
       "wording": "Some steps aren’t ticked. Finish anyway? Your ticks will be cleared.",
       "sources": [
         "lib/household/yearly-copy.ts"
@@ -45209,7 +45209,7 @@
       ]
     },
     {
-      "id": "CLM-416-014",
+      "id": "CLM-437-005",
       "wording": "Your check-in wasn’t recorded. Check the latest plan before you try again.",
       "sources": [
         "lib/household/yearly-copy.ts"
@@ -45228,7 +45228,7 @@
       ]
     },
     {
-      "id": "CLM-416-015",
+      "id": "CLM-437-006",
       "wording": "This change wasn’t saved, because your household plan changed in another window. Check the latest plan, then make the change again.",
       "sources": [
         "lib/household/yearly-copy.ts"
@@ -45245,7 +45245,7 @@
       "fixedParts": []
     },
     {
-      "id": "CLM-416-016",
+      "id": "CLM-437-007",
       "wording": "Nothing needs another look today. Go on to the next step.",
       "sources": [
         "lib/household/yearly-copy.ts"
@@ -45264,7 +45264,7 @@
       ]
     },
     {
-      "id": "CLM-416-017",
+      "id": "CLM-437-008",
       "wording": "Do you have a new phone, console, app or AI tool? Has anyone joined or left your household? Update the map first, and your plan will change to match.",
       "sources": [
         "lib/household/yearly-copy.ts"
@@ -45281,7 +45281,7 @@
       "fixedParts": []
     },
     {
-      "id": "CLM-416-018",
+      "id": "CLM-437-009",
       "wording": "Take one made-up example and talk about what you’d keep private. Skip this if it doesn’t apply.",
       "sources": [
         "lib/household/yearly-copy.ts"
@@ -45300,7 +45300,7 @@
       ]
     },
     {
-      "id": "CLM-416-019",
+      "id": "CLM-437-010",
       "wording": "Nobody has to show private messages or explain what they typed. Anyone can skip a question, or talk to another adult they trust.",
       "sources": [
         "lib/household/yearly-copy.ts"
@@ -45317,7 +45317,7 @@
       "fixedParts": []
     },
     {
-      "id": "CLM-416-020",
+      "id": "CLM-437-011",
       "wording": "The calendar reminder is a file called household-reminder.ics. Open it to add the date. Anyone who can see that calendar may see “Household review”. If you added an earlier date, remove it yourself.",
       "sources": [
         "lib/household/yearly-copy.ts"
@@ -45337,7 +45337,7 @@
       ]
     },
     {
-      "id": "CLM-416-021",
+      "id": "CLM-437-012",
       "wording": "We use this browser to remember which check-in steps you tick, whether the steps are open and when you started. It also keeps the date of your last check-in or, before your first, the day you made your plan. These ticks are separate from your household plan and are not sent to us. They stop being used 30 days after you start, and are deleted the next time you open your household page. Finishing the check-in or signing out deletes them sooner, and you can clear them without deleting your plan. Someone using your signed-in browser could see them.",
       "sources": [
         "app/privacy/page.tsx"
