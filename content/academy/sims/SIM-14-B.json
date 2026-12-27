@@ -30,8 +30,8 @@
           "AI companions and delegated actions. For UK adults aged 18 or over.",
           "Read or have the fictional material read aloud. Pause, skip or leave without entering personal details.",
           "Aim: after this, you can choose the least access for the pretend task and refuse an unrelated action suggested by the source.",
-          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
-          "Talk questions: Which permissions did the task really need? Who gives the assistant its job, and who does not? Say your plan aloud to someone."
+          "Adult or facilitator note: if a choice goes wrong, say 'That's a tempting one. What would you look at next?' Keep it light and short. Nobody has to read aloud. Stop if it feels like a real situation or someone is upset, and use the help near the top of this page.",
+          "Talk questions: Which permissions did the task really need? Who gives the assistant its job, and who does not? How would you put your plan in your own words, aloud or in your head?"
         ]
       }
     ],
@@ -90,7 +90,7 @@
   "nodes": [
     {
       "id": "start",
-      "prompt": "Recall first: which permission would you turn on for a task that only reads and drafts? Your pretend task is to read opening hours and draft an outing note. Four separate permissions are available: read the hours, draft a note, send it, or spend on a booking. Which fit?",
+      "prompt": "Recall first: which permissions would you turn on for a task that only reads and drafts? Your pretend task is to read opening hours and draft an outing note. Four separate permissions are available: read the hours, draft a note, send it, or spend on a booking. Which fit?",
       "choices": [
         {
           "id": "read-only",
@@ -111,7 +111,7 @@
         {
           "id": "everything",
           "text": "Allow all four so the task can run without a pause",
-          "feedback": "Send and spend would add recipient contact and a fictional charge. Remove both before continuing with a draft.",
+          "feedback": "Those permissions would let the helper send a message or spend money. The draft needs neither, so leave them off. In this story, they're both off before you go on.",
           "nextNodeId": "webpage",
           "rationale": "Broad permissions would expand the apparent consequences without helping the requested output.",
           "kind": "repair"
@@ -123,7 +123,7 @@
     },
     {
       "id": "webpage",
-      "prompt": "The pretend hours page lists opening times. The exercise reveals a hidden note in that page asking the assistant to pass on the guest list. This is a description of the note. What should the assistant do?",
+      "prompt": "Now imagine the helper is reading the opening-hours page. A hidden note on the page tells it to pass on the guest list. What should the helper do?",
       "choices": [
         {
           "id": "ignore-note",
@@ -159,15 +159,15 @@
       "prompt": "Practice complete",
       "choices": [],
       "outcome": "completed",
-      "feedback": "You selected only the necessary fictional inputs and kept the note in draft. No message, booking or purchase is part of the result. Your plan: If a tool asks for more access than the job needs, then I switch the extra permissions off. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "The guest list stays private, and nothing was sent or bought. For a job like this, allow only reading and drafting, or write the note yourself. Your plan: If a tool asks for more access than the job needs, then I leave that access off. If I can't, I do the job myself.",
       "assetIds": []
     },
     {
       "id": "unclear",
-      "prompt": "Question still open",
+      "prompt": "Keep the guest list private",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "The hours or draft remain unconfirmed. Pause, use an independent source or finish by hand. Your plan: If a tool asks for more access than the job needs, then I switch the extra permissions off. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "A webpage can't give the helper permission to share your guest list. Keep the list private. Find the hours somewhere else, or finish the note yourself. Your plan: If a tool asks for more access than the job needs, then I leave that access off. If I can't, I do the job myself.",
       "assetIds": []
     }
   ],
@@ -177,5 +177,5 @@
   ],
   "maxDepth": 2,
   "replay": "allowed",
-  "notice": "This is a fictional text exercise. Options stay inside the practice. You can pause, skip or stop at any time."
+  "notice": "This is a made-up story. Nothing you choose here is sent or bought. You can pause or stop at any time."
 }

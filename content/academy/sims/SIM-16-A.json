@@ -29,8 +29,8 @@
         "limits": [
           "Only invented text descriptions. The exercise makes no attempt to identify a person or address.",
           "Aim: after this, you can select a proportionate edit to a set of fictional posts and explain which inference changes.",
-          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
-          "Talk questions: Which clue mattered most? Who could read your posts with you before they go up? Say your plan aloud to someone."
+          "Adult or facilitator note: if a choice goes wrong, say 'That's a tempting one. What would you look at next?' Keep it light and short. Nobody has to read aloud. Stop if it feels like a real situation or someone is upset, and use the help near the top of this page.",
+          "Talk questions: Which clue mattered most? Who could read your posts with you before they go up? How would you put your plan in your own words, aloud or in your head?"
         ]
       }
     ],
@@ -100,8 +100,8 @@
         },
         {
           "id": "edit-absence",
-          "text": "Post the picture and replace the line about the empty room with a caption about the work.",
-          "feedback": "The replacement breaks the absence inference while preserving the update. A time and place can still be visible.",
+          "text": "Replace the line about the empty room with a caption about the work, then share the picture.",
+          "feedback": "The posts no longer say when the room will be empty. The time and place still show. Before you share, look at the picture too, and check whether any of it could put someone at risk.",
           "nextNodeId": "compare",
           "rationale": "The absence caption is the clue needed to conclude the room will be empty.",
           "kind": "preferred"
@@ -157,7 +157,7 @@
       "prompt": "Review the edited post",
       "choices": [],
       "outcome": "completed",
-      "feedback": "Re-read the whole set after the selected edit. State which clue is gone and which details remain. Your plan: If I want to post about an event, then I read all my posts together and take out what shows when a place is empty. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "Read all three posts again as they'd look after your change. What could someone still work out? Your plan: If I want to post about an event, then I read all my posts together and take out what shows when a place is empty.",
       "assetIds": []
     },
     {
@@ -165,7 +165,7 @@
       "prompt": "End with a question",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "Check the exact version you intend to share before deciding. The three posts only support a bounded comparison. Your plan: If I want to post about an event, then I read all my posts together and take out what shows when a place is empty. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "Check the exact version you plan to share before you decide. These three posts can't tell you about any others. Your plan: If I want to post about an event, then I read all my posts together and take out what shows when a place is empty.",
       "assetIds": []
     }
   ],
