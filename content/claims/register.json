@@ -51499,7 +51499,7 @@
     },
     {
       "id": "CLM-415-080",
-      "wording": "If someone online threatens your child, asks them for sexual pictures or tells them to keep the contact secret, listen without blame. Don’t ask to see any sexual pictures. If anyone is in immediate danger or someone is threatening violence, call 999 now. Otherwise call the police on 101 now. Stop replying. Don’t pay, don’t send any more images or videos, and don’t agree to meet. For suspected online child sexual abuse or grooming, you can also report to CEOP. If you’ve already told the police or children’s social services, you don’t need to tell CEOP as well. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
+      "wording": "If someone online threatens your child, asks them for sexual pictures or tells them to keep the contact secret, listen without blame. Don’t ask to see any sexual pictures. If anyone is in immediate danger, someone is using or threatening violence, or a crime is happening now, call 999 now. Otherwise call the police on 101 now. Stop replying. Don’t pay, don’t send any more images or videos, and don’t agree to meet. For suspected online child sexual abuse or grooming, you can also report to CEOP. If you’ve already told the police or children’s social services, you don’t need to tell CEOP as well. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
       "sources": [
         "lib/member/course-fixes.ts"
       ],
@@ -51518,7 +51518,7 @@
     },
     {
       "id": "CLM-415-081",
-      "wording": "Don’t open, save, screenshot, copy, download or forward a nude or sexual image or video of an under-18, and don’t ask a child to show or resend it. If a chat has a nude or sexual picture or video of an under-18, call 999 now if anyone is in immediate danger or someone is threatening violence. Otherwise call the police on 101 now.",
+      "wording": "Don’t open, save, screenshot, copy, download or forward a nude or sexual image or video of an under-18, and don’t ask a child to show or resend it. If a chat has a nude or sexual picture or video of an under-18, call 999 now if anyone is in immediate danger, someone is using or threatening violence, or a crime is happening now. Otherwise call the police on 101 now.",
       "sources": [
         "lib/member/course-fixes.ts"
       ],
@@ -51552,7 +51552,7 @@
     },
     {
       "id": "CLM-415-083",
-      "wording": "Call 999 now if a child is in immediate danger, if there may have been an overdose or serious self-injury, or if you can’t keep them from harm. If you can keep them from harm for now, stay with them and get urgent advice today. If you suspect abuse, call the police on 101 now. If a reply encourages harm, sexual activity or secrecy, stop the conversation, listen without blame and report the content in the app. A child can call Childline free, any time, on 0800 1111.",
+      "wording": "Call 999 now if anyone is in immediate danger, a crime is happening now or someone is threatening violence. Also call 999 now if a child may have taken an overdose or seriously injured themselves, or you can’t keep them from harm. If you suspect abuse and it isn’t an emergency, call the police on 101 now. If you’re worried about self-harm and none of the reasons to call 999 apply, stay with the child and get urgent medical advice today. If a reply encourages harm, sexual activity or secrecy, stop the conversation, listen without blame and report the content in the app. A child can call Childline free, any time, on 0800 1111.",
       "sources": [
         "lib/member/course-fixes.ts"
       ],
