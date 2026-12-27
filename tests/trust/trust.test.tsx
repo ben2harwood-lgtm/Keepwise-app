@@ -2,7 +2,12 @@ import fs from "node:fs";
 import path from "node:path";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { addPendingClaims } from "../setup/pending-claims";
+import { claims as slimClaims } from "../../lib/trust/claims-slim.generated.json";
+import { FRESHNESS_PAGE_CLAIMS, freshnessPageReady } from "../../lib/trust/freshness-page";
+import { FRESHNESS_OPEN, isLaunchPath } from "../../lib/launch";
+import { isSearchPage } from "../../lib/search";
 import log from "../../content/corrections/log.json";
 import { checkCorrections, getCorrections } from "../../lib/trust/corrections";
 import { DEFAULT_FRESHNESS_DAYS, freshnessSummary, guideFreshness, windowFor } from "../../lib/trust/freshness";
@@ -94,6 +99,7 @@ describe("trust centre pages", () => {
   });
 
   it.each(pages)("%s renders one h1, marks itself current and links only to pages that exist", (href, Page) => {
+    if (href === "/trust/freshness") return expect(() => renderToStaticMarkup(<Page />)).toThrow(/404/); // Not served until shown whole; see below.
     const html = renderToStaticMarkup(<Page />);
     expect(html.match(/<h1/g)?.length).toBe(1);
     expect(html).toContain(`aria-current="page" href="${href}"`);
@@ -109,18 +115,73 @@ describe("trust centre pages", () => {
     }
   });
 
-  it("keeps the pending check wording off /trust and /trust/freshness, and never leaves a half-empty table (Astra B61)", () => {
+  it("keeps the pending check wording off /trust (Astra B61)", () => {
     const trust = renderToStaticMarkup(<TrustPage />);
     expect(trust).not.toMatch(/every changed page|Every guide shows|automatic checks that|AI model checked|We show confirmed/);
-    const fresh = renderToStaticMarkup(<FreshnessPage />);
-    expect(fresh).not.toMatch(/<table|<caption|confirmed source check|Review date not confirmed/);
     expect(freshnessMetadata.description).toBeUndefined();
   });
-
   it("never says expert reviewed", () => {
-    for (const [, Page] of pages) {
+    for (const [href, Page] of pages) {
+      if (href === "/trust/freshness") continue; // Not served while pending; its signed render is checked below.
       expect(renderToStaticMarkup(<Page />)).not.toMatch(/expert[\s-]+review/i);
     }
+  });
+});
+
+describe("pages shown whole while wording waits for Ben", () => {
+  const original = slimClaims.slice();
+  beforeEach(() => { addPendingClaims(slimClaims); });
+  afterEach(() => { slimClaims.splice(0, slimClaims.length, ...original); });
+  /** As if Ben had signed these claims. */
+  const sign = (ids: readonly string[]) => slimClaims.forEach((c, i) => {
+    if (ids.includes(c.id)) slimClaims[i] = Object.assign({}, c, { status: "approved", approvedBy: "Ben", approvedOn: "2026-12-01", complete: true });
+  });
+  const NUMBERS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
+
+  function questions(html: string) {
+    const found = [...html.matchAll(/<h2 id="q-[a-z]+"[^>]*>(\d+)\. [^<]+<\/h2><div[^>]*>([\s\S]*?)<\/div><\/section>/g)];
+    expect(found.length).toBe((html.match(/<h2 id="q-/g) ?? []).length);
+    return found.map((m) => ({ n: Number(m[1]), answer: m[2].replace(/<[^>]+>/g, "").trim() }));
+  }
+
+  it.each([["pending", []], ["question 4 signed", ["CLM-7492"]], ["question 4 link only, freshness page closed", ["CLM-7488"]]] as const)(
+    "/trust never shows a question without an answer, and the intro's count matches (%s)", (_, ids) => {
+      sign(ids);
+      const html = renderToStaticMarkup(<TrustPage />);
+      const shown = questions(html);
+      expect(shown.map((q) => q.n)).toEqual(shown.map((_, i) => i + 1));
+      for (const q of shown) expect(q.answer, `question ${q.n}`).not.toBe("");
+      const lede = html.match(/<p class="[^"]*lede[^"]*">([^<]*)<\/p>/)?.[1] ?? "";
+      const count = NUMBERS.findIndex((word) => new RegExp(`^${word}\\b`, "i").test(lede));
+      if (count >= 0) expect(count).toBe(shown.length);
+      expect(shown.length).toBe((ids as readonly string[]).includes("CLM-7492") ? 7 : 6);
+    });
+
+  it("/trust/freshness is either shown whole or not served, and nothing links to it until then", () => {
+    expect(() => renderToStaticMarkup(<FreshnessPage />)).toThrow(/NEXT_HTTP_ERROR_FALLBACK;404|NEXT_NOT_FOUND/);
+    for (const html of [renderToStaticMarkup(<TrustPage />), renderToStaticMarkup(<ReportPage />)]) {
+      expect(html).not.toContain('href="/trust/freshness"');
+    }
+    expect(isSearchPage("/trust/freshness")).toBe(false);
+    // Middleware serves it only when every line is signed: the switch and the register must agree.
+    expect(FRESHNESS_OPEN).toBe(freshnessPageReady());
+    expect(isLaunchPath("/trust/freshness")).toBe(FRESHNESS_OPEN);
+    // Signing all but one line still keeps it closed.
+    sign(FRESHNESS_PAGE_CLAIMS.slice(1));
+    expect(() => renderToStaticMarkup(<FreshnessPage />)).toThrow();
+
+    sign(FRESHNESS_PAGE_CLAIMS);
+    const html = renderToStaticMarkup(<FreshnessPage />);
+    expect(html.match(/<h1/g)).toHaveLength(1);
+    expect(html).toContain(`aria-current="page" href="/trust/freshness"`);
+    expect(html).toContain("See which free guides have a confirmed source check and when those checks are due again.");
+    expect(html).toContain("As at <time");
+    expect(html).toContain("We haven&#x27;t confirmed full source checks for these versions of the guides. Use the official links to check the steps.");
+    expect(html).toContain("<caption");
+    expect(html).toContain("Free guides, confirmed source checks and next review dates.");
+    expect(html.match(/No full source check confirmed for this version\./g)).toHaveLength(getGuides().length);
+    expect(html.match(/Review date not confirmed\./g)).toHaveLength(getGuides().length);
+    expect(renderToStaticMarkup(<ReportPage />)).toContain('href="/trust/freshness"');
   });
 });
 

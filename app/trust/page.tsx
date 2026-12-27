@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { Research } from "../../components/trust/Research";
 import { TrustShell } from "../../components/trust/TrustShell";
 import { claimSignedOff, trustPageClaim } from "../../lib/trust/claims";
+import { freshnessPageReady } from "../../lib/trust/freshness-page";
 import { salesShown, servedPath } from "../../lib/release";
 import { brand } from "../../lib/brand";
 import { legal } from "../../lib/legal";
@@ -32,10 +33,21 @@ const WINDOWS = "We aim to review AI guides every 60 days and setup, scam and fa
 const OVERDUE = "We show when a review is overdue.";
 const SEE_GAPS = "See guide check dates and gaps.";
 
+/**
+ * Question 4's lines wait for Ben. Until one of them is signed the question isn't shown, the rest are numbered
+ * without a gap and the intro drops its promise of seven answers (review of 56b8772f).
+ */
+function currentAnswers() {
+  const shown = trustPageClaim("CLM-7492", SHOWN);
+  const windows = trustPageClaim("CLM-7493", EDIT) && trustPageClaim("CLM-7495", WINDOWS) && trustPageClaim("CLM-433-004", OVERDUE);
+  const gaps = trustPageClaim("CLM-7488", SEE_GAPS) && freshnessPageReady();
+  return { shown, windows, gaps, any: shown || windows || gaps };
+}
+
 export const metadata: Metadata = {
   ...searchMetadata("/trust"),
   title: "How KeepWise checks its advice",
-  description: LEDE,
+  ...(currentAnswers().any ? { description: LEDE } : {}),
 };
 
 /**
@@ -47,8 +59,11 @@ export default function TrustPage() {
   // The direct support line waits for Ben's sign-off on CLM-860 and CLM-1043.
   const supportLine = claimSignedOff("CLM-860") && claimSignedOff("CLM-1043");
   const fallbackEmail = legal.supportEmail !== "to be confirmed" ? legal.supportEmail : null;
+  const current = currentAnswers();
+  // Questions after 4 move up one while 4 is hidden.
+  const n = (question: number) => (question > 4 && !current.any ? question - 1 : question);
   return (
-    <TrustShell current="/trust" title="How KeepWise checks its advice" lede={LEDE}>
+    <TrustShell current="/trust" title="How KeepWise checks its advice" lede={current.any ? LEDE : ""}>
       <ol className={styles.questions}>
         <li>
           <section className={`kw-glass ${styles.panel}`} aria-labelledby="q-who">
@@ -101,20 +116,19 @@ export default function TrustPage() {
             </div>
           </section>
         </li>
-        <li>
+        {current.any && <li>
           <section className={`kw-glass ${styles.panel}`} aria-labelledby="q-current">
             <h2 id="q-current" className={styles.h2}>4. How do you know it&rsquo;s still right?</h2>
             <div className={styles.prose}>
-              {trustPageClaim("CLM-7492", SHOWN) && <p>{SHOWN}</p>}
-              {trustPageClaim("CLM-7493", EDIT) && trustPageClaim("CLM-7495", WINDOWS) && trustPageClaim("CLM-433-004", OVERDUE) &&
-                <p>{EDIT} {WINDOWS} {OVERDUE}</p>}
-              {trustPageClaim("CLM-7488", SEE_GAPS) && <p><Link href="/trust/freshness">{SEE_GAPS}</Link></p>}
+              {current.shown && <p>{SHOWN}</p>}
+              {current.windows && <p>{EDIT} {WINDOWS} {OVERDUE}</p>}
+              {current.gaps && <p><Link href="/trust/freshness">{SEE_GAPS}</Link></p>}
             </div>
           </section>
-        </li>
+        </li>}
         <li>
           <section className={`kw-glass ${styles.panel}`} aria-labelledby="q-limits">
-            <h2 id="q-limits" className={styles.h2}>5. What won&rsquo;t KeepWise say?</h2>
+            <h2 id="q-limits" className={styles.h2}>{n(5)}. What won&rsquo;t KeepWise say?</h2>
             <div className={styles.prose}>
               <p>
                 We never describe an app, a device or a setting as safe. We don&rsquo;t claim to recognise every
@@ -132,7 +146,7 @@ export default function TrustPage() {
         </li>
         <li>
           <section className={`kw-glass ${styles.panel}`} aria-labelledby="q-wrong">
-            <h2 id="q-wrong" className={styles.h2}>6. What happens when you get something wrong?</h2>
+            <h2 id="q-wrong" className={styles.h2}>{n(6)}. What happens when you get something wrong?</h2>
             <div className={styles.prose}>
               <p>
                 For corrections and withdrawals, see the <Link href="/trust/corrections">correction log</Link> for
@@ -155,7 +169,7 @@ export default function TrustPage() {
         </li>
         <li>
           <section className={`kw-glass ${styles.panel}`} aria-labelledby="q-money">
-            <h2 id="q-money" className={styles.h2}>7. Who pays for KeepWise?</h2>
+            <h2 id="q-money" className={styles.h2}>{n(7)}. Who pays for KeepWise?</h2>
             <div className={styles.prose}>
               <p>
                 Families who choose a membership. The guides are free.

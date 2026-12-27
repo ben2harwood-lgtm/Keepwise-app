@@ -30,6 +30,14 @@ export const EXACT_ONLY: readonly string[] = ["/", "/library", "/pricing", "/api
 export const CHECKER_OPEN = false;
 export const CHECKER_PATH = "/library/check";
 
+/**
+ * /trust/freshness is served only once Ben has signed every line on it (lib/trust/freshness-page.ts lists them):
+ * part-signed, it showed only a heading and a date. Flip to true in its own commit after he signs.
+ * tests/trust/trust.test.tsx fails while this and the sign-off disagree.
+ */
+export const FRESHNESS_OPEN = false;
+export const FRESHNESS_PATH = "/trust/freshness";
+
 /** The on-device screenshot reader's own files, served from public/ocr. Listed by name, nothing else under /ocr. */
 export const OCR_ASSETS: readonly string[] = [
   "/ocr/worker.min.js", "/ocr/tesseract-core-relaxedsimd-lstm.wasm.js", "/ocr/tesseract-core-simd-lstm.wasm.js",
@@ -43,6 +51,7 @@ export function isLaunchPath(pathname: string): boolean {
   if (path === CHECKER_PATH || path.startsWith(`${CHECKER_PATH}/`) || OCR_ASSETS.includes(path)) {
     return CHECKER_OPEN; // the checker and its screenshot reader (scripts/check-anything/copy-ocr.mjs) open together
   }
+  if (path === FRESHNESS_PATH) return FRESHNESS_OPEN;
   if (/^\/fonts\/[a-z0-9-]+\.woff2$/.test(path)) return true; // Version B type (public/fonts)
   if (/^\/images\/[a-z0-9-]+\/[a-z0-9-]+\.(webp|jpg|png)$/.test(path)) return true; // design pictures (public/images)
   if (!/^\/[a-zA-Z0-9/_-]*$/.test(path)) return false;

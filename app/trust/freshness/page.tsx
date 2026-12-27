@@ -8,6 +8,8 @@ import { freshnessSummary } from "../../../lib/trust/freshness";
 import { recheckFor } from "../../../lib/trust/rechecks";
 import styles from "../../../components/trust/Trust.module.css";
 import { templateClaim } from "../../../lib/trust/claims";
+import { freshnessPageReady } from "../../../lib/trust/freshness-page";
+import { notFound } from "next/navigation";
 
 // New lines show only once Ben signs them off (Astra round 6, B5; round 7, B61). Each wording is registered for this page.
 const ok = (wording: string) => templateClaim(wording, "app/trust/freshness/page.tsx", "/trust/freshness");
@@ -32,6 +34,8 @@ export const metadata: Metadata = {
 
 /** /trust/freshness (KW166 freshness view, Team 10). Worked out when the site is built; overdue guides list first. */
 export default function FreshnessPage() {
+  // Shown whole or not served: a part-signed page had nothing but a heading and a date.
+  if (!freshnessPageReady()) notFound();
   const today = new Date().toISOString().slice(0, 10);
   const { total, inWindow, due, unknown, guides } = freshnessSummary(today);
   const rechecking = guides.filter((g) => recheckFor(`/guides/${g.slug}`)).length;
