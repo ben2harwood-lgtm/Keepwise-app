@@ -112,6 +112,23 @@ describe("family code word: Astra B35 and B36", () => {
     expect(fridge.indexOf("10 to 15 minutes")).toBeLessThan(fridge.indexOf("159"));
   });
 
+  it("puts Ben's landline line above 159 on the wallet card too, in the tighter print layout", async () => {
+    const { LANDLINE } = await import("../../lib/free-tools/code-word-fixes");
+    vi.resetModules();
+    const { CodeWordBuilder } = await import("../../components/free-tools/CodeWordBuilder");
+    const wallet = (html: string) => parsePage(html.split('aria-label="Wallet card preview"')[1].split("</div><p")[0]).text.replace(/\s+/g, " ");
+    const open = wallet(renderToStaticMarkup(<CodeWordBuilder fixed />));
+    expect(open.indexOf(LANDLINE)).toBeGreaterThan(-1);
+    expect(open.indexOf(LANDLINE)).toBeLessThan(open.indexOf("159"));
+    const held = renderToStaticMarkup(<CodeWordBuilder />);
+    expect(wallet(held)).not.toContain(LANDLINE);
+    // Measured at 48 mm with four contacts and a backup in Chromium print emulation; the held card keeps its old layout.
+    expect(held).not.toMatch(/walletFixed/);
+    expect(renderToStaticMarkup(<CodeWordBuilder fixed />)).toMatch(/walletFixed/);
+    const css = (await import("node:fs")).readFileSync("components/free-tools/FreeTools.module.css", "utf8");
+    expect(css).toMatch(/@media print[\s\S]*\.walletCard\.walletFixed \{[^}]*font-size: 6\.5pt/);
+  });
+
   it("flags a contact with only a name or only a number", async () => {
     const { halfFilled } = await import("../../components/free-tools/CodeWordBuilder");
     expect(halfFilled({ name: "Mum", number: "" })).toBe(true);
