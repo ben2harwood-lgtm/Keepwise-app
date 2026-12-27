@@ -239,7 +239,8 @@ extension StoreRulesPlugin {
             guard FileRules.isSite(self.bridge?.webView?.url, site: self.keepWiseSite) else {
                 return call.reject("unavailable")
             }
-            call.resolve(["save": true, "print": true])
+            // J08-10: only offer print where the device can actually print.
+            call.resolve(["save": true, "print": UIPrintInteractionController.isPrintingAvailable])
         }
     }
 
@@ -256,14 +257,14 @@ extension StoreRulesPlugin {
             let name = call.getString("name")
             let type = call.getString("type")
             let base64 = call.getString("base64")
-            guard let base64, base64.utf8.count <= FileRules.maxBase64Chars else { return call.reject("Invalid file") }
+            guard let base64, base64.utf8.count <= FileRules.maxBase64Chars else { return call.reject("failed") }
             guard presenter.presentedViewController == nil, FileSheets.shared.claim() else { return call.reject("busy") }
             let sheets = FileSheets.shared
             DispatchQueue.global(qos: .userInitiated).async {
                 guard let name, FileRules.mimeType(name: name, type: type) != nil, let data = FileRules.decode(base64) else {
                     return DispatchQueue.main.async {
                         sheets.release()
-                        call.reject("Invalid file")
+                        call.reject("failed")
                     }
                 }
                 let file = sheets.write(data, name: name)
@@ -334,7 +335,7 @@ extension StoreRulesPlugin {
                   !self.filesBlocked else {
                 return call.reject("unavailable")
             }
-            guard UIPrintInteractionController.isPrintingAvailable else { return call.reject("Print unavailable") }
+            guard UIPrintInteractionController.isPrintingAvailable else { return call.reject("unavailable") }
             guard self.bridge?.viewController?.presentedViewController == nil, FileSheets.shared.claim() else {
                 return call.reject("busy")
             }
@@ -350,7 +351,7 @@ extension StoreRulesPlugin {
                 answered = true
                 controller.printFormatter = nil
                 FileSheets.shared.release()
-                if error != nil { return call.reject("Print failed") }
+                if error != nil { return call.reject("failed") }
                 call.resolve(["outcome": completed ? "opened" : "cancelled"])
             }
             let shown: Bool
@@ -364,7 +365,7 @@ extension StoreRulesPlugin {
                 answered = true
                 controller.printFormatter = nil
                 FileSheets.shared.release()
-                call.reject("Print unavailable")
+                call.reject("failed")
             }
         }
     }

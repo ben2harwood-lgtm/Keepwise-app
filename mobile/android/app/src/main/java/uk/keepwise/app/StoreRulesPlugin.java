@@ -420,6 +420,12 @@ public class StoreRulesPlugin extends Plugin {
         return away || awaitingLockPage || prompt != null || view().getVisibility() != View.VISIBLE || lockedHere();
     }
 
+    /** J08-10: the device has the printing feature and its print service. */
+    private boolean canPrint() {
+        return getContext().getPackageManager().hasSystemFeature(PackageManager.FEATURE_PRINTING) &&
+            getContext().getSystemService(PrintManager.class) != null;
+    }
+
     /** Save and print may start: main-frame bridge, the KeepWise site on screen, nothing locked or covered. */
     private boolean filesAllowed() {
         return mainFrameOnlyBridge() && onKeepWiseSite() && !filesBlocked();
@@ -430,7 +436,8 @@ public class StoreRulesPlugin extends Plugin {
             if (!mainFrameOnlyBridge() || !onKeepWiseSite()) { call.reject("unavailable"); return; }
             JSObject response = new JSObject();
             response.put("save", true);
-            response.put("print", true);
+            // J08-10: only offer print where the device can actually print.
+            response.put("print", canPrint());
             call.resolve(response);
         });
     }
@@ -456,7 +463,7 @@ public class StoreRulesPlugin extends Plugin {
                 if (activity.isFinishing() || activity.isDestroyed()) return;
                 activity.runOnUiThread(() -> {
                     if (saving != call) return;
-                    if (!valid) { saving = null; call.reject("Invalid file"); return; }
+                    if (!valid) { saving = null; call.reject("failed"); return; }
                     // Still allowed now the check is done (the page may have changed or been covered meanwhile).
                     if (!filesAllowed()) { saving = null; call.reject("unavailable"); return; }
                     Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT)
@@ -603,8 +610,8 @@ public class StoreRulesPlugin extends Plugin {
         getActivity().runOnUiThread(() -> {
             if (!filesAllowed()) { call.reject("unavailable"); return; }
             if (sheetOpen()) { call.reject("busy"); return; }
+            if (!canPrint()) { call.reject("unavailable"); return; }
             PrintManager manager = getContext().getSystemService(PrintManager.class);
-            if (manager == null) { call.reject("Print unavailable"); return; }
             String jobName = "KeepWise";
             PrintDocumentAdapter adapter = new FinishingAdapter(view().createPrintDocumentAdapter(jobName), call);
             printing = call;
