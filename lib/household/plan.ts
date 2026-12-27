@@ -11,6 +11,9 @@ import { validDay } from "../../contracts/primitives";
 import { approved } from "./copy";
 import type { ProgrammeId } from "../programmes/catalogue";
 import { getCorrections, type Correction } from "../trust/corrections";
+import { CALLBACK_RULE } from "../../components/free-tools/CallbackCard";
+import { BANK, LANDLINE, SIGNED_999 } from "../free-tools/code-word-fixes";
+import { PLAN_SAFETY as P } from "./plan-safety-copy";
 import { ACCOUNTS, AI_TOOLS, APPS, CONSOLES, DEVICES, PHONES, isMobile, type AccountId } from "./catalogue";
 import { addDays, deviceCheckPerson, isActionKey, isViewer, readMark, personPhrase, type HouseholdMap, type Person, type PersonId } from "./state";
 
@@ -59,6 +62,8 @@ export interface Plan {
 
 const THIS_WEEK = 3;
 const older = (band: string | undefined) => band !== undefined && band !== "5-10";
+/** Astra B37 and B38 (26 Dec): the plan's scam, landline and recovery lines (lib/household/plan-safety-copy.ts). Closed: as before. */
+const safer = () => approved("plan-safety");
 
 const ACCOUNT_STEPS: Record<Exclude<AccountId, "none" | "unsure">, string[]> = {
   apple: [
@@ -77,6 +82,16 @@ const ACCOUNT_STEPS: Record<Exclude<AccountId, "none" | "unsure">, string[]> = {
     "Remove any that are out of date.",
   ],
 };
+/**
+ * Astra B38 J04-B6: removing an old method before a new one works can lock the owner out, and details nobody added are a
+ * sign of takeover, not housekeeping. The owner checks privately. Closed: the steps above, as before.
+ */
+function accountSteps(account: Exclude<AccountId, "none" | "unsure">): string[] {
+  const steps = ACCOUNT_STEPS[account];
+  if (!safer()) return steps;
+  if (account === "apple") return [P.privately, ...steps, P.replaceFirst];
+  return [P.privately, steps[0], steps[1], P.replaceFirst, P.notAdded];
+}
 
 /** Source dates must come from the editor. No date is inferred from the build or review. */
 type Provider = Exclude<AccountId, "none" | "unsure">;
@@ -123,11 +138,11 @@ function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | nu
   if (person.checksWith === "unsure") actions.push({
     key: `checks:${person.id}`, v: 1, pillar: "spot", people, weight: you ? 92 : person.role === "older" ? 90 : 84, review: 365, minutes: 2,
     title: you ? "Choose who you would check with" : `Choose who ${label} checks with`,
-    why: "Most scams push for speed. Knowing who to call first gives everyone a reason to slow down.",
+    why: safer() ? P.checksWhy : "Most scams push for speed. Knowing who to call first gives everyone a reason to slow down.",
     steps: [
       "Pick someone who answers quickly and is calm under pressure.",
       `Make sure ${who === "you" ? "you have" : `${who} has`} their number saved under a name they recognise.`,
-      "Agree the rule: an urgent request for money, codes or passwords waits until you have spoken to them.",
+      ...(safer() ? [P.checksRule, P.neverCodes] : ["Agree the rule: an urgent request for money, codes or passwords waits until you have spoken to them."]),
     ],
     answer: { person: person.id, field: "checksWith" },
   });
@@ -136,7 +151,8 @@ function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | nu
     key: `account:${person.id}`, v: 1, pillar: "setup", people, weight: 60, review: 365, minutes: 2,
     title: `Note which account ${their} devices sign in with`,
     why: "The main account unlocks email, photos and backups. It’s the first thing to know if a phone is lost or taken over.",
-    steps: ["On an iPhone or iPad it’s an Apple Account. On Android it’s a Google Account. Windows uses a Microsoft account."],
+    steps: [safer() ? `On an iPhone or iPad it’s an Apple Account. On Android it’s a Google Account. ${P.whichAccount}`
+      : "On an iPhone or iPad it’s an Apple Account. On Android it’s a Google Account. Windows uses a Microsoft account."],
     answer: { person: person.id, field: "account" },
   });
 
@@ -144,7 +160,7 @@ function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | nu
     key: `recovery:${person.id}`, v: 1, pillar: "setup", people, weight: you ? 74 : 68, review: 365, minutes: 10,
     title: `Check how ${who} would get back into ${you ? "your" : "their"} ${ACCOUNTS[person.account]}`,
     why: "If a phone is lost or an account is taken over, the recovery phone and email are how you get it back.",
-    steps: ACCOUNT_STEPS[person.account],
+    steps: accountSteps(person.account),
     answer: { person: person.id, field: "recovery" },
   });
 
@@ -163,9 +179,11 @@ function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | nu
     key: `bank:${person.id}`, v: 1, pillar: "spot", people, weight: person.role === "older" ? 78 : 72, review: 365, minutes: 5,
     title: you ? "Set your bank-call rule" : `Agree the bank-call rule with ${label}`,
     why: "Calls that claim to be the bank or the police are a common way people are talked into moving money.",
+    // Astra B38 J04-B4: the line can stay open on a landline, so Ben's signed landline line comes before the bank's number
+    // and 159, which stay plain text.
     steps: [
       "Your bank or the police will never ask you to move money to a “safe account”.",
-      "If a call says it’s your bank, hang up and call the number on the back of your card, or 159.",
+      ...(safer() ? [P.bankHangUp, LANDLINE, BANK] : ["If a call says it’s your bank, hang up and call the number on the back of your card, or 159."]),
       "Keep the first-hour steps somewhere you’ll find them.",
     ],
     link: { href: "/first-hour", label: "Open the first-hour steps" },
@@ -179,19 +197,23 @@ function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | nu
       steps: [
         "Take turns playing a fictional caller who says, “It’s Sam. I’ve lost my phone. Can you send money now?”",
         "Practise hanging up. Call back on a number you already know.",
+        ...(safer() ? [LANDLINE] : []),
       ],
     });
     if (person.devices.some((d) => d === "landline" || isMobile(d))) actions.push({
       key: `calls:${person.id}`, programme: "relative-online", v: 1, pillar: "spot", people, weight: 76, review: 180, minutes: 15,
       title: you ? "Get ready for calls that claim to be family" : `Talk ${label} through calls that claim to be family`,
-      why: "A voice can now be copied from a short clip. A family code word and a callback make a copied voice easy to check.",
+      why: safer() ? `A voice can now be copied from a short clip. ${P.pause}`
+        : "A voice can now be copied from a short clip. A family code word and a callback make a copied voice easy to check.",
       steps: you ? [
         "Know that a call can sound like a family member and still be someone else.",
         "If a family member calls asking for money, hang up and call them back on the number you already have.",
+        ...(safer() ? [LANDLINE] : []),
         "Keep the code word card by the phone.",
       ] : [
         "Explain that a call can sound like a family member and still be someone else.",
         "Agree: if a family member calls asking for money, hang up and call them back on the number you already have.",
+        ...(safer() ? [LANDLINE] : []),
         "Give them the code word card to keep by the phone.",
       ],
       link: { href: "/code-word", label: "Make the code word card" },
@@ -199,7 +221,8 @@ function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | nu
     actions.push({
       key: `firsthour:${person.id}`, v: 1, pillar: "spot", people, weight: 58, review: 365, minutes: 5,
       title: you ? "Keep the first-hour steps to hand" : `Leave the first-hour steps with ${label}`,
-      why: "If something does go wrong, the first hour matters most. A printed page means no searching.",
+      // Astra B38 J04-B5: "the first hour matters most" overstates one order for every emergency.
+      why: safer() ? "A printed page means no searching." : "If something does go wrong, the first hour matters most. A printed page means no searching.",
       steps: you ? ["Print the first-hour page, or save it on your phone’s home screen.", "Keep it where you’ll find it."]
         : ["Print the first-hour page, or save it on their phone’s home screen.", "Show them where it is."],
       link: { href: "/first-hour", label: "Open the first-hour steps" },
@@ -313,10 +336,12 @@ function householdActions(map: HouseholdMap): Action[] {
   if (map.people.length > 1) actions.push({
     key: "codeword", v: 1, pillar: "spot", people: everyone, weight: 100, review: 180, minutes: 10,
     title: "Agree a family code word and the callback rule",
-    why: "AI can copy a voice from a short clip. A code word nobody could guess, plus calling back, makes a fake easy to check.",
+    why: safer() ? `AI can copy a voice from a short clip. ${P.pause}`
+      : "AI can copy a voice from a short clip. A code word nobody could guess, plus calling back, makes a fake easy to check.",
     steps: [
       "Choose a word or phrase nobody could find on social media.",
-      "Agree: if a call or message asks for money or codes, hang up and call back on a number you already have.",
+      // The shared callback rule (the code word card), which holds even when a caller knows the word (Astra B38 J04-B3).
+      safer() ? CALLBACK_RULE : "Agree: if a call or message asks for money or codes, hang up and call back on a number you already have.",
       "Make the card and give one to each person.",
     ],
     link: { href: "/code-word", label: "Make the code word card" },
@@ -324,7 +349,7 @@ function householdActions(map: HouseholdMap): Action[] {
   actions.push({
     key: "firsthour", v: 1, pillar: "spot", people: [map.people[0].id], weight: 48, review: 365, minutes: 5,
     title: "Read the first-hour steps once",
-    why: "If someone in the family is scammed, you’ll know the order: bank, accounts, evidence, report.",
+    why: safer() ? `${SIGNED_999} ${P.firstHour}` : "If someone in the family is scammed, you’ll know the order: bank, accounts, evidence, report.",
     steps: ["Read the page through once.", "Save it to your phone’s home screen."],
     link: { href: "/first-hour", label: "Open the first-hour steps" },
   });

@@ -49538,6 +49538,176 @@
       ]
     },
     {
+      "id": "CLM-422-351",
+      "wording": "Scammers may rush you. Knowing who to call first gives everyone a reason to slow down.",
+      "sources": [
+        "lib/household/plan-safety-copy.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "\"Choose who you check with\" (personActions checks:). First sentence Astra B38 J04-I7 in place of the unverified \"Most scams push for speed.\"; second sentence unchanged. lib/household/plan.ts. Group plan-safety, closed: the plan reads exactly as before. tests/household/plan-safety.test.ts.",
+      "scope": "Member dashboard and household page, household plan steps. Fixed words only.",
+      "owner": "KW-352/plan-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-352",
+      "wording": "Agree the rule: an urgent request for money waits until you have spoken to them.",
+      "sources": [
+        "lib/household/plan-safety-copy.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "\"Choose who you check with\". The old rule without \"codes or passwords\", which implied a code could be given once someone had been asked (Astra B38 J04-B3). lib/household/plan.ts. Group plan-safety, closed: the plan reads exactly as before. tests/household/plan-safety.test.ts.",
+      "scope": "Member dashboard and household page, household plan steps. Fixed words only.",
+      "owner": "KW-352/plan-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-353",
+      "wording": "Never give a caller or sender your password, PIN or one-time security code. Check requests for money independently, even if the caller knows your family code word.",
+      "sources": [
+        "lib/household/plan-safety-copy.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "\"Choose who you check with\". Astra B38 J04-B3 proposed words, word for word. lib/household/plan.ts. Group plan-safety, closed: the plan reads exactly as before. tests/household/plan-safety.test.ts.",
+      "scope": "Member dashboard and household page, household plan steps. Fixed words only.",
+      "owner": "KW-352/plan-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-354",
+      "wording": "Check which account and controls this device actually uses.",
+      "sources": [
+        "lib/household/plan-safety-copy.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "\"Note which account ... devices sign in with\". Astra B38 J04-B15 proposed words, in place of \"Windows uses a Microsoft account.\" (Windows also supports local accounts). lib/household/plan.ts. Group plan-safety, closed: the plan reads exactly as before. tests/household/plan-safety.test.ts.",
+      "scope": "Member dashboard and household page, household plan steps. Fixed words only.",
+      "owner": "KW-352/plan-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-355",
+      "wording": "The account owner should check this privately.",
+      "sources": [
+        "lib/household/plan-safety-copy.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Account recovery steps (accountSteps). Astra B38 J04-B6 proposed words: the owner checks privately (coercion and misuse). lib/household/plan.ts. Group plan-safety, closed: the plan reads exactly as before. tests/household/plan-safety.test.ts.",
+      "scope": "Member dashboard and household page, household plan steps. Fixed words only.",
+      "owner": "KW-352/plan-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-356",
+      "wording": "Add and verify a replacement before removing an old method.",
+      "sources": [
+        "lib/household/plan-safety-copy.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Account recovery steps. Astra B38 J04-B6 proposed words, in place of Microsoft's \"Remove any that are out of date.\"; also added for Apple. lib/household/plan.ts. Group plan-safety, closed: the plan reads exactly as before. tests/household/plan-safety.test.ts.",
+      "scope": "Member dashboard and household page, household plan steps. Fixed words only.",
+      "owner": "KW-352/plan-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-357",
+      "wording": "If you find details you didn’t add, follow the provider’s compromised-account instructions.",
+      "sources": [
+        "lib/household/plan-safety-copy.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Account recovery steps. Astra B38 J04-B6 proposed words, in place of Google's \"Remove any you no longer recognise.\" lib/household/plan.ts. Group plan-safety, closed: the plan reads exactly as before. tests/household/plan-safety.test.ts.",
+      "scope": "Member dashboard and household page, household plan steps. Fixed words only.",
+      "owner": "KW-352/plan-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-358",
+      "wording": "If a call says it’s your bank, hang up.",
+      "sources": [
+        "lib/household/plan-safety-copy.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "The bank-call rule. The plan's existing first words; Ben's signed landline line (CLM-3635) and the approved bank line with 159 (CLM-8309) follow as plain text, in that order (Astra B38 J04-B4). lib/household/plan.ts. Group plan-safety, closed: the plan reads exactly as before. tests/household/plan-safety.test.ts.",
+      "scope": "Member dashboard and household page, household plan steps. Fixed words only.",
+      "owner": "KW-352/plan-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-359",
+      "wording": "Scammers may rush you. Practise pausing and checking independently.",
+      "sources": [
+        "lib/household/plan-safety-copy.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "The code word and family-calls actions. Astra B38 J04-I7 proposed words, in place of the unverified \"makes a fake easy to check\" and \"make a copied voice easy to check\". lib/household/plan.ts. Group plan-safety, closed: the plan reads exactly as before. tests/household/plan-safety.test.ts.",
+      "scope": "Member dashboard and household page, household plan steps. Fixed words only.",
+      "owner": "KW-352/plan-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-360",
+      "wording": "Money taken? Contact your bank immediately. Secure affected accounts. Report what happened. You don’t need to collect evidence first.",
+      "sources": [
+        "lib/household/plan-safety-copy.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "\"Read the first-hour steps once\". Astra B38 J04-B5 proposed words, after the signed 999 line (CLM-421-001), in place of \"you'll know the order: bank, accounts, evidence, report\". Leaves out Astra's image line: this action is about scams. lib/household/plan.ts. Group plan-safety, closed: the plan reads exactly as before. tests/household/plan-safety.test.ts.",
+      "scope": "Member dashboard and household page, household plan steps. Fixed words only.",
+      "owner": "KW-352/plan-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
       "id": "CLM-417-001",
       "wording": "Add the apps your child uses. If we have a guide, it will appear here at the top.",
       "sources": [
