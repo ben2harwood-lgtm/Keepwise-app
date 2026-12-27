@@ -127,8 +127,9 @@ export function answersAreFor(child: number, choices: FirstPhoneChoices, store =
   }
   const stored = storedAnswers();
   if (stored.state !== "kept" || !sameChoices(stored.choices, choices)) return false;
-  if (answersFor().includes(child)) return true;
-  const children = [...answersFor(), child];
+  // Saving looks at the kept record itself: a name this tab only remembers still has to be saved.
+  if ((store ? stored.children : answersFor()).includes(child)) return true;
+  const children = [...new Set([...answersFor(), child])];
   if (!store) { namedHere = { raw: stored.raw, children }; return true; }
   try { window.localStorage.setItem(STORAGE_KEY, serialiseKeptChoices(stored.choices, children)); }
   catch { namedHere = { raw: stored.raw, children }; }

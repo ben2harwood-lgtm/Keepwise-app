@@ -359,4 +359,15 @@ describe("saves and answers that change while a page is open (fresh review, 27 D
     expect(kept()).toMatchObject({ choices: { ageBand: "15-16" } });
     expect(kept().children).toBeUndefined();
   });
+
+  it("saves whose the answers are with the kept answers, so nobody is asked again after a reload", async () => {
+    answers("11-12", []); walk();
+    steps().onToggle(first, true); await settle();
+    expect(kept().children).toEqual([1]);
+
+    hooks.slots = []; hooks.effects = []; data.clear();
+    answers("13-14", []); ticks(2, { 1: { [first]: tick } }); walk();
+    (walk().props as unknown as { onConfirm: () => void }).onConfirm(); await settle();
+    expect(kept().children).toEqual([2]);
+  });
 });
