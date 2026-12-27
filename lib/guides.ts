@@ -30,17 +30,20 @@ export interface Guide extends ContentDoc {
   /** Browser tab, link-preview and calendar-reminder title, when the page heading could give away a watched child
    * (Astra roll-11 Q04 J01-1). The page heading stays `title`. */
   tabTitle?: string;
+  /** The meta description, when the summary could give away a watched child (shown in link previews). */
+  metaDescription?: string;
 }
 
 const GUIDES_DIR = path.join(process.cwd(), "content", "guides");
 
-function extras(slug: string): Pick<Guide, "kind" | "areaSlug" | "sourceLinks" | "deviceTest" | "tabTitle"> {
+function extras(slug: string): Pick<Guide, "kind" | "areaSlug" | "sourceLinks" | "deviceTest" | "tabTitle" | "metaDescription"> {
   const file = path.join(GUIDES_DIR, `${slug}.mdx`);
   const data = fs.existsSync(file) ? parseFrontmatter(fs.readFileSync(file, "utf8")).data : {};
   const links = Array.isArray(data.sourceLinks) ? data.sourceLinks : [];
   return {
     kind: typeof data.kind === "string" ? data.kind : "Guide",
     tabTitle: typeof data.tabTitle === "string" && data.tabTitle.trim() ? data.tabTitle.trim() : undefined,
+    metaDescription: typeof data.metaDescription === "string" && data.metaDescription.trim() ? data.metaDescription.trim() : undefined,
     areaSlug: typeof data.area === "string" ? data.area : "",
     deviceTest: readRecord<NonNullable<Guide["deviceTest"]>>(data.deviceTest, {
       date: validDay, device: text(100), record: text(500),
@@ -66,6 +69,9 @@ export function getGuides(): Guide[] {
 
 /** The title for the browser tab, link previews and calendar reminders. */
 export const guideTabTitle = (guide: Guide) => guide.tabTitle ?? guide.title;
+
+/** The meta description for link previews and search. */
+export const guideMetaDescription = (guide: Guide) => guide.metaDescription ?? guide.summary;
 
 export function getGuide(slug: string): Guide | undefined {
   return getGuides().find((g) => g.slug === slug);

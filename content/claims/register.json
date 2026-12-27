@@ -49648,6 +49648,24 @@
       "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
       "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-985",
+      "wording": "Steps for parents on pictures and apps, with official help links.",
+      "sources": [
+        "content/guides/ai-photo-apps.mdx",
+        "content/guides/picture-help.mdx"
+      ],
+      "surfaces": [
+        "/guides/ai-photo-apps",
+        "/guides/picture-help"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 27 Dec 2026: neutral meta description (frontmatter metaDescription) so a shared link's preview can't give away a watched child, following Astra roll-11 Q04 J01-1. Needs Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "Meta description (link previews and search) of these two guides only. The summary shown on the page is unchanged.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "The guides' addresses or descriptions change again, or Ben's sign-off changes the words."
     }
   ]
 }

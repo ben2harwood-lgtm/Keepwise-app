@@ -1,10 +1,21 @@
 import fs from "node:fs";
 import path from "node:path";
 import { NextRequest } from "next/server";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { serve } from "../../middleware";
 import { RENAMED_GUIDES } from "../../lib/guide-renames";
-import { getGuide, guideTabTitle } from "../../lib/guides";
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { getGuide, guideMetaDescription, guideTabTitle } from "../../lib/guides";
+import { SHARE_METADATA } from "../../lib/search";
+import { generateMetadata } from "../../app/guides/[slug]/page";
+import { GuidePage } from "../../components/guides/GuidePage";
+
+// The live address, as tests/search-go-live.test.tsx sets it, so the search tags can switch on.
+vi.mock("../../lib/brand", async (importOriginal) => {
+  const { brand } = await importOriginal<typeof import("../../lib/brand")>();
+  return { brand: { ...brand, url: "https://keepwise.uk" } };
+});
 
 // Astra roll-11 Q04 J01-1: the address and tab title of these two guides could give away a watched child.
 describe("renamed guides", () => {
@@ -34,5 +45,33 @@ describe("renamed guides", () => {
   it("leaves other guides' tab titles as their headings", () => {
     const guide = getGuide("cyberbullying")!;
     expect(guideTabTitle(guide)).toBe(guide.title);
+  });
+
+  afterEach(() => { vi.unstubAllEnvs(); });
+
+  // A shared link's preview and the page head mustn't name the subject either (coordinator, 27 Dec, after Q04 J01-1).
+  const subject = /nudif|deepfake|fake|nude|sexual|image|blackmail|abuse/i;
+  it.each(["ai-photo-apps", "picture-help"])("%s has a neutral title, description, share card and structured data", async (slug) => {
+    const guide = getGuide(slug)!;
+    expect(guideMetaDescription(guide)).toBe("Steps for parents on pictures and apps, with official help links.");
+    expect(guide.summary).not.toBe(guideMetaDescription(guide));
+    // With search switched on the page carries its share card, canonical link and structured data.
+    vi.stubEnv("KEEPWISE_RELEASE", "r1");
+    vi.stubEnv("KEEPWISE_SEARCH_LIVE", "1");
+    const meta = await generateMetadata({ params: Promise.resolve({ slug }) });
+    expect(meta.openGraph).toBeTruthy();
+    // The site-wide share card from the layout is merged under the page's own tags.
+    expect(JSON.stringify({ ...SHARE_METADATA, ...meta })).not.toMatch(subject);
+    expect(meta.title).toBe(guideTabTitle(guide));
+    expect(meta.description).toBe(guideMetaDescription(guide));
+    const html = renderToStaticMarkup(React.createElement(GuidePage, { guide, showFreshness: false }));
+    const ld = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+    expect(ld.length).toBeGreaterThan(0);
+    for (const block of ld) expect(block).not.toMatch(subject);
+  });
+
+  it("keeps the summary as the description for other guides", () => {
+    const guide = getGuide("cyberbullying")!;
+    expect(guideMetaDescription(guide)).toBe(guide.summary);
   });
 });
