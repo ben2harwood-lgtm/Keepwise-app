@@ -54261,7 +54261,7 @@
     },
     {
       "id": "CLM-8841",
-      "wording": "Bank worries? After a landline call, use another phone or wait at least 10 to 15 minutes. Call 159 or the number on your bank card.",
+      "wording": "Bank worries? Hang up on the scammer. Use a different phone if you can, because the scammer may still be on the landline. Don’t wait to call 999. If you must call your bank on the same landline, wait at least 10 to 15 minutes after hanging up. Call 159 or the number on your bank card.",
       "sources": ["components/free-tools/CodeWordBuilder.tsx"],
       "surfaces": ["/code-word"],
       "kind": "boundary",
@@ -55173,19 +55173,7 @@
     },
     {
       "id": "CLM-8932",
-      "wording": "On phones running Android 14 or later, you can add up to 100 approved contacts and limit calls and texts to them in supported apps, including Google Dialer and Google Messages. Other apps may still let your child contact anyone.",
-      "sources": ["lib/first-phone/facts.ts"],
-      "surfaces": ["/start", "/plan", "/sample"],
-      "kind": "sources",
-      "evidence": "docs/launch/research/first-phone-facts-2026-11-11.md, checked again 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening.",
-      "owner": "KW-PUBLIC-LINES",
-      "status": "pending-ben",
-      "withdrawWhen": "The source, the maker's instructions or what the site does changes."
-    },
-    {
-      "id": "CLM-8933",
-      "wording": "Someone you approved can still add another person to a call.",
+      "wording": "On Android 14 or later, Family Link can limit one-to-one calls in Google Dialer and texts in Google Messages to up to 100 approved contacts. An approved caller can still add someone else to a call. Anyone can leave voicemail. Other apps may still allow contact with anyone.",
       "sources": ["lib/first-phone/facts.ts"],
       "surfaces": ["/start", "/plan", "/sample"],
       "kind": "sources",
@@ -56344,7 +56332,7 @@
     },
     {
       "id": "CLM-499-078",
-      "wording": "Call 999 now if anyone is in immediate danger or a serious crime is happening or has just happened. If you suspect abuse, blackmail or sexual pressure and it’s not an emergency, call 101 now.",
+      "wording": "Also call 999 now if a serious crime is happening or has just happened. If you suspect abuse, blackmail or sexual pressure and it’s not an emergency, call the police on 101 now. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
       "sources": ["components/MemberPractice.tsx"],
       "surfaces": ["/library"],
       "kind": "boundary",
@@ -61858,7 +61846,7 @@
     },
     {
       "id": "CLM-499-538",
-      "wording": "Call 999 if anyone is in immediate danger or someone is threatening violence. Otherwise contact the police on 101 or children’s social services now.",
+      "wording": "Also call 999 if the abuse is happening now. Otherwise contact the police on 101 or children’s social services now.",
       "sources": ["lib/member/data/conversations.json"],
       "surfaces": ["/library/practice"],
       "kind": "boundary",
@@ -63250,20 +63238,7 @@
     },
     {
       "id": "CLM-499-654",
-      "wording": "First back up everything you want to keep. Check your photos, contacts and other files are on the new device.",
-      "lines": ["Once any phone number you’re keeping has moved, check banking and sign-in codes work on the new device too."],
-      "sources": ["lib/programmes/catalogue.ts"],
-      "surfaces": ["/library/programmes"],
-      "kind": "boundary",
-      "evidence": "Words from the outside check B19, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "Members' pages and the steps they share, before sign-in opens.",
-      "owner": "KW-MEMBER-LINES",
-      "status": "pending-ben",
-      "withdrawWhen": "The source, the maker's instructions or what the site does changes."
-    },
-    {
-      "id": "CLM-499-655",
-      "wording": "Move your phone number over if you need to.",
+      "wording": "First back up everything you want to keep. Check your photos, contacts and other files on the new device, including copies from any memory card. Before opening the SIM tray, follow the maker’s steps to decrypt any memory card if needed and eject it in Settings.",
       "sources": ["lib/programmes/catalogue.ts"],
       "surfaces": ["/library/programmes"],
       "kind": "boundary",
@@ -63275,7 +63250,7 @@
     },
     {
       "id": "CLM-499-656",
-      "wording": "Take out any physical SIM. If there’s a memory card, first check you can open its files elsewhere. Follow the maker’s steps to decrypt it if needed, eject it in Settings and take it out.",
+      "wording": "Take out any memory card. Move any phone numbers you’re keeping. Check banking and sign-in codes work on the new device before continuing. Take out any physical SIM left in the old device.",
       "sources": ["lib/programmes/catalogue.ts"],
       "surfaces": ["/library/programmes"],
       "kind": "boundary",

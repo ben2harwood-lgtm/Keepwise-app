@@ -154,9 +154,8 @@ function newDevice(context: Context): ProgrammeStep[] {
     title: "Clear the old device before it’s passed on or sold",
     why: "A phone, tablet or computer that changes hands still signed in can open someone’s email, photos and payments.",
     steps: [
-      "First back up everything you want to keep. Check your photos, contacts and other files are on the new device.",
-      "Move your phone number over if you need to. Once any phone number you’re keeping has moved, check banking and sign-in codes work on the new device too.",
-      "Take out any physical SIM. If there’s a memory card, first check you can open its files elsewhere. Follow the maker’s steps to decrypt it if needed, eject it in Settings and take it out.",
+      "First back up everything you want to keep. Check your photos, contacts and other files on the new device, including copies from any memory card. Before opening the SIM tray, follow the maker’s steps to decrypt any memory card if needed and eject it in Settings.",
+      "Take out any memory card. Move any phone numbers you’re keeping. Check banking and sign-in codes work on the new device before continuing. Take out any physical SIM left in the old device.",
       "On the device you’re handing over, turn off Stolen Device Protection first if it’s an iPhone and that setting is on. Turn off Find My on Apple devices. Sign out of your accounts. On Android, remove your Google accounts from the old device in Settings.",
       "If a number you’re keeping hasn’t moved successfully, stop and contact your network. Then follow the maker’s steps to erase the old device, including all your eSIMs on it. It should restart at the welcome screen.",
       "On an iPhone: Settings, General, Transfer or Reset iPhone, Erase All Content and Settings. On a Google Pixel: Settings, System, Reset options, Erase all data (factory reset).",

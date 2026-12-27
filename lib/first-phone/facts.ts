@@ -1110,7 +1110,7 @@ const androidSteps: Step[] = [
     id: "android-contacts",
     title: "Choose who your child can contact",
     // B6-Android
-    whatItIsFor: "On phones running Android 14 or later, you can add up to 100 approved contacts and limit calls and texts to them in supported apps, including Google Dialer and Google Messages. Other apps may still let your child contact anyone. Someone you approved can still add another person to a call.",
+    whatItIsFor: "On Android 14 or later, Family Link can limit one-to-one calls in Google Dialer and texts in Google Messages to up to 100 approved contacts. An approved caller can still add someone else to a call. Anyone can leave voicemail. Other apps may still allow contact with anyone.",
     how: [
       // B6-Android path (the page says: on the parent's Android device)
       "Family Link > select child > Controls > Contacts, calls & text > Get started or Add contacts. Google's page gives this step for the parent's Android device.",
