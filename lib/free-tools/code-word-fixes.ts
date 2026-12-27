@@ -80,12 +80,12 @@ export const CODE_WORD_FIXES = {
   /** The "keep him talking" answer, split the same way (Astra R41 J01-8). */
   KEEP_TALKING: {
     lead: "Questions buy the caller time to build pressure, and a cloned voice can be convincing. Ending the call takes the pressure off.",
-    callBack: "Then call back on a number you already have.",
+    callBack: "Then ring back on a number you already have.",
   },
   /** Step 2's explanation, split the same way (Astra R41 J01-8). */
   RULE_WHY: {
     lead: "A voice can be copied from a few seconds of video, and a word can be overheard or said under pressure. So the rule is the same every time: hang up.",
-    callBack: "Then call back on a number you already have saved. Not the number that called you, and not one they give you.",
+    callBack: "Then ring back on a number you already have saved, never the number that called you or one they give you.",
   },
   /** It works both ways (B35 J01-B5), split the same way (Astra R41 J01-8). */
   MESSAGE: {
