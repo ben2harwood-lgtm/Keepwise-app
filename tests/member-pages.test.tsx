@@ -119,6 +119,15 @@ describe("course and fictional practice interactions", () => {
       expect(html).not.toMatch(/correct answer|\d+\s*\/\s*\d+|well done|points earned/i);
     }
   });
+  it("shows real help on all 30 conversations before anyone chooses, with 999 first", () => {
+    for (const item of getConversations()) for (const selected of [undefined, "0", "1"]) {
+      const markup = renderToStaticMarkup(<MemberPracticeView conversation={item} selected={selected} onChoose={() => {}} />);
+      const help = markup.slice(markup.indexOf("If it turns out to be real"));
+      expect(help).toContain("call 999 now");
+      expect(help.indexOf("999")).toBeLessThan(help.indexOf("<a "));
+      for (const part of ["Don’t promise to keep it secret", "101", "frightened of someone at home", 'href="tel:08001111"', 'href="/emergency"']) expect(help).toContain(part);
+    }
+  });
   it("native opening controls choose both branches and no reply is shown before choosing", () => {
     const conversation = getConversations()[0]; let selected: string | undefined;
     const tree = () => MemberPracticeView({ conversation, selected, onChoose: (branch) => { selected = branch; } });
