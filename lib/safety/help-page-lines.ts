@@ -10,6 +10,9 @@ export const helpPageLinesHeld = (): boolean => true;
 /** Shared by both pages. */
 const STILL_HAPPENING = "Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. Don't hand anything over. Use a different phone if you can, because the scammer may still be on the landline. If the scam is still happening and it isn't an emergency, call the police on 101.";
 const NI_POLICE = "In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss.";
+const SCOTLAND = "If you live in Scotland or it happened there, call Police Scotland on 101 from Scotland or 0300 426 0101 from elsewhere in the UK.";
+/** Ben signed the earlier wording, which missed someone who has a mobile but rings the bank on the same landline. */
+const LANDLINE = "If you use the landline they rang, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes after hanging up, because the line can stay connected to the scammer.";
 const NI_101 = "In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.";
 
 /** Who each domestic abuse line is for matters: a man or a child sent to the wrong one may be turned away. */
@@ -41,6 +44,8 @@ export const EMERGENCY_LINES = {
   ABUSE_LINES,
   SCAM_SCREEN: "Can someone see or control your screen, or did you install an app they told you to? Disconnect that device from the internet now.",
   STILL_HAPPENING,
+  SCAM_PHONE: `On a call with them? Hang up, and use a different phone for your bank if you can. ${LANDLINE}`,
+  SCOTLAND,
   NI_POLICE,
   HARM_FIRST: "If someone is threatening a child, or may be abusing one, contact the police first: 999 if anyone is in immediate danger, 101 if not. Have you come across what looks like a sexual picture or video of a child? Don't open, save or share it. If you already know the public web address, report it to the Internet Watch Foundation at iwf.org.uk/report. Don't search for it or open it to find the address. If you don't have the address, report the account in the app. You can still tell the police without a link or a copy.",
   HARM_OTHER: "For anything else, report it to the platform first.",
@@ -61,12 +66,14 @@ export const FIRST_HOUR_LINES = {
   PAID_BY_CARD: "Paid by card? Call your card provider in the same way.",
   WATCHED,
   ABUSE_LINES,
+  LANDLINE,
+  SCOTLAND,
   EMAIL_FIRST: "Once you've dealt with the bank, secure your email first, because it can be used to reset many other accounts. Then banking, then anything that uses the same password. Turn on 2-step verification wherever you can.",
   DONT_REOPEN: "Don't reopen links, attachments or pictures to collect evidence.",
   NI_POLICE,
   NI_101,
   OUTCOME: "We can't tell you whether you'll get money back. Your bank has to look at your claim, and you can challenge its answer.",
-  TRANSFER: "Since 7 October 2024, UK banks and payment firms have had to reimburse many victims of these scams when the money went by Faster Payments or CHAPS to someone else's UK account, up to £85,000 per claim. Report it straight away. For these reimbursement rules, the deadline is 13 months after the last payment in the claim. They can take off up to £100, and they can refuse in a few cases, such as gross negligence, which is a high bar. Tell your bank if your circumstances made you vulnerable. If that made it significantly harder to protect yourself from this scam when you paid, they can't take off the £100 or refuse because of gross negligence. A dispute with a genuine business isn't covered.",
+  TRANSFER: "Since 7 October 2024, UK banks and payment firms have had to reimburse many victims of these scams when the money went by Faster Payments or CHAPS to someone else's UK account, up to £85,000 per claim. Report it straight away. For these reimbursement rules, the deadline is 13 months after the last payment in the claim. They can take off up to £100, and they can refuse in a few cases, such as gross negligence, which is a high bar. Tell your bank if your circumstances made you vulnerable. For eligible UK bank transfers, if that made it significantly harder to protect yourself from this scam when you paid, your bank can't deduct any excess (up to £100) or refuse your claim because of gross negligence. A dispute with a genuine business isn't covered.",
   CARD: "Ask your card provider about a chargeback straight away, because there are time limits. If you paid at least part of it on a credit card and the item's cash price was more than £100 and no more than £30,000, Section 75 of the Consumer Credit Act may also help if what you bought never came or wasn't as described.",
   NOT_AGREED: "Different rules apply. Tell your bank straight away that the payment was taken without your permission. Normally you must report it within 13 months of the money leaving your account. If your bank didn't make the required payment information available, tell them even if it's later. It usually has to refund you.",
   OTHER_MONEY: "The rules above usually don't cover these, but report it anyway, and act fast. Contact your bank straight away. If you used a genuine cryptocurrency exchange, contact it through its official website or app. Don't contact the suspected scammer again. For a gift card, contact the card company, using its official details, and ask if it can freeze what's left.",
@@ -85,9 +92,10 @@ export const FIRST_HOUR_LINES = {
   THEFT_REPORT: "For a theft that isn't an emergency, call 101 or report it on your police force's website. Don't go to a place shown on the map yourself.",
   // The easy-read version.
   EASY_DISCONNECT: "Can they see or control your phone or computer? Did you install an app they asked you to use? If the answer to either is yes, and nobody who might hurt you is watching the device, disconnect it from the internet now. Turn off its Wi-Fi and mobile data, or unplug its network cable.",
-  EASY_COLLECT: "Is the scammer there now? Is someone coming to collect cash, a card or valuables? Phone 999 now. Do not give them anything.",
+  EASY_COLLECT: "Is the scammer there now? Is someone coming to collect cash, a card or valuables? If you said yes to either question, phone 999 now. Do not give them anything.",
   EASY_WATCHED: "Could someone who hurts you or controls you see this phone or computer? If yes, do not change anything yet. Use a phone or computer they can't check. Get domestic abuse advice first.",
   EASY_IMAGE: "Never open, screenshot, record, save or send a nude or sexual picture or video of anyone who may have been under 18. Not even as proof.",
+  EASY_SCOTLAND: "If you live in Scotland, or it happened there, phone Police Scotland. In Scotland, phone 101. Anywhere else in the UK, phone 0300 426 0101.",
   EASY_NI: "Northern Ireland: phone the police on 101 if any of these is true. It happened in the last 24 hours. You know who did it and they live in Northern Ireland. The person may be vulnerable because of their age, health or need for care or support. The police could save evidence, stop a payment or help get money back quickly. On Tesco Mobile or giffgaff, phone 028 9065 0222, not 101.",
   EASY_7726: "Only forward a scam text to 7726 if it has no pictures or videos. It is free.",
   EASY_REFUND: "Some bank transfers must be refunded. Tell your bank now. You have 13 months at most, counted from your last payment in that scam.",

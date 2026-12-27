@@ -104,7 +104,7 @@ const TEXTS: Record<string, string> = {
 
 /** One of the lines above, word for word, with its phone numbers and official sites made tappable. */
 function Tappable({ line }: { line: string }) {
-  return line.split(/\b(999|(?<!instead of |, not )101|111|116 123|0345 6000 459|0808 808 8000|0800 1111|0808 800 5000|0808 2000 247|0800 027 1234|0808 80 10 800|0808 802 1414|0808 801 0327|0808 168 9111|0800 197 9995|028 9065 0222|07860 077333|07401 288595|85258|check its website|StopNCII|Take It Down|victimsupport\.org\.uk|dsahelpline\.org|childline\.org\.uk|Internet Watch Foundation|picture help|bullying help|harmful content help|missing child help|domestic abuse advice)\b/).map((part, i) => {
+  return line.split(/\b(999|(?<!instead of |, not )101|111|116 123|0345 6000 459|0808 808 8000|0800 1111|0808 800 5000|0808 2000 247|0800 027 1234|0808 80 10 800|0808 802 1414|0808 801 0327|0808 168 9111|0800 197 9995|028 9065 0222|0300 426 0101|07860 077333|07401 288595|85258|check its website|StopNCII|Take It Down|victimsupport\.org\.uk|dsahelpline\.org|childline\.org\.uk|Internet Watch Foundation|picture help|bullying help|harmful content help|missing child help|domestic abuse advice)\b/).map((part, i) => {
     if (i % 2 === 0) return part;
     if (TEXTS[part]) return <a key={i} className={styles.tel} href={TEXTS[part]}>{part}</a>;
     return LINKS[part] ? <a key={i} href={LINKS[part]}>{part}</a> : <Tel key={i} n={part} />;
@@ -335,7 +335,7 @@ export default function EmergencyPage() {
                 <p id="abuse-lines"><Tappable line={NEW.ABUSE_LINES} /></p>
               </>}
               <p>{COPY.SCAM_SCREEN}</p>
-              <p>{COPY.SCAM_PHONE}</p>
+              <p>{fixed ? NEW.SCAM_PHONE : COPY.SCAM_PHONE}</p>
               <p>
                 <strong>{COPY.SCAM_BANK}</strong>
               </p>
@@ -345,8 +345,8 @@ export default function EmergencyPage() {
                 <a href="https://www.reportfraud.police.uk/">
                   Report Fraud (formerly Action Fraud)
                 </a>{" "}
-                · <Tel n="0300 123 2040" /> (England, Wales, Northern Ireland). In Scotland,
-                report to Police Scotland on <Tel n="101" />.
+                · <Tel n="0300 123 2040" /> (England, Wales, Northern Ireland).{" "}
+                {fixed ? <Tappable line={NEW.SCOTLAND} /> : <>In Scotland, report to Police Scotland on <Tel n="101" />.</>}
               </p>
               {fixed && <p><Tappable line={NEW.NI_POLICE} /></p>}
               <p>
@@ -451,7 +451,7 @@ export default function EmergencyPage() {
                 {/* Only the sign language site is a link. A tap on 999 would start a voice call, and this is for people who can't make one. */}
                 <p>
                   {HOME_ABUSE_HELP.BSL.split("999bsl.co.uk")[0]}<a href={LINKS["999bsl.co.uk"]}>999bsl.co.uk</a>
-                  {HOME_ABUSE_HELP.BSL.split("999bsl.co.uk")[1]}
+                  {HOME_ABUSE_HELP.BSL.split("999bsl.co.uk").slice(1).join("999bsl.co.uk")}
                 </p>
                 <p>{HOME_ABUSE_HELP.RELAY}</p>
                 <p>{HOME_ABUSE_HELP.TEXT_999}</p>

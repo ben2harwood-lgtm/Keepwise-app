@@ -48,14 +48,14 @@ test(`the whole top instruction calls 999 and every number has a service name ($
   const next = name === "held" || !held;
   assert.match(help, next ? /class="band"><a href="tel:999"[^>]*>If anyone is in immediate danger or someone is threatening violence, call 999 now\.<\/a>/
     : /class="band"><a href="tel:999"[^>]*>If a child is in immediate danger, call 999 now\.<\/a>/);
-  const names = { 999: "emergency services", 101: "police", "03001232040": "Report Fraud",
+  const names = { 999: "emergency services", 101: "police", "03001232040": "Report Fraud", "03004260101": "Police Scotland",
     "02890650222": "police in Northern Ireland", "08001979995": "Regional Emergency Social Work Service", "08001111": "Childline", 85258: "Shout", 116123: "Samaritans", "08088005000": "NSPCC", 111: "NHS", "08088088000": "Lifeline",
     "08082000247": "National Domestic Abuse", "08081689111": "Victim Support", "08000271234": "Scottish domestic abuse", "08088010800": "Welsh domestic abuse", "08088021414": "Northern Ireland domestic abuse", "03456000459": "Revenge Porn Helpline" };
   const contact = /<a href="(?:tel|sms):(\d+)[^"]*"([^>]*)>([^<]+)<\/a>/g;
   // Count each service once per incident, then check every action including both renewed calls.
   const links = help.split('<section class="card">').flatMap(section =>
     [...new Set([...section.matchAll(contact)].map(match => match[1]))]);
-  assert.equal(links.length, next ? 45 : 19);
+  assert.equal(links.length, next ? 46 : 19);
   const actions = [...help.matchAll(contact)];
   assert.deepEqual(actions.map(match => match[1]), next ? [
     "999", "02890650222",
@@ -65,7 +65,7 @@ test(`the whole top instruction calls 999 and every number has a service name ($
     "999", "999", "08001111", "999", "101", "101", "101", "101", "999", "101", "101", "101", "999", // A picture.
     "999", "999", "08001111", "101", "999", "101", "101", "999", "08001111", "08088005000", // Bullying.
     "999", "08001111", "999", "101",
-    "999", "101", "08082000247", "08081689111", "08000271234", "08088010800", "08088021414", "08001111", "03001232040", "101", "101", // A scam.
+    "999", "101", "08082000247", "08081689111", "08000271234", "08088010800", "08088021414", "08001111", "03001232040", "101", "03004260101", "101", // A scam.
     "999", "101",
     "999", "999", "111", "08088088000", "08001111", "85258", "116123",
     "999", "101", "999", "101", "101", "999",

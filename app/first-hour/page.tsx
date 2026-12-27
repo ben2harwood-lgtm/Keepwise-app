@@ -140,7 +140,7 @@ export default function FirstHourPage() {
 
           <Step n={2} id="bank" title="Call your bank">
             {/* The landline warning goes above the bank's number once the corrections are on (Astra A09 J01-22). */}
-            {fixed && <p className={styles.doFirst}>{COPY.LANDLINE}</p>}
+            {fixed && <p className={styles.doFirst}>{NEW.LANDLINE}</p>}
             <p className={styles.doFirst}><Line text={COPY.CALL_BANK} /></p>
             {!fixed && <p>{COPY.LANDLINE}</p>}
             <p>{COPY.ABOUT_159}</p>
@@ -188,7 +188,7 @@ export default function FirstHourPage() {
                 <strong>England, Wales and Northern Ireland:</strong> <a href="https://www.reportfraud.police.uk/">Report Fraud</a> online, or call <Tel n="0300 123 2040" />.
               </li>
               <li>
-                <strong>Scotland:</strong> call Police Scotland on <Tel n="101" />.
+                <strong>Scotland:</strong> {fixed ? <Line text={NEW.SCOTLAND} /> : <>call Police Scotland on <Tel n="101" />.</>}
               </li>
               {fixed && <li><Line text={NEW.NI_POLICE} /> <Line text={NEW.NI_101} /></li>}
               <li><strong>{fixed ? NEW.IMAGE_WARNING : IMAGE_WARNING}</strong> Only forward messages that contain text alone.</li>
@@ -269,7 +269,7 @@ export default function FirstHourPage() {
             <ImmediateSteps
               titles={[STEPS[0].title, STEPS[1].title, STEPS[2].title]}
               disconnect={fixed ? NEW.EASY_DISCONNECT : precautions.disconnect}
-              bank={<>{fixed && <li>{COPY.LANDLINE}</li>}<li><Line text={COPY.CALL_BANK} /></li>{!fixed && <li>{COPY.LANDLINE}</li>}<li>{COPY.ABOUT_159}</li></>}
+              bank={<>{fixed && <li>{NEW.LANDLINE}</li>}<li><Line text={COPY.CALL_BANK} /></li>{!fixed && <li>{COPY.LANDLINE}</li>}<li>{COPY.ABOUT_159}</li></>}
               first={fixed && <><li><strong><Line text={NEW.EASY_COLLECT} /></strong></li><li>{NEW.EASY_WATCHED}</li><li><Line text={NEW.ABUSE_LINES} /></li></>}
               beforePasswords={precautions.beforePasswords}
             />
@@ -282,7 +282,7 @@ export default function FirstHourPage() {
             <h3>5. {STEPS[4].title}</h3>
             <ul>
               <li><Line text="England, Wales and Northern Ireland: Report Fraud. Phone 0300 123 2040." /></li>
-              <li><Line text="Scotland: phone Police Scotland on 101." /></li>
+              <li><Line text={fixed ? NEW.EASY_SCOTLAND : "Scotland: phone Police Scotland on 101."} /></li>
               {fixed && <li><Line text={NEW.EASY_NI} /></li>}
               <li>{fixed ? NEW.EASY_7726 : "Only forward messages that contain text alone. Forward scam texts to 7726. It is free."}</li>
             </ul>

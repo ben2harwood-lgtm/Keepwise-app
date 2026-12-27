@@ -23,7 +23,9 @@ const CALL = ["999", "101", "111", "159", "116 123", "0300 123 2040", "0345 6000
   // The abuse at home card, held in lib/safety/home-abuse-help.ts.
   "0808 2000 247", "0808 168 9111", "0800 027 1234", "0808 80 10 800", "0808 802 1414", "0808 801 0327",
   // The corrections held in lib/safety/help-page-lines.ts: 101 in Northern Ireland from two networks, and social work there at night.
-  "028 9065 0222", "0800 197 9995"];
+  "028 9065 0222", "0800 197 9995",
+  // Police Scotland from the rest of the UK: scotland.police.uk/contact-us/non-emergencies, checked 27 December 2026.
+  "0300 426 0101"];
 
 /** Which service owns which number, and the pages that must show them side by side. */
 const SERVICES = [

@@ -33,7 +33,7 @@ describe("help for abuse at home", () => {
         "On a mobile, press 55 when you're asked to, or the call may be ended. On a landline, stay on the line. 55 only works on a mobile.",
         "Pressing 55 doesn't tell the police where you are. Say where you need help only if nobody who might hurt you can hear.",
         "Leaving this page doesn't erase your browser history, and Back may still bring you here. Calls, texts and chats can leave traces too. If you can, use a device the other person can't use or check.",
-        "Deaf, hard of hearing or have a speech impairment? If you're Deaf and use British Sign Language, make a video call with the 999 BSL app or at 999bsl.co.uk. You don't need to register.",
+        "Deaf, hard of hearing or have a speech impairment? If you're Deaf and use British Sign Language, make a video call with the 999 BSL app or at 999bsl.co.uk. You don't need to register. If the app doesn't work, try 999bsl.co.uk. If neither works, use the next steps straight away.",
         "If you've set up Relay UK, tap 999 in the app and confirm, or dial 18000 on your phone. Tap Join when you're asked.",
         "Only text 999 if you have no other option and your mobile is already registered. Say which service you need, what's happening and exactly where you are. A delivery report isn't a reply, so don't assume help is coming until they confirm it. No reply after a couple of minutes? If you've set up Relay UK or have a textphone, dial 18000. Otherwise, ask someone you trust to call 999 if you can.",
         "For free help at any time of day:",

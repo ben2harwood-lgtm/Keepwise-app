@@ -52599,7 +52599,7 @@
     {
       "id": "CLM-423-105",
       "wording": "Deaf, hard of hearing or have a speech impairment?",
-      "lines": ["Deaf, hard of hearing or have a speech impairment?", "If you're Deaf and use British Sign Language, make a video call with the 999 BSL app or at 999bsl.co.uk.", "You don't need to register."],
+      "lines": ["Deaf, hard of hearing or have a speech impairment?", "If you're Deaf and use British Sign Language, make a video call with the 999 BSL app or at 999bsl.co.uk.", "If the app doesn't work, try 999bsl.co.uk.", "If neither works, use the next steps straight away.", "You don't need to register."],
       "sources": ["lib/safety/home-abuse-help.ts"],
       "surfaces": ["/emergency"],
       "kind": "boundary",
@@ -52973,7 +52973,7 @@
     {
       "id": "CLM-423-135",
       "wording": "Since 7 October 2024, UK banks and payment firms have had to reimburse many victims of these scams when the money went by Faster Payments or CHAPS to someone else's UK account, up to £85,000 per claim.",
-      "lines": ["Since 7 October 2024, UK banks and payment firms have had to reimburse many victims of these scams when the money went by Faster Payments or CHAPS to someone else's UK account, up to £85,000 per claim.", "Report it straight away.", "For these reimbursement rules, the deadline is 13 months after the last payment in the claim.", "Tell your bank if your circumstances made you vulnerable.", "If that made it significantly harder to protect yourself from this scam when you paid, they can't take off the £100 or refuse because of gross negligence.", "A dispute with a genuine business isn't covered."],
+      "lines": ["Since 7 October 2024, UK banks and payment firms have had to reimburse many victims of these scams when the money went by Faster Payments or CHAPS to someone else's UK account, up to £85,000 per claim.", "Report it straight away.", "For these reimbursement rules, the deadline is 13 months after the last payment in the claim.", "Tell your bank if your circumstances made you vulnerable.", "For eligible UK bank transfers, if that made it significantly harder to protect yourself from this scam when you paid, your bank can't deduct any excess (up to £100) or refuse your claim because of gross negligence.", "A dispute with a genuine business isn't covered."],
       "sources": ["lib/safety/help-page-lines.ts"],
       "surfaces": ["/first-hour"],
       "kind": "boundary",
@@ -53202,7 +53202,7 @@
     {
       "id": "CLM-423-153",
       "wording": "Is the scammer there now?",
-      "lines": ["Is the scammer there now?", "Is someone coming to collect cash, a card or valuables?", "Phone 999 now.", "Do not give them anything."],
+      "lines": ["Is the scammer there now?", "Is someone coming to collect cash, a card or valuables?", "If you said yes to either question, phone 999 now.", "Do not give them anything."],
       "sources": ["lib/safety/help-page-lines.ts"],
       "surfaces": ["/first-hour"],
       "kind": "boundary",
@@ -53275,6 +53275,30 @@
       "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
     },
     {
+      "id": "CLM-423-159",
+      "wording": "If you live in Scotland or it happened there, call Police Scotland on 101 from Scotland or 0300 426 0101 from elsewhere in the UK.",
+      "sources": ["lib/safety/help-page-lines.ts"],
+      "surfaces": ["/emergency"],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held, so it shows on no page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line SCOTLAND.",
+      "scope": "Held safety correction.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-160",
+      "wording": "If you use the landline they rang, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes after hanging up, because the line can stay connected to the scammer.",
+      "sources": ["lib/safety/help-page-lines.ts"],
+      "surfaces": ["/first-hour"],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held, so it shows on no page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line LANDLINE.",
+      "scope": "Held safety correction.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
       "id": "CLM-1227-007",
       "wording": "Once you've dealt with the bank, secure your email first, because it can be used to reset many other accounts. Then banking, then anything that uses the same password. Turn on 2-step verification wherever you can.",
       "sources": ["lib/safety/help-page-lines.ts"],
@@ -53329,6 +53353,19 @@
       "surfaces": ["/first-hour"],
       "kind": "boundary",
       "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held, so it shows on no page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line EASY_IMAGE.",
+      "scope": "Held safety correction.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-161",
+      "wording": "If you live in Scotland, or it happened there, phone Police Scotland.",
+      "lines": ["If you live in Scotland, or it happened there, phone Police Scotland.", "In Scotland, phone 101.", "Anywhere else in the UK, phone 0300 426 0101."],
+      "sources": ["lib/safety/help-page-lines.ts"],
+      "surfaces": ["/first-hour"],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held, so it shows on no page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line EASY_SCOTLAND.",
       "scope": "Held safety correction.",
       "owner": "Team 6 Free tools",
       "status": "pending-ben",
@@ -53444,7 +53481,7 @@
     },
     {
       "id": "CLM-1227-018",
-      "wording": "Reporting a scam: if it is still happening and it isn’t an emergency, call the police on 101. If you live in Scotland or it happened there, call Police Scotland on 101. In Northern Ireland, call the police on 101 if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss. Otherwise, in England, Wales or Northern Ireland, report it to Report Fraud at reportfraud.police.uk or on 0300 123 2040.",
+      "wording": "Reporting a scam: if it is still happening, call 999 in an emergency or 101 if it isn’t. If it’s over, and you live in Scotland or it happened there, call Police Scotland on 101 from Scotland or 0300 426 0101 from elsewhere in the UK. In Northern Ireland, call the police on 101 if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss. Otherwise, in England, Wales or Northern Ireland, report it to Report Fraud at reportfraud.police.uk or on 0300 123 2040.",
       "sources": ["lib/safety/printed-pack-lines.ts"],
       "surfaces": ["/library/first-phone/pack"],
       "kind": "boundary",
