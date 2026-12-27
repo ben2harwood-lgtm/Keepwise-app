@@ -8,12 +8,12 @@ import {
   answerDate, changedSpending, CONTACTS, emptySpending, nextSpending, OUTCOMES, parseSpending, SHOPS, spendingAnswered, spendingDone, SPENDING_STEPS, STOP, TALK,
   type SpendingNextId, type SpendingRecord, type SpendingStep,
 } from "../logic/spending";
-import { APPROVED } from "../words";
 import {
-  ADVICE_LINES, SHOP_HELP, SHOP_WORDS, SPENDING, SPENDING_CHECK_INS, SPENDING_CONTACT_WORDS as CONTACT_WORDS, SPENDING_NEXT, SPENDING_OUTCOME_WORDS,
+  ADVICE_LINES, ANSWER_WORDS, SHOP_HELP, SHOP_WORDS, SPENDING, SPENDING_CHECK_INS, SPENDING_CONTACT_WORDS as CONTACT_WORDS, SPENDING_NEXT, SPENDING_OUTCOME_WORDS,
   SPENDING_SOURCES, SPENDING_STEP_WORDS, SPENDING_TALK_WORDS, STOP_WORDS,
 } from "../words-spending";
-import { CheckIns, Choice, ContactForm, DateField, Due, Outside, numbers, P, Tick, type Part } from "./parts";
+import { SHARED } from "../words-shared";
+import { CheckIns, Choice, ContactForm, DateField, Due, Outside, numbers, P, Threats, Tick, type Part } from "./parts";
 import { checkInRow, contactRows, dated, type Plan, type Row } from "./plan";
 import styles from "./path.module.css";
 
@@ -27,7 +27,6 @@ function Stop({ record, change }: SpendingPart) {
       onChange={() => change({ stop: toggled(record.stop, id) })}>{STOP_WORDS[id]}</Tick>)}
     <P>{SPENDING.subscription}</P>
     <P>{SPENDING.settings} <Link href="/guides/game-consoles">Consoles</Link>, <Link href="/guides/first-iphone">iPhone</Link>, <Link href="/guides/first-android">Android</Link>, <Link href="/guides/roblox-chat-and-spending">Roblox</Link>, <Link href="/guides/fortnite-settings">Fortnite</Link>.</P>
-    <P>{SPENDING.notChild}</P>
   </>;
 }
 
@@ -35,7 +34,7 @@ function Refund(part: SpendingPart) {
   const { record, change } = part;
   const help = record.shop && SHOP_HELP[record.shop];
   return <>
-    <Choice legend="Where was it bought?" options={SHOPS} words={SHOP_WORDS} value={record.shop} onChange={(shop) => change({ shop })} />
+    <Choice legend="Which company took the payment? Check the receipt or bank statement if you’re not sure." options={SHOPS} words={SHOP_WORDS} value={record.shop} onChange={(shop) => change({ shop })} />
     {help && <>
       <P>{help.text}</P>
       {"url" in help && <P><Outside href={help.url}>{help.link}</Outside></P>}
@@ -43,7 +42,11 @@ function Refund(part: SpendingPart) {
       <P>{SPENDING.list}</P>
       <P className={styles.warning}>{SPENDING.notBank}</P>
       <P>{SPENDING.noPromise}</P>
-      <ContactForm id="refund" words={CONTACT_WORDS.refund} part={part} />
+      {record.contacts.refund && record.askedShop && record.askedShop !== record.shop && <>
+        <P className={styles.warning}>{SPENDING.otherShop} <strong>{SHOP_WORDS[record.askedShop]}</strong>. {SPENDING.otherShopHow}</P>
+        <button type="button" className="button button-secondary" onClick={() => change({ askedShop: record.shop })}>{SPENDING.sameRequest}</button>
+      </>}
+      <ContactForm id="refund" words={CONTACT_WORDS.refund} max={record.contacts.again?.on} part={part} />
     </>}
   </>;
 }
@@ -54,25 +57,31 @@ function Answer(part: SpendingPart) {
   const asked = contacts.again ?? contacts.refund;
   const answer = answerDate(record);
   return <>
-    {!asked && <P>Add the day you asked for a refund in step 2 to see your dates.</P>}
+    {!asked && !record.settled && <P>Add the date you asked for a refund in step 2 to see when to follow it up.</P>}
     {asked && <>
-      {!outcome && <>
-        <DateField key={`answer-${copy}-${contacts.again ? 2 : 1}`} label="If they gave you a day, put it here" value={record.answerOn} min={asked.on}
+      {!outcome && !record.settled && <>
+        <DateField key={`answer-${copy}-${contacts.again ? 2 : 1}`} label="When did the shop say it would reply?" value={record.answerOn} min={asked.on}
           onChange={(answerOn) => change({ answerOn })} />
-        <Due label="You should hear by" on={answer?.on ?? null} context="Refund answer" />
+        <Due label={ANSWER_WORDS[answer?.from ?? "us"]} on={answer?.on ?? null} context="Refund answer" />
         {answer && answer.from !== "shop" && <P>{answer.from === "us" ? SPENDING.suggested : SPENDING.published}</P>}
       </>}
-      <Choice legend="What did they say?" options={["none", ...OUTCOMES] as const} words={SPENDING_OUTCOME_WORDS} value={outcome ?? "none"}
+      <Choice legend="Has the shop decided whether to refund you?" options={["none", ...OUTCOMES] as const} words={SPENDING_OUTCOME_WORDS} value={outcome ?? "none"}
         onChange={(next) => change({ outcome: next === "none" ? null : next })} />
+    </>}
+    {outcome === "agreed" && !record.settled && <>
+      <P>{SPENDING.agreed}</P>
+      <DateField key={`arrives-${copy}-${contacts.again ? 2 : 1}`} label="When did the shop say the money would arrive?" value={record.arrivesOn} min={asked?.on ?? ""}
+        onChange={(arrivesOn) => change({ arrivesOn })} />
+      <Due label="They said the money would arrive by" on={record.arrivesOn} context="Refund arriving" />
     </>}
     {(outcome === "part" || outcome === "refused" || contacts.again) && <>
       <h4>If you disagree</h4>
       <P>{SPENDING.again}</P>
-      <ContactForm id="again" words={CONTACT_WORDS.again} part={part} />
-      <P>{SPENDING.advice}</P>
-      <ul className={styles.list}>{ADVICE_LINES.map(([who, number, hours]) => <li key={number}>{numbers(`${who}, ${number} (${hours})`)}</li>)}</ul>
+      <ContactForm id="again" words={CONTACT_WORDS.again} min={contacts.refund?.on} part={part} />
       <P>{SPENDING.authorised}</P>
     </>}
+    <P>{SPENDING.advice}</P>
+    <ul className={styles.list}>{ADVICE_LINES.map(([who, number, hours]) => <li key={number}>{numbers(`${who}, ${number} (${hours})`)}</li>)}</ul>
     <Tick checked={record.settled} onChange={() => change({ settled: !record.settled })}>The money part is finished, or I don’t want to take it further.</Tick>
   </>;
 }
@@ -91,17 +100,19 @@ function After({ record, change, today }: SpendingPart) {
 }
 
 function rows(record: SpendingRecord, today: string): Row[] {
+  const answer = answerDate(record);
   return [
-    ["Where it was bought", record.shop && SHOP_WORDS[record.shop]],
+    ["Which company took the payment", (record.askedShop ?? record.shop) && SHOP_WORDS[(record.askedShop ?? record.shop)!]],
     ...contactRows(CONTACTS, record.contacts, CONTACT_WORDS),
-    ["You should hear by", dated(answerDate(record)?.on)],
+    [ANSWER_WORDS[answer?.from ?? "us"], dated(answer?.on)],
     ["What they said", record.outcome && SPENDING_OUTCOME_WORDS[record.outcome]],
+    ["They said the money would arrive by", record.outcome === "agreed" && !record.settled ? dated(record.arrivesOn) : null],
     checkInRow(LOOK_BACK, record.checkIns, (id) => checkInOn(record.startedOn, id), today),
   ];
 }
 
 export const spending: Plan<SpendingRecord, SpendingStep, SpendingNextId> = {
-  problem: "spending", parse: parseSpending, empty: emptySpending, changed: changedSpending, danger: APPROVED.danger, notThis: SPENDING.notThis,
+  problem: "spending", parse: parseSpending, empty: emptySpending, changed: changedSpending, first: <P>{SPENDING.notChild}</P>, notThis: <><Threats /> {SHARED.threatsMoney}</>,
   begin: (startedOn) => ({ startedOn }),
   steps: SPENDING_STEPS, stepWords: SPENDING_STEP_WORDS, done: spendingDone, answered: spendingAnswered, next: nextSpending, nextWords: SPENDING_NEXT,
   bodies: { stop: Stop, refund: Refund, answer: Answer, child: Child, after: After },

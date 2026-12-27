@@ -2,20 +2,23 @@ import type { SpendingContact, SpendingNextId, SpendingRecord, SpendingStep } fr
 
 /** New wording, not yet read by Ben. */
 export const SPENDING = {
-  notThis: "Did someone push your child to spend, ask for gift cards or threaten them? Use the emergency signpost instead.",
-  notChild: "Nobody at home made the payment? Go back and choose “Someone got into an account”.",
+  notChild: "Nobody at home made the payment, or you didn't agree to it? Tell your bank now and secure the account. Go back and choose “Money was sent to a scammer” for the bank's rules, or “Someone got into an account”.",
   calm: "This happens to a lot of families. Many games make it hard to see that the money is real.",
-  ask: "Ask your child to show you how it happened. You'll need the account it was bought on.",
-  noPromise: "We can't tell you whether you'll get the money back. The shop decides. Ask soon, because some have time limits.",
-  say: "Say that a child made the payments without your permission, how old they are, and that you've now turned on limits.",
+  ask: "Ask your child to explain what happened without opening the game. Check the receipt first.",
+  noPromise: "We can't tell you whether you'll get the money back. Your legal rights still apply, whatever the shop's own refund rules say. Ask soon, because there are time limits.",
+  say: "Say that a child made the payments without your permission, how old they are, and which controls you've changed.",
   list: "Ask about each payment. Have the dates and amounts from the order history or your bank app.",
-  notBank: "Ask the shop before you ask your bank to take the money back. A bank dispute can stop the shop giving a refund, and can get the game account closed. Banks have time limits too, so don't wait weeks for the shop.",
-  authorised: "Banks can treat these payments as ones you agreed to, for example if you gave your child the device with your card saved on it. You can still ask the bank to look at it.",
+  notBank: "You can tell your bank straight away that you didn't agree to these payments. Before you ask it to take the money back, ask it how that may affect a refund from the shop or the game account. Banks have time limits too, so don't wait weeks for the shop.",
+  authorised: "Banks can treat these payments as ones you agreed to, for example if you gave your child the device with your card saved on it. That depends on what happened, so you can still ask the bank to look at it.",
   again: "Reply to the answer, or contact the shop's support team. Say why you disagree, and ask for a person to look at it. You can contact the company that makes the game too.",
-  advice: "For free advice on your rights:",
+  advice: "You can get free consumer advice at any stage. The 0300 number costs the same as a call to a normal landline.",
   subscription: "Cancel any subscription your child started. Taking your card off may not stop it.",
   settings: "Settings for each device are in our guides.",
   suggested: "The shop hasn't given a day, so we've suggested a week. Change it if they tell you one.",
+  agreed: "Ask when the money will arrive, and put that day here. A refund can take up to 30 days to show on a card, or longer on a phone bill. When it's there, change your answer above.",
+  otherShop: "Your refund request below, and the dates in step 3, are for",
+  otherShopHow: "If you've made a new request to a different company, press Change below and put in its date. If you only picked the wrong company before, press this button.",
+  sameRequest: "It's the same request",
   published: "That's the longest this shop says it normally takes.",
 } as const;
 export const ADVICE_LINES = [
@@ -30,11 +33,11 @@ export const STOP_WORDS: Record<SpendingRecord["stop"][number], string> = {
 };
 export const SHOP_WORDS: Record<NonNullable<SpendingRecord["shop"]>, string> = {
   apple: "Apple, on an iPhone or iPad", google: "Google Play, on an Android phone or tablet", playstation: "PlayStation", xbox: "Xbox",
-  nintendo: "Nintendo", roblox: "Roblox, on its website", epic: "Epic Games or Fortnite, on a computer", other: "Somewhere else, or I'm not sure",
+  nintendo: "Nintendo", roblox: "Roblox, including some Google Play purchases", epic: "Epic Games or Fortnite", other: "Somewhere else, or I'm not sure",
 };
 export const SHOP_HELP: Record<NonNullable<SpendingRecord["shop"]>, { text: string; link: string; url: string } | { text: string }> = {
   apple: {
-    text: "Sign in with the account it was bought on, choose “I'd like to”, then “Request a refund”. If you run Family Sharing, you can ask for the whole family. Apple says to wait 24 to 48 hours for an update.",
+    text: "Sign in with the account it was bought on, choose “I'd like to”, then “Request a refund”. If you run Family Sharing, you can ask about payments charged to the shared payment method. Apple says to wait 24 to 48 hours for an update.",
     link: "Apple: Report a Problem", url: "https://reportaproblem.apple.com/",
   },
   google: {
@@ -54,16 +57,17 @@ export const SHOP_HELP: Record<NonNullable<SpendingRecord["shop"]>, { text: stri
     link: "Nintendo: refunds", url: "https://www.nintendo.com/en-gb/Support/Purchases-Subscriptions/Refund-Request-for-Downloaded-Game-or-DLC-Wrong-Game-Didn-t-Like-Game-Accidental-Purchase--1379023.html",
   },
   roblox: {
-    text: "Contact Roblox before you ask your bank. If the Robux came through an app shop or a console, ask that shop instead. Roblox says it can close an account that has payments the card holder didn't agree to.",
+    text: "Contact Roblox before you ask your bank to take the money back. If Apple, Microsoft or a console shop took the payment, ask that shop instead. If the statement says Xsolla, ask Xsolla. Roblox says it can close an account that has payments the card holder didn't agree to.",
     link: "Roblox: unauthorised charges", url: "https://en.help.roblox.com/hc/en-us/articles/203312650",
   },
   epic: {
-    text: "Send a support ticket. Epic says it can only help with payments less than 90 days old. If it was bought on a phone or console, ask that shop instead.",
+    text: "Send a support ticket. Epic says it can only help with payments less than 90 days old. If an app shop or a console took the payment, ask that shop instead.",
     link: "Epic Games: charges you don't recognise", url: "https://www.epicgames.com/help/c-34254770/c-Fortnite_BillingSupport/a14086779?lang=en-US",
   },
   other: { text: "Look for the receipt in your email, or the name on your bank statement. Ask that company for a refund on its own website." },
 };
-export const SPENDING_OUTCOME_WORDS = { none: "No answer yet", all: "All of it is coming back", part: "Only some of it", refused: "They said no" } as const;
+export const SPENDING_OUTCOME_WORDS = { none: "They're still looking into it, or I'm not sure", agreed: "They've agreed to refund it, but it hasn't arrived", all: "All of it has arrived", part: "Only some of it", refused: "They said no" } as const;
+export const ANSWER_WORDS = { shop: "They said they’d reply by", published: "Look for an update on", us: "Our suggested day to ask" } as const;
 export const SPENDING_TALK_WORDS: Record<SpendingRecord["talk"][number], string> = {
   listened: "I've asked what happened and listened before saying what comes next.",
   agreed: "We've agreed together what happens before anything is bought.",
@@ -78,16 +82,18 @@ export const SPENDING_STEP_WORDS: Record<SpendingStep, { title: string; done: st
   after: { title: "Look again later", done },
 };
 export const SPENDING_NEXT: Record<SpendingNextId, { title: string; text: string }> = {
-  stop: { title: "Stop more being spent", text: "Two quick changes, so it can't happen again tonight." },
+  stop: { title: "Stop more being spent", text: "Two quick changes that make more spending less likely." },
   shop: { title: "Find where it was bought", text: "It's often the app shop or console, not the game. Your answer shows how to ask." },
   refund: { title: "Ask for the money back", text: "Step 2 shows where." },
   child: { title: "Talk with your child", text: "A calm talk works better than a long ban." },
-  "wait-answer": { title: "Wait for an answer", text: "You should hear by the day below." },
+  "wait-answer": { title: "Wait for an answer", text: "Look for a reply on the day below." },
   "chase-answer": { title: "Ask what's happening", text: "The day below has passed. Check your email, then ask. Put the answer, or a new day, in step 3." },
+  "wait-refund": { title: "Check the refund has arrived", text: "They've agreed to pay it back. Change your answer in step 3 when the money is there." },
+  "chase-refund": { title: "Ask where the refund is", text: "The day below has passed. Check your account, then ask the shop. Put any new day in step 3." },
   again: { title: "Ask them to look again", text: "You don't have to accept the first answer. Step 3 shows how. If you're happy with the answer, tick the last box there." },
-  decide: { title: "Decide what to do next", text: "They've answered twice. You can call the free advice line in step 3, or ask your bank to look at it. If you want to stop, tick the last box in step 3." },
+  decide: { title: "Decide what to do next", text: "They've answered twice. You can call the advice line in step 3, or ask your bank to look at it. If you want to stop, tick the last box in step 3." },
   "check-in": { title: "Look again", text: "See step 5 for what to check." },
-  finished: { title: "Nothing left to do", text: "Every step is marked complete by you." },
+  finished: { title: "Nothing left to do", text: "You've reached the end of this plan. You can reopen any step if something changes." },
 };
 export const SPENDING_CONTACT_WORDS: Record<SpendingContact, { save: string; saved: string }> = {
   refund: { save: "I've asked for a refund", saved: "Asked for a refund" },

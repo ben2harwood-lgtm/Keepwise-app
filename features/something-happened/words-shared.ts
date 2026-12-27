@@ -1,0 +1,91 @@
+import { urgentLine } from "../../lib/safety/line-fixes";
+
+/**
+ * Safety wording shared word for word with /emergency and the guides, from the lists the emergency pages keep
+ * (emergency-pages/practice-fixes/chosen-words-2026-12-26.md, and the newer astra-batches/rolling/shared-words.md). Not yet read by Ben. Never reword a line here on its own:
+ * the list changes first, then every page that uses it.
+ */
+export const SHARED = {
+  urgent: urgentLine(),
+  watched: "Could someone who hurts or controls you be watching this device or your accounts? If you're afraid of them, don't change anything yet. Use a device they can't check and get domestic abuse advice first.",
+  thenBank: "Otherwise, if money or bank details may be at risk, call your bank now.",
+  device: "Use a phone or computer you trust, that the person you're worried about can't see or control.",
+  theft: "Call 999 now if the theft is happening or has just happened, the person who took the phone may still be nearby, someone has been hurt or threatened, or anyone feels unsafe.",
+  phoneBank: "If the missing phone has banking apps or payment cards on it, or a bank card was with it, contact each bank, card and payment provider linked to it straight away, whether the phone was lost or stolen. Use another phone and the number on your card or statement. Ask them to secure banking access on the missing phone and suspend its wallet payments. If a physical card is missing too, report it lost or stolen and ask them to block it. Report any payment you don't recognise. Don't wait for the lock to work.",
+  otherBanks: "Contact any other bank or payment provider linked to the phone or its number too, such as one that sends codes to it.",
+  theftLater: "For a theft that isn't an emergency, call 101 or report it on your police force's website.",
+  map: "Don't go there yourself. If you think it was stolen, tell the police what the map shows.",
+  missing: "Call 999 now if they're a young child, may be in danger, or you're not sure. Otherwise call 101 now. You don't have to wait 24 hours.",
+  notSure: "If you're not sure, choose \"Yes, or I'm not sure\".",
+  adult: "If an adult is doing this, it may be abuse. Don't speak to that person about it. If a child is in immediate danger, call 999. Otherwise call the police on 101 now.",
+  notCrime: "Report upsetting messages in the app, and talk to your child about telling the school. If they keep coming, call 101 for advice.",
+  worse: "If there are threats, violence or anything that makes you suspect abuse, don't wait for the school or for a reply.",
+  policeFirst: "If you suspect abuse, blackmail or sexual pressure, call the police on 101 now. Don't wait for the school.",
+  otherWorry: "If a child may be unsafe for another reason and it can't wait, contact the police or your local children's social services. In Northern Ireland, that's the Gateway team at your Health and Social Care Trust.",
+  tellLead: "If any child may be unsafe, tell the school's safeguarding or child-protection lead today as well, even if your child says no. Explain who you're telling and why.",
+  askChild: "If nobody is at risk, talk to your child first about telling the school.",
+  closed: "If nobody is at risk, your child agrees and the school is closed, email now and follow it up on the first day back.",
+  staff: "If someone who works at the school may be involved, don't speak to that person about it. If a child is in immediate danger or someone is threatening violence, call 999. If you suspect abuse, there are other threats, a child may be unsafe, or there may be a nude or sexual picture of a child, call the police on 101 first. Otherwise tell the head teacher. If the head teacher may be involved, follow the school's published steps for complaints about the head. In Scotland, you can also contact your council's education department.",
+  staffPicture: "If someone who works at the school may be involved, don't tell the school first. Call the police on 101 now, or 999 if anyone is in immediate danger.",
+  frightened: "If your child is frightened of someone at home or school, find another trusted adult together. Don't tell the person they fear.",
+  schoolTells: "Explain that the school may tell the police or social services. In Northern Ireland, the school has to get safeguarding advice about a nude or semi-nude picture.",
+  warning: "Don't open, save, screenshot, copy, download or forward a nude or sexual image or video of an under-18, and don't ask a child to show or resend it.",
+  alreadyHave: "If you already have it, in a message or on your device, ask the police straight away what to do with it, and don't keep it longer than they tell you to.",
+  dontShow: "If a message might have a nude or sexual picture or video of anyone under 18, don't ask your child to open it or show you. They can tell you what happened.",
+  noEvidence: "You can report without collecting evidence first. Keep other messages if you can do that without risk.",
+  threats: "Is someone threatening you or your child, or pushing for money, pictures or anything else?",
+  threatsLink: "Get help with threats and blackmail now.",
+  threatsMoney: "If money has already gone, also contact your bank or payment provider as soon as you can do that without risk.",
+  beforeCeop: "If you suspect online child sexual abuse or grooming, call 999 if a child is in immediate danger. Otherwise call the police on 101 now.",
+  ceop: "For suspected online child sexual abuse or grooming, you can also report to",
+  notTwice: "If you've already told the police or children's social services, you don't need to tell CEOP as well.",
+  reportRemove: "(Childline + Internet Watch Foundation) can help under-18s remove a sexual image or video of themselves that is online.",
+  takeItDown: "can help the person pictured stop a sexual image or video spreading on platforms that take part, if they were under 18 when it was taken. That includes one they're worried will be shared.",
+  ownCopy: "They need to have it on their own device already. Never get another copy to use it.",
+  iwf: "If you already know the public web address, report it to the Internet Watch Foundation at",
+  iwfLink: "iwf.org.uk/report",
+  iwfWhy: "Don't search for it or open it to find the address.",
+  noAddress: "If you don't have the address, report the account in the app. You can still tell the police without a link or a copy.",
+  harmfulBullying: "If any of the police warnings in step 2 apply, contact the police first. Otherwise, report the bullying in the app.",
+  harmfulPicture: "If any of the police warnings in step 2 apply, contact the police first. Otherwise, report it in the app.",
+  harmful: "In the UK, Report Harmful Content, run by SWGfL, offers advice about non-criminal harmful content. If the problem continues, check its reporting page to see whether it covers the app and how long to wait before asking for a review.",
+  harmfulAge: "Anyone aged 13 or over can report for themselves. For a child under 13, a parent or guardian can fill in the form for them. The service has limited capacity, may not reply and cannot take reports of sexual images of under-18s.",
+  harmfulElse: "Under-19s in the UK can also talk to Childline. Outside the UK, use the app's reporting tools and local official support. Don't wait for an app or a review if someone is in danger.",
+  under19: "If you're under 19, you can call Childline free, any time, on 0800 1111, or chat at childline.org.uk.",
+  hours: "Opening hours can change, and some lines close over bank holidays and Christmas.",
+  meeting: "Is the abuse happening now, or is your child going to meet them, already with them, or missing? Call 999 now. Don't confront the person, and don't arrange a meeting yourself.",
+  stillHappening: "If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don't hand anything over. If the scam is still happening and it isn't an emergency, call the police on 101.",
+  niScam: "In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the victim may be vulnerable, or if the police could preserve evidence or prevent a loss.",
+  scotland: "If you live in Scotland or it happened there, call Police Scotland on 101 from Scotland or 0300 426 0101 from elsewhere in the UK.",
+  ongoing: "Call 999 in an emergency, including if a crime is happening now or a serious crime is about to happen. For other ongoing scams, call 101.",
+  englandScam: "For non-emergencies in England and Wales, call 101 if the victim is vulnerable, the suspect is known or easily identified in the UK, or a crime is about to happen.",
+  landline: "Hang up. Use a different phone line if you can. If you call your bank on the landline they rang, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes after hanging up, because the scammer may still be connected.",
+  vulnerable: "Tell your bank if your circumstances made you vulnerable. For eligible UK bank transfers through Faster Payments or CHAPS, if that made it significantly harder to protect yourself from this scam when you paid, your bank can't deduct any excess (up to £100) or refuse your claim for gross negligence.",
+  ni101: "In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
+  night: "If a child may be unsafe, don't wait for a helpline to open. Call 999 if they're in immediate danger. Otherwise call the police on 101, or contact children's social services where the child lives. In Northern Ireland, that's the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times.",
+} as const;
+
+/** The answers to choose from, on the same list. */
+export const CRIMES = [
+  "Your child has been hurt",
+  "Someone has threatened them",
+  "Frightening or harassing messages keep coming",
+  "They're targeted because of their race, religion, disability, sexuality or being transgender",
+  "Someone is pushing them for money, pictures or a meeting",
+  "Something makes you suspect abuse",
+] as const;
+
+/** Domestic abuse lines, on the same list. Free, day or night, unless it says otherwise. */
+export const HOME_LINES = [
+  ["England, for women", "0808 2000 247", ""],
+  ["England, for anyone, including men: Victim Support", "0808 168 9111", ""],
+  ["Scotland, for anyone", "0800 027 1234", ""],
+  ["Wales, for anyone", "0808 80 10 800", ""],
+  ["Northern Ireland, for anyone aged 18 or over", "0808 802 1414", ""],
+  ["Men’s Advice Line", "0808 801 0327", "Monday to Friday, 10am to 5pm"],
+] as const;
+
+/** When something gets worse: the 999 line and 101 on the same screen, and only then a step to go back to. */
+export const WORSE = `${SHARED.worse} ${SHARED.urgent} For the rest, call 101 now.`;
+/** After the 999 line, for everything else that belongs with the police. */
+export const OTHERWISE = "Otherwise call the police on 101 now.";

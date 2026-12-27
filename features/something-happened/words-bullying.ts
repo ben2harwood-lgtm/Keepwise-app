@@ -1,13 +1,12 @@
 import type { BullyingContact, BullyingNextId, BullyingRecord, BullyingStep } from "./logic/bullying";
 import type { CheckIn } from "./logic/shared";
 import { APPROVED } from "./words";
+import { WORSE } from "./words-shared";
 
 /** Already on the site, word for word: /emergency, /first-hour or the cyberbullying guide. Tested like APPROVED. */
 export const BULLYING_COPIED = {
-  danger: "If a child is in immediate danger, call 999 now.",
   glad: "Tell your child you're glad they told you, that it isn't their fault, and that you'll sort it out together. Ask what they'd like to happen before you act, so they keep telling you things.",
   phone: "Taking their phone or games away is unlikely to solve it, and it can stop children telling adults next time.",
-  dontWait: "Report blackmail, sexual pressure or suspected abuse to the police (101 when there's no immediate danger) without waiting for school.",
   dontReply: "Don't reply to the bully or share the screenshots around.",
   suicidal: "If your child is thinking about hurting themselves or ending their life and you can keep them from harm for now, stay with them and seek urgent advice today from their GP, out-of-hours service or mental health team. If you become unsure you can keep them from harm, call 999.",
 } as const;
@@ -18,31 +17,27 @@ export const BULLYING = {
   secret: "Don't promise to keep it secret. If your child may be unsafe, you'll need to tell someone who can help, even if they don't want you to.",
   joined: "If your child has joined in or hit back, stay calm. They still need your help.",
   childline: "Your child can talk to Childline free, any time, on 0800 1111.",
-  notThis: "Is it blackmail, an intimate image or video, or an adult who may be harming or grooming a child? Use the emergency signpost instead.",
-  first: "Do this before you block anyone or anything gets deleted, because blocking can hide the messages.",
-  noRetell: "Only ask your child to show you messages if they want to. They can tell you instead.",
-  crime: "Some bullying is a crime, even when a child does it. If you're not sure, choose the first answer.",
-  police: "If there are threats of violence, or someone is in danger now, call 999. Otherwise call the police on 101. You don't need to write it down first. Don't delete anything.",
-  /** The emergency page's own bullying card, word for word (lib/safety/picture-help.ts). Change them together. */
-  dontPay: "Is someone pushing your child for money, or for nude or sexual pictures? Don't pay or send anything.",
-  notCrime: "Upsetting messages, but nothing on this list? Report them in the app, and talk to your child about telling the school. If they keep coming, call the police on 101 for advice.",
-  adult: "If an adult is doing this, it may be abuse. Don't speak to that person about it. Call the police on 101, or 999 if a child is in danger. You can also call your local children's social services. In Northern Ireland, that's the Gateway team.",
+  first: "If you can do it without risk, do this before you block anyone, because blocking can hide the messages. Don't put off blocking to collect evidence.",
+  noRetell: "Only ask your child to show you other messages if they want to. They can tell you instead.",
+  crime: "Some bullying is a crime, even when a child does it.",
   nspcc: "Not sure what to do? Adults can call the NSPCC on 0808 800 5000, Monday to Friday, 10am to 4pm.",
   app: "Do these with your child, in this order.",
-  appHelp: "If the app says no or doesn't answer, Report Harmful Content has advice on what to do next. It may look at the app's decision, but it might not reply. If your child is under 13, fill in its form for them.",
-  /** The emergency page's own bullying line, word for word (child-picture draft v4, N10). Change them together. */
-  who: "If other pupils are involved, talk to your child about telling the class teacher, form tutor or head of year. If any child may be unsafe, tell the school's safeguarding or child-protection lead or the police now, even if your child says no. If you can't speak to the school straight away, call the police on 101.",
-  lead: "If you've told the police, ask for the safeguarding or child-protection lead today instead of the class teacher. Take what you've written down.",
-  staff: "If someone who works at the school is involved, don't speak to that person about it. If it may be abuse, or your child may be unsafe, call the police on 101 first, or 999 if a child is in danger. Otherwise tell the head teacher. If it's the head teacher, tell the chair of governors, the council or the police.",
+  sexual: "Is there a nude or sexual picture or video of anyone under 18? Don't open it. Go back and choose “A child's picture is being shared or threatened”.",
+  grooming: "Worried an adult is grooming a child?",
+  help: "See emergency help.",
+  writeFirst: "Write down what happened before you report it. Step 3 shows how.",
+  police: "If the police are looking into it, ask them before you ask for anything to be removed.",
+  comingBack: "If frightening or harassing messages keep coming, you don't need to finish this first. Call 101 now.",
+  teacher: "For everyday bullying, that's usually the class teacher, form tutor or head of year.",
+  further: "Keep your reference. Ask when to expect an answer, and follow up if you haven't heard.",
   ask: "Ask what the school will do, who your child can go to during the day, and which day you'll look at it again together.",
   family: "Leave talking to the other child or their family to the school.",
   childSaysNo: "If they say no and nobody is at risk, ask what worries them, remind them about Childline and ask again soon.",
-  holiday: "If any child may be unsafe and the school is closed, don't wait. Call the police on 101. If nobody is at risk, email now and use the first day the school opens.",
   ourDate: "The school hasn't given a day, so we've suggested a week after you told them. Ask the school for its own day.",
   answer: "Ask when you'll get an answer. If the school answers but wants to see how things go, put the next day you agree here instead.",
-  private: "A private school follows its own complaints process. The council, government and ombudsman steps on this page may not apply. Ask the school for a copy of its process.",
-  notSchool: "Keep reporting new messages in the app, and write each one down. If it keeps happening, tell the police on 101, because repeated harassment can be a crime. You can still tell your child's school, so an adult there can look out for them.",
-  parent: "It's hard to watch your child go through this. You can talk to someone too. Hours can be shorter around holidays.",
+  private: "Is it a private school? Follow its own complaints procedure, and ask for a copy. The council, government and ombudsman steps on this page may not apply.",
+  notSchool: "Keep reporting new messages in the app, and write each one down. If they keep coming, call 101 for advice. You can still tell your child's school, so an adult there can look out for them.",
+  parent: "It's hard to watch your child go through this. You can talk to someone too.",
 } as const;
 
 export const TALK_WORDS: Record<BullyingRecord["talk"][number], string> = {
@@ -62,12 +57,6 @@ export const CRIME_WORDS = {
   yes: "Yes, or I'm not sure",
   no: "No, none of these",
 } as const;
-export const CRIMES = [
-  "Threats to hurt someone, or any violence",
-  "Frightening messages that keep coming",
-  "Abuse because of their race, religion, disability, sexuality or being transgender",
-  "Pressure to pay, to send pictures or to do something they don't want to",
-] as const;
 export const SCHOOL_WORDS = { yes: "Yes, or I'm not sure", no: "No" } as const;
 export const STOPPED_WORDS = { none: "It's too soon to say", yes: "Yes, it's stopped", no: "No, it's still happening" } as const;
 export const FOUR_NATION_WORDS: Record<NonNullable<BullyingRecord["nation"]>, string> = {
@@ -78,19 +67,19 @@ type ByNation = Record<NonNullable<BullyingRecord["nation"]>, string>;
 /** What the school can be expected to do. */
 export const SCHOOL_DUTY: ByNation = {
   england: "Every state school must have a behaviour policy that covers bullying. Its head teacher can also act on bullying that happens outside school. Ask for the policy.",
-  wales: "Welsh Government guidance says schools should act when online bullying affects a child's wellbeing, even outside school hours. Ask for the anti-bullying policy.",
+  wales: "Welsh Government guidance says schools should act when online bullying affects a child's wellbeing, even outside school hours. Ask for the anti-bullying policy. Check the school's complaint time limits now too, because some are short.",
   scotland: "Ask for the school's anti-bullying policy, and ask the school to record what has happened.",
   ni: "Every school funded by the government must have an anti-bullying policy. It may not be able to act on everything that happens online outside school, so ask for the policy and what it can do.",
 };
 export const COMPLAIN: ByNation = {
-  england: "Ask for another meeting, or make a formal complaint. Every school in England must have a complaints procedure. Ask for a copy and follow it. If a child has been exposed to harm, you can complain to the Department for Education without finishing the school's procedure first.",
-  wales: "Ask for another meeting, or write to the headteacher to make a formal complaint. If that doesn't settle it, write to the chair of governors.",
-  scotland: "Ask to meet the head teacher, or make a formal complaint. For a council school, the council should usually answer within 5 working days, or 20 if it needs to investigate.",
-  ni: "Ask to meet the principal. If that doesn't settle it, write to the chair of the Board of Governors.",
+  england: "Ask for another meeting, or make a formal complaint. Every school in England must have a complaints procedure. Ask for a copy and follow it. If a child at a state school has been exposed to harm, you can complain to the Department for Education before finishing the school's procedure.",
+  wales: "Ask for another meeting, or write to the headteacher to make a formal complaint. If that doesn't settle it, write to the chair of governors. Check the school's time limits now, because some are short. The Welsh Government's model gives 10 school days to raise a concern, and 5 to take each answer further. If you're late, ask anyway.",
+  scotland: "Ask to meet the head teacher, or make a formal complaint. For a council school, the council should usually answer within 5 working days, or 20 if it needs to investigate. Normally you have 6 months to complain.",
+  ni: "Ask to meet the principal. If that doesn't settle it, follow the school's complaints procedure. Usually you write to the principal first, then to the chair of the Board of Governors if you're still unhappy.",
 };
 export const FURTHER: Record<keyof ByNation, { text: string; link: string; url: string }> = {
   england: {
-    text: "If you've finished the school's complaints procedure and it wasn't followed properly, you can complain to the Department for Education.",
+    text: "If you've finished the school's complaints procedure and it wasn't followed properly, you can complain to the Department for Education. You can also complain if the school won't let you finish it. For an academy, that's normally within 12 months.",
     link: "GOV.UK: complain about a school", url: "https://www.gov.uk/complain-about-school",
   },
   wales: {
@@ -103,12 +92,12 @@ export const FURTHER: Record<keyof ByNation, { text: string; link: string; url: 
   },
   ni: {
     text: "If the school has given its final answer, you can go to the Northern Ireland Public Services Ombudsman. Do it within 6 months of that answer. Call free on 0800 34 34 24.",
-    link: "Northern Ireland Public Services Ombudsman", url: "https://nipso.org.uk/",
+    link: "Northern Ireland Public Services Ombudsman", url: "https://www.nipso.org.uk/make-complaint/how-make-complaint",
   },
 };
 export const PARENT_LINE: ByNation = {
-  england: "Family Lives is free on 0808 800 2222, Monday to Friday 9am to 9pm, and weekends 10am to 3pm.",
-  wales: "Family Lives is free on 0808 800 2222, Monday to Friday 9am to 9pm, and weekends 10am to 3pm.",
+  england: "Coram Family Lives is free on 0808 800 2222, Monday to Friday 9am to 9pm, and weekends 10am to 3pm.",
+  wales: "Coram Family Lives is free on 0808 800 2222, Monday to Friday 9am to 9pm, and weekends 10am to 3pm.",
   scotland: "Children First is free on 08000 28 22 33, Monday to Friday 9am to 9pm, and weekends 9am to noon.",
   ni: "Parentline NI is free on 0808 802 0400, Monday to Thursday 9am to 9pm, Friday 9am to 5pm, and Saturday 9am to 1pm.",
 };
@@ -123,25 +112,25 @@ export const BULLYING_STEP_WORDS: Record<BullyingStep, { title: string; done: st
 };
 
 export const BULLYING_NEXT: Record<BullyingNextId, { title: string; text: string }> = {
-  listen: { title: "Listen first", text: "Ten calm minutes now makes everything after this easier." },
-  keep: { title: "Keep what you'll need", text: "Do this before anything is blocked or deleted." },
+  listen: { title: "Listen first", text: "Stay with your child. If anyone is in immediate danger or someone is threatening violence, call 999 now. Otherwise take a few minutes to listen." },
+  keep: { title: "Keep what you'll need", text: "Do this before blocking anyone, if you can do it without risk." },
   crime: { title: "Check whether to tell the police", text: "One question. Most bullying doesn't need the police, but some does." },
   police: { title: "Tell the police", text: "Do this now. Don't wait for the school." },
   app: { title: "Stop it reaching them", text: "Report it in the app, then block." },
   "school-who": { title: "Is anyone from school involved?", text: "Your answer sets the next steps." },
-  school: { title: "Talk to your child about telling the school", text: "If they say no and nobody is at risk, ask again soon. If any child may be unsafe, tell the school or the police now. Step 5 shows what to say." },
-  "wait-school": { title: "Give the school until this day", text: "If anything new happens before then, write it down and tell the school straight away. If there are threats or violence, or you're worried about abuse, don't wait for the school. Go back to step 2." },
+  school: { title: "Talk to your child about telling the school", text: "Step 5 shows who to tell, and what to do if your child says no or may be unsafe." },
+  "wait-school": { title: "Give the school until this day", text: `${WORSE} If anything else new happens before then, write it down and tell the school straight away.` },
   "review-school": { title: "Go back to the school", text: "It's time to ask what's been done. Then say in step 5 whether it's stopped, or put in the next day you agree." },
-  complain: { title: "Ask the school to look again", text: "It's still happening, so you can ask for another meeting or make a formal complaint. If there are threats or violence, or you're worried about abuse, go back to step 2." },
+  complain: { title: "Ask the school to look again", text: `${WORSE} If it's none of those, you can ask for another meeting or make a formal complaint.` },
   "ask-answer": { title: "Ask when you'll get an answer", text: "Put the day in step 5 and it will show here." },
-  "wait-answer": { title: "Wait for the school's answer", text: "The school should answer by this day. If there are threats or violence, or you're worried about abuse, don't wait. Go back to step 2." },
+  "wait-answer": { title: "Wait for the school's answer", text: `${WORSE} Otherwise, the school should answer by this day.` },
   "chase-answer": { title: "Chase the school's answer", text: "The day below has passed. Ask for the answer, or for a new day, and put it in step 5." },
   further: { title: "Take it further", text: "The school has given its final answer. Step 5 shows where to go next." },
-  "wait-further": { title: "Wait to hear back", text: "They will contact you about your complaint. Tell the school straight away about anything new. If there are threats or violence, or you're worried about abuse, don't wait. Go back to step 2." },
+  "wait-further": { title: "Wait to hear back", text: `${WORSE} Tell the school about anything else new. When the complaint is over, tick the last box in step 5.` },
   "review-home": { title: "Ask whether it's stopped", text: "Ask your child, then say what you find in step 5." },
-  "still-going": { title: "Keep reporting it", text: "Step 5 shows what else you can do. If there are threats or violence, or you're worried about abuse, go back to step 2." },
+  "still-going": { title: "Keep reporting it", text: `${WORSE} If it's none of those, step 5 shows what else you can do.` },
   "check-in": { title: "Check in with your child", text: "See step 6 for what to say." },
-  finished: { title: "Nothing left to do", text: "Every step is marked complete by you. If it starts again, come back and change your answer in step 5. If it gets worse, or there are threats, violence or anything that worries you about abuse, go back to step 2 and check your answer there." },
+  finished: { title: "Nothing left to do", text: `You've reached the end of this plan. You can reopen any step if something changes. ${WORSE} If it starts again without any of those, change your answer in step 5.` },
 };
 
 export const BULLYING_CONTACT_WORDS: Record<BullyingContact, { save: string; saved: string }> = {

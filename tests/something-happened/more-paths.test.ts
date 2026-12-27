@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
-  accountDone, changedAccount, emptyAccount, nextAccount, parseAccount, type AccountRecord,
+  accountDone, changedAccount, emptyAccount, nextAccount, parseAccount, sameRequest, type AccountRecord,
 } from "../../features/something-happened/logic/account";
 import {
   bullyingDone, changedBullying, emptyBullying, nextBullying, parseBullying, reviewDate, type BullyingRecord,
 } from "../../features/something-happened/logic/bullying";
 
 import {
-  changedPicture, emptyPicture, nextPicture, parsePicture, pictureDone, type PictureRecord,
+  assessed, callsPolice, changedPicture, emptyPicture, nextPicture, parsePicture, pictureDone, removalDate, type PictureRecord,
 } from "../../features/something-happened/logic/picture";
 
 const on = (day: string) => ({ on: day, ref: "" });
@@ -55,7 +55,7 @@ describe("online bullying: what to do next", () => {
     expect(id({ ...final, contacts: { ...final.contacts, further: on("2027-02-03") } }, "2027-02-04")).toBe("wait-further");
   });
   it("shows a check-in that is due beside a school step, and ahead of a wait", () => {
-    expect(nextBullying({ ...told, stopped: "no" }, "2027-01-18")).toMatchObject({ id: "complain", then: { id: "check-in", on: "2027-01-18" } });
+    expect(nextBullying({ ...told, stopped: "no" }, "2027-01-18")).toMatchObject({ id: "complain", then: [{ id: "check-in", on: "2027-01-18" }] });
     expect(id({ ...told, reviewOn: "2027-02-01" }, "2027-01-18")).toBe("check-in");
   });
   it("comes back after a week when no school is involved, and keeps going while it does", () => {
@@ -78,6 +78,33 @@ describe("online bullying: what to do next", () => {
   it("drops a day that a corrected date has overtaken, and an ending that no longer applies", () => {
     expect(changedBullying({ ...told, reviewOn: "2027-01-14" }, { contacts: { school: on("2027-01-15") } }).reviewOn).toBeNull();
     expect(changedBullying({ ...told, stopped: "no", settled: true }, { stopped: "yes" }).settled).toBe(false);
+  });
+  it("asks for a new police call when something new happens after an earlier one", () => {
+    const calm: BullyingRecord = { ...told, crime: "no", contacts: { ...told.contacts, police: { on: "2027-01-11", ref: "P1" } } };
+    const worse = changedBullying(calm, { crime: "yes" });
+    expect(id(worse, "2027-01-12")).toBe("police");
+    expect(worse.earlierPolice[0].ref).toBe("P1");
+    expect(changedBullying(worse, { crime: "no" })).toEqual(calm);
+    // A second call and more changes of answer keep both references.
+    const second = changedBullying(worse, { contacts: { ...worse.contacts, police: { on: "2027-01-12", ref: "P2" } } });
+    const third = changedBullying(changedBullying(second, { crime: "no" }), { crime: "yes" });
+    expect(third.earlierPolice.map((call) => call.ref)).toEqual(["P1", "P2"]);
+    expect(parseBullying(third)).toEqual(third);
+  });
+  it("counts a complaint as telling the school, and follows it up", () => {
+    const straight: BullyingRecord = { ...told, stopped: "no", contacts: { complaint: on("2027-01-11") }, answerOn: "2027-01-18", checkIns: ["today", "week", "month"] };
+    expect(id(straight, "2027-01-19")).toBe("chase-answer");
+  });
+  it("keeps a complaint going after the bullying stops, until the adult says it's over", () => {
+    const open: BullyingRecord = { ...told, stopped: "yes", checkIns: ["today", "week", "month"], answerOn: "2027-02-02", contacts: { ...told.contacts, complaint: on("2027-01-19") } };
+    expect(id(open, "2027-02-10")).toBe("chase-answer");
+    expect(bullyingDone(open, "school")).toBe(false);
+    expect(id(changedBullying(open, { settled: true }), "2027-02-10")).toBe("finished");
+  });
+  it("doesn't count an outside complaint until the school's own process has ended", () => {
+    const early: BullyingRecord = { ...told, stopped: "no", checkIns: ["today", "week", "month"], contacts: { ...told.contacts, complaint: on("2027-01-19"), further: on("2027-01-20") } };
+    expect(id(early, "2027-01-21")).toBe("ask-answer");
+    expect(id({ ...early, finalAnswer: true }, "2027-01-21")).toBe("wait-further");
   });
   it("refuses a record that names anyone", () => {
     expect(parseBullying(told)).toEqual(told);
@@ -114,7 +141,7 @@ describe("a hacked account: what to do next", () => {
     expect(id({ ...out, answerOn: "2027-01-30" }, "2027-01-18")).toBe("check-in");
     // A day the service has missed shows beside a check that can't wait for it.
     for (const late of [{ others: [] }, { warned: false }]) {
-      expect(nextAccount({ ...out, answerOn: "2027-01-14", ...late }, "2027-01-15").then).toMatchObject({ id: "chase-service", on: "2027-01-14" });
+      expect(nextAccount({ ...out, answerOn: "2027-01-14", ...late }, "2027-01-15").then).toMatchObject([{ id: "chase-service", on: "2027-01-14" }]);
       expect(nextAccount({ ...out, answerOn: "2027-01-14", ...late }, "2027-01-14").then).toBeUndefined();
     }
     // Back in: locking them out is the next thing again, and the old date no longer chases.
@@ -129,8 +156,24 @@ describe("a hacked account: what to do next", () => {
     const lostEmail: AccountRecord = { ...secured, email: "cant", checkIns: ["week", "month"] };
     expect(id(lostEmail, "2027-02-11")).toBe("email-again");
     expect(accountDone(lostEmail, "access")).toBe(false);
-    expect(id({ ...lostEmail, access: "lost" }, "2027-02-11")).toBe("finished");
+    // A stranger holding the email matters whatever became of the account.
+    expect(id({ ...lostEmail, access: "lost" }, "2027-02-11")).toBe("email-again");
+    expect(id({ ...lostEmail, email: "gone" }, "2027-02-11")).toBe("email-moved");
+    expect(id({ ...lostEmail, email: "gone", moved: true }, "2027-02-11")).toBe("finished");
+    expect(id({ ...lostEmail, email: "none" }, "2027-02-11")).toBe("finished");
+    expect(id({ ...lostEmail, email: "unchecked" }, "2027-02-11")).toBe("email");
+    expect(id({ ...secured, access: "untried" }, "2027-01-11")).toBe("access");
     expect(changedAccount(secured, { access: "back" }).lock).toEqual(secured.lock);
+  });
+  it("starts a new request when they're locked out again, and keeps the old reference", () => {
+    const back: AccountRecord = { ...secured, access: "back", contacts: { recovery: { on: "2027-01-11", ref: "R1" } }, answerOn: "2027-01-14" };
+    const again = changedAccount(back, { access: "out" });
+    expect(again).toMatchObject({ contacts: {}, earlier: [{ on: "2027-01-11", ref: "R1", answerOn: "2027-01-14" }], answerOn: null });
+    expect(id(again, "2027-02-01")).toBe("recover");
+    expect(parseAccount(again)).toEqual(again);
+    expect(changedAccount(again, sameRequest(again))).toMatchObject({ contacts: { recovery: { on: "2027-01-11", ref: "R1" } }, answerOn: "2027-01-14", earlier: [] });
+    const twice = changedAccount(changedAccount({ ...again, contacts: { recovery: { on: "2027-01-20", ref: "R2" } } }, { access: "back" }), { access: "out" });
+    expect(twice.earlier.map((request) => request.ref)).toEqual(["R1", "R2"]);
   });
   it("lets an adult choose not to report, and finishes after the second look", () => {
     expect(id({ ...secured, noReport: false }, "2027-01-11")).toBe("report");
@@ -148,7 +191,7 @@ describe("a hacked account: what to do next", () => {
 describe("a shared picture: what to do next", () => {
   const id = (record: PictureRecord, today: string) => nextPicture(record, today).id;
   const reported: PictureRecord = {
-    ...emptyPicture, startedOn: "2027-01-11", talk: ["listened", "told"], kind: "sexual", pressure: "no", contacts: { removal: on("2027-01-11") },
+    ...emptyPicture, startedOn: "2027-01-11", talk: ["listened", "told"], kind: "sexual", pressure: "no", advice: "no", contacts: { removal: on("2027-01-11") },
     school: "no", checkIns: ["today"],
   };
   it("starts with the child, then asks what happened, and puts the police first if there is any pressure", () => {
@@ -156,6 +199,47 @@ describe("a shared picture: what to do next", () => {
     expect(id({ ...reported, kind: null }, "2027-01-11")).toBe("what");
     expect(id({ ...reported, pressure: null }, "2027-01-11")).toBe("what");
     expect(id({ ...emptyPicture, pressure: "yes" }, "2027-01-11")).toBe("police");
+  });
+  it("holds back everything about taking it down until every question is answered", () => {
+    expect(assessed({ ...reported, advice: null })).toBe(false);
+    expect(id({ ...reported, advice: null, contacts: {} }, "2027-01-11")).toBe("what");
+    expect(removalDate({ ...reported, pressure: null })).toBeNull();
+    // An ordinary picture has no such question.
+    expect(assessed({ ...reported, kind: "other", advice: null })).toBe(true);
+  });
+  it("sends a child under 13, or a picture that's been passed on, to the police too", () => {
+    expect(id({ ...reported, advice: "yes" }, "2027-01-11")).toBe("police");
+    expect(callsPolice({ ...reported, kind: "other", advice: "yes" })).toBe(false);
+  });
+  it("tells the school when a child may be unsafe, even if the child would rather wait", () => {
+    const later: PictureRecord = { ...reported, down: "yes", school: "later", checkIns: ["today", "week", "month"], contacts: { ...reported.contacts, police: on("2027-01-11") } };
+    expect(id({ ...later, pressure: "yes" }, "2027-02-11")).toBe("school");
+    expect(id(later, "2027-02-11")).toBe("school-later");
+  });
+  it("opens the school part again when its answer changes or a worry appears", () => {
+    const closed: PictureRecord = { ...reported, school: "yes", schoolDone: true };
+    expect(changedPicture(closed, { school: "later" }).schoolDone).toBe(false);
+    expect(changedPicture(closed, { pressure: "yes" }).schoolDone).toBe(false);
+    expect(changedPicture(closed, { down: "yes" }).schoolDone).toBe(true);
+  });
+  it("asks for a new police call, and the school, when a threat appears after an earlier call", () => {
+    const calm: PictureRecord = {
+      ...reported, advice: "yes", down: "yes", school: "later", schoolDone: true, checkIns: ["today", "week", "month"],
+      contacts: { ...reported.contacts, police: { on: "2027-01-11", ref: "P1" } },
+    };
+    expect(id(calm, "2027-02-11")).toBe("finished");
+    const threat = changedPicture(calm, { pressure: "yes" });
+    expect(threat).toMatchObject({ earlierPolice: [{ on: "2027-01-11", ref: "P1" }], schoolDone: false });
+    expect(id(threat, "2027-02-11")).toBe("police");
+    expect(parsePicture(threat)).toEqual(threat);
+    expect(id({ ...threat, contacts: { ...threat.contacts, police: on("2027-02-11") } }, "2027-02-11")).toBe("school");
+    // A wrong tap, taken back.
+    expect(changedPicture(threat, { pressure: "no" })).toMatchObject({ earlierPolice: [], contacts: { police: { on: "2027-01-11", ref: "P1" } } });
+    expect(parsePicture({ ...calm, pressure: "yes" })?.contacts.police?.ref).toBe("P1");
+  });
+  it("shows everything that's due, not just the first two", () => {
+    const all: PictureRecord = { ...reported, down: "no", school: "yes", contacts: { ...reported.contacts, school: on("2027-01-11") } };
+    expect(nextPicture(all, "2027-01-18")).toMatchObject({ id: "still-up", then: [{ id: "review-school" }, { id: "check-in" }] });
   });
   it("reports it, waits, checks, and goes round again if it is still up", () => {
     expect(id({ ...reported, contacts: {} }, "2027-01-11")).toBe("remove");
@@ -189,8 +273,8 @@ describe("a shared picture: what to do next", () => {
   it("shows a school day or check-in that is due beside a picture that is still up", () => {
     const up: PictureRecord = { ...reported, down: "no", school: "yes", reviewOn: "2027-01-13", contacts: { ...reported.contacts, school: on("2027-01-11") } };
     expect(nextPicture(up, "2027-01-12")).toEqual({ id: "still-up", step: "remove", on: null });
-    expect(nextPicture(up, "2027-01-13")).toMatchObject({ id: "still-up", then: { id: "review-school", on: "2027-01-13" } });
-    expect(nextPicture({ ...up, schoolDone: true }, "2027-01-18")).toMatchObject({ id: "still-up", then: { id: "check-in", on: "2027-01-18" } });
+    expect(nextPicture(up, "2027-01-13")).toMatchObject({ id: "still-up", then: [{ id: "review-school", on: "2027-01-13" }] });
+    expect(nextPicture({ ...up, schoolDone: true }, "2027-01-18")).toMatchObject({ id: "still-up", then: [{ id: "check-in", on: "2027-01-18" }] });
   });
   it("isn't finished while the picture is up or a check-in is left", () => {
     expect(pictureDone({ ...reported, down: "no" }, "remove")).toBe(false);

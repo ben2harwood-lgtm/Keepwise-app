@@ -1,5 +1,4 @@
 import { brand } from "../../lib/brand";
-import { urgentLine } from "../../lib/safety/line-fixes";
 import type { NextId, StepId } from "./logic/path";
 import type { ContactId, PathRecord } from "./logic/record";
 import type { RefProblem } from "./logic/shared";
@@ -10,17 +9,14 @@ import type { Problem } from "./key";
  * those pages, so a change there fails here until this copy is brought into line. Never reword one here.
  */
 export const APPROVED = {
-  danger: urgentLine(),
   screen: "Can someone see or control your screen? Disconnect that device from the internet now: turn off its Wi-Fi and mobile data, or unplug its network cable. Then use a different phone if you can.",
   stop: "Hang up, stop replying, and don't send any more money.",
   callBank: "Use a different phone if you can. Call your bank on the number on your card or statement, or dial 159 yourself.",
-  landline: "If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to the scammer.",
   about159: "159 connects you to your own bank and covers most UK current accounts. If it doesn't work for your bank or phone, use the number on your card or statement. Your phone provider sets the call charge. 159 will never call you. Don't use a number a caller gives you. The sooner the bank knows, the more it may be able to do.",
   askBank: "Ask the bank to try to stop or recall the payment, block your cards, and check for any other payments or new payees.",
   password: "If you gave away a password, change it now, starting with your email. Use a different device from the one the scammer reached.",
   code: "Gave away a sign-in code? If you can still get in, change the password and sign out all other devices. If you can't, start the service's own account recovery now. Type its address yourself.",
   card: "If you gave card details, call the bank or card provider and ask them to block the card. Don't use a banking app on a device the scammer may have reached.",
-  image: "Never screenshot, save or forward a nude or sexual image or video of anyone under 18, even as evidence.",
   keepFirst: "Don't delete other evidence yet. Write down what happened while it's fresh.",
   keepMessages: "Only if no image or video is visible, and never an image or video of anyone under 18: screenshot the messages, the profile and any website address.",
   keepNumbers: "Note the number that called you, the time, and the account details you paid.",
@@ -38,24 +34,33 @@ export const APPROVED = {
 /** New wording, not yet read by Ben. It stays behind the closed switch until he has approved it. */
 export const NEW = {
   answered: "Answered by you",
-  notThis: "Is it blackmail, threats, or an intimate image or video? Use the emergency signpost instead.",
-  notSaved: `Nothing you type here is kept or sent to ${brand.name}. If you add a date to your calendar, that date is saved on your device. This page clears if you close, reload or leave it, so write dates and reference numbers down too.`,
+  notSaved: `Nothing you type here is kept or sent to ${brand.name}. This page clears if you close, reload or leave it, so write dates and reference numbers down too.`,
   notKeptYet: `Nothing you type here is sent to ${brand.name}. It clears when you close, reload or leave this page, unless you choose to keep it on this device.`,
-  keptNow: `Your dates, ticks, choices and reference numbers are kept on this device. They aren't sent to ${brand.name}, but your device's own backup may include them, and anyone who can use this device may be able to see them. Changes you make are kept too.`,
+  keptNow: `Your dates, ticks, choices and reference numbers are kept on this device. They aren't sent to ${brand.name}, but anyone who can use this device may be able to see them. Changes you make are kept too.`,
   keepLater: "Once you've put something in, you can keep it on this device or clear it here.",
   keepShort: `Keep your dates, ticks, choices and reference numbers on this device, ready for when you come back. They aren't sent to ${brand.name}.`,
-  keepWhat: `They aren't shared with your household or put in your ${brand.name} download. Your device's own backup may include them.`,
+  keepWhat: `They aren't shared with your household or put in your ${brand.name} download. Your device's own backup may include them. Your dashboard may show a link to carry on, with a date, but it won't say what it's about.`,
   keepSoon: "Coming back to this later?",
-  keepWho: "Anyone who can use this device may be able to see them. Don't keep them here if one of those people shouldn't know, or if a scammer may have been able to see or control this device.",
+  remote: "If a scammer had you install an app or software, or controlled your device, keep that device offline. Get trusted technical help to remove the software and check the device before you use it again.",
+  holidays: "We don't count a bank holiday anywhere in the UK, so your bank's own deadline may be a day or two sooner.",
+  homeLines: "These lines are free, and open day and night unless they say otherwise.",
+  calendar: "Calendar reminders may appear on other devices or shared calendars. Only add one to a calendar you know is private.",
+  noBank: "It was cash, a gift card or something else, so there's no bank or card company to call.",
+  noBankChase: "You said there's no bank or card company to call, so there's no claim to follow up here.",
+  paused: "The bank has told me it needs longer, and why.",
+  lateDay: "That's later than the rules normally allow. The bank can only take longer if it tells you why. If it has, tick the box below.",
+  agreed: "Check your account for the money. If it hasn't arrived by the day the bank gave you, call the bank again. If it came from a chargeback, ask whether it could still be taken back.",
+  keepWho: "Anyone using this browser may see this record. Don't save it on a shared or monitored device, or if a scammer may have been able to see or control this device.",
   keepLose: "You'd lose them if this device is lost or its browser data is cleared. Some browsers clear it on their own if you don't visit for a while. So write dates and reference numbers down too.",
-  keepEnds: "They're deleted when you press delete, when you sign out on this device, or when someone else signs in here. Signing out from another device, or being signed out automatically, hides them but doesn't delete them. We also delete them 30 days after you finish every step, or 12 months after your last change. That happens the next time you open your library or account on this device.",
-  unreadable: "Something is kept on this device but it can't be opened. You can delete it and start again.",
-  elsewhere: "A record is already kept on this device. Opening it replaces what's on this page now.",
+  keepEnds: "We try to delete them when you press delete, when you sign out on this device, or when someone else signs in here. When your sign-in expires, they're hidden but not deleted. If you choose \"Sign out everywhere\" on another device, this browser may still show them until its sign-in expires, normally within an hour. An open page may still be visible. We also try to delete them 30 days after you finish every step, or 12 months after your last change. That happens when you next open your library or account in this browser.",
+  unreadable: "Something is kept on this device but it can't be opened. You can delete it and start again. If you don't, we'll try to delete it after 30 days.",
+  elsewhere: "A record is already kept on this device. Opening it replaces what's on this page now, including anything half-typed. Write down anything you need first.",
   askDelete: "Delete everything kept here? You can't get it back.",
+  copiesStay: "This doesn't remove printouts, saved files, calendar reminders or your device's own backups.",
   unsaved: "You've typed something but haven't pressed the button beside it, so it isn't kept or printed yet.",
   notYet: "Not added yet. Press the button to add it.",
   notKept: "Your latest changes aren't kept on this device. Write your dates and reference numbers down before you leave this page.",
-  printed: "Paper copies and saved files stay until you get rid of them.",
+  printed: "A printout or saved file is a separate copy. Check who could see it before you make one. It stays until you get rid of it.",
   printKeep: "Keep this somewhere private.",
   giftCard: "Paid with a gift card? Contact the gift card company now too, and ask it to block the card. Find its number on the card or its own website.",
   dontWrite: "Leave out names, phone numbers, account numbers, card numbers and passwords.",
@@ -69,45 +74,50 @@ export const NEW = {
   meStart: "Tell one person you trust, if you haven't yet.",
   meWeek: "Notice how you're feeling now. It's normal for this to stay with you for a while.",
   meMonth: "Look through your recent bank payments once more for anything you don't recognise.",
-  transfer: "For most bank transfer scams, the bank should give you an answer within 5 working days of your claim.",
-  notAgreed: "The bank should normally refund a payment you didn't agree to by the end of the next working day. It can refuse in some cases.",
-  covers: "These dates are for bank transfers made in the UK by Faster Payments or CHAPS. They don't cover transfers sent abroad or to an account you control. For those, or a payment from a credit union, municipal bank or national savings bank, choose the second option above.",
-  deductions: "The bank can take off up to £100 in some cases, and the most it has to refund is £85,000.",
-  pause: "The bank can pause the clock while it asks you for more information, but it must reach a decision within 35 working days.",
+  transfer: "For an eligible UK bank transfer scam, you should normally get your money back within 5 working days of your claim. The bank can refuse in some cases.",
+  notAgreed: "Tell the bank as soon as you notice, and within 13 months of the payment. It should normally refund a payment you didn't agree to by the end of the next working day. It can refuse in some cases. Credit cards and overdrafts have their own rules, which protect you too, so ask the bank how they apply.",
+  covers: "These dates are for bank transfers made in the UK by Faster Payments or CHAPS. They don't cover transfers sent abroad or to an account you control, or payments to or from a credit union, municipal bank or national savings bank. For any of those, choose the second option above.",
+  deductions: "The most the bank has to refund is £85,000 for each claim. It can take off up to £100.",
+  pause: "The bank can pause the clock while it gathers information, but it must reach a decision within 35 working days.",
   thirteen: "If more than one payment was made, tell the bank about all of them. The refund rules only cover claims made within 13 months of the last payment.",
-  noFixed: "There's no fixed date for this kind of payment. Ask the bank when you'll hear back, and put that date here.",
+  noFixed: "There's no fixed date for this kind of payment. If you've reported it to a bank or company, ask when you'll hear back, and put that date here.",
   cardTime: "Ask about a chargeback now, because there's a time limit, often 120 days. Ask when you'll hear back, and put that date here.",
   disagree: "Tell the bank you want to make a complaint, and why you disagree.",
-  delay: "Tell the bank you want to make a complaint about the delay.",
+  delay: "You can make a complaint about the delay, even if the bank hasn't given you a date. Tell the bank that's what you want to do.",
   complaint: "For a complaint about a scam it has 15 working days to reply. In unusual cases it can take up to 35, but it has to tell you why.",
-  ombudsman: "The Financial Ombudsman Service is free. You have 6 months from the date on the bank's final answer to ask it to look at your case.",
+  cardComplaint: "A complaint about a chargeback or Section 75 can take the bank up to 8 weeks. A complaint about a scam should normally get a reply within 15 working days. Ask the bank which applies to yours.",
+  ombudsman: "The Financial Ombudsman Service is free. You have 6 months from the date on the bank's final response to send it your complaint. Asking a question doesn't count, so keep proof that you've sent it.",
 } as const;
 
 /** The first question. */
 export const START = {
+  saved: "Open a saved record",
   question: "What happened?",
-  money: { title: "Money was sent to a scammer", text: "Or a payment was made that nobody here agreed to. Your bank needs a call first." },
+  money: { title: "Money was sent to a scammer", text: "Or a payment was made that the account holder didn't agree to. Your bank needs a call first." },
   bullying: { title: "A child is being bullied online", text: "What to do today, what to ask the school, and when to go back to them." },
-  picture: { title: "A picture of a child is being shared", text: "Nude, fake or embarrassing. Who to tell, how to ask for it to be taken down, and what to say to your child." },
+  picture: { title: "A child's picture is being shared or threatened", text: "Nude, sexual, fake, embarrassing or shared without permission." },
   phone: { title: "A phone is lost or stolen", text: "Lock it, protect your money, call the network, then report it." },
   spending: { title: "A child has spent money without asking", text: "In a game or app. How to stop more, and ask for it back." },
   account: { title: "Someone got into an account", text: "Email, games, social media or shopping. How to take it back and lock them out." },
-  intimate: "Blackmail or threats, or an intimate image of an adult?",
-  worried: "Worried an adult is grooming a child, or anything else that feels unsafe?",
+  intimate: "An intimate picture or video of an adult?",
+  worried: "Worried someone is grooming or sexually abusing a child online, or that a child may otherwise be unsafe?",
+  help: "See emergency help.",
   other: "Choose a different problem",
+  stillOpen: "What you typed for another problem is still open on this page. Clear it before you hand this device to someone else. This doesn't delete a record you've kept.",
+  clearOpen: "Clear what's open on this page",
   carryOn: "Carry on:",
-  kept: "Kept on this device",
+  kept: "Kept in this browser. Changes are saved automatically.",
 } as const satisfies Record<Problem, { title: string; text: string }> & Record<string, unknown>;
-export const CHECK_IN_TITLES = { today: "Today", week: "In a week", month: "In a month" } as const;
+export const CHECK_IN_TITLES = { today: "Today", week: "In a week", month: "In 30 days" } as const;
 
 export const KEEP_NOTES = {
   kept: "Kept on this device.",
   changed: "This was changed in another tab, so the page now shows that copy.",
   deleted: "Deleted from this device.",
-  deletedElsewhere: "This was deleted in another tab, so the page is clear.",
+  deletedElsewhere: "This record isn't on this device any more, so the page is clear.",
   gone: "That record isn't on this device any more.",
   failed: "This couldn't be kept on this device. Write your dates and reference numbers down before you leave this page.",
-  notDeleted: "This couldn't be deleted. Sign out to clear it, or clear this site's data in your browser settings.",
+  notDeleted: "We couldn't confirm that this was deleted. Try again. If that doesn't work, clear this site's data in your browser settings before anyone else uses this browser.",
 } as const;
 
 export const STEP_WORDS: Record<StepId, { title: string; done: string }> = {
@@ -120,52 +130,58 @@ export const STEP_WORDS: Record<StepId, { title: string; done: string }> = {
 };
 
 export const NEXT_WORDS: Record<NextId, { title: string; text: string }> = {
-  bank: { title: "Call the bank", text: "Do this before anything else on the page." },
-  secure: { title: "Secure your accounts", text: "Three quick checks. Tick one if it's done or doesn't apply." },
+  bank: { title: "Call the bank", text: "If anyone is in immediate danger, call 999 first. As soon as it's safe, call the bank straight away." },
+  secure: { title: "Secure your accounts", text: "Four quick checks. Tick one if it's done or doesn't apply." },
   keep: { title: "Keep what you'll need", text: "The bank and the police may ask for it." },
-  report: { title: "Report it", text: "Choose where you live to see who to tell." },
+  report: { title: "Report it", text: "Choose where you live to see who to tell. In Northern Ireland, some scams need a call to the police now." },
   payment: { title: "Say how the money was paid", text: "Different payments have different rules, so this sets your dates." },
   "ask-date": { title: "Ask the bank when you'll hear back", text: "Put the date in step 5 and it will show here." },
-  "wait-bank": { title: "Wait for the bank", text: "You should have an answer by the date below, unless the bank has asked you for more information." },
+  "wait-bank": { title: "Wait for the bank", text: "You should have an answer by the date below. Step 5 shows what can change it." },
   "chase-bank": { title: "Call the bank again", text: "The date below has passed. Have your reference ready and ask what's happening with your claim. If the bank still doesn't answer, tell it you want to make a complaint about the delay. It's free, and step 5 shows how." },
+  "chase-refund": { title: "Ask the bank where the refund is", text: "The date below has passed. Check your account, then call the bank. Put any new date it gives you in step 5." },
+  "wait-refund": { title: "Check the refund has arrived", text: "The bank agreed to pay it back. Change your answer in step 5 when it's in the account for good." },
   complain: { title: "Decide whether to challenge the answer", text: "If you disagree with the bank, you can make a complaint for free." },
   "wait-complaint": { title: "Wait for the bank's answer to your complaint", text: "The bank should reply by the date below, or tell you why it needs longer. If it has said no since you complained, or refunded only some of it, tell it you disagree with that too." },
+  "claim-late": { title: "Ask for the decision on your claim", text: "The bank's last day to decide your first claim has passed. Your complaint doesn't change that day. Ask for the decision today." },
+  "chase-card-complaint": { title: "Chase your complaint", text: "The date below has passed. If the bank hasn't given its final answer, you can go to the Financial Ombudsman Service now. It's free, and step 5 shows how." },
+  "complaint-undated": { title: "Ask about your complaint", text: "We can't work out the bank's deadline from the date you gave. Call the bank now. If it hasn't answered your complaint, ask the Financial Ombudsman Service whether it can help." },
   "chase-complaint": { title: "Chase your complaint", text: "The date below has passed. If the bank hasn't replied, you can go to the Financial Ombudsman Service now. If it told you why it needs longer, it must give its final answer within 35 working days of your complaint. After that, you can go to the ombudsman." },
-  ombudsman: { title: "Decide whether to go to the ombudsman", text: "It's free. Ask before the date below." },
+  ombudsman: { title: "Decide whether to go to the ombudsman", text: "It's free. Send your complaint on or before the date below." },
   "ombudsman-late": { title: "Ask the ombudsman if it can still help", text: "The six months have passed. It can sometimes look at a late case, so ask." },
-  "wait-ombudsman": { title: "Wait for the ombudsman", text: "It will contact you about your case." },
+  "wait-ombudsman": { title: "Wait for the ombudsman", text: "Ask when to expect an answer, and follow up if you haven't heard." },
   "check-in": { title: "Check in", text: "See step 6 for what to say." },
-  finished: { title: "Nothing left to do", text: "Every step is marked complete by you." },
+  finished: { title: "Nothing left to do", text: "You've reached the end of this plan. You can reopen any step if something changes." },
 };
 
-export const PEOPLE_WORDS: Record<NonNullable<PathRecord["who"]>, string> = { me: "Me", adult: "Another adult", child: "A child" };
+export const PEOPLE_WORDS: Record<NonNullable<PathRecord["who"]>, string> = { me: "Me", adult: "Another adult", child: "A child", shared: "More than one person, or I'm not sure" };
 export const NATION_WORDS: Record<NonNullable<PathRecord["nation"]>, string> = {
   "england-wales": "England or Wales", scotland: "Scotland", ni: "Northern Ireland",
 };
 export const PAYMENT_WORDS: Record<NonNullable<PathRecord["payment"]>, string> = {
   transfer: "A bank transfer someone was tricked into making",
-  "transfer-outside": "A transfer sent abroad or to your own account, or from a credit union, municipal bank or national savings bank",
-  "not-agreed": "A payment nobody here made or agreed to",
+  "transfer-outside": "A transfer abroad, to an account you control, or to or from a credit union, municipal bank or national savings bank",
+  "not-agreed": "A payment the account holder didn't make or agree to, even if someone they know made it",
   card: "A card payment someone was tricked into making",
   other: "Cash, gift cards, cryptocurrency or something else",
+  unsure: "I'm not sure how it was paid",
 };
 export const OUTCOME_WORDS: Record<NonNullable<PathRecord["outcome"]> | "none", string> = {
-  none: "No answer yet",
-  refunded: "All of it is back in the account", part: "Only some of it was refunded", refused: "The bank said no",
+  none: "They're still looking into it, or I'm not sure",
+  refunded: "All of it is back in the account for good", agreed: "They agreed to refund it, but it hasn't arrived, or it could be taken back", part: "Only some of it was refunded", refused: "The bank said no",
 };
 export const CONTACT_WORDS: Record<ContactId, { save: string; saved: string }> = {
   bank: { save: "I've called the bank", saved: "Called the bank" },
   report: { save: "I've reported it", saved: "Reported" },
   complaint: { save: "I've complained to the bank", saved: "Complained to the bank" },
-  ombudsman: { save: "I've asked the ombudsman", saved: "Asked the ombudsman" },
+  ombudsman: { save: "I've sent my complaint to the ombudsman", saved: "Sent your complaint to the ombudsman" },
 };
 export const REF_WORDS: Record<RefProblem, string> = {
   characters: "Use up to 40 letters, numbers, spaces, dots, dashes or slashes.",
   card: "That looks like a card number. Put the reference the bank or police gave you instead.",
 };
 export const SUPPORT: Record<NonNullable<PathRecord["nation"]>, string> = {
-  "england-wales": "Victim Support is free, day or night, on 0808 168 9111.",
-  scotland: "Victim Support Scotland is free on 0800 160 1985, Monday to Friday, 8am to 8pm, and weekends, 10am to 4pm. It's closed on some holidays.",
+  "england-wales": "In England and Wales, Victim Support is free, day or night, on 0808 168 9111.",
+  scotland: "Victim Support Scotland is free on 0800 160 1985, Monday to Friday, 8am to 8pm, and weekends, 10am to 4pm. Its hours can change over holidays.",
   ni: "Victim Support NI is on 028 9024 3133 (Belfast) or 028 7137 0086 (Foyle).",
 };
 export const SOURCES = [

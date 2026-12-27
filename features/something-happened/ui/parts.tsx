@@ -5,15 +5,23 @@ import { validDay } from "../../../contracts/primitives";
 import { CalendarReminderButton } from "../../calendar-reminders/ui/button";
 import { longDay } from "../logic/days";
 import { makeContact, MAX_REF, refProblem, type CheckIn, type Contact } from "../logic/shared";
+import { BULLYING_HELP } from "../../../lib/safety/picture-help";
 import { CHECK_IN_TITLES, NEW, REF_WORDS } from "../words";
+import { BULLYING } from "../words-bullying";
+import { PICTURE } from "../words-picture";
+import { HOME_LINES, SHARED } from "../words-shared";
 import styles from "./path.module.css";
 
-/** What a step is given. `copy` counts the times another copy of the record has replaced what the page shows. */
+/**
+ * What a step is given. `copy` counts the times another copy of the record has replaced what the page shows. `now` is what
+ * the top card shows, so a step doesn't repeat its call buttons.
+ */
 export type Part<R> = {
-  record: R; change: (next: Partial<R>) => void; today: string; typing: (id: string, unsaved: boolean) => void; copy: number;
+  record: R; change: (next: Partial<R>) => void; today: string; typing: (id: string, unsaved: boolean) => void; copy: number; now: string;
 };
 
-const NUMBER = /\b(999|101|111|159|116 123|0\d(?: ?\d){6,9})\b/;
+/** Never 159: the phone in their hand may be the one the scammer controls, so that is a number to read and dial. */
+const NUMBER = /\b(999|101|111|116 123|0\d(?: ?\d){6,9})\b/;
 
 /** Turns every phone number in the words into a link that dials it. The words themselves never change. */
 export function numbers(node: ReactNode): ReactNode {
@@ -56,8 +64,12 @@ export function Tick({ checked, disabled, onChange, children }: {
 }
 
 /** A date and, where someone gives one, a reference. Saved values can be changed, so a mistyped one never sticks. */
-export function ContactForm<C extends string>({ id, words, reference = true, part }: {
-  id: C; words: { save: string; saved: string }; reference?: boolean; part: Part<{ contacts: Partial<Record<C, Contact>> }>;
+export function ContactForm<C extends string>({ id, words, reference = true, min, max: latest, part }: {
+  id: C; words: { save: string; saved: string }; reference?: boolean;
+  /** The day of the contact this one follows, so its dates can't run backwards. */
+  min?: string;
+  /** The day of the contact that followed this one. */
+  max?: string; part: Part<{ contacts: Partial<Record<C, Contact>> }>;
 }) {
   const { record, change, today, typing } = part;
   const saved: Contact | undefined = record.contacts[id];
@@ -68,6 +80,8 @@ export function ContactForm<C extends string>({ id, words, reference = true, par
   const [ref, setRef] = useState(saved?.ref ?? "");
   const [error, setError] = useState("");
   const errorId = useId();
+  const max = latest && latest < today ? latest : today;
+  const last = max === today ? "today" : longDay(max);
   const dateInput = useRef<HTMLInputElement>(null);
   const refInput = useRef<HTMLInputElement>(null);
   const editButton = useRef<HTMLButtonElement>(null);
@@ -92,10 +106,10 @@ export function ContactForm<C extends string>({ id, words, reference = true, par
   return <form className={styles.contact} noValidate onSubmit={(event) => {
     event.preventDefault();
     const problem = refProblem(ref);
-    const contact = makeContact(on, ref, today);
+    const contact = makeContact(on, ref, max, min);
     if (!contact) {
       (problem ? refInput : dateInput).current?.focus();
-      setError(problem ? REF_WORDS[problem] : "Choose today or an earlier date.");
+      setError(problem ? REF_WORDS[problem] : min ? `Choose a date from ${longDay(min)} to ${last}.` : `Choose ${last} or an earlier date.`);
       return;
     }
     setError("");
@@ -104,7 +118,7 @@ export function ContactForm<C extends string>({ id, words, reference = true, par
     change({ contacts: { ...record.contacts, [id]: contact } });
   }}>
     <label>Date
-      <input ref={dateInput} type="date" value={on} max={today} onChange={(event) => setOn(event.target.value)}
+      <input ref={dateInput} type="date" value={on} max={max} min={min} onChange={(event) => setOn(event.target.value)}
         aria-invalid={error ? true : undefined} aria-describedby={error ? errorId : undefined} />
     </label>
     {reference && <label>Reference number, if you have one
@@ -117,7 +131,10 @@ export function ContactForm<C extends string>({ id, words, reference = true, par
   </form>;
 }
 
-/** Keeps what is typed, even a half-typed year, and only passes on a date it can use. */
+/**
+ * Passes on only a date it can use. While it is being changed, or if the new one can't be used, the saved date stays:
+ * a deadline may be counted from it. Only the button takes it away.
+ */
 export function DateField({ label, value, max, min, onChange }: {
   label: string; value: string | null; max?: string; min: string; onChange: (value: string | null) => void;
 }) {
@@ -127,27 +144,31 @@ export function DateField({ label, value, max, min, onChange }: {
   const errorId = useId();
   const usable = (day: string) => validDay(day) && day >= min && (!max || day <= max);
   const wrong = left && typed !== "" && !usable(typed);
+  const kept = value !== null && typed !== value;
+  function pass(day: string | null) { passedOn.current = day; onChange(day); }
   useEffect(() => {
     if (value !== passedOn.current) { passedOn.current = value; setTyped(value ?? ""); }
   }, [value]);
   // A date refused earlier counts as soon as an earlier call date makes it possible.
   useEffect(() => {
-    if (value === null && usable(typed)) { passedOn.current = typed; onChange(typed); }
+    if (typed !== value && usable(typed)) pass(typed);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only a moved limit should do this
   }, [min, max]);
   return <div className={styles.date}>
     <label>{label}
-      <input type="date" value={typed} max={max} min={min} aria-invalid={wrong || undefined} aria-describedby={wrong ? errorId : undefined}
+      <input type="date" value={typed} max={max} min={min} aria-invalid={wrong || undefined} aria-describedby={errorId}
         onBlur={() => setLeft(true)} onChange={(event) => {
-          const day = event.target.value;
-          setTyped(day);
-          passedOn.current = usable(day) ? day : null;
-          onChange(passedOn.current);
+          setTyped(event.target.value);
+          if (usable(event.target.value)) pass(event.target.value);
         }} />
     </label>
     <P id={errorId} role="alert" className={styles.error}>
       {wrong && (max ? `Choose a date from ${longDay(min)} to today.` : `Choose ${longDay(min)} or later.`)}
+      {left && kept && ` Your previous date, ${longDay(value)}, is still saved.`}
     </P>
+    {value !== null && <button type="button" className="button button-secondary" onClick={() => { setTyped(""); setLeft(false); pass(null); }}>
+      Remove this date<span className="visually-hidden"> · {label}</span>
+    </button>}
   </div>;
 }
 
@@ -155,6 +176,7 @@ export function Due({ label, on, context }: { label: string; on: string | null; 
   if (!on) return null;
   return <div className={styles.due}>
     <P>{label}<br /><strong><time dateTime={on}>{longDay(on)}</time></strong></P>
+    <P className={styles.hint}>{NEW.calendar}</P>
     <CalendarReminderButton date={on} context={context} />
   </div>;
 }
@@ -163,7 +185,7 @@ export function Due({ label, on, context }: { label: string; on: string | null; 
 export function CheckIns<T extends CheckIn>({ ids, words, dateFor, ticked, today, onToggle }: {
   ids: readonly T[]; words: Record<T, string>; dateFor: (id: T) => string | null; ticked: readonly CheckIn[]; today: string; onToggle: (id: T) => void;
 }) {
-  return ids.map((id) => {
+  const days = ids.map((id) => {
     const on = dateFor(id);
     const later = id !== "today";
     const done = ticked.includes(id);
@@ -174,10 +196,85 @@ export function CheckIns<T extends CheckIn>({ ids, words, dateFor, ticked, today
       {later && !done && <CalendarReminderButton date={on} context={CHECK_IN_TITLES[id]} />}
     </div>;
   });
+  return <>{ids.some((id) => id !== "today" && dateFor(id) && !ticked.includes(id)) && <P className={styles.hint}>{NEW.calendar}</P>}{days}</>;
 }
 
-export function Call({ number }: { number: "101" | "159" }) {
+function Call({ number }: { number: "999" | "101" }) {
   return <P><a className="button button-primary" href={`tel:${number}`}>Call {number}</a></P>;
+}
+
+/** The one place that offers a police call: when to ring 999, then everything else, each beside its own button. */
+export function Police({ first = SHARED.urgent, children }: { first?: string; children: ReactNode }) {
+  return <>
+    <P className={styles.lead}>{first}</P>
+    <Call number="999" />
+    {children}
+    <Call number="101" />
+    <P className={styles.hint}>{SHARED.ni101}</P>
+  </>;
+}
+
+/** The emergency page's own line, so the two can't drift apart. */
+export function DontPay({ line }: { line: string }) {
+  return <P className={styles.warning}>{line} <a href="/emergency#child-threatened">{BULLYING_HELP.BLACKMAIL.link}</a></P>;
+}
+
+/** Calls made before something new was reported. A wrong tap can move one here, so the newest can be put back. */
+export function Earlier({ calls, onSame }: { calls: readonly Contact[]; onSame: (() => void) | false }) {
+  if (!calls.length) return null;
+  return <>
+    {calls.map((call, index) => <P key={index}>You also called the police on {longDay(call.on)}.{call.ref && <> Reference: <span className={styles.ref}>{call.ref}</span></>}</P>)}
+    {onSame && <>
+      <P>Tell them about anything new.</P>
+      <P><button type="button" className="button button-secondary" onClick={onSame}>My last call already covered this</button></P>
+    </>}
+  </>;
+}
+
+/** Straight to the blackmail help, never by way of a question. */
+export function Threats() {
+  return <>{SHARED.threats} <a href="/emergency#child-threatened">{SHARED.threatsLink}</a></>;
+}
+
+/** Could someone close be watching? Always before the first thing they'd change, and again beside the bank. */
+export function Watched() {
+  return <>
+    <P><strong>{SHARED.watched}</strong></P>
+    <details className={styles.more}>
+      <summary>Who to call</summary>
+      <P>{NEW.homeLines} {SHARED.hours}</P>
+      <ul className={styles.list}>{HOME_LINES.map(([who, number, hours]) => <li key={number}>{numbers(`${who}: ${number}${hours && ` (${hours})`}`)}</li>)}</ul>
+      <P>{SHARED.under19}</P>
+    </details>
+  </>;
+}
+
+/** Who to tell at school. Staff first, then a child who may be unsafe, and only then the everyday route. */
+export function SchoolHelp({ sexual = false }: { sexual?: boolean }) {
+  return <>
+    <P className={styles.warning}>{sexual ? SHARED.staffPicture : SHARED.staff}</P>
+    <P>{SHARED.frightened}</P>
+    <h4>If a child may be unsafe</h4>
+    <P>{SHARED.policeFirst}</P>
+    <P>{SHARED.otherWorry}</P>
+    <P>{SHARED.tellLead}</P>
+    <P>{SHARED.schoolTells}</P>
+    <P>{SHARED.night}</P>
+    <h4>If nobody is at risk</h4>
+    <P>{SHARED.askChild}{!sexual && ` ${BULLYING.teacher}`}</P>
+    <P>{BULLYING.childSaysNo}{sexual && ` ${PICTURE.sayNo}`}</P>
+    <P>{SHARED.closed}</P>
+    {sexual && <P><strong>{PICTURE.noSend}</strong></P>}
+  </>;
+}
+
+/** Report Harmful Content, in the words the family worries page and the guides use. */
+export function Harmful({ first }: { first: string }) {
+  return <>
+    <P>{first} {SHARED.harmful} <Outside href="https://reportharmfulcontent.com/">Report Harmful Content</Outside></P>
+    <P>{SHARED.harmfulAge}</P>
+    <P>{SHARED.harmfulElse}</P>
+  </>;
 }
 
 export function Outside({ href, children }: { href: string; children: ReactNode }) {

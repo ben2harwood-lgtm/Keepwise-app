@@ -21,7 +21,7 @@ import { MEMBER_CHANGE_EVENT, NotPutBack, SavedChoicesChanged, downloadBackup, r
 import { inTurn } from "../lib/first-phone/lock";
 import { answersBelong } from "../lib/member/first-phone";
 import { recordBackup } from "../lib/household/storage-keep";
-import { deleteRecords } from "../features/something-happened/browser";
+import { deleteRecords, inIncidentTurn } from "../features/something-happened/browser";
 import { INCIDENT_KEYS } from "../features/something-happened/key";
 import { PairingNote } from "./FirstPhonePlan";
 import { forgetSelections } from "../lib/household/concern";
@@ -320,8 +320,8 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
       }
       // The writes hold the household lock, so a restore or clear in another tab waits; the adult is checked again once
       // it is held (Astra R40 J01-1, J01-2). Clearing also takes its turn with ticks being saved (Astra R38), inside the
-      // household lock. Without Web Locks this runs at once, as before.
-      const cleared = await withHouseholdLock(() => inTurn(() => {
+      // household lock, and with Something's happened records being saved. Without Web Locks this runs at once, as before.
+      const cleared = await withHouseholdLock(() => inTurn(() => inIncidentTurn(() => {
         if (!sameAdult(adult)) return null;
         if (scope === "map") {
           // Match storeHousehold(slices, null) without importing the plan's corrections JSON into this client.
@@ -341,7 +341,7 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
         dropPreview();
         forgetSelections();
         return scope === "all" ? clearRest(forgetCourseProgress, hasIncidents, () => deleteRecords(), incidents !== null) : [];
-      }));
+      })));
       if (cleared === null) { setMessage(""); return; }
       const left = cleared;
       if (left.length) { setMessage(left.join(" ") + pause); return; }

@@ -2,24 +2,26 @@
 
 import React from "react";
 import Link from "next/link";
+import { PICTURE_HELP } from "../../../lib/safety/picture-help";
 import {
-  changedPicture, CONTACTS, emptyPicture, KINDS, nextPicture, parsePicture, pictureAnswered, pictureDone, PICTURE_STEPS, removalDate, SCHOOL, schoolDate, TALK,
+  assessed, callsPolice, changedPicture, CONTACTS, emptyPicture, keepablePicture, KINDS, nextPicture, parsePicture, pictureAnswered, pictureDone, PICTURE_STEPS, removalDate, SCHOOL, schoolDate, TALK,
   type PictureNextId, type PictureRecord, type PictureStep,
 } from "../logic/picture";
-import { CHECK_INS, checkInOn, toggled, YES_NO } from "../logic/shared";
+import { CHECK_INS, checkInOn, FOUR_NATIONS, toggled, YES_NO } from "../logic/shared";
 import { APPROVED } from "../words";
-import { BULLYING, BULLYING_COPIED } from "../words-bullying";
+import { BULLYING, BULLYING_COPIED, COMPLAIN, FOUR_NATION_WORDS } from "../words-bullying";
 import {
-  DOWN_WORDS, KIND_WORDS, PICTURE, PICTURE_CHECK_INS, PICTURE_CONTACT_WORDS as CONTACT_WORDS, PICTURE_COPIED as COPIED, PICTURE_NEXT,
+  ADVICE, DOWN_WORDS, KIND_WORDS, PICTURE, PICTURE_CHECK_INS, PICTURE_CONTACT_WORDS as CONTACT_WORDS, PICTURE_COPIED as COPIED, PICTURE_NEXT,
   PICTURE_SCHOOL_WORDS, PICTURE_SOURCES, PICTURE_STEP_WORDS, PRESSURE_WORDS, PRESSURES, TALK_WORDS,
 } from "../words-picture";
-import { Call, CheckIns, Choice, ContactForm, DateField, Due, Outside, P, Tick, type Part } from "./parts";
-import { checkInRow, contactRows, dated, type Plan, type Row } from "./plan";
+import { OTHERWISE, SHARED } from "../words-shared";
+import { CheckIns, Choice, ContactForm, DateField, DontPay, Due, Earlier, Harmful, Outside, P, Police, SchoolHelp, Threats, Tick, type Part } from "./parts";
+import { checkInRow, contactRows, earlierRow, dated, type Plan, type Row } from "./plan";
 import styles from "./path.module.css";
 
 type PicturePart = Part<PictureRecord>;
 
-const warning = <P className={styles.warning}><strong>{COPIED.warning}</strong></P>;
+const warning = <P className={styles.warning}><strong>{SHARED.warning}</strong></P>;
 const reportRemove = <Outside href="https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/">Report Remove</Outside>;
 
 function Child({ record, change }: PicturePart) {
@@ -40,32 +42,44 @@ function Child({ record, change }: PicturePart) {
 }
 
 const callPolice = <>
-  <P className={styles.lead}>{BULLYING.police}</P>
-  <Call number="101" />
-  <P>{COPIED.neverSeen}</P>
-  <P>{COPIED.stop}</P>
+  <P className={styles.lead}>{SHARED.meeting}</P>
+  <Police><P className={styles.lead}>{OTHERWISE} {COPIED.neverSeen}</P></Police>
+  <P>{SHARED.noEvidence}</P>
+  <P>{SHARED.policeFirst}</P>
 </>;
 
 function What(part: PicturePart) {
-  const { record, change } = part;
+  const { record, change, now } = part;
+  const { kind, pressure } = record;
   return <>
+    {warning}
     <P>{PICTURE.look}</P>
-    <Choice legend="What kind of picture or video is it?" options={KINDS} words={KIND_WORDS} value={record.kind} onChange={(kind) => change({ kind })} />
-    <P>Is any of this happening?</P>
+    <P>{PICTURE.askAgain}</P>
+    <Choice legend="What kind of picture or video is it?" options={KINDS} words={KIND_WORDS} value={kind} onChange={(next) => change({ kind: next })} />
+    <P><strong>Threats, pressure or an adult</strong></P>
     <ul className={styles.list}>{PRESSURES.map((item) => <li key={item}>{item}</li>)}</ul>
-    <Choice legend="Threats, pressure or an adult" options={YES_NO} words={PRESSURE_WORDS} value={record.pressure}
-      onChange={(pressure) => change({ pressure })} />
-    {record.pressure === "yes" && <>
-      {callPolice}
+    <Choice legend="Is any of this happening?" options={YES_NO} words={PRESSURE_WORDS} value={pressure} onChange={(next) => change({ pressure: next })} />
+    {kind === "sexual" && <>
       <P>{PICTURE.advice}</P>
-      <P>{PICTURE.notTheirFault}</P>
-      <P>{COPIED.note}</P>
-      <P>{BULLYING.adult}</P>
-      <P>{PICTURE.ceop} <Outside href="https://www.ceop.police.uk/ceop-reporting/">CEOP</Outside>.</P>
-      <ContactForm id="police" words={CONTACT_WORDS.police} part={part} />
+      <ul className={styles.list}>{ADVICE.map((item) => <li key={item}>{item}</li>)}</ul>
+      <Choice legend="Is any of this true?" options={YES_NO} words={PRESSURE_WORDS} value={record.advice} onChange={(advice) => change({ advice })} />
     </>}
-    {record.kind === "sexual" && <>
-      <P>{COPIED.alone}</P>
+    {callsPolice(record) && <>
+      {now !== "police" && callPolice}
+      <Earlier calls={record.earlierPolice} onSame={!record.contacts.police && (() => change({
+        contacts: { ...record.contacts, police: record.earlierPolice.at(-1)! }, earlierPolice: record.earlierPolice.slice(0, -1),
+      }))} />
+      <ContactForm key={`police-${record.earlierPolice.length}`} id="police" words={CONTACT_WORDS.police} part={part} />
+    </>}
+    {pressure === "yes" && <>
+      <DontPay line={PICTURE_HELP.BLACKMAIL.ask} />
+      <P>{COPIED.note}</P>
+      <P>{SHARED.adult}</P>
+      <P>{SHARED.beforeCeop} {SHARED.ceop} <Outside href="https://www.ceop.police.uk/ceop-reporting/">CEOP</Outside>. {SHARED.notTwice}</P>
+    </>}
+    <P>{PICTURE.notTheirFault}</P>
+    {kind === "sexual" && <>
+      <P>{SHARED.alreadyHave}</P>
       <P>{PICTURE.trouble}</P>
       <P className={styles.warning}>{PICTURE.passedOn}</P>
     </>}
@@ -75,57 +89,57 @@ function What(part: PicturePart) {
 function Remove(part: PicturePart) {
   const { record, change } = part;
   const { kind, contacts, down } = record;
+  // Someone who opens this step first might report the post before getting help with a threat.
+  if (!assessed(record)) return <>
+    {warning}
+    <P><strong>{PICTURE.assess}</strong></P>
+  </>;
   return <>
-    {kind !== "other" && warning}
-    {kind === "sexual" && <><P><strong>{PICTURE.dontOpen}</strong></P><P>{COPIED.alone}</P></>}
-    {kind === null && <P>Answer the first question in step 2 to see what to do.</P>}
     {kind === "sexual" && <>
-      <P>{reportRemove} {COPIED.reportRemove} {COPIED.limits}</P>
-      <P>{PICTURE.beside} {COPIED.sit} {PICTURE.fake}</P>
-      <P>{COPIED.iwf} <Outside href="https://www.iwf.org.uk/en/uk-report/">IWF public reporting form</Outside>, {COPIED.iwfWhy}</P>
-      <P>{PICTURE.noCopy}</P>
-      <P><Outside href="https://takeitdown.ncmec.org/">Take It Down</Outside> {COPIED.takeItDown}</P>
+      {warning}
+      <P>{SHARED.alreadyHave}</P>
+      <P>{reportRemove} {SHARED.reportRemove} {COPIED.limits}</P>
+      <P>{PICTURE.beside} {COPIED.sit}</P>
+      <P><Outside href="https://takeitdown.ncmec.org/">Take It Down</Outside> {SHARED.takeItDown} {SHARED.ownCopy}</P>
+      <P>{SHARED.iwf} <Outside href="https://www.iwf.org.uk/en/uk-report/">{SHARED.iwfLink}</Outside>. {SHARED.iwfWhy} {PICTURE.yourReport}</P>
+      <P>{SHARED.noAddress}</P>
     </>}
     {/* Written down first, because asking or reporting can make it disappear. */}
     {kind === "other" && <P>{COPIED.note}</P>}
-    {kind === "other" && <P>{record.pressure === "no" ? PICTURE.ask : PICTURE.dontContact}</P>}
-    {kind && <>
-      <P>{COPIED.button}</P>
-      {kind === "other" && <P>{PICTURE.harmful} <Outside href="https://reportharmfulcontent.com/">Report Harmful Content</Outside></P>}
-      {!record.left && <ContactForm id="removal" words={CONTACT_WORDS.removal} reference={false} part={part} />}
-      {contacts.removal && !record.left && <>
-        {kind === "sexual" && down === null && <P>{PICTURE.time} {COPIED.locker}</P>}
-        <Due label="Check again on" on={removalDate(record)} context="Check again" />
-        <Choice legend="Is it down?" options={["none", ...YES_NO] as const} words={DOWN_WORDS} value={down ?? "none"}
-          onChange={(next) => change({ down: next === "none" ? null : next })} />
-        {down === "no" && <P>{PICTURE.again}</P>}
-      </>}
-      <Tick checked={record.left} onChange={() => change({ left: !record.left })}>
-        We’ve done what we can for now, there’s nothing online to report, or my child doesn’t want to report it.
-      </Tick>
-      {record.left && <P>{PICTURE.leave}</P>}
+    <P>{BULLYING.police}</P>
+    <P>{COPIED.button}</P>
+    <P>{PICTURE.ask}</P>
+    {kind === "other" && <Harmful first={SHARED.harmfulPicture} />}
+    {!record.left && <ContactForm id="removal" words={CONTACT_WORDS.removal} reference={false} part={part} />}
+    {contacts.removal && !record.left && <>
+      {kind === "sexual" && down === null && <P>{PICTURE.time}</P>}
+      <Due label="Suggested day to check" on={removalDate(record)} context="Check again" />
+      {down === null && <P>{PICTURE.suggested}</P>}
+      <Choice legend="Is it down?" options={["none", ...YES_NO] as const} words={DOWN_WORDS} value={down ?? "none"}
+        onChange={(next) => change({ down: next === "none" ? null : next })} />
+      {down === "no" && <P>{PICTURE.again}</P>}
+    </>}
+    <Tick checked={record.left} onChange={() => change({ left: !record.left })}>
+      We’ve done what we can for now, there’s nothing online to report, or my child doesn’t want to report it.
+    </Tick>
+    {record.left && <>
+      <P>{PICTURE.paused}</P>
+      <button type="button" className="button button-secondary" onClick={() => change({ left: false, down: contacts.removal ? "no" : null })}>Report another post</button>
     </>}
   </>;
 }
 
 function School(part: PicturePart) {
   const { record, change, copy } = part;
-  const { contacts } = record;
+  const { contacts, school } = record;
   const review = schoolDate(record);
   return <>
-    <Choice legend="Is anyone from your child’s school involved?" options={SCHOOL} words={PICTURE_SCHOOL_WORDS} value={record.school}
-      onChange={(school) => change({ school })} />
-    {(record.school === "yes" || record.school === "later") && <>
-      <P>{PICTURE.now}</P>
-      {/* An ordinary picture is bullying, so it starts with the class teacher and isn't a police matter by itself. */}
-      {record.kind === "other" ? <><P>{BULLYING.who}</P><P>{BULLYING.childSaysNo}</P>{record.pressure === "yes" && <P>{BULLYING.lead}</P>}</>
-        : <>{record.school === "yes" && <P>{PICTURE.schoolYes}</P>}<P>{PICTURE.schoolNo}</P></>}
-      <P>{PICTURE.staff}</P>
-    </>}
-    {record.school === "yes" && <>
-      {record.kind !== "other" && <P>If your child agrees, or any child may be unsafe, call the school and {COPIED.schoolWho}</P>}
+    <Choice legend="Is anyone from your child’s school involved?" options={SCHOOL} words={PICTURE_SCHOOL_WORDS} value={school}
+      onChange={(next) => change({ school: next })} />
+    {(school === "yes" || school === "later") && <>
+      <SchoolHelp sexual={record.kind !== "other"} />
+      <h4>What to ask</h4>
       <P>{COPIED.schoolAsk}</P>
-      <P>{BULLYING.holiday}</P>
       <ContactForm id="school" words={CONTACT_WORDS.school} reference={false} part={part} />
       {contacts.school && !record.schoolDone && <>
         <DateField key={`review-${copy}`} label="The day you agreed to look at it again" value={record.reviewOn} min={contacts.school.on}
@@ -133,10 +147,15 @@ function School(part: PicturePart) {
         {review?.from === "us" && <P>{PICTURE.ourReview}</P>}
         <Due label="Go back to the school on" on={review?.on ?? null} context="Go back to the school" />
       </>}
-      <P>{PICTURE.bullying}</P>
+      <details className={styles.more}>
+        <summary>{PICTURE.bullying}</summary>
+        {FOUR_NATIONS.map((nation) => <P key={nation}><strong>{FOUR_NATION_WORDS[nation]}.</strong> {COMPLAIN[nation]}</P>)}
+        <P>{BULLYING.private}</P>
+      </details>
+      {/* A child's "not yet" can't close this while someone may be hurting them. */}
+      {(contacts.school || record.pressure !== "yes") && <Tick checked={record.schoolDone}
+        onChange={() => change({ schoolDone: !record.schoolDone })}>The school part is finished.</Tick>}
     </>}
-    {(record.school === "yes" || record.school === "later") && <Tick checked={record.schoolDone}
-      onChange={() => change({ schoolDone: !record.schoolDone })}>The school part is finished.</Tick>}
   </>;
 }
 
@@ -159,6 +178,7 @@ function rows(record: PictureRecord, today: string): Row[] {
   const review = schoolDate(record);
   return [
     ...contactRows(CONTACTS, record.contacts, CONTACT_WORDS, ["removal", "school"]),
+    ["Called the police before", earlierRow(record.earlierPolice)],
     ["Check again on", dated(removalDate(record))],
     ["Is it down?", record.contacts.removal && record.down && DOWN_WORDS[record.down]],
     [review?.from === "school" ? "The day you agreed with the school" : "Go back to the school on", dated(review?.on)],
@@ -167,7 +187,7 @@ function rows(record: PictureRecord, today: string): Row[] {
 }
 
 export const picture: Plan<PictureRecord, PictureStep, PictureNextId> = {
-  problem: "picture", parse: parsePicture, empty: emptyPicture, changed: changedPicture, danger: BULLYING_COPIED.danger, notThis: PICTURE.notThis, keepNote: PICTURE.keepNote,
+  problem: "picture", parse: parsePicture, keepable: keepablePicture, asking: (record) => !assessed(record) && !callsPolice(record), empty: emptyPicture, changed: changedPicture, notThis: <Threats />, keepNote: PICTURE.keepNote,
   begin: (startedOn) => ({ startedOn }),
   steps: PICTURE_STEPS, stepWords: PICTURE_STEP_WORDS, done: pictureDone, answered: pictureAnswered, next: nextPicture, nextWords: PICTURE_NEXT,
   actions: { police: callPolice, child: warning },

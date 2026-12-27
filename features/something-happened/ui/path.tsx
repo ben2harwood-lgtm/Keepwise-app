@@ -1,14 +1,15 @@
 "use client";
 
 import React, { useEffect, useRef, useState, type ReactNode } from "react";
-import { keptProblems } from "../browser";
+import { exclusive, keptProblems, SWEPT } from "../browser";
 import { PROBLEMS, type Problem } from "../key";
-import { APPROVED, START } from "../words";
+import { START } from "../words";
+import { SHARED } from "../words-shared";
 import { account } from "./account";
 import { bullying } from "./bullying";
 import { Path } from "./frame";
 import { money } from "./money";
-import { P } from "./parts";
+import { P, Threats } from "./parts";
 import { phone } from "./phone";
 import { picture } from "./picture";
 import { spending } from "./spending";
@@ -18,6 +19,8 @@ export function SomethingHappened({ start = null, day }: { start?: Problem | nul
   const [problem, setProblem] = useState<Problem | null>(start);
   const [visited, setVisited] = useState<readonly Problem[]>(start ? [start] : []);
   const [kept, setKept] = useState<readonly Problem[]>([]);
+  /** What was kept isn't named until the adult asks, in case someone else is looking at the screen. */
+  const [showKept, setShowKept] = useState(false);
   const question = useRef<HTMLHeadingElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const moved = useRef(false);
@@ -46,8 +49,17 @@ export function SomethingHappened({ start = null, day }: { start?: Problem | nul
     return () => window.removeEventListener("popstate", back);
   }, []);
 
+  const look = () => exclusive(() => setKept(keptProblems()));
+  // A record can go in another tab, or run out, while this list is on show.
   useEffect(() => {
-    if (problem === null) setKept(keptProblems());
+    if (problem !== null) return;
+    window.addEventListener("storage", look);
+    window.addEventListener(SWEPT, look);
+    return () => { window.removeEventListener("storage", look); window.removeEventListener(SWEPT, look); };
+  }, [problem]);
+
+  useEffect(() => {
+    if (problem === null) { look(); setShowKept(false); }
     if (!moved.current) return;
     const target = problem ? heading.current : question.current;
     target?.focus({ preventScroll: true });
@@ -68,17 +80,26 @@ export function SomethingHappened({ start = null, day }: { start?: Problem | nul
 
   return <>
     {problem === null && <div className={styles.path}>
-      <P className={styles.urgent}>{APPROVED.danger}</P>
+      <P className={styles.urgent}>{SHARED.urgent}</P>
       <section className={styles.start}>
         <h2 ref={question} tabIndex={-1}>{START.question}</h2>
-        {/* Whatever was kept comes first, so coming back is one tap. */}
-        {[...PROBLEMS].sort((a, b) => Number(kept.includes(b)) - Number(kept.includes(a))).map((id) => <button key={id} type="button" className={styles.problem} data-kept={kept.includes(id) || undefined} onClick={() => choose(id)}>
-          <strong>{kept.includes(id) ? `${START.carryOn} ${START[id].title.replace(/^./, (first) => first.toLowerCase())}` : START[id].title}</strong>
+        {kept.length > 0 && (showKept
+          ? kept.map((id) => <button key={id} type="button" className={styles.problem} data-kept onClick={() => choose(id)}>
+            <strong>{START.carryOn} {START[id].title.replace(/^./, (first) => first.toLowerCase())}</strong>
+          </button>)
+          : <button type="button" className="button button-secondary" onClick={() => setShowKept(true)}>{START.saved}</button>)}
+        {PROBLEMS.map((id) => <button key={id} type="button" className={styles.problem} onClick={() => choose(id)}>
+          <strong>{START[id].title}</strong>
           <span>{START[id].text}</span>
-          {kept.includes(id) && <small>{START.kept}</small>}
         </button>)}
       </section>
-      <P>{START.intimate} {START.worried} <a href="/emergency">Emergency signpost</a></P>
+      {visited.length > 0 && <section className={styles.start}>
+        <P>{START.stillOpen}</P>
+        <button type="button" className="button button-secondary" onClick={() => { setVisited([]); question.current?.focus(); }}>{START.clearOpen}</button>
+      </section>}
+      <P><Threats /></P>
+      <P>{START.worried} <a href="/emergency#grooming">{START.help}</a></P>
+      <P>{START.intimate} <a href="/emergency#child-threatened">{START.help}</a></P>
     </div>}
     {/* A path stays mounted once opened, so nothing typed is lost by looking at another. */}
     {visited.map((id) => <div key={id} hidden={problem !== id}>

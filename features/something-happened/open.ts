@@ -1,5 +1,5 @@
 "use client";
-import { openRecord, type Slot } from "./browser";
+import { peekRecord, type Slot } from "./browser";
 import type { Problem } from "./key";
 import { nextAccount, parseAccount } from "./logic/account";
 import { nextBullying, parseBullying } from "./logic/bullying";
@@ -11,8 +11,9 @@ import type { Next } from "./logic/shared";
 import { nextSpending, parseSpending } from "./logic/spending";
 
 const read = <R>(parse: Slot<R>["parse"], next: (record: R, today: string) => Next<string, string>) => (problem: Problem, today: string) => {
-  const found = openRecord({ problem, parse }, today);
-  return found.state === "kept" ? next(found.record, today) : null;
+  const found = peekRecord({ problem, parse }, today);
+  // A finished picture record asks its questions again if it's opened, so what was kept says it's finished.
+  return found.state === "kept" && !found.finished ? next(found.record, today) : null;
 };
 const PATHS: [Problem, ReturnType<typeof read>][] = [
   ["money", read(parseRecord, nextAction)], ["phone", read(parsePhone, nextPhone)], ["account", read(parseAccount, nextAccount)],

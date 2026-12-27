@@ -4,16 +4,16 @@ import React from "react";
 import Link from "next/link";
 import { LOOK_BACK } from "../logic/account";
 import {
-  ACCOUNTS, bankFirst, callsBank, changedPhone, CONTACTS, emptyPhone, KINDS, nextPhone, parsePhone, phoneAnswered, phoneDone, PHONE_STEPS,
+  ACCOUNTS, callsBank, changedPhone, CONTACTS, emptyPhone, KINDS, LOCKED, nextPhone, parsePhone, phoneAnswered, phoneDone, PHONE_STEPS,
   type PhoneNextId, type PhoneRecord, type PhoneStep,
 } from "../logic/phone";
 import { checkInOn, PEOPLE, toggled, YES_NO } from "../logic/shared";
-import { APPROVED } from "../words";
 import {
-  ACCOUNT_TICKS, CARD_WORDS, INSURED_WORDS, KIND_WORDS, OPEN_WORDS, PHONE, PHONE_CHECK_INS, PHONE_CONTACT_WORDS as CONTACT_WORDS, PHONE_COPIED as COPIED,
-  PHONE_NEXT, PHONE_PEOPLE, PHONE_SOURCES, PHONE_STEP_WORDS,
+  ACCOUNT_TICKS, CARD_WORDS, INSURED_WORDS, KIND_WORDS, LOCKED_WORDS, OPEN_WORDS, PHONE, PHONE_CHECK_INS, PHONE_CONTACT_WORDS as CONTACT_WORDS, PHONE_COPIED as COPIED,
+  PHONE_NEXT, PHONE_PEOPLE, PHONE_SOURCES, PHONE_STEP_WORDS, USED_WORDS,
 } from "../words-phone";
-import { Call, CheckIns, Choice, ContactForm, P, Tick, type Part } from "./parts";
+import { SHARED } from "../words-shared";
+import { CheckIns, Choice, ContactForm, P, Police, Threats, Tick, Watched, type Part } from "./parts";
 import { checkInRow, contactRows, type Plan, type Row } from "./plan";
 import styles from "./path.module.css";
 
@@ -23,14 +23,16 @@ function Lock(part: PhonePart) {
   const { record, change } = part;
   return <>
     <Choice legend="Whose phone is it?" options={PEOPLE} words={PHONE_PEOPLE} value={record.who} onChange={(who) => change({ who })} />
-    {record.who === "child" && <P>{PHONE.child}</P>}
+    {(record.who === "child" || record.who === "shared") && <P>{PHONE.child}</P>}
     <P>{PHONE.other}</P>
-    <Tick checked={record.locked} onChange={() => change({ locked: !record.locked })}>{COPIED.lock}</Tick>
+    <P className={styles.lead}>{COPIED.lock}</P>
     <P>{PHONE.android}</P>
     <P>{PHONE.keepListed}</P>
-    <P className={styles.warning}>{COPIED.map}</P>
-    <h4>Then call the network</h4>
-    <P>{PHONE.bankFirst}</P>
+    <P className={styles.warning}>{PHONE.mapAsk} {SHARED.map}</P>
+    <Choice legend="Did it work?" options={LOCKED} words={LOCKED_WORDS} value={record.locked} onChange={(locked) => change({ locked })} />
+    {record.locked === "cant" && <P>{PHONE.cantLock}</P>}
+    <h4>Call the network</h4>
+    <P><strong>{PHONE.bankFirst}</strong></P>
     <P className={styles.lead}>{COPIED.network}</P>
     <P>{PHONE.within}</P>
     <P>{PHONE.imei}</P>
@@ -40,25 +42,21 @@ function Lock(part: PhonePart) {
 }
 
 const callBank = <>
-  <P className={styles.lead}>{APPROVED.callBank}</P>
-  <Call number="159" />
+  <P className={styles.lead}>{SHARED.phoneBank}</P>
+  <P>{SHARED.otherBanks}</P>
+  <P>{PHONE.bank}</P>
 </>;
 
 function Money(part: PhonePart) {
-  const { record, change } = part;
+  const { record, change, now } = part;
   return <>
+    <Choice legend="Was a physical bank card with the phone?" options={YES_NO} words={CARD_WORDS} value={record.card} onChange={(card) => change({ card })} />
+    <Choice legend="Does the phone have banking apps or payment cards on it?" options={YES_NO} words={CARD_WORDS} value={record.apps} onChange={(apps) => change({ apps })} />
     <Choice legend="Was it lost or stolen?" options={KINDS} words={KIND_WORDS} value={record.kind} onChange={(kind) => change({ kind })} />
     <Choice legend="Was it taken unlocked, or could someone know the passcode?" options={YES_NO} words={OPEN_WORDS} value={record.open}
       onChange={(open) => change({ open })} />
-    <P>{PHONE.bankToo}</P>
-    {record.kind && record.open && !bankFirst(record) && <Choice legend="Was a bank card with it?" options={YES_NO} words={CARD_WORDS} value={record.card}
-      onChange={(card) => change({ card })} />}
-    {callsBank(record) && <>
-      {callBank}
-      <P>{PHONE.bank}</P>
-      <P>{APPROVED.about159}</P>
-      <ContactForm id="bank" words={CONTACT_WORDS.bank} part={part} />
-    </>}
+    {now !== "bank" && callBank}
+    {(callsBank(record) || record.contacts.bank) && <ContactForm id="bank" words={CONTACT_WORDS.bank} part={part} />}
     <P>{PHONE.found}</P>
   </>;
 }
@@ -70,19 +68,20 @@ function Accounts({ record, change }: PhonePart) {
     <P>Tick each one when it’s done, or if it doesn’t apply.</P>
     {ACCOUNTS.map((id) => <Tick key={id} checked={record.accounts.includes(id)}
       onChange={() => change({ accounts: toggled(record.accounts, id) })}>{ACCOUNT_TICKS[id]}</Tick>)}
+    <Tick checked={record.waiting} onChange={() => change({ waiting: !record.waiting })}>
+      I’m waiting for a code or a new SIM, so I’ll come back to the rest.
+    </Tick>
   </>;
 }
 
-const callPolice = <><P className={styles.lead}>{PHONE.police}</P><Call number="101" /></>;
+const callPolice = <Police first={SHARED.theft}><P>{SHARED.theftLater}</P></Police>;
 
 function Report(part: PhonePart) {
-  const { record, change } = part;
+  const { record, change, now } = part;
   return <>
-    {record.kind === null && <P>Say in step 2 whether it was lost or stolen, to see whether to tell the police.</P>}
-    {record.kind === "stolen" && <>
-      {callPolice}
-      <ContactForm id="police" words={CONTACT_WORDS.police} part={part} />
-    </>}
+    {record.kind !== "lost" && now !== "police" && callPolice}
+    {record.kind === "stolen" && <ContactForm id="police" words={CONTACT_WORDS.police} part={part} />}
+    {record.kind === null && <P>Say in step 2 whether it was lost or stolen, to add the day you reported it.</P>}
     <Choice legend="Is it insured?" options={YES_NO} words={INSURED_WORDS} value={record.insured} onChange={(insured) => change({ insured })} />
     {record.insured === "yes" && <>
       <P>{PHONE.insurer}</P>
@@ -97,7 +96,12 @@ function After({ record, change, today }: PhonePart) {
       onToggle={(id) => change({ checkIns: toggled(record.checkIns, id) })} />
     <P>{COPIED.erase}</P>
     <Tick checked={record.found} onChange={() => change({ found: !record.found })}>The phone is back.</Tick>
-    {record.found && <P>{PHONE.backAgain}</P>}
+    {record.found && <>
+      <Choice legend="While it was missing, did someone else have it, or could they have used it?" options={YES_NO} words={USED_WORDS} value={record.used}
+        onChange={(used) => change({ used })} />
+      {record.used === "yes" && <P>{PHONE.backAgain}</P>}
+      <Tick checked={record.told} onChange={() => change({ told: !record.told })}>{PHONE.afterCalls}</Tick>
+    </>}
   </>;
 }
 
@@ -112,7 +116,12 @@ function rows(record: PhoneRecord, today: string): Row[] {
 }
 
 export const phone: Plan<PhoneRecord, PhoneStep, PhoneNextId> = {
-  problem: "phone", parse: parsePhone, empty: emptyPhone, changed: changedPhone, danger: APPROVED.danger, notThis: PHONE.notThis,
+  problem: "phone", parse: parsePhone, empty: emptyPhone, changed: changedPhone, 
+  first: <>
+    <P className={styles.urgent}>{SHARED.theft} {PHONE.missing} {SHARED.missing}</P>
+    <div className={`${styles.warning} ${styles.stack}`}><Watched /></div>
+  </>,
+  notThis: <><Threats /> {PHONE.unsafe} <a href="/emergency">See emergency help.</a></>,
   begin: (startedOn) => ({ startedOn }),
   steps: PHONE_STEPS, stepWords: PHONE_STEP_WORDS, done: phoneDone, answered: phoneAnswered, next: nextPhone, nextWords: PHONE_NEXT,
   actions: { bank: callBank, police: callPolice, lock: <P>{COPIED.lock}</P>, network: <P>{PHONE.within}</P> },

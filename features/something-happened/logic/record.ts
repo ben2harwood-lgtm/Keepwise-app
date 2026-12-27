@@ -2,27 +2,36 @@ import { boolean, nullable, oneOf, readRecord, uniqueTextList, validDay } from "
 import { CHECK_INS, NATIONS, PEOPLE, validContact, type Contact } from "./shared";
 
 /**
- * What the scam path remembers. Dates, fixed choices and reference numbers only: never a name, a bank, an amount, an
- * account number, a message, a picture or a description of what happened.
+ * What the scam path remembers. Dates, fixed choices and reference numbers only. It never asks for a name, a bank, an
+ * amount, an account number, a message, a picture or a description of what happened. A reference is typed by the adult, so
+ * the page asks them to leave those out and refuses a card number.
  *
  * This lives in the open page, and on the adult's own device if they choose to keep it (../browser.ts). It is
  * deliberately not called state.ts and exports no readSlice, because the shell would then add it to the member's
  * saved choices and to their backup file.
  */
-export const PAYMENTS = ["transfer", "transfer-outside", "not-agreed", "card", "other"] as const;
-export const OUTCOMES = ["refunded", "part", "refused"] as const;
-export const SECURE = ["password", "code", "card"] as const;
+export const PAYMENTS = ["transfer", "transfer-outside", "not-agreed", "card", "other", "unsure"] as const;
+export const OUTCOMES = ["refunded", "agreed", "part", "refused"] as const;
+export const SECURE = ["password", "code", "card", "device"] as const;
 export const KEEP = ["messages", "numbers", "payment"] as const;
 export const CONTACTS = ["bank", "report", "complaint", "ombudsman"] as const;
 
 export type ContactId = (typeof CONTACTS)[number];
 export type PathRecord = {
+  /** The day of the adult's first answer. Check-ins count from it when there was no bank to call. */
+  startedOn: string | null;
   who: (typeof PEOPLE)[number] | null;
   nation: (typeof NATIONS)[number] | null;
   payment: (typeof PAYMENTS)[number] | null;
   contacts: Partial<Record<ContactId, Contact>>;
-  /** The date the bank gave, which always beats a counted one. */
+  /** Paid in cash, by gift card or another way no bank can follow up. */
+  noBank: boolean;
+  /** The date the bank gave. It can't put off the usual one unless the bank has also said why (`paused`). */
   promisedOn: string | null;
+  /** The day the bank said an agreed refund would arrive. */
+  arrivesOn: string | null;
+  /** The bank has said it needs longer, and why. Bank transfers only. */
+  paused: boolean;
   outcome: (typeof OUTCOMES)[number] | null;
   /** The date on the bank's final answer to a complaint. */
   finalOn: string | null;
@@ -34,28 +43,38 @@ export type PathRecord = {
 };
 
 export const emptyRecord: PathRecord = {
-  who: null, nation: null, payment: null, contacts: {}, promisedOn: null, outcome: null, finalOn: null, settled: false,
+  startedOn: null, who: null, nation: null, payment: null, contacts: {}, noBank: false, promisedOn: null, arrivesOn: null, paused: false, outcome: null, finalOn: null, settled: false,
   secure: [], keep: [], checkIns: [],
 };
 
-/** Moving a call or complaint later drops a date that would now come before it. */
+/**
+ * Moving a call later drops a promised day that would now come before it. The date on the bank's final response is never
+ * dropped, because the ombudsman's deadline is counted from it.
+ */
 export function changed(record: PathRecord, next: Partial<PathRecord>): PathRecord {
   const merged = { ...record, ...next };
-  const { bank, complaint } = merged.contacts;
+  const { bank, complaint, ombudsman } = merged.contacts;
+  if (bank) merged.noBank = false;
+  // Check-ins ticked for one person say nothing about another.
+  if (record.who && merged.who !== record.who) merged.checkIns = [];
+  // Later check-ins count from the bank call. Ticked early, they would hide the new days.
+  if (bank && record.contacts.bank && bank.on > record.contacts.bank.on) merged.checkIns = merged.checkIns.filter((id) => id === "today");
+  // A new complaint means the money part isn't over.
+  if (record.settled && ((complaint && !record.contacts.complaint) || (ombudsman && !record.contacts.ombudsman))) merged.settled = false;
   if (bank && merged.promisedOn && merged.promisedOn < bank.on) merged.promisedOn = null;
-  if (complaint && merged.finalOn && merged.finalOn < complaint.on) merged.finalOn = null;
-  if (record.outcome !== null && merged.outcome === null && !complaint) merged.settled = false;
+  if (bank && merged.arrivesOn && merged.arrivesOn < bank.on) merged.arrivesOn = null;
+  if (record.outcome !== null && merged.outcome === null) merged.settled = false;
   return merged;
 }
 
 /** Everything or nothing: one value that couldn't have come from this page refuses the whole record. */
 export function parseRecord(value: unknown): PathRecord | null {
   const record = readRecord<PathRecord>(value, {
-    who: nullable(oneOf(PEOPLE)), nation: nullable(oneOf(NATIONS)), payment: nullable(oneOf(PAYMENTS)),
+    startedOn: nullable(validDay), who: nullable(oneOf(PEOPLE)), nation: nullable(oneOf(NATIONS)), payment: nullable(oneOf(PAYMENTS)),
     contacts: (contacts) => readRecord<PathRecord["contacts"]>(contacts, {
       bank: validContact, report: validContact, complaint: validContact, ombudsman: validContact,
     }, CONTACTS) !== null,
-    promisedOn: nullable(validDay), outcome: nullable(oneOf(OUTCOMES)), finalOn: nullable(validDay), settled: boolean,
+    noBank: boolean, promisedOn: nullable(validDay), arrivesOn: nullable(validDay), paused: boolean, outcome: nullable(oneOf(OUTCOMES)), finalOn: nullable(validDay), settled: boolean,
     secure: uniqueTextList(oneOf(SECURE), SECURE.length), keep: uniqueTextList(oneOf(KEEP), KEEP.length),
     checkIns: uniqueTextList(oneOf(CHECK_INS), CHECK_INS.length),
   });

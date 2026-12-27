@@ -7,7 +7,6 @@ import { CheckedAdult } from "./AdultPage";
 import { answersPress, ASK_MS, beginLeaving, CHECK_MS, beginSignOut, beginSignOutEverywhere, inTime, lockBrowser, openBrowser, OWNER_KEY, PENDING_KEY, PENDING_MS, signedOutHere, signOutAnswered, signOutClears, signOutFailed, type CheckSession, type Choice } from "../../lib/household/browser-privacy";
 import { watchSession } from "../../lib/household/session-watch";
 import type { GateWords } from "../../lib/household/gate-words";
-import { INCIDENT_KEYS } from "../../features/something-happened/key";
 
 // A failed connection must still leave the retry and sign-out controls available.
 const BrowserPrompt = lazy(() => inTime(() => import("./BrowserPrompt"))().catch(() => ({ default: ({ words }: React.ComponentProps<typeof import("./BrowserPrompt").default>) => <Blocked words={words} /> })));
@@ -26,7 +25,9 @@ type Props = { children: React.ReactNode; checkAction: CheckSession; words?: Gat
 /** Kept records of what happened are deleted on time even if their own page is never opened again. */
 async function dropOldRecord() {
   try {
-    if (INCIDENT_KEYS.some((key) => window.localStorage.getItem(key) !== null)) (await import("../../features/something-happened/browser")).sweepRecords();
+    // Loaded for everyone, because asking for it only when a record exists would show our server that one does.
+    const { exclusive, sweepRecords } = await import("../../features/something-happened/browser");
+    exclusive(() => sweepRecords());
   } catch { /* The next visit tries again. */ }
 }
 

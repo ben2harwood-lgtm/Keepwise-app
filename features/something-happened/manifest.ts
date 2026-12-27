@@ -5,7 +5,7 @@ export const manifest = {
   slug: "something-happened",
   title: "Something’s happened",
   audience: ["adult"],
-  jobToBeDone: "Take it one step at a time after a scam, a lost phone, a hacked account, online bullying, a shared picture or surprise spending, from the first call to the last loose end.",
+  jobToBeDone: "Get step-by-step help if money went to a scammer, a phone is missing, someone got into an account, or a child is being bullied online, has had a picture shared or has spent money without asking.",
   applicability: [{ platform: "web", versions: [], locales: ["en-GB"], region: "GB" }],
   mode: "self-reported",
   requiredPermissions: [],
@@ -13,7 +13,7 @@ export const manifest = {
   limitations: [
     "This covers six kinds of problem: a scam where money was sent, a lost or stolen phone, someone getting into an account, a child being bullied online, a picture of a child being shared, and a child spending money without asking. For anything else, use the emergency signpost.",
     "KeepWise can’t contact your bank, the police or a school for you, and can’t see what they decide.",
-    "Bank dates are the latest the published rules normally allow. Your bank may tell you a different date. There’s no set date for a school, a shop or an online service to answer, so ask for one.",
+    "Bank dates are the latest the published rules normally allow. Your bank may tell you a different date. Other response times vary, so check the organisation’s published times and ask when you should hear back. We label any date we suggest ourselves.",
   ],
   sourceIds: [],
   reviewStatus: "draft",

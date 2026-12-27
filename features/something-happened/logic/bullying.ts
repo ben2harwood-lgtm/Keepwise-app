@@ -1,6 +1,6 @@
 import { boolean, nullable, oneOf, readRecord, uniqueTextList, validDay } from "../../../contracts/primitives";
 import { addDays } from "./days";
-import { CHECK_INS, checkInOn, FOUR_NATIONS, validContact, YES_NO, type CheckIn, type Contact, type Next } from "./shared";
+import { CHECK_INS, checkInOn, FOUR_NATIONS, MAX_EARLIER, validContact, validEarlier, YES_NO, type CheckIn, type Contact, type Next } from "./shared";
 
 /**
  * A child is being bullied online. Like the scam path, this keeps dates, fixed choices and reference numbers only:
@@ -17,7 +17,7 @@ export type BullyingRecord = {
   startedOn: string | null;
   talk: (typeof TALK)[number][];
   keep: (typeof KEEP)[number][];
-  /** Threats, violence, hate, blackmail or repeated harassment, or the adult isn't sure. */
+  /** Harm, threats, harassment, hate, pressure or suspected abuse, or the adult isn't sure. */
   crime: (typeof YES_NO)[number] | null;
   app: (typeof APP)[number][];
   /** Whether anyone from the child's school may be involved. "yes" covers not sure. */
@@ -26,6 +26,8 @@ export type BullyingRecord = {
   /** Where the adult lives, if it isn't where the school is. */
   home: (typeof FOUR_NATIONS)[number] | null;
   contacts: Partial<Record<BullyingContact, Contact>>;
+  /** Police calls made before a new threat was reported here, oldest first. Kept for their references. A new threat needs a call of its own. */
+  earlierPolice: Contact[];
   /** The day agreed with the school to look at it again. */
   reviewOn: string | null;
   /** The day the school said it would answer a formal complaint. */
@@ -33,22 +35,29 @@ export type BullyingRecord = {
   /** The school's own complaints process has ended and the bullying hasn't. */
   finalAnswer: boolean;
   stopped: (typeof YES_NO)[number] | null;
-  /** The adult doesn't want to take it further, although it hasn't stopped. */
+  /** The adult doesn't want to take it further, although it hasn't stopped or a complaint is still open. */
   settled: boolean;
   checkIns: CheckIn[];
 };
 
 export const emptyBullying: BullyingRecord = {
-  startedOn: null, talk: [], keep: [], crime: null, app: [], school: null, nation: null, home: null, contacts: {}, reviewOn: null, answerOn: null,
+  startedOn: null, talk: [], keep: [], crime: null, app: [], school: null, nation: null, home: null, contacts: {}, earlierPolice: [], reviewOn: null, answerOn: null,
   finalAnswer: false, stopped: null, settled: false, checkIns: [],
 };
 
 export function changedBullying(record: BullyingRecord, next: Partial<BullyingRecord>): BullyingRecord {
   const merged = { ...record, ...next };
+  // An earlier call says nothing about a new threat. Taking the answer back puts the call back.
+  if (merged.crime === "yes" && record.crime !== "yes" && record.contacts.police && merged.contacts.police) {
+    const { police, ...contacts } = merged.contacts;
+    Object.assign(merged, { contacts, earlierPolice: [...merged.earlierPolice, police].slice(-MAX_EARLIER) });
+  } else if (merged.crime !== "yes" && merged.earlierPolice.length && !merged.contacts.police) {
+    Object.assign(merged, { contacts: { ...merged.contacts, police: merged.earlierPolice.at(-1) }, earlierPolice: merged.earlierPolice.slice(0, -1) });
+  }
   const { school, complaint } = merged.contacts;
   if (school && merged.reviewOn && merged.reviewOn < school.on) merged.reviewOn = null;
   if (complaint && merged.answerOn && merged.answerOn < complaint.on) merged.answerOn = null;
-  if (merged.stopped !== "no") merged.settled = false;
+  if (merged.stopped !== "no" && !complaint) merged.settled = false;
   return merged;
 }
 
@@ -60,6 +69,7 @@ export function parseBullying(value: unknown): BullyingRecord | null {
     contacts: (contacts) => readRecord<BullyingRecord["contacts"]>(contacts, {
       police: validContact, school: validContact, complaint: validContact, further: validContact,
     }, CONTACTS) !== null,
+    earlierPolice: (earlier) => validEarlier(earlier),
     reviewOn: nullable(validDay), answerOn: nullable(validDay), finalAnswer: boolean, stopped: nullable(oneOf(YES_NO)), settled: boolean,
     checkIns: uniqueTextList(oneOf(CHECK_INS), CHECK_INS.length),
   });
@@ -81,7 +91,8 @@ export function reviewDate(record: BullyingRecord): { on: string; from: "school"
   return record.reviewOn ? { on: record.reviewOn, from: "school" } : { on: addDays(school.on, REVIEW_DAYS), from: "us" };
 }
 
-const over = (record: BullyingRecord) => record.stopped === "yes" || record.settled;
+/** It can stop while a complaint is still open. The complaint is over only when the adult says so. */
+export const over = (record: BullyingRecord) => record.settled || (record.stopped === "yes" && !record.contacts.complaint);
 
 /** What the school, or the lack of one, leaves to do. Null once it has stopped or the adult has ended it. */
 function followUp(record: BullyingRecord, today: string): BullyingNext | null {
@@ -93,8 +104,9 @@ function followUp(record: BullyingRecord, today: string): BullyingNext | null {
     const week = checkInOn(record.startedOn, "week");
     return { id: "review-home", step: "school", on: week && today < week ? week : null };
   }
-  if (!contacts.school) return { id: "school", step: "school", on: null };
-  if (contacts.further) return { id: "wait-further", step: "school", on: null };
+  // A complaint has told the school too.
+  if (!contacts.school && !contacts.complaint) return { id: "school", step: "school", on: null };
+  if (contacts.further && record.finalAnswer) return { id: "wait-further", step: "school", on: null };
   if (record.finalAnswer) return { id: "further", step: "school", on: null };
   if (contacts.complaint) {
     if (!record.answerOn) return { id: "ask-answer", step: "school", on: null };
@@ -127,7 +139,7 @@ export function nextBullying(record: BullyingRecord, today: string): BullyingNex
   const checkDue = check !== null && (on === null || on <= today);
   const early = follow?.id === "review-home" && follow.on !== null && today < follow.on;
   // A check-in that's due is shown beside something the adult has to do, and ahead of something they're waiting for.
-  if (follow && !WAITING.includes(follow.id) && !early) return checkDue ? { ...follow, then: check } : follow;
+  if (follow && !WAITING.includes(follow.id) && !early) return checkDue ? { ...follow, then: [check] } : follow;
   if (check && (checkDue || !follow || (on !== null && follow.on !== null && on < follow.on))) return check;
   return follow ?? check ?? at("finished", "after");
 }
@@ -144,4 +156,4 @@ export function bullyingDone(record: BullyingRecord, step: BullyingStep): boolea
 }
 
 export const bullyingAnswered = (record: BullyingRecord, step: BullyingStep) =>
-  (step === "crime" && !record.contacts.police) || (step === "school" && record.stopped === "yes");
+  (step === "crime" && !record.contacts.police) || (step === "school" && record.stopped === "yes" && !record.settled);

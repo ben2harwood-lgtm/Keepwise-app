@@ -14,10 +14,10 @@ export type Plan<R, Step extends string, Id extends string> = Slot<R> & {
   changed: (record: R, next: Partial<R>) => R;
   /** Set once, with the adult's first answer. */
   begin?: (today: string) => Partial<R>;
-  /** The 999 line at the top. */
-  danger: string;
-  /** The line that sends an adult with a more urgent problem to the emergency page. */
-  notThis: string;
+  /** Read before anything else, straight after the 999 line. It stays on show however far the adult has got. */
+  first?: ReactElement;
+  /** The lines that send an adult with a more urgent problem to the emergency page. */
+  notThis: ReactNode;
   /** Anything more to know before keeping this kind of record. */
   keepNote?: string;
   steps: readonly Step[];
@@ -28,6 +28,8 @@ export type Plan<R, Step extends string, Id extends string> = Slot<R> & {
   done: (record: R, step: Step) => boolean;
   /** Done by answering questions alone, so it never says the adult marked it. */
   answered?: (record: R, step: Step) => boolean;
+  /** Still asking for an answer that is never kept, so what was kept can't be called finished or unfinished. */
+  asking?: (record: R) => boolean;
   next: (record: R, today: string) => Next<Id | "finished", Step>;
   nextWords: Record<Id | "finished", Words>;
   /** What to press or read at once, shown in the top card. Its step repeats it once that is done. */
@@ -56,3 +58,7 @@ export function checkInRow<T extends CheckIn>(ids: readonly T[], ticked: readonl
   });
   return ["Check in on", days.filter((day, index) => day && days.indexOf(day) === index).join("; ")];
 }
+
+/** Contacts that a later one replaced, for the printed copy. */
+export const earlierRow = (contacts: readonly Contact[]): string | null =>
+  contacts.map(({ on, ref }) => longDay(on) + (ref && ` (reference: ${ref})`)).join("; ") || null;

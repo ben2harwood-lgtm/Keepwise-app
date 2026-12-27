@@ -2,10 +2,11 @@ import { readFileSync } from "node:fs";
 import { IDBFactory } from "fake-indexeddb";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { sliceReaders } from "../../features/_shell/generated-state";
-import { deleteRecords, keepRecord, keptProblems, openRecord, sweepRecords } from "../../features/something-happened/browser";
+import { deleteRecords, exclusive, keepRecord, keptProblems, openRecord, sweepRecords } from "../../features/something-happened/browser";
 import { INCIDENT_KEYS, incidentKey, PROBLEMS } from "../../features/something-happened/key";
 import { emptyAccount, parseAccount } from "../../features/something-happened/logic/account";
 import { emptyBullying, parseBullying } from "../../features/something-happened/logic/bullying";
+import { changedPicture, emptyPicture, keepablePicture, parsePicture } from "../../features/something-happened/logic/picture";
 import { emptyRecord, parseRecord, type PathRecord } from "../../features/something-happened/logic/record";
 import { openProblem } from "../../features/something-happened/open";
 import { beginSignOut, openBrowser } from "../../lib/household/browser-privacy";
@@ -20,8 +21,8 @@ const slot = { problem: "money", parse: parseRecord } as const;
 const stored = () => window.localStorage.getItem(incidentKey("money"));
 
 const record: PathRecord = {
-  who: "child", nation: "scotland", payment: "transfer", contacts: { bank: { on: "2027-01-11", ref: "AB 123" } }, promisedOn: "2027-01-15",
-  outcome: null, finalOn: null, settled: false, secure: ["password"], keep: [], checkIns: ["today"],
+  startedOn: null, who: "child", nation: "scotland", payment: "transfer", contacts: { bank: { on: "2027-01-11", ref: "AB 123" } }, noBank: false,
+  promisedOn: "2027-01-15", arrivesOn: null, paused: false, outcome: null, finalOn: null, settled: false, secure: ["password"], keep: [], checkIns: ["today"],
 };
 function keep(value = record, today = "2027-01-11", finished = false) {
   const written = keepRecord(slot, value, stored(), finished, today);
@@ -130,13 +131,24 @@ describe("deleting it", () => {
   it("is swept when any signed-in part of the site opens, and by Household's clear everything", () => {
     const read = (path: string) => readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
     const gate = read("components/household/BrowserBoundary.tsx");
+    // Loading it only when a record exists would show the server that one does.
+    expect(gate).not.toMatch(/INCIDENT_KEYS|member:incident/);
     expect(gate).toContain("void dropOldRecord();");
-    expect(gate).toContain(".sweepRecords()");
+    expect(gate).toContain("exclusive(() => sweepRecords())");
     // Clear everything tries the records whatever happened to course progress, and when the check can't read them
     // (Astra B03 J03-2): tests/household/astra-26-dec.test.tsx.
     // Only records the dialog listed when it opened are deleted (Astra R40 J01-5).
     expect(read("components/MemberHousehold.tsx")).toContain('return scope === "all" ? clearRest(forgetCourseProgress, hasIncidents, () => deleteRecords(), incidents !== null) : [];');
     expect(read("components/MemberHousehold.tsx")).toContain("if (found !== false && shown && !deleteIncidents())");
+    expect(read("components/MemberHousehold.tsx")).toContain("inTurn(() => inIncidentTurn(() => {");
+  });
+  it("tries every record, even when one won't go", () => {
+    window.localStorage.setItem(incidentKey("money"), "x");
+    window.localStorage.setItem(incidentKey("phone"), "x");
+    const remove = window.localStorage.removeItem;
+    window.localStorage.removeItem = (key: string) => { if (key === incidentKey("money")) throw new Error("stuck"); remove(key); };
+    expect(deleteRecords()).toBe(false);
+    expect(window.localStorage.getItem(incidentKey("phone"))).toBeNull();
   });
 });
 
@@ -184,9 +196,7 @@ describe("one record for each problem", () => {
 describe("a damaged or altered record", () => {
   const good = { version: 1, changedOn: "2027-01-11", finishedOn: null, record };
   it.each<[string, unknown]>([
-    ["not JSON", "{"],
     ["another version", { ...good, version: 2 }],
-    ["no date", { ...good, changedOn: "soon" }],
     ["an extra field", { ...good, record: { ...record, name: "Sam" } }],
     ["an unknown choice", { ...good, record: { ...record, payment: "cheque" } }],
     ["a card number", { ...good, record: { ...record, contacts: { bank: { on: "2027-01-11", ref: "4111 1111 1111 1111" } } } }],
@@ -201,6 +211,25 @@ describe("a damaged or altered record", () => {
     expect(stored()).toBe(raw);
     expect(deleteRecords()).toBe(true);
   });
+  it.each<[string, string]>([
+    ["not JSON", "{AB 123"], ["no date", JSON.stringify({ ...good, changedOn: "soon" })], ["not a record", "7"],
+    ["a damaged finish date", JSON.stringify({ ...good, finishedOn: 5 })],
+  ])("empties one that nothing can open or date, says so, and lets it go after 30 days: %s", (_, raw) => {
+    window.localStorage.setItem(incidentKey("money"), raw);
+    expect(openRecord(slot, "2027-01-11")).toEqual({ state: "unreadable" });
+    expect(stored()).not.toMatch(/AB 123|scotland/);
+    sweepRecords("2027-02-09");
+    expect(stored()).not.toBeNull();
+    sweepRecords("2027-02-10");
+    expect(stored()).toBeNull();
+  });
+  it("goes on time in every slot, even if it's another version or far too long", () => {
+    for (const key of INCIDENT_KEYS) window.localStorage.setItem(key, JSON.stringify({ ...good, version: 9, more: "x".repeat(9_000) }));
+    sweepRecords("2028-01-10");
+    expect(INCIDENT_KEYS.every((key) => window.localStorage.getItem(key))).toBe(true);
+    sweepRecords("2028-01-11");
+    expect(INCIDENT_KEYS.some((key) => window.localStorage.getItem(key))).toBe(false);
+  });
   it("still goes on time, because the clean-up reads only its dates", () => {
     window.localStorage.setItem(incidentKey("money"), JSON.stringify({ ...good, record: { ...record, payment: "cheque" } }));
     sweepRecords("2028-01-10");
@@ -213,6 +242,52 @@ describe("a damaged or altered record", () => {
     expect(parseBullying(emptyBullying)).toEqual(emptyBullying);
     expect(parseRecord(emptyRecord)).toEqual(emptyRecord);
     expect(parseRecord(record)).toEqual(record);
+  });
+});
+
+describe("a picture of a child", () => {
+  const picture = { problem: "picture", parse: parsePicture, keepable: keepablePicture } as const;
+  const answered = { ...emptyPicture, startedOn: "2027-01-11", kind: "sexual" as const, pressure: "yes" as const, advice: "yes" as const, contacts: { police: { on: "2027-01-11", ref: "P 1" } } };
+  it("never stores what it shows or whether there were threats, and asks again", () => {
+    keepRecord(picture, answered, null, false, "2027-01-11");
+    expect(window.localStorage.getItem(incidentKey("picture"))).not.toMatch(/sexual|"(pressure|advice|kind)":"/);
+    const found = openRecord(picture, "2027-01-12");
+    expect(found).toMatchObject({ state: "kept", record: { kind: null, pressure: null, advice: null, contacts: answered.contacts } });
+    // Answering again never loses the call already made.
+    if (found.state === "kept") expect(changedPicture(found.record, { pressure: "yes" }).earlierPolice).toEqual([answered.contacts.police]);
+  });
+  it("follows whether it's finished, even though the answers that decide it aren't kept", () => {
+    const raw = () => window.localStorage.getItem(incidentKey("picture"));
+    const dates = () => JSON.parse(raw()!).finishedOn;
+    const write = (finished: boolean | null, day: string) => keepRecord(picture, answered, raw(), finished, day);
+    write(false, "2027-01-11");
+    // Finished by an answer that isn't stored: due in 30 days, not 12 months.
+    expect(write(true, "2027-02-11")).toMatchObject({ endsOn: "2027-03-13" });
+    // Opening it again, before the questions are answered, changes nothing.
+    const before = raw();
+    write(null, "2027-02-12");
+    expect(raw()).toBe(before);
+    // A new threat opens it again.
+    write(false, "2027-02-13");
+    expect(dates()).toBeNull();
+    expect(openProblem("2027-02-13")).not.toBeNull();
+  });
+  it("doesn't tell the dashboard that a finished one is open", () => {
+    keepRecord(picture, answered, null, true, "2027-01-11");
+    expect(openProblem("2027-01-12")).toBeNull();
+  });
+});
+
+describe("taking turns", () => {
+  it("runs straight away without locks, and once if the browser refuses them", async () => {
+    const run = vi.fn();
+    vi.stubGlobal("navigator", {});
+    exclusive(run);
+    expect(run).toHaveBeenCalledTimes(1);
+    vi.stubGlobal("navigator", { locks: { request: async () => { throw new Error("denied"); } } });
+    exclusive(run);
+    await Promise.resolve(); await Promise.resolve();
+    expect(run).toHaveBeenCalledTimes(2);
   });
 });
 

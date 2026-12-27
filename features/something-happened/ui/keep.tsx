@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { isStoreApp } from "../../../lib/store-app";
 import { printPage } from "../../../lib/files/output";
-import { deleteRecords, keepRecord, openRecord, type Slot } from "../browser";
+import { deleteRecords, exclusive, keepRecord, openRecord, SWEPT, type Slot } from "../browser";
 import { incidentKey, type Problem } from "../key";
 import { longDay } from "../logic/days";
 import { KEEP_NOTES, NEW } from "../words";
@@ -19,8 +19,8 @@ export function useCanPrint(): boolean {
   return prints;
 }
 
-/** Joins the open page to the one kept record for its problem. `adopt` replaces what the page shows, or clears it when given null. */
-export function useKept<R>(slot: Slot<R>, record: R, finished: boolean, today: string, adopt: (record: R | null) => void) {
+/** Joins the open page to the one kept record for its problem. `adopt` replaces what the page shows, or clears it when given null. `fresh` also blanks what is half-typed. */
+export function useKept<R>(slot: Slot<R>, record: R, finished: boolean | null, today: string, adopt: (record: R | null, fresh?: boolean) => void) {
   const [state, setState] = useState<KeepState>("unavailable");
   const [endsOn, setEndsOn] = useState("");
   const [note, setNote] = useState<Note>(null);
@@ -28,11 +28,14 @@ export function useKept<R>(slot: Slot<R>, record: R, finished: boolean, today: s
   const [behind, setBehind] = useState(false);
   const seen = useRef<string | null>(null);
   const opened = useRef(false);
+  /** What the page shows by the time a write gets its turn. */
+  const latest = useRef({ record, finished });
+  useEffect(() => { latest.current = { record, finished }; });
 
-  function open(): KeepState {
-    const found = openRecord(slot, today);
+  // Everything that reads and then writes or deletes runs inside `exclusive`.
+  function open(fresh = false, found = openRecord(slot, today)): KeepState {
     seen.current = found.state === "kept" ? found.raw : null;
-    if (found.state === "kept") { adopt(found.record); setEndsOn(found.endsOn); }
+    if (found.state === "kept") { adopt(found.record, fresh); setEndsOn(found.endsOn); }
     const next = found.state === "kept" ? "on" : found.state === "none" ? "off" : found.state;
     setState(next);
     setBehind(false);
@@ -41,13 +44,22 @@ export function useKept<R>(slot: Slot<R>, record: R, finished: boolean, today: s
 
   /** Another tab changed or deleted the record. Its copy wins, so a deleted record is never written back. */
   function follow() {
-    const next = open();
+    const found = openRecord(slot, today);
+    // This page holds changes that couldn't be kept, so the adult chooses before they are replaced.
+    if (behind && found.state === "kept") { seen.current = null; setState("elsewhere"); setNote(null); setBehind(false); return; }
+    const next = open(false, found);
     if (next === "off") adopt(null);
     setNote(next === "on" ? "changed" : next === "off" ? "deletedElsewhere" : null);
   }
 
+  /** Looks again after time has passed here, or after this page deleted what had run out. */
+  function recheck() {
+    const found = openRecord(slot, today);
+    if (seen.current !== null && (found.state === "kept" ? found.raw : null) !== seen.current) follow();
+  }
+
   function write(from: string | null): boolean {
-    const written = keepRecord(slot, record, from, finished, today);
+    const written = keepRecord(slot, latest.current.record, from, latest.current.finished, today);
     if (written.state === "kept") { seen.current = written.raw; setEndsOn(written.endsOn); setBehind(false); }
     else if (written.state === "conflict" && from !== null) follow();
     else if (written.state === "conflict") setState("elsewhere");
@@ -56,42 +68,47 @@ export function useKept<R>(slot: Slot<R>, record: R, finished: boolean, today: s
   }
 
   useEffect(() => {
-    if (!today || opened.current) return;
+    if (!today) return;
+    if (opened.current) { exclusive(recheck); return; }
     opened.current = true;
-    open();
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, as soon as the adult's own date is known
+    exclusive(() => { open(); });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- as soon as the adult's own date is known, and when it changes
   }, [today]);
 
   useEffect(() => {
-    if (state === "on" && write(seen.current)) setNote((last) => last === "failed" ? "kept" : last);
+    // By its turn the record may have been deleted here. Then there is nothing to add to.
+    if (state === "on") exclusive(() => {
+      if (seen.current !== null && write(seen.current)) setNote((last) => last === "failed" ? "kept" : last);
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- a change to the record is the only thing to write
   }, [record]);
 
   useEffect(() => {
     const listen = (event: StorageEvent) => {
       if (!today || (event.key !== incidentKey(slot.problem) && event.key !== null)) return;
-      if (state === "on") follow();
+      if (state === "on") exclusive(recheck);
       else if (state === "off" && event.newValue !== null) setState("elsewhere");
       else if (state === "elsewhere" || state === "unreadable") { if (event.newValue === null) setState("off"); }
     };
+    const swept = () => { if (today && state === "on") exclusive(recheck); };
     window.addEventListener("storage", listen);
-    return () => window.removeEventListener("storage", listen);
+    window.addEventListener(SWEPT, swept);
+    return () => { window.removeEventListener("storage", listen); window.removeEventListener(SWEPT, swept); };
   });
 
   return {
     state, endsOn, note, behind,
-    retry() { if (write(seen.current)) setNote("kept"); },
-    keep() { setNote(null); if (write(null)) { setState("on"); setNote("kept"); } },
-    openOther() { setNote(null); if (open() === "off") setNote("gone"); },
-    remove() {
-      if (!deleteRecords([slot.problem])) { setNote("notDeleted"); return false; }
+    retry() { exclusive(() => { if (seen.current !== null && write(seen.current)) setNote("kept"); }); },
+    keep() { setNote(null); exclusive(() => { if (write(null)) { setState("on"); setNote("kept"); } }); },
+    openOther() { setNote(null); exclusive(() => { if (open(true) === "off") setNote("gone"); }); },
+    remove() { exclusive(() => {
+      if (!deleteRecords([slot.problem])) { setNote("notDeleted"); return; }
       seen.current = null;
       setState("off");
       setBehind(false);
       setNote("deleted");
       adopt(null);
-      return true;
-    },
+    }); },
   };
 }
 
@@ -130,26 +147,26 @@ export function KeepPanel<Step extends string>({ problem, keepNote, kept, starte
       <p>{NEW.keepShort}</p>
       <p className={styles.warning}>{NEW.keepWho}{keepNote && ` ${keepNote}`}</p>
       <button type="button" className="button button-primary" onClick={() => { kept.keep(); heading.current?.focus(); }}>Keep this on this device</button>
-      <details className={styles.more}>
-        <summary>How it’s kept, and when it’s deleted</summary>
-        <p>{NEW.keepWhat}</p>
-        <p>{NEW.keepLose}</p>
-        <p>{NEW.keepEnds}</p>
-      </details>
     </>}
     {state === "on" && <>
       {behind ? <button type="button" className="button button-primary" onClick={kept.retry}>Try again</button> : <p>{NEW.keptNow}</p>}
-      <p>{finished ? "We’ll delete it" : "If you don’t change anything, we’ll delete it"} on or after <strong><time dateTime={kept.endsOn}>{longDay(kept.endsOn)}</time></strong>, the next time you open your library or account on this device.</p>
-      <p>{NEW.keepLose}</p>
+      <p>{finished ? "We’ll try to delete this record" : "If you don’t change anything, we’ll try to delete this record"} on or after <strong><time dateTime={kept.endsOn}>{longDay(kept.endsOn)}</time></strong>, when you next open your library or account in this browser.</p>
     </>}
+    {((state === "off" && started) || state === "on") && <details className={styles.more}>
+      <summary>How it’s kept, and when it’s deleted</summary>
+      <p>{NEW.keepWhat}</p>
+      <p>{NEW.keepLose}</p>
+      <p>{NEW.keepEnds}</p>
+    </details>}
 
     {started && prints && <>
-      <button type="button" className="button button-secondary" data-kw-print onClick={() => void printPage()}>Print a copy</button>
       <p>{NEW.printed}</p>
+      <button type="button" className="button button-secondary" data-kw-print onClick={() => void printPage()}>Print a copy</button>
     </>}
     {stored && !asking && <button ref={askButton} type="button" className="button button-secondary" onClick={() => setAsking(true)}>Delete this record</button>}
     {stored && asking && <div className={styles.ask} role="group" aria-label="Delete this record">
       <p><strong>{NEW.askDelete}</strong></p>
+      <p>{NEW.copiesStay}</p>
       <button type="button" className="button button-primary" onClick={() => {
         setAsking(false);
         kept.remove();

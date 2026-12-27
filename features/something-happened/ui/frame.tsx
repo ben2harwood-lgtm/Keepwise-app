@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useCallback, useEffect, useReducer, useRef, useState } from "react";
+import { WatchedDevice } from "../../../components/safety/WatchedDevice";
 import { todayLocal } from "../../../lib/first-phone/progress";
 import { longDay } from "../logic/days";
 import { NEW, START } from "../words";
+import { SHARED } from "../words-shared";
 import { KeepPanel, useCanPrint, useKept } from "./keep";
 import { P, type Part } from "./parts";
 import type { Plan } from "./plan";
@@ -36,12 +38,12 @@ export function Path<R extends object, Step extends string, Id extends string>({
 
   const next = plan.next(record, today);
   const finished = next.id === "finished";
-  const kept = useKept(plan, record, finished, today, (found) => {
+  const kept = useKept(plan, record, plan.asking?.(record) ? null : finished, today, (found, fresh) => {
     update(found);
     // The date fields start again from the new copy, or a replaced date would be written back into it. The other
-    // forms keep what is half-typed, and only a cleared page blanks them.
+    // forms keep what is half-typed, unless the adult chose to open a different copy or the page is cleared.
     if (found) setCopy((count) => count + 1);
-    else setClears((count) => count + 1);
+    if (!found || fresh) setClears((count) => count + 1);
   });
   const prints = useCanPrint();
   const [unsaved, setUnsaved] = useState<readonly string[]>([]);
@@ -72,8 +74,10 @@ export function Path<R extends object, Step extends string, Id extends string>({
   const offer = started && kept.state === "off";
 
   return <div className={styles.path}>
-    <P className={styles.urgent}>{plan.danger}</P>
-    <P>{plan.notThis} <a href="/emergency">Emergency signpost</a></P>
+    <P className={styles.urgent}>{SHARED.urgent}</P>
+    <WatchedDevice />
+    {plan.first}
+    <P>{plan.notThis}</P>
 
     <section className={`card ${styles.next}`} aria-labelledby={`next-${problem}`}>
       <P className={styles.kicker}>Do this next</P>
@@ -81,18 +85,23 @@ export function Path<R extends object, Step extends string, Id extends string>({
       <P>{words.text}</P>
       {next.on && <P className={styles.nextDate}><time dateTime={next.on}>{longDay(next.on)}</time></P>}
       {plan.actions?.[next.id]}
-      {next.then && <P><strong>Then: {plan.nextWords[next.then.id].title}</strong>{next.then.on && <> · <time dateTime={next.then.on}>{longDay(next.then.on)}</time></>}</P>}
       {open !== next.step && !finished && <button type="button" className="button button-primary" onClick={() => go(next.step)}>
         Open step {steps.indexOf(next.step) + 1}
       </button>}
+      {next.then?.map((other) => <div key={other.id} className={styles.also}>
+        <P><strong>Then: {plan.nextWords[other.id].title}</strong>{other.on && <> · <time dateTime={other.on}>{longDay(other.on)}</time></>}</P>
+        {open !== other.step && <button type="button" className="button button-secondary" onClick={() => go(other.step)}>
+          Open step {steps.indexOf(other.step) + 1}<span className="visually-hidden"> · {plan.nextWords[other.id].title}</span>
+        </button>}
+      </div>)}
     </section>
 
     {kept.state === "on" && <P className={styles.privacy}>
-      {kept.behind ? <strong>{NEW.notKept}</strong> : START.kept + "."} {toKeep(undefined, keepTitle)}
+      {kept.behind ? <strong>{NEW.notKept}</strong> : START.kept} {toKeep(undefined, keepTitle)}
     </P>}
     {(kept.state === "elsewhere" || kept.state === "unreadable") && <P>{toKeep(undefined, keepTitle)}</P>}
     {/* Offered as soon as there is something to lose. The panel says who could see it before anything is kept. */}
-    {offer && <P>{NEW.keepSoon} {toKeep("button button-secondary", keepTitle)}</P>}
+    {offer && <P>{NEW.keepSoon} {NEW.keepWho} {toKeep("button button-secondary", keepTitle)}</P>}
 
     <ol className={styles.steps}>
       {steps.map((id, index) => {
@@ -109,7 +118,7 @@ export function Path<R extends object, Step extends string, Id extends string>({
           </h3>
           {/* Every step stays mounted, so a half-typed reference is still there after looking at another step. */}
           <div id={`${problem}-${id}`} className={styles.body} hidden={!isOpen}>
-            <Body key={clears} record={record} change={change} today={today} typing={typing} copy={copy} />
+            <Body key={clears} record={record} change={change} today={today} typing={typing} copy={copy} now={next.id} />
             {/* Beside whatever is being typed, so it never pushes the first step down. */}
             {isOpen && kept.state !== "on" && <P className={styles.privacy}>{kept.state === "unavailable" ? NEW.notSaved : NEW.notKeptYet}</P>}
           </div>
@@ -138,6 +147,7 @@ function PrintedCopy<R, Step extends string, Id extends string>({ plan, record, 
   const next = plan.next(record, today);
   const rows = [
     ["Do this next", plan.nextWords[next.id].title + (next.on ? `, ${longDay(next.on)}${next.on < today ? " (this date has passed)" : ""}` : "")],
+    ["Then", next.then?.map((other) => plan.nextWords[other.id].title + (other.on ? `, ${longDay(other.on)}` : "")).join("; ")],
     ...plan.rows(record, today),
     ["Steps done", plan.steps.filter((id) => plan.done(record, id)).map((id) => plan.stepWords[id].title).join("; ")],
   ];

@@ -317,3 +317,5 @@
   .copy dt { font-weight: 700; }
   .copy dd { margin: 0; }
 }
+
+.also { display: grid; justify-items: start; gap: var(--kw-space-2); padding-block-start: var(--kw-space-3); border-block-start: 1px solid var(--kw-color-border-strong); width: 100%; }
