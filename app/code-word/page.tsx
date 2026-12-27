@@ -85,7 +85,7 @@ export default function CodeWordPage() {
           <section className={styles.screenOnly} aria-labelledby="next">
             <h2 id="next" className={styles.panelTitle}>If it has already happened</h2>
             <p className={styles.lede} style={{ fontSize: "var(--kw-text-body)" }}>
-              Sent money or shared bank details? Call your bank now on the number on your card or statement. If the scammer rang your landline, use another phone, or wait at least 10 to 15 minutes. Then go to <Link href="/first-hour">the first hour after a scam</Link>.
+              Sent money or shared bank details? If the scammer rang your landline, use another phone, or wait at least 10 to 15 minutes. Call your bank now on the number on your card or statement. Then go to <Link href="/first-hour">the first hour after a scam</Link>.
               {servedPath("/family-pact") && <> Next, try the <Link href="/family-pact">Family AI &amp; Trust Pact</Link>.</>}
             </p>
             <p className={styles.source}>
