@@ -21,7 +21,7 @@ export const WORDS = {
   // A lost or stolen phone.
   theft: "Call 999 now if the theft is happening or has just happened, the person who took the phone may still be nearby, someone has been hurt or threatened, or anyone feels unsafe.",
   missing: "Is a child missing? Call 999 now if they’re a young child, may be in danger, or you’re not sure. Otherwise call 101 now. You don’t have to wait 24 hours.",
-  phoneBank: "If the missing phone has banking apps or payment cards on it, or a bank card was with it, contact each bank or card provider straight away, whether the phone was lost or stolen. Use another phone and the number on your card or statement. Ask them to secure banking access on the missing phone and suspend its wallet payments. Report any payment you don’t recognise. Don’t wait for the lock to work.",
+  phoneBank: "If the missing phone or tablet has banking apps or payment cards on it, or a bank card was with it, contact each bank or card provider straight away, whether the phone was lost or stolen. Use another phone and the number on your card or statement. Ask them to secure banking access on the missing phone or tablet and suspend its wallet payments. Report any payment you don’t recognise. Don’t wait for the lock to work.",
   sim: "Ask your mobile network to block the SIM or eSIM, even if you couldn’t lock the device.",
   secure: "From a device you trust, secure your email, device account and banking access.",
   theftReport: "For a theft that isn’t an emergency, call 101 or report it on your police force’s website.",
