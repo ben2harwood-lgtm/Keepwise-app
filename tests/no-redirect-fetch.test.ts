@@ -114,3 +114,85 @@ it("no Supabase client sends anything over plain http, except to this computer o
   vi.stubEnv("SUPABASE_URL", "https://provider.example"); vi.stubEnv("NODE_ENV", "production");
   expect(await clients()).toEqual(all);
 });
+
+/** R69 J01-1: a failure the database client would read as no error is given an error body, keeping its status. */
+const failed = (status: number, body: string | null, type = "application/json") =>
+  new Response(body, { status, headers: body === null ? {} : { "content-type": type } });
+
+it("passes every 2xx answer through untouched: same status, body and headers, empty ones included", async () => {
+  const { fetchWithoutRedirects } = await import("../lib/no-redirect-fetch");
+  for (const [status, body] of [[204, null], [200, null], [200, ""], [201, '[{"id":"a"}]'], [200, "null"]] as const) {
+    const original = new Response(body, { status, headers: { "content-range": "0-0/1", "x-made-up": "kept", ...(body ? { "content-type": "application/json" } : {}) } });
+    answer = () => original;
+    const passed = await fetchWithoutRedirects("https://provider.example/rest/v1/x");
+    expect(passed).toBe(original);
+    expect(passed.status).toBe(status);
+    expect([...passed.headers]).toEqual([...original.headers]);
+    expect(await passed.text()).toBe(body ?? "");
+  }
+});
+
+it("gives a failure with no real error in its body an error body, with the same status", async () => {
+  const { fetchWithoutRedirects } = await import("../lib/no-redirect-fetch");
+  for (const [status, body] of [[404, null], [404, ""], [404, "[]"], [404, '[{"id":"a"}]'], [401, "null"], [403, "null"],
+    [500, "null"], [500, "false"], [400, '""'], [503, "<html>Busy</html>"], [409, "{}"]] as const) {
+    answer = () => failed(status, body);
+    const answered = await fetchWithoutRedirects("https://provider.example/rest/v1/x");
+    expect(answered.status, `${status} ${body}`).toBe(status);
+    expect(await answered.json()).toEqual({ code: `http_${status}`, message: `http_${status}: the service answered with no error details` });
+  }
+});
+
+it("passes a real error object through as it came", async () => {
+  const { fetchWithoutRedirects } = await import("../lib/no-redirect-fetch");
+  for (const [status, body] of [[400, '{"code":"P0001","message":"payment_in_progress","details":null,"hint":null}'],
+    [404, '{"code":404,"error_code":"user_not_found","msg":"User not found"}'], [500, '{"message":"boom"}']] as const) {
+    answer = () => failed(status, body);
+    const answered = await fetchWithoutRedirects("https://provider.example/rest/v1/x");
+    expect(answered.status).toBe(status);
+    expect(await answered.text()).toBe(body);
+  }
+});
+
+it("a database write whose failure has an empty, array or JSON null body fails", async () => {
+  const { getDb } = await import("../lib/db");
+  for (const [status, body] of [[404, null], [404, "[]"], [401, "null"], [403, "null"], [500, "null"]] as const) {
+    answer = () => failed(status, body);
+    const rpc = await getDb()!.rpc("kwe_erase_account", { subject: "madeup" });
+    expect(rpc.error, `${status} ${body}`).not.toBeNull();
+    expect(rpc.status).toBe(status);
+    expect(rpc.error?.code).toBe(`http_${status}`);
+    const insert = await getDb()!.from("users").insert({ id: "a" });
+    expect(insert.error, `${status} ${body}`).not.toBeNull();
+  }
+  // A real database refusal keeps its own code and words.
+  answer = () => failed(400, '{"code":"P0001","message":"payment_in_progress","details":null,"hint":null}');
+  const refused = await getDb()!.rpc("kwe_erase_account", { subject: "madeup" });
+  expect(refused.error).toMatchObject({ code: "P0001", message: "payment_in_progress" });
+});
+
+it("account erasure does not return normally when the database answered an empty 404 or JSON null", async () => {
+  const { getDb } = await import("../lib/db");
+  const { eraseAccount, deleteProviderUser } = await import("../lib/account-erasure");
+  // terminalProofs reads payment rows first: an empty list, then the erasure call fails.
+  for (const body of [null, "null", "[]"]) {
+    let step = 0;
+    answer = () => (step++ === 0 ? new Response("[]", { status: 200, headers: { "content-type": "application/json" } }) : failed(404, body));
+    await expect(eraseAccount(getDb()!, "11111111-1111-4111-8111-111111111111", "11111111-1111-4111-8111-111111111111", "receipt", async () => "x"))
+      .rejects.toThrow("erasure_unavailable");
+  }
+  // The provider's real 404 for a user already deleted is still the successful retry; an empty 404 is not.
+  answer = () => failed(404, '{"code":404,"error_code":"user_not_found","msg":"User not found"}');
+  await expect(deleteProviderUser(getDb()!, "11111111-1111-4111-8111-111111111111")).resolves.toBeUndefined();
+  answer = () => failed(404, null);
+  await expect(deleteProviderUser(getDb()!, "11111111-1111-4111-8111-111111111111")).rejects.toThrow("provider_deletion_pending");
+});
+
+it("the sign-in client still reads a timeout, a limit, a fault or an unreadable failure as an outage", async () => {
+  const { getAuthClient, verifyProviderIdentity } = await import("../lib/auth/session");
+  for (const [status, body] of [[408, null], [429, "null"], [500, null], [503, "null"], [403, "[]"], [401, ""],
+    [429, '{"code":429,"error_code":"over_request_rate_limit","msg":"Slow"}']] as const) {
+    answer = () => failed(status, body);
+    await expect(verifyProviderIdentity(getAuthClient()!, "madeup"), `${status} ${body}`).rejects.toThrow("auth_unavailable");
+  }
+});
