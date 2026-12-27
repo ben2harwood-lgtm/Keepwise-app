@@ -489,6 +489,8 @@ function rankedSearch(entries: readonly SearchEntry[], typedQuery: string, kind?
     const own = help.filter(({ href }) => href !== EMERGENCY.href);
     const list = [...own, ...pages(RESULT_LIMIT - own.length - 1)];
     if (help.length > own.length) list.splice(Math.min(1, list.length), 0, EMERGENCY);
+    // Find official help is always on the list, beneath an ordinary search's own pages (Astra R41, J01-2; B02 J02-1).
+    else list.push(EMERGENCY);
     return { results: list, worry };
   }
   // Pure bullying, hacked and scam words keep their guide or the first hour first, Find official help next (22 Dec),

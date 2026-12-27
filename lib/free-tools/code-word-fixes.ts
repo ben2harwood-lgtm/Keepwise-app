@@ -21,8 +21,14 @@ export const SIGN_IN_CODE = "Gave away a sign-in code? If you can still get in, 
 export const CODE_WORD_FIXES = {
   /** The box above step 1 (B35 J01-B1, B36 J02-B1 and B7). Its title is a label already used on other pages, so it has no row of its own. */
   NOW_TITLE: "What to do now",
-  /** Astra R39 J01-4 (W6.1): the signed 999 line first, then hang up and call back. Starts with SIGNED_999 word for word. */
-  ON_A_CALL: "If anyone is in immediate danger or someone is threatening violence, call 999 now. Otherwise, if a call worries you, hang up. Call the person on a number you already know.",
+  /**
+   * Astra R39 J01-4 (W6.1), her words, split in two so Ben's landline line (LANDLINE) goes between hanging up and calling
+   * back (R41 J01-8). `now` starts with SIGNED_999 word for word.
+   */
+  ON_A_CALL: {
+    now: "If anyone is in immediate danger or someone is threatening violence, call 999 now. Otherwise, if a call worries you, hang up.",
+    callBack: "Call the person on a number you already know.",
+  },
   ALREADY: { ask: "Already sent money or shared details?", link: "Get help now" },
   /** Step 1. Replaces "Ask, never offer: if a call worries you, ask them for the word" (B35 J01-B2, B36 J02-B3). */
   HANG_UP_FIRST: { lead: "Hang up first.", rest: "Call the number you already know. You can ask for the word on that call. Never give it away." },
@@ -66,9 +72,26 @@ export const CODE_WORD_FIXES = {
   RIGHT_LABEL: "Say you'll call back, hang up, and ring his saved number.",
   RIGHT_WHY: "You ended the call and checked separately.",
   /** The "he knew our word" answer, without "he said it before you asked" and "someone who's with him" (B36 J02-B3, B35 J01-B4). */
-  WORD_WHY: "The word can be overheard, guessed or said under pressure. A request for money is the signal to stop, whatever they know. Hang up and call back on his saved number.",
-  /** It works both ways (B35 J01-B5). */
-  MESSAGE: "On a call, hang up. For a message, don't reply. Never share a sign-in code or password. Call the person using a number you already know.",
+  /** Split so Ben's landline line goes between hanging up and calling back (Astra R41 J01-8). */
+  WORD_WHY: {
+    lead: "The word can be overheard, guessed or said under pressure. A request for money is the signal to stop, whatever they know. Hang up.",
+    callBack: "Then call back on his saved number.",
+  },
+  /** The "keep him talking" answer, split the same way (Astra R41 J01-8). */
+  KEEP_TALKING: {
+    lead: "Questions buy the caller time to build pressure, and a cloned voice can be convincing. Ending the call takes the pressure off.",
+    callBack: "Then ring back on a number you already have.",
+  },
+  /** Step 2's explanation, split the same way (Astra R41 J01-8). */
+  RULE_WHY: {
+    lead: "A voice can be copied from a few seconds of video, and a word can be overheard or said under pressure. So the rule is the same every time: hang up.",
+    callBack: "Then ring back on a number you already have saved, never the number that called you or one they give you.",
+  },
+  /** It works both ways (B35 J01-B5), split the same way (Astra R41 J01-8). */
+  MESSAGE: {
+    lead: "On a call, hang up. For a message, don't reply. Never share a sign-in code or password.",
+    callBack: "Call the person using a number you already know.",
+  },
   /** It works both ways (B35 J01-B6, B36 J02-B6). The second line is the shared "said to the child" line, chosen words part 4. */
   TELL: "You can tell a trusted adult, even if you already replied.",
   AFRAID: "If they don't help, or you're afraid of someone at home or school, tell a different adult you trust. Don't tell the person you're afraid of.",
@@ -77,6 +100,7 @@ export const CODE_WORD_FIXES = {
   /** Replaces "Older relatives may be targeted most..." (B35 J01-B11, B36 J02-B11). */
   PRACTISE: "Practise with anyone who might receive a worrying call. Agree that checking is never rude.",
   /** The recovery section: the shared partner line and its "then" line, chosen words part 2, beside the bank line. */
-  WATCHING: "Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you're afraid of them, get domestic abuse advice first, from a device they can't check.",
+  /** Shared words item 1, word for word (27 Dec), as the household plan uses it (CLM-422-401). */
+  WATCHING: "Could someone who hurts or controls you be watching this device or your accounts? If you’re afraid of them, don’t change anything yet. Use a device they can’t check and get domestic abuse advice first.",
   OTHERWISE: "Otherwise, if money or bank details may be at risk, call your bank now.",
 } as const;

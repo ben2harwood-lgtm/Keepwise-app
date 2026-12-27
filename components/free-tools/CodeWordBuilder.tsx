@@ -121,7 +121,8 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
               <li><strong>Good:</strong> two everyday words that don&apos;t go together, like &ldquo;kettle zebra&rdquo;. {FIX.REMEMBER} Don&apos;t use the examples on this page as your own word.</li>
               <li><strong>Avoid:</strong> pet names, birthdays, street names, football teams, or anything that has ever been posted online or in a group chat.</li>
               <li><strong>Keep it spoken:</strong> don&apos;t text it, email it or type it into an app, including this one. Tell new people face to face.</li>
-              <li><strong>{FIX.HANG_UP_FIRST.lead}</strong> {FIX.HANG_UP_FIRST.rest}</li>
+              {/* Hang up, the landline check, then call back (Astra R41 J01-8). */}
+              <li><strong>{FIX.HANG_UP_FIRST.lead}</strong> {LANDLINE} {FIX.HANG_UP_FIRST.rest}</li>
               <li>{FIX.PRIVATELY}</li>
             </ul>
           ) : (
@@ -164,9 +165,18 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
         </div>
         <div className={styles.panelBody}>
           <p className={styles.doFirst}>The word is a second check. The callback is the routine.</p>
+          {fixed ? (
+            // Hang up, Ben's landline line, then call back. The landline line is above the shared rule too (Astra R41 J01-8).
+            <>
+              <p>{FIX.RULE_WHY.lead}</p>
+              <p>{LANDLINE}</p>
+              <p>{FIX.RULE_WHY.callBack}</p>
+            </>
+          ) : (
           <p>
             A voice can be copied from a few seconds of video, and a word can be overheard or said under pressure. So the rule is the same every time: hang up, then call back on a number you already have saved. Not the number that called you, and not one they give you.
           </p>
+          )}
           <div className={styles.callout}>
             <p><strong>Our rule:</strong> {CALLBACK_RULE}</p>
           </div>
@@ -287,9 +297,10 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
                     <p>{FIX.CARD_BANK}</p>
                     {/* Live fraud before ordinary reporting, then Northern Ireland (Astra R41 J01-11, R39 J01-5 and J01-2). */}
                     <p>{FIX.LIVE}</p>
+                    {/* Shared words item 4: right after the first 101. */}
+                    <p>{FIX.NI_NETWORK}</p>
                     <p>Report a scam: Report Fraud 0300 123 2040, or Police Scotland on 101 in Scotland.</p>
                     <p>{FIX.NORTHERN_IRELAND}</p>
-                    <p>{FIX.NI_NETWORK}</p>
                   </>
                 ) : (
                   <>
