@@ -27,9 +27,10 @@ const { readSettings, runDeletion } = loaded.exports;
 
 /** A new reader for each question, thrown away after it. A shared one keeps cleared text, and Ctrl+Y could bring a key back. */
 const question = (text, secret) => new Promise((resolve, reject) => {
-  if (secret) process.stdout.write(text);
   const nowhere = new Writable({ write(_chunk, _encoding, done) { done(); } });
   const reader = createInterface({ input: process.stdin, output: secret ? nowhere : process.stdout, terminal: true, historySize: 0 });
+  // Only now, with the reader listening. Until then the terminal itself shows whatever is pasted, so a quick paste would be seen.
+  if (secret) process.stdout.write(text);
   reader.on("close", () => { process.stdout.write(secret ? "\n" : ""); reject(new Error("closed")); });
   reader.question(secret ? "" : text, (answer) => { resolve(answer); reader.close(); });
 });
