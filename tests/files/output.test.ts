@@ -111,7 +111,7 @@ describe("in the apps", () => {
     await expect(saveFile({ name: "a.txt", type: "text/plain", data: "x" })).resolves.toBe("failed");
   });
 
-  it("keeps the native refusal codes, so a busy or locked tap doesn't say it failed", async () => {
+  it("keeps the native refusal codes, so a busy tap stays quiet and a refusal says it couldn't", async () => {
     const save = vi.fn();
     const print = vi.fn();
     setup({ app: true, bridge: { fileSupport: async () => ({ save: true, print: true }), saveFile: save, print } });
