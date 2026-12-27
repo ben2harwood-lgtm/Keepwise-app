@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import * as legalChecks from "../lib/legal";
 import { stubSender } from "./helpers/sender-env";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -257,7 +257,14 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
       expect(html).not.toContain("This refunds your Family payment only");
       expect(html).toContain(claimSignedOff("CLM-400-101") ? "We also refund every payment for it made since this one." : "A refund ends your membership straight away.");
       vi.mocked(memberSubscription).mockResolvedValue({ ...both, status: "canceled", endedAt: "2027-06-01T12:00:00Z" });
-      expect(await account()).not.toContain("This refunds your Family payment only");
+      const spy = vi.spyOn(trust, "claimSignedOff"); onTestFinished(() => spy.mockRestore());
+      for (const approved of [false, true]) {
+        spy.mockReturnValue(approved);
+        const ended = await account();
+        expect(ended).toContain("Refund this payment");
+        expect(ended).not.toMatch(/This refunds your Family payment only|membership straight away/);
+        expect(ended.includes("We also refund every payment for it made since this one.")).toBe(approved);
+      }
     });
 
     it("explains the Family refund while Plus is live, and drops the Plus words once the upgrade is refunded", async () => {

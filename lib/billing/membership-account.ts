@@ -284,8 +284,8 @@ export async function refundAndEnd(db: SupabaseClient, config: StripeConfig, sub
   for (const other of refundedTogether(sub, payment, now)) {
     try { if (!await refundPayment(other.paymentId, other.amountPence, config, db, fetcher)) complete = false; }
     catch (error) {
-      // These two are already on the support list (kws_refund_holds), so they don't hold up the payment asked for.
-      if (!(error instanceof Error) || !["stripe_refund_failed", "stripe_refused"].includes(error.message)) throw error;
+      // These are already on the support list (kws_refund_holds), so they don't hold up the payment asked for.
+      if (!(error instanceof Error) || !["stripe_refund_failed", "stripe_refused", "stripe_partial_refund_held"].includes(error.message)) throw error;
       held = error;
     }
   }

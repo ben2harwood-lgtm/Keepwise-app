@@ -105,8 +105,9 @@ function Membership({ sub, state, progress, canUpgrade, queued, storeApp, paymen
       const refund = paymentRefund(payment, now);
       // A refund you asked for in time ends the membership first; if the money step then failed, you can
       // finish it here after the deadline (the server checks Stripe's record of your request).
+      const over = state.kind === "ended" || state.kind === "refunded";
       const ended = sub.endedAt ? Date.parse(sub.endedAt) : NaN;
-      const unfinished = !payment.refunded && !refund.right && (state.kind === "ended" || state.kind === "refunded") && Number.isFinite(ended) &&
+      const unfinished = !payment.refunded && !refund.right && over && Number.isFinite(ended) &&
         ended >= Date.parse(payment.paidAt) && paymentRefund(payment, new Date(ended)).right !== null;
       return <li key={payment.invoice}>
         <p>{storeApp ? "Paid" : gbpPence(payment.amountPence)} on {ukDay(payment.paidAt)}{payment.invoice === sub.upgradeInvoice ? ", Family Plus upgrade" : payment.renewal ? ", renewal" : `, first ${plans[sub.checkoutPlan ?? sub.plan].interval}`}. {payment.refunded ? "Refunded." : ""}</p>
@@ -115,8 +116,8 @@ function Membership({ sub, state, progress, canUpgrade, queued, storeApp, paymen
         {refund.right && refund.until && <form action="/api/account/membership" method="post">
           <input type="hidden" name="action" value="refund" /><input type="hidden" name="invoice" value={payment.invoice} />
           <p>{payment.cancelInfoAt && <>You can cancel and get this payment back in full until {refundDeadline(refund.until)}. </>}{payment.invoice === sub.upgradeInvoice ? PLUS_REFUND
-            : refundedTogether(sub, payment, now).length ? (claimSignedOff("CLM-400-101") ? "Cancelling ends your membership straight away, including Family Plus if you have it. We also refund every payment for it made since this one." : "A refund ends your membership straight away.")
-            : plus && Date.parse(payment.paidAt) < Date.parse(plus.paidAt) ? (state.kind === "ended" || state.kind === "refunded" ? "This refunds your Family payment only. Your Family Plus payment is listed separately." : "A refund ends your membership straight away, including Family Plus. It does not refund your Family Plus payment, which is listed separately.") : state.kind === "ended" || state.kind === "refunded" ? "" : "A refund ends your membership straight away."}</p>
+            : refundedTogether(sub, payment, now).length ? (claimSignedOff("CLM-400-101") ? over ? "We also refund every payment for it made since this one." : "Cancelling ends your membership straight away, including Family Plus if you have it. We also refund every payment for it made since this one." : over ? "" : "A refund ends your membership straight away.")
+            : plus && Date.parse(payment.paidAt) < Date.parse(plus.paidAt) ? (over ? "This refunds your Family payment only. Your Family Plus payment is listed separately." : "A refund ends your membership straight away, including Family Plus. It does not refund your Family Plus payment, which is listed separately.") : over ? "" : "A refund ends your membership straight away."}</p>
           <button className="button button-secondary" type="submit">Refund this payment</button>
         </form>}
         {unfinished && <form action="/api/account/membership" method="post">

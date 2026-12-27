@@ -194,7 +194,7 @@ and the s266 notice for contracts from 1 January 2027. Delivery of cancellation 
 
 ### A refund that failed
 
-The support email says how many refunds the card would not take back. It keeps saying so until each one is closed. A stuck refund request also blocks account deletion.
+The support email says how many refunds the card would not take back. It keeps saying so until each one is closed. A payment that was already refunded in part, and is now owed in full, is listed too: Stripe can still return the rest of that one. A stuck refund request also blocks account deletion.
 
 1. Run `select payment_id, refund_id, amount_pence from kws_refund_holds where closed_at is null;` and open each payment in Stripe. If a refund there is pending, wait. If one for that amount has gone through, close the hold (step 2) and stop there.
 2. Close the hold first: `select kws_close_refund('<payment id>', '<case reference>');` in the database. The reference is letters, numbers, `-` or `_`, never a name or email. If it answers `refund_not_open`, send nothing: someone else has closed it.

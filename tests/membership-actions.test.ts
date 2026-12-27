@@ -688,6 +688,17 @@ describe("KW-S2 account membership actions", () => {
     expect(f.rpc).toHaveBeenCalledWith("kws_hold_refund", expect.objectContaining({ payment: "pi_later", gave_up: true }));
     expect(f.calls.filter(c => c.path === "/v1/refunds").map(c => c.body.get("payment_intent"))).toEqual(["pi_first"]);
   });
+  it("a later payment already refunded in part goes to support and doesn't hold up the one asked for", async () => {
+    const f = fixture();
+    f.extraPay.push({ ...f.payRow, invoice_id: "in_later", payment_id: "pi_later", renewal: true, paid_at: "2027-01-27T12:00:00Z" });
+    const real = f.fetcher.getMockImplementation()!;
+    f.fetcher.mockImplementation(async (input, init) => init?.method !== "POST" && String(input).includes("/v1/refunds?payment_intent=pi_later")
+      ? Response.json({ object: "list", has_more: false, data: [{ id: "re_part", object: "refund", payment_intent: "pi_later", currency: "gbp", amount: 1000, status: "succeeded" }] }) : real(input, init));
+    expect((await post("action=refund&invoice=in_first")).headers.get("location")).toBe("/account?result=held");
+    // The whole payment is owed, so the hold is for all of it. Support takes off what has gone back already.
+    expect(f.rpc).toHaveBeenCalledWith("kws_hold_refund", { payment: "pi_later", refund: null, amount: 9900, gave_up: true });
+    expect(f.calls.filter(c => c.path === "/v1/refunds").map(c => c.body.get("payment_intent"))).toEqual(["pi_first"]);
+  });
   it.each(["unpaid", "paused", "incomplete"])("ends %s with the same cutoff and invoice reconciliation", async status => {
     const f = fixture();
     f.provider.status = f.subRow.status = status;

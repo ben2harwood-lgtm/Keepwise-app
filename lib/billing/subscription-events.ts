@@ -554,7 +554,11 @@ export async function refundPayment(paymentId: string, amount: number, config: S
     await holdRefund(db, paymentId, failed[0], amount, true);
     throw new Error("stripe_refund_failed");
   }
-  if (returned) throw new Error("stripe_partial_refund_held");
+  if (returned) {
+    // Stripe can't take the whole amount any more, so a person returns the rest.
+    await holdRefund(db, paymentId, null, amount, true);
+    throw new Error("stripe_partial_refund_held");
+  }
   const refund = await stripeRequest(config, "/v1/refunds", new URLSearchParams({
     payment_intent: paymentId, amount: String(amount), reason: "requested_by_customer",
   }), `${key}${failed.length ? `-${failed.length}` : ""}`, fetcher).catch(async (error: Error) => {
