@@ -23,7 +23,7 @@ export function WhyNow({ tone = "deep" }: { tone?: "deep" | "light" }) {
     <section className={look} aria-labelledby="kw-why-title">
       <div className="container">
         <p className="kw-kicker">Why now</p>
-        <h2 id="kw-why-title" className="kw-mk-why__title">The scams changed. Most family rules didn&apos;t.</h2>
+        <h2 id="kw-why-title" className="kw-mk-why__title">Scams have changed. It’s worth checking your family’s rules.</h2>
         <div className="kw-mk-why__grid">
           <div>
             <h3>The voice sounds right</h3>
@@ -31,7 +31,7 @@ export function WhyNow({ tone = "deep" }: { tone?: "deep" | "light" }) {
           </div>
           <div>
             <h3>The text knows your name</h3>
-            <p>&ldquo;Hi Mum, new number&rdquo; and fake parcel texts often arrive in perfect English, at the worst moment, asking for money today.</p>
+            <p>A fake family message or parcel text can look convincing and put you under pressure to pay, click or give details.</p>
           </div>
           <div>
             <h3>The chatbot has no house rules</h3>

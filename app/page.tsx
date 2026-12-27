@@ -78,7 +78,7 @@ function FakeTextExample() {
         </ul>
         <div className="kw-home-rule">
           <p className="kw-home-rule__label">Your family&apos;s rule</p>
-          <p className="kw-home-rule__text">Hang up. Call back on the number you already have.</p>
+          <p className="kw-home-rule__text">Stop. Don’t reply or send money. Call them on the number you already have.</p>
         </div>
       </div>
       <figcaption id="kw-phone-caption" className="kw-home-phone__caption">
@@ -203,7 +203,7 @@ export default function HomePage() {
               If a call or message asks for money or a code, hang up. Call back on a number you already have.
             </h2>
             <p className="kw-home-band__sub">
-              Even if the voice sounds right. Even if they know the family code word. A real person will understand.
+              Even if the voice sounds right. Even if they know the family code word. A real person will understand. If you use the landline they rang, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes after hanging up, because the line can stay connected to the scammer.
             </p>
             <p className="kw-home-band__actions">
               <Link className="button button-primary" href="/code-word" prefetch={false}>Make your family&apos;s callback card, free</Link>

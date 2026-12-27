@@ -21,7 +21,7 @@ describe("KW-A8 locked library view", () => {
       const expired = renderToStaticMarkup(<LibraryLockedView sales={salesShown()} email="adult@example.test" standing="ended" />);
       expect(guest).toContain('href="/sign-in?next=/library"');
       expect(adult).toContain('href="/account"');
-      for (const html of [guest, adult]) expect(html).toContain(offer.boundary);
+      for (const html of [guest, adult]) expect(html).toMatch(/prevention planning, not emergency help/i);
       expect(guest + adult + expired).not.toMatch(/href="\/checkout\/|£/);
     } finally { vi.unstubAllEnvs(); }
   });
@@ -49,8 +49,9 @@ describe("KW-A8 locked library view", () => {
       const t = text(html);
       expect(t).toContain("This is part of the household membership.");
       expect(t).toContain(offer.whatItIs);
-      expect(t).toContain(offer.boundary);
-      expect(t).not.toMatch(/Household System|Keepwise|playbook|age-band|sample/i);
+      expect(t).toMatch(/prevention planning, not emergency help/i);
+      expect(t).not.toMatch(/Household System|playbook|age-band|sample/i);
+      expect(t).not.toContain("Keepwise"); // The old spelling.
       expect(html).not.toMatch(/href="\/library\//);
       expect(html).not.toContain('href="/sample"');
     }
