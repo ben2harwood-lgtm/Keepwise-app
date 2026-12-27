@@ -60,8 +60,8 @@ function checkExample(example: string) {
 // The drafts still use the earlier routes. The two live guides use Astra A22 J02-16's wording and shared words part 11.
 const draftRoutes = [/England, Wales and Northern Ireland, [^.]*Report Fraud.*0300 123 2040/, /In Scotland, call Police Scotland on 101\b/];
 const liveRoutes = [
-  /If it(?:'|&#x27;)s still happening, call 999 in an emergency or 101 otherwise\./,
-  /In England and Wales, call 101 if the victim is vulnerable, the suspect is known or easily identified in the UK, or a crime is about to happen\./,
+  /Call 999 in an emergency, including if a crime is happening now or a serious crime is about to happen\. For other ongoing scams, call 101\./,
+  /For non-emergencies in England and Wales, call 101 if the victim is vulnerable, the suspect is known or easily identified in the UK, or a crime is about to happen\./,
   /For other scams in England, Wales or Northern Ireland, report to Report Fraud at reportfraud\.police\.uk or on 0300 123 2040\./,
   /If you live in Scotland or it happened there, call Police Scotland on 101 from Scotland or 0300 426 0101 from elsewhere in the UK\./,
   /In Northern Ireland, call the police on 101 if it happened in the last 24 hours/,
