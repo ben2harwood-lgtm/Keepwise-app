@@ -642,7 +642,7 @@ const iphoneSteps: Step[] = [
       // B4-iPhone
       "Your child can ask for more time, and you can grant 15 minutes, an hour or the day. You can also pause the phone at once.",
       // B4-iPhone limit (iOS 26 and earlier)
-      "On older iPhone software: the names are Downtime, App Limits and Always Allowed. In Downtime, turn on Block at Downtime, or your child can carry on using apps. It needs a Screen Time passcode. App Limits are separate, so set and test them too. If Messages isn't in Always Allowed, Apple says your child may not be able to message anyone during Downtime, including emergency numbers.",
+      "On older iPhone software: the names are Downtime, App Limits and Always Allowed. Keep Messages in Always Allowed. Without it, Apple says your child may not be able to message anyone during Downtime, including emergency numbers. In Downtime, turn on Block at Downtime, or your child can carry on using apps. It needs a Screen Time passcode. App Limits are separate, so set and test them too.",
     ],
     limit: [
       // B4-iPhone limit
@@ -787,7 +787,7 @@ const iphoneSteps: Step[] = [
       // B7-iPhone
       "Shared locations show in Find My and Messages. When automatic sharing is on for a child, the parents and guardians in the family group see the child's location, including any added later. Your child may also be sharing with others in Find My, Messages or other apps, so look there too.",
       // B7-iPhone records no earlier names or route for this step
-      "On older iPhone software: Apple's pages in our source give no earlier route; see Apple's page.",
+      "On older iPhone software: see Apple's page for the route.",
     ],
     limit: [
       // B7-iPhone limit
@@ -847,7 +847,7 @@ const iphoneSteps: Step[] = [
       // Checked again 27 Dec 2026
       "Charge it earlier, while someone is awake, on a hard, uncovered surface away from bedding. Unplug it before bed. London Fire Brigade says not to leave phones charging overnight.",
       // Household habit: no phone fact claimed
-      "Adults can do the same where they can. Anyone who needs a phone near them at night, for a medical alert, accessibility or urgent calls, should keep it.",
+      "Adults can do the same where they can. Your child must still be able to reach a phone at night to get help, without asking first. Anyone who needs a phone near them, for safety, a medical alert, accessibility or urgent calls, should keep it.",
     ],
     limit: [
       // Household habit: no phone fact claimed
@@ -1221,7 +1221,7 @@ const androidSteps: Step[] = [
       // Checked again 27 Dec 2026
       "Charge it earlier, while someone is awake, on a hard, uncovered surface away from bedding. Unplug it before bed. London Fire Brigade says not to leave phones charging overnight.",
       // Household habit: no phone fact claimed
-      "Adults can do the same where they can. Anyone who needs a phone near them at night, for a medical alert, accessibility or urgent calls, should keep it.",
+      "Adults can do the same where they can. Your child must still be able to reach a phone at night to get help, without asking first. Anyone who needs a phone near them, for safety, a medical alert, accessibility or urgent calls, should keep it.",
     ],
     limit: [
       // Household habit: no phone fact claimed
@@ -1256,7 +1256,7 @@ export const apps: AppFact[] = [
     ],
     parentPages: [{ label: "WhatsApp's page on parent-managed accounts", url: "https://faq.whatsapp.com/899820539143195" }], // C1
     // C1 parent tool
-    parentNote: "On a parent-managed account the parent controls contacts and privacy. By default only saved contacts can message or call, and the parent reviews requests from other people. The account can change to a standard one around 13, so go through the settings together again then.",
+    parentNote: "On a parent-managed account the parent controls contacts and privacy. By default only saved contacts can message or call, and the parent reviews requests from other people. If it changes to a standard account later, go through the settings together again.",
     notSaid: {
       // C1b (UNVERIFIED)
       text: "WhatsApp's page says only that parent-managed accounts are rolling out gradually and may not be available in every region. It does not say whether they are available in the UK today.",

@@ -241,14 +241,14 @@ describe("KW-A4 printable pack", () => {
     "We check new apps together before they go on.",
     "Downloads, spending and payment links are ask-first.",
     "If someone pressures me to keep a secret or move to a private chat, I can stop and get help from someone I trust.",
-    "We agree where my phone charges overnight. I can still reach a phone if I need help.",
+    "We agree where my phone stays overnight, charged earlier and unplugged. I can still reach a phone if I need help.",
     "WhatsApp: under 13, only an account a parent manages, where WhatsApp offers one. We’ll wait before deciding.",
     "Roblox: if we agree to use it, we set it up together and look at its privacy settings together.",
   ];
   const ADULTS = [
     "You can come to us, another adult you trust or Childline. You will not be in trouble for asking for help, even if a rule was broken.",
     "We will explain every setting we turn on and why.",
-    "Our phones charge overnight where we agreed too.",
+    "We charge our own phones earlier and unplug them before bed too, where we can.",
     "We will look at this agreement again together. Provisional: about 14 December 2026 if you finish today",
   ];
   const ticked = setTick(EMPTY_PROGRESS, taskKey("today", plan.steps[1].id), true, "2026-11-14");

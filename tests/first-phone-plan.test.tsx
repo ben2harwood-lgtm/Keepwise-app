@@ -318,7 +318,7 @@ describe("KW-A2 the fact file", () => {
           ? "On older iPhone software: you can check and correct the birthday in a web browser at account.apple.com."
           : step.id === "iphone-approvals"
             ? "On older iPhone software: Settings > Family > [child's name] > Ask To Buy > Turn on Ask to Buy."
-            : "On older iPhone software: Apple's pages in our source give no earlier route; see Apple's page.";
+            : "On older iPhone software: see Apple's page for the route.";
         expect(older, step.id).toEqual([fallback]);
         expect(step.how[step.how.length - 1], step.id).toBe(fallback);
       } else expect(older, step.id).toHaveLength(0);

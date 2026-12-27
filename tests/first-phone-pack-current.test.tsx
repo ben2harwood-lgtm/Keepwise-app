@@ -121,6 +121,26 @@ describe("one child for the heading and the ticks (J01-9)", () => {
   });
 });
 
+describe("agreement ticks stay with the child they were made for", () => {
+  it("shows no ticked promise once the pack is for another child, and brings it back for the first", () => {
+    answers("13-14");
+    mapFor.children = ["13-14", "13-14"];
+    data.set(MEMBER_SLICES_KEY, JSON.stringify({ [SLICE]: {} }));
+    ticks(1, {});
+    const props = () => (pack().props.children as El).props as unknown as {
+      child: number; agreementTicks: Record<string, boolean>; onAgreementTick: (line: string, on: boolean) => void };
+    props().onAgreementTick("A promise", true);
+    expect(props()).toMatchObject({ child: 1, agreementTicks: { "A promise": true } });
+    ticks(2, {});
+    listeners.storage({ key: PROGRESS_KEY });
+    expect(props().child).toBe(2);
+    expect(props().agreementTicks).toEqual({});
+    ticks(1, {});
+    listeners.storage({ key: PROGRESS_KEY });
+    expect(props().agreementTicks).toEqual({ "A promise": true });
+  });
+});
+
 describe("a pack never prints an older version (J01-10)", () => {
   it("reads answers and ticks again on a change in another tab, on our button and on the browser's own print", () => {
     answers("11-12");

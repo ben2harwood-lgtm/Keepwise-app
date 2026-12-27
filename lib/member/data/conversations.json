@@ -107,7 +107,7 @@
         "followUp": "Tell me when the messages tend to matter. We can choose one time to look for plans."
       }
     ],
-    "nextStep": "Find out where the school puts homework. Check the app’s age rules and who is in the group. If classmates are bullying them or leaving them out on purpose, tell the school’s safeguarding lead. Call the police on 101 about threats."
+    "nextStep": "Find out where the school puts homework. Check the app’s age rules and who is in the group. If classmates are bullying them or leaving them out on purpose, tell the school’s safeguarding lead. If someone is threatening violence, call 999 now. Call the police on 101 about other threats."
   },
   {
     "id": "school-notifications",
@@ -217,7 +217,7 @@
         "followUp": "Pick when you’ll look the next morning. We can decide together if the quiet time needs an exception."
       }
     ],
-    "nextStep": "Agree a quiet period and a time to catch up. Ask whether anyone gets angry or threatens them if they don’t reply. If so, help them report it in the app, and tell the school if classmates are involved. Call the police on 101 about threats."
+    "nextStep": "Agree a quiet period and a time to catch up. Ask whether anyone gets angry or threatens them if they don’t reply. If so, help them report it in the app, and tell the school if classmates are involved. If someone is threatening violence, call 999 now. Call the police on 101 about other threats."
   },
   {
     "id": "chat-joke-different",
@@ -239,7 +239,7 @@
         "followUp": "Would you like to practise an apology with me first, or shall we get some help?"
       }
     ],
-    "nextStep": "Try ‘I’m sorry my joke hurt you. I’ll stop.’ Then give them space. If either child is being bullied or feels frightened, tell the school’s safeguarding lead and report abusive messages in the app. Call the police on 101 about threats, or if someone is targeted because of their race, religion, disability, sexuality or being transgender."
+    "nextStep": "Try ‘I’m sorry my joke hurt you. I’ll stop.’ Then give them space. If either child is being bullied or feels frightened, tell the school’s safeguarding lead and report abusive messages in the app. If someone is threatening violence, call 999 now. Call the police on 101 about other threats, or if someone is targeted because of their race, religion, disability, sexuality or being transgender."
   },
   {
     "id": "chat-leaving-group",
@@ -261,7 +261,7 @@
         "followUp": "When will you look on purpose? Let’s talk after you’ve tried it for a few days."
       }
     ],
-    "nextStep": "Choose a change and a date to talk again. Ask whether they feel free to leave the group. If anyone is pressuring them to stay, help them stop replying, and tell the school if classmates are involved. Call the police on 101 about threats."
+    "nextStep": "Choose a change and a date to talk again. Ask whether they feel free to leave the group. If anyone is pressuring them to stay, help them stop replying, and tell the school if classmates are involved. If someone is threatening violence, call 999 now. Call the police on 101 about other threats."
   },
   {
     "id": "app-everyone-has-it",
@@ -393,7 +393,7 @@
         "followUp": "That sounds like someone you trust. What’s one thing you want them to help you work out?"
       }
     ],
-    "nextStep": "Agree to practise only with made-up examples, and to take a real worry to an adult they trust. If the messages involve threats, sexual pressure or blackmail, it isn’t your child’s fault. Call 999 if anyone is in immediate danger. Otherwise call the police on 101 now. Stop replying. Don’t pay, don’t send any more images or videos, and don’t agree to meet."
+    "nextStep": "Agree to practise only with made-up examples, and to take a real worry to an adult they trust. If the messages involve threats, sexual pressure or blackmail, it isn’t your child’s fault. Call 999 if anyone is in immediate danger or someone is threatening violence. Otherwise call the police on 101 now. Stop replying. Don’t pay, don’t send any more images or videos, and don’t agree to meet."
   },
   {
     "id": "ai-companion-role",
@@ -613,7 +613,7 @@
         "followUp": "Fine. Choose one thing you want a second opinion on and we can look together."
       }
     ],
-    "nextStep": "Ask them to look at the profile as a visitor would, and take out regular times, places and contact details strangers don’t need. If someone is using those details to follow, threaten or pressure them, call 999 if anyone is in immediate danger. Otherwise call the police on 101 now."
+    "nextStep": "Ask them to look at the profile as a visitor would, and take out regular times, places and contact details strangers don’t need. If someone is using those details to follow, threaten or pressure them, call 999 if anyone is in immediate danger or someone is threatening violence. Otherwise call the police on 101 now."
   },
   {
     "id": "caregiver-two-homes",

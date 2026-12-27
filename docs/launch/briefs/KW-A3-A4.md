@@ -40,7 +40,7 @@ footer or buttons; black on white; no page break inside a section). It holds, in
    - "We check new apps together before they go on."
    - "Downloads, spending and payment links are ask-first."
    - "If someone pressures me to keep a secret or move to a private chat, I can stop and get help from someone I trust."
-   - "We agree where my phone charges overnight. I can still reach a phone if I need help."
+   - "We agree where my phone stays overnight, charged earlier and unplugged. I can still reach a phone if I need help."
    - One unticked line per chosen app:
      - When the app's stated minimum age is above the start of the chosen age band (e.g. minimum age 13 for `5-10` or
        `11-12`): "{App}: minimum age {minAge}. We’ll wait before deciding."
@@ -51,7 +51,7 @@ footer or buttons; black on white; no page break inside a section). It holds, in
    - "You can come to us, another adult you trust or Childline. You will not be in trouble for asking for help, even if a
      rule was broken."
    - "We will explain every setting we turn on and why."
-   - "Our phones charge overnight where we agreed too."
+   - "We charge our own phones earlier and unplug them before bed too, where we can."
    - "We will look at this agreement again together on {re-check date}." (or provisional/undated re-check line until all
      steps are marked complete with a date)
 3. **Conversation openers.** The titles from the walkthrough's "Agree together" and "After three days" stages.

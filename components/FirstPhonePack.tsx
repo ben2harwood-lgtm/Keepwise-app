@@ -34,7 +34,7 @@ export const CHILD_LINES = [
   "We check new apps together before they go on.",
   "Downloads, spending and payment links are ask-first.",
   "If someone pressures me to keep a secret or move to a private chat, I can stop and get help from someone I trust.",
-  "We agree where my phone charges overnight. I can still reach a phone if I need help.",
+  "We agree where my phone stays overnight, charged earlier and unplugged. I can still reach a phone if I need help.",
 ];
 
 /** Makers that let a younger child in only through a parent: "minimum age 13" alone would be wrong for these. */
@@ -71,7 +71,7 @@ export function adultLines({ finishedOn, recheck }: ReturnType<typeof recheckFor
   return [
     "You can come to us, another adult you trust or Childline. You will not be in trouble for asking for help, even if a rule was broken.",
     "We will explain every setting we turn on and why.",
-    "Our phones charge overnight where we agreed too.",
+    "We charge our own phones earlier and unplug them before bed too, where we can.",
     finishedOn
       ? `We will look at this agreement again together on ${recheck}.`
       : `We will look at this agreement again together. ${recheck}`,
@@ -343,6 +343,11 @@ export function FirstPhonePack({ facts, signpost }: { facts: FactSet<Step>; sign
     return <ChooseChild ticksChild={plans.child} onMap={onMap!} onChoose={(picked) => setChosen({ child: picked, from })} />;
   }
 
+  // A promise ticked for one child, or for other answers, never shows on another child's pack.
+  const scope = `${child ?? "blank"},${plan.choices.ageBand},${plan.choices.childPhone}|`;
+  const scopedTicks = Object.fromEntries(Object.entries(agreementTicks)
+    .filter(([key]) => key.startsWith(scope)).map(([key, on]) => [key.slice(scope.length), on]));
+
   return (
     <div ref={shown}>
       <FirstPhonePackView
@@ -350,9 +355,9 @@ export function FirstPhonePack({ facts, signpost }: { facts: FactSet<Step>; sign
         child={child}
         progress={plans && child ? progressFor({ ...plans, child: child as ChildNumber }, plan.choices.childPhone) : EMPTY_PROGRESS}
         signpost={signpost}
-        agreementTicks={agreementTicks}
+        agreementTicks={scopedTicks}
         onAgreementTick={(line, checked) =>
-          setAgreementTicks((current) => ({ ...current, [line]: checked }))}
+          setAgreementTicks((current) => ({ ...current, [scope + line]: checked }))}
         onPrint={() => {
           flushSync(load);
           // The pack may have given way to a question or a problem. Then there is nothing to print yet.

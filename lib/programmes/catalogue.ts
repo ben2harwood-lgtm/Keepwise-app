@@ -317,7 +317,7 @@ function firstAiApp(context: Context): ProgrammeStep[] {
     id: "pact", phase: "day-one", pillar: "grow", minutes: 15,
     title: `Agree family rules for ${tool}`,
     why: "Rules they helped write are the ones that stick.",
-    steps: ["Discuss when this tool can help and when to ask an adult instead.", "Write down your rules and put them where you’ll both see them."],
+    steps: ["Skip this if its rules don’t allow them to use it.", "Discuss when this tool can help and when to ask an adult instead.", "Write down your rules and put them where you’ll both see them."],
     link: { href: "/guides/ai-and-schoolwork", label: "Read the AI and schoolwork guide" },
   });
   steps.push({
@@ -325,6 +325,7 @@ function firstAiApp(context: Context): ProgrammeStep[] {
     title: "Check one of its answers against a second source",
     why: "AI tools can make things up. The habit of checking one answer is worth more than any setting.",
     steps: [
+      ...(child ? ["Skip this if its rules don’t allow them to use it."] : []),
       `Pick something ${tool} told ${w.them} this week.`,
       "Find the same fact in a book, an official site or from someone who knows.",
       "Talk about what you found, whichever way it went.",
@@ -681,7 +682,7 @@ function newConsole(context: Context): ProgrammeStep[] {
     why: "Offers of free V-Bucks, Robux or skins are a common way to take accounts and passwords.",
     steps: [
       "Agree: never give anyone your password or sign-in code. Don’t follow links promising free currency or items.",
-      "If someone asks you to move to a private chat, stop and tell a trusted adult first. You can block and report them.",
+      "If someone asks you to move to a private chat, stop and tell a trusted adult. You can block and report them.",
       "You won’t be in trouble for asking for help.",
     ],
   }, {

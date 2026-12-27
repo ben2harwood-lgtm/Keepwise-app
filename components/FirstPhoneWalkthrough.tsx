@@ -108,9 +108,9 @@ export const CONVERSATION_STAGES: ConversationStage[] = [
       },
       {
         id: "night-rule",
-        title: "“We agree where phones charge overnight, adults included.”",
+        title: "“We agree where phones stay overnight, adults included.”",
         detail:
-          "Everyone must still be able to reach a phone for help at night. Make exceptions for safety, health and accessibility.",
+          "Charge them earlier, while someone is awake, and unplug them before bed. Everyone must still be able to reach a phone for help at night. Make exceptions for safety, health and accessibility.",
       },
     ],
   },
