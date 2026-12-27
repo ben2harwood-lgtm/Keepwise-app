@@ -18,47 +18,49 @@ const addressRule = "Skip https:// or http:// if it’s at the start. In these e
 
 export const L1_13_14: Activity[] = [{
   id: "read-the-address", title: "Read the address, not the label", pillar: "spot", minutes: 9,
-  summary: "After this, you can point to the part of a web address that shows who it belongs to, and say what you’d do when you can’t read it.",
+  summary: "After this, you can find the site’s name in a web address, compare it with one you already trust, and say what you’d do when you can’t read it.",
   practice: [
-    { kind: "choice", title: "A cinema offer", lead: "A link lands in a group chat. It looks like the cinema’s offer. What do you do?", cards: [{ from: "Group chat (made up)", text: "Starlight Cinema student offer, £3 tickets all month 🎬 Get your ticket: starlight.cinema-deals.example/student" }], options: [
-      no("Tap it, because the address starts with “starlight”, so it must be the cinema’s own offer", "The start of an address can say anything. Look just before /student and read the name from the end."),
-      hmm("Ask the chat if anyone has tried it yet", "Others may be guessing too. Read the address yourself first, then ask if you still aren’t sure."),
-      no("Look for a padlock next to the address, and tap if it’s there", "A padlock tells you the link is private on its way. It doesn’t tell you who owns the site."),
-      ok("The name ends in cinema-deals.example, so skip it", "Yes. That name belongs to cinema-deals.example, not to the cinema. If the offer is real, it will be in the cinema’s own app or site too, so open that instead."),
+    { kind: "choice", title: "A cinema offer", lead: "Your last ticket from Starlight Cinema says its website is starlight.example. Then this offer lands in a group chat. What do you do?", cards: [{ from: "Group chat (made up)", text: "Starlight Cinema student offer, £3 tickets all month 🎬 Get your ticket: starlight.cinema-deals.example/student" }], options: [
+      no("Tap it, because the address starts with “starlight”, so it must be the cinema’s own offer", "The start of an address can say anything. Look just before /student and read the name from the end. If you’ve already opened one like this, stop. If you typed in details or paid, tell an adult you trust now."),
+      hmm("Ask the chat if anyone has tried it yet", "Others may be guessing too. Compare the address with the one on your ticket, or look in the cinema’s own app."),
+      no("Look for a padlock next to the address, and tap if it’s there", "A padlock doesn’t tell you who runs a site, or that an offer is real. Compare the name with the one on your ticket."),
+      ok("The name ends in cinema-deals.example, so skip it", "Yes. That isn’t the address on your ticket. You can leave it there. If you want to check the offer, open the cinema’s own app or type the address from your ticket."),
     ] },
     { kind: "read", title: "What you just did", body: [
       addressRule,
       "The path after it can say anything.",
-      "The owner’s name sits just before the ending, like cinema-deals.example. Real endings such as .com or .co.uk work the same way. Words to the left, like “starlight.”, are just labels the owner picked.",
-      "Reading the address doesn’t prove a site is honest or fake. It tells you who the link goes to, and that helps you decide what to do.",
+      "Read the site’s name from the end, like cinema-deals.example. Words to the left, like “starlight.”, can say anything.",
+      "Then compare it with an address you already trust. A different name is a reason to leave it. A matching name is a good clue, but it doesn’t prove an offer is real.",
+      "Already opened a link like this? Stop, and don’t type anything else. If you typed in details or paid, tell an adult you trust now. If money or bank details may be at risk, whoever the account belongs to calls the bank first. If the first adult can’t help, try another, such as a teacher.",
     ] },
-    { kind: "choice", title: "A trickier one", lead: "A second message has the same offer. Starlight Cinema’s own site is starlight.example. Where does this link go?", cards: [{ from: "Message from a classmate (made up)", text: "it’s legit, I used it: https://starlight.example.tickets-now.example/student" }], options: [
-      ok("To tickets-now.example; “starlight.example” is only a label", "Yes. Skip https:// and stop before /student. The name ends in tickets-now.example."),
-      no("To starlight.example, because I can see it just after https://", "That’s what the link wants you to think. The owner is the name at the end, tickets-now.example."),
-      hmm("Search for the cinema and open its own site to look for the offer", "A good route. Try also saying who this link belongs to: tickets-now.example, not the cinema."),
+    { kind: "choice", title: "A trickier one", lead: "A second message has the same offer. Starlight Cinema’s own site is starlight.example. Where does this link go, and what would you do?", cards: [{ from: "Message from a classmate (made up)", text: "it’s legit, I used it: https://starlight.example.tickets-now.example/student" }], options: [
+      ok("It goes to tickets-now.example, so I’d leave it", "Yes. Skip https:// and stop before /student. The name ends in tickets-now.example. “starlight.example” is only a label at the start."),
+      no("It goes to starlight.example, because I can see it just after https://", "That’s what the link wants you to think. Read the name from the end: tickets-now.example. That isn’t the address on your ticket."),
+      ok("I’d leave the link, and use the cinema’s app or the address on my ticket", "Yes. That way you don’t need the link at all. This one goes to tickets-now.example, not the cinema."),
     ] },
     { kind: "choice", title: "One that checks out", lead: "You know the cinema’s own site is starlight.example, because it’s printed on your last ticket. An email about cheap Mondays has a link in it. You’d like to go.", cards: [{ from: "Link in the email (made up)", text: "https://www.starlight.example/offers/mondays" }], options: [
-      no("Leave it, because a link in a message is always a trick", "Lots of links are fine. Read this one from the end of the name. Does it match the site on your ticket?"),
-      hmm("Open the cinema’s own site and find the offer there", "That works every time. This link would also do, if pressing and holding it shows the same starlight.example address as on your ticket."),
-      ok("Open it: the name ends in starlight.example", "Yes. It matches the address you already had. In a real email, press and hold the link first, because the words you see can differ from where it goes."),
-      no("Leave it, because “offers/mondays” isn’t the cinema’s name", "That part comes after the “/”, so it only names a page. Look at what comes just before it."),
+      ok("Leave it, because I’m not sure", "Yes. Leaving a link is always fine. If you still want to go, look in the cinema’s own app."),
+      ok("Open the cinema’s app, or type the address from my ticket", "Yes. You can look for the offer there, or ask the cinema. You don’t need the link in the email."),
+      hmm("Open it: the name ends in starlight.example", "You read it well. The name matches your ticket. But the words you see in an email can hide a different address. How could you get there without using the link?"),
+      no("Decide it goes somewhere else, because “offers/mondays” isn’t the cinema’s name", "That part comes after the “/”, so it only names a page. Look at what comes just before it. You still don’t have to use the link."),
     ] },
     { kind: "choice", title: "When you can’t see the address", lead: "You’re on the bus with a few percent of battery. A friend sends a button that says “Claim your ticket”. You can’t see where it goes. The reading rule won’t work. What do you do?", options: [
-      no("Tap it, because your friend sent it and you trust them", "A friend’s account can be taken over, and then links come from them without them knowing. If you can’t read where it goes, leave it."),
-      no("Tap it, then check the address once the page has opened, in case it looks wrong", "By then the page has loaded and may be asking for something. Look before you tap."),
-      hmm("Reply in the chat and ask your friend what it is", "Good to ask. If someone else is using their account, that person will answer you. How else could you reach your friend?"),
-      ok("Press and hold to see the address. If it won’t show, leave it", "Yes. On many phones, pressing and holding a link shows where it goes. If a picture of the page opens instead, close it. If you still can’t read it, check with your friend face to face, or ring them on a number you already had."),
+      no("Tap it, because your friend sent it and you trust them", "Someone else could be using your friend’s account. If you can’t read where a link goes, leave it. Already tapped and typed something in? Tell an adult you trust now."),
+      no("Tap it, then check the address once the page has opened, in case it looks wrong", "By then the page has loaded and may be asking for something. If you’ve already opened one, stop. If you typed in details or paid, tell an adult you trust now."),
+      hmm("Reply in the chat and ask your friend what it is", "Good to ask. But someone else could be answering in that chat. How else could you reach your friend?"),
+      ok("Leave the button alone, and check with your friend another way", "Yes. You could ask them when you see them at school, or ring a number you already had. You could also look in the cinema’s own app, or just leave it."),
     ] },
-    { kind: "say", title: "Teach it back", prompt: "Teen, show your adult how you read an address, using one of the made-up links above. Then finish: “If I can’t read where a link goes, then I ...” Adult: just listen, then ask “what would you look at next?”", example: ["Example: “If I can’t read where a link goes, then I don’t tap it. I open the app or type the site myself.”"] },
-    end("check where three links in your messages go, without tapping them.", ["Recall: without scrolling up, say which part of an address shows who owns it.", "Come back in a week and try it on a real link. Nothing is stored."]),
+    { kind: "say", title: "Teach it back", prompt: "Here’s a made-up address: starlight.cinema-deals.example/student. Your ticket says starlight.example. Which part would you compare? Say it, point to it or think it. Then finish: “If I can’t read where a link goes, then I ...” Adult: just listen, then ask “what would you look at next?”", example: ["Example: “If I can’t read where a link goes, then I leave it. I use the app, or an address I already trust.”"] },
+    end("compare three made-up addresses with the one on a pretend ticket.", ["Recall: without scrolling up, which part of an address would you compare with one you already trust?", "Come back in a week and try the recall again. Your practice answers aren’t saved."]),
   ],
   mission: { title: "Where does it go?", steps: [
-    "Pick a time this week when you and your adult are both around, and open your messages or email.",
-    "Find three links. Press and hold each to show its address, and say aloud who it belongs to. If a picture of the page opens instead, close it. Don’t tap them.",
-    "If one is a scam text, you can forward it. Most phone providers let you forward a scam text to 7726 for free. Ask your adult before you do.",
-    "Agree one if-then: “If I can’t read where a link goes, then I don’t tap it and I open the site myself.”",
+    "Your pretend cinema ticket says starlight.example. You don’t need to open your messages or touch a real link.",
+    "Read these three made-up addresses: www.starlight.example/offers, then starlight.example.win-now.example, then starlight-tickets.example/student. Which one has the same site name as the ticket? Say it, point to it or think it.",
+    "The answer: only the first one matches. A match still doesn’t prove an offer is real, so use an app or address you already trust.",
+    "Got a real scam text? An adult you trust can help you report it. Only forward a scam text to 7726 if it has no pictures or videos. It is free.",
+    "Make one if-then plan: “If I can’t read where a link goes, then I leave it and use an app or address I already trust.”",
   ] },
-  talk: ["Which links do you get most that you can’t easily read?", "Who would you ask if a friend sent you something odd?", "Adult: if your teen gets one wrong, say “that one is tricky, what would you look at next?” and move on. Stop if it turns into a test."],
+  talk: ["Which links do you get most that you can’t easily read?", "If a friend sent you something odd, how could you check it was really them?", "Adult: if your teen gets one wrong, say “that one is tricky, what would you look at next?” and move on. Don’t ask to see their messages. Stop if it turns into a test."],
 }];
 
 /* ---------- Ages 15 to 16 ---------- */
