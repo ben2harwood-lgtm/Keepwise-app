@@ -18,6 +18,8 @@ const UPDATED_2026_12_22 = [
   "content/platforms/roblox.mdx", "content/platforms/snapchat.mdx", "content/platforms/google-family-link.mdx", "content/platforms/minecraft.mdx",
   "content/platforms/reddit.mdx", "content/platforms/twitch.mdx", "content/platforms/game-consoles.mdx", "content/platforms/apple-screen-time.mdx",
 ];
+// Playbooks corrected after a full review of their sources (20 Dec 2026).
+const UPDATED_2026_12_20 = ["content/playbooks/gambling-loot-boxes.mdx", "content/playbooks/cyberbullying.mdx"];
 const sha = (file: string) => createHash("sha256").update(fs.readFileSync(file)).digest("hex");
 describe("existing repository version observation without fabricated provenance", () => {
   it("maps the real loader/registry identities, current bytes and unknown historical source pins", () => {
@@ -34,6 +36,8 @@ describe("existing repository version observation without fabricated provenance"
         expect(source.declaredUpdatedAt).toBe("2026-12-13");
       } else if (UPDATED_2026_12_22.includes(source.id)) {
         expect(source.declaredUpdatedAt).toBe("2026-12-22");
+      } else if (UPDATED_2026_12_20.includes(source.id)) {
+        expect(source.declaredUpdatedAt).toBe("2026-12-20");
       } else if (UPDATED_2026_12_11.includes(source.id)) {
         expect(source.declaredUpdatedAt).toBe("2026-12-11");
       } else if (source.id === "content/playbooks/screen-time-sleep.mdx") {

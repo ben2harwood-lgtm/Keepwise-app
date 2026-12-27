@@ -56987,18 +56987,6 @@
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
-      "id": "CLM-8951",
-      "wording": "or the number on your card.",
-      "sources": ["components/free-tools/CodeWordBuilder.tsx"],
-      "surfaces": ["/code-word"],
-      "kind": "boundary",
-      "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening. Withdrawn 27 December 2026: the dashboard thread's /code-word corrections (Astra B35, B36, R39 to R41, lib/free-tools/code-word-fixes.ts) replace this line at the join.",
-      "owner": "KW-PUBLIC-LINES",
-      "status": "withdrawn",
-      "withdrawWhen": "The source, the maker's instructions or what the site does changes."
-    },
-    {
       "id": "CLM-8952",
       "wording": "On the same landline, wait at least 10 to 15 minutes first.",
       "sources": ["components/free-tools/CodeWordBuilder.tsx"],

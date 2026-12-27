@@ -85,6 +85,11 @@ export function contentFrontmatter(file: string): Record<string, any> | undefine
   return sources.find((source) => source.file === file)?.data;
 }
 
+/** The day a guide's sources were fully checked, confirmed when the site was built (scripts/generate-mdx.mjs), or undefined. */
+export function contentCheckedOn(file: string): string | undefined {
+  return sources.find((source) => source.file === file)?.checkedOn;
+}
+
 export function byType(type: ContentType): ContentDoc[] {
   return allContent().filter((d) => d.type === type);
 }

@@ -13,6 +13,7 @@ import PlatformsIndex from "../../app/library/platforms/page";
 import { GuidePage } from "../../components/guides/GuidePage";
 import { GuideLabels } from "../../components/guides/GuideLabels";
 import { PlatformEntryPage } from "../../components/topics/PlatformEntryPage";
+import { renamedGuide } from "../../lib/guide-renames";
 import { getGuide, getGuides, type Guide } from "../../lib/guides";
 import { getPlatformEntries, getPlatformEntry } from "../../lib/topics/platforms";
 import { apps } from "../../lib/first-phone/facts";
@@ -161,7 +162,8 @@ describe("catalogue evidence labels", () => {
       const oldUrl = cited.match(/\((https:[^)]+)\)/)![1];
       const finalUrl = repair.match(/\((https:[^)]+)\)/)![1];
       for (const slug of guides.replace(/`/g, "").split(", ")) {
-        const links = getGuide(slug)!.sourceLinks;
+        // The audit names two guides by their old addresses.
+        const links = getGuide((renamedGuide(`/guides/${slug}`) ?? `/guides/${slug}`).slice(8))!.sourceLinks;
         // The 12 Dec repair, or a later full source review (20 Dec) that consulted the same final page again.
         expect(links.find(s => s.url === finalUrl)?.consultedOn ?? "", `${slug} ${finalUrl}`).toMatch(/^2026-12-(12|20|21)$/);
         if (oldUrl !== finalUrl) expect(links.map(s => s.url), slug).not.toContain(oldUrl);

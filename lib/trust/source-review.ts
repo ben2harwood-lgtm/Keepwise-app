@@ -177,10 +177,10 @@ export function confirmedCheck(
   claimed: unknown,
   raw: string,
   links: { url?: string; consultedOn?: string }[],
-  readReview: (slug: string) => string | null = readReviewFile,
+  read: (slug: string) => string | null = readReview,
 ): string | undefined {
   if (!validDay(claimed)) return undefined;
-  const markdown = readReview(slug);
+  const markdown = read(slug);
   if (!markdown) return undefined;
   const review = parseReview(markdown);
   if (review.date !== claimed || !review.passed || !review.aiOnly || review.steps === 0 || review.openSteps > 0) return undefined;
@@ -198,9 +198,10 @@ export function confirmedCheck(
   return claimed;
 }
 
-function readReviewFile(slug: string): string | null {
+/** A guide's review record, or null. */
+export function readReview(slug: string, dir = REVIEWS_DIR): string | null {
   if (!/^[a-z0-9-]+$/.test(slug)) return null;
-  const file = path.join(REVIEWS_DIR, `${slug}.md`);
+  const file = path.join(dir, `${slug}.md`);
   try {
     return fs.readFileSync(file, "utf8");
   } catch {

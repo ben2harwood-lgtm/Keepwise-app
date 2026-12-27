@@ -1,10 +1,7 @@
-import fs from "node:fs";
-import path from "node:path";
 import { publishedScamTexts } from "../content/guides/scam-texts";
 import { readRecord, text, validDay } from "../contracts/primitives";
-import { byType, contentFrontmatter, type ContentDoc } from "./content";
+import { byType, contentCheckedOn, contentFrontmatter, type ContentDoc } from "./content";
 import { getArea, type TopicArea } from "./topics/areas";
-import { confirmedCheck } from "./trust/source-review";
 
 /**
  * Public funnel guides (Team 8, lane in docs/LANES.md). One MDX file per guide in content/guides/, served free at
@@ -40,12 +37,6 @@ export interface Guide extends ContentDoc {
   metaDescription?: string;
 }
 
-/** The guide's own file, read only for a guide that says when it was checked. Unreadable means no date. */
-function rawGuide(slug: string): string {
-  const file = path.join(process.cwd(), "content", "guides", `${slug}.mdx`);
-  return fs.existsSync(file) ? fs.readFileSync(file, "utf8") : "";
-}
-
 function extras(slug: string): Pick<Guide, "kind" | "areaSlug" | "sourceLinks" | "deviceTest" | "tabTitle" | "metaDescription" | "sourcesCheckedOn"> {
   const data = contentFrontmatter(`content/guides/${slug}.mdx`) ?? {};
   const links = Array.isArray(data.sourceLinks) ? data.sourceLinks : [];
@@ -61,7 +52,7 @@ function extras(slug: string): Pick<Guide, "kind" | "areaSlug" | "sourceLinks" |
     tabTitle: typeof data.tabTitle === "string" && data.tabTitle.trim() ? data.tabTitle.trim() : undefined,
     metaDescription: typeof data.metaDescription === "string" && data.metaDescription.trim() ? data.metaDescription.trim() : undefined,
     areaSlug: typeof data.area === "string" ? data.area : "",
-    sourcesCheckedOn: data.sourcesCheckedOn ? confirmedCheck(slug, data.sourcesCheckedOn, rawGuide(slug), sourceLinks) : undefined,
+    sourcesCheckedOn: contentCheckedOn(`content/guides/${slug}.mdx`),
     deviceTest: readRecord<NonNullable<Guide["deviceTest"]>>(data.deviceTest, {
       date: validDay, device: text(100), record: text(500),
     }) ?? undefined,

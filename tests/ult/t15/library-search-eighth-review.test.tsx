@@ -65,15 +65,15 @@ describe("eighth review: minor", () => {
   it.each(["smartwatch", "apple watch", "apple watch for kids", "kids smartwatch", "watch for my son"])(
     "a watch stays ordinary: %s", (query) => expect(links(query)[0]).toBe("/guides/smartwatches"));
 
-  it.each([["edited picture of my son", /deepfake|nudify/], ["leaked photos", /deepfake|nudify/],
-    ["photoshopped pic of my daughter", /deepfake|nudify/], ["face swap of my son", /deepfake|nudify/]])(
+  it.each([["edited picture of my son", /picture-help|ai-photo-apps/], ["leaked photos", /picture-help|ai-photo-apps/],
+    ["photoshopped pic of my daughter", /picture-help|ai-photo-apps/], ["face swap of my son", /picture-help|ai-photo-apps/]])(
     "lists an image guide under help for %s", (query, guide) => {
       leadsWithHelp(query);
       expect(links(query).slice(0, 4).join(" ")).toMatch(guide);
     });
 
   it("keeps the image guides off everyday picture words", () => {
-    for (const query of ["leak watch", "photo cleaner", "photos"]) expect(links(query).join(" "), query).not.toMatch(/nudify|deepfake/);
+    for (const query of ["leak watch", "photo cleaner", "photos"]) expect(links(query).join(" "), query).not.toMatch(/picture-help|ai-photo-apps/);
   });
 
   it("lists the scam-text guides only for hi mum, parcel or scam words", () => {

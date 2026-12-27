@@ -8,6 +8,8 @@ import type { MdxNode } from "./mdx.generated.mjs";
 export interface ContentSource {
   file: string;
   data: Record<string, any>;
+  /** A guide's confirmed source-check day (lib/trust/source-review.ts), or absent. */
+  checkedOn?: string;
   body: string;
   mdx: MdxNode;
 }

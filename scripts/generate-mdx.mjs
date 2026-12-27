@@ -4,7 +4,7 @@
 // test and typecheck (and by next.config.mjs):
 //  - lib/content.generated.mjs: the frontmatter, body and compiled body (`mdx`) of the published legacy library MDX
 //    (the same contentTrace() filter the build trace used) and of the public guides in content/guides
-//    (lib/content.ts). Held legacy MDX is not in it.
+//    (lib/content.ts), with each guide's confirmed source-check date. Held legacy MDX is not in it.
 //  - lib/mdx.generated.mjs: the compiled bodies the app renders that are not in a content/ file (the scam text
 //    guides), keyed by the SHA-256 of the body (lib/mdx.ts).
 //  - lib/frontmatter.generated.json: the parsed frontmatter of every content/ MDX file and every published
@@ -147,6 +147,22 @@ async function scamTextBodies({ check = false } = {}) {
   return mod.scamTextGuides.map((guide) => guide.body);
 }
 
+/**
+ * Whether a guide's source-check date is confirmed (lib/trust/source-review.ts). Worked out here because it compares the
+ * whole guide file with its review record, and a Worker has neither. A guide with no confirmed check gets no date.
+ */
+async function guideChecks() {
+  const { build } = await import("esbuild");
+  const result = await build({
+    entryPoints: [path.join(root, "lib/trust/source-review.ts")],
+    bundle: true, platform: "node", format: "esm", write: false, logLevel: "silent",
+  });
+  const { confirmedCheck, readReview } = await import(`data:text/javascript;base64,${Buffer.from(result.outputFiles[0].text).toString("base64")}`);
+  const reviews = path.join(root, "docs/content/source-reviews");
+  return (slug, data, raw) => confirmedCheck(slug, data.sourcesCheckedOn, raw,
+    (Array.isArray(data.sourceLinks) ? data.sourceLinks : []).filter((link) => link && typeof link === "object"), (name) => readReview(name, reviews));
+}
+
 /** Published legacy library MDX (contentTrace) and the public guides: the only content/ MDX the app serves. */
 function servedContent() {
   const published = new Set(contentTrace(root).published.map((file) => file.replace(/^\.\//, "")));
@@ -177,6 +193,7 @@ export async function collectMdx({ check = false } = {}) {
   const { default: matter } = await import("gray-matter");
   const served = servedContent();
   const frontmatter = {};
+  const checkedOn = await guideChecks();
   const docs = [];
   const bodies = new Set();
   for (const dir of ["content", "blocks"]) {
@@ -193,7 +210,9 @@ export async function collectMdx({ check = false } = {}) {
       if (!raw.endsWith(content)) throw new Error(`${rel}: gray-matter body is not the end of the file`);
       frontmatter[sha256(raw)] = [data, content.length];
       if (dir === "content" && served(rel.split(path.sep).join("/"), data)) {
-        docs.push({ file: rel.split(path.sep).join("/"), data, body: content });
+        const name = rel.split(path.sep).join("/");
+        const checked = data.type === "guide" ? checkedOn(path.basename(name, ".mdx"), data, raw) : undefined;
+        docs.push({ file: name, data, ...(checked ? { checkedOn: checked } : {}), body: content });
         bodies.add(content);
       }
     }
