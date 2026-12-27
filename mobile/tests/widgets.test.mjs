@@ -109,9 +109,19 @@ test("widgets stay on the Home Screen, read no network and add no permissions", 
   const infos = readdirSync(new URL("../android/app/src/main/res/xml/", import.meta.url)).filter(f => f.startsWith("widget_"));
   assert.deepEqual(infos.sort(), ["widget_check_in.xml", "widget_code_word.xml", "widget_contact.xml"]);
   for (const info of infos) {
+    // Older Android: Home Screen is the only category, with nothing about the lock screen.
     assert.match(res("xml/" + info), /android:widgetCategory="home_screen"/);
     assert.doesNotMatch(res("xml/" + info), /keyguard/);
+    // J09-2: from API 36, home_screen alone no longer keeps a widget off the lock screen; not_keyguard does.
+    const v36 = res("xml-v36/" + info);
+    const category = v36.match(/android:widgetCategory="([^"]+)"/)?.[1].split("|");
+    assert.deepEqual(category?.sort(), ["home_screen", "not_keyguard"], info);
+    // Otherwise the same widget as on older Android.
+    const attributes = (xml) => xml.replace(/<!--[\s\S]*?-->/g, "").replace(/android:widgetCategory="[^"]+"/, "");
+    assert.equal(attributes(v36), attributes(res("xml/" + info)), info);
   }
+  const v36 = readdirSync(new URL("../android/app/src/main/res/xml-v36/", import.meta.url)).filter(f => f.startsWith("widget_"));
+  assert.deepEqual(v36.sort(), infos.sort());
   for (const name of ["Widgets", "WidgetData", "WidgetsPlugin", "ContactWidget", "CheckInWidget", "CodeWordWidget"]) {
     assert.doesNotMatch(java(name), /java\.net|HttpURLConnection|URL\(|WebView\b(?!\(\))|loadUrl/, name);
   }
