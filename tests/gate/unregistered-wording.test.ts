@@ -41,6 +41,24 @@ describe("gate: sentences missing from the claims register", () => {
       .toEqual(["Your plan is saved on this phone.", "Nobody else can see this plan."]);
   });
 
+  it("leaves out code that a script tag runs, but still reads real wording in the same file and in the script itself", () => {
+    const text = (source: string) => copyBlocks("components/Leave.tsx", source, { whole: true }).map((b: { text: string }) => b.text.trim());
+    const code = "window.leave=function(e){\nif(e.button||!e.target.closest)return;\nvar a=e.target.closest('a[href^=\"#\"],a[data-leave]');\nif(!a||e.metaKey||e.altKey)return;\nlocation.replace(a?\"/\":${JSON.stringify(TO)});\n};";
+    const tag = "<script dangerouslySetInnerHTML={{ __html: script }} />";
+    const page = (script: string, use = tag) => `const script = \`${script}\`;\nexport const Leave = () => <>${use}<p>This page leaves nothing in your history.</p></>;`;
+    const shown = "This page leaves nothing in your history.";
+    expect(text(page(code))).toEqual([shown]);
+    expect(text(`export const Leave = () => <><script dangerouslySetInnerHTML={{ __html: \`${code}\` }} /><p>${shown}</p></>;`)).toEqual([shown]);
+    // A message that the script shows is wording, and keeps its line.
+    const blocks = copyBlocks("components/Leave.tsx", page(`${code}\nalert("Your plan was not saved on this phone.");`), { whole: true });
+    expect(blocks[0]).toEqual({ text: "Your plan was not saved on this phone.", line: 7 });
+    expect(blocks).toHaveLength(2);
+    // The same const shown anywhere else, sent out of the file, or used as data for search engines is still read.
+    const words = "Nobody else can see the plan you make here";
+    for (const source of [page(words, `${tag}<p>{script}</p>`), `export ${page(words)}`, page(words).replace("const script", "let script"), page(words, "<div dangerouslySetInnerHTML={{ __html: script }} />"),
+      page(words, `<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: script }} />`), page(words, `${tag}<Note text={script} />`), page(words, "")]) expect(text(source)).toContain(words);
+  });
+
   it("leaves out hidden search words, but not a sentence kept under the same name", () => {
     const text = (source: string) => copyBlocks("lib/x.ts", source, { whole: true }).map((b: { text: string }) => b.text);
     expect(text(`const a = { words: "wifi broadband internet filter block websites bt sky" };`)).toEqual([]);

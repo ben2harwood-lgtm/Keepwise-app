@@ -21,6 +21,14 @@ describe("free launch audit", () => {
     ]);
   });
 
+  it.each([["<li>Age-up cards (43_AgeUp_Cards_DRAFT.md)</li>", "43_AgeUp_Cards_DRAFT.md"], ["<p>Source: content/platforms/roblox.mdx</p>", "content/platforms/roblox.mdx"],
+    ["<p><b>courses.json</b></p>", "courses.json"]])("rejects our own file name in %s", (html, file) => {
+    expect(audit(heading + html)).toEqual([`/guides/test: shows our own file name "${file}"`]);
+  });
+  it("allows ordinary words and web addresses beside a file-like ending", () => {
+    expect(audit(`${heading}<p>Download household JSON from gov.uk. Read more at keepwise.uk/guides.</p>`)).toEqual([]);
+  });
+
   it.each(["<h2>Help</h2>", "<h1> </h1>"])("requires a non-empty h1 in %s", (html) => {
     expect(audit(html)).toEqual(["/guides/test: missing h1"]);
   });
