@@ -6,8 +6,9 @@ page on screen is on the KeepWise site (`KWSite` on iPhone, `keepwise_site` on A
 Save and print also check who is asking. On iPhone, `FileCallGate` looks at each message before the plugin sees it
 and accepts save and print only from the main frame of the KeepWise site (`WKFrameInfo.isMainFrame` and its origin).
 On Android, Capacitor's WebMessageListener bridge drops messages from sub-frames and checks the sender's origin;
-the plugin doesn't get the origin itself, so save and print are refused when the app runs on Capacitor's older
-JavascriptInterface bridge, which every frame can reach.
+the plugin doesn't get the origin itself, so save and print are refused when the WebView lacks WebMessageListener
+support or the legacy bridge is configured. Known gap: if Capacitor's call to add the listener fails at start, it
+falls back to the older JavascriptInterface bridge (reachable from every frame) and the plugin can't tell.
 Both refuse save and print (reject "unavailable") while the app is covered, the lock screen is up or on its way, an
 unlock prompt is open, or a page the household lock protects is on screen and locked. Saving from other pages still
 works while the lock is set.
@@ -38,11 +39,11 @@ One sheet at a time: a second save or print while one is open rejects with "busy
   shared with the system share sheet (no Save to Photos, no Assign to Contact, no Copy). The app attempts to remove its temporary copy when sharing finishes and retries cleanup when it next starts or becomes active. `shared` only when the sheet reports it completed. Cancelling a share
   extension inside the sheet doesn't finish it. A sheet that disappears without a final callback is finished once it
   has been seen off screen on two checks in a row (half a second apart, and at once when the app becomes active
-  again); the answer is the last result the sheet reported, or "cancelled" if it reported none. The whole `KeepWiseFiles` folder is
+  again); the answer is "failed" if the sheet reported any error, otherwise "cancelled". The whole `KeepWiseFiles` folder is
   swept on start and whenever the app becomes active, never while a sheet is open. On iPad the sheet points at the
   middle of the page. Print uses the system print sheet with the page itself; no file.
 - **Android.** Only the system "save to" picker (`ACTION_CREATE_DOCUMENT`). No temporary file, no FileProvider: the
-  base64 is decoded only after a place is chosen, written straight there, then dropped. The chosen file must be new and empty: a file with anything in it, or one
+  base64 is decoded only after a place is chosen, written straight there, then dropped. The chosen file must be empty: a file with anything in it, or one
   whose size the provider won't report, is refused ("failed") and left unchanged. Only content:// documents the
   picker granted write access to are written. A failed save may leave an empty or incomplete file. Keep your previous backup until you have checked the new one. If the app is killed while the picker is open, the save is lost and nothing is written later. Print uses the system print sheet with
   the page itself; no file.
