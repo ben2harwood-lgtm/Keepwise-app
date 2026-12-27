@@ -137,7 +137,8 @@ export function parseReview(markdown: string): SourceReview {
         const row = rawRow.map(plain);
         const status = row[result]?.replace(/\.$/, "").toLowerCase() ?? "";
         const advice = status === ADVICE;
-        const sourceOk = SOURCE.test(rawRow[source] ?? "") || (advice && rawRow[source] === "—");
+        // Advice has no source: its cell is exactly "—". Every other row names one bare link.
+        const sourceOk = advice ? rawRow[source] === "—" : SOURCE.test(rawRow[source] ?? "");
         const quoted = rawRow[quote] ?? "";
         if (row.length !== header.length || !STEP.test(row[step] ?? "") || /[<>]/.test(lines[j]) ||
           (notes >= 0 && row[notes] !== "" && row[notes] !== "—") || !(RESOLVED.has(status) || advice) ||

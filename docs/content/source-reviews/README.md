@@ -53,7 +53,7 @@ A record that confirms a date holds only these lines, and nothing else:
   (or Source read) and Result columns. The Step cell is a number such as `3` or
   `3a`. The Says cell quotes the guide word for word, with no brackets,
   semicolons or colons. The Source cell is one bare https link, exactly as
-  it appears in the guide's own `sourceLinks` (`—` only for Advice). The Says
+  it appears in the guide's own `sourceLinks` (an Advice row's Source cell is exactly `—`). The Says
   quote comes from the guide's body, not its frontmatter. A Notes column is allowed, but each
   Notes cell is empty or `—`;
 - blank lines.

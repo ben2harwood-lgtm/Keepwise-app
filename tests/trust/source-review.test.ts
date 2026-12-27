@@ -192,6 +192,15 @@ describe("confirmed source checks", () => {
     for (const [name, m] of cases) expect(c(m), name).toBeUndefined();
   });
 
+  // A sixth review: an Advice row has no source, so its Source cell is exactly "—".
+  it("refuses an Advice row that names a source", () => {
+    const row = (source: string) => review({}, `| 1 | Open Settings | https://support.example.org/help-1 | Match. |\n| 3 | Talk first | ${source} | Advice |`);
+    expect(check(row("—"))).toBe("2026-12-21");
+    for (const source of ["https://a.example/x#ben-checked", "https://support.example.org/help-1", "", "-", "none"]) {
+      expect(check(row(source)), source).toBeUndefined();
+    }
+  });
+
   it("refuses an older version of the guide and a source read on another day", () => {
     expect(check(review(), "2026-12-21", raw.replace("Open Settings", "Open Settings, then Family"))).toBeUndefined();
     expect(check(review(), "2026-12-21", raw, [{ url: "https://support.example.org/help-1", consultedOn: "2026-12-21" }, { url: "https://support.example.org/help-2", consultedOn: "2026-12-12" }])).toBeUndefined();
