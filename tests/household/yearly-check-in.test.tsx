@@ -213,7 +213,7 @@ describe("ticks", () => {
     expect(STEPS).toHaveLength(7);
   });
   /** One browser's storage, with the plan its windows have saved. */
-  function browser(plan: HouseholdMap, record?: unknown) {
+  function browser(plan: HouseholdMap, record?: unknown, locks = true) {
     const kept = new Map<string, string>();
     const can = { save: true, remove: true };
     const put = (next: HouseholdMap) => kept.set("member:slices:v2", JSON.stringify(storeHousehold({}, next)));
@@ -224,6 +224,15 @@ describe("ticks", () => {
       setItem: (k: string, v: string) => { if (!can.save) throw new Error("full"); kept.set(k, v); },
       removeItem: (k: string) => { if (!can.remove) throw new Error("stuck"); kept.delete(k); },
     } });
+    // Newer versions of Node have locks of their own, which don't settle here. These run one at a time, as a browser's do.
+    let last: Promise<unknown> = Promise.resolve();
+    const request = (name: string, work: () => unknown) => {
+      expect(name).toBe(TICKS_KEY);
+      const turn = last.then(work);
+      last = turn.catch(() => {});
+      return turn;
+    };
+    vi.stubGlobal("navigator", locks ? { locks: { request } } : {});
     return { can, put, raw: () => kept.get(TICKS_KEY) ?? null, record: () => JSON.parse(kept.get(TICKS_KEY) ?? "null") };
   }
   const hold = (plan: HouseholdMap, day: string, changes: object) => { heldFor(plan, day).pending = { day, changes, kids: phoneKids(plan) }; };
@@ -250,6 +259,13 @@ describe("ticks", () => {
     hold(map, "2027-04-04", { changed: true });
     await saveHeld(map, "2027-04-04");
     expect(at.record().done).toEqual(["changed", "ai"]);
+  });
+  it("are saved and cleared in a browser without Web Locks too", async () => {
+    const at = browser(map, { ...ticks, done: ["ai"] }, false);
+    hold(map, "2027-04-04", { changed: true });
+    expect((await saveHeld(map, "2027-04-04")).result).toBe("saved");
+    expect(at.record().done).toEqual(["changed", "ai"]);
+    expect(await clearTicks(at.raw())).toBe("cleared");
   });
   it("are never written over a newer check-in's by a window showing the older one", async () => {
     const later = finishCheckIn(map, "2027-04-04");
