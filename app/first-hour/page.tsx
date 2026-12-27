@@ -246,6 +246,7 @@ export default function FirstHourPage() {
               <h3 className={styles.legend}>A phone is lost or stolen</h3>
               {fixed ? <>
                 <p><strong><Line text={NEW.THEFT} /></strong></p>
+                <p>{NEW.WATCHED}</p>
                 <p>{NEW.LOCK} {NEW.PHONE_BANK} {NEW.SIM}</p>
                 <p><Line text={NEW.THEFT_REPORT} /></p>
               </> : <p>
