@@ -54,7 +54,7 @@ const NOW = {
 
 /** The corrections from 26 December are off until Ben signs them. Then delete each old line above that a new one replaces. */
 const fixed = !helpPageLinesHeld();
-const COPY = fixed ? { ...NOW, SUPPORT: NEW.SUPPORT, STOP: NEW.STOP, PROOF: NEW.PROOF, IMG_WARNING: NEW.IMG_WARNING, TELL_ADULT: NEW.TELL_ADULT, SCAM_SCREEN: NEW.SCAM_SCREEN } : NOW;
+const COPY = fixed ? { ...NOW, SUPPORT: NEW.SUPPORT, STOP: NEW.STOP, PROOF: NEW.PROOF, IMG_WARNING: NEW.IMG_WARNING, TELL_ADULT: NEW.TELL_ADULT, SCAM_SCREEN: NEW.SCAM_SCREEN, ADULT_HELPLINE: NEW.ADULT_HELPLINE } : NOW;
 
 /**
  * /emergency — the emergency signpost (spec §2 + §7.7). HARD GUARDRAILS:

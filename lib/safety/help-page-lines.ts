@@ -36,6 +36,8 @@ export const EMERGENCY_LINES = {
   IMG_WARNING: "Don't open, save, screenshot, copy, download or forward a nude or sexual image or video of an under-18, and don't ask a child to show or resend it.",
   TELL_ADULT: "If you're under 18, tell an adult you trust, such as a teacher. If they don't help, or you're afraid of someone at home or school, tell a different adult you trust. Don't tell the person you're afraid of.",
   OWN_COPY: "They need to have it on their own device already. Never get another copy to use it.",
+  /** Its home page says "currently" email only on Fridays; its contact page still says Monday to Friday (27 December 2026). */
+  ADULT_HELPLINE: "The Revenge Porn Helpline supports adults anywhere in the UK: 0345 6000 459, 10am to 4pm, Monday to Thursday. On Fridays it may only answer emails. It closes on bank holidays and for longer at Christmas, so check its website before you call. Don't wait for it to open before you call the police.",
   // The other cards.
   GROOMING_NOW: "Is the abuse happening now, or is your child going to meet them, already with them, or missing? Call 999 now. Don't confront the person, and don't arrange a meeting yourself.",
   ARE_YOU_THE_CHILD,
