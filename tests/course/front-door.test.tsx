@@ -248,7 +248,7 @@ describe("opening Help now speech (Astra round 6, finding 3)", () => {
     page.click("Stop");
     expect(speech.cancel).toHaveBeenCalled();
     page.click(": Money</span>");
-    expect(speech.speak.mock.calls[1][0].text).toMatch(/^Money\. Still on a suspicious call\? Hang up\./);
+    expect(speech.speak.mock.calls[1][0].text).toMatch(/^Money\. If the scammer is there with you/);
   });
 });
 

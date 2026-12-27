@@ -3,7 +3,7 @@
  "note": "Full rendered course copy for CLM-232, kept out of register.json so it is not bundled into the worker. Checked by tests/course/publication.test.ts.",
  "courseCopy": [
   {
-   "fingerprint": "6674bcc8bfe293f74b7f3d93ab4017eb46ed0f957f1dca05f300be15083bb381",
+   "fingerprint": "d1fb049693ff80e9eaea7125afe2bf75e5b7d593a35da0d003388a30be55ed30",
    "surfaces": [
     "/course/the-voice-and-the-ask",
     "/course/the-voice-and-the-ask/paper"
@@ -844,13 +844,13 @@
     "Someone can see or control my screen",
     "Is someone controlling your device from somewhere else? Disconnect it from the internet now. If someone at home watches your device, get help in person or use a phone they can’t check.",
     "Money",
+    "If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don’t wait to call 999. Don’t hand anything over. If the scam is still happening and it isn’t an emergency, call the police on 101.",
     "Still on a suspicious call? Hang up. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
+    "Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check.",
     "Then, if you sent money, approved a payment, or shared a bank login, bank code or card details, or they could see your bank screen: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. If you’re 12 or over, don’t wait for an adult.",
     "More steps",
     ": Money",
     "Ask them to stop the payment and block any card at risk. Don’t wait for a scan.",
-    "Is someone coming to collect cash or a card? Call 999, and don’t hand anything over.",
-    "Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check.",
     "Gift card photo or code sent? Contact the shop or service that sold the gift card straight away, and the card brand if it’s different. Ask whether the card can be stopped. Tell a trusted adult. Keep the card and receipt. Don’t save or forward private pictures or videos.",
     "My account",
     "Bank login, bank code, card details or a payment? Use the money steps above.",
@@ -874,8 +874,9 @@
     "Report it",
     "Threats, blackmail or someone in danger? Get police help now: 999 in an emergency, otherwise 101. Don’t wait for an online report.",
     ": Report it",
+    "In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
     "If you live in Scotland or it happened there, call Police Scotland on 101. Otherwise report fraud or cyber crime in England, Wales or Northern Ireland at reportfraud.police.uk or on 0300 123 2040. You can ask someone you trust to help.",
-    "In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going.",
+    "In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss.",
     "Unexpected money in your account? Don’t spend, withdraw or send it on, even “back”. Contact your bank now.",
     "Someone trying to use your account to move money? Stop contact, tell your bank and an adult you trust, and report the approach to the police on 101 and to the platform.",
     "If there’s abuse, threats or danger, get help now. Don’t wait for the app.",
@@ -1004,7 +1005,7 @@
     "· Try the saved number. No answer, or someone else may have the phone? Ask another trusted person. Don’t pay while checking.",
     "· A reply goes back to the same sender. Which number do you already have for him?"
    ],
-   "coreFingerprint": "1425ac6c5626fb7e2659a81a9eb3cf9d594258c9a029a233e60d34d04b86917c",
+   "coreFingerprint": "650cb26aff57ebd256fd0970c63875123eed1ec95bd05a4bd9477e594de170ae",
    "coreOnly": [
     {
      "route": "together",
@@ -1050,7 +1051,7 @@
    ]
   },
   {
-   "fingerprint": "a6d02955ca7a7b6417fb65e5bbc0599644fd05dd5ab6b9c9fe0b725685e92f92",
+   "fingerprint": "deb042fa387a3dc89371fffabafefbd11f93da48c5e23d6a41f8958c43fb7a12",
    "surfaces": [
     "/course/ai-writes-it-doesnt-know",
     "/course/ai-writes-it-doesnt-know/paper"
@@ -2044,13 +2045,13 @@
     "Someone can see or control my screen",
     "Is someone controlling your device from somewhere else? Disconnect it from the internet now. If someone at home watches your device, get help in person or use a phone they can’t check.",
     "Money",
+    "If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don’t wait to call 999. Don’t hand anything over. If the scam is still happening and it isn’t an emergency, call the police on 101.",
     "Still on a suspicious call? Hang up. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
+    "Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check.",
     "Then, if you sent money, approved a payment, or shared a bank login, bank code or card details, or they could see your bank screen: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. If you’re 12 or over, don’t wait for an adult.",
     "More steps",
     ": Money",
     "Ask them to stop the payment and block any card at risk. Don’t wait for a scan.",
-    "Is someone coming to collect cash or a card? Call 999, and don’t hand anything over.",
-    "Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check.",
     "Gift card photo or code sent? Contact the shop or service that sold the gift card straight away, and the card brand if it’s different. Ask whether the card can be stopped. Tell a trusted adult. Keep the card and receipt. Don’t save or forward private pictures or videos.",
     "My account",
     "Bank login, bank code, card details or a payment? Use the money steps above.",
@@ -2074,8 +2075,9 @@
     "Report it",
     "Threats, blackmail or someone in danger? Get police help now: 999 in an emergency, otherwise 101. Don’t wait for an online report.",
     ": Report it",
+    "In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
     "If you live in Scotland or it happened there, call Police Scotland on 101. Otherwise report fraud or cyber crime in England, Wales or Northern Ireland at reportfraud.police.uk or on 0300 123 2040. You can ask someone you trust to help.",
-    "In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going.",
+    "In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss.",
     "Unexpected money in your account? Don’t spend, withdraw or send it on, even “back”. Contact your bank now.",
     "Someone trying to use your account to move money? Stop contact, tell your bank and an adult you trust, and report the approach to the police on 101 and to the platform.",
     "If there’s abuse, threats or danger, get help now. Don’t wait for the app.",
@@ -2184,7 +2186,7 @@
     "· It may just say yes. Where could you see the guide’s own page?",
     "· Naming a guide isn’t the guide’s words. Can you find the page?"
    ],
-   "coreFingerprint": "1b11cfdeb4e5f31fba79fa4bf806b17a0cf0c113c12ebfb5b2963dd489f848e8",
+   "coreFingerprint": "621d444f2ea41809a2d2727c568f22c0838f5146e647275fcd54bd3485ce43c8",
    "coreOnly": [
     {
      "route": "together",
@@ -2223,7 +2225,7 @@
    ]
   },
   {
-   "fingerprint": "3c8b6ff65fda3f70231c2bf66512bebd2d8ee0ee6e2200a80796b666706cf800",
+   "fingerprint": "553959200a3064f4f780951b00e64bcc69bba4401d8f768b7b37b558b86f1d35",
    "surfaces": [
     "/course/a-source-can-exist",
     "/course/a-source-can-exist/paper"
@@ -3225,13 +3227,13 @@
     "Someone can see or control my screen",
     "Is someone controlling your device from somewhere else? Disconnect it from the internet now. If someone at home watches your device, get help in person or use a phone they can’t check.",
     "Money",
+    "If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don’t wait to call 999. Don’t hand anything over. If the scam is still happening and it isn’t an emergency, call the police on 101.",
     "Still on a suspicious call? Hang up. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
+    "Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check.",
     "Then, if you sent money, approved a payment, or shared a bank login, bank code or card details, or they could see your bank screen: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. If you’re 12 or over, don’t wait for an adult.",
     "More steps",
     ": Money",
     "Ask them to stop the payment and block any card at risk. Don’t wait for a scan.",
-    "Is someone coming to collect cash or a card? Call 999, and don’t hand anything over.",
-    "Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check.",
     "Gift card photo or code sent? Contact the shop or service that sold the gift card straight away, and the card brand if it’s different. Ask whether the card can be stopped. Tell a trusted adult. Keep the card and receipt. Don’t save or forward private pictures or videos.",
     "My account",
     "Bank login, bank code, card details or a payment? Use the money steps above.",
@@ -3255,8 +3257,9 @@
     "Report it",
     "Threats, blackmail or someone in danger? Get police help now: 999 in an emergency, otherwise 101. Don’t wait for an online report.",
     ": Report it",
+    "In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
     "If you live in Scotland or it happened there, call Police Scotland on 101. Otherwise report fraud or cyber crime in England, Wales or Northern Ireland at reportfraud.police.uk or on 0300 123 2040. You can ask someone you trust to help.",
-    "In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going.",
+    "In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss.",
     "Unexpected money in your account? Don’t spend, withdraw or send it on, even “back”. Contact your bank now.",
     "Someone trying to use your account to move money? Stop contact, tell your bank and an adult you trust, and report the approach to the police on 101 and to the platform.",
     "If there’s abuse, threats or danger, get help now. Don’t wait for the app.",
@@ -3392,7 +3395,7 @@
     "· A link isn’t the words. What do the swap’s own rules say?",
     "· The rules say ‘one free plant for each plant you bring’. Tell people that, or nothing."
    ],
-   "coreFingerprint": "ae3b7daa7c8fe54de5cd7def4cbc15e2057bd0a4f361b866e218db9c31b7c7ad",
+   "coreFingerprint": "c28c094d029d1380c11da5a4a27b798ec9ec750aee850a57fc4367811f82fd96",
    "coreOnly": [
     {
      "route": "together",
@@ -3431,7 +3434,7 @@
    ]
   },
   {
-   "fingerprint": "b56be7a65aad8a6da573e1d95c01f87201e66a6cceff6642421d4109b4828c9f",
+   "fingerprint": "1a3deb3c01a93808e283117425059e4ce31fe38cda15ec8ace857f4a4ce6960b",
    "surfaces": [
     "/course/what-never-goes-in",
     "/course/what-never-goes-in/paper"
@@ -4327,13 +4330,13 @@
     "Someone can see or control my screen",
     "Is someone controlling your device from somewhere else? Disconnect it from the internet now. If someone at home watches your device, get help in person or use a phone they can’t check.",
     "Money",
+    "If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don’t wait to call 999. Don’t hand anything over. If the scam is still happening and it isn’t an emergency, call the police on 101.",
     "Still on a suspicious call? Hang up. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
+    "Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check.",
     "Then, if you sent money, approved a payment, or shared a bank login, bank code or card details, or they could see your bank screen: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. If you’re 12 or over, don’t wait for an adult.",
     "More steps",
     ": Money",
     "Ask them to stop the payment and block any card at risk. Don’t wait for a scan.",
-    "Is someone coming to collect cash or a card? Call 999, and don’t hand anything over.",
-    "Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check.",
     "Gift card photo or code sent? Contact the shop or service that sold the gift card straight away, and the card brand if it’s different. Ask whether the card can be stopped. Tell a trusted adult. Keep the card and receipt. Don’t save or forward private pictures or videos.",
     "My account",
     "Bank login, bank code, card details or a payment? Use the money steps above.",
@@ -4357,8 +4360,9 @@
     "Report it",
     "Threats, blackmail or someone in danger? Get police help now: 999 in an emergency, otherwise 101. Don’t wait for an online report.",
     ": Report it",
+    "In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
     "If you live in Scotland or it happened there, call Police Scotland on 101. Otherwise report fraud or cyber crime in England, Wales or Northern Ireland at reportfraud.police.uk or on 0300 123 2040. You can ask someone you trust to help.",
-    "In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going.",
+    "In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss.",
     "Unexpected money in your account? Don’t spend, withdraw or send it on, even “back”. Contact your bank now.",
     "Someone trying to use your account to move money? Stop contact, tell your bank and an adult you trust, and report the approach to the police on 101 and to the platform.",
     "If there’s abuse, threats or danger, get help now. Don’t wait for the app.",
@@ -4459,7 +4463,7 @@
     "· A bedroom photo can still show private things. What could stand in for it?",
     "· The story still works, and nothing private goes in."
    ],
-   "coreFingerprint": "b00790afad401556cd2d782b62dd42a78c224ade8aa9d27724fbbd48ef8ba730",
+   "coreFingerprint": "4c30d63d2e4b554a06624defa4b03fcd5ade624788a9ea3ac75cdf3f6b7bc2d3",
    "coreOnly": [
     {
      "route": "together",
@@ -4498,7 +4502,7 @@
    ]
   },
   {
-   "fingerprint": "000348436ccd99ca0d681327bdcdc1e8f08bf9f56471c1d92acb988ac7fc6dee",
+   "fingerprint": "bd2a695bf080f2b11fc494245db069dfef719f819247eaeab336c67fd72a6925",
    "surfaces": [
     "/course/ai-and-schoolwork",
     "/course/ai-and-schoolwork/paper"
@@ -5373,13 +5377,13 @@
     "Someone can see or control my screen",
     "Is someone controlling your device from somewhere else? Disconnect it from the internet now. If someone at home watches your device, get help in person or use a phone they can’t check.",
     "Money",
+    "If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don’t wait to call 999. Don’t hand anything over. If the scam is still happening and it isn’t an emergency, call the police on 101.",
     "Still on a suspicious call? Hang up. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
+    "Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check.",
     "Then, if you sent money, approved a payment, or shared a bank login, bank code or card details, or they could see your bank screen: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. If you’re 12 or over, don’t wait for an adult.",
     "More steps",
     ": Money",
     "Ask them to stop the payment and block any card at risk. Don’t wait for a scan.",
-    "Is someone coming to collect cash or a card? Call 999, and don’t hand anything over.",
-    "Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check.",
     "Gift card photo or code sent? Contact the shop or service that sold the gift card straight away, and the card brand if it’s different. Ask whether the card can be stopped. Tell a trusted adult. Keep the card and receipt. Don’t save or forward private pictures or videos.",
     "My account",
     "Bank login, bank code, card details or a payment? Use the money steps above.",
@@ -5403,8 +5407,9 @@
     "Report it",
     "Threats, blackmail or someone in danger? Get police help now: 999 in an emergency, otherwise 101. Don’t wait for an online report.",
     ": Report it",
+    "In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
     "If you live in Scotland or it happened there, call Police Scotland on 101. Otherwise report fraud or cyber crime in England, Wales or Northern Ireland at reportfraud.police.uk or on 0300 123 2040. You can ask someone you trust to help.",
-    "In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going.",
+    "In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss.",
     "Unexpected money in your account? Don’t spend, withdraw or send it on, even “back”. Contact your bank now.",
     "Someone trying to use your account to move money? Stop contact, tell your bank and an adult you trust, and report the approach to the police on 101 and to the platform.",
     "If there’s abuse, threats or danger, get help now. Don’t wait for the app.",
@@ -5500,7 +5505,7 @@
     "· That could break the rule for this task. Who sets the rule?",
     "· Changed words are still AI work handed in as yours. What does the teacher allow for this task?"
    ],
-   "coreFingerprint": "93b6818da0dc4c4d81163e77cc40ca88744bf2a70ab573415a902f73354634f1",
+   "coreFingerprint": "6155d8496f480d73ab2b0abf346b25bb4784a31c34d5da44ddd9bbce199889b1",
    "coreOnly": [
     {
      "route": "together",
@@ -5539,7 +5544,7 @@
    ]
   },
   {
-   "fingerprint": "5eb94db1c6b6179551054f2fcfa83f57ce9a946e33684ed79113cd80181f1699",
+   "fingerprint": "154af05f8157f910780354aa7c825932e5dab88901aba00c6953a040b6fe04e9",
    "surfaces": [
     "/course/real-changed-or-cant-tell-yet",
     "/course/real-changed-or-cant-tell-yet/paper"
@@ -6564,13 +6569,13 @@
     "Someone can see or control my screen",
     "Is someone controlling your device from somewhere else? Disconnect it from the internet now. If someone at home watches your device, get help in person or use a phone they can’t check.",
     "Money",
+    "If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don’t wait to call 999. Don’t hand anything over. If the scam is still happening and it isn’t an emergency, call the police on 101.",
     "Still on a suspicious call? Hang up. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
+    "Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check.",
     "Then, if you sent money, approved a payment, or shared a bank login, bank code or card details, or they could see your bank screen: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. If you’re 12 or over, don’t wait for an adult.",
     "More steps",
     ": Money",
     "Ask them to stop the payment and block any card at risk. Don’t wait for a scan.",
-    "Is someone coming to collect cash or a card? Call 999, and don’t hand anything over.",
-    "Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check.",
     "Gift card photo or code sent? Contact the shop or service that sold the gift card straight away, and the card brand if it’s different. Ask whether the card can be stopped. Tell a trusted adult. Keep the card and receipt. Don’t save or forward private pictures or videos.",
     "My account",
     "Bank login, bank code, card details or a payment? Use the money steps above.",
@@ -6594,8 +6599,9 @@
     "Report it",
     "Threats, blackmail or someone in danger? Get police help now: 999 in an emergency, otherwise 101. Don’t wait for an online report.",
     ": Report it",
+    "In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
     "If you live in Scotland or it happened there, call Police Scotland on 101. Otherwise report fraud or cyber crime in England, Wales or Northern Ireland at reportfraud.police.uk or on 0300 123 2040. You can ask someone you trust to help.",
-    "In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going.",
+    "In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss.",
     "Unexpected money in your account? Don’t spend, withdraw or send it on, even “back”. Contact your bank now.",
     "Someone trying to use your account to move money? Stop contact, tell your bank and an adult you trust, and report the approach to the police on 101 and to the platform.",
     "If there’s abuse, threats or danger, get help now. Don’t wait for the app.",
@@ -6725,7 +6731,7 @@
     "· Use only this pretend case. Don’t search online, upload a picture or contact anyone. The prepared clue shows the same photo in another town two years ago. Don’t pass it on as today’s.",
     "· Possible isn’t the same as here and today. Where else could you look?"
    ],
-   "coreFingerprint": "ccc6beb4eac50788f6044590af25eea3bb6054e3ca3af68a370e74c0e881b8f1",
+   "coreFingerprint": "988517f421979b83ca7671bb574d39f6f5124d611efc356fe34a7c095e98d01e",
    "coreOnly": [
     {
      "route": "together",
@@ -6764,7 +6770,7 @@
    ]
   },
   {
-   "fingerprint": "ccd6fb34e56de52f01c5c1357c5de7e1e7a0925a2ad5856d29e252e0ef34620e",
+   "fingerprint": "6f688bbb11f0b521d685371610566f96afd57325e410f3793a661c86090f1fcc",
    "surfaces": [
     "/course/who-posted-it-first",
     "/course/who-posted-it-first/paper"
@@ -7848,13 +7854,13 @@
     "Someone can see or control my screen",
     "Is someone controlling your device from somewhere else? Disconnect it from the internet now. If someone at home watches your device, get help in person or use a phone they can’t check.",
     "Money",
+    "If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don’t wait to call 999. Don’t hand anything over. If the scam is still happening and it isn’t an emergency, call the police on 101.",
     "Still on a suspicious call? Hang up. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
+    "Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check.",
     "Then, if you sent money, approved a payment, or shared a bank login, bank code or card details, or they could see your bank screen: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. If you’re 12 or over, don’t wait for an adult.",
     "More steps",
     ": Money",
     "Ask them to stop the payment and block any card at risk. Don’t wait for a scan.",
-    "Is someone coming to collect cash or a card? Call 999, and don’t hand anything over.",
-    "Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check.",
     "Gift card photo or code sent? Contact the shop or service that sold the gift card straight away, and the card brand if it’s different. Ask whether the card can be stopped. Tell a trusted adult. Keep the card and receipt. Don’t save or forward private pictures or videos.",
     "My account",
     "Bank login, bank code, card details or a payment? Use the money steps above.",
@@ -7878,8 +7884,9 @@
     "Report it",
     "Threats, blackmail or someone in danger? Get police help now: 999 in an emergency, otherwise 101. Don’t wait for an online report.",
     ": Report it",
+    "In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
     "If you live in Scotland or it happened there, call Police Scotland on 101. Otherwise report fraud or cyber crime in England, Wales or Northern Ireland at reportfraud.police.uk or on 0300 123 2040. You can ask someone you trust to help.",
-    "In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going.",
+    "In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss.",
     "Unexpected money in your account? Don’t spend, withdraw or send it on, even “back”. Contact your bank now.",
     "Someone trying to use your account to move money? Stop contact, tell your bank and an adult you trust, and report the approach to the police on 101 and to the platform.",
     "If there’s abuse, threats or danger, get help now. Don’t wait for the app.",
@@ -7998,7 +8005,7 @@
     "· The clip might be old. When did it first appear?",
     "· Someone may know, but who posted it first?"
    ],
-   "coreFingerprint": "5e731e4288b1db5831c96e0dc6a117372c2c70dce808972efe9484b067d3b4d3",
+   "coreFingerprint": "6dce8e648740241a20a7f9707fad262af47855469b3ecbc3b805eac9ceae2b09",
    "coreOnly": [
     {
      "route": "together",
@@ -8037,7 +8044,7 @@
    ]
   },
   {
-   "fingerprint": "4b7db1f0418ab3a1649098b3fd7a4073c98213da439ab329d7bb756d4a112d76",
+   "fingerprint": "421ff19d218a20e78c62ddd765573eb8f050e144fa84441b1be24b71e6c33108",
    "surfaces": [
     "/course/the-code-on-your-phone",
     "/course/the-code-on-your-phone/paper"
@@ -9071,13 +9078,13 @@
     "Someone can see or control my screen",
     "Is someone controlling your device from somewhere else? Disconnect it from the internet now. If someone at home watches your device, get help in person or use a phone they can’t check.",
     "Money",
+    "If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don’t wait to call 999. Don’t hand anything over. If the scam is still happening and it isn’t an emergency, call the police on 101.",
     "Still on a suspicious call? Hang up. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
+    "Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check.",
     "Then, if you sent money, approved a payment, or shared a bank login, bank code or card details, or they could see your bank screen: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. If you’re 12 or over, don’t wait for an adult.",
     "More steps",
     ": Money",
     "Ask them to stop the payment and block any card at risk. Don’t wait for a scan.",
-    "Is someone coming to collect cash or a card? Call 999, and don’t hand anything over.",
-    "Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check.",
     "Gift card photo or code sent? Contact the shop or service that sold the gift card straight away, and the card brand if it’s different. Ask whether the card can be stopped. Tell a trusted adult. Keep the card and receipt. Don’t save or forward private pictures or videos.",
     "My account",
     "Bank login, bank code, card details or a payment? Use the money steps above.",
@@ -9101,8 +9108,9 @@
     "Report it",
     "Threats, blackmail or someone in danger? Get police help now: 999 in an emergency, otherwise 101. Don’t wait for an online report.",
     ": Report it",
+    "In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
     "If you live in Scotland or it happened there, call Police Scotland on 101. Otherwise report fraud or cyber crime in England, Wales or Northern Ireland at reportfraud.police.uk or on 0300 123 2040. You can ask someone you trust to help.",
-    "In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going.",
+    "In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss.",
     "Unexpected money in your account? Don’t spend, withdraw or send it on, even “back”. Contact your bank now.",
     "Someone trying to use your account to move money? Stop contact, tell your bank and an adult you trust, and report the approach to the police on 101 and to the platform.",
     "If there’s abuse, threats or danger, get help now. Don’t wait for the app.",
@@ -9211,7 +9219,7 @@
     "· You call the centre. Staff confirm your original slot. Never read out or send a sign-in code.",
     "· Already shared it? Tell a trusted adult now. Show which service sent the code. Use Help now to get the account back. Someone could use it to sign in. How could you reach the centre another way?"
    ],
-   "coreFingerprint": "c8bdb2db0759cb8e81c40ce8c115b3aff79131f2bdf3358f1182d8f1aeb113ef",
+   "coreFingerprint": "4e1f7243ca3a9023120b3e6776b9f0ea266ad0daac6e17fec40eab26e0aad806",
    "coreOnly": [
     {
      "route": "together",
@@ -9250,7 +9258,7 @@
    ]
   },
   {
-   "fingerprint": "737688d154c9446ff814bebce55063e5e7a1d64b99168351f5803a91f6d1f4f8",
+   "fingerprint": "e1b0df517d03b0c50c2276a8610d461116b441ace75759965bb6773a38851d1f",
    "surfaces": [
     "/course/when-you-cant-tell",
     "/course/when-you-cant-tell/paper"
@@ -10327,13 +10335,13 @@
     "Someone can see or control my screen",
     "Is someone controlling your device from somewhere else? Disconnect it from the internet now. If someone at home watches your device, get help in person or use a phone they can’t check.",
     "Money",
+    "If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don’t wait to call 999. Don’t hand anything over. If the scam is still happening and it isn’t an emergency, call the police on 101.",
     "Still on a suspicious call? Hang up. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
+    "Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check.",
     "Then, if you sent money, approved a payment, or shared a bank login, bank code or card details, or they could see your bank screen: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. If you’re 12 or over, don’t wait for an adult.",
     "More steps",
     ": Money",
     "Ask them to stop the payment and block any card at risk. Don’t wait for a scan.",
-    "Is someone coming to collect cash or a card? Call 999, and don’t hand anything over.",
-    "Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check.",
     "Gift card photo or code sent? Contact the shop or service that sold the gift card straight away, and the card brand if it’s different. Ask whether the card can be stopped. Tell a trusted adult. Keep the card and receipt. Don’t save or forward private pictures or videos.",
     "My account",
     "Bank login, bank code, card details or a payment? Use the money steps above.",
@@ -10357,8 +10365,9 @@
     "Report it",
     "Threats, blackmail or someone in danger? Get police help now: 999 in an emergency, otherwise 101. Don’t wait for an online report.",
     ": Report it",
+    "In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
     "If you live in Scotland or it happened there, call Police Scotland on 101. Otherwise report fraud or cyber crime in England, Wales or Northern Ireland at reportfraud.police.uk or on 0300 123 2040. You can ask someone you trust to help.",
-    "In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going.",
+    "In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss.",
     "Unexpected money in your account? Don’t spend, withdraw or send it on, even “back”. Contact your bank now.",
     "Someone trying to use your account to move money? Stop contact, tell your bank and an adult you trust, and report the approach to the police on 101 and to the platform.",
     "If there’s abuse, threats or danger, get help now. Don’t wait for the app.",
@@ -10499,7 +10508,7 @@
     "· A reply can’t prove who sent it. The club page confirms where training is, but we still don’t know who sent the text. You don’t need to reply.",
     "· Agree the journey with a trusted adult who knows the plan. Decide who will meet you and what to do if they aren’t there. If you’re already with staff, stay with them until they confirm the change. If nobody answers, stay with them and tell another adult if you’re worried."
    ],
-   "coreFingerprint": "6ad1d8cdbcb7f8efc97379d384b363f58c9a490bf883359608bbb1e98e0c0c1c",
+   "coreFingerprint": "c62fda20d54af8c367eebffae62b713df731fdc9d830fa07a254e44ff0c829c1",
    "coreOnly": [
     {
      "route": "together",
@@ -10538,7 +10547,7 @@
    ]
   },
   {
-   "fingerprint": "4ef7951486fa2352a5c95c05ef0d297f7d5f470363c68fa550d28848a675a541",
+   "fingerprint": "e6f1d652c740c8f75134e7b4f7e0eeab4cef0628ccaf4deefb8af20174b0f865",
    "surfaces": [
     "/course/our-family-plan",
     "/course/our-family-plan/paper"
@@ -10958,13 +10967,13 @@
       "Someone can see or control my screen",
       "Is someone controlling your device from somewhere else? Disconnect it from the internet now. If someone at home watches your device, get help in person or use a phone they can’t check.",
       "Money",
+      "If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don’t wait to call 999. Don’t hand anything over. If the scam is still happening and it isn’t an emergency, call the police on 101.",
       "Still on a suspicious call? Hang up. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
+      "Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check.",
       "Then, if you sent money, approved a payment, or shared a bank login, bank code or card details, or they could see your bank screen: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. If you’re 12 or over, don’t wait for an adult.",
       "More steps",
       ": Money",
       "Ask them to stop the payment and block any card at risk. Don’t wait for a scan.",
-      "Is someone coming to collect cash or a card? Call 999, and don’t hand anything over.",
-      "Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check.",
       "Gift card photo or code sent? Contact the shop or service that sold the gift card straight away, and the card brand if it’s different. Ask whether the card can be stopped. Tell a trusted adult. Keep the card and receipt. Don’t save or forward private pictures or videos.",
       "My account",
       "Bank login, bank code, card details or a payment? Use the money steps above.",
@@ -10988,8 +10997,9 @@
       "Report it",
       "Threats, blackmail or someone in danger? Get police help now: 999 in an emergency, otherwise 101. Don’t wait for an online report.",
       ": Report it",
+      "In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
       "If you live in Scotland or it happened there, call Police Scotland on 101. Otherwise report fraud or cyber crime in England, Wales or Northern Ireland at reportfraud.police.uk or on 0300 123 2040. You can ask someone you trust to help.",
-      "In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going.",
+      "In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss.",
       "Unexpected money in your account? Don’t spend, withdraw or send it on, even “back”. Contact your bank now.",
       "Someone trying to use your account to move money? Stop contact, tell your bank and an adult you trust, and report the approach to the police on 101 and to the platform.",
       "If there’s abuse, threats or danger, get help now. Don’t wait for the app.",
@@ -11395,13 +11405,13 @@
       "Someone can see or control my screen",
       "Is someone controlling your device from somewhere else? Disconnect it from the internet now. If someone at home watches your device, get help in person or use a phone they can’t check.",
       "Money",
+      "If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don’t wait to call 999. Don’t hand anything over. If the scam is still happening and it isn’t an emergency, call the police on 101.",
       "Still on a suspicious call? Hang up. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
+      "Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check.",
       "Then, if you sent money, approved a payment, or shared a bank login, bank code or card details, or they could see your bank screen: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. If you’re 12 or over, don’t wait for an adult.",
       "More steps",
       ": Money",
       "Ask them to stop the payment and block any card at risk. Don’t wait for a scan.",
-      "Is someone coming to collect cash or a card? Call 999, and don’t hand anything over.",
-      "Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check.",
       "Gift card photo or code sent? Contact the shop or service that sold the gift card straight away, and the card brand if it’s different. Ask whether the card can be stopped. Tell a trusted adult. Keep the card and receipt. Don’t save or forward private pictures or videos.",
       "My account",
       "Bank login, bank code, card details or a payment? Use the money steps above.",
@@ -11425,8 +11435,9 @@
       "Report it",
       "Threats, blackmail or someone in danger? Get police help now: 999 in an emergency, otherwise 101. Don’t wait for an online report.",
       ": Report it",
+      "In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
       "If you live in Scotland or it happened there, call Police Scotland on 101. Otherwise report fraud or cyber crime in England, Wales or Northern Ireland at reportfraud.police.uk or on 0300 123 2040. You can ask someone you trust to help.",
-      "In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going.",
+      "In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss.",
       "Unexpected money in your account? Don’t spend, withdraw or send it on, even “back”. Contact your bank now.",
       "Someone trying to use your account to move money? Stop contact, tell your bank and an adult you trust, and report the approach to the police on 101 and to the platform.",
       "If there’s abuse, threats or danger, get help now. Don’t wait for the app.",
@@ -11820,13 +11831,13 @@
       "Someone can see or control my screen",
       "Is someone controlling your device from somewhere else? Disconnect it from the internet now. If someone at home watches your device, get help in person or use a phone they can’t check.",
       "Money",
+      "If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don’t wait to call 999. Don’t hand anything over. If the scam is still happening and it isn’t an emergency, call the police on 101.",
       "Still on a suspicious call? Hang up. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
+      "Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check.",
       "Then, if you sent money, approved a payment, or shared a bank login, bank code or card details, or they could see your bank screen: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. If you’re 12 or over, don’t wait for an adult.",
       "More steps",
       ": Money",
       "Ask them to stop the payment and block any card at risk. Don’t wait for a scan.",
-      "Is someone coming to collect cash or a card? Call 999, and don’t hand anything over.",
-      "Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check.",
       "Gift card photo or code sent? Contact the shop or service that sold the gift card straight away, and the card brand if it’s different. Ask whether the card can be stopped. Tell a trusted adult. Keep the card and receipt. Don’t save or forward private pictures or videos.",
       "My account",
       "Bank login, bank code, card details or a payment? Use the money steps above.",
@@ -11850,8 +11861,9 @@
       "Report it",
       "Threats, blackmail or someone in danger? Get police help now: 999 in an emergency, otherwise 101. Don’t wait for an online report.",
       ": Report it",
+      "In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
       "If you live in Scotland or it happened there, call Police Scotland on 101. Otherwise report fraud or cyber crime in England, Wales or Northern Ireland at reportfraud.police.uk or on 0300 123 2040. You can ask someone you trust to help.",
-      "In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going.",
+      "In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss.",
       "Unexpected money in your account? Don’t spend, withdraw or send it on, even “back”. Contact your bank now.",
       "Someone trying to use your account to move money? Stop contact, tell your bank and an adult you trust, and report the approach to the police on 101 and to the platform.",
       "If there’s abuse, threats or danger, get help now. Don’t wait for the app.",
@@ -12030,7 +12042,7 @@
     "If a clip or photo claims to be happening now, then I leave it unshared if I can’t verify its date and place.",
     "If someone asks to move money through my account, or money arrives that I didn’t expect, then I stop contact and tell my bank now. I don’t wait for money to arrive. I don’t spend, withdraw or send it on, even “back”. I tell an adult I trust about any pressure."
    ],
-   "coreFingerprint": "bb4fae62cb8ed40f52546446de696c36e007be402d86cd3662e774e46a2ed666",
+   "coreFingerprint": "9a98b89a1e4997caa7f77e39c3c53804db3ec42000a06b8d53ef07c58657bfab",
    "coreOnly": [
     {
      "route": "together",
