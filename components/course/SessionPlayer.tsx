@@ -10,6 +10,7 @@ import { CONSEQUENCE_HEADING, TOGETHER, type Message, type Option, type Route, t
 import { PhoneSurface } from "./PhoneSurface";
 import { ArrangeStep, arrangementSpeech } from "./ArrangeStep";
 import { TrackSession } from "./TrackSession";
+import { StartLine } from "../academy/StartLine";
 import { readCourseProgress, writeCourseProgress } from "../../lib/course/progress";
 import styles from "./SessionPlayer.module.css";
 
@@ -411,17 +412,18 @@ export function SessionPlayer({
         </ul>
         {showAgesFirst && guidance}
         <div className={styles.before}>
+          {!course && <StartLine />}
           {offersSample && (
             <p>Let the youngest player choose first, then talk it through together. You can switch routes at any time.</p>
           )}
           <p>
             <strong>Before you start:</strong> any of you can skip a step or stop at any time. Every message is made up.
           </p>
-          <p>
+          {course && <p>
             If something real comes up, stop and talk. Children can call Childline free on{" "}
             <span className={styles.nowrap}>0800 1111</span>. If someone is in danger now,{" "}
             <a href="/emergency">see what to do now</a>.
-          </p>
+          </p>}
           <p>
             <strong>Read together</strong> on screen. <strong>Listen</strong> {reading.available
               ? "by choosing Read aloud on each step to hear this device read it"

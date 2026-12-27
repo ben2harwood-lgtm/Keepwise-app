@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { requireLibraryAccess } from "../../../../lib/guard";
 import { MemberFrame } from "../../../../lib/member/ui";
 import { approved } from "../../../../lib/household/copy";
+import { HelpFirst } from "../../../../components/academy/HelpFirst";
 import { LookCloser } from "../../../../components/academy/LookCloser";
 import { SomethingReal } from "../../../../components/academy/SomethingReal";
 import styles from "../../../../components/academy/look-closer.module.css";
@@ -28,6 +29,7 @@ export default async function LookCloserPage() {
           <p>No practice round can tell you whether a real message is fake. Check it another way, such as the official app or a number you already have.</p>
         </div>
       </div>
+      <HelpFirst />
       <LookCloser />
       <p className={styles.small}>Every card is made up. Answers stay on this screen and are not saved or sent.</p>
       <SomethingReal />

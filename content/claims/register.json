@@ -45264,12 +45264,10 @@
         "/library/advanced"
       ],
       "kind": "sources",
-      "evidence": "Same words as the course disclosure in PR 349 (components/course/help.tsx, sources read there 20 Dec 2026). NSPCC guidance on responding to a disclosure; NSPCC Helpline hours and Childline number checked 2026-12-21.",
+      "evidence": "Same words as the course disclosure in PR 349 (components/course/help.tsx, sources read there 20 Dec 2026). NSPCC guidance on responding to a disclosure; NSPCC Helpline hours and Childline number checked 2026-12-21. Withdrawn 27 December 2026: the course and the academy now share new words after Astra’s review. CLM-398-034 to 044 replace it.",
       "scope": "Adult guidance on every academy practice page. Safeguarding wording: needs an outside check and Ben's sign-off.",
       "owner": "KW-EDU-ACADEMY",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "withdrawWhen": "The course wording, a number or opening hours change.",
       "audienceReviews": [
         {
@@ -45300,12 +45298,10 @@
         "/library/advanced"
       ],
       "kind": "sources",
-      "evidence": "Same words as the course disclosure in PR 349 (components/course/help.tsx, sources read there 20 Dec 2026). NSPCC guidance on responding to a disclosure; NSPCC Helpline hours and Childline number checked 2026-12-21. Copied word for word from the final course script of 2026-12-21 (PR 349), which uses Gemini’s own corrections.",
+      "evidence": "Same words as the course disclosure in PR 349 (components/course/help.tsx, sources read there 20 Dec 2026). NSPCC guidance on responding to a disclosure; NSPCC Helpline hours and Childline number checked 2026-12-21. Copied word for word from the final course script of 2026-12-21 (PR 349), which uses Gemini’s own corrections. Withdrawn 27 December 2026: the course and the academy now share new words after Astra’s review. CLM-398-034 to 044 replace it.",
       "scope": "Adult guidance on every academy practice page. Safeguarding wording: needs an outside check and Ben's sign-off.",
       "owner": "KW-EDU-ACADEMY",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "withdrawWhen": "The course wording, a number or opening hours change.",
       "audienceReviews": [
         {
@@ -45336,12 +45332,10 @@
         "/library/advanced"
       ],
       "kind": "sources",
-      "evidence": "Same words as the course disclosure in PR 349 (components/course/help.tsx, sources read there 20 Dec 2026). NSPCC guidance on responding to a disclosure; NSPCC Helpline hours and Childline number checked 2026-12-21. Copied word for word from the final course script of 2026-12-21 (PR 349), which uses Gemini’s own corrections.",
+      "evidence": "Same words as the course disclosure in PR 349 (components/course/help.tsx, sources read there 20 Dec 2026). NSPCC guidance on responding to a disclosure; NSPCC Helpline hours and Childline number checked 2026-12-21. Copied word for word from the final course script of 2026-12-21 (PR 349), which uses Gemini’s own corrections. Withdrawn 27 December 2026: the course and the academy now share new words after Astra’s review. CLM-398-034 to 044 replace it.",
       "scope": "Adult guidance on every academy practice page. Safeguarding wording: needs an outside check and Ben's sign-off.",
       "owner": "KW-EDU-ACADEMY",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "withdrawWhen": "The course wording, a number or opening hours change.",
       "audienceReviews": [
         {
@@ -45360,6 +45354,210 @@
           "on": "2026-12-22"
         }
       ]
+    },
+    {
+      "id": "CLM-398-034",
+      "wording": "If anyone is in immediate danger or someone is threatening violence, call 999 now. Call 999 now if there may have been an overdose or serious self-injury, or if you can’t keep them from harm.",
+      "sources": [
+        "components/academy/SomethingReal.tsx"
+      ],
+      "surfaces": [
+        "/library/academy",
+        "/library/advanced"
+      ],
+      "kind": "sources",
+      "evidence": "Shared word for word with the course (PR 349, commit 1517dbfd, components/course/help.tsx and Disclosure.tsx), which holds the sources for each line. Built from the signed emergency wording and Astra’s answers in groups D, E and F, 27 December 2026.",
+      "scope": "Every academy page. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The course’s copy, the guidance, a number or the wording changes."
+    },
+    {
+      "id": "CLM-398-035",
+      "wording": "If you can keep them from harm for now, stay with them and get urgent advice today. For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000.",
+      "sources": [
+        "components/academy/SomethingReal.tsx"
+      ],
+      "surfaces": [
+        "/library/academy",
+        "/library/advanced"
+      ],
+      "kind": "sources",
+      "evidence": "Shared word for word with the course (PR 349, commit 1517dbfd, components/course/help.tsx and Disclosure.tsx), which holds the sources for each line. Built from the signed emergency wording and Astra’s answers in groups D, E and F, 27 December 2026.",
+      "scope": "Every academy page. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The course’s copy, the guidance, a number or the wording changes."
+    },
+    {
+      "id": "CLM-398-036",
+      "wording": "Thank you for telling me. I’m listening. You did the right thing. If someone has hurt you, it isn’t your fault.",
+      "sources": [
+        "components/academy/SomethingReal.tsx"
+      ],
+      "surfaces": [
+        "/library/academy",
+        "/library/advanced"
+      ],
+      "kind": "sources",
+      "evidence": "Shared word for word with the course (PR 349, commit 1517dbfd, components/course/help.tsx and Disclosure.tsx), which holds the sources for each line. Built from the signed emergency wording and Astra’s answers in groups D, E and F, 27 December 2026.",
+      "scope": "Every academy page. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The course’s copy, the guidance, a number or the wording changes."
+    },
+    {
+      "id": "CLM-398-037",
+      "wording": "Let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger. Don’t investigate or confront anyone, and don’t promise to keep it secret. Tell them who you’ll tell and what happens next.",
+      "sources": [
+        "components/academy/SomethingReal.tsx"
+      ],
+      "surfaces": [
+        "/library/academy",
+        "/library/advanced"
+      ],
+      "kind": "sources",
+      "evidence": "Shared word for word with the course (PR 349, commit 1517dbfd, components/course/help.tsx and Disclosure.tsx), which holds the sources for each line. Built from the signed emergency wording and Astra’s answers in groups D, E and F, 27 December 2026.",
+      "scope": "Every academy page. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The course’s copy, the guidance, a number or the wording changes."
+    },
+    {
+      "id": "CLM-398-038",
+      "wording": "Don’t open, view, ask to see, save, screenshot, copy, download or forward any pictures or videos.",
+      "sources": [
+        "components/academy/SomethingReal.tsx"
+      ],
+      "surfaces": [
+        "/library/academy",
+        "/library/advanced"
+      ],
+      "kind": "sources",
+      "evidence": "Shared word for word with the course (PR 349, commit 1517dbfd, components/course/help.tsx and Disclosure.tsx), which holds the sources for each line. Built from the signed emergency wording and Astra’s answers in groups D, E and F, 27 December 2026.",
+      "scope": "Every academy page. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The course’s copy, the guidance, a number or the wording changes."
+    },
+    {
+      "id": "CLM-398-039",
+      "wording": "If they’re frightened of you, or of someone at home or school, help them reach another adult they trust, or Childline. Don’t tell the person they fear.",
+      "sources": [
+        "components/academy/SomethingReal.tsx"
+      ],
+      "surfaces": [
+        "/library/academy",
+        "/library/advanced"
+      ],
+      "kind": "sources",
+      "evidence": "Shared word for word with the course (PR 349, commit 1517dbfd, components/course/help.tsx and Disclosure.tsx), which holds the sources for each line. Built from the signed emergency wording and Astra’s answers in groups D, E and F, 27 December 2026.",
+      "scope": "Every academy page. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The course’s copy, the guidance, a number or the wording changes."
+    },
+    {
+      "id": "CLM-398-040",
+      "wording": "If a child may be unsafe, don’t wait for a helpline to open. Call the police on 101, or contact children’s social services where the child lives. In Scotland, that’s the council’s social work service. In Northern Ireland, that’s the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times.",
+      "sources": [
+        "components/academy/SomethingReal.tsx"
+      ],
+      "surfaces": [
+        "/library/academy",
+        "/library/advanced"
+      ],
+      "kind": "sources",
+      "evidence": "Shared word for word with the course (PR 349, commit 1517dbfd, components/course/help.tsx and Disclosure.tsx), which holds the sources for each line. Built from the signed emergency wording and Astra’s answers in groups D, E and F, 27 December 2026.",
+      "scope": "Every academy page. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The course’s copy, the guidance, a number or the wording changes."
+    },
+    {
+      "id": "CLM-398-041",
+      "wording": "For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
+      "sources": [
+        "components/academy/SomethingReal.tsx"
+      ],
+      "surfaces": [
+        "/library/academy",
+        "/library/advanced"
+      ],
+      "kind": "sources",
+      "evidence": "Shared word for word with the course (PR 349, commit 1517dbfd, components/course/help.tsx and Disclosure.tsx), which holds the sources for each line. Built from the signed emergency wording and Astra’s answers in groups D, E and F, 27 December 2026.",
+      "scope": "Every academy page. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The course’s copy, the guidance, a number or the wording changes."
+    },
+    {
+      "id": "CLM-398-042",
+      "wording": "Children and young people under 19 can call Childline free, any time, on 0800 1111.",
+      "sources": [
+        "components/academy/SomethingReal.tsx"
+      ],
+      "surfaces": [
+        "/library/academy",
+        "/library/advanced"
+      ],
+      "kind": "sources",
+      "evidence": "Shared word for word with the course (PR 349, commit 1517dbfd, components/course/help.tsx and Disclosure.tsx), which holds the sources for each line. Built from the signed emergency wording and Astra’s answers in groups D, E and F, 27 December 2026.",
+      "scope": "Every academy page. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The course’s copy, the guidance, a number or the wording changes."
+    },
+    {
+      "id": "CLM-398-043",
+      "wording": "If the person telling you is 18 or over, they can still call Childline until they turn 19. If it isn’t an emergency, help them call the police on 101 or contact the council’s adult social care team. In Scotland, that’s the council’s social work service. In Northern Ireland, that’s the Adult Protection Gateway Service at the local Health and Social Care Trust. Don’t involve anyone who may be harming them.",
+      "sources": [
+        "components/academy/SomethingReal.tsx"
+      ],
+      "surfaces": [
+        "/library/academy",
+        "/library/advanced"
+      ],
+      "kind": "sources",
+      "evidence": "Shared word for word with the course (PR 349, commit 1517dbfd, components/course/help.tsx and Disclosure.tsx), which holds the sources for each line. Built from the signed emergency wording and Astra’s answers in groups D, E and F, 27 December 2026.",
+      "scope": "Every academy page. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The course’s copy, the guidance, a number or the wording changes."
+    },
+    {
+      "id": "CLM-398-044",
+      "wording": "Afterwards, write down what they said, in their words, and when. Keep the note where the person you’re worried about can’t find it: not on a shared device or account, and not on the family sheet.",
+      "sources": [
+        "components/academy/SomethingReal.tsx"
+      ],
+      "surfaces": [
+        "/library/academy",
+        "/library/advanced"
+      ],
+      "kind": "sources",
+      "evidence": "Shared word for word with the course (PR 349, commit 1517dbfd, components/course/help.tsx and Disclosure.tsx), which holds the sources for each line. Built from the signed emergency wording and Astra’s answers in groups D, E and F, 27 December 2026.",
+      "scope": "Every academy page. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The course’s copy, the guidance, a number or the wording changes."
+    },
+    {
+      "id": "CLM-398-045",
+      "wording": "If anyone is in immediate danger or someone is threatening violence, call 999 now. If something real comes up, stop the practice. Children and young people under 19 can call Childline free, any time, on 0800 1111. If you can’t tell the adult with you, tell another one, like a teacher.",
+      "sources": [
+        "components/academy/StartLine.tsx"
+      ],
+      "surfaces": [
+        "/library/academy",
+        "/library/advanced"
+      ],
+      "kind": "sources",
+      "evidence": "Shared word for word with the course (PR 349, commit 1517dbfd, components/course/help.tsx and Disclosure.tsx), which holds the sources for each line. Built from the signed emergency wording and Astra’s answers in groups D, E and F, 27 December 2026.",
+      "scope": "Every academy page. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The course’s copy, the guidance, a number or the wording changes."
     },
     {
       "id": "CLM-9035",
