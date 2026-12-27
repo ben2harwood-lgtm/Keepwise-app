@@ -22,8 +22,9 @@ function NavigationLinks() {
       {account && <Link prefetch={false} href={account}>Your account</Link>}
       {about && <Link href={about}>About</Link>}
       <Link href="/emergency">Emergency</Link>
+      {/* Names the plan as /what-you-get does, because /start asks only about a first phone. */}
       <Link className="button button-primary" href="/start">
-        Start your check
+        First-phone plan
       </Link>
     </>
   );

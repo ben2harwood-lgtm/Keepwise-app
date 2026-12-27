@@ -36,7 +36,7 @@ export function MemberCourseView({ course, index, setIndex, state, ready, update
   const day = state.lessons[key];
   return <>
     <p>{course.summary}</p>
-    <p>Prepared 12 November 2026 from the sources below. Follow the provider’s current instructions if a menu differs.</p>
+    <p>Prepared 12 November 2026. Follow the provider’s current instructions if a menu differs.</p>
     <nav aria-label="Course lessons" style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", margin: "1rem 0" }}>
       {course.lessons.map((item, i) => <button key={item.title} type="button" style={memberButton} className="button button-secondary" aria-current={index === i ? "step" : undefined}
         onClick={() => setIndex(i)}>{i + 1}. {item.title}</button>)}
@@ -63,8 +63,8 @@ export function MemberCourseView({ course, index, setIndex, state, ready, update
     </article>
     <p role="status">{message}</p>
     <p><a href={`/library/tools/${course.toolId}`}>Open the linked tool</a> · <a href="/library/household">Download or restore your choices</a></p>
-    <h2>Sources</h2><ul>{course.sources.map((source) => <li key={source.title}>
-      {source.url ? <a href={source.url} rel="noreferrer">{source.title}</a> : <>{source.title} ({source.file})</>}
-    </li>)}</ul>
+    {course.sources.length > 0 && <><h2>Sources</h2><ul>{course.sources.map((source) => <li key={source.url}>
+      <a href={source.url} rel="noreferrer">{source.title}</a>
+    </li>)}</ul></>}
   </>;
 }

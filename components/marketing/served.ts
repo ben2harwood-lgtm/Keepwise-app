@@ -21,7 +21,7 @@ function displayItem<T extends MarketingItem>(item: T, currentOnly: boolean): Di
   if (labels && heldClaims("marketing", item.name, item.what, item.title, item.line, item.when).length) {
     // Keep only the existing R1 roadmap label. No description, endorsement or link.
     if (item.status !== "planned" || item.name !== "Course: AI, Fakes and What to Trust" ||
-        item.when !== availability.course.when) return;
+        item.when) return;
     item = { ...item, what: undefined };
   }
   if (item.status === "planned") {

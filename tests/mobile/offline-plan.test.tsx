@@ -8,6 +8,7 @@ import { OFFLINE_PLAN_COPY, offlinePlanCopy } from "@/lib/household/offline-copy
 
 const page = vi.hoisted(() => ({ path: "/library/household", states: [] as unknown[], at: 0, cleanup: [] as (() => void)[], open: true, timers: [] as (() => void)[] }));
 vi.mock("next/navigation", () => ({ usePathname: () => page.path }));
+vi.mock("../../components/SkipLink", () => ({ SkipLink: () => null }));
 // The library's browser check: open for a member, or refused (expired pass, signed out, lock not passed).
 vi.mock("@/lib/household/browser-privacy", () => ({
   checkMember: () => { if (!page.open) throw new Error("Sign in first"); return { owner: "a" }; },

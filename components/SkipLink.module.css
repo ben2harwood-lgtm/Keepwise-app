@@ -1,0 +1,22 @@
+.skip {
+  position: absolute;
+  left: var(--kw-space-4);
+  top: var(--kw-space-2);
+  z-index: 1000;
+  padding: var(--kw-space-2) var(--kw-space-4);
+  background: var(--kw-color-surface);
+  color: var(--kw-color-text-strong);
+  border-radius: var(--kw-radius-sm);
+  transform: translateY(-200%);
+}
+
+.skip:focus,
+.skip:focus-visible {
+  transform: none;
+}
+
+@media print {
+  .skip {
+    display: none;
+  }
+}
