@@ -27,7 +27,8 @@ describe("disclosure script on learning pages", () => {
     expect(src).toContain("Thank you for telling me.");
     expect(src).toContain("0800 1111");
     expect(src).toContain("/emergency");
-    expect(src).toMatch(/children.s services[^.]*Northern Ireland, the Gateway team[^.]*police on/);
+    // 27 Dec 2026 shared script: police on 101 or children’s social services, then the Northern Ireland routes.
+    expect(src).toMatch(/police on 101, or contact children.s social services[^.]*\. In Scotland[^.]*\. In Northern Ireland, that.s the Gateway team/);
   });
   it("the emergency page is on the launch list", () => {
     expect(isLaunchPath("/emergency")).toBe(true);

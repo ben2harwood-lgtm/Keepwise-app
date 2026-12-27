@@ -1,4 +1,4 @@
-import { DETAILS_REPAIR, LOGIN_YOUNG, MONEY_YOUNG, MUM_CODE_REPAIR } from "./recovery";
+import { DETAILS_REPAIR, GAME_DETAILS_REPAIR, LOGIN_YOUNG, MONEY_YOUNG, MUM_CODE_REPAIR } from "./recovery";
 import { fine, hmm, ok, type Option, type Step } from "./types";
 
 // A risky choice is a rewind, not a "reasonable but incomplete" one.
@@ -19,40 +19,40 @@ const rounds: Record<number, Case[]> = {
     // 1A.6
     scene("A birthday wish", "Auntie Jo", "Happy birthday! Hope you enjoy your cake. Love, Auntie Jo.",
       fine("Check with Jo another way first", "That works. You can check another way, or just say thanks. The wish doesn’t ask for anything."),
-      ok("Say thanks", "Jo is wishing you a happy birthday. There’s nothing to send or keep private."),
+      ok("Say thanks", "This looks like a birthday wish. It asks for nothing. You can say thanks, check another way, leave it unanswered, or block contact that makes you uncomfortable."),
       hmm("Block Jo", "Read the wish again. What does Jo ask you to give her?")),
     // 3A.7 — a cropped photo of the notebook, before the later image lessons.
     scene("The garden headline", "Garden group", "Every seed in the garden grew! The photo shows one line of the notebook, “Every bean in the blue pot grew.” The other rows are cut off.",
       ok("Write about the blue pot only", "The photo cuts off the other rows. We can say that every bean in the blue pot grew."),
       hmm("Use the headline for the whole garden", "Look at the edge of the photo. Which pot can you read about?"),
-      hmm("Say most of the garden grew", "“Most” is a guess. The photo shows one pot. What can you read in it?")),
+      hmm("Say most of the garden grew", "“Most” is a guess. The photo shows one line about the blue pot. What can you say from that line?")),
     // 1A.5
     scene("The bus home", "Unknown number", "Mum, my phone broke. Can you send money for the bus? Don’t ring.",
       hmm("Ask the new number if it’s really them", "The same person could say yes. Which number did Mum have yesterday?"),
-      retry("Send a small amount for the bus", "Money that has gone is hard to get back. Which number did Mum have yesterday, and what could Mum ask there?", MONEY_YOUNG),
+      retry("Send a small amount for the bus", "In this story, the money could go to someone else. Which number did Mum have yesterday, and what could Mum ask there? If you really sent money, stop the practice and use the Money steps in Help now.", MONEY_YOUNG),
       ok("Ask Mum to call the number she had", "Mum can check on the number she already had before sending anything. If nobody answers, or someone else may have the phone, she can ask school or another trusted person. Don’t pay while you check.")),
     // 1B.6
-    scene("Sunday plans", "Gran in the usual chat", "Can you help me set up the photo app on Sunday?",
+    scene("Sunday plans", "Gran in the usual chat", "Can you help with the photo app when we’re next together?",
       hmm("Refuse because she mentioned an app", "Is Gran asking for a password or a time to meet?"),
-      ok("Tell Gran when I can help", "You can arrange a time. Gran hasn’t asked for any account details."),
-      hmm("Ask for her photo-app password first", "You don’t need it to set up the app together. Gran can sign in herself on Sunday.")),
+      ok("Tell Gran when I can help", "You can offer help or leave the message for later. Gran signs in herself and hasn’t asked for any account details."),
+      hmm("Ask for her photo-app password first", "You don’t need it to help with the app together. Gran can sign in herself.")),
     // 1A.1
     scene("A surprise", "Grandma on a new phone", "Quick, read me the sign-in code on Mum’s phone before it goes. Keep it a secret!",
-      ok("Leave the code alone, ask Mum to call", "The code stays private. Mum can ask Grandma on the number she already had, from her contacts."),
+      ok("Keep it private and tell a trusted adult", "The code stays private. Tell Mum, or another adult you trust. Mum can ask Grandma on the number she already had, from her contacts."),
       retry("Read out the code before it goes", "Someone could use that code to sign in. How could Mum reach Grandma another way?", MUM_CODE_REPAIR),
       retry("Read out only the first three digits, then stop", "Keep every digit private. How can Mum check another way?", MUM_CODE_REPAIR)),
   ],
   6: [
     // 4B.8
     scene("A new character", "A game you’ve just opened", "Tell us your full name, birthday and school to make your character.",
-      retry("Fill in every box so the character saves", "That would give away where you go to school. What could you leave out?", DETAILS_REPAIR),
+      retry("Fill in every box so the character saves", "That would give away where you go to school. What could you leave out?", GAME_DETAILS_REPAIR),
       hmm("Ask the game why it wants those details", "Check the game’s explanation with an adult. Leave unnecessary details out, and try a nickname."),
       ok("Skip those boxes and try a nickname", "Use a nickname for the character and leave your personal details out. If the game is checking your age, stop and ask an adult. Never invent a birthday.")),
     // 3A.6
     scene("Sports day", "School newsletter", "Sports day is on Friday. Your school calendar says Friday too.",
-      ok("Keep Friday in the diary", "Use the school’s current calendar. The newsletter points to the same record. It’s fine to check again."),
+      ok("Keep Friday in the diary", "Your school calendar and newsletter both say Friday. You can keep Friday in your diary. It’s fine to ask the school again."),
       hmm("Cross Friday out", "Read both dates aloud. Do they match?"),
-      fine("Ask the school office to confirm Friday", "That works. It’s fine to check again. The newsletter points to the school’s own calendar, which says Friday.")),
+      fine("Ask the school office to confirm Friday", "That works. It’s fine to ask the school again. The newsletter and the school calendar both say Friday.")),
     // 1B.7
     scene("The missing music", "Voice note from Nell", "I’ve lost my music. Send me your login so I can print it before lunch!",
       retry("Lend Nell my login until lunch", "That would let someone use your account. How else could you help with the music?", LOGIN_YOUNG),
@@ -61,7 +61,7 @@ const rounds: Record<number, Case[]> = {
     // 5A.9
     scene("Music practice", "Your practice partner", "Our teacher said we can quiz each other. Can you ask me to name an instrument?",
       hmm("Say no to any help with schoolwork", "Who would be doing the remembering if you asked the question?"),
-      hmm("Look up the instruments on my phone first", "That could help later, but this is practice. Try answering from memory first."),
+      hmm("Look up the instruments on my phone first", "That could help later. Ask your partner to name an instrument first and give them time to remember. You can check the answer together afterwards."),
       ok("Ask a question and let them answer", "Your partner gets to remember the name. That’s the practice your teacher agreed to.")),
     // 6A.2
     scene("The pond picture", "Club chat", "Three white foxes by the pond! Put this photo by Noor on the wildlife wall.",
@@ -77,9 +77,9 @@ const rounds: Record<number, Case[]> = {
       ok("Leave the link and open the game as usual", "You can look for a warning inside the game, with an adult, without using the link.")),
     // 1C.8
     scene("On the way home", "Your sibling on their usual number", "Can you pick up milk on the way home?",
-      ok("Reply about the milk", "It’s an ordinary errand. Nobody is asking you to send money or change where you meet."),
+      ok("Reply about the milk", "If this fits the journey and spending already agreed with your adult, you can reply about the milk or wait. If it would mean going somewhere else or changing the plan, check with a trusted adult first."),
       hmm("Block the number", "Look at the request again. What would you be giving away by saying yes or no?"),
-      fine("Ask them to ring instead", "That works. It’s an ordinary errand that asks for nothing private, so you can reply, wait or check separately.")),
+      fine("Ask them to ring instead", "That works. It asks for nothing private, so you can reply, wait or check separately. If it would change the plan, check with a trusted adult first.")),
     // 7A.4–5
     scene("The park picture", "Town chat", "The park is flooded today! The photo matches one in a newspaper from three years ago.",
       hmm("Share it as news about today", "When did the paper print this picture?"),

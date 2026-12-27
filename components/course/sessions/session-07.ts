@@ -47,8 +47,8 @@ const WEEK_LATER: Step[] = [
     lead: "Pretend a week has passed. Your grown-up wants to put this clip on the village page. What do you say?",
     message: { from: "A video in a walking group", text: "Look at the new rope bridge over our stream! Film by Pine Path Walks." },
     options: [
-      no("“Post it with our village name.”", "Nothing shows the bridge is in your village. Taking the place name off and checking the first clip comes first.",
-        ["People might look for a bridge in your village.", "Remove the place name and check the first clip."]),
+      no("“Post it with our village name.”", "Nothing shows the bridge is in your village. Leave the clip off the village page and check the walkers’ original caption first.",
+        ["People might look for a bridge in your village.", "Leave the clip off the page and check the original caption."]),
       ok("“Let’s leave it off the page for now.”", "You can look for the original caption before you decide.",
         ["The bridge stays off the village page.", "You can check where the bridge stands."]),
       hmm("“Say the bridge is made up.”", "The clip could show a real bridge. You don’t know yet.",
@@ -104,8 +104,8 @@ export const ROUTES: readonly Route[] = [
             ["You keep the picnic basket handy.", "There’s time to look for the photo."]),
           no("Share it with the street group", "Someone might cancel a trip to the park. Pause and check when the photo appeared.",
             ["Someone might cancel a trip to the park.", "Pause and check when the photo appeared."]),
-          hmm("Ask the person who posted it if it’s from today", "Asking can help. They may only know when they saw it. Where could you find the first time it appeared?",
-            ["They say yes, it’s today.", "Look for the picture in the paper."]),
+          hmm("Ask our grown-up whether the person who shared it knows when it was taken", "They may only know when they saw it. Let’s check the date together using the clues.",
+            ["Nobody is sure when it was taken.", "Look for the picture in the paper."]),
         ],
       },
       {
@@ -148,6 +148,7 @@ export const ROUTES: readonly Route[] = [
         kind: "end",
         title: "Trace it back before sharing it on",
         body: [
+          "If anyone is in immediate danger or someone is threatening violence, call 999 now.",
           "Before I share something surprising, I check when it first appeared.",
           PRESSURE,
           CORRECT,
@@ -305,6 +306,7 @@ export const ROUTES: readonly Route[] = [
         kind: "end",
         title: "Trace it back",
         body: [
+          "If anyone is in immediate danger or someone is threatening violence, call 999 now.",
           "A new caption on old footage is an easy trick to pull.",
           PRESSURE,
           CORRECT,
@@ -384,12 +386,12 @@ export const ROUTES: readonly Route[] = [
         kind: "choice",
         ...help.correction,
         title: "Then the harder part",
-        lead: "You realise you shared a different wrong post last week. People can make mistakes. What can you put right now?",
+        lead: "Imagine you shared the wrong date for an ordinary public event last week. People can make mistakes. What can you put right now? For anything private or threatening, stop and get help instead.",
         options: [
           ok("Correct it and tell the same people", "Yes. Clearly mark the correction where you posted it, or take it down. Either way, tell the same people what’s right and where that came from.",
             ["The correction sits where the post was.", "Readers can follow the correction to its source."]),
           hmm("Delete it quietly so no one makes a fuss", "Taking it down helps, but others saw it. Say what was wrong as well.",
-            ["The post vanishes and the people who saw it still believe it.", "Tell the same audience what changed."]),
+            ["The post goes, but some people who saw it may still believe it or have a copy.", "Tell the same audience what changed."]),
           hmm("Leave it: nobody noticed it, so it doesn't matter now", "Others may still believe it. Take it down and tell the same audience what changed.",
             ["Someone could rely on the post later.", "Take it down and tell the same audience what changed."]),
         ],
@@ -425,16 +427,17 @@ export const ROUTES: readonly Route[] = [
             ["The office opens today’s plan.", "You can check which entrance traders should use."]),
         ],
       },
-      teachBack("Teach it back", "Explain to your adult how you would trace a post back, and what you would do if you had shared a wrong one. Use your own words.", [
-        "Example: \"Find the first post and its date. If I shared something wrong, I mark the correction clearly or take the post down. Either way, I tell the same people what changed and show the source.\"",
+      teachBack("Teach it back", "Explain to your adult how you would trace a post back, and what you would do if you had shared ordinary news that was wrong. Use your own words.", [
+        "Example: \"Find the first post and its date. If I shared ordinary news that was wrong, I mark the correction clearly or take the post down. Either way, I tell the same people what changed and show the source. For anything private, threatening or upsetting, I stop and get help.\"",
         "Adult, ask one question: \"What would you check first?\"",
       ]),
-      ifThen("Write or say: \"If I've shared something and then find it was wrong, then I ...\"",
-        "Example: \"If I find I shared something wrong, then I mark the correction clearly or take the post down. Either way, I tell the same people what changed and show the source.\""),
+      ifThen("Write or say: \"If I've shared ordinary news and then find it was wrong, then I ...\"",
+        "Example: \"If I find I shared ordinary news that was wrong, then I mark the correction clearly or take the post down. Either way, I tell the same people what changed and show the source. For anything private, threatening or upsetting, I stop and get help.\""),
       {
         kind: "end",
         title: "When I'm the one who shared something wrong",
         body: [
+          "If anyone is in immediate danger or someone is threatening violence, call 999 now.",
           CORRECT,
           PRESSURE,
           "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Use a pretend post from this round. Find the earliest copy you can verify. If the trail runs out, say what you still don’t know and leave it unshared. Try a different made-up case before looking at the answer.",

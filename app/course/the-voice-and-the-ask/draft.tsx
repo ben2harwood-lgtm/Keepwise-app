@@ -43,9 +43,7 @@ export default function VoiceAndAskPage() {
             <h2 id="for-adults" className={styles.panelTitle}>For the adult running it</h2>
             <div className={styles.panelBody}>
               <p>Every message here is made up. Any of you can skip a case or stop at any time.</p>
-              <p>
-                <Disclosure numberClass={styles.number} />
-              </p>
+              <Disclosure numberClass={styles.number} />
               <HelpVoice id="help-now" />
               <p>
                 This is the first of ten short sessions in AI, Fakes &amp; What to Trust.

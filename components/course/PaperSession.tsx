@@ -1,4 +1,4 @@
-import { Disclosure } from "./Disclosure";
+import { Disclosure, StartLine } from "./Disclosure";
 import { HelpStrip } from "./help";
 import React from "react";
 import { PrintSession } from "./PrintSession";
@@ -25,7 +25,7 @@ export const READ_FROM_KEY = "Adult: read the matching step in the adult key now
 export const PAUSE_HERE = "Pause here";
 export const TRICKY_PROMPT = "Adult, after a tricky choice, say: “That was a tricky choice. What changed? You can point, try again, ask for an example or stop.”";
 export const READ_TOGETHER = "Read this together before the next case:";
-export const FINE_NOTE = "This also works. Ask for their reason before you continue.";
+export const FINE_NOTE = "This also works. Invite them to say or point to what mattered. They can keep their reason private or pass. Then carry on.";
 const hintInstructions = "After two tries without a match, read just the clue. If they need another try after that, read the answer and explain why. Let them point to it.";
 
 function stepHtml(step: Step): string {
@@ -71,7 +71,7 @@ function answerHtml(step: Step, showScenes: boolean): string {
     return `<li><strong>${esc(step.title)}</strong><ol>${step.answer.map(item => `<li>${esc(item)}</li>`).join("")}</ol>${p(step.feedback)}</li>`;
   }
   if (step.kind === "sort") {
-    return `<li><strong>${esc(step.title)}</strong>${step.messages.map((m, i) => p(`${i + 1}. ${m.action}. ${m.why}`)).join("")}</li>`;
+    return `<li><strong>${esc(step.title)}</strong>${step.messages.map((m, i) => p(`${i + 1}. ${m.action.replace(/\.$/, "")}. ${m.why}`)).join("")}</li>`;
   }
   if (step.kind === "choice" || step.kind === "contacts" || step.kind === "phrase") {
     const options = choices(step);
@@ -170,6 +170,7 @@ export function PaperSession({
   return (
         <div className="narrow">
           <header className={styles.head}>
+            <p><a href="#help-now">Help now: something real has happened</a></p>
             <p className={styles.kicker}>Session {number} of 10 · paper version</p>
             <h1 className={styles.title}>{title}, on paper</h1>
             <p className={[styles.lede, styles.noPrint].join(" ")}>
@@ -177,7 +178,7 @@ export function PaperSession({
               {separateKeys
                 ? "Adult, keep the answer key separate. After each choice, check that step in the key. Give the player time to try again if needed. Ask any follow-up question once they finish the check."
                 : "When the sheet says ‘Pause here’, read the matching step in the adult key now."}{" "}
-              Print the questions, and print the adult answer sheet separately if you have no second screen.
+              Print the questions, and print the adult answer sheet separately if you have no second screen. A saved or printed copy may be visible to others. Check where you save it and collect your printout.
             </p>
             <div className={styles.noPrint}>
               <PrintSession separateKeys={separateKeys} />
@@ -186,12 +187,11 @@ export function PaperSession({
 
           <section className={[styles.before, styles.noPrint].join(" ")} aria-labelledby="before-title">
             <h2 id="before-title" className={styles.h2}>Before you start</h2>
+            <StartLine />
             <p>Listen for what changed, why it matters and what they would do next.</p>
             <p>Any of you can skip a case or stop at any time, without saying why. Every message here is made up. If they get stuck, ask what changed. Offer to show one example, take a break or stop.</p>
             <p>{PRACTICE} You can read silently, point and think through any spoken lines.</p>
-            <p>
-              <Disclosure numberClass={styles.nowrap} />
-            </p>
+            <Disclosure numberClass={styles.nowrap} />
           </section>
 
           <p>You can stop, skip, point, speak, think or pass. All cases are pretend.</p>

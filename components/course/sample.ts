@@ -20,7 +20,7 @@ export const SAMPLE: Pick<Route, "name" | "how" | "steps"> = {
         {
           label: "Send Pat the photo now",
           outcome: "retry",
-          feedback: "The sender could spend the gift card. Try again while you still have the code.",
+          feedback: "Someone could spend the gift card even if you still have it. In this practice, try another choice. Already sent a real gift card code or photo? Tell a trusted adult now and use the gift card steps in Help now.",
         },
         ok("Check with Pat another way", "You still have the code. How could you reach Pat?"),
         hmm("Ask for a voice note", "A voice might sound like Pat’s. What else would help?"),
@@ -59,7 +59,7 @@ export const SAMPLE: Pick<Route, "name" | "how" | "steps"> = {
       body: [
         "Young player, point to the words that mattered to you. Adult, take your turn. What changed between the two requests?",
         "You can keep your reasons private.",
-        "Already sent a gift card code? Tell a trusted adult now. Contact the card brand straight away, then the shop where you bought it. Keep the card, receipt and messages. If you lost money, contact your bank or payment provider immediately and report the fraud.",
+        "Already sent a gift card code? Tell a trusted adult now. Contact the shop or service that sold the gift card straight away, and the card brand if it’s different. Ask whether the card can be stopped. Keep the card and receipt. Don’t save or forward private pictures or videos. If you lost money, contact your bank or payment provider immediately and report the fraud.",
       ],
     },
   ],

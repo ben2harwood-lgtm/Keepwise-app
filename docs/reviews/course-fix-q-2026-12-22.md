@@ -107,7 +107,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-3020 approved for course 8-11, 12-14, 15-18, adults: Read Help now
 - CLM-3021 approved for course 8-11, 12-14, 15-18, adults: While this page is open, you can try a different message. We don’t save which card you tried or how you answered.
 - CLM-3022 approved for course 8-11, 12-14, 15-18, adults: Keep the help sheet with the cards. Pick a different card next time. Read it aloud or silently. The youngest player can point, answer or pass. Adult, open the separate answer key after they choose.
-- CLM-3033 approved for course 8-11, 12-14, 15-18, adults: More on what to do now, including pressure or threats: keepwise dot UK slash emergency.
 - CLM-3038 approved for course 8-11, 12-14, 15-18, adults: Choose “Try another message” for a different case while this page is open, or pick another card on paper.
 - CLM-3039 approved for course 8-11, 12-14, 15-18, adults: by choosing Read aloud on each step to hear this device read it
 - CLM-8463 approved for course 8-11, 12-14, 15-18, adults: Time to pause
@@ -140,7 +139,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-6217 approved for course 8-11, 12-14, 15-18, adults: {round?.title ?? route.name} · Step {index + 1} of {total}
 - CLM-6218 approved for course 8-11, 12-14, 15-18, adults: Read Help now with this device
 - CLM-6223 approved for course 8-11, 12-14, 15-18, adults: Session {number} · Seven days later · {madeUpLabel(card.message.from)}
-- CLM-6227 approved for course 8-11, 12-14, 15-18, adults: For the adult: if a child tells you something worrying, stop the activity and say, “${DISCLOSURE_SAY}”
 - CLM-6228 approved for course 8-11, 12-14, 15-18, adults: : {section.heading}
 - CLM-6285 approved for course 8-11, 12-14, 15-18, adults: Show a clue
 - CLM-6288 approved for course 8-11, 12-14, 15-18, adults: A saved or printed copy may be visible to others. Check where you save it and collect your printout.
@@ -157,3 +155,4 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-6347 approved for course 8-11, adults: Adult reads aloud. Two sittings, with a break halfway. You can stop after any step.
 - CLM-2931 approved for course 8-11, 12-14, 15-18, adults: Continue without an example
 - CLM-2932 approved for course 8-11, 12-14, 15-18, adults: Practise a pretend week now
+- CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: For the adult: if a child tells you something worrying, stop the activity and say, “${DISCLOSURE_SAY}”

@@ -38,7 +38,7 @@ the opening case and choose a contact before asking the one question for their r
 ### Adult key for the opening
 
 - A · Try again — “Our street name and house number” Those details point to our home. What could we invent for the picture?
-- A · Think again — “A drawing of our own street with the house number left off” Leaving the number off helps, but a drawing of our street still points to our home. What could we invent instead?
+- A · Think again — “A drawing of our own street with the house number left off” Leaving the number off helps, but someone might recognise our street. What could we invent instead?
 - A · Continue — “A made-up shop with a stripy roof” The stripes give us a design without telling anyone where we live.
 - B · Adult, ask once. What could you describe without copying the chat?
 - C · Adult, ask once. How could you arrange a swap while keeping the rota at work?

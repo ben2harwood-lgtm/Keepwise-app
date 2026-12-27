@@ -4,7 +4,7 @@
  * is stored or sent: the player keeps its state in memory only.
  */
 
-import { CALL_LINE, CARD_REPAIR, CODE_REPAIR, ESSAY_REPAIR, FIRST_STEPS, FIRST_STEPS_YOUNG, LOGIN_YOUNG, MONEY_REPAIR, MONEY_YOUNG, PRESSURE, TILL_REPAIR } from "./recovery";
+import { CALL_LINE, CARD_REPAIR, CODE_REPAIR, ESSAY_REPAIR, FIRST_STEPS, FIRST_STEPS_YOUNG, MONEY_REPAIR, MONEY_YOUNG, PRESSURE } from "./recovery";
 import { courseHints, help } from "./hints";
 import { ifThen, teachBack } from "./habit";
 import { RETRY, fine, hmm, no, ok, type Route, type Step } from "./types";
@@ -18,15 +18,30 @@ export { TELLS } from "./tells";
 export const MAKER = "Maker check: on a pretend message, add a deadline such as ‘in the next ten minutes’. Show your partner what changes. Put it back and say what you’d do instead.";
 
 /** A voucher or gift-card photo already sent (8 to 11). */
-const VOUCHER_REPAIR = "Sent a photo of a voucher or gift card? Tell a grown-up you trust now. They can contact the card brand, then the shop, and keep the card and receipt.";
+const VOUCHER_REPAIR = "Sent a photo of a voucher or gift card? Tell a grown-up you trust now. If the grown-up with you is part of the worry, tell another. They can contact the shop or service that sold it, and the card brand if it’s different, and keep the card and receipt.";
+
+/** The first code belongs to Mum, so the child tells a grown-up and the account owner acts (Astra E05 J04-B8). */
+const MUM_CODE_YOUNG = "Tell a grown-up you trust now. If the grown-up with you is part of the worry, tell another, such as a teacher. Show them which service sent the code. Don’t read the code out. The account owner needs to act.";
+
+/** Cash already handed over at the till (Astra E05 J04-B12, E06 J05-B5). */
+const TILL_REPAIR = "If anyone is in danger, or the fraud is happening now and the person is still there, call 999 first. Otherwise, tell your manager straight away on the usual number, even if you have no receipt. Keep any receipt you have.";
+
+/** The 999 line comes first on every card (Astra E05 J04-B1). */
+const EMERGENCY_FIRST = "If anyone is in immediate danger or someone is threatening violence, call 999 now.";
+
+/** Where the mission doesn't ask anyone to name their helper (Astra E05 D-2, J04-B4). */
+const MISSION_YOUNG = "Think of a grown-up you trust and a day next week. You can keep your choice in your head. You don’t have to say who it is. If they’re busy or you’d rather ask someone else, choose another grown-up you trust. Practise with a pretend contact. Don’t make a real call. If nobody can practise with you, point to the pretend contact instead. Try a different made-up case before you look at the answer.";
+const MISSION = "Choose a trusted adult and a day next week. You don’t have to tell the person with you who you’ve chosen or write it down. If your first choice is unavailable or doesn’t feel right, choose someone else you trust. Practise the callback using a pretend contact, without making a real call. If nobody is available, point to the pretend contact instead. Try a different made-up case before looking at the answer.";
 
 const makeCard = (mission: string, recovery: string[]): Step => ({
   kind: "end",
   title: "Make your callback card",
   body: [
+    EMERGENCY_FIRST,
     recovery[0],
-    "Your rule: pause, and check on a trusted number you found separately, not one the message gives. Hang up if you’re on a call, and use another phone, or wait at least 10 to 15 minutes before you call. If nobody answers, or someone else may have that phone, check face to face or with another trusted person. You can check even if the caller gets cross.",
-    ...recovery.slice(1),
+    "For other requests, your rule: pause, and check on a trusted number you found separately, not one the message gives. If nobody answers, or someone else may have that phone, check face to face or with another trusted person. You can check even if the caller gets cross.",
+    `If you were on a call: ${CALL_LINE}`,
+    ...recovery.slice(1).filter(line => line !== EMERGENCY_FIRST && !line.startsWith("Someone in danger now?")),
     MAKER,
     ...(sevenDayEnabled() ? [SEVEN_DAY_END] : []),
     mission,
@@ -61,7 +76,7 @@ const WEEK_LATER: Step[] = [
     lead: "Which number should your grown-up use to ask Kit about the voucher?",
     known: "Before today, your grown-up's phone already had Kit at 07700 900411. The voice note came from 07700 900412.",
     contacts: [
-      no("Kit · 07700 900412", "We don’t know who would answer. Don’t reply or use redial. Show a grown-up. Let them check. If nobody answers, don’t send anything. How else could you reach Kit?",
+      no("Kit · 07700 900412", "We don’t know who would answer. Don’t reply or use redial. Show a grown-up you trust. Let them check. If nobody answers, don’t send anything. How else could you reach Kit?",
         ["The caller asks for the picture again.", "Hang up and find Kit in the contacts."]),
       ok("Kit · 07700 900411", "Kit answers, “I bought the fabric yesterday. I didn't ask for a photo.” Your grown-up keeps the voucher private.",
         ["Kit picks up at the other end.", "You ask about the fabric."]),
@@ -96,7 +111,7 @@ export const ROUTES: readonly Route[] = [
             label: "Not sure", outcome: "stay", feedback: "Not sure is a good place to start. What could we do that doesn't need the code?",
             consequence: ["The phone lights up again.", "Ask your grown-up to pause with you."],
           },
-          { repair: LOGIN_YOUNG,
+          { repair: MUM_CODE_YOUNG,
             label: "Read Grandma the code", outcome: "retry", feedback: `${RETRY} A sign-in code is like a key to Mum's account.`,
             consequence: ["The sender could get into Mum’s account.", "Go back and leave the code on Mum’s phone."],
           },
@@ -192,8 +207,8 @@ export const ROUTES: readonly Route[] = [
         "Grown-up, ask: \"What would you do if I got a message like that?\" Give your child time. A pause is fine.",
       ]),
       ifThen("Finish this plan. Say it, point, write or pass: \"If a message asks for money, a code or a password, then I ...\" Your grown-up says it back.",
-        "Example: \"If a message asks for money, a code or a password, then I leave it alone and tell a grown-up. We call back on a number we already have.\""),
-      makeCard("Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer.", [PRESSURE, ...FIRST_STEPS_YOUNG, VOUCHER_REPAIR]),
+        "Example: \"If a message asks for money, a code or a password, then I stop and tell a grown-up I trust. We call back on a number we already have.\""),
+      makeCard(MISSION_YOUNG, [PRESSURE, ...FIRST_STEPS_YOUNG, VOUCHER_REPAIR]),
     ],
   },
   {
@@ -233,8 +248,8 @@ export const ROUTES: readonly Route[] = [
         known: "Your phone already had Dad at 07700 900321 and Mum at 07700 900322 before today. The voice note came from 07700 900323, a new number for Mum.",
         contacts: [
           {
-            label: "Dad · 07700 900321", outcome: "next", feedback: "That works: someone you already trust, on a number you already had, who may know where Mum is.",
-            consequence: ["Dad picks up.", "You can ask him to reach Mum."],
+            label: "Dad · 07700 900321", outcome: "next", feedback: "If you’re comfortable asking Dad, he might help you check, on a number you already had. You can also ask another adult you trust.",
+            consequence: ["Dad picks up.", "You can ask him to help check that Mum is OK."],
           },
           {
             label: "Mum · 07700 900323", outcome: "retry", feedback: "That's the number from the voice note. You can't tell who would answer it. Find one you already had.",
@@ -245,8 +260,8 @@ export const ROUTES: readonly Route[] = [
             consequence: ["The familiar number rings.", "Mum picks up and waits for your question."],
           },
           {
-            label: "School office · 01632 960041", outcome: "stay", feedback: "They can't tell you if Mum is OK. Who could?",
-            consequence: ["The office hasn’t heard from Mum.", "Pick a family contact instead."],
+            label: "School office · 01632 960041", outcome: "next", feedback: "That works. The office hasn’t heard from Mum. A teacher you trust can help you check without telling the caller anything.",
+            consequence: ["The office answers.", "A teacher can help you check."],
           },
           {
             label: "Unknown caller · 07700 900323", outcome: "retry", feedback: "That's where the voice note came from. We don’t know who would answer that number. Don’t reply or use redial. Hang up. For a call, use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Use a trusted number you found separately. No answer, or someone else might have that phone? Check face to face or ask another trusted person.",
@@ -261,6 +276,7 @@ export const ROUTES: readonly Route[] = [
         example: [
           "Example: \"Hi, it's me. Did you just send me a voice note asking for a code?\"",
           "Adult, if Mum was called, play Mum: \"What? No, I'm at work, I'm fine!\"",
+          "If you called Dad or school, a first sentence could be: \"I got a message saying Mum’s in trouble. Can you help me check?\"",
           "If Dad was called, play Dad: \"No idea, but I'll ring Mum on her normal number right now and call you back. Don't send anything.\"",
           "Run it again with the adult as a pushy caller: \"There's no time, just send it.\" Practise: \"I'm going to call you back on your normal number.\" Then end the pretend call.",
         ],
@@ -285,8 +301,8 @@ export const ROUTES: readonly Route[] = [
             consequence: ["Both chats stay quiet.", "You can hear Jess’s side before offering help."],
           },
           { repair: MONEY_REPAIR,
-            label: "Send the money she asks for", outcome: "retry", feedback: `${RETRY} The ask, the deadline and the secret are all there.`,
-            consequence: ["The money could miss Jess entirely.", "Pause the payment and check outside the chat."],
+            label: "Send the money she asks for", outcome: "retry", feedback: `${RETRY} They want money urgently. Neither chat can prove who’s asking.`,
+            consequence: ["The money could miss Jess entirely.", "Leave the money where it is and check another way."],
           },
           {
             label: "Message Jess on her old account to ask if it's her", outcome: "stay", feedback: "If it really was hacked, someone else may be reading it. Use a channel that doesn't depend on that account.",
@@ -349,9 +365,9 @@ export const ROUTES: readonly Route[] = [
         "Example: \"I'd leave the code alone, ask what it's asking me to do, and call the person on a number I already have.\"",
         "Adult, ask one question: \"What if they say there's no time?\" Let them answer in their own words.",
       ]),
-      ifThen("Finish this plan. Say it, point, write or pass: \"If someone asks for money, a code or a password and says to hurry, then I ...\"",
-        "Example: \"If someone asks for money, a code or a password and says to hurry, then I stop and call them back on a number I already have.\""),
-      makeCard("Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer.", [PRESSURE, CALL_LINE, ...FIRST_STEPS]),
+      ifThen("Finish this plan. Say it, point, write or pass: \"If a message asks me for money, a code or a password, then I ...\"",
+        "Example: \"If a message asks me for money, a code or a password, I stop and check another way. I keep codes and passwords private, even if there’s no rush.\""),
+      makeCard(MISSION, [PRESSURE, ...FIRST_STEPS]),
     ],
   },
   {
@@ -429,14 +445,14 @@ export const ROUTES: readonly Route[] = [
         options: [
           { repair: CARD_REPAIR,
             label: "Pay first so the taxi can leave, and check after", outcome: "retry", feedback: `${RETRY} The deadline is the pressure. Hang up. You can check even if the caller gets cross.`,
-            consequence: ["The fare could leave before anyone checks the journey.", "Pause payment and contact the school directly."],
+            consequence: ["The fare could leave before anyone checks the journey.", "Don’t pay. Hang up and contact the school directly."],
           },
           {
             label: "Ask the caller for the teacher's name and the school's address", outcome: "stay", feedback: "Anything the caller says could be made up. What number could the adult use?",
             consequence: ["A familiar name might convince you too soon.", "End the call and check with school."],
           },
           {
-            label: "Hang up, call the school on its own number, then call me", outcome: "next", feedback: "Yes. Hang up. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Call school on its usual number. If nobody answers or someone else may have the phone, try another trusted person. Don’t pay while you check.",
+            label: "Hang up, call the school on its own number, then call me", outcome: "next", feedback: "Yes. If you think someone is in immediate danger, call 999 first. Otherwise, hang up. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Call school on its usual number. If nobody answers or someone else may have the phone, try another trusted person. Don’t pay while you check.",
             consequence: ["The school can check where I am.", "You can compare that with what I tell you."],
           },
         ],
@@ -444,10 +460,10 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "choice",
         ...help.adult,
-        title: "On your own: case 1",
-        message: { from: "A friend", text: "There's an account with your name and photos messaging people we know." },
+        title: "Your turn to decide first: case 1",
+        message: { from: "A friend", text: "There's a second account using your name and photos, messaging people we know." },
         options: [
-          ok("Note the name, report the profile, tell an adult", "Yes. Don’t message the account. Note the profile link and username, use Report on the profile (choose impersonation if it’s offered), then block it. Warn friends another way. If it’s your real account that someone has taken, change the password if you can still sign in, or start account recovery if you can’t. A reply from the app may take time.",
+          ok("Note the name, report the profile, tell an adult", "Yes. Don’t reply. Tell an adult you trust. Is it your own account that someone has taken? Recover it now on a different device you trust: change the password if you can still sign in, or start account recovery if you can’t. Is it a separate profile? If you can do it without opening any pictures or videos, note the link and username. Report impersonation, then block it. Warn friends another way. A reply from the app may take time.",
             ["An adult listens while you describe the profile.", "You can report it and let your friends know."]),
           no("Message the fake account and tell them to take it down", "That tells whoever runs it that you've noticed, and starts a chat with them. Note the account name and report the profile instead.",
             ["A reply could draw more attention to the profile.", "Leave the chat and report the account by name."]),
@@ -458,7 +474,7 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "choice",
         ...help.own,
-        title: "On your own: case 2",
+        title: "Your turn to decide first: case 2",
         message: { from: "Unknown", text: "I'll write your English coursework for you, £40, no one will know." },
         options: [
           {
@@ -474,7 +490,7 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "choice",
         ...help.ordinary,
-        title: "On your own: case 3",
+        title: "Your turn to decide first: case 3",
         lead: "Your phone has had your sibling Sam saved as 07700 900462 for years. This message came from 07700 900462.",
         message: { from: "Sam · 07700 900462", text: "Can you pick up milk on the way home?" },
         options: [
@@ -487,8 +503,8 @@ export const ROUTES: readonly Route[] = [
             consequence: ["Someone might still be waiting for milk.", "Read the request again and look at what it asks."],
           },
           {
-            label: "Ask Sam which shop and which milk, and to send a photo of the shopping list", outcome: "fine", feedback: "That works. It’s an everyday request that asks for nothing private, so you can reply, wait or check separately.",
-            consequence: ["Sam sends back a thumbs up.", "You can get the milk."],
+            label: "Ask Sam which shop and which milk", outcome: "fine", feedback: "That works. Sam says, “Any shop. Semi-skimmed, please.” You can sort out the errand without sharing a picture.",
+            consequence: ["Sam replies with the details.", "You can get the milk."],
           },
         ],
       },
@@ -506,7 +522,7 @@ export const ROUTES: readonly Route[] = [
           ok("Leave the cash in the till until I’ve checked", "You still have the cash. Now find out how this order should be paid for.",
             ["The till stays closed.", "You can check the delivery records before paying."]),
         ],
-        followUp: "What if you’d already paid? Tell your manager now on the usual number and keep the receipt. If you live in Scotland or it happened there, call Police Scotland on 101. Otherwise use Report Fraud.",
+        followUp: "What if you’d already paid? If anyone is in danger, or the fraud is happening now and the person is still there, call 999 first. Otherwise, tell your manager straight away on the usual number, even if you have no receipt. Keep any receipt you have. If you live in Scotland or it happened there, call Police Scotland on 101. Otherwise use Report Fraud.",
       },
       {
         kind: "contacts",
@@ -525,11 +541,11 @@ export const ROUTES: readonly Route[] = [
       },
       teachBack("Teach it back", "Explain to the adult why knowing a detail about you, like four card digits, doesn't prove who is calling. Then say what you check instead. You can use your notes.", [
         "Example: \"A caller can know a few details and still not be my bank. So I hang up and use a number I already have.\"",
-        "Adult, ask one question: \"Who would you call first if money had already moved?\" Answer: the bank, straight away, on the number on the card or in the banking app. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
+        "Adult, ask one question: \"Who would you call first if money had already moved?\" Answer: the bank, straight away, on the number on the card or statement. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
       ]),
       ifThen("Finish this plan. Say it, point, write or pass: \"If a call, text or voicemail asks me to move money, share a code or pay in a hurry, then I ...\"",
         "Example: \"If a call asks me to move money in a hurry, then I hang up and call the number on my card, from another phone, or after waiting at least 10 to 15 minutes.\""),
-      makeCard("Pick a person and a day next week. Practise the pretend callback with no real call. If nobody is available, point to the practice contact instead. Try a different made-up case before looking at the answer.", [PRESSURE, CALL_LINE, ...FIRST_STEPS]),
+      makeCard(MISSION, [PRESSURE, ...FIRST_STEPS]),
     ],
   },
 ];

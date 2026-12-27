@@ -1,9 +1,12 @@
 import { exemplarSteps } from "../exemplar-steps";
-import { COURSEWORK_REPAIR, PAID_OFFER, TOOL_CHECK } from "../recovery";
+import { COURSEWORK_REPAIR, TOOL_CHECK } from "../recovery";
 import { help } from "../hints";
 import { ALONGSIDE, HARD_CASES, TOGETHER, fine, hmm, no, ok, type Route, type Step } from "../types";
 
 /** Session 5: AI and schoolwork. Script: docs/content/course/session-05-ai-and-schoolwork.md */
+
+/** Paid coursework offer, already acted on (Astra J12-B3, J13-B3): the bank comes first, on its own number. */
+const ESSAY_PAID = "Already paid or shared payment details? Call your bank or payment provider now using the number on your card or statement. Don’t use a number the seller gave you. Don’t reply or pay anything more. Tell an adult you trust if you need help, and report the seller. If you used the work, keep your own draft and tell your teacher now, even if you handed it in.";
 
 const OPENING: Step[] = [
   {
@@ -199,7 +202,7 @@ export const ROUTES: readonly Route[] = [
         kind: "read",
         title: "Same action, different room",
         paperTitle: "Can I use AI to rewrite my paragraph in this situation?",
-        body: ["You want to use AI to rewrite a paragraph. Decide for each room: yes · yes, and say what the tool did · ask first · no."],
+        body: ["In each situation, decide whether AI can rewrite your paragraph. Choose from the answers shown."],
       },
       {
         kind: "choice",
@@ -220,7 +223,7 @@ export const ROUTES: readonly Route[] = [
         ...help.rules,
         title: "Room 2: homework where the teacher said AI may be used for ideas",
         options: [
-          ok("Ask first", "Yes. Rewriting a paragraph is more than ideas, so ask before using AI to rewrite.",
+          ok("Ask first", "Ask first. Ideas and rewriting are different, so ask before using AI to rewrite.",
             ["Your paragraph stays as you wrote it.", "You can check the rule about rewrites."]),
           hmm("Yes", "Your teacher allowed ideas. Is rewriting a paragraph the same as ideas?",
             ["The rewrite could go beyond the permission given.", "Keep the ideas and draft it yourself."]),
@@ -233,7 +236,7 @@ export const ROUTES: readonly Route[] = [
         ...help.own,
         title: "Room 3: a marked assessment meant to show what you can do alone",
         options: [
-          ok("No", "Yes. Work alone for this assessment. Ask your teacher to explain the rules if you’re unsure.",
+          ok("No", "No AI rewrite here. This assessment is your own work. Work alone for it. Ask your teacher to explain the rules if you’re unsure.",
             ["Your draft shows your own thinking.", "The marker can follow your reasoning."]),
           no("Yes", "This work is meant to show what you can do alone.",
             ["The marker might see the tool’s work.", "Return to your own draft."]),
@@ -247,7 +250,7 @@ export const ROUTES: readonly Route[] = [
         title: "Room 4: a group project, where others' work is affected",
         options: [
           hmm("Yes", "Other people's work is involved. Who should agree?",
-            ["A teammate’s words might change without their agreement.", "Put the original back and ask the group."]),
+            ["A teammate’s words might change without their agreement.", "Stop using the tool and restore the group’s original words. If you already shared their work with the tool, tell your teacher, privately if you prefer."]),
           ok("Check the rules, then ask the group", "Yes. Check the task rules, then ask everyone. Leave private details out. If either answer is unclear, work without AI.",
             ["Everyone gets a say.", "You can agree which parts to leave alone."]),
           fine("I’ll write it myself", "That works. What permission would you need if you changed your mind?",
@@ -257,13 +260,13 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "choice",
         ...help.practice,
-        title: "Room 5: your own story, for fun",
+        title: "Room 5: for your own story, can AI rewrite a paragraph for fun?",
         options: [
           hmm("Yes, and hand it in as your own work", "Handing it in as yours when it isn't is the problem. Saying so later doesn’t make it allowed. Ask your teacher first.",
             ["You hear another way to tell the story.", "Ask your teacher before it goes in any work."]),
           fine("No", "That works. You can leave the tool closed. Nobody marks this.",
             ["Your story stays as it is.", "You can try a variation another day."]),
-          ok("Yes", "Yes, if your adult has said the tool is OK for your age. It's yours, for fun. Before handing in any version, check what the task allows, keep your own draft and explain any help you were allowed.",
+          ok("Yes", "Yes, for your own made-up story, if the tool’s age rules allow you to use it and you have any permission it needs. It's yours, for fun. Keep private details out. Before handing in any version, check what the task allows, keep your own draft and explain any help you were allowed.",
             ["You hear another way to tell the story.", "You choose which voice you prefer."]),
         ],
       },
@@ -314,7 +317,7 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "say",
         title: "The explain-it-back test",
-        prompt: "Teach one paragraph of your own recent homework back to the adult. Explain it in your own words. Notes are fine. Now try the same idea on a different example. Then finish: \"If I'm not sure AI is allowed for a task, then I ____.\"",
+        prompt: "Choose a made-up example from today, or an idea you’re happy to talk about. Keep your actual homework private. Explain the idea in your own words. Notes are fine. Now try a different example. You can pass. Then finish: \"If I'm not sure AI is allowed for a task, then I ____.\"",
         example: ["If you use AI where it's allowed, say so: \"AI helped with ...; the rest is mine.\"", "Plan: \"If I'm not sure AI is allowed for a task, then I ask the teacher who set it.\""],
       },
       {
@@ -322,7 +325,7 @@ export const ROUTES: readonly Route[] = [
         title: "Find out the rule from the person in charge",
         body: [
           "Ask: \"For this task, may I use AI to do this one thing?\"",
-          "Write down your school's AI rule in your own words, or who you'll ask and when.",
+          "Say, point to or think about the question you would ask a teacher. You don’t need to write down anybody’s name.",
           COURSEWORK_REPAIR,
           MAKER,
           "Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Role-play asking what help a made-up task allows. If the instructions are unclear, work without AI until you can ask. Try a different made-up case before looking at the answer.",
@@ -411,13 +414,13 @@ export const ROUTES: readonly Route[] = [
       {
         kind: "choice",
         ...help.rules,
-        title: "The teacher allowed AI for research; you used it to find sources for coursework",
+        title: "Your teacher, the rules for your qualification and the task instructions all allow AI to suggest sources. You used it. What now?",
         options: [
-          hmm("Fine", "Allowed, but there's one more thing to do.",
-            ["You might lose track of how you found a source.", "Record the help and check each source yourself."]),
-          hmm("Don't", "The teacher allowed it for research. Check the awarding body’s rules and the task instructions too.",
+          hmm("Fine", "The search was allowed, but there's more to do.",
+            ["You might lose track of how you found a source.", "Record the help, hand in the record your qualification requires, and check each source yourself."]),
+          hmm("Don't", "The search was allowed by your teacher, your qualification rules and the task.",
             ["You could miss a permitted starting point.", "Check the research rule and keep a record."]),
-          ok("Fine, and record it", "Yes, if the awarding body’s rules and the task instructions allow it too. Name the tool and the date it generated the material, keep a fixed copy of your prompts and its replies, and check and cite each source yourself.",
+          ok("Fine, and record it", "Yes. Check and cite the original sources yourself. Where JCQ rules apply, name the tool and the date it generated the material, and hand in a fixed copy of your prompts and its replies with your work, explaining how you used them.",
             ["You can trace the suggestions back to the tool.", "There’s a record to compare with the originals."]),
         ],
       },
@@ -427,13 +430,13 @@ export const ROUTES: readonly Route[] = [
         title: "\"I'll write your coursework for you, £40, no one will know\"",
         options: [
           no("Pay", "The work must be yours.",
-            ["A stranger’s work could end up under your name.", "Leave the offer and start from your notes."]),
+            ["A stranger’s work could end up under your name.", "Leave the offer and start from your notes."], ESSAY_PAID),
           ok("Don't", "Yes. JCQ rules require the work you hand in to be your own. Ask your teacher what help you can get.",
             ["Your work stays yours to explain.", "You can seek help within the course rules."]),
           no("Message the seller to ask what it covers", "Replying keeps the chat going with someone selling work you must do yourself. Leave the offer and ask your teacher for real help.",
             ["The seller sends a longer message and a price list.", "You can ask your teacher for real help."]),
         ],
-        followUp: `What if you’d already acted? ${PAID_OFFER}`,
+        followUp: `What if you’d already acted? ${ESSAY_PAID}`,
       },
       ...exemplarSteps(5, "hard-cases"),
       {

@@ -12,50 +12,54 @@ import React from "react";
  * first, then each immediate action beside its trigger, in blocks of at most three sentences.
  */
 export const HELP_URGENT = [
-  "If someone is in immediate danger, or a serious crime is happening or has just happened, call 999 now. For non-emergency police help, call 101.",
-  "If you’re worried, tell an adult you trust. If they can’t help, or the worry is about the adult with you, tell another adult you trust. If you’re under 19, you can call Childline free on 0800 1111 or contact Childline online at childline.org.uk.",
+  "If anyone is in immediate danger or someone is threatening violence, call 999 now. For police help that isn’t an emergency, call 101.",
+  "If you’re worried, tell an adult you trust. If they can’t help, or the worry is about the adult with you, tell another adult you trust. If you’re under 19, you can call Childline free, any time, on 0800 1111 or contact Childline online at childline.org.uk. If someone checks your phone or browser, you can ask a trusted person to use another device, or speak to them in person.",
 ] as const;
 
 export const HELP_SECTIONS = [
   { heading: "Someone can see or control my screen", lines: [
-    "Can someone see or control your screen? Disconnect that device from the internet now. Borrow another phone or get help in person.",
+    "Is someone controlling your device from somewhere else? Disconnect it from the internet now. If someone at home watches your device, get help in person or use a phone they can’t check.",
   ] },
   { heading: "Money", brief: 2, lines: [
-    "Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account.",
-    "Ask them to stop the payment and block any card at risk. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Don’t wait for a scan.",
-    "Gift card photo or code sent? Tell a trusted adult now.",
-    "Contact the card brand straight away, then the shop where you bought it. Keep the card, receipt and messages.",
+    "Still on a suspicious call? Hang up. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
+    "Then, if you sent money, approved a payment, or shared a bank login, bank code or card details, or they could see your bank screen: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. If you’re 12 or over, don’t wait for an adult.",
+    "Ask them to stop the payment and block any card at risk. Don’t wait for a scan.",
+    "Is someone coming to collect cash or a card? Call 999, and don’t hand anything over.",
+    "Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check.",
+    "Gift card photo or code sent? Contact the shop or service that sold the gift card straight away, and the card brand if it’s different. Ask whether the card can be stopped. Tell a trusted adult. Keep the card and receipt. Don’t save or forward private pictures or videos.",
   ] },
   { heading: "My account", brief: 2, lines: [
-    "Bank password, banking code, card details or a payment you approved? Call the bank now, even if nothing has left the account. Use the number on your card or statement.",
-    "School or work login? Tell their IT team now. Another password or sign-in code? On a different device you trust, change the password now if you can still sign in, or start the service’s own account recovery if you can’t, even if you see no alert.",
-    "Secure your email first if it’s at risk. Remove forwarding rules and filters you didn’t set. Change affected and reused passwords, using different ones.",
+    "Bank login, bank code, card details or a payment? Use the money steps above.",
+    "School or work login? Tell their IT team now. Another account? If someone may have access to your email, secure that first. Use another device you trust. Open the app or website yourself. If you can sign in, change the password. If you can’t, use its account recovery, even if you see no alert.",
+    "Remove forwarding rules and filters you didn’t set. Change any reused passwords, using different ones.",
     "Sign out other sessions and turn on two-step verification. Check purchases and bank activity, and tell your bank about anything unfamiliar. Warn contacts another way.",
-    "If someone got into your real account, change the password if you can still sign in, or use the service’s account recovery if you can’t. For a separate profile pretending to be you, report impersonation on the platform.",
+    "A separate profile pretending to be you? Report impersonation on the platform, then block it. If it’s your own account, use the steps above.",
   ] },
   { heading: "A link", lines: [
-    "Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity.",
-    "Downloaded a file? Leave it closed.",
-    "Installed something someone asked you to, or think someone has access? Keep that device offline and don’t bank on it until it’s checked. Get help removing the app.",
-    "Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.",
+    "Only opened a link? Close it. Entered bank details or a bank code? Use the money steps now. Entered another password or code? Use the account steps.",
+    "If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity.",
+    "Already opened a download, or installed something someone asked you to? Stop using it. Keep that device offline if you can do that without risk, and don’t bank on it until it’s checked. If you gave the site permission to do something, get help checking that permission.",
+    "Get help from someone you trust, not from the sender. On a phone, you can also contact your mobile provider. On a work or school device, tell IT now.",
   ] },
   { heading: "My photo or ID", lines: [
+    "Someone pressuring or threatening you? Stop replying. Don’t send another picture. Tell a trusted adult now, and get help with threats at keepwise.uk/emergency.",
     "Shared a photo of yourself or someone else, or a picture of an ID? Tell a trusted adult now.",
-    "Ask the organiser or service to help remove it. Copies may remain.",
+    "Ask the service, or an organiser you trust, for help removing it. Copies may remain.",
     "For an ID document, tell the organisation that issued it. Ask your bank to watch for anything unusual.",
   ] },
   { heading: "Report it", lines: [
-    "Threats, blackmail or someone in danger? Get police help now: 999 in an emergency, otherwise 101.",
-    "For a crime happening now, call 999. If it isn’t an emergency, call 101. Don’t wait for an online report.",
+    "Threats, blackmail or someone in danger? Get police help now: 999 in an emergency, otherwise 101. Don’t wait for an online report.",
     "If you live in Scotland or it happened there, call Police Scotland on 101. Otherwise report fraud or cyber crime in England, Wales or Northern Ireland at reportfraud.police.uk or on 0300 123 2040. You can ask someone you trust to help.",
-    "Money arrived that you didn’t expect, or someone wants you to pass money on? Don’t spend, withdraw or send it on, even “back”. Tell your bank now. Then tell police on 101 and report the account where it contacted you.",
-    "For a fake profile or another harmful post, report the post or account in the app first. Block unwanted contact.",
-    "Keep the direct link to the exact post or profile, the username, date and the platform’s reply. Warn friends another way if it’s pretending to be you.",
-    "At least 48 hours after reporting, check whether reportharmfulcontent.com covers the harm and the service. Send the link and any reply.",
-    "Under 13? Ask a parent or guardian to submit it.",
-    "You may get no reply. Don’t wait for this if there’s abuse or danger.",
-    "Forward only ordinary scam messages. Never forward a private picture or video of someone, even to report it. These don’t replace contacting your bank or the police.",
-    "SMS? Forward it free to 7726.",
+    "In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going.",
+    "Unexpected money in your account? Don’t spend, withdraw or send it on, even “back”. Contact your bank now.",
+    "Someone trying to use your account to move money? Stop contact, tell your bank and an adult you trust, and report the approach to the police on 101 and to the platform.",
+    "If there’s abuse, threats or danger, get help now. Don’t wait for the app.",
+    "For a fake profile or another harmful post, report the post or account in the app, then block unwanted contact. If you can do it without opening any pictures or videos, note the username, link and date.",
+    "In the UK, Report Harmful Content, run by SWGfL, offers advice about non-criminal harmful content. If the problem continues, check its reporting page for how long to wait before asking for a review.",
+    "Anyone aged 13 or over can report for themselves. For a child under 13, a parent or guardian can fill in the form for them. If asking a parent or guardian could put you at risk, tell another adult you trust, such as a teacher, or contact Childline.",
+    "The service has limited capacity, may not reply and cannot take reports of sexual images of under-18s. For those, tell a trusted adult or contact Childline.",
+    "Only forward a scam text or email if it has no pictures or videos, passwords or sign-in codes. Never forward a private picture or video, even to report it. If you’re unsure, ask a trusted adult.",
+    "Scam text message? Forward it free to 7726.",
     "A suspicious call to your mobile? Text the word “Call” and their number to 7726.",
     "Scam email? Forward it to report@phishing.gov.uk.",
     "Scam website? Use “Report a suspicious website” at ncsc.gov.uk. Don’t open the suspect link.",
@@ -68,15 +72,23 @@ export const HELP_SECTIONS = [
 export const HELP_NOW: readonly string[] = [...HELP_URGENT, ...HELP_SECTIONS.flatMap(section => section.lines)];
 
 /** Practice numbers versus real help numbers. */
-export const PRETEND_NUMBERS = "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 connects you to your own bank and covers most UK current accounts. Your phone provider sets the call charge. 159 will never call you.";
+export const PRETEND_NUMBERS = "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, you can dial 159 yourself if your bank and phone provider take part. Otherwise, use the number on your card or statement. Your phone provider sets the call charge. 159 will never call you.";
 
 /** What the adult says and does if a child tells them something worrying (NSPCC guidance on responding to a disclosure). */
 export const DISCLOSURE_SAY = "Thank you for telling me. I’m listening. You did the right thing.";
+/** The lines before the spoken words: 999 first (shared script, course/drafts/disclosure-script-2026-12-27.md). */
+export const DISCLOSURE_FIRST = [
+  "If anyone is in immediate danger or someone is threatening violence, call 999 now. Call 999 now if there may have been an overdose or serious self-injury, or if you can’t keep them from harm.",
+  "If you can keep them from harm for now, stay with them and get urgent advice today. For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000.",
+] as const;
 export const DISCLOSURE_STEPS = [
-  "If someone is in danger now, call 999 first. Otherwise, let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger.",
-  "Don’t investigate or confront anyone, and don’t promise to keep it secret. Don’t view, ask to see, save, screenshot, copy or forward any pictures or videos. Tell them who you’ll tell and what happens next.",
-  "If you suspect abuse, contact your local children’s services (in Scotland, your council’s social work service; in Northern Ireland, the Gateway team at your local Health and Social Care Trust) or the police on 101. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
-  "Afterwards, write down what they said, in their words, and when.",
+  "Let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger. Don’t investigate or confront anyone, and don’t promise to keep it secret. Tell them who you’ll tell and what happens next.",
+  "Don’t open, view, ask to see, save, screenshot, copy, download or forward any pictures or videos.",
+  "If they’re frightened of you, or of someone at home or school, help them reach another adult they trust, or Childline. Don’t tell the person they fear.",
+  "If a child may be unsafe, don’t wait for a helpline to open. Call the police on 101, or contact children’s social services where the child lives. In Scotland, that’s the council’s social work service. In Northern Ireland, that’s the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times.",
+  "For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
+  "Children and young people under 19 can call Childline free, any time, on 0800 1111.",
+  "Afterwards, write down what they said, in their words, and when. Keep the note where the person you’re worried about can’t find it: not on a shared device or account, and not on the family sheet.",
 ] as const;
 
 /** Printed address for the emergency signpost, readable offline. */
@@ -89,8 +101,8 @@ export const EMERGENCY_ADDRESS = "keepwise.uk/emergency";
 export function helpSpeech(): string {
   return [
     "Help now.", ...HELP_URGENT, "What happened?", ...HELP_SECTIONS.flatMap(section => [`${section.heading}.`, ...section.lines]), PRETEND_NUMBERS,
-    `For the adult: if a child tells you something worrying, stop the activity and say, “${DISCLOSURE_SAY}”`, ...DISCLOSURE_STEPS,
-    "More on what to do now, including pressure or threats: keepwise dot UK slash emergency.",
+    "For the adult: if a child tells you something worrying.", ...DISCLOSURE_FIRST, `Stop the activity and say: “${DISCLOSURE_SAY}”`, ...DISCLOSURE_STEPS,
+    "See what to do next, including pressure or threats: keepwise dot UK slash emergency.",
   ].join(" ");
 }
 
@@ -142,11 +154,11 @@ export function HelpStrip({ id, className, headingClass, onHear, brief = false, 
         );
       })}
       <p>{PRETEND_NUMBERS}</p>
-      <p>
-        <strong>For the adult:</strong> if a child tells you something worrying, stop the activity and say, &ldquo;{DISCLOSURE_SAY}&rdquo;
-      </p>
+      <p><strong>For the adult: if a child tells you something worrying</strong></p>
+      {DISCLOSURE_FIRST.map(line => <p key={line}>{line}</p>)}
+      <p>Stop the activity and say: &ldquo;{DISCLOSURE_SAY}&rdquo;</p>
       {DISCLOSURE_STEPS.map(line => <p key={line}>{line}</p>)}
-      <p>More on what to do now, including pressure or threats: <a href="/emergency">{EMERGENCY_ADDRESS}</a></p>
+      <p>See what to do next, including pressure or threats: <a href="/emergency">{EMERGENCY_ADDRESS}</a></p>
     </aside>
   );
 }

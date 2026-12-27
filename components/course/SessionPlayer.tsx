@@ -1,6 +1,6 @@
 "use client";
 
-import { Disclosure } from "./Disclosure";
+import { Disclosure, StartLine } from "./Disclosure";
 import { localVoice } from "./voice";
 import { HelpStrip, helpSpeech } from "./help";
 import React, { useEffect, useRef, useState } from "react";
@@ -82,7 +82,7 @@ export function stepSpeech(step: Step, revealed: boolean, feedback?: string, con
     if (step.cards) parts.push(...step.cards.map((c) => `${c.from}: ${c.text}`));
     parts.push("What do you do?", ...step.options.map((o) => `${playerLabel(o)}.`));
   }
-  if (step.kind === "phrase") parts.push(step.lead, `Made up. ${step.whole}`, "Choices:", ...step.options.map((o) => o.label));
+  if (step.kind === "phrase") parts.push(step.lead, `Made up. ${step.whole}`, "Choices:", ...step.options.map((o, i) => `Choice ${i + 1}: ${o.label}`));
   if (step.kind === "contacts") parts.push(step.lead, ...(step.known ? [step.known] : []), "Contacts:", ...step.contacts.map((o) => `${playerLabel(o)}.`));
   if (step.kind === "say") parts.push(step.prompt, ...(revealed ? [...(step.clue ? [step.clue] : []), ...step.example] : []));
   if (step.kind === "plan") {
@@ -413,7 +413,7 @@ export function SessionPlayer({
             Choose a different age route
           </button>
         ) : !offersSample && (
-          <p className={styles.text}>Pick the route that fits the youngest person taking part. You can switch at any time.</p>
+          <p className={styles.text}>Pick the route that fits the youngest person taking part. You can switch routes. Switching starts this session again and clears this round’s answers. Finished sessions stay marked.</p>
         )}
         {!showAgesFirst && guidance}
         {practiceOffer}
@@ -436,15 +436,14 @@ export function SessionPlayer({
         </ul>
         {showAgesFirst && guidance}
         <div className={styles.before}>
+          <StartLine />
           {offersSample && (
-            <p>Let the youngest player choose first, then talk it through together. You can switch routes at any time.</p>
+            <p>Let the youngest player choose first, then talk it through together. You can switch routes, but switching starts this session again.</p>
           )}
           <p>
             <strong>Before you start:</strong> any of you can skip a step or stop at any time. Every message is made up. If they get stuck, ask what changed. Offer to show one example, take a break or stop.
           </p>
-          <p>
-            <Disclosure numberClass={styles.nowrap} />
-          </p>
+          <Disclosure numberClass={styles.nowrap} />
           <HelpStrip className={styles.help} brief onHear={reading.available ? (text, index) => { setHelpSection(index); reading.play(text, true); } : undefined}
             activeSection={reading.active ? helpSection : undefined}
             controls={<>

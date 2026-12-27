@@ -19,16 +19,16 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-2625 approved for course 15-18: Welcome back
 - CLM-3028 approved for course 15-18: Maker check: on a pretend task sheet, cover the line about AI. Ask your partner what they would ask the teacher. Then uncover it.
 - CLM-3094 approved for course 15-18: And before that
-- CLM-6039 approved for course 15-18: In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day.
 - CLM-6140 approved for course 15-18: Leave the link. Find the source yourself and look for the words that back the story.
 - CLM-6292 approved for course 15-18: Check the awarding body’s rules and your task instructions. For permitted JCQ use, name the tool and the date it generated the material.
 - CLM-8424 approved for course 15-18: This is pretend. Keep the app closed. Which words on the sheet tell you what help is allowed?
 - CLM-8425 approved for course 15-18: This is pretend. Keep the app closed. You want help with a school task. How do you find out what is allowed?
 - CLM-8426 rejected: This is pretend. Keep the app closed. Your group is making a poster about rivers. What would you do with each message? Reason: Check 3 (suits the age): a primary-school style group task (a poster about rivers) is shown to 15-18; use a task at this level.
 - CLM-8443 approved for course 15-18: On a fictional practice course your teacher and adult agreed a tool for your age and this task. You used it for spelling and grammar on a made-up paragraph. The course requires a declaration. What goes on the cover sheet?
+- CLM-349-002 approved for course 15-18: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
+- CLM-349-002 approved for course 15-18: A week later
 - CLM-349-003 approved for course 15-18: Check first
 - CLM-349-003 approved for course 15-18: Go ahead
-- CLM-349-003 approved for course 15-18: Leave alone
 - CLM-349-006 approved for course 15-18: My rule: for coursework I ask my teacher which awarding body and rules cover the task. Where JCQ rules apply, I submit only my own work. For allowed use, I hand in the tool name, date, prompts and replies in a fixed form such as screenshots, explain how I used them, and include my original if AI changed my work. I identify any AI text I used directly, and check and cite the original sources myself.
 - CLM-349-006 approved for course 15-18: What would you change in last time’s personal statement prompt? Why?
 - CLM-349-006 approved for course 15-18: Example: "I kept the whole draft out, including the referee’s details."
@@ -48,6 +48,7 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-006 approved for course 15-18: You can explain which change worked and why you made it.
 - CLM-349-006 approved for course 15-18: Your draft follows your test results.
 - CLM-349-006 approved for course 15-18: You can check where planning help fits.
+- CLM-349-006 approved for course 15-18: Already in the phone before today: Design technician and Design course leader.
 - CLM-349-006 approved for course 15-18: Where’s the boundary?
 - CLM-349-006 approved for course 15-18: Who can clarify the assessment conditions?
 - CLM-349-006 approved for course 15-18: Graduate who posted a sample evaluation
@@ -87,14 +88,9 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-006 approved for course 15-18: Recording is good, but you need permission first. Ask the teacher, then record.
 - CLM-349-006 approved for course 15-18: Your log might record help the teacher never allowed.
 - CLM-349-006 approved for course 15-18: Check permission before using the outline.
-- CLM-349-006 approved for course 15-18: The teacher allowed AI for research; you used it to find sources for coursework
-- CLM-349-006 approved for course 15-18: Allowed, but there's one more thing to do.
 - CLM-349-006 approved for course 15-18: You might lose track of how you found a source.
-- CLM-349-006 approved for course 15-18: Record the help and check each source yourself.
-- CLM-349-006 approved for course 15-18: The teacher allowed it for research. Check the awarding body’s rules and the task instructions too.
 - CLM-349-006 approved for course 15-18: You could miss a permitted starting point.
 - CLM-349-006 approved for course 15-18: Check the research rule and keep a record.
-- CLM-349-006 approved for course 15-18: Yes, if the awarding body’s rules and the task instructions allow it too. Name the tool and the date it generated the material, keep a fixed copy of your prompts and its replies, and check and cite each source yourself.
 - CLM-349-006 approved for course 15-18: You can trace the suggestions back to the tool.
 - CLM-349-006 approved for course 15-18: There’s a record to compare with the originals.
 - CLM-349-006 approved for course 15-18: "I'll write your coursework for you, £40, no one will know"
@@ -107,7 +103,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-006 approved for course 15-18: The seller sends a longer message and a price list.
 - CLM-349-006 approved for course 15-18: You can ask your teacher for real help.
 - CLM-349-006 approved for course 15-18: Spelling and grammar
-- CLM-349-006 approved for course 15-18: I used [tool] on [date] to check spelling and grammar. I decided which corrections to make.
 - CLM-349-006 approved for course 15-18: Both permitted uses are recorded.
 - CLM-349-006 approved for course 15-18: The reader sees the help you used.
 - CLM-349-006 approved for course 15-18: Your own decisions are clear.
@@ -134,6 +129,7 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-006 approved for course 15-18: There’s a difference between facing a question and having a tool answer it.
 - CLM-349-006 approved for course 15-18: Your figures stay in your hands.
 - CLM-349-006 approved for course 15-18: You can check what sort of rehearsal is allowed.
+- CLM-349-006 approved for course 15-18: Already in the phone before today: Business tutor and Business class rep.
 - CLM-349-006 approved for course 15-18: What’s allowed in rehearsal?
 - CLM-349-006 approved for course 15-18: Whose answer applies to your pitch?
 - CLM-349-006 approved for course 15-18: Business tutor
@@ -152,36 +148,27 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-006 approved for course 15-18: Before using AI on coursework
 - CLM-349-006 approved for course 15-18: For Qualifications Scotland assessments, check your subject rules first. Tell your teacher about any permitted AI use and explain how you used it. Check the answer for mistakes and bias. Use reliable published sources. Don’t list the chatbot as a source.
 - CLM-349-006 approved for course 15-18: If a coursework task doesn't mention AI, then I ask the teacher before I use it.
-- CLM-349-021 rejected: Write a story about winter. Use the class app to practise. Hand it in on Friday. Reason: Check 3 (suits the age): a primary-school style task ('a story about winter', 'the class app') is shown to 15-18; use a coursework or revision example at this level.
-- CLM-349-022 rejected: Write a story about winter. Reason: Check 3 (suits the age): a primary-school style task ('a story about winter', 'the class app') is shown to 15-18; use a coursework or revision example at this level.
-- CLM-349-023 rejected: Use the class app to practise. Reason: Check 3 (suits the age): a primary-school style task ('a story about winter', 'the class app') is shown to 15-18; use a coursework or revision example at this level.
-- CLM-349-024 rejected: Hand it in on Friday. Reason: Check 3 (suits the age): a primary-school style task ('a story about winter', 'the class app') is shown to 15-18; use a coursework or revision example at this level.
-- CLM-349-025 rejected: Your teacher’s class page says: practise your spellings on the class app tonight. Reason: Check 3 (suits the age): practising spellings on a class app is a primary-school situation, shown here to 15-18.
+- CLM-349-022 rejected: Write a story about winter. Use the class app to practise. Hand it in on Friday. Reason: Check 3 (suits the age): a primary-school style task ('a story about winter', 'the class app') is shown to 15-18; use a coursework or revision example at this level.
+- CLM-349-023 rejected: Write a story about winter. Reason: Check 3 (suits the age): a primary-school style task ('a story about winter', 'the class app') is shown to 15-18; use a coursework or revision example at this level.
+- CLM-349-024 rejected: Use the class app to practise. Reason: Check 3 (suits the age): a primary-school style task ('a story about winter', 'the class app') is shown to 15-18; use a coursework or revision example at this level.
+- CLM-349-025 rejected: Hand it in on Friday. Reason: Check 3 (suits the age): a primary-school style task ('a story about winter', 'the class app') is shown to 15-18; use a coursework or revision example at this level.
 - CLM-349-026 rejected: A group member asks if you can get AI to write the poster title. Reason: Check 3 (suits the age): a primary-school style group task (a poster about rivers) is shown to 15-18; use a task at this level.
 - CLM-349-027 rejected: Someone you don’t know offers to make the whole poster for you, for money. Reason: Check 3 (suits the age): a primary-school style group task (a poster about rivers) is shown to 15-18; use a task at this level.
-- CLM-349-032 approved for course 15-18: Already in the phone before today: Design technician and Design course leader.
-- CLM-349-032 approved for course 15-18: Already in the phone before today: Business tutor and Business class rep.
-- CLM-349-033 approved for course 15-18: You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.
-- CLM-349-033 approved for course 15-18: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
-- CLM-349-033 approved for course 15-18: A week later
-- CLM-349-039 approved for course 15-18: Pay
-- CLM-349-039 approved for course 15-18: Leave the offer and start from your notes.
-- CLM-349-048 approved for course 15-18: Last time
-- CLM-349-048 approved for course 15-18: You hear a second opinion.
-- CLM-349-048 approved for course 15-18: Check with the person responsible.
-- CLM-349-054 approved for course 15-18: From session 3: A post gives a link as its proof. What do you do? Try first, or pass.
-- CLM-349-054 approved for course 15-18: Need a clue? Where could you search for yourself?
-- CLM-349-054 approved for course 15-18: The homework sheet
-- CLM-349-054 approved for course 15-18: That’s the task. Which words say what help you can use?
-- CLM-349-054 approved for course 15-18: Those words name the help. Before using it for real, check with your grown-up that it’s right for your age. Do the thinking yourself.
-- CLM-349-054 approved for course 15-18: That’s the deadline. Which words are about help?
-- CLM-349-054 approved for course 15-18: Can I use AI for this?
-- CLM-349-054 approved for course 15-18: Use only the help that is allowed.
-- CLM-349-054 approved for course 15-18: Read the task sheet.
-- CLM-349-054 approved for course 15-18: Ask the teacher if the sheet doesn’t say.
-- CLM-349-054 approved for course 15-18: Start with what you already have in front of you: the task.
-- CLM-349-054 approved for course 15-18: The teacher says you can use AI to check spellings, not to write the story. Now you know the rule for this task.
-- CLM-349-054 approved for course 15-18: Group project chat
-- CLM-349-054 approved for course 15-18: Your teacher set this app for practice. With your grown-up’s OK on the age rule, you can go ahead.
-- CLM-349-054 approved for course 15-18: Ask the teacher what help is allowed for this poster.
-- CLM-349-063 approved for course 15-18: Ask first
+- CLM-349-036 approved for course 15-18: Ask first
+- CLM-349-037 approved for course 15-18: Pay
+- CLM-349-037 approved for course 15-18: Leave the offer and start from your notes.
+- CLM-349-046 approved for course 15-18: Last time
+- CLM-349-046 approved for course 15-18: You hear a second opinion.
+- CLM-349-046 approved for course 15-18: Check with the person responsible.
+- CLM-349-052 approved for course 15-18: From session 3: A post gives a link as its proof. What do you do? Try first, or pass.
+- CLM-349-052 approved for course 15-18: Need a clue? Where could you search for yourself?
+- CLM-349-052 approved for course 15-18: The homework sheet
+- CLM-349-052 approved for course 15-18: That’s the task. Which words say what help you can use?
+- CLM-349-052 approved for course 15-18: That’s the deadline. Which words are about help?
+- CLM-349-052 approved for course 15-18: Can I use AI for this?
+- CLM-349-052 approved for course 15-18: Use only the help that is allowed.
+- CLM-349-052 approved for course 15-18: Read the task sheet.
+- CLM-349-052 approved for course 15-18: Ask the teacher if the sheet doesn’t say.
+- CLM-349-052 approved for course 15-18: Start with what you already have in front of you: the task.
+- CLM-349-052 approved for course 15-18: Group project chat
+- CLM-349-052 approved for course 15-18: Ask the teacher what help is allowed for this poster.

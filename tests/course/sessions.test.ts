@@ -20,12 +20,15 @@ describe("every course session", () => {
     const scenes = Object.values(ALL).flatMap(routes => routes.flatMap(route =>
       route.steps.flatMap(step => step.kind === "contacts" && !step.standalone ? [step.known] : [])
     ));
-    // CLM-2628 holds the scenes. Scenes reviewed for only some ages sit in claims split from it, one set of ages each (22 Dec 2026).
-    const held = claims.filter(claim => claim.id === "CLM-2628" || String(claim.evidence ?? "").startsWith("Lines from CLM-2628 "));
+    // CLM-2628 holds the scenes. Scenes reviewed for only some ages sit in claims split by age, one set of ages each
+    // (22 Dec 2026); after the 27 Dec rebuild those claims are grouped by session, so look for every claim that holds a scene.
     expect(claims.find(claim => claim.id === "CLM-2628")?.scenes?.length).toBeGreaterThan(0);
-    for (const claim of held) expect(claim.status).toBe("pending-ben");
-    const words = held.flatMap(claim => [claim.wording, ...(claim.lines ?? []), ...(claim.scenes ?? [])]);
-    for (const scene of scenes) expect(words, scene).toContain(scene);
+    const holds = (claim: (typeof claims)[number], scene?: string) => ([claim.wording, ...(claim.lines ?? []), ...(claim.scenes ?? [])] as (string | undefined)[]).includes(scene);
+    for (const scene of scenes) {
+      const held = claims.filter(claim => holds(claim, scene));
+      expect(held.length, scene).toBeGreaterThan(0);
+      for (const claim of held) expect(claim.status, scene).toBe("pending-ben");
+    }
   });
 
   it.each(COURSE_SESSIONS)("puts the scene immediately before each neutral contact list in script $number", ({ number, id }) => {

@@ -40,7 +40,7 @@ the opening case and choose a contact before asking the one question for their r
 
 - A · Try again — “Zoom in to see if the bubbles look real” Even a tidy edit can look real. Who could show us the picture before any changes?
 - A · Continue — “Ask the photographer to show the original picture” The original shows an empty playground. We can label the bubbles as an edit.
-- A · Think again — “Ask the newsletter readers whether they saw bubbles that day” Readers might remember, but they can only tell us what they think. Who could show us the picture before any changes?
+- A · Think again — “Ask the newsletter readers whether they saw bubbles that day” Someone who was there might remember the bubbles. That still wouldn’t tell us whether this picture was changed. Who could show us the original?
 - B · Adult, ask once. What would you tell someone who thinks the mural is finished?
 - C · Adult, ask once. What would a buyer need to know about the edit?
 

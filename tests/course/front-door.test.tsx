@@ -248,7 +248,7 @@ describe("opening Help now speech (Astra round 6, finding 3)", () => {
     page.click("Stop");
     expect(speech.cancel).toHaveBeenCalled();
     page.click(": Money</span>");
-    expect(speech.speak.mock.calls[1][0].text).toMatch(/^Money\. Sent money, approved a payment/);
+    expect(speech.speak.mock.calls[1][0].text).toMatch(/^Money\. Still on a suspicious call\? Hang up\./);
   });
 });
 
@@ -510,7 +510,7 @@ describe("course front door", () => {
     const done: Record<string, string> = { [COURSE_SESSIONS[0].id]: "2026-12-13" };
     const page = mount(CoursePath, "", done);
     const start = page.html().split("</section>")[0];
-    expect(start).toContain("What happened?");
+    expect(start).toContain("What would you like to practise?");
     expect(start).toContain('href="/emergency"');
     expect(start.match(/href="\/course\/[^"]+"/g)).toEqual(['href="/course/ai-writes-it-doesnt-know"']);
     expect(start).not.toContain("/guides/");
@@ -559,7 +559,7 @@ describe("course front door", () => {
     const before = page.html();
     expect(before).toContain("Alongside · Step 2");
     expect(before).toContain('aria-pressed="true"');
-    expect(before).toContain("That works");
+    expect(before).toContain("he might help you check");
     page.click("Change route or restart");
     expect(page.html()).toContain("Your answers will clear");
     expect(page.html()).toContain("stay ticked");

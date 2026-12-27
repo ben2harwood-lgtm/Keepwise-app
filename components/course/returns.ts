@@ -15,7 +15,7 @@ type Recall = { session: number; prompt: string; clue: string; answer: string; o
 // The clue comes before the reveal; the answer is shown on request and in the adult key (Astra round 6, addendum 17).
 const EARLIER: Record<number, Recall> = {
   3: { session: 1, prompt: "A message asks for money, a code or a password, and gives a deadline. What do you do?", clue: "Which number would you trust?",
-    answer: "Leave the message and tell an adult you trust. Check with the person on a number you already have, or face to face. Don’t use a number or link the message gives." },
+    answer: "Don’t send money or share a password or code. Tell an adult you trust. Check using a number you already know, or ask the person if you’re already together. Don’t use the message’s link or number." },
   4: { session: 2, prompt: "A chatbot gives you a fact and names a book. What do you do before you use the fact?", clue: "Who wrote the book?",
     answer: "Find the page. Which words support the fact? Who wrote it and how do they know? Leave it out if you can’t check." },
   5: { session: 3, prompt: "A post gives a link as its proof. What do you do?", clue: "Where could you search for yourself?",
@@ -23,7 +23,7 @@ const EARLIER: Record<number, Recall> = {
   6: { session: 4, prompt: "An AI app asks for something private. What do you do?", clue: "What could go in its place?",
     answer: "Leave it out, or use a blank. Never make up a birthday or age: ask your adult, or don’t use the tool." },
   7: { session: 5, prompt: "Before you use AI for schoolwork, what do you check?", clue: "Who sets the rule for this task?",
-    answer: "What the teacher allows for this exact task. Do the work yourself and say how you used any tool.",
+    answer: "Check what your teacher allows for this task and whether the tool is allowed for your age. Check any permission you need with your adult. Do your own work and say how you used the tool.",
     older: "For assessed work, ask which awarding body’s rules apply. Submit your own work. If AI is allowed, check what to keep and how to acknowledge it." },
   8: { session: 6, prompt: "A picture might have been changed. What do you do before you share it?", clue: "Where else could you look?",
     answer: "Hold it. Check somewhere else first, such as the original source. Still can’t tell? Don’t share it." },
@@ -129,7 +129,7 @@ const COMPARE: Partial<Record<Route["id"], Step[]>> = {
       kind: "choice", ...help.source, title: "Who runs the festival?", lead: COMPARE_SOURCE, message: FEST_POST, cards: FEST,
       options: [
         ok("The organiser’s own site", "Yes. The organiser says only the late-night stage is cancelled. Tell someone with a Saturday ticket that Saturday goes ahead, and point them to the organiser’s page. Late-night stage tickets are the exception.",
-          ["Saturday ticket holders keep their plans.", "The “refunds today only” rumour stops with you."]),
+          ["People going to the other Saturday shows keep their plans for now.", "The “refunds today only” rumour stops with you."]),
         hmm("The fan forum", "It repeats the post. Who runs the festival?",
           ["The rumour appears again.", "Look for the organiser’s own page."]),
         hmm("The local paper", "Check the date. Which result is today’s update from the organiser?",
@@ -145,13 +145,13 @@ const COMPARE: Partial<Record<Route["id"], Step[]>> = {
         ok("Tell friends Saturday is off and ticket holders get an email about refunds", "Yes. Same source, newer update. The notice doesn’t say who pays, how or by when. Use your original booking details to check with the official seller. Leave unexpected refund links alone.",
           ["Friends stay home.", "They check refunds through their own booking."]),
         hmm("Share the screenshot now, since it turned out right", "The screenshot said refunds today only. The notice gives no deadline. What does the notice actually say about refunds?",
-          ["The made-up deadline spreads again.", "Point friends to the organiser’s notice instead."]),
+          ["The unconfirmed refund deadline spreads again.", "Point friends to the organiser’s notice instead."]),
       ],
     },
   ],
 };
 
-export const SEVEN_DAY_END = "In about seven days, open the “Seven days later” page from the paper version together. It’s a new case. We don’t save your practice answers. If you mark this session finished, this browser keeps the session and day.";
+export const SEVEN_DAY_END = "In about seven days, try the “Seven days later” question together. You can print it now from the paper version and keep it face down until then. It’s a different practice case. We don’t save your practice answers. Keeping track of the course is optional. If you choose it, this browser remembers which sessions are finished and the day. Anyone using this browser may see that. You can remove it on the course page.";
 export const SEVEN_DAY_INTRO = "Keep this page aside. Open it together in about seven days. It’s a new case. Don’t look back at the session first. Read it aloud or silently. The youngest player can point, answer or pass. Keep your answers private. You don’t need to send them anywhere.";
 
 export function sevenDayEnabled() {

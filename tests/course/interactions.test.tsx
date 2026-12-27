@@ -140,11 +140,11 @@ it("checks only complete attempts, reads changes in order and allows repairs wit
   draft = [];
   feedback = undefined;
   const choose = (i: number, action: string) => controls(sort).filter(b => b.props.children === action)[i].props.onClick();
-  choose(2, "Leave alone");
+  choose(2, "Don’t reply. Get help.");
   expect(controls(sort).at(-1)?.props.disabled).toBe(true);
-  expect(stepSpeech(sort, false, undefined, draft)).toContain("Chosen. Leave alone");
-  choose(0, "Leave alone");
-  choose(1, "Leave alone");
+  expect(stepSpeech(sort, false, undefined, draft)).toContain("Chosen. Don’t reply. Get help.");
+  choose(0, "Don’t reply. Get help.");
+  choose(1, "Don’t reply. Get help.");
   controls(sort).at(-1)?.props.onClick();
   expect(feedback).toMatchObject({ outcome: "stay" });
   sort.messages.forEach((m, i) => choose(i, m.action));

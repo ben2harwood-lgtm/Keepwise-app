@@ -47,6 +47,6 @@ describe("two sittings for every route, on by default (Ben, 21 Dec 2026)", () =>
     expect(html).toContain(PAUSE_TITLE);
     expect(html).toContain("Start part two</button>");
     const pause = twoPartRoutes(routes, routine)[0].steps.find((s) => s.title === PAUSE_TITLE)!;
-    expect(stepSpeech(pause, false)).toContain("We don’t save your practice answers");
+    expect(stepSpeech(pause, false)).toContain("We don’t keep your practice answers");
   });
 });

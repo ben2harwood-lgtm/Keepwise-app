@@ -25,7 +25,7 @@ function pause(): Step {
     title: PAUSE_TITLE,
     paperTitle: PAUSE_PAPER_TITLE,
     body: [
-      "You can stop here and finish later today or another day. We don’t save your practice answers, so there is nothing to lose.",
+      "You can stop here and finish later today or another day. On screen, open this session, choose the same age route and select Start part two. On paper, carry on from this page. We don’t keep your practice answers, and you don’t need them to carry on. A shared device may show that you visited this page.",
       "When you come back, the second half starts with one question about the first half.",
     ],
   };

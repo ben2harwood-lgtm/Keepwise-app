@@ -45,6 +45,7 @@ it("matches registered core and full drafts in both directions and keeps all pen
   }
   // The 20 exemplar claims. This PR's per-age course claims (CLM-349-NNN) can also cite the file for one of their lines.
   expect(claims.filter(c => c.sources.includes("components/course/exemplar-steps.ts") && !c.id.startsWith("CLM-349-"))).toHaveLength(20);
-  for (const c of claims.filter(c => c.owner === "KW-EDU-Course")) expect(c.status).toBe("pending-ben");
+  // Withdrawn claims never show (claims replaced after the 26 Dec outside check); everything else stays held.
+  for (const c of claims.filter(c => c.owner === "KW-EDU-Course")) expect(c.status, c.id).toMatch(/^(pending-ben|withdrawn)$/);
   expect(readFileSync("scripts/study/study.env","utf8")).toMatch(/^NEXT_PUBLIC_COURSE_FULL=1$/m);
 },30000);

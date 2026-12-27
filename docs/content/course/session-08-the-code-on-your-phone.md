@@ -157,9 +157,9 @@ Pretend a week has passed. Your grown-up has a finger over the link. What do you
 >
 > Your crown is overdue. Pay the extra hire fee here today.
 
-- “Open it to see the bill.”
-- “Wait a few days and see.”
-- “Hang on, leave it alone.”
+- “Open it to see what the bill says.”
+- “Wait a few days and see what happens.”
+- “Don’t tap it. Let’s ask the shop.”
 
 **After the choice.** Let the child try again if needed. Your grown-up puts the phone down. What could they do about the crown?
 

@@ -62,7 +62,7 @@ export function PrintSession({ separateKeys = false }: { separateKeys?: boolean 
   );
 }
 
-export const SEVEN_DAY_PRINT_NOTE = "Adult, print the seven-day question without opening it. Keep the separate key and help sheet with it. Open the question together next week.";
+export const SEVEN_DAY_PRINT_NOTE = "For next week, print the separate question and adult answers now. Keep the question face down with the help sheet. Open it together next week.";
 
 /** Prints the seven-day question with the help sheet, or its key on its own (Astra round 7, finding 12). */
 export function PrintLater() {
@@ -73,7 +73,7 @@ export function PrintLater() {
         Print the seven-day question
       </button>{" "}
       <button type="button" className="button button-secondary" onClick={() => printWith("data-print-later-key", LATER)}>
-        Print the seven-day key
+        Print next week’s adult answers
       </button>
     </>
   );

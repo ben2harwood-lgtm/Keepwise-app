@@ -40,7 +40,7 @@ describe("mixed review", () => {
 describe("practice cases", () => {
   // The ordinary update and the genuine request both need a way through.
   const rounds = [
-    { number: 3, answers: ["Say thanks", "Write about the blue pot only", "Ask Mum to call", "Tell Gran when I can help", "Leave the code alone"] },
+    { number: 3, answers: ["Say thanks", "Write about the blue pot only", "Ask Mum to call", "Tell Gran when I can help", "Keep it private and tell a trusted adult"] },
     { number: 6, answers: ["Skip those boxes", "Keep Friday", "Keep my login private", "Ask a question", "Wait and call Noor"] },
     { number: 9, answers: ["Leave the link", "Reply about the milk", "Leave the post unshared", "Keep my address private", "Take note"] },
   ];

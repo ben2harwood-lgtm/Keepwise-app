@@ -37,12 +37,13 @@ describe("Help now on screen and on paper (Astra round 7, finding 21)", () => {
     expect(html).not.toContain("Hear this section");
   });
 
-  it("gives one first action per Help now heading at the end of a session, disconnect first", () => {
+  it("gives 999 first, then one first action per Help now heading at the end of a session, disconnect first", () => {
     for (const steps of [FIRST_STEPS, FIRST_STEPS_YOUNG]) {
-      expect(steps).toHaveLength(HELP_SECTIONS.length + 1);
-      expect(steps[1]).toMatch(/disconnect/);
-      expect(steps[2]).toMatch(/bank/);
-      expect(steps[0]).toMatch(/Help now has the rest/);
+      expect(steps).toHaveLength(HELP_SECTIONS.length + 2);
+      expect(steps[0]).toBe("If anyone is in immediate danger or someone is threatening violence, call 999 now.");
+      expect(steps[1]).toMatch(/Help now has the rest/);
+      expect(steps[2]).toMatch(/disconnect/);
+      expect(steps[3]).toMatch(/bank/);
     }
   });
 });

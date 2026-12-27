@@ -29,7 +29,7 @@ interface StepHelp {
 // for example a real organisation's facts given in summary.
 export const madeUpLabel = (from: string) => (/\((?:made up|real\b)[^)]*\)/.test(from) ? from : `${from} (made up)`);
 
-export const SORT_ACTIONS = ["Go ahead", "Check first", "Leave alone"] as const;
+export const SORT_ACTIONS = ["Go ahead", "Check first", "Don’t reply. Get help."] as const;
 export type SortMessage = { text: string; action: typeof SORT_ACTIONS[number]; why: string };
 
 export type Step =

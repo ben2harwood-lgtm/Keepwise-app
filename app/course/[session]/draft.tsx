@@ -70,9 +70,7 @@ export default async function CourseSessionPage({ params }: { params: Promise<{ 
             <h2 id="for-adults" className={styles.panelTitle}>For the adult running it</h2>
             <div className={styles.panelBody}>
               <p>Every case here is made up. Any of you can skip a step or stop at any time.</p>
-              <p>
-                <Disclosure numberClass={styles.number} />
-              </p>
+              <Disclosure numberClass={styles.number} />
               <HelpVoice id="help-now" />
             </div>
           </section>

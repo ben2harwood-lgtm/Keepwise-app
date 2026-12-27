@@ -55,7 +55,7 @@ it("keeps days, scheduled service and reported outcomes qualified", () => {
 it("keeps the class photo in place and distinguishes an event from clip integrity", () => {
   expect(data(6)).toContain("Leave the class photo on the school page.");
   expect(data(6)).toContain("I can’t tell whether this clip was edited.");
-  expect(data(6)).toContain("Don’t upload a private picture");
+  expect(data(6)).toContain("Don’t upload anything");
 });
 it("uses mock bank and code cards with recovery and a changed initiator", () => {
   expect(data(1)).toContain("Practice bank card · 03069 990003 · pretend only");
@@ -111,11 +111,11 @@ it("starts every ordering task in a wrong order, so checking untouched cards nev
   expect(check).toHaveBeenCalledWith(expect.objectContaining({outcome:"stay"}));
   const sort = extra(9).find(s => s.kind === "sort")!;
   if (sort.kind !== "sort") throw Error();
-  expect(sort.messages.filter(m => m.action === "Leave alone").length).toBeGreaterThan(1);
+  expect(sort.messages.filter(m => m.action === "Don’t reply. Get help.").length).toBeGreaterThan(1);
 });
 
 it("varies genuine controls, keeps every numbered scene and treats clicking as risky", () => {
-  const controls = ["Thursday training","Put my script","Reply “Thanks”"];
+  const controls = ["matches the timetable","Put my script","Reply “Thanks”"];
   const positions = routes[9].map((r,i) => {
     const cases = r.steps.filter((s):s is Extract<Step,{kind:"choice"}> => s.kind === "choice" && /^Case \d/.test(s.title));
     expect(cases).toHaveLength(9);

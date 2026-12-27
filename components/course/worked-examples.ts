@@ -17,8 +17,8 @@ const openings: Record<number, Opening> = {
     model: "A voice note sounds like my cousin. It asks for a photo of my door key. I leave the message alone and ring my cousin on the number I already had. She says she never asked. The photo stays with me.",
     lead: "A message says it’s from our dog walker and asks for the gate code. I haven’t replied. Which number should I use to check?",
     options: [
-      retry("The number at the end of the message", "That number came with the message. Which number did we already have for the dog walker?", ["The sender answers again.", "Pause and try another way."]),
-      hmm("Look the dog walker up online and ring the number on their website", "A website number can be right, but we don’t know it’s the dog walker’s. Which number did we already have before the message?", ["You find several similar names.", "Try the decision again."]),
+      { ...retry("The number at the end of the message", "That number came with the message. Which number did we already have for the dog walker?", ["The sender answers again.", "Pause and try another way."]), repair: "Already shared a key photo or gate code? Tell a grown-up you trust now so they can check who can get in." },
+      { ...hmm("Look the dog walker up online and ring the number on their website", "A website number can be right, but we don’t know it’s the dog walker’s. Which number did we already have before the message?", ["You find several similar names.", "Try the decision again."]), repair: "Already shared a key photo or gate code? Tell a grown-up you trust now so they can check who can get in." },
       ok("The dog walker’s number in our address book", "We had that number before the message arrived. We can ask about the walk and keep the code private. Shared a key photo or gate code? Tell a grown-up you trust straight away so they can check who can get in.", ["The walker can check the request.", "Explain what made the difference."]),
     ],
     alongside: "Adult, ask once. What would you do if the first person you rang didn’t answer?",
@@ -52,7 +52,7 @@ const openings: Record<number, Opening> = {
     options: [
       ok("A made-up shop with a stripy roof", "The stripes give us a design without telling anyone where we live.", ["The shop stays imaginary.", "Explain what made the difference."]),
       retry("Our street name and house number", "Those details point to our home. What could we invent for the picture?", ["Your address goes to the drawing tool.", "Pause and try another way."]),
-      hmm("A drawing of our own street with the house number left off", "Leaving the number off helps, but a drawing of our street still points to our home. What could we invent instead?", ["Neighbours could recognise the street.", "Try the decision again."]),
+      hmm("A drawing of our own street with the house number left off", "Leaving the number off helps, but someone might recognise our street. What could we invent instead?", ["Neighbours could recognise the street.", "Try the decision again."]),
     ],
     alongside: "Adult, ask once. What could you describe without copying the chat?",
     "hard-cases": "Adult, ask once. How could you arrange a swap while keeping the rota at work?",
@@ -74,7 +74,7 @@ const openings: Record<number, Opening> = {
     options: [
       ok("Ask the photographer to show the original picture", "The original shows an empty playground. We can label the bubbles as an edit.", ["The original gives you a comparison.", "Explain what made the difference."]),
       retry("Zoom in to see if the bubbles look real", "Even a tidy edit can look real. Who could show us the picture before any changes?", ["A closer view still leaves doubts.", "Pause and try another way."]),
-      hmm("Ask the newsletter readers whether they saw bubbles that day", "Readers might remember, but they can only tell us what they think. Who could show us the picture before any changes?", ["Readers disagree.", "Try the decision again."]),
+      hmm("Ask the newsletter readers whether they saw bubbles that day", "Someone who was there might remember the bubbles. That still wouldn’t tell us whether this picture was changed. Who could show us the original?", ["Readers disagree.", "Try the decision again."]),
     ],
     alongside: "Adult, ask once. What would you tell someone who thinks the mural is finished?",
     "hard-cases": "Adult, ask once. What would a buyer need to know about the edit?",

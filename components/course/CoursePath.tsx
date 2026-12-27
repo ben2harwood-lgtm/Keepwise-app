@@ -19,8 +19,8 @@ const ageRoutes = [TOGETHER, ALONGSIDE, HARD_CASES];
 
 const situations = [
   { label: "A “Hi Mum” text", session: "the-voice-and-the-ask", guide: "hi-mum-texts", guideTitle: "“Hi Mum” texts" },
-  { label: "Someone asked for a WhatsApp code", session: "the-code-on-your-phone", guide: "whatsapp-settings", guideTitle: "WhatsApp settings" },
-  { label: "A chatbot asked about me", session: "what-never-goes-in", guide: "ai-chatbots", guideTitle: "AI chatbots" },
+  { label: "Someone asking for a WhatsApp code", session: "the-code-on-your-phone", guide: "whatsapp-settings", guideTitle: "WhatsApp settings" },
+  { label: "A chatbot asking about me", session: "what-never-goes-in", guide: "ai-chatbots", guideTitle: "AI chatbots" },
   { label: "AI and homework", session: "ai-and-schoolwork", guide: "ai-and-schoolwork", guideTitle: "AI and schoolwork" },
 ];
 
@@ -71,28 +71,28 @@ export function CoursePath() {
   return (
     <>
       <section className={`kw-glass no-print ${styles.panel}`} aria-labelledby="start-title">
+        <p className={styles.summary}>
+          If anyone is in immediate danger or someone is threatening violence, call 999 now. For other urgent help, <a href="/emergency">get help now</a>. You don’t need to share details.
+        </p>
         <nav className={styles.invitations} aria-label="Ways to start">
           <a href="#suggestion">Play a round together</a>
           <a href="#prediction">Parents, make a prediction</a>
           <a href="#rehearsal">Rehearse a reply</a>
         </nav>
         <h2 id="start-title" className={styles.title}>
-          <label htmlFor="situation">What happened?</label>
+          <label htmlFor="situation">What would you like to practise?</label>
         </h2>
         <select id="situation" className={styles.input} value={situationId} onChange={(event) => setSituationId(event.target.value)}>
           <option value="">Just practising</option>
           {situations.map((item) => <option key={item.session} value={item.session}>{item.label}</option>)}
         </select>
-        <p className={styles.hint}>
-          You don’t need to share details. If anyone is in immediate danger, call 999. For other urgent help, <a href="/emergency">get help now</a>.
-        </p>
         <label className={styles.label} htmlFor="age-route">Age route for the youngest player</label>
         <select id="age-route" className={styles.input} value={ageRoute} onChange={(event) => setAgeRoute(event.target.value)}>
           <option value="">Choose later</option>
           {ageRoutes.map((item) => <option key={item.id} value={item.id}>{item.name} · {item.ages}</option>)}
         </select>
         <p className={styles.hint}>
-          Play with an adult. Switching routes during a session takes you back to step 1 of that session. You lose the answers from this round. Finished sessions stay ticked.
+          Play with an adult you trust. If you’re worried, tell an adult you trust. If they can’t help, or the worry is about the adult with you, tell another adult you trust. Switching routes during a session takes you back to step 1 of that session. You lose the answers from this round. Finished sessions stay ticked.
         </p>
         <div aria-live="polite" aria-atomic="true">
           {situation && (

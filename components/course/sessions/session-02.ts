@@ -102,12 +102,12 @@ export const ROUTES: readonly Route[] = [
         title: "A fact for the class fact wall",
         message: { from: "Chatbot", text: "An octopus has three hearts. Source: Sea Secrets Annual, volume 12, page 88." },
         cards: [
-          { from: "Aquarium fact sheet", text: "An octopus has three hearts: two pump blood to the gills and one pumps it around the body." },
+          { from: "Aquarium fact sheet (practice), from the octopus keeper", text: "I look after the aquarium’s octopuses and check their health. An octopus has three hearts: two pump blood to the gills and one pumps it around the body." },
           { from: "News story", text: "Ink the octopus amazed staff by squeezing out of his tank and escaping down a drainpipe to the sea." },
           { from: "Our bookshelf", text: "About twenty books. None of them is called Sea Secrets Annual." },
         ],
         options: [
-          no("Put it on the fact wall now", "We haven't found where it comes from yet.",
+          no("Put it on the fact wall now", "We haven't checked it yet. We haven't found the book. Which card could back it?",
             ["A classmate asks to borrow the annual.", "Take the note down until you find a source."]),
           hmm("Wait", "Waiting is fine. What could we look at to check it?",
             ["The wall stays blank.", "Try looking for hearts on the cards."]),
@@ -121,7 +121,7 @@ export const ROUTES: readonly Route[] = [
         title: "Which card says it?",
         lead: "Show the line that backs it. Who wrote it and how do they know?",
         cards: [
-          { from: "Aquarium fact sheet", text: "An octopus has three hearts: two pump blood to the gills and one pumps it around the body." },
+          { from: "Aquarium fact sheet (practice), from the octopus keeper", text: "I look after the aquarium’s octopuses and check their health. An octopus has three hearts: two pump blood to the gills and one pumps it around the body." },
           { from: "News story", text: "Ink the octopus amazed staff by squeezing out of his tank and escaping down a drainpipe to the sea." },
           { from: "Our bookshelf", text: "About twenty books. None of them is called Sea Secrets Annual." },
         ],
@@ -136,7 +136,7 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "read",
-        title: "Keep the fact, use the real source",
+        title: "Keep the fact. Name the sheet we checked.",
         body: [
           "The aquarium sheet says so. But we haven't found the book the chatbot named, so we use the aquarium sheet as our source instead.",
         ],
@@ -221,14 +221,14 @@ export const ROUTES: readonly Route[] = [
         kind: "choice",
         ...help.evidence,
         title: "A history briefing",
-        lead: "An AI wrote this for your homework. Decide first: what do you do with it?",
+        lead: "This is a practice draft an AI wrote. For real homework, write your own answer and cite a source you have actually read. Decide first: what do you do with this draft?",
         message: {
           from: "AI briefing",
           text: "Apollo 11 launched on July 20, 1969. The Eiffel Tower was dedicated on March 31, 1889. In a private diary, an engineer nicknamed the tower 'the iron rocket'.",
         },
         cards: [
           { from: "NASA (real dates, in summary)", text: "Apollo 11 launched on July 16, 1969. The lunar module landed on the Moon on July 20. The crew returned to Earth on July 24." },
-          { from: "Encyclopedia", text: "The Eiffel Tower was dedicated on March 31, 1889, for the 1889 World Fair." },
+          { from: "Practice Encyclopedia of Landmarks, entry “Eiffel Tower”", text: "The Eiffel Tower was dedicated on March 31, 1889, for the 1889 World Fair." },
         ],
         options: [
           ok("Check each sentence", "Good. One at a time.",
@@ -271,10 +271,10 @@ export const ROUTES: readonly Route[] = [
         kind: "choice",
         ...help.evidence,
         title: "Sentence 2: the Eiffel Tower, March 31, 1889",
-        cards: [{ from: "Encyclopedia", text: "The Eiffel Tower was dedicated on March 31, 1889, for the 1889 World Fair." }],
+        cards: [{ from: "Practice Encyclopedia of Landmarks, entry “Eiffel Tower”", text: "The Eiffel Tower was dedicated on March 31, 1889, for the 1889 World Fair." }],
         options: [
-          ok("Keep it, with a footnote to the encyclopedia", "Yes. The encyclopedia supports it.",
-            ["A reader can find the tower entry.", "The dates line up."]),
+          ok("Keep it, with a footnote to the encyclopedia entry", "Yes. The encyclopedia entry supports it.",
+            ["A reader can find the “Eiffel Tower” entry in the Practice Encyclopedia of Landmarks.", "The dates line up."]),
           hmm("Strike it out, since the AI got Apollo wrong", "The encyclopedia says the same date. This one is backed.",
             ["The briefing would lose a checked fact.", "Match the tower dates again."]),
           fine("Hold it until we have checked it another way", "That works. Which date does this card support?",
@@ -286,11 +286,11 @@ export const ROUTES: readonly Route[] = [
         ...help.source,
         title: "Sentence 3: the engineer's diary",
         options: [
-          hmm("Keep it, it sounds right", "Nothing in front of you mentions a diary.",
+          hmm("Keep it, it sounds right", "Only the chatbot mentions the diary. Neither source confirms the quotation.",
             ["The engineer might get credit for words nobody found.", "Set the quote aside."]),
           no("Find a source that sounds likely and cite that", "Don't invent a source.",
             ["A reader might search in vain.", "Remove the guessed credit and check the diary."]),
-          ok("Hold it: not checked yet", "Yes. Nothing reaches it, so it stays out until we find it somewhere we trust.",
+          ok("Hold it: not checked yet", "Yes. Neither source confirms the quotation, so leave it out until you find a trustworthy record of those words.",
             ["The quotation stays in your notes.", "You can revisit it when you find the diary."]),
         ],
       },
@@ -306,8 +306,8 @@ export const ROUTES: readonly Route[] = [
         lead: "What can you keep, what do you correct, and what stays \"not checked yet\"?",
         options: [
           no("Keep it all as written, since most of it matches the card", "Check the architect against the museum card.",
-            ["The bakery might get the museum’s credit.", "Match each detail to a line in the source."]),
-          ok("Keep St Paul's, correct Newton to Wren, hold the rest", "Yes. The card backs one part and corrects another. The date and bakery aren't on it, so they wait until we find them somewhere we trust.",
+            ["Someone might think the museum checked the bakery claim too.", "Match each detail to a line in the source."]),
+          ok("Keep that old St Paul's was destroyed, say Wren designed the new cathedral, hold the rest", "Yes. The card says Wren designed it. It doesn't tell us who did the building work, when the fire started or where it began, so those wait until we find them somewhere we trust.",
             ["Your reader can check the cathedral and its architect.", "The other details wait."]),
           hmm("Throw it all out and ask the AI to write a new summary", "Some of it is backed by the card. Throwing out true things has a cost too.",
             ["A checked detail would vanish too.", "Keep what the museum actually backs."]),
@@ -371,7 +371,7 @@ export const ROUTES: readonly Route[] = [
         kind: "say",
         title: "Before we start",
         prompt: "From last time: a caller knows your name and the last four digits of your card. Why doesn't that prove who they are, and what do you do? Say it, point or write it. The adult listens.",
-        example: ["Example: \"Anyone can know a few details. I hang up and call the bank on a number I already have, from another phone, or after waiting at least 10 to 15 minutes.\""],
+        example: ["Example: \"Anyone can know a few details. I hang up and call the bank on the number on my card or statement, from another phone, or after waiting at least 10 to 15 minutes.\""],
       },
       {
         kind: "choice",

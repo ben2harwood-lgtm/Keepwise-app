@@ -94,7 +94,7 @@ export const ROUTES: readonly Route[] = [
         paperTitle: "Choose a place for each picture. Use the wall for a photo we can use, a label for a made or changed picture, or the tray if we need to check.",
         body: [
           "Computers can make pictures that look completely real. And real photos can look too good to be true.",
-          "So we don't decide by looking. We ask: who shared it first? Does anyone else we trust have it?",
+          "So we don't decide by looking. We ask: who shared it first? Did someone check it separately?",
           "Our class nature wall has empty frames. Let's decide where each picture goes.",
         ],
       },
@@ -174,13 +174,14 @@ export const ROUTES: readonly Route[] = [
         kind: "say",
         title: "Our hold rule",
         prompt: "Say it in your own words: \"If I can't tell if a picture is real, then I ____.\" Then teach it to your grown-up, as if they're the one learning it.",
-        example: ["Example: \"If I can't tell if a picture is real, then I hold it and ask who shared it first.\""],
+        example: ["Example: \"If I can't tell if a picture is real, then I don't share it. I ask a grown-up I trust to help check who shared it first.\""],
       },
       {
         kind: "end",
         title: "Hold it, then check somewhere else",
         body: [
-          "If I can't tell if a picture is real, then I hold it and ask who shared it first.",
+          "If anyone is in immediate danger or someone is threatening violence, call 999 now.",
+          "If I can't tell if a picture is real, then I don't share it. I ask a grown-up I trust to help check who shared it first.",
           PRESSURE,
           CORRECT,
           PERMISSION,
@@ -236,8 +237,8 @@ export const ROUTES: readonly Route[] = [
         kind: "read",
         title: "The four checks",
         body: [
-          "Use only the supplied public practice image and prepared results. Don’t upload a private picture or go looking for something upsetting. Ask an adult if you’re worried.",
-          "Four posts arrive in a group chat. Decide what to do with each one before you pass it on.",
+          "Use only the four pretend posts and clues below. Don’t upload anything or search for upsetting material. If you’re worried, tell an adult you trust. If the worry is about them, tell another trusted adult, such as a teacher.",
+          "Four posts arrive. Decide whether to pass each one on.",
         ],
       },
       {
@@ -248,7 +249,7 @@ export const ROUTES: readonly Route[] = [
         options: [
           no("Forward", "No trustworthy first source yet.",
             ["A rumour could reach the whole team.", "Pause and look for the original announcement."]),
-          ok("Hold it and check somewhere else", "Yes. That is the routine. Nobody you can trust carries it yet, so keep it out of the chat and look for a separate report.",
+          ok("Hold it and check somewhere else", "Yes. That is the routine. You haven’t found a trustworthy confirmation yet, so keep it out of the chat and look for a separate report.",
             ["The rumour stops with you.", "You can wait for a separate report."]),
           hmm("Tell the chat it's probably fake", "You can't tell yet either way. Hold it and look for who posted it first.",
             ["The chat splits into believers and doubters.", "Say \"can't tell yet\" and look for the original."]),
@@ -265,7 +266,7 @@ export const ROUTES: readonly Route[] = [
           no("Forward", "A crest can be copied.",
             ["Families could change plans overnight.", "Leave the post and check with school."]),
           ok("Check the school's own site or ask a teacher; don't forward", "Yes. The school's own channel is the check.",
-            ["The notice stays out of the group chat.", "You can check tomorrow’s plans directly."]),
+            ["You don’t pass the notice on.", "You can check tomorrow’s plans directly."]),
         ],
       },
       {
@@ -296,7 +297,7 @@ export const ROUTES: readonly Route[] = [
           hmm("Hold it: it looks fake", "How it looks doesn't settle it. What does the trail show?",
             ["A real report might get dismissed.", "Compare the other crews’ footage."]),
           ok("The reports support today’s event", "Separate reporters support the event. I can’t tell whether this clip was edited.",
-            ["The different angles fit together.", "You can explain why you trust the report."]),
+            ["Other reporters have made separate recordings of the event.", "You can explain why you trust the report."]),
         ],
       },
       {
@@ -306,10 +307,10 @@ export const ROUTES: readonly Route[] = [
         message: { from: "A friend of a friend", text: "A \"photo\" of a celebrity at your local supermarket." },
         options: [
           no("Forward", "Who posted it first?",
-            ["A rumour about the supermarket could spread.", "Look for the first witness before sharing."]),
-          ok("Hold it", "Yes. Provenance, not pixels. Look for who was there first.",
+            ["Someone’s whereabouts could spread.", "Leave the sighting out of the chat."]),
+          ok("Hold it", "Yes. Leave the photo and the person’s whereabouts out of the chat. We don’t know who took it, and you don’t need to find or contact anyone.",
             ["The sighting stays unconfirmed.", "Nobody needs to act on it yet."]),
-          hmm("Reply \"lol is that real?\"", "A reply won’t tell us where it came from. Hold it and look for who posted it first.",
+          hmm("Reply \"lol is that real?\"", "A reply won’t tell us where it came from. Leave the sighting out of the chat. You don’t need to find or contact anyone.",
             ["Others join in with guesses.", "The sighting is still unconfirmed."]),
         ],
       },
@@ -354,6 +355,7 @@ export const ROUTES: readonly Route[] = [
         kind: "end",
         title: "Provenance, not pixels",
         body: [
+          "If anyone is in immediate danger or someone is threatening violence, call 999 now.",
           "How it looks doesn't settle it. Where it came from helps, but it can’t prove a file wasn’t changed. Say what’s still unknown.",
           PRESSURE,
           CORRECT,
@@ -375,7 +377,7 @@ export const ROUTES: readonly Route[] = [
         kind: "say",
         title: "Last time",
         prompt: "Last time you had coursework. What would you do before using AI and afterwards? Why?",
-        example: ["Example: \"I follow the rules for my qualification. For JCQ assessment, I hand in the tool, the date, a fixed copy of my prompts and its answers, how I used them and any original it changed. I check and cite sources. For Qualifications Scotland, I explain permitted use to my teacher and cite reliable published sources.\""],
+        example: ["Example: \"I check which rules apply to this task and whether AI is allowed. Where JCQ rules apply, the work I hand in is my own. For permitted AI use, I name the tool and the date it produced the material, keep a fixed copy of my prompts and its answers, explain how I used them, and include any original it changed. I check and cite sources. For Qualifications Scotland, I check my subject rules with my teacher.\""],
       },
       {
         kind: "choice",
@@ -481,7 +483,7 @@ export const ROUTES: readonly Route[] = [
           hmm("Video competition desk", "They know a bit about it, but they didn’t set this up. Who did?",
             ["You hear a second opinion.", "Check with the person responsible."]),
           ok("Esme", "Esme plays the camera original alongside your copy. The music and movement match at normal speed throughout. Ask the teacher or organiser to check you can submit this recording, and make sure everyone shown agrees.",
-            ["Esme lines up both takes.", "You can follow the movement against the music."]),
+            ["Esme lines up the camera original and your copy of the same take.", "You can follow the movement against the music."]),
           hmm("Another applicant who watched the clip", "They can judge the jump by eye, but they don’t have the original.",
             ["Another opinion still leaves the timing uncertain.", "Ask whoever has the original."]),
         ],
@@ -496,6 +498,7 @@ export const ROUTES: readonly Route[] = [
         kind: "end",
         title: "Hold it, then check somewhere else",
         body: [
+          "If anyone is in immediate danger or someone is threatening violence, call 999 now.",
           PRESSURE,
           CORRECT,
           PERMISSION,
