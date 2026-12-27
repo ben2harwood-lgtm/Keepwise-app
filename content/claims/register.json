@@ -49632,6 +49632,22 @@
       "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
       "withdrawWhen": "The guide's address or title changes again, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-984",
+      "wording": "Contact any other bank or payment provider linked to the phone or its number too, such as one that sends codes to it.",
+      "sources": [
+        "content/guides/hacked-account-or-lost-phone.mdx"
+      ],
+      "surfaces": [
+        "/guides/hacked-account-or-lost-phone"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 27 Dec 2026: emergency thread shared item 10, own line directly after the passed bank line (CLM-366-827), in First steps and in A lost or stolen phone. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 27 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
     }
   ]
 }
