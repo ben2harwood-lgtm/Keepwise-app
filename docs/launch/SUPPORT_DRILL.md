@@ -105,7 +105,7 @@ with a previous entry in the test build. **Hand over once the original reference
 
 1. Find the reporting instructions on [`/trust`](../../app/trust/page.tsx) and the original
    reference on [`/trust/corrections`](../../app/trust/corrections/page.tsx). Capture the page
-   and disputed step. Check [`/trust/freshness`](../../app/trust/freshness/page.tsx) for rechecks.
+   and disputed step. Check [`/trust/report`](../../app/trust/report/page.tsx) for the latest source checks (the freshness page is closed until its wording is signed).
 2. Follow the [correction process](../trust/CORRECTIONS.md). Compare the cited official source
    with the step on the relevant device. Hand the evidence to Trust and sources. If the right
    step is uncertain, propose withdrawal pending verification.

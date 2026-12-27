@@ -44,8 +44,9 @@ type Baseline = { fingerprint: string; recordedOn: string; pendingFingerprint?: 
 function checksCurrent(guide: Guide, page: string, dated: GuideSource[]) {
   const today = new Date().toISOString().slice(0, 10);
   const current = (day?: string): day is string => validDay(day) && day <= today &&
-    guideFreshness({ ...guide, updatedAt: day }, today).state === "in-window";
-  if (!current(guide.updatedAt) || !dated.length) return false;
+    guideFreshness({ ...guide, sourcesCheckedOn: day }, today).state === "in-window";
+  // Each dated link must itself be inside the guide's window: an edit date never counts as a consultation.
+  if (!dated.length || !dated.every((s) => current(s.consultedOn))) return false;
 
   const run = getLastWatchRun();
   // The watcher runs weekly. recordedOn is a baseline, not a consultation or last fetch.

@@ -10,7 +10,7 @@ export default async function WhatsChangingPage() {
   return (
     <MemberFrame title={metadata.title}>
       <MemberChanges consultations={getHouseholdConsultations()}>
-        <MemberGuideChanges />
+        <MemberGuideChanges route="/library/whats-changing" />
       </MemberChanges>
     </MemberFrame>
   );

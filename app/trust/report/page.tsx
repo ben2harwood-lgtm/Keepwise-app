@@ -6,6 +6,7 @@ import { TrustShell } from "../../../components/trust/TrustShell";
 import { checkedLabel } from "../../../components/topics/PlatformEntryPage";
 import { getCorrections } from "../../../lib/trust/corrections";
 import { freshnessSummary } from "../../../lib/trust/freshness";
+import { freshnessListAvailable } from "../../../lib/trust/freshness-page";
 import { getLastWatchRun, getRechecks } from "../../../lib/trust/rechecks";
 import { getEvidenceCards } from "../../../lib/trust/evidence";
 import styles from "../../../components/trust/Trust.module.css";
@@ -49,8 +50,8 @@ export default function ReportPage() {
       <section className={`kw-glass ${styles.panel}`} aria-labelledby="r-fresh">
         <h2 id="r-fresh" className={styles.h2}>How current our guides are</h2>
         <p className={styles.prose}>
-          {fresh.inWindow} of {fresh.total} free guides are within their recheck window.{" "}
-          <Link href="/trust/freshness">See every guide</Link>.
+          {fresh.inWindow} of {fresh.total} free guides are within their recheck window.
+          {freshnessListAvailable() && <>{" "}<Link href="/trust/freshness">See every guide</Link>.</>}
         </p>
         <h3 className={styles.h3}>Automated source checks</h3>
         <div className={styles.prose}>

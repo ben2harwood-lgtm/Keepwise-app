@@ -25,7 +25,7 @@ describe("the quiet opening", () => {
     expect(await kind(response)).toBe("holding");
   });
   it.each(["/sign-in", "/privacy", "/terms", "/trust", "/account/delete", "/account", "/emergency", "/first-hour", "/code-word",
-    "/guides/deepfake-of-your-child", "/emails/unsubscribe", "/founding", "/api/billing/webhook", "/icon.svg",
+    "/guides/picture-help", "/emails/unsubscribe", "/founding", "/api/billing/webhook", "/icon.svg",
     "/fonts/manrope-var.woff2"])("keeps %s open", async (path) => {
     const response = await visit(path);
     expect(await kind(response)).toBe("site");

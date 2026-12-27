@@ -48,8 +48,8 @@ export const HOLDING_COPY = {
  * pages it links to, and the pages our own emails and invitations link to.
  */
 const OPEN = ["/sign-in", "/auth", "/privacy", "/terms", "/trust", "/account", "/emails/unsubscribe", "/founding",
-  "/emergency", "/first-hour", "/code-word", "/guides/hacked-account-or-lost-phone", "/guides/deepfake-of-your-child",
-  "/guides/nudify-apps", "/guides/ai-companions"];
+  "/emergency", "/first-hour", "/code-word", "/guides/hacked-account-or-lost-phone", "/guides/picture-help",
+  "/guides/ai-photo-apps", "/guides/ai-companions"];
 
 export function openWhileHolding(pathname: string): boolean {
   const path = pathname.replace(/\/+$/, "") || "/";

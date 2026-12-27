@@ -11,6 +11,7 @@ import { isStoreApp, isStoreAppBlockedPath } from "./lib/store-app";
 import { syncPaused } from "./lib/sync/switch";
 import { allowHeader, clientIp, isLimitedPath, methodSupported, overLimit } from "./lib/edge-guard";
 import { workerPath } from "./lib/pwa/config";
+import { renamedGuide } from "./lib/guide-renames";
 import { KEPT_COOKIE, keptSignIn, needsRenewal, RENEW_COOKIE, renewCookieValue, renewSession, SESSION_COOKIE, signedOutSince } from "./lib/auth/renewal";
 
 /** Switches off every page that is not on the launch list (lib/launch.ts). LAUNCH_ALL=1 turns them all back on.
@@ -26,6 +27,14 @@ export function serve(request: NextRequest) {
   if (siteHost(request.headers.get("host")) === `www.${LIVE_HOST}`) {
     return new NextResponse(null, { status: 308, headers: {
       Location: `https://${LIVE_HOST}${request.nextUrl.pathname.replace(/^\/+/, "/")}${request.nextUrl.search}` } });
+  }
+  // Renamed guides (lib/guide-renames.ts): a temporary redirect that nothing caches.
+  const renamed = renamedGuide(request.nextUrl.pathname);
+  if (renamed) {
+    const to = new URL(renamed, request.url);
+    to.search = request.nextUrl.search;
+    return new NextResponse(null, { status: 307, headers: {
+      Location: to.toString(), "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" } });
   }
   // Per-IP limit on /api and /auth (lib/edge-guard.ts). Webhooks and health checks are exempt.
   if (isLimitedPath(request.nextUrl.pathname) && overLimit(clientIp(request.headers))) {

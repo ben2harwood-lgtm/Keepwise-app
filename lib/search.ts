@@ -3,6 +3,7 @@ import { brand } from "./brand";
 import { isLaunchPath, isStudyBuild } from "./launch";
 import { isPreviewSite } from "./preview";
 import { isFreeSitePath } from "./release";
+import { FRESHNESS_PATH, freshnessListAvailable } from "./trust/freshness-page";
 
 /** Search candidates exclude the personalised plan, even though R0 serves it. */
 export const PUBLIC_PAGES = [
@@ -18,11 +19,11 @@ const searchPages = new Set<string>([
   "/topics/online-harms", "/topics/privacy-and-footprint", "/topics/scams-and-money",
   "/topics/screen-time-and-wellbeing", "/topics/when-something-happens",
   "/guides/ai-and-schoolwork", "/guides/ai-chatbots", "/guides/ai-companions", "/guides/broadband-router",
-  "/guides/chromebook", "/guides/cyberbullying", "/guides/deepfake-of-your-child",
+  "/guides/chromebook", "/guides/cyberbullying", "/guides/picture-help",
   "/guides/discord-family-center", "/guides/first-android", "/guides/first-iphone",
   "/guides/fortnite-settings", "/guides/game-consoles", "/guides/growing-up-online",
   "/guides/hacked-account-or-lost-phone", "/guides/hi-mum-texts", "/guides/instagram-teen-accounts",
-  "/guides/mac-screen-time", "/guides/minecraft-settings", "/guides/nudify-apps", "/guides/other-ai-apps",
+  "/guides/mac-screen-time", "/guides/minecraft-settings", "/guides/ai-photo-apps", "/guides/other-ai-apps",
   "/guides/parcel-texts", "/guides/pinterest-and-bereal", "/guides/reddit-for-teens",
   "/guides/roblox-chat-and-spending", "/guides/school-devices", "/guides/screen-time-agreement",
   "/guides/smart-speakers", "/guides/smartwatches", "/guides/snapchat-family-center",
@@ -46,7 +47,7 @@ const searchPages = new Set<string>([
 ]);
 
 export function isSearchPage(path: string): boolean {
-  return searchPages.has(path) && isFreeSitePath(path) && isLaunchPath(path);
+  return searchPages.has(path) && isFreeSitePath(path) && isLaunchPath(path) && (path !== FRESHNESS_PATH || freshnessListAvailable());
 }
 
 export const SEARCH_ORIGIN = "https://keepwise.uk";

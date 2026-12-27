@@ -4,7 +4,9 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import * as mdx from "../../components/Mdx";
 import { claims } from "../../content/claims/register.json";
+import { claims as slimClaims } from "../../lib/trust/claims-slim.generated.json";
 import { checkRenderedClaims } from "../../scripts/gate/rendered-claims.mjs";
+import { slimClaim } from "../../scripts/generate-claims-slim.mjs";
 import GuidesIndex from "../../app/guides/page";
 import PlatformPage from "../../app/library/platforms/[slug]/page";
 import PlatformsIndex from "../../app/library/platforms/page";
@@ -77,7 +79,16 @@ describe("catalogue evidence labels", () => {
     for (const area of AREAS) check(`/topics/${area.slug}`, renderToStaticMarkup(<TopicAreaPage area={area} />));
     vi.spyOn(homeEntries, "showHomeEntries").mockReturnValue(true);
     check("/first-phone", renderToStaticMarkup(<FirstPhonePage />));
-    check("/trust/freshness", renderToStaticMarkup(<FreshnessPage />));
+    // The page is served only once its lines are signed (lib/trust/freshness-page.ts), and the slim register holds
+    // approved claims only, so add its pending lines as signed for this render.
+    const unsigned = slimClaims.slice();
+    slimClaims.push(...claims.filter((c) => c.status === "pending-ben" && c.surfaces?.includes("/trust/freshness"))
+      .map((c) => slimClaim({ ...c, status: "approved", approvedBy: "Ben", approvedOn: "2026-12-20" }) as typeof slimClaims[number]));
+    try {
+      check("/trust/freshness", renderToStaticMarkup(<FreshnessPage />));
+    } finally {
+      slimClaims.splice(0, slimClaims.length, ...unsigned);
+    }
     expect(problems).toEqual([]);
   }, 120_000);
 
@@ -112,13 +123,14 @@ describe("catalogue evidence labels", () => {
     }
   });
 
-  it("keeps undated and future sources out of Checked against", async () => {
+  // With no confirmed full source check, dated links sit under "Sources consulted", not "Checked against" (Astra B61, J01-2).
+  it("keeps undated and future sources out of Sources consulted", async () => {
     const help = { title: "Help page", url: "https://example.org/help", makerHelp: true };
     const later = { title: "Other page", url: "https://example.org/later", consultedOn: "2999-01-01" };
     const dated = { title: "Terms", url: "https://example.org/terms", consultedOn: "2026-11-01" };
     const html = await renderGuide({ ...roblox, sourceLinks: [help, dated, later] });
-    // "Checked against" needs a recorded full source check; otherwise the dated list is "Sources consulted" (Astra round 6, B4).
-    const checked = html.split(/(?:Checked against|Sources consulted)<\/h2>/)[1].split("</ul>")[0];
+    expect(html).not.toContain("Checked against");
+    const checked = html.split("Sources consulted</h2>")[1].split("</ul>")[0];
     expect(checked).toContain(dated.url);
     expect(checked).not.toContain(help.url);
     expect(checked).not.toContain(later.url);
@@ -173,8 +185,8 @@ describe("catalogue evidence labels", () => {
 
   it("keeps the indexed Steam FAQ as maker help and dates it once it was read (21 Dec, real browser)", async () => {
     const guide = getGuide("steam-families")!;
-    const [intro, sources] = (await renderGuide(guide)).split(/(?:Checked against|Sources consulted)<\/h2>/);
-    const [checked] = sources.split("Further reading</h2>");
+    const [intro, sources] = (await renderGuide(guide)).split("Sources consulted</h2>");
+    const [checked, further] = sources.split("Further reading</h2>");
     expect(intro).toContain("Pointer to the maker’s help");
     expect(intro).toContain("help.steampowered.com");
     expect(checked).toContain("www.pcworld.com/article/2270024/");

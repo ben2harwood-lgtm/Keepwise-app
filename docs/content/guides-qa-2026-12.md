@@ -125,7 +125,7 @@ All 37 `updatedAt` dates match. I ran `git log -1 --format="%h %as" -- content/g
 | [broadband-router](../../content/guides/broadband-router.mdx) | Setup | 2026-12-07 | 2026-12-07 | `fb12d84` | 5 |
 | [chromebook](../../content/guides/chromebook.mdx) | Setup | 2026-12-11 | 2026-12-11 | `a6db6a4` | 1 |
 | [cyberbullying](../../content/guides/cyberbullying.mdx) | Family | 2026-12-07 | 2026-12-07 | `fb12d84` | 5 |
-| [deepfake-of-your-child](../../content/guides/deepfake-of-your-child.mdx) | Family | 2026-12-11 | 2026-12-11 | `9c76883` | 1 |
+| [deepfake-of-your-child](../../content/guides/picture-help.mdx) | Family | 2026-12-11 | 2026-12-11 | `9c76883` | 1 |
 | [discord-family-center](../../content/guides/discord-family-center.mdx) | Setup | 2026-12-11 | 2026-12-11 | `129821d` | 1 |
 | [first-android](../../content/guides/first-android.mdx) | Setup | 2026-12-07 | 2026-12-07 | `a639485` | 5 |
 | [first-iphone](../../content/guides/first-iphone.mdx) | Setup | 2026-12-07 | 2026-12-07 | `a639485` | 5 |
@@ -137,7 +137,7 @@ All 37 `updatedAt` dates match. I ran `git log -1 --format="%h %as" -- content/g
 | [instagram-teen-accounts](../../content/guides/instagram-teen-accounts.mdx) | Setup | 2026-12-11 | 2026-12-11 | `129821d` | 1 |
 | [mac-screen-time](../../content/guides/mac-screen-time.mdx) | Setup | 2026-12-11 | 2026-12-11 | `a6db6a4` | 1 |
 | [minecraft-settings](../../content/guides/minecraft-settings.mdx) | Setup | 2026-12-07 | 2026-12-07 | `fb12d84` | 5 |
-| [nudify-apps](../../content/guides/nudify-apps.mdx) | AI | 2026-12-11 | 2026-12-11 | `9c76883` | 1 |
+| [nudify-apps](../../content/guides/ai-photo-apps.mdx) | AI | 2026-12-11 | 2026-12-11 | `9c76883` | 1 |
 | [other-ai-apps](../../content/guides/other-ai-apps.mdx) | AI | 2026-12-11 | 2026-12-11 | `a6db6a4` | 1 |
 | [parcel-texts](../../content/guides/parcel-texts.mdx) | Scam | 2026-12-07 | 2026-12-07 | `a639485` | 5 |
 | [pinterest-and-bereal](../../content/guides/pinterest-and-bereal.mdx) | Setup | 2026-12-11 | 2026-12-11 | `129821d` | 1 |

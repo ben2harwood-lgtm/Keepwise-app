@@ -38,8 +38,11 @@ export type AskCopyKey = keyof typeof askCopy;
 export const reusedCopy = {
   /** The /emergency page band (app/emergency/page.tsx). Emergency wording: never edit it here. */
   emergencyBand: { text: "If a child is in immediate danger, call 999 now.", from: "app/emergency/page.tsx" },
-  /** The guide freshness label, registered as CLM-867 "Last checked [date]". */
-  lastChecked: { text: "Last checked", from: "components/guides/GuidePage.tsx" },
+  /**
+   * The guide edit-date label, registered as CLM-7199 "Updated [date]". It replaced CLM-867 "Last checked [date]":
+   * an edit date is not a source check (Astra B61, J01-1).
+   */
+  updated: { text: "Updated", from: "components/guides/GuidePage.tsx" },
   /** The Circle phase 1 sign-in prompt (app/circle/page.tsx). */
   signInHeading: { text: "Use your own adult account", from: "app/circle/page.tsx" },
   signInButton: { text: "Adult sign in (new tab)", from: "app/circle/page.tsx" },
