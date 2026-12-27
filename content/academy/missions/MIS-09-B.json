@@ -12,8 +12,8 @@
       "mis-09-b-revise-adult-commitment"
     ],
     "behaviours": [
-      "Review one adult action and agree a revised adult commitment in the existing family agreement.",
-      "Tell a named person an if-then plan at a set time."
+      "The adult chooses one promise about their own phone, and a day to talk about it again.",
+      "Make an if-then plan for yourself. Sharing it is optional."
     ],
     "prerequisites": [],
     "expectedTime": null,
@@ -35,8 +35,8 @@
         "region": "GB",
         "limits": [
           "UK English offline exercise. No service or account required.",
-          "Adult or facilitator note: if someone gets stuck, say 'Many people find this step hard. What would you look at next?' Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.",
-          "Talk questions: Which adult commitment did you pick? What exception makes sense?"
+          "Adult or facilitator note: say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.",
+          "Talk questions: What did the adult promise? When might they need to do something different?"
         ]
       }
     ],
@@ -94,38 +94,38 @@
   "steps": [
     {
       "id": "start",
-      "instruction": "Open the existing printable family agreement or use a blank sheet. Choose one adult commitment category: quiet alerts, shared charging, or model a stopping point. Ask if this is still useful and give everyone a choice to pass.",
-      "alternative": "Try it with the sample commitment 'Adult uses the shared charging spot during dinner.'"
+      "instruction": "This mission is about the adult, not the children. Start with a made-up promise: ‘I’ll put my own phone face down at dinner.’ Would that help? When would it be hard to keep? Anyone can pass.",
+      "alternative": "Try a different one: ‘I’ll tell you when I’m nearly finished on my phone.’"
     },
     {
       "id": "review",
-      "instruction": "The adult says what they did and which exception they needed. Ask aloud what made the agreement easier to follow. Avoid naming or recording any child’s statements.",
+      "instruction": "If the adult has made a promise before, they can say whether it worked. They don’t have to explain private reasons. If there’s no earlier promise, go to the next step.",
       "alternative": null
     },
     {
       "id": "adjust",
-      "instruction": "Choose one realistic adult action and one ordinary exception if needed. For example, the adult keeps an expected work call available and puts the phone back after the call.",
+      "instruction": "The adult chooses one small promise about their own phone. They can keep the phone nearby, and keep calls on for work, care, health or help. For example, they answer a call they were expecting, then put the phone down again.",
       "alternative": null
     },
     {
       "id": "agree",
-      "instruction": "Use the family agreement’s adult commitment line. Keep only the broad commitment and a review date. Share the agreed rule at home only if everyone is comfortable.",
+      "instruction": "Pick a day to talk about it again. If you want a reminder, write only the adult’s promise and the day.",
       "alternative": null
     },
     {
       "id": "confirm",
-      "instruction": "The adult confirms their own choice in the agreement. If it is still hard to choose, keep the decision open and offer another time to talk.",
+      "instruction": "The adult says the promise in their own words. If it’s hard to choose, leave it for another day. Nobody else has to promise anything.",
       "alternative": null
     },
     {
       "id": "if-then-plan",
-      "instruction": "Make a real plan. Pick one person: the other adult or an older child in the family. Say their name aloud; do not write it down. Pick one time: at the next family meal this week. Tell them your plan: “If I break our agreement, then I say so and we talk about one change we could make.” Then ask them to say it back to you.",
-      "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
+      "instruction": "Make a plan for yourself: “If a promise I made isn’t working, then I can change it or stop.” Say it, write it or keep it in your head. You don’t have to tell anyone.",
+      "alternative": "Tell someone if you want to. Doing it on your own counts as finished."
     }
   ],
-  "expectedOutput": "One adult modelling commitment in the existing agreement and a date to review it. One if-then plan told to a named person at a set time.",
-  "safeStop": "Pause if anyone wants to stop, or when a necessary work, care or accessibility exception is unresolved. Leave the current agreement in place until a workable update is agreed.",
+  "expectedOutput": "One promise from the adult and a day to talk about it again, or a decision to wait. A plan for yourself. Sharing it is up to you.",
+  "safeStop": "Anyone can stop at any time. Drop any rule straight away, old or new, if it gets in the way of help, important calls, care, health, work or access needs. Nobody needs permission to get help.",
   "evidence": "adult-confirmed",
   "checkId": null,
-  "privacyBoundary": "Store the broad adult commitment and review date only in the chosen local or paper agreement. Leave child statements, names and incident details out."
+  "privacyBoundary": "Write only the adult’s promise and the day. Leave out names and anything a child said."
 }

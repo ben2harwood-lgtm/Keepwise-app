@@ -13,7 +13,7 @@
     ],
     "behaviours": [
       "Assemble a paper agreement covering privacy, schoolwork and human help from supplied choices.",
-      "Tell a named person an if-then plan at a set time."
+      "Make an if-then plan for yourself. Sharing it is optional."
     ],
     "prerequisites": [],
     "expectedTime": null,
@@ -28,8 +28,8 @@
         ],
         "limits": [
           "Adult-led fictional practice.",
-          "Adult or facilitator note: if someone gets stuck, say 'Many people find this step hard. What would you look at next?' Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.",
-          "Talk questions: Which line on the card matters most to you? Who will you ask when you get stuck?"
+          "Adult or facilitator note: say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.",
+          "Talk questions: Which line on the card matters most to you? Where could you check a rule you’re not sure about?"
         ]
       }
     ],
@@ -134,12 +134,12 @@
     {
       "id": "privacy",
       "instruction": "Use the privacy line ‘For practice, use made-up details. Leave out personal information, private messages and account details.’",
-      "alternative": "Shorten it aloud to ‘Try it with an invented example.’"
+      "alternative": "Shorten it to ‘Made-up details only. No real names, private messages or account details.’"
     },
     {
       "id": "school",
-      "instruction": "Choose a first step for schoolwork. Try one part independently, or ask the teacher about the particular task before using AI. Add ‘Follow the task’s acknowledgement instructions for any permitted help.’",
-      "alternative": "Practise the question aloud with another adult."
+      "instruction": "Choose a first step for schoolwork. Try one part without AI, or check the school’s rule for that task and the tool’s age rule before you use it. If you’re not sure, ask the teacher. Add ‘Follow the task’s rules about saying how AI was used.’ No schoolwork at home? Use a work task instead.",
+      "alternative": "Practise the question aloud or in your head: ‘Can AI be used for this task?’"
     },
     {
       "id": "human",
@@ -153,12 +153,12 @@
     },
     {
       "id": "if-then-plan",
-      "instruction": "Make a real plan. Pick one person: someone who shares your AI tools, or a child whose schoolwork you help with. Say their name aloud; do not write it down. Pick one time: before the next new assignment. Tell them your plan: “If I want to use AI for a task, then I use made-up details, and we check the rule for that task first.” Then ask them to say it back to you.",
-      "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
+      "instruction": "Make a plan for yourself: “If I want to use AI for a task, then I use made-up details and check the rule for that task first.” Say it, write it or keep it in your head. You don’t have to tell anyone.",
+      "alternative": "Tell someone if you want to. Doing it on your own counts as finished."
     }
   ],
-  "expectedOutput": "A four-line household card with a starting use, privacy boundary, schoolwork rule and human-help route, plus a review trigger. One if-then plan told to a named person at a set time.",
-  "safeStop": "If the task rule or permission is unclear, pause tool use and check with the teacher or responsible adult. Switch to an invented example if real work comes up.",
+  "expectedOutput": "Four short lines, on paper or in your head: a first use, what to leave out, a rule for schoolwork or work, and who to ask. A time to look at them again. A plan for yourself. Sharing it is up to you.",
+  "safeStop": "If you’re not sure AI is allowed for a task, don’t use it until you’ve checked with the teacher or the person who set the task. Another adult can’t give permission for them. If real work comes up, switch to a made-up example.",
   "evidence": "adult-confirmed",
   "checkId": null,
   "privacyBoundary": "Use the supplied choices on paper or aloud. Keep names, schoolwork, real prompts, account details and disclosures out of the app and the example."
