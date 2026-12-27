@@ -16,8 +16,8 @@ const env = (answer: (path: string, body: Record<string, unknown>) => number) =>
 
 describe("the membership timer", () => {
   it("runs cancellations and confirmations every time, and reminders each quarter of an hour in the UK day", () => {
-    expect(names("2027-01-10T02:05:00Z")).toEqual(["cancellations", "confirmations"]);
-    expect(names("2027-01-10T07:45:00Z")).toEqual(["cancellations", "confirmations"]);
+    expect(names("2027-01-10T02:05:00Z")).toEqual(["cancellations", "confirmations", "renewals"]);
+    expect(names("2027-01-10T07:45:00Z")).not.toContain("notices");
     expect(names("2027-01-10T08:00:00Z")).toEqual(["cancellations", "confirmations", "notices"]);
     expect(names("2027-01-10T08:05:00Z")).toEqual(["cancellations", "confirmations"]);
     // British Summer Time: 07:00 UTC is 8am.
@@ -25,13 +25,15 @@ describe("the membership timer", () => {
     expect(names("2027-07-10T19:00:00Z")).not.toContain("notices");
   });
 
-  it("sends renewal notes alone from 8pm to midnight in the UK, so an evening renewal is told the same day", () => {
+  it("sends renewal notes alone from 8pm to 8am in the UK, so one just before midnight is told within minutes", () => {
     expect(names("2027-01-10T19:55:00Z")).not.toContain("renewals");
     expect(names("2027-01-10T20:00:00Z")).toEqual(["cancellations", "confirmations", "renewals"]);
     expect(names("2027-01-10T23:55:00Z")).toContain("renewals");
-    expect(names("2027-01-11T00:00:00Z")).not.toContain("renewals");
+    expect(names("2027-01-11T00:00:00Z")).toContain("renewals");
+    expect(names("2027-01-11T07:45:00Z")).toEqual(["cancellations", "confirmations", "renewals"]);
+    expect(names("2027-01-11T08:00:00Z")).not.toContain("renewals");
     expect(names("2027-07-10T22:55:00Z")).toContain("renewals");
-    expect(names("2027-07-10T23:00:00Z")).not.toContain("renewals");
+    expect(names("2027-07-10T23:00:00Z")).toContain("renewals");
   });
 
   it("covers a full day of the sending plan with small batches, and tells support exactly once", () => {
