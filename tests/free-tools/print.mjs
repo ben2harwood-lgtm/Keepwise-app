@@ -65,7 +65,7 @@ try {
     assert.match(text, /Last checked/);
     assert.doesNotMatch(text, /Afraid of someone at home/, route);
     if (firstHour) {
-      assert.match(text, /Never screenshot, save or forward a nude or sexual image or video of anyone under 18.*Only if no image or video is visible, and never an image or video of anyone under 18: screenshot the messages/s);
+      assert.match(text, /Never (?:screenshot, save or forward a nude or sexual image or video of anyone under 18|open, screenshot, record, save or share a nude or sexual image or video of anyone who may have been under 18).*Only if no image or video is visible, and never an image or video of anyone under 18: screenshot the messages/s);
     }
     assert.doesNotMatch(text, /nothing to (buy|sell)|everything here is free/i);
     const chrome = page.locator("header, nav, button, footer a, [data-kw-buy]");

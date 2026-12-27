@@ -86,7 +86,7 @@ export const FIRST_HOUR_LINES = {
   // The easy-read version.
   EASY_DISCONNECT: "Can they see or control your phone or computer? Did you install an app they asked you to use? If the answer to either is yes, and nobody who might hurt you is watching the device, disconnect it from the internet now. Turn off its Wi-Fi and mobile data, or unplug its network cable.",
   EASY_COLLECT: "Is the scammer there now? Is someone coming to collect cash, a card or valuables? Phone 999 now. Do not give them anything.",
-  EASY_WATCHED: "Could someone who hurts you or controls you see this phone or computer? Do not change anything yet. Use a phone or computer they can't check. Get domestic abuse advice first.",
+  EASY_WATCHED: "Could someone who hurts you or controls you see this phone or computer? If yes, do not change anything yet. Use a phone or computer they can't check. Get domestic abuse advice first.",
   EASY_IMAGE: "Never open, screenshot, record, save or send a nude or sexual picture or video of anyone who may have been under 18. Not even as proof.",
   EASY_NI: "Northern Ireland: phone the police on 101 if any of these is true. It happened in the last 24 hours. You know who did it and they live in Northern Ireland. The person may be vulnerable because of their age, health or need for care or support. The police could save evidence, stop a payment or help get money back quickly. On Tesco Mobile or giffgaff, phone 028 9065 0222, not 101.",
   EASY_7726: "Only forward a scam text to 7726 if it has no pictures or videos. It is free.",

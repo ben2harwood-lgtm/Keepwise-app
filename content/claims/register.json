@@ -53215,7 +53215,7 @@
     {
       "id": "CLM-423-154",
       "wording": "Could someone who hurts you or controls you see this phone or computer?",
-      "lines": ["Could someone who hurts you or controls you see this phone or computer?", "Do not change anything yet.", "Use a phone or computer they can't check.", "Get domestic abuse advice first."],
+      "lines": ["Could someone who hurts you or controls you see this phone or computer?", "If yes, do not change anything yet.", "Use a phone or computer they can't check.", "Get domestic abuse advice first."],
       "sources": ["lib/safety/help-page-lines.ts"],
       "surfaces": ["/first-hour"],
       "kind": "boundary",
@@ -53329,18 +53329,6 @@
       "surfaces": ["/first-hour"],
       "kind": "boundary",
       "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held, so it shows on no page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line EASY_IMAGE.",
-      "scope": "Held safety correction.",
-      "owner": "Team 6 Free tools",
-      "status": "pending-ben",
-      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
-    },
-    {
-      "id": "CLM-1227-008",
-      "wording": "Cyberbullying: what to do first",
-      "sources": ["lib/safety/picture-help.ts"],
-      "surfaces": ["/emergency"],
-      "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held, so it shows on no page. Sources and reasons: emergency-pages/after-astra-26-dec/. Line BULLYING_HELP.GUIDE, the link to the cyberbullying guide.",
       "scope": "Held safety correction.",
       "owner": "Team 6 Free tools",
       "status": "pending-ben",

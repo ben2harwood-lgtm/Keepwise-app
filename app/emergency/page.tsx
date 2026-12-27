@@ -179,7 +179,7 @@ export default function EmergencyPage() {
               to the services set up to help. We don&apos;t monitor, investigate,
               or intervene.
             </p>
-            {fixed && <p><strong><Tappable line={NEW.MISSING} /></strong></p>}
+            {fixed && !missingChildHelpHeld() && <p><strong><Tappable line={NEW.MISSING} /></strong></p>}
             {fixed && <p><Tappable line={NEW.NI_101} /></p>}
           </div>
         </section>

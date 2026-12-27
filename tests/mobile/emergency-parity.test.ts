@@ -49,9 +49,11 @@ for (const { name, file, web, count } of versions) describe(name, () => {
     expect(cards.map(heading)).toEqual(articles.map(heading));
   });
 
-  it("opens each jump link at a card's own line in the list, so it never lands on a closed card's hidden text", () => {
+  it("leads each jump link to a card that is already open, because older phones can't open one from a link", () => {
     for (const link of offline.querySelectorAll('a[href^="#"]')) {
-      expect(offline.querySelector(link.getAttribute("href"))?.tagName).toBe("DETAILS");
+      const card = offline.querySelector(link.getAttribute("href"));
+      expect(card?.tagName).toBe("DETAILS");
+      expect(card?.hasAttribute("open")).toBe(true);
     }
   });
 
