@@ -12,8 +12,8 @@
       "MIS-03-A-OBJ"
     ],
     "behaviours": [
-      "Practise a paper household routine for pausing, choosing a known route and deciding what to pass on.",
-      "Tell a named person an if-then plan at a set time."
+      "Practise what to do when an urgent call asks for money: pause, end the call and check another way.",
+      "Make an if-then plan for yourself. Sharing it is optional."
     ],
     "prerequisites": [],
     "expectedTime": null,
@@ -28,8 +28,8 @@
         ],
         "limits": [
           "Adult-led fictional practice.",
-          "Adult or facilitator note: if someone gets stuck, say 'Many people find this step hard. What would you look at next?' Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.",
-          "Talk questions: Which number would you use to check? Who else could confirm if the saved number does not answer?"
+          "Adult or facilitator note: say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.",
+          "Talk questions: What would you say to end the call? How could you check if nobody answers?"
         ]
       }
     ],
@@ -123,32 +123,32 @@
   "steps": [
     {
       "id": "pause",
-      "instruction": "Write or say ‘Pause before acting or sharing’. Try the line on an invented voice request to pay a transport charge or on a fictional venue repost.",
-      "alternative": "Use the supplied examples aloud."
+      "instruction": "Picture this made-up call. A voice that sounds like someone in your family says they need money right now for a journey. Practise saying ‘I’ll check first’, then ending the call.",
+      "alternative": "Say it in your head, or write it down."
     },
     {
       "id": "known-route",
-      "instruction": "Choose ‘Use a number we already have’ for the voice request or ‘Go to the usual notices’ for the venue. Use roles only, such as relative or organiser.",
-      "alternative": "Rehearse pointing to the route in words without opening a device."
+      "instruction": "Now check another way. Practise saying ‘I’ll use a number I already had.’ Don’t use a number the caller gives you, or the one that shows on your screen. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
+      "alternative": "Think of where you’d find that number, such as your own address book. You don’t have to say whose it is."
     },
     {
       "id": "decide",
-      "instruction": "Add ‘If we cannot confirm it, wait and check again’. Practise saying ‘I'm waiting for the usual contact to confirm’ without forwarding the request.",
-      "alternative": "Say the line to another adult and ask them to repeat the next step."
+      "instruction": "Add ‘If I can’t check it, I don’t send money.’ A voice you know doesn’t prove who is calling. If you think anyone is in immediate danger, call 999.",
+      "alternative": "Say the line aloud or in your head."
     },
     {
       "id": "optional-phrase",
-      "instruction": "If your household chooses a secret phrase, agree it privately away from this exercise. Record only that you will use a known contact route. Keep the phrase out of the worksheet and the app.",
-      "alternative": "Skip the phrase and use the existing known-contact route."
+      "instruction": "A private check phrase is optional, and anyone can say no to one. Someone knowing it doesn’t prove a request is real. Don’t agree one if sharing it could put anyone at risk. Keep it out of your notes.",
+      "alternative": "Skip the phrase and use a number you already had."
     },
     {
       "id": "if-then-plan",
-      "instruction": "Make a real plan. Pick one person: a relative or friend you would normally help with money. Say their name aloud; do not write it down. Pick one time: this week, by phone or in person. Tell them your plan: “If you message me asking for money, then I will call the number I already have before I send anything.” Then ask them to say it back to you.",
-      "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
+      "instruction": "Make a plan for yourself: “If someone calls and wants money in a hurry, then I end the call and check with a number I already had.” Say it, write it or keep it in your head. You don’t have to tell anyone.",
+      "alternative": "Tell someone if you want to. Doing it on your own counts as finished."
     }
   ],
-  "expectedOutput": "A paper or spoken routine giving the pause, known route and decision when the evidence is incomplete. One if-then plan told to a named person at a set time.",
-  "safeStop": "Use no actual payment or contact in the rehearsal. Stop the drill whenever you wish and leave an unclear request unresolved.",
+  "expectedOutput": "A routine you can remember: pause, end the call, check another way, and don’t pay if you can’t check. A plan for yourself. Sharing it is up to you.",
+  "safeStop": "This is practice, so don’t ring anyone or pay anything. Has this really happened to you? Stop here. If the caller is still on the line, hang up. If you’re afraid of someone who may be watching your accounts, open the help at the top of this page first. Otherwise, if money or bank details may be at risk, call your bank now, using the number on your card.",
   "evidence": "adult-confirmed",
   "checkId": null,
   "privacyBoundary": "Keep any household phrase, names, numbers and recordings out of the app and the worksheet. Practise with the supplied fictional examples."

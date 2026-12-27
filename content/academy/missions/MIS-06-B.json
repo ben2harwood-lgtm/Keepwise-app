@@ -12,8 +12,8 @@
       "mis-06-b-choose-app-by-purpose"
     ],
     "behaviours": [
-      "Compare two supported ways to watch selected videos and agree to trial or defer with a review date.",
-      "Tell a named person an if-then plan at a set time."
+      "Compare two ways to watch videos for a made-up family. Then choose to try one, or not yet.",
+      "Make an if-then plan for yourself. Sharing it is optional."
     ],
     "prerequisites": [],
     "expectedTime": null,
@@ -32,8 +32,8 @@
         "region": "GB",
         "limits": [
           "UK English offline exercise. No service or account required.",
-          "Adult or facilitator note: if someone gets stuck, say 'Many people find this step hard. What would you look at next?' Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.",
-          "Talk questions: What was the purpose of the app? What would make you stop the trial early?"
+          "Adult or facilitator note: say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.",
+          "Talk questions: What did the made-up family want the app for? What would make them stop early?"
         ]
       },
       {
@@ -101,7 +101,15 @@
         "url": "https://support.google.com/youtubekids/answer/10495678?hl=en",
         "locale": "en-GB",
         "checkedDate": "2026-11-27",
-        "conditions": "Current YouTube Kids and Supervised YouTube eligibility and controls.",
+        "conditions": "Google’s own page on YouTube Kids and supervised accounts, and what can be deleted. Read it before you change anything.",
+        "free": true
+      },
+      {
+        "id": "youtube-kids-search",
+        "url": "https://support.google.com/youtubekids/answer/6162907?hl=en-GB",
+        "locale": "en-GB",
+        "checkedDate": "2026-10-08",
+        "conditions": "Google’s own page on Search in YouTube Kids, and how turning it off clears the history.",
         "free": true
       }
     ]
@@ -110,38 +118,38 @@
   "steps": [
     {
       "id": "purpose",
-      "instruction": "For the made-up family, say what the app is for: finding a short tutorial, watching a known video, or browsing together. Then compare YouTube Kids and Supervised YouTube before you decide.",
-      "alternative": "Use the same three choices on paper."
+      "instruction": "Meet a made-up family. Priya is 9. She wants to watch short videos about drawing, and her dad wants to choose with her. Say what they want the app for. They have two choices: YouTube Kids, or YouTube with an account a parent supervises.",
+      "alternative": "Pick another reason, such as watching a video they already know, or looking around together."
     },
     {
       "id": "compare",
-      "instruction": "Read Google’s current eligibility and location notes. YouTube Kids offers a separate experience with search and content-level controls. Supervised YouTube uses eligible managed accounts and offers YouTube content-level choices. Keep the two modes distinct.",
+      "instruction": "The adult reads this part. YouTube Kids is made for children. A parent can choose the level of videos it shows, and turn Search on or off. A supervised account lets a child under 13 use YouTube with limits a parent sets. Know this before you change anything real. Turning off Search in YouTube Kids clears the watch and search history for that child’s profile. Adding supervision to an account a child already has can delete things, such as playlists and videos they’ve bought.",
       "alternative": null
     },
     {
       "id": "decide",
-      "instruction": "Choose a supported mode for a short, reversible, adult-accompanied trial, or decline both for now. In a trial choose a known video or a chosen search setting. Avoid purchases, new permissions and unsupervised changes.",
-      "alternative": "If eligibility or controls are unclear, choose defer and return after checking the provider’s help."
+      "instruction": "Choose for the made-up family: try one, or not yet. Not yet is always a good answer. If your own family wants to try, the adult picks one video they already know, on an app you already use. Stay together. Don’t change Search, add supervision, make a new account or allow anything new. Anyone can stop at any time.",
+      "alternative": "Not sure what works on your phone or tablet? Choose not yet. You can do the whole mission with the made-up family."
     },
     {
       "id": "review",
-      "instruction": "Set a date to ask whether the mode met the purpose and what was awkward. Stop the trial by returning to the previous routine if the activity or available controls are a poor fit.",
+      "instruction": "Pick a day for the made-up family to talk about it. Did it do what they wanted? What was awkward? It’s fine if they stop early.",
       "alternative": null
     },
     {
       "id": "keep",
-      "instruction": "Keep the purpose category, compared modes, trial or decline choice and review date only. An adult confirms the decision when the family has agreed it.",
+      "instruction": "If you want a reminder, write what the app was for, ‘try’ or ‘not yet’, and the day. You don’t have to write anything.",
       "alternative": null
     },
     {
       "id": "if-then-plan",
-      "instruction": "Make a real plan. Pick one person: the other adult or older child who will use the app. Say their name aloud; do not write it down. Pick one time: on the review date you set, at the next family meal or weekend. Tell them your plan: “If the trial does not meet our purpose, then we go back to our old routine and talk about why.” Then ask them to say it back to you.",
-      "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
+      "instruction": "Make a plan for yourself: “If a video worries me, then I stop it and tell a grown-up I trust.” Say it, write it or keep it in your head. You don’t have to tell anyone.",
+      "alternative": "Tell someone if you want to. Doing it on your own counts as finished."
     }
   ],
-  "expectedOutput": "A family app decision with two compared options, one trial or decline choice and a review date. One if-then plan told to a named person at a set time.",
-  "safeStop": "Stop at the paper comparison if eligibility, authority or deployment on the intended device is unclear. Use the existing way to meet the purpose where it works.",
+  "expectedOutput": "Two choices compared for a made-up family, ‘try’ or ‘not yet’, and a day to talk again. A plan for yourself. Sharing it is up to you.",
+  "safeStop": "You can stop at any time. Stay with the made-up family if you’re not sure you’re allowed to use an app, or whether it works on your phone or tablet. If a video worries you, stop it now and tell a grown-up you trust. You can tell them what happened. You don’t have to show them. A different adult, such as a teacher, is fine too.",
   "evidence": "adult-confirmed",
   "checkId": null,
-  "privacyBoundary": "Keep only structured purpose, mode, decision and review date. Do not share names, ages, profiles, watch history or account screenshots."
+  "privacyBoundary": "Leave out real names, ages, accounts and what anyone watches. A real app may remember what you watch. If someone seeing that could cause trouble, stay with the made-up family."
 }

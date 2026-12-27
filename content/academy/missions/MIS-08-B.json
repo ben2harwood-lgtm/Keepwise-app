@@ -12,8 +12,8 @@
       "mis-08-b-review-album-audience-and-rule"
     ],
     "behaviours": [
-      "Review one supported Android album setting and agree an ask-first rule with an adult commitment.",
-      "Tell a named person an if-then plan at a set time."
+      "Work out who could see a made-up shared album, then agree to ask before sharing a picture.",
+      "Make an if-then plan for yourself. Sharing it is optional."
     ],
     "prerequisites": [],
     "expectedTime": null,
@@ -35,8 +35,8 @@
         "region": "GB",
         "limits": [
           "UK English offline exercise. No service or account required.",
-          "Adult or facilitator note: if someone gets stuck, say 'Many people find this step hard. What would you look at next?' Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.",
-          "Talk questions: Who could open the album? What will the adult do when someone asks for a change?"
+          "Adult or facilitator note: say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.",
+          "Talk questions: Who could see the made-up album? What could the adult do if someone asked for a picture to come down?"
         ]
       },
       {
@@ -118,7 +118,7 @@
         "url": "https://support.google.com/photos/answer/6280921?co=GENIE.Platform%3DAndroid&hl=en",
         "locale": "en-GB",
         "checkedDate": "2026-11-27",
-        "conditions": "Official Google Photos album sharing options for the adult owner on Android.",
+        "conditions": "Google’s own guide to who can see a shared album, for the album’s owner on Android.",
         "free": true
       }
     ]
@@ -127,38 +127,38 @@
   "steps": [
     {
       "id": "start",
-      "instruction": "Start with the household agreement’s sharing rule. Agree the purpose and intended audience for a fictional craft photo. Choose an adult promise, such as 'I ask before posting and check who can open the album.'",
-      "alternative": "Read the choice aloud or mark it on paper without writing anybody’s information."
+      "instruction": "Picture a made-up album of craft photos. Two people were invited: Aunt Jo and Grandpa Lee. Link sharing is on. Someone sends the link to a third person. Could that person see the photos too?",
+      "alternative": "Say it, point to it or think it."
     },
     {
       "id": "scope",
-      "instruction": "Adult owner only. Use Google Photos on Android and an existing adult-controlled shared album with harmless adult-owned material. The mission never creates an album, adds people, uploads a sample or opens a child photo.",
-      "alternative": "If there is no suitable adult-owned album, rehearse the setting on paper and leave the actual review open."
+      "instruction": "Yes, they could. When link sharing is on, anyone with the link can see the photos, even if nobody invited them. Turning the link off later doesn’t take back copies people have already saved.",
+      "alternative": null
     },
     {
       "id": "review-setting",
-      "instruction": "Open the album, then More, then Sharing. Read whether Link sharing is on and check that the intended member scope makes sense. This is a read-only review. A current link may reach people outside the member list.",
-      "alternative": "If the menu differs, stop with 'open' and consult the current source."
+      "instruction": "This step is optional. Only the adult who owns a Google Photos album does it, on their own Android phone. Do it in private, because names and pictures may show. Open the album, then More, then Sharing. Look, but don’t change anything. Are the people listed the ones you expected? Is link sharing on? Don’t send the link to test it.",
+      "alternative": "No album, or nowhere private? Skip this step. The made-up album is enough. If the menu looks different, stop and check Google’s guide."
     },
     {
       "id": "agreement",
-      "instruction": "Agree an ask-first rule that covers the exact audience, choosing to keep the image private, and what an adult will do if someone asks for a change. Add a review date or a trigger such as a new app or change in audience.",
+      "instruction": "Agree what happens before anyone shares a picture of someone else. The person in the picture decides, so ask them and say who could see it. No, not sure or no reply means don’t share it. A yes can be taken back. For a younger child, ask a parent too. If the child says no, the picture still isn’t shared.",
       "alternative": null
     },
     {
       "id": "mark",
-      "instruction": "Keep only the review category, adult-confirmed or open, and the agreed rule category and review date. Before marking, say why turning off an album link leaves earlier copies outside that change.",
+      "instruction": "The adult chooses one promise, such as ‘If you ask me to take down a picture of you, I will.’ Pick a day to check how it’s going. You can check sooner if something changes. If you want a reminder, write only the promise and the day.",
       "alternative": null
     },
     {
       "id": "if-then-plan",
-      "instruction": "Make a real plan. Pick one person: the person who owns the album or the other adult at home. Say their name aloud; do not write it down. Pick one time: at the next family meal or on the review date. Tell them your plan: “If someone wants a photo posted or an album shared, then I ask first and check who can open it.” Then ask them to say it back to you.",
-      "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
+      "instruction": "Make a plan for yourself: “If I want to share a picture of someone, then I ask them first and tell them who could see it. If they don’t say yes, I don’t share it.” Say it, write it or keep it in your head. You don’t have to tell anyone.",
+      "alternative": "Tell someone if you want to. Doing it on your own counts as finished."
     }
   ],
-  "expectedOutput": "One adult-confirmed or open album-setting review and an ask-first rule with an adult promise and a review date. One if-then plan told to a named person at a set time.",
-  "safeStop": "Stop if album ownership, app scope or the audience is uncertain. Use the paper example and preserve the open mark. This mission does not need a live share.",
+  "expectedOutput": "Who could see the made-up album, a rule about asking first and one promise from the adult. A plan for yourself. Sharing it is up to you.",
+  "safeStop": "You can stop at any time. Stay with the made-up album if you’re not sure who owns a real one. If changing an album could alert someone you’re afraid of, leave it alone and get help first. If a picture of you has been shared and it worries you, stop now and tell an adult you trust. You can tell them what happened. You don’t have to show them. A different adult, such as a teacher, is fine too.",
   "evidence": "adult-confirmed",
   "checkId": null,
-  "privacyBoundary": "Keep categories and a date locally or on paper. Keep member names, links, account identifiers and photos out of the Academy."
+  "privacyBoundary": "Leave out real names, links, accounts and photos. Nobody has to say who is in an album or who they share with."
 }

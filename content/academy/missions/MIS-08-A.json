@@ -12,8 +12,8 @@
       "mis-08-a-redact-and-recheck-copy"
     ],
     "behaviours": [
-      "Redact the fictional sample on paper or in a plain-text copy and compare the final copy with the stated sharing purpose.",
-      "Tell a named person an if-then plan at a set time."
+      "Find two clues in a made-up post, then write a copy without them.",
+      "Make an if-then plan for yourself. Sharing it is optional."
     ],
     "prerequisites": [],
     "expectedTime": null,
@@ -35,8 +35,8 @@
         "region": "GB",
         "limits": [
           "UK English offline exercise. No service or account required.",
-          "Adult or facilitator note: if someone gets stuck, say 'Many people find this step hard. What would you look at next?' Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.",
-          "Talk questions: What did you remove from the copy? What could still be in a real photo that this check cannot see?"
+          "Adult or facilitator note: say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.",
+          "Talk questions: Which two clues did you take out? What might a real photo tell someone that you can’t see in it?"
         ]
       }
     ],
@@ -94,38 +94,38 @@
   "steps": [
     {
       "id": "sample",
-      "instruction": "Use this supplied fictional sample on paper or in an offline plain-text editor. Keep its original separate.\nCaption: We finished the toy boat.\nSign in frame: Fictional Workshop C.\nFile panel: Camera location field present.",
-      "alternative": "Read the three labelled lines aloud and write only the selected words onto a clean sheet."
+      "instruction": "Here’s a made-up post. You can copy it onto paper or just read it.\nCaption: We finished the toy boat.\nSign in the picture: Fictional Workshop C.\nHidden in the photo file: the place it was taken.",
+      "alternative": "Read the three lines aloud, or have someone read them to you."
     },
     {
       "id": "choose",
-      "instruction": "The goal is to show the project. Prepare a new sample copy containing only the caption. Leave out the sign and the file-panel line. Save as a new plain-text file or use a new sheet, with an empty title or a neutral title. Do not cover text with colour or a shape.",
+      "instruction": "You only want to tell people about the boat. Which two lines give away more than that? Take a new sheet and write only the words you’d keep. Don’t just cover the other words up, because people may still be able to read them.",
       "alternative": null
     },
     {
       "id": "inspect",
-      "instruction": "Reopen the actual copy or read the new sheet. Compare it with the sample. Confirm the boat line remains and the sign and file-panel text are absent. For a digital copy, search for 'Workshop' and 'Camera' to check both strings are absent.",
-      "alternative": "For a screen-reader version, read from start to finish and confirm which text remains."
+      "instruction": "Read your new sheet from start to finish. It should only say ‘We finished the toy boat.’ The sign and the place should both be gone.",
+      "alternative": "Have someone read it to you, or check it in your head."
     },
     {
       "id": "explain",
-      "instruction": "State the narrow result out loud: 'I removed those two lines from this copy and checked the remaining line.' The file-panel text represents metadata in an exercise. This step cannot check real photo metadata or all information in a real file.",
+      "instruction": "You’ve taken two clues out of a practice copy. A real photo can hold hidden details too, such as where it was taken. Changing the caption doesn’t take those out. Finding one clue doesn’t mean you’ve found them all.",
       "alternative": null
     },
     {
       "id": "finish",
-      "instruction": "Keep the optional fictional copy offline or discard it. Practice stops before any sharing.",
+      "instruction": "Keep the practice sheet or throw it away. There’s nothing to share. Not sharing a picture is always a good answer.",
       "alternative": null
     },
     {
       "id": "if-then-plan",
-      "instruction": "Make a real plan. Pick one person: a grown-up at home who shares pictures. Say their name aloud; do not write it down. Pick one time: before the next time either of you shares a picture. Tell them your plan: “If I want to share a picture, then I check what the picture and the file details show. A child asks a grown-up before sending it.” Then ask them to say it back to you.",
-      "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
+      "instruction": "Make a plan for yourself: “If I’m not sure what a picture gives away, or the people in it haven’t said yes, then I don’t share it.” Say it, write it or keep it in your head. You don’t have to tell anyone.",
+      "alternative": "Tell someone if you want to. Doing it on your own counts as finished."
     }
   ],
-  "expectedOutput": "A separate redacted fictional copy and a spoken or written check of the two details removed. One if-then plan told to a named person at a set time.",
-  "safeStop": "If the copy still includes a line you meant to remove, make a new copy and check again. If an editor might sync elsewhere, use paper. Keep real photos and files out of this activity.",
+  "expectedOutput": "A practice copy with only the boat sentence, on paper or in your head. A plan for yourself. Sharing it is up to you.",
+  "safeStop": "You can stop at any time. Keep real photos out of this. If someone is pushing you to send a picture, don’t send it. If that has happened, or you’ve shared a picture and it worries you, stop now and tell an adult you trust. You can tell them what happened. You don’t have to show them. A different adult, such as a teacher, is fine too.",
   "evidence": "read-reflect",
   "checkId": null,
-  "privacyBoundary": "Only the supplied invented sample is used. No upload, account access, real coordinates, real images or metadata collected."
+  "privacyBoundary": "Use only the made-up post. This activity doesn’t need your photos, your camera or your location, and there’s nothing to upload."
 }
