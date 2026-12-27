@@ -1,6 +1,6 @@
 import { HOME_ABUSE_HELP } from "../../../../lib/safety/home-abuse-help";
 /**
- * Urgent words on What is worrying your family? Rewritten on 26 December after the outside check (A09, A18, A19, A20).
+ * Urgent words on What is worrying your family? Rewritten on 26 December after the outside check (A09, A18, A19, A20, B14).
  * PENDING, all in one closed group (worries-help, lib/household/approval.mjs): they show only once every line is approved.
  * Shared subjects use the emergency thread's words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md). Where
  * /emergency, /first-hour, Something's happened or a guide says the same thing, change them together.
@@ -44,6 +44,14 @@ export const WORDS = {
   haveIt: "If you already have it, in a message or on your device, ask the police straight away what to do with it, and don’t keep it longer than they tell you to.",
   imagePolice: "If it shows another child, or it has been passed on without the agreement of anyone pictured, contact the police. Call 999 in immediate danger, otherwise 101 in the UK. You can report without seeing the picture or video.",
   policeLink: "The link below is a police contact route, not an image-removal service. Outside the UK, use your local police contact route.",
+  // Ordinary choices Astra failed in B14 (E14.20, 96, 138, 140, 142, 169): a muted chat, a game purchase and a teenager's job offer.
+  mute: "Mute the chat, and keep the calls you need switched on. In WhatsApp, an @all message can still alert someone who has muted the group, so look for @all in the notification settings and mute that too if you need to. Check whether group calls can still ring. Try it before a school night.",
+  purchase: "Choose who approves purchases on the store account. On paper, write down the coins needed, the bundles, the total cost in pounds and any coins left over. If you can’t find out the full cost, don’t buy yet.",
+  job: "Don’t pay a fee to get a job. Don’t send ID, bank details or other personal documents while you’re unsure about the offer. Look up the employer yourself and contact them through their official website, not through the details in the message. Ask an adult you trust to help check it.",
+  mule: "Never let anyone use your bank account to receive or move their money, even if they call it a job. It could be money from crime, and moving it can be a crime too. If money has already arrived, don’t spend it, move it on or send it back yourself. Already moved some? Stop. Call your bank now, on the number on your card or statement.",
+  offer: "For any other offer, check the platform’s age and payment rules in its official help, and confirm for yourself who made the offer.",
+  password: "Don’t send any more details either. If you shared a password, change it from a device you trust, everywhere you use it, starting with your email.",
+  controls: "Find the app’s block and report controls",
 } as const;
 /** Free domestic abuse helplines, in the words of the /emergency card, so a corrected number changes in both places. */
 export const HELPLINES = [HOME_ABUSE_HELP.ENGLAND, HOME_ABUSE_HELP.ENGLAND_ANYONE, HOME_ABUSE_HELP.SCOTLAND, HOME_ABUSE_HELP.WALES, HOME_ABUSE_HELP.NI].join("\n");

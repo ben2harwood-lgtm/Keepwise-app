@@ -28,6 +28,8 @@ const W = WORDS;
 const MARK_LOST = "Use another phone or computer you trust. Open Find My for an iPhone or iPad, or Find Hub for Android, and mark the device as lost.";
 const CANT_FIND = "KeepWise can’t find or lock a device for you.";
 const PASSED_ON = "Money arrived that you weren’t expecting, and someone wants it passed on? Don’t send it. Tell your bank now.";
+/** Shown while the group is closed: the bank line that passed, without 159. */
+const CALL_BANK = "Sent money, approved a payment, or shared a bank login, bank code or card details? Call your bank or card provider now on the number on your card or statement, even if nothing has left your account.";
 const POLICE_ROUTE = "Outside the UK, use your local police contact route. This is a police contact route, not an image-removal service.";
 /**
  * Help by situation (/library/x/situation-help) stays off on 3 January. Its worries (8 and 17) link only to /emergency
@@ -43,7 +45,7 @@ export const journeys: readonly Journey[] = [
   ], review: "After seven days, each person can keep, change or drop the rule. Ask which useful activity they kept." },
   { id: 2, title: "The class chat wakes them, but the phone is essential", task: "Choose a school-night quiet period. Name the call, alarm or accessibility function that must still work.", choices: [
     { label: "Keep an essential call or function", action: "Use the device’s official help to find quiet-time exceptions. With the account owner, manually try the needed call, alarm and accessibility function before relying on the plan. If uncertain, leave that function available and mute only the chat.", href: guide("screen-time-sleep"), next: "Find the sleep and device guidance" },
-    { label: "Mute the chat without leaving", action: "Find the chat’s mute control in the WhatsApp guide if that is the app you use. Agree that replies can wait until morning, then add the adult’s reciprocal rule to the agreement.", href: app("whatsapp"), next: "Find the chat controls" },
+    { label: "Mute the chat without leaving", action: when([W.mute, "Agree that replies can wait until morning, then add the adult’s reciprocal rule to the agreement."], "Agree that replies can wait until morning, then add the adult’s reciprocal rule to the agreement."), href: app("whatsapp"), next: "Find the chat controls" },
   ], review: "Print the school-night plan in the family agreement. Check the essential function on the actual setup and revisit after seven days." },
   { id: 3, title: "A young child struggles to stop the shared tablet or TV", task: "For carers of a young child: on paper, choose one programme together and identify the shared device and profile. Do not write the child’s name.", choices: [
     { label: "The programme has a clear ending", action: "Paper card: one programme; profile in use; stop at the credits; next activity picked by the child, such as blocks or a story; adult gives a reminder and joins the move. Read the same card with a grandparent before watching.", href: guide("room-by-room"), next: "Check the shared screen setup" },
@@ -68,7 +70,7 @@ export const journeys: readonly Journey[] = [
   { id: 8, title: "Is the message real, and what if we already paid?", task: "Use a fictional message saying a relative needs a payment. Choose the stage; this page does not decide whether a message is genuine.", choices: [
     { label: "Check before I act", action: "Choose an independent callback route already known to the family, rather than the number or link in the message. If you cannot establish who asked, leave the request uncertain and defer the payment.", href: guide("scams-money-muling"), next: "Read the request-checking guide" },
     { label: "I already acted", routeGroup: "money", action: when([W.violence, W.hangUp, W.landline, W.scamReport, W.scamBank, PASSED_ON, W.scamNi, W.ni101, "We can’t promise you’ll get money back."],
-      W.violence + "\n" + W.screen + "\n" + W.landline + "\nSent money, approved a payment, or shared a bank login, bank code or card details? Call your bank or card provider now on the number on your card or statement, even if nothing has left your account.\n" + PASSED_ON), href: open ? "/emergency#scam" : help, next: open ? W.scamNext : "Open the emergency help page" },
+      W.violence + "\n" + W.screen + "\n" + W.landline + "\n" + CALL_BANK + "\n" + PASSED_ON), href: open ? "/emergency#scam" : help, next: open ? W.scamNext : "Open the emergency help page" },
   ], review: "Recheck through the official provider." },
   { id: 9, title: "Leaving the class chat could mean being excluded", task: "Choose your role. Keep one friend reachable through a channel you already use.", choices: [
     { label: "I am in the chat", action: "Choose muting or leaving in the app guide, agree when a reply can wait and decide how to reach one friend. Check what read receipts reveal and ask before adding anyone to another group.", href: app("whatsapp"), next: "Find group and privacy controls" },
@@ -79,7 +81,8 @@ export const journeys: readonly Journey[] = [
     { label: "Pressure continues or I want help", action: "", href: help, next: "Find official help" },
   ], review: "Check the setting on the actual account before relying on it." },
   { id: 11, title: "Game coins, gifts and surprise charges", task: "Fictional basket: three items at 200 coins each; a fictional 600-coin bundle costs £6. The basket uses one bundle, £6, with no coins left. Different bundle sizes can leave unused coins.", choices: [
-    { label: "Before a purchase", action: "Choose who approves purchases on the store account. Write item coins, bundles needed, pounds charged and leftover coins on paper. Leave unknown fees open.", withTool: "Choose who approves purchases on the store account. Use the cost lab for fictional bundles, or write item coins, bundles needed, pounds charged and leftover coins on paper. Leave unknown fees open.", href: guide("room-by-room"), next: "Find console spending controls" },
+    { label: "Before a purchase", action: when([W.purchase], "Choose who approves purchases on the store account. Write item coins, bundles needed, pounds charged and leftover coins on paper."),
+      withTool: open ? undefined : "Choose who approves purchases on the store account. Use the cost lab for fictional bundles, or write item coins, bundles needed, pounds charged and leftover coins on paper.", href: guide("room-by-room"), next: "Find console spending controls" },
     { label: "A charge has happened", action: "Find the receipt in the official store account with its adult owner. Use that store’s official purchase support; do not enter payment data here. A support request does not establish a refund.", href: "/library/platforms/game-consoles", next: "Find the store and console guide" },
   ], capability: { slug: "real-cost-lab", label: "Try the existing fictional cost lab" }, review: "Revisit the approval rule before another purchase or account change." },
   { id: 12, title: "Everyone has this app. Are they ready?", task: "First-app example: the young person proposes one useful activity, one freedom and one boundary. Check the provider’s current eligibility separately.", choices: [
@@ -99,9 +102,10 @@ export const journeys: readonly Journey[] = [
     { label: "Before handing down", action: "With the account owner, find the maker’s official account-removal, deletion and reset instructions. A reset alone does not establish deletion of server copies. If the owner or route cannot be established, defer handover; do not pass on access to location or recordings.", href: guide("room-by-room"), next: "Use the before-handover checklist" },
   ], capability: { slug: "device-handover", label: "Open the existing device-handover guide" }, review: "Recheck before purchase, handover or a permission change. Record ‘could not establish’ rather than assuming a result." },
   { id: 16, title: "My teen wants to earn, sell or become a creator", task: "Use fictional opportunities only. Choose the next task before sharing details or sending money.", choices: [
-    { label: "First job", action: "Find the organisation through an independent official route. Check any up-front fee request before proceeding. Leave an uncertain opportunity open.", withTool: "Find the organisation through an independent official route. Check any up-front fee request before proceeding. Use the earnings practice when available; otherwise leave an uncertain opportunity open.", href: guide("scams-money-muling"), next: "Read earnings and money-move warning signs" },
-    { label: "Marketplace or sponsorship", action: "Check the platform’s eligibility and payment rules through its official help. Independently establish who made the offer. A request to receive and move money needs a pause and official guidance, even if described as work.", href: guide("scams-money-muling"), next: "Choose the money-request guidance" },
-    { label: "Details or money already sent", action: "", href: help, next: "Find official reporting and support routes" },
+    { label: "First job", action: when([W.job], "Find the organisation through an independent official route."), href: guide("scams-money-muling"), next: "Read earnings and money-move warning signs" },
+    { label: "Marketplace or sponsorship", action: when([W.mule, W.offer], PASSED_ON), href: guide("scams-money-muling"), next: "Choose the money-request guidance" },
+    { label: "Details or money already sent", routeGroup: "money", action: when([W.violence, W.hangUp, W.landline, W.scamReport, W.scamBank, PASSED_ON, W.password, W.scamNi, W.ni101, "We can’t promise you’ll get money back."],
+      W.violence + "\n" + W.screen + "\n" + W.landline + "\n" + CALL_BANK + "\n" + PASSED_ON), href: open ? "/emergency#scam" : help, next: open ? W.scamNext : "Open the emergency help page" },
   ], capability: { slug: "first-earnings-lab", label: "Try the existing fictional first-earnings practice" }, review: "Check each new opportunity independently. Nothing here establishes a job, buyer or sponsor as genuine." },
   { id: 17, title: "The phone is lost or the account is locked", task: "From a second device, choose the situation. Make a paper fallback containing only the provider name, official help route and which adult owns the recovery channel. No passwords or recovery codes.", choices: [
     { label: "Lost phone or tablet", routeGroup: "device", action: when([W.theft, W.missing, MARK_LOST, W.phoneBank, W.sim, W.secure, W.theftReport, W.map, W.ni101, CANT_FIND],
@@ -119,8 +123,7 @@ export const journeys: readonly Journey[] = [
     { label: "I want help for someone else", action: "", href: blackmail, next: "Go straight to help with threats and blackmail." },
   ], review: "" },
   { id: 20, title: "I passed on the harmful post", task: "", choices: [
-    { label: "I passed on a bullying post", action: when([W.violence, W.police, W.adult, W.ni101, W.rhcFirst, W.rhcAge, W.rhcElse],
-      W.violence + "\nReport it to the platform first, using its block and report controls."), href: "/library/platforms", next: "Find the app’s block and report controls first" },
+    { label: "I passed on a bullying post", action: when([W.violence, W.police, W.adult, W.ni101, W.rhcFirst, W.rhcAge, W.rhcElse], W.violence), href: "/library/platforms", next: open ? W.controls : "Find the provider’s existing guide" },
     { label: "It may involve an intimate image", action: when([W.violence, W.image, W.haveIt, W.imagePolice, W.ni101, W.policeLink],
       W.violence + "\nIf a nude or sexual image of anyone under 18 is involved, do not save, screenshot, copy, download or forward the image itself.\n" + POLICE_ROUTE), href: "https://www.gov.uk/contact-police", next: "Someone else’s image: UK non-emergency police contact options" },
   ], review: "" },

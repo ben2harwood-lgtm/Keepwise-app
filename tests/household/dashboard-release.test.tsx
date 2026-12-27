@@ -80,7 +80,7 @@ it("requires a complete register, Ben and a dated editor for every section", () 
   expect(dashboardApprovals(pend("CLM-3976"),"2026-12-11")).toBe(`dashboard,times,child,provider,directory,${W3},notice,sharing-details,storage,relative,yearly-check-in,menu,${LATER}`);
   // Each of the 22 Dec groups is closed today and opens on its own: one pending row closes only its own group.
   for (const group of LATER.split(",")) expect(dashboardApprovals()).not.toContain(group);
-  for (const [id, group] of [["CLM-3940","household-page"],["CLM-3896","problem-line"],["CLM-3897","times-step"],["CLM-3977","plurals"],["CLM-3987","practise-title"],["CLM-3988","restore-answers"],["CLM-3989","remove-confirm"],["CLM-3990","holiday-times"],["CLM-3992","restore-date"],["CLM-3993","restore-date"],["CLM-415-018","worries-help"],["CLM-415-048","worries-help"]])
+  for (const [id, group] of [["CLM-3940","household-page"],["CLM-3896","problem-line"],["CLM-3897","times-step"],["CLM-3977","plurals"],["CLM-3987","practise-title"],["CLM-3988","restore-answers"],["CLM-3989","remove-confirm"],["CLM-3990","holiday-times"],["CLM-3992","restore-date"],["CLM-3993","restore-date"],["CLM-415-018","worries-help"],["CLM-415-048","worries-help"],["CLM-415-090","worries-help"],["CLM-415-096","worries-help"]])
     expect(dashboardApprovals(pend(id),"2026-12-11")).toBe(`dashboard,times,child,provider,directory,${W3},notice,sharing-details,storage,relative,yearly-check-in,menu,search,${LATER}`.replace(","+group, ""));
   // CLM-3979 and CLM-3980: Keep a copy's plain words (launch review, 22 Dec), a second run of the same group.
   // CLM-3984 to CLM-3986: Saved sheets and practice in plain words (23 Dec), a third run.
