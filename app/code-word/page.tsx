@@ -56,7 +56,7 @@ export default function CodeWordPage() {
                 scenario={
                   <>
                     <p>
-                      Your phone rings from a number you don&apos;t know. It&apos;s your son&apos;s voice, upset: &ldquo;It&apos;s me, I&apos;ve lost my phone, I&apos;m on a friend&apos;s. I need £400 for a train home right now. Our word is kettle zebra, OK? I&apos;m really scared.&rdquo;
+                      Your phone rings from a number you don&apos;t know. It&apos;s your son&apos;s voice, upset: &ldquo;It&apos;s me, I&apos;ve lost my phone, I&apos;m on a friend&apos;s. I need £400 for a train home right now. Our word is banjo tractor, OK? I&apos;m really scared.&rdquo;
                     </p>
                   </>
                 }

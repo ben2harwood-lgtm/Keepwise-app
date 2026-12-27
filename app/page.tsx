@@ -22,6 +22,9 @@ import { FullOffer, WhyNow } from "../components/marketing/Sections";
 
 export const metadata: Metadata = {
   ...searchMetadata("/"),
+  // This page stays exactly as it is for now (Ben, 22 Dec 2026), so it takes no share tags from the layout.
+  openGraph: null,
+  twitter: null,
   title: { absolute: `${brand.name}: family safety for the AI age` },
   description:
     "AI can fake a voice, a face and a text from someone you love. One household plan for what's real, what to check and who to call, from a child's first phone to a grandparent's landline.",
@@ -263,7 +266,8 @@ export default function HomePage() {
           </section>
         )}
       </main>
-      <SiteFooter />
+      {/* Ben asked for no changes to this page's wording (22 Dec 2026), so the link added elsewhere waits. */}
+      <SiteFooter trustLink={false} />
     </>
   );
 }

@@ -14,6 +14,7 @@ import encodeQR from "qr";
 import { sliceReaders } from "../../features/_shell/generated-state";
 import type { MemberSchema } from "../../lib/member/types";
 import { RELATIONS } from "../../lib/household/catalogue";
+import { saveTicks } from "../../lib/household/check-in-ticks";
 import { OUTSIDE_VIEWER, isPersonId, viewerStands, type PersonId } from "../../lib/household/state";
 import { deviceCode } from "../../lib/sync/crypto";
 import {
@@ -80,7 +81,7 @@ export function WhatIsShared() {
 function StopHere({ schema, onDone }: { schema: MemberSchema; onDone: (result: StopResult) => void }) {
   const [clear, setClear] = useState(false);
   const [busy, setBusy] = useState(false);
-  const stop = async (everywhere: boolean) => { setBusy(true); try { onDone(await stopSharing(schema, everywhere, clear)); } finally { setBusy(false); } };
+  const stop = async (everywhere: boolean) => { setBusy(true); try { const result = await stopSharing(schema, everywhere, clear); if (clear) saveTicks(null); onDone(result); } finally { setBusy(false); } };
   return <section className={styles.glass} aria-labelledby="stop-h">
     <h2 id="stop-h" className={styles.h2}>Stop sharing</h2>
     <ul className={styles.points}>

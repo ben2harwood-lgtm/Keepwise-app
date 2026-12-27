@@ -42,6 +42,7 @@ GitHub counts a skipped job as passed. So no required check may have an `if:` or
 | Glossary lint, design lint `--strict`, claims register | Green; no raw colours outside the tokens | `gate.yml` job 1 |
 | Claims lint | No "safe/safer", "protected", "guarantee", "detects deepfakes/scams", "AI-proof", no fake urgency, and every percentage, £m/£bn figure, "1 in 4", "3 times more" or "better than" on a public page sits in a register claim that lists that file | `claims-lint.mjs` |
 | Rendered claims | Visible registered wording has Ben's approval. Each statistic falls within approved wording on a listed page. | `rendered-claims.mjs` |
+| Unregistered wording | Every sentence a pull request adds to a launch page, a guide or a member content page is in the claims register, pending or approved. Older unregistered sentences are counted, not blocked. Labels and buttons are ignored | `unregistered-wording.mjs` |
 | Privacy guard | Every network call, cookie, local/session storage key, IndexedDB/Cache name, analytics event and analytics field is on `privacy-allow.json` | `privacy-guard.mjs` |
 | Axe | 0 serious or critical issues at 375px and 1280px, light and dark | `browser.mjs` |
 | Lighthouse, mobile | Performance 95+, Accessibility 100, Best Practices 100, SEO 100 | `browser.mjs` |
