@@ -21,7 +21,7 @@ const ENTRY = `
 import { renewSession } from "./lib/auth/renewal";
 import { stripeConfig, stripeRequest } from "./lib/billing/fulfilment";
 import { getDb } from "./lib/db";
-import { getAuthClient } from "./lib/auth/session";
+import { getAuthClient, revokeProviderSession, verifyProviderIdentity } from "./lib/auth/session";
 import { isTemporaryAuthFailure } from "./lib/auth/policy";
 import { resendSender } from "./lib/notices/provider";
 export default { async fetch(request) {
@@ -32,7 +32,12 @@ export default { async fetch(request) {
     case "/stripe-write": return Response.json(await settle(() => stripeRequest(stripeConfig(), "/v1/refunds", new URLSearchParams({ a: "b" }), "once")));
     case "/stripe-delete": return Response.json(await settle(() => stripeRequest(stripeConfig(), "/v1/subscriptions/sub_madeup", undefined, undefined, fetch, "DELETE")));
     case "/database": return Response.json(await settle(async () => { const { data, error } = await getDb().from("users").select("id"); return { data, failed: !!error }; }));
+    case "/database-write": return Response.json(await settle(async () => { const { error } = await getDb().rpc("kws_madeup", { a: 1 }); return { failed: !!error }; }));
     case "/sign-out-everywhere": return Response.json(await settle(async () => ({ failed: !!(await getDb().auth.admin.signOut("madeup", "global")).error })));
+    // The functions the site really signs out and checks a sign-in with, on the client they really use (A02 J01-13).
+    case "/revoke": return Response.json(await settle(async () => ({ revoked: await revokeProviderSession("madeup-token", "global") })));
+    case "/identity": return Response.json(await settle(() => verifyProviderIdentity(getAuthClient(), "madeup-token")));
+    case "/account-delete": return Response.json(await settle(async () => ({ failed: !!(await getDb().auth.admin.deleteUser("00000000-0000-4000-8000-000000000000")).error })));
     case "/sign-in-email": return Response.json(await settle(async () => ({ failed: !!(await getAuthClient().auth.signInWithOtp({ email: "adult@example.test" })).error })));
     case "/code": case "/link": return Response.json(await settle(async () => {
       const { data, error } = await getAuthClient().auth.verifyOtp(new URL(request.url).pathname === "/code"
@@ -136,6 +141,38 @@ it.each([301, 302, 303, 307, 308])("never follows a %s with a key or token, and 
   expect((await ask("/sign-in-email")).value).toEqual({ failed: true });
   expect((await ask("/email")).error).toBe(`send_failed:status_${status}`);
   expect(calls).toHaveLength(8);
+  expect(calls.filter(call => call.url.includes("elsewhere"))).toEqual([]);
+});
+
+it("signs out and checks a sign-in through the real functions", async () => {
+  answer = request => request.url.includes("/auth/v1/user") ? WorkerResponse.json({ id: "adult", email: "adult@example.test", email_confirmed_at: "2026-12-01T00:00:00Z" })
+    : new WorkerResponse(null, { status: 204 });
+  expect((await ask("/revoke")).value).toEqual({ revoked: true });
+  expect((await ask("/identity")).value).toEqual({ id: "adult", email: "adult@example.test" });
+  expect(calls).toEqual([
+    { method: "POST", url: "https://provider.example/auth/v1/logout?scope=global" },
+    { method: "GET", url: "https://provider.example/auth/v1/user" },
+  ]);
+});
+
+/** A02 J01-1 and J01-2: a redirect with a body that reads as success, or as a refusal, is neither. */
+it.each([301, 302, 303, 307, 308])("a %s is never a sign-out, a refused sign-in or a deleted account, whatever its body says", async status => {
+  for (const body of ["null", "{}", "[]", '{"code":404,"error_code":"user_not_found","msg":"User not found"}',
+    '{"code":403,"error_code":"session_not_found","msg":"Session not found"}']) {
+    answer = () => new WorkerResponse(body, { status, headers: { location: "https://elsewhere.example/", "content-type": "application/json" } });
+    expect((await ask("/revoke")).value, body).toEqual({ revoked: false });
+    expect((await ask("/identity")).error, body).toBe("auth_unavailable");
+    expect(await ask("/account-delete"), body).toEqual({ value: { failed: true } });
+    expect((await ask("/database-write")).value, body).toEqual({ failed: true });
+  }
+  expect(calls.filter(call => call.url.includes("elsewhere"))).toEqual([]);
+});
+
+it.each([301, 302, 303, 307, 308])("a %s whose body is JSON null is still a failed database write or sign-out", async status => {
+  answer = () => new WorkerResponse("null", { status, headers: { location: "https://elsewhere.example/", "content-type": "application/json" } });
+  expect((await ask("/database-write")).value).toEqual({ failed: true });
+  expect((await ask("/database")).value).toMatchObject({ failed: true });
+  expect((await ask("/sign-out-everywhere")).value).toEqual({ failed: true });
   expect(calls.filter(call => call.url.includes("elsewhere"))).toEqual([]);
 });
 

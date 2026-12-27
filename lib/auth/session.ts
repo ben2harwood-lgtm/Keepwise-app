@@ -4,9 +4,10 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 import { unstable_noStore as noStore } from "next/cache";
 import { getDb } from "../db";
+import { fetchWithoutRedirects } from "../no-redirect-fetch";
 import type { AccessUser } from "../access";
 import type { AdultIdentity } from "../household/contracts";
-import { appOrigin, SESSION_COOKIE, tokenExpiry } from "./policy";
+import { appOrigin, isTemporaryAuthFailure, SESSION_COOKIE, tokenExpiry } from "./policy";
 import { KEEP_SECONDS, provedAt, tokenTime, signedOutSince } from "./renewal";
 import { accessOpen, membershipAccessDays, membershipEndsAt } from "../membership";
 
@@ -65,7 +66,7 @@ function createAuthClient(url: string, key: string, signal?: AbortSignal): Supab
     global: { fetch: (input, init) => {
       const deadline = signal ?? AbortSignal.timeout(AUTH_REQUEST_TIMEOUT_MS);
       const requestSignal = init?.signal ? AbortSignal.any([deadline, init.signal]) : deadline;
-      return fetch(input, { ...init, cache: "no-store", redirect: "manual", signal: requestSignal });
+      return fetchWithoutRedirects(input, { ...init, cache: "no-store", signal: requestSignal });
     } },
   });
 }
@@ -73,7 +74,8 @@ function createAuthClient(url: string, key: string, signal?: AbortSignal): Supab
 export async function verifyProviderIdentity(client: SupabaseClient, token: string): Promise<VerifiedIdentity | null> {
   const { data, error } = await client.auth.getUser(token);
   if (error) {
-    if (error.status && error.status >= 400 && error.status < 500 && error.status !== 429) return null;
+    // Only the service's own refusal of this token makes it invalid (lib/auth/policy.ts); anything else is an outage.
+    if (!isTemporaryAuthFailure(error)) return null;
     throw new Error("auth_unavailable");
   }
   const user = data.user;

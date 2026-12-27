@@ -336,8 +336,10 @@ async function send(db: SupabaseClient, sender: EmailSender | null, due: Due[], 
     // Keep the rendered correction date on the day of dispatch: don't start one
     // that could straddle UK midnight (it waits for the next run, a few minutes later).
     if (DATED_NOTICES.has(d.kind) && nearUkMidnight(new Date())) { report.skipped.nearMidnight += 1; pending(d, "nearMidnight"); continue; }
+    // The claim's time names this claim: only it can finish the send (kwn_claim_token.sql), never a slower earlier worker.
+    const claimedAt = new Date().toISOString();
     const [claimed] = await rpc<{ id: string; basis_at: string }>(db, "kwn_claim",
-      { adult: d.userId, what: d.kind, send_key: d.key, at: new Date().toISOString(), lease_minutes: LEASE_MINUTES,
+      { adult: d.userId, what: d.kind, send_key: d.key, at: claimedAt, lease_minutes: LEASE_MINUTES,
         window_hours: IDEMPOTENCY_WINDOW_HOURS });
     const claim = claimed?.id;
     if (!claim) { report.skipped.claimed += 1; pending(d, "claimed"); continue; }
@@ -345,7 +347,7 @@ async function send(db: SupabaseClient, sender: EmailSender | null, due: Due[], 
     calls += 1;
     // Pacing or the claim itself may have crossed UK midnight. No provider call was made.
     if (skipExpiredReminder(d)) {
-      await rpcValue(db, "kwn_finish", { send: claim, outcome: "failed", provider: null, at: new Date().toISOString() });
+      await rpcValue(db, "kwn_finish", { send: claim, claimed: claimedAt, outcome: "failed", provider: null, at: new Date().toISOString() });
       continue;
     }
     // The ledger's basis stays the same while an earlier try may have gone (an unknown outcome inside the
@@ -358,7 +360,7 @@ async function send(db: SupabaseClient, sender: EmailSender | null, due: Due[], 
       if (sender.name === "resend") nextSend = Date.now() + 125;
       const result = await sender.send({ to: d.email, subject: rendered.subject, text: rendered.text, html: rendered.html,
         headers, idempotencyKey: `${claim}:${basis.getTime()}` });
-      await rpcValue(db, "kwn_finish", { send: claim, outcome: "sent", provider: result.id, at: new Date().toISOString() });
+      await rpcValue(db, "kwn_finish", { send: claim, claimed: claimedAt, outcome: "sent", provider: result.id, at: new Date().toISOString() });
       // Delivery normally arrives later as the provider's event (POST /api/notices/events).
       if (result.delivered) {
         const at = new Date().toISOString();
@@ -368,7 +370,7 @@ async function send(db: SupabaseClient, sender: EmailSender | null, due: Due[], 
       report.sent[d.kind] += 1;
       reportLate(d);
     } catch (error) {
-      await rpcValue(db, "kwn_finish", { send: claim, outcome: definitelyNotSent(error) ? "failed" : "unknown", provider: null,
+      await rpcValue(db, "kwn_finish", { send: claim, claimed: claimedAt, outcome: definitelyNotSent(error) ? "failed" : "unknown", provider: null,
         at: new Date().toISOString() });
       report.failed[d.kind] += 1;
       pending(d, "failed");

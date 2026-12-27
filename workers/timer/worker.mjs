@@ -57,9 +57,12 @@ async function call(env, job) {
   } catch { return "no answer"; }
 }
 
-/** One email a day per kind of fault. Names the job and the status only. */
+/**
+ * One email a day per kind of fault. Names the job and the status only. Returns null once Resend has accepted it, or
+ * what went wrong: a redirect, a refused key or a fault means support was not told.
+ */
 async function tellSupport(env, failures, now, fetcher) {
-  if (!env.RESEND_API_KEY || !env.NOTICES_FROM) return;
+  if (!env.RESEND_API_KEY || !env.NOTICES_FROM) return null;
   const names = failures.map((f) => f.name).join("-");
   const text = ["The KeepWise timer could not finish these jobs, after trying twice:", "",
     ...failures.map((f) => `${f.name}: ${f.problem}`), "",
@@ -71,9 +74,12 @@ async function tellSupport(env, failures, now, fetcher) {
     body: JSON.stringify({ from: env.NOTICES_FROM, to: [SUPPORT], subject: "KeepWise membership emails are not running", text }),
     redirect: "manual", signal: AbortSignal.timeout(TIMEOUT_MS),
   });
-  await response.body?.cancel();
-  if (!response.ok) throw new Error(`status ${response.status}`);
+  await response.body?.cancel().catch(() => undefined);
+  return response.ok ? null : `status ${response.status}`;
 }
+
+/** The name a failed support email is recorded under, apart from the jobs themselves. */
+export const ALERT = "support-alert";
 
 /** Runs one tick and returns the failures. `wait` and `fetcher` are replaced in tests. */
 export async function tick(env, now, { wait = (ms) => new Promise((done) => setTimeout(done, ms)), fetcher = fetch } = {}) {
@@ -84,9 +90,9 @@ export async function tick(env, now, { wait = (ms) => new Promise((done) => setT
     if (problem) failures.push({ name: job.name, problem });
   }
   if (failures.length) {
-    // Added to the failed run, which is then the only sign of it.
-    try { await tellSupport(env, failures, now, fetcher); }
-    catch (error) { failures.push({ name: "support alert", problem: /^status \d+$/.test(error?.message) ? error.message : "no answer" }); }
+    // The jobs' own failures still show in the failed run; an alert that did not go is recorded as its own line.
+    const problem = await tellSupport(env, failures, now, fetcher).catch(() => "no answer");
+    if (problem) failures.push({ name: ALERT, problem });
   }
   return failures;
 }
