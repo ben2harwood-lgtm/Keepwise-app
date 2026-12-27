@@ -1,11 +1,14 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 import { CODE_WORD_SHARE } from "../../lib/launch";
 import { BlankNumbers, CALLBACK_RULE } from "./CallbackCard";
 import { ShareToFamily } from "./ShareToFamily";
 import styles from "./FreeTools.module.css";
 import { PrintButton } from "./PrintButton";
-import { CODE_WORD_FIXES as FIX, LANDLINE, SIGNED_999 } from "../../lib/free-tools/code-word-fixes";
+import { printPage } from "../../lib/files/output";
+import { forgetOnLeave } from "../../features/library-search/ui/forget";
+import { CODE_WORD_FIXES as FIX, HELD_BANK, LANDLINE, SIGNED_999 } from "../../lib/free-tools/code-word-fixes";
 
 /**
  * Family code word and callback card (signature moment 1, free, no account).
@@ -51,14 +54,53 @@ export { CALLBACK_RULE };
 /** A row with only a name or only a number can't be used on a frightening call (Astra B35 J01-B9). */
 export const halfFilled = (p: Person) => !p.name.trim() !== !p.number.trim();
 
+/**
+ * A number nobody could dial: letters, or too few or too many digits ("abc", "1"). Spaces, dashes, dots, brackets and
+ * one leading + are allowed, so UK and international formats pass (Astra R41 J01-13). type="tel" checks none of this.
+ */
+export function unusableNumber(number: string): boolean {
+  const n = number.trim();
+  if (!n) return false;
+  if (!/^\+?[\d\s().-]+$/.test(n)) return true;
+  const digits = n.replace(/\D/g, "").length;
+  return digits < 7 || digits > 15;
+}
+
+/** A row to check before printing: half filled, or a number that can't be dialled. Blank rows are fine. */
+export const needsCheck = (p: Person) => halfFilled(p) || unusableNumber(p.number);
+
+/** The contacts that go on the cards: corrected, a row to check never does (Astra R41 J01-13). Blank rows never do. */
+export const cardPeople = (people: readonly Person[], fixed: boolean) =>
+  people.filter((p) => (p.name.trim() || p.number.trim()) && !(fixed && needsCheck(p)));
+
+/** Which card a print button prints: both, or one of them (Astra R41 J01-12: different contacts on each card). */
+type Only = "wallet" | "fridge" | null;
+
 /** `fixed`: Astra B35 and B36 corrections (lib/free-tools/code-word-fixes.ts), held by the page until Ben signs them. */
 export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
   const [suggestion, setSuggestion] = useState<string | null>(null);
   const [family, setFamily] = useState("");
   const [people, setPeople] = useState<Person[]>(EMPTY);
   const [backup, setBackup] = useState("");
+  const [only, setOnly] = useState<Only>(null);
+  const [blocked, setBlocked] = useState(false);
 
-  const filled = people.filter((p) => p.name.trim() || p.number.trim());
+  // Corrected: a row to check never goes on a card, and printing waits until it is fixed or emptied (Astra R41 J01-13).
+  const check = fixed && people.some(needsCheck);
+  const filled = cardPeople(people, fixed);
+  function clear() {
+    setSuggestion(null); setFamily(""); setPeople(EMPTY); setBackup(""); setBlocked(false);
+  }
+  // Corrected: what was typed goes when the page is left, so the browser's back button doesn't bring it back (Astra R41 J01-14).
+  useEffect(() => (fixed ? forgetOnLeave(window, clear) : undefined), [fixed]);
+  function print(which: Only) {
+    if (check) { setBlocked(true); return; }
+    setBlocked(false);
+    flushSync(() => setOnly(which));
+    // Some browsers return from print() before printing, so the choice is reset only once printing is over.
+    window.addEventListener("afterprint", () => setOnly(null), { once: true });
+    void printPage();
+  }
   const heading = family.trim() ? `${family.trim()}: our callback rule` : "Our family callback rule";
 
   function update(index: number, key: keyof Person, value: string) {
@@ -87,10 +129,11 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
             <li><strong>Good:</strong> two everyday words that don&apos;t go together, like &ldquo;kettle zebra&rdquo;. Easy to remember when you&apos;re frightened. Don&apos;t use the examples on this page as your own word.</li>
             <li><strong>Avoid:</strong> pet names, birthdays, street names, football teams, or anything that has ever been posted online or in a group chat.</li>
             <li><strong>Keep it spoken:</strong> don&apos;t text it, email it or type it into an app, including this one. Tell new people face to face.</li>
-            <li><strong>Ask, never offer:</strong> if a call worries you, ask them for the word. Never say it for them.</li>
+            {/* No "ask them for the word" while still on the call (Astra R41 J01-6): the corrected list says hang up first. */}
             <li><strong>Change it</strong> if you think someone outside the family has heard it.</li>
           </ul>
           )}
+          {fixed && <p className={styles.privacyNote}>{FIX.LISTENERS}</p>}
           <div className={styles.actions}>
             <button type="button" className={`button button-secondary ${styles.toolButton}`} onClick={() => setSuggestion(suggestWord())}>
               {suggestion ? "Suggest another" : "Suggest a word pair"}
@@ -150,7 +193,7 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
             <input className={styles.input} value={family} onChange={(e) => setFamily(e.target.value)} placeholder="For example: The Okafor family" autoComplete="off" maxLength={40} />
           </label>
           {people.map((person, index) => {
-            const half = fixed && halfFilled(person);
+            const half = fixed && needsCheck(person);
             return (
             <div className={styles.personRow} key={index} role="group" aria-label={`Person ${index + 1}`}>
               <label className={styles.field}>
@@ -165,9 +208,16 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
             </div>
             );
           })}
-          <p className={styles.privacyNote}>
-            Nothing you type here is saved or sent. Close the page and it&apos;s gone, so print before you leave.
-          </p>
+          {fixed ? (
+            <>
+              <p className={styles.privacyNote}>Nothing you type here is saved or sent. {FIX.COPIES}</p>
+              <div className={styles.actions}>
+                <button type="button" className={`button button-secondary ${styles.toolButton}`} onClick={clear}>{FIX.PRINT.clear}</button>
+              </div>
+            </>
+          ) : (
+            <p className={styles.privacyNote}>Nothing you type here is saved or sent.</p>
+          )}
         </div>
       </section>
 
@@ -180,49 +230,91 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
           <p className={styles.screenOnly}>
             One for each wallet or phone case, and one for the fridge. Your code word is not on either card.
           </p>
-          <div className={styles.preview}>
-            <div>
-              <div className={`${styles.printCard} ${styles.walletCard}${fixed ? ` ${styles.walletFixed}` : ""}`} aria-label="Wallet card preview">
-                <h3>Stop. Hang up. Call back.</h3>
-                {fixed && <p><strong>{SIGNED_999}</strong></p>}
-                {fixed
-                  ? <p>{FIX.WALLET_ASKED}</p>
-                  : <p>Money, codes or secrecy asked for? Call back on a saved number, even if they sound right or know our word.</p>}
-                <Numbers people={filled} />
-                {backup.trim() && <p>Can&apos;t reach them? Call {backup.trim()}.</p>}
-                {fixed && <p>{FIX.NO_ANSWER}</p>}
-                {/* Shared words, part 11: Ben's landline line goes above the bank's number and 159. */}
-                {fixed && <p>{LANDLINE}</p>}
-                <p>Worried about your bank? Call <strong>159</strong>.</p>
-              </div>
-              <p className={`${styles.cardCaption} ${styles.screenOnly}`}>Wallet card, 85 × 54 mm</p>
+          {fixed && <p className={styles.screenOnly}>{FIX.PREVIEW}</p>}
+          <div className={styles.preview} data-kw-print-only={only ?? undefined}>
+            <div className={styles.walletSlot}>
+              {/* Both versions: Ben's signed 999 line comes before anything else (Astra R41 J01-7, B36 J02-B1). */}
+              {fixed ? (
+                // Corrected: two faces, each 85.6 x 54 mm, folded on the dotted line. Every line a relative needs fits at a
+                // readable size only that way (Astra R41 J01-9, J01-16; tests/free-tools/code-word-print-fit.mjs).
+                <div className={`${styles.printCard} ${styles.walletCard} ${styles.walletFixed} ${styles.walletFold}`} aria-label="Wallet card preview">
+                  <div className={styles.walletFace}>
+                    <p><strong>{SIGNED_999}</strong></p>
+                    <h3>Stop. Hang up. Call back.</h3>
+                    {/* Hang up, then the landline check, then call back, even if they know the word (Astra R41 J01-8, J01-9). */}
+                    <p>{FIX.WALLET_ASKED}</p>
+                    <p>{LANDLINE}</p>
+                    <p>{FIX.WALLET_CALL}</p>
+                    <p>{FIX.NEVER_TELL}</p>
+                  </div>
+                  <div className={styles.walletFace}>
+                    <Numbers people={filled} />
+                    {backup.trim() && <p>Can&apos;t reach them? Call {backup.trim()}.</p>}
+                    <p>{FIX.NO_ANSWER}</p>
+                    <p>{FIX.CARD_BANK}</p>
+                  </div>
+                </div>
+              ) : (
+                <div className={`${styles.printCard} ${styles.walletCard} ${styles.walletFixed}`} aria-label="Wallet card preview">
+                  <p><strong>{SIGNED_999}</strong></p>
+                  <h3>Stop. Hang up. Call back.</h3>
+                  <p>Money, codes or secrecy asked for? Call back on a saved number, even if they sound right or know our word.</p>
+                  <Numbers people={filled} />
+                  {backup.trim() && <p>Can&apos;t reach them? Call {backup.trim()}.</p>}
+                  <p>{HELD_BANK}</p>
+                </div>
+              )}
+              <p className={`${styles.cardCaption} ${styles.screenOnly}`}>Wallet card</p>
             </div>
-            <div>
+            <div className={styles.fridgeSlot}>
               <div className={`${styles.printCard} ${styles.fridgeCard}`} aria-label="Fridge card preview">
                 <h3>{heading}</h3>
-                {fixed && <p><strong>{SIGNED_999}</strong></p>}
+                <p><strong>{SIGNED_999}</strong></p>
                 <ol>
                   <li><strong>Stop.</strong> Money, a code, a password or &ldquo;don&apos;t tell anyone&rdquo;? That&apos;s the signal.</li>
                   {fixed
-                    ? <li><strong>{FIX.HANG_UP_FIRST.lead}</strong> {FIX.HANG_UP_FIRST.rest}</li>
-                    : <li><strong>Hang up.</strong> Ask for our word if you like, but never say it for them.</li>}
+                    ? <li><strong>{FIX.HANG_UP_FIRST.lead}</strong> {LANDLINE}</li>
+                    : <li><strong>Hang up.</strong></li>}
                   <li><strong>Call back</strong> on a number we already have. Even if they knew the word.</li>
                 </ol>
                 <Numbers people={filled} />
                 {backup.trim() && <p>If we can&apos;t reach them, we call {backup.trim()}.</p>}
                 {fixed && <p>{FIX.NO_ANSWER}</p>}
                 {fixed && <p>{FIX.NEVER_TELL}</p>}
-                <p>No one in this family gets told off for checking.</p>
-                {fixed && <p>{LANDLINE}</p>}
-                <p>Bank worries: 159. Report a scam: Report Fraud 0300 123 2040, or Police Scotland on 101 in Scotland.</p>
-                {fixed && <p>{FIX.NORTHERN_IRELAND}</p>}
+                {/* No promise that nobody gets told off: not every home is safe (Astra R41 J01-12). */}
+                {fixed ? (
+                  <>
+                    <p>{FIX.CARD_BANK}</p>
+                    {/* Live fraud before ordinary reporting, then Northern Ireland (Astra R41 J01-11, R39 J01-5 and J01-2). */}
+                    <p>{FIX.LIVE}</p>
+                    <p>Report a scam: Report Fraud 0300 123 2040, or Police Scotland on 101 in Scotland.</p>
+                    <p>{FIX.NORTHERN_IRELAND}</p>
+                    <p>{FIX.NI_NETWORK}</p>
+                  </>
+                ) : (
+                  <>
+                    <p>{HELD_BANK}</p>
+                    <p>Report a scam: Report Fraud 0300 123 2040, or Police Scotland on 101 in Scotland.</p>
+                  </>
+                )}
               </div>
-              <p className={`${styles.cardCaption} ${styles.screenOnly}`}>Fridge card, A5</p>
+              <p className={`${styles.cardCaption} ${styles.screenOnly}`}>Fridge card</p>
             </div>
           </div>
-          <div className={`${styles.actions} ${styles.screenOnly}`}>
-            <PrintButton label="Print both cards" />
-          </div>
+          {fixed ? (
+            <>
+              <div className={`${styles.actions} ${styles.screenOnly}`}>
+                <button type="button" className="button button-primary" data-kw-print onClick={() => print(null)}>Print both cards</button>
+                <button type="button" className="button button-secondary" onClick={() => print("wallet")}>{FIX.PRINT.wallet}</button>
+                <button type="button" className="button button-secondary" onClick={() => print("fridge")}>{FIX.PRINT.fridge}</button>
+              </div>
+              <div aria-live="polite" className={styles.screenOnly}>{blocked && check && <p className={styles.privacyNote}>{FIX.CHECK_FIRST}</p>}</div>
+            </>
+          ) : (
+            <div className={`${styles.actions} ${styles.screenOnly}`}>
+              <PrintButton label="Print both cards" />
+            </div>
+          )}
         </div>
       </section>
 

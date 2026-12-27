@@ -377,6 +377,24 @@ textarea.input {
   padding-left: 1.2em;
 }
 
+.walletSlot,
+.fridgeSlot {
+  min-width: 0;
+}
+
+/* The corrected wallet card: two faces, folded on the dotted line. */
+.walletCard.walletFold {
+  padding: 0;
+}
+
+.walletFace {
+  padding: var(--kw-space-4);
+}
+
+.walletFace + .walletFace {
+  border-top: 1px dashed var(--kw-color-border-strong);
+}
+
 .cardCaption {
   margin: var(--kw-space-2) 0 0;
   color: var(--kw-color-text-muted);
@@ -462,19 +480,26 @@ textarea.input {
     margin-bottom: 10mm;
     font-size: 10pt;
   }
+  /* Exactly 85.6 x 54 mm, never taller: min-height let the card grow past a wallet (Astra R41 J01-16). Full-size print
+     check in Chromium print emulation with four 30-character names, 20-character numbers and a 60-character backup:
+     tests/free-tools/code-word-print-fit.mjs. */
   .walletCard {
     width: 85.6mm;
-    min-height: 54mm;
+    height: 54mm;
     padding: 3mm;
     font-size: 7.5pt;
+  }
+  /* One card at a time, so each card can carry different contacts (Astra R41 J01-12). */
+  .preview[data-kw-print-only="wallet"] .fridgeSlot,
+  .preview[data-kw-print-only="fridge"] .walletSlot {
+    display: none;
   }
   .fridgeCard {
     width: 148mm;
     padding: 8mm;
     font-size: 11pt;
   }
-  /* With the Astra B35/B36 lines on, the wallet card carries more: tighter type and two columns of numbers keep it
-     within 85.6 x 54 mm with four contacts and a backup (measured 48 mm in Chromium print emulation, 27 Dec 2026). */
+  /* Both versions of the wallet card: tighter type and two columns of numbers keep it within 85.6 x 54 mm. */
   .walletCard.walletFixed {
     padding: 2.5mm;
     font-size: 6.5pt;
@@ -494,6 +519,20 @@ textarea.input {
   }
   .walletFixed .numbers div {
     line-height: 1.1;
+  }
+  /* Folded: each face is exactly 85.6 x 54 mm, so the folded card is too, at 7.5pt. */
+  .walletCard.walletFold {
+    height: auto;
+    padding: 0;
+    font-size: 7.5pt;
+  }
+  .walletFold .walletFace {
+    box-sizing: border-box;
+    height: 54mm;
+    padding: 2.5mm;
+  }
+  .walletFold .walletFace + .walletFace {
+    border-top: 1px dashed #000;
   }
   .pactSheet {
     width: auto;

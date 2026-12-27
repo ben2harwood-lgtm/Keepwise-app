@@ -13,11 +13,16 @@ export const SIGNED_999 = "If anyone is in immediate danger or someone is threat
 export const LANDLINE = "Use a different phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to the scammer.";
 /** Approved for /first-hour (CLM-8309). Plain text, never a link. */
 export const BANK = "Use a different phone if you can. Call your bank on the number on your card or statement, or dial 159 yourself.";
+/** Approved for the relative's view (CLM-3648). The held cards' bank line: 159 alone doesn't cover every bank (Astra R41 J01-10). */
+export const HELD_BANK = "Worried about your bank? Use a different phone if you can. Call your bank on the number on your card or statement, or dial 159 yourself.";
+/** Approved for /first-hour (CLM-8313): compromised-password recovery, near the top with the bank (Astra R41 J01-10). */
+export const SIGN_IN_CODE = "Gave away a sign-in code? If you can still get in, change the password and sign out all other devices. If you can't, start the service's own account recovery now. Type its address yourself.";
 
 export const CODE_WORD_FIXES = {
   /** The box above step 1 (B35 J01-B1, B36 J02-B1 and B7). Its title is a label already used on other pages, so it has no row of its own. */
   NOW_TITLE: "What to do now",
-  ON_A_CALL: "On a worrying call now? Hang up. Call the person on a number you already know.",
+  /** Astra R39 J01-4 (W6.1): the signed 999 line first, then hang up and call back. Starts with SIGNED_999 word for word. */
+  ON_A_CALL: "If anyone is in immediate danger or someone is threatening violence, call 999 now. Otherwise, if a call worries you, hang up. Call the person on a number you already know.",
   ALREADY: { ask: "Already sent money or shared details?", link: "Get help now" },
   /** Step 1. Replaces "Ask, never offer: if a call worries you, ask them for the word" (B35 J01-B2, B36 J02-B3). */
   HANG_UP_FIRST: { lead: "Hang up first.", rest: "Call the number you already know. You can ask for the word on that call. Never give it away." },
@@ -31,13 +36,32 @@ export const CODE_WORD_FIXES = {
   /** Step 2, the practice answer and both cards (B35 J01-B4, B36 J02-B5). */
   NO_ANSWER: "No answer? Try another person you trust on a number you already have. If you still can't check, don't send money or share details.",
   /** Step 3, beside a row with only a name or only a number (B35 J01-B9). */
-  CHECK_ROW: "Check this contact. Add their name and number, or leave both boxes empty.",
+  /** Also beside a number that can't be dialled, such as "abc" or "1" (Astra R41 J01-13). */
+  CHECK_ROW: "Check this contact. Add their name and a full phone number, or leave both boxes empty.",
+  /** Step 4, instead of printing while a contact needs checking (Astra R41 J01-13). */
+  CHECK_FIRST: "Check the contacts marked above before you print, or leave those boxes empty.",
+  /** Step 1, before the suggestion is read out by a screen reader (Astra R41 J01-12). */
+  LISTENERS: "A screen reader will read the suggestion out loud. Check nobody else can hear first.",
+  /** Step 3, replacing "Close the page and it's gone, so print before you leave." (Astra R41 J01-14). */
+  COPIES: "Press Clear everything when you're done. Printed cards and any saved copy keep these details.",
+  /** Step 4 (Astra R41 J01-16): no size promise, a check instead. */
+  PREVIEW: "Check the print preview before you print, and choose actual size or 100%. Cut out the wallet card and fold it on the dotted line.",
+  /** Step 4 buttons and the clear control (Astra R41 J01-12, J01-14). Labels. */
+  PRINT: { wallet: "Print the wallet card", fridge: "Print the fridge card", clear: "Clear everything" },
   /** The wallet card (B35 J01-B10). */
-  WALLET_ASKED: "Asked for money, a password, a code or to keep something secret? Stop. Hang up. Call a number you already know.",
+  WALLET_ASKED: "Asked for money, a password, a code or to keep something secret? Stop. Hang up.",
+  /** The wallet card, after Ben's landline line: the check even when they know the word (Astra R41 J01-9, J01-8). */
+  WALLET_CALL: "Then call a number you already know, even if they sound right or know our word.",
+  /** Both cards, after Ben's landline line: the bank's own number as well as 159 (Astra R41 J01-10). */
+  CARD_BANK: "Worried about your bank? Call the number on your bank card or statement, or dial 159 yourself.",
+  /** The fridge card, before ordinary reporting. Shared words part 3, first sentence, word for word (Astra R41 J01-11). */
+  LIVE: "If it's still happening, call 999 in an emergency or 101 otherwise.",
   /** The fridge card (B36 J02-B4). */
   NEVER_TELL: "Never tell anyone a password, PIN or one-time login code, even if you recognise them.",
-  /** The fridge card. Shared line, chosen words part 11 (B36 J02-B8). */
-  NORTHERN_IRELAND: "In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going.",
+  /** The fridge card. Astra R39 J01-5 (W6.14), her words: they go further than shared words part 3 (an emergency, happening now, recovering money). */
+  NORTHERN_IRELAND: "In Northern Ireland, call 999 in an emergency. Otherwise, call the police on 101 instead if the fraud is happening now or happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the victim may be vulnerable, or if the police could preserve evidence, prevent a loss or recover money already sent.",
+  /** The fridge card, after it. Shared words part 4, the paper version, word for word (Astra R39 J01-2). */
+  NI_NETWORK: "In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 wherever this sheet says 101.",
   /** The practice call (B35 J01-B3, B36 J02-B1 and J02-B2: no "two-minute delay", no "call straight back"). */
   RIGHT_LABEL: "Say you'll call back, hang up, and ring his saved number.",
   RIGHT_WHY: "You ended the call and checked separately.",
