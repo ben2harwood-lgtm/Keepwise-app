@@ -50,10 +50,13 @@ export default function ReportPage() {
       </section>
       <section className={`kw-glass ${styles.panel}`} aria-labelledby="r-fresh">
         <h2 id="r-fresh" className={styles.h2}>How current our guides are</h2>
-        <p className={styles.prose}>
-          {fresh.inWindow} of {fresh.total} free guides are within their recheck window.
-          {freshnessListAvailable() && <>{" "}<Link href="/trust/freshness">See every guide</Link>.</>}
-        </p>
+        {/* With no confirmed full check, "0 of 37" would read as every guide being out of date. */}
+        {(fresh.inWindow > 0 || freshnessListAvailable()) && (
+          <p className={styles.prose}>
+            {fresh.inWindow} of {fresh.total} free guides are within their recheck window.
+            {freshnessListAvailable() && <>{" "}<Link href="/trust/freshness">See every guide</Link>.</>}
+          </p>
+        )}
         <h3 className={styles.h3}>Automated source checks</h3>
         <div className={styles.prose}>
           {run ? (

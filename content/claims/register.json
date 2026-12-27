@@ -81488,6 +81488,22 @@
       "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
     },
     {
+      "id": "CLM-1227-029",
+      "wording": "[Find out who to contact now](/emergency#support-options).",
+      "sources": [
+        "content/guides/hacked-account-or-lost-phone.mdx"
+      ],
+      "surfaces": [
+        "/guides/hacked-account-or-lost-phone"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 27 Dec 2026 after the pre-launch checks: the link follows \"get domestic abuse advice first\" and used to open the top of /emergency, which has no domestic abuse numbers there. It now opens the numbers (id support-options in app/emergency/page.tsx, shown once helpPageLinesHeld is off). Also added to the second copy of the warning in the same guide. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "This link only. The numbers it opens are separate claims.",
+      "owner": "Content: project review",
+      "status": "pending-ben",
+      "withdrawWhen": "The numbers on /emergency move or the warning changes."
+    },
+    {
       "id": "CLM-366-928",
       "wording": "Could someone who hurts or controls you be watching this device or your accounts? If you're afraid of them, don't change anything yet. Use a device they can't check and get domestic abuse advice first.",
       "sources": [

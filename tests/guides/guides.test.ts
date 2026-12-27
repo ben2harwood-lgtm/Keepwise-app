@@ -53,7 +53,8 @@ describe("free guides", () => {
     expect(html).toMatch(/^<h2>First steps<\/h2>/);
     const first = html.split("<h2>")[1];
     const [help, steps] = first.split("<ol>");
-    expect(help).toContain('href="/emergency"');
+    // The lost-phone guide links straight to the domestic abuse numbers, which aren't at the top of /emergency.
+    expect(help).toContain(slug === "hacked-account-or-lost-phone" ? 'href="/emergency#support-options"' : 'href="/emergency"');
     expect(help).toContain('href="/first-hour"');
     // The lost-phone guide has five: lock, every bank, the network, the police, the map (Astra A20 J01-15 and J01-16, A22 J02-6).
     expect(steps.match(/<li>/g)).toHaveLength(slug === "hacked-account-or-lost-phone" ? 5 : 3);

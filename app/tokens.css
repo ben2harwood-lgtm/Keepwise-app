@@ -484,6 +484,10 @@
   padding: 0 0.2em;
   font-weight: 600;
 }
+/* High contrast: without this the marked words are black on black. */
+@media (forced-colors: active) {
+  .kw-mark { background: Mark !important; color: MarkText !important; }
+}
 
 /* Glass must never cost legibility: solid fallbacks.
    :root:root:root out-ranks the dark-mode selectors so these

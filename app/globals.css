@@ -541,6 +541,10 @@
 .fp-option.is-selected {
   box-shadow: inset 0 0 0 1px var(--source-blue);
 }
+/* High contrast drops the tint and the shadow, so a chosen answer needs a border of its own. */
+@media (forced-colors: active) {
+  .fp-option.is-selected { border: 4px solid Highlight; }
+}
 .fp-nav {
   display: flex;
   flex-wrap: wrap;
