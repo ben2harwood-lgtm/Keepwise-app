@@ -137,7 +137,7 @@ const letters = remember((text) => text.toLowerCase().replace(/(\d),(?=\d{3}(?!\
 let ordinary;
 /** Whether a page is a guide, playbook or platform page that isn't listed as ordinary. A pattern such as /guides/[slug] or /guides/*, or a description such as "Every guide", covers them all. */
 function unlisted(place) {
-  if (/^\/(?:guides|library|playbooks|platforms)\/.*[[*]/.test(place)) return true;
+  if (/^(?:https?:\/\/[^/]+)?\/(?:guides|library|playbooks|platforms)\/.*[^\w/#?&=.-]/.test(place)) return true;
   const [, kind, name] = /(?:^\/|^https?:\/\/[^/]+\/|\/library\/|^content\/(?=.*\.mdx))(guides|playbooks|platforms)\/([\w-]+)/.exec(place) ?? [];
   ordinary ??= new Set(JSON.parse(readFileSync(join(HERE, "../docs/astra-ordinary-pages.json"), "utf8")).pages);
   return Boolean(kind) && !ordinary.has(`${kind}/${name}`);
@@ -148,7 +148,7 @@ export function benReads(claim) {
   if (!claim.surfaces?.length) return "it doesn't say where it appears";
   if (claim.reader !== undefined) return "it is marked for Ben to read"; // For meaning that no word list can spot.
   const text = claimText(claim).map(shown).join("\n");
-  const rule = BEN_READS.find(({ words, places, ids, pages }) => words?.test(text) || ids?.has(claim.id) || (pages && ([...claim.surfaces, ...(claim.sources ?? [])].some(unlisted) || claim.surfaces.some((place) => /^[^/]*\b(?:guide|playbook|platform)s?\b[^/]*$/i.test(place))))
+  const rule = BEN_READS.find(({ words, places, ids, pages }) => words?.test(text) || ids?.has(claim.id) || (pages && ([...claim.surfaces, ...(claim.sources ?? [])].some(unlisted) || claim.surfaces.some((place) => /^(?!\/|https?:).*\b(?:guide|playbook|platform)s?\b/i.test(place))))
     || (places && [...claim.surfaces, ...(claim.sources ?? [])].some((place) => places.test(place))));
   return rule ? `it is ${rule.why}` : null;
 }
@@ -215,9 +215,10 @@ function verdicts(answer) {
   const anyRun = () => new RegExp(`\\b${ID}(?:\\s*(?:[-\u2010-\u2015]|to)\\s*(?:${ID}|\\d+))?(?![\\w-])`, "g");
   /** Outside the lists people also write "d1.1", so small letters before a number with a point count too. Addresses of web pages don't. */
   const spoken = (text) => text.replace(/\]\([^)]*\)/g, "] ").replace(/https?:\/\/\S+/g, " ").replace(/\bJ\d+[-\u2010-\u2015]\d+\b/gi, " ")
-    .replace(/\b[a-z]+\d+\.\d+[a-z]?\b/gi, (one) => one.slice(0, -1).toUpperCase() + one.slice(-1).toLowerCase()).replace(/\b([a-z]) ?(\d+(?:\.\d+)?)\b/gi, (_all, prefix, number) => `${prefix.toUpperCase()}${number}`);
+    .replace(/\b[a-z]+\d+\.\d+[a-z]?\b/gi, (one) => one.slice(0, -1).toUpperCase() + one.slice(-1).toLowerCase()).replace(/\b([a-z])(\d+)\b/g, (all) => all.toUpperCase()).replace(/\b([A-Z]) (?=\d+\.\d)/g, "$1");
   /** Short forms that leave out part of a line's number, such as "D1.2, .1", "line 1.1" or "pages D2, 1". */
   const SHORT = /\b[A-Z]+\d+\.\d+[a-z]?\s*(?:,|and|&)\s*\.\d|\blines?\s+\.?\d+\.\d|\bpages?\s+[A-Z]+\d+\s*(?:,|and|&)\s*\d/i;
+  const VAGUE = /(?:^|,|&|\band)\s*\.?\d+\.\d+\b|\b[A-Z]+\d+\.\d+[a-z]?\s*(?:,|&|and)\s*\d+(?!\d|\s+[a-z])|\b(?:those|lines?|the rest|everything|others)\b[^.]{0,20}\b(?:before|after|above|below)\b/i;
   // A run stays a pair until read() has the lines sent, because D1.1-D1.2 also holds D1.1a, and one can cross pages or go backwards.
   const named = (text) => { const items = run(text); return items?.length === 1 ? items : [items ? [items[0], items.at(-1)] : text.match(new RegExp(ID, "g"))]; };
   let label = null;
@@ -248,8 +249,10 @@ function verdicts(answer) {
     else if ((label || /^(?:PASSED|FAILED|NOT CHECKED)\b/.test(line)) && anyRun().test(spoken(line))) found.unclear.push(line);
     if (!label && !NO_FAULT.test(part) && !ownLine && !/^LINE RECORD\b/i.test(line)) {
       if (SHORT.test(spoken(line))) found.unclear.push(line);
-      // MISSING may name a page by its address alone.
-      if (/^MISSING$/i.test(part) && !anyRun().test(spoken(line))) for (const [address] of spoken(line).matchAll(/(?<![\w.:/])\/[\w[\]/-]*/g)) found.remarked.push(["not checked", { address }]);
+      // MISSING may also give numbers with no letter, a direction such as "those before it", or a page's address.
+      const missing = /^MISSING$/i.test(part) && spoken(line).replace(/^MISSING:?/i, "").trim();
+      if (missing && VAGUE.test(missing)) found.unclear.push(line);
+      if (missing) for (const [address] of spoken(line).matchAll(/(?<![\w.:/])\/[\w[\]/-]*/g)) found.remarked.push(["not checked", { address }]);
       for (const one of spoken(line).match(anyRun()) ?? []) for (const item of named(one)) found.remarked.push([/^MISSING$/i.test(part) ? "not checked" : /^ANSWERS$/i.test(part) ? "answers" : "findings", item]);
     }
   }

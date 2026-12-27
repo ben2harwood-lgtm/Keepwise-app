@@ -543,6 +543,13 @@ describe("ways round the check that Astra found on 27 December", () => {
     expect(check({ wording: read })).toBe("");
   });
 
+  it("doesn't take ordinary numbers for line numbers", () => {
+    for (const answer of ["FINDINGS\nJ01-1 should-fix: D1.2 could mislead a 16 year old, or a 1 minute limit.", "MISSING\nD1.2 needs proof. iOS 26.1 and 3 other phones weren't tried on 2 January."]) {
+      record("one", { sent: SENT.replace(/D1/g, "A1"), answer: `${answer.replace(/D1/g, "A1")}\n\nLINE RECORD\nPASSED: A1.1, A1.3-A1.4, D2.1\nFAILED: A1.2`, ...lines(line(wording, "A1.1")) });
+      expect(check()).toBe("");
+    }
+  });
+
   it.each([
     ["Call 999 <tel:999>.", "Call <a href=tel:101>999</a>.", "can't be read"],
     ["Call 999 <tel:999>.", 'Call <a href={"tel:" + "101"}>999</a>.', "can't be read"],
@@ -569,7 +576,7 @@ describe("ways round the check that Astra found on 27 December", () => {
     expect(check({ wording: both })).toContain("has no pass as whole lines");
   });
 
-  it.each(["D1.2, .1", "line 1.1", "D 1.1", "d1", "pages D2, 1", "/guides/tablets"])("doesn't let the short form %s under MISSING leave a pass", (named) => {
+  it.each(["1.1", "D1.2, 1.1", "D1.2 and 1", "line D1.2 and those before it", "D2.1 and /guides/tablets", "D1.2, .1", "line 1.1", "D 1.1", "d1", "pages D2, 1", "/guides/tablets"])("doesn't let the short form %s under MISSING leave a pass", (named) => {
     record("one", { answer: `MISSING: ${named}\n\nLINE RECORD\nPASSED: D1.1-D1.4, D2.1` });
     expect(check()).not.toBe("");
   });
@@ -596,7 +603,7 @@ describe("ways round the check that Astra found on 27 December", () => {
 
   it("sends running away, missing people and every guide not listed as ordinary to Ben", () => {
     for (const change of [{ wording: "If you’ve run away, call Missing People on 116 000." }, { wording: "Ring 116 000 at any time." }, { wording: "They may be thinking of running away." },
-      { surfaces: ["/guides/running-away"] }, { surfaces: ["/guides/a-new-guide"] }, { surfaces: ["/library/playbooks/parasocial"] }, { surfaces: ["https://keepwise.uk/guides/a-new-guide"] }, { surfaces: ["/guides/[slug]"] }, { surfaces: ["/guides/*"] }, { surfaces: ["/library/*"] }, { surfaces: ["Every guide page"] }, { sources: ["content/playbooks/parasocial.mdx"] }]) {
+      { surfaces: ["/guides/running-away"] }, { surfaces: ["/guides/a-new-guide"] }, { surfaces: ["/library/playbooks/parasocial"] }, { surfaces: ["https://keepwise.uk/guides/a-new-guide"] }, { surfaces: ["/guides/[slug]"] }, { surfaces: ["/guides/*"] }, { surfaces: ["https://keepwise.uk/guides/*"] }, { surfaces: ["/guides/:slug"] }, { surfaces: ["/guides/{slug}"] }, { surfaces: ["Every guide / playbook"] }, { surfaces: ["/library/*"] }, { surfaces: ["Every guide page"] }, { sources: ["content/playbooks/parasocial.mdx"] }]) {
       expect(benReads({ ...base, ...change })).not.toBeNull();
     }
     for (const change of [{}, { wording: "Lesson 101 is about search." }, { surfaces: ["/guides"] }, { surfaces: ["/library/platforms/steam"] }, { sources: ["app/guides/page.tsx"] }]) expect(benReads({ ...base, ...change })).toBeNull();
