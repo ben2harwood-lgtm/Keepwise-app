@@ -221,7 +221,7 @@ export const ADULTS: Activity[] = [{
     { kind: "say", title: "Practise what you’d say", prompt: "Say your opener for tonight, aloud or in your head, as you’d say it to your child. Then finish: “If my child says ‘it’s nothing’, then I ...”", example: ["Example opener: “What’s the funniest thing you saw online this week?”", "Example plan: “If my child says ‘it’s nothing’, then I say they’re not in trouble, and I leave the door open.”"] },
     { kind: "end", title: "Now do it for real", body: [
       "Recall, without looking back: what were the three things that help? (Little and often. Open questions. “I won’t blame you for telling me.”)",
-      "Your mission: have one five-minute chat this week with no rules in it. The steps are below this practice round.",
+      "Your mission: have one five-minute chat this week with no rules in it. Find the steps under “Mission” on this page.",
       "If anyone is in immediate danger or someone is threatening violence, call 999 now. If your child tells you about something real, stop the practice and listen. Then follow “If your child tells you something worrying” on this page.",
       "Come back next week and try it again. If you do this with a partner or friend, keep it light: if an answer misses, just ask, “What would that sound like to a twelve-year-old?”",
     ], links: [{ label: "See the mission", href: "#mission" }] },
@@ -263,7 +263,7 @@ export const ADULTS: Activity[] = [{
     { kind: "say", title: "Practise what you’d say", prompt: "Choose one setting you use. Say why, aloud or in your head, as you’d say it to your child. Then finish: “If my child gets round a limit, then I ...”", example: ["Example: “I’ve switched on purchase approval to help stop accidental spending. Let’s check which purchases it covers.”", "Example plan: “If my child gets round a limit, then I ask what it was getting in the way of, and we talk about whether to keep it or change it.”"] },
     { kind: "end", title: "Now do it for real", body: [
       "Recall, without looking back: what do you ask when a limit isn’t working, and what do you check before you change location sharing? (What it’s getting in the way of. Who can see the location, and whether a change could put anyone at risk.)",
-      "Your mission: explain each setting you’ve turned on to your child. The steps are below this practice round.",
+      "Your mission: explain each setting you’ve turned on to your child. Find the steps under “Mission” on this page.",
       "Come back in a month and ask which setting still feels fair. If it gets heated, stop and come back another day. Everyday limits can wait.",
       "If anyone is in immediate danger or someone is threatening violence, call 999 now. If someone may be tracking or controlling you or your child, get advice before you change any settings, from a device they can’t check. The numbers are under “Talk about it” on this page.",
     ], links: [{ label: "See the mission", href: "#mission" }] },
@@ -307,7 +307,7 @@ export const ADULTS: Activity[] = [{
     { kind: "say", title: "Practise what you’d say", prompt: "Say your family rule for photos of your children, aloud or in your head, as you’d tell them. Then finish: “If I want to post a photo of my child, then I ...”", example: ["Example: “We ask first. If you say no or aren’t sure, we won’t share it. If you say yes, other people could still pass it on.”", "Example plan: “If I want to post a photo of my child, then I ask them first. If they say yes, we agree who I’ll send it to, and I check it won’t put anyone at risk.”"] },
     { kind: "end", title: "Now do it for real", body: [
       "Recall, without looking back: what do you do before you share a photo of your child, and what if they aren’t sure? (Ask them, and check it won’t put anyone at risk. If they say no or aren’t sure, don’t share it.)",
-      "Your mission: review your last ten posts that include your children. The steps are below this practice round.",
+      "Your mission: review your last ten posts that include your children. Find the steps under “Mission” on this page.",
       "Come back at the start of next term and ask them again. If they get upset about an old photo, just listen, then act on it.",
     ], links: [{ label: "See the mission", href: "#mission" }] },
   ],
@@ -351,7 +351,7 @@ export const ADULTS: Activity[] = [{
     { kind: "say", title: "Practise what you’d say", prompt: "Say how you’d describe your role, aloud or in your head, as you would to your relative. Then finish: “If they ask me to do it all for them, then I ...”", example: ["Example: “You’re in charge. I’m here to show you things when you’d like that. If you want a second opinion, you can ask me or anyone else you trust.”", "Example plan: “If they ask me to do it all for them, then I show them one step and let them do it.”"] },
     { kind: "end", title: "Now do it for real", body: [
       "Recall, without looking back: what does “show, don’t do” mean, and who keeps the passwords?",
-      "Your mission: use the relative-going-online programme together. The steps are below this practice round.",
+      "Your mission: use the relative-going-online programme together. Find the steps under “Mission” on this page.",
       "Come back next month and ask if they’d like to try anything else. If they don’t want help, that’s a complete answer. Only leave a callback card if they’ve said they want one.",
     ], links: [{ label: "See the mission", href: "#mission" }, { label: "Money gone? What to do now", href: "/first-hour" }, { label: "Make a callback card", href: "/code-word" }] },
   ],

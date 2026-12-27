@@ -106,7 +106,7 @@ export function findAdvancedSession(track: string, session: string, env: Env = p
 export const tapTarget = { display: "inline-flex", alignItems: "center", minHeight: 44 } as const;
 
 export const advancedCopy = {
-  intro: "Three longer tracks for after the basics: a parent and a teenager together, grown-ups using AI at work, and grandparents helping with a first phone.",
+  intro: "Three longer tracks for after the basics: a teenager with an adult they trust, grown-ups using AI at work, and grandparents helping with a first phone.",
   draft: "Draft for testing. The wording here may change.",
   answers: "Every case is made up. Your answers aren’t saved or sent.",
   end: "Your family action is below this practice round.",

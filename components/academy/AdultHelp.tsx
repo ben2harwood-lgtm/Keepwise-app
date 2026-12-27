@@ -3,7 +3,7 @@ import { PrintOpen } from "./PrintOpen";
 import styles from "./academy.module.css";
 
 /** Free lines, open any time. The same list as every KeepWise page that names them. */
-const LINES = [
+export const LINES = [
   "England, for women: 0808 2000 247",
   "England, for anyone, including men: Victim Support, 0808 168 9111",
   "Scotland, for anyone: 0800 027 1234",
@@ -33,9 +33,10 @@ export function AdultHelp({ child = false, young = false }: { child?: boolean; y
       <p>Call 999 if someone is coming to collect cash or a card, and don’t hand anything over. If it’s still happening but nobody is coming, call the police on 101.</p>
     </details>
     <details className={styles.help} data-print-open>
-      <summary>Already paid, or shared bank details or a code?</summary>
+      <summary>Already paid, shared bank details or a code, or let someone into your device?</summary>
       <p>If you’re afraid of someone who may be watching your accounts, open the first question above before you call.</p>
       <p>If money or bank details may be at risk, call your bank now. Did a scammer ring you? Hang up. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then use the number on your card.</p>
+      <p>Can someone see or control your screen? Disconnect that device from the internet now: turn off its Wi-Fi and mobile data, or unplug its network cable. Then use a different phone if you can.</p>
       <p><a href="/first-hour">See the first steps after a scam</a></p>
     </details>
     <details className={styles.help} data-print-open>

@@ -12,7 +12,7 @@ type Session = { optionIndex: number; state: SimulationState; tried: boolean };
 
 const exitTitles = {
   completed: "The end of this story",
-  inconclusive: "This one can wait",
+  inconclusive: "The story stops here",
   "stop-and-seek-help": "Time to stop and get help",
 } as const;
 
@@ -57,6 +57,7 @@ export function SimulationPlayer({ options, title: heading2 }: { options: readon
   if (!session || !current) return <section className={styles.glass} aria-labelledby={headingId}>
     <h2 id={headingId} ref={heading} tabIndex={-1} className={styles.h2}>{heading2 ?? "Choose how to practise"}</h2>
     <p>The story is made up. You can pause or stop at any point.</p>
+    {options[0]?.simulation.notice && <p>{options[0].simulation.notice}</p>}
     <ul className={styles.choices}>
       {options.map(({ label, together }, index) => {
         const entry = prepared[index];
@@ -98,14 +99,13 @@ export function SimulationPlayer({ options, title: heading2 }: { options: readon
   return <section className={styles.glass} lang={simulation.content.locale} aria-labelledby={headingId}>
     <h2 className={styles.h2}>{heading2 ?? simulation.content.title}</h2>
     <p className={styles.small}>{together ? "Discuss together" : "On your own"}{label && ` · ${label}`}</p>
-    {state.stage === "choices" && state.nodeId === simulation.startNodeId && simulation.notice && <p className={styles.small}>{simulation.notice}</p>}
     <h3 id={headingId} ref={heading} tabIndex={-1} className={`${styles.h3} ${styles.playHeading}`}
       aria-describedby={state.stage === "paused" || state.stage === "stopped" ? undefined : `${headingId}-text`}>{title}</h3>
 
     {state.stage === "choices" && <>
       {state.feedback && <p>{state.feedback}</p>}
       <Prompt id={`${headingId}-text`} prompt={state.prompt} />
-      {together && <p className={styles.small}>Take turns to say what you’d like to know. Then agree on one choice to try.</p>}
+      {together && <p className={styles.small}>Take turns to say what you’d like to know. Then pick one to try. Nobody has to answer.</p>}
       <ul className={styles.choices} aria-label="Your choices">
         {state.choices.map(({ id, text }) => <li key={id}>
           <button type="button" className={`${quiet} ${styles.choice}`}
@@ -123,7 +123,7 @@ export function SimulationPlayer({ options, title: heading2 }: { options: readon
     {state.stage === "exit" && <>
       <Ending id={`${headingId}-text`} prompt={state.prompt} feedback={state.feedback} />
       {state.outcome === "stop-and-seek-help" ? <p><a href="/emergency">Open the free official help routes</a></p>
-        : together && <p>Take turns to name one thing that helped you decide.</p>}
+        : together && <p>If you like, name one thing that helped you decide.</p>}
     </>}
 
     <div className={`${styles.row} ${styles.playControls}`}>

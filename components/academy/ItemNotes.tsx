@@ -29,9 +29,9 @@ export function TalkAboutIt({ item }: { item: Item<unknown> }) {
 export function OfficialHelp({ routes }: { routes: LearningContent["helpRoutes"] }) {
   if (!routes.length) return null;
   return <section className={styles.glass} aria-labelledby="official-title">
-    <h2 id="official-title" className={styles.h2}>If it happens for real</h2>
+    <h2 id="official-title" className={styles.h2}>Official help and guides</h2>
     <ul className={styles.steps}>{routes.map(({ id, url, conditions, checkedDate }) => <li key={id}>
-      {conditions} <a href={url} rel="noreferrer">Open {new URL(url).hostname.replace(/^www\./, "")}</a>{" "}
+      {conditions} <a href={url} rel="noreferrer" aria-label={`Open ${new URL(url).hostname.replace(/^www\./, "")}: ${conditions}`}>Open {new URL(url).hostname.replace(/^www\./, "")}</a>{" "}
       <span className={styles.small}>(link checked <time dateTime={checkedDate}>{new Date(`${checkedDate}T00:00:00Z`)
         .toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time>)</span>
     </li>)}</ul>

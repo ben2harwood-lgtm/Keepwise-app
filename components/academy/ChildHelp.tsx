@@ -1,4 +1,5 @@
 import React from "react";
+import { LINES } from "./AdultHelp";
 import { PrintOpen } from "./PrintOpen";
 import styles from "./academy.module.css";
 
@@ -24,6 +25,11 @@ export function ChildHelp({ younger = false, script = true }: { younger?: boolea
     <details className={styles.help} data-print-open>
       <summary>For the adult: has a child told you something worrying?</summary>
       <p>Stop and listen now. The activity can wait. <a href={script ? "#if-something-real" : "/emergency"}>See what to say and who to call</a></p>
+    </details>
+    <details className={styles.help} data-print-open>
+      <summary>For the adult: are you afraid of someone close to you?</summary>
+      <p>Changing a setting, a password or a shared account could show them that you know. Get domestic abuse advice first, from a device they can’t check. These lines are free, any time.</p>
+      <ul className={styles.steps}>{LINES.map((line) => <li key={line}>{line}</li>)}</ul>
     </details>
     <PrintOpen />
   </section>;

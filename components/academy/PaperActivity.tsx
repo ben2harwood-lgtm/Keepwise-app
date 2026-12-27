@@ -31,7 +31,7 @@ export function PaperActivity({ title, steps }: { title: string; steps: readonly
     <h3 className={styles.h3}>Answers</h3>
     <ul>{answers.map((a) => <li key={a.title}><strong>{a.title}:</strong> {a.right.map((o) => `“${o.label}”. ${o.feedback}`).join(" Also: ")}</li>)}</ul>
     <h3 className={styles.h3}>If you chose something else</h3>
-    <p>Read the line for your answer, then choose again.</p>
+    <p>Read the line for your answer. You can try another one if you like.</p>
     <ul>{others.map((a) => <li key={a.title}><strong>{a.title}:</strong>
       <ul>{a.options.map((o) => <li key={o.label}>“{o.label}”. {o.feedback}</li>)}</ul>
     </li>)}</ul>
