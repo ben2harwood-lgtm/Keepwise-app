@@ -193,10 +193,12 @@ const THEMES: readonly { name: string; patterns: readonly RegExp[] }[] = [
     / (?:ways|how) to (?:die|kill (?:her|him|my|them)sel\w*|end (?:it|it all|my life|his life|her life)) /, / (?:googl\w*|search\w*|look\w* up) (?:\w+ ){0,2}(?:dying|suicide|overdose|how many pills) /, / (?:tired|sick) of (?:living|life|being alive) /, / (?:wish\w*|want\w*|hop\w*) (?:\w+ ){0,3}(?:get|got|be|was|gets) (?:hit|run over|knocked down) by /, / (?:dark|bad|scary) thoughts /, / (?:depressed|depression|hopeless) /,
   ] },
   { name: "eating", patterns: [
+    // Binge eating, never binge watching (review of B02, 27 Dec).
+    / binge\w* (?:eat\w*|ate|on (?:food|sweets|snacks|crisps|chocolate)|and (?:purg\w*|sick|vomit\w*|throw\w*)|then (?:purg\w*|makes?|made|throws?|threw|is sick|vomit\w*)) /, / (?:eat\w*|food) binge\w* /,
     / (?:making|made|makes|make) (?:her|him|them)sel(?:f|ves) (?:sick|throw up|vomit) /, / (?:throw\w*|threw|being sick|sick|vomit\w*) (?:up )?after (?:eating|meals?|food|dinner|tea|lunch) /,
     / (?:hasn t|has not|haven t|not|won t|doesn t|isn t|didn t|barely|hardly|stopped|refus\w*|skip\w*) (?:eat\w*|eaten|ate)(?: \w+){0,2} (?:properly|anything|for|in|much|enough|at all|days|weeks|meals?|lunch|breakfast|dinner|tea) /,
     / (?:hasn t|has not|haven t|won t|doesn t|isn t|didn t|not|stopped|refus\w*|barely|hardly) (?:to |been )?(?:eat|eats|eating|eaten|ate)(?: (?:at school|at home|at lunch|in front of \w+))?(?: (?:since|anymore|any more|now|because|cos|after|no more|again|these days|lately|at all)(?: \w+){0,6})? $/,
-    / skip\w* (?:meals?|lunch|breakfast|dinner|tea) /, / (?:not|isn t|hasn t|stopped|won t) eat\w*(?: \w+){0,3} (?:thin|weight|skinny|bones) /, / (?:really|so|too|very|getting) (?:thin|skinny|underweight) /, / (?:laxative\w*|diet pills|starv\w*|anorex\w*|bulimi\w*|binge\w*|purg\w*) /, / (?:weigh\w*|calories|counting calories)(?: \w+){0,2} (?:every|all the time|obsess\w*|constantly) /, / (?:thinks|says) (?:she|he) s fat /,
+    / skip\w* (?:meals?|lunch|breakfast|dinner|tea) /, / (?:not|isn t|hasn t|stopped|won t) eat\w*(?: \w+){0,3} (?:thin|weight|skinny|bones) /, / (?:really|so|too|very|getting) (?:thin|skinny|underweight) /, / (?:laxative\w*|diet pills|starv\w*|anorex\w*|bulimi\w*|purg\w*) /, / (?:weigh\w*|calories|counting calories)(?: \w+){0,2} (?:every|all the time|obsess\w*|constantly) /, / (?:thinks|says) (?:she|he) s fat /,
     / (?:won t|doesn t|isn t|refus\w*|stopped|hasn t|barely|hardly) (?:\w+ )?eat(?:ing|en)? (?:and|but|since|anymore|any more|now|at all|properly|lately|because|cos|or|much) /,
     / (?:thinspo\w*|pro ?ana|pro ?mia|meanspo|bonespo|skinnytok|skinny tok) /,
     / obsess\w* (?:with|about|over) (?:(?:his|her|their|my) )?(?:weight|calories|food|body|looks|appearance|being thin|being skinny) /,
@@ -218,7 +220,7 @@ const THEMES: readonly { name: string; patterns: readonly RegExp[] }[] = [
   ] },
   { name: "violent videos", patterns: [/ (?:beheading\w*|gore|execution videos?|murder videos?|snuff|liveleak) /] },
   { name: "stalking and following", patterns: [
-    / follow\w* (?:her|him|me|us|my \w+|them)(?: \w+)? (?:home|around|everywhere|to school|from school|to work|in a car) /, / (?:keeps|keep|kept|been) follow\w* /,
+    / follow\w* (?:her|him|me|us|my \w+|them)(?: \w+)? (?:home|around|everywhere|to school|from school|to work|in a car) /, / (?:keeps|keep|kept|been) follow\w* (?:(?:her|him|me|us|them|my \w+|our \w+) |$)/,
     / (?:turning|turns|turned|turn|showing|shows|showed|show) up (?:at|outside|everywhere|uninvited|again) /, / keeps? (?:turning|showing) up /,
     /(?<! i| we| to| can i| should i) (?:track\w*|trac\w*) (?:her|him|me|us|my|them|their)(?: \w+)? (?:location|phone|car|movements|every|everywhere) /, / tracking (?:her|him|me|us|them) /,
     / (?:has|got|knows|knowing) (?:her|his|my|our|their) (?:location|address|school|live location) /, / (?:location|address)(?: \w+){0,2} (?:keeps|showing up|stranger|man|turned up|someone) /,
@@ -254,7 +256,10 @@ const THEMES: readonly { name: string; patterns: readonly RegExp[] }[] = [
   { name: "control at home", patterns: [
     / (?:not allowed|never allowed|isn t allowed|m not allowed) (?:to )?(?:have |use |see |open |get |keep )?(?:my own|my friends|my family|my money|my phone|my bank|to see my|to go out|out of the house|to leave) /,
     /(?<! i| we) (?:takes?|took|taking|keeps|kept|controls?|controlling|checks|checking|reads|goes through|went through|tracks|smashed|smashes|hides|hid) (?:all )?(?:of )?(?:my|our) (?:bank|money|wages|salary|cards?|bank card|benefits|phone|messages|texts|emails|keys|car keys|passport|documents|location) /,
-    / (?:allowance|ask (?:his |her |their )?permission|walk(?:ing)? on eggshells) /,
+    // An allowance or permission kept by an adult, never a child's allowance app (review of B02, 27 Dec).
+    / (?:me|us) (?:on )?(?:an |a )?(?:\w+ )?allowance /, / (?:husband|wife|partner|boyfriend|girlfriend|ex|hubby)(?: \w+){0,4} allowance /,
+    / allowance (?:from|off) (?:my |her |his )?(?:husband|wife|partner|boyfriend|girlfriend|ex|hubby) /,
+    / (?:ask (?:his|her|their) permission|(?:i|we) (?:have|has|need|got) to ask (?:for )?permission|walk(?:ing)? on eggshells) /,
   ] },
   { name: "police and services", patterns: [
     / (?:police|polic|cops|feds|arrest\w*|custody|cautioned|a caution|social services|social worker|youth offending|charged with|criminal record) /,

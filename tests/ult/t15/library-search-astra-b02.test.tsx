@@ -52,6 +52,22 @@ describe("Astra B02: help first", () => {
     expect(links("he checks my phone")).toEqual(["/emergency", "/guides/hacked-account-or-lost-phone"]);
   });
 
+  // Review of B02 (27 Dec): the help-only cut must not take tools from ordinary searches that touch a theme word.
+  it.each([["allowance app for kids", "/library/tools/gaming-spending"], ["pocket money allowance app", "/library/tools/gaming-spending"],
+    ["binge watching netflix limits", "/library/platforms/netflix"], ["how to stop binge watching youtube", "/library/platforms/youtube"],
+    ["my child keeps following tiktok trends", "/library/platforms/tiktok"]])("J02-6: still lists its tools for %s", (query, href) => {
+    expect(links(query)).toContain(href);
+    expect(links(query).length).toBeGreaterThan(3);
+  });
+
+  it.each(["my husband gives me an allowance", "i have to ask his permission to spend money", "i walk on eggshells around him",
+    "she binges then makes herself sick", "binge eating at night", "she skips meals at school", "he keeps following her home",
+    "someone keeps following my daughter", "my ex has been following me", "someone keeps following"])(
+    "J02-6: still shows help alone for %s, with at most the account guide", (query) => {
+      expect(links(query)[0]).toBe("/emergency");
+      expect(links(query).filter((href) => href !== "/emergency" && href !== "/guides/hacked-account-or-lost-phone")).toEqual([]);
+    });
+
   it("J02-9: reads battery as a battery, and battered as violence", () => {
     expect(worryThemes("apple watch battery".split(" "))).not.toContain("violence");
     expect(worryThemes("they battered him".split(" "))).toContain("violence");
