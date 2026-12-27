@@ -50622,7 +50622,7 @@
     },
     {
       "id": "CLM-415-027",
-      "wording": "If the missing phone has banking apps or payment cards on it, or a bank card was with it, contact each bank or card provider straight away, whether the phone was lost or stolen. Use another phone and the number on your card or statement. Ask them to secure banking access on the missing phone and suspend its wallet payments. Report any payment you don’t recognise. Don’t wait for the lock to work.",
+      "wording": "If the missing phone or tablet has banking apps or payment cards on it, or a bank card was with it, contact each bank or card provider straight away, whether the phone was lost or stolen. Use another phone and the number on your card or statement. Ask them to secure banking access on the missing phone or tablet and suspend its wallet payments. Report any payment you don’t recognise. Don’t wait for the lock to work.",
       "sources": [
         "app/library/tools/family-worries/words.ts"
       ],
