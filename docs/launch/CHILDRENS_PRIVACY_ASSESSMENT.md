@@ -74,7 +74,7 @@ We have no data protection officer. We are a very small company and don't watch 
 
 | Standard | How the opening build meets it | Gap |
 | --- | --- | --- |
-| 1. Best interests of the child | Guides put a child's safety first and send urgent worries to real services | None known, once the emergency words in section 7 are in |
+| 1. Best interests of the child | Guides put a child's safety first and send urgent worries to real services | Help for abuse at home, with its button to leave quickly, won't be there on 3 January (risk 1). The other emergency words in section 7 must be in |
 | 2. This assessment | This page | Ben's signature |
 | 3. Right for their age | Everyone gets the most private version. No age check | We can't tell who is a child. Accepted |
 | 4. Clear explanations | A short children's part in the privacy notice, with Childline and 999 | Not yet tried with children |
@@ -114,7 +114,7 @@ We have no data protection officer. We are a very small company and don't watch 
 
 1. The privacy notice and terms are signed by Ben and no longer show Draft, which needs the free-site company facts proved (Cloudflare and Zoho).
 2. A real page has been checked for cookies and scripts, with Cloudflare's own visitor counting off.
-3. The corrected emergency and child-safety words are signed and live. This includes the words about pictures of under-18s, and the new line on the online harms page, which still says "keep the evidence" today. New cards stay hidden until signed, but old lines stay on show until their replacements are signed.
+3. The corrected emergency and child-safety words are signed and live. This includes the words about pictures of under-18s, and the new line on the online harms page, which still says "keep the evidence" today. New cards stay hidden until signed, but old lines stay on show until their replacements are signed. Help for abuse at home is not on this list. We are choosing to open without it, because a way out that might fail could be worse than none. Until it is ready, the emergency page still gives 999, Childline and the NSPCC, but it has no button to leave quickly.
 4. Ben has adopted the inbox steps, with a date for the first monthly clear-out, and either someone named for when Ben is away or a notice on the site that replies will be slower.
 5. Ben has adopted the steps for a leak of information.
 6. Ben has signed this assessment.
