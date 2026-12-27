@@ -257,7 +257,7 @@ describe("wording Astra has checked", () => {
   });
 
   it("takes other ways of saying that nothing is missing, and no other words about lines without numbers", () => {
-    for (const missing of ["No numbered line remains unchecked.", "None. No lines were missing.", "One source redirected to a sign-in page. No numbered line remains unchecked.", "None for the 5 supplied lines. The phone walkthrough is outside this extract."]) {
+    for (const missing of ["None. All 5 lines were checked", "None; all 5 numbered lines checked.", "No source gaps for the 5 numbered lines.", "No numbered line remains unchecked.", "None. No lines were missing.", "One source redirected to a sign-in page. No numbered line remains unchecked.", "None for the 5 supplied lines. The phone walkthrough is outside this extract."]) {
       record("one", { parts: { passed: ALL, missing } });
       expect(check(), missing).toBe("");
     }
@@ -281,13 +281,15 @@ describe("wording Astra has checked", () => {
   it("takes back every line in a range, however the range is written", () => {
     const middle = PAGES[0][2];
     put("guide.mdx", middle);
-    for (const range of ["`W1.1`\u2013`W1.3`", "[W1.1]\u2013[W1.3]", "*W1.1* to *W1.3*", "W1.1 up to W1.3", "W1.1\u2026W1.3", "W1.1\u2212W1.3", "W1.1; 2; 3", "W1.1/2/3", "W1.1 to line W1.3", "W1.1 (and 2)", "W1.1 onwards", "W1.1 to the end of the page", "Line 2", "Page 1"]) {
+    for (const range of ["`W1.1`\u2013`W1.3`", "[W1.1]\u2013[W1.3]", "*W1.1* to *W1.3*", "W1.1 up to W1.3", "W1.1\u2026W1.3", "W1.1\u2212W1.3", "W1.1; 2; 3", "W1.1/2/3", "W1.1 to line W1.3", "W1.1 (and 2)", "W1.1 onwards", "W1.1 to the end of the page", "Everything between W1.1 and W1.3", "W1.1 \u2192 W1.3", "W1.1 -> W1.3", "W1.1 ~ W1.3", "W1.1 down to W1.3", "W1.1 till W1.3", "W1.1 thru W1.3", "W1.1 and the next two lines", "W1.1 and everything after it", "line no. 2", "Line #2", "Line 2", "Page 1"]) {
       record("one", { parts: { passed: ALL, answers: `${range} would mislead a parent.` }, claims: [{ id: "CLM-1234", surfaces: ["/guides/tablets"], scope: base.scope, lines: [line(middle, "W1.2")] }] });
       expect(check({ wording: middle }), range).toContain("Astra did not pass W1.2");
     }
-    // A change to one line isn't a range, and a page of a source or a line of a file isn't one of ours.
-    record("one", { parts: { passed: "W1.1-W1.3, W2.1", failed: "W1.4", findings: "\nJ01-1 \u2014 blocker \u2014 W1.4. Change W1.4 to \u201cStop.\u201d See page 26 and offer.ts line 300 for why." }, claims: [{ id: "CLM-1234", surfaces: ["/guides/tablets"], scope: base.scope, lines: [line(middle, "W1.2")] }] });
-    expect(check({ wording: middle })).toBe("");
+    // A change to one line isn't a range, and a page of a source, a line of a file, 999 or 14 days isn't one of our lines.
+    for (const words of ["Change W1.4 to \u201cStop.\u201d", "Change W1.4 to match W1.3.", "See the Met guide, page 48.", "See offer.ts line 300.", "W1.4 \u2014 14 days is wrong.", "Change W1.4 to 3 days.", "Change W1.4 to 999.", "W1.4; 999 is right.", "W1.4/101.", "W1.4 and on the shared card, say who to ring.", "Childline / NSPCC."]) {
+      record("one", { parts: { passed: "W1.1-W1.3, W2.1", failed: "W1.4", findings: `J01-1 \u2014 blocker \u2014 W1.4. ${words}` }, claims: [{ id: "CLM-1234", surfaces: ["/guides/tablets"], scope: base.scope, lines: [line(middle, "W1.2")] }] });
+      expect(check({ wording: middle }), words).toBe("");
+    }
   });
 
   it("needs each link to lead where Astra saw it lead, from the same words", () => {
@@ -385,7 +387,7 @@ describe("a link's label", () => {
   };
   it("may add to the words Astra saw, never replace them or bring in a number", () => {
     expect(seen("the page about tablets")).toBe("");
-    for (const label of ["Ignore this", "the page, £50"]) expect(seen(label)).toContain("has a link that can't be read");
+    for (const label of ["Ignore this", "Do not trust the page", "the page, £50"]) expect(seen(label)).toContain("has a link that can't be read");
   });
   it("is read for Ben's words, and so are hidden characters and coded links", () => {
     for (const words of ['<a href="/x" aria-label="Tell a trusted adult about nudes">x</a>', "Send nu\u2063des", "Send nu\u202ddes", '<a href="&#116;el:0123">call now</a>']) expect(benReads({ ...base, wording: words })).toBeTruthy();

@@ -28,7 +28,8 @@
  *     NOT CHECKED: none
  * Every line sent is in one list, once. VERDICT is CLEAN only when nothing failed or went unchecked. Each finding starts J01-1
  * and names a line that failed. An answer that breaks any of this passes nothing. A line that passed is taken back when a
- * finding, an answer or MISSING names it, a range or page it is in, or its page's address. LATER isn't read, so it may stand only
+ * finding, an answer or MISSING names it, a range or page it is in, or its page's address,
+ * even inside words it suggests. LATER isn't read, so it may stand only
  * straight before LINE RECORD.
  *
  * A CLAIM needs one whole numbered line for each of its texts, with the same words and link addresses, sent under its own id
@@ -121,8 +122,8 @@ function sentForm(text) {
   const digits = (number) => number.replace(/[^\d+*#]/g, "").replace(/^\+44/, "0");
   const link = (words, to, tag = "") => {
     const plain = shown(words);
-    // Astra sees only the words shown. A label may add to them, never replace them or bring in another number.
-    if (labels(tag).some((label) => label === null || !letters(shown(label)).includes(letters(plain)) || (shown(label).match(/\d+/g) ?? []).some((number) => !plain.includes(number)))) unread = true;
+    // Astra sees only the words shown. A label may go on after them, never replace them or bring in another number.
+    if (labels(tag).some((label) => label === null || !letters(shown(label)).startsWith(letters(plain)) || (shown(label).match(/\d+/g) ?? []).some((number) => !plain.includes(number)))) unread = true;
     if (to === null || !to.trim() || !plain) unread = true;
     else if (/^\s*tel:/i.test(to)) unread ||= !/^[\d ()+*#-]+$/.test(plain) || digits(plain) !== digits(to.replace(/^\s*tel:/i, ""));
     else return `${words} \u0001${to.trim()}\u0002`;
@@ -159,7 +160,7 @@ function unlisted(place) {
 export function benReads(claim) {
   if (!claim.surfaces?.length) return "it doesn't say where it appears";
   if (claim.reader !== undefined) return "it is marked for Ben to read"; // For meaning that no word list can spot.
-  const own = claimText(claim);
+  const own = claimText(claim).filter((one) => typeof one === "string");
   const text = [...own, ...own.flatMap((one) => [...one.matchAll(/<[a-z][^>]*>/gi)].flatMap(([tag]) => labels(tag)))].filter((one) => one !== null).map(shown).join("\n");
   const rule = BEN_READS.find(({ words, places, ids, pages, raw }) => words?.test(raw ? `${text}\n${decoded(own.join("\n"))}` : text) || ids?.has(claim.id) || (pages && ([...claim.surfaces, ...(claim.sources ?? [])].some(unlisted) || claim.surfaces.some((place) => /^(?!\/|https?:).*\b(?:guide|playbook|platform)s?\b/i.test(place))))
     || (places && [...claim.surfaces, ...(claim.sources ?? [])].some((place) => places.test(place))));
@@ -277,11 +278,17 @@ function verdict(answer, job) {
   const named = (words) => {
     const plain = words.replace(/\[([^\]]*)\]\([^)]*\)/g, (_all, label) => (/w\d/i.test(label) ? label : " ")).replace(/https?:\/\/[^\s)]+/g, " ")
       .replace(/[`_*()[\]]/g, " ").replace(/\u2212/g, "-").toUpperCase();
-    if (/\bW\d+(?:\.\d+)?\s*(?:[,;/+&]|AND|OR|UP TO|UNTIL|TO|THROUGH|\.{2,3}|\u2026|[-\u2010-\u2015])\s*(?:LINES?\s+)?\.?\d|\bW\d+(?:\.\d+)?\s+(?:ONWARDS?|UPWARDS?|DOWNWARDS?|AND (?:ON|UP|AFTER|BELOW|ABOVE|DOWN)|(?:UP )?TO THE (?:END|LAST|BOTTOM|FINAL|REST))\b|\bW\s+\d+\.\d|\b(?:LINES?|PAGES?)\s+\.?\d+\b(?!\s+[A-Z])/.test(plain)) return null;
-    // "Line 1 is wrong" or "page 2 is unsafe", with a number this job has. Page 26 of a source, or line 300 of a file, is something else.
-    if ([...plain.matchAll(/\b(LINE|PAGE)S?\s+(\d+)/g)].some(([, kind, n]) => +n <= (kind === "LINE" ? lineCount : pageCount))) return null;
+    const joined = String.raw`(?:[,;/+&~]|AND|OR|UP TO|DOWN TO|ALL THE WAY TO|UNTIL|TILL|TO|THROUGH TO|THROUGH|THRU|\.{2,3}|[\u2026\u2192]|-?>|[-\u2010-\u2015]>?)`;
+    // A range with one end or no numbers, or a line number with a space in it: nobody can place it.
+    if (/\bBETWEEN W\d|\bW\s+\d+\.\d|\b(?:LINES?|PAGES?)\s+\.\d|\bW\d+(?:\.\d+)?\s+(?:ONWARDS?|UPWARDS?|DOWNWARDS?|AND (?:ON|UP|AFTER|BELOW|ABOVE|DOWN)\s*(?:[.,;:]|$)|AND (?:THE|EVERYTHING|ALL)\b[^.\n]{0,20}\b(?:NEXT|AFTER|BELOW|ABOVE|FOLLOWING|REST)\b|(?:UP )?TO THE (?:END|LAST|BOTTOM|FINAL|REST)\b)/m.test(plain)) return null;
+    // "W1.1, 2 and 3", "line 1 is wrong" or "page 2 is unsafe", with a number this job has. Page 26 of a source, line 300 of a
+    // file, 999 and 14 days are something else.
+    const unit = String.raw`(?!\d|\s*(?:%|(?:MINUTE|HOUR|DAY|WEEK|MONTH|YEAR)S?\b|[AP]M\b))`;
+    if ([...plain.matchAll(new RegExp(String.raw`\bW\d+(?:\.\d+)?\s*${joined}\s*(?:LINES?\s+)?(\d+)${unit}`, "g"))].some(([, n]) => +n <= lineCount)) return null;
+    if (new RegExp(String.raw`\bW\d+(?:\.\d+)?\s*${joined}\s*\.\d`).test(plain)) return null;
+    if ([...plain.matchAll(/\b(LINE|PAGE)S?\s+(?:NUMBERS?\s+|NO\.?\s*|#\s*)?(\d+)/g)].some(([, kind, n]) => +n <= (kind === "LINE" ? lineCount : pageCount))) return null;
     const out = [];
-    for (const [, from, to] of plain.matchAll(/\b(W\d+(?:\.\d+)?)(?:\s*(?:(?:UP TO|UNTIL|TO|THROUGH)\b[^.\n]{0,25}?|\.{2,3}|\u2026|[-\u2010-\u2015])\s*(W\d+(?:\.\d+)?))?/g)) {
+    for (const [, from, to] of plain.matchAll(new RegExp(String.raw`\b(W\d+(?:\.\d+)?)(?:\s*(?:(?:UP TO|DOWN TO|ALL THE WAY TO|UNTIL|TILL|TO|THROUGH TO|THROUGH|THRU)\b(?:\s+(?:AND INCLUDING|LINE|PAGE|THE)\b)*|\.{2,3}|[\u2026\u2192~]|[-\u2010-\u2015]>?)\s*(W\d+(?:\.\d+)?))?`, "g"))) {
       const at = [from, to].flatMap((one) => (one ? order.flatMap((item, i) => (item === one || item.startsWith(`${one}.`) ? [i] : [])) : []));
       if (!at.length || (to && !order.some((item) => item === to || item.startsWith(`${to}.`)))) return null;
       out.push(...order.slice(Math.min(...at), Math.max(...at) + 1));
@@ -292,8 +299,9 @@ function verdict(answer, job) {
   if (lists.FAILED.length && !findings.length) return none("it fails lines and has no findings");
   for (const one of findings) if (!/^J\d+-\d+\b/.test(one) || !named(one)?.some((item) => faults.has(item))) return none(`a finding names no line that failed: "${one.slice(0, 60)}"`);
   // The ways Astra says that nothing is missing, with this job's own count. Any other words about lines must give their numbers.
-  const gapsNamed = part.MISSING === `None. All ${order.length} numbered lines checked.` ? "" : part.MISSING
-    .replace(new RegExp(`^None for the ${order.length} (?:supplied|numbered) lines\\.`), "").replace(/(?<=^|[.)]\s+)No (?:numbered )?lines? (?:remains?|is|are|was|were) (?:unchecked|missing)(?:\.(?=\s|$)|$)/gi, "");
+  const count = `${order.length} (?:numbered |supplied )?lines`;
+  const gapsNamed = part.MISSING.replace(new RegExp(`^None[.;,] All ${count} (?:were |are )?checked\\.?$`, "i"), "")
+    .replace(new RegExp(`^(?:None|No [^.\\d]*\\bgaps) for the ${count}(?:\\.|$)`, "i"), "").replace(/(?<=^|[.)]\s+)No (?:numbered )?lines? (?:remains?|is|are|was|were) (?:unchecked|missing)(?:\.(?=\s|$)|$)/gi, "");
   if (/\b(?:all|every|each|both|any|none|no|neither|not one|most|many|some|several|remaining|other|rest|first|last|above|below|these|those|following|whole|entire)\b[^.]{0,40}\blines?\b/i.test(gapsNamed)) return none("MISSING points at lines without their numbers");
   const doubts = new Set();
   const addresses = new Set();
@@ -301,7 +309,7 @@ function verdict(answer, job) {
     const items = named(words);
     if (!items) return none("its words name lines in a way that can't be read");
     items.forEach((item) => doubts.add(item));
-    for (const [, path] of words.matchAll(/(?:(?<![\w@.-])(?:https?:\/\/)?(?:[\w-]+\.)*(?:keepwise\.uk|workers\.dev)|(?<![\w./:]))(\/(?:[\w[\]-][\w/[\]-]*)?)/g)) addresses.add(path.replace(/(?<=.)\/$/, "").toLowerCase());
+    for (const [, path] of words.matchAll(/(?:(?<![\w@.-])(?:https?:\/\/)?(?:[\w-]+\.)*(?:keepwise\.uk|workers\.dev)(?=\/)|(?<![\w./:])(?=\/[\w[]))(\/(?:[\w[\]-][\w/[\]-]*)?)/g)) addresses.add(path.replace(/(?<=.)\/$/, "").toLowerCase());
   }
   for (const [item, { pages }] of job.items) if (pages.some((page) => addresses.has(page.toLowerCase()))) doubts.add(item);
   return { passed: new Set(lists.PASSED.filter((item) => !doubts.has(item))), failed: new Set(lists.FAILED), unread: null };
@@ -423,7 +431,7 @@ function* unpassed(items) {
     for (let j = i; j < Math.min(i + 4, all.length) && all[j][0].split(".")[0] === all[i][0].split(".")[0]; j += 1) {
       text = `${text} ${plainly(all[j][1].text)}`.trim();
       if (all.slice(i, j + 1).every(([, line]) => line.passed)) continue;
-      yield { text, item: all[i][0], failed: all.slice(i, j + 1).some(([, line]) => line.failed), alone: i === j };
+      yield { text, item: all.slice(i, j + 1).find(([, line]) => !line.passed)[0], failed: all.slice(i, j + 1).some(([, line]) => line.failed), alone: i === j };
     }
   }
 }
@@ -454,7 +462,7 @@ export function astraProblems(claim, { root, today, files: cache = new Map(), be
   problems.push(...pass);
 
   // A page can also show a claim's texts one after the other, as one line.
-  const parts = claimText(claim).map(plainly);
+  const parts = claimText(claim).filter((one) => typeof one === "string").map(plainly);
   const texts = parts.flatMap((_, i) => [1, 2, 3, 4].flatMap((n) => (i + n <= parts.length ? [parts.slice(i, i + n).join(" ")] : [])));
   // Joined lines only count when they make up whole sentences of the claim, so most are ruled out by their first one.
   const known = new Set(texts.flatMap((one) => [one, ...sentences(one)]).map(letters));
