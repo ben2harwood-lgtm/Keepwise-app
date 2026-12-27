@@ -32,8 +32,8 @@ must hold, or the guide shows no check date:
   legislation`). Any other wording confirms nothing.
 - Every table is a step table: its header has a `Step` and a `Result` column.
   Each row has a step and a result that is exactly one of Match, Corrected,
-  Removed, Reworded, Restored, Rewritten, Added or Advice. Put explanations in a
-  separate `Notes` column. At least one row must be a product result, not Advice.
+  Removed, Reworded, Restored, Rewritten, Added or Advice. Explanations don't go in
+  the record (see below). At least one row must be a product result, not Advice.
 - `- Guide text: sha256 <hash>` matches the guide as it is now. The hash covers
   the whole guide file except its `updatedAt` and `sourcesCheckedOn` lines, so
   any edit to the steps, summary or source links needs a new review. Print it
@@ -43,12 +43,17 @@ must hold, or the guide shows no check date:
 The review covers product instructions. Family advice is marked "advice" and
 recorded separately; it isn't checked against a maker's page.
 
-The four header lines (`- Date:`, `- Reviewer:`, `- Result:`, `- Guide text:`)
-sit together, each once, with a blank line after them. Everything else in the
-file is headings, plain sentences or step tables with outer pipes. Lists,
-quotes, code, HTML, comments, any other form of these four fields, or the words
-result, status, verdict, outcome, pending, open or failed outside a result cell
-all mean the record confirms nothing.
+A record that confirms a date holds only these lines, and nothing else:
+
+- one title, `# Source review: <slug>`, before the header lines;
+- the four header lines (`- Date:`, `- Reviewer:`, `- Result:`, `- Guide text:`),
+  together, each once, with a blank line after them;
+- step tables with outer pipes. The Step cell is a number such as `3` or `3a`.
+  A Notes column is allowed, but each Notes cell is empty or `—`;
+- blank lines.
+
+No prose, no other headings and no notes text. Keep explanations in a separate
+working file: anything else in the record means it confirms nothing.
 
 None of the records below has a `Guide text` line yet, and their result cells
 carry notes, so they need the format above when they're redone: each was written for an

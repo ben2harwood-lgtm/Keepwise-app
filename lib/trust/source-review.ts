@@ -49,15 +49,16 @@ export interface SourceReview {
 }
 
 /**
- * A review confirms a date only in one exact shape, read line by line, and anything else confirms nothing (Astra Q08
- * and two reviews of the fix). Allowed lines:
+ * A review confirms a date only in one exact shape, read line by line. It is a pure allow-list (Astra Q08 and three
+ * reviews of the fix): the only lines allowed are
+ * - one title, "# Source review: <slug>", before the header fields;
  * - the four header fields, each once, as "- Name: value", together in one block followed by a blank line;
  * - step tables: a "| … |" header naming Step and Result (other columns only Says, What the guide says, Source,
  *   Source read or Notes, none twice), its delimiter on the very next line, then rows with exactly as many cells,
- *   each with a step and a result that is exactly one resolved status;
- * - headings and plain prose lines that say nothing about results, status or open questions;
+ *   each with a step number such as 3 or 3a, a result that is exactly one resolved status, and a Notes cell, if
+ *   there is one, that is empty or "—";
  * - blank lines.
- * Lists, quotes, code, HTML, comments, a stray "|" or any other form of a field make the review unreadable.
+ * Any other line, prose and headings included, means the record confirms nothing.
  */
 const FIELDS = ["Date", "Reviewer", "Result", "Guide text"] as const;
 const RESOLVED = new Set(["match", "corrected", "removed", "reworded", "restored", "rewritten", "added"]);
@@ -65,8 +66,8 @@ const ADVICE = "advice";
 const COLUMNS = new Set(["step", "says", "what the guide says", "source", "source read", "result", "notes"]);
 const PASSED = /^PASS(?: after corrections)?\.?$/;
 const AI_REVIEWER = /^AI model \(Claude [A-Za-z]+ \d+(?:\.\d+)?\), reading official (?:help )?pages(?: and legislation)? through a web reader\.?$/;
-/** Words that can only belong in a header field or a result cell. Anywhere else they make the review unreadable. */
-const LOADED = /\b(?:results?|status(?:es)?|verdicts?|outcomes?|pending|review date|reviewers?|reviewed by|guide text|unverified|unresolved|unread(?:able)?|not readable|not checked|unchecked|open|fail(?:s|ed|ure)?|todo)\b/i;
+const TITLE = /^# Source review: [a-z0-9-]+$/;
+const STEP = /^\d+[a-z]?$/;
 const ROW = /^\|.*\|$/;
 const DELIMITER = /^\|(?:[ \t]*:?-+:?[ \t]*\|)+$/;
 
@@ -74,7 +75,6 @@ function cells(line: string): string[] {
   return line.slice(1, -1).split("|").map((c) => c.trim());
 }
 const plain = (text: string) => text.replace(/\*\*|__|[*_`]/g, "").trim();
-const isProse = (line: string) => !/^[\s\-*+>#|<`~]|^\d+[.)]/.test(line) && !/[|<>]/.test(line) && !LOADED.test(line);
 
 /** Reads one review record. */
 export function parseReview(markdown: string): SourceReview {
@@ -83,6 +83,7 @@ export function parseReview(markdown: string): SourceReview {
   let steps = 0;
   const values = new Map<string, string | null>();
   const fieldAt: number[] = [];
+  let titled = false;
 
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
@@ -95,7 +96,10 @@ export function parseReview(markdown: string): SourceReview {
       fieldAt.push(i);
       continue;
     }
-    if (/^#{1,3} [^|<>]+$/.test(line) && !LOADED.test(line.replace(/^# Source review:.*$/, "#"))) continue;
+    if (TITLE.test(line) && !titled && fieldAt.length === 0 && steps === 0) {
+      titled = true;
+      continue;
+    }
     if (ROW.test(line)) {
       const header = cells(line).map((c) => plain(c).toLowerCase());
       const delimiter = lines[i + 1] ?? "";
@@ -113,16 +117,15 @@ export function parseReview(markdown: string): SourceReview {
         rows++;
         const row = ROW.test(lines[j]) ? cells(lines[j]).map(plain) : [];
         const status = row[result]?.replace(/\.$/, "").toLowerCase() ?? "";
-        if (row.length !== header.length || !row[step] || /[<>]/.test(lines[j]) ||
-          (notes >= 0 && LOADED.test(row[notes])) || !(RESOLVED.has(status) || status === ADVICE)) unreadable++;
+        if (row.length !== header.length || !STEP.test(row[step] ?? "") || /[<>]/.test(lines[j]) ||
+          (notes >= 0 && row[notes] !== "" && row[notes] !== "—") || !(RESOLVED.has(status) || status === ADVICE)) unreadable++;
         else if (status !== ADVICE) steps++;
       }
       if (rows === 0) unreadable++;
       i = j - 1;
       continue;
     }
-    if (isProse(line)) continue;
-    unreadable++;
+    unreadable++; // Anything else: prose, headings, lists, quotes, code, HTML.
   }
 
   // The header fields sit together in one block, each once, with a blank line after it.

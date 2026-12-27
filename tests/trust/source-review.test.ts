@@ -19,11 +19,12 @@ describe("confirmed source checks", () => {
   it("accepts a passing review of this version, on the same day, with every dated source read that day", () => {
     expect(check(review())).toBe("2026-12-21");
     expect(check(review({}, "| 1 | Open Settings | Help 1 | Match. |\n| 2 | Tap Family | Help 2 | **Corrected** |\n| 3 | Talk first | — | Advice |"))).toBe("2026-12-21");
-    // Notes sit in their own column.
-    const notes = review().replace("| Step | Says | Source | Result |\n|---|---|---|---|\n| 1 | Open Settings | Help 1 | Match. |",
-      "| Step | Says | Source | Result | Notes |\n| :-: | --- | --- | --- | --- |\n| 1 | Open Settings | Help 1 | Corrected | The menu moved. |");
-    expect(notes).toContain("The menu moved.");
-    expect(check(notes)).toBe("2026-12-21");
+    // A Notes column may be there, but a record that confirms a date carries no notes text in it.
+    const notes = (note: string) => review().replace("| Step | Says | Source | Result |\n|---|---|---|---|\n| 1 | Open Settings | Help 1 | Match. |",
+      `| Step | Says | Source | Result | Notes |\n| :-: | --- | --- | --- | --- |\n| 1 | Open Settings | Help 1 | Corrected | ${note} |`);
+    expect(check(notes("—"))).toBe("2026-12-21");
+    expect(check(notes(""))).toBe("2026-12-21");
+    expect(check(notes("The menu moved."))).toBeUndefined();
   });
 
   it("ignores edits to the date lines only", () => {
@@ -121,6 +122,33 @@ describe("confirmed source checks", () => {
 ];
 
     for (const [name, md] of cases) expect(check(md, "2026-12-21", raw, [{ consultedOn: "2026-12-21" }]), name).toBeUndefined();
+  });
+
+  // A third review: prose, headings, notes text and step qualifiers all confirm nothing.
+  it("allows only the title, the header fields, step tables and blank lines", () => {
+    const T = "| Step | Says | Source | Result | Notes |\n|---|---|---|---|---|\n";
+    const head = (extra = "", row = "| 1 | Open Settings | Help 1 | Match. | — |") => `# Source review: example\n\n- Date: 21 December 2026\n- Reviewer: AI model (Claude Opus 5.5), reading official pages through a web reader\n- Result: PASS after corrections\n- Guide text: sha256 ${guideFingerprint(raw)}\n\n${T}${row}\n${extra}`;
+    const c = (md: string) => check(md, "2026-12-21", raw, [{ consultedOn: "2026-12-21" }]);
+    expect(c(head())).toBe("2026-12-21");
+    const cases: [string, string][] = [
+ ["prose human", head("\nBen also checked every step by hand.\n")],
+ ["prose unfinished", head("\nStep 4 is still to do: the help page wouldn't load.\n")],
+ ["prose not match", head("\nStep 2 did not match the help page.\n")],
+ ["prose draft", head("\nDraft, incomplete. Not finished yet.\n")],
+ ["heading unfinished", head("\n## Step 4 not done yet\n")],
+ ["heading human", head("\n## Checked by an editor\n")],
+ ["zwsp Result FAIL prose", head("\nRe\u200bsult: FAIL\n")],
+ ["notes couldn't load", head("", "| 1 | Open Settings | Help 1 | Match. | Page wouldn't load, kept from memory |")],
+ ["notes human", head("", "| 1 | Open Settings | Help 1 | Match. | Ben checked this by hand |")],
+ ["step cell qualifier", head("", "| 1 (not done) | Open Settings | Help 1 | Match. | — |")],
+ ["fullwidth FAIL prose", head("\nＦＡＩＬ — step 3\n")],
+ ["link prose", head("\n[See the earlier failed review](x)\n")],
+];
+
+    for (const [name, md] of cases) expect(c(md), name).toBeUndefined();
+    expect(c(head().replace("# Source review: example\n\n", ""))).toBe("2026-12-21");
+    expect(c(head().replace("# Source review: example\n\n", "# Source review: example\n# Source review: example\n\n"))).toBeUndefined();
+    expect(c(head() + "\n# Source review: example\n")).toBeUndefined();
   });
 
   it("refuses an older version of the guide and a source read on another day", () => {
