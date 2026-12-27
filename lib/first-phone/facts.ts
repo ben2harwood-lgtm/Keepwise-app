@@ -99,7 +99,7 @@ export interface AppFact {
 
 // A16
 const ANDROID_17_ON_DEVICE =
-  "If your child's phone has Android 17 or later, with its latest update, a parent can set controls on the phone itself instead, locked by a PIN: Settings > Parental controls > Set up parental controls PIN. In the UK, a child under 13 still needs a parent to manage their Google Account.";
+  "If your child's phone has the latest update for Android 17 or later and has no additional profiles, such as a work profile or Private Space, a parent can set controls on the phone itself, locked by a PIN: Settings > Parental controls > Set up parental controls PIN. In the UK, a child under 13 still needs a parent to manage their Google Account.";
 // A13
 const FAMILY_LINK_IN_A_BROWSER =
   "Some settings can be managed in a web browser at familylink.google.com. Google's FAQ says nearly all settings can be managed there. Its getting-started page says only some can, and that the app is needed to find the child's device or to manage screen time and apps remotely.";
@@ -110,7 +110,7 @@ const FAMILY_LINK_CANNOT_SUPERVISE =
 const SAME_COUNTRY = "Parent and child must live in the same country.";
 // A15
 const GOOGLE_PARENT_CANNOT =
-  "Where supervision was added to a child's existing account, Google says a parent cannot view the screen remotely, see past searches, Chrome history or YouTube watch history, see or reset the password, read emails or messages, listen to calls, or set a new screen lock on the child's phone.";
+  "Family Link doesn't let you watch your child's screen remotely or listen to calls. If you both chose to add supervision once your child was old enough to manage their own Google Account, Family Link won't show you their past searches, Chrome history, YouTube watch history, emails, messages or password, or let you reset their password or set a new phone screen lock. If your child needed your consent to keep using an existing account because they were under 13, you can change their password and access the account. Google emails them and signs them out.";
 // A15 limit (checked again 27 Dec 2026)
 const GOOGLE_PASSWORD_RESET =
   "For an account you created for a child under 13, a separate Google page says you can reset the child's password. That signs them out, and supervision stops working until they sign in again. It also turns off 2-Step Verification, so turn that back on afterwards.";
@@ -166,7 +166,7 @@ const IPHONE_ON_CHILD_PHONE = {
   notSaid: [
     {
       // A7 (UNVERIFIED)
-      text: "Apple's pages do not say whether an adult with no Apple device can be the family organiser. Apple's steps for finishing Connect to Family on the child's iPhone use a parent's device. If you get stuck there, ask Apple Support.",
+      text: "Apple explains how to start a family group on Android with an Apple Music family subscription. Its instructions do not explain how to manage a child's Screen Time from Android. Apple's steps for finishing Connect to Family on the child's iPhone use a parent's device. If you get stuck there, ask Apple Support.",
       link: { label: "Apple's page on setting up a family group", url: "https://support.apple.com/en-gb/108380" },
     },
     {
@@ -226,7 +226,7 @@ export const pairings: Pairing[] = [
       // A1
       "Allow or block named apps and websites, and set age ratings for content.",
       // A1
-      "Choose who your child can call and message in Phone, FaceTime and Messages, and turn on checks for sensitive images. Managing their contacts also needs their approval on their own device.",
+      "Make sure Contacts is turned on in iCloud on your child's device. Choose who your child can call and message in Phone, FaceTime and Messages, and check that Communication Safety is on. Managing their contacts also needs their approval on their own device.",
       // A1
       "Lock the Screen Time settings with a passcode your child does not know.",
       // A1
@@ -236,7 +236,7 @@ export const pairings: Pairing[] = [
       // Read-first 1, A1 limit
       "Apple says every device in your Family Sharing group needs version 27 before its newest controls appear. Until then you see the earlier Screen Time, with its old names (Downtime, App Limits), and you may need to change settings on your child's own device using the Screen Time passcode. If Settings > Family offers Get Started, follow it and choose Upgrade Now.",
       // A6 (checked again 27 Dec 2026)
-      "Updates, and apps your child has already bought or downloaded, do not need approval.",
+      "Ask to Buy skips updates and re-downloads of your child's own purchases. Shared apps can still need approval, and age limits still apply.",
       // A1 (checked again 27 Dec 2026)
       "The call and message limits do not cover every app. Check WhatsApp, games and other apps separately.",
       // A1 limit
@@ -372,7 +372,7 @@ export const pairings: Pairing[] = [
       // A14
       "Approve or block most apps, and set app permissions. Apps the phone needs cannot be blocked.",
       // A14
-      "Set daily limits, downtime and school time, and lock the phone. Each device has its own daily limit. Calls still work on a locked phone if it has a calling plan.",
+      "Set daily limits, downtime and school time, and lock the phone. Each device has its own daily limit. On a locked Android phone with a calling plan, your child can answer calls and make emergency calls. Do not assume they can call you. Check together.",
       // A14
       "See the phone's location, once you have turned on location sharing. It can be late, or missing if the phone is off, offline or not used lately. Do not rely on it in an emergency.",
       // A14
@@ -407,7 +407,7 @@ export const pairings: Pairing[] = [
     title: "No smartphone of your own, your child's Android phone",
     where: [
       // Read-first 3, A16
-      "On a phone with Android 17 or later, with its latest update, parental controls are built into the phone's Settings and locked by a PIN. They need no parent app and no parent phone. A child under 13 still needs a parent to manage their Google Account.",
+      "On a phone with the latest update for Android 17 or later, you can set up parental controls in Settings and lock them with a PIN. You cannot turn them on if the phone has multiple profiles, such as a work profile or Private Space. They need no parent app and no parent phone. A child under 13 still needs a parent to manage their Google Account.",
       // A16
       "On the child's phone: Settings > Parental controls > Set up parental controls PIN.",
       // A16, A9
@@ -514,7 +514,7 @@ const iphoneSteps: Step[] = [
       // A17
       "In the UK a child under 13 needs a parent or guardian to create the account, with consent, and the account must sit in a Family Sharing group. A Child Account is required under 13 and available up to 18.",
       // A17
-      "You may be asked to confirm you are an adult. In the UK you can use a credit card in your name, a passport, a driving licence, or a CitizenCard, My ID Card, TOTUM or Young Scot card. A selfie needs version 27.2 or later. Debit and gift cards are not accepted.",
+      "You may be asked to confirm you are an adult. In the UK you can use a credit card in your name, a passport, a driving licence, or a PASS-accredited proof-of-age card from CitizenCard, My ID Card, TOTUM or Young Scot. A selfie needs version 27.2 or later. Debit and gift cards are not accepted.",
     ],
     checkQuestion: "Has your child joined the family group, and do the settings you chose show on their iPhone?", // B1-iPhone
     checkOnParentAppleDevice: true,
@@ -545,7 +545,7 @@ const iphoneSteps: Step[] = [
       // B2-iPhone path
       "On your own iPhone: Settings > Family > [child's name] > Passcode & Management > Lock Screen Time Settings. Enter a four-digit passcode twice.",
       // Checked again 27 Dec 2026
-      "If you see Change Screen Time Passcode instead, you made a passcode during set-up. Go on to the check.",
+      "If you see Change Screen Time Passcode instead, a passcode is already set. Make sure you know it and your child doesn't. Go on to the check.",
       // B2-iPhone path
       "To stop your child changing other things: Settings > Family > [child's name] > Content & Privacy Restrictions > Allow Changes to Settings. Opening this page changes nothing. Tap each setting you want to lock and block changes to it.",
       // B2-iPhone
@@ -652,7 +652,7 @@ const iphoneSteps: Step[] = [
     ],
     checkQuestion: "When the quiet period starts, do most apps pause while Always Allowed apps still open and your child can reach you?", // B4-iPhone
     // B4-iPhone check
-    check: "Note the times you want to keep. Then set the available hours to end a few minutes from now. After that, most apps on your child's phone should be paused and the Always Allowed ones should still open. Check your child can still reach you. Ask them to send a request for more time, and check it arrives in Messages. Then put your real times back.",
+    check: "Note the times you want to keep. On version 27, set the available hours to end a few minutes from now. On older iPhone software, set Downtime to start a few minutes from now. After that, most apps on your child's phone should be paused and the Always Allowed ones should still open. Check your child can still reach you. Ask them to send a request for more time, and check it arrives in Messages. Then put your real times back.",
     // B4-iPhone troubleshooting: no dedicated page found; the old-layout page is the one given
     help: [{ label: EARLIER_LAYOUT, url: "https://support.apple.com/en-gb/guide/iphone/iphb0c7313c9/26/ios/26" }],
     minutes: 10,
@@ -673,7 +673,7 @@ const iphoneSteps: Step[] = [
       // B5-iPhone path
       "On your own iPhone, open Settings > Family > [child's name].",
       // B5-iPhone path and says
-      "Websites: Apps & Websites > Restrictions > Filtering (under Websites) > Approved Websites Only, Limit Adult Websites or Unrestricted. Approved Websites Only is Ask to Browse: your child must ask before opening a site you haven't allowed. Apple lets some help and wellbeing sites through without asking. You can block an approved site later.",
+      "Websites: Apps & Websites > Restrictions > Filtering (under Websites) > Approved Websites Only, Limit Adult Websites or Unrestricted. Approved Websites Only turns on Ask to Browse. In Safari and other supported browsers, your child must ask before opening a site that isn't already allowed. Apple allows some health and safety help websites by default. You can block an approved site later.",
       // B5-iPhone path
       "Apps: Apps & Websites > Restrictions for the age rating and Game Center. If you can't see installing, deleting and in-app purchases there, look under Apps & Websites > App Store. To block one app or site, add or select it under Apps & Websites and tap Block App or Block Website.",
       // B5-iPhone path
@@ -683,7 +683,7 @@ const iphoneSteps: Step[] = [
       // B5-iPhone limit, B5-iPhone (search)
       "Search: SafeSearch is Google's filter and affects Google Search only. Apple's own control is the website filter.",
       // Read-first 1 (Ask to Browse is new in the iOS 27 guide), July list ("Content & Privacy Restrictions ... still right on iOS 26 and earlier")
-      "On older iPhone software: Settings > Screen Time > [child's name] > Content & Privacy Restrictions, turn it on, then App Store, Media, Web, & Games > Web Content. Ask to Browse needs version 27.",
+      "On iOS 26 or 18, go to Settings > Screen Time > [child's name] > Content & Privacy Restrictions. Turn it on, then choose App Store, Media, Web, & Games > Web Content. On iOS 17, look for Store, Web, Siri & Game Center Content instead. Ask to Browse needs version 27.",
     ],
     limit: [
       // B5-iPhone
@@ -695,7 +695,7 @@ const iphoneSteps: Step[] = [
       // B5-iPhone (search)
       "SafeSearch defaults to Filter when Google believes the user is under 18. It does nothing for other search engines or for websites themselves.",
       // B5-iPhone (search)
-      "If your child signs in with a Google Account managed by Family Link, your Google Search and YouTube settings follow them onto an iPhone, but only while they are signed in. Don't rely on Family Link for screen time, location, app blocking or website filtering on an iPhone.",
+      "If your child signs in with a Google Account managed by Family Link, some Google Search and YouTube settings follow them onto an iPhone, but only while they are signed in. Don't rely on Family Link for screen time, location, app blocking or website filtering on an iPhone.",
       // A17
       "In the UK the web content filter and Communication Safety are switched on automatically for children and teens.",
     ],
@@ -727,13 +727,13 @@ const iphoneSteps: Step[] = [
     whatItIsFor: "You decide who your child can reach in Phone, Messages and FaceTime, and can require approval before your child talks to anyone new.",
     how: [
       // B6-iPhone path
-      "On your own iPhone: Settings > Family > [child's name] > Allowed Contacts > During Screen Time. Choose Contacts Only if you want to approve new people first. Then set When Device Paused or Unavailable.",
+      "On your own iPhone: Settings > Family > [child's name] > Allowed Contacts > During Screen Time. Before choosing Contacts Only, make sure your child can still get help without asking first. Add the trusted people they need to Contacts and Always Allowed. Check they can call a trusted adult even when the phone is paused. Choose Contacts Only if you want to approve new people first. Then set When Device Paused or Unavailable.",
       // Checked again 27 Dec 2026
-      "Everyone lets strangers get in touch. Contacts & Groups with at Least One Contact lets your child join a group with people you haven't approved, as long as one approved person is in it.",
+      "Everyone lets strangers get in touch. Contacts & Groups with at Least One Contact lets your child join a group with people you haven't approved, as long as one person is in your child's contacts.",
       // B6-iPhone path
       "Turn on Manage [child's name] Contacts. Leave Allow Contact Editing off so your child must ask to add someone.",
       // B6-iPhone
-      "With Contacts Only and Manage Contacts on, a message from a new person stays hidden until you approve it. You can edit your child's contact list from your own phone.",
+      "With Contacts Only selected, Manage Contacts accepted by your child and Allow Contact Editing off, a new person's message stays hidden until a parent or guardian in the family group approves the contact. You can edit your child's contact list from your own phone.",
       // B6-iPhone path and says
       "Images: Settings > Family > [child's name] > Communication Safety. Check it is on. It can blur photos and videos it detects as nudity, gore or violence, and offers your child help. Gore and violence need version 27.",
       // Read-first 1, B6-iPhone troubleshooting (old layout: Communication Limits)
@@ -751,10 +751,10 @@ const iphoneSteps: Step[] = [
       // A18
       "Under 13, contact management is on by default. From 13 it becomes optional.",
     ],
-    checkQuestion: "With Contacts Only on, does a message from someone outside your child's contacts stay hidden until you approve it?", // B6-iPhone
+    checkQuestion: "With approval required for new contacts, does a message from someone outside your child's contacts stay hidden until a parent or guardian approves?", // B6-iPhone
     checkOnParentAppleDevice: true,
     // B6-iPhone check
-    check: "With Contacts Only on, ask an adult you both know and trust, who isn't in your child's contacts, to send a harmless message. Your child should not see it until you approve. Ask your child to send you the request, and check it arrives. Then check someone you have approved can still reach them. If you chose Everyone, messages from strangers can get through.",
+    check: "With Contacts Only on, ask an adult you both know and trust, who isn't in your child's contacts, to send a harmless message. Check that your child cannot read the message before a parent or guardian approves the contact. Ask your child to send you the request, and check it arrives. Then check someone you have approved can still reach them. If you chose Everyone, messages from strangers can get through.",
     // B6-iPhone troubleshooting: no dedicated page found; the old-layout page is the one given
     help: [
       { label: "Apple's page on approving new contacts", url: "https://support.apple.com/en-gb/149088" },
@@ -798,7 +798,7 @@ const iphoneSteps: Step[] = [
     checkQuestion: "Does Find My on your Apple device show where your child's iPhone is once sharing is on?", // B7-iPhone
     checkOnParentAppleDevice: true,
     // B7-iPhone check
-    check: "If you agreed to share, open Find My > People on your Apple device and tap your child's name. The map should show where their phone is now. A name on its own isn't enough. Then look at Location Services on your child's phone and check the app choices you made.",
+    check: "If you agreed to share, open Find My > People on your Apple device and tap your child's name. The map shows the location your child is sharing, which may come from another device. To check their iPhone, tap Devices, choose their iPhone and check when its location was last updated. A name on its own isn't enough. Then look at Location Services on your child's phone and check the app choices you made.",
     // B7-iPhone troubleshooting: no dedicated family-location page found, so this is the step's own page
     help: [{ label: "Apple's page for this step (we found no separate Apple help page for family location)", url: "https://support.apple.com/en-gb/105107" }],
     minutes: 10,
@@ -878,7 +878,7 @@ const androidSteps: Step[] = [
     ],
     limit: [
       // A24
-      "If Google learns someone may be too young for their account, they get 14 days to add supervision or show they are old enough. After that the account is disabled, and Google deletes its information 30 days later. Some school and work accounts are disabled straight away.",
+      "If Google learns someone may be too young for their account, they get 14 days to add supervision or show they are old enough. If they do neither within 14 days, Google disables the account. If your child is too young, you then have 30 days to add supervision before Google deletes the account and its information. Some school and work accounts are disabled straight away.",
       // A24 limit
       "Changing the birthday can change which services your child can use, and Google may ask for proof of age.",
     ],
@@ -965,7 +965,7 @@ const androidSteps: Step[] = [
       // B2-Android limit
       "\"Only parents\" does not undo permissions already granted.",
       // B2-Android limit, A16
-      "Android 17 or later also has its own parental controls PIN. Even on a supervised phone, Google says adding users, changing the date and time and resetting the phone need that PIN. If you set one, add a recovery account. Without one, a forgotten PIN means wiping the phone.",
+      "Android 17 or later also has its own parental controls PIN. Even on a supervised phone, Google says adding users, changing the date and time and resetting the phone need that PIN. If you set one, add a recovery account. Go to Manage parental controls PIN and enter your account password to verify it. Without one, a forgotten PIN means wiping the phone.",
     ],
     checkQuestion: "Does changing the daily limit on your child's phone require your sign-in or access code?", // B2-Android
     // B2-Android check
@@ -993,11 +993,11 @@ const androidSteps: Step[] = [
       // B3-Android
       "For free apps that need approval, your child sees two choices: ask in a message (you get a notification and tap Approve or Deny) or ask in person (you type your Google password on the child's phone).",
       // B3-Android
-      "For paid content, you type your Google password on your child's phone. Don't let anyone see it. Requests for free apps wait at Family Link > Notifications.",
+      "Without a family payment method, the family manager may receive a purchase request instead. If Google Play asks you to approve a purchase on your child's phone, check the request and enter your Google password there to approve it. Don't let anyone see it. Requests for free apps wait at Family Link > Notifications.",
     ],
     limit: [
       // B3-Android limit
-      "Only covers purchases made through Google Play's own billing. Other app stores, and apps that take payment another way, are not covered.",
+      "Only covers purchases made through Google Play's own billing. Other app stores and payments made outside Google Play's billing are not covered. Download approval still applies to apps downloaded from Google Play that offer another way to pay.",
       // B3-Android limit
       "Earlier downloads, updates, apps already approved and anything shared through Family Library need no approval.",
       // B3-Android limit
@@ -1032,7 +1032,7 @@ const androidSteps: Step[] = [
       // B4-Android path
       "One app: Screen time > Time limits > App limits > [app] > Set limit, or Unlimited time.",
       // B4-Android
-      "When the phone is locked your child cannot see notifications or open apps, apart from \"Unlimited time\" apps if you allowed them. If the phone has a calling plan, they can still answer calls and make an emergency call. As with any phone, calls need signal.",
+      "When the phone is locked your child cannot see notifications or open apps, apart from \"Unlimited time\" apps if you allowed them. If the phone has a calling plan, they can still answer calls and make an emergency call. In an emergency, try 999 even if your usual network has no signal. Another mobile network may be available.",
       // B4-Android
       "In School time notifications are silent but your child can call and text. In Downtime they can call, but texting needs the messages app marked as unlimited and allowed in the schedule. Any contact limits you set still apply.",
       // B4-Android
@@ -1110,12 +1110,12 @@ const androidSteps: Step[] = [
     id: "android-contacts",
     title: "Choose who your child can contact",
     // B6-Android
-    whatItIsFor: "You build your child's contact list (up to 100) and can limit ordinary calls and texts to it. Someone you approved can still add another person to a call.",
+    whatItIsFor: "On phones running Android 14 or later, you can add up to 100 approved contacts and limit calls and texts to them in supported apps, including Google Dialer and Google Messages. Other apps may still let your child contact anyone. Someone you approved can still add another person to a call.",
     how: [
       // B6-Android path (the page says: on the parent's Android device)
       "Family Link > select child > Controls > Contacts, calls & text > Get started or Add contacts. Google's page gives this step for the parent's Android device.",
       // B6-Android path
-      "Then Allowed calls & texts > Only contacts I add, if you want to approve everyone first. Anyone means no limit. Contacts I add & limited groups lets your child join a group with people you haven't approved, as long as one approved person is in it.",
+      "Then Allowed calls & texts > Only contacts I add, to restrict direct calls and texts in supported apps to approved numbers. Anyone can still leave voicemail. Anyone means no limit. Contacts I add & limited groups lets your child join a group with people you haven't approved, as long as one approved person is in it.",
       // Checked again 27 Dec 2026
       "If you approve a group chat, your child can also call and text everyone in it directly.",
       // B6-Android
@@ -1150,7 +1150,7 @@ const androidSteps: Step[] = [
     whatItIsFor: "You see your child's Android phone on a map, and you can save family places such as home and school. The map shows the phone, not your child, and can be late or wrong. Arrive and leave alerts only work if location accuracy is on, so check that and turn on the alerts you want.",
     how: [
       // B7-Android path
-      "Agree together that you will share the phone's location, and which adults can see it.",
+      "Before turning sharing on, check your child's profile > Manage Family. Adults with parent permissions can see the phone's location. Agree together whether to share it. If sharing with any of those adults could be unsafe, do not turn it on.",
       // Checked again 27 Dec 2026
       "Family Link > Location > Set up location > choose the child if asked > Next > Turn on. If you can't see Set up location, select your child and turn on Location sharing.",
       // B7-Android path
@@ -1321,7 +1321,7 @@ export const apps: AppFact[] = [
     ],
     parentPages: [{ label: "Roblox's Parental Controls overview", url: "https://en.help.roblox.com/hc/en-us/articles/30428310121620-Parental-Controls-Overview" }], // C4
     // C4 parent tool
-    parentNote: "Parental Controls cover content, chat, spending, screen time and friends. Link a parent account to change them from your own device and get alerts. Parent mode on the child's device gives no spending alerts. Spending has no limit until you set one, and the limit does not cover gift cards or some consoles. From 13 the child takes over screen time and blocking, and spending limits end.",
+    parentNote: "Parental Controls cover content, chat, spending, screen time and friends. Link a parent account to manage the settings available for your child’s age and get alerts. From 13, your child manages their own screen time and blocking. Parent mode on the child's device gives no spending alerts. Roblox’s monthly spending limit is off by default and stops applying at 13. It does not cover gift card redemption or purchases on some consoles, including Xbox.",
     notSaid: null,
     source: "https://en.help.roblox.com/hc/en-us/articles/52986395990932-Roblox-Terms-of-Use-for-the-European-Economic-Area-the-United-Kingdom-and-Switzerland", // C4
     otherSources: ["https://en.help.roblox.com/hc/en-us/articles/115004647846-Roblox-Terms-of-Use"], // C4
@@ -1365,7 +1365,7 @@ export const apps: AppFact[] = [
     ],
     parentPages: [{ label: "Epic's page on Parental Controls", url: "https://safety.epicgames.com/parental-controls" }], // C6
     // C6 parent tool
-    parentNote: "Epic Parental Controls are locked by a PIN and cover chat limits, friend requests and purchases. Under-10s can have friends-only chat at most. Under-13s have a daily limit of 100 US dollars on Epic's own payments, which the PIN can override. Set the purchase PIN as well.",
+    parentNote: "Epic Parental Controls are locked by a PIN and cover chat limits, friend requests and purchases. Under-10s can have friends-only chat at most. Under-13s have a daily limit of 100 US dollars on Epic's own payments, which the PIN can override. Turn on ‘Require a PIN for Epic Games Payments’ in Parental Controls.",
     notSaid: {
       // C6 limit, Could-not-verify 11
       text: "Epic's page gives the rule but does not name the UK's age of digital consent.",
@@ -1438,7 +1438,7 @@ export const apps: AppFact[] = [
       "A user below the age of majority needs a parent or guardian to agree to the terms for them.", // C10
     ],
     parentPages: [{ label: "Discord's Family Center page", url: "https://discord.com/safety-family-center" }], // C10
-    parentNote: "Once the teen accepts the connection, Family Center shows the last seven days of activity, sends a weekly email summary and has some privacy settings. It does not show what messages say.", // C10 parent tool
+    parentNote: "Once the teen accepts the connection, Family Center shows up to seven days of activity from then onwards, sends a weekly email summary and lets you manage some privacy settings. It does not show what messages say.", // C10 parent tool
     notSaid: {
       // C10b (UNVERIFIED)
       text: "Discord's page on minimum ages shows no country list. Discord publishes no UK line; 13 is the floor.",

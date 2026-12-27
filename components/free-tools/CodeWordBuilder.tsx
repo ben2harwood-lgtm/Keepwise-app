@@ -176,7 +176,7 @@ export function CodeWordBuilder() {
                 <Numbers people={filled} />
                 {backup.trim() && <p>If we can&apos;t reach them, we call {backup.trim()}.</p>}
                 <p>No one in this family gets told off for checking.</p>
-                <p>Immediate danger: 999. Bank worries: 159, or the number on your bank card. Report a scam: Report Fraud 0300 123 2040, or Police Scotland on 101 in Scotland.</p>
+                <p>If anyone is in immediate danger or someone is threatening violence, call 999 now. Bank worries? After a landline call, use another phone or wait at least 10 to 15 minutes. Call 159 or the number on your bank card. Report a scam: Report Fraud 0300 123 2040, or Police Scotland on 101 in Scotland.</p>
               </div>
               <p className={`${styles.cardCaption} ${styles.screenOnly}`}>Fridge card, A5</p>
             </div>

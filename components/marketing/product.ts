@@ -104,7 +104,7 @@ export const MOMENTS: (Availability & { title: string; line: string })[] = [
   { title: "The family code word", line: "Answer the scariest AI trick, a cloned voice, with a rule the whole family can hold: hang up and call back on a number you already have.", ...availability.codeWord },
   { title: "The Family AI and Trust Pact", line: "Turn the AI worry into family rules in five minutes, with your child’s voice in them.", ...availability.pact },
   { title: "The first hour", line: "The calmest, clearest page for the worst hour of someone’s year. Free, with no account.", ...availability.firstHour },
-  { title: "Your household, whole", line: "Answer three questions to map the people, devices and AI tools you tell us about, with one thing to do first.", ...availability.household },
+  { title: "Your household, whole", line: "Answer three questions about one person to start your household map, and see one thing to do first.", ...availability.household },
   { title: "The quarterly check-in", line: "Fifteen minutes to practise the routine together.", ...availability.household },
   { title: "AI, Fakes and What to Trust", line: "The course parents wish school taught, in sessions children want to finish.", ...availability.course },
 ];

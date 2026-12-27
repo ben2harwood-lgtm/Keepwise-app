@@ -108,8 +108,8 @@ function childAccount(device?: string): string {
 }
 
 function updatesLine(device?: string): string {
-  if (device === "chromebook") return "A Chromebook updates itself, but not for ever. In Settings, About ChromeOS, check when updates end.";
-  if (device === "windows") return "Check Windows Update is turned on.";
+  if (device === "chromebook") return "A Chromebook updates itself, but not for ever. In Settings, open About ChromeOS, then Additional details. Check when updates end under Update schedule.";
+  if (device === "windows") return "Open Settings, then Windows Update. Resume updates if paused, check for updates and restart if asked.";
   return "Turn on automatic updates in the device’s settings.";
 }
 
@@ -154,10 +154,11 @@ function newDevice(context: Context): ProgrammeStep[] {
     title: "Clear the old device before it’s passed on or sold",
     why: "A phone, tablet or computer that changes hands still signed in can open someone’s email, photos and payments.",
     steps: [
-      "First check the new one has your photos and contacts, and that banking and sign-in codes work on it.",
-      "Move your phone number over if you need to. Take out any SIM and memory card.",
-      "Sign out of your accounts, and turn off Find My on Apple devices.",
-      "Then erase it, including any eSIM you no longer need, using the maker’s steps. It should restart at the welcome screen.",
+      "First back up everything you want to keep. Check your photos, contacts and other files are on the new device.",
+      "Move your phone number over if you need to. Once any phone number you’re keeping has moved, check banking and sign-in codes work on the new device too.",
+      "Take out any physical SIM. If there’s a memory card, first check you can open its files elsewhere. Follow the maker’s steps to decrypt it if needed, eject it in Settings and take it out.",
+      "On the device you’re handing over, turn off Stolen Device Protection first if it’s an iPhone and that setting is on. Turn off Find My on Apple devices. Sign out of your accounts. On Android, remove your Google accounts from the old device in Settings.",
+      "If a number you’re keeping hasn’t moved successfully, stop and contact your network. Then follow the maker’s steps to erase the old device, including all your eSIMs on it. It should restart at the welcome screen.",
       "On an iPhone: Settings, General, Transfer or Reset iPhone, Erase All Content and Settings. On a Google Pixel: Settings, System, Reset options, Erase all data (factory reset).",
     ],
   });
@@ -249,7 +250,7 @@ function newDevice(context: Context): ProgrammeStep[] {
   steps.push({
     id: "recheck", phase: "later", pillar: "setup", minutes: 15,
     title: `Look at the ${name} again${w.with}`,
-    why: basic ? "A short look after a month catches anything that isn’t working." : "Updates and new apps change settings. A short look after a month catches what moved.",
+    why: basic ? "A short look after a month can help you spot anything that isn’t working." : "Updates and new apps change settings. A short look after a month catches what moved.",
     steps: [
       ...(basic
         ? ["Check the saved numbers still work, and the lock if it has one."]
@@ -432,7 +433,7 @@ function relativeOnline(context: Context): ProgrammeStep[] {
     title: "Agree how they’d get back in if they’re locked out",
     why: "Being locked out after a forgotten password is a common reason people stop using a device. A way back in that they chose helps.",
     steps: [
-      "Let them choose and type in a recovery phone and email that they control.",
+      "Let them enter their own recovery details, using a phone number or email address they control where asked.",
       "If they’d like, add you as an Apple Recovery Contact, which helps them get back in without letting you see their account. Let them decide in private.",
       "Don’t add your own email or phone for recovery. That could let you reset their password.",
       "If it helps, they can note the account name at home, never with a password or code.",
@@ -454,7 +455,7 @@ function relativeOnline(context: Context): ProgrammeStep[] {
     why: "Caller ID and voices can be faked. Hang up and check on a number you already have.",
     steps: [
       "Save family numbers under names they recognise.",
-      "Agree: if anyone asks for money, hang up and call back on a number you already trust. Use another phone if you can.",
+      "Agree: if anyone asks for money, hang up and call back on a number you already trust. Use a different phone line if you can, such as a mobile. Two handsets can share the same line.",
       "Tell them: “If the landline they rang is your only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes.”",
       "Never give a caller a password, PIN or sign-in code.",
       "Leave the card by the phone.",
@@ -508,7 +509,7 @@ function relativeOnlineSelf(older: boolean): ProgrammeStep[] {
     title: "Choose how you’d get back in if you’re locked out",
     why: "Being locked out after a forgotten password is a common reason people stop using a device. A way back in that you chose helps.",
     steps: [
-      "Set up your account with a recovery phone and email that you control.",
+      "Set up the recovery options your account offers, using a phone number or email address you control.",
       "If you’d like, add someone you trust as an Apple Recovery Contact, which helps you get back in without letting them see your account.",
       "Don’t use someone else’s email or phone for recovery. That could let them reset your password.",
       "Keep passwords and sign-in codes private. If it helps, note the account name at home.",
@@ -530,7 +531,7 @@ function relativeOnlineSelf(older: boolean): ProgrammeStep[] {
     why: "Caller ID and voices can be faked. Hang up and check on a number you already have.",
     steps: [
       "Save family numbers under names you recognise.",
-      "Keep to the rule: if anyone asks for money, hang up and call back on a number you already trust. Use another phone if you can.",
+      "Keep to the rule: if anyone asks for money, hang up and call back on a number you already trust. Use a different phone line if you can. If the landline they rang is your only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes.",
       "If the landline they rang is your only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes.",
       "Never give a caller your password, PIN or sign-in code.",
       "Keep the card by the phone.",
@@ -656,13 +657,13 @@ function newConsole(context: Context): ProgrammeStep[] {
   const account: Record<ConsoleId, string> = {
     playstation: `Use ${tool}.`,
     xbox: `Use ${tool}.`,
-    switch: "In your Nintendo Account, choose Family Group, Add member. Then use the Nintendo Switch Parental Controls app.",
+    switch: "In the adult administrator’s Nintendo Account, choose Family group, then Create family group if it’s your first member, or Add a member. For a new account for someone under 16, choose Create a child account. Then use the Nintendo Switch Parental Controls app.",
     "pc-games": `Use ${tool}. Steam Families needs the player’s own account.`,
   };
   const spending: Record<ConsoleId, string> = {
     playstation: "In Family Management, check their monthly spending limit is £0.",
     xbox: "Turn on “Ask a parent” for buying, and check any money already on their account.",
-    switch: "In your Nintendo Account’s Family Group, choose their account and tick Spending Restrictions.",
+    switch: "In your Nintendo Account’s Family Group, choose their supervised account, tick Spending Restrictions, then select Save changes.",
     "pc-games": "Check the payment and purchase settings in every launcher. No one setting covers them all.",
   };
   return [{

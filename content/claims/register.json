@@ -54261,7 +54261,7 @@
     },
     {
       "id": "CLM-8841",
-      "wording": "Bank worries: 159, or the number on your bank card.",
+      "wording": "Bank worries? After a landline call, use another phone or wait at least 10 to 15 minutes. Call 159 or the number on your bank card.",
       "sources": ["components/free-tools/CodeWordBuilder.tsx"],
       "surfaces": ["/code-word"],
       "kind": "boundary",
@@ -54333,7 +54333,7 @@
     },
     {
       "id": "CLM-8847",
-      "wording": "Answer three questions to map the people, devices and AI tools you tell us about, with one thing to do first.",
+      "wording": "Answer three questions about one person to start your household map, and see one thing to do first.",
       "sources": ["components/marketing/product.ts"],
       "surfaces": ["/what-you-get"],
       "kind": "boundary",
@@ -54453,7 +54453,7 @@
     },
     {
       "id": "CLM-8857",
-      "wording": "European Broadcasting Union, led by the BBC, with 22 public service media organisations including the BBC",
+      "wording": "Study coordinated by the European Broadcasting Union and led by the BBC, involving 22 public service media organisations including the BBC.",
       "sources": ["content/evidence/check-ai-answers-another-way.json"],
       "surfaces": ["/trust/evidence/check-ai-answers-another-way"],
       "kind": "sources",
@@ -54514,18 +54514,6 @@
     {
       "id": "CLM-8862",
       "wording": "For an unexpected request for money or personal details, hang up and contact the person independently, even if they know the word.",
-      "sources": ["content/evidence/code-word-never-replaces-the-callback.json"],
-      "surfaces": ["/trust/evidence/code-word-never-replaces-the-callback"],
-      "kind": "sources",
-      "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening.",
-      "owner": "KW-PUBLIC-LINES",
-      "status": "pending-ben",
-      "withdrawWhen": "The source, the maker's instructions or what the site does changes."
-    },
-    {
-      "id": "CLM-8863",
-      "wording": "If someone is in immediate danger, call 999.",
       "sources": ["content/evidence/code-word-never-replaces-the-callback.json"],
       "surfaces": ["/trust/evidence/code-word-never-replaces-the-callback"],
       "kind": "sources",
@@ -54681,7 +54669,7 @@
     },
     {
       "id": "CLM-8876",
-      "wording": "Children whose parents regularly encouraged conversation were more likely to tell them.",
+      "wording": "Children whose parents regularly encouraged them to talk about things online that made them feel uncomfortable or unsafe were more likely to tell them what happened.",
       "sources": ["content/evidence/make-it-easy-to-tell-you.json"],
       "surfaces": ["/trust/evidence/make-it-easy-to-tell-you"],
       "kind": "sources",
@@ -54826,18 +54814,6 @@
     {
       "id": "CLM-8889",
       "wording": "Stop and check the request independently.",
-      "sources": ["content/evidence/stop-when-a-message-rushes-you.json"],
-      "surfaces": ["/trust/evidence/stop-when-a-message-rushes-you"],
-      "kind": "sources",
-      "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening.",
-      "owner": "KW-PUBLIC-LINES",
-      "status": "pending-ben",
-      "withdrawWhen": "The source, the maker's instructions or what the site does changes."
-    },
-    {
-      "id": "CLM-8890",
-      "wording": "If someone may be in immediate danger, call 999 straight away.",
       "sources": ["content/evidence/stop-when-a-message-rushes-you.json"],
       "surfaces": ["/trust/evidence/stop-when-a-message-rushes-you"],
       "kind": "sources",
@@ -55197,7 +55173,7 @@
     },
     {
       "id": "CLM-8932",
-      "wording": "You build your child's contact list (up to 100) and can limit ordinary calls and texts to it.",
+      "wording": "On phones running Android 14 or later, you can add up to 100 approved contacts and limit calls and texts to them in supported apps, including Google Dialer and Google Messages. Other apps may still let your child contact anyone.",
       "sources": ["lib/first-phone/facts.ts"],
       "surfaces": ["/start", "/plan", "/sample"],
       "kind": "sources",
@@ -55281,7 +55257,7 @@
     },
     {
       "id": "CLM-8942",
-      "wording": "Check a message: share the words of a text, or a link, and see what it asks for.",
+      "wording": "Check a message: share the wording of a text or a public web address to see what it asks for. Leave out personal details, passwords, codes and private sign-in or password-reset links. Don’t open suspicious links.",
       "sources": ["lib/topics/areas.ts"],
       "surfaces": ["/topics"],
       "kind": "boundary",
@@ -55332,18 +55308,6 @@
       "wording": "When a fake looks real, act as soon as you can, even if it happened a while ago.",
       "sources": ["lib/topics/areas.ts"],
       "surfaces": ["/topics"],
-      "kind": "boundary",
-      "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening.",
-      "owner": "KW-PUBLIC-LINES",
-      "status": "pending-ben",
-      "withdrawWhen": "The source, the maker's instructions or what the site does changes."
-    },
-    {
-      "id": "CLM-8947",
-      "wording": "If you think he's in danger, call 999 now.",
-      "sources": ["app/code-word/page.tsx"],
-      "surfaces": ["/code-word"],
       "kind": "boundary",
       "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
       "scope": "The public pages, before the 3 January opening.",
@@ -55430,18 +55394,6 @@
       "surfaces": ["/start", "/plan", "/sample"],
       "kind": "sources",
       "evidence": "docs/launch/research/first-phone-facts-2026-11-11.md, checked again 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening.",
-      "owner": "KW-PUBLIC-LINES",
-      "status": "pending-ben",
-      "withdrawWhen": "The source, the maker's instructions or what the site does changes."
-    },
-    {
-      "id": "CLM-8959",
-      "wording": "Immediate danger: 999.",
-      "sources": ["components/free-tools/CodeWordBuilder.tsx"],
-      "surfaces": ["/code-word"],
-      "kind": "boundary",
-      "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
       "scope": "The public pages, before the 3 January opening.",
       "owner": "KW-PUBLIC-LINES",
       "status": "pending-ben",
@@ -55968,7 +55920,7 @@
     },
     {
       "id": "CLM-499-043",
-      "wording": "The final list of apps is not out yet.",
+      "wording": "Ofcom plans to publish a list of larger services in May 2027. Other services may be covered too.",
       "sources": ["components/FirstPhonePack.tsx"],
       "surfaces": ["/library/first-phone/pack"],
       "kind": "boundary",
@@ -56392,7 +56344,7 @@
     },
     {
       "id": "CLM-499-078",
-      "wording": "If you suspect abuse, blackmail or sexual pressure, call the police on 101 now.",
+      "wording": "Call 999 now if anyone is in immediate danger or a serious crime is happening or has just happened. If you suspect abuse, blackmail or sexual pressure and it’s not an emergency, call 101 now.",
       "sources": ["components/MemberPractice.tsx"],
       "surfaces": ["/library"],
       "kind": "boundary",
@@ -56718,7 +56670,7 @@
     },
     {
       "id": "CLM-499-105",
-      "wording": "From 18 your child runs their own accounts, so some parent controls stop.",
+      "wording": "At 18, your child can stop Google Family Link supervision without your permission. They can choose to manage their own Screen Time on Apple devices. Apple may ask them to confirm their age first.",
       "sources": ["lib/first-phone/choices.ts"],
       "surfaces": ["/library"],
       "kind": "boundary",
@@ -56730,7 +56682,7 @@
     },
     {
       "id": "CLM-499-106",
-      "wording": "If your child's phone has Android 17 or later, with its latest update, a parent can set controls on the phone itself instead, locked by a PIN: Settings > Parental controls > Set up parental controls PIN.",
+      "wording": "If your child's phone has the latest update for Android 17 or later and has no additional profiles, such as a work profile or Private Space, a parent can set controls on the phone itself, locked by a PIN: Settings > Parental controls > Set up parental controls PIN.",
       "sources": ["lib/first-phone/facts.ts"],
       "surfaces": ["/start", "/plan", "/sample", "/library/first-phone"],
       "kind": "sources",
@@ -56898,7 +56850,7 @@
     },
     {
       "id": "CLM-499-120",
-      "wording": "Apple's pages do not say whether an adult with no Apple device can be the family organiser.",
+      "wording": "Apple explains how to start a family group on Android with an Apple Music family subscription. Its instructions do not explain how to manage a child's Screen Time from Android.",
       "sources": ["lib/first-phone/facts.ts"],
       "surfaces": ["/start", "/plan", "/sample", "/library/first-phone"],
       "kind": "sources",
@@ -56982,7 +56934,7 @@
     },
     {
       "id": "CLM-499-127",
-      "wording": "Choose who your child can call and message in Phone, FaceTime and Messages, and turn on checks for sensitive images.",
+      "wording": "Make sure Contacts is turned on in iCloud on your child's device. Choose who your child can call and message in Phone, FaceTime and Messages, and check that Communication Safety is on.",
       "sources": ["lib/first-phone/facts.ts"],
       "surfaces": ["/start", "/plan", "/sample", "/library/first-phone"],
       "kind": "sources",
@@ -57042,7 +56994,7 @@
     },
     {
       "id": "CLM-499-132",
-      "wording": "Updates, and apps your child has already bought or downloaded, do not need approval.",
+      "wording": "Ask to Buy skips updates and re-downloads of your child's own purchases. Shared apps can still need approval, and age limits still apply.",
       "sources": ["lib/first-phone/facts.ts"],
       "surfaces": ["/start", "/plan", "/sample", "/library/first-phone"],
       "kind": "sources",
@@ -57162,7 +57114,7 @@
     },
     {
       "id": "CLM-499-142",
-      "wording": "Calls still work on a locked phone if it has a calling plan.",
+      "wording": "On a locked Android phone with a calling plan, your child can answer calls and make emergency calls. Do not assume they can call you. Check together.",
       "sources": ["lib/first-phone/facts.ts"],
       "surfaces": ["/start", "/plan", "/sample", "/library/first-phone"],
       "kind": "sources",
@@ -57234,7 +57186,7 @@
     },
     {
       "id": "CLM-499-148",
-      "wording": "On a phone with Android 17 or later, with its latest update, parental controls are built into the phone's Settings and locked by a PIN.",
+      "wording": "On a phone with the latest update for Android 17 or later, you can set up parental controls in Settings and lock them with a PIN. You cannot turn them on if the phone has multiple profiles, such as a work profile or Private Space.",
       "sources": ["lib/first-phone/facts.ts"],
       "surfaces": ["/start", "/plan", "/sample", "/library/first-phone"],
       "kind": "sources",
@@ -57522,7 +57474,7 @@
     },
     {
       "id": "CLM-499-172",
-      "wording": "In the UK you can use a credit card in your name, a passport, a driving licence, or a CitizenCard, My ID Card, TOTUM or Young Scot card.",
+      "wording": "In the UK you can use a credit card in your name, a passport, a driving licence, or a PASS-accredited proof-of-age card from CitizenCard, My ID Card, TOTUM or Young Scot.",
       "sources": ["lib/first-phone/facts.ts"],
       "surfaces": ["/start", "/plan", "/sample", "/library/first-phone"],
       "kind": "sources",
@@ -57630,7 +57582,7 @@
     },
     {
       "id": "CLM-499-181",
-      "wording": "If you see Change Screen Time Passcode instead, you made a passcode during set-up.",
+      "wording": "If you see Change Screen Time Passcode instead, a passcode is already set. Make sure you know it and your child doesn't.",
       "sources": ["lib/first-phone/facts.ts"],
       "surfaces": ["/start", "/plan", "/sample", "/library/first-phone"],
       "kind": "sources",
@@ -58158,7 +58110,7 @@
     },
     {
       "id": "CLM-499-225",
-      "wording": "Then set the available hours to end a few minutes from now.",
+      "wording": "On version 27, set the available hours to end a few minutes from now. On older iPhone software, set Downtime to start a few minutes from now.",
       "sources": ["lib/first-phone/facts.ts"],
       "surfaces": ["/start", "/plan", "/sample", "/library/first-phone"],
       "kind": "sources",
@@ -58218,19 +58170,7 @@
     },
     {
       "id": "CLM-499-230",
-      "wording": "Approved Websites Only is Ask to Browse: your child must ask before opening a site you haven't allowed.",
-      "sources": ["lib/first-phone/facts.ts"],
-      "surfaces": ["/start", "/plan", "/sample", "/library/first-phone"],
-      "kind": "sources",
-      "evidence": "Words from the outside check B17 and B18, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026 (docs/launch/research/first-phone-facts-2026-11-11.md). Waiting for its recheck.",
-      "scope": "Members' pages and the steps they share, before sign-in opens.",
-      "owner": "KW-MEMBER-LINES",
-      "status": "pending-ben",
-      "withdrawWhen": "The source, the maker's instructions or what the site does changes."
-    },
-    {
-      "id": "CLM-499-231",
-      "wording": "Apple lets some help and wellbeing sites through without asking.",
+      "wording": "Approved Websites Only turns on Ask to Browse. In Safari and other supported browsers, your child must ask before opening a site that isn't already allowed. Apple allows some health and safety help websites by default.",
       "sources": ["lib/first-phone/facts.ts"],
       "surfaces": ["/start", "/plan", "/sample", "/library/first-phone"],
       "kind": "sources",
@@ -58338,7 +58278,7 @@
     },
     {
       "id": "CLM-499-240",
-      "wording": "On older iPhone software: Settings > Screen Time > [child's name] > Content & Privacy Restrictions, turn it on, then App Store, Media, Web, & Games > Web Content.",
+      "wording": "On iOS 26 or 18, go to Settings > Screen Time > [child's name] > Content & Privacy Restrictions. Turn it on, then choose App Store, Media, Web, & Games > Web Content. On iOS 17, look for Store, Web, Siri & Game Center Content instead.",
       "sources": ["lib/first-phone/facts.ts"],
       "surfaces": ["/start", "/plan", "/sample", "/library/first-phone"],
       "kind": "sources",
@@ -58386,7 +58326,7 @@
     },
     {
       "id": "CLM-499-244",
-      "wording": "If your child signs in with a Google Account managed by Family Link, your Google Search and YouTube settings follow them onto an iPhone, but only while they are signed in.",
+      "wording": "If your child signs in with a Google Account managed by Family Link, some Google Search and YouTube settings follow them onto an iPhone, but only while they are signed in.",
       "sources": ["lib/first-phone/facts.ts"],
       "surfaces": ["/start", "/plan", "/sample", "/library/first-phone"],
       "kind": "sources",
@@ -58470,7 +58410,7 @@
     },
     {
       "id": "CLM-499-251",
-      "wording": "Choose Contacts Only if you want to approve new people first.",
+      "wording": "Before choosing Contacts Only, make sure your child can still get help without asking first. Add the trusted people they need to Contacts and Always Allowed. Check they can call a trusted adult even when the phone is paused. Choose Contacts Only if you want to approve new people first.",
       "sources": ["lib/first-phone/facts.ts"],
       "surfaces": ["/start", "/plan", "/sample", "/library/first-phone"],
       "kind": "sources",
@@ -58494,7 +58434,7 @@
     },
     {
       "id": "CLM-499-253",
-      "wording": "Contacts & Groups with at Least One Contact lets your child join a group with people you haven't approved, as long as one approved person is in it.",
+      "wording": "Contacts & Groups with at Least One Contact lets your child join a group with people you haven't approved, as long as one person is in your child's contacts.",
       "sources": ["lib/first-phone/facts.ts"],
       "surfaces": ["/start", "/plan", "/sample", "/library/first-phone"],
       "kind": "sources",
@@ -58506,7 +58446,7 @@
     },
     {
       "id": "CLM-499-254",
-      "wording": "With Contacts Only and Manage Contacts on, a message from a new person stays hidden until you approve it.",
+      "wording": "With Contacts Only selected, Manage Contacts accepted by your child and Allow Contact Editing off, a new person's message stays hidden until a parent or guardian in the family group approves the contact.",
       "sources": ["lib/first-phone/facts.ts"],
       "surfaces": ["/start", "/plan", "/sample", "/library/first-phone"],
       "kind": "sources",
@@ -58602,7 +58542,7 @@
     },
     {
       "id": "CLM-499-262",
-      "wording": "With Contacts Only on, does a message from someone outside your child's contacts stay hidden until you approve it?",
+      "wording": "With approval required for new contacts, does a message from someone outside your child's contacts stay hidden until a parent or guardian approves?",
       "sources": ["lib/first-phone/facts.ts"],
       "surfaces": ["/start", "/plan", "/sample", "/library/first-phone"],
       "kind": "sources",
@@ -58626,7 +58566,7 @@
     },
     {
       "id": "CLM-499-264",
-      "wording": "Your child should not see it until you approve.",
+      "wording": "Check that your child cannot read the message before a parent or guardian approves the contact.",
       "sources": ["lib/first-phone/facts.ts"],
       "surfaces": ["/start", "/plan", "/sample", "/library/first-phone"],
       "kind": "sources",
@@ -58926,7 +58866,7 @@
     },
     {
       "id": "CLM-499-289",
-      "wording": "The map should show where their phone is now.",
+      "wording": "The map shows the location your child is sharing, which may come from another device. To check their iPhone, tap Devices, choose their iPhone and check when its location was last updated.",
       "sources": ["lib/first-phone/facts.ts"],
       "surfaces": ["/start", "/plan", "/sample", "/library/first-phone"],
       "kind": "sources",
@@ -59130,7 +59070,7 @@
     },
     {
       "id": "CLM-499-306",
-      "wording": "After that the account is disabled, and Google deletes its information 30 days later.",
+      "wording": "If they do neither within 14 days, Google disables the account. If your child is too young, you then have 30 days to add supervision before Google deletes the account and its information.",
       "sources": ["lib/first-phone/facts.ts"],
       "surfaces": ["/start", "/plan", "/sample", "/library/first-phone"],
       "kind": "sources",
@@ -59466,7 +59406,7 @@
     },
     {
       "id": "CLM-499-334",
-      "wording": "If you set one, add a recovery account.",
+      "wording": "If you set one, add a recovery account. Go to Manage parental controls PIN and enter your account password to verify it.",
       "sources": ["lib/first-phone/facts.ts"],
       "surfaces": ["/start", "/plan", "/sample", "/library/first-phone"],
       "kind": "sources",
@@ -59551,7 +59491,7 @@
     },
     {
       "id": "CLM-499-341",
-      "wording": "For paid content, you type your Google password on your child's phone.",
+      "wording": "Without a family payment method, the family manager may receive a purchase request instead. If Google Play asks you to approve a purchase on your child's phone, check the request and enter your Google password there to approve it.",
       "sources": ["lib/first-phone/facts.ts"],
       "surfaces": ["/start", "/plan", "/sample", "/library/first-phone"],
       "kind": "sources",
@@ -59587,7 +59527,7 @@
     },
     {
       "id": "CLM-499-344",
-      "wording": "Other app stores, and apps that take payment another way, are not covered.",
+      "wording": "Other app stores and payments made outside Google Play's billing are not covered. Download approval still applies to apps downloaded from Google Play that offer another way to pay.",
       "sources": ["lib/first-phone/facts.ts"],
       "surfaces": ["/start", "/plan", "/sample", "/library/first-phone"],
       "kind": "sources",
@@ -59732,7 +59672,7 @@
     },
     {
       "id": "CLM-499-356",
-      "wording": "As with any phone, calls need signal.",
+      "wording": "In an emergency, try 999 even if your usual network has no signal. Another mobile network may be available.",
       "sources": ["lib/first-phone/facts.ts"],
       "surfaces": ["/start", "/plan", "/sample", "/library/first-phone"],
       "kind": "sources",
@@ -60056,7 +59996,7 @@
     },
     {
       "id": "CLM-499-383",
-      "wording": "Then Allowed calls & texts > Only contacts I add, if you want to approve everyone first.",
+      "wording": "Then Allowed calls & texts > Only contacts I add, to restrict direct calls and texts in supported apps to approved numbers. Anyone can still leave voicemail.",
       "sources": ["lib/first-phone/facts.ts"],
       "surfaces": ["/start", "/plan", "/sample", "/library/first-phone"],
       "kind": "sources",
@@ -60226,7 +60166,7 @@
     },
     {
       "id": "CLM-499-397",
-      "wording": "Agree together that you will share the phone's location, and which adults can see it.",
+      "wording": "Before turning sharing on, check your child's profile > Manage Family. Adults with parent permissions can see the phone's location. Agree together whether to share it. If sharing with any of those adults could be unsafe, do not turn it on.",
       "sources": ["lib/first-phone/facts.ts"],
       "surfaces": ["/start", "/plan", "/sample", "/library/first-phone"],
       "kind": "sources",
@@ -60526,7 +60466,7 @@
     },
     {
       "id": "CLM-499-422",
-      "wording": "Link a parent account to change them from your own device and get alerts.",
+      "wording": "Link a parent account to manage the settings available for your child’s age and get alerts. From 13, your child manages their own screen time and blocking.",
       "sources": ["lib/first-phone/facts.ts"],
       "surfaces": ["/start", "/plan", "/sample", "/library/first-phone"],
       "kind": "sources",
@@ -60550,7 +60490,7 @@
     },
     {
       "id": "CLM-499-424",
-      "wording": "Spending has no limit until you set one, and the limit does not cover gift cards or some consoles.",
+      "wording": "Roblox’s monthly spending limit is off by default and stops applying at 13. It does not cover gift card redemption or purchases on some consoles, including Xbox.",
       "sources": ["lib/first-phone/facts.ts"],
       "surfaces": ["/start", "/plan", "/sample", "/library/first-phone"],
       "kind": "sources",
@@ -60646,7 +60586,7 @@
     },
     {
       "id": "CLM-499-432",
-      "wording": "Set the purchase PIN as well.",
+      "wording": "Turn on ‘Require a PIN for Epic Games Payments’ in Parental Controls.",
       "sources": ["lib/first-phone/facts.ts"],
       "surfaces": ["/start", "/plan", "/sample", "/library/first-phone"],
       "kind": "sources",
@@ -60742,7 +60682,7 @@
     },
     {
       "id": "CLM-499-440",
-      "wording": "Once the teen accepts the connection, Family Center shows the last seven days of activity, sends a weekly email summary and has some privacy settings.",
+      "wording": "Once the teen accepts the connection, Family Center shows up to seven days of activity from then onwards, sends a weekly email summary and lets you manage some privacy settings.",
       "sources": ["lib/first-phone/facts.ts"],
       "surfaces": ["/start", "/plan", "/sample", "/library/first-phone"],
       "kind": "sources",
@@ -60994,7 +60934,7 @@
     },
     {
       "id": "CLM-499-461",
-      "wording": "Call the police on 101 about other threats.",
+      "wording": "Also call 999 if anyone is in immediate danger or a crime is happening now. Otherwise, call the police on 101 about threats.",
       "sources": ["lib/member/data/conversations.json"],
       "surfaces": ["/library/practice"],
       "kind": "boundary",
@@ -61030,7 +60970,7 @@
     },
     {
       "id": "CLM-499-464",
-      "wording": "Let’s practise leaving the chat, muting another player and reporting someone, before you join strangers.",
+      "wording": "Let’s practise leaving the chat and muting another player, and find the report button without sending a practice report, before you join strangers.",
       "sources": ["lib/member/data/conversations.json"],
       "surfaces": ["/library/practice"],
       "kind": "boundary",
@@ -61066,7 +61006,7 @@
     },
     {
       "id": "CLM-499-467",
-      "wording": "Check the game’s age and chat rules, start with friends they know in person, and practise leaving, blocking and reporting.",
+      "wording": "Check the game’s age and chat rules, start with friends they know in person, practise leaving and blocking, and find out how to report someone without sending a practice report.",
       "sources": ["lib/member/data/conversations.json"],
       "surfaces": ["/library/practice"],
       "kind": "boundary",
@@ -61258,7 +61198,7 @@
     },
     {
       "id": "CLM-499-483",
-      "wording": "Call the police on 101 about other threats, or if someone is targeted because of their race, religion, disability, sexuality or being transgender.",
+      "wording": "Also call 999 if anyone is in immediate danger or a crime is happening now. Otherwise, call 101 about threats or if someone is targeted because of their race, religion, disability, sexual orientation or being transgender.",
       "sources": ["lib/member/data/conversations.json"],
       "surfaces": ["/library/practice"],
       "kind": "boundary",
@@ -61918,7 +61858,7 @@
     },
     {
       "id": "CLM-499-538",
-      "wording": "Otherwise contact the police on 101 or children’s social services now.",
+      "wording": "Call 999 if anyone is in immediate danger or someone is threatening violence. Otherwise contact the police on 101 or children’s social services now.",
       "sources": ["lib/member/data/conversations.json"],
       "surfaces": ["/library/practice"],
       "kind": "boundary",
@@ -63202,7 +63142,7 @@
     },
     {
       "id": "CLM-499-645",
-      "wording": "In Settings, About ChromeOS, check when updates end.",
+      "wording": "In Settings, open About ChromeOS, then Additional details. Check when updates end under Update schedule.",
       "sources": ["lib/programmes/catalogue.ts"],
       "surfaces": ["/library/programmes"],
       "kind": "boundary",
@@ -63214,7 +63154,7 @@
     },
     {
       "id": "CLM-499-646",
-      "wording": "Check Windows Update is turned on.",
+      "wording": "Open Settings, then Windows Update. Resume updates if paused, check for updates and restart if asked.",
       "sources": ["lib/programmes/catalogue.ts"],
       "surfaces": ["/library/programmes"],
       "kind": "boundary",
@@ -63310,7 +63250,8 @@
     },
     {
       "id": "CLM-499-654",
-      "wording": "First check the new one has your photos and contacts, and that banking and sign-in codes work on it.",
+      "wording": "First back up everything you want to keep. Check your photos, contacts and other files are on the new device.",
+      "lines": ["Once any phone number you’re keeping has moved, check banking and sign-in codes work on the new device too."],
       "sources": ["lib/programmes/catalogue.ts"],
       "surfaces": ["/library/programmes"],
       "kind": "boundary",
@@ -63334,7 +63275,7 @@
     },
     {
       "id": "CLM-499-656",
-      "wording": "Take out any SIM and memory card.",
+      "wording": "Take out any physical SIM. If there’s a memory card, first check you can open its files elsewhere. Follow the maker’s steps to decrypt it if needed, eject it in Settings and take it out.",
       "sources": ["lib/programmes/catalogue.ts"],
       "surfaces": ["/library/programmes"],
       "kind": "boundary",
@@ -63346,7 +63287,7 @@
     },
     {
       "id": "CLM-499-657",
-      "wording": "Sign out of your accounts, and turn off Find My on Apple devices.",
+      "wording": "On the device you’re handing over, turn off Stolen Device Protection first if it’s an iPhone and that setting is on. Turn off Find My on Apple devices. Sign out of your accounts. On Android, remove your Google accounts from the old device in Settings.",
       "sources": ["lib/programmes/catalogue.ts"],
       "surfaces": ["/library/programmes"],
       "kind": "boundary",
@@ -63358,7 +63299,7 @@
     },
     {
       "id": "CLM-499-658",
-      "wording": "Then erase it, including any eSIM you no longer need, using the maker’s steps.",
+      "wording": "If a number you’re keeping hasn’t moved successfully, stop and contact your network. Then follow the maker’s steps to erase the old device, including all your eSIMs on it.",
       "sources": ["lib/programmes/catalogue.ts"],
       "surfaces": ["/library/programmes"],
       "kind": "boundary",
@@ -63718,7 +63659,7 @@
     },
     {
       "id": "CLM-499-688",
-      "wording": "A short look after a month catches anything that isn’t working.",
+      "wording": "A short look after a month can help you spot anything that isn’t working.",
       "sources": ["lib/programmes/catalogue.ts"],
       "surfaces": ["/library/programmes"],
       "kind": "boundary",
@@ -64246,7 +64187,7 @@
     },
     {
       "id": "CLM-499-732",
-      "wording": "Let them choose and type in a recovery phone and email that they control.",
+      "wording": "Let them enter their own recovery details, using a phone number or email address they control where asked.",
       "sources": ["lib/programmes/catalogue.ts"],
       "surfaces": ["/library/programmes"],
       "kind": "boundary",
@@ -64402,7 +64343,7 @@
     },
     {
       "id": "CLM-499-745",
-      "wording": "Use another phone if you can.",
+      "wording": "Use a different phone line if you can, such as a mobile. Two handsets can share the same line.",
       "sources": ["lib/programmes/catalogue.ts"],
       "surfaces": ["/library/programmes"],
       "kind": "boundary",
@@ -64498,7 +64439,7 @@
     },
     {
       "id": "CLM-499-753",
-      "wording": "Set up your account with a recovery phone and email that you control.",
+      "wording": "Set up the recovery options your account offers, using a phone number or email address you control.",
       "sources": ["lib/programmes/catalogue.ts"],
       "surfaces": ["/library/programmes"],
       "kind": "boundary",
@@ -64594,7 +64535,7 @@
     },
     {
       "id": "CLM-499-761",
-      "wording": "Keep to the rule: if anyone asks for money, hang up and call back on a number you already trust.",
+      "wording": "Keep to the rule: if anyone asks for money, hang up and call back on a number you already trust. Use a different phone line if you can. If the landline they rang is your only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes.",
       "sources": ["lib/programmes/catalogue.ts"],
       "surfaces": ["/library/programmes"],
       "kind": "boundary",
@@ -64978,7 +64919,7 @@
     },
     {
       "id": "CLM-499-793",
-      "wording": "In your Nintendo Account, choose Family Group, Add member.",
+      "wording": "In the adult administrator’s Nintendo Account, choose Family group, then Create family group if it’s your first member, or Add a member. For a new account for someone under 16, choose Create a child account.",
       "sources": ["lib/programmes/catalogue.ts"],
       "surfaces": ["/library/programmes"],
       "kind": "boundary",
@@ -65038,7 +64979,7 @@
     },
     {
       "id": "CLM-499-798",
-      "wording": "In your Nintendo Account’s Family Group, choose their account and tick Spending Restrictions.",
+      "wording": "In your Nintendo Account’s Family Group, choose their supervised account, tick Spending Restrictions, then select Save changes.",
       "sources": ["lib/programmes/catalogue.ts"],
       "surfaces": ["/library/programmes"],
       "kind": "boundary",
@@ -65295,6 +65236,31 @@
       "surfaces": ["/library/programmes"],
       "kind": "boundary",
       "evidence": "Words from the outside check B19, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
+      "scope": "Members' pages and the steps they share, before sign-in opens.",
+      "owner": "KW-MEMBER-LINES",
+      "status": "pending-ben",
+      "withdrawWhen": "The source, the maker's instructions or what the site does changes."
+    },
+    {
+      "id": "CLM-499-820",
+      "wording": "Before any change to the site goes live, automatic checks have to pass. They:",
+      "sources": ["app/trust/page.tsx"],
+      "surfaces": ["/trust"],
+      "kind": "sources",
+      "evidence": "Words from the outside check R26, 27 Dec 2026 (W19.1). The main branch refuses a merge until its required checks pass. Waiting for its recheck.",
+      "scope": "The trust page.",
+      "owner": "KW-MEMBER-LINES",
+      "status": "pending-ben",
+      "withdrawWhen": "A change can go live without passing the checks."
+    },
+    {
+      "id": "CLM-499-821",
+      "wording": "Google emails them and signs them out.",
+      "lines": ["Family Link doesn't let you watch your child's screen remotely or listen to calls.", "If you both chose to add supervision once your child was old enough to manage their own Google Account, Family Link won't show you their past searches, Chrome history, YouTube watch history, emails, messages or password, or let you reset their password or set a new phone screen lock.", "If your child needed your consent to keep using an existing account because they were under 13, you can change their password and access the account."],
+      "sources": ["lib/first-phone/facts.ts"],
+      "surfaces": ["/start", "/plan", "/sample", "/library/first-phone"],
+      "kind": "sources",
+      "evidence": "Words from the outside check of 27 Dec 2026, from Google's Family Link help pages. Waiting for its recheck.",
       "scope": "Members' pages and the steps they share, before sign-in opens.",
       "owner": "KW-MEMBER-LINES",
       "status": "pending-ben",

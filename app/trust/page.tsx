@@ -71,7 +71,7 @@ export default function TrustPage() {
           <section className={`kw-glass ${styles.panel}`} aria-labelledby="q-how">
             <h2 id="q-how" className={styles.h2}>3. How is it checked?</h2>
             <div className={styles.prose}>
-              <p>Before a guide is published, each step is compared with the official page it comes from. Then every change to the site runs automatic checks that:</p>
+              <p>Before any change to the site goes live, automatic checks have to pass. They:</p>
               <ul>
                 <li>refuse words we never use, such as saying a setting or app makes anyone &ldquo;safe&rdquo;;</li>
                 <li>refuse any figure or comparison that isn&rsquo;t in our claims register with its source, scope and an end date;</li>

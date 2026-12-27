@@ -64,7 +64,7 @@ export default function CodeWordPage() {
                 options={[
                   { label: "Send the money. He knew our word.", right: false, why: "The word can be overheard, guessed or said under pressure, and he said it before you asked. A request for money is the signal to stop, whatever they know. Hang up and call back on his saved number, then on someone who's with him." },
                   { label: "Keep him talking and ask more questions.", right: false, why: "Questions buy the caller time to build pressure, and a cloned voice can be convincing. Ending the call takes the pressure off: then call back on a number you already have." },
-                  { label: "Hang up and ring his saved number, from another phone if you can.", right: true, why: "If you think he's in danger, call 999 now. If you can't reach him, check with the backup person on your card before you send anything. If the landline they rang is your only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes." },
+                  { label: "Hang up and ring his saved number, from another phone if you can.", right: true, why: "If anyone is in immediate danger or someone is threatening violence, call 999 now. If you can't reach him, check with the backup person on your card before you send anything. If the landline they rang is your only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes." },
                 ]}
               />
             </div>

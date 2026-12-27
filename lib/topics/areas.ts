@@ -59,7 +59,7 @@ export const AREAS: readonly TopicArea[] = [
     links: { "The callback routine": "/code-word", "“Hi mum” and parcel texts": "/guides/hi-mum-texts" },
     free: [CODE_WORD, FIRST_HOUR],
     planned: [
-      "Check a message: share the words of a text, or a link, and see what it asks for. Not open until it passes its checks",
+      "Check a message: share the wording of a text or a public web address to see what it asks for. Leave out personal details, passwords, codes and private sign-in or password-reset links. Don’t open suspicious links. Not open until it passes its checks",
       "Scam radar: the scams going round now, in plain words",
       "Practice rounds with made-up messages",
     ],

@@ -308,7 +308,8 @@ describe("KW-A2 the fact file", () => {
   it("iPhone steps give the version 27 names and route first, then one line for older software", () => {
     const withEarlierNames = ["iphone-family-group", "iphone-passcode", "iphone-quiet-period", "iphone-content", "iphone-contacts"];
     for (const step of steps.iphone) {
-      const older = step.how.filter((line) => line.startsWith("On older iPhone software:"));
+      // The website step names each version (outside check R29, 27 Dec 2026).
+      const older = step.how.filter((line) => /^On (?:older iPhone software:|iOS 26 or 18,)/.test(line));
       if (withEarlierNames.includes(step.id)) {
         expect(older, step.id).toHaveLength(1);
         expect(step.how[step.how.length - 1], step.id).toBe(older[0]);
@@ -346,8 +347,9 @@ describe("KW-A2 the fact file", () => {
       expect(where).toContain("The other route Apple documents is to set Screen Time on your child's iPhone itself, locked with a Screen Time passcode.");
       expect(where).toContain("Settings > Screen Time > Passcode & Management > Lock Screen Time Settings");
       expect(p.cannot.join(" ")).toContain("In the UK a child under 13 cannot have an Apple Account without a parent's help and consent, and must be in a Family Sharing group.");
-      expect(p.notSaid.filter((n) => n.text.startsWith("Apple's pages do not say")).length).toBeGreaterThanOrEqual(2);
-      expect(p.notSaid.map((n) => n.text).join(" ")).toContain("whether an adult with no Apple device can be the family organiser");
+      // One of the two gaps is now answered (outside check R28 to R32, 27 Dec 2026).
+      expect(p.notSaid.filter((n) => n.text.startsWith("Apple's pages do not say")).length).toBeGreaterThanOrEqual(1);
+      expect(p.notSaid.map((n) => n.text).join(" ")).toContain("Apple explains how to start a family");
       expect(p.stepsNote).toContain("written for a parent's own iPhone, iPad or Mac");
       // No instruction of ours sits beside an unverified point: only the statement and Apple's link.
       for (const n of p.notSaid) expect(n.text).not.toMatch(/\byou (?:can|should|could|must)\b|\btry\b/i);

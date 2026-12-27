@@ -65,7 +65,7 @@ export const AGREEMENT_NOTE = "These are suggested promises. Tick the ones you a
 export const APP_AGE_NOTE = "An account age does not mean an app suits your child.";
 /** The apps the government says it expects the 2027 rules to cover (gov.uk, 7 December 2026). */
 const EXPECTED_AT_16: AppId[] = ["youtube", "snapchat", "tiktok", "instagram", "discord"];
-export const AGE_16_NOTE = "Checked in December 2026: the UK government plans a minimum age of 16 for some social media from 26 May 2027. The final list of apps is not out yet. Check the latest rules before opening an account.";
+export const AGE_16_NOTE = "Checked in December 2026: the UK government plans a minimum age of 16 for some social media from 26 May 2027. Ofcom plans to publish a list of larger services in May 2027. Other services may be covered too. Check the latest rules before opening an account.";
 
 export function adultLines({ finishedOn, recheck }: ReturnType<typeof recheckFor>): string[] {
   return [
