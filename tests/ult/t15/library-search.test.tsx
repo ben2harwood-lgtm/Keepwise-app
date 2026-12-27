@@ -70,8 +70,9 @@ describe("browser-local matching", () => {
   ];
 
   it("normalises punctuation and accents, filters kinds and ranks title matches first", () => {
-    expect(searchLibrary(entries, " Scréen—TIME ").map(({ id }) => id)).toEqual(["2", "1", "3"]);
-    expect(searchLibrary(entries, "screen time", "tool").map(({ id }) => id)).toEqual(["3"]);
+    // Find official help is always last on an ordinary list (Astra R41, J01-2).
+    expect(searchLibrary(entries, " Scréen—TIME ").map(({ id }) => id)).toEqual(["2", "1", "3", "help:emergency"]);
+    expect(searchLibrary(entries, "screen time", "tool").map(({ id }) => id)).toEqual(["3", "help:emergency"]);
     // Nothing found is never an empty page.
     expect(searchLibrary(entries, "unrelated").map(({ href }) => href)).toEqual(["/emergency"]);
     expect(searchLibrary(entries, "[] !!")).toEqual([]);
@@ -84,7 +85,7 @@ describe("browser-local matching", () => {
       onQuery={() => {}} onKind={() => {}} />);
     expect(markup).toContain('<label for="library-search-input">Search guides, lessons and tools</label>');
     expect(markup).toContain('href="/library/platforms/time"');
-    expect(markup).toMatch(/role="status"[^>]*>3 shown/);
+    expect(markup).toMatch(/role="status"[^>]*>4 shown/); // three pages, then Find official help (Astra R41, J01-2)
     expect(markup).toContain('role="search"');
     expect(markup).not.toMatch(/<form|action=|href="[^"]*\?/);
   });
@@ -283,8 +284,12 @@ describe("the child-picture draft's search words", () => {
     expect(links("zzqxv")).toEqual(["/emergency"]);
     expect(links("my daughter")).toEqual(["/emergency"]);
     expect(searchLibrary([], "blackmail").map(({ title }) => title)).toEqual(["Find official help"]);
-    expect(links("loot")).not.toContain("/emergency");
-    expect(links("bedtime")).not.toContain("/emergency");
+    // Ordinary: their own pages first, Find official help last (Astra R41, J01-2).
+    for (const query of ["loot", "bedtime"]) {
+      expect(links(query)[0], query).not.toBe("/emergency");
+      expect(links(query).at(-1), query).toBe("/emergency");
+      expect(links(query).filter((href) => href === "/emergency"), query).toHaveLength(1);
+    }
   });
 
   it("reads a typo and a whole sentence", () => {
@@ -455,7 +460,7 @@ describe("the design review's search phrases (22 Dec)", () => {
       expect(hrefs(query)[0]).toBe("/library/tools/caregiver-sheet");
       expect(hrefs(query)).not.toContain("/library/household#carer-brief");
       // The old sheet is kept on 3 January (PLAN.md, for a second home) but no longer comes second for carer words.
-      expect(hrefs(query, ",w3-carer"), query).toEqual(["/library/household#carer-brief"]);
+      expect(hrefs(query, ",w3-carer"), query).toEqual(["/library/household#carer-brief", "/emergency"]);
     }
     // The old sheet still answers a second home.
     expect(hrefs("two homes", ",w3-carer")[0]).toBe("/library/tools/caregiver-sheet");

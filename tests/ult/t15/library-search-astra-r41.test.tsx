@@ -105,3 +105,12 @@ describe("Astra R41, J01-6: the member menu panel never stays open on a wide scr
     expect(closed).toBe(0);
   });
 });
+
+describe("Astra R41, J01-2: Find official help beneath ordinary results", () => {
+  it.each(["xbox settings", "roblox parental controls", "how to set downtime on iphone"])("lists %s's own pages first and Find official help last", (query) => {
+    const results = links(query);
+    expect(results[0]).not.toBe("/emergency");
+    expect(results.at(-1)).toBe("/emergency");
+    expect(results.filter((href) => href === "/emergency")).toHaveLength(1);
+  });
+});

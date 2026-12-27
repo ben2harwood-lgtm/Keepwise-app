@@ -50,9 +50,10 @@ export default function CodeWordPage() {
             <h2 id="do-now" className={styles.panelTitle}>{FIX.NOW_TITLE}</h2>
             {fixed ? (
               <div className={styles.panelBody}>
-                {/* W6.1: 999 first, then hang up and call back, then the landline check (Astra R39 J01-4, R41 J01-8). */}
-                <p className={styles.doFirst}><strong>{SIGNED_999}</strong>{FIX.ON_A_CALL.slice(SIGNED_999.length)}</p>
+                {/* W6.1: 999 first, then hang up, then the landline check, then call back (Astra R39 J01-4, R41 J01-8). */}
+                <p className={styles.doFirst}><strong>{SIGNED_999}</strong>{FIX.ON_A_CALL.now.slice(SIGNED_999.length)}</p>
                 <p>{LANDLINE}</p>
+                <p>{FIX.ON_A_CALL.callBack}</p>
                 {/* The bank and a lost password, near the top, after the watching question (Astra R41 J01-10). */}
                 <p>{FIX.ALREADY.ask} <Link href="/first-hour">{FIX.ALREADY.link}</Link>.</p>
                 <p>{FIX.WATCHING}</p>
@@ -86,7 +87,7 @@ export default function CodeWordPage() {
                 options={fixed ? [
                   { label: "Send the money. He knew our word.", right: false, why: FIX.WORD_WHY },
                   { label: "Keep him talking and ask more questions.", right: false, why: "Questions buy the caller time to build pressure, and a cloned voice can be convincing. Ending the call takes the pressure off: then call back on a number you already have." },
-                  { label: FIX.RIGHT_LABEL, right: true, why: `${FIX.RIGHT_WHY} ${FIX.NO_ANSWER} ${SIGNED_999}` },
+                  { label: FIX.RIGHT_LABEL, right: true, why: `${FIX.RIGHT_WHY} ${LANDLINE} ${FIX.NO_ANSWER} ${SIGNED_999}` },
                 ] : [
                   { label: "Send the money. He knew our word.", right: false, why: "The word can be overheard, guessed or said under pressure, and he said it before you asked. A request for money is the signal to stop, whatever they know. Hang up and call back on his saved number, then on someone who's with him." },
                   { label: "Keep him talking and ask more questions.", right: false, why: "Questions buy the caller time to build pressure, and a cloned voice can be convincing. Ending the call takes the pressure off: then call back on a number you already have." },

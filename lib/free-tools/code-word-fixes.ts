@@ -21,8 +21,14 @@ export const SIGN_IN_CODE = "Gave away a sign-in code? If you can still get in, 
 export const CODE_WORD_FIXES = {
   /** The box above step 1 (B35 J01-B1, B36 J02-B1 and B7). Its title is a label already used on other pages, so it has no row of its own. */
   NOW_TITLE: "What to do now",
-  /** Astra R39 J01-4 (W6.1): the signed 999 line first, then hang up and call back. Starts with SIGNED_999 word for word. */
-  ON_A_CALL: "If anyone is in immediate danger or someone is threatening violence, call 999 now. Otherwise, if a call worries you, hang up. Call the person on a number you already know.",
+  /**
+   * Astra R39 J01-4 (W6.1), her words, split in two so Ben's landline line (LANDLINE) goes between hanging up and calling
+   * back (R41 J01-8). `now` starts with SIGNED_999 word for word.
+   */
+  ON_A_CALL: {
+    now: "If anyone is in immediate danger or someone is threatening violence, call 999 now. Otherwise, if a call worries you, hang up.",
+    callBack: "Call the person on a number you already know.",
+  },
   ALREADY: { ask: "Already sent money or shared details?", link: "Get help now" },
   /** Step 1. Replaces "Ask, never offer: if a call worries you, ask them for the word" (B35 J01-B2, B36 J02-B3). */
   HANG_UP_FIRST: { lead: "Hang up first.", rest: "Call the number you already know. You can ask for the word on that call. Never give it away." },
@@ -77,6 +83,7 @@ export const CODE_WORD_FIXES = {
   /** Replaces "Older relatives may be targeted most..." (B35 J01-B11, B36 J02-B11). */
   PRACTISE: "Practise with anyone who might receive a worrying call. Agree that checking is never rude.",
   /** The recovery section: the shared partner line and its "then" line, chosen words part 2, beside the bank line. */
-  WATCHING: "Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you're afraid of them, get domestic abuse advice first, from a device they can't check.",
+  /** Shared words item 1, word for word (27 Dec), as the household plan uses it (CLM-422-401). */
+  WATCHING: "Could someone who hurts or controls you be watching this device or your accounts? If you’re afraid of them, don’t change anything yet. Use a device they can’t check and get domestic abuse advice first.",
   OTHERWISE: "Otherwise, if money or bank details may be at risk, call your bank now.",
 } as const;
