@@ -75,6 +75,7 @@ public class MainActivity extends BridgeActivity {
             @Override
             public void onPageStarted(WebView view, String url, android.graphics.Bitmap icon) {
                 super.onPageStarted(view, url, icon);
+                WidgetsPlugin.pageStarted();
                 rules.pageStarted(url);
             }
 

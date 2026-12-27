@@ -165,7 +165,12 @@ test("the code word widget has no word to show, and Who to contact shows no name
   // The plugin takes one checked value and only from the bundled pages.
   const plugin = java("WidgetsPlugin");
   assert.match(plugin, /WidgetData\.checkIn\(keys, data\.opt\(WidgetData\.KEY\)\)/);
-  assert.match(plugin, /page\.startsWith\(getBridge\(\)\.getLocalUrl\(\) \+ "\/"\)/);
+  assert.match(plugin, /url\.startsWith\(getBridge\(\)\.getLocalUrl\(\) \+ "\/"\)/);
+  // J09-6: main frame only (no JavascriptInterface bridge), and never a call left over from a page that has gone.
+  assert.match(plugin, /WebViewFeature\.WEB_MESSAGE_LISTENER/);
+  assert.match(plugin, /isUsingLegacyBridge\(\)/);
+  assert.match(plugin, /int page = pages;[\s\S]*if \(!mainFrameOnlyBridge\(\) \|\| page != pages\)/);
+  assert.match(java("MainActivity"), /super\.onPageStarted\(view, url, icon\);\s*WidgetsPlugin\.pageStarted\(\);/);
 });
 
 test("widget lines are the home screen's own, with their claims", () => {
