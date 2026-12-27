@@ -18,9 +18,23 @@ export function forgetOnLeave(target: EventTarget, forget: () => void): () => vo
   };
 }
 
-/** forgetOnLeave on this window, for as long as the component is shown. */
+/**
+ * Calls `forget` when the document is hidden: switching tab or app fires neither pagehide nor pageshow, and a search
+ * left on screen there could be seen on return (Astra R41, J01-5). Returns the clean-up.
+ */
+export function forgetWhenHidden(doc: EventTarget & { visibilityState: string }, forget: () => void): () => void {
+  const onChange = () => { if (doc.visibilityState === "hidden") forget(); };
+  doc.addEventListener("visibilitychange", onChange);
+  return () => doc.removeEventListener("visibilitychange", onChange);
+}
+
+/** forgetOnLeave on this window, and forgetWhenHidden on this document, for as long as the component is shown. */
 export function useForgetOnLeave(forget: () => void): void {
   const latest = useRef(forget);
   useEffect(() => { latest.current = forget; });
-  useEffect(() => forgetOnLeave(window, () => latest.current()), []);
+  useEffect(() => {
+    const leave = forgetOnLeave(window, () => latest.current());
+    const hidden = forgetWhenHidden(document, () => latest.current());
+    return () => { leave(); hidden(); };
+  }, []);
 }
