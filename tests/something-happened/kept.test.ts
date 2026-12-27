@@ -132,7 +132,11 @@ describe("deleting it", () => {
     const gate = read("components/household/BrowserBoundary.tsx");
     expect(gate).toContain("void dropOldRecord();");
     expect(gate).toContain(".sweepRecords()");
-    expect(read("components/MemberHousehold.tsx")).toContain('scope === "all" && hasIncidents() && !deleteRecords()');
+    // Clear everything tries the records whatever happened to course progress, and when the check can't read them
+    // (Astra B03 J03-2): tests/household/astra-26-dec.test.tsx.
+    // Only records the dialog listed when it opened are deleted (Astra R40 J01-5).
+    expect(read("components/MemberHousehold.tsx")).toContain('return scope === "all" ? clearRest(forgetCourseProgress, hasIncidents, () => deleteRecords(), incidents !== null) : [];');
+    expect(read("components/MemberHousehold.tsx")).toContain("if (found !== false && shown && !deleteIncidents())");
   });
 });
 

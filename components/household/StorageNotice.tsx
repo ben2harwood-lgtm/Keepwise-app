@@ -15,6 +15,7 @@ import { emptyBackup } from "../../lib/member/state";
 import type { MemberSchema } from "../../lib/member/types";
 import { checkMember } from "../../lib/household/browser-privacy";
 import { approved } from "../../lib/household/copy";
+import { PLAN_REMINDERS } from "../../lib/household/reminders-switch";
 import { keepStorage, lastBackup, notePlanHere, planHereNoted, safariTab, serverRemembersPlan } from "../../lib/household/storage-keep";
 
 type View = { kind: "none" } | { kind: "gone" } | { kind: "safari"; on: string | null };
@@ -95,7 +96,7 @@ export function StorageNotice({ baseSchema, markKept: mark, restoreHref = "/libr
   useEffect(() => {
     const update = () => {
       try { checkMember(); } catch { setView({ kind: "none" }); return; }
-      if (!approved("storage")) { setView({ kind: "none" }); return; }
+      if (!PLAN_REMINDERS || !approved("storage")) { setView({ kind: "none" }); return; }
       const saved = planSaved(baseSchema);
       const noted = planHereNoted();
       if (saved) { notePlanHere(); keepStorage(); void markKept(mark); }
@@ -108,7 +109,7 @@ export function StorageNotice({ baseSchema, markKept: mark, restoreHref = "/libr
     window.addEventListener("storage", other);
     return () => { window.removeEventListener(MEMBER_CHANGE_EVENT, update); window.removeEventListener("storage", other); };
   }, [baseSchema, mark]);
-  if (!approved("storage") || view.kind === "none") return null;
+  if (!PLAN_REMINDERS || !approved("storage") || view.kind === "none") return null;
   if (view.kind === "gone") return <div className="kw-glass no-print" role="status" data-storage-notice="gone">
     <p><strong>Your saved household plan is no longer in this browser.</strong></p>
     <p>Safari can delete what a website keeps in the browser after seven days of using Safari without using that site.</p>

@@ -100,7 +100,9 @@ describe("household journeys", () => {
     expect(reprint).toContain("look again 31 December 2026");
     for (const line of CONVERSATION_STAGES[0].tasks) expect(reprint).toContain(line.title);
     expect(print(due)).toContain("Review due 31 December 2026");
-    expect(print(due)).toContain("Phone away at 20:30 on school nights, charging in the kitchen");
+    // overnight-place closed: no place and never "charging" (Astra R39 J01-3, R40 J01-10).
+    expect(print(due)).toContain("Phone away on school nights · 20:30");
+    expect(print(due)).not.toMatch(/charging in/);
     expect(buildPlan(map, due).thisWeek).toContainEqual(expect.objectContaining({ key: "agreement:p2", status: "recheck" }));
   });
 

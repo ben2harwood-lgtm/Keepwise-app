@@ -6,7 +6,7 @@ import { PhotoError, type PhotoInfo } from "../logic/image-file";
 import { contains, drawRaster, MAX_REDACTIONS, type Rect } from "../logic/raster";
 import { clipCovers, compilePhoto } from "../logic/verify";
 import styles from "./photo.module.css";
-import { appSaveClick } from "../../../lib/files/output";
+import { appSaveClick, fileSupport } from "../../../lib/files/output";
 
 const fields = [
   ["x", "From left"],
@@ -36,6 +36,13 @@ export function PhotoEditor({ image, info }: { image: ImageBitmap; info: PhotoIn
   const [previewError, setPreviewError] = useState(false);
   const [output, setOutput] = useState("");
   const [reviewed, setReviewed] = useState(false);
+  // Browsers can always save; in the apps only when the native bridge says so (lib/files/output.ts).
+  const [canSave, setCanSave] = useState(true);
+  useEffect(() => {
+    let live = true;
+    void fileSupport().then(({ save }) => { if (live) setCanSave(save); }).catch(() => { if (live) setCanSave(false); });
+    return () => { live = false; };
+  }, []);
   const lease = useRef("");
   const revision = useRef(0);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -241,7 +248,8 @@ export function PhotoEditor({ image, info }: { image: ImageBitmap; info: PhotoIn
         onClick={() => void prepareCopy()}>{encoding ? "Checking the new PNG copy…" : "Prepare and check PNG copy"}</button>
       {error && <p role="alert">{error}</p>}
       {output && <>
-        <p role="status">PNG copy checked and ready to download.</p>
+        {/* Says "ready to download" only where the download link shows: an app that can't save hides it (Astra B34 J03-6). */}
+        {canSave && <p role="status">PNG copy checked and ready to download.</p>}
         <ResultCard
           headingLevel={3}
           title="PNG copy checked"

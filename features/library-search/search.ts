@@ -16,6 +16,11 @@ export type SearchEntry = {
 export const MAX_QUERY_CHARS = 100;
 /** Worry words are looked for in everything typed, up to this much, before the cut to MAX_QUERY_CHARS. */
 const MAX_WORRY_SCAN_CHARS = 2000;
+/**
+ * How much a search box takes (Astra B02, J02-5). Page matching reads only the first MAX_QUERY_CHARS, but worry words are
+ * read from all of it, so the box must not cut a long search at MAX_QUERY_CHARS.
+ */
+export const MAX_INPUT_CHARS = MAX_WORRY_SCAN_CHARS;
 const RESULT_LIMIT = 15;
 
 /** The approved help pages. Titles only: this tool adds no advice of its own. */
@@ -172,6 +177,12 @@ const SHORT_NAMES = new Set(["ai", "tv", "pc", "ea"]);
 
 /** The placement plan's catch-all help words: they lead an unclear search, but not an ordinary one ("homework help with ai"). */
 const CATCH_ALL = new Set(["help", "photo", "photos", "picture", "pictures", "image", "images", "pic", "pics", "asking"]);
+/** Worry themes (lib/search/worry.ts) that show Find official help and help pages alone, never a list of tools (Astra B02, J02-6). */
+const HELP_ONLY_THEMES = new Set(["stalking and following", "control at home", "eating", "being watched or located"]);
+/** The SOS button emoji (U+1F198), read on its own whatever words come with it (Astra R41, J01-2). */
+const SOS = /\u{1F198}/u;
+/** The account guide: someone in a parent's phone or accounts is what it answers, so those themes still list it. */
+const ACCOUNT_GUIDE = "/guides/hacked-account-or-lost-phone";
 /** Help groups whose own guide or page comes before Find official help when nothing else worrying is typed (22 Dec). */
 const OWN_FIRST = new Set(["bullying", "hacked", "scam"]);
 
@@ -322,7 +333,9 @@ function helpFor(readingsTyped: readonly string[][], entries: readonly SearchEnt
     const at = ordered.findIndex((page) => page.href === href);
     if (at >= 0 && at !== to) ordered.splice(to, 0, ...ordered.splice(at, 1));
   };
-  if (matched[0].officialSecond && happened >= 0) {
+  // A scam: the first hour, then Find official help, then Something's happened, open or closed (Astra B02, J02-4).
+  if (matched[0].name === "scam") move(EMERGENCY.href, 1);
+  else if (matched[0].officialSecond && happened >= 0) {
     // Open: a hacked account or lost or stolen phone leads with Something's happened, then Find official help; bullying
     // leads with Find official help, then Something's happened, then its guide (PLAN.md; After Astra).
     if (matched[0].name === "hacked") { move(SOMETHING_HAPPENED, 0); move(EMERGENCY.href, 1); }
@@ -375,9 +388,15 @@ function rankedSearch(entries: readonly SearchEntry[], typedQuery: string, kind?
   const spelt = (word: string) => fuzzyWorryWord(word, known) ?? word;
   const inOrder = words(query.slice(0, MAX_QUERY_CHARS)).map(spelt);
   const typed = [...new Set(inOrder)];
-  if (!typed.length) return { results: [], worry: false };
   // Worry words are read from everything typed, not only the first MAX_QUERY_CHARS.
   const whole = words(query.slice(0, MAX_WORRY_SCAN_CHARS)).map(spelt);
+  // The SOS button emoji asks for help whatever else is typed ("xbox settings 🆘"): help first, never ordinary (Astra R41, J01-2).
+  const sos = SOS.test(typedQuery);
+  // No words at all: a picture of a feeling (an emoji) opens Find official help, never an empty list (Astra B02, J02-8).
+  if (!whole.length) {
+    if (/\p{Extended_Pictographic}/u.test(query)) return { results: [EMERGENCY], worry: true };
+    return { results: [], worry: false };
+  }
   // Abuse at home, stalking and eating worries open with Find official help and no tools. A guide a help word
   // matched still follows it ("he gets hit by bullies at school" shows the bullying guide next), never hidden.
   const harm = whole.filter((word) => HOME_HARM.has(word));
@@ -393,14 +412,18 @@ function rankedSearch(entries: readonly SearchEntry[], typedQuery: string, kind?
   const signals = searchSignals(whole, (word) => vocabulary.has(word));
   const { themes } = signals;
   // A help word used in an everyday way ("meet her friends in town", "family sharing") is left out, unless a worry shows.
-  const plain = themes.length ? new Set<string>() : everydayWords(inOrder);
-  const kept = typed.filter((token) => !plain.has(token));
+  const plain = themes.length ? new Set<string>() : everydayWords(whole);
+  // Help groups, and whether a search is serious, are read from everything typed, not only the first MAX_QUERY_CHARS
+  // that page matching reads: a scam typed after a long how-to still finds the first hour (Astra R41, J01-1).
+  const kept = [...new Set(whole)].filter((token) => !plain.has(token));
   const readingsTyped = kept.map((token) => readings(token, vocabulary));
   const image = imageAbuse(whole);
   const scamTexts = scamText(whole);
   const help = helpFor(readingsTyped, entries, image);
   if (helpOnly) return { results: [EMERGENCY, ...help.filter(({ href }) => href !== EMERGENCY.href)], worry: true };
-  const worry = themes.length > 0 || signals.reveal || helpLeadsToOfficial(readingsTyped);
+  const worry = sos || themes.length > 0 || signals.reveal || helpLeadsToOfficial(readingsTyped);
+  // Worry words past the first MAX_QUERY_CHARS, after nothing in the first part: Find official help. Otherwise nothing.
+  if (!typed.length) return worry ? { results: [EMERGENCY, ...help.filter(({ href }) => href !== EMERGENCY.href)], worry } : { results: [], worry };
   // Help groups beyond the catch-all words ("help", "photo") and spending.
   const beyond = groupsFor(kept.filter((token) => !CATCH_ALL.has(token)).map((token) => readings(token, vocabulary)));
   const serious = groupsFor(readingsTyped).filter((group) => group.official !== false
@@ -442,6 +465,16 @@ function rankedSearch(entries: readonly SearchEntry[], typedQuery: string, kind?
   matches.sort((a, b) => b.score - a.score || b.owner - a.owner || b.rank - a.rank || b.titled - a.titled
     || a.entry.title.localeCompare(b.entry.title, "en-GB"));
   const pages = (room: number) => matches.slice(0, Math.max(0, room)).map(({ entry }) => result(entry));
+  // Stalking, control at home, eating and being watched or located found by a theme show Find official help, the help pages, the named app
+  // or device's own guide and the account guide, never an unrelated tool ("my husband reads my emails", "she skips meals
+  // at school": Astra B02, J02-6).
+  if (themes.some((theme) => HELP_ONLY_THEMES.has(theme))) {
+    const rest = help.filter(({ href }) => href !== EMERGENCY.href);
+    // Only the best of the named app's pages: "google maps" is the Maps guide, not every Google page (Astra R41, J01-4).
+    const best = Math.max(...matches.filter(({ owner }) => owner > 0).map(({ score }) => score));
+    const kept = matches.filter(({ entry, owner, score }) => (owner > 0 && score >= best) || entry.href === ACCOUNT_GUIDE).slice(0, Math.max(0, RESULT_LIMIT - 1 - rest.length));
+    return { results: [EMERGENCY, ...rest, ...kept.map(({ entry }) => result(entry))], worry: true };
+  }
 
   // Help first is the default (23 Dec, fifth and sixth reviews). A search is ordinary only when every word it reads is a
   // stop word, the asker, their child, a bare pronoun, an app or device name or a how-to word (plainWord), it matches a
@@ -451,17 +484,20 @@ function rankedSearch(entries: readonly SearchEntry[], typedQuery: string, kind?
   // pages; a catch-all help word ("homework help with ai") puts Find official help second.
   const ordinary = distinct && signals.words.every(plainWord) && !(signals.person && signals.words.some((word) => PERSONLESS.has(word)))
     && !signals.reveal && !themes.length && !serious.length
-    && !signals.feeling && !signals.other && !signals.aimed;
+    && !signals.feeling && !signals.other && !signals.aimed && !sos;
   if (ordinary) {
     const own = help.filter(({ href }) => href !== EMERGENCY.href);
     const list = [...own, ...pages(RESULT_LIMIT - own.length - 1)];
     if (help.length > own.length) list.splice(Math.min(1, list.length), 0, EMERGENCY);
+    // Find official help is always on the list, beneath an ordinary search's own pages (Astra R41, J01-2; B02 J02-1).
+    else list.push(EMERGENCY);
     return { results: list, worry };
   }
   // Pure bullying, hacked and scam words keep their guide or the first hour first, Find official help next (22 Dec),
   // unless a worry theme, a feeling word, a partner or someone acting on the asker shows ("he hacked my phone").
-  const ownFirst = serious.length > 0 && serious.every((group) => OWN_FIRST.has(group.name))
-    && !themes.length && !signals.feeling && !signals.partner && !signals.aimed;
+  // Only one such group, and no reveal word of its own ("i was hacked and i have a rope", "hacked and scammed"): Astra B02, J02-3.
+  const ownFirst = serious.length === 1 && OWN_FIRST.has(serious[0].name) && !signals.revealBeyond((word) => HELP_VOCABULARY.has(word))
+    && !themes.length && !signals.feeling && !signals.partner && !signals.aimed && !sos;
   if (ownFirst) return { results: [...help, ...pages(RESULT_LIMIT - help.length)], worry };
   // Anything else opens with Find official help, then the help pages and the best matching pages, and never says
   // nothing matched. Only an ordinary-looking search that matches nothing at all (no person, feeling or worry) does.

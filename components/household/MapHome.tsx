@@ -8,7 +8,8 @@ import {
 import { approved } from "../../lib/household/copy";
 import { allActions, bandsToConfirm, buildPlan, checkInState, nextReview, type PlannedAction } from "../../lib/household/plan";
 import { keepEditMarks } from "../../lib/household/store";
-import { TIMES_STEP, checkInHint, orderedWeek, stepId, timesFirst, todaySteps } from "../../lib/household/today";
+import { TIMES_STEP, checkInHint, orderedWeek, setupConcern, stepId, takeStepTarget, timesFirst, todaySteps, tonightAgreed } from "../../lib/household/today";
+import { aimAtPerson, sameTabClick } from "../../lib/household/concern";
 import {
   addDays, addPerson, confirmBand, nextPersonId, owners, removePerson, setHomes, setLater, setOwner, toggleIn,
   undoDone, updatePerson, type HouseholdMap, type Link, type Person,
@@ -93,9 +94,11 @@ export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] 
   const first = step?.kind === "action" ? step.action : undefined;
   const timesNow = step?.kind === "times";
   const [startedWithTimes] = useState(() => timesFirst(map, today, approved("times") && approved("times-step")));
-  if (justMade && startedWithTimes && !timesNow && !firstDone) setFirstDone(true);
+  // Done only once tonight's time is actually agreed: the step also stops applying when the last child is removed (J05-26).
+  if (justMade && startedWithTimes && !timesNow && !firstDone && tonightAgreed(map, today)) setFirstDone(true);
   const showFirst = justMade && !!step && !firstDone;
-  const week = orderedWeek(plan);
+  // The approved order (the plan's own) until "Agree tonight's phone time" opens with its reordering (Astra B05 J05-11).
+  const week = approved("times") && approved("times-step") ? orderedWeek(plan, setupConcern(map)) : plan.thisWeek;
   // The folded sections (accounts, the record) wait for Ben (group household-page); closed, they show as before.
   const folded = approved("household-page");
   // With the page folded, This week's link to a due family check-in says so (CLM-3943, the check-in's one date).
@@ -105,9 +108,13 @@ export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] 
     <span className={styles.muted}>{person.account === "none" ? "" : recoveryWords(map, person.recovery, label)}</span>
   </li>)}</ul>;
   // A link from Today's "This week" opens that step: scroll to it and focus its heading, once per arrival.
+  // Today links to #this-week and passes the step in this tab's memory, so no step or person reaches the address, history
+  // or a copied link (Astra B05 J05-4). An older #step- address still opens its step.
   useEffect(() => {
-    const id = window.location.hash.slice(1);
-    if (!id.startsWith("step-") || openedHash === window.location.href) return;
+    const aimed = takeStepTarget();
+    const hash = window.location.hash.slice(1);
+    const id = aimed && hash === "this-week" ? stepId(aimed) : hash;
+    if (!id.startsWith("step-") || (!aimed && openedHash === window.location.href)) return;
     openedHash = window.location.href;
     const target = document.getElementById(id) ?? document.getElementById("this-week");
     requestAnimationFrame(() => {
@@ -288,12 +295,13 @@ export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] 
       {/* With only the carer brief open, the heading is the menu's name for it (CLM-3982, group w3-carer); with the
           two-homes view open as well, or while CLM-3982 waits, the earlier heading stays. */}
       <h2 id="carers-and-homes" className={styles.h2}>{carer && !homes ? CARER_HEADING : "Carers and other homes"}</h2>
-      <p className={styles.muted}>Print a one-page brief for a babysitter, grandparent or carer, made from the choices on your map.</p>
+      {/* No "one-page": not checked for the fullest household (Astra B04 J04-13; CLM-422-325, group carer-safety). */}
+      <p className={styles.muted}>Print a brief for a babysitter, grandparent or carer using the choices on your map.</p>
       <div className={styles.row}>
         <button type="button" id="open-carer-brief" className={`button button-primary ${styles.button}`}
           onClick={() => { setBrief("carer"); window.scrollTo(0, 0); }}>Open the carer brief</button>
         {homes && twoHomes.length > 0 && <button type="button" id="open-shared-rules" className={`button button-secondary ${styles.button}`}
-          onClick={() => { setBrief("homes"); window.scrollTo(0, 0); }}>Open the shared rules for both homes</button>}
+          onClick={() => { setBrief("homes"); window.scrollTo(0, 0); }}>Open the rules to discuss</button>}
       </div>
       {homes && twoHomes.length === 0 && <p className={styles.small}>If a child also spends time in another home, choose that when you edit them on the map. The shared rules for both homes then open from here.</p>}
     </section>}
@@ -371,15 +379,20 @@ function BedtimeRule({ map, action, save }: Omit<ActionProps, "today">) {
   const away = familyTimes ? map.times?.school : person.away;
   const time = away === "not-decided" ? "Not decided yet" : away ?? "Not answered yet";
   const place = charge ? CHARGE_PLACES[charge] : "Not answered yet";
+  // Where the phone stays overnight, never where it charges (CLM-422-361, group overnight-place; London Fire Brigade,
+  // Astra R39 J01-3, R40 J01-10). Closed: nothing about the place shows, and its saved answer is kept as it is.
+  const stays = approved("overnight-place");
+  const placeLabel = "Where the phone stays overnight";
+  const timeRow = familyTimes && (!away || away === "not-decided") ? <a href="#routines" onClick={toRoutines}>Phone away on school nights</a> : "Phone away on school nights";
   return <div>
     <div className={styles.noPrint}>
       <div className={styles.row}>
-        <label className={styles.field}>Overnight charging place
+        {stays && <label className={styles.field}>{placeLabel}
           <select className={styles.select} value={charge ?? ""} onChange={e => save(updatePerson(map, person.id, { charge: e.target.value as Person["charge"] }))}>
             <option disabled value="">Choose a place</option>
             {keys(CHARGE_PLACES).map(id => <option key={id} value={id}>{CHARGE_PLACES[id]}</option>)}
           </select>
-        </label>
+        </label>}
         {!familyTimes && <label className={styles.field}>Phone away on school nights
           <select className={styles.select} value={away ?? ""} onChange={e => save(updatePerson(map, person.id, { away: e.target.value as Person["away"] }))}>
             <option disabled value="">Choose a time</option>
@@ -388,11 +401,12 @@ function BedtimeRule({ map, action, save }: Omit<ActionProps, "today">) {
         </label>}
       </div>
     </div>
-    {away && away !== "not-decided" && charge && charge !== "not-decided"
-      ? <div>Phone away at {time} on school nights, charging in {place}</div>
+    {!stays ? <div>{timeRow} · {time}</div>
+      : away && away !== "not-decided" && charge && charge !== "not-decided"
+      ? <div>Phone away at {time} on school nights, overnight in {place}</div>
       // With household-wide times (group times) the time is set once, in Routines on this page: while it is unset, the
       // row's own words link there, so a parent can answer it (flow review, 23 Dec). No new words.
-      : <div>{familyTimes && !away ? <a href="#routines" onClick={toRoutines}>Phone away on school nights</a> : "Phone away on school nights"} · {time}<br />Overnight charging place · {place}</div>}
+      : <div>{timeRow} · {time}<br />{placeLabel} · {place}</div>}
     <strong>{action.status === "done" ? `Bedtime schedule checked on ${formatDay(action.doneOn!)}` : "Bedtime schedule still to check"}</strong>
   </div>;
 }
@@ -422,7 +436,8 @@ function ActionCard({ map, action, today, save }: ActionProps) {
     {action.key.startsWith("bedtime:") && <BedtimeRule map={map} action={action} save={save} />}
     {action.link && !withdrawn(action) && <p style={{ margin: 0 }}><a href={action.link.href}>{action.link.label}</a></p>}
     {action.programme && <p className={styles.noPrint} style={{ margin: 0 }}>
-      <NextLink href={`/library/programmes#person=${action.people[0]}`}>Or follow it step by step in Programmes<span className="visually-hidden"> ({action.title})</span></NextLink>
+      {/* The person goes in this tab's memory, never the address (Astra R40 J01-6). */}
+      <NextLink href="/library/programmes" onClick={(e) => { if (sameTabClick(e)) aimAtPerson(action.people[0]); }}>Or follow it step by step in Programmes<span className="visually-hidden"> ({action.title})</span></NextLink>
     </p>}
     <div className={`${styles.row} ${styles.noPrint}`}>
       {owners(map).length > 0 && <OwnerSelect map={map} action={action} today={today} save={save} />}
@@ -514,7 +529,7 @@ export function PersonCard({ map, person, open, editing, onEdit, save, today, on
   const keep = (next: HouseholdMap) => save(started.current ? keepEditMarks(started.current, map, next) : next);
   const set = (change: Partial<Person>) => keep(updatePerson(map, person.id, change));
   const checks = person.checksWith === "unsure" ? "Not answered yet" : person.checksWith === "outside" ? "Someone outside the household"
-    : viewing.label(map.people.find((p) => p.id === person.checksWith)!);
+    : (() => { const found = map.people.find((p) => p.id === person.checksWith); return found ? viewing.label(found) : "Not answered yet"; })();
   const bandDue = person.role === "child" && person.bandOn && addDays(person.bandOn, 365) <= today;
   return <>
     <div className={styles.personHead}>
@@ -560,7 +575,8 @@ export function PersonCard({ map, person, open, editing, onEdit, save, today, on
     </div>}
     <div className={`${styles.row} ${styles.noPrint}`}>
       <button type="button" className={`button button-secondary ${styles.button}`} aria-expanded={editing} onClick={onEdit}>{editing ? "Done editing" : viewing.me(person) ? "Edit your details" : `Edit ${label}`}</button>
-      {!editing && <NextLink className={`${styles.small} ${styles.tapLink}`} href={`/library/programmes#person=${person.id}`}>
+      {!editing && <NextLink className={`${styles.small} ${styles.tapLink}`} href="/library/programmes"
+        onClick={(e) => { if (sameTabClick(e)) aimAtPerson(person.id); }}>
         Start a programme{viewing.me(person) ? "" : <span className="visually-hidden"> for {label}</span>}
       </NextLink>}
       {editing && person.role !== "you" && !viewing.me(person) && !removing && <button type="button" ref={askButton} className={`button button-secondary ${styles.button}`}
@@ -568,7 +584,7 @@ export function PersonCard({ map, person, open, editing, onEdit, save, today, on
     </div>
     {editing && removing && <div className={`${styles.row} ${styles.noPrint}`} role="group" aria-labelledby={`remove-${person.id}`}
       onKeyDown={(event) => { if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); keepPerson(); } }}>
-      <p id={`remove-${person.id}`} ref={question} tabIndex={-1} style={{ margin: 0 }}>Remove {label} from the map? Their done steps and programme progress go too, and anyone who checks with them or gets back in through them goes back to Not answered yet.</p>
+      <p id={`remove-${person.id}`} ref={question} tabIndex={-1} style={{ margin: 0 }}>Remove {label} from the map? Their completed steps and programme progress will be deleted. Any ‘Checks with’ or ‘Who can get them back in’ answers naming them will reset to ‘Not answered yet’.</p>
       <button type="button" className={`button button-primary ${styles.button}`} onClick={remove}>Remove from the map</button>
       <button type="button" className={`button button-secondary ${styles.button}`} onClick={keepPerson}>Keep it</button>
     </div>}

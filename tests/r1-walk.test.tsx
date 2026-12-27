@@ -109,7 +109,9 @@ async function householdReturns(visit: ReturnType<typeof sessions>["visit"]) {
   const output = render(<ViewerProvider viewer={null} flags={{ syncOn: false, shared: false, corrections: false }}>
     <MapHome map={child} today={day} justMade={true} save={() => true} clear={() => {}} />
   </ViewerProvider>);
-  expect(output).toContain("Phone away at 20:30 on school nights, charging in the kitchen");
+  // With overnight-place closed, nothing about the place shows, never where the phone charges (Astra R39 J01-3, R40 J01-10).
+  expect(output).toContain("Phone away on school nights · 20:30");
+  expect(output).not.toMatch(/charg/i);
   expect(output).toContain("Bedtime schedule still to check");
   expect(plan.thisWeek).toHaveLength(3);
   expect(plan.actions.find(a => a.key === "phone:p2")).toMatchObject({

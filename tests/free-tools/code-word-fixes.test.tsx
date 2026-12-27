@@ -1,0 +1,274 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { unapproved } from "../safety/approved";
+import { parsePage } from "../../scripts/content/free-launch-link-audit.mjs";
+
+type Fixes = typeof import("../../lib/free-tools/code-word-fixes");
+const page = async (held: boolean) => {
+  vi.resetModules();
+  vi.doMock("../../lib/free-tools/code-word-fixes", async (original) => ({ ...(await original<Fixes>()), codeWordFixesHeld: () => held }));
+  const { default: CodeWord } = await import("../../app/code-word/page");
+  return parsePage(renderToStaticMarkup(<CodeWord />)).text.replace(/\s+/g, " ");
+};
+/** The practice call's answers, with the words shown after each choice. */
+const answers = async (held: boolean) => {
+  await page(held);
+  const { default: CodeWord } = await import("../../app/code-word/page");
+  const { TryIt } = await import("../../components/free-tools/TryIt");
+  const find = (node: unknown): React.ReactElement<{ options: { label: string; why: string }[] }> | undefined => {
+    if (!node || typeof node !== "object") return undefined;
+    if (Array.isArray(node)) return node.map(find).find(Boolean);
+    const element = node as React.ReactElement<{ children?: unknown }>;
+    return element.type === TryIt ? element as never : find(element.props?.children);
+  };
+  return find(CodeWord())!.props.options.map(({ label, why }) => `${label} ${why}`).join(" ");
+};
+afterEach(() => { vi.doUnmock("../../lib/free-tools/code-word-fixes"); vi.resetModules(); });
+
+const OLD = [
+  "a two-minute delay costs nothing",
+  "A real emergency survives a callback",
+  "Older relatives may be targeted most",
+  "Ask for our word if you like",
+  "ask them for the word. Never say it for them.",
+  "and he said it before you asked",
+  "Money, codes or secrecy asked for?",
+];
+/** Unsafe or unsupported in either version, so gone from the held page too (Astra R41 J01-7, J01-6, J01-12, J01-14 to J01-16). */
+const NEVER = [
+  "a two-minute delay costs nothing",
+  "A real emergency survives a callback",
+  "Older relatives may be targeted most",
+  "told off for checking",
+  "Ask for our word if you like",
+  "ask them for the word",
+  "Close the page and it's gone",
+  "Prints on one page",
+  "85 × 54",
+  "Fridge card, A5",
+  "Bank worries: 159",
+  "Call 159.",
+];
+const builder = async (fixed: boolean) => {
+  vi.resetModules();
+  const { CodeWordBuilder } = await import("../../components/free-tools/CodeWordBuilder");
+  return renderToStaticMarkup(<CodeWordBuilder fixed={fixed} />);
+};
+const cardText = (html: string, label: string) => parsePage(html.split(`aria-label="${label}"`)[1].split("</div><p")[0]).text.replace(/^>/, "").replace(/\s+/g, " ").trim();
+
+describe("family code word: Astra B35 and B36", () => {
+  it("shows the new lines only once Ben has approved every one", async () => {
+    const { codeWordFixesHeld, CODE_WORD_FIXES, SIGNED_999, LANDLINE, BANK, HELD_BANK, SIGN_IN_CODE } = await import("../../lib/free-tools/code-word-fixes");
+    const { NOW_TITLE: _label, ...rest } = CODE_WORD_FIXES;
+    const lines: string[] = Object.values(rest).flatMap((line) => (typeof line === "string" ? [line] : Object.values(line)));
+    if (!codeWordFixesHeld()) expect(unapproved(lines)).toEqual([]);
+    // The shared lines reused here are already signed or approved word for word.
+    expect(unapproved([SIGNED_999, LANDLINE, BANK, HELD_BANK, SIGN_IN_CODE])).toEqual([]);
+  });
+
+  it("shows no line waiting for Ben while held", async () => {
+    const { CODE_WORD_FIXES: FIX } = await import("../../lib/free-tools/code-word-fixes");
+    const text = await page(true);
+    const html = parsePage(await builder(false)).text.replace(/\s+/g, " ");
+    expect(text).toContain("Say you'll call straight back");
+    const { NOW_TITLE: _label, ...rest } = FIX;
+    const pending: string[] = Object.values(rest).flatMap((line) => (typeof line === "string" ? [line] : Object.values(line)));
+    for (const line of pending) {
+      expect(text, line).not.toContain(line);
+      expect(html, line).not.toContain(line);
+    }
+    expect(text).not.toContain("Hide suggestion");
+  });
+
+  it("held: only Ben's signed and approved lines are added, and the unsafe ones are gone (Astra R41 J01-7)", async () => {
+    const { SIGNED_999, HELD_BANK } = await import("../../lib/free-tools/code-word-fixes");
+    const text = `${await page(true)} ${await answers(true)}`;
+    for (const line of NEVER) expect(text, line).not.toContain(line);
+    expect(text).not.toContain("Ask, never offer");
+    // 999 before step 1, and on both cards; the bank's own number on both cards.
+    expect(text.indexOf(SIGNED_999)).toBeGreaterThan(-1);
+    expect(text.indexOf(SIGNED_999)).toBeLessThan(text.indexOf("Choose your word together, out loud"));
+    const html = await builder(false);
+    for (const label of ["Wallet card preview", "Fridge card preview"]) {
+      const card = cardText(html, label);
+      expect(card.startsWith(SIGNED_999) || card.indexOf(SIGNED_999) < card.indexOf("Stop.")).toBe(true);
+      expect(card).toContain(SIGNED_999);
+      expect(card).toContain(HELD_BANK);
+    }
+    expect(cardText(html, "Wallet card preview").indexOf(SIGNED_999)).toBe(0);
+  });
+
+  it("puts what to do now first, before any step, once open", async () => {
+    const { CODE_WORD_FIXES: FIX, SIGNED_999, LANDLINE, BANK, SIGN_IN_CODE } = await import("../../lib/free-tools/code-word-fixes");
+    const text = await page(false);
+    const step1 = text.indexOf("Choose your word together, out loud");
+    // 999 and hang up, Ben's landline line, then the callback (R41 J01-8; fresh reader on b-join2).
+    const order = [FIX.ON_A_CALL.now, LANDLINE, FIX.ON_A_CALL.callBack, `${FIX.ALREADY.ask} ${FIX.ALREADY.link}`, FIX.WATCHING, `${FIX.OTHERWISE} ${BANK}`, SIGN_IN_CODE];
+    for (const line of order) {
+      expect(text.indexOf(line), line).toBeGreaterThan(-1);
+      expect(text.indexOf(line), line).toBeLessThan(step1);
+    }
+    // 999 first, then hang up and call back, then the landline check; the bank and a lost password near the top (R39 J01-4, R41 J01-8, J01-10).
+    expect(order.map((line) => text.indexOf(line))).toEqual(order.map((line) => text.indexOf(line)).sort((a, b) => a - b));
+    expect(FIX.ON_A_CALL.now.startsWith(SIGNED_999)).toBe(true);
+    expect(text.indexOf(FIX.ON_A_CALL.now)).toBe(text.indexOf(SIGNED_999));
+    // Said once: not again at the foot of the page.
+    expect(text.split(FIX.WATCHING)).toHaveLength(2);
+  });
+
+  it("puts Ben's landline line before every callback once open, and never changes the shared rule (R41 J01-8)", async () => {
+    const { CODE_WORD_FIXES: FIX, LANDLINE } = await import("../../lib/free-tools/code-word-fixes");
+    const { CALLBACK_RULE } = await import("../../components/free-tools/CallbackCard");
+    const text = `${await page(false)} ${await answers(false)}`;
+    // Each sentence that tells someone to call back, outside the cards' own ordered steps, has the landline line just before it.
+    const callbacks = [FIX.ON_A_CALL.callBack, FIX.HANG_UP_FIRST.rest, FIX.WORD_WHY.callBack, FIX.KEEP_TALKING.callBack, FIX.RULE_WHY.callBack, FIX.MESSAGE.callBack];
+    for (const callBack of callbacks) {
+      const at = text.indexOf(callBack);
+      expect(at, callBack).toBeGreaterThan(-1);
+      expect(text.slice(0, at).trimEnd().endsWith(LANDLINE), callBack).toBe(true);
+    }
+    // The shared rule keeps its words as joined (other pages use it), with the landline line above it.
+    expect(CALLBACK_RULE).toBe("If a call, voice note, text or video asks for money, a code, a password or secrecy, we stop and hang up. We never give anyone a code or a password. We call back on a number we already have, even if they sound right and even if they know our code word.");
+    const rule = text.indexOf(CALLBACK_RULE);
+    expect(rule).toBeGreaterThan(-1);
+    const step2 = text.indexOf("Agree the callback rule");
+    expect(text.indexOf(LANDLINE, step2)).toBeLessThan(rule);
+    // No callback without the check: the old joined wording is gone.
+    for (const old of ["hang up, then call back", "Hang up and call back on his saved number", "takes the pressure off: then call back"]) expect(text, old).not.toContain(old);
+  });
+
+  it("uses the reviewer's words exactly (R39 J01-4, J01-5 and J01-2; shared words part 3 and 4)", async () => {
+    const { CODE_WORD_FIXES: FIX } = await import("../../lib/free-tools/code-word-fixes");
+    expect(`${FIX.ON_A_CALL.now} ${FIX.ON_A_CALL.callBack}`).toBe("If anyone is in immediate danger or someone is threatening violence, call 999 now. Otherwise, if a call worries you, hang up. Call the person on a number you already know.");
+    // Shared words item 1, word for word, as the household plan has it (CLM-422-401).
+    const { PLAN_SAFETY } = await import("../../lib/household/plan-safety-copy");
+    expect(FIX.WATCHING).toBe(PLAN_SAFETY.watched);
+    expect(FIX.WATCHING).toBe("Could someone who hurts or controls you be watching this device or your accounts? If you’re afraid of them, don’t change anything yet. Use a device they can’t check and get domestic abuse advice first.");
+    expect(FIX.NORTHERN_IRELAND).toBe("In Northern Ireland, call 999 in an emergency. Otherwise, call the police on 101 instead if the fraud is happening now or happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the victim may be vulnerable, or if the police could preserve evidence, prevent a loss or recover money already sent.");
+    expect(FIX.NI_NETWORK).toBe("In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 wherever this sheet says 101.");
+    expect(FIX.LIVE).toBe("If it's still happening, call 999 in an emergency or 101 otherwise.");
+  });
+
+  it("removes the unsafe and unsupported lines, and never asks for the word before hanging up", async () => {
+    const { CODE_WORD_FIXES: FIX } = await import("../../lib/free-tools/code-word-fixes");
+    const text = `${await page(false)} ${await answers(false)}`;
+    for (const line of [...OLD, ...NEVER]) expect(text).not.toContain(line);
+    expect(text).not.toContain("call straight back");
+    expect(text).not.toContain("school office");
+    // Step 1 says hang up first, then call; the fridge card says hang up first, then the landline check (R41 J01-8).
+    const { LANDLINE } = await import("../../lib/free-tools/code-word-fixes");
+    expect(text.split(`${FIX.HANG_UP_FIRST.lead} ${LANDLINE} ${FIX.HANG_UP_FIRST.rest}`)).toHaveLength(2);
+  });
+
+  it("practice answer: checked separately, then who to try, then 999", async () => {
+    const { CODE_WORD_FIXES: FIX, SIGNED_999 } = await import("../../lib/free-tools/code-word-fixes");
+    const held = await answers(true);
+    expect(held).not.toContain("a two-minute delay costs nothing");
+    expect(held).not.toContain("A real emergency survives a callback");
+    expect(held).toContain(SIGNED_999);
+    const open = await answers(false);
+    const { LANDLINE } = await import("../../lib/free-tools/code-word-fixes");
+    expect(open).toContain(`${FIX.RIGHT_LABEL} ${FIX.RIGHT_WHY} ${LANDLINE} ${FIX.NO_ANSWER} ${SIGNED_999}`);
+    const { LANDLINE: line } = await import("../../lib/free-tools/code-word-fixes");
+    expect(open).toContain(`${FIX.WORD_WHY.lead} ${line} ${FIX.WORD_WHY.callBack}`);
+    expect(open).toContain(`${FIX.KEEP_TALKING.lead} ${line} ${FIX.KEEP_TALKING.callBack}`);
+  });
+
+  it("says who to tell when someone at home is the danger, and never to share a code", async () => {
+    const { CODE_WORD_FIXES: FIX } = await import("../../lib/free-tools/code-word-fixes");
+    const text = await page(false);
+    for (const line of [`${FIX.MESSAGE.lead} ${(await import("../../lib/free-tools/code-word-fixes")).LANDLINE} ${FIX.MESSAGE.callBack}`, FIX.TELL, FIX.AFRAID, FIX.CHILDLINE, FIX.PRACTISE, FIX.PRIVATELY, FIX.REMEMBER, FIX.WATCHING]) expect(text).toContain(line);
+  });
+
+  it("warns before the first box, and puts the password, the fallback, the bank's number and 999 on both cards", async () => {
+    const { CODE_WORD_FIXES: FIX, SIGNED_999, LANDLINE } = await import("../../lib/free-tools/code-word-fixes");
+    const html = await builder(true);
+    expect(html.indexOf(FIX.CARDS_SEEN.replace(/'/g, "&#x27;"))).toBeLessThan(html.indexOf("<input"));
+    const wallet = cardText(html, "Wallet card preview");
+    const fridge = cardText(html, "Fridge card preview");
+    // Wallet: 999, hang up, the landline check, then call back even if they know the word (R41 J01-8, J01-9).
+    const steps = [SIGNED_999, "Stop. Hang up. Call back.", FIX.WALLET_ASKED, LANDLINE, FIX.WALLET_CALL];
+    expect(steps.map((line) => wallet.indexOf(line))).toEqual(steps.map((_, i) => wallet.indexOf(steps[i])).sort((a, b) => a - b));
+    expect(wallet.indexOf(SIGNED_999)).toBe(0);
+    expect(FIX.WALLET_CALL).toMatch(/know our word/);
+    for (const side of [wallet, fridge]) {
+      expect(side).toContain(SIGNED_999);
+      expect(side).toContain(FIX.NO_ANSWER);
+      expect(side).toContain(FIX.NEVER_TELL);
+      expect(side).toContain(FIX.CARD_BANK);
+      expect(side).toMatch(/number on your bank card or statement/);
+      expect(side.indexOf(LANDLINE)).toBeGreaterThan(-1);
+      expect(side.indexOf(LANDLINE)).toBeLessThan(side.indexOf("159"));
+      expect(side).not.toMatch(/told off/);
+    }
+    // Fridge: hang up first, then the landline check, then call back (R41 J01-8).
+    const fridgeSteps = [FIX.HANG_UP_FIRST.lead, LANDLINE, "Call back on a number we already have"];
+    for (const line of fridgeSteps) expect(fridge, line).toContain(line);
+    expect(fridgeSteps.map((line) => fridge.indexOf(line))).toEqual(fridgeSteps.map((line) => fridge.indexOf(line)).sort((a, b) => a - b));
+    // Live fraud before ordinary reporting, then Northern Ireland and its network line (R41 J01-11, R39 J01-5, J01-2).
+    // Shared words item 4: the network line right after the first 101 (FIX.LIVE).
+    const report = [FIX.LIVE, FIX.NI_NETWORK, "Report a scam: Report Fraud", FIX.NORTHERN_IRELAND];
+    expect(fridge.indexOf("101")).toBeGreaterThan(fridge.indexOf(FIX.LIVE));
+    expect(fridge.indexOf("101")).toBeLessThan(fridge.indexOf(FIX.NI_NETWORK));
+    for (const line of report) expect(fridge, line).toContain(line);
+    expect(report.map((line) => fridge.indexOf(line))).toEqual(report.map((line) => fridge.indexOf(line)).sort((a, b) => a - b));
+  });
+
+  it("warns about listeners before a suggested word, offers clear and one card at a time, and promises no size", async () => {
+    const { CODE_WORD_FIXES: FIX } = await import("../../lib/free-tools/code-word-fixes");
+    const html = await builder(true);
+    const text = parsePage(html).text.replace(/\s+/g, " ");
+    expect(text.indexOf(FIX.LISTENERS)).toBeGreaterThan(-1);
+    expect(text.indexOf(FIX.LISTENERS)).toBeLessThan(text.indexOf("Suggest a word pair"));
+    for (const line of [FIX.COPIES, FIX.PREVIEW, FIX.PRINT.wallet, FIX.PRINT.fridge, FIX.PRINT.clear]) expect(text, line).toContain(line);
+    expect(text).not.toMatch(/Close the page and it/);
+    expect(text).not.toMatch(/\d+ × \d+ mm|A5/);
+    const css = (await import("node:fs")).readFileSync("components/free-tools/FreeTools.module.css", "utf8");
+    expect(css).toMatch(/\.preview\[data-kw-print-only="wallet"\] \.fridgeSlot/);
+    expect(css).toMatch(/\.preview\[data-kw-print-only="fridge"\] \.walletSlot/);
+  });
+
+  it("puts Ben's landline line above 159 on the wallet card too, in the tighter print layout", async () => {
+    const { LANDLINE } = await import("../../lib/free-tools/code-word-fixes");
+    vi.resetModules();
+    const { CodeWordBuilder } = await import("../../components/free-tools/CodeWordBuilder");
+    const wallet = (html: string) => parsePage(html.split('aria-label="Wallet card preview"')[1].split("</div><p")[0]).text.replace(/\s+/g, " ");
+    const open = wallet(renderToStaticMarkup(<CodeWordBuilder fixed />));
+    expect(open.indexOf(LANDLINE)).toBeGreaterThan(-1);
+    expect(open.indexOf(LANDLINE)).toBeLessThan(open.indexOf("159"));
+    const held = renderToStaticMarkup(<CodeWordBuilder />);
+    expect(wallet(held)).not.toContain(LANDLINE);
+    // Checked at full size with every box at its limit (tests/free-tools/code-word-print-fit.mjs): the held card is one
+    // 85.6 x 54 mm face; the corrected card is two such faces, folded.
+    expect(held).not.toMatch(/walletFold/);
+    expect(renderToStaticMarkup(<CodeWordBuilder fixed />)).toMatch(/walletFold/);
+    const css = (await import("node:fs")).readFileSync("components/free-tools/FreeTools.module.css", "utf8");
+    expect(css).toMatch(/@media print[\s\S]*\.walletCard\.walletFixed \{[^}]*font-size: 6\.5pt/);
+    // Never taller than a wallet: a fixed height, not min-height (R41 J01-16).
+    const print = css.slice(css.indexOf("@media print"));
+    expect(print).toMatch(/\.walletCard \{[^}]*\bheight: 54mm/);
+    expect(print).not.toMatch(/min-height: 54mm/);
+    expect(print).toMatch(/\.walletFold \.walletFace \{[^}]*\bheight: 54mm/);
+  });
+
+  it("flags a contact with only a name or only a number", async () => {
+    const { halfFilled } = await import("../../components/free-tools/CodeWordBuilder");
+    expect(halfFilled({ name: "Mum", number: "" })).toBe(true);
+    expect(halfFilled({ name: " ", number: "07700 900123" })).toBe(true);
+    expect(halfFilled({ name: "Mum", number: "07700 900123" })).toBe(false);
+    expect(halfFilled({ name: "", number: "" })).toBe(false);
+  });
+
+  it("flags a number nobody could dial, keeps it off the cards, and keeps blank cards blank (R41 J01-13)", async () => {
+    const { unusableNumber, needsCheck, cardPeople } = await import("../../components/free-tools/CodeWordBuilder");
+    for (const bad of ["abc", "1", "999", "0770O 900123", "07700 900123 ext 4", "1234567890123456"]) expect(unusableNumber(bad), bad).toBe(true);
+    for (const ok of ["07700 900123", "+44 7700 900123", "+44 (0)7700 900 123", "+1 (212) 555-0100", "020.7946.0000", ""]) expect(unusableNumber(ok), ok).toBe(false);
+    expect(needsCheck({ name: "Mum", number: "abc" })).toBe(true);
+    expect(needsCheck({ name: "Grandad", number: "1" })).toBe(true);
+    expect(needsCheck({ name: "", number: "" })).toBe(false);
+    const rows = [{ name: "Mum", number: "abc" }, { name: "Grandad", number: "07700 900123" }, { name: "", number: "" }, { name: "Sam", number: "" }];
+    expect(cardPeople(rows, true)).toEqual([{ name: "Grandad", number: "07700 900123" }]);
+    expect(cardPeople([{ name: "", number: "" }], true)).toEqual([]);
+  });
+});

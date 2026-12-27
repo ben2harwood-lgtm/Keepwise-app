@@ -176,7 +176,8 @@ async function memberMarkup(groups: string) {
 const approvedText = claims.filter((c) => c.status === "approved")
   .flatMap((c) => [c.wording, ...((c as { fixedParts?: string[] }).fixedParts ?? [])]).map((w) => normalise(visibleText(w)));
 // Labels the page already showed before this branch, now also a fixed part of a pending row (CLM-3941's fold title).
-const BEFORE = ["Clear everything saved in this browser"];
+// "Find official help": the link at the foot of Today (app/library/page.tsx), now also the 999 band's link (CLM-422-305).
+const BEFORE = ["Clear everything saved in this browser", "Find official help"];
 /**
  * Whole lines these pages showed before this branch, unchanged, that a pending row from another branch now quotes in
  * part (the joined build). Each comes out only as the exact element its named source renders: the source is rendered
@@ -191,11 +192,9 @@ const OLDER: Older[] = [
   // Today's foot list (approved 20 Dec). CLM-417-004's fixed part "Find an app or device" is PR 417's search label.
   { line: "Find an app or device guide", file: "app/library/page.tsx", parts: ['"Find an app or device guide"'], source: "the dashboard page",
     render: async () => serverMarkup(await (await import("../../app/library/page")).default({})) },
-  // The callback practice step for an older relative. CLM-3643's fixed part is the relative view's own step (relative).
-  { line: "Practise hanging up. Call back on a number you already know.", file: "lib/household/plan.ts",
-    parts: ["Practise hanging up. Call back on a number you already know."], source: "MapHome",
-    render: () => renderToStaticMarkup(<ViewerProvider viewer={null}>
-      <MapHome map={homes.family} today={day} justMade={false} save={() => true} clear={noop} /></ViewerProvider>) },
+  // The callback practice step for an older relative ("Practise hanging up. Call back on a number you already know.") no
+  // longer shows while plan-safety is closed: no instruction to call back shows without Ben's landline line before it
+  // (Astra R40 J01-11; tests/household/plan-safety.test.ts), so it is not an older line on these pages.
   // The full app guides catalogue members keep while app-guides is closed. CLM-417-010 names the same guide in PR 417's short list.
   { line: "Google Maps location sharing", file: "lib/member/data/app-guides.json", parts: ['"title": "Google Maps location sharing"'],
     source: "PlatformExplorer", render: explorer },
@@ -422,11 +421,15 @@ describe("the member frame and the top of Learn (22 Dec)", () => {
   });
 
   it("with w3-lesson open, put the next lesson at the top of Learn, opening the lesson it names", async () => {
-    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", `${OPEN},w3-lesson`);
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", `${OPEN},w3-lesson,lesson-words`);
     const html = normalise(await coursesPage());
     expect(html).toMatch(/^.*Suggested next lesson Make the first-week plan Their First Phone/);
-    expect(html.indexOf("Suggested next lesson")).toBeLessThan(html.indexOf("Choose a course"));
+    expect(html.indexOf("Suggested next lesson")).toBeLessThan(html.indexOf("Each course has three practical lessons"));
     expect(await coursesPage()).toContain('href="/library/courses/their-first-phone#lesson-1"');
+    // Without its reasons (lesson-words) the card stays closed, and the page keeps its earlier line.
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", `${OPEN},w3-lesson`);
+    expect(normalise(await coursesPage())).not.toContain("Suggested next lesson");
+    expect(normalise(await coursesPage())).toContain("Choose a course");
   });
 });
 

@@ -15,6 +15,9 @@ const set = vi.hoisted(() => vi.fn((name: string, value: string, options: { maxA
 const account = vi.hoisted(() => ({ current: null as null | { owner: string; kept?: boolean } }));
 vi.mock("../../lib/auth/session", () => ({ getAdultSession: session }));
 vi.mock("../../lib/pwa/app-offline", () => ({ appOfflineEnabled: () => false }));
+// These describe plan reminders as they will work once switched on. They are off for the opening (Astra A08 J06-4,
+// J06-5): tests/household/restore-recheck.test.tsx checks nothing is set or shown while the real switch is off.
+vi.mock("../../lib/household/reminders-switch", () => ({ PLAN_REMINDERS: true }));
 vi.mock("next/headers", () => ({ cookies: async () => ({
   has: (name: string) => jar.has(name), get: (name: string) => jar.has(name) ? { value: jar.get(name)! } : undefined, set,
 }) }));

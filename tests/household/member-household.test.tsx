@@ -457,7 +457,10 @@ describe("household clear controls", () => {
     expect(initial.html).toContain("Your set-up and conversation steps");
 
     initial.click(all);
-    screen({ courses, tools }).click("Download first");
+    const downloading = screen({ courses, tools }).click("Download first");
+    // Confirm clear waits for the download to finish (Astra B03 J03-3).
+    expect(screen({ courses, tools }).button("Confirm clear everything")!.props.disabled).toBe(true);
+    await downloading;
     const blob = url.mock.calls[0][0];
     if (!(blob instanceof Blob)) throw new Error("Expected a JSON download");
     const file = new File([blob], "household-choices.json");
@@ -496,5 +499,116 @@ describe("household clear controls", () => {
     expect(householdApp).toContain("Clear only the household map");
     expect(sharingApp).not.toContain("Clear saved household choices");
     expect(sharingApp).toContain("Clear only the household map");
+  });
+});
+
+describe("Astra R40 (28 Dec): restores and downloads in the real controls", () => {
+  const fileOf = (backup: unknown) => new File([JSON.stringify(backup)], "household-choices.json");
+
+  it("J01-1: a preview over unreadable choices says so, and only its own press recovers them", async () => {
+    const file = fileOf(readBackup(schema));
+    bytes.set(MEMBER_KEY, "{not-valid-json");
+    hooks.slots = [];
+    screen();
+    await screen().restore(file);
+    // Nothing is replaced unseen: the preview opens and says the saved choices can't be read.
+    expect(bytes.get(MEMBER_KEY)).toBe("{not-valid-json");
+    expect(screen().html).toContain("Preview household download");
+    expect(screen().html).toContain("Saved choices could not be read.");
+    await screen().click("Replace saved choices");
+    expect(bytes.get(MEMBER_KEY)).not.toBe("{not-valid-json");
+    expect(readBackup(schema).member.lessons).toEqual(JSON.parse(await file.text()).member.lessons);
+  });
+
+  it("J01-1: a preview opened on readable choices never replaces them once they can't be read", async () => {
+    await screen().restore(fileOf(readBackup(schema)));
+    expect(screen().html).not.toContain("Saved choices could not be read.");
+    bytes.set(MEMBER_KEY, "{not-valid-json");
+    await screen().click("Replace saved choices");
+    expect(bytes.get(MEMBER_KEY)).toBe("{not-valid-json");
+  });
+
+  it("J01-3: a restore that can't be read back shows no plan and no success line", async () => {
+    await screen().restore(fileOf(readBackup(schema)));
+    let broken = false;
+    // Reads fail from the moment the restore has written (another tab, a storage fault).
+    window.addEventListener("keepwise:member-change", () => { broken = true; });
+    storage.getItem.mockImplementation((key: string) => { if (broken) throw new Error("blocked"); return bytes.get(key) ?? null; });
+    try {
+      await screen().click("Replace saved choices");
+      const after = screen();
+      expect(after.status).toContain("Saved choices could not be read.");
+      expect(after.status).not.toContain("restored");
+      expect(after.html).not.toContain("Your set-up and conversation steps");
+    } finally {
+      storage.getItem.mockImplementation((key: string) => bytes.get(key) ?? null);
+    }
+  });
+
+  it("J01-4: a download that finishes after another tab changed the choices never puts the old ones back", async () => {
+    vi.stubGlobal("document", { createElement: () => ({ click: vi.fn() }) });
+    vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:fixture");
+    expect(screen().html).not.toContain("No lessons marked complete in this browser.");
+    const pending = screen().click("Download household JSON");
+    // Another tab clears the lessons while the download is being prepared.
+    const stored = JSON.parse(bytes.get(MEMBER_KEY)!);
+    bytes.set(MEMBER_KEY, JSON.stringify({ ...stored, lessons: {} }));
+    window.dispatchEvent(new Event("storage"));
+    await pending;
+    expect(screen().html).toContain("No lessons marked complete in this browser.");
+  });
+});
+
+describe("Astra R40 J01-1 (b-join2 review): restores and clears hold the household Web Lock", () => {
+  it("writes only while holding 'keepwise-household', and re-checks once the lock is held", async () => {
+    let held = false;
+    const turns: boolean[] = [];
+    const request = vi.fn(async (name: string, options: unknown, work?: () => unknown) => {
+      // The first-phone writers' turn (lib/first-phone/lock), taken only inside the household lock (Astra R38 J01-2).
+      if (name !== "keepwise-household") { turns.push(held); return await (work ?? options as () => unknown)(); }
+      // Another tab holds it first: the work runs later, never straight away. Held until the work settles, as Web Locks do.
+      await Promise.resolve();
+      held = true;
+      try { return await work!(); } finally { held = false; }
+    });
+    const household = () => request.mock.calls.filter(([name]) => name === "keepwise-household").length;
+    vi.stubGlobal("navigator", { locks: { request } });
+    const write = (key: string, value: string) => { bytes.set(key, value); };
+    const remove = (key: string) => { bytes.delete(key); };
+    const outside: string[] = [];
+    storage.setItem.mockReset().mockImplementation((key: string, value: string) => { if (!held) outside.push(key); write(key, value); });
+    storage.removeItem.mockReset().mockImplementation((key: string) => { if (!held) outside.push(key); remove(key); });
+    try {
+      const file = new File([JSON.stringify(readBackup(schema))], "household-choices.json");
+      screen().click(all);
+      await screen().click("Confirm clear everything");
+      expect(household()).toBe(1);
+      expect(readBackup(schema)).toEqual(emptyBackup(schema));
+      await screen().restore(file);
+      await screen().click("Replace saved choices");
+      expect(household()).toBe(2);
+      expect(readBackup(schema).member).toEqual(JSON.parse(await file.text()).member);
+      // Cancel pressed while the lock is still held elsewhere: nothing is written once it is granted.
+      const before = new Map(bytes);
+      await screen().restore(new File([JSON.stringify(emptyBackup(schema))], "household-choices.json"));
+      const pending = screen().click("Replace saved choices");
+      screen().click("Cancel restore");
+      await pending;
+      expect(bytes).toEqual(before);
+      expect(outside).toEqual([]);
+      expect(turns.length).toBeGreaterThan(0);
+      expect(turns.every(Boolean)).toBe(true);
+    } finally {
+      storage.setItem.mockImplementation(write);
+      storage.removeItem.mockImplementation(remove);
+    }
+  });
+
+  it("runs at once, with nothing awaited, where the browser has no Web Locks", async () => {
+    const { withHouseholdLock } = await import("../../lib/member/browser");
+    vi.stubGlobal("navigator", {});
+    let ran = false;
+    expect(withHouseholdLock(() => { ran = true; return 7; })).toBe(7);
+    expect(ran).toBe(true);
   });
 });

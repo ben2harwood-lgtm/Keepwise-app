@@ -1,12 +1,15 @@
 "use client";
-import React, { useMemo, type ReactNode } from "react";
+import React, { useEffect, useMemo, useState, type ReactNode } from "react";
+import { openProblem } from "../../features/something-happened/open";
 import NextLink from "next/link";
 import { sliceReaders } from "../../features/_shell/generated-state";
-import { useMember } from "../../lib/member/browser";
+import { MEMBER_CHANGE_EVENT, useMember } from "../../lib/member/browser";
+import { checkMember } from "../../lib/household/browser-privacy";
+import { sameTabClick } from "../../lib/household/concern";
 import type { MemberSchema } from "../../lib/member/types";
 import { AGE_BAND_LABELS, DEVICES, SPEND_RULES } from "../../lib/household/catalogue";
 import { allActions, bandsToConfirm, buildPlan, checkInState, nextReview, yearlyCheckIn, type Pillar } from "../../lib/household/plan";
-import { TIMES_STEP, stepId, todaySteps } from "../../lib/household/today";
+import { TIMES_STEP, aimAtStep, todaySteps } from "../../lib/household/today";
 import { modeLabel, modeOf, nightOf } from "../../lib/household/routine";
 import { DEVICE_STATE_WORDS, deviceStatuses, uncoveredDevices } from "../../lib/household/device-status";
 import { personLabel, personPhrase, type HouseholdMap, type Person, type PersonId } from "../../lib/household/state";
@@ -78,8 +81,9 @@ function SavedGlance({ baseSchema, childCard, problem, updates, search, evening 
   const today = useLocalDay();
   const slices = member.state.version === 2 ? member.state.slices : {};
   const academy = (slices[ACADEMY_SLICE] === undefined ? null : readAcademyProgress(slices[ACADEMY_SLICE])) ?? EMPTY_ACADEMY;
+  const kept = useKeptProblem(problem, member.ready, today);
   if (display.view === "map") return <Glance map={display.map} viewer={display.viewer} childCard={childCard} today={today} academy={academy}
-    lessons={member.state.lessons} problem={problem} updates={updates} search={search} evening={evening} />;
+    lessons={member.state.lessons} problem={kept} updates={updates} search={search} evening={evening} />;
   return <><section className={`kw-glass ${styles.glance}`} data-household-entry aria-busy={!here.loaded || !member.ready} aria-labelledby="household-entry">
     <h2 id="household-entry">Your household</h2>
     {display.view === "empty" ? <>
@@ -91,6 +95,37 @@ function SavedGlance({ baseSchema, childCard, problem, updates, search, evening 
       : display.view === "checking" || sharingHeld() ? "Open your household"
       : "Open Household to finish setting up sharing"}</NextLink>}
   </section><EveningPanel links={evening} /></>;
+}
+
+/**
+ * The Something's happened line's record (Astra B01 J01-1, B05 J05-15): read in this browser, for the signed-in adult,
+ * once the line's wording (problem-line) and the feature are both open. Only the next step's day comes back, never the
+ * problem or the step. Closed: nothing is read. A `problem` passed in by the page wins.
+ */
+function useKeptProblem(problem: TodaySlots["problem"], ready: boolean, today: string): TodaySlots["problem"] {
+  const open = approved("problem-line") && !!servedPath(PROBLEM_HREF);
+  const [kept, setKept] = useState<TodaySlots["problem"]>(null);
+  useEffect(() => {
+    // Read again whenever records or saved choices change, here or in another tab, and the tab comes back into view, so
+    // a cleared or finished record's reminder goes; nothing shows once the account can't be checked (Astra R40 J01-8).
+    if (!open || problem !== undefined || !ready) { setKept(null); return; }
+    const read = () => {
+      try { checkMember(); setKept(openProblem(today)); } catch { setKept(null); }
+    };
+    const shown = () => { if (document.visibilityState === "visible") read(); };
+    read();
+    window.addEventListener("storage", read);
+    window.addEventListener(MEMBER_CHANGE_EVENT, read);
+    window.addEventListener("pageshow", read);
+    document.addEventListener("visibilitychange", shown);
+    return () => {
+      window.removeEventListener("storage", read);
+      window.removeEventListener(MEMBER_CHANGE_EVENT, read);
+      window.removeEventListener("pageshow", read);
+      document.removeEventListener("visibilitychange", shown);
+    };
+  }, [open, problem, ready, today]);
+  return problem !== undefined ? problem : open ? kept : undefined;
 }
 
 /** "21:30" as people say it on the dashboard: "9.30 pm". */
@@ -232,7 +267,7 @@ export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_
             const owner = a.owner ? name(a.owner) : null;
             // Opens this step on the household page, not just the top of it.
             return <li key={a.key}>
-              <NextLink href={home + "#" + stepId(a.key)}><StepIcon pillar={a.pillar} />
+              <NextLink href={home + "#this-week"} onClick={(e) => { if (sameTabClick(e)) aimAtStep(a.key); }}><StepIcon pillar={a.pillar} />
                 <span><b>{a.title}</b><small>About {a.minutes} min{owner ? " · " + owner : ""}</small></span>
                 <span aria-hidden="true">→</span></NextLink>
             </li>;

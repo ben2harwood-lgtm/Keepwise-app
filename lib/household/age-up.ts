@@ -33,7 +33,9 @@ export const draftRulesShown = (release: string | undefined = process.env.KEEPWI
 
 /** A card's lines as shown in this build: the draft-rules sentence only where draftRulesShown allows it. */
 export function cardLines(card: AgeUpCard, shown = draftRulesShown()): string[] {
-  return card.lines.map((line) => shown || !line.includes(DRAFT_AGE_RULES) ? line : line.replace(DRAFT_AGE_RULES + " ", ""));
+  // The sentence goes wherever it sits in the line, last included (Astra B05 J05-25).
+  return card.lines.map((line) => shown || !line.includes(DRAFT_AGE_RULES) ? line
+    : line.replace(DRAFT_AGE_RULES, "").replace(/\s{2,}/g, " ").trim());
 }
 
 /** Member-visible wording (claims CLM-7000 onwards, owner KW-352/w3-birthday). Keep in step with the register. */

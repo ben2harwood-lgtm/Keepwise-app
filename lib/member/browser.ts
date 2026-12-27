@@ -54,6 +54,10 @@ function backupFor(member: MemberState, schema: MemberSchema): MemberBackup {
 export function readBackup(schema: MemberSchema): MemberBackup {
   return backupFor(readMember(schema), schema);
 }
+/** What is saved in this browser right now, as one string to compare (Astra A08 J06-2). Unreadable is its own value. */
+export function savedState(schema: MemberSchema): string {
+  try { return JSON.stringify(readBackup(schema)); } catch { return "unreadable"; }
+}
 type StorageEntry = readonly [key: string, value: string | null];
 function memberEntries(member: MemberState): StorageEntry[] {
   const { lessons, tools, practice } = member;
@@ -98,12 +102,17 @@ function replaceEntries(entries: readonly StorageEntry[], seen: readonly Storage
  * Only `clear` (Clear everything) removes the kept record. A record that is damaged for certain is replaced, because the
  * file is how a parent recovers. When the browser won't say what is there, nothing changes (Astra roll-6 J01-2).
  */
-export function restoreBackup(backup: MemberBackup, schema: MemberSchema, { clear = false } = {}): void {
+export function restoreBackup(backup: MemberBackup, schema: MemberSchema, { clear = false, expected }: { clear?: boolean; expected?: string } = {}): void {
   const parsed = parseBackup(backup, schema);
   if (!parsed) throw new Error("Invalid backup");
   if (checkMember() && !belongsToAccount(backup) && JSON.stringify(parsed) !== JSON.stringify(emptyBackup(schema))) {
     throw new Error("Invalid backup account");
   }
+  // What the adult confirmed is checked in the same step that writes, with nothing awaited between the check and the
+  // write (Astra R40 J01-1). "unreadable" matches only "unreadable": the household page passes it only after its
+  // preview has said the saved choices could not be read, as an explicit recovery.
+  if (expected !== undefined && savedState(schema) !== expected) throw new SavedChoicesChanged();
+  // When the browser won't say what first-phone answers are kept, nothing changes (Astra roll-6 J01-2).
   const stored = storedAnswers();
   if (stored.state === "blocked") throw new Error("Could not read saved choices");
   const keep = !clear && stored.state === "kept";
@@ -114,6 +123,23 @@ export function restoreBackup(backup: MemberBackup, schema: MemberSchema, { clea
   // The saved record is already as it should be, so this only sets what this tab shows.
   restoreTemporaryAnswers(keep ? null : parsed.choices, { keepStored: true });
   announce();
+}
+/** The Web Lock that household restores and clears hold across this browser's tabs (Astra R40 J01-1). */
+export const HOUSEHOLD_LOCK = "keepwise-household";
+/**
+ * Runs a check-and-write while holding HOUSEHOLD_LOCK, so a restore or clear in another tab of this browser waits for it
+ * (Astra R40 J01-1). Where the browser has no Web Locks, it runs at once, as one step with nothing awaited inside.
+ * `work`'s checks and writes must be one synchronous step. It may return a promise only to take the first-phone writers'
+ * turn inside this lock (lib/first-phone/lock inTurn); the lock is held until that promise settles.
+ */
+export function withHouseholdLock<T>(work: () => T): T | Promise<T> {
+  const locks = typeof navigator === "undefined" ? undefined : (navigator as { locks?: { request?: unknown } }).locks;
+  if (!locks || typeof locks.request !== "function") return work();
+  return (locks as LockManager).request(HOUSEHOLD_LOCK, { mode: "exclusive" }, () => work());
+}
+/** restoreBackup found saved choices other than the ones the adult confirmed, and wrote nothing. */
+export class SavedChoicesChanged extends Error {
+  constructor() { super("Saved choices changed"); }
 }
 export function updateMember(schema: MemberSchema, change: (current: MemberState) => MemberState): MemberState {
   const current = readMember(schema);
@@ -142,12 +168,13 @@ export function downloadBackup(backup: MemberBackup, schema: MemberSchema): Prom
   if (!account) return saveBackupFile(JSON.stringify(file, null, 2));
   return sealBackup(file).then((file) => {
     if (currentAccount() !== account) throw new Error("Account changed");
-    return saveBackupFile(file);
+    // Checked again just before the hand-over, after the app's waits (Astra B34 J03-2).
+    return saveBackupFile(file, () => { try { return currentAccount() === account; } catch { return false; } });
   });
 }
 /** Resolves how the save went (lib/files/output); callers say "prepared" only when fileDone. */
-function saveBackupFile(file: string): Promise<SaveOutcome> {
-  return saveOutput({ name: "household-choices.json", type: "application/json", data: file });
+function saveBackupFile(file: string, stillValid?: () => boolean): Promise<SaveOutcome> {
+  return saveOutput({ name: "household-choices.json", type: "application/json", data: file }, stillValid);
 }
 export function useMember(schema: MemberSchema) {
   const [state, setState] = useState<MemberState>(() => emptyMember(schema));

@@ -37,9 +37,10 @@ describe("return state words", () => {
     const whole = (home: HouseholdMap) => text(plan(home).split('id="whole-plan"')[1]);
     const phone = updatePerson(family, "p3", { devices: ["iphone"], charge: "not-decided" });
     expect(whole(phone)).toContain("Phone away on school nights · Not answered yet");
-    expect(whole(phone)).toContain("Overnight charging place · Not decided yet");
+    // overnight-place closed: nothing about the place, never the charging words (Astra R39 J01-3, R40 J01-10).
+    expect(whole(phone)).not.toMatch(/charging|Where the phone stays overnight/i);
     const map = updatePerson(phone, "p3", { charge: "kitchen", away: "20:30" });
-    const rule = "Phone away at 20:30 on school nights, charging in the kitchen";
+    const rule = "Phone away on school nights · 20:30";
     const open = whole(map);
     expect(open).toContain(rule);
     expect(open).toContain("Bedtime schedule still to check");

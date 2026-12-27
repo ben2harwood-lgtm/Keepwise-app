@@ -92,7 +92,7 @@ const seedMap = (kind: string) => {
 // The folded page as it will be once Ben approves it (group household-page, closed in this build; the closed page is
 // walked by browser.mjs and dashboard-browser.mjs).
 const FIRST = "dashboard,times,child,household-page";
-const ALL = "dashboard,times,child,provider,directory,w3-birthday,w3-school,w3-carer,w3-two-homes,w3-due,w3-lesson,w3-look-closer,notice,sharing-details,household-page";
+const ALL = "dashboard,times,child,provider,directory,w3-birthday,w3-school,w3-carer,carer-safety,w3-two-homes,two-homes-safety,w3-due,w3-lesson,w3-look-closer,notice,sharing-details,household-page";
 const pages = { [FIRST]: await bundle(FIRST), [ALL]: await bundle(ALL) };
 const browser = await chromium.launch(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE } : {});
 
@@ -183,9 +183,12 @@ try {
     assert.equal(await page.getByText("Everything else saved in this browser").isVisible(), false);
     assert.equal(await page.locator("#yearly-recheck-fold").isVisible(), false);
     assert.equal(pdfPages(await page.pdf({ format: "A4" })), 1, kind);
+    // Astra B46, B47: the adult chooses who goes on the sheet. With every adult and child ticked it still fits one side.
+    for (const box of await page.locator("[data-carer-picks] input[type=checkbox]").all()) if (!(await box.isChecked())) await box.check();
+    assert.equal(pdfPages(await page.pdf({ format: "A4" })), 1, `${kind}, everyone ticked`);
     if (kind === "homes") {
       await page.getByRole("button", { name: "Back to the map" }).click();
-      await page.getByRole("button", { name: "Open the shared rules for both homes" }).click();
+      await page.getByRole("button", { name: "Open the rules to discuss" }).click();
       assert.equal(pdfPages(await page.pdf({ format: "A4" })), 1, "shared rules");
       await page.getByRole("button", { name: "Back to the map" }).click();
       assert.ok(await page.getByText("Everything else saved in this browser").isVisible());

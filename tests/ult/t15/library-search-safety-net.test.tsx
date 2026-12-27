@@ -201,7 +201,9 @@ describe("the fourth review's phrases and a fourth fresh set (written before tun
   it.each(EVERYDAY_TECH)("leads %s with its own pages, not Find official help", (query) => {
     const { results, matched } = searchOutcome(index, query);
     expect(results[0]?.href).not.toBe("/emergency");
-    expect(results.some(({ href }) => href === "/emergency")).toBe(false);
+    // Find official help stays on the list, once and last, beneath the ordinary pages (Astra R41, J01-2).
+    expect(results.filter(({ href }) => href === "/emergency")).toHaveLength(1);
+    expect(results.at(-1)?.href).toBe("/emergency");
     expect(matched).toBe(true);
     expect(isWorrying(index, query)).toBe(false);
   });

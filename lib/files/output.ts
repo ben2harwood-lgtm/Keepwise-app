@@ -104,17 +104,24 @@ async function toBase64(blob: Blob): Promise<string> {
   return btoa(binary);
 }
 
-/** Saves one file: a browser download, or the app's share or save sheet. Call from a tap or click. */
-export async function saveFile(file: { name: string; type: string; data: string | Blob }): Promise<SaveOutcome> {
+/**
+ * Saves one file: a browser download, or the app's share or save sheet. Call from a tap or click. `stillValid`, when
+ * given, is asked again right before the file is handed over, after the waits for the app's answer and the encoding:
+ * an account that changed meanwhile gets "failed", and the file never reaches the sheet (Astra B34 J03-2).
+ */
+export async function saveFile(file: { name: string; type: string; data: string | Blob }, stillValid?: () => boolean): Promise<SaveOutcome> {
   const blob = typeof file.data === "string" ? new Blob([file.data], { type: file.type }) : file.data;
   if (!inStoreApp()) {
+    if (stillValid && !stillValid()) return "failed";
     try { browserDownload(file.name, blob); return "started"; } catch { return "failed"; }
   }
   const native = bridge();
   if (!(await fileSupport()).save || typeof native?.saveFile !== "function") return "unavailable";
   if (blob.size > MAX_APP_FILE_BYTES) return "failed";
   try {
-    const reply = await native.saveFile({ name: appFileName(file.name), type: file.type, base64: await toBase64(blob) });
+    const base64 = await toBase64(blob);
+    if (stillValid && !stillValid()) return "failed";
+    const reply = await native.saveFile({ name: appFileName(file.name), type: file.type, base64 });
     const outcome = reply?.outcome;
     return outcome === "saved" || outcome === "shared" || outcome === "cancelled" || outcome === "busy" ? outcome : "failed";
   } catch {
@@ -128,9 +135,15 @@ export async function saveFromUrl(file: { name: string; type: string; url: strin
     // Only this page's own content: data and blob URLs, or a same-origin path.
     const url = new URL(file.url, window.location.href);
     if (url.protocol !== "data:" && url.protocol !== "blob:" && url.origin !== window.location.origin) return "failed";
+    // A sign-in redirect or an error page must never be saved as the file (Astra B34 J03-3): a redirected answer fails,
+    // and a JSON file must come back as JSON and parse.
     const response = await fetch(url.href, { credentials: "same-origin" });
-    if (!response.ok) return "failed";
+    if (!response.ok || response.redirected) return "failed";
     const blob = await response.blob();
+    if (/json/i.test(file.type)) {
+      if (url.protocol !== "data:" && url.protocol !== "blob:" && !/json/i.test(response.headers.get("content-type") ?? "")) return "failed";
+      try { JSON.parse(await blob.text()); } catch { return "failed"; }
+    }
     return await saveFile({ name: file.name, type: file.type, data: blob });
   } catch {
     return "failed";

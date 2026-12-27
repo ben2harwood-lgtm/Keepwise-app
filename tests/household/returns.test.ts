@@ -215,7 +215,7 @@ describe("returning to a household", () => {
     vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times");
     expect(title()).toBe("We practised the callback together");
     vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,practise-title");
-    expect(title()).toBe("Practise the callback together");
+    expect(title()).toBe("Practise hanging up and calling back on a number you know");
     vi.unstubAllEnvs();
   });
 

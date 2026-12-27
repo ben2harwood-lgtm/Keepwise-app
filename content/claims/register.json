@@ -10156,7 +10156,7 @@
     },
     {
       "id": "CLM-3876",
-      "wording": "In Wales: Live Fear Free helpline",
+      "wording": "Wales — Live Fear Free, 0808 80 10 800, free, 24 hours",
       "sources": [
         "features/recovery-map/ui/editors.tsx"
       ],
@@ -10164,12 +10164,35 @@
         "/library/x/recovery-map"
       ],
       "kind": "boundary",
-      "evidence": "gov.wales/live-fear-free/contact-live-fear-free (\"Call: 0808 80 10 800\", 24 hours) and Welsh Women's Aid, read 22 Dec 2026. Added because GOV.UK's domestic abuse page lists a wrong Wales number. Independent check of all five sharing-page numbers in the same review.",
+      "evidence": "gov.wales/live-fear-free/contact-live-fear-free (\"Call: 0808 80 10 800\", 24 hours) and Welsh Women's Aid, read 22 Dec 2026. Astra A10 J01-12 (26 Dec): put Wales first in these words, and link each nation's service directly instead of GOV.UK's list, which still shows a wrong Wales number.",
       "scope": "Recovery map tool (dark), support panel for a sensitive access change. Adult-held.",
       "owner": "KW-tools/recovery-map",
       "status": "pending-ben",
-      "withdrawWhen": "The helpline's name or page changes, or GOV.UK corrects its Wales number and the link is no longer needed.",
+      "withdrawWhen": "The helpline's name, number, hours or page changes.",
       "fixedParts": []
+    },
+    {
+      "id": "CLM-3999",
+      "wording": "Specialist support for pressure or controlling behaviour. Calls are free.",
+      "sources": [
+        "features/recovery-map/ui/editors.tsx"
+      ],
+      "surfaces": [
+        "/library/x/recovery-map"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra A10 J01-12 (26 Dec). Each number as the emergency thread's shared helpline list (chosen words, 26 Dec), on the services' own pages: nationaldahelpline.org.uk (0808 2000 247), victimsupport.org.uk domestic abuse (0808 168 9111, for anyone), sdafmh.org.uk (0800 027 1234), dsahelpline.org (0808 802 1414, aged 18 or over; Astra A18 J01-12). All free.",
+      "scope": "Recovery map tool (dark), support panel for a sensitive access change. Adult-held.",
+      "owner": "KW-tools/recovery-map",
+      "status": "pending-ben",
+      "withdrawWhen": "Any service's name, number, eligibility or page changes.",
+      "fixedParts": [],
+      "lines": [
+        "England, for women: 0808 2000 247",
+        "England, for anyone, including men: Victim Support, 0808 168 9111",
+        "Scotland, for anyone: 0800 027 1234",
+        "Northern Ireland, for anyone aged 18 or over: 0808 802 1414"
+      ]
     },
     {
       "id": "CLM-1441",
@@ -29357,6 +29380,23 @@
       "evidence": "lib/household/plan.ts: the title of the step for an older relative (key practised:<id>). Replaces \"We practised the callback together\", which read as already done while still a step to do (flow review, 23 Dec). Shown only when the practise-title group is open; closed, the old title shows as before. tests/household/returns.test.ts.",
       "scope": "Member dashboard and household page. Adult-held; local record only.",
       "owner": "KW-352/practise-title",
+      "status": "withdrawn",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-301",
+      "wording": "Practise hanging up and calling back on a number you know",
+      "sources": [
+        "lib/household/plan.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/household/plan.ts: the title of the step for an older relative (key practised:<id>). Astra B07 J02-1 (26 Dec): \"the callback\" alone could read as returning the incoming call; the title now says to use a number you know. Replaces CLM-3987 (withdrawn). Closed: \"We practised the callback together\", as before. tests/household/returns.test.ts.",
+      "scope": "Member dashboard and household page. Adult-held; local record only.",
+      "owner": "KW-352/practise-title",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
@@ -29387,6 +29427,28 @@
       ],
       "kind": "boundary",
       "evidence": "components/household/MapHome.tsx (PersonCard): \"Remove\", then the person's map label, then this wording, shown after the first press of Remove from the map while editing a person. removePerson (lib/household/state.ts) takes the person and their done marks with them. The buttons reuse the page's own words, \"Remove from the map\" and \"Keep it\". Shown only when the remove-confirm group is open; closed, one press removes as before. tests/household/remove-confirm.test.tsx.",
+      "scope": "Member household page. Adult-held; local record only.",
+      "owner": "KW-352/remove-confirm",
+      "status": "withdrawn",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "lines": [
+        "Remove … from the map?"
+      ],
+      "fixedParts": [
+        "Remove"
+      ]
+    },
+    {
+      "id": "CLM-422-302",
+      "wording": "from the map? Their completed steps and programme progress will be deleted. Any ‘Checks with’ or ‘Who can get them back in’ answers naming them will reset to ‘Not answered yet’.",
+      "sources": [
+        "components/household/MapHome.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/MapHome.tsx (PersonCard): \"Remove\", the person's map label, then this wording, after the first press of Remove from the map. removePerson (lib/household/state.ts) deletes their done marks and programme progress and resets only the answers that name them. Astra B07 J02-2 (26 Dec): the earlier line read as if those people lost all their answers. Replaces CLM-3989 (withdrawn). Closed: one press removes, as before. tests/household/remove-confirm.test.tsx.",
       "scope": "Member household page. Adult-held; local record only.",
       "owner": "KW-352/remove-confirm",
       "status": "pending-ben",
@@ -29449,6 +29511,22 @@
       "evidence": "components/MemberHousehold.tsx (restoreDateLines): in the restore preview, when this browser holds something done after the copy was saved (lib/member/copy-date.ts copyIsOlder: lessons, dated steps, check-ins, record entries, done marks, academy and programme steps, never a day still to come, and never after today; a copy without a saved date is judged by the newest thing it records as done). \"Download your saved plan\" is the folded page's own button label (CLM-3934 to 3942). Practice check B03 F4 (25 Dec). Shown only when the restore-date group is open; closed, nothing shows, and an older copy still goes through the preview's Replace saved choices press. tests/household/restore-date.test.ts.",
       "scope": "Member household page. Adult-held; local record only.",
       "owner": "KW-352/restore-date",
+      "status": "withdrawn",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-303",
+      "wording": "This copy may be missing changes saved in this browser. If you’re not sure which to keep, download your saved plan first.",
+      "sources": [
+        "components/MemberHousehold.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/MemberHousehold.tsx (restoreDateLines): shown in the restore preview when lib/member/copy-date.ts copyIsOlder finds the copy's date, or for an undated copy its last recorded activity, before the latest change saved here. Astra B07 J02-3 (26 Dec): \"older\" claimed more than an undated copy shows. Replaces CLM-3993 (withdrawn). Closed: no line, as before. tests/household/restore-date.test.tsx.",
+      "scope": "Member household page. Adult-held; local record only.",
+      "owner": "KW-352/restore-date",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
@@ -29497,6 +29575,587 @@
       "evidence": "app/library/tools/family-worries/journeys.ts (UNDER_13): worry 20, \"I passed on a bullying post\", in place of \"If under 13, use platform reporting and Childline (under-19s)\", which implied a parent can't use Report Harmful Content for a child under 13. Report Harmful Content's own page: it can't take information from children under 13, who should \"ask your parent or guardian to complete the following form on your behalf\"; UK residents only: https://reportharmfulcontent.com/advice/what-to-remember-when-reporting-to-us/ (read 25 Dec). Practice check A19 F2. Shown only when the worries-rhc group is open; closed, the page reads as before. tests/family-worries-practice-25-dec.test.ts.",
       "scope": "Members' What is worrying your family? page, UK. Child-safety wording: Ben signs it after Astra.",
       "owner": "KW-352/worries-rhc",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3997",
+      "wording": "Your saved choices changed after this preview opened. Restoring replaces them as they are now. Press Replace saved choices again to go ahead.",
+      "sources": [
+        "components/MemberHousehold.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/MemberHousehold.tsx (changedSincePreview): Replace saved choices compares what is saved now with what was saved when the adult last confirmed, and asks again if it differs. Astra A08 J06-2 (26 Dec). Closed: the preview closes with \"Preview closed.\" and nothing is replaced. tests/household/restore-recheck.test.tsx.",
+      "scope": "Member household page. Adult-held; local record only.",
+      "owner": "KW-352/restore-recheck",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-3998",
+      "wording": "Your existing first-phone answers and dated steps were kept. The other saved choices were restored from your file.",
+      "sources": [
+        "components/MemberHousehold.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/MemberHousehold.tsx (restoredMessage): after a restore while this device keeps first-phone answers, lib/member/browser.ts restoreBackup leaves them and their steps as stored. Words from Astra A08 J06-3 (26 Dec). Closed: \"Household choices restored in this browser.\" tests/household/restore-recheck.test.tsx.",
+      "scope": "Member household page. Adult-held; local record only.",
+      "owner": "KW-352/restore-kept",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-305",
+      "wording": "Find official help",
+      "sources": [
+        "app/library/layout.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "app/library/layout.tsx: the link to /emergency after the 999 line, Astra B01 J01-2's words. Group library-999; closed, the earlier band shows. tests/household/astra-26-dec.test.tsx.",
+      "scope": "Every member library page (/library/**). Adult-held.",
+      "owner": "KW-352/library-999",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-306",
+      "wording": "The event is called ‘Household recheck’ or ‘Household review’. Anyone who can see your calendar may see the event and date.",
+      "sources": [
+        "components/household/LearnRow.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "privacy",
+      "evidence": "components/household/LearnRow.tsx (CALENDAR_WORDS.note), before any calendar download in What's due this week. features/calendar-reminders/logic.ts writes only SUMMARY (Household recheck or Household review) and the date. Astra B01 J01-12 (26 Dec), Astra's words. Group calendar-words, which w3-due needs; closed, as before. tests/household/astra-26-dec.test.tsx.",
+      "scope": "Member dashboard calendar buttons (/library). Adult-held; local plan dates only.",
+      "owner": "KW-352/calendar-words",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-307",
+      "wording": "Your calendar file is ready. Open it in your calendar app and choose where to save the date.",
+      "sources": [
+        "components/household/LearnRow.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/LearnRow.tsx (CALENDAR_WORDS.done), passed to features/calendar-reminders/ui/button.tsx, shown only when lib/files/output fileDone. Astra B01 J01-12 (26 Dec), Astra's words, in place of \"Nothing was sent anywhere\". Group calendar-words; closed, as before. tests/household/astra-26-dec.test.tsx.",
+      "scope": "Member dashboard calendar buttons (/library). Adult-held; local plan dates only.",
+      "owner": "KW-352/calendar-words",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-308",
+      "wording": "We couldn’t make the calendar file. You can add",
+      "sources": [
+        "components/household/LearnRow.tsx"
+      ],
+      "surfaces": [
+        "/library"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/LearnRow.tsx (CALENDAR_WORDS.failed): the date in full, then \"to your calendar yourself.\" Astra B01 J01-13 (26 Dec), Astra's words. Group calendar-words; closed, as before. tests/household/astra-26-dec.test.tsx.",
+      "scope": "Member dashboard calendar buttons (/library). Adult-held; local plan dates only.",
+      "owner": "KW-352/calendar-words",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "to your calendar yourself."
+      ]
+    },
+    {
+      "id": "CLM-422-309",
+      "wording": "Any Something’s happened records, including dates and reference numbers. These are left out of the plan download.",
+      "sources": [
+        "components/MemberHousehold.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "components/MemberHousehold.tsx: listed in the Clear everything dialog whether or not any record is kept, so opening the dialog never shows that one was. clearRest deletes them and reports a failure. Astra B03 J03-10 (26 Dec), Astra's words. Group clear-words; closed, the line shows only when records exist, as before. tests/household/astra-26-dec.test.tsx.",
+      "scope": "Member household page. Adult-held; local record only.",
+      "owner": "KW-352/clear-words",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-310",
+      "wording": "This file has no household map. Restoring it will remove the map and completed steps saved here.",
+      "sources": [
+        "components/MemberHousehold.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/MemberHousehold.tsx (noMapLine): in the restore preview when the file has no household map and this browser has one; lib/member/browser.ts restoreBackup replaces the saved slices with the file's. Astra B03 J03-5 (26 Dec), Astra's words. Group restore-no-map; closed, no line. tests/household/astra-26-dec.test.tsx.",
+      "scope": "Member household page. Adult-held; local record only.",
+      "owner": "KW-352/restore-no-map",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-311",
+      "wording": "Call 999 now if anyone is in immediate danger, a crime is happening now, or someone is seriously hurt or dangerously ill. Tell them where you are. Follow their instructions.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Withdrawn 27 Dec when the B46/B47 carer fixes were joined: the brief leads with Ben's signed 999 line (CLM-421-001, URGENT_LINE.signed) word for word instead, under the heading Emergency (CLM-422-258). Astra B04 J04-1 (26 Dec). components/household/CarerBrief.tsx (CARER_SAFETY); tests/household/carer-homes.test.tsx. Group carer-safety, which w3-carer and w3-two-homes need; closed, the brief stays closed as before. Astra's words; the first instruction under the title, before any routine or call-back line. Emergency and safeguarding wording: flagged for Ben's page.",
+      "scope": "Adult-held carer brief, on screen or printed on its own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/carer-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-312",
+      "wording": "Unexpected calls and messages",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra B04 J04-2, J04-7 (26 Dec). components/household/CarerBrief.tsx (CARER_SAFETY); tests/household/carer-homes.test.tsx. Group carer-safety, which w3-carer and w3-two-homes need; closed, the brief stays closed as before. The heading replaces \"Family code word\": whether a word exists is no longer printed.",
+      "scope": "Adult-held carer brief, on screen or printed on its own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/carer-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-313",
+      "wording": "If someone may be in immediate danger, call 999 yourself. For any other unusual request, hang up or stop replying. Don’t send money or give out details. Check with an adult you trust using a number you already know is theirs.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra B04 J04-2 (26 Dec). components/household/CarerBrief.tsx (CARER_SAFETY); tests/household/carer-homes.test.tsx. Group carer-safety, which w3-carer and w3-two-homes need; closed, the brief stays closed as before. Astra's words, with \"a safe adult\" written as \"an adult you trust\" (the word rule). Emergency and safeguarding wording: flagged for Ben's page.",
+      "scope": "Adult-held carer brief, on screen or printed on its own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/carer-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-314",
+      "wording": "If a child tells you something worrying, listen. Say ‘You did the right thing telling me. It isn’t your fault. I need to tell someone who can help.’ Don’t promise to keep it secret. Don’t contact anyone who may be involved. Get help straight away, even if you can reach a parent.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra B04 J04-3 (26 Dec). components/household/CarerBrief.tsx (CARER_SAFETY); tests/household/carer-homes.test.tsx. Group carer-safety, which w3-carer and w3-two-homes need; closed, the brief stays closed as before. Astra's words, without \"or make things less safe\" (the word rule). Emergency and safeguarding wording: flagged for Ben's page.",
+      "scope": "Adult-held carer brief, on screen or printed on its own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/carer-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-315",
+      "wording": "Call 999 if anyone is in immediate danger, a crime is happening now, or someone is seriously hurt or dangerously ill. For other concerns about a child’s safety, don’t wait for a helpline to open. Call the police on 101, or contact children’s social services where the child lives. In Northern Ireland, that’s the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 wherever this sheet says 101.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra B04 J04-4 (26 Dec). components/household/CarerBrief.tsx (CARER_SAFETY); tests/household/carer-homes.test.tsx. Group carer-safety, which w3-carer and w3-two-homes need; closed, the brief stays closed as before. Copied word for word from emergency-pages/practice-fixes/chosen-words-2026-12-26.md (part 11, children's services at night). Replaces CLM-7434. Reworded 28 Dec: Astra R40 J01-9's opening words, so the 999 line matches the sheet's first line (CLM-422-311) and a crime happening now is never sent to 101; then the paper form of the shared Northern Ireland 101 line, word for word from astra-batches/rolling/shared-words.md item 4 (Astra R39 J01-2, W3.13). Only 028 9065 0222 is a link (tel:). Emergency and safeguarding wording: flagged for Ben's page.",
+      "scope": "Adult-held carer brief, on screen or printed on its own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/carer-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-316",
+      "wording": "Don’t open, save, screenshot, copy, download or forward a nude or sexual image or video of an under-18, and don’t ask a child to show or resend it.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra B04 J04-5 (26 Dec). components/household/CarerBrief.tsx (CARER_SAFETY); tests/household/carer-homes.test.tsx. Group carer-safety, which w3-carer and w3-two-homes need; closed, the brief stays closed as before. Copied word for word from emergency-pages/practice-fixes/chosen-words-2026-12-26.md (part 5, the warning Ben signs again). Replaces CLM-7435. Emergency and safeguarding wording: flagged for Ben's page.",
+      "scope": "Adult-held carer brief, on screen or printed on its own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/carer-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-318",
+      "wording": "The brief leaves out personal names, personal phone numbers and the code word. Check what it shows before printing. Keep it private and collect it afterwards.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "Astra B04 J04-8 (26 Dec). components/household/CarerBrief.tsx (CARER_SAFETY); tests/household/carer-homes.test.tsx. Group carer-safety, which w3-carer and w3-two-homes need; closed, the brief stays closed as before. Astra's words, on screen only. Replaces CLM-7400.",
+      "scope": "Adult-held carer brief, on screen or printed on its own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/carer-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Back to the map",
+        "Print the brief",
+        "Print the list"
+      ]
+    },
+    {
+      "id": "CLM-422-319",
+      "wording": "Before you leave, agree who the carer can contact and how. Check they know where they are in case they need 999.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra B04 J04-6 (26 Dec). components/household/CarerBrief.tsx (CARER_SAFETY); tests/household/carer-homes.test.tsx. Group carer-safety, which w3-carer and w3-two-homes need; closed, the brief stays closed as before. Astra's words, on screen only. Who to ask now lists only the adult who printed it, with space to write others by hand (lib/household/carer.ts): being on the map says nothing about whether an adult is one to call. Emergency and safeguarding wording: flagged for Ben's page.",
+      "scope": "Adult-held carer brief, on screen or printed on its own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/carer-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-320",
+      "wording": "No devices listed for this child.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra B04 J04-8 (26 Dec). components/household/CarerBrief.tsx (CARER_SAFETY); tests/household/carer-homes.test.tsx. Group carer-safety, which w3-carer and w3-two-homes need; closed, the brief stays closed as before. Astra's words, in place of CLM-7407's \"No devices on our map.\", which was wrong when another child has devices. Fixed part reworded 28 Dec: \"Phone stays overnight in\" in place of \"Phone charges overnight in\" (London Fire Brigade; Astra R39 J01-3, W3.26, and R40 J01-10). The brief and the shared rules show only with this group, so the charging words never show.",
+      "scope": "Adult-held carer brief, on screen or printed on its own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/carer-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Phone-free places",
+        "The children",
+        "Our child",
+        "Age",
+        "Devices:",
+        "Phone stays overnight in"
+      ]
+    },
+    {
+      "id": "CLM-422-321",
+      "wording": "Choose a printer you trust. Check who can see the printout or any saved copy.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "Astra B04 J04-10 (26 Dec). components/household/CarerBrief.tsx (CARER_SAFETY); tests/household/carer-homes.test.tsx. Group carer-safety, which w3-carer and w3-two-homes need; closed, the brief stays closed as before. Astra's words, on screen only, in the brief and the shared rules. Replaces CLM-7426 (\"Printing this sends nothing to anyone\"): a printer can use a network queue.",
+      "scope": "Adult-held carer brief, on screen or printed on its own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/carer-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-322",
+      "wording": "These are the phone rules shown on our map.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra B04 J04-11 (26 Dec). components/household/CarerBrief.tsx (CARER_SAFETY); tests/household/carer-homes.test.tsx. Group carer-safety, which w3-carer and w3-two-homes need; closed, the brief stays closed as before. Astra's words. Replaces CLM-7403, which said the family agreed them even when none were set.",
+      "scope": "Adult-held carer brief, on screen or printed on its own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/carer-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-323",
+      "wording": "Tonight’s phone time isn’t shown here. Check it with the adult before they leave.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra B04 J04-11, B05 J05-24 (26 Dec). components/household/CarerBrief.tsx (CARER_SAFETY); tests/household/carer-homes.test.tsx. Group carer-safety, which w3-carer and w3-two-homes need; closed, the brief stays closed as before. Astra's words, whenever no time shows: none agreed, or the times wording (group times) still closed. Replaces CLM-7405 and 7406.",
+      "scope": "Adult-held carer brief, on screen or printed on its own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/carer-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Tonight",
+        "Phones away by"
+      ]
+    },
+    {
+      "id": "CLM-422-324",
+      "wording": "If tomorrow is a school day, phones stay away until",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra B04 J04-12 (26 Dec). components/household/CarerBrief.tsx (CARER_SAFETY); tests/household/carer-homes.test.tsx. Group carer-safety, which w3-carer and w3-two-homes need; closed, the brief stays closed as before. Astra's words, then the agreed morning time; shown whenever a morning time is agreed, not from a weekday guess. The kicker adds tonight's date.",
+      "scope": "Adult-held carer brief, on screen or printed on its own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/carer-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-325",
+      "wording": "Print a brief for a babysitter, grandparent or carer using the choices on your map.",
+      "sources": [
+        "components/household/MapHome.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra B04 J04-13 (26 Dec). components/household/CarerBrief.tsx (CARER_SAFETY); tests/household/carer-homes.test.tsx. Group carer-safety, which w3-carer and w3-two-homes need; closed, the brief stays closed as before. Astra's words, on the household page above Open the carer brief. Replaces CLM-7428: \"one-page\" is not checked for the fullest household.",
+      "scope": "Adult-held carer brief, on screen or printed on its own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/carer-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Carers and other homes",
+        "Open the carer brief",
+        "Homes"
+      ]
+    },
+    {
+      "id": "CLM-422-255",
+      "wording": "If you’re under 19, you can call Childline free, any time, on 0800 1111, or chat at childline.org.uk.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/CarerBrief.tsx (CARER_SAFETY) and tests/household/carer-homes.test.tsx, carer-picks.test.tsx (Astra B46, B47, 26 Dec). Group carer-safety, which w3-carer and w3-two-homes need; closed, the brief stays closed as before. Child-safety wording: the shared Childline line, word for word (emergency-pages chosen words, helpline list), for a carer under 19, after the picture lines (B47 J14-B4). Flagged for Ben's page.",
+      "scope": "Adult-held carer brief, on screen or printed on its own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/carer-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-258",
+      "wording": "Tick only the adults the carer can contact tonight, and the children they’re looking after. Your ticks aren’t saved.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "components/household/CarerBrief.tsx (CARER_SAFETY) and tests/household/carer-homes.test.tsx, carer-picks.test.tsx (Astra B46, B47, 26 Dec). Group carer-safety, which w3-carer and w3-two-homes need; closed, the brief stays closed as before. Who goes on tonight's sheet (B46 J13-B4, J13-B5, B47 J14-B6): only the printing adult is ticked at first and no child; the ticks are React state only (no storage key) and never printed. lib/household/carer.ts defaultPicks. \"Emergency\" is the heading over Ben's signed 999 line (CLM-421-001), first on the sheet (B46 J13-B1, B47 J14-B2).",
+      "scope": "Adult-held carer brief, on screen or printed on its own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/carer-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Who goes on the sheet",
+        "Call first",
+        "Backup adult, if available",
+        "Emergency"
+      ]
+    },
+    {
+      "id": "CLM-422-406",
+      "wording": "Tonight’s carer brief",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "The carer brief's heading when no child is ticked for tonight (Astra R40 J01-15): the heading follows the children ticked, not every child on the map, and never implies a child is in the carer's care when none is ticked. components/household/CarerBrief.tsx (CARER_SAFETY.noChildTitle, briefTitle); tests/household/carer-picks.test.tsx. Group carer-safety, which w3-carer and w3-two-homes need; closed, the brief stays closed as before.",
+      "scope": "Adult-held carer brief, on screen or printed on its own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/carer-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-326",
+      "wording": "Open the rules to discuss",
+      "sources": [
+        "components/household/MapHome.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra B04 J04-9 (26 Dec), Astra's words: the household page's button. components/household/MapHome.tsx. Group two-homes-safety, which w3-two-homes needs; closed, the view stays closed. tests/household/carer-homes.test.tsx.",
+      "scope": "Adult-held shared rules for a child who also lives in another home. Fixed map choices only.",
+      "owner": "KW-352/two-homes-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-327",
+      "wording": "What we could agree across both homes",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra B04 J04-9 (26 Dec), Astra's words: the view's heading, in place of CLM-7416. One adult's map is not an agreement between homes. tests/household/carer-homes.test.tsx.",
+      "scope": "Adult-held shared rules for a child who also lives in another home. Fixed map choices only.",
+      "owner": "KW-352/two-homes-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-328",
+      "wording": "Rules to discuss",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra B04 J04-9 (26 Dec), Astra's words: the view's kicker. tests/household/carer-homes.test.tsx.",
+      "scope": "Adult-held shared rules for a child who also lives in another home. Fixed map choices only.",
+      "owner": "KW-352/two-homes-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-329",
+      "wording": "These are the choices on this map. Share them only if you can do that without risk. Follow any arrangements already in place for contact and handovers.",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra B04 J04-9 (26 Dec): Astra's words, with \"only if it is safe\" written as \"only if you can do that without risk\" (the word rule; the phrase is from the shared words, part 5). Replaces CLM-7417, 7418 and 7419, which told the adult to go through the rules at handover. Emergency and safeguarding wording: flagged for Ben's page. tests/household/carer-homes.test.tsx.",
+      "scope": "Adult-held shared rules for a child who also lives in another home. Fixed map choices only.",
+      "owner": "KW-352/two-homes-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-330",
+      "wording": "This course relates to a programme in your household plan.",
+      "sources": [
+        "components/household/NextLesson.tsx"
+      ],
+      "surfaces": [
+        "/library/courses"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra B04 J04-16 (26 Dec), Astra's words: lib/academy/course-fallback.ts matches a programme and a person, not one lesson to one step. Replaces CLM-7604. Group lesson-words, which w3-lesson needs. tests/household/learn.test.tsx.",
+      "scope": "Top of Learn (/library/courses). Adult-held; fixed choices only.",
+      "owner": "KW-352/lesson-words",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Suggested next lesson",
+        "Open the lesson",
+        "about",
+        "min"
+      ]
+    },
+    {
+      "id": "CLM-422-331",
+      "wording": "This course relates to a device, app or AI tool on your map.",
+      "sources": [
+        "components/household/NextLesson.tsx"
+      ],
+      "surfaces": [
+        "/library/courses"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra B04 J04-17 (26 Dec), Astra's words: an AI tool alone gives this reason. Replaces CLM-7605. tests/household/learn.test.tsx.",
+      "scope": "Top of Learn (/library/courses). Adult-held; fixed choices only.",
+      "owner": "KW-352/lesson-words",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-332",
+      "wording": "This is the first unfinished lesson in a course you’ve started here.",
+      "sources": [
+        "components/household/NextLesson.tsx"
+      ],
+      "surfaces": [
+        "/library/courses"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra B04 J04-18 (26 Dec), Astra's words: the pick is the first lesson not marked done in this browser, which may come before one already done. Replaces CLM-7606. tests/household/learn.test.tsx.",
+      "scope": "Top of Learn (/library/courses). Adult-held; fixed choices only.",
+      "owner": "KW-352/lesson-words",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-333",
+      "wording": "This lesson is for adults managing the family plan.",
+      "sources": [
+        "components/household/NextLesson.tsx"
+      ],
+      "surfaces": [
+        "/library/courses"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra B04 J04-19 (26 Dec), Astra's words: no duration is known for a parent course, so no \"short\". Replaces CLM-7608. tests/household/learn.test.tsx.",
+      "scope": "Top of Learn (/library/courses). Adult-held; fixed choices only.",
+      "owner": "KW-352/lesson-words",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-334",
+      "wording": "Each course has three practical lessons. Where a tool is available, you’ll find a link in the course.",
+      "sources": [
+        "app/library/courses/page.tsx"
+      ],
+      "surfaces": [
+        "/library/courses"
+      ],
+      "kind": "boundary",
+      "evidence": "Astra B04 J04-19 (26 Dec), Astra's words: components/MemberCourse.tsx shows Open the linked tool only when that tool is served, and every shown course has three lessons (lib/member/data/courses.json). Group lesson-words; closed, the earlier line. tests/household/learn.test.tsx.",
+      "scope": "Member courses page. Adult-held.",
+      "owner": "KW-352/lesson-words",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
@@ -44163,7 +44822,7 @@
       "evidence": "Shown only when the browser had no saved choices when the restore preview opened and has some now (another tab or window), so a restore never replaces newer choices without a second press. Opus review 22 Dec.",
       "scope": "Safari storage notes for signed-in members; shown only once the whole \"storage\" group is approved. Adult-held.",
       "owner": "KW-352/storage",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "WebKit changes the seven-day rule, the cookie changes, or the wording or behaviour changes.",
       "fixedParts": []
     },
@@ -44607,7 +45266,7 @@
       "evidence": "lib/academy/next-lesson.ts, lib/academy/course-fallback.ts and tests/household/learn.test.tsx. Fixed reasons only; no names; academy pages appear only when switched on.",
       "scope": "Top of Learn (/library/courses), off Today since 22 Dec, and academy practice. Adult-held; local plan dates and fixed choices only.",
       "owner": "KW-352/w3-learn",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Suggested next lesson",
@@ -44629,7 +45288,7 @@
       "evidence": "lib/academy/next-lesson.ts, lib/academy/course-fallback.ts and tests/household/learn.test.tsx. Fixed reasons only; no names; academy pages appear only when switched on.",
       "scope": "Top of Learn (/library/courses), off Today since 22 Dec, and academy practice. Adult-held; local plan dates and fixed choices only.",
       "owner": "KW-352/w3-learn",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -44645,7 +45304,7 @@
       "evidence": "lib/academy/next-lesson.ts, lib/academy/course-fallback.ts and tests/household/learn.test.tsx. Fixed reasons only; no names; academy pages appear only when switched on.",
       "scope": "Top of Learn (/library/courses), off Today since 22 Dec, and academy practice. Adult-held; local plan dates and fixed choices only.",
       "owner": "KW-352/w3-learn",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -44677,7 +45336,7 @@
       "evidence": "lib/academy/next-lesson.ts, lib/academy/course-fallback.ts and tests/household/learn.test.tsx. Fixed reasons only; no names; academy pages appear only when switched on.",
       "scope": "Top of Learn (/library/courses), off Today since 22 Dec, and academy practice. Adult-held; local plan dates and fixed choices only.",
       "owner": "KW-352/w3-learn",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -44859,9 +45518,7 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "editor": "Ben",
       "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
@@ -44920,7 +45577,7 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -44952,7 +45609,7 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Tonight",
@@ -44974,7 +45631,7 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -44990,7 +45647,7 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Phone-free places",
@@ -45014,7 +45671,7 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Family code word"
@@ -45033,7 +45690,7 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -45049,7 +45706,7 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -45065,7 +45722,7 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -45081,7 +45738,7 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -45116,9 +45773,7 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "editor": "Ben",
       "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
@@ -45136,9 +45791,7 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "editor": "Ben",
       "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
@@ -45156,7 +45809,7 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Shared rules for both homes"
@@ -45175,7 +45828,7 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -45191,7 +45844,7 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -45207,7 +45860,7 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -45330,9 +45983,7 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "editor": "Ben",
       "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
@@ -45371,7 +46022,7 @@
       "evidence": "components/household/MapHome.tsx and tests/household/carer-homes.test.tsx. Check held and approved states.",
       "scope": "Household page entry for the carer brief and the two-homes view. Adult-held.",
       "owner": "KW-352/w3-homes",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
         "Carers and other homes",
@@ -45476,9 +46127,7 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "editor": "Ben",
       "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
@@ -45496,9 +46145,7 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "editor": "Ben",
       "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
@@ -45516,9 +46163,7 @@
       "evidence": "lib/household/carer.ts and tests/household/carer-homes.test.tsx. Check the print view, one child and several children.",
       "scope": "Adult-held carer brief and shared rules for both homes, printed on their own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/w3-homes",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "editor": "Ben",
       "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
@@ -48890,6 +49535,318 @@
       ]
     },
     {
+      "id": "CLM-422-351",
+      "wording": "Scammers may rush you. Knowing who to call first gives everyone a reason to slow down.",
+      "sources": [
+        "lib/household/plan-safety-copy.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "\"Choose who you check with\" (personActions checks:). First sentence Astra B38 J04-I7 in place of the unverified \"Most scams push for speed.\"; second sentence unchanged. lib/household/plan.ts. Group plan-safety, closed: the plan reads exactly as before. tests/household/plan-safety.test.ts.",
+      "scope": "Member dashboard and household page, household plan steps. Fixed words only.",
+      "owner": "KW-352/plan-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-352",
+      "wording": "Agree the rule: an urgent request for money waits until you have spoken to them.",
+      "sources": [
+        "lib/household/plan-safety-copy.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "\"Choose who you check with\". The old rule without \"codes or passwords\", which implied a code could be given once someone had been asked (Astra B38 J04-B3). lib/household/plan.ts. Group plan-safety, closed: the plan reads exactly as before. tests/household/plan-safety.test.ts.",
+      "scope": "Member dashboard and household page, household plan steps. Fixed words only.",
+      "owner": "KW-352/plan-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-353",
+      "wording": "Never give a caller or sender your password, PIN or one-time security code. Check requests for money independently, even if the caller knows your family code word.",
+      "sources": [
+        "lib/household/plan-safety-copy.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "\"Choose who you check with\". Astra B38 J04-B3 proposed words, word for word. lib/household/plan.ts. Group plan-safety, closed: the plan reads exactly as before. tests/household/plan-safety.test.ts.",
+      "scope": "Member dashboard and household page, household plan steps. Fixed words only.",
+      "owner": "KW-352/plan-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-354",
+      "wording": "Check which account and controls this device actually uses.",
+      "sources": [
+        "lib/household/plan-safety-copy.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "\"Note which account ... devices sign in with\". Astra B38 J04-B15 proposed words, in place of \"Windows uses a Microsoft account.\" (Windows also supports local accounts). lib/household/plan.ts. Group plan-safety, closed: the plan reads exactly as before. tests/household/plan-safety.test.ts.",
+      "scope": "Member dashboard and household page, household plan steps. Fixed words only.",
+      "owner": "KW-352/plan-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-355",
+      "wording": "The account owner should check this privately.",
+      "sources": [
+        "lib/household/plan-safety-copy.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Account recovery steps (accountSteps). Astra B38 J04-B6 proposed words: the owner checks privately (coercion and misuse). lib/household/plan.ts. Group plan-safety, closed: the plan reads exactly as before. tests/household/plan-safety.test.ts.",
+      "scope": "Member dashboard and household page, household plan steps. Fixed words only.",
+      "owner": "KW-352/plan-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-356",
+      "wording": "Check which account this device uses. Make sure you have a way to get back in without this phone. Add and verify a replacement before removing an old recovery method.",
+      "sources": [
+        "lib/household/plan-safety-copy.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Account recovery steps. Astra B38 J04-B6 proposed words, in place of Microsoft's \"Remove any that are out of date.\"; also added for Apple. Reworded 28 Dec to Astra R40 J01-12's words: Apple also uses trusted devices and recovery contacts, and Microsoft can make you wait 30 days. Follows the shared abuse question (CLM-422-401; Astra R39 J01-1, W2.7). lib/household/plan.ts. Group plan-safety; closed, the recovery steps show without either \"Remove any\" step (R40 J01-11). tests/household/plan-safety.test.ts.",
+      "scope": "Member dashboard and household page, household plan steps. Fixed words only.",
+      "owner": "KW-352/plan-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-357",
+      "wording": "If you find details you didn’t add, follow the provider’s compromised-account instructions.",
+      "sources": [
+        "lib/household/plan-safety-copy.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Account recovery steps. Astra B38 J04-B6 proposed words, in place of Google's \"Remove any you no longer recognise.\" lib/household/plan.ts. Group plan-safety, closed: the plan reads exactly as before. tests/household/plan-safety.test.ts.",
+      "scope": "Member dashboard and household page, household plan steps. Fixed words only.",
+      "owner": "KW-352/plan-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-358",
+      "wording": "If a call says it’s your bank, hang up.",
+      "sources": [
+        "lib/household/plan-safety-copy.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "The bank-call rule. The plan's existing first words; Ben's signed landline line (CLM-3635) and the approved bank line with 159 (CLM-8309) follow as plain text, in that order (Astra B38 J04-B4). lib/household/plan.ts. Group plan-safety, closed: the plan reads exactly as before. tests/household/plan-safety.test.ts.",
+      "scope": "Member dashboard and household page, household plan steps. Fixed words only.",
+      "owner": "KW-352/plan-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-359",
+      "wording": "Scammers may rush you. Practise pausing and checking independently.",
+      "sources": [
+        "lib/household/plan-safety-copy.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "The code word and family-calls actions. Astra B38 J04-I7 proposed words, in place of the unverified \"makes a fake easy to check\" and \"make a copied voice easy to check\". lib/household/plan.ts. Group plan-safety, closed: the plan reads exactly as before. tests/household/plan-safety.test.ts.",
+      "scope": "Member dashboard and household page, household plan steps. Fixed words only.",
+      "owner": "KW-352/plan-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-360",
+      "wording": "Otherwise, if money or bank details may be at risk, call your bank now. Secure affected accounts. Report what happened. You don’t need to collect evidence first.",
+      "sources": [
+        "lib/household/plan-safety-copy.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "\"Read the first-hour steps once\". Astra B38 J04-B5 proposed words, after the signed 999 line (CLM-421-001), in place of \"you'll know the order: bank, accounts, evidence, report\". Leaves out Astra's image line: this action is about scams. Reworded 28 Dec to Astra R39 J01-1's bank continuation (W2.11), word for word: it follows the signed 999 line and the shared abuse question (CLM-422-401). These words are Astra's, not in shared-words.md: flagged. Emergency wording: flagged for Ben's page. lib/household/plan.ts. Group plan-safety, closed: the plan reads exactly as before. tests/household/plan-safety.test.ts.",
+      "scope": "Member dashboard and household page, household plan steps. Fixed words only.",
+      "owner": "KW-352/plan-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-401",
+      "wording": "Could someone who hurts or controls you be watching this device or your accounts? If you’re afraid of them, don’t change anything yet. Use a device they can’t check and get domestic abuse advice first.",
+      "sources": [
+        "lib/household/plan-safety-copy.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "The shared abuse question, word for word from astra-batches/rolling/shared-words.md item 1 (27 Dec), for Astra R39 J01-1 (W2.7, W2.11): first in the account recovery check, and in \"Read the first-hour steps once\" after the signed 999 line (CLM-421-001) and before the bank line (CLM-422-360). The shared line is used in place of Astra's own proposal, as the shared words say. lib/household/plan-safety-copy.ts (watched), lib/household/plan.ts. Group plan-safety; closed, nothing shows. tests/household/plan-safety.test.ts. Emergency and domestic abuse wording: flagged for Ben's page.",
+      "scope": "Member dashboard and household page, household plan steps. Fixed words only.",
+      "owner": "KW-352/plan-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-402",
+      "wording": "On the iPhone or iPad, open Settings, tap the name at the top, then Sign-In & Security, then Two-Factor Authentication.",
+      "sources": [
+        "lib/household/plan-safety-copy.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Account recovery steps, Apple. Astra R40 J01-12: Apple lists trusted phone numbers under Two-Factor Authentication (support.apple.com/en-gb/122621). lib/household/plan-safety-copy.ts (appleWhere), lib/household/plan.ts. Group plan-safety; closed, the earlier path. tests/household/plan-safety.test.ts.",
+      "scope": "Member dashboard and household page, household plan steps. Fixed words only.",
+      "owner": "KW-352/plan-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-403",
+      "wording": "Sign in at myaccount.google.com and choose Security & sign-in.",
+      "sources": [
+        "lib/household/plan-safety-copy.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Account recovery steps, Google. Astra R40 J01-12: Google now calls the section Security & sign-in (support.google.com/accounts/answer/183723). lib/household/plan-safety-copy.ts (googleWhere), lib/household/plan.ts. Group plan-safety; closed, the earlier path. tests/household/plan-safety.test.ts.",
+      "scope": "Member dashboard and household page, household plan steps. Fixed words only.",
+      "owner": "KW-352/plan-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-404",
+      "wording": "If a phone is lost or an account is taken over, you’ll need another way to get back in.",
+      "sources": [
+        "lib/household/plan-safety-copy.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Why the account recovery check matters. Astra R40 J01-12: a recovery phone and email are not how every account is recovered (Apple trusted devices and recovery contacts; Microsoft's 30-day wait). In place of \"the recovery phone and email are how you get it back\". lib/household/plan-safety-copy.ts (recoveryWhy), lib/household/plan.ts. Group plan-safety; closed, as before. tests/household/plan-safety.test.ts.",
+      "scope": "Member dashboard and household page, household plan steps. Fixed words only.",
+      "owner": "KW-352/plan-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-405",
+      "wording": "Many providers offer filters for devices using your home broadband. Check mobile data separately. The router’s admin password is often left as it came.",
+      "sources": [
+        "lib/household/plan-safety-copy.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "\"Check the home broadband router\". Astra R40 J01-14's words (BT, NSPCC: home broadband filters don't cover a phone on mobile data), in place of \"filters that cover every device at home\", then the line's existing second half. lib/household/plan-safety-copy.ts (router), lib/household/plan.ts. Group plan-safety; closed, as before. tests/household/plan-safety.test.ts.",
+      "scope": "Member dashboard and household page, household plan steps. Fixed words only.",
+      "owner": "KW-352/plan-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-361",
+      "wording": "Where the phone stays overnight",
+      "sources": [
+        "components/household/MapHome.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "London Fire Brigade advises not leaving phones charging overnight; the first-phone steps, pack and programmes now say where the phone stays overnight (review thread, Astra J02-41, 27 Dec). The saved field (charge) is unchanged. The same words go in lib/household/plan.ts (the bedtime action title). Shown only when group overnight-place is open; closed (Astra R39 J01-3, R40 J01-10), nothing about the place shows on the household page and the bedtime action uses its existing record name, \"Check the bedtime schedule on <whose> phone\": the charging words never show. The carer brief's \"Phone stays overnight in\" is CLM-422-320 (carer-safety), which both sheets need.",
+      "scope": "Member household page and carer brief. Adult-held; local record only.",
+      "owner": "KW-352/overnight-place",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "lines": [
+        "Phone away at <time> on school nights, overnight in <place>",
+        "Phone stays overnight in <place>.",
+        "Where will the phone stay overnight?"
+      ],
+      "fixedParts": [
+        "Where the phone stays overnight",
+        "overnight in"
+      ]
+    },
+    {
+      "id": "CLM-422-407",
+      "wording": "Agree where it stays overnight. Outside the bedroom is easiest to keep to.",
+      "sources": [
+        "lib/programmes/catalogue.ts"
+      ],
+      "surfaces": [
+        "/library/programmes"
+      ],
+      "kind": "boundary",
+      "evidence": "London Fire Brigade advises against leaving phones charging overnight (Astra R40 J01-10, 28 Dec; review on b-join2). Programmes, the family controls step, in place of \"Agree where it charges overnight. Outside the bedroom is easiest to keep to.\". lib/programmes/catalogue.ts (OVERNIGHT). Group overnight-place; closed, the step shows no line about where the phone goes overnight and nothing about charging. tests/household/astra-r40.test.tsx.",
+      "scope": "Member household programmes, adult-held. Fixed words only.",
+      "owner": "KW-352/overnight-place",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-408",
+      "wording": "Choose a time phones go quiet, and where they stay overnight.",
+      "sources": [
+        "lib/programmes/catalogue.ts"
+      ],
+      "surfaces": [
+        "/library/programmes"
+      ],
+      "kind": "boundary",
+      "evidence": "London Fire Brigade advises against leaving phones charging overnight (Astra R40 J01-10, 28 Dec; review on b-join2). Programmes, Set quiet hours for school nights step, in place of \"Choose a time phones go quiet, and where they charge overnight.\". lib/programmes/catalogue.ts (OVERNIGHT). Group overnight-place; closed, the step shows no line about where the phone goes overnight and nothing about charging. tests/household/astra-r40.test.tsx.",
+      "scope": "Member household programmes, adult-held. Fixed words only.",
+      "owner": "KW-352/overnight-place",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
       "id": "CLM-417-001",
       "wording": "Add the apps your child uses. If we have a guide, it will appear here at the top.",
       "sources": [
@@ -49166,6 +50123,496 @@
       "approvedBy": "Ben",
       "approvedOn": "2026-12-22",
       "withdrawWhen": "The field or wording changes."
+    },
+    {
+      "id": "CLM-422-151",
+      "wording": "If anyone is in immediate danger or someone is threatening violence, call 999 now. Otherwise, if a call worries you, hang up.",
+      "lines": ["If anyone is in immediate danger or someone is threatening violence, call 999 now. Otherwise, if a call worries you, hang up.","Call the person on a number you already know."],
+      "sources": ["lib/free-tools/code-word-fixes.ts"],
+      "surfaces": ["/code-word"],
+      "kind": "boundary",
+      "evidence": "Astra R39 J01-4 (W6.1), her words exactly, split in two: Ben's landline line (CLM-3635) goes between \"hang up.\" and \"Call the person on a number you already know.\", so the landline check comes before the callback (Astra R41 J01-8; fresh reader on b-join2). Ben's signed 999 line (CLM-421-001) first, in bold. Police.uk fraud reporting puts immediate danger and threatened violence first. Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line. Read 28 Dec 2026.",
+      "scope": "Box above step 1. Held.",
+      "owner": "KW-tools/code-word",
+      "status": "pending-ben",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-422-152",
+      "wording": "Already sent money or shared details?",
+      "lines": ["Already sent money or shared details?","Get help now"],
+      "sources": ["lib/free-tools/code-word-fixes.ts"],
+      "surfaces": ["/code-word"],
+      "kind": "boundary",
+      "evidence": "Astra B35 J01-B1, her proposed words. \"Get help now\" links to /first-hour. Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word, which shows its earlier words until Ben signs every line. Read 26 Dec 2026.",
+      "scope": "Box above step 1, link to /first-hour. Held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-422-153",
+      "wording": "Hang up first.",
+      "lines": ["Hang up first.","Call the number you already know. You can ask for the word on that call. Never give it away."],
+      "sources": ["lib/free-tools/code-word-fixes.ts"],
+      "surfaces": ["/code-word"],
+      "kind": "boundary",
+      "evidence": "Astra B35 J01-B2, her proposed words. Replaces \"Ask, never offer: if a call worries you, ask them for the word.\" on the page and \"Hang up. Ask for our word if you like\" on the fridge card. Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word, which shows its earlier words until Ben signs every line. Read 26 Dec 2026.",
+      "scope": "Step 1 and the fridge card. Held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-422-154",
+      "wording": "Choose words everyone can remember and practise saying them.",
+      "sources": ["lib/free-tools/code-word-fixes.ts"],
+      "surfaces": ["/code-word"],
+      "kind": "sources",
+      "evidence": "Astra B36 J02-B12, her proposed words. Replaces the unsupported \"Easy to remember when you're frightened.\" Held: codeWordFixesHeld() keeps it off /code-word, which shows its earlier words until Ben signs every line. Read 26 Dec 2026.",
+      "scope": "Step 1. Held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-422-155",
+      "wording": "Choose it privately, only with people you trust. Different homes can use different words. Change it if someone you don't trust knows it.",
+      "sources": ["lib/free-tools/code-word-fixes.ts"],
+      "surfaces": ["/code-word"],
+      "kind": "boundary",
+      "evidence": "Astra B35 J01-B7, her proposed words, for a home where a family member may not be trustworthy. Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word, which shows its earlier words until Ben signs every line. Read 26 Dec 2026.",
+      "scope": "Step 1. Held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-422-156",
+      "wording": "Hide suggestion",
+      "sources": ["lib/free-tools/code-word-fixes.ts"],
+      "surfaces": ["/code-word"],
+      "kind": "privacy",
+      "evidence": "Astra B35 J01-B7. The button clears the suggested pair from the screen; nothing is saved. Held: codeWordFixesHeld() keeps it off /code-word, which shows its earlier words until Ben signs every line. Read 26 Dec 2026.",
+      "scope": "Step 1 button. Held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-422-157",
+      "wording": "Anyone who sees these cards can see these details. Leave them blank if that could cause trouble. You can practise without printing.",
+      "sources": ["lib/free-tools/code-word-fixes.ts"],
+      "surfaces": ["/code-word"],
+      "kind": "privacy",
+      "evidence": "Astra B35 J01-B8, her proposed words, now before the first box. Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word, which shows its earlier words until Ben signs every line. Read 26 Dec 2026.",
+      "scope": "Step 2, before the backup box. Held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-422-158",
+      "wording": "No answer? Try another person you trust on a number you already have. If you still can't check, don't send money or share details.",
+      "sources": ["lib/free-tools/code-word-fixes.ts"],
+      "surfaces": ["/code-word"],
+      "kind": "boundary",
+      "evidence": "Astra B35 J01-B4, her proposed words, in place of the practice answer's backup assumption. Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word, which shows its earlier words until Ben signs every line. Read 26 Dec 2026.",
+      "scope": "Step 2, the practice answer and both cards. Held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-422-159",
+      "wording": "Check this contact. Add their name and a full phone number, or leave both boxes empty.",
+      "sources": ["lib/free-tools/code-word-fixes.ts"],
+      "surfaces": ["/code-word"],
+      "kind": "boundary",
+      "evidence": "Astra B35 J01-B9, and R41 J01-13: now also shown beside a number nobody could dial (letters, or fewer than 7 or more than 15 digits), so \"a full phone number\" is added. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line. Read 28 Dec 2026.",
+      "scope": "Step 3. Held.",
+      "owner": "KW-tools/code-word",
+      "status": "pending-ben",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-422-160",
+      "wording": "Asked for money, a password, a code or to keep something secret? Stop. Hang up.",
+      "sources": ["lib/free-tools/code-word-fixes.ts"],
+      "surfaces": ["/code-word"],
+      "kind": "boundary",
+      "evidence": "Astra B35 J01-B10 and R41 J01-8: the wallet card names passwords, and its callback now comes after Ben's landline line (CLM-3635), in its own sentence (CLM-422-456). \"Call a number you already know.\" moved there. Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line. Read 28 Dec 2026.",
+      "scope": "Wallet card. Held.",
+      "owner": "KW-tools/code-word",
+      "status": "pending-ben",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-422-161",
+      "wording": "Never tell anyone a password, PIN or one-time login code, even if you recognise them.",
+      "sources": ["lib/free-tools/code-word-fixes.ts"],
+      "surfaces": ["/code-word"],
+      "kind": "boundary",
+      "evidence": "Astra B36 J02-B4, her proposed words. Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word, which shows its earlier words until Ben signs every line. Read 26 Dec 2026.",
+      "scope": "Fridge card. Held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-422-162",
+      "wording": "In Northern Ireland, call 999 in an emergency. Otherwise, call the police on 101 instead if the fraud is happening now or happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the victim may be vulnerable, or if the police could preserve evidence, prevent a loss or recover money already sent.",
+      "sources": ["lib/free-tools/code-word-fixes.ts"],
+      "surfaces": ["/code-word"],
+      "kind": "sources",
+      "evidence": "Astra R39 J01-5 (W6.14), her words exactly. They go further than shared-words.md part 3's separate Northern Ireland line (an emergency first, fraud happening now, recovering money already sent), so the shared line needs updating by the emergency thread. PSNI reporting fraud criteria. Followed by shared words part 4 (CLM-422-459). Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line. Read 28 Dec 2026.",
+      "scope": "Fridge card. Held.",
+      "owner": "KW-tools/code-word",
+      "status": "pending-ben",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-422-163",
+      "wording": "Say you'll call back, hang up, and ring his saved number.",
+      "sources": ["lib/free-tools/code-word-fixes.ts"],
+      "surfaces": ["/code-word"],
+      "kind": "boundary",
+      "evidence": "Astra B36 J02-B2: \"call straight back\" taken out of the practice answer. Words otherwise unchanged. Held: codeWordFixesHeld() keeps it off /code-word, which shows its earlier words until Ben signs every line. Read 26 Dec 2026.",
+      "scope": "Practice call, right answer. Held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-422-164",
+      "wording": "You ended the call and checked separately.",
+      "sources": ["lib/free-tools/code-word-fixes.ts"],
+      "surfaces": ["/code-word"],
+      "kind": "boundary",
+      "evidence": "Astra B35 J01-B3, her first sentence without \"Yes.\" (the feedback already starts \"Yes, that's the routine.\"). Replaces \"a two-minute delay costs nothing\" and \"A real emergency survives a callback\". Followed by the no-answer line and the 999 line Ben signed (CLM-421-001). Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word, which shows its earlier words until Ben signs every line. Read 26 Dec 2026.",
+      "scope": "Practice call, right answer. Held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-422-165",
+      "wording": "The word can be overheard, guessed or said under pressure. A request for money is the signal to stop, whatever they know. Hang up.",
+      "lines": ["The word can be overheard, guessed or said under pressure. A request for money is the signal to stop, whatever they know. Hang up.","Then call back on his saved number."],
+      "sources": ["lib/free-tools/code-word-fixes.ts"],
+      "surfaces": ["/code-word"],
+      "kind": "boundary",
+      "evidence": "Astra B36 J02-B3 and B35 J01-B4, then R41 J01-8: split so Ben's landline line (CLM-3635) goes between \"Hang up.\" and \"Then call back on his saved number.\" (was \"Hang up and call back on his saved number.\"). Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line. Read 28 Dec 2026.",
+      "scope": "Practice call, the \"he knew our word\" answer. Held.",
+      "owner": "KW-tools/code-word",
+      "status": "pending-ben",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-422-166",
+      "wording": "On a call, hang up. For a message, don't reply. Never share a sign-in code or password.",
+      "lines": ["On a call, hang up. For a message, don't reply. Never share a sign-in code or password.","Call the person using a number you already know."],
+      "sources": ["lib/free-tools/code-word-fixes.ts"],
+      "surfaces": ["/code-word"],
+      "kind": "boundary",
+      "evidence": "Astra B35 J01-B5, then R41 J01-8: split so Ben's landline line (CLM-3635) goes before \"Call the person using a number you already know.\" Words unchanged. Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line. Read 28 Dec 2026.",
+      "scope": "It works both ways. Held.",
+      "owner": "KW-tools/code-word",
+      "status": "pending-ben",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-422-167",
+      "wording": "You can tell a trusted adult, even if you already replied.",
+      "sources": ["lib/free-tools/code-word-fixes.ts"],
+      "surfaces": ["/code-word"],
+      "kind": "boundary",
+      "evidence": "Astra B35 J01-B6, her proposed words. Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word, which shows its earlier words until Ben signs every line. Read 26 Dec 2026.",
+      "scope": "It works both ways. Held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-422-168",
+      "wording": "If they don't help, or you're afraid of someone at home or school, tell a different adult you trust. Don't tell the person you're afraid of.",
+      "sources": ["lib/free-tools/code-word-fixes.ts"],
+      "surfaces": ["/code-word"],
+      "kind": "boundary",
+      "evidence": "Shared line, word for word: chosen-words-2026-12-26.md, part 4 (\"Said to the child\"). Astra B35 J01-B6, B36 J02-B6. Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word, which shows its earlier words until Ben signs every line. Read 26 Dec 2026.",
+      "scope": "It works both ways. Held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-422-169",
+      "wording": "If you're under 19, you can call Childline free, any time, on 0800 1111, or chat at childline.org.uk.",
+      "sources": ["lib/free-tools/code-word-fixes.ts"],
+      "surfaces": ["/code-word"],
+      "kind": "sources",
+      "evidence": "Shared line, word for word: chosen-words-2026-12-26.md, part 9 (under 19). Astra B36 J02-B6 (Childline eligibility). Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word, which shows its earlier words until Ben signs every line. Read 26 Dec 2026.",
+      "scope": "It works both ways. Held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-422-170",
+      "wording": "Practise with anyone who might receive a worrying call. Agree that checking is never rude.",
+      "sources": ["lib/free-tools/code-word-fixes.ts"],
+      "surfaces": ["/code-word"],
+      "kind": "sources",
+      "evidence": "Astra B35 J01-B11, her proposed words. Replaces the unsupported \"Older relatives may be targeted most.\" Held: codeWordFixesHeld() keeps it off /code-word, which shows its earlier words until Ben signs every line. Read 26 Dec 2026.",
+      "scope": "It works both ways. Held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-422-171",
+      "wording": "Could someone who hurts or controls you be watching this device or your accounts? If you’re afraid of them, don’t change anything yet. Use a device they can’t check and get domestic abuse advice first.",
+      "sources": ["lib/free-tools/code-word-fixes.ts"],
+      "surfaces": ["/code-word"],
+      "kind": "boundary",
+      "evidence": "Shared words item 1 (27 Dec, 13:25), word for word, the same words as the household plan's row CLM-422-401. Replaces the older chosen-words part 2 line. Now in the \"What to do now\" box, before the bank line (CLM-8309) and the password line (CLM-8313). Marked emergency, domestic abuse and scam wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line. Read 28 Dec 2026.",
+      "scope": "What to do now box. Held.",
+      "owner": "KW-tools/code-word",
+      "status": "pending-ben",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-422-172",
+      "wording": "Otherwise, if money or bank details may be at risk, call your bank now.",
+      "sources": ["lib/free-tools/code-word-fixes.ts"],
+      "surfaces": ["/code-word"],
+      "kind": "boundary",
+      "evidence": "Shared line, word for word: chosen-words-2026-12-26.md, part 2 (\"Then\"). Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word, which shows its earlier words until Ben signs every line. Read 26 Dec 2026.",
+      "scope": "If it has already happened. Held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-422-451",
+      "wording": "Check the contacts marked above before you print, or leave those boxes empty.",
+      "sources": ["lib/free-tools/code-word-fixes.ts"],
+      "surfaces": ["/code-word"],
+      "kind": "boundary",
+      "evidence": "Astra R41 J01-13: printing waits until a contact to check is fixed or emptied. Shown instead of printing. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line. Read 28 Dec 2026.",
+      "scope": "Step 4. Held.",
+      "owner": "KW-tools/code-word",
+      "status": "pending-ben",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-422-452",
+      "wording": "A screen reader will read the suggestion out loud. Check nobody else can hear first.",
+      "sources": ["lib/free-tools/code-word-fixes.ts"],
+      "surfaces": ["/code-word"],
+      "kind": "privacy",
+      "evidence": "Astra R41 J01-12: warn about nearby listeners before a suggested word is announced (the suggestion is in a live region). Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line. Read 28 Dec 2026.",
+      "scope": "Step 1, before the suggest button. Held.",
+      "owner": "KW-tools/code-word",
+      "status": "pending-ben",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-422-453",
+      "wording": "Press Clear everything when you're done. Printed cards and any saved copy keep these details.",
+      "sources": ["lib/free-tools/code-word-fixes.ts"],
+      "surfaces": ["/code-word"],
+      "kind": "privacy",
+      "evidence": "Astra R41 J01-14 and B36: replaces the unconditional \"Close the page and it's gone, so print before you leave.\" The form also clears when the page is left or restored from the back-forward cache. Printed and saved copies keep the details (web.dev bfcache, Chrome printing help). Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line. Read 28 Dec 2026.",
+      "scope": "Step 3, after \"Nothing you type here is saved or sent.\". Held.",
+      "owner": "KW-tools/code-word",
+      "status": "pending-ben",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-422-454",
+      "wording": "Check the print preview before you print, and choose actual size or 100%. Cut out the wallet card and fold it on the dotted line.",
+      "sources": ["lib/free-tools/code-word-fixes.ts"],
+      "surfaces": ["/code-word"],
+      "kind": "boundary",
+      "evidence": "Astra R41 J01-16: no size promise. The corrected wallet card has two 85.6 x 54 mm faces folded on a dotted line, checked at full size in Chromium print emulation with every box filled to its limit (tests/free-tools/code-word-print-fit.mjs). Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line. Read 28 Dec 2026.",
+      "scope": "Step 4. Held.",
+      "owner": "KW-tools/code-word",
+      "status": "pending-ben",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-422-455",
+      "wording": "Print the wallet card",
+      "lines": ["Print the wallet card","Print the fridge card","Clear everything"],
+      "sources": ["lib/free-tools/code-word-fixes.ts"],
+      "surfaces": ["/code-word"],
+      "kind": "boundary",
+      "evidence": "Astra R41 J01-12 and J01-14: print one card at a time, so each can carry different contacts, and a clear-all control. Labels. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line. Read 28 Dec 2026.",
+      "scope": "Step 3 and step 4 buttons. Held.",
+      "owner": "KW-tools/code-word",
+      "status": "pending-ben",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-422-456",
+      "wording": "Then call a number you already know, even if they sound right or know our word.",
+      "sources": ["lib/free-tools/code-word-fixes.ts"],
+      "surfaces": ["/code-word"],
+      "kind": "boundary",
+      "evidence": "Astra R41 J01-9 and J01-8: keeps the check even when the caller knows the word (from the earlier wallet line), after Ben's landline line. Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line. Read 28 Dec 2026.",
+      "scope": "Wallet card. Held.",
+      "owner": "KW-tools/code-word",
+      "status": "pending-ben",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-422-457",
+      "wording": "Worried about your bank? Call the number on your bank card or statement, or dial 159 yourself.",
+      "sources": ["lib/free-tools/code-word-fixes.ts"],
+      "surfaces": ["/code-word"],
+      "kind": "sources",
+      "evidence": "Astra R41 J01-10: 159 doesn't cover every bank or phone provider, so the bank's own number from the card or statement comes first (Stop Scams UK). Below Ben's landline line on both cards. Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line. Read 28 Dec 2026.",
+      "scope": "Both cards. Held.",
+      "owner": "KW-tools/code-word",
+      "status": "pending-ben",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-422-458",
+      "wording": "If it's still happening, call 999 in an emergency or 101 otherwise.",
+      "sources": ["lib/free-tools/code-word-fixes.ts"],
+      "surfaces": ["/code-word"],
+      "kind": "sources",
+      "evidence": "Shared words (27 Dec, 13:25) part 3, first sentence, word for word. Astra R41 J01-11: live fraud before ordinary reporting (Report Fraud, Police Scotland). Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line. Read 28 Dec 2026.",
+      "scope": "Fridge card, before Report Fraud. Held.",
+      "owner": "KW-tools/code-word",
+      "status": "pending-ben",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-422-459",
+      "wording": "In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 wherever this sheet says 101.",
+      "sources": ["lib/free-tools/code-word-fixes.ts"],
+      "surfaces": ["/code-word"],
+      "kind": "sources",
+      "evidence": "Shared words (27 Dec, 13:25) part 4, the paper version, word for word. Astra R39 J01-2 (W6.14): the Northern Ireland network exception after the 101 line. Plain text on the card. Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line. Read 28 Dec 2026.",
+      "scope": "Fridge card, right after the first 101 (CLM-422-458). Held.",
+      "owner": "KW-tools/code-word",
+      "status": "pending-ben",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-422-460",
+      "wording": "Questions buy the caller time to build pressure, and a cloned voice can be convincing. Ending the call takes the pressure off.",
+      "lines": ["Questions buy the caller time to build pressure, and a cloned voice can be convincing. Ending the call takes the pressure off.","Then ring back on a number you already have."],
+      "sources": ["lib/free-tools/code-word-fixes.ts"],
+      "surfaces": ["/code-word"],
+      "kind": "boundary",
+      "evidence": "Astra R41 J01-8: the earlier \"keep him talking\" answer, split so Ben's landline line (CLM-3635) goes before the callback. \": then call back on a number you already have.\" becomes \". Then ring back on a number you already have.\", so the line can't be mistaken for the live wording. Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line. Read 28 Dec 2026.",
+      "scope": "Practice call, the \"keep him talking\" answer. Held.",
+      "owner": "KW-tools/code-word",
+      "status": "pending-ben",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-422-461",
+      "wording": "A voice can be copied from a few seconds of video, and a word can be overheard or said under pressure. So the rule is the same every time: hang up.",
+      "lines": ["A voice can be copied from a few seconds of video, and a word can be overheard or said under pressure. So the rule is the same every time: hang up.","Then ring back on a number you already have saved, never the number that called you or one they give you."],
+      "sources": ["lib/free-tools/code-word-fixes.ts"],
+      "surfaces": ["/code-word"],
+      "kind": "boundary",
+      "evidence": "Astra R41 J01-8: step 2's earlier explanation, split so Ben's landline line (CLM-3635) goes between \"hang up\" and the callback, and sits above the shared callback rule (CALLBACK_RULE, unchanged). \"hang up, then call back on a number you already have saved. Not the number that called you, and not one they give you.\" becomes \"hang up.\" and \"Then ring back on a number you already have saved, never the number that called you or one they give you.\" Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line. Read 28 Dec 2026.",
+      "scope": "Step 2. Held.",
+      "owner": "KW-tools/code-word",
+      "status": "pending-ben",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-422-462",
+      "wording": "Say you'll call straight back, hang up, and ring his saved number.",
+      "lines": [
+        "If you can't reach him, call the backup person on your card."
+      ],
+      "sources": [
+        "app/code-word/page.tsx"
+      ],
+      "surfaces": [
+        "/code-word"
+      ],
+      "kind": "boundary",
+      "evidence": "Earlier /code-word wording, shown again at the join while codeWordFixesHeld() holds the dashboard thread's corrections (lib/free-tools/code-word-fixes.ts). Registered 27 Dec 2026 because the joined build had replaced it; not new wording.",
+      "scope": "Practice call, right answer, held version.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "codeWordFixesHeld() is set to false, or Ben or Astra's recheck changes the line."
+    },
+    {
+      "id": "CLM-422-463",
+      "wording": "Money sent, or details given?",
+      "lines": [
+        "Go to the first hour after a scam."
+      ],
+      "sources": [
+        "app/code-word/page.tsx"
+      ],
+      "surfaces": [
+        "/code-word"
+      ],
+      "kind": "boundary",
+      "evidence": "Earlier /code-word wording, shown again at the join while codeWordFixesHeld() holds the dashboard thread's corrections (lib/free-tools/code-word-fixes.ts). Registered 27 Dec 2026 because the joined build had replaced it; not new wording.",
+      "scope": "If it has already happened, held version.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "codeWordFixesHeld() is set to false, or Ben or Astra's recheck changes the line."
+    },
+    {
+      "id": "CLM-422-464",
+      "wording": "Tell new people face to face.",
+      "sources": [
+        "components/free-tools/CodeWordBuilder.tsx"
+      ],
+      "surfaces": [
+        "/code-word"
+      ],
+      "kind": "boundary",
+      "evidence": "Earlier /code-word wording, shown again at the join while codeWordFixesHeld() holds the dashboard thread's corrections (lib/free-tools/code-word-fixes.ts). Registered 27 Dec 2026 because the joined build had replaced it; not new wording.",
+      "scope": "Step 1, keep it spoken, held version.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "codeWordFixesHeld() is set to false, or Ben or Astra's recheck changes the line."
+    },
+    {
+      "id": "CLM-422-465",
+      "wording": "Money, codes or secrecy asked for? Call back on a saved number, even if they sound right or know our word.",
+      "sources": [
+        "components/free-tools/CodeWordBuilder.tsx"
+      ],
+      "surfaces": [
+        "/code-word"
+      ],
+      "kind": "boundary",
+      "evidence": "Earlier /code-word wording, shown again at the join while codeWordFixesHeld() holds the dashboard thread's corrections (lib/free-tools/code-word-fixes.ts). Registered 27 Dec 2026 because the joined build had replaced it; not new wording.",
+      "scope": "Wallet card, held version.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "codeWordFixesHeld() is set to false, or Ben or Astra's recheck changes the line."
+    },
+    {
+      "id": "CLM-422-466",
+      "wording": "Even if they knew the word.",
+      "sources": [
+        "components/free-tools/CodeWordBuilder.tsx"
+      ],
+      "surfaces": [
+        "/code-word"
+      ],
+      "kind": "boundary",
+      "evidence": "Earlier /code-word wording, shown again at the join while codeWordFixesHeld() holds the dashboard thread's corrections (lib/free-tools/code-word-fixes.ts). Registered 27 Dec 2026 because the joined build had replaced it; not new wording.",
+      "scope": "Fridge card, step 3, held version.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "codeWordFixesHeld() is set to false, or Ben or Astra's recheck changes the line."
     },
     {
       "id": "CLM-413-005",
@@ -54202,9 +55649,9 @@
       "surfaces": ["/code-word"],
       "kind": "boundary",
       "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening.",
+      "scope": "The public pages, before the 3 January opening. Withdrawn 27 December 2026: the dashboard thread's /code-word corrections (Astra B35, B36, R39 to R41, lib/free-tools/code-word-fixes.ts) replace this line at the join.",
       "owner": "KW-PUBLIC-LINES",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -54214,9 +55661,9 @@
       "surfaces": ["/code-word"],
       "kind": "boundary",
       "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening.",
+      "scope": "The public pages, before the 3 January opening. Withdrawn 27 December 2026: the dashboard thread's /code-word corrections (Astra B35, B36, R39 to R41, lib/free-tools/code-word-fixes.ts) replace this line at the join.",
       "owner": "KW-PUBLIC-LINES",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -54226,9 +55673,9 @@
       "surfaces": ["/code-word"],
       "kind": "boundary",
       "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening.",
+      "scope": "The public pages, before the 3 January opening. Withdrawn 27 December 2026: the dashboard thread's /code-word corrections (Astra B35, B36, R39 to R41, lib/free-tools/code-word-fixes.ts) replace this line at the join.",
       "owner": "KW-PUBLIC-LINES",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -54238,9 +55685,9 @@
       "surfaces": ["/code-word"],
       "kind": "boundary",
       "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening.",
+      "scope": "The public pages, before the 3 January opening. Withdrawn 27 December 2026: the dashboard thread's /code-word corrections (Astra B35, B36, R39 to R41, lib/free-tools/code-word-fixes.ts) replace this line at the join.",
       "owner": "KW-PUBLIC-LINES",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -54250,9 +55697,9 @@
       "surfaces": ["/code-word"],
       "kind": "boundary",
       "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening.",
+      "scope": "The public pages, before the 3 January opening. Withdrawn 27 December 2026: the dashboard thread's /code-word corrections (Astra B35, B36, R39 to R41, lib/free-tools/code-word-fixes.ts) replace this line at the join.",
       "owner": "KW-PUBLIC-LINES",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -54263,9 +55710,9 @@
       "surfaces": ["/code-word"],
       "kind": "boundary",
       "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening.",
+      "scope": "The public pages, before the 3 January opening. Withdrawn 27 December 2026: the dashboard thread's /code-word corrections (Astra B35, B36, R39 to R41, lib/free-tools/code-word-fixes.ts) replace this line at the join.",
       "owner": "KW-PUBLIC-LINES",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -54371,9 +55818,9 @@
       "surfaces": ["/code-word"],
       "kind": "boundary",
       "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening.",
+      "scope": "The public pages, before the 3 January opening. Withdrawn 27 December 2026: the dashboard thread's /code-word corrections (Astra B35, B36, R39 to R41, lib/free-tools/code-word-fixes.ts) replace this line at the join.",
       "owner": "KW-PUBLIC-LINES",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -54383,9 +55830,9 @@
       "surfaces": ["/code-word"],
       "kind": "boundary",
       "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening.",
+      "scope": "The public pages, before the 3 January opening. Withdrawn 27 December 2026: the dashboard thread's /code-word corrections (Astra B35, B36, R39 to R41, lib/free-tools/code-word-fixes.ts) replace this line at the join.",
       "owner": "KW-PUBLIC-LINES",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -54395,9 +55842,9 @@
       "surfaces": ["/code-word"],
       "kind": "boundary",
       "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening.",
+      "scope": "The public pages, before the 3 January opening. Withdrawn 27 December 2026: the dashboard thread's /code-word corrections (Astra B35, B36, R39 to R41, lib/free-tools/code-word-fixes.ts) replace this line at the join.",
       "owner": "KW-PUBLIC-LINES",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -54407,9 +55854,9 @@
       "surfaces": ["/code-word"],
       "kind": "boundary",
       "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening.",
+      "scope": "The public pages, before the 3 January opening. Withdrawn 27 December 2026: the dashboard thread's /code-word corrections (Astra B35, B36, R39 to R41, lib/free-tools/code-word-fixes.ts) replace this line at the join.",
       "owner": "KW-PUBLIC-LINES",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -54419,9 +55866,9 @@
       "surfaces": ["/code-word"],
       "kind": "boundary",
       "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening.",
+      "scope": "The public pages, before the 3 January opening. Withdrawn 27 December 2026: the dashboard thread's /code-word corrections (Astra B35, B36, R39 to R41, lib/free-tools/code-word-fixes.ts) replace this line at the join.",
       "owner": "KW-PUBLIC-LINES",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -54431,9 +55878,9 @@
       "surfaces": ["/code-word"],
       "kind": "boundary",
       "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening.",
+      "scope": "The public pages, before the 3 January opening. Withdrawn 27 December 2026: the dashboard thread's /code-word corrections (Astra B35, B36, R39 to R41, lib/free-tools/code-word-fixes.ts) replace this line at the join.",
       "owner": "KW-PUBLIC-LINES",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -54444,9 +55891,9 @@
       "surfaces": ["/code-word"],
       "kind": "boundary",
       "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening.",
+      "scope": "The public pages, before the 3 January opening. Withdrawn 27 December 2026: the dashboard thread's /code-word corrections (Astra B35, B36, R39 to R41, lib/free-tools/code-word-fixes.ts) replace this line at the join.",
       "owner": "KW-PUBLIC-LINES",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -54456,9 +55903,9 @@
       "surfaces": ["/code-word"],
       "kind": "boundary",
       "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening.",
+      "scope": "The public pages, before the 3 January opening. Withdrawn 27 December 2026: the dashboard thread's /code-word corrections (Astra B35, B36, R39 to R41, lib/free-tools/code-word-fixes.ts) replace this line at the join.",
       "owner": "KW-PUBLIC-LINES",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -54468,9 +55915,9 @@
       "surfaces": ["/code-word"],
       "kind": "boundary",
       "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening.",
+      "scope": "The public pages, before the 3 January opening. Withdrawn 27 December 2026: the dashboard thread's /code-word corrections (Astra B35, B36, R39 to R41, lib/free-tools/code-word-fixes.ts) replace this line at the join.",
       "owner": "KW-PUBLIC-LINES",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -55512,9 +56959,9 @@
       "surfaces": ["/code-word"],
       "kind": "boundary",
       "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening.",
+      "scope": "The public pages, before the 3 January opening. Withdrawn 27 December 2026: the dashboard thread's /code-word corrections (Astra B35, B36, R39 to R41, lib/free-tools/code-word-fixes.ts) replace this line at the join.",
       "owner": "KW-PUBLIC-LINES",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -55536,9 +56983,9 @@
       "surfaces": ["/code-word"],
       "kind": "boundary",
       "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening.",
+      "scope": "The public pages, before the 3 January opening. Withdrawn 27 December 2026: the dashboard thread's /code-word corrections (Astra B35, B36, R39 to R41, lib/free-tools/code-word-fixes.ts) replace this line at the join.",
       "owner": "KW-PUBLIC-LINES",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -55548,9 +56995,9 @@
       "surfaces": ["/code-word"],
       "kind": "boundary",
       "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening.",
+      "scope": "The public pages, before the 3 January opening. Withdrawn 27 December 2026: the dashboard thread's /code-word corrections (Astra B35, B36, R39 to R41, lib/free-tools/code-word-fixes.ts) replace this line at the join.",
       "owner": "KW-PUBLIC-LINES",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -55560,9 +57007,9 @@
       "surfaces": ["/code-word"],
       "kind": "boundary",
       "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening.",
+      "scope": "The public pages, before the 3 January opening. Withdrawn 27 December 2026: the dashboard thread's /code-word corrections (Astra B35, B36, R39 to R41, lib/free-tools/code-word-fixes.ts) replace this line at the join.",
       "owner": "KW-PUBLIC-LINES",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -65526,9 +66973,9 @@
       "surfaces": ["/code-word"],
       "kind": "boundary",
       "evidence": "Astra R38 J01-9. The same wait as the fridge card, from Age UK and Report Fraud.",
-      "scope": "Members' pages and the steps they share, before sign-in opens.",
+      "scope": "Members' pages and the steps they share, before sign-in opens. Withdrawn 27 December 2026: the dashboard thread's /code-word corrections (Astra B35, B36, R39 to R41, lib/free-tools/code-word-fixes.ts) replace this line at the join.",
       "owner": "KW-MEMBER-LINES",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The source or what the page does changes."
     },
     {

@@ -68,7 +68,8 @@ describe("family code word and callback card", () => {
   it("teaches that the word never replaces the callback", () => {
     expect(CALLBACK_RULE).toMatch(/call back on a number we already have/i);
     expect(CALLBACK_RULE).toMatch(/even if they know our code word/i);
-    expect(render().codeWord).toMatch(/Hang up,<\/strong> even if they know our word/);
+    // Held, /code-word shows its earlier cards (lib/free-tools/code-word-fixes.ts).
+    expect(render().codeWord).toMatch(/Even if they knew the word/);
   });
   it("suggests two everyday words, picked on the device", () => {
     for (let i = 0; i < 20; i++) expect(suggestWord()).toMatch(/^[a-z]+ [a-z]+$/);

@@ -10,6 +10,7 @@ import { todayLocal } from "../../lib/first-phone/progress";
 import { useMember } from "../../lib/member/browser";
 import type { MemberSchema } from "../../lib/member/types";
 import { MARKS_SLICE, SLICE, isPersonId, joinHousehold, personLabel, personPhrase, readHouseholdMap, readHouseholdMarks, type HouseholdMap, type Person, type PersonId } from "../../lib/household/state";
+import { takePersonTarget } from "../../lib/household/concern";
 import { PHASES, PROGRAMMES, PROGRAMME_IDS, fitsPerson, type Phase, type ProgrammeId } from "../../lib/programmes/catalogue";
 import {
   EMPTY, MAX_RUNS, PROGRAMMES_SLICE, finish, forMap, markStep, pruneRuns, readProgrammes, remove, start, viewRun, wouldReplace,
@@ -40,16 +41,12 @@ export function ProgrammesApp({ baseSchema, syncOn = false }: { baseSchema: Memb
   const [refused, setRefused] = useState<"full" | "failed" | null>(null);
   const today = todayLocal();
 
-  // "#person=p2" from a person on the household map preselects them. A fragment never reaches the server, and only a
-  // person id is read from it. A query string ("?person=") is deliberately ignored: it would be sent in the request.
+  // A person on the household map preselects them through this tab's memory, bound to the signed-in adult, never the
+  // address: a fragment still shows in history and copied links (Astra R40 J01-6). An older "#person=" address is
+  // ignored, and so is a query string.
   useEffect(() => {
-    const read = () => {
-      const value = new URLSearchParams(window.location.hash.slice(1)).get("person");
-      setPerson(value === null ? null : isPersonId(value) ? value : "unknown");
-    };
-    read();
-    window.addEventListener("hashchange", read);
-    return () => window.removeEventListener("hashchange", read);
+    const aimed = takePersonTarget();
+    if (isPersonId(aimed)) setPerson(aimed);
   }, []);
 
   const slices = state.version === 2 ? state.slices : {};

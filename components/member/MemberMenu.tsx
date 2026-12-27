@@ -69,6 +69,19 @@ function useHousehold(baseSchema: MemberSchema): MenuHousehold {
   return home;
 }
 
+/**
+ * Closes the panel once the screen is wide enough to hide it by CSS, now and on every later change. A panel opened by
+ * the browser before scripts start, on a screen widened before this runs, is closed straight away too, so the page is
+ * never left inert behind an invisible dialog (Astra B05 J05-19, R41 J01-6). Returns the clean-up.
+ */
+export function closeWhenWide(wide: Pick<MediaQueryList, "matches"> & Partial<Pick<MediaQueryList, "addEventListener" | "removeEventListener">>,
+  isOpen: () => boolean, close: () => void): () => void {
+  const change = () => { if (wide.matches && isOpen()) close(); };
+  wide.addEventListener?.("change", change);
+  change();
+  return () => wide.removeEventListener?.("change", change);
+}
+
 /** True when a menu link opens the page already showing (a part of it, or the page itself). */
 export function samePage(href: string, location: { pathname: string; href: string }): boolean {
   return new URL(href, location.href).pathname.replace(/\/+$/, "") === location.pathname.replace(/\/+$/, "");
@@ -142,7 +155,21 @@ export function MemberMenu({ menu, baseSchema }: { menu: Menu; baseSchema: Membe
   // On the rail, the same: a link to this page moves focus to its section (after the router has scrolled there).
   const railPick = (href: string) => { if (samePage(href, window.location)) window.setTimeout(() => focusTarget(href), 50); };
   // A link opened from the panel changes the page under a layout that stays mounted, so close the panel.
-  useEffect(() => { close(); }, [pathname]);
+  // Only on a real change of page: the browser's own command can open the panel before scripts start, and the first
+  // run of this effect must not close it under someone reading (Astra B01 J01-15).
+  const shownPath = useRef(pathname);
+  useEffect(() => {
+    if (shownPath.current === pathname) return;
+    shownPath.current = pathname;
+    close();
+  }, [pathname]);
+  // Widening past the rail's breakpoint hides the panel by CSS; close it too, so the page is never left inert behind
+  // an invisible dialog (Astra B05 J05-19). Matches menu.module.css (the panel shows at 960px and below).
+  useEffect(() => {
+    const wide = window.matchMedia?.("(min-width: 961px)");
+    if (!wide) return;
+    return closeWhenWide(wide, () => panel.current?.open === true, close);
+  }, []);
   const happened = shown.top.find((item) => item.id === "happened");
 
   return <>
