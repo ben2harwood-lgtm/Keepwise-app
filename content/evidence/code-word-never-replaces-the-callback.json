@@ -2,7 +2,7 @@
   "slug": "code-word-never-replaces-the-callback",
   "order": 2,
   "advice": "Agree a family code word, but never let it replace the callback",
-  "answer": "A word only your family knows gives you a quick question to ask when a call sounds like someone you love. It's a check, not a pass: a word can be overheard, guessed or shared. If anything about the call is wrong, hang up and call back on the number you already have, even if the caller knows the word.",
+  "answer": "A family code word is an extra check. It can be overheard, guessed or shared. For an unexpected request for money or personal details, hang up and contact the person independently, even if they know the word. If someone is in immediate danger, call 999.",
   "label": "expert",
   "labelNote": "Recommended by the FBI for AI voice scams. We found no study of how well family code words work in practice.",
   "evidence": [
@@ -15,7 +15,7 @@
     }
   ],
   "unknowns": [
-    "No study yet measures how often a code word stops a cloned-voice scam.",
+    "We found no study measuring how often a family code word stops a cloned-voice scam.",
     "How long a code word stays private once a family has used it."
   ],
   "usedIn": [

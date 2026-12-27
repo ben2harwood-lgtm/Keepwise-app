@@ -382,7 +382,7 @@ describe("KW-A2 the fact file", () => {
     const p = pairings.find((x) => x.id === "iphone-android")!;
     expect(p.cannot[0]).toBe("On an iPhone you can only approve a request for paid content on your child's phone itself.");
     const software = p.notSaid.find((n) => n.text.includes("iOS 16 or later"))!;
-    expect(software.text).toContain("Google's pages give three different answers");
+    expect(software.text).toContain("The App Store says the Family Link app needs iOS 17 or later.");
     expect(software.link.url).toBe("https://support.google.com/families/answer/7101025?hl=en-GB");
   });
 

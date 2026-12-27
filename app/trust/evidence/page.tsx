@@ -7,7 +7,7 @@ import { LabelChip } from "../../../components/trust/EvidenceCardView";
 import { getEvidenceCards, LABELS, type EvidenceLabel } from "../../../lib/trust/evidence";
 import styles from "../../../components/trust/Trust.module.css";
 
-const LEDE = "The research and official guidance behind KeepWise's main advice, how strong it is, and what nobody knows yet.";
+const LEDE = "The research and official guidance behind KeepWise's main advice, how strong it is, and what the research we found leaves open.";
 
 export const metadata: Metadata = {
   ...searchMetadata("/trust/evidence"),

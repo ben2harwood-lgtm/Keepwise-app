@@ -8,6 +8,7 @@ import { claimSignedOff, trustPageClaim } from "../../lib/trust/claims";
 import { FRESHNESS_DAYS } from "../../lib/trust/freshness";
 import { salesShown, servedPath } from "../../lib/release";
 import { brand } from "../../lib/brand";
+import { URGENT_LINE } from "../../lib/safety/line-fixes";
 import { legal } from "../../lib/legal";
 import styles from "../../components/trust/Trust.module.css";
 
@@ -111,8 +112,8 @@ export default function TrustPage() {
                 someone you trust.
               </p>
               <p>
-                KeepWise doesn&rsquo;t receive incident reports or monitor emergencies. If something has already
-                happened, go to <Link href="/first-hour">the first hour after a scam</Link> or the{" "}
+                KeepWise doesn&rsquo;t receive incident reports or monitor emergencies. {URGENT_LINE.signed} If something has
+                already happened, go to <Link href="/first-hour">the first hour after a scam</Link> or the{" "}
                 <Link href="/emergency">emergency signpost</Link>.
               </p>
             </div>
@@ -146,7 +147,7 @@ export default function TrustPage() {
             <h2 id="q-money" className={styles.h2}>7. Who pays for KeepWise?</h2>
             <div className={styles.prose}>
               <p>
-                Families who choose a membership. The guides are free.
+                The guides are free. When memberships open, the families who choose one will help pay for KeepWise.
                 {trustPageClaim("CLM-009", INDEPENDENCE) && ` ${INDEPENDENCE}`}
               </p>
               <p>

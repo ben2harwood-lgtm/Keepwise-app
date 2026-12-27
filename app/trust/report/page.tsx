@@ -98,8 +98,8 @@ export default function ReportPage() {
       <section className={`kw-glass ${styles.panel}`} aria-labelledby="r-complaints">
         <h2 id="r-complaints" className={styles.h2}>Complaints</h2>
         <p className={styles.prose}>
-          Memberships haven&rsquo;t opened yet, so there is nothing to report. From the first year of
-          memberships we will report how many complaints we received, what they were about and what we changed.
+          Memberships haven’t opened yet.{" "}
+          Our yearly report will say how many complaints we received, what they were about and what we changed, including complaints about the free guides.
         </p>
       </section>
       <p className={styles.note}>

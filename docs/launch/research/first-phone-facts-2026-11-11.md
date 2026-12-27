@@ -863,3 +863,17 @@ Statements
 16. Three places where Apple's own pages disagree and I could not tell which is right: whether redeeming a code
     triggers an Ask to Buy request; the exact Ask to Buy menu route (two versions printed); and whether, with Family
     Sharing, the Screen Time passcode may be set on the child's phone (two support articles say no, the guide implies yes).
+
+## Checked again after the outside check, 27 December 2026
+
+The outside check (B08, 26 Dec 2026) named these. Each page below was read again before the words in lib/first-phone/facts.ts changed.
+
+- **A9, A14.** iPhones, iPads and computers other than Googlebooks or Chromebooks can't be supervised. https://support.google.com/families/answer/7101025?hl=en-GB
+- **A11.** The UK App Store says Family Link needs iOS 17.0 or later. Google's getting-started page still says iOS 16 or later. https://apps.apple.com/gb/app/google-family-link/id1150085200
+- **A10.** The location page gives its own iPhone and iPad path. https://support.google.com/families/answer/7103413?hl=en-GB
+- **A22, B1-Android.** Adding supervision to an account a child under 13 already has deletes their YouTube videos, chats, comments, posts and playlists, and films bought or rented there. https://support.google.com/youtubekids/answer/7124142?hl=en-GB
+- **A23.** The create-an-account page now agrees with the others: from 13 until 18, a child needs a parent's approval to stop supervision. https://support.google.com/families/answer/7103338?hl=en-GB
+- **B2-Android, B4-Android.** Daily limit is under Digital Wellbeing on Android 8.1 and later, and under Google > All services on older software. Calls work on a locked phone only if it has a calling plan. https://support.google.com/families/answer/7103340?hl=en-GB
+- **B5-Android.** A blocked site gives two choices, in person or in a message. Only a message reaches Family Link. https://support.google.com/families/answer/7087030?hl=en-GB
+- **B6-Android.** Emergency services are not affected. Family emergency contacts have to be added as approved contacts. An approved contact can add someone else to a call. Requests can be reviewed by email. https://support.google.com/families/answer/15843584?hl=en-GB
+- **B7-Android.** Arrive and leave alerts are off unless location accuracy is on. https://support.google.com/families/answer/7103413?hl=en-GB

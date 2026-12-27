@@ -99,13 +99,13 @@ export interface AppFact {
 
 // A16
 const ANDROID_17_ON_DEVICE =
-  "If your child's phone has Android 17 or later, a parent can instead set controls on the phone itself, locked by a PIN: Settings > Parental controls > Set up parental controls PIN. Google presents Family Link as the fuller option.";
+  "If your child's phone has Android 17 or later, a parent can also set controls on the phone itself, locked by a PIN: Settings > Parental controls > Set up parental controls PIN. They are separate from Family Link. In the UK, a child under 13 still needs a parent to manage their Google Account.";
 // A13
 const FAMILY_LINK_IN_A_BROWSER =
   "Some settings can be managed in a web browser at familylink.google.com. Google's FAQ says nearly all settings can be managed there. Its getting-started page says only some can, and that the app is needed to find the child's device or to manage screen time and apps remotely.";
 // A14 limit, B1-Android limit
 const FAMILY_LINK_CANNOT_SUPERVISE =
-  "Family Link cannot supervise iPhones, iPads or ordinary computers. School (Workspace for Education) accounts cannot be managed.";
+  "Family Link cannot supervise iPhones, iPads or computers other than Chromebooks and Googlebooks. School (Workspace for Education) accounts cannot be managed.";
 // A14 limit, A22
 const SAME_COUNTRY = "Parent and child must live in the same country.";
 // A15
@@ -296,7 +296,7 @@ export const pairings: Pairing[] = [
       // A9
       "You use Google's Family Link app on your iPhone. Parents on iPhone or iPad get it from the App Store.",
       // A10
-      "Google's steps for screen time, schedules, app blocking, Google Play, Chrome, Search and location are written for the Family Link app, without separating iPhone from Android.",
+      "Google's steps for screen time, schedules, app blocking, Google Play, Chrome, Search and location are mostly written for the Family Link app. Where Google gives separate iPhone steps, such as for location, follow those.",
     ],
     can: [
       // A10
@@ -317,7 +317,7 @@ export const pairings: Pairing[] = [
     notSaid: [
       {
         // A11 (UNVERIFIED: Google's pages conflict)
-        text: "Google's pages give three different answers on which iPhone software the Family Link app needs: iOS 16 or later, iOS 13 or later, and iOS 11 and higher. Its getting-started page is the one that says iOS 16 or later.",
+        text: "The App Store says the Family Link app needs iOS 17 or later. Google's getting-started page says iOS 16 or later, and other Google pages name older versions.",
         link: { label: "Google's getting-started page for Family Link", url: "https://support.google.com/families/answer/7101025?hl=en-GB" },
       },
       {
@@ -869,20 +869,22 @@ const androidSteps: Step[] = [
       "Or on a brand-new Android phone: at the Google sign-in step tap Create account (or More options > For my child), enter your child's details, then sign in as the parent to give consent.",
       // B1-Android path
       "If your child already has an account: on the child's phone, Settings > Google > All services > under \"Kids & Family\" tap Parental controls > Let's do this.",
+      // A22; checked again 27 Dec 2026 on Google's page about YouTube and supervision
+      "Before you add supervision to an account a child under 13 already has, read Google's page on what is deleted. Google says it deletes their YouTube videos, comments and playlists, and films they bought or rented there.",
       // A22
       "You sign in with your own Google Account to give consent. One consent method uses a credit card, which may show a temporary hold but is not charged.",
     ],
     limit: [
       // B1-Android limit
-      "iPhones, iPads and computers that are not Chromebooks cannot be supervised. School accounts cannot be managed.",
+      "iPhones, iPads and computers other than Chromebooks and Googlebooks cannot be supervised. School accounts cannot be managed.",
       // B1-Android limit
       "For an existing account your child must agree and the phone must be nearby.",
       // B1-Android limit
       "Only one child account per user profile. A second profile on the phone without the child's account escapes the settings, so Google says to lock other profiles.",
       // A22
       "The parent must be 18 or over and live in the same country as the child.",
-      // A23, A23 limit (Google's pages do not fully agree: both versions stated)
-      "Google's dedicated page and its FAQ say a child under 18 needs a parent's approval to stop supervision. Its create-an-account page says a child over 13 can stop it, and the phone is then temporarily locked.",
+      // A23, checked again 27 Dec 2026
+      "In the UK, a child under 13 must stay supervised. From 13 until 18, they need a parent's approval to stop supervision.",
     ],
     checkQuestion: "Does Family Link list your child's phone as signed in?", // B1-Android
     // B1-Android check
@@ -891,6 +893,7 @@ const androidSteps: Step[] = [
       // B1-Android troubleshooting
       { label: "Google's page with a Troubleshoot section for set-up", url: "https://support.google.com/families/answer/7158477?hl=en-GB" },
       { label: "Google's page on which devices work", url: "https://support.google.com/families/answer/9116646?hl=en-GB" },
+      { label: "Google's page on what adding supervision deletes", url: "https://support.google.com/youtubekids/answer/7124142?hl=en-GB" },
     ],
     minutes: 15, // A22: Google allows about 15 minutes for set-up
     source: "https://support.google.com/families/answer/7103338?hl=en-GB", // B1-Android
@@ -920,11 +923,11 @@ const androidSteps: Step[] = [
       // B2-Android limit
       "\"Only parents\" does not undo permissions already granted.",
       // B2-Android limit, A16
-      "On Android 17 the on-device alternative is a parental controls PIN.",
+      "Android 17 or later also has its own controls, locked by a PIN. They are separate from supervision of your child's Google Account.",
     ],
     checkQuestion: "Does changing the daily limit on your child's phone require your sign-in or access code?", // B2-Android
     // B2-Android check
-    check: "On your child's phone go to Settings > Digital Wellbeing & parental controls > Daily limit and try to edit it. It should ask for the parent's sign-in or access code.",
+    check: "On your child's phone go to Settings > Digital Wellbeing & parental controls > Daily limit and try to edit it. On software older than Android 8.1, look under Settings > Google > All services > Parental controls. It should ask for the parent's sign-in or access code.",
     help: [{ label: "Google's page on the parent access code", url: "https://support.google.com/families/answer/7307262?hl=en-GB" }], // B2-Android troubleshooting
     minutes: 5,
     source: "https://support.google.com/families/answer/7307262?hl=en-GB", // B2-Android
@@ -943,7 +946,7 @@ const androidSteps: Step[] = [
       // B3-Android path
       "Family Link > select child > Controls > Google Play > \"Purchases & download approvals\" > Require approval for. Choose All content, Paid content only, In-app purchases only, or Never.",
       // B3-Android
-      "Your child sees two choices: ask in a message (you get a notification and tap Approve or Deny) or ask in person (you type your Google password on the child's phone).",
+      "For free apps that need approval, your child sees two choices: ask in a message (you get a notification and tap Approve or Deny) or ask in person (you type your Google password on the child's phone).",
       // B3-Android
       "Pending requests are at Family Link > Notifications.",
     ],
@@ -961,7 +964,7 @@ const androidSteps: Step[] = [
     ],
     checkQuestion: "Do you get a notification when your child asks for a new free app by message?", // B3-Android
     // B3-Android check
-    check: "On your child's phone, try to download a free app that has never been installed before. The two-option screen should appear. Choosing the message option should send a notification to your phone.",
+    check: "With All content chosen, try to download a free app on your child's phone that has never been installed, approved or shared through Family Library. The two-option screen should appear. Choosing the message option should send a notification to your phone.",
     // B3-Android troubleshooting: a section of the main page; no separate page found
     help: [{ label: "Google's page with a \"Troubleshoot problems\" section", url: "https://support.google.com/families/answer/7103028?hl=en-GB" }],
     minutes: 5,
@@ -973,7 +976,7 @@ const androidSteps: Step[] = [
     id: "android-quiet-period",
     title: "Set a quiet period for night and homework",
     // B4-Android
-    whatItIsFor: "Downtime and School time leave only the apps you choose available at night or in lessons.",
+    whatItIsFor: "Downtime and School time block most apps at night or in lessons, apart from the ones you allow. Calls and some basic phone functions still work.",
     how: [
       // B4-Android path
       "Family Link > select child > Screen time > Schedules > turn on Downtime or School time, then Weekly schedule for days and times.",
@@ -982,7 +985,7 @@ const androidSteps: Step[] = [
       // B4-Android path
       "One app: Screen time > Time limits > App limits > [app] > Set limit, or Unlimited time.",
       // B4-Android
-      "When the phone is locked your child cannot see notifications or open apps, apart from \"Unlimited time\" apps if you allowed them. They can still answer calls and make an emergency call.",
+      "When the phone is locked your child cannot see notifications or open apps, apart from \"Unlimited time\" apps if you allowed them. If the phone has a calling plan, they can still answer calls and make an emergency call.",
       // B4-Android
       "In School time notifications are silent but your child can call and text. In Downtime calls always work, but texting needs the messages app marked as unlimited.",
       // B4-Android
@@ -1000,7 +1003,7 @@ const androidSteps: Step[] = [
     ],
     checkQuestion: "Does the phone lock when Downtime starts, leaving calls and allowed apps available?", // B4-Android
     // B4-Android check
-    check: "Start Downtime for a few minutes from now (Screen time > Schedules > Downtime > Tonight). The phone should lock at that time, and only calls and the allowed apps should work. Google says the child is warned just before a screen-time lock.",
+    check: "Start Downtime for a few minutes from now (Screen time > Schedules > Downtime > Tonight). The phone should lock at that time. Check that other apps stop working, and that your child can still reach you. Google says the child is warned just before a screen-time lock.",
     // B4-Android troubleshooting: no dedicated page found; unlocking is on this page
     help: [{ label: "Google's page on unlocking your child's phone", url: "https://support.google.com/families/answer/7307262?hl=en-GB" }],
     minutes: 10,
@@ -1038,9 +1041,9 @@ const androidSteps: Step[] = [
       // B5-Android limit
       "Google's FAQ says Family Link offers filters but does not itself block inappropriate content.",
     ],
-    checkQuestion: "Does SafeSearch show a lock? Does a request to open a blocked site in Chrome reach you in Family Link?", // B5-Android
+    checkQuestion: "Does SafeSearch show a lock? When your child asks in a message to open a blocked site, does the request reach you?", // B5-Android
     // B5-Android check
-    check: "On your child's phone open Google's SafeSearch settings. A lock should show that someone else manages it. Then open a site on the blocked list in Chrome: your child should be offered a way to ask permission, and the request should appear in Family Link.",
+    check: "On your child's phone open Google's SafeSearch settings. A lock should show that someone else manages it. Then open a harmless website you have blocked for this test. Ask your child to choose to ask in a message, and check the request reaches you in Family Link.",
     help: [
       // B5-Android troubleshooting
       { label: "Google's page with \"Fix possible content restrictions issues\"", url: "https://support.google.com/families/answer/1075738?hl=en-GB" },
@@ -1060,7 +1063,7 @@ const androidSteps: Step[] = [
     id: "android-contacts",
     title: "Choose who your child can contact",
     // B6-Android
-    whatItIsFor: "You build your child's contact list (up to 100) and can restrict calls and texts to it.",
+    whatItIsFor: "You build your child's contact list (up to 100) and can limit ordinary calls and texts to it. Someone you approved can still add another person to a call.",
     how: [
       // B6-Android path (the page says: on the parent's Android device)
       "Family Link > select child > Controls > Contacts, calls & text > Get started or Add contacts. Google's page gives this step for the parent's Android device.",
@@ -1077,13 +1080,13 @@ const androidSteps: Step[] = [
       // B6-Android limit
       "Google says plainly that WhatsApp and other chat apps are not limited by this, and says to block those apps instead.",
       // B6-Android limit
-      "Anyone can still leave voicemail. Emergency calls are unaffected.",
+      "Calls to 999 are not affected. Your child can only reach other people they'd need in an emergency if you add them as approved contacts. Anyone can still leave voicemail.",
       // A23 limit
       "Contacts a parent created only inside Family Link can be lost when the child updates their account at 13, unless they are synced to Google Contacts.",
     ],
-    checkQuestion: "With \"Only contacts I add\" on, does Family Link ask you to review a new number?", // B6-Android
+    checkQuestion: 'With "Only contacts I add" on, are you asked to review a new number?', // B6-Android
     // B6-Android check
-    check: "With \"Only contacts I add\" on, have your child try to add a new number. A Family Link notification asking you to review the request should reach you.",
+    check: "With \"Only contacts I add\" on, have your child ask to add a new number. You should be able to review the request from an email or a notification. Google only describes the notification for a parent on an Android phone.",
     // B6-Android troubleshooting: the FAQ section of the same page
     help: [{ label: "Google's page for this step, which has an FAQ section", url: "https://support.google.com/families/answer/15843584?hl=en-GB" }],
     minutes: 10,
@@ -1095,7 +1098,7 @@ const androidSteps: Step[] = [
     id: "android-location",
     title: "Set location sharing and each app's location access",
     // B7-Android
-    whatItIsFor: "You see your child's Android phone on a map, can save family places such as home and school, and can get arrive and leave alerts.",
+    whatItIsFor: "You see your child's Android phone on a map, and you can save family places such as home and school. Arrive and leave alerts only work if location accuracy is on, so check that and turn on the alerts you want.",
     how: [
       // B7-Android path
       "Family Link > Location > Set up location > choose the child > Next > Turn on.",

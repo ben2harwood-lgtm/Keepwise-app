@@ -25,7 +25,7 @@ export default function FreshnessPage() {
   return (
     <TrustShell current="/trust/freshness" title="When each guide was checked" lede={LEDE}>
       <section className={`kw-glass ${styles.panel}`} aria-labelledby="summary-title">
-        <h2 id="summary-title" className={styles.h2}>Today</h2>
+        <h2 id="summary-title" className={styles.h2}>Where things stand</h2>
         <p className={styles.stat}>{inWindow} of {total} guides are within their recheck window.</p>
         <p className={styles.note}>
           {due === 0

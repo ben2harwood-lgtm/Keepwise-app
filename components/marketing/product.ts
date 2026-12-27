@@ -50,12 +50,12 @@ export const PILLARS: Record<Pillar, { n: string; title: string; promise: string
   spot: {
     n: "01",
     title: "Spot the fakes",
-    promise: "Question a message, image or link. Know what to ask on a call. Call back before acting.",
+    promise: "Question a message, image or link. Know what to ask on a call. Call back on a number you already have before acting.",
   },
   setup: {
     n: "02",
     title: "Set up right and live well",
-    promise: "Every person, device, app, game and AI tool set up with care and rechecked on a schedule.",
+    promise: "Guided set-up for the people, devices, apps and AI tools you add, and reminders to check them again.",
   },
   grow: {
     n: "03",
@@ -72,7 +72,7 @@ export const FEATURES: Feature[] = [
   { name: "Emergency signpost", what: "Who to contact right now, from the police to Childline, on one calm page.", pillar: "spot", ...availability.emergency },
   { name: "Scam radar", what: "A weekly list of scams going round the UK, from official alerts, with a fictional example of each.", pillar: "spot", access: "free", status: "planned" },
   { name: "Spot the fakes practice", what: "Short rounds of fictional messages, images and call transcripts. You decide, then see each tell explained.", pillar: "spot", access: "free", status: "planned" },
-  { name: "Callback routine, kept current", what: "Code word, trusted numbers and callback rules for each person, updated as people and numbers change.", pillar: "spot", access: "member", status: "planned" },
+  { name: "Callback routine, kept current", what: "Trusted numbers and callback rules for each person, kept up to date. Your code word stays spoken, never typed in.", pillar: "spot", access: "member", status: "planned" },
   { name: "Scam radar for your household", what: "Weekly notices matched to your own devices, apps and people, plus corrections to any guide you used.", pillar: "spot", ...availability.householdRadar },
   { name: "Relative view", what: "A simple, large-type page for an older parent, on screen or printed for the fridge: what to do if something feels wrong, with space to write trusted numbers by hand.", pillar: "spot", ...availability.household },
 
@@ -101,11 +101,11 @@ export const FEATURES: Feature[] = [
 
 /** The six journeys that define KeepWise ("Check a message" is held until the tool exists). */
 export const MOMENTS: (Availability & { title: string; line: string })[] = [
-  { title: "The family code word", line: "Answer the scariest AI trick, a cloned voice, with a rule the whole family can hold: hang up and call back.", ...availability.codeWord },
+  { title: "The family code word", line: "Answer the scariest AI trick, a cloned voice, with a rule the whole family can hold: hang up and call back on a number you already have.", ...availability.codeWord },
   { title: "The Family AI and Trust Pact", line: "Turn the AI worry into family rules in five minutes, with your child’s voice in them.", ...availability.pact },
   { title: "The first hour", line: "The calmest, clearest page for the worst hour of someone’s year. Free, with no account.", ...availability.firstHour },
-  { title: "Your household, whole", line: "Three questions and the map draws itself: every person, device and AI tool, with the one thing to do first.", ...availability.household },
-  { title: "The quarterly check-in", line: "Fifteen minutes that turn a one-off scare into a family habit.", ...availability.household },
+  { title: "Your household, whole", line: "Answer three questions to map the people, devices and AI tools you tell us about, with one thing to do first.", ...availability.household },
+  { title: "The quarterly check-in", line: "Fifteen minutes to practise the routine together.", ...availability.household },
   { title: "AI, Fakes and What to Trust", line: "The course parents wish school taught, in sessions children want to finish.", ...availability.course },
 ];
 
