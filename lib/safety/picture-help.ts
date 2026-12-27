@@ -13,21 +13,24 @@ export const pictureHelpHeld = (): boolean => true;
 export const PICTURE_HELP = {
   TITLE: "A child's picture is being shared or threatened",
   DANGER: "If anyone is in immediate danger or someone is threatening violence, call 999 now.",
-  SELF_HARM: { ask: "Is your child talking about hurting themselves, or are you worried they might?", link: "Go to the help for a child at risk of self-harm first." },
-  BLACKMAIL: { ask: "Is someone threatening to share it, or asking for money or more pictures? Don't pay or send anything.", link: "Go to the blackmail help at the top of this page now." },
-  ORDINARY: { lead: "Know it isn't a nude or sexual picture?", rest: "Write down what happened, then report it in the app. Talk to your child before you tell the school. If there are threats or bullying,", link: "go to the bullying help below" },
+  SELF_HARM: { ask: "Is your child talking about hurting themselves, or are you worried they might? Call 999 now if there may have been an overdose or serious self-injury, or if you can't keep them from harm.", link: "If not, go to the help for a child at risk of self-harm first." },
+  BLACKMAIL: { ask: "Is someone threatening you or your child, or pushing for money, more pictures or anything else? Don't pay, send anything or agree to meet.", link: "Go to the blackmail help now." },
+  ORDINARY: { lead: "Sure there's nothing nude or sexual in the picture?", rest: "If there are threats or you suspect abuse, call 999 if anyone is in immediate danger, and 101 if not. Otherwise, write down what happened, report it in the app and ask for it to be taken down. If other pupils are involved, talk to your child about telling the school. You can stop here, or for bullying", link: "go to the bullying help" },
   UNSURE: { lead: "Not sure what it shows?", rest: "Ask what happened, but don't ask to see it. Then follow the advice below. It's for nude or sexual pictures and videos, including fake, AI-generated or \"nudify\" ones." },
   POLICE: { lead: "Call the police on 101 now", rest: "if there are threats, pressure or suspected abuse, or if an adult asked for, made or shared a nude or sexual picture of a child. Don't wait for the school." },
   ADVICE: "Also call 101 for advice if a child in the picture is under 13, or if it was passed on without their agreement. You don't need to see it first.",
   YOU: { lead: "Are you the child in the picture?", rest: "If someone shared it without your permission, that isn't your fault, even if you took it or sent it to one person. You can ask the police for help. They're there to protect you." },
-  SCHOOL: { lead: "If other children are sharing it,", rest: "talk to your child about telling the school's safeguarding or child-protection lead today. Explain that the school may tell the police. In Northern Ireland, expect it to. If your child agrees, tell the lead together. Don't send anyone the picture or video." },
-  SAYS_NO: "If your child says no and nobody is at risk, you can still call 101 for advice. Ask what worries them, remind them about Childline and ask again soon. If any child may be unsafe, tell the school or the police now, even if your child says no. If you can't speak to the school straight away, call the police on 101. Explain who you're telling and why.",
+  /** Before the line about the school, because the person it sends parents to may be the one involved. */
+  STAFF: "If someone who works at the school may be involved, don't tell the school first. Call the police on 101 now, or 999 if anyone is in immediate danger.",
+  SCHOOL: { lead: "If other children are sharing it,", rest: "talk to your child about telling the school's safeguarding or child-protection lead today. Explain that the school may tell the police or social services. In Northern Ireland, the school has to get safeguarding advice about a nude or semi-nude picture. If your child agrees, tell the lead together. Don't send anyone the picture or video." },
+  SAYS_NO: "If your child says no, nobody is at risk and none of the reasons above to call the police applies, ask what worries them, remind them about Childline and ask again soon. In Northern Ireland, call 101 for advice if a child has shared a nude or semi-nude picture or video, even if everyone agreed. Elsewhere, you can still call 101 for advice. If any child may be unsafe, tell the school today, even if your child says no, and explain who you're telling and why. If it can't wait, call the police on 101, or 999 if anyone is in immediate danger.",
   LIMIT: "Report Remove can't delete copies on other people's phones or in encrypted chats such as WhatsApp.",
-  CHILD: "It is not your child's fault. If you're under 18, tell a trusted adult. Childline (under-19s): 0800 1111.",
+  CHILD: "It is not your child's fault. If you're under 18, tell an adult you trust, such as a teacher. If they don't help, or you're afraid of someone at home or school, tell a different adult you trust. Don't tell the person you're afraid of. Childline (under-19s): 0800 1111.",
   /** On the harmful content card, in place of its line about the "image route", which this card no longer calls itself. */
-  HARM_ROUTE: "It is not the route for sexual images of under-18s; use the picture help above for that.",
+  HARM_ROUTE: "It is not the route for sexual images of under-18s; use the picture help for that.",
   /** On the school card, in place of its line about pupils. */
-  SCHOOL_CARD: { ask: "If pupils are sharing a picture of a child,", link: "go to the picture help above", rest: "For other concerns involving pupils, talk to your child about telling the school's safeguarding or child-protection lead today. If any child may be unsafe, tell the lead or the police now, even if your child doesn't agree. If you can't speak to the lead straight away, call the police on 101." },
+  SCHOOL_CARD: { ask: "If pupils are sharing a picture of a child,", link: "go to the picture help", rest: "For other concerns involving pupils, talk to your child about telling the school's safeguarding or child-protection lead today. If any child may be unsafe, tell the lead today, even if your child doesn't agree. If it can't wait, call the police on 101, or 999 if anyone is in immediate danger." },
+  SCHOOL_STAFF: "If someone who works at the school may be involved, don't speak to that person about it. If a child is in immediate danger or someone is threatening violence, call 999. If you suspect abuse, there are other threats, a child may be unsafe, or there may be a nude or sexual picture of a child, call the police on 101 first. Otherwise tell the head teacher. If the head teacher may be involved, follow the school's published steps for complaints about the head. In Scotland, you can also contact your council's education department.",
 } as const;
 
 /**
@@ -38,19 +41,20 @@ export const PICTURE_HELP = {
 export const BULLYING_HELP = {
   TITLE: "Your child is being bullied online",
   DANGER: "If there are threats of violence, or someone is in danger now, call 999.",
-  SELF_HARM: { ask: "Is your child talking about hurting themselves, or are you worried they might?", link: "Go to the help for a child at risk of self-harm first." },
-  POLICE: { lead: "Call the police on 101", rest: "if your child has been hurt, if there are other threats, if frightening messages keep coming, or if your child is targeted because of their race, religion, disability, sexuality or being transgender." },
-  BLACKMAIL: { ask: "Is someone pushing your child for money, or for nude or sexual pictures? Don't pay or send anything.", link: "Go to the blackmail help at the top of this page now." },
-  ADULT: "If an adult is doing this, it may be abuse. Don't speak to that person about it. Call the police on 101.",
+  SELF_HARM: { ask: "Is your child talking about hurting themselves, or are you worried they might? Call 999 now if there may have been an overdose or serious self-injury, or if you can't keep them from harm.", link: "If not, go to the help for a child at risk of self-harm first." },
+  POLICE: { lead: "Call the police on 101 now", rest: "if your child has been hurt, if there are other threats, or if frightening or harassing messages keep coming. Call them too if your child is targeted because of their race, religion, disability, sexuality or being transgender, if someone is pushing them for money, pictures or a meeting, or if you suspect abuse. You don't need to collect evidence first." },
+  BLACKMAIL: { ask: "Is someone pushing your child for money, pictures or a meeting? Stop replying. Don't pay, send anything or agree to meet.", link: "Go to the blackmail help now." },
+  YOU: "Are you the one being bullied? Tell an adult you trust, such as a teacher. If they don't help, or you're afraid of someone at home or school, tell a different adult you trust. Don't tell the person you're afraid of. You can call Childline free, any time, on 0800 1111.",
+  ADULT: "If an adult is doing this, it may be abuse. Don't speak to that person about it. If a child is in immediate danger, call 999. Otherwise call the police on 101 now.",
   CHILD: "Tell your child you're glad they told you, and that it isn't their fault. Ask what they'd like to happen. Don't promise to keep it secret. If your child may be unsafe, you'll need to tell someone who can help, even if they don't want you to.",
-  SEXUAL: { ask: "Is there a nude or sexual picture or video of anyone under 18? Don't save, screenshot, copy, download or forward it, or ask your child to resend it.", link: "Go to the help for that instead." },
-  RECORD: "For anything else, write down what happened, when, on which app and the usernames involved before you block anyone. Don't reply, and don't delete the messages. Then report it in the app and block them.",
-  SCHOOL: "If other pupils are involved, talk to your child about telling the class teacher, form tutor or head of year. If any child may be unsafe, tell the school's safeguarding or child-protection lead or the police now, even if your child says no. If you can't speak to the school straight away, call the police on 101.",
+  SEXUAL: { ask: "Could there be a nude or sexual picture or video of anyone under 18, even a fake one? Don't open, save, screenshot, copy, download or forward it, or ask your child to show or resend it.", link: "Go to the help for that instead." },
+  RECORD: "For anything else, don't reply. If you can do it without risk, write down what happened, when, on which app and the usernames involved, and keep the messages. Then report it in the app and block them. Don't put off blocking to collect evidence.",
+  SCHOOL: "If other pupils are involved, talk to your child about telling the class teacher, form tutor or head of year. If any child may be unsafe, tell the school's safeguarding or child-protection lead today, even if your child says no, and explain who you're telling and why. If it can't wait, call the police on 101, or 999 if anyone is in immediate danger.",
   TALK: "Your child can talk to Childline free, any time, on 0800 1111. Adults can call the NSPCC on 0808 800 5000, 10am to 4pm, Monday to Friday.",
   GUIDE: "Cyberbullying: what to do first",
-  CEOP_SCOPE: "CEOP is for online child sexual abuse and grooming, not bullying, fake accounts or hacking. For bullying, use the bullying card above. For the others, use the harmful content card below.",
-  HARM_KINDS: "Fake accounts or harmful material. For bullying, use the bullying card above.",
-  SCHOOL_KINDS: "Peer-on-peer abuse or image-sharing among classmates. For bullying, use the bullying card above.",
+  CEOP_SCOPE: "CEOP is for online child sexual abuse and grooming. If you've already told the police or children's social services, you don't need to tell CEOP as well. For bullying on its own, use the bullying help. For a fake or hacked account on its own, use the harmful content help.",
+  HARM_KINDS: "Fake accounts or harmful material. For bullying, use the bullying help.",
+  SCHOOL_KINDS: "Peer-on-peer abuse or image-sharing among classmates. For bullying, use the bullying help.",
 } as const;
 
 /** Every bullying line, as it reads on the page. */

@@ -21,7 +21,11 @@ const text = (node: Node) => node.text.replace(/\s+/g, " ").trim();
 /** Every number the two pages may dial, checked against each service's own page. A new one needs the same check. */
 const CALL = ["999", "101", "111", "159", "116 123", "0300 123 2040", "0345 6000 459", "0800 1111", "0808 800 5000", "0808 808 8000",
   // The abuse at home card, held in lib/safety/home-abuse-help.ts.
-  "0808 2000 247", "0808 168 9111", "0800 027 1234", "0808 80 10 800", "0808 802 1414", "0808 801 0327"];
+  "0808 2000 247", "0808 168 9111", "0800 027 1234", "0808 80 10 800", "0808 802 1414", "0808 801 0327",
+  // The corrections held in lib/safety/help-page-lines.ts: 101 in Northern Ireland from two networks, and social work there at night.
+  "028 9065 0222", "0800 197 9995",
+  // Police Scotland from the rest of the UK: scotland.police.uk/contact-us/non-emergencies, checked 27 December 2026.
+  "0300 426 0101"];
 
 /** Which service owns which number, and the pages that must show them side by side. */
 const SERVICES = [
@@ -37,7 +41,7 @@ const SERVICES = [
 
 describe("Shout", () => {
   it("can be texted from /emergency", () => {
-    expect(pages["/emergency"].querySelectorAll('a[href="sms:85258?body=SHOUT"]').length).toBe(1);
+    expect(pages["/emergency"].querySelectorAll('a[href="sms:85258"]').length).toBe(1);
   });
 });
 
@@ -64,7 +68,7 @@ describe.each(Object.entries(pages))("%s phone numbers", (route, page) => {
 
   it("opens a text, never a call, for a number that takes texts", () => {
     for (const link of page.querySelectorAll("a") as Node[]) {
-      if (/\b(85258|7726)\b/.test(text(link))) expect(link.getAttribute("href")).toBe("sms:85258?body=SHOUT");
+      if (/\b(85258|7726)\b/.test(text(link))) expect(link.getAttribute("href")).toBe("sms:85258");
     }
   });
 
@@ -72,9 +76,10 @@ describe.each(Object.entries(pages))("%s phone numbers", (route, page) => {
     const main = advice(page);
     for (const node of main.querySelectorAll("a") as Node[]) node.remove();
     // One line on the abuse at home card is for people who can't make a voice call, so its numbers aren't links on purpose.
-    for (const node of main.querySelectorAll("#more-help p") as Node[]) if (text(node).startsWith("Deaf,")) node.remove();
-    // 159 also appears in the sentences that explain it, which aren't instructions to dial.
-    const left = text(main).match(/\b(999|101|111|116 123|0[38]\d\d(?: \d{3,4}){1,2})\b|dial 159/g) ?? [];
+    for (const node of main.querySelectorAll("#more-help p") as Node[]) if (/^(Deaf,|If you've set up Relay UK|Only text 999|Registering to text 999)/.test(text(node))) node.remove();
+    // 159 is plain text on purpose: see app/first-hour/numbers.tsx.
+    expect(page.querySelector('a[href="tel:159"]')).toBeFalsy();
+    const left = text(main).match(/\b(999|101|111|116 123|0[38]\d\d(?: \d{3,4}){1,2})\b/g) ?? [];
     expect(left).toEqual([]);
   });
 });

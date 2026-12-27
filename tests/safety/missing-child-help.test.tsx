@@ -26,9 +26,10 @@ describe("help for a missing child", () => {
     const { MISSING_CHILD_HELP_LINES } = await import("../../lib/safety/missing-child-help");
     expect(MISSING_CHILD_HELP_LINES).toMatchInlineSnapshot(`
       [
-        "You can't find or reach your child",
-        "Call 999 now if they're a young child, may be in danger, might hurt themselves, could easily come to harm, or may be with someone they only know online. If you're not sure, call 999.",
-        "If you're sure none of that applies, quickly check your home, your messages, their friends and family, and where they were last seen. Small children can hide in small spaces. If you still can't find them, call 999. Tell the police what you've checked.",
+        "You think your child is missing",
+        "Call 999 now if they're a young child, may be in danger, might hurt themselves, could easily come to harm, or may be with someone they only know online. If you're not sure whether they're in danger, call 999.",
+        "For a young child, call 999 first. Then check small spaces nearby.",
+        "If you're sure none of that applies, quickly try calling your child, check messages, and contact friends and family. If they're still missing, call the police on 101 now. Don't wait until you've finished searching. If you become worried that they're in danger, call 999 straight away.",
         "You don't have to wait 24 hours to report a child missing.",
       ]
     `);
@@ -46,9 +47,11 @@ describe("help for a missing child", () => {
     const { MISSING_CHILD_HELP: H, MISSING_CHILD_HELP_LINES } = await import("../../lib/safety/missing-child-help");
     const card = page.querySelector("#missing");
     expect([H.TITLE, ...card.querySelectorAll("p").map(text)]).toEqual(MISSING_CHILD_HELP_LINES);
-    expect(card.querySelectorAll("a").map((a: Link) => a.getAttribute("href"))).toEqual(["tel:999", "tel:999", "tel:999"]);
+    expect(card.querySelectorAll("a").map((a: Link) => a.getAttribute("href"))).toEqual(["tel:999", "tel:999", "tel:999", "tel:101", "tel:999"]);
     expect(page.querySelector("nav[aria-labelledby=situations-title] a").getAttribute("href")).toBe("#missing");
     expect(text(page.querySelector('nav a[href="#missing"]'))).toBe(H.TITLE);
     expect(page.querySelectorAll(".two-card-grid article")[0].getAttribute("id")).toBe("missing");
+    // The top of the page leads to it, whether or not the longer line there is approved yet.
+    expect(page.querySelector('.page-hero a[href="#missing"]')).toBeTruthy();
   });
 });

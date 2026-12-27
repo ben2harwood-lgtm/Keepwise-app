@@ -14,6 +14,7 @@ const { outputFiles } = await build({
       <a href="#other">Other help</a> <a href="#card">This help</a>
       <p id="other" style={{ marginTop: 3000 }}>Other card</p>
       <div id="card" style={{ marginTop: 3000 }}><LeavePage>Leave</LeavePage></div>
+      <LeavePage to="https://www.bbc.co.uk/weather">Weather exit</LeavePage>
     </>);
   ` },
 });
@@ -21,7 +22,7 @@ const { outputFiles: [early] } = await build({
   bundle: true, write: false, format: "esm", define: { "process.env.NODE_ENV": '"production"' },
   stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
     import { EarlyLeave } from "./components/free-tools/EarlyLeave";
-    export default EarlyLeave().props.dangerouslySetInnerHTML.__html;
+    export default EarlyLeave({ path: "/help" }).props.dangerouslySetInnerHTML.__html;
   ` },
 });
 const { default: earlyScript } = await import(`data:text/javascript;base64,${Buffer.from(early.text).toString("base64")}`);
@@ -53,10 +54,10 @@ try {
     assert.deepEqual(await page.evaluate(() => history.state), { router: "kept" }, "Next can still come Back to this page");
 
     // Asked from inside the page, because the browser can't be questioned while the next page is loading.
-    const display = page.waitForEvent("console", (message) => message.text().startsWith("display:"));
-    await page.evaluate(() => window.addEventListener("click", () => console.log(`display:${getComputedStyle(document.documentElement).display}`)));
+    const words = page.waitForEvent("console", (message) => message.text().startsWith("words:"));
+    await page.evaluate(() => window.addEventListener("click", () => console.log(`words:${document.title}|${document.body.innerText.trim()}`)));
     await page.getByText("Leave", { exact: true }).click({ noWaitAfter: true });
-    assert.equal((await display).text(), "display:none", "clears before the next page loads");
+    assert.equal((await words).text(), "words:Open another page|Open another page", "clears before the next page loads");
     release();
     await page.waitForURL(exit);
     await page.goBack();
@@ -67,7 +68,7 @@ try {
   for (const app of [false, true]) {
     const page = await browser.newPage({ viewport: { width: 390, height: 700 } });
     const exit = app ? `${site}/` : "https://www.bbc.co.uk/weather";
-    const waiting = `<!doctype html><html lang="en-GB"${app ? ' data-app="1"' : ""}><body><script>${earlyScript}</script><a href="#card">This help</a>
+    const waiting = `<!doctype html><html lang="en-GB"${app ? ' data-app="1"' : ""}><head><script>${earlyScript}</script></head><body><a href="#card">This help</a>
       <div id="card" style="margin-top:3000px"><a href="https://www.bbc.co.uk/weather" data-leave="">Leave</a></div></body></html>`;
     await page.route("**/*", (route) => route.fulfill({ contentType: "text/html", body: route.request().url() === `${site}/help` ? waiting : "<p>Another page</p>" }));
     await page.goto(`${site}/before`);
@@ -86,7 +87,7 @@ try {
     const page = await browser.newPage({ viewport: { width: 390, height: 700 } });
     let arrive;
     const scripts = new Promise((resolve) => { arrive = resolve; });
-    const slowHelp = `<!doctype html><html lang="en-GB"><body><script>${earlyScript}</script><a href="#card">Early link</a><div id="root"></div><script src="/page.js" async></script></body></html>`;
+    const slowHelp = `<!doctype html><html lang="en-GB"><head><script>${earlyScript}</script></head><body><a href="#card">Early link</a><div id="root"></div><script src="/page.js" async></script></body></html>`;
     await page.route("**/*", async (route) => {
       const url = route.request().url();
       if (url === `${site}/page.js`) { await scripts; return route.fulfill({ contentType: "text/javascript", body: outputFiles[0].text }); }
@@ -103,7 +104,108 @@ try {
     assert.equal(page.url(), `${site}/before`, "Back skips the help page when the scripts take over from an early tap");
     await page.close();
   }
-  console.log("Leave button: clears the screen, and Back skips the help page");
+  // The next page never comes. The words that were here must not come back, and there must be a way on.
+  for (const early of [false, true]) for (const app of [false, true]) {
+    const page = await browser.newPage({ viewport: { width: 390, height: 700 } });
+    const exit = app ? `${site}/` : "https://www.bbc.co.uk/weather";
+    const waiting = `<!doctype html><html lang="en-GB"><head><script>${earlyScript}</script></head><body><p>Help words</p><a href="https://www.bbc.co.uk/weather" data-leave="">Leave</a></body></html>`;
+    let stalled = true;
+    await page.route("**/*", (route) => {
+      const url = route.request().url();
+      if (url === exit && stalled) return route.fulfill({ status: 204 });
+      return route.fulfill({ contentType: "text/html", body: url === `${site}/help` ? (early ? waiting : help) : "<p>Another page</p>" });
+    });
+    await page.goto(`${site}/before`);
+    await page.goto(`${site}/help`);
+    if (app) await page.evaluate(() => document.documentElement.setAttribute("data-app", "1"));
+    await page.getByText("Leave", { exact: true }).click({ noWaitAfter: true });
+    // Asked from inside the page, because Playwright's own locators wait for the page that never comes.
+    const seen = () => page.evaluate(() => document.documentElement.innerText.trim());
+    await page.waitForTimeout(500);
+    assert.equal(await seen(), "Open another page", "only the link shows");
+    assert.equal(await page.evaluate(() => document.title), "Open another page");
+    // The page's own scripts arrive now and draw the whole page again.
+    const flashed = await page.evaluate(() => new Promise((done) => {
+      document.title = "Help";
+      document.body.innerHTML = "<p>Help words</p>";
+      requestAnimationFrame(() => done(document.documentElement.innerText.trim()));
+    }));
+    assert.equal(flashed, "Open another page", "late scripts can't bring the words back");
+    assert.equal(await page.evaluate(() => document.title), "Open another page");
+    stalled = false;
+    await page.keyboard.press("Enter");
+    await page.waitForURL(exit);
+    await page.goBack();
+    assert.equal(page.url(), `${site}/before`, "Back skips the help page after the link");
+    await page.close();
+  }
+
+  // Both handlers hear one press while the scripts take over. Only one may act, or each keeps replacing the other's link.
+  for (const first of ["early", "page"]) {
+    const page = await browser.newPage({ viewport: { width: 390, height: 700 } });
+    const both = `<!doctype html><html lang="en-GB"><head><script>${earlyScript}</script></head><body><div id="root"></div><script>${outputFiles[0].text.replaceAll("</script", "<\\/script")}</script></body></html>`;
+    await page.route("**/*", (route) => (route.request().url() === `${site}/help`
+      ? route.fulfill({ contentType: "text/html", body: both }) : route.fulfill({ status: 204 })));
+    await page.goto(`${site}/help`);
+    await page.getByText("Leave", { exact: true }).waitFor();
+    const drawn = await page.evaluate(async (capture) => {
+      document.addEventListener("click", window.kwEarlyLeave, capture);
+      let changes = 0;
+      new MutationObserver((list) => { changes += list.length; }).observe(document.body, { childList: true });
+      [...document.querySelectorAll("a")].find((a) => a.textContent === "Leave").click();
+      await new Promise((done) => setTimeout(done, 300));
+      return { changes, words: document.body.innerText.trim() };
+    }, first === "early");
+    assert.deepEqual(drawn, { changes: 1, words: "Open another page" }, `the neutral screen settles when both hear the press (${first} first)`);
+    await page.close();
+  }
+
+  // An exit whose words name the weather page opens it in the apps too. The link left behind leads back into KeepWise.
+  {
+    const page = await browser.newPage({ viewport: { width: 390, height: 700 } });
+    const asked = [];
+    await page.route("**/*", (route) => {
+      const url = route.request().url();
+      asked.push(url);
+      return url === `${site}/help` ? route.fulfill({ contentType: "text/html", body: help }) : route.fulfill({ status: 204 });
+    });
+    await page.goto(`${site}/help`);
+    await page.evaluate(() => document.documentElement.setAttribute("data-app", "1"));
+    asked.length = 0;
+    await page.getByText("Weather exit").click({ noWaitAfter: true });
+    await page.waitForTimeout(500);
+    assert.deepEqual(asked, ["https://www.bbc.co.uk/weather"]);
+    await page.evaluate(() => document.querySelector("a").click());
+    await page.waitForTimeout(500);
+    assert.deepEqual(asked, ["https://www.bbc.co.uk/weather", `${site}/`]);
+    await page.close();
+  }
+
+  // The skip link comes before the page itself, so the page can still be on its way when it is pressed.
+  {
+    const { createServer } = await import("node:http");
+    const server = createServer((request, response) => {
+      response.setHeader("content-type", "text/html");
+      if (request.url !== "/help") return response.end("<p>Another page</p>");
+      response.write(`<!doctype html><html lang="en-GB"><head><script>${earlyScript}</script></head><body><a href="#main">Skip</a>${" ".repeat(4000)}`);
+      setTimeout(() => response.end('<main id="main"><a href="https://www.bbc.co.uk/weather" data-leave="">Leave</a></main></body></html>'), 1000);
+    });
+    await new Promise((ready) => server.listen(0, "127.0.0.1", ready));
+    const local = `http://127.0.0.1:${server.address().port}`;
+    const page = await browser.newPage();
+    await page.route("https://www.bbc.co.uk/**", (route) => route.fulfill({ contentType: "text/html", body: "<p>Another page</p>" }));
+    await page.goto(`${local}/before`);
+    await page.goto(`${local}/help`, { waitUntil: "commit" });
+    await page.getByText("Skip").focus();
+    await page.keyboard.press("Enter");
+    await page.getByText("Leave", { exact: true }).click();
+    await page.waitForURL("https://www.bbc.co.uk/weather");
+    await page.goBack();
+    assert.equal(page.url(), `${local}/before`, "Back skips the help page after an early press of the skip link");
+    await page.close();
+    server.close();
+  }
+  console.log("Leave button: clears the screen, Back skips the help page, and a stalled exit offers a link");
 } finally {
   await browser.close();
 }

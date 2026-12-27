@@ -36,30 +36,48 @@ test("bundled text scales and reflows, with roomy footer and emergency targets",
   assert.match(css, /\.foot a, \.card p a, \.band a\s*\{[^}]*min-height: 48px;[^}]*min-width: 48px/);
 });
 
-// The held page adds the picture and bullying help (lib/safety/picture-help.ts) and the missing child help
-// (lib/safety/missing-child-help.ts). It isn't in the apps yet.
+// The held page has every held card and correction on: lib/safety/picture-help.ts, missing-child-help.ts and
+// help-page-lines.ts, and the warning in watched-device.ts. It isn't in the apps yet, and the four go on together, so
+// this page can't ship while any of them is still held.
 /** Read as text, because these tests run without a build step. */
 const held = /pictureHelpHeld = \(\): boolean => true;/.test(read("../lib/safety/picture-help.ts"));
 const missingHeld = /missingChildHelpHeld = \(\): boolean => true;/.test(read("../lib/safety/missing-child-help.ts"));
+const linesHeld = /helpPageLinesHeld = \(\): boolean => true;/.test(read("../lib/safety/help-page-lines.ts"));
+const warningHeld = /watchedDeviceHeld = \(\): boolean => true;/.test(read("../lib/safety/watched-device.ts"));
+test("the held cards, corrections and warning go on together", () => assert.ok([missingHeld, linesHeld, warningHeld].every((one) => one === held)));
+test("the page in the apps has the warning only once it is off hold", () =>
+  assert.equal(read("www/emergency.html").includes("Someone who checks this device"), !warningHeld));
 for (const [name, help] of [["in the apps", read("www/emergency.html")], ["held", read("held/emergency.html")]])
 test(`the whole top instruction calls 999 and every number has a service name (${name})`, () => {
-  const more = name === "held" || !held;
-  const missing = name === "held" || !missingHeld;
-  assert.match(help, /class="band"><a href="tel:999"[^>]*>If a child is in immediate danger, call 999 now\.<\/a>/);
-  const names = { 999: "emergency services", 101: "police", "03001232040": "Report Fraud",
-    "08001111": "Childline", 85258: "Shout", 116123: "Samaritans", "08088005000": "NSPCC", 111: "NHS", "08088088000": "Lifeline", "03456000459": "Revenge Porn Helpline" };
+  const next = name === "held" || !held;
+  assert.match(help, next ? /class="band"><a href="tel:999"[^>]*>If anyone is in immediate danger or someone is threatening violence, call 999 now\.<\/a>/
+    : /class="band"><a href="tel:999"[^>]*>If a child is in immediate danger, call 999 now\.<\/a>/);
+  const names = { 999: "emergency services", 101: "police", "03001232040": "Report Fraud", "03004260101": "Police Scotland",
+    "02890650222": "police in Northern Ireland", "08001979995": "Regional Emergency Social Work Service", "08001111": "Childline", 85258: "Shout", 116123: "Samaritans", "08088005000": "NSPCC", 111: "NHS", "08088088000": "Lifeline",
+    "08082000247": "National Domestic Abuse", "08081689111": "Victim Support", "08000271234": "Scottish domestic abuse", "08088010800": "Welsh domestic abuse", "08088021414": "Northern Ireland domestic abuse", "03456000459": "Revenge Porn Helpline" };
   const contact = /<a href="(?:tel|sms):(\d+)[^"]*"([^>]*)>([^<]+)<\/a>/g;
   // Count each service once per incident, then check every action including both renewed calls.
-  const links = help.split('<section class="card">').flatMap(section =>
+  const links = help.split(/<section class="card"[^>]*>/).flatMap(section =>
     [...new Set([...section.matchAll(contact)].map(match => match[1]))]);
-  assert.equal(links.length, (more ? 26 : 19) + (missing ? 1 : 0));
+  assert.equal(links.length, next ? 48 : 19);
   const actions = [...help.matchAll(contact)];
-  assert.deepEqual(actions.map(match => match[1]), [
+  assert.deepEqual(actions.map(match => match[1]), next ? [
+    "999", "999", "101", "02890650222", "999", "08001111",
+    "999", "999", "999", "08001111", "999", "116123", "101", "08001111", "03456000459",
+    "999", "999", "999", "101", "999", // Missing.
+    "999", "08001111", "101", // Hurt.
+    "999", "999", "08001111", "999", "101", "101", "101", "101", "999", "101", "101", "101", "999", // A picture.
+    "999", "999", "08001111", "101", "999", "101", "101", "999", "08001111", "08088005000", // Bullying.
+    "999", "08001111", "999", "101",
+    "999", "101", "08082000247", "08081689111", "08000271234", "08088010800", "08088021414", "08001111", "03001232040", "101", "03004260101", "101", // A scam.
+    "999", "101",
+    "999", "999", "111", "08088088000", "08001111", "85258", "116123",
+    "999", "101", "999", "101", "101", "999",
+    "999", "101", "08001979995", "08088005000",
+  ] : [
     "999", "999", "999", "999", "116123", "101", "08001111", "03456000459",
-    ...(missing ? ["999", "999", "999"] : []),
-    ...(more ? ["999", "101", "101", "101", "101", "08001111", "999", "101", "101", "101", "08001111", "08088005000"] : []),
     "999", "101", "03001232040", "101",
-    "999", "999", "111", "08088088000", "08001111", "85258", "116123", "999", "101", ...(more ? ["101"] : []), "08088005000",
+    "999", "999", "111", "08088088000", "08001111", "85258", "116123", "999", "101", "08088005000",
   ]);
   for (const [,number,attrs,visible] of actions) {
     const label = attrs.match(/aria-label="([^"]+)"/)?.[1] || "";

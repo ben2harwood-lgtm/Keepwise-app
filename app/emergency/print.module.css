@@ -45,6 +45,11 @@
   padding-bottom: var(--kw-space-4, 16px);
 }
 
+/* Above the blackmail card, under the intro. */
+.jumpFirst {
+  padding-top: var(--kw-space-5, 24px);
+}
+
 .jumpTitle {
   margin: 0 0 4px;
   font-size: 1.125rem;
@@ -94,6 +99,11 @@
   .sheet {
     color: black;
     font: 11pt/1.1 Arial, sans-serif;
+  }
+
+  /* With every correction on, the page needs four sheets. At 10.5pt the list of sources alone ran to a fifth. */
+  .fourSheets {
+    font-size: 10pt;
   }
 
   .sheet h1 {

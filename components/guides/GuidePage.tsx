@@ -13,6 +13,8 @@ import { Research } from "../trust/Research";
 import { trustClaim } from "../../lib/trust/claims";
 import { WhyWeAdvise } from "../trust/WhyWeAdvise";
 import { TwoPhoneTest } from "./TwoPhoneTest";
+import { WatchedDevice } from "../safety/WatchedDevice";
+import { guideNeedsWarning } from "../../lib/safety/watched-device";
 import styles from "./GuidePage.module.css";
 
 function SourceList({ heading, links, showDates = true }: { heading: string; links: Guide["sourceLinks"]; showDates?: boolean }) {
@@ -57,6 +59,7 @@ export function GuidePage({ guide, showFreshness }: { guide: Guide; showFreshnes
             </p>
             <h1 className={styles.title}>{guide.title}</h1>
             <p className={styles.lede}>{guide.summary}</p>
+            {guideNeedsWarning(guide.slug) && <WatchedDevice />}
             <GuideDetails guide={guide} freshness={showFreshness && (
               <FreshnessMark guide={guide} page={`/guides/${guide.slug}`} />
             )} />

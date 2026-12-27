@@ -9,6 +9,7 @@ import { URGENT_LINE } from "../../lib/safety/line-fixes";
 import type { TopicArea } from "../../lib/topics/areas";
 import { isFreeSiteOnly, servedPath } from "../../lib/release";
 import { guidesForArea } from "../../lib/guides";
+import { WatchedDevice } from "../safety/WatchedDevice";
 import styles from "./TopicAreaPage.module.css";
 
 /**
@@ -46,6 +47,7 @@ export function TopicAreaPage({ area }: { area: TopicArea }) {
             <p className={styles.kicker}>{area.pillar}</p>
             <h1 className={styles.title}>{area.name}</h1>
             <p className={styles.lede}>{area.line}</p>
+            {area.slug === "online-harms" && <WatchedDevice />}
           </div>
         </section>
 

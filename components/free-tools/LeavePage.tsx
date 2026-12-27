@@ -19,9 +19,9 @@ const jumpTarget = (event: MouseEvent) => {
  * On a slow connection EarlyLeave (EarlyLeave.tsx) does the same until this takes over.
  *
  * It is an ordinary link first, so it still leaves when scripts don't run, though Back then returns here.
- * It doesn't clear the browser history, and the card says so.
+ * It doesn't clear the browser history, and the card says so. `to` is for a page whose words name where it goes, in the apps too.
  */
-export function LeavePage({ className, children }: { className?: string; children: React.ReactNode }) {
+export function LeavePage({ className, to, children }: { className?: string; to?: string; children: React.ReactNode }) {
   useEffect(() => {
     if (window.kwEarlyLeave) document.removeEventListener("click", window.kwEarlyLeave);
     const jump = (event: MouseEvent) => {
@@ -45,7 +45,7 @@ export function LeavePage({ className, children }: { className?: string; childre
       data-leave=""
       onClick={(event) => {
         event.preventDefault();
-        leaveNow();
+        leaveNow(to);
       }}
     >
       {children}
