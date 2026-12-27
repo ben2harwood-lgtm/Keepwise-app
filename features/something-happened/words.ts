@@ -6,10 +6,11 @@ import type { Problem } from "./key";
 
 /**
  * Wording that is already on /first-hour or /emergency, copied word for word. The tests compare every line with
- * those pages, so a change there fails here until this copy is brought into line. Never reword one here.
+ * those pages, and with their corrections in lib/safety/help-page-lines.ts, so a change there fails here until this copy
+ * is brought into line. Never reword one here.
  */
 export const APPROVED = {
-  screen: "Can someone see or control your screen? Disconnect that device from the internet now: turn off its Wi-Fi and mobile data, or unplug its network cable. Then use a different phone if you can.",
+  screen: "Can someone see or control your screen, or did you install an app they told you to? Disconnect that device from the internet now: turn off its Wi-Fi and mobile data, or unplug its network cable. Then use a different phone if you can.",
   stop: "Hang up, stop replying, and don't send any more money.",
   callBank: "Use a different phone if you can. Call your bank on the number on your card or statement, or dial 159 yourself.",
   about159: "159 connects you to your own bank and covers most UK current accounts. If it doesn't work for your bank or phone, use the number on your card or statement. Your phone provider sets the call charge. 159 will never call you. Don't use a number a caller gives you. The sooner the bank knows, the more it may be able to do.",
@@ -22,8 +23,8 @@ export const APPROVED = {
   keepNumbers: "Note the number that called you, the time, and the account details you paid.",
   keepPayment: "Keep emails, receipts and bank statements together.",
   reportWhy: "Reporting helps police link cases, and your bank may ask for the reference.",
-  refund: "We can't tell you whether you'll get money back. Your bank decides, and you can challenge its answer.",
-  cardPayment: "Ask your card provider about a chargeback. If you paid at least part of it on a credit card and the item's cash price was more than £100 and no more than £30,000, Section 75 of the Consumer Credit Act may also help.",
+  refund: "We can't tell you whether you'll get money back. Your bank has to look at your claim, and you can challenge its answer.",
+  cardPayment: "Ask your card provider about a chargeback straight away, because there are time limits. If you paid at least part of it on a credit card and the item's cash price was more than £100 and no more than £30,000, Section 75 of the Consumer Credit Act may also help if what you bought never came or wasn't as described.",
   second: "Watch for a second scam. Anyone who contacts you offering to get your money back for a fee is very likely another scammer.",
   tell: "Tell one person you trust today. No blame: these scams are built to fool careful people.",
   low: "If this has left you very low, talk to someone now: Samaritans, any time, on 116 123.",

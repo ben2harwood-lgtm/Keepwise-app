@@ -17,6 +17,7 @@ import { picture } from "../../features/something-happened/ui/picture";
 import { spending } from "../../features/something-happened/ui/spending";
 import { Path } from "../../features/something-happened/ui/frame";
 import { makeContact, refProblem } from "../../features/something-happened/logic/shared";
+import { HELP_PAGE_LINES } from "../../lib/safety/help-page-lines";
 import { BULLYING_HELP, PICTURE_HELP, pictureHelpHeld } from "../../lib/safety/picture-help";
 import { APPROVED } from "../../features/something-happened/words";
 import * as sharedWords from "../../features/something-happened/words-shared";
@@ -259,7 +260,8 @@ describe("wording", () => {
     .replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\s+/g, " ");
   const guideText = (slug: string) => read(`content/guides/${slug}.mdx`).replace(/\*\*/g, "").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/\s+/g, " ");
   const emergency = page(EmergencyPage);
-  const urgent = `${page(FirstHourPage)} ${emergency}`;
+  // The corrections count too, because they reach /first-hour and this feature in the same release.
+  const urgent = `${page(FirstHourPage)} ${emergency} ${HELP_PAGE_LINES.join(" ")}`;
   const guide = guideText("cyberbullying");
 
   it.each(Object.entries({ ...APPROVED, ...accountWords.ACCOUNT_COPIED }))("%s matches the live page word for word", (_, line) => {

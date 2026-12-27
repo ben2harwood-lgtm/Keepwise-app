@@ -2,16 +2,16 @@ import type { AccountContact, AccountNextId, AccountRecord, AccountStep } from "
 
 /** Already on /first-hour, word for word. Tested like APPROVED. */
 export const ACCOUNT_COPIED = {
-  emailFirst: "Your email can reset everything else, so do it first. Then banking, then anything that uses the same password.",
+  emailFirst: "Once you've dealt with the bank, secure your email first, because it can be used to reset many other accounts. Then banking, then anything that uses the same password.",
   twostep: "Turn on 2-step verification wherever you can.",
-  recovery: "Use the service's own recovery page: type its address yourself, never use a link from a message.",
+  recovery: "On a device you trust, start recovery in the service's own app or type its website address yourself. Don't use links from unexpected messages. If the service sends a reset link you just requested, check it's genuine before using it.",
 } as const;
 
 /** New wording, not yet read by Ben. */
 export const ACCOUNT = {
   money: "Once any urgent call is made, look for payments, orders or game purchases you don't recognise, in the account itself and in your bank app.",
   moneyAsk: "You don't need to check payments first. If you're not sure, choose Yes.",
-  try: "Open the service's app, or type its address yourself, then try to sign in. Never use a link from a message.",
+  try: "Open the service's app, or type its address yourself, then try to sign in. Don't use links from unexpected messages.",
   passkey: "Only add a passkey on a device only you can unlock.",
   close: "If it could be a partner, an ex or someone close to you, call 999 if you're in danger. You can also call the police on 101 about it.",
   moved: "I've changed the email address on every account that used it.",
