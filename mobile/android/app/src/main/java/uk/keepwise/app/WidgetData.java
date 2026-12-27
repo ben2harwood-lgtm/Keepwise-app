@@ -51,6 +51,13 @@ final class WidgetData {
         return (int) ChronoUnit.DAYS.between(now.toLocalDate(), due.toLocalDate());
     }
 
+    /** J09-5: how long WidgetTapActivity's in-process hand-off stays good for MainActivity to pick up. */
+    static final long HAND_OFF_MS = 10_000;
+
+    static boolean freshHandOff(long ageMs) {
+        return ageMs >= 0 && ageMs < HAND_OFF_MS;
+    }
+
     /** The bundled page each widget opens. Fixed here; nothing in the intent chooses a page. Unknown: null. */
     static String page(String widget) {
         if (CONTACT.equals(widget)) return "emergency.html";

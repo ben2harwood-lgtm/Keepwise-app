@@ -76,11 +76,24 @@ test("Java counts the same days as the home ring (logic.js reminderProgress)", (
 
 test("taps are explicit, immutable and go to fixed bundled pages", () => {
   const widgets = java("Widgets");
-  assert.match(widgets, /new Intent\(context, MainActivity\.class\)/);
+  // J09-5: taps go to the private (not exported) WidgetTapActivity, which hands the fixed page over in the process.
+  assert.match(widgets, /new Intent\(context, WidgetTapActivity\.class\)/);
   assert.match(widgets, /PendingIntent\.FLAG_IMMUTABLE/);
   assert.doesNotMatch(widgets, /FLAG_MUTABLE|ACTION_CALL|tel:|http/);
   assert.match(java("WidgetData"), /"emergency\.html"[\s\S]*"check-in\.html"[\s\S]*"lock\.html#card"/);
-  assert.match(widgets, /WidgetData\.page\(intent\.getStringExtra\(WidgetData\.EXTRA\)\)/);
+  const tap = java("WidgetTapActivity");
+  assert.match(tap, /WidgetData\.page\(getIntent\(\)\.getStringExtra\(WidgetData\.EXTRA\)\)/);
+  assert.match(tap, /Widgets\.handOff\(page\);/);
+  const manifest = read("android/app/src/main/AndroidManifest.xml");
+  assert.match(manifest, /android:name="\.WidgetTapActivity"[^>]*android:exported="false"/);
+  // MainActivity is exported (the launcher): there the action alone opens nothing and no extra chooses a page.
+  const take = widgets.split("static String take(Intent intent) {")[1].split("\n    }")[0];
+  assert.match(take, /return takeHandOff\(\);/);
+  assert.doesNotMatch(take, /getStringExtra|WidgetData\.page/);
+  // The receivers aren't exported either: only the system delivers their updates and clock broadcasts.
+  for (const name of ["ContactWidget", "CheckInWidget", "CodeWordWidget"]) {
+    assert.match(manifest, new RegExp(`<receiver android:name="\\.${name}"[^>]*android:exported="false">`), name);
+  }
   assert.match(java("MainActivity"), /setIntent\(intent\);\s*openShared\(intent\);\s*openWidget\(intent\);/);
   // J09-1: the page about to load decides the lock (CLM-8810). The tap's page is tracked until it arrives; until then
   // the page being left stays covered, any queued lock screen is dropped, and no new one is queued.

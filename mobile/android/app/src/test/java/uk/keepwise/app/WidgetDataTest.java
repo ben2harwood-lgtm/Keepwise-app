@@ -70,4 +70,11 @@ public class WidgetDataTest {
             assertNull(String.valueOf(bad), WidgetData.page(bad));
         }
     }
+
+    @Test public void theWidgetHandOffIsGoodOnlyBriefly() {
+        assertTrue(WidgetData.freshHandOff(0));
+        assertTrue(WidgetData.freshHandOff(WidgetData.HAND_OFF_MS - 1));
+        assertFalse(WidgetData.freshHandOff(WidgetData.HAND_OFF_MS));
+        assertFalse(WidgetData.freshHandOff(-1));
+    }
 }

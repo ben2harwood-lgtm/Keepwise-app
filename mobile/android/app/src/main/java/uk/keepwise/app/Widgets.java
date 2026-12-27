@@ -6,14 +6,15 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.os.SystemClock;
 import android.view.View;
 import android.widget.RemoteViews;
 import java.time.LocalDateTime;
 
 /**
  * A5 Home Screen widgets: drawing them and their taps. No network, no account, nothing from the household plan.
- * Each tap is an explicit, immutable intent to MainActivity, which opens one of three fixed bundled pages
- * (WidgetData.page). Who to contact goes to the offline help page, where a number opens the phone's dialer
+ * Each tap is an explicit, immutable intent to the private WidgetTapActivity, which hands one of three fixed bundled
+ * pages (WidgetData.page) to MainActivity inside the process (J09-5). Who to contact goes to the offline help page, where a number opens the phone's dialer
  * to confirm the call (KeepWise can't place calls). The code word widget has no word to show: it opens the lock page.
  */
 final class Widgets {
@@ -35,7 +36,7 @@ final class Widgets {
 
     /** The tap for one widget. Its own request code, so the three never replace each other. */
     static PendingIntent open(Context context, String widget, int requestCode) {
-        Intent intent = new Intent(context, MainActivity.class)
+        Intent intent = new Intent(context, WidgetTapActivity.class)
             .setAction(WidgetData.ACTION)
             .putExtra(WidgetData.EXTRA, widget)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -43,22 +44,37 @@ final class Widgets {
             PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
     }
 
+    // J09-5: the page the private WidgetTapActivity is handing to MainActivity. Only code in this process can set it.
+    private static String handOffPage;
+    private static long handOffAt;
+
+    /** Called by WidgetTapActivity just before it opens MainActivity. */
+    static synchronized void handOff(String page) {
+        handOffPage = page;
+        handOffAt = SystemClock.elapsedRealtime();
+    }
+
+    private static synchronized String takeHandOff() {
+        String page = handOffPage;
+        handOffPage = null;
+        return page != null && WidgetData.freshHandOff(SystemClock.elapsedRealtime() - handOffAt) ? page : null;
+    }
+
     /**
-     * The bundled page a widget tap asks for, or null if this Intent isn't a widget tap. Used once: the Activity's
-     * kept Intent loses the action and extra, so it can't reopen the page later.
+     * The bundled page a widget tap asks for, or null if this Intent isn't a widget tap. The page comes only from the
+     * in-process hand-off (J09-5): the action alone opens nothing, and any extra in the Intent is ignored, so another
+     * app addressing the exported MainActivity can't choose a page. Used once: the Activity's kept Intent loses the
+     * action and extra, so it can't reopen the page later.
      */
     static String take(Intent intent) {
         if (intent == null || !WidgetData.ACTION.equals(intent.getAction())) return null;
-        String page;
         try {
-            page = WidgetData.page(intent.getStringExtra(WidgetData.EXTRA));
             intent.removeExtra(WidgetData.EXTRA);
         } catch (RuntimeException unreadable) {
-            // Another app can send this action too; extras it can't unparcel open nothing.
-            page = null;
+            // Extras another app sent that can't be unparcelled: nothing to keep anyway.
         }
         intent.setAction(null);
-        return page;
+        return takeHandOff();
     }
 
     /** A widget that only names where it goes: Who to contact, and the code word card. */
