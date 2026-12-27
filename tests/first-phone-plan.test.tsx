@@ -313,7 +313,12 @@ describe("KW-A2 the fact file", () => {
         expect(older, step.id).toHaveLength(1);
         expect(step.how[step.how.length - 1], step.id).toBe(older[0]);
       } else if (["iphone-date-of-birth", "iphone-approvals", "iphone-location"].includes(step.id)) {
-        const fallback = "On older iPhone software: Apple's pages in our source give no earlier route; see Apple's page.";
+        // Corrected 27 Dec 2026 (outside check J02-2, J02-14): two of these steps do have a route on older software.
+        const fallback = step.id === "iphone-date-of-birth"
+          ? "On older iPhone software: you can check and correct the birthday in a web browser at account.apple.com."
+          : step.id === "iphone-approvals"
+            ? "On older iPhone software: Settings > Family > [child's name] > Ask To Buy > Turn on Ask to Buy."
+            : "On older iPhone software: Apple's pages in our source give no earlier route; see Apple's page.";
         expect(older, step.id).toEqual([fallback]);
         expect(step.how[step.how.length - 1], step.id).toBe(fallback);
       } else expect(older, step.id).toHaveLength(0);
