@@ -20,7 +20,7 @@ import path from "node:path";
 
 const TABLES = ["users", "purchases", "subscriptions", "billing_intents", "kwe_erasure_jobs", "kw_founding_grants"];
 /** Read only: the auto-renewing membership the account page shows (KW-S2). They change only through kws_apply_event. */
-const READ_TABLES = [...TABLES, "billing_subscriptions", "billing_payments", "kwn_payment_dates", "notice_choices", "kws_refund_holds"];
+const READ_TABLES = [...TABLES, "billing_subscriptions", "billing_payments", "kwn_payment_dates", "notice_choices", "kws_refund_holds", "notice_acknowledgements"];
 const FUNCTIONS = [
   ...(process.env.CIRCLE_TEST_ADULTS?.trim() ? ["kw_circle"] : []),
   // KW-RECHECK (dark): only while supabase/migrations/kwn_yearly_recheck.sql is applied.

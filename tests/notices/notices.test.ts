@@ -1,5 +1,5 @@
 /** Team 12 unit tests: sender settings, the Resend adapter, unsubscribe links, periods, email words and the job. */
-import { describe, expect, it, vi, afterEach, beforeEach } from "vitest";
+import { describe, expect, it, onTestFinished, vi, afterEach, beforeEach } from "vitest";
 import { companyDisclosure, stubCompany } from "../helpers/company";
 import { senderSettings, resendSender, SendFailed, optInEmailsReady, type EmailMessage, type EmailSender } from "../../lib/notices/provider";
 import { readUnsubscribe, unsubscribeQuery, unsubscribeToken } from "../../lib/notices/tokens";
@@ -539,6 +539,8 @@ describe("the gift buyer's confirmation email", () => {
   });
 
   it("still sends membership confirmations, and tells support, when the gifts can't be read", async () => {
+    // Dated notices wait near UK midnight, so the clock is fixed.
+    vi.useFakeTimers({ now: NOW, toFake: ["Date"] }); onTestFinished(() => { vi.useRealTimers(); });
     const { db } = fakeDb({ bought: [{ user_id: USER, email: "buyer@example.test", plan: "family-year", amount_pence: 9900, paid_at: "2027-12-20T07:00:00Z",
       renews_at: "2028-12-19T07:00:00Z", contract_made: "2027-12-20T07:00:00Z", key: "in_1", start_wording: null, start_requested_at: null }] });
     const rpc = (db as { rpc: (name: string, args: object) => unknown }).rpc;

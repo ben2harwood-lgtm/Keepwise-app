@@ -129,10 +129,14 @@ describe("kwn_yearly_recheck", () => {
   it("one-click unsubscribe stops it; opting in again starts a new series a year later", async () => {
     const u = await adult();
     await setRecheck(u, true, "2033-01-01T09:00:00Z");
-    expect(await due(u, NOW.toISOString())).toHaveLength(1);
+    const [listed] = await due(u, NOW.toISOString());
+    // A run that listed it before the unsubscribe can't send it after, even once the emails are on again.
+    const late = () => rows("select * from kwn_claim($1, 'recheck', $2, $3, 15, 23)", [u, listed.key, NOW.toISOString()]);
     await rows("select kwn_unsubscribe($1, 'recheck', $2)", [u, NOW.toISOString()]);
+    expect(await late()).toEqual([]);
     expect(await due(u, NOW.toISOString())).toEqual([]);
     await setRecheck(u, true, NOW.toISOString());
+    expect(await late()).toEqual([]);
     expect(await due(u, at(364))).toEqual([]);
     expect((await due(u, at(365)))[0].key).toBe(`${u}:20340610:y1`);
     await expect(rows("select kwn_unsubscribe($1, 'marketing', $2)", [u, NOW.toISOString()])).rejects.toThrow(/kind/);
@@ -141,6 +145,8 @@ describe("kwn_yearly_recheck", () => {
   it("counts as an opt-in email in the ledger: at most 5 tries, not retried like a notice the law requires", async () => {
     const u = await adult();
     const key = `${u}:20330101:y1`;
+    await setRecheck(u, true, "2033-01-01T09:00:00Z");
+    await rows("select kwn_set_choices($1, true, false, $2)", [u, at(-100)]);
     let when = NOW.getTime();
     for (let i = 0; i < 5; i += 1) {
       const [c] = await rows<{ id: string; attempt: number }>("select * from kwn_claim($1, 'recheck', $2, $3, 15, 23)", [u, key, new Date(when).toISOString()]);
@@ -155,11 +161,14 @@ describe("kwn_yearly_recheck", () => {
   });
 
   it("stores no email address, and goes with the account", async () => {
-    const u = await adult(false);
+    const u = await adult();
     await setRecheck(u, true, at(-400));
-    await markSent(u, `${u}:x:y1`, at(-10));
+    await markSent(u, (await due(u, at(-10)))[0].key, at(-10));
     const cols = await rows<{ column_name: string }>("select column_name from information_schema.columns where table_name = 'notice_choices'");
     expect(cols.map((c) => c.column_name)).not.toContain("email");
+    // An account goes only once its membership is over.
+    await rows("update billing_subscriptions set status = 'canceled', ended_at = now() where user_id = $1", [u]);
+    await rows("update billing_intents set paid_at = now() where user_id = $1", [u]);
     await rows("select kwe_erase_account(auth_subject, encode(digest(id::text, 'sha256'), 'hex')) from users where id=$1", [u]);
     expect(await rows("select 1 from notice_choices where user_id = $1", [u])).toEqual([]);
     expect(await rows("select 1 from notice_sends where user_id = $1", [u])).toEqual([]);

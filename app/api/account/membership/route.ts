@@ -9,15 +9,13 @@ import { requestCancellation, withRenewalClaim } from "../../../../lib/notices/a
 import { failedRenewalPage, memberSubscription, pastMemberships, setRenewal } from "../../../../lib/billing/membership-account";
 import { upgradeToPlus } from "../../../../lib/billing/upgrade";
 import { START_NOW_FIELD } from "../../../../lib/checkout";
-import { isMembersNoCheckout } from "../../../../lib/release";
-import { holdingOn } from "../../../../lib/holding";
 import { isStoreApp } from "../../../../lib/store-app";
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 /** These start, restart or settle a charge. */
 const CHARGES = ["upgrade", "resume", "pay"];
-const PAYMENTS = ["upgrade", "pay"];
-const back = (result: string) => new Response(null, { status: 303, headers: { ...AUTH_HEADERS, Location: `/account?result=${result}` } });
+const back = (result: string, invoice?: string | null) => new Response(null, { status: 303, headers: { ...AUTH_HEADERS,
+  Location: `/account?result=${result}${invoice ? `&invoice=${encodeURIComponent(invoice)}` : ""}` } });
 export async function POST(request: Request): Promise<Response> {
   const notifiedAt = new Date();
   if (!sameOriginPost(request)) return new Response("Forbidden", { status: 403, headers: AUTH_HEADERS });
@@ -27,10 +25,8 @@ export async function POST(request: Request): Promise<Response> {
   if ((CHARGES.includes(action)) && isStoreApp(request.headers.get("user-agent"))) {
     return new Response("Please use the KeepWise website to make this change.", { status: 403, headers: AUTH_HEADERS });
   }
-  // Members, no checkout (r0m) or the quiet opening: nothing may start or restart a charge. Paying also needs payments to
-  // be open here (lib/billing/available.ts). Cancelling and refunds stay open.
-  if ((CHARGES.includes(action)) && (isMembersNoCheckout() || holdingOn(request.headers.get("host")) ||
-      (PAYMENTS.includes(action) && !paymentsAvailable(requestHost(request))))) return new Response("Not found", { status: 404, headers: AUTH_HEADERS });
+  // While payments are closed here, nothing may start or restart a charge. Cancelling and refunds stay open.
+  if (CHARGES.includes(action) && !paymentsAvailable(requestHost(request))) return new Response("Not found", { status: 404, headers: AUTH_HEADERS });
   const keys = [...form.keys()];
   const shapeOk = form.getAll("action").length === 1 && (["cancel", "resume", "end-now", "pay"].includes(action)
     ? keys.length === 1
@@ -73,14 +69,15 @@ export async function POST(request: Request): Promise<Response> {
     // A payment from an earlier membership can still be refunded after buying again. Only its own membership is touched.
     if (action === "refund" && !sub.payments.some(payment => payment.invoice === form.get("invoice"))) {
       const past = (await pastMemberships(db, session.user, sub.id)).find(old => old.payments.some(payment => payment.invoice === form.get("invoice")));
-      return back(past && await requestCancellation(db, session.user.id, past, action, form.get("invoice"), notifiedAt) === true ? "past-refund" : "held");
+      return past && await requestCancellation(db, session.user.id, past, action, form.get("invoice"), notifiedAt) === true
+        ? back("past-refund", form.get("invoice")) : back("held");
     }
     if (action !== "cancel" && action !== "end-now" && action !== "refund") return back("held");
     const completed = await requestCancellation(db, session.user.id, sub, action, form.get("invoice"), notifiedAt);
     // A second press finds the first already finished. The account page checks Stripe before it says so.
     if (completed === null && action === "cancel") return back("cancelled");
     if (completed !== true) return back("held");
-    if (action === "refund" && form.get("invoice") === sub.upgradeInvoice) return back("plus-refund");
+    if (action === "refund" && form.get("invoice") === sub.upgradeInvoice) return back("plus-refund", sub.upgradeInvoice);
     return back(action === "cancel" ? "cancelled" : action === "refund" ? "refunded" : "ended");
   } catch (error) {
     // The same button pressed twice at once: the first press holds the claim. The account page checks Stripe either way.

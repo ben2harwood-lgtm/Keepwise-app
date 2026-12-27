@@ -7,6 +7,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { AccessUser } from "../access";
 import { getDb } from "../db";
 import { salesOpen } from "../sales-open";
+import { claimSignedOff } from "../trust/claims";
 import { stripeConfig, stripeRequest } from "./fulfilment";
 import { accountPurchases } from "./account";
 import { memberSubscription, type MemberPayment } from "./membership-account";
@@ -137,13 +138,18 @@ export async function lockedStanding(adult: AccessUser | null): Promise<Standing
   return (await lockedMembership(adult)).standing;
 }
 
-/** The words for a standing. A renewal that is still being taken has not ended the membership. */
+/** The words for a standing, or null for none. A renewal that is still being taken has not ended the membership. */
 export function standingWords({ standing, state }: StandingDetails): string | null {
   if (standing === "none") return null;
+  // Until these are approved: a payment Stripe calls paid has been received, and nothing approved is true of one it is
+  // still processing. Either way the page offers no second purchase.
+  if (standing === "confirming" && !claimSignedOff("CLM-400-011")) return claimSignedOff("CLM-043") ? membershipMessages.waiting : null;
+  if (standing === "pending" && !claimSignedOff("CLM-400-012")) return null;
   return state?.kind === "expired" && state.source === "automatic" ? state.message : STANDING_WORDS[standing];
 }
 
-/** Plain words for each standing, shared by the locked library and the checkout page. */
+/** Plain words for each standing, shared by the locked library, /plan and checkout. Pages use standingWords, which
+ * leaves out any still waiting for approval. */
 export const STANDING_WORDS: Record<Exclude<Standing, "none">, string> = {
   closed: membershipMessages.ended,
   past_due: membershipMessages.past_due,

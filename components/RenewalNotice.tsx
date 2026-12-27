@@ -7,6 +7,7 @@ import { RENEWAL_PATH } from "../lib/launch";
 import { endDateWords, renewalOpen } from "../lib/membership";
 import { foundingEnds, giftCoversAccess } from "../lib/billing/founding";
 import { salesOpen } from "../lib/sales-open";
+import { paymentsHere } from "../lib/billing/available";
 
 /**
  * Member pages link to the account for changes. Only a confirmed one-off purchase can use checkout.
@@ -40,9 +41,10 @@ export async function renewalNotice(user: AccessUser | null, { accountLinked = f
     </p>;
   }
   if (!state.message) return null;
+  const payments = state.control?.value === "resume" && await paymentsHere();
   return <p data-membership-end data-membership={renewalMarker(state)} data-membership-state={state.kind}>
     {state.kind === "active" && state.source === "automatic" && <><strong>Household membership.</strong> </>}{state.message}
-    {state.control && (state.kind === "past_due" || state.control.value !== "resume" || sales) && <> <Link prefetch={false} href="/account">{state.kind === "past_due" ? "See your options" : state.control.label}</Link></>}
+    {state.control && (state.kind === "past_due" || state.control.value !== "resume" || payments) && <> <Link prefetch={false} href="/account">{state.kind === "past_due" ? "See your options" : state.control.label}</Link></>}
     {sales && "canRenew" in state && state.canRenew &&
       <span data-kw-buy> <Link href={RENEWAL_PATH}>Renew the membership</Link></span>}
   </p>;

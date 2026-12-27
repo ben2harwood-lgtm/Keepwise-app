@@ -121,7 +121,7 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
           <div className={`kw-glass kw-glass--tinted ${styles.intro}`}>
             <p className="eyebrow">Checkout</p>
             <h1 className="page-title">{config.label} checkout</h1>
-            <p className="page-lede" role={standing !== "none" || renewalNote || paused || refused || startMissing || wordingChanged ? "status" : undefined}>{lede}</p>
+            {lede && <p className="page-lede" role={standing !== "none" || renewalNote || paused || refused || startMissing || wordingChanged ? "status" : undefined}>{lede}</p>}
             {testing && lede !== testNote && <p data-test-billing>{testNote}</p>}
             <div className="trust-rail">
               <span className="chip chip-green" data-kw-buy>{config.price}</span>

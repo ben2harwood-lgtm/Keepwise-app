@@ -251,3 +251,10 @@ export async function refundAndEnd(db: SupabaseClient, config: StripeConfig, sub
   if (provider.status !== "canceled") await cancelImmediately(config, sub.providerSubscription, marker, fetcher);
   return refundPayment(payment.paymentId, payment.amountPence, config, db, fetcher);
 }
+
+/** True when our records hold this adult's own refund request for this payment, and Stripe has accepted it. */
+export async function refundRequested(db: SupabaseClient, adult: string, invoice: string): Promise<boolean> {
+  const { data, error } = await db.from("notice_acknowledgements").select("action,completed_at").eq("user_id", adult).eq("invoice_id", invoice);
+  if (error || !data) throw new Error("billing_unavailable");
+  return data.some((row) => row.action === "refund" && !!row.completed_at);
+}

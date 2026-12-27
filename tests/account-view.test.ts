@@ -8,7 +8,8 @@ import type { AccountPurchase } from "../lib/billing/account";
 
 vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
 vi.mock("../lib/auth/session", () => ({ getAdultSession: vi.fn() }));
-vi.mock("../lib/db", () => ({ getDb: () => ({}) }));
+const database = vi.hoisted(() => ({ now: {} as unknown }));
+vi.mock("../lib/db", () => ({ getDb: () => database.now }));
 vi.mock("../lib/billing/founding", async original => ({
   ...await original<typeof import("../lib/billing/founding")>(), foundingEnds: vi.fn(),
 }));
@@ -71,7 +72,7 @@ beforeEach(() => {
   vi.mocked(localBillingRequest).mockResolvedValue("none");
 });
 beforeEach(() => { vi.mocked(foundingEnds).mockResolvedValue(null); });
-afterEach(() => { vi.resetAllMocks(); vi.useRealTimers(); vi.unstubAllEnvs(); });
+afterEach(() => { database.now = {}; vi.resetAllMocks(); vi.useRealTimers(); vi.unstubAllEnvs(); });
 
 async function account() {
   return renderToStaticMarkup(await AccountPage({}));
@@ -397,6 +398,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     const oldEnd = "2027-06-02T12:00:00Z";
     const first = { ...sub().payments[0], paidAt: "2026-06-02T12:00:00Z", periodEnd: oldEnd };
     const adult = { ...member, accessStartsAt: first.paidAt, accessEndsAt: oldEnd, isCurrent: false };
+    openTestPayments();
     signIn(adult);
     vi.mocked(memberSubscription).mockResolvedValue(sub({ accessStarts: first.paidAt, cancelAtPeriodEnd,
       currentPeriodEnd: "2028-06-02T12:00:00Z", payments: [first] }));
@@ -472,6 +474,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
   });
 
   it.each([false, true])("explains what can still be collected after expiry (cancellation scheduled %s)", async cancelAtPeriodEnd => {
+    openTestPayments();
     signIn({ ...member, accessEndsAt: expiresNow, isCurrent: false });
     vi.mocked(memberSubscription).mockResolvedValue({ ...expired, cancelAtPeriodEnd });
     for (const html of [await account(), await receiptForPurchase()]) {
@@ -895,6 +898,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     { cancelAtPeriodEnd: false, action: "Cancel renewal", other: "Keep my membership" },
     { cancelAtPeriodEnd: true, action: "Keep my membership", other: "Cancel renewal" },
   ])("shows $action consistently, even inside the old checkout renewal window", async ({ cancelAtPeriodEnd, action, other }) => {
+    openTestPayments();
     const end = "2027-06-10T23:30:00Z";
     signIn({ ...member, accessEndsAt: end });
     const annual = sub({ plan: "family-year", cancelAtPeriodEnd, currentPeriodEnd: end,
@@ -1059,12 +1063,25 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     expect(html).not.toContain("It renews on");
     expect(html).not.toContain("each yearly renewal");
   });
-  it("a refund link for an earlier membership shows only signed-off words", async () => {
-    const html = renderToStaticMarkup(await AccountPage({ searchParams: Promise.resolve({ result: "past-refund" }) }));
-    const line = "We have requested your refund. Refunds usually take";
-    // Until the register has Ben's approval, the general line stands in for the new one.
-    expect(html.includes(line)).toBe(claimSignedOff("CLM-400-006"));
-    expect(html.includes("data-unconfirmed")).toBe(!claimSignedOff("CLM-400-006"));
+  it.each(["past-refund", "plus-refund"])("%s is called requested only when this adult's own request for that payment is on record", async result => {
+    const line = result === "past-refund" ? "We have requested your refund. Refunds usually take" : "We have requested your Family Plus refund.";
+    const done = [{ action: "refund", completed_at: "2027-06-01T12:00:00Z" }];
+    const eq = vi.fn();
+    const show = async (answer: { data: unknown; error: unknown }, query: Record<string, string> = { invoice: "in_up" }, sub_ = sub({ upgradeInvoice: "in_up" })) => {
+      const rows = { eq: (...args: unknown[]) => { eq(...args); return rows; }, then: (resolve: (value: unknown) => void) => resolve(answer) };
+      database.now = { from: () => ({ select: () => rows }), rpc: async () => ({ data: null, error: null }) };
+      vi.mocked(memberSubscription).mockResolvedValueOnce(sub_);
+      const html = renderToStaticMarkup(await AccountPage({ searchParams: Promise.resolve({ result, ...query }) }));
+      expect(html.includes("data-unconfirmed")).toBe(!html.includes(line));
+      return html.includes(line);
+    };
+    // The earlier-membership line still waits for approval.
+    expect(await show({ data: done, error: null })).toBe(result === "plus-refund" || claimSignedOff("CLM-400-006"));
+    expect(eq.mock.calls).toEqual([["user_id", member.id], ["invoice_id", "in_up"]]);
+    expect(await show({ data: done, error: null }, {})).toBe(false);
+    for (const data of [[], [{ ...done[0], completed_at: null }], [{ ...done[0], action: "cancel" }]]) expect(await show({ data, error: null })).toBe(false);
+    expect(await show({ data: null, error: { message: "offline" } })).toBe(false);
+    if (result === "plus-refund") expect(await show({ data: done, error: null }, { invoice: "in_1" })).toBe(false);
   });
   it("does not confirm an end just because the URL says so", async () => {
     vi.mocked(memberSubscription).mockResolvedValueOnce(sub());
@@ -1076,6 +1093,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     expect(html).not.toContain("Nothing more will be taken");
   });
   it("after cancelling, offers undo and no cancel; after 14 days there is no refund button", async () => {
+    openTestPayments();
     vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ cancelAtPeriodEnd: true,
       payments: [{ ...sub().payments[0], paidAt: "2027-05-01T12:00:00Z", cancelInfoAt: "2027-05-01T12:01:00Z" }] }));
     const html = await account();

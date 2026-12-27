@@ -4,9 +4,11 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { stubSender } from "./helpers/sender-env";
 
-const f = vi.hoisted(() => ({ host: null as string | null, approved: false, details: vi.fn(), session: vi.fn(), choices: vi.fn() }));
+const f = vi.hoisted(() => ({ host: null as string | null, approved: false, ready: false, details: vi.fn(), session: vi.fn(), choices: vi.fn() }));
 vi.mock("next/headers", () => ({ headers: async () => new Headers(f.host ? { host: f.host } : {}) }));
 vi.mock("../lib/legal", async original => ({ ...await original<typeof import("../lib/legal")>(), canSell: () => true }));
+vi.mock("../lib/account-release.mjs", async original => ({ ...await original<typeof import("../lib/account-release.mjs")>(),
+  get SUBSCRIPTION_BILLING_READY() { return f.ready; } }));
 vi.mock("../lib/trust/claims", async original => ({ ...await original<typeof import("../lib/trust/claims")>(),
   claimSignedOff: (id: string) => id.startsWith("CLM-400-") ? f.approved : true }));
 vi.mock("../lib/auth/session", () => ({ getAdultSession: f.session }));
@@ -32,7 +34,7 @@ const checkout = async (query: Record<string, string> = {}, tier = "system") =>
 
 beforeEach(() => {
   vi.useFakeTimers({ now: Date.parse("2026-12-28T12:00:00Z"), toFake: ["Date"] });
-  f.host = "keepwise.test"; f.approved = false;
+  f.host = "keepwise.test"; f.approved = false; f.ready = false;
   f.details.mockReset().mockResolvedValue({ standing: "none" });
   f.choices.mockReset().mockResolvedValue({ data: null, error: null });
   f.session.mockReset().mockImplementation(async () => ({ status: "authenticated", signedInAt: Math.floor(Date.now() / 1000), user: { id: "adult", email: "a@example.test" } }));
@@ -61,7 +63,7 @@ describe("test keys", () => {
     const bought = await post(buy, "/api/billing/checkout", { tier: "system", plan: "family-year", interval: "year", start_now: startNowWording().version }, host ?? undefined);
     expect([403, 303]).toContain(bought.status);
     if (bought.status === 303) expect(bought.headers.get("location")).toBe("/checkout/system?refused=1");
-    for (const action of ["pay", "upgrade"]) expect([403, 404]).toContain((await post(manage, "/api/account/membership", { action }, host ?? undefined)).status);
+    for (const action of ["pay", "upgrade", "resume"]) expect([403, 404]).toContain((await post(manage, "/api/account/membership", { action }, host ?? undefined)).status);
     expect(fetch).not.toHaveBeenCalled();
   });
   it("work on another address, and always say no real money is taken", async () => {
@@ -71,6 +73,23 @@ describe("test keys", () => {
     expect(await checkout()).toContain("Test mode. No real money is taken.");
     f.approved = true;
     expect(await checkout()).toContain("Test checkout. No real money has been taken.");
+  });
+});
+
+describe("pay, resume and upgrade share one rule in every release", () => {
+  const cases = ["r0", "r0m", "r1"].flatMap(release => [true, false].flatMap(holding => [true, false].flatMap(ready =>
+    ["live", "test"].map(mode => [release, holding, ready, mode] as const))));
+  it.each(cases)("%s, holding page %s, billing ready %s, %s keys", async (release, holding, ready, mode) => {
+    vi.stubEnv("KEEPWISE_RELEASE", release); vi.stubEnv("KEEPWISE_HOLDING", holding ? "1" : "off"); vi.stubEnv("BILLING_MODE", mode);
+    if (mode === "live") for (const [key, value] of Object.entries({ APP_URL: "https://keepwise.uk", STRIPE_SECRET_KEY: "sk_live_fixture" })) vi.stubEnv(key, value);
+    f.ready = ready; f.host = mode === "live" ? "keepwise.uk" : "keepwise.test";
+    const open = release === "r1" && !holding && (mode === "test" || ready);
+    expect(!!paymentsAvailable(f.host)).toBe(open);
+    const send = async (action: string) => (await post(manage, "/api/account/membership", { action, quote: "q", start_now: "1" }, f.host!)).status;
+    for (const action of ["pay", "resume", "upgrade"]) expect((await send(action)) !== 404, action).toBe(open);
+    // Leaving never depends on sales being open.
+    expect(await send("cancel")).not.toBe(404);
+    expect(fetch).not.toHaveBeenCalled();
   });
 });
 

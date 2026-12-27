@@ -70,8 +70,14 @@ describe.each([["closed", "", false], ["open", "off", true]])("with sales built 
     expect(html.includes('href="/founding"')).toBe(!open);
   });
   it("a stopped renewal can be restarted, or not", async () => {
+    if (open) { request.host = "keepwise.test"; vi.stubEnv("APP_URL", "https://keepwise.test"); } // Test keys never sell on the live address.
+    vi.resetModules(); // The seller's details are read when the file loads.
+    const { renewalNotice } = await import("../components/RenewalNotice");
     request.own.mockResolvedValue({ sub: {}, state: { kind: "cancelling", source: "automatic", message: "It ends soon.", control: { value: "resume", label: "Keep my membership" } } });
     expect(renderToStaticMarkup(await renewalNotice(user)).includes("Keep my membership")).toBe(open);
+    // The same check as the POST behind the button: no payments here, no link.
+    request.host = "keepwise.uk";
+    expect(renderToStaticMarkup(await renewalNotice(user))).not.toContain("Keep my membership");
   });
   it("an old subscription window links the account once: never again under the dashboard's own link", async () => {
     request.own.mockResolvedValue({ sub: null, state: { kind: "unpaid" } });
@@ -128,7 +134,7 @@ const SHARED = ["components/SiteHeader.tsx", "components/TrustNotes.tsx", "compo
 /** Only on buying routes, which middleware closes to everyone (isSalesPath). */
 const BUYING_ONLY = ["lib/plus-interest.ts"];
 /** The helpers themselves, and code that refuses a purchase rather than offering one. */
-const RULES = ["lib/release.ts", "lib/sales-open.ts", "lib/account-release.mjs", "middleware.ts", "app/api/account/membership/route.ts"];
+const RULES = ["lib/release.ts", "lib/sales-open.ts", "lib/account-release.mjs", "middleware.ts", "lib/billing/available.ts"];
 
 /** Not on the launch list, so never served in a release. */
 const NOT_SERVED = ["app/concierge/page.tsx"];

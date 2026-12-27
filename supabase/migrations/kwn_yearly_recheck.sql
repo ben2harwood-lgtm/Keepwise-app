@@ -65,7 +65,7 @@ language sql stable set search_path = public, pg_temp as $$
 $$;
 
 -- kwn_claim as in kwn_confirmation.sql, with the yearly re-check counted as an opt-in email (5 tries and the window
--- rule), not as a notice the law requires. The only change is the 'recheck' in the statutory line.
+-- rule), not as a notice the law requires. The only changes are the 'recheck' lines.
 create or replace function kwn_claim(adult uuid, what text, send_key text, at timestamptz, lease_minutes integer, window_hours integer)
 returns table (id uuid, attempt integer, basis_at timestamptz)
 language plpgsql set search_path = public, pg_temp as $$
@@ -73,6 +73,17 @@ declare claimed uuid; tries integer; basis timestamptz;
   statutory boolean := what not in ('checkin', 'radar', 'recheck');
   fresh boolean := what in ('purchase_confirmation', 'cooling_off');
 begin
+  -- Someone may have unsubscribed, or their membership ended, since the list was read. The lock makes an unsubscribe
+  -- under way finish first. Required notices never depend on a choice.
+  if not statutory then
+    perform 1 from notice_choices c join users u on u.id = c.user_id
+      where c.user_id = adult and u.email is not null and kwn_member_open(adult, at)
+        and case what when 'checkin' then c.checkin_since when 'radar' then c.radar_since else c.recheck_since end <= at
+        -- Off and on again starts a new yearly series, so an email due in the old one is dropped.
+        and (what <> 'recheck' or send_key like adult::text || ':' || to_char(c.recheck_since at time zone 'Europe/London', 'YYYYMMDD') || ':%')
+      for share of c;
+    if not found then return; end if;
+  end if;
   insert into notice_sends (user_id, kind, key, state, claimed_at, first_claimed_at, basis_at)
     values (adult, what, send_key, 'claimed', at, at, at)
   on conflict (kind, key) do nothing returning notice_sends.id, notice_sends.attempts, notice_sends.basis_at into claimed, tries, basis;
