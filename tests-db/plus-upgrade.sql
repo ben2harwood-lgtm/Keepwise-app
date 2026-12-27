@@ -24,6 +24,7 @@ begin
     perform kws_apply_event(paid, repeat('a',64));
     insert into kws_start_requests(intent_id, requested_at, wording) values (i.id, starts - interval '1 minute',
       case when kwn_start_wording_fits('2026-12-11.2', starts) then '2026-12-11.2' else '2027-01-01.1' end);
+    perform kwn_confirmation_downloaded(adult, family, starts);
     perform kwn_confirmation_saved(adult, family, starts);
     wording := case when kwn_start_wording_fits('2026-12-11.2', now()) then '2026-12-11.2' else '2027-01-01.1' end;
     set local role service_role;
@@ -157,6 +158,12 @@ begin
       raise exception 'Plus confirmation lost the original Family end date before refund';
     end if;
 
+    -- The refund record: undecided until the refund is confirmed, then whichever way Family went.
+    select a.key into strict cancel_key from kwn_request_cancellation(adult, s.id, 'refund', 'account', changed, plus, null, true) a;
+    if not exists(select 1 from kwn_due_acks(now(), cancel_key) a where a.upgrade and a.family_kept is null
+        and a.family_end = stops and a.ended_on = changed and not a.later_payments) then
+      raise exception 'wrong upgrade refund record before the refund';
+    end if;
     refund := jsonb_build_object('version',1,'id','evt_refund' || plus,'kind','invoice_refunded','subscription',s.provider_subscription,
       'invoice',plus,'paymentId','pi_' || plus,'occurredAt',refunded,
       'family',jsonb_build_object('invoice',family,'cancelInfoAt',starts,'restore',restore));
@@ -176,6 +183,13 @@ begin
         and (not restore or c.membership_until = stops)) then
       raise exception 'Plus refund confirmation lost the Family outcome';
     end if;
+    if not exists(select 1 from kwn_due_acks(now(), cancel_key) a where a.upgrade and a.family_kept = restore
+        and a.family_end = stops and a.ended_on = changed) then
+      raise exception 'wrong upgrade refund record after the refund';
+    end if;
+    reset role;
+    delete from notice_acknowledgements where key = cancel_key;
+    set local role service_role;
     if restore then
       if not exists(select 1 from kwn_purchase_copy(adult, family) c
         where c.plan = 'family-year' and not c.refunded and c.membership = 'ending' and c.membership_until = ends) then

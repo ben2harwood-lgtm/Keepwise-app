@@ -672,7 +672,7 @@ describe("KW-A8B synthetic provider through the app routes and local API", () =>
       expect(hasLibraryAccess(await adultFor(mine))).toBe(false);
       expect((await webhook("evt_localinvoice", "invoice.paid", invoice)).status).toBe(204);
       expect(hasLibraryAccess(await adultFor(mine))).toBe(false);
-      await stack.sql("select kwn_confirmation_saved($1,$2,now())", [adult.id, invoice.id]);
+      await stack.sql("select kwn_confirmation_downloaded($1,$2,now()), kwn_confirmation_saved($1,$2,now())", [adult.id, invoice.id]);
       expect(hasLibraryAccess(await adultFor(mine))).toBe(true);
       expect(hasLibraryAccess(await adultFor(unrelated))).toBe(false);
       refunded.add(String(active.id));

@@ -1,0 +1,403 @@
+-- Faults in sending found by the outside checks of 26 December 2026. Apply after kws_buying_fixes.sql, with the notices code
+-- that passes day_cap to kwn_claim, claimed_try to kwn_finish and calls kwn_confirmation_downloaded.
+-- Rollback: apply again the blocks named "As in" below from the files they name, after dropping the changed kwn_finish
+-- and kwn_due_acks. Keep notice_renewals: it is the only record of a renewal nobody paid for.
+begin;
+
+alter table notice_sends drop constraint notice_sends_kind_check;
+alter table notice_sends add constraint notice_sends_kind_check
+  check (kind in ('renewal_early','renewal_late','renewal_monthly','cooling_off','checkin','radar',
+    'purchase_confirmation','purchase_confirmation_copy','acknowledgement','recheck','gift_confirmation','circle_drill','payment_failed'));
+
+-- 1. Monthly reminders (DMCC Act 2024 s258). The first period is six months from the day after the contract. The reminder is
+-- for the last renewal in it, and the next period starts the day after that renewal. Days are UK days, so around a clock
+-- change this is not always the sixth renewal: a contract made on 8 January at 23:30 has five in its first period.
+-- Returns the number of the latest renewal, up to this one, that needs a reminder. 0 when there is none yet.
+create function kwn_last_reminder_renewal(contract timestamptz, renews timestamptz) returns integer
+language plpgsql immutable set search_path = public, pg_temp as $$
+declare
+  this integer := kwn_renewal_number(contract, renews); found_at integer := 0; candidate integer; starts date; ends date;
+begin
+  loop
+    -- Stripe keeps the contract's day and time in UTC, or the month's last day.
+    starts := (((contract at time zone 'UTC') + make_interval(months => found_at)) at time zone 'UTC' at time zone 'Europe/London')::date + 1;
+    ends := (starts + interval '6 months')::date;
+    -- Six months from the 5th end on the 4th. From 31 August they end on the last day of February.
+    if extract(day from ends) = extract(day from starts) then ends := ends - 1; end if;
+    candidate := found_at + 7;
+    while (((contract at time zone 'UTC') + make_interval(months => candidate)) at time zone 'UTC' at time zone 'Europe/London')::date > ends loop
+      candidate := candidate - 1;
+    end loop;
+    exit when candidate > this;
+    found_at := candidate;
+  end loop;
+  return found_at;
+end $$;
+
+-- As in kwn_reminder_rules.sql, with the rule above instead of every sixth renewal. A reminder that never arrived still
+-- goes before the next payment.
+create or replace function kwn_monthly_reminder_needed(sub uuid, renews timestamptz, late_days integer) returns boolean
+language sql stable set search_path = public, pg_temp as $$
+  with c as (select kwn_contract_made(sub) as made),
+    n as (select kwn_renewal_number(c.made, renews) as number, kwn_last_reminder_renewal(c.made, renews) as needed from c)
+  select n.needed > 0 and (n.needed = n.number or not exists (
+      select 1 from notice_sends s where s.kind = 'renewal_monthly' and s.key like sub::text || ':%' and s.delivered_at is not null
+        -- A day's slack: the anchor is the contract time and the window is counted in UK days.
+        and s.delivered_at >= ((c.made at time zone 'UTC') + make_interval(months => n.needed, days => -late_days - 1)) at time zone 'UTC'))
+  from c, n;
+$$;
+
+-- 2. Renewals, kept whether or not anyone paid. Until now a renewal was only known from the payment before it, so after an
+-- unpaid month the next renewal had no notice and the later payment was matched to the wrong one. No personal data.
+create table notice_renewals (
+  subscription_id uuid not null references billing_subscriptions(id) on delete cascade,
+  renewed_at timestamptz not null,
+  primary key (subscription_id, renewed_at)
+);
+alter table notice_renewals enable row level security;
+revoke all on notice_renewals from public, anon, authenticated;
+grant select, insert on notice_renewals to service_role;
+
+create function kwn_note_renewal() returns trigger
+language plpgsql set search_path = public, pg_temp as $$
+begin
+  -- The old period was over by the time Stripe reported this one. A Plus upgrade moves the end before that, so it never counts.
+  if new.current_period_end > old.current_period_end and old.current_period_end <= new.status_at then
+    insert into notice_renewals (subscription_id, renewed_at) values (new.id, old.current_period_end) on conflict do nothing;
+  end if;
+  return new;
+end $$;
+create trigger kwn_note_renewal after update of current_period_end on billing_subscriptions
+  for each row execute function kwn_note_renewal();
+
+-- Every known edge between two periods. A renewal's own payment is the one for the period that starts there and ends at the next edge.
+create function kwn_period_edges(sub uuid) returns setof timestamptz
+language sql stable set search_path = public, pg_temp as $$
+  select p.period_end from billing_payments p where p.subscription_id = sub
+  union select r.renewed_at from notice_renewals r where r.subscription_id = sub
+  union select s.current_period_end from billing_subscriptions s where s.id = sub;
+$$;
+
+-- As in kws_plus_upgrade.sql, but a payment after an unpaid period belongs to its own renewal.
+create or replace view kwn_payment_dates with (security_invoker = true) as
+  select p.*, kwn_contract_made(p.subscription_id) as contract_made,
+    case when p.invoice_id = s.upgrade_invoice then p.paid_at else prev.renewed_at end as renewed_at,
+    case when p.renewal and p.invoice_id is distinct from s.upgrade_invoice then kwn_dispatch('cooling_off',
+      p.subscription_id::text || ':' || to_char(prev.renewed_at at time zone 'UTC', 'YYYYMMDD"T"HH24MISS'))
+    else kwn_dispatch('purchase_confirmation', p.invoice_id) end as dispatched_at,
+    case when s.upgrade_invoice is not null and (p.invoice_id = s.upgrade_invoice or p.period_end > family.period_end)
+      then 'plus-year' else s.checkout_plan end as payment_plan
+  from billing_payments p join billing_subscriptions s on s.id = p.subscription_id
+  left join billing_payments family on family.invoice_id = s.family_invoice
+  left join lateral (select max(e) as renewed_at from kwn_period_edges(p.subscription_id) e where e < p.period_end) prev on p.renewal;
+
+-- As in kwn_confirmation.sql, with the same change.
+create or replace function kwn_payment_notice_time() returns trigger
+language plpgsql set search_path = public, pg_temp as $$
+declare renewed timestamptz;
+begin
+  if new.renewal and new.cancel_info_at is null then
+    select max(e) into renewed from kwn_period_edges(new.subscription_id) e where e < new.period_end;
+    if renewed is not null then
+      select min(n.delivered_at) into new.cancel_info_at from notice_sends n where n.kind = 'cooling_off' and n.delivered_at is not null
+        and n.key = new.subscription_id::text || ':' || to_char(renewed at time zone 'UTC', 'YYYYMMDD"T"HH24MISS');
+    end if;
+  end if;
+  return new;
+end $$;
+
+-- As in kwn_cancellation_dates.sql, with the same change.
+create or replace function kwn_delivery_event(provider text, event text, at timestamptz) returns boolean
+language plpgsql set search_path = public, pg_temp as $$
+declare send uuid; what text; send_key text;
+begin
+  if event not in ('sent', 'delivered', 'bounced') then raise exception 'event'; end if;
+  select d.send_id, n.kind, n.key into send, what, send_key from notice_deliveries d join notice_sends n on n.id = d.send_id
+    where d.provider_id = provider;
+  if not found then
+    -- Not recorded yet (or not ours): keep it for kwn_finish, for a week.
+    delete from notice_events_waiting where received_at < now() - interval '7 days';
+    insert into notice_events_waiting (provider_id, event, at) values (provider, event, at) on conflict do nothing;
+    return false;
+  end if;
+  if event = 'sent' then
+    update notice_deliveries set dispatched_at = coalesce(dispatched_at, at) where provider_id = provider;
+  elsif event = 'delivered' then
+    update notice_deliveries set delivered_at = coalesce(delivered_at, at) where provider_id = provider;
+    update notice_sends set delivered_at = least(coalesce(delivered_at, at), at) where id = send;
+    if what = 'purchase_confirmation' then
+      update billing_payments set cancel_info_at = coalesce(cancel_info_at, at) where invoice_id = send_key;
+    elsif what = 'cooling_off' then
+      -- Key is "<subscription>:<renewal date>": the renewal payment for the period starting then, if taken yet
+      -- (one taken later picks the time up from kwn_payment_notice_time).
+      update billing_payments p set cancel_info_at = coalesce(p.cancel_info_at, at)
+      where p.subscription_id::text = split_part(send_key, ':', 1) and p.renewal and not p.refunded
+        and p.period_end = (select min(e) from kwn_period_edges(p.subscription_id) e
+          where e > (to_timestamp(split_part(send_key, ':', 2), 'YYYYMMDD"T"HH24MISS')::timestamp at time zone 'UTC'));
+    end if;
+  else
+    update notice_deliveries set bounced_at = coalesce(bounced_at, at) where provider_id = provider;
+    update notice_sends set state = 'failed', sent_at = null, ambiguous = false
+      where id = send and state = 'sent' and delivered_at is null and provider_id = provider;
+  end if;
+  return true;
+end $$;
+
+-- As in kws_renewal_grace.sql, with three changes. It lists renewals nobody paid for, it takes only the renewal's own payment,
+-- and it includes a membership Stripe calls unpaid: the notice is owed because the contract renewed (s265(3), s266(1)),
+-- whether or not the money was taken.
+create or replace function kwn_due_cooling_off(at timestamptz, within_days integer)
+returns table (user_id uuid, email text, subscription_id uuid, plan text, renewed_at timestamptz, period_end timestamptz,
+  invoice_id text, amount_pence integer, paid_at timestamptz, key text, contract_made timestamptz, cancel_info_at timestamptz,
+  dispatched_at timestamptz, info_duty_met boolean)
+language sql stable set search_path = public, pg_temp as $$
+  with renewals as (
+    select s.id as sub, prev.period_end as renewed_at
+    -- Any earlier period, refunded or not: a refund ends the membership (Team 2), so one still live has renewed.
+    from billing_subscriptions s join billing_payments prev on prev.subscription_id = s.id
+    where prev.period_end <= at and prev.period_end > at - make_interval(days => within_days)
+      and s.current_period_end > prev.period_end
+      and (s.upgrade_invoice is null or prev.invoice_id <> s.family_invoice)
+      -- Only while the membership is still live: once it has ended (cancelled in its 14 days, refunded and
+      -- ended, or never collected) there is nothing left to cancel, and the notice would mislead.
+      and s.status in ('active','trialing','past_due','unpaid') and (s.ended_at is null or s.ended_at > at)
+    union
+    -- And any renewal whose period before was never paid.
+    select s.id, w.renewed_at from billing_subscriptions s join notice_renewals w on w.subscription_id = s.id
+    where w.renewed_at <= at and w.renewed_at > at - make_interval(days => within_days) and s.current_period_end > w.renewed_at
+      and s.status in ('active','trialing','past_due','unpaid') and (s.ended_at is null or s.ended_at > at)
+  )
+  select s.user_id, u.email, s.id,
+    case when m.ends <= family.period_end then s.checkout_plan else s.plan end, r.renewed_at,
+    m.ends, np.invoice_id, np.amount_pence, np.paid_at,
+    s.id::text || ':' || to_char(r.renewed_at at time zone 'UTC', 'YYYYMMDD"T"HH24MISS'),
+    kwn_contract_made(s.id), np.cancel_info_at,
+    kwn_dispatch('cooling_off', s.id::text || ':' || to_char(r.renewed_at at time zone 'UTC', 'YYYYMMDD"T"HH24MISS')), np.info_duty_met
+  from renewals r join billing_subscriptions s on s.id = r.sub join users u on u.id = s.user_id
+    left join billing_payments family on family.invoice_id = s.family_invoice
+    cross join lateral (select min(e) as ends from kwn_period_edges(s.id) e where e > r.renewed_at) m
+    -- The payment for exactly the period that starts at the renewal, once it is taken.
+    left join billing_payments np on np.subscription_id = s.id and np.renewal and np.period_end = m.ends
+  -- A renewal payment already refunded means the member has cancelled it: no notice, rather than one that
+  -- reads as if the payment were still being collected.
+  where u.email is not null and np.refunded is not true
+    and kwn_renewal_note_ready(s.status, np.invoice_id, r.renewed_at, at)
+    and not kwn_notice_done('cooling_off', s.id::text || ':' || to_char(r.renewed_at at time zone 'UTC', 'YYYYMMDD"T"HH24MISS'), at)
+  order by r.renewed_at;
+$$;
+
+-- As in kwn_reminder_rules.sql, with the same two rules.
+create or replace function kwn_note_missed(at timestamptz, within_days integer)
+returns table (kind text, key text, renewed_at timestamptz)
+language plpgsql set search_path = public, pg_temp as $$
+#variable_conflict use_column
+begin
+  insert into notice_missed (subscription_id, kind, renewed_at, noted_at)
+  select r.sub, k.kind, r.renewed_at, at
+  from (
+    -- The same renewals the cooling-off notice covers, ended since or not: the reminder was owed beforehand.
+    -- Judge each one by the plan it was on. Renewals before an upgrade to Plus belong to the original plan.
+    select distinct s.id as sub, prev.period_end as renewed_at,
+      case when prev.period_end <= family.period_end then s.checkout_plan else s.plan end as plan
+    from billing_subscriptions s join (select q.subscription_id, q.period_end, q.invoice_id from billing_payments q
+        union all select w.subscription_id, w.renewed_at, null from notice_renewals w) prev on prev.subscription_id = s.id
+      left join billing_payments family on family.invoice_id = s.family_invoice
+    where prev.period_end <= at and prev.period_end > at - make_interval(days => within_days)
+      and s.current_period_end > prev.period_end
+      and (s.upgrade_invoice is null or prev.invoice_id is distinct from s.family_invoice)
+      and (s.ended_at is null or s.ended_at > prev.period_end)
+  ) r cross join lateral (
+    select unnest(case
+      when r.plan <> 'family-month' then array['renewal_early','renewal_late']
+      when kwn_last_reminder_renewal(kwn_contract_made(r.sub), r.renewed_at) = kwn_renewal_number(kwn_contract_made(r.sub), r.renewed_at) then array['renewal_monthly']
+      else array[]::text[] end) as kind
+  ) k
+  where not exists (select 1 from notice_sends n where n.kind = k.kind and n.key = kwn_renewal_key(r.sub, r.renewed_at)
+    and n.delivered_at < r.renewed_at)
+  on conflict do nothing;
+  return query select m.kind, kwn_renewal_key(m.subscription_id, m.renewed_at), m.renewed_at
+    from notice_missed m where m.alerted_at is null order by m.renewed_at, m.kind limit 200;
+end $$;
+
+-- 3. Sending. As in kwn_confirmation.sql, except that a dated notice tried again on the same UK day now keeps its words and
+-- key, so an email that did go is never sent twice. kwn_yearly_recheck.sql has its own copy: change both together.
+create or replace function kwn_claim(adult uuid, what text, send_key text, at timestamptz, lease_minutes integer, window_hours integer)
+returns table (id uuid, attempt integer, basis_at timestamptz)
+language plpgsql set search_path = public, pg_temp as $$
+declare claimed uuid; tries integer; basis timestamptz;
+  -- Notices the law requires (the purchase confirmation, renewal reminders, the renewal notice) are never
+  -- given up on: no try cap, and an unknown outcome past the provider's window is retried under a new key
+  -- (a second copy does no harm, a missing one does). Only the opt-in emails stop.
+  statutory boolean := what not in ('checkin', 'radar');
+  -- Notices whose words count a deadline from the UK day they are sent. On a later day those words would be wrong.
+  dated boolean := what in ('purchase_confirmation', 'cooling_off');
+begin
+  -- The adult first, as every deletion does, so the two can't deadlock.
+  perform 1 from users u where u.id = adult for key share;
+  -- Someone may have unsubscribed, or their membership ended, since the list was read. The lock makes an unsubscribe
+  -- under way finish first. Required notices never depend on a choice.
+  if not statutory then
+    perform 1 from notice_choices c join users u on u.id = c.user_id
+      where c.user_id = adult and u.email is not null and kwn_member_open(adult, at)
+        and case what when 'checkin' then c.checkin_since else c.radar_since end <= at
+      for share of c;
+    if not found then return; end if;
+  end if;
+  insert into notice_sends (user_id, kind, key, state, claimed_at, first_claimed_at, basis_at)
+    values (adult, what, send_key, 'claimed', at, at, at)
+  on conflict (kind, key) do nothing returning notice_sends.id, notice_sends.attempts, notice_sends.basis_at into claimed, tries, basis;
+  if claimed is null then
+    update notice_sends n set state = 'claimed', attempts = least(n.attempts + 1, 1000), claimed_at = at, sent_at = null,
+      ambiguous = n.ambiguous or n.state <> 'failed',
+      -- Keep the words while an earlier try may have gone and the provider still knows its key; otherwise start afresh.
+      -- Confirmations and renewal notices also start afresh on a new UK day (dated, above).
+      -- The window is the current key's, so it runs from the current basis, not the first try.
+      basis_at = case when (n.state = 'failed' and not n.ambiguous)
+          or (dated and kwn_days_before(at, coalesce(n.basis_at, n.first_claimed_at)) <> 0)
+          or at >= coalesce(n.basis_at, n.first_claimed_at) + make_interval(hours => window_hours)
+        then at else coalesce(n.basis_at, n.first_claimed_at) end
+    where n.kind = what and n.key = send_key and n.user_id = adult and (statutory or n.attempts < 5) and n.delivered_at is null
+      and ((n.state in ('failed','unknown')
+            and n.claimed_at <= at - least(make_interval(mins => 5 * power(2, least(n.attempts, 10) - 1)::integer), interval '6 hours'))
+        or (n.state = 'claimed' and n.claimed_at < at - make_interval(mins => lease_minutes))
+        -- A required notice the provider accepted but never delivered (no delivery event in 24 hours).
+        or (statutory and n.state = 'sent' and n.delivered_at is null and n.sent_at <= at - interval '24 hours'))
+      and (statutory or (n.state = 'failed' and not n.ambiguous) or at < n.first_claimed_at + make_interval(hours => window_hours))
+    returning n.id, n.attempts, n.basis_at into claimed, tries, basis;
+  end if;
+  if claimed is not null then id := claimed; attempt := tries; basis_at := basis; return next; end if;
+end $$;
+
+-- The same claim within the day's sending limit, counted and taken as one step so two runs can't spend the same place.
+-- Emails still being sent, and those whose outcome is unknown, count too. day_cap null means no limit.
+create function kwn_claim(adult uuid, what text, send_key text, at timestamptz, lease_minutes integer, window_hours integer, day_cap integer)
+returns table (id uuid, attempt integer, basis_at timestamptz, capped boolean)
+language plpgsql set search_path = public, pg_temp as $$
+declare midnight timestamptz := date_trunc('day', at at time zone 'UTC') at time zone 'UTC';
+begin
+  if day_cap is not null then
+    perform pg_advisory_xact_lock(hashtext('kwn_day_cap'));
+    if (select count(*) from notice_deliveries d where d.accepted_at >= midnight)
+      + (select count(*) from notice_sends n where n.state in ('claimed','unknown') and n.claimed_at >= midnight
+          and n.kind <> 'purchase_confirmation_copy') >= day_cap then
+      capped := true; return next; return;
+    end if;
+  end if;
+  return query select c.id, c.attempt, c.basis_at, false from kwn_claim(adult, what, send_key, at, lease_minutes, window_hours) c;
+end $$;
+
+-- As in kwn_cancellation_dates.sql, but a slow run can no longer finish a claim another run has since taken. claimed_try is the
+-- attempt number kwn_claim gave. Without it (rehearsals and tests) only the state is checked, as before.
+drop function kwn_finish(uuid,text,text,timestamptz);
+create function kwn_finish(send uuid, outcome text, provider text, at timestamptz, claimed_try integer default null) returns boolean
+language plpgsql set search_path = public, pg_temp as $$
+declare what text; send_key text; basis timestamptz;
+begin
+  if outcome not in ('sent','failed','unknown') then raise exception 'outcome'; end if;
+  update notice_sends set state = outcome,
+    sent_at = case when outcome = 'sent' then at end, provider_id = case when outcome = 'sent' then provider end,
+    ambiguous = ambiguous or outcome = 'unknown'
+  where id = send and state = 'claimed' and (claimed_try is null or attempts = claimed_try) returning kind, key, coalesce(basis_at, at) into what, send_key, basis;
+  if not found then
+    if claimed_try is null then raise exception 'not_claimed'; end if;
+    -- Too late: another run has taken this send over, and its outcome stands. An email that was accepted is still recorded,
+    -- so its delivery counts and so does its place in the day. No basis: its words may be from another day.
+    if outcome = 'sent' then
+      insert into notice_deliveries (provider_id, send_id, accepted_at) select provider, n.id, at from notice_sends n where n.id = send
+        on conflict (provider_id) do nothing;
+      perform kwn_delivery_event(w.provider_id, w.event, w.at) from notice_events_waiting w
+        where w.provider_id = provider order by (w.event = 'bounced');
+      delete from notice_events_waiting where provider_id = provider;
+    end if;
+    return false;
+  end if;
+  -- Accepted by the provider only: delivery (and with it cancel_info_at) comes from kwn_delivery_event.
+  if outcome = 'sent' then
+    insert into notice_deliveries (provider_id, send_id, accepted_at, basis_at) values (provider, send, at, basis) on conflict (provider_id) do nothing;
+    -- Events that arrived first: delivered before bounced, as the provider sends them.
+    perform kwn_delivery_event(w.provider_id, w.event, w.at) from notice_events_waiting w
+      where w.provider_id = provider order by (w.event = 'bounced');
+    delete from notice_events_waiting where provider_id = provider;
+  end if;
+  return true;
+end $$;
+
+-- 4. The refund record now gives the day the membership ended (s261(3)(a)) and knows an upgrade from its own invoice, not its
+-- price. As in kwn_cancellation.sql, with the facts for that added.
+drop function kwn_due_acks(timestamptz,text);
+create function kwn_due_acks(at timestamptz, only_key text)
+returns table (key text, user_id uuid, email text, action text, ends_at timestamptz, past_due boolean, amount_pence integer,
+  ended_on timestamptz, upgrade boolean, family_end timestamptz, family_kept boolean, later_payments boolean)
+language sql stable set search_path = public, pg_temp as $$
+  select a.key, a.user_id, u.email, a.action, a.ends_at, a.past_due, a.amount_pence,
+    -- A refund ends the contract on the day it was asked for, unless it had already ended.
+    least(s.ended_at, a.ends_at),
+    coalesce(p.invoice_id = s.upgrade_invoice, false),
+    -- Once Family carries on, its own cutoff. That moves earlier if the Family payment goes back too.
+    case when p.refunded and s.plan = s.family_plan and s.ended_at > p.refunded_at then s.ended_at else family.period_end end,
+    -- Null until the refund of a Plus upgrade is confirmed. Only then is it settled whether Family carries on.
+    case when p.invoice_id = s.upgrade_invoice and p.refunded then coalesce(s.plan = s.family_plan and s.ended_at > p.refunded_at, false) end,
+    coalesce(p.invoice_id is distinct from s.upgrade_invoice and exists (select 1 from billing_payments q
+      where q.subscription_id = s.id and q.invoice_id <> p.invoice_id and q.paid_at >= p.paid_at), false)
+  from notice_acknowledgements a join users u on u.id = a.user_id
+  left join billing_subscriptions s on s.id = a.subscription_id and a.action = 'refund'
+  left join billing_payments p on p.invoice_id = a.invoice_id
+  left join billing_payments family on family.invoice_id = s.family_invoice
+  left join notice_sends n on n.kind = 'acknowledgement' and n.key = a.key
+  where (only_key is null or a.key = only_key) and u.email is not null
+    and n.delivered_at is null and n.state is distinct from 'sent'
+    -- Give the initial provider attempt a chance to confirm the live renewal date.
+    and (only_key is not null or a.action <> 'cancel' or a.channel is distinct from 'account'
+      or a.completed_at is not null or a.recorded_at <= at - interval '1 minute')
+  order by a.recorded_at;
+$$;
+
+-- 5. A declined renewal gets its own email about paying, because the notice of the 14 days must be separate (s266(3)(b)).
+create function kwn_due_payment_failed(at timestamptz)
+returns table (user_id uuid, email text, plan text, renewed_at timestamptz, key text)
+language sql stable set search_path = public, pg_temp as $$
+  select s.user_id, u.email, s.plan, r.renewed_at, kwn_renewal_key(s.id, r.renewed_at)
+  from billing_subscriptions s join users u on u.id = s.user_id
+    cross join lateral (select max(e) as renewed_at from kwn_period_edges(s.id) e where e < s.current_period_end) r
+  where s.status = 'past_due' and s.ended_at is null and u.email is not null
+    and r.renewed_at <= at and r.renewed_at > at - interval '14 days'
+    and not exists (select 1 from billing_payments p where p.subscription_id = s.id and p.period_end > r.renewed_at)
+    and not exists (select 1 from notice_acknowledgements a where a.subscription_id = s.id and a.action <> 'cancel' and a.resumed_at is null)
+    and not kwn_notice_done('payment_failed', kwn_renewal_key(s.id, r.renewed_at), at)
+  order by r.renewed_at;
+$$;
+
+-- 6. A download proves only that we started sending the file. The first step records that; the buyer then says it arrived.
+create function kwn_confirmation_downloaded(adult uuid, invoice text, at timestamptz) returns boolean
+language plpgsql set search_path = public, pg_temp as $$
+begin
+  if not exists (select 1 from billing_payments p join billing_subscriptions s on s.id = p.subscription_id
+      where p.invoice_id = invoice and not p.renewal and s.user_id = adult) then return false; end if;
+  insert into notice_sends (user_id, kind, key, state, attempts, claimed_at, first_claimed_at)
+    values (adult, 'purchase_confirmation_copy', invoice, 'claimed', 1, at, at)
+  on conflict (kind, key) do nothing;
+  return true;
+end $$;
+
+-- As in kwn_confirmation.sql, but only after that download. Repeating it keeps the first time.
+create or replace function kwn_confirmation_saved(adult uuid, invoice text, at timestamptz) returns boolean
+language plpgsql set search_path = public, pg_temp as $$
+begin
+  update notice_sends n set state = 'sent', sent_at = at, provider_id = 'on_screen'
+    where n.kind = 'purchase_confirmation_copy' and n.key = invoice and n.user_id = adult and n.state = 'claimed';
+  if not found and not exists (select 1 from notice_sends n where n.kind = 'purchase_confirmation_copy' and n.key = invoice
+      and n.user_id = adult and n.state = 'sent') then return false; end if;
+  update billing_payments set cancel_info_at = coalesce(cancel_info_at, at) where invoice_id = invoice;
+  return true;
+end $$;
+
+revoke all on function kwn_note_renewal(), kwn_last_reminder_renewal(timestamptz,timestamptz), kwn_period_edges(uuid),
+  kwn_claim(uuid,text,text,timestamptz,integer,integer,integer), kwn_finish(uuid,text,text,timestamptz,integer),
+  kwn_due_acks(timestamptz,text), kwn_due_payment_failed(timestamptz), kwn_confirmation_downloaded(uuid,text,timestamptz)
+  from public, anon, authenticated;
+grant execute on function kwn_last_reminder_renewal(timestamptz,timestamptz), kwn_period_edges(uuid),
+  kwn_claim(uuid,text,text,timestamptz,integer,integer,integer), kwn_finish(uuid,text,text,timestamptz,integer),
+  kwn_due_acks(timestamptz,text), kwn_due_payment_failed(timestamptz), kwn_confirmation_downloaded(uuid,text,timestamptz)
+  to service_role;
+
+commit;

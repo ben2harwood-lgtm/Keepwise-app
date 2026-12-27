@@ -102,7 +102,7 @@ The DMCC Act 2024 subscription contract rules (Part 4, Chapter 2) apply to contr
    - how to cancel
 2. **Renewal reminders** on a durable medium (email), with the date, the price and how to cancel.
    - Yearly plans get **two** separately timed reminders (s259(6)–(8)): an earlier additional notice, and a second one shortly before renewal. The schedule below applies to both annual plans.
-   - Monthly plans get a reminder before the last payment in each six months from the contract (s258): every sixth renewal.
+   - Monthly plans get a reminder before the last payment in each six months from the contract (s258): usually every sixth renewal.
 3. **One-step online cancel**, at any time, from the account page. No call and no retention maze.
 4. **Fresh cooling-off after a yearly renewal (s264–266).**
    - **Deadline.** The period runs to the end of the 14th day beginning with the day after renewal, counted on the UK calendar (Europe/London). It is modelled separately from our commercial "14 days from payment" refund, and a request is accepted if either one applies.
@@ -154,7 +154,7 @@ Install the new `kws_bind_subscription` overload from `kws_family_plans.sql` bef
 
 KeepWise sends both reminders via the daily notices job. We email you between 30 and 8 days before each yearly renewal, and again in the 7 days before it, with the date, the price and how to cancel.
 This is the only reminder schedule. Keep Stripe’s upcoming-renewal and trial-ending emails off. Leave payment receipts on.
-Monthly Family reminders run in the seven days before every sixth renewal payment, counted from the contract.
+Monthly Family reminders run in the seven days before the last renewal in each six months, counted from the contract.
 
 Use the UK payment day, never a common start date. These examples follow `firstRenewal` (365 UK days)
 and `DEFAULT_WINDOWS` in `lib/notices/schedule.ts`. The schedule test checks the dates and wording against the job.
