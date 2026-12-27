@@ -21,6 +21,7 @@ export function ChildHelp({ younger = false, script = true }: { younger?: boolea
     {!younger && <details className={styles.help} data-print-open>
       <summary>Is someone threatening you, or pushing you for money or pictures?</summary>
       <p>If someone is threatening violence, call 999 now. Stop replying. Don’t pay, and don’t send anything else. Tell an adult you trust now. They can help you call the police on 101 about other threats. <a href="/emergency#sextortion">Get help with threats and blackmail now.</a></p>
+      <p>In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.</p>
     </details>}
     <details className={styles.help} data-print-open>
       <summary>Already paid, sent a code or lost a phone?</summary>

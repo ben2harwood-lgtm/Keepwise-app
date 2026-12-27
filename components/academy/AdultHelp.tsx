@@ -31,10 +31,12 @@ export function AdultHelp({ child, young = false }: { child?: "script" | "link";
     <details className={styles.help} data-print-open>
       <summary>Is someone threatening you, or pushing you for money or pictures?</summary>
       <p>Stop replying. Don’t pay, and don’t send anything else. If nobody is in immediate danger and nobody is threatening violence, call the police on 101 now. <a href="/emergency#sextortion">Get help with threats and blackmail now.</a></p>
+      <p>In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.</p>
     </details>
     <details className={styles.help} data-print-open>
       <summary>Is a scam still happening?</summary>
-      <p>Call 999 if someone is coming to collect cash or a card, and don’t hand anything over. If it’s still happening but nobody is coming, call the police on 101.</p>
+      <p>Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. Don’t hand anything over. Use a different phone if you can, because the scammer may still be on the landline. If the scam is still happening and it isn’t an emergency, call the police on 101.</p>
+      <p>In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.</p>
     </details>
     <details className={styles.help} data-print-open>
       <summary>Already paid, shared bank details or a code, or let someone into your device?</summary>

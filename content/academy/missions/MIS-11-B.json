@@ -139,7 +139,7 @@
         "url": "https://www.reportfraud.police.uk/reporting-a-fraud/",
         "locale": "en-GB",
         "checkedDate": "2026-11-27",
-        "conditions": "Report suspected fraud in England and Wales. You can use it in Northern Ireland too. But there, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going. In Scotland, call Police Scotland on 101.",
+        "conditions": "Report suspected fraud in England and Wales. You can use it in Northern Ireland too. But there, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss. In Scotland, call Police Scotland on 101.",
         "free": true
       },
       {
@@ -166,7 +166,7 @@
     },
     {
       "id": "map-jurisdiction",
-      "instruction": "Next, reporting. If anyone is in immediate danger or someone is threatening violence, call 999 now. In England, Wales and Northern Ireland, use Report Fraud on 0300 123 2040. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going. In Scotland, call Police Scotland on 101. The payment in this story was this morning, so this adult calls 101.",
+      "instruction": "Next, reporting. If anyone is in immediate danger or someone is threatening violence, call 999 now. In England, Wales and Northern Ireland, use Report Fraud on 0300 123 2040. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss. In Scotland, call Police Scotland on 101. The payment in this story was this morning, so this adult calls 101.",
       "alternative": "Point to the line that fits this story: Northern Ireland, in the last 24 hours, so 101."
     },
     {
@@ -186,7 +186,7 @@
     }
   ],
   "expectedOutput": "A short list of who to contact and what they may ask, on paper or in your head. A plan for yourself. Sharing it is up to you.",
-  "safeStop": "Have you seen a payment you don’t recognise, shared bank details, or think someone can get into your account? Stop here. If you’re afraid of someone who may be watching your accounts, open the help at the top of this page first. Otherwise, contact your bank or payment provider now, using the number on your card. You don’t have to wait until money has gone. Then report it. In England, Wales and Northern Ireland, use Report Fraud on 0300 123 2040. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going. In Scotland, call Police Scotland on 101.",
+  "safeStop": "Have you seen a payment you don’t recognise, shared bank details, or think someone can get into your account? Stop here. If you’re afraid of someone who may be watching your accounts, open the help at the top of this page first. Otherwise, contact your bank or payment provider now, using the number on your card. You don’t have to wait until money has gone. Then report it. In England, Wales and Northern Ireland, use Report Fraud on 0300 123 2040. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss. In Scotland, call Police Scotland on 101.",
   "evidence": "adult-confirmed",
   "checkId": null,
   "privacyBoundary": "Use paper or spoken practice only. Leave out financial credentials, codes, transactions, personal details and screenshots."

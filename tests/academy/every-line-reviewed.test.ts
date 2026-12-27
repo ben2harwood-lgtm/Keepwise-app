@@ -65,7 +65,13 @@ describe("every line the academy can show has an age-group review", () => {
   it("in the buttons, headings, status lines, paper versions and spoken labels", () => {
     expect(missing(SHARED, TRACK_IDS)).toEqual([]);
     expect(missing([ADULT_HELP], ["17-18", "adults"])).toEqual([]);
-    expect(missing([CHILD_HELP], TRACK_IDS)).toEqual([]);
+    // Under the threats question, which the youngest box leaves out.
+    const older = "In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.";
+    const help = readFileSync(CHILD_HELP, "utf8");
+    expect(help.slice(help.indexOf("{!younger &&"), help.indexOf("Already paid, sent a code"))).toContain(older);
+    expect(help.split(older)).toHaveLength(2);
+    expect(missing([CHILD_HELP], TRACK_IDS).filter((line) => !line.endsWith(older))).toEqual([]);
+    expect(missing([CHILD_HELP], TRACK_IDS.filter((id) => id !== "8-10"))).toEqual([]);
     expect(missing([DONE_YOUNGER], ["8-10"])).toEqual([]);
     expect(missing([DONE], TRACK_IDS.filter((id) => id !== "8-10"))).toEqual([]);
     expect(readFileSync(DONE, "utf8")).toContain('if (track === "8-10") return <DoneNoteYounger />;');
