@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { stubSender } from "./helpers/sender-env";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import GiftPage from "../app/gift/page";
@@ -70,7 +71,7 @@ describe("gift page and server actions", () => {
 
   it("shows separate unticked versioned requests and refuses stale or ambiguous terms", async () => {
     vi.useFakeTimers();
-    vi.setSystemTime(new Date("2026-12-20T12:00Z"));
+    vi.setSystemTime(new Date("2026-12-20T12:00Z")); stubSender();
     const old = startNowWording().version;
     const html = renderToStaticMarkup(await page());
     expect(html).toContain("legal right to cancel does not apply to that digital content");

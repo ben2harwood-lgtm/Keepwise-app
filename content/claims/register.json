@@ -2209,8 +2209,8 @@
         "/account"
       ],
       "kind": "privacy",
-      "evidence": "components/household/BrowserBoundary.tsx and lib/household/browser-privacy.ts clear the saved choices once sign-out finishes. Checked in a browser on 21 December 2026. tests/account-view.test.ts checks the line. Withdrawn 27 Dec 2026: the outside check B14 replaced this line. Ben approved the old words on 22 December 2026.",
-      "scope": "Saved work in the same browser profile and copies downloaded by the adult. Shared-browser isolation still needs a two-adult walk.",
+      "evidence": "components/household/BrowserBoundary.tsx and lib/household/browser-privacy.ts clear the saved choices once sign-out finishes. Checked in a browser on 21 December 2026. tests/account-view.test.ts checks the line.",
+      "scope": "Saved work in the same browser profile and copies downloaded by the adult. Withdrawn 27 December 2026: clearing on sign-out isn’t certain (Astra R10 J01-4). CLM-400-010 and CLM-400-090 replace it.",
       "owner": "Team 2 Money, account and legal",
       "status": "withdrawn",
       "withdrawWhen": "Sign-out stops clearing saved work, or the browser stores it separately for each adult."
@@ -17070,7 +17070,7 @@
     },
     {
       "id": "CLM-9869",
-      "wording": "If you choose to keep a record in Something’s happened, this browser stores which kind of problem it is, with your dates, ticks, choices and reference numbers. Later changes are saved automatically. We don’t receive them. For a picture of a child, we never keep what the picture shows or your answers about threats. Anyone using this browser may be able to see a record, and your dashboard may show a link to carry on, with a date but not the subject. You can delete a record at any time. We also try to delete it when you sign out here or another account signs in here. Being signed out automatically, or signing out from another device, hides it but doesn’t delete it. It is due to be deleted 30 days after you finish or 12 months after your last change, whichever comes first. That happens the next time you open your library or account on this device, so it stays if you don’t come back. Deleting it doesn’t remove printouts, calendar reminders or your device’s own backups.",
+      "wording": "If you choose to keep a record in Something’s happened, this browser stores which kind of problem it is, with your dates, ticks, choices and reference numbers. Later changes are saved automatically. We don’t receive them. For a picture of a child, we never keep what the picture shows or your answers about threats. Anyone using this browser may be able to see a record, and your dashboard may show a link to carry on, with a date but not the subject. You can delete a record at any time. We also try to delete it when you sign out here or another account signs in here. When your sign-in expires, the record is hidden but not deleted. If you choose ‘Sign out everywhere’ on another device, this browser may still show the record until its current sign-in expires, normally within an hour. An open page may still be visible. It is due to be deleted 30 days after you finish or 12 months after your last change, whichever comes first. That happens the next time you open your library or account on this device, so it stays if you don’t come back. Deleting it doesn’t remove printouts, calendar reminders or your device’s own backups.",
       "sources": ["app/privacy/page.tsx"],
       "surfaces": ["/privacy"],
       "kind": "privacy",
@@ -23026,11 +23026,9 @@
       ],
       "kind": "privacy",
       "evidence": "lib/auth/renewal.ts. tests/session-renewal.test.ts and tests/auth-routes.test.ts; walked in a browser on 21 December 2026.",
-      "scope": "Shown after Sign out everywhere succeeds.",
+      "scope": "Shown after Sign out everywhere succeeds. Withdrawn 27 December 2026: an open page elsewhere can still show until it checks again (Astra A05 J03-2, A06 J01-7).",
       "owner": "KW-R0M",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "withdrawWhen": "How long a sign-in lasts, how it renews or what signing out does changes, or Ben withdraws sign-off."
     },
     {
@@ -23044,11 +23042,9 @@
       ],
       "kind": "privacy",
       "evidence": "lib/auth/renewal.ts. tests/session-renewal.test.ts and tests/auth-routes.test.ts; walked in a browser on 21 December 2026.",
-      "scope": "Beside the Sign out everywhere button.",
+      "scope": "Beside the Sign out everywhere button. Withdrawn 27 December 2026: an open page elsewhere can still show until it checks again (Astra A05 J03-2, A06 J01-7).",
       "owner": "KW-R0M",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "withdrawWhen": "How long a sign-in lasts, how it renews or what signing out does changes, or Ben withdraws sign-off."
     },
     {
@@ -49488,7 +49484,7 @@
       "sources": ["app/account/page.tsx"],
       "surfaces": ["/account"],
       "kind": "outcome",
-      "evidence": "Shown after a refund request for a payment from an earlier membership is accepted by Stripe. See app/api/account/membership/route.ts and tests/rejoin.test.tsx. Hidden until approved: the general line about checking your account shows instead.",
+      "evidence": "Shown after a refund request for a payment from an earlier membership is accepted by Stripe, and only when that adult's completed request for that payment is on record (refundRequested in lib/billing/membership-account.ts). Hidden until approved: the general unconfirmed line shows instead.",
       "scope": "Adults who bought again after a membership ended. Renumber to the real pull request.",
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
@@ -49532,7 +49528,7 @@
     },
     {
       "id": "CLM-400-010",
-      "wording": "Signing out here normally clears the plans and progress linked to your account in this browser. Answers saved before signing in may still be here. If clearing fails, use this browser’s site-data settings. To keep your plans, download a copy first. On a shared device, a download may not be safe either.",
+      "wording": "Signing out here normally clears the plans and progress linked to your account in this browser. Answers saved before signing in may still be here. If clearing fails, use this browser’s site-data settings. To keep your plans, first download a copy under “Saved plans and progress on this browser”. For your first-phone plan, choose “Download my answers” on its page. That file makes the plan again, but not your ticks. On a shared device, a download may not be safe either.",
       "sources": ["app/account/page.tsx"],
       "surfaces": ["/account"],
       "kind": "privacy",
@@ -49546,9 +49542,9 @@
       "id": "CLM-400-011",
       "wording": "We are confirming your payment. Reload in a moment to see your confirmation. There is no need to pay again.",
       "sources": ["lib/billing/standing.ts"],
-      "surfaces": ["/library", "/checkout/system"],
+      "surfaces": ["/library", "/plan", "/checkout/system", "/checkout/stay-current"],
       "kind": "access",
-      "evidence": "Shown when Stripe reports this adult's own checkout as paid and we have not recorded it. Checkout is closed, so nobody has a payment under way. See tests/purchase-standing.test.tsx.",
+      "evidence": "Shown when Stripe reports this adult's own checkout as paid and we have not recorded it. Until approved, CLM-043 shows instead. No page offers a purchase beside it. See standingWords in lib/billing/standing.ts and tests/purchase-standing.test.tsx.",
       "scope": "Household membership checkout. Renumber to the real pull request.",
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
@@ -49558,9 +49554,9 @@
       "id": "CLM-400-012",
       "wording": "Your payment is still being processed. The library opens once the payment has gone through and your confirmation has reached you. There is no need to pay again.",
       "sources": ["lib/billing/standing.ts"],
-      "surfaces": ["/library", "/checkout/system"],
+      "surfaces": ["/library", "/plan", "/checkout/system", "/checkout/stay-current"],
       "kind": "access",
-      "evidence": "Shown when Stripe reports this adult's own payment as processing. Checkout is closed, so nobody has a payment under way. See tests/purchase-standing.test.tsx.",
+      "evidence": "Shown when Stripe reports this adult's own payment as processing. Until approved, only a link to the account shows. No page offers a purchase beside it. See standingWords in lib/billing/standing.ts and tests/purchase-standing.test.tsx.",
       "scope": "Household membership checkout. Renumber to the real pull request.",
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
@@ -49580,11 +49576,11 @@
     },
     {
       "id": "CLM-400-014",
-      "wording": "We could not confirm this yet, so we can’t say it is done. If you asked to cancel or for a refund and we have your request, we keep trying and email you.",
+      "wording": "We couldn’t confirm what happened. If you asked to cancel or for a refund, this message doesn’t confirm that we received your request. If a deadline is close, email us now and keep a copy.",
       "sources": ["app/account/page.tsx"],
       "surfaces": ["/account"],
       "kind": "access",
-      "evidence": "Shown to a signed-in adult when their records can't be read, or when a request (cancel, end now, refund, restart renewal, upgrade or leave a shared household) is held or can't be confirmed. It doesn't need a membership.",
+      "evidence": "A request can fail before it is saved, and a saved one is retried by a separate timer (lib/notices/acknowledgement.ts, docs/notices/NOTICES.md). Shown to a signed-in adult when a request is held or can't be confirmed, or their records can't be read. Until approved, “Need help? Email” with the support address shows, as on /account/delete.",
       "scope": "Household membership and gifts. Renumber to the real pull request.",
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
@@ -49604,7 +49600,7 @@
     },
     {
       "id": "CLM-400-016",
-      "wording": "Emails about your membership renewing still come while it renews.",
+      "wording": "Use the button below to stop just these emails. If you have a membership that renews automatically, this won’t cancel it or stop its renewal emails.",
       "sources": ["app/emails/unsubscribe/page.tsx"],
       "surfaces": ["/emails/unsubscribe"],
       "kind": "access",
@@ -49616,11 +49612,11 @@
     },
     {
       "id": "CLM-400-017",
-      "wording": "A confirmation straight after you buy a membership for your household, with your 14 days to cancel and how to do it.",
+      "wording": "A confirmation of your household membership purchase, explaining your 14 days to cancel and how to do it.",
       "sources": ["app/library/emails/page.tsx"],
       "surfaces": ["/library/emails"],
       "kind": "access",
-      "evidence": "Listed for anyone with a recorded subscription payment, including one refunded or ended, and for every signed-in adult, member or not, while sales are shown (salesOpen), even if checkout is closed. The emails are built in lib/notices/templates.ts.",
+      "evidence": "lib/notices/templates.ts builds it. lib/notices/job.ts can send it later, near UK midnight or at a sending limit, so no time is given. Shown to anyone with a recorded subscription payment, and to every signed-in adult while sales are shown.",
       "scope": "Household membership and gifts. Renumber to the real pull request.",
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
@@ -49628,11 +49624,11 @@
     },
     {
       "id": "CLM-400-018",
-      "wording": "A record when you cancel your membership or ask for a refund of it.",
+      "wording": "A record of your cancellation or refund request once we receive it. A refund request can be acknowledged before the money is returned.",
       "sources": ["app/library/emails/page.tsx"],
       "surfaces": ["/library/emails"],
       "kind": "access",
-      "evidence": "Listed for anyone with a recorded subscription payment, including one refunded or ended, and for every signed-in adult, member or not, while sales are shown (salesOpen), even if checkout is closed. The emails are built in lib/notices/templates.ts.",
+      "evidence": "kwn_request_cancellation saves the request and the record is sent for it, before Stripe has confirmed the refund (lib/notices/acknowledgement.ts).",
       "scope": "Household membership and gifts. Renumber to the real pull request.",
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
@@ -50024,35 +50020,21 @@
     },
     {
       "id": "CLM-400-052",
-      "wording": "Signing in with a different email address deletes them from this browser.",
-      "sources": [
-        "components/household/ClearSavedChoices.tsx"
-      ],
-      "surfaces": [
-        "/sign-in"
-      ],
+      "wording": "Signing in to a different account clears the previous account’s saved choices and progress in this browser. A downloaded copy stays on the device and someone else could read it. If it’s safe to keep a copy here, sign back in to your original account and download your plan before switching.",
+      "sources": ["app/sign-in/page.tsx"],
+      "surfaces": ["/sign-in"],
       "kind": "privacy",
       "evidence": "lib/household/browser-privacy.ts openBrowser clears the last adult's saved plans and progress when another adult signs in. See tests/household/browser-privacy.test.ts.",
-      "scope": "Shown under “Saved choices are hidden because the session ended.” Hidden until approved. Renumber to the real pull request.",
+      "scope": "Before the email and the code, while saved choices are hidden because the session ended. Hidden until approved. Renumber to the real pull request.",
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
       "withdrawWhen": "A second adult signing in no longer clears the first adult's plans."
     },
     {
       "id": "CLM-400-053",
-      "wording": "You’ll be signed out within 5 minutes. Before then, keep or write down anything you’ve typed here.",
-      "sources": [
-        "components/household/BrowserBoundary.tsx"
-      ],
-      "surfaces": [
-        "/account",
-        "/checkout",
-        "/course",
-        "/library",
-        "/plan",
-        "/sign-in",
-        "/start"
-      ],
+      "wording": "Your sign-in may end soon. Save or write down anything you want to keep now.",
+      "sources": ["components/household/BrowserBoundary.tsx"],
+      "surfaces": ["/account", "/checkout", "/course", "/library", "/plan", "/sign-in", "/start"],
       "kind": "access",
       "evidence": "lib/household/browser-session.ts sends this only when the sign-in can't be renewed: no “Keep me signed in”, or its 30 days end first. lib/household/session-watch.ts shows it in the last 5 minutes. See tests/household/session-watch.test.ts.",
       "scope": "Signed-in adults with the page open. Hidden until approved. Renumber to the real pull request.",
@@ -50114,7 +50096,7 @@
       "sources": ["app/account/page.tsx"],
       "surfaces": ["/account"],
       "kind": "access",
-      "evidence": "After Pay with another card, when Stripe can’t be reached or no longer shows one unpaid renewal. See tests/membership-actions.test.ts.",
+      "evidence": "After Pay with another card, when Stripe can’t be reached or no longer shows one unpaid renewal. Hidden until approved: the general unconfirmed line shows instead. See tests/membership-actions.test.ts.",
       "scope": "Household membership and gifts. Renumber to the real pull request.",
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
@@ -50230,7 +50212,7 @@
     },
     {
       "id": "CLM-400-068",
-      "wording": "The answers from your file are only in this tab. The answers saved on this device are the ones you kept before. To save these instead, untick the box, then tick it again.",
+      "wording": "These answers are only in this tab. The answers saved on this device are the ones kept before. To save these in their place, choose “Save these answers instead”.",
       "sources": ["app/plan/page.tsx"],
       "surfaces": ["/plan"],
       "kind": "privacy",
@@ -50239,6 +50221,190 @@
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
       "withdrawWhen": "Loading a file replaces or removes saved answers."
+    },
+    {
+      "id": "CLM-400-069",
+      "wording": "We’ve ended your sign-ins. Other open pages, even on this device, may still show your information until they check again.",
+      "sources": ["app/sign-in/page.tsx"],
+      "surfaces": ["/sign-in"],
+      "kind": "privacy",
+      "evidence": "app/auth/sign-out-everywhere/route.ts answers this way only after the provider has ended every sign-in, and components/household/BrowserBoundary.tsx shows it only in the tab that asked. Every request checks the sign-in with the provider (lib/auth/session.ts). An open page elsewhere checks when it is looked at again and before its hour ends (lib/household/session-watch.ts).",
+      "scope": "Shown after Sign out everywhere succeeds. Until approved the page says “You are signed out on this browser.” Replaces CLM-5526. Renumber to the real pull request.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "How a sign-in ends, or how open pages check it, changes."
+    },
+    {
+      "id": "CLM-400-070",
+      "wording": "This ends your sign-ins on all devices, including this one. Other open pages, even on this device, may still show your information until they check again. It can’t remove plans saved in other browsers, profiles or devices.",
+      "sources": ["app/account/page.tsx"],
+      "surfaces": ["/account"],
+      "kind": "privacy",
+      "evidence": "As CLM-400-069. Saved plans stay in each browser's own storage.",
+      "scope": "Beside the Sign out everywhere button. Hidden until approved. Replaces CLM-5527. Renumber to the real pull request.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "How a sign-in ends, or how open pages check it, changes."
+    },
+    {
+      "id": "CLM-400-080",
+      "wording": "We couldn’t confirm whether these emails have stopped. Please check your email choices.",
+      "sources": ["app/emails/unsubscribe/page.tsx"],
+      "surfaces": ["/emails/unsubscribe"],
+      "kind": "access",
+      "evidence": "Shown when the address says done but the saved choice (notice_choices) can't be read, is still on, or the link isn't genuine.",
+      "scope": "Optional emails.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The purchase, renewal, gift or email behaviour it describes changes."
+    },
+    {
+      "id": "CLM-400-081",
+      "wording": "You can’t make a payment on this page right now. Stripe may still try to take the renewal payment again. You can still cancel your membership.",
+      "sources": ["app/account/page.tsx"],
+      "surfaces": ["/account"],
+      "kind": "access",
+      "evidence": "Shown beside a failed renewal while paymentsAvailable (lib/billing/available.ts) is null. End now and Cancel renewal stay open.",
+      "scope": "Household membership.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The purchase, renewal, gift or email behaviour it describes changes."
+    },
+    {
+      "id": "CLM-400-082",
+      "wording": "Test checkout. No real money has been taken.",
+      "sources": ["app/checkout/[tier]/page.tsx"],
+      "surfaces": ["/checkout/[tier]"],
+      "kind": "access",
+      "evidence": "Shown whenever checkout is running on Stripe test keys or the local rehearsal, beside any status message. Never on keepwise.uk (liveCheckoutAllowed).",
+      "scope": "Household membership.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The purchase, renewal, gift or email behaviour it describes changes."
+    },
+    {
+      "id": "CLM-400-083",
+      "wording": "One membership will cover your household. Your paid period will start on the day you pay. The library will open when your confirmation email arrives or you save the confirmation on screen.",
+      "sources": ["lib/billing/checkout-copy.ts"],
+      "surfaces": ["/checkout/system"],
+      "kind": "access",
+      "evidence": "The paid period runs from the payment (lib/billing/subscription.ts). kwn_confirmation_given opens the library once the email is delivered or the copy is saved (supabase/migrations/kwn_confirmation.sql).",
+      "scope": "Household membership.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The purchase, renewal, gift or email behaviour it describes changes."
+    },
+    {
+      "id": "CLM-400-084",
+      "wording": "It will renew automatically at ${price} a ${interval} unless you cancel.",
+      "lines": ["Yearly: It will renew automatically at £99 a year unless you cancel.", "Monthly: It will renew automatically at £11 a month unless you cancel.", "Family Plus, once on sale: It will renew automatically at £199 a year unless you cancel."],
+      "sources": ["lib/billing/checkout-copy.ts"],
+      "surfaces": ["/checkout/system"],
+      "kind": "access",
+      "evidence": "Price and interval come from lib/pricing.ts.",
+      "scope": "Household membership.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The purchase, renewal, gift or email behaviour it describes changes."
+    },
+    {
+      "id": "CLM-400-085",
+      "wording": "Once membership goes on sale, you’ll be able to stop renewal in one step from your account. You’ll have at least 14 days after each payment, including renewals, to ask for a full refund of that payment.",
+      "sources": ["lib/billing/checkout-copy.ts"],
+      "surfaces": ["/checkout/system"],
+      "kind": "access",
+      "evidence": "Shown only while checkout is closed. The account page has Cancel renewal, and commercialRefundEnds and cancelEnds give at least 14 days after each payment. Replaces CLM-066 on this page.",
+      "scope": "Household membership.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The purchase, renewal, gift or email behaviour it describes changes."
+    },
+    {
+      "id": "CLM-400-086",
+      "wording": "Checkout is paused. Please come back after midnight UK time. Nothing has been charged.",
+      "sources": ["app/checkout/[tier]/page.tsx"],
+      "surfaces": ["/checkout/[tier]"],
+      "kind": "access",
+      "evidence": "checkoutOpenNow in lib/checkout.ts closes checkout from 11.15pm to midnight on 31 December 2026.",
+      "scope": "Household membership.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The purchase, renewal, gift or email behaviour it describes changes."
+    },
+    {
+      "id": "CLM-400-087",
+      "wording": "One payment of ${price} extends your household membership by ${length}. It does not renew automatically.",
+      "sources": ["lib/billing/checkout-copy.ts"],
+      "surfaces": ["/checkout/stay-current"],
+      "kind": "access",
+      "evidence": "The number of days is MEMBERSHIP_ACCESS_DAYS, which membershipEndsAt adds for each payment. A one-off Stripe payment.",
+      "scope": "Household membership.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The purchase, renewal, gift or email behaviour it describes changes.",
+      "lines": ["At launch: One payment of £99 extends your household membership by 365 days. It does not renew automatically."]
+    },
+    {
+      "id": "CLM-400-088",
+      "wording": "No payment was taken through this page.",
+      "sources": ["app/checkout/[tier]/page.tsx"],
+      "surfaces": ["/checkout/[tier]"],
+      "kind": "access",
+      "evidence": "Shown with CLM-027 at a refused address while checkout is closed. Anyone can open that address, so it speaks only for this page.",
+      "scope": "Household membership.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The purchase, renewal, gift or email behaviour it describes changes."
+    },
+    {
+      "id": "CLM-400-089",
+      "wording": "We couldn’t confirm that your saved answers have gone from this browser. Before anyone else uses it, clear this site’s data in your browser settings.",
+      "sources": ["app/plan/page.tsx"],
+      "surfaces": ["/plan"],
+      "kind": "privacy",
+      "evidence": "lib/first-phone/browser.ts throws when the saved record is still there, or the browser won't say, after the parent unticks Keep or clears their answers. tests/first-phone-browser-storage.test.ts. Asked for by the outside check R10.",
+      "scope": "Beside the answers buttons, only after such a failure. Until approved the older line shows: This browser could not change saved answers. Check the site data in your browser settings. Renumber to the real pull request.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "How saved answers are removed changes."
+    },
+    {
+      "id": "CLM-400-090",
+      "wording": "While you’re signed in, anyone using this browser can see your saved plans and progress. Remove downloaded copies separately.",
+      "sources": ["app/account/page.tsx"],
+      "surfaces": ["/account"],
+      "kind": "privacy",
+      "evidence": "The first and last sentences of CLM-180, which Ben approved on 22 December 2026. The one between them promised that signing out clears everything, which isn't certain (Astra R10 J01-4). CLM-400-010 says what signing out does.",
+      "scope": "Saved plans and progress on this browser. Hidden until approved, with CLM-400-010. Renumber to the real pull request.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The browser stores saved work separately for each adult."
+    },
+    {
+      "id": "CLM-400-091",
+      "wording": "Keep a copy of each before clearing browser data.",
+      "lines": ["Open your first-phone plan to download or clear your four first-phone answers."],
+      "sources": ["app/account/page.tsx"],
+      "surfaces": ["/account"],
+      "kind": "privacy",
+      "evidence": "/plan's Download my answers holds the four first-phone answers. The household file (lib/member/state.ts) holds the plan and progress. Astra roll-6 J01-6 asked for both to be named.",
+      "scope": "Saved plans and progress on this browser. Renumber to the real pull request.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "What either download holds changes."
+    },
+    {
+      "id": "CLM-400-092",
+      "wording": "To keep your household plan and progress, download them from",
+      "lines": ["To keep your household plan and progress, download them from Household."],
+      "sources": ["app/account/page.tsx"],
+      "surfaces": ["/account"],
+      "kind": "privacy",
+      "evidence": "/plan's Download my answers holds the four first-phone answers. The household file (lib/member/state.ts) holds the plan and progress. Astra roll-6 J01-6 asked for both to be named.",
+      "scope": "Saved plans and progress on this browser. Renumber to the real pull request.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "What either download holds changes."
     },
     {
       "id": "CLM-415-002",
@@ -52651,6 +52817,7 @@
       "id": "CLM-8645",
       "wording": "We may give necessary information to the police, emergency services or safeguarding authorities when the law requires it or when this is necessary to protect a child or someone at risk.",
       "lines": [
+        "How long we keep safeguarding records depends on any continuing risk, the need for follow-up, any investigation or legal claim and any legal duty to keep them. We review these records and delete them when we no longer need them for those reasons.",
         "We share only what is needed.",
         "Our inbox is not an emergency service."
       ],
@@ -52665,7 +52832,7 @@
     },
     {
       "id": "CLM-8646",
-      "wording": "Otherwise it is the legitimate interest the law recognises in protecting children and adults at risk, or protecting someone’s life.",
+      "wording": "Otherwise, we may rely on a recognised legitimate interest when sharing information is necessary to safeguard a child or an adult at risk. You can object to this use. Where sharing is necessary to protect someone’s life, we may rely on a separate legal basis called vital interests.",
       "lines": ["When the law requires it, that is our legal basis."],
       "sources": ["app/privacy/page.tsx"],
       "surfaces": ["/privacy"],
@@ -52761,7 +52928,7 @@
     },
     {
       "id": "CLM-8653",
-      "wording": "If you email us, we will see your email address and message.",
+      "wording": "If you email us, we will see your email address and message. Use an email account only you can open. Someone who can read your emails could see your message and our reply. If the law says we must, or we need to protect someone, we may tell the police, emergency services or people whose job is to protect children and adults at risk. We share only what they need to know. We cannot give emergency help by email.",
       "lines": [
         "You can ask what we know about you.",
         "You can ask us to correct it, delete it or stop using it.",
@@ -52933,7 +53100,7 @@
     },
     {
       "id": "CLM-8664",
-      "wording": "After a household backup download, it can remember the date and which account downloaded it.",
+      "wording": "After a household backup download, it remembers the date and a coded reference to the account that downloaded it, so we can show how old your last backup is. Signing out here normally removes both.",
       "sources": ["app/privacy/page.tsx"],
       "surfaces": ["/privacy"],
       "kind": "privacy",
@@ -53066,7 +53233,7 @@
       "id": "CLM-8674",
       "wording": "You can decline these messages or stop them at any time without losing your free year.",
       "lines": [
-        "We would like to ask for feedback about 2, 6 and 12 weeks after you join.",
+        "We would like to email you for feedback about 2, 6 and 12 weeks after you join. Our legal basis for contacting you is our legitimate interest in improving KeepWise.",
         "You never have to reply.",
         "To stop them, email hello@keepwise.uk.",
         "We will send a separate service message before your free year ends.",
@@ -53116,7 +53283,7 @@
     {
       "id": "CLM-8677",
       "wording": "Accounts and memberships are for adults.",
-      "lines": ["Children do not sign in."],
+      "lines": ["Only adults may sign in. We ask you to confirm that you are 18 or over."],
       "sources": ["app/privacy/page.tsx"],
       "surfaces": ["/privacy"],
       "kind": "privacy",
@@ -53226,7 +53393,7 @@
     },
     {
       "id": "CLM-8685",
-      "wording": "Another device may still show an open page or retain access until its current sign-in expires, normally within an hour.",
+      "wording": "Another device may retain access until its current sign-in expires, normally within an hour. A page already open there may stay visible for longer.",
       "lines": [
         "Signing out removes these sign-in cookies from this browser.",
         "“Sign out everywhere” asks our sign-in service to end your sessions on every device."
@@ -53304,8 +53471,8 @@
       "id": "CLM-8690",
       "wording": "When you sign out everywhere or confirm account deletion, this tab briefly keeps the account reference so we clear the right person’s choices.",
       "lines": [
-        "We keep a reference to the signed-in account in this browser so one person’s saved choices do not open for someone else.",
-        "When you sign out everywhere, we also remember when you asked.",
+        "To keep one adult’s saved choices apart from another’s, this browser keeps a coded reference to the signed-in account. It is removed or replaced after you sign out here or another account signs in here. If your sign-in simply expires, it stays.",
+        "When you sign out everywhere, this browser also keeps the time you asked. It removes that when KeepWise next opens here and finds that the sign-out has finished or failed. Clearing KeepWise’s site data removes both.",
         "We remove that temporary reference when the check finishes.",
         "If the check is interrupted, it may stay until the tab closes."
       ],
@@ -53338,8 +53505,12 @@
       "id": "CLM-8692",
       "wording": "We also use information when the law requires us to handle complaints or requests about your rights.",
       "lines": [
+        "Quarterly email reminders are switched off.",
+        "email … from an address only you can open.",
+        "If your email provider permanently rejects a message or reports a spam complaint, … can keep your address and the reason on a separate list.",
         "We use your email choices to send reminders you ask for.",
-        "We use delivery records to check that messages work and prevent duplicate sends."
+        "We have a legitimate interest in improving KeepWise, so we may email Founding Families to ask for optional feedback. You can stop these requests at any time. We send the message before your free year ends as part of our agreement with you.",
+        "We have a legitimate interest in delivering emails reliably and avoiding duplicate or unwanted messages. We use delivery records to check this. If your email provider permanently rejects a message or reports a spam complaint, Resend can keep your address and the reason on a separate list. This stops further emails, including sign-in codes. The entry can remain after the delivery logs expire. We remove it when you ask us to start emailing you again or to delete your information. If you need help receiving a code, email hello@keepwise.uk from an address only you can open."
       ],
       "sources": ["app/privacy/page.tsx"],
       "surfaces": ["/privacy"],
@@ -53520,7 +53691,7 @@
     },
     {
       "id": "CLM-8706",
-      "wording": "We remove these unused sign-in records automatically 30 days after you last asked for a code.",
+      "wording": "We remove these unused sign-in records automatically within 30 days of when you last asked for a code.",
       "sources": ["app/privacy/page.tsx"],
       "surfaces": ["/privacy"],
       "kind": "privacy",
@@ -53572,8 +53743,7 @@
       "id": "CLM-8710",
       "wording": "We will publish the cancellation and refund terms before selling membership.",
       "lines": [
-        "Paid membership is not on sale yet.",
-        "We have taken no membership payments, so there are no payments to refund."
+        "Paid membership is not on sale yet."
       ],
       "sources": ["app/terms/page.tsx"],
       "surfaces": ["/terms"],
@@ -53915,9 +54085,9 @@
     },
     {
       "id": "CLM-8733",
-      "wording": "If a saved plan is still here, use this browser’s site-data settings.",
+      "wording": "Clear this site’s data in your browser settings. If you used an installed web app, you may need to clear its data separately too.",
       "lines": [
-        "We also cleared this browser or app, unless it showed you an error.",
+        "Some saved plans or answers may still be in this browser or app.",
         "Copies on your other devices, and files you downloaded, stay there."
       ],
       "sources": ["lib/deletion-copies.ts"],
@@ -53983,7 +54153,7 @@
     {
       "id": "CLM-8738",
       "wording": "Answers you load from a file stay in this tab and do not replace the answers saved here.",
-      "lines": ["To save them instead, untick the box, then tick it again.", "To save them instead, untick “Keep my answers on this device”, then tick it again."],
+      "lines": ["To save them instead, choose “Save these answers instead” on your plan."],
       "sources": ["app/privacy/page.tsx", "app/terms/page.tsx"],
       "surfaces": ["/privacy", "/terms"],
       "kind": "privacy",
@@ -55467,9 +55637,9 @@
       "surfaces": ["/account"],
       "kind": "access",
       "evidence": "Words from the outside check B14, B16, B19, B20 or B21, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "Members' pages and the steps they share, before sign-in opens.",
+      "scope": "Members' pages and the steps they share, before sign-in opens. Withdrawn 27 December 2026: CLM-400-010 and CLM-400-090 replace it.",
       "owner": "KW-MEMBER-LINES",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -55479,9 +55649,9 @@
       "surfaces": ["/account"],
       "kind": "access",
       "evidence": "Words from the outside check B14, B16, B19, B20 or B21, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "Members' pages and the steps they share, before sign-in opens.",
+      "scope": "Members' pages and the steps they share, before sign-in opens. Withdrawn 27 December 2026: CLM-400-010 and CLM-400-090 replace it.",
       "owner": "KW-MEMBER-LINES",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -55491,9 +55661,9 @@
       "surfaces": ["/account"],
       "kind": "access",
       "evidence": "Words from the outside check B14, B16, B19, B20 or B21, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "Members' pages and the steps they share, before sign-in opens.",
+      "scope": "Members' pages and the steps they share, before sign-in opens. Withdrawn 27 December 2026: CLM-400-010 and CLM-400-090 replace it.",
       "owner": "KW-MEMBER-LINES",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -65240,6 +65410,31 @@
       "owner": "KW-MEMBER-LINES",
       "status": "pending-ben",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
+    },
+    {
+      "id": "CLM-8739",
+      "wording": "Print the plan if you want to keep a copy of it.",
+      "lines": ["If you clear your browser's data they are gone."],
+      "sources": ["app/terms/page.tsx"],
+      "surfaces": ["/terms"],
+      "kind": "privacy",
+      "evidence": "Follows the outside check R08, 27 Dec 2026: the downloaded file makes the plan again without its ticks. See lib/first-phone. Its recheck, then Ben, due before merge.",
+      "scope": "The opening terms.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "First-phone answers are kept anywhere other than the browser."
+    },
+    {
+      "id": "CLM-8740",
+      "wording": "We would like to ask for feedback about 2, 6 and 12 weeks after you join.",
+      "sources": ["lib/billing/founding.ts"],
+      "surfaces": ["/account"],
+      "kind": "privacy",
+      "evidence": "The invitation's own words. The privacy notice now says email you for feedback (outside check R07, 27 Dec 2026).",
+      "scope": "Founding Families, closed on 3 January 2027.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The feedback dates change."
     }
   ]
 }

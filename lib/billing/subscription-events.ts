@@ -18,11 +18,11 @@ export { expectedPence, type Plan } from "../pricing";
 import { upgradeStartWording, type CheckoutIntent } from "../checkout";
 import { addDays } from "./uk-days.mjs";
 import { billingDate, firstRenewal, followingRenewal, isRunningSubscriptionStatus, refundRight, ukDate } from "./subscription";
-import { type StripeConfig, validatePrice, stripeRequest, object, providerId, modeObject, refundModeMatches, timestamp, list } from "./fulfilment";
+import { type StripeConfig, validatePrice, stripeRequest, object, providerId, modeObject, refundModeMatches, timestamp, list, refundsFor } from "./fulfilment";
 
 export const SUBSCRIPTION_EVENT_TYPES = ["invoice.paid", "invoice.payment_failed",
   "customer.subscription.updated", "customer.subscription.deleted"] as const;
-const REFUND_EVENT_TYPES = ["charge.refunded", "refund.created", "refund.updated"];
+const REFUND_EVENT_TYPES = ["charge.refunded", "refund.created", "refund.updated", "refund.failed"];
 const STATUSES = ["incomplete", "incomplete_expired", "trialing", "active", "past_due", "canceled", "unpaid", "paused"];
 
 interface Base { version: 1; id: string; occurredAt: string; subscription: string }
@@ -227,6 +227,38 @@ async function upgradeTerms(invoice: Record<string, unknown>, bound: Binding, db
   return { amount, familyInvoice, attempt, periodStart: start, periodEnd: end };
 }
 
+/** The plan a bill is for. A Plus upgrade changes the current plan, never the bills before it. */
+function billPlan(invoice: Record<string, unknown>, bound: Binding): Plan {
+  // Earlier cycles ended by the UK upgrade day. Only the credited Family term can overlap Plus.
+  const earlierCycle = invoice.billing_reason === "subscription_cycle" && bound.upgrade_invoice && bound.upgrade_day &&
+    ukDate(new Date(instant(subscriptionPeriod(invoice).end))) <= bound.upgrade_day;
+  return invoice.billing_reason === "subscription_create" || invoice.id === bound.family_invoice || earlierCycle
+    ? bound.checkout_plan ?? bound.plan : bound.plan;
+}
+
+/** The end of the period a bill buys when paid at this time, once its price line and dates match the membership. */
+async function billPeriodEnd(invoice: Record<string, unknown>, bound: Binding, paidAt: string, config: StripeConfig,
+  fetcher: typeof fetch): Promise<string> {
+  const plan = billPlan(invoice, bound);
+  const periodEnd = paidPeriodEnd(invoice, { plan, priceId: boundPrice(bound, plan), contractMade: bound.contract_made }, paidAt);
+  if (invoice.billing_reason === "subscription_cycle") {
+    const { item, itemPlan } = await verifiedSubscription(invoiceSubscription(invoice), bound, config, fetcher);
+    if (plan === "family-month" && itemPlan === plan && periodEnd > instant(item.current_period_end)) throw new Error("stripe_invoice_period");
+  }
+  return periodEnd;
+}
+
+/** An unpaid renewal we would record if it were paid now, so nobody is sent to pay for something we would then refuse. */
+export async function payableRenewal(id: string, config: StripeConfig, db: SupabaseClient, fetcher: typeof fetch): Promise<Record<string, unknown>> {
+  const invoice = await fetchInvoice(id, config, fetcher);
+  if (invoice.status !== "open" || invoice.currency !== "gbp" || invoice.billing_reason !== "subscription_cycle") throw new Error("stripe_invoice");
+  const bound = await boundSubscription(db, invoiceSubscription(invoice));
+  const amount = expectedPence(billPlan(invoice, bound));
+  if (invoice.amount_due !== amount || invoice.amount_remaining !== amount || invoice.amount_paid !== 0) throw new Error("stripe_invoice_amount");
+  await billPeriodEnd(invoice, bound, new Date().toISOString(), config, fetcher);
+  return invoice;
+}
+
 async function paidProjection(eventId: string, occurredAt: string, invoice: Record<string, unknown>, config: StripeConfig,
   db: SupabaseClient, fetcher: typeof fetch): Promise<InvoicePaid | null> {
   // A zero invoice never grants access.
@@ -235,15 +267,11 @@ async function paidProjection(eventId: string, occurredAt: string, invoice: Reco
   const subscription = invoiceSubscription(invoice);
   if (invoice.status !== "paid" || invoice.currency !== "gbp") throw new Error("stripe_invoice");
   const change = invoice.billing_reason === "subscription_update";
-  const cycle = invoice.billing_reason === "subscription_cycle";
-  const renewal = cycle || change;
+  const renewal = change || invoice.billing_reason === "subscription_cycle";
   if (!renewal && invoice.billing_reason !== "subscription_create") throw new Error("stripe_invoice_reason");
   const bound = await boundSubscription(db, subscription);
   const upgrade = change ? await upgradeTerms(invoice, bound, db) : null;
-  // Earlier cycles ended by the UK upgrade day. Only the credited Family term can overlap Plus.
-  const earlierCycle = cycle && bound.upgrade_invoice && bound.upgrade_day &&
-    ukDate(new Date(instant(subscriptionPeriod(invoice).end))) <= bound.upgrade_day;
-  const plan = !renewal || invoiceId === bound.family_invoice || earlierCycle ? bound.checkout_plan ?? bound.plan : bound.plan;
+  const plan = billPlan(invoice, bound);
   const amount = upgrade?.amount ?? expectedPence(plan);
   if (invoice.amount_paid !== amount || invoice.amount_due !== amount || invoice.amount_remaining !== 0) throw new Error("stripe_invoice_amount");
 
@@ -252,15 +280,32 @@ async function paidProjection(eventId: string, occurredAt: string, invoice: Reco
   if (!renewal && Date.parse(bound.access_starts) !== Date.parse(paidAt)) throw new Error("subscription_binding");
   if (upgrade && (+upgrade.periodStart > Date.parse(paidAt) || +upgrade.periodEnd <= Date.parse(paidAt))) throw new Error("upgrade_period");
   // Upgrade terms already verify both the annual line and the separate Family credit.
-  const periodEnd = upgrade ? upgrade.periodEnd.toISOString() : paidPeriodEnd(invoice,
-    { plan, priceId: boundPrice(bound, plan), contractMade: bound.contract_made }, paidAt);
-  if (cycle) {
-    const { item, itemPlan } = await verifiedSubscription(subscription, bound, config, fetcher);
-    if (plan === "family-month" && itemPlan === plan && periodEnd > instant(item.current_period_end)) throw new Error("stripe_invoice_period");
-  }
+  const periodEnd = upgrade ? upgrade.periodEnd.toISOString() : await billPeriodEnd(invoice, bound, paidAt, config, fetcher);
   return { version: 1, id: eventId, kind: "invoice_paid", occurredAt, subscription, invoice: invoiceId, paymentId,
     amountPence: amount, currency: "GBP", renewal, paidAt, periodEnd,
     ...(upgrade && { familyInvoice: upgrade.familyInvoice, upgradeAttempt: upgrade.attempt }) };
+}
+
+async function fetchRefund(notification: Record<string, unknown>, config: StripeConfig, fetcher: typeof fetch) {
+  if (notification.object !== "refund" || !refundModeMatches(notification, config)) throw new Error("stripe_notification");
+  const refundId = providerId(notification.id, "re");
+  const refund = await stripeRequest(config, `/v1/refunds/${refundId}`, undefined, undefined, fetcher);
+  if (refund.id !== refundId || refund.object !== "refund" || !refundModeMatches(refund, config)) throw new Error("stripe_refund");
+  return refund;
+}
+
+/** The charge, its payment and the subscription invoice it paid, or a null invoice when it was not for a subscription. */
+async function chargeInvoice(chargeId: string, config: StripeConfig, fetcher: typeof fetch) {
+  const charge = modeObject(await stripeRequest(config, `/v1/charges/${chargeId}`, undefined, undefined, fetcher), "charge", config);
+  if (charge.id !== chargeId) throw new Error("stripe_charge");
+  const paymentId = providerId(charge.payment_intent, "pi");
+  const query = new URLSearchParams({ "payment[type]": "payment_intent", "payment[payment_intent]": paymentId, limit: "2" });
+  const records = list(await stripeRequest(config, `/v1/invoice_payments?${query}`, undefined, undefined, fetcher));
+  if (records.length === 0) return { charge, paymentId, invoiceId: null };
+  if (records.length !== 1 || records[0].object !== "invoice_payment" || object(records[0].payment).payment_intent !== paymentId) {
+    throw new Error("stripe_invoice_payments");
+  }
+  return { charge, paymentId, invoiceId: providerId(records[0].invoice, "in") };
 }
 
 /**
@@ -276,22 +321,12 @@ export async function subscriptionRefundProjection(event: Record<string, unknown
   if (type === "charge.refunded") {
     modeObject(notification, "charge", config); chargeId = providerId(notification.id, "ch");
   } else {
-    if (notification.object !== "refund" || !refundModeMatches(notification, config)) throw new Error("stripe_notification");
-    const refundId = providerId(notification.id, "re");
-    const refund = await stripeRequest(config, `/v1/refunds/${refundId}`, undefined, undefined, fetcher);
-    if (refund.id !== refundId || refund.object !== "refund" || !refundModeMatches(refund, config) || refund.status !== "succeeded") throw new Error("stripe_refund_pending");
+    const refund = await fetchRefund(notification, config, fetcher);
+    if (refund.status !== "succeeded") throw new Error("stripe_refund_pending");
     chargeId = providerId(refund.charge, "ch");
   }
-  const charge = modeObject(await stripeRequest(config, `/v1/charges/${chargeId}`, undefined, undefined, fetcher), "charge", config);
-  if (charge.id !== chargeId) throw new Error("stripe_charge");
-  const paymentId = providerId(charge.payment_intent, "pi");
-  const query = new URLSearchParams({ "payment[type]": "payment_intent", "payment[payment_intent]": paymentId, limit: "2" });
-  const records = list(await stripeRequest(config, `/v1/invoice_payments?${query}`, undefined, undefined, fetcher));
-  if (records.length === 0) return null;
-  if (records.length !== 1 || records[0].object !== "invoice_payment" || object(records[0].payment).payment_intent !== paymentId) {
-    throw new Error("stripe_invoice_payments");
-  }
-  const invoiceId = providerId(records[0].invoice, "in");
+  const { charge, paymentId, invoiceId } = await chargeInvoice(chargeId, config, fetcher);
+  if (!invoiceId) return null;
   const amount = charge.amount;
   if (typeof amount !== "number" || charge.currency !== "gbp" || charge.refunded !== true || charge.amount_refunded !== amount) {
     throw new Error("stripe_partial_refund_held");
@@ -325,13 +360,12 @@ export async function subscriptionRefundProjection(event: Record<string, unknown
 async function fullRefundTime(chargeId: string, amount: number, config: StripeConfig, fetcher: typeof fetch,
   upgrade = false): Promise<string> {
   const expand = upgrade ? "&expand[]=data.balance_transaction" : "";
-  const refunds = list(await stripeRequest(config, `/v1/refunds?charge=${chargeId}&limit=100${expand}`, undefined, undefined, fetcher));
-  if (!refunds.length || new Set(refunds.map((r) => providerId(r.id, "re"))).size !== refunds.length ||
-      refunds.some((r) => r.object !== "refund" || !refundModeMatches(r, config) || r.status !== "succeeded" || r.charge !== chargeId ||
-        typeof r.created !== "number" || !Number.isSafeInteger(r.created) || r.created <= 0 ||
-        r.currency !== "gbp" || typeof r.amount !== "number" || !Number.isSafeInteger(r.amount) || r.amount <= 0) ||
-      refunds.reduce((sum, r) => sum + Number(r.amount), 0) !== amount) throw new Error("stripe_refund");
-  return timestamp(Math.max(...refunds.map((r) => {
+  const { succeeded, waiting, returned } = await refundsFor("charge", chargeId, config, fetcher, expand);
+  if (waiting) throw new Error("stripe_refund_pending");
+  if (returned !== amount || succeeded.some((r) => typeof r.created !== "number" || !Number.isSafeInteger(r.created) || r.created <= 0)) {
+    throw new Error("stripe_refund");
+  }
+  return timestamp(Math.max(...succeeded.map((r) => {
     if (!upgrade) return Number(r.created);
     const balance = object(r.balance_transaction);
     if (balance.object !== "balance_transaction" || balance.source !== r.id || balance.type !== "refund" ||
@@ -351,9 +385,9 @@ async function fullRefundTime(chargeId: string, amount: number, config: StripeCo
  * before the subscription ended is refunded too (refundPaymentsAfterRefund, Astra round 6). Safe to repeat: an ended
  * subscription is left alone, and the follow-on refunds use the account's own idempotency keys.
  */
-export async function endRefundedSubscription(refund: InvoiceRefunded, config: StripeConfig, fetcher: typeof fetch = fetch): Promise<void> {
+export async function endRefundedSubscription(refund: InvoiceRefunded, config: StripeConfig, db: SupabaseClient, fetcher: typeof fetch = fetch): Promise<void> {
   await endSubscription(providerId(refund.subscription, "sub"), refund.paymentId, config, fetcher);
-  await refundPaymentsAfterRefund(refund.subscription, config, fetcher);
+  await refundPaymentsAfterRefund(refund.subscription, config, db, fetcher);
 }
 
 async function endSubscription(id: string, refundedPayment: string, config: StripeConfig, fetcher: typeof fetch): Promise<void> {
@@ -444,41 +478,134 @@ async function subscriptionCharges(id: string, config: StripeConfig, fetcher: ty
  * recorded and after a renewal is recorded (Astra, PR 78 round 6). Returns the earliest fully refunded payment, or null.
  * A partly refunded later payment is held (503) for a person to look at.
  */
-export async function refundPaymentsAfterRefund(subscription: string, config: StripeConfig, fetcher: typeof fetch = fetch): Promise<string | null> {
+export async function refundPaymentsAfterRefund(subscription: string, config: StripeConfig, db: SupabaseClient, fetcher: typeof fetch = fetch): Promise<string | null> {
   const { firstRefund, charges } = await subscriptionCharges(providerId(subscription, "sub"), config, fetcher);
   if (!firstRefund) return null;
-  await refundChargesSince(charges, firstRefund.at, config, fetcher);
+  await returnChargesSince(charges, firstRefund.at, config, db, fetcher);
   return firstRefund.paymentId;
 }
 
 /** For every cancellation, include the notification second because Stripe dates captures to whole seconds. */
-export async function refundPaymentsSince(subscription: string, notifiedAt: Date, config: StripeConfig, fetcher: typeof fetch,
+export async function refundPaymentsSince(subscription: string, notifiedAt: Date, config: StripeConfig, db: SupabaseClient, fetcher: typeof fetch,
   scope: "all" | "new-renewals" = "all"): Promise<boolean> {
   const since = timestamp(Math.floor(notifiedAt.getTime() / 1000));
   const { charges } = await subscriptionCharges(providerId(subscription, "sub"), config, fetcher,
     scope === "new-renewals" ? since : undefined);
-  return refundChargesSince(charges, since, config, fetcher);
+  return refundChargesSince(charges, since, config, db, fetcher);
 }
 
 /** Whether a payment captured since the cutoff is still waiting to be refunded. */
-export async function unrefundedSince(subscription: string, since: Date, config: StripeConfig, fetcher: typeof fetch): Promise<boolean> {
+export async function unrefundedSince(subscription: string, since: Date, config: StripeConfig, db: SupabaseClient, fetcher: typeof fetch): Promise<boolean> {
   const { charges } = await subscriptionCharges(providerId(subscription, "sub"), config, fetcher);
-  return charges.some((c) => c.created >= since.toISOString());
+  return (await stillOwed(charges, since.toISOString(), db)).length > 0;
 }
 
-async function refundChargesSince(charges: SubscriptionCharge[], since: string, config: StripeConfig, fetcher: typeof fetch): Promise<boolean> {
+/** Payments since the cutoff, without any that support has closed as returned in full another way. */
+async function stillOwed(charges: SubscriptionCharge[], since: string, db: SupabaseClient): Promise<SubscriptionCharge[]> {
+  const owed: SubscriptionCharge[] = [];
+  for (const charge of charges) if (charge.created >= since && !await returnedAnotherWay(db, charge.paymentId, charge.amount)) owed.push(charge);
+  return owed;
+}
+
+async function refundChargesSince(charges: SubscriptionCharge[], since: string, config: StripeConfig, db: SupabaseClient, fetcher: typeof fetch): Promise<boolean> {
   let complete = true;
-  const after = charges.filter((c) => c.created >= since);
+  const after = await stillOwed(charges, since, db);
   if (after.some((c) => c.refunded !== 0)) throw new Error("stripe_partial_refund_held");
   for (const charge of after) {
-    const refund = await stripeRequest(config, "/v1/refunds", new URLSearchParams({
-      payment_intent: charge.paymentId, amount: String(charge.amount), reason: "requested_by_customer",
-    }), `kws-refund-${charge.paymentId}`, fetcher);
-    if (refund.object !== "refund" || refund.payment_intent !== charge.paymentId || refund.amount !== charge.amount ||
-        refund.currency !== "gbp" || !["succeeded", "pending"].includes(String(refund.status))) throw new Error("stripe_refund");
-    if (refund.status === "pending") complete = false;
+    if (!await refundPayment(charge.paymentId, charge.amount, config, db, fetcher)) complete = false;
   }
   return complete;
+}
+
+/** For the webhook: a refund still on its way holds the message (503), so Stripe sends it again until the money is back. */
+async function returnChargesSince(charges: SubscriptionCharge[], since: string, config: StripeConfig, db: SupabaseClient, fetcher: typeof fetch): Promise<void> {
+  if (!await refundChargesSince(charges, since, config, db, fetcher)) throw new Error("stripe_refund_pending");
+}
+
+/** After this many failures the card can't take the money back, so a person has to return it another way. */
+const REFUND_TRIES = 3;
+
+/**
+ * True once support has closed a refund of this whole payment with kws_close_refund. It is then never asked for again.
+ * Closing a smaller one settles only that one, named by `refund`: the rest of the payment may still be owed.
+ */
+async function returnedAnotherWay(db: SupabaseClient, paymentId: string, amount: unknown, refund?: string): Promise<boolean> {
+  const { data, error } = await db.from("kws_refund_holds").select("closed_at,amount_pence,refund_id").eq("payment_id", paymentId).maybeSingle();
+  if (error) throw new Error("billing_unavailable");
+  return !!data?.closed_at && ((typeof amount === "number" && data.amount_pence >= amount) || (!!refund && data.refund_id === refund));
+}
+
+/** Keeps a failed refund on the support alert until someone closes it. A gift refund the job still retries is left to the job. */
+async function holdRefund(db: SupabaseClient, payment: string, refund: string | null, amount: unknown, gave_up: boolean): Promise<void> {
+  if ((await db.rpc("kws_hold_refund", { payment, refund, amount, gave_up })).error) throw new Error("billing_unavailable");
+}
+
+/**
+ * Refunds one payment in full. True only once Stripe says the money has gone back, false while that is still on its way.
+ * A key answers with its first result for as long as Stripe keeps it, so a try after a failure needs a key of its own.
+ */
+export async function refundPayment(paymentId: string, amount: number, config: StripeConfig, db: SupabaseClient, fetcher: typeof fetch,
+  key = `kws-refund-${paymentId}`): Promise<boolean> {
+  if (await returnedAnotherWay(db, paymentId, amount)) return true;
+  const { failed, waiting, returned } = await refundsFor("payment_intent", paymentId, config, fetcher);
+  if (waiting) return false;
+  if (returned === amount) return true;
+  if (failed.length && (returned || failed.length >= REFUND_TRIES)) {
+    await holdRefund(db, paymentId, failed[0], amount, true);
+    throw new Error("stripe_refund_failed");
+  }
+  if (returned) throw new Error("stripe_partial_refund_held");
+  const refund = await stripeRequest(config, "/v1/refunds", new URLSearchParams({
+    payment_intent: paymentId, amount: String(amount), reason: "requested_by_customer",
+  }), `${key}${failed.length ? `-${failed.length}` : ""}`, fetcher).catch(async (error: Error) => {
+    // Refused outright, so there may be no refund at Stripe to point to.
+    if (error.message === "stripe_refused") await holdRefund(db, paymentId, failed[0] ?? null, amount, true);
+    throw error;
+  });
+  if (refund.object !== "refund" || !refundModeMatches(refund, config) || refund.payment_intent !== paymentId || refund.amount !== amount ||
+      refund.currency !== "gbp" || !["succeeded", "pending"].includes(String(refund.status))) throw new Error("stripe_refund");
+  return refund.status === "succeeded";
+}
+
+/**
+ * Stripe can report a refund as failed days after it was asked for, even one it had called succeeded. The money is still
+ * owed, so it is kept for support first, then asked for again. Only for a payment the ended membership owes back: anything
+ * else stays with support. False for any other message, and for a payment that was not for a subscription.
+ */
+export async function retryFailedRefund(event: Record<string, unknown>, config: StripeConfig, db: SupabaseClient, fetcher: typeof fetch = fetch): Promise<boolean> {
+  if (!["refund.updated", "refund.failed"].includes(String(event.type))) return false;
+  const refund = await fetchRefund(object(object(event.data).object), config, fetcher);
+  if (refund.status !== "failed" && refund.status !== "canceled") return false;
+  const { charge, paymentId, invoiceId } = await chargeInvoice(providerId(refund.charge, "ch"), config, fetcher);
+  if (await returnedAnotherWay(db, paymentId, charge.amount, String(refund.id))) return true;
+  // Before anything that can fail, so it is never lost if Stripe stops sending this message.
+  await holdRefund(db, paymentId, String(refund.id), refund.amount, false);
+  if (!invoiceId) return false;
+  const release = async () => {
+    if ((await db.rpc("kws_release_refund", { payment: paymentId })).error) throw new Error("billing_unavailable");
+  };
+  const id = invoiceSubscription(await fetchInvoice(invoiceId, config, fetcher));
+  const { firstRefund, charges } = await subscriptionCharges(id, config, fetcher);
+  if (charge.refunded === true) { await release(); return true; } // A later try worked.
+  const sub = modeObject(await stripeRequest(config, `/v1/subscriptions/${id}`, undefined, undefined, fetcher), "subscription", config);
+  const owed = charges.find((c) => c.paymentId === paymentId);
+  if (sub.id !== id || sub.status !== "canceled" || !owed || owed.refunded !== 0) throw new Error("stripe_refund_failed");
+  const { comment } = object(sub.cancellation_details ?? {});
+  const since = endNowCutoff(sub)?.toISOString() ?? timestamp(sub.ended_at);
+  if (comment !== `kws-refund:${paymentId}` && owed.created < since && !(firstRefund && owed.created >= firstRefund.at)) {
+    throw new Error("stripe_refund_failed");
+  }
+  const returned = await refundPayment(paymentId, owed.amount, config, db, fetcher);
+  await release(); // Asked again. If that fails too, Stripe says so in a new message.
+  if (!returned) throw new Error("stripe_refund_pending");
+  return true;
+}
+
+/** The cutoff is recorded at Stripe with the accepted cancellation (kws-end-now:<epoch seconds>), so a retry reuses it. */
+export function endNowCutoff(provider: Record<string, unknown>): Date | null {
+  const comment = provider.status === "canceled" ? object(provider.cancellation_details ?? {}).comment : null;
+  const match = typeof comment === "string" ? /^kws-end-now:(\d{1,12})$/.exec(comment) : null;
+  return match ? new Date(Number(match[1]) * 1000) : null;
 }
 
 /**
@@ -486,18 +613,18 @@ async function refundChargesSince(charges: SubscriptionCharge[], since: string, 
  * for payments collected between the refund and the end of the subscription. A renewal paid once the membership has
  * ended buys nothing either (Stripe's payment page was still open, say), so it is given back too.
  */
-export async function settleRenewalAfterRefund(paid: InvoicePaid, config: StripeConfig, fetcher: typeof fetch = fetch): Promise<void> {
+export async function settleRenewalAfterRefund(paid: InvoicePaid, config: StripeConfig, db: SupabaseClient, fetcher: typeof fetch = fetch): Promise<void> {
   if (!paid.renewal) return;
   const id = providerId(paid.subscription, "sub");
   const { firstRefund, charges } = await subscriptionCharges(id, config, fetcher);
   if (!firstRefund) {
     const sub = modeObject(await stripeRequest(config, `/v1/subscriptions/${id}`, undefined, undefined, fetcher), "subscription", config);
     if (sub.id !== id) throw new Error("stripe_subscription");
-    if (sub.status === "canceled" && sub.ended_at !== null) await refundChargesSince(charges, timestamp(sub.ended_at), config, fetcher);
+    if (sub.status === "canceled" && sub.ended_at !== null) await returnChargesSince(charges, timestamp(sub.ended_at), config, db, fetcher);
     return;
   }
   await endSubscription(providerId(paid.subscription, "sub"), firstRefund.paymentId, config, fetcher);
-  await refundPaymentsAfterRefund(paid.subscription, config, fetcher);
+  await refundPaymentsAfterRefund(paid.subscription, config, db, fetcher);
 }
 
 /**
@@ -522,7 +649,7 @@ async function lateRenewalSince(invoiceId: string, config: StripeConfig, db: Sup
   return recorded.data ? null : endedAt;
 }
 
-/** Gives a late renewal straight back. True when it did, so there is nothing to record. */
+/** Gives a late renewal straight back. True once Stripe says it has gone back, so there is nothing to record. */
 export async function returnLateRenewal(event: Record<string, unknown>, config: StripeConfig, db: SupabaseClient,
   fetcher: typeof fetch = fetch): Promise<boolean> {
   if (event.type !== "invoice.paid") return false;
@@ -531,7 +658,7 @@ export async function returnLateRenewal(event: Record<string, unknown>, config: 
   const endedAt = await lateRenewalSince(invoiceId, config, db, fetcher);
   if (!endedAt) return false;
   const { charges } = await subscriptionCharges(invoiceSubscription(await fetchInvoice(invoiceId, config, fetcher)), config, fetcher);
-  await refundChargesSince(charges, endedAt, config, fetcher);
+  await returnChargesSince(charges, endedAt, config, db, fetcher);
   return true;
 }
 

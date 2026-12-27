@@ -26,7 +26,8 @@ function salesTooEarly(): boolean {
 }
 /** A request that arrives without its host is judged by the address this Worker is set up for, so it stays closed too. */
 export function configuredHost(): string {
-  try { return new URL(process.env.APP_URL ?? "").hostname; } catch { return ""; }
+  // The same setting as appOrigin (lib/auth/policy.ts), which also validates it.
+  try { return siteHost(new URL(process.env.APP_URL ?? process.env.NEXT_PUBLIC_APP_URL ?? "").hostname); } catch { return ""; }
 }
 
 export const LIVE_HOST = "keepwise.uk";

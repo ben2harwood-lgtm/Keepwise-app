@@ -1,3 +1,4 @@
+import { stubSender } from "./helpers/sender-env";
 import { recurringPrice, subscriptionLine } from "./helpers/subscription-line";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { readFile, unlink } from "node:fs/promises";
@@ -15,6 +16,9 @@ import { firstRenewal } from "../lib/billing/subscription";
 import type { SubscriptionEvent } from "../lib/billing/subscription-events";
 
 vi.mock("../lib/auth/session", () => ({ getAdultSession: vi.fn() }));
+vi.mock("../lib/legal", async original => ({ ...await original<typeof import("../lib/legal")>(), canSell: () => true }));
+// Emails go after the response, which needs a real request. Here nothing is sent.
+vi.mock("next/server", async original => ({ ...await original<typeof import("next/server")>(), after: vi.fn() }));
 vi.mock("../lib/db", () => ({ getDb: vi.fn() }));
 
 const app = "https://rehearsal.example";
@@ -42,6 +46,7 @@ function accountFixture(start: string) {
   vi.stubEnv("STRIPE_SECRET_KEY", "sk_test_Fixture");
   vi.stubEnv("STRIPE_WEBHOOK_SECRET", secret);
   vi.stubEnv("LIBRARY_PREVIEW", "");
+  stubSender();
   const end = firstRenewal(new Date(start)).toISOString();
   const sub = { id: "row", user_id: "adult", auth_subject: "subject", intent_id: intent, provider_subscription: subscription, billing_intents: { price_id: "price_test" },
     plan: "family-year", status: "active", cancel_at_period_end: false, access_starts: start, current_period_end: end,
@@ -64,7 +69,7 @@ function accountFixture(start: string) {
     }], error: null };
     if (table === "kw_founding_grants") return { data: [], error: null };
     const data = table === "billing_subscriptions" ? [sub] : payments;
-    return { data, error: null, single: () => ({ data: data[0], error: null }) };
+    return { data, error: null, single: () => ({ data: data[0], error: null }), maybeSingle: () => ({ data: null, error: null }) };
   } }) });
   const seen = new Map<string, string>();
   const rpc = vi.fn(async (name: string, { e, digest }: { e: SubscriptionEvent; digest: string }) => {
@@ -436,6 +441,9 @@ function setup(options: Fixture = {}) {
     }
     if (refunded && url.pathname === "/v1/refunds" && url.searchParams.get("charge") === refund.charge) {
       return Response.json({ object: "list", has_more: false, data: [{ ...refund, created: Date.now() / 1000 }] });
+    }
+    if (url.pathname === "/v1/refunds" && !optionsInit?.method?.startsWith("POST") && url.searchParams.get("payment_intent") === payment) {
+      return Response.json({ object: "list", has_more: false, data: refunded ? [{ ...refund, created: Date.now() / 1000 }] : [] });
     }
     // Only the real membership route may write to Stripe.
     if (url.pathname === "/v1/refunds" && optionsInit?.method === "POST") {

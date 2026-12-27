@@ -72,11 +72,13 @@ describe("first-phone answers in this browser", () => {
     expect(b.readAnswers()).not.toBeNull();
   });
 
-  it("still saves temporary answers when only an old auto-save cannot be removed", async () => {
+  it("still saves temporary answers when an old auto-save cannot be removed, and says it may still be here (R10 J01-3)", async () => {
     const b = await import("../lib/first-phone/browser");
     data.set(STORAGE_KEY, legacy);
     failRemove = true;
-    expect(() => b.setAnswers(a, false)).not.toThrow();
+    expect(() => b.setAnswers(a, false)).toThrow("Could not confirm");
+    expect(() => b.restoreTemporaryAnswers(a)).toThrow("Could not confirm");
+    expect(data.get(STORAGE_KEY)).toBe(legacy);
     expect(b.readAnswers()).toMatchObject({ ageBand: "11-12" });
   });
 
@@ -110,9 +112,109 @@ describe("first-phone answers in this browser", () => {
     const reloaded = await import("../lib/first-phone/browser");
     expect(reloaded.readAnswers()).toEqual(kept);
     expect(reloaded.answersKept()).toBe(true);
+    // Editing the file's answers doesn't save them either: only the parent's own Keep tick does (R10 J01-1).
+    reloaded.setTabAnswers(a);
+    reloaded.changeAnswers({ ...(a as object), apps: ["roblox"] } as never, reloaded.startingRecord());
+    reloaded.changeAnswers({ ...(a as object), apps: [] } as never, reloaded.startingRecord());
+    expect(reloaded.readAnswers()).toMatchObject({ ageBand: "11-12", apps: [] });
+    expect(reloaded.besideKept()).toBe("file");
+    expect(JSON.parse(data.get(STORAGE_KEY)!).choices).toEqual(kept);
+    // Another tab clears the kept ones: this tab no longer says anything is saved here.
+    const record = data.get(STORAGE_KEY)!; data.delete(STORAGE_KEY);
+    expect(reloaded.besideKept()).toBeNull();
+    data.set(STORAGE_KEY, record);
     // Clearing removes both.
     reloaded.setTabAnswers(a);
     reloaded.setAnswers(null);
     expect(data.has(STORAGE_KEY)).toBe(false);
+  });
+
+  it("leaves a saved record it can't read alone when a file is loaded or answers change (R10 J01-2)", async () => {
+    const b = await import("../lib/first-phone/browser");
+    const record = JSON.stringify({ keep: true, choices: a });
+    for (const [saved, blocked] of [[record, true], ["{broken", false]] as const) for (const set of [b.setTabAnswers, (choices: never) => b.changeAnswers(choices, null)]) {
+      data.set(STORAGE_KEY, saved); failGet = blocked;
+      b.restoreTemporaryAnswers(null, { keepStored: true });
+      expect(b.savedUnreadable()).toBe(true);
+      expect(() => set({ ...(a as object), apps: [] } as never)).toThrow("Could not read saved choices");
+      expect(b.readAnswers()).toMatchObject({ apps: [] });
+      expect(data.get(STORAGE_KEY)).toBe(saved);
+      failGet = false;
+    }
+    // The parent's own clear still removes it.
+    b.setAnswers(null);
+    expect(data.has(STORAGE_KEY)).toBe(false);
+    expect(b.savedUnreadable()).toBe(false);
+  });
+
+  it("replaces kept answers only when they are the ones the parent began from (roll-6 J01-1)", async () => {
+    const b = await import("../lib/first-phone/browser");
+    const record = (choices: unknown) => JSON.stringify({ keep: true, choices });
+    const mine = { ...(a as object), apps: [] } as never;
+    // Nothing was kept at the start. Another tab keeps some before this parent finishes.
+    const started = b.startingRecord();
+    data.set(STORAGE_KEY, record(a));
+    b.changeAnswers(mine, started);
+    expect(data.get(STORAGE_KEY)).toBe(record(a));
+    expect(b.readAnswers()).toEqual(mine);
+    expect(b.besideKept()).toBe("elsewhere");
+    // Some were kept at the start, and another tab changed them.
+    b.setAnswers(a, true);
+    const first = b.startingRecord();
+    const other = record({ ...(a as object), apps: ["roblox"] });
+    data.set(STORAGE_KEY, other);
+    b.changeAnswers(mine, first);
+    expect(data.get(STORAGE_KEY)).toBe(other);
+    // The parent's own choice still saves them.
+    b.setAnswers(mine, true);
+    expect(data.get(STORAGE_KEY)).toBe(record(mine));
+    expect(b.besideKept()).toBeNull();
+  });
+
+  it("tries again to save changes that didn't fit, but only over the same kept answers", async () => {
+    const b = await import("../lib/first-phone/browser");
+    b.setAnswers(a, true);
+    const kept = data.get(STORAGE_KEY)!;
+    const mine = { ...(a as object), apps: [] } as never;
+    const write = window.localStorage.setItem;
+    window.localStorage.setItem = () => { throw new Error("full"); };
+    b.changeAnswers(mine, b.startingRecord());
+    expect([b.besideKept(), data.get(STORAGE_KEY)]).toEqual(["unsaved", kept]);
+    // Saving them on purpose fails too, and what was kept is still there (roll-6 J01-4).
+    expect(() => b.setAnswers(mine, true)).toThrow("full");
+    expect([b.readAnswers(), data.get(STORAGE_KEY)]).toEqual([mine, kept]);
+    window.localStorage.setItem = write;
+    const began = b.startingRecord();
+    expect(began).toBe(kept);
+    b.changeAnswers(mine, began);
+    expect([b.answersKept(), b.readAnswers()]).toEqual([true, mine]);
+  });
+
+  it("drops this tab's answers when everything is cleared, even if the saved ones won't go (roll-6 J01-5)", async () => {
+    const b = await import("../lib/first-phone/browser");
+    b.setAnswers(a, true);
+    b.setTabAnswers({ ...(a as object), apps: ["roblox"] } as never);
+    failRemove = true;
+    expect(() => b.setAnswers(null)).toThrow("Could not clear saved choices");
+    expect(b.readAnswers()).toEqual(a);
+    expect(b.besideKept()).toBeNull();
+  });
+
+  it("never backs up this tab's answers in place of kept ones the browser won't show (roll-6 J01-2)", async () => {
+    const b = await import("../lib/first-phone/browser");
+    b.setAnswers(a, true);
+    failGet = true;
+    expect(() => b.setTabAnswers({ ...(a as object), apps: ["roblox"] } as never)).toThrow("Could not read");
+    expect(() => b.answersToBackUp()).toThrow("Could not read");
+    failGet = false;
+    expect(b.answersToBackUp()).toEqual(a);
+  });
+
+  it("never reports a removal that silently did nothing", async () => {
+    const b = await import("../lib/first-phone/browser");
+    b.setAnswers(a, true);
+    window.localStorage.removeItem = () => {};
+    expect(() => b.setAnswers(null)).toThrow("Could not clear saved choices");
+    expect(() => b.restoreTemporaryAnswers(null)).toThrow();
   });
 });

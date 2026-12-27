@@ -42,6 +42,8 @@ export type PrivacyVerification = {
   transfers: ProviderText;
   /** How accounts are removed 24 months after a membership ends: the live daily job, and unused sign-in records after 30 days. Payment records after six years. */
   accountRetention: string | null;
+  /** The day a scheduled run last deleted a made-up account on that project, with erasing on (Astra R10 J01-9). */
+  accountRetentionRunOn: string | null;
   paymentRecordRetention: string | null;
   /** Public words, whole sentences: where Stripe handles payment information and what protects it. */
   stripeWords: string | null;
@@ -69,6 +71,7 @@ export const PRIVACY_VERIFICATION: PrivacyVerification = {
   databaseLogDays: null,
   transfers: { cloudflare: null, supportInbox: null, stripe: null, databaseAndSignIn: null, emailSender: null },
   accountRetention: null,
+  accountRetentionRunOn: null,
   paymentRecordRetention: null,
   stripeWords: null,
 };
@@ -84,7 +87,7 @@ export const SCOPE_FIELDS = {
   site: ["checkedOn", "checkedBy", "cloudflareLogsOff", "cloudflareExtrasOff", "cloudflareRetentionTerms", "cloudflareRetentionDays",
     "supportEmailRetention", "supportInboxAddress", "supportInboxWords", "agreements.cloudflare", "agreements.supportInbox", "transfers.cloudflare", "transfers.supportInbox"],
   accounts: ["accountsCheckedOn", "accountsCheckedBy", "agreements.databaseAndSignIn", "agreements.emailSender",
-    "transfers.databaseAndSignIn", "transfers.emailSender", "emailSenderRetentionDays", "databaseProject", "signInEmailRoute", "databaseBackupDays", "databaseLogDays", "accountRetention"],
+    "transfers.databaseAndSignIn", "transfers.emailSender", "emailSenderRetentionDays", "databaseProject", "signInEmailRoute", "databaseBackupDays", "databaseLogDays", "accountRetention", "accountRetentionRunOn"],
   payments: ["paymentsCheckedOn", "paymentsCheckedBy", "agreements.stripe", "transfers.stripe", "paymentRecordRetention", "stripeWords"],
 } as const satisfies Record<NoticeScope, readonly string[]>;
 
@@ -104,6 +107,8 @@ export const PROVIDER_WORDS = {
 
 /** A check older than this counts as not done: companies change their terms, plans and regions. */
 export const RECHECK_DAYS = 365;
+/** A deletion run proves the job works only if it is this recent when the sign-in checks are dated. */
+export const RUN_DAYS = 7;
 /** Which company a line of evidence must name. */
 const NAMES: Partial<Record<string, Provider>> = { cloudflareLogsOff: "cloudflare", cloudflareExtrasOff: "cloudflare", cloudflareRetentionTerms: "cloudflare",
   supportEmailRetention: "supportInbox", supportInboxWords: "supportInbox", signInEmailRoute: "emailSender", stripeWords: "stripe" };
@@ -128,6 +133,11 @@ function valid(record: PrivacyVerification, field: string): boolean {
   if (field.endsWith("Days")) return Number.isSafeInteger(value) && (value as number) > 0 && (FIXED_DAYS[field] ?? value) === value;
   if (/checkedOn$/i.test(field)) return typeof value === "string" && pastDay(value);
   if (typeof value !== "string" || blank(value) || UNFINISHED.test(value)) return false;
+  // A real run, on or shortly before the day the sign-in checks were dated.
+  if (field === "accountRetentionRunOn") {
+    const age = typeof value === "string" && pastDay(value) && record.accountsCheckedOn ? Date.parse(record.accountsCheckedOn) - Date.parse(value) : NaN;
+    return age >= 0 && age <= RUN_DAYS * 86_400_000;
+  }
   if (/checkedBy$/i.test(field)) return value.trim().length >= 3;
   if (field === "supportInboxAddress") return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
   if (field === "databaseProject") return /^[a-z0-9]{20}$/.test(value);
@@ -135,7 +145,9 @@ function valid(record: PrivacyVerification, field: string): boolean {
   const company = provider ? provider as Provider : NAMES[name];
   // The notice says "in London", so the evidence has to. Automatic deletion that is switched off removes nobody.
   if (field === "transfers.databaseAndSignIn" && !/\bLondon\b/i.test(value)) return false;
-  if (field === "accountRetention" && /\b(?:switched|turned|still|is) off\b/i.test(value)) return false;
+  if (field === "accountRetention" && /\b(?:off|disabled|inactive|stopped|paused|dry[- ]?run|fail(?:s|ed|ing)?|not|never|absent|missing|without|n['’]t|(?:erased|removed|deleted|found) (?:no|none|nothing|zero|0))\b|n['’]t\b/i.test(value)) return false;
+  // It names the project that was checked, so a run on a test project never counts.
+  if (field === "accountRetention" && !(record.databaseProject && value.includes(record.databaseProject))) return false;
   return saysSomething(value) && (!company || value.toLowerCase().includes(COMPANY[company].toLowerCase()));
 }
 const partComplete = (record: PrivacyVerification, part: NoticeScope) => SCOPE_FIELDS[part].every(field => valid(record, field));

@@ -7,6 +7,8 @@ import { SiteHeader } from "../components/SiteHeader";
 import { companyDisclosure } from "./helpers/company";
 import { configureTestSales } from "./setup/legal-sales";
 // Describes the legal pages as they will be once the sharing pull request lifts the hold (lib/sync/held.ts).
+import { stubSender } from "./helpers/sender-env";
+vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
 vi.mock("../lib/sync/held", () => ({ sharingHeld: () => false }));
 
 const verified = vi.hoisted(() => ({ value: true }));
@@ -229,14 +231,15 @@ describe("legal notices by release", () => {
     expect(terms + privacy).not.toMatch(/cancellation-form|Your purchase and membership|Stripe/);
   });
 
-  it.each([false, true])("says there is nothing to cancel only while nobody can have paid (live buying built: %s)", async ready => {
+  it.each([false, true])("never makes a promise about past payments, whether or not buying is built (live buying built: %s)", async ready => {
     fixture();
     vi.stubEnv("BILLING_MODE", "off");
     vi.doMock("../lib/checkout", async original => ({ ...await original<typeof import("../lib/checkout")>(), SUBSCRIPTION_BILLING_READY: ready }));
     try {
       const { terms } = await notices();
       expect(terms).toContain("Checkout is closed");
-      expect(terms.includes("so there are no payments to refund")).toBe(!ready);
+      // Cut on 27 Dec 2026: nobody outside had confirmed it (outside check R08).
+      expect(terms).not.toContain("no payments to refund");
       // One anchor either way: the "Checkout is closed" line carries it (gift email), so price pages can link here.
       expect(terms.match(/id="cancelling"/g)?.length ?? 0).toBe(1);
     } finally { vi.doUnmock("../lib/checkout"); }
@@ -429,13 +432,13 @@ describe("launch legal settings and copy", () => {
 
   it("defaults to England and Wales and Cloudflare, stays in draft while the other companies are unnamed, and omits optional VAT without blocking readiness", async () => {
     fixture();
-    vi.stubEnv("NEXT_PUBLIC_REGISTERED_IN", undefined);
+    vi.stubEnv("NEXT_PUBLIC_REGISTERED_IN", undefined); vi.stubEnv("NEXT_PUBLIC_COMPANY_NUMBER", "01234567");
     for (const key of ["NEXT_PUBLIC_VAT_LINE", "NEXT_PUBLIC_HOSTING_PROVIDER", "NEXT_PUBLIC_DATA_PROVIDER", "NEXT_PUBLIC_EMAIL_SENDER"]) vi.stubEnv(key, "");
     const { legal, canSell } = await import("../lib/legal");
     expect(canSell()).toBe(true); expect(legal.vatLine).toBe("");
     const Page = (await import("../app/privacy/page")).default;
     const html = text(renderToStaticMarkup(await Page()));
-    expect(html).toContain("registered at Companies House in England and Wales, company number TEST0001");
+    expect(html).toContain("registered at Companies House in England and Wales, company number 01234567");
     expect(html).not.toContain("VAT");
     expect(html).toContain("Draft. We are still checking");
     for (const name of ["our database and sign-in provider", "our email sender"]) expect(html).not.toContain(name);
@@ -476,7 +479,7 @@ describe("launch legal settings and copy", () => {
   async function checkout() {
     // Keep the seller checks independent of the New Year's Eve checkout pause.
     vi.useFakeTimers({ now: Date.parse("2026-12-13T12:00:00Z"), toFake: ["Date"] });
-    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("NODE_ENV", "production"); vi.stubEnv("APP_URL", "https://keepwise.test"); stubSender();
     account.session.mockResolvedValue({ status: "authenticated", user: { id: "adult", email: "adult@example.test" } });
     const Page = (await import("../app/checkout/[tier]/page")).default;
     return renderToStaticMarkup(await Page({ params: Promise.resolve({ tier: "system" }) }));
@@ -550,7 +553,7 @@ describe("what the practice review asked the notice to say", () => {
     fixture();
     const { privacy } = await notices(), page = text(privacy);
     expect(page).toContain("We can see some records for up to 14 days.");
-    expect(page).toContain("We remove these unused sign-in records automatically 30 days after you last asked for a code.");
+    expect(page).toContain("We remove these unused sign-in records automatically within 30 days of when you last asked for a code.");
     vi.stubEnv("RETENTION_ERASE", "");
     const off = text((await notices()).privacy);
     expect(off).toContain("That automatic deletion is not running yet.");
@@ -582,9 +585,9 @@ describe("companies nobody has checked", () => {
     vi.resetModules();
     const { PRIVACY_VERIFICATION: record } = await import("../lib/privacy-verification");
     const later = { transfers: { ...record.transfers }, emailSenderRetentionDays: record.emailSenderRetentionDays,
-      databaseBackupDays: record.databaseBackupDays, accountRetention: record.accountRetention, paymentRecordRetention: record.paymentRecordRetention };
+      databaseBackupDays: record.databaseBackupDays, accountRetention: record.accountRetention, accountRetentionRunOn: record.accountRetentionRunOn, paymentRecordRetention: record.paymentRecordRetention };
     try {
-      Object.assign(record, { emailSenderRetentionDays: null, databaseBackupDays: null, accountRetention: null, paymentRecordRetention: null,
+      Object.assign(record, { emailSenderRetentionDays: null, databaseBackupDays: null, accountRetention: null, accountRetentionRunOn: null, paymentRecordRetention: null,
         transfers: { ...record.transfers, databaseAndSignIn: null, emailSender: null, stripe: null } });
       expect((await notices()).privacy).toContain("Draft. We are still checking");
       vi.stubEnv("KEEPWISE_RELEASE", "r0");

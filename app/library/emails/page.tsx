@@ -5,12 +5,13 @@ import { foundingDisclosed } from "../../../lib/billing/founding";
 import { getDb } from "../../../lib/db";
 import { MemberFrame } from "../../../lib/member/ui";
 import { MONTHLY_REMINDERS, YEARLY_REMINDERS } from "../../../lib/notices/schedule";
-import { CHECKINS_FOR_FREE_ACCOUNTS, readChoices, type NoticeChoices } from "../../../lib/notices/choices";
+import { optInOpen, readChoices, type NoticeChoices } from "../../../lib/notices/choices";
 import { optInEmailsReady } from "../../../lib/notices/provider";
 import { unsubscribeQuery } from "../../../lib/notices/tokens";
 import { latestPurchaseCopyFor } from "../../../lib/notices/waiting";
 import { ConfirmationDownload } from "../../../components/notices/ConfirmationGate";
 import { salesOpen } from "../../../lib/sales-open";
+import { claimSignedOff } from "../../../lib/trust/claims";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Your emails" };
 
@@ -22,16 +23,20 @@ export default async function EmailsPage(props: { searchParams?: Promise<{ resul
   if (session.status !== "authenticated") redirect("/sign-in?next=%2Flibrary%2Femails");
   const params = (await props.searchParams) ?? {};
   let choices: NoticeChoices | null = null;
-  try { const db = getDb(); if (db) choices = await readChoices(db, session.user.id); } catch { choices = null; }
+  // Nobody is offered reminders the sender would not send them.
+  let sends = true;
+  try {
+    const db = getDb();
+    if (db) [choices, sends] = await Promise.all([readChoices(db, session.user.id), optInOpen(db, session.user.id)]);
+  } catch { choices = null; }
   const purchase = await latestPurchaseCopyFor(session.user.id);
   const stopRadar = choices?.radar && unsubscribeQuery(session.user.id, "radar");
   // Someone who has bought still gets these emails while buying is closed.
   const buyer = purchase !== null || session.user.hasPaidPurchase || await salesOpen();
-  const eligible = Boolean(CHECKINS_FOR_FREE_ACCOUNTS || purchase || session.user.hasPaidPurchase);
   const ready = optInEmailsReady();
-  // "Saved" comes from the address, so say what is on only once the stored choice has been read.
+  // The address can be opened again at any time, so it never proves a save. Say only what the stored choice is now.
   const result = params.result === "held" || (params.result === "saved" && !choices) ? HELD
-    : params.result === "saved" ? `Saved. Quarterly reminders are ${choices!.checkin ? "on" : "off"}.` : null;
+    : params.result === "saved" ? `Quarterly reminders are ${choices!.checkin ? "on" : "off"}.` : null;
   const founding = session.user.viaGift === true && foundingDisclosed();
   // The same two lines whether or not anything can be bought.
   const foundingMessage = founding && <li>A message before your free year ends. It will not renew or charge you.</li>;
@@ -48,7 +53,7 @@ export default async function EmailsPage(props: { searchParams?: Promise<{ resul
         <p>Your quarterly reminders are on.</p>
         <button className="button" type="submit">Stop quarterly reminders</button>
       </form>}</article>
-    : !eligible && !choices.checkin ? <article className="card"><h2>Emails you can choose</h2>
+    : !sends && !choices.checkin ? <article className="card"><h2>Emails you can choose</h2>
       <p>Quarterly check-in reminders are only for adults with their own paid membership.</p></article>
     : <form action="/api/notices/choices" method="post" className="card">
       <input type="hidden" name="form" value="emails" />
@@ -64,11 +69,11 @@ export default async function EmailsPage(props: { searchParams?: Promise<{ resul
       <ul>
         <li>Sign-in codes, when you ask for one.</li>
         {foundingMessage}
-        <li>A confirmation straight after you buy a membership for your household, with your 14 days to cancel and how to do it.</li>
+        {claimSignedOff("CLM-400-017") && <li>A confirmation of your household membership purchase, explaining your 14 days to cancel and how to do it.</li>}
         <li>{YEARLY_REMINDERS}</li>
         <li>Monthly memberships only. {MONTHLY_REMINDERS}</li>
         <li>A note on the day your membership renews, saying you have 14 days to cancel and get that payment back.</li>
-        <li>A record when you cancel your membership or ask for a refund of it.</li>
+        {claimSignedOff("CLM-400-018") && <li>A record of your cancellation or refund request once we receive it. A refund request can be acknowledged before the money is returned.</li>}
       </ul>
       {foundingFeedback}
       {purchase && <ConfirmationDownload invoice={purchase.invoice} />}

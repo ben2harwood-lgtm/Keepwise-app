@@ -6,7 +6,7 @@
  */
 import { AUTH_HEADERS, readAuthForm } from "../../../../lib/auth/policy";
 import { getDb } from "../../../../lib/db";
-import { readUnsubscribe } from "../../../../lib/notices/tokens";
+import { readUnsubscribe, unsubscribeQuery } from "../../../../lib/notices/tokens";
 import { unsubscribe } from "../../../../lib/notices/choices";
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -28,5 +28,5 @@ export async function POST(request: Request): Promise<Response> {
   } catch {
     return fromPage ? page("held") : new Response("Try again later", { status: 503, headers: AUTH_HEADERS });
   }
-  return fromPage ? page(`done-${target.kind}`) : new Response("Unsubscribed", { status: 200, headers: AUTH_HEADERS });
+  return fromPage ? page(`done&${unsubscribeQuery(target.userId, target.kind)}`) : new Response("Unsubscribed", { status: 200, headers: AUTH_HEADERS });
 }

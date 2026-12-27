@@ -1,4 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import * as legalChecks from "../lib/legal";
+import { stubSender } from "./helpers/sender-env";
 import { renderToStaticMarkup } from "react-dom/server";
 import { companyDisclosure, stubCompany } from "./helpers/company";
 import { hasLibraryAccess, type AccessUser } from "../lib/access";
@@ -6,7 +8,8 @@ import type { AccountPurchase } from "../lib/billing/account";
 
 vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
 vi.mock("../lib/auth/session", () => ({ getAdultSession: vi.fn() }));
-vi.mock("../lib/db", () => ({ getDb: () => ({}) }));
+const database = vi.hoisted(() => ({ now: {} as unknown }));
+vi.mock("../lib/db", () => ({ getDb: () => database.now }));
 vi.mock("../lib/billing/founding", async original => ({
   ...await original<typeof import("../lib/billing/founding")>(), foundingEnds: vi.fn(),
 }));
@@ -51,6 +54,12 @@ function signIn(user: AccessUser) {
   vi.mocked(getAdultSession).mockResolvedValue({ status: "authenticated", user, expiresAt: now / 1000 + 600 });
 }
 
+/** Stripe test keys, a sender and seller details, on an address that is not the live one. */
+function openTestPayments() {
+  stubSender(); vi.spyOn(legalChecks, "canSell").mockReturnValue(true);
+  for (const [key, value] of Object.entries({ APP_URL: "https://keepwise.test", BILLING_MODE: "test", STRIPE_SECRET_KEY: "sk_test_fixture",
+    STRIPE_PRICE_SYSTEM: "price_year", STRIPE_WEBHOOK_SECRET: `whsec_${"f".repeat(40)}` })) vi.stubEnv(key, value);
+}
 beforeEach(() => {
   vi.useFakeTimers({ now, toFake: ["Date"] });
   vi.stubEnv("LAUNCH_ALL", "0");
@@ -63,7 +72,7 @@ beforeEach(() => {
   vi.mocked(localBillingRequest).mockResolvedValue("none");
 });
 beforeEach(() => { vi.mocked(foundingEnds).mockResolvedValue(null); });
-afterEach(() => { vi.resetAllMocks(); vi.useRealTimers(); vi.unstubAllEnvs(); });
+afterEach(() => { database.now = {}; vi.resetAllMocks(); vi.useRealTimers(); vi.unstubAllEnvs(); });
 
 async function account() {
   return renderToStaticMarkup(await AccountPage({}));
@@ -190,7 +199,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     expect(renderToStaticMarkup(await AccountPage({}))).not.toContain("We could not sign you out everywhere");
   });
   it("warns beside every sign-out button that this browser is cleared, once the words are signed off", async () => {
-    const line = "Signing out here normally clears the plans and progress linked to your account in this browser. Answers saved before signing in may still be here. If clearing fails, use this browser’s site-data settings. To keep your plans, download a copy first. On a shared device, a download may not be safe either.";
+    const line = "Signing out here normally clears the plans and progress linked to your account in this browser. Answers saved before signing in may still be here. If clearing fails, use this browser’s site-data settings. To keep your plans, first download a copy under “Saved plans and progress on this browser”. For your first-phone plan, choose “Download my answers” on its page. That file makes the plan again, but not your ticks. On a shared device, a download may not be safe either.";
     const signed = vi.spyOn(trust, "claimSignedOff").mockReturnValue(false);
     expect(renderToStaticMarkup(await AccountPage({}))).not.toContain(line);
     signed.mockReturnValue(true);
@@ -203,9 +212,9 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
   it("identifies the signed-in adult and explains what sign-out leaves on a shared browser", async () => {
     const html = await account();
     expect(html).toContain(`Signed in as ${member.email}.`);
-    expect(html).toContain("Signing out normally clears them from this browser, but it can fail.");
-    expect(html).toContain("anyone using this browser can see your saved plans and progress.");
-    expect(html).toContain("Remove downloaded copies separately.");
+    // Never an unconditional promise that signing out clears everything (Astra R10 J01-4).
+    expect(html).not.toContain("Signing out clears them from this browser");
+    expect(html.includes("anyone using this browser can see your saved plans and progress.")).toBe(claimSignedOff("CLM-400-090"));
   });
   it("withholds a renewal quote when invoices disagree, without hiding the original receipt", async () => {
     const first = sub().payments[0];
@@ -389,6 +398,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     const oldEnd = "2027-06-02T12:00:00Z";
     const first = { ...sub().payments[0], paidAt: "2026-06-02T12:00:00Z", periodEnd: oldEnd };
     const adult = { ...member, accessStartsAt: first.paidAt, accessEndsAt: oldEnd, isCurrent: false };
+    openTestPayments();
     signIn(adult);
     vi.mocked(memberSubscription).mockResolvedValue(sub({ accessStarts: first.paidAt, cancelAtPeriodEnd,
       currentPeriodEnd: "2028-06-02T12:00:00Z", payments: [first] }));
@@ -464,6 +474,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
   });
 
   it.each([false, true])("explains what can still be collected after expiry (cancellation scheduled %s)", async cancelAtPeriodEnd => {
+    openTestPayments();
     signIn({ ...member, accessEndsAt: expiresNow, isCurrent: false });
     vi.mocked(memberSubscription).mockResolvedValue({ ...expired, cancelAtPeriodEnd });
     for (const html of [await account(), await receiptForPurchase()]) {
@@ -888,6 +899,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     { cancelAtPeriodEnd: false, action: "Cancel renewal", other: "Keep my membership" },
     { cancelAtPeriodEnd: true, action: "Keep my membership", other: "Cancel renewal" },
   ])("shows $action consistently, even inside the old checkout renewal window", async ({ cancelAtPeriodEnd, action, other }) => {
+    openTestPayments();
     const end = "2027-06-10T23:30:00Z";
     signIn({ ...member, accessEndsAt: end });
     const annual = sub({ plan: "family-year", cancelAtPeriodEnd, currentPeriodEnd: end,
@@ -1031,6 +1043,12 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     expect(membershipState(member, sub({ status: "past_due", cancelAtPeriodEnd, payments: [] })))
       .toMatchObject({ kind: "past_due", control: { value: cancelAtPeriodEnd ? "resume" : "cancel" } });
     vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ status: "past_due", cancelAtPeriodEnd }));
+    // With payments closed there is nothing to pay with, and ending or cancelling stays open.
+    const closed = await account();
+    expect(closed).not.toContain('value="pay"'); expect(closed).toContain('value="end-now"');
+    expect(closed.includes("You can’t make a payment on this page right now.")).toBe(claimSignedOff("CLM-400-081"));
+    openTestPayments();
+    vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ status: "past_due", cancelAtPeriodEnd }));
     const html = await account();
     expect(html).toContain("Your renewal payment failed.");
     expect(html).toContain('name="action" value="end-now"');
@@ -1053,20 +1071,57 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     expect(html).not.toContain("It renews on");
     expect(html).not.toContain("each yearly renewal");
   });
-  it("a refund link for an earlier membership shows only signed-off words", async () => {
-    const html = renderToStaticMarkup(await AccountPage({ searchParams: Promise.resolve({ result: "past-refund" }) }));
-    const line = "We have requested your refund. Refunds usually take";
-    // Until the register has Ben's approval, the general line stands in for the new one.
-    expect(html.includes(line)).toBe(claimSignedOff("CLM-400-006"));
-    expect(html.includes("We could not confirm this yet")).toBe(!claimSignedOff("CLM-400-006"));
+  it.each(["past-refund", "plus-refund"])("%s is called requested only when this adult's own request for that payment is on record", async result => {
+    const line = result === "past-refund" ? "We have requested your refund. Refunds usually take" : "We have requested your Family Plus refund.";
+    const done = [{ action: "refund", completed_at: "2027-06-01T12:00:00Z" }];
+    const eq = vi.fn();
+    const show = async (answer: { data: unknown; error: unknown }, query: Record<string, string> = { invoice: "in_up" }, sub_ = sub({ upgradeInvoice: "in_up" })) => {
+      const rows = { eq: (...args: unknown[]) => { eq(...args); return rows; }, then: (resolve: (value: unknown) => void) => resolve(answer) };
+      database.now = { from: () => ({ select: () => rows }), rpc: async () => ({ data: null, error: null }) };
+      vi.mocked(memberSubscription).mockResolvedValueOnce(sub_);
+      const html = renderToStaticMarkup(await AccountPage({ searchParams: Promise.resolve({ result, ...query }) }));
+      expect(html.includes("data-unconfirmed")).toBe(!html.includes(line));
+      return html.includes(line);
+    };
+    // The earlier-membership line still waits for approval.
+    expect(await show({ data: done, error: null })).toBe(result === "plus-refund" || claimSignedOff("CLM-400-006"));
+    expect(eq.mock.calls).toEqual([["user_id", member.id], ["invoice_id", "in_up"]]);
+    expect(await show({ data: done, error: null }, {})).toBe(false);
+    for (const data of [[], [{ ...done[0], completed_at: null }], [{ ...done[0], action: "cancel" }]]) expect(await show({ data, error: null })).toBe(false);
+    expect(await show({ data: null, error: { message: "offline" } })).toBe(false);
+    if (result === "plus-refund") expect(await show({ data: done, error: null }, { invoice: "in_1" })).toBe(false);
+  });
+  it("says an upgrade payment is being checked only while a recent request is on record, and shows no unapproved words", async () => {
+    const line = "We are checking your upgrade payment.";
+    const show = async (sub_: Partial<MemberSubscription>, requested_at: string | null, result = "upgrading") => {
+      const rows = { eq: () => rows, maybeSingle: async () => ({ data: requested_at && { requested_at }, error: null }) };
+      database.now = { from: () => ({ select: () => rows }), rpc: async () => ({ data: null, error: null }) };
+      vi.mocked(memberSubscription).mockResolvedValueOnce(sub(sub_));
+      return renderToStaticMarkup(await AccountPage({ searchParams: Promise.resolve({ result }) }));
+    };
+    expect(await show({ upgradeRequest: 7 }, "2027-06-01T11:50:00Z")).toContain(line);
+    for (const [request, at] of [[null, "2027-06-01T11:50:00Z"], [7, "2027-06-01T10:59:00Z"], [7, null]] as const) {
+      const html = await show({ upgradeRequest: request }, at);
+      expect(html).not.toContain(line); expect(html).toContain("data-unconfirmed");
+    }
+    const done = await show({ upgradeRequest: 7, upgradeInvoice: "in_up" }, "2027-06-01T11:50:00Z");
+    expect(done).not.toContain(line); expect(done).not.toContain("data-unconfirmed");
+    const held = await show({}, null, "pay-held");
+    expect(held.includes("We could not open the payment page.")).toBe(claimSignedOff("CLM-400-067"));
+    expect(held.includes("data-unconfirmed")).toBe(!claimSignedOff("CLM-400-067"));
+    expect(held.includes("Need help? Email <a")).toBe(!claimSignedOff("CLM-400-067") && !claimSignedOff("CLM-400-014"));
   });
   it("does not confirm an end just because the URL says so", async () => {
     vi.mocked(memberSubscription).mockResolvedValueOnce(sub());
     const html = renderToStaticMarkup(await AccountPage({ searchParams: Promise.resolve({ result: "ended" }) }));
-    expect(html).toContain("We could not confirm this yet");
+    expect(html).toContain("data-unconfirmed");
+    // While the words wait for approval, the support address still shows.
+    expect(html.includes("this message doesn’t confirm that we received your request.")).toBe(claimSignedOff("CLM-400-014"));
+    expect(html.split("data-unconfirmed")[1].split("</p>")[0]).toContain('href="mailto:');
     expect(html).not.toContain("Nothing more will be taken");
   });
   it("after cancelling, offers undo and no cancel; after 14 days there is no refund button", async () => {
+    openTestPayments();
     vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ cancelAtPeriodEnd: true,
       payments: [{ ...sub().payments[0], paidAt: "2027-05-01T12:00:00Z", cancelInfoAt: "2027-05-01T12:01:00Z" }] }));
     const html = await account();

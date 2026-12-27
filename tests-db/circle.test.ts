@@ -103,6 +103,9 @@ it.each(["owner", "guest"] as const)("clears ciphertext and the relationship on 
     // Non-renewing but still covered until the end of the current period.
     await stack.sql("update billing_subscriptions set status='canceled',ended_at=current_period_end where user_id=$1", [p.owner.id]);
     expect((await call(p.owner.id, "state")).status).toBe("owner");
+    // An end still to come is unexplained here, so deletion waits until it has passed.
+    await expect(stack.sql("select kwe_erase_account($1,$2)", [p.owner.subject, digest()])).rejects.toThrow(/subscription_live/);
+    await stack.sql("update billing_subscriptions set ended_at=now() where user_id=$1", [p.owner.id]);
   }
   await stack.sql("select kwe_erase_account($1,$2)", [p[role].subject, digest()]);
   expect((await stack.sql("select id from kw_circles where id=$1", [p.id])).rows).toEqual([]);

@@ -57,13 +57,13 @@ export async function LibraryLocked({ returned = false }: { returned?: boolean }
 export function LibraryLockedView({ email, sales, returned = false, standing = "none", state, payment, rejoin, endsAt = null, record = null }:
   Partial<StandingDetails> & { email: string | null; sales: boolean; returned?: boolean; endsAt?: string | null; record?: string | null }) {
   // Back from the payment page, but nothing shows a payment on this account: say so, and don't offer a second one straight away.
-  // These four lines go on together or not at all. Until they are signed off, a return while sales are open keeps the earlier
-  // message, which also warns against paying again. While they are closed, nobody can have just paid.
+  // These four lines go on together or not at all. Until they are signed off, a return shows only the way to the account:
+  // it proves no payment, and it must not say there is none or offer one.
   const back = Boolean(email) && standing === "none" && returned;
   const signedOff = ["CLM-400-003", "CLM-400-007", "CLM-400-008", "CLM-400-009"].every(id => claimSignedOff(id));
   // An ended membership may have just been bought again, and that payment may not have reached us yet.
-  const unproved = signedOff && (back || (Boolean(email) && standing === "closed" && returned));
-  const shown: Standing = !email ? "none" : back && !signedOff && sales ? "confirming" : standing;
+  const unproved = back || (Boolean(email) && (standing === "closed" || standing === "ended") && returned);
+  const shown: Standing = !email ? "none" : standing;
   const paying = shown === "confirming" || shown === "pending" || shown === "waiting";
   // r0m (members, no checkout) and the quiet opening: nothing here may offer a purchase. Invitees are pointed to their Founding Families code instead.
   return (
@@ -72,22 +72,22 @@ export function LibraryLockedView({ email, sales, returned = false, standing = "
         <div className="container narrow">
           <p className="eyebrow">{paying || unproved ? "Your membership" : "Members only"}</p>
           <h1 className="page-title">{shown === "waiting" && claimSignedOff("CLM-400-004") ? "We are confirming your membership."
-            : paying && shown !== "waiting" && signedOff ? "We are confirming your payment." : unproved ? "We haven’t confirmed a payment for this account." : "This is part of the household membership."}</h1>
+            : paying && shown !== "waiting" && signedOff ? "We are confirming your payment." : unproved && signedOff ? "We haven’t confirmed a payment for this account." : "This is part of the household membership."}</h1>
           {shown === "none" && !unproved && sales && <p className="page-lede">{offer.whatItIs}</p>}
           {!email ? (
             <p>Already a member? <Link prefetch={false} href="/sign-in?next=/library">Sign in with your email</Link>.</p>
           ) : unproved ? (
             <div data-standing="unproved">
-              <p role="status">If you have just paid, wait a moment and reload this page. Please don’t pay again.</p>
+              {signedOff && <p role="status">If you have just paid, wait a moment and reload this page. Please don’t pay again.</p>}
               <Link prefetch={false} className="button button-primary" href="/account">Go to your account</Link>
-              {sales && <p data-kw-buy>If you left without paying, you can <Link prefetch={false} href="/pricing">go back to the prices</Link>.</p>}
+              {signedOff && sales && <p data-kw-buy>If you left without paying, you can <Link prefetch={false} href="/pricing">go back to the prices</Link>.</p>}
             </div>
           ) : shown === "none" ? (
             <p role="status">Signed in as {email}. This account has no membership yet. {sales ? unpaidMessage() : "Nothing is being charged."}</p>
           ) : (
             <StandingNote standing={shown} state={state} payment={payment} rejoin={rejoin} sales={sales} />
           )}
-          {shown === "ended" && endsAt && <p>It ended on {endDateWords(endsAt)}.</p>}
+          {shown === "ended" && !unproved && endsAt && <p>It ended on {endDateWords(endsAt)}.</p>}
           {!email && (
             <p data-kw-store-only><Link prefetch={false} className="button button-primary" href="/sign-in?next=/library">Sign in to your membership</Link></p>
           )}
@@ -99,8 +99,8 @@ export function LibraryLockedView({ email, sales, returned = false, standing = "
             </div>
           )}
           {shown === "none" && !unproved && <BuyBox sales={sales}><PurchaseNotes surface="/library" /></BuyBox>}
-          {shown === "ended" && sales && <p data-kw-buy><Link className="button button-primary" href={RENEWAL_PATH}>Renew the membership</Link></p>}
-          {shown === "ended" && !sales && <p>Membership can’t be bought here at the moment.</p>}
+          {shown === "ended" && !unproved && sales && <p data-kw-buy><Link className="button button-primary" href={RENEWAL_PATH}>Renew the membership</Link></p>}
+          {shown === "ended" && !unproved && !sales && <p>Membership can’t be bought here at the moment.</p>}
           {email && shown === "none" && !unproved && <p><Link prefetch={false} href="/account">{sales ? "Purchase details and account controls" : "Account controls"}</Link></p>}
         </div>
       </section>

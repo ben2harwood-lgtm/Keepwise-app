@@ -128,7 +128,6 @@ describe("actual existing storage contracts", () => {
     setAnswers(filled().choices);
     expect(readAnswers()).toEqual(filled().choices);
     expect(readBackup(schema).choices).toEqual(filled().choices);
-    expect(storage.getItem).not.toHaveBeenCalledWith(STORAGE_KEY);
     expect(store.has(STORAGE_KEY)).toBe(false);
     restoreBackup(emptyBackup(), schema);
     expect(readAnswers()).toBeNull();

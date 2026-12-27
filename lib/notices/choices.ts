@@ -16,6 +16,13 @@ export async function readChoices(db: SupabaseClient, userId: string): Promise<N
   return { checkin: Boolean(data?.checkin_since), radar: Boolean(data?.radar_since) };
 }
 
+/** The sender's own rule: these emails go only while the adult's own membership is open (kwn_member_open). */
+export async function optInOpen(db: SupabaseClient, userId: string, now = new Date()): Promise<boolean> {
+  const { data, error } = await db.rpc("kwn_member_open", { adult: userId, at: now.toISOString() });
+  if (error || typeof data !== "boolean") throw new Error("notices_choices");
+  return data;
+}
+
 export async function saveCheckin(db: SupabaseClient, userId: string, checkin: boolean, now = new Date()): Promise<void> {
   if (!checkin) return unsubscribe(db, userId, "checkin", now);
   const current = await readChoices(db, userId);
@@ -27,6 +34,13 @@ export async function saveCheckin(db: SupabaseClient, userId: string, checkin: b
     ? await db.from("notice_choices").update({ checkin_since: at, updated_at: at }).eq("user_id", userId).is("checkin_since", null)
     : await db.rpc("kwn_set_choices", { adult: userId, checkin: true, radar: false, at });
   if (error) throw new Error("notices_choices");
+}
+
+/** Whether this email is off now, read again from the saved choice. Throws when it can't be read. */
+export async function optedOut(db: SupabaseClient, userId: string, kind: OptInKind): Promise<boolean> {
+  const { data, error } = await db.from("notice_choices").select(`${kind}_since`).eq("user_id", userId).maybeSingle();
+  if (error) throw new Error("notices_choices");
+  return !(data as Record<string, unknown> | null)?.[`${kind}_since`];
 }
 
 export async function unsubscribe(db: SupabaseClient, userId: string, kind: OptInKind, now = new Date()): Promise<void> {

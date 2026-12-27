@@ -97,7 +97,7 @@ it("never starts a second session on a checkout the database says is paid", asyn
 
 /** A payment from the ended membership, refunded after buying again. */
 const route = vi.hoisted(() => ({ request: vi.fn(async (..._: unknown[]) => true as boolean | null), past: vi.fn(async (..._: unknown[]) => [] as unknown[]) }));
-it.each([["in_1", "past-refund", true], ["in_1", "held", false], ["in_other", "held", true]])("refund of %s after buying again answers %s", async (invoice, result, done) => {
+it.each([["in_1", "past-refund&invoice=in_1", true], ["in_1", "held", false], ["in_other", "held", true]])("refund of %s after buying again answers %s", async (invoice, result, done) => {
   vi.resetModules();
   vi.doMock("../lib/auth/session", () => ({ getAdultSession: async () => ({ status: "authenticated", user: adult }) }));
   vi.doMock("../lib/auth/policy", async original => ({ ...await original<typeof import("../lib/auth/policy")>(), sameOriginPost: () => true }));

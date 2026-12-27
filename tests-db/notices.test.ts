@@ -2,7 +2,7 @@
  * Team 12 database tests (`npm run test:db`): supabase/migrations/kwn_notices.sql on real PostgreSQL,
  * and the notices job end to end through the local stand-in. Made-up people only; nothing is emailed.
  */
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, onTestFinished, vi } from "vitest";
 import { randomUUID } from "node:crypto";
 import { createServer, type AddressInfo } from "node:net";
 import path from "node:path";
@@ -66,6 +66,13 @@ async function sendAndDeliver(send: string | null, at: string, deliveredAt = at)
 const claim = async (user: string, kind: string, key: string, when = NOW.toISOString()) =>
   (await rows<{ id: string }>("select * from kwn_claim($1, $2, $3, $4, 15, 23)", [user, kind, key, when]))[0]?.id ?? null;
 
+/** A member who chose both optional emails. */
+async function optedIn() {
+  const u = await adult(); await subscription(u, { renewsInDays: 200 });
+  await rows("select kwn_set_choices($1, true, true, $2)", [u, at(-100)]);
+  return u;
+}
+
 describe("kwn_notices", () => {
   it("yearly renewals: early reminder from 30 days, second from 7 days, none further out, cancelled, ended or past due", async () => {
     const early = await adult(); await subscription(early, { renewsInDays: 20 });
@@ -78,6 +85,23 @@ describe("kwn_notices", () => {
     expect(mine(due, early).map((r) => r.kind)).toEqual(["renewal_early"]);
     expect(mine(due, late).map((r) => r.kind)).toEqual(["renewal_late"]);
     for (const u of [far, cancelled, ended, pastDue]) expect(mine(due, u)).toHaveLength(0);
+  });
+
+  it("a send is finished only by the claim that took it, never by a slower earlier worker (A02 J01-10)", async () => {
+    const u = await adult(); await subscription(u, { renewsInDays: 10 });
+    const [d] = mine(await dueRenewals(), u);
+    const firstAt = NOW.toISOString();
+    const send = await claim(u, d.kind, d.key, firstAt);
+    // The first worker stalls past its lease; a second takes the same send again.
+    const secondAt = at(0.03);
+    expect(await claim(u, d.kind, d.key, secondAt)).toBe(send);
+    await expect(rows("select kwn_finish($1, 'failed', null, $2, $3)", [send, at(0.031), firstAt])).rejects.toThrow(/not_claimed/);
+    const accepted = pid("em");
+    await rows("select kwn_finish($1, 'sent', $3, $2, $4)", [send, at(0.032), accepted, secondAt]);
+    const [row] = await rows<{ state: string; provider_id: string }>("select state, provider_id from notice_sends where id = $1", [send]);
+    expect(row).toEqual({ state: "sent", provider_id: accepted });
+    // Once finished, neither claim can finish it again.
+    await expect(rows("select kwn_finish($1, 'unknown', null, $2, $3)", [send, at(0.033), secondAt])).rejects.toThrow(/not_claimed/);
   });
 
   it("changes reminder exactly where the wording says: 30 to 8 days before, then the last 7", async () => {
@@ -141,7 +165,7 @@ describe("kwn_notices", () => {
   });
 
   it("an unknown outcome or a crashed run is retried only within 23 hours of the first attempt, and taints later retries", async () => {
-    const u = await adult(); const key = `test:${pid("k")}`;
+    const u = await optedIn(); const key = `test:${pid("k")}`;
     const first = await claim(u, "checkin", key);
     await rows("select kwn_finish($1, 'unknown', null, $2)", [first, NOW.toISOString()]);
     expect(await claim(u, "checkin", key, at(0.5))).toBe(first);
@@ -159,6 +183,54 @@ describe("kwn_notices", () => {
     await rows("select kwn_finish($1, 'failed', null, $2)", [refused, NOW.toISOString()]);
     expect(await claim(u, "renewal_late", key, at(3))).toBe(refused);
     await expect(rows("select kwn_finish($1, 'maybe', null, $2)", [refused, NOW.toISOString()])).rejects.toThrow(/outcome/);
+  });
+
+  it("an optional email is dropped if its reader unsubscribed, or their membership ended, after the list was read", async () => {
+    const due = async (kind: string, u: string) => mine(await rows<{ user_id: string; key: string }>(
+      "select * from kwn_due_optin($1, $2, $3, 'P1')", [NOW.toISOString(), kind, at(-30)]), u);
+    for (const kind of ["checkin", "radar"]) {
+      const other = kind === "checkin" ? "radar" : "checkin";
+      const u = await optedIn();
+      const [listed] = await due(kind, u);
+      expect(listed.key).toBe(`${u}:P1`);
+      await rows("select kwn_unsubscribe($1, $2, $3)", [u, kind, NOW.toISOString()]);
+      expect(await claim(u, kind, listed.key)).toBeNull();
+      expect(await rows("select 1 from notice_sends where user_id = $1", [u])).toHaveLength(0);
+      // The other choice and the notices the law requires still go.
+      expect(await claim(u, other, `${u}:P1`)).not.toBeNull();
+      expect(await claim(u, "renewal_late", `${u}:R1`)).not.toBeNull();
+      // A retry is checked again too.
+      const later = await optedIn(); const first = await claim(later, kind, `${later}:P1`);
+      await rows("select kwn_finish($1, 'failed', null, $2)", [first, NOW.toISOString()]);
+      await rows("select kwn_unsubscribe($1, $2, $3)", [later, kind, at(0.1)]);
+      expect(await claim(later, kind, `${later}:P1`, at(0.5))).toBeNull();
+      const ended = await optedIn(); expect(await due(kind, ended)).toHaveLength(1);
+      await rows("update billing_subscriptions set status = 'canceled', ended_at = $2 where user_id = $1", [ended, NOW.toISOString()]);
+      expect(await claim(ended, kind, `${ended}:P1`)).toBeNull();
+    }
+    const never = await adult();
+    expect(await claim(never, "checkin", `${never}:P1`)).toBeNull();
+    expect(await claim(never, "renewal_late", `${never}:R1`)).not.toBeNull();
+  });
+
+  it("a claim waits for a deletion or an unsubscribe under way, without a deadlock, and then sends nothing", async () => {
+    const waiting = () => vi.waitFor(async () => expect(await rows(
+      "select 1 from pg_stat_activity where wait_event_type='Lock' and query like '%kwn_claim%' and pid <> pg_backend_pid()")).toHaveLength(1));
+    for (const steps of [["select 1 from users where id=$1 for update", "delete from notice_choices where user_id=$1"],
+      ["select kwn_unsubscribe($1, 'checkin', now())"]]) {
+      const u = await optedIn();
+      const [other, sender] = [await stack.connect(), await stack.connect()];
+      try {
+        await other.query("begin");
+        await other.query(steps[0], [u]);
+        const claiming = sender.query("select * from kwn_claim($1, 'checkin', $2, $3, 15, 23)", [u, `${u}:P1`, NOW.toISOString()])
+          .then((r: { rowCount: number }) => r.rowCount, (error: Error) => error.message);
+        await waiting();
+        if (steps[1]) await other.query(steps[1], [u]);
+        await other.query("commit");
+        expect(await claiming).toBe(0);
+      } finally { await other.end(); await sender.end(); }
+    }
   });
 
   it("waits longer between each retry, so a burst of runs during an outage can't use up the tries", async () => {
@@ -220,7 +292,7 @@ describe("kwn_notices", () => {
     }
   });
   it("an opt-in email stops retrying after 5 attempts; a renewal reminder never stops", async () => {
-    const u = await adult(); const key = `${u}:${pid("k")}`; const rkey = `${randomUUID()}:20310320T090000`;
+    const u = await optedIn(); const key = `${u}:${pid("k")}`; const rkey = `${randomUUID()}:20310320T090000`;
     for (let i = 0; i < 5; i++) {
       for (const [kind, k] of [["checkin", key], ["renewal_late", rkey]]) {
         const c = await claim(u, kind, k, at(i * 0.5));
@@ -494,7 +566,7 @@ describe("kwn_notices", () => {
   it("deleting the adult removes their choices and send ledger; no email is stored in either table", async () => {
     const u = await adult();
     await rows("select kwn_set_choices($1, true, true, $2)", [u, NOW.toISOString()]);
-    await claim(u, "radar", `${u}:2031-W10`);
+    expect(await claim(u, "renewal_late", `${u}:R1`)).not.toBeNull();
     await rows("delete from users where id = $1", [u]);
     expect(await rows("select 1 from notice_choices where user_id = $1", [u])).toHaveLength(0);
     expect(await rows("select 1 from notice_sends where user_id = $1", [u])).toHaveLength(0);
@@ -843,6 +915,7 @@ describe("kwn_notices", () => {
 
   it("the job sends each due notice once through the stand-in, statutory notices first, with one-click unsubscribe on opt-ins", async () => {
     const jobNow = new Date("2032-07-01T08:00:00Z"); // its own window: start of 2032-Q3
+    vi.useFakeTimers({ now: jobNow, toFake: ["Date"] }); onTestFinished(() => { vi.useRealTimers(); }); // Claims read the clock.
     const jobAt = (days: number) => new Date(jobNow.getTime() + days * DAY).toISOString();
     const u = await adult();
     const [intent] = await rows<{ id: string }>(`insert into billing_intents(user_id, auth_subject, tier, plan, price_id, amount_pence,

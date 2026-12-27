@@ -9,8 +9,8 @@ export function BrowserPrivacy() {
   return <div><p>This clears saved First Phone answers and completion ticks for every plan in this browser profile, plus temporary answers in this tab. Close other open KeepWise tabs too, as they may still show answers. Downloads and copies on other devices stay where they are. This does not delete your adult account or purchase records.</p>
     <button className="button button-secondary" onClick={() => {
       try {
-        setAnswers(null);
-        window.localStorage.removeItem(PROGRESS_KEY);
+        // The ticks go even when the answers won't, and the parent is told what is left.
+        try { setAnswers(null); } finally { window.localStorage.removeItem(PROGRESS_KEY); }
         if (window.localStorage.getItem(STORAGE_KEY) !== null || window.localStorage.getItem(PROGRESS_KEY) !== null) {
           throw new Error("Clear incomplete");
         }

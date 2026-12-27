@@ -205,6 +205,15 @@ describe("configured native Stripe route with mocked fetch/DB only", () => {
       client_reference_id: intentId, metadata: { auth_subject: "subject" } })))).status).toBe(503);
     expect(f.rpc).not.toHaveBeenCalled();
   });
+  it.each([["failed", 204], ["canceled", 204], ["pending", 503]])("a %s try beside a full one-off refund answers %i", async (status, answer) => {
+    const f = fixture(); f.charge.amount_refunded = 7900; f.charge.refunded = true;
+    const real = f.fetcher.getMockImplementation()!;
+    f.fetcher.mockImplementation(async (input) => new URL(String(input)).pathname === "/v1/refunds"
+      ? Response.json({ object: "list", has_more: false, data: [{ ...f.refund, id: "re_other", status, created: seconds - 5 }, f.refund] }) : real(input));
+    expect((await POST(signed(notification("charge.refunded", f.charge)))).status).toBe(answer);
+    if (answer === 204) expect(f.rpc.mock.calls[0][1].e).toMatchObject({ kind: "refunded", occurredAt: new Date(now - 60_000).toISOString() });
+    else expect(f.rpc).not.toHaveBeenCalled();
+  });
   it.each(["refund.failed", "payment_intent.succeeded", "customer.subscription.created", "invoice.created"])("holds unsupported %s without lifecycle/access mutation", async type => {
     const f = fixture(); expect((await POST(signed(notification(type, { object: "subscription", id: "sub_fixture" })))).status).toBe(503);
     expect(f.rpc).not.toHaveBeenCalled(); expect(f.fetcher).not.toHaveBeenCalled();

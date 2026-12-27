@@ -1,9 +1,11 @@
 /** KW-A8D: membership expiry and renewal, behind MEMBERSHIP_ACCESS_DAYS. Fakes only, no network, no provider. */
+import { stubSender } from "./helpers/sender-env";
 import React from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
+vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
 vi.mock("../lib/legal", async importOriginal => ({ ...(await importOriginal<typeof import("../lib/legal")>()), canSell: () => true }));
 const signedIn = vi.hoisted(() => ({ user: null as unknown }));
 vi.mock("../lib/auth/session", async importOriginal => ({
@@ -222,6 +224,7 @@ describe("KW-A8D renewal checkout", () => {
 describe("KW-A8D page words", () => {
   function configure() {
     vi.stubEnv("BILLING_MODE", "test"); vi.stubEnv("STRIPE_SECRET_KEY", "sk_test_fixture");
+    stubSender();
     vi.stubEnv("STRIPE_WEBHOOK_SECRET", "whsec_" + "f".repeat(40)); vi.stubEnv("STRIPE_PRICE_SYSTEM", "price_fixture");
   }
   const member = { id: "a1", email: "adult@example.test", hasPaidPurchase: true, isCurrent: true, isAdmin: false };

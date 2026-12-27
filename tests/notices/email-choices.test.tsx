@@ -7,10 +7,11 @@ import { readUnsubscribe } from "../../lib/notices/tokens";
 const paid = vi.hoisted(() => ({ value: true, viaGift: false }));
 const adult = "0b7e3c1a-9a4f-4c4e-8f6a-2d3e4f5a6b7c";
 const origin = "https://keepwise.example";
+const member = { open: true as boolean | null };
 const db = {
   from: vi.fn().mockReturnThis(), select: vi.fn().mockReturnThis(), eq: vi.fn().mockReturnThis(),
   maybeSingle: vi.fn(), update: vi.fn().mockReturnThis(), is: vi.fn().mockReturnThis(),
-  rpc: vi.fn().mockResolvedValue({ error: null }),
+  rpc: vi.fn(async (name: string): Promise<{ data?: unknown; error: unknown }> => name === "kwn_member_open" ? { data: member.open, error: null } : { error: null }),
 };
 vi.mock("../../lib/auth/session", () => ({ getAdultSession: async () =>
   ({ status: "authenticated", user: { id: adult, email: "adult@example.test", hasPaidPurchase: paid.value, viaGift: paid.viaGift } }) }));
@@ -40,12 +41,21 @@ describe("weekly radar sign-up hold", () => {
     expect(html).not.toMatch(/radar|week/i);
   });
 
-  it("offers no reminders to a free account, because only paid members are sent them", async () => {
-    paid.value = false;
-    expect(renderToStaticMarkup(await EmailsPage({}))).not.toContain('name="checkin"');
-    // Someone who already chose them can still see and stop them.
-    db.maybeSingle.mockResolvedValue({ data: { checkin_since: "2026-12-01" }, error: null });
-    expect(renderToStaticMarkup(await EmailsPage({}))).toContain('name="checkin"');
+  it("offers no reminders to anyone the sender would not send to", async () => {
+    try {
+      member.open = false; // No purchase, a free Founding year, or cover from someone else's membership.
+      const html = renderToStaticMarkup(await EmailsPage({}));
+      expect(db.rpc).toHaveBeenCalledWith("kwn_member_open", { adult, at: expect.any(String) });
+      expect(html).toContain("Quarterly check-in reminders are unavailable just now.");
+      expect(html).not.toMatch(/first reminder|type="checkbox"/);
+      // Someone who already chose them can still see and stop them, without being promised another.
+      db.maybeSingle.mockResolvedValue({ data: { checkin_since: "2026-12-01" }, error: null });
+      const lapsed = renderToStaticMarkup(await EmailsPage({}));
+      expect(lapsed).toContain('name="checkin"');
+      expect(lapsed).not.toContain("first reminder");
+      member.open = null; // Not a yes or a no.
+      expect(renderToStaticMarkup(await EmailsPage({}))).toContain("We couldn’t load your choices just now.");
+    } finally { member.open = true; }
   });
 
   it("tells a Founding Family about the message before their free year ends, and nobody else", async () => {
@@ -119,7 +129,7 @@ describe("weekly radar sign-up hold", () => {
 
   it("says saved only with the stored choice, and never that nothing changed", async () => {
     const page = async (result: string) => renderToStaticMarkup(await EmailsPage({ searchParams: Promise.resolve({ result }) }));
-    expect(await page("saved")).toContain("Saved. Quarterly reminders are off.");
+    expect(await page("saved")).toContain("Quarterly reminders are off.");
     expect(await page("held")).toContain("We couldn’t confirm whether your change was saved.");
     db.maybeSingle.mockResolvedValue({ error: { message: "unavailable" } });
     const unread = await page("saved");

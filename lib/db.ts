@@ -1,4 +1,5 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { fetchWithoutRedirects } from "./no-redirect-fetch";
 
 /**
  * Supabase (Postgres) client — spec §4. The DB is provisioned in M2; at M1 the
@@ -26,8 +27,8 @@ export function getDb(): SupabaseClient | null {
 
   cached = createClient(url, key, {
     auth: { persistSession: false },
-    // Never follow a redirect: it would carry the service key to another address. A 3xx comes back as an error.
-    global: { fetch: (input, init) => fetch(input, { ...init, redirect: "manual" }) },
+    // Never follow a redirect, and never read one as an answer: every 3xx is a failed request (lib/no-redirect-fetch.ts).
+    global: { fetch: fetchWithoutRedirects },
   });
   return cached;
 }

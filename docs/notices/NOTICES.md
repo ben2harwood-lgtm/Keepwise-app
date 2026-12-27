@@ -153,7 +153,7 @@ The site only answers requests, so a second small Worker, `keepwise-timer` (`wor
 | Every 15 minutes, 8am to 8pm | Reminders, renewal notices and opt-in emails |
 | Every 5 minutes, 8pm to midnight | Renewal notices only, so a late renewal still gets its notice that day. A notice waits until the payment is taken or has failed, two hours have passed, or it is the last half hour of the renewal day |
 | 5pm | The same run also emails support about failed, late or missed reminders |
-| 3am, only with `RETENTION_JOB_SECRET` | Automatic deletion (does nothing until `RETENTION_ERASE=1`) |
+| 3am, 9am, 3pm and 9pm, only with `RETENTION_JOB_SECRET` | Automatic deletion (does nothing until `RETENTION_ERASE=1`) |
 
 It uses one of the free plan's five schedules. Each run sends at most 12 emails, because the free plan allows
 [50 outgoing requests per call](https://developers.cloudflare.com/workers/platform/limits/). The free plan also

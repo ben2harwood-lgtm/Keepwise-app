@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { BuyBox } from "./BuyBox";
-import { answersKept, besideKept, keptOnDevice, readAnswers, setAnswers, setTabAnswers } from "../lib/first-phone/browser";
+import { answersKept, besideKept, keptOnDevice, readAnswers, savedUnreadable, setAnswers, setTabAnswers } from "../lib/first-phone/browser";
 import { DEVICE_ONLY_LINE, STORAGE_PROBLEM } from "./FirstPhoneQuestions";
 import {
   assemblePlan,
@@ -118,7 +118,7 @@ export function FirstPhonePlanView({
   onKeep?: (keep: boolean) => void;
   /** Server-made: what leaving does to answers that aren't kept. */
   keepNote?: React.ReactNode;
-  /** Shown while this tab's answers came from a file and other answers are still saved on this device. */
+  /** Shown while other answers than this tab's are saved on this device. */
   storedNote?: React.ReactNode;
 }) {
   const { pairing } = plan;
@@ -136,7 +136,8 @@ export function FirstPhonePlanView({
         <input type="checkbox" checked={kept} onChange={event => onKeep(event.target.checked)} /> Keep my answers on this device
         <span className="fine"> Anyone using this browser can see saved answers until you untick this box or clear them. Otherwise they disappear when you reload or close this tab.</span>
       </label>}
-      {onKeep && storedNote}
+      {onKeep && storedNote && <>{storedNote}
+        <button className="button button-secondary" type="button" onClick={() => onKeep(true)}>Save these answers instead</button></>}
       {onKeep && !kept && !isMember && keepNote}
 
       <PairingNote pairing={pairing} maker={maker} />
@@ -269,7 +270,9 @@ export function FirstPhonePlanView({
   );
 }
 
-export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote, notice = null, sales }: {
+export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote, removeProblem, notice = null, sales }: {
+  /** Said when saved answers may still be here after the parent unticked Keep or cleared them. Null until approved. */
+  removeProblem?: string | null;
   storedNote?: React.ReactNode;
   keepNote?: React.ReactNode;
   children?: React.ReactNode;
@@ -298,8 +301,9 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote
     }
     const beside = besideKept();
     setKept(answersKept() || beside !== null);
-    setStored(beside === "file");
-    if (beside) setMessage(beside === "file" ? LOADED_MESSAGE : STORAGE_PROBLEM);
+    setStored(beside !== null);
+    if (beside === "file" || beside === "unsaved") setMessage(beside === "file" ? LOADED_MESSAGE : STORAGE_PROBLEM);
+    else if (savedUnreadable()) setMessage(STORAGE_PROBLEM);
     setPlan(assemblePlan(facts, saved, todayLocal()));
   }, [facts]);
 
@@ -336,7 +340,7 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote
       setStored(false);
       setMessage(null);
     } catch {
-      setMessage(STORAGE_PROBLEM);
+      setMessage(keep ? STORAGE_PROBLEM : removeProblem || STORAGE_PROBLEM);
     }
   }
 
@@ -344,7 +348,7 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote
     try {
       setAnswers(null);
     } catch {
-      setMessage(STORAGE_PROBLEM);
+      setMessage(removeProblem || STORAGE_PROBLEM);
       return;
     }
     window.location.assign("/start");

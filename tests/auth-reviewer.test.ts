@@ -161,7 +161,7 @@ describe("store-review sign-in routes", () => {
   });
   it("never lets the fixed code sign in another address, or anyone once it has expired", async () => {
     on();
-    mocks.verifyOtp.mockResolvedValue({ data: { session: null }, error: { status: 403 } });
+    mocks.verifyOtp.mockResolvedValue({ data: { session: null }, error: { status: 403, code: "otp_expired" } });
     expect(reasonOf(await typeCode(form("/auth/code", `code=${CODE}`, withCookies("adult@example.test"))))).toBe("code-invalid");
     vi.setSystemTime(NOW + 31 * DAY);
     expect(reasonOf(await typeCode(form("/auth/code", `code=${CODE}`, withCookies(REVIEWER))))).toBe("code-invalid");

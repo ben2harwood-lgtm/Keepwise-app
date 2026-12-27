@@ -28,7 +28,9 @@ export async function POST(request: Request) {
   const db = getDb();
   if (!db) return Response.json({ error: "unavailable" }, { status: 503, headers: AUTH_HEADERS });
   try {
-    return Response.json(await eraseLapsedMembers(db, new Date(), { dryRun: mode === "dry-run" }), { headers: AUTH_HEADERS });
+    const result = await eraseLapsedMembers(db, new Date(), { dryRun: mode === "dry-run" });
+    // Anything that could not be removed is a fault, so the timer tells support (workers/timer/worker.mjs).
+    return Response.json(result, { status: result.faults ? 500 : 200, headers: AUTH_HEADERS });
   } catch {
     return Response.json({ error: "unavailable" }, { status: 503, headers: AUTH_HEADERS });
   }

@@ -7,11 +7,13 @@ import { renewalSummary } from "../../lib/billing/fulfilment";
 import { firstRenewal, ukDate } from "../../lib/billing/subscription";
 import { expectedPence } from "../../lib/pricing";
 import { addDays } from "../../lib/billing/uk-days.mjs";
-import { checkoutConfig, keyInfo, RENEWAL_REMINDER_LINE } from "../../lib/checkout";
+import { familyNote } from "../../lib/billing/checkout-copy";
+import { keyInfo, RENEWAL_REMINDER_LINE } from "../../lib/checkout";
 import { offer } from "../../lib/offer";
 import { confirmationFor, DEFAULT_WINDOWS } from "../../lib/notices/job";
 import { renewalReminder, ukDay } from "../../lib/notices/templates";
 
+vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
 vi.mock("../../lib/auth/session", () => ({ getAdultSession: async () =>
   ({ status: "authenticated", user: { id: "adult", email: "adult@example.test" } }) }));
 vi.mock("../../lib/db", () => ({ getDb: () => null }));
@@ -32,7 +34,7 @@ describe("one yearly renewal schedule", () => {
   it("matches the job on both checkout pages, the offer, terms section 5 and email choices", async () => {
     expect([earlyDays, lateDays]).toEqual([30, 7]);
     const emails = renderToStaticMarkup(await EmailsPage({}));
-    for (const line of [checkoutConfig("system").note, RENEWAL_REMINDER_LINE, renewalSummary(), offer.priceLine, terms, emails]) {
+    for (const line of [familyNote("family-year"), RENEWAL_REMINDER_LINE, renewalSummary(), offer.priceLine, terms, emails]) {
       expect(line).toContain(timing);
       expect(line).toContain(last);
       expect(line).not.toMatch(/\b15[ -]days?\b|Stripe.{0,40}reminder/i);

@@ -191,4 +191,23 @@ describe("POST /api/ops/retention", () => {
     expect(refused.status).toBe(409); expect(await refused.json()).toEqual({ error: "erase_off" });
     expect(fake.calls).toHaveLength(0);
   });
+
+  it("answers with a fault when a started deletion still can't be finished, so the timer tells support", async () => {
+    vi.stubEnv("RETENTION_JOB_SECRET", SECRET); vi.stubEnv("RETENTION_ERASE", "1");
+    mocks.db = fakeDb([]).db;
+    expect((await call(`Bearer ${SECRET}`, { mode: "erase" })).status).toBe(200);
+    // This made-up database has no sign-in service, so the stored deletion can't finish.
+    mocks.db = fakeDb([], { pending: ["p1"] }).db;
+    const stuck = await call(`Bearer ${SECRET}`, { mode: "erase" });
+    expect(stuck.status).toBe(500); expect(await stuck.json()).toMatchObject({ pending: 1, finished: 0 });
+    // An unused sign-in that can't be removed is a fault too. One that signed in meanwhile isn't, nor is an open payment.
+    const due = [{ auth_subject: "a1", due: "2024-01-01T00:00:00Z" }];
+    const refusing = fakeDb([], { signIns: due, signInRefuse: ["a1"] }); mocks.db = refusing.db;
+    expect((await call(`Bearer ${SECRET}`, { mode: "erase" })).status).toBe(200);
+    vi.mocked(refusing.db.rpc).mockImplementation(((fn: string) => Promise.resolve(fn === "kws_erase_signin" ? { data: null, error: { message: "timeout" } }
+      : fn === "kws_lapsed_signins" ? { data: due, error: null } : { data: fn === "kws_lapsed_members" ? [] : null, error: null })) as never);
+    expect((await call(`Bearer ${SECRET}`, { mode: "erase" })).status).toBe(500);
+    mocks.db = fakeDb([row(1)], { refuse: { s1: "payment_in_progress" } }).db;
+    expect((await call(`Bearer ${SECRET}`, { mode: "erase" })).status).toBe(200);
+  });
 });

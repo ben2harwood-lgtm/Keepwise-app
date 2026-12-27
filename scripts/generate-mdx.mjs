@@ -41,6 +41,43 @@ function walk(dir, out = []) {
   return out;
 }
 
+/**
+ * What our MDX may hold. Markdown, and JSX elements from JSX_ELEMENTS with plain string attributes: no `{...}`
+ * expression anywhere, so compiling and recording a body (mdxTree) runs no code the author wrote. Each element and
+ * attribute in the finished tree must be in ELEMENT_PROPS, and every link or image address must be https:, mailto:,
+ * tel:, a path on this site or an anchor.
+ */
+export const JSX_ELEMENTS = new Set(["time", "abbr", "br", "sup", "sub"]);
+const MARKDOWN = ["p", "h1", "h2", "h3", "h4", "h5", "h6", "ul", "ol", "li", "strong", "em", "del", "blockquote", "hr", "br",
+  "code", "pre", "a", "img", "table", "thead", "tbody", "tr", "th", "td", "input"];
+export const ELEMENT_PROPS = {
+  ...Object.fromEntries(MARKDOWN.map((name) => [name, []])),
+  a: ["href", "title"], img: ["src", "alt", "title"], ol: ["start"], li: ["className"], code: ["className"],
+  input: ["type", "checked", "disabled"], th: ["align"], td: ["align"],
+  ...Object.fromEntries([...JSX_ELEMENTS].map((name) => [`=${name}`, []])), "=time": ["dateTime"], "=abbr": ["title"], "": [],
+};
+const SAFE_ADDRESS = /^(?:https:\/\/|mailto:|tel:|\/(?!\/)|#)/i;
+
+/** A remark step that only checks: it stops the build on MDX syntax our content does not use, before anything runs. */
+export function restrictMdx() {
+  return (tree, file) => {
+    const where = (node) => `${file?.path ?? "MDX"}:${node.position?.start?.line ?? "?"}`;
+    const visit = (node) => {
+      if (["mdxFlowExpression", "mdxTextExpression"].includes(node.type)) throw new Error(`${where(node)}: an MDX {expression} is not allowed`);
+      if (node.type === "mdxJsxFlowElement" || node.type === "mdxJsxTextElement") {
+        if (node.name !== null && !JSX_ELEMENTS.has(node.name)) throw new Error(`${where(node)}: the JSX element <${node.name}> is not allowed`);
+        for (const attribute of node.attributes) {
+          if (attribute.type !== "mdxJsxAttribute" || (attribute.value !== null && typeof attribute.value !== "string")) {
+            throw new Error(`${where(node)}: <${node.name}> may only have plain text attributes`);
+          }
+        }
+      }
+      for (const child of node.children ?? []) visit(child);
+    };
+    visit(tree);
+  };
+}
+
 /** The options next-mdx-remote/rsc 5 passed to @mdx-js/mdx for `<MDXRemote options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />`. */
 export async function mdxCompileOptions() {
   const { default: remarkGfm } = await import("remark-gfm");
@@ -48,7 +85,8 @@ export async function mdxCompileOptions() {
   // next-mdx-remote's removeImportsExportsPlugin: MDX import and export statements are dropped, not run.
   const removeImportsExports = () => (tree) => remove(tree, "mdxjsEsm");
   return {
-    remarkPlugins: [remarkGfm, removeImportsExports],
+    // restrictMdx changes nothing: it only refuses syntax, so the compiled output is what next-mdx-remote made.
+    remarkPlugins: [remarkGfm, removeImportsExports, restrictMdx],
     outputFormat: "function-body",
     providerImportSource: undefined,
     development: false,
@@ -83,8 +121,12 @@ export function mdxTree(code) {
     const type = node.type;
     const name = type === FRAGMENT ? "" : typeof type === "string" ? `=${type}` : type?.replaceable;
     if (typeof name !== "string") throw new Error("A compiled MDX body has an element the tree cannot store.");
-    for (const value of Object.values(props)) {
+    const allowed = ELEMENT_PROPS[name];
+    if (!allowed) throw new Error(`A compiled MDX body has the element "${name}", which our content does not use.`);
+    for (const [key, value] of Object.entries(props)) {
       if (!["string", "number", "boolean"].includes(typeof value)) throw new Error(`An MDX ${name} prop is not plain JSON.`);
+      if (!allowed.includes(key)) throw new Error(`An MDX ${name || "fragment"} has the attribute "${key}", which is not allowed.`);
+      if (["href", "src"].includes(key) && !SAFE_ADDRESS.test(String(value))) throw new Error(`An MDX ${name} links to "${value}": only https:, mailto:, tel:, a site path or an anchor.`);
     }
     const kids = children === undefined ? [] : Array.isArray(children) ? children : [children];
     return [name, ...(Object.keys(props).length ? [props] : []), ...kids.map(encode)];
@@ -108,7 +150,23 @@ async function scamTextBodies({ check = false } = {}) {
 /** Published legacy library MDX (contentTrace) and the public guides: the only content/ MDX the app serves. */
 function servedContent() {
   const published = new Set(contentTrace(root).published.map((file) => file.replace(/^\.\//, "")));
-  return (rel) => published.has(rel) || /^content\/guides\/[^/]+\.mdx$/.test(rel);
+  return (rel, data) => servedDoc(rel, data, published);
+}
+
+/**
+ * Whether one content/ file (path from the repository root, "/" separators) is served, given its frontmatter and the
+ * published legacy files. A public guide is served only when it is published or has no status (the same rule the
+ * legacy library uses): a draft guide never reaches the guide pages or the sitemap. Public delivery reads the
+ * frontmatter `type`, so a file whose type does not match its folder stops the build: a member file labelled
+ * `guide` would otherwise be published whole, and a guide labelled anything else would land in the member library.
+ */
+export function servedDoc(rel, data, published) {
+  const inGuides = /^content\/guides\/[^/]+\.mdx$/.test(rel);
+  const served = inGuides ? data.status === undefined || data.status === "published" : published.has(rel);
+  if (served && inGuides !== (data.type === "guide")) {
+    throw new Error(`${rel}: type "${data.type}" does not match its folder. Only content/guides/ holds guides, and every file there is type: guide.`);
+  }
+  return served;
 }
 
 /**
@@ -134,7 +192,7 @@ export async function collectMdx({ check = false } = {}) {
       }
       if (!raw.endsWith(content)) throw new Error(`${rel}: gray-matter body is not the end of the file`);
       frontmatter[sha256(raw)] = [data, content.length];
-      if (dir === "content" && served(rel.split(path.sep).join("/"))) {
+      if (dir === "content" && served(rel.split(path.sep).join("/"), data)) {
         docs.push({ file: rel.split(path.sep).join("/"), data, body: content });
         bodies.add(content);
       }

@@ -63,5 +63,7 @@ export const SQL_FILES = [
   "supabase/migrations/kws_rejoin.sql",
   "supabase/migrations/kws_gift_email.sql",
   "supabase/migrations/kws_gift_refund.sql",
+  "supabase/migrations/kwe_delete_by_email.sql",
   "supabase/migrations/kws_short_retention.sql",
+  "supabase/migrations/kwn_claim_token.sql",
 ];

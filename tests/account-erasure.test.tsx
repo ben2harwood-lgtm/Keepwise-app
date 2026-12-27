@@ -80,13 +80,13 @@ describe("adult account erasure", () => {
     expect(provider).toHaveBeenCalledTimes(1);
   });
   it("holds in-progress payments without calling the provider or setting a receipt", async () => {
-    rpc.mockResolvedValue({ error: { message: "payment_in_progress" } });
+    rpc.mockResolvedValue({ error: { code: "P0001", message: "payment_in_progress" } });
     const response = await POST(request());
     expect(response.headers.get("location")).toContain("state=payment");
     expect(response.cookies.get(ERASURE_COOKIE)).toBeUndefined(); expect(provider).not.toHaveBeenCalled();
   });
   it("holds a live membership, sends the adult to their account page, and sets no receipt", async () => {
-    rpc.mockResolvedValue({ error: { message: "subscription_live" } });
+    rpc.mockResolvedValue({ error: { code: "P0001", message: "subscription_live" } });
     const response = await POST(request());
     expect(response.headers.get("location")).toContain("state=membership");
     expect(response.cookies.get(ERASURE_COOKIE)).toBeUndefined(); expect(provider).not.toHaveBeenCalled();
@@ -182,11 +182,21 @@ describe("adult account erasure", () => {
     expect(response.headers.get("location")).toContain("state=retry");
     expect(job?.subject).toBe(SUBJECT);
   });
+  it("does not take an unclear database answer for a refusal", async () => {
+    rpc.mockResolvedValue({ error: { code: "", message: "lost after subscription_live" } });
+    await expect(eraseAccount(db, "server-adult", SUBJECT, receipt)).rejects.toThrow("erasure_unavailable");
+  });
+  it("does not announce completion when the acknowledgement changed no job", async () => {
+    const ignored = { ...db, from: (table: string) => ({ ...db.from(table), update: () => ({ eq: async () => ({ error: null }) }) }) } as unknown as SupabaseClient;
+    await expect(finishErasure(ignored, receipt)).rejects.toThrow("erasure_unavailable");
+  });
   it("does not finish a forged receipt, and treats only provider user_not_found as an idempotent success", async () => {
     job = null;
     await expect(finishErasure(db, receipt)).rejects.toThrow("erasure_unavailable");
-    provider.mockResolvedValue({ error: { code: "user_not_found" } });
+    provider.mockResolvedValue({ error: { status: 404, code: "user_not_found" } });
     await expect(deleteProviderUser(db, SUBJECT)).resolves.toBeUndefined();
+    provider.mockResolvedValue({ error: { status: 302, code: "user_not_found" } }); // a redirect's body
+    await expect(deleteProviderUser(db, SUBJECT)).rejects.toThrow();
     provider.mockResolvedValue({ error: { status: 404, code: "other_error" } });
     await expect(deleteProviderUser(db, SUBJECT)).rejects.toThrow();
   });
@@ -250,6 +260,13 @@ it("retires even unbound pending checkouts only in explicit off mode", async () 
   expect(rpc).toHaveBeenCalledWith("kwe_erase_account", expect.objectContaining({
     terminal_proofs: [{ intent: pendingIntent.id, provider_session: null, billing_off: true }],
   }));
+});
+
+it("never takes billing being off as proof about a checkout Stripe knows", async () => {
+  vi.stubEnv("BILLING_MODE", "off");
+  pending = [pendingIntent];
+  await expect(eraseAccount(db, "server-adult", SUBJECT, receipt)).rejects.toThrow("payment_in_progress");
+  expect(rpc).not.toHaveBeenCalled();
 });
 
 it("replays a lost completion redirect from its one-hour receipt without a second erase", async () => {

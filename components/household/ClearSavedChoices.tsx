@@ -2,8 +2,32 @@
 
 import React, { createContext, useContext } from "react";
 
-/** True while this browser holds an adult's saved plans and nobody is signed in. Set by BrowserBoundary.tsx. */
-export const HiddenChoices = createContext(false);
+/** What the browser check found. Set by BrowserBoundary.tsx, and empty until it has passed. */
+export type SignOut = {
+  /** This browser holds an adult's saved plans and nobody is signed in. */
+  hidden?: boolean;
+  signedIn?: boolean;
+  /** The server has just ended every sign-in, as asked in this tab. */
+  everywhere?: boolean;
+};
+export const SignOutState = createContext<SignOut>({});
+
+/** Where the server lands a browser when "Sign out everywhere" failed. */
+export function saysStillSignedIn({ pathname, search }: { pathname: string; search: string }) {
+  const params = new URLSearchParams(search);
+  return (pathname === "/account" && params.get("result") === "still-signed-in") ||
+    (pathname === "/sign-in" && params.get("reason") === "still-signed-in");
+}
+/** On every screen that replaces the page. Only ever drawn in the browser. */
+export function StillSignedIn() {
+  return saysStillSignedIn(window.location)
+    ? <p role="alert">We could not sign you out everywhere, so your other devices may still be signed in. Please try again.</p> : null;
+}
+/** After a sign-out. Nothing when another tab has signed in since. */
+export function SignedOutNotice({ everywhereLine }: { everywhereLine: string | null }) {
+  const { signedIn, everywhere } = useContext(SignOutState);
+  return signedIn ? null : <p className="memo" role="status">{(everywhere && everywhereLine) || "You are signed out on this browser."}</p>;
+}
 
 export function ClearSavedChoices() {
   return <>
@@ -15,10 +39,14 @@ export function ClearSavedChoices() {
 }
 
 /** For the sign-in page, which stays open while the plans are hidden. */
-export function ClearHiddenChoices({ otherEmailClears = false }: { otherEmailClears?: boolean }) {
-  return useContext(HiddenChoices) ? <section aria-label="Saved choices">
+export function ClearHiddenChoices() {
+  return useContext(SignOutState).hidden ? <section aria-label="Saved choices">
     <p>Saved choices are hidden because the session ended.</p>
-    {otherEmailClears && <p>Signing in with a different email address deletes them from this browser.</p>}
     <ClearSavedChoices />
   </section> : null;
+}
+
+/** Before the email and the code, because either one can finish a sign-in to another account. */
+export function OtherAccountClears({ line }: { line: string | false }) {
+  return useContext(SignOutState).hidden && line ? <p>{line}</p> : null;
 }

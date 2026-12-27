@@ -45,7 +45,8 @@ Check again, with a new date, after any change of company, plan, region or setti
 | `signInEmailRoute` | Evidence that sign-in codes go out through Resend too | The database project's email sending settings, and one received code |
 | `transfers.emailSender` | Where email data goes and what safeguards apply | Sending service settings, processing terms and subprocessors |
 | `emailSenderRetentionDays` | Longest the sender keeps an email and its delivery record | The plan's retention period, and Resend's own terms for the seven-day backups the notice names |
-| `accountRetention` | How automatic account deletion follows the notice's retention rule | Live daily job, erase settings and a successful run, including unused sign-in records after 30 days. While the job is off, the notice stays in draft |
+| `accountRetention` | How automatic account deletion follows the notice's retention rule | Live daily job, erase settings and a successful run, including unused sign-in records after 30 days. Name the project reference. While the job is off, the notice stays in draft |
+| `accountRetentionRunOn` | The day a scheduled run last deleted a made-up account (YYYY-MM-DD), no more than seven days before `accountsCheckedOn` | A made-up account that was due is there before the scheduled run and gone after it, with `RETENTION_ERASE=1`. A green run in Cron Events isn't proof on its own. Write what was seen, in plain words: "On project <reference> the scheduled run removed the made-up account" |
 
 ## Payments
 
