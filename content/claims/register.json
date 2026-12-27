@@ -57082,57 +57082,6 @@
       "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
     },
     {
-      "id": "CLM-429-110",
-      "wording": "Manage screen time, apps and content on supported Android devices and Chromebooks using a supervised personal Google Account.",
-      "sources": [
-        "content/platforms/google-family-link.mdx"
-      ],
-      "surfaces": [
-        "/library/platforms/google-family-link",
-        "/apps/google-family-link"
-      ],
-      "kind": "sources",
-      "evidence": "Astra's 26 Dec answer on PR 429 at 83f0c51f: B52 J01-13, source https://support.google.com/families/answer/9116646?hl=en-GB. Astra's replacement wording, adjusted only to fit the page. Factual fix, 27 Dec 2026. This is the frontmatter summary, which also renders on the public /apps page, so it shows there as pending until approved. Ben has not read this wording.",
-      "scope": "Guide copy describing a third-party app's settings or age rules as at 27 December 2026. Menus and rules change; not legal advice.",
-      "owner": "Content: members' app guides from the answer-bank review (PR 366 split)",
-      "status": "pending-ben",
-      "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
-    },
-    {
-      "id": "CLM-429-111",
-      "wording": "Location has separate device requirements.",
-      "sources": [
-        "content/platforms/google-family-link.mdx"
-      ],
-      "surfaces": [
-        "/library/platforms/google-family-link",
-        "/apps/google-family-link"
-      ],
-      "kind": "sources",
-      "evidence": "Astra's 26 Dec answer on PR 429 at 83f0c51f: B52 J01-13, source https://support.google.com/families/answer/9116646?hl=en-GB. Astra's replacement wording, adjusted only to fit the page. Factual fix, 27 Dec 2026. This is the frontmatter summary, which also renders on the public /apps page, so it shows there as pending until approved. Ben has not read this wording.",
-      "scope": "Guide copy describing a third-party app's settings or age rules as at 27 December 2026. Menus and rules change; not legal advice.",
-      "owner": "Content: members' app guides from the answer-bank review (PR 366 split)",
-      "status": "pending-ben",
-      "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
-    },
-    {
-      "id": "CLM-429-112",
-      "wording": "School-managed accounts and devices have different rules.",
-      "sources": [
-        "content/platforms/google-family-link.mdx"
-      ],
-      "surfaces": [
-        "/library/platforms/google-family-link",
-        "/apps/google-family-link"
-      ],
-      "kind": "sources",
-      "evidence": "Astra's 26 Dec answer on PR 429 at 83f0c51f: B52 J01-13, source https://support.google.com/families/answer/9116646?hl=en-GB. Astra's replacement wording, adjusted only to fit the page. Factual fix, 27 Dec 2026. This is the frontmatter summary, which also renders on the public /apps page, so it shows there as pending until approved. Ben has not read this wording.",
-      "scope": "Guide copy describing a third-party app's settings or age rules as at 27 December 2026. Menus and rules change; not legal advice.",
-      "owner": "Content: members' app guides from the answer-bank review (PR 366 split)",
-      "status": "pending-ben",
-      "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
-    },
-    {
       "id": "CLM-429-113",
       "wording": "Before adding supervision to an existing under-13 account, review Google's account changes and download anything you want to keep.",
       "sources": [
@@ -57857,40 +57806,6 @@
       "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
     },
     {
-      "id": "CLM-429-158",
-      "wording": "On PlayStation and Xbox, use a separate child account with the correct date of birth and add it to your family.",
-      "sources": [
-        "content/platforms/game-consoles.mdx"
-      ],
-      "surfaces": [
-        "/library/platforms/game-consoles",
-        "/apps/game-consoles"
-      ],
-      "kind": "sources",
-      "evidence": "Astra's 26 Dec answer on PR 429 at 83f0c51f: B53 J02-13, source https://www.playstation.com/en-gb/support/account/playstation-family-account-set-up/. Astra's replacement wording, adjusted only to fit the page. Factual fix, 27 Dec 2026. This is the frontmatter summary, which also renders on the public /apps page, so it shows there as pending until approved. Ben has not read this wording.",
-      "scope": "Guide copy describing a third-party app's settings or age rules as at 27 December 2026. Menus and rules change; not legal advice.",
-      "owner": "Content: members' app guides from the answer-bank review (PR 366 split)",
-      "status": "pending-ben",
-      "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
-    },
-    {
-      "id": "CLM-429-159",
-      "wording": "On Switch, most restrictions cover everyone using the console.",
-      "sources": [
-        "content/platforms/game-consoles.mdx"
-      ],
-      "surfaces": [
-        "/library/platforms/game-consoles",
-        "/apps/game-consoles"
-      ],
-      "kind": "sources",
-      "evidence": "Astra's 26 Dec answer on PR 429 at 83f0c51f: B53 J02-13, source https://www.playstation.com/en-gb/support/account/playstation-family-account-set-up/. Astra's replacement wording, adjusted only to fit the page. Factual fix, 27 Dec 2026. This is the frontmatter summary, which also renders on the public /apps page, so it shows there as pending until approved. Ben has not read this wording.",
-      "scope": "Guide copy describing a third-party app's settings or age rules as at 27 December 2026. Menus and rules change; not legal advice.",
-      "owner": "Content: members' app guides from the answer-bank review (PR 366 split)",
-      "status": "pending-ben",
-      "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
-    },
-    {
       "id": "CLM-429-160",
       "wording": "In the PlayStation Family app choose Set Up Your Family, or Settings → Family Management → Add a child.",
       "sources": [
@@ -57981,40 +57896,6 @@
       ],
       "kind": "sources",
       "evidence": "Astra's 26 Dec answer on PR 429 at 83f0c51f: B53 J02-18, source https://pegi.info/index.php/is/node/101. Astra's replacement wording, adjusted only to fit the page. Factual fix, 27 Dec 2026. Ben has not read this wording.",
-      "scope": "Guide copy describing a third-party app's settings or age rules as at 27 December 2026. Menus and rules change; not legal advice.",
-      "owner": "Content: members' app guides from the answer-bank review (PR 366 split)",
-      "status": "pending-ben",
-      "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
-    },
-    {
-      "id": "CLM-429-166",
-      "wording": "Minecraft has several ways to play online.",
-      "sources": [
-        "content/platforms/minecraft.mdx"
-      ],
-      "surfaces": [
-        "/library/platforms/minecraft",
-        "/apps/minecraft"
-      ],
-      "kind": "sources",
-      "evidence": "Astra's 26 Dec answer on PR 429 at 83f0c51f: B53 J02-20, source https://www.minecraft.net/en-us/article/minecraft--bedrock-edition-26-20-changelog. Astra's replacement wording, adjusted only to fit the page. Factual fix, 27 Dec 2026. This is the frontmatter summary, which also renders on the public /apps page, so it shows there as pending until approved. Ben has not read this wording.",
-      "scope": "Guide copy describing a third-party app's settings or age rules as at 27 December 2026. Menus and rules change; not legal advice.",
-      "owner": "Content: members' app guides from the answer-bank review (PR 366 split)",
-      "status": "pending-ben",
-      "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
-    },
-    {
-      "id": "CLM-429-167",
-      "wording": "Check multiplayer permissions, chat, who manages any Realm your child joins and who else can get in.",
-      "sources": [
-        "content/platforms/minecraft.mdx"
-      ],
-      "surfaces": [
-        "/library/platforms/minecraft",
-        "/apps/minecraft"
-      ],
-      "kind": "sources",
-      "evidence": "Astra's 26 Dec answer on PR 429 at 83f0c51f: B53 J02-20, source https://www.minecraft.net/en-us/article/minecraft--bedrock-edition-26-20-changelog. Astra's replacement wording, adjusted only to fit the page. Factual fix, 27 Dec 2026. This is the frontmatter summary, which also renders on the public /apps page, so it shows there as pending until approved. Ben has not read this wording.",
       "scope": "Guide copy describing a third-party app's settings or age rules as at 27 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: members' app guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
@@ -58245,23 +58126,6 @@
       "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
     },
     {
-      "id": "CLM-429-182",
-      "wording": "Roblox offers linked parental controls and, where available, a Parent mode on your child's device that uses a PIN.",
-      "sources": [
-        "content/platforms/roblox.mdx"
-      ],
-      "surfaces": [
-        "/library/platforms/roblox",
-        "/apps/roblox"
-      ],
-      "kind": "sources",
-      "evidence": "Astra's 26 Dec answer on PR 429 at 83f0c51f: B54 J03-5, source https://en.help.roblox.com/hc/en-us/articles/30428310121620-Parental-Controls-Overview (opened 27 Dec: Parent mode when no linked parent account; spending notifications need a linked account). Astra's replacement wording, adjusted only to fit the page. Factual fix, 27 Dec 2026. This is the frontmatter summary, which also renders on the public /apps page, so it shows there as pending until approved. Ben has not read this wording.",
-      "scope": "Guide copy describing a third-party app's settings or age rules as at 27 December 2026. Menus and rules change; not legal advice.",
-      "owner": "Content: members' app guides from the answer-bank review (PR 366 split)",
-      "status": "pending-ben",
-      "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
-    },
-    {
       "id": "CLM-429-183",
       "wording": "For the monthly limit, follow Roblox's linked-account instructions below.",
       "sources": [
@@ -58400,23 +58264,6 @@
       ],
       "kind": "sources",
       "evidence": "Astra's 26 Dec answer on PR 429 at 83f0c51f: B54 J03-8, source https://en.help.roblox.com/hc/en-us/articles/30428310121620-Parental-Controls-Overview (opened 27 Dec: Quick Words on by default). Astra's replacement wording, adjusted only to fit the page. Factual fix, 27 Dec 2026. Ben has not read this wording.",
-      "scope": "Guide copy describing a third-party app's settings or age rules as at 27 December 2026. Menus and rules change; not legal advice.",
-      "owner": "Content: members' app guides from the answer-bank review (PR 366 split)",
-      "status": "pending-ben",
-      "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
-    },
-    {
-      "id": "CLM-429-192",
-      "wording": "Steam Families lets you restrict games, Store and chat access, set playtime limits and handle purchase requests.",
-      "sources": [
-        "content/platforms/steam.mdx"
-      ],
-      "surfaces": [
-        "/library/platforms/steam",
-        "/apps/steam"
-      ],
-      "kind": "sources",
-      "evidence": "Astra's 26 Dec answer on PR 429 at 83f0c51f: B54 J03-11, source https://store.steampowered.com/news/posts?enddate=1726089253&feed=steam_community_announcements. Astra's replacement wording, adjusted only to fit the page. Factual fix, 27 Dec 2026. This is the frontmatter summary, which also renders on the public /apps page, so it shows there as pending until approved. Ben has not read this wording.",
       "scope": "Guide copy describing a third-party app's settings or age rules as at 27 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: members' app guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
@@ -59843,6 +59690,176 @@
       "evidence": "Astra's 26 Dec answer on PR 429 at 83f0c51f: B52 J01-6, source https://support.apple.com/en-gb/guide/child-safety/gkz40jx9zf5r/web. Astra's replacement wording, adjusted only to fit the page. Factual fix, 27 Dec 2026. Ben has not read this wording.",
       "scope": "Guide copy describing a third-party app's settings or age rules as at 27 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: members' app guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-429-010",
+      "wording": "PlayStation and Xbox let you manage individual child accounts. Most Switch restrictions apply to everyone using the console. Check age ratings, communication, playtime and spending separately.",
+      "sources": [
+        "content/platforms/game-consoles.mdx"
+      ],
+      "surfaces": [
+        "/apps/game-consoles",
+        "/library/platforms/game-consoles"
+      ],
+      "kind": "sources",
+      "evidence": "Replaces line C5.2 after Astra's B13 check of the /apps pages (26 Dec 2026), which failed the old summary. Source: https://www.nintendo.com/en-gb/Support/Parental-Controls/Can-I-Set-Parental-Controls-for-Each-Player-on-Nintendo-Switch-1498001.html. Ben has not read this wording.",
+      "scope": "Summary describing a third-party app's settings or age rules as at 26 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Store apps thread: Astra B13 fixes for /apps pages",
+      "status": "pending-ben",
+      "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-429-011",
+      "wording": "Family Link helps you manage screen time, apps and content on supported Android devices and Chromebooks. Location sharing is available on compatible Android and Fitbit devices.",
+      "sources": [
+        "content/platforms/google-family-link.mdx"
+      ],
+      "surfaces": [
+        "/apps/google-family-link",
+        "/library/platforms/google-family-link"
+      ],
+      "kind": "sources",
+      "evidence": "Replaces line C6.3 after Astra's B13 check of the /apps pages (26 Dec 2026), which failed the old summary. Source: https://support.google.com/families/answer/7103413?hl=en-GB. Ben has not read this wording.",
+      "scope": "Summary describing a third-party app's settings or age rules as at 26 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Store apps thread: Astra B13 fixes for /apps pages",
+      "status": "pending-ben",
+      "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-429-013",
+      "wording": "Instagram uses Teen Accounts for users it identifies as aged 13 to 17. Check the birthday, confirm the protections are on and set up supervision together.",
+      "sources": [
+        "content/platforms/instagram.mdx"
+      ],
+      "surfaces": [
+        "/apps/instagram",
+        "/library/platforms/instagram"
+      ],
+      "kind": "sources",
+      "evidence": "Replaces line C8.2 after Astra's B13 check of the /apps pages (26 Dec 2026), which failed the old summary. Source: https://about.fb.com/news/2024/09/instagram-teen-accounts/. Ben has not read this wording.",
+      "scope": "Summary describing a third-party app's settings or age rules as at 26 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Store apps thread: Astra B13 fixes for /apps pages",
+      "status": "pending-ben",
+      "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-429-014",
+      "wording": "Minecraft includes online multiplayer. A private Realm lets its owner manage members, but anyone with a valid invitation link may join, so check the member list regularly. Java Edition also has in-game player reporting.",
+      "sources": [
+        "content/platforms/minecraft.mdx"
+      ],
+      "surfaces": [
+        "/apps/minecraft",
+        "/library/platforms/minecraft"
+      ],
+      "kind": "sources",
+      "evidence": "Replaces line C9.2 after Astra's B13 check of the /apps pages (26 Dec 2026), which failed the old summary. Source: https://www.minecraft.net/en-us/realms/invite-using-share-links. Ben has not read this wording.",
+      "scope": "Summary describing a third-party app's settings or age rules as at 26 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Store apps thread: Astra B13 fixes for /apps pages",
+      "status": "pending-ben",
+      "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-429-015",
+      "wording": "Link a parent account to manage content and communication settings. For under-13s you can also set a monthly spending limit. The controls available change as your child gets older.",
+      "sources": [
+        "content/platforms/roblox.mdx"
+      ],
+      "surfaces": [
+        "/apps/roblox",
+        "/library/platforms/roblox"
+      ],
+      "kind": "sources",
+      "evidence": "Replaces line C12.2 after Astra's B13 check of the /apps pages (26 Dec 2026), which failed the old summary. Source: https://en.help.roblox.com/hc/en-us/articles/30428367965460-What-happens-as-my-child-or-teen-gets-older-on-Roblox. Ben has not read this wording.",
+      "scope": "Summary describing a third-party app's settings or age rules as at 26 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Store apps thread: Astra B13 fixes for /apps pages",
+      "status": "pending-ben",
+      "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-429-016",
+      "wording": "Schools use different filtering and monitoring arrangements. Ask what applies to your child's laptop or tablet at school and at home, and where family settings still matter.",
+      "sources": [
+        "content/platforms/school-devices.mdx"
+      ],
+      "surfaces": [
+        "/apps/school-devices",
+        "/library/platforms/school-devices"
+      ],
+      "kind": "sources",
+      "evidence": "Replaces line C13.3 after Astra's B13 check of the /apps pages (26 Dec 2026), which failed the old summary. Source: https://www.gov.uk/guidance/meeting-digital-and-technology-standards-in-schools-and-colleges/filtering-and-monitoring-core-standard. Ben has not read this wording.",
+      "scope": "Summary describing a third-party app's settings or age rules as at 26 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Store apps thread: Astra B13 fixes for /apps pages",
+      "status": "pending-ben",
+      "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-429-017",
+      "wording": "Set direct contact to Friends, review group chats and turn on Ghost Mode. Check live-location sharing separately and avoid posting location-revealing Snaps to Snap Map. Link Family Centre to review recent contacts.",
+      "sources": [
+        "content/platforms/snapchat.mdx"
+      ],
+      "surfaces": [
+        "/apps/snapchat",
+        "/library/platforms/snapchat"
+      ],
+      "kind": "sources",
+      "evidence": "Replaces line C14.2 after Astra's B13 check of the /apps pages (26 Dec 2026), which failed the old summary. Source: https://help.snapchat.com/hc/en-gb/articles/7012343074580-How-do-I-change-my-privacy-settings-on-Snapchat. Ben has not read this wording.",
+      "scope": "Summary describing a third-party app's settings or age rules as at 26 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Store apps thread: Astra B13 fixes for /apps pages",
+      "status": "pending-ben",
+      "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-429-018",
+      "wording": "Steam is a major PC games store and library. Steam Families lets you restrict game and Store access, set playtime limits and respond to purchase requests. Steam also has blocking and reporting tools.",
+      "sources": [
+        "content/platforms/steam.mdx"
+      ],
+      "surfaces": [
+        "/apps/steam",
+        "/library/platforms/steam"
+      ],
+      "kind": "sources",
+      "evidence": "Replaces line C15.2 after Astra's B13 check of the /apps pages (26 Dec 2026), which failed the old summary. Source: https://help.steampowered.com/en/faqs/view/054C-3167-DD7F-49D4. Ben has not read this wording.",
+      "scope": "Summary describing a third-party app's settings or age rules as at 26 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Store apps thread: Astra B13 fixes for /apps pages",
+      "status": "pending-ben",
+      "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-429-019",
+      "wording": "Family Pairing links your account to your teenager's so you can manage screen time, content, search and privacy. Direct messages are only for accounts aged 16 and over.",
+      "sources": [
+        "content/platforms/tiktok.mdx"
+      ],
+      "surfaces": [
+        "/apps/tiktok",
+        "/library/platforms/tiktok"
+      ],
+      "kind": "sources",
+      "evidence": "Replaces line C16.2 after Astra's B13 check of the /apps pages (26 Dec 2026), which failed the old summary. Source: https://newsroom.tiktok.com/updates-to-how-we-enforce-age-appropriate-experiences?lang=en-GB. Ben has not read this wording.",
+      "scope": "Summary describing a third-party app's settings or age rules as at 26 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Store apps thread: Astra B13 fixes for /apps pages",
+      "status": "pending-ben",
+      "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-429-020",
+      "wording": "For under-13s, choose between YouTube Kids and a parent-supervised experience on YouTube. Teenagers can agree to link their accounts for supervision. Check device settings alongside both.",
+      "sources": [
+        "content/platforms/youtube.mdx"
+      ],
+      "surfaces": [
+        "/apps/youtube",
+        "/library/platforms/youtube"
+      ],
+      "kind": "sources",
+      "evidence": "Replaces line C19.2 after Astra's B13 check of the /apps pages (26 Dec 2026), which failed the old summary. Source: https://support.google.com/youtubekids/answer/10495678?hl=en-gb. Ben has not read this wording.",
+      "scope": "Summary describing a third-party app's settings or age rules as at 26 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Store apps thread: Astra B13 fixes for /apps pages",
       "status": "pending-ben",
       "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
     }
