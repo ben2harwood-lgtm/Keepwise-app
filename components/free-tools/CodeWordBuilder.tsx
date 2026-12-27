@@ -165,9 +165,18 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
         </div>
         <div className={styles.panelBody}>
           <p className={styles.doFirst}>The word is a second check. The callback is the routine.</p>
+          {fixed ? (
+            // Hang up, Ben's landline line, then call back. The landline line is above the shared rule too (Astra R41 J01-8).
+            <>
+              <p>{FIX.RULE_WHY.lead}</p>
+              <p>{LANDLINE}</p>
+              <p>{FIX.RULE_WHY.callBack}</p>
+            </>
+          ) : (
           <p>
             A voice can be copied from a few seconds of video, and a word can be overheard or said under pressure. So the rule is the same every time: hang up, then call back on a number you already have saved. Not the number that called you, and not one they give you.
           </p>
+          )}
           <div className={styles.callout}>
             <p><strong>Our rule:</strong> {CALLBACK_RULE}</p>
           </div>

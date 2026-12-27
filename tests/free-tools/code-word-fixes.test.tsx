@@ -117,6 +117,27 @@ describe("family code word: Astra B35 and B36", () => {
     expect(text.split(FIX.WATCHING)).toHaveLength(2);
   });
 
+  it("puts Ben's landline line before every callback once open, and never changes the shared rule (R41 J01-8)", async () => {
+    const { CODE_WORD_FIXES: FIX, LANDLINE } = await import("../../lib/free-tools/code-word-fixes");
+    const { CALLBACK_RULE } = await import("../../components/free-tools/CallbackCard");
+    const text = `${await page(false)} ${await answers(false)}`;
+    // Each sentence that tells someone to call back, outside the cards' own ordered steps, has the landline line just before it.
+    const callbacks = [FIX.ON_A_CALL.callBack, FIX.HANG_UP_FIRST.rest, FIX.WORD_WHY.callBack, FIX.KEEP_TALKING.callBack, FIX.RULE_WHY.callBack, FIX.MESSAGE.callBack];
+    for (const callBack of callbacks) {
+      const at = text.indexOf(callBack);
+      expect(at, callBack).toBeGreaterThan(-1);
+      expect(text.slice(0, at).trimEnd().endsWith(LANDLINE), callBack).toBe(true);
+    }
+    // The shared rule keeps its words, with the landline line above it.
+    expect(CALLBACK_RULE).toBe("If a call, voice note, text or video asks for money, a code, a password or secrecy, we stop and hang up. We call back on a number we already have, even if they sound right and even if they know our code word.");
+    const rule = text.indexOf(CALLBACK_RULE);
+    expect(rule).toBeGreaterThan(-1);
+    const step2 = text.indexOf("Agree the callback rule");
+    expect(text.indexOf(LANDLINE, step2)).toBeLessThan(rule);
+    // No callback without the check: the old joined wording is gone.
+    for (const old of ["hang up, then call back", "Hang up and call back on his saved number", "takes the pressure off: then call back"]) expect(text, old).not.toContain(old);
+  });
+
   it("uses the reviewer's words exactly (R39 J01-4, J01-5 and J01-2; shared words part 3 and 4)", async () => {
     const { CODE_WORD_FIXES: FIX } = await import("../../lib/free-tools/code-word-fixes");
     expect(`${FIX.ON_A_CALL.now} ${FIX.ON_A_CALL.callBack}`).toBe("If anyone is in immediate danger or someone is threatening violence, call 999 now. Otherwise, if a call worries you, hang up. Call the person on a number you already know.");
@@ -149,13 +170,15 @@ describe("family code word: Astra B35 and B36", () => {
     const open = await answers(false);
     const { LANDLINE } = await import("../../lib/free-tools/code-word-fixes");
     expect(open).toContain(`${FIX.RIGHT_LABEL} ${FIX.RIGHT_WHY} ${LANDLINE} ${FIX.NO_ANSWER} ${SIGNED_999}`);
-    expect(open).toContain(FIX.WORD_WHY);
+    const { LANDLINE: line } = await import("../../lib/free-tools/code-word-fixes");
+    expect(open).toContain(`${FIX.WORD_WHY.lead} ${line} ${FIX.WORD_WHY.callBack}`);
+    expect(open).toContain(`${FIX.KEEP_TALKING.lead} ${line} ${FIX.KEEP_TALKING.callBack}`);
   });
 
   it("says who to tell when someone at home is the danger, and never to share a code", async () => {
     const { CODE_WORD_FIXES: FIX } = await import("../../lib/free-tools/code-word-fixes");
     const text = await page(false);
-    for (const line of [FIX.MESSAGE, FIX.TELL, FIX.AFRAID, FIX.CHILDLINE, FIX.PRACTISE, FIX.PRIVATELY, FIX.REMEMBER, FIX.WATCHING]) expect(text).toContain(line);
+    for (const line of [`${FIX.MESSAGE.lead} ${(await import("../../lib/free-tools/code-word-fixes")).LANDLINE} ${FIX.MESSAGE.callBack}`, FIX.TELL, FIX.AFRAID, FIX.CHILDLINE, FIX.PRACTISE, FIX.PRIVATELY, FIX.REMEMBER, FIX.WATCHING]) expect(text).toContain(line);
   });
 
   it("warns before the first box, and puts the password, the fallback, the bank's number and 999 on both cards", async () => {

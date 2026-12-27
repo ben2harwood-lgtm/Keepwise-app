@@ -72,9 +72,26 @@ export const CODE_WORD_FIXES = {
   RIGHT_LABEL: "Say you'll call back, hang up, and ring his saved number.",
   RIGHT_WHY: "You ended the call and checked separately.",
   /** The "he knew our word" answer, without "he said it before you asked" and "someone who's with him" (B36 J02-B3, B35 J01-B4). */
-  WORD_WHY: "The word can be overheard, guessed or said under pressure. A request for money is the signal to stop, whatever they know. Hang up and call back on his saved number.",
-  /** It works both ways (B35 J01-B5). */
-  MESSAGE: "On a call, hang up. For a message, don't reply. Never share a sign-in code or password. Call the person using a number you already know.",
+  /** Split so Ben's landline line goes between hanging up and calling back (Astra R41 J01-8). */
+  WORD_WHY: {
+    lead: "The word can be overheard, guessed or said under pressure. A request for money is the signal to stop, whatever they know. Hang up.",
+    callBack: "Then call back on his saved number.",
+  },
+  /** The "keep him talking" answer, split the same way (Astra R41 J01-8). */
+  KEEP_TALKING: {
+    lead: "Questions buy the caller time to build pressure, and a cloned voice can be convincing. Ending the call takes the pressure off.",
+    callBack: "Then call back on a number you already have.",
+  },
+  /** Step 2's explanation, split the same way (Astra R41 J01-8). */
+  RULE_WHY: {
+    lead: "A voice can be copied from a few seconds of video, and a word can be overheard or said under pressure. So the rule is the same every time: hang up.",
+    callBack: "Then call back on a number you already have saved. Not the number that called you, and not one they give you.",
+  },
+  /** It works both ways (B35 J01-B5), split the same way (Astra R41 J01-8). */
+  MESSAGE: {
+    lead: "On a call, hang up. For a message, don't reply. Never share a sign-in code or password.",
+    callBack: "Call the person using a number you already know.",
+  },
   /** It works both ways (B35 J01-B6, B36 J02-B6). The second line is the shared "said to the child" line, chosen words part 4. */
   TELL: "You can tell a trusted adult, even if you already replied.",
   AFRAID: "If they don't help, or you're afraid of someone at home or school, tell a different adult you trust. Don't tell the person you're afraid of.",

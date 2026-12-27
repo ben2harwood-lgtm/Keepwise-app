@@ -85,8 +85,9 @@ export default function CodeWordPage() {
                 }
                 question="What do you do?"
                 options={fixed ? [
-                  { label: "Send the money. He knew our word.", right: false, why: FIX.WORD_WHY },
-                  { label: "Keep him talking and ask more questions.", right: false, why: "Questions buy the caller time to build pressure, and a cloned voice can be convincing. Ending the call takes the pressure off: then call back on a number you already have." },
+                  // Every callback comes after Ben's landline line (Astra R41 J01-8).
+                  { label: "Send the money. He knew our word.", right: false, why: `${FIX.WORD_WHY.lead} ${LANDLINE} ${FIX.WORD_WHY.callBack}` },
+                  { label: "Keep him talking and ask more questions.", right: false, why: `${FIX.KEEP_TALKING.lead} ${LANDLINE} ${FIX.KEEP_TALKING.callBack}` },
                   { label: FIX.RIGHT_LABEL, right: true, why: `${FIX.RIGHT_WHY} ${LANDLINE} ${FIX.NO_ANSWER} ${SIGNED_999}` },
                 ] : [
                   { label: "Send the money. He knew our word.", right: false, why: "The word can be overheard, guessed or said under pressure, and he said it before you asked. A request for money is the signal to stop, whatever they know. Hang up and call back on his saved number, then on someone who's with him." },
@@ -103,7 +104,7 @@ export default function CodeWordPage() {
             {fixed ? (
               <div className={styles.panelBody}>
                 <p>
-                  Children and teenagers get these too: a text from &ldquo;Mum&rdquo; on a new number, or a voice note from a friend asking for a code that just arrived. {FIX.MESSAGE}
+                  Children and teenagers get these too: a text from &ldquo;Mum&rdquo; on a new number, or a voice note from a friend asking for a code that just arrived. {FIX.MESSAGE.lead} {LANDLINE} {FIX.MESSAGE.callBack}
                 </p>
                 <p>{FIX.TELL} {FIX.AFRAID}</p>
                 <p>{FIX.CHILDLINE}</p>
