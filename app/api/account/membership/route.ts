@@ -6,7 +6,7 @@ import { getDb } from "../../../../lib/db";
 import { stripeConfig } from "../../../../lib/billing/fulfilment";
 import { paymentsAvailable, requestHost } from "../../../../lib/billing/available";
 import { requestCancellation, withRenewalClaim } from "../../../../lib/notices/acknowledgement";
-import { failedRenewalPage, memberSubscription, pastMemberships, renewalOwed, setRenewal } from "../../../../lib/billing/membership-account";
+import { failedRenewalPage, memberSubscription, pastMemberships, setRenewal } from "../../../../lib/billing/membership-account";
 import { upgradeToPlus } from "../../../../lib/billing/upgrade";
 import { START_NOW_FIELD } from "../../../../lib/checkout";
 import { isStoreApp } from "../../../../lib/store-app";
@@ -75,9 +75,7 @@ export async function POST(request: Request): Promise<Response> {
         ? back("past-refund", form.get("invoice")) : back("held");
     }
     if (action !== "cancel" && action !== "end-now" && action !== "refund") return back("held");
-    // A renewal still being paid for can be ended as an unpaid one can. The database checks the same rule.
-    const asked = action === "end-now" && renewalOwed(sub, notifiedAt) ? { ...sub, status: "past_due" } : sub;
-    const completed = await requestCancellation(db, session.user.id, asked, action, form.get("invoice"), notifiedAt);
+    const completed = await requestCancellation(db, session.user.id, sub, action, form.get("invoice"), notifiedAt);
     // A second press finds the first already finished. The account page checks Stripe before it says so.
     if (completed === null && action === "cancel") return back("cancelled");
     if (completed !== true) return back("held");
