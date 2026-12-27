@@ -31,8 +31,8 @@
           "UK routes only. If another jurisdiction applies or the location is unclear, use the relevant provider and official local reporting route.",
           "General fraud-awareness practice. Personal financial and legal decisions are outside the exercise.",
           "Aim: after this, you can choose original-provider or official support after an unexpected refund pitch.",
-          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
-          "Talk questions: How did the caller know about the payment? Who could sit with you while you make the call? Say your plan aloud to someone."
+          "Adult or facilitator note: if a choice goes wrong, say 'That's a tempting one. What would you look at next?' Keep it light and short. Nobody has to read aloud. Stop if it feels like a real situation or someone is upset, and use the help near the top of this page.",
+          "Talk questions: Does knowing about a payment prove who the caller is? Would you rather make the call to your bank on your own, or with someone you trust nearby? How would you put your plan in your own words, aloud or in your head?"
         ],
         "region": "GB"
       }
@@ -136,7 +136,7 @@
         "url": "https://stopthinkfraud.campaign.gov.uk/reporting-fraud/",
         "locale": "en-GB",
         "checkedDate": "2026-11-27",
-        "conditions": "For suspected money loss or payment-account access, use a known route direct to the bank or payment provider.",
+        "conditions": "Money or account details at risk? Contact your bank or payment provider now, using its own app or the number on your card.",
         "free": true
       },
       {
@@ -151,8 +151,8 @@
         "id": "report-fraud",
         "url": "https://www.reportfraud.police.uk/reporting-a-fraud/",
         "locale": "en-GB",
-        "checkedDate": "2026-11-27",
-        "conditions": "For suspected fraud in England, Wales or Northern Ireland. Scotland routes to Police Scotland.",
+        "checkedDate": "2026-12-26",
+        "conditions": "For fraud in England, Wales or Northern Ireland, contact Report Fraud online or on 0300 123 2040. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going.",
         "free": true
       },
       {
@@ -174,7 +174,7 @@
         {
           "id": "fee",
           "text": "Pay the release fee",
-          "feedback": "An upfront recovery charge calls for a pause. Contact the original provider using details you obtain separately.",
+          "feedback": "Don't pay a fee to get your money back. End the call, then contact your bank or the company you paid through, using details you find yourself. If you've really paid, call your bank now on the number on your card.",
           "nextNodeId": "reroute",
           "rationale": "The promise and knowledge of a transaction do not establish the caller's identity.",
           "kind": "repair"
@@ -182,15 +182,15 @@
         {
           "id": "secrets",
           "text": "Give the caller a password to confirm who I am",
-          "feedback": "Keep passwords and codes private. If you have already shared a password in real life, change it straight away (and anywhere else you used it), sign out other devices, and contact your bank immediately if it was a banking or payment account. Use the provider's official help if you are locked out.",
+          "feedback": "Don't give a caller a password or a code. If you've really shared a banking password, a payment code or card details, call your bank now on the number on your card. For any other account, use a device you trust. Change the password there and anywhere else you used it, then sign out other devices. If someone close to you may be watching your accounts, get advice first, because changes could show them that you know. If you're locked out, use the provider's own help page.",
           "nextNodeId": "reroute",
           "rationale": "A private credential cannot establish who is on the other end.",
           "kind": "repair"
         },
         {
           "id": "official",
-          "text": "Use the original provider or official reporting route",
-          "feedback": "You can leave the pitch unanswered and reach the relevant organisation independently.",
+          "text": "End the call and contact my bank or payment provider myself",
+          "feedback": "Yes. Use your bank's own app, or the number on your card. Ignore any number or link the caller gives you.",
           "nextNodeId": "next",
           "rationale": "The original provider and the official reporting service have routes separate from the caller.",
           "kind": "preferred"
@@ -210,12 +210,12 @@
     },
     {
       "id": "next",
-      "prompt": "The original payment provider is available through a known route. The caller is still asking for a response.",
+      "prompt": "You've ended the call and found your payment provider's own number. The caller rings again and wants an answer. What do you do?",
       "choices": [
         {
           "id": "report",
-          "text": "Use the applicable official fraud reporting route",
-          "feedback": "If money or account access is at risk, contact your bank or payment provider first, straight away, using a number you trust. Then report the fraud to Report Fraud on 0300 123 2040 (England, Wales and Northern Ireland) or Police Scotland on 101 (Scotland).",
+          "text": "Report the fraud",
+          "feedback": "Reporting helps. If money or account details may be at risk, contact your bank or payment provider first, straight away. Then report it to Report Fraud on 0300 123 2040 (England, Wales and Northern Ireland) or Police Scotland on 101 (Scotland). In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going.",
           "nextNodeId": "help",
           "rationale": "Provider action and reporting are separate.",
           "kind": "alternative"
@@ -224,9 +224,9 @@
           "id": "next-call-back",
           "text": "Call back the number the caller gives.",
           "kind": "repair",
-          "nextNodeId": "help",
+          "nextNodeId": "contact-provider",
           "feedback": "That number came from the caller. Use your provider's own site, app or the number on your card.",
-          "rationale": "Added so the node has three or more plausible options."
+          "rationale": "The number came from the caller, so this path ends with the payment provider's own contact details."
         },
         {
           "id": "direct",
@@ -243,11 +243,11 @@
     },
     {
       "id": "reroute",
-      "prompt": "The fee and credentials are still private in this exercise. Which route could you choose now?",
+      "prompt": "In this story, nothing has been paid and no password has been shared. What could you do now?",
       "choices": [
         {
           "id": "route",
-          "text": "Find the official reporting route for my jurisdiction",
+          "text": "Find out where to report fraud where I live",
           "feedback": "In a real loss, contact your bank or payment provider first, straight away. Then use the official reporting guidance.",
           "nextNodeId": "help",
           "rationale": "Reporting is available even when the recovery offer has been abandoned.",
@@ -255,7 +255,7 @@
         },
         {
           "id": "provider",
-          "text": "Find the known payment provider route",
+          "text": "Find my payment provider's own contact details",
           "feedback": "Reach the payment provider through its own site, app or known number.",
           "nextNodeId": "complete",
           "rationale": "This route is independent of the unsolicited caller.",
@@ -265,9 +265,9 @@
           "id": "reroute-wait",
           "text": "Wait a few days to see if the caller stops.",
           "kind": "uncertain",
-          "nextNodeId": "help",
-          "feedback": "Waiting does not show whether money or details are at risk. Contact your provider through its known route if you are worried.",
-          "rationale": "Added so the node has three or more plausible options."
+          "nextNodeId": "contact-provider",
+          "feedback": "Don't wait to find out. If money or account details may be at risk, contact your bank or payment provider now, using its own app or the number on your card.",
+          "rationale": "Waiting can cost money, so this path ends with the payment provider's own contact details."
         }
       ],
       "outcome": null,
@@ -276,26 +276,35 @@
     },
     {
       "id": "complete",
-      "prompt": "Original provider chosen",
+      "prompt": "You went to your payment provider yourself",
       "choices": [],
       "outcome": "completed",
-      "feedback": "You kept the credentials private and chose a route independent of the pitch. Your plan: If someone offers to get my money back for a fee, then I stop and contact my payment provider through its own route. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "You chose to contact your payment provider yourself, not through the caller. They can explain what they can do about the payment. Keep passwords and codes to yourself. Your plan: If someone offers to get my money back for a fee, then I end the call and contact my bank or payment provider myself.",
       "assetIds": []
     },
     {
       "id": "help",
-      "prompt": "Official route chosen",
+      "prompt": "Bank first, then report it",
       "choices": [],
       "outcome": "stop-and-seek-help",
-      "feedback": "The exercise ends here. Use the source and help links for the relevant route if this resembles a real concern. Your plan: If someone offers to get my money back for a fee, then I stop and contact my payment provider through its own route. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "You chose to report it. If money or account details may be at risk, contact your bank or payment provider first. Then report the fraud. The end of this page says where. Your plan: If someone offers to get my money back for a fee, then I end the call and contact my bank or payment provider myself.",
+      "assetIds": []
+    },
+    {
+      "id": "contact-provider",
+      "prompt": "Contact your bank or payment provider now",
+      "choices": [],
+      "outcome": "stop-and-seek-help",
+      "feedback": "Don't use the caller's number, and don't wait to see what happens. If money or account details may be at risk, contact your bank or payment provider now. Use its own app or the number on your card. Then report the fraud. Your plan: If someone offers to get my money back for a fee, then I end the call and contact my bank or payment provider myself.",
       "assetIds": []
     }
   ],
   "exitNodeIds": [
+    "contact-provider",
     "complete",
     "help"
   ],
   "maxDepth": 2,
   "replay": "allowed",
-  "notice": "Fictional text-only practice. You can skip or stop. If the topic feels close to a real situation, use the official route instead of entering details."
+  "notice": "This is a made-up story. You can pause or stop at any time. If someone is really asking you to pay to get your money back, end the call. Don't pay, and don't share a password or a code. If you've already paid or shared bank details, call your bank now. The help near the top of this page says how."
 }

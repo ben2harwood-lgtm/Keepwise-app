@@ -29,8 +29,8 @@
         "limits": [
           "Fictional album and fake viewer labels. No real links or sharing changes.",
           "Aim: after this, you can predict how a switch from named people to anyone with the link affects a forwarded copy of the album link.",
-          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
-          "Talk questions: Who could open the album after the change? Who decides in your home about shared albums? Say your plan aloud to someone."
+          "Adult or facilitator note: if a choice goes wrong, say 'That's a tempting one. What would you look at next?' Keep it light and short. Nobody has to read aloud. Stop if it feels like a real situation or someone is upset, and use the help near the top of this page.",
+          "Talk questions: Who could open the album after the change? In this story, who can change the sharing setting? How would you put your plan in your own words, aloud or in your head?"
         ]
       }
     ],
@@ -144,7 +144,7 @@
         {
           "id": "keep-named",
           "text": "Keep access named-only for one viewer. Leave real access untested.",
-          "feedback": "That meets the intended audience in the exercise and correctly limits the observation.",
+          "feedback": "That keeps the album to the one person it was meant for. If the setting changed to anyone with the link, B could open a forwarded link. Nobody has tested a real album here.",
           "nextNodeId": "complete",
           "rationale": "Keeping the scope is a valid alternative when there is no reason to widen it.",
           "kind": "alternative"
@@ -167,7 +167,7 @@
       "prompt": "Audience preview complete",
       "choices": [],
       "outcome": "completed",
-      "feedback": "You recorded a prediction from the fictional rule. Any real sharing decision stays with the owner. Your plan: If I change who can open an album, then I think about who could forward the link before I switch it. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "If only A is allowed in, passing on the link doesn't let B in. If anyone with the link can open it, B can too. Before you share real pictures, check that the people in them are happy with who could see them. If you've already shared one too widely, turn the link off in its settings, unless that could put you at risk. People may still have copies. Your plan: If I share an album, then I check who can open it and who can pass it on. If it's for certain people only, I keep link sharing off.",
       "assetIds": []
     },
     {
@@ -175,7 +175,7 @@
       "prompt": "Live access remains unknown",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "A preview cannot establish who opened an album or what copies already exist. Your plan: If I change who can open an album, then I think about who could forward the link before I switch it. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "A preview can't show who has opened an album or what copies exist. Check the real service's sharing settings before you change anything. If you've already shared one too widely, turn the link off in its settings, unless that could put you at risk. People may still have copies. Your plan: If I share an album, then I check who can open it and who can pass it on. If it's for certain people only, I keep link sharing off.",
       "assetIds": []
     }
   ],

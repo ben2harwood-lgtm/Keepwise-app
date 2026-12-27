@@ -29,8 +29,8 @@
         "limits": [
           "Inert shop with made-up bundles and a described urgency cue. No real offer or payment.",
           "Aim: after this, you can calculate a fictional shop's ordinary-currency commitment and choose whether to proceed in the rehearsal.",
-          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
-          "Talk questions: How did you work out the least you could spend? What does a countdown clock want you to do? Say your plan aloud to someone."
+          "Adult or facilitator note: if a choice goes wrong, say 'That's a tempting one. What would you look at next?' Keep it light and short. Nobody has to read aloud. Stop if it feels like a real situation or someone is upset, and use the help near the top of this page.",
+          "Talk questions: How did you work out the least you could spend? What does a countdown clock want you to do? How would you put your plan in your own words, aloud or in your head?"
         ]
       }
     ],
@@ -134,7 +134,7 @@
         {
           "id": "stop-comparison",
           "text": "I would stop if the shop left out a fee or pack rule.",
-          "feedback": "That is a sound boundary. The exercise states no fees. Use an unknown amount if a real rule is missing.",
+          "feedback": "Good place to stop. If a real shop leaves out a fee or a rule, don't pay until it's clear. This made-up shop has no fees, so the least you could pay is £7.",
           "nextNodeId": "unclear",
           "rationale": "A complete total depends on all required costs and rules.",
           "kind": "uncertain"
@@ -174,10 +174,10 @@
         },
         {
           "id": "use-rule",
-          "text": "Pause and use the agreed approval or spending rule.",
-          "feedback": "You can ask for the usual approval with the cash amount in view. The clock does not change the total.",
+          "text": "Pause and check it against my own spending limit.",
+          "feedback": "The clock doesn't change the total. Check your own limit. If it's shared money, use a rule you both agreed freely.",
           "nextNodeId": "done",
-          "rationale": "A decision can follow an existing agreement.",
+          "rationale": "A decision can follow the reader's own limit.",
           "kind": "preferred"
         },
         {
@@ -185,7 +185,7 @@
           "text": "Buy before the clock runs out.",
           "kind": "repair",
           "nextNodeId": "unclear",
-          "feedback": "The clock does not change the total. Pause, and use your household's rule before you spend.",
+          "feedback": "The clock doesn't change the total. The cheapest option is still £7. Pause, and decide whether you want to spend it at all.",
           "rationale": "Added so the node has three or more plausible options."
         }
       ],
@@ -198,15 +198,15 @@
       "prompt": "Finish the shop rehearsal",
       "choices": [],
       "outcome": "completed",
-      "feedback": "The stated minimum outlay is £7 and the leftover balance is 100 coins. This exercise made no purchase. Your plan: If a shop shows a countdown clock, then I work out the total in pounds and check the household rule before I spend. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "The least you could spend is £7. That would leave 100 coins after the pass. You haven't spent anything here. Your plan: If a shop shows a countdown clock, then I work out the total in pounds and check my own limit before I decide.",
       "assetIds": []
     },
     {
       "id": "unclear",
-      "prompt": "Leave the full amount open",
+      "prompt": "Pause before you pay",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "Before any real commitment, resolve missing fees or pack rules through the shop that takes payment. Your plan: If a shop shows a countdown clock, then I work out the total in pounds and check the household rule before I spend. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "Here, the cheapest option costs £7, and the clock doesn't change that. If a real price or rule is missing, don't pay until the shop makes it clear. You can always say no. Your plan: If a shop shows a countdown clock, then I work out the total in pounds and check my own limit before I decide.",
       "assetIds": []
     }
   ],
