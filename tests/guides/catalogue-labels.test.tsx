@@ -168,7 +168,7 @@ describe("catalogue evidence labels", () => {
   it("keeps Twitch's label announcement separate from current settings help", () => {
     const guide = getGuide("twitch-settings")!;
     expect(guide.body).not.toMatch(/current help linked|filters are on automatically/i);
-    expect(guide.body).toContain("check which filters are on");
+    expect(guide.body).toContain("Check which labels are hidden");
   });
 
   it("keeps the indexed Steam FAQ as maker help and dates it once it was read (21 Dec, real browser)", async () => {
