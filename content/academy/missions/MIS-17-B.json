@@ -12,8 +12,8 @@
       "mis-17-b-objective"
     ],
     "behaviours": [
-      "Choose a private review task and optional reminder, preserving the exact stage reached.",
-      "Tell a named person an if-then plan at a set time."
+      "Work out what you’d need to check before a free trial ends.",
+      "Make an if-then plan, which can stay private."
     ],
     "prerequisites": [],
     "expectedTime": null,
@@ -29,8 +29,8 @@
         "region": "GB",
         "limits": [
           "Adult-controlled planning rehearsal. No subscription request or change.",
-          "Adult or facilitator note: if someone gets stuck, say 'Many people find this step hard. What would you look at next?' Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.",
-          "Talk questions: Which route bills the trial? What stage did you reach, and what is still open?"
+          "Adult or facilitator note: Take your time. Ask “What would I look at next?” You can use paper, talk it through or stop. Stop if it feels like a real situation, or if anyone is upset.",
+          "Talk questions: Who bills the trial? What do you still need to find out?"
         ]
       }
     ],
@@ -91,32 +91,49 @@
       "deletion": "Keep the rehearsal in this session. Discard your paper notes or delete any sample copy you chose to keep when finished.",
       "caching": "none"
     },
-    "helpRoutes": []
+    "helpRoutes": [
+      {
+        "id": "help-17-google-play-subscriptions",
+        "url": "https://support.google.com/googleplay/answer/7018481?hl=en-GB",
+        "locale": "en-GB",
+        "checkedDate": "2026-12-07",
+        "conditions": "Google Play: how to see or cancel a subscription.",
+        "free": true
+      },
+      {
+        "id": "help-17-apple-subscriptions",
+        "url": "https://support.apple.com/en-gb/118428",
+        "locale": "en-GB",
+        "checkedDate": "2026-12-22",
+        "conditions": "Apple: how to see or cancel a subscription. If you don’t want a trial to renew, Apple says to cancel at least 24 hours before it ends.",
+        "free": true
+      }
+    ]
   },
   "actionId": "KW120",
   "steps": [
     {
       "id": "pick-review",
-      "instruction": "Choose the fictional ‘Drawing trial’. Its sample receipt says Google Play and gives no renewal date. Set your task to ‘Check the renewal date and billing route’.",
+      "instruction": "Use the made-up ‘Drawing trial’. Its receipt says Google Play and gives no renewal date. So your first job is to find the date you’d start paying and the last day you can cancel.",
       "alternative": null
     },
     {
       "id": "record-stage",
-      "instruction": "Use official provider help to identify the route, or leave it uncertain if the billing evidence is missing. Write ‘route found’ in your own note only when you can identify it. Any stages beyond that stay open.",
+      "instruction": "Who bills you? In this example, the receipt says Google Play, so that’s where you’d check. For a real trial, look at your own receipt. If it doesn’t say, leave it as ‘not sure yet’ and find out soon. To stop a trial, you have to cancel with whoever bills you, then check that it says cancelled. Deleting an app may not cancel it.",
       "alternative": null
     },
     {
       "id": "choose-reminder",
-      "instruction": "Optionally choose a date you would review the task and write it in a private diary. Keep the label general, such as ‘Review renewal’.",
-      "alternative": "Leave the reminder blank and do the rehearsal now if that suits you."
+      "instruction": "The example gives no date, so you can’t pick a good reminder day yet. With a real trial, find the last day to cancel first. If you’d like a reminder, choose a day well before that. Keep the label general, such as ‘Review renewal’. A reminder doesn’t cancel anything.",
+      "alternative": "You don’t need a reminder. For a real trial, you can check the dates on the day you start."
     },
     {
       "id": "if-then-plan",
-      "instruction": "Make a real plan. Pick one person: another adult in your home, or a friend who also has trials. Say their name aloud; do not write it down. Pick one time: on the reminder date you pick, before the trial ends. Tell them your plan: “If I start a free trial, then I check who bills me and look for a confirmed cancellation.” Then ask them to say it back to you.",
-      "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
+      "instruction": "Make a plan for yourself: “If I start a free trial, then I check that day who bills me, when I’d start paying and the last day to cancel”. Say it, write it or keep it in your head. You don’t have to tell anyone.",
+      "alternative": null
     }
   ],
-  "expectedOutput": "A private review task with a billing route or an unknown, the current stage and an optional reminder. One if-then plan told to a named person at a set time.",
+  "expectedOutput": "A note of who bills you, which dates you still need to find, and a reminder if you want one. And a plan you can keep to yourself.",
   "safeStop": "End after planning the check. If an official page asks you to sign in or change anything, stop for this exercise.",
   "evidence": "read-reflect",
   "checkId": null,
