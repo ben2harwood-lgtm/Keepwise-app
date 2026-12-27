@@ -18,16 +18,23 @@ function checkedCopy(choices: FirstPhoneChoices | null): FirstPhoneChoices | nul
   return { ...checked, apps: [...checked.apps] };
 }
 
-function clearStoredKey(): boolean {
-  if (typeof window === "undefined") return true;
-  try {
-    window.localStorage.removeItem(STORAGE_KEY);
-    storageClearFailed = false;
-    return true;
-  } catch {
-    storageClearFailed = true;
-    return false;
-  }
+/** Removes the saved record and looks again: "gone" only when the browser shows nothing there. */
+function clearStoredKey(): "gone" | "kept" | "unconfirmed" {
+  if (typeof window === "undefined") return "gone";
+  const before = storageClearFailed;
+  try { window.localStorage.removeItem(STORAGE_KEY); } catch { /* Looking again decides. */ }
+  let remaining: string | null;
+  try { remaining = window.localStorage.getItem(STORAGE_KEY); } catch { storageClearFailed = true; return "unconfirmed"; }
+  if (remaining === null) { storageClearFailed = false; return "gone"; }
+  // An old auto-save is never shown, but it is still on this device.
+  if (isOldAutoSave(remaining)) { storageClearFailed = true; return "unconfirmed"; }
+  // The kept record is still on disk and still readable. Do not pretend it was withdrawn.
+  storageClearFailed = before;
+  return "kept";
+}
+
+function isOldAutoSave(stored: string): boolean {
+  try { return stored.length <= MAX_ANSWERS_FILE_CHARS && parseChoices(JSON.parse(stored)) !== null; } catch { return false; }
 }
 
 export function readAnswers() {
@@ -77,17 +84,25 @@ export function keptOnDevice(): boolean {
   try { return readStored() !== null; } catch { return false; }
 }
 
+/** Something may be saved here that can't be read, so it must never be treated as nothing (Astra R10 J01-2). */
+export function savedUnreadable(): boolean {
+  if (typeof window === "undefined") return false;
+  try { readStored(); return window.localStorage.getItem(STORAGE_KEY) !== null && !keptOnDevice(); } catch { return true; }
+}
+
 /**
  * Called after a household restore, a clear or a sign-out. By default it also removes any saved record, so none can
  * come back. A restore passes keepStored: the file holds no Keep tick, so its answers last for this tab only, and the
  * answers this device was keeping stay until the parent's own Keep tick replaces them (practice check A08 F3).
+ * Throws when a record it was asked to remove may still be there.
  */
 export function restoreTemporaryAnswers(choices: FirstPhoneChoices | null, { keepStored = false } = {}) {
   const next = checkedCopy(choices);
-  if (!keepStored) clearStoredKey();
+  const cleared = keepStored ? "gone" : clearStoredKey();
   keptBeside = keepStored && next !== null && keptOnDevice();
   saveFailed = false;
   temporary = next;
+  if (cleared !== "gone") throw new Error("Could not confirm that saved choices were cleared");
 }
 
 /**
@@ -104,41 +119,35 @@ export function setAnswers(choices: FirstPhoneChoices | null, keep = false) {
     return;
   }
   const next = checkedCopy(choices);
-  const previousClearFailed = storageClearFailed;
-  let unconfirmed = false;
-  if (!clearStoredKey()) {
-    let remaining: string | null = null;
-    try { remaining = window.localStorage.getItem(STORAGE_KEY); } catch { unconfirmed = true; }
-    let legacy = false;
-    try {
-      legacy = remaining !== null && remaining.length <= MAX_ANSWERS_FILE_CHARS && parseChoices(JSON.parse(remaining)) !== null;
-    } catch { /* a corrupt record counts as still stored */ }
-    // An old auto-save is already hidden, so it does not block saving temporary answers.
-    if (remaining !== null && !legacy) {
-      // The kept record is still on disk and still readable. Do not pretend it was withdrawn.
-      storageClearFailed = previousClearFailed;
-      throw new Error("Could not clear saved choices");
-    }
-  }
+  const cleared = clearStoredKey();
+  if (cleared === "kept") throw new Error("Could not clear saved choices");
   keptBeside = saveFailed = false;
   temporary = next;
-  if (unconfirmed) throw new Error("Could not confirm that saved choices were cleared");
+  if (cleared === "unconfirmed") throw new Error("Could not confirm that saved choices were cleared");
 }
 
-/** Answers from a loaded file, for this tab only. Answers this device is keeping stay (Astra A05 J03-9). */
+/**
+ * Answers for this tab only. Whatever this device has saved stays as it is (Astra A05 J03-9). Throws when something is
+ * saved that can't be read, so the parent is told; the answers still last for this tab.
+ */
 export function setTabAnswers(choices: FirstPhoneChoices) {
-  if (keptOnDevice()) restoreTemporaryAnswers(choices, { keepStored: true });
-  else setAnswers(choices);
+  const unreadable = savedUnreadable();
+  restoreTemporaryAnswers(choices, { keepStored: true });
+  if (unreadable) throw new Error("Could not read saved choices");
 }
 
-/** Changed answers. The parent's Keep tick stands until they untick it, so they replace the kept ones when it is ticked. */
+/**
+ * Changed answers. Answers this device keeps are replaced only when they are the ones being changed. Answers that came
+ * from a file, or whose Keep box was never ticked, stay in this tab, whatever is edited afterwards: only the parent's
+ * own Keep tick saves them (Astra R10 J01-1).
+ */
 export function changeAnswers(choices: FirstPhoneChoices) {
-  if (!keptOnDevice()) return setAnswers(choices);
-  if (temporary && !keptBeside) {
-    // Another tab kept other answers. The box was never ticked for these.
+  if (temporary && !saveFailed) {
     temporary = checkedCopy(choices);
+    keptBeside = keptBeside && keptOnDevice();
     return;
   }
+  if (!keptOnDevice()) return setTabAnswers(choices);
   try { setAnswers(choices, true); } catch {
     setTabAnswers(choices);
     saveFailed = true;

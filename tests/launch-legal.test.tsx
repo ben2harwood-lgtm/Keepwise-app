@@ -584,9 +584,9 @@ describe("companies nobody has checked", () => {
     vi.resetModules();
     const { PRIVACY_VERIFICATION: record } = await import("../lib/privacy-verification");
     const later = { transfers: { ...record.transfers }, emailSenderRetentionDays: record.emailSenderRetentionDays,
-      databaseBackupDays: record.databaseBackupDays, accountRetention: record.accountRetention, paymentRecordRetention: record.paymentRecordRetention };
+      databaseBackupDays: record.databaseBackupDays, accountRetention: record.accountRetention, accountRetentionRunOn: record.accountRetentionRunOn, paymentRecordRetention: record.paymentRecordRetention };
     try {
-      Object.assign(record, { emailSenderRetentionDays: null, databaseBackupDays: null, accountRetention: null, paymentRecordRetention: null,
+      Object.assign(record, { emailSenderRetentionDays: null, databaseBackupDays: null, accountRetention: null, accountRetentionRunOn: null, paymentRecordRetention: null,
         transfers: { ...record.transfers, databaseAndSignIn: null, emailSender: null, stripe: null } });
       expect((await notices()).privacy).toContain("Draft. We are still checking");
       vi.stubEnv("KEEPWISE_RELEASE", "r0");

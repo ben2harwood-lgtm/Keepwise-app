@@ -39,7 +39,8 @@ export function dueJobs(now, { retention = false } = {}) {
   if (hour >= 20) {
     jobs.push({ name: "renewals", path: "/api/ops/notices", body: { mode: "send", only: "renewals", batch: BATCH } });
   }
-  if (retention && hour === 3 && minute < 5) jobs.push({ name: "retention", path: "/api/ops/retention", body: { mode: "erase" } });
+  // Four times a day, so one failed run never breaks a time limit in the privacy notice (kws_short_retention.sql).
+  if (retention && hour % 6 === 3 && minute < 5) jobs.push({ name: "retention", path: "/api/ops/retention", body: { mode: "erase" } });
   return jobs;
 }
 

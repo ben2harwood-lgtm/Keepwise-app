@@ -126,6 +126,8 @@ describe("actual existing storage contracts", () => {
   });
   it("removes temporary first-phone answers on household clear or replacement", () => {
     setAnswers(filled().choices);
+    // Making sure the old record has gone looks at storage once; reading the answers doesn't.
+    vi.mocked(storage.getItem).mockClear();
     expect(readAnswers()).toEqual(filled().choices);
     expect(readBackup(schema).choices).toEqual(filled().choices);
     expect(storage.getItem).not.toHaveBeenCalledWith(STORAGE_KEY);

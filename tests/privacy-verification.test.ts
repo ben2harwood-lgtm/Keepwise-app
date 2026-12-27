@@ -16,7 +16,7 @@ describe("privacy verification record", () => {
     const empty = { ...PRIVACY_VERIFICATION };
     const noAccounts = { accountsCheckedOn: null, accountsCheckedBy: null }, noPayments = { paymentsCheckedOn: null, paymentsCheckedBy: null };
     const site: PrivacyVerification = { ...full, ...noAccounts, ...noPayments, agreements: { ...full.agreements, databaseAndSignIn: null, emailSender: null, stripe: null }, transfers: { ...full.transfers, databaseAndSignIn: null, emailSender: null, stripe: null },
-      emailSenderRetentionDays: null, databaseProject: null, signInEmailRoute: null, databaseBackupDays: null, databaseLogDays: null, accountRetention: null, paymentRecordRetention: null, stripeWords: null };
+      emailSenderRetentionDays: null, databaseProject: null, signInEmailRoute: null, databaseBackupDays: null, databaseLogDays: null, accountRetention: null, accountRetentionRunOn: null, paymentRecordRetention: null, stripeWords: null };
     const accounts: PrivacyVerification = { ...full, ...noPayments, agreements: { ...full.agreements, stripe: null }, transfers: { ...full.transfers, stripe: null }, paymentRecordRetention: null, stripeWords: null };
     const state = (record: PrivacyVerification) => (["site", "accounts", "payments"] as const).map(scope => verificationComplete(record, scope));
     expect(state(empty)).toEqual([false, false, false]);
@@ -64,6 +64,14 @@ describe("evidence that proves nothing (outside check A16, J01-3)", () => {
     expect(site({ supportEmailRetention: "The monthly Zoho clear-out was never run on our inbox" })).toBe(false);
     const accounts = (patch: object) => verificationComplete({ ...full, ...patch }, "accounts");
     expect(accounts({ accountRetention: "The daily deletion job is switched off on our account" })).toBe(false);
+    for (const word of ["is disabled", "has stopped", "ran as a dry run", "failed on its last run", "didn't run"]) {
+      expect(accounts({ accountRetention: `On project abcdefghijklmnopqrst the daily deletion job ${word}` })).toBe(false);
+    }
+    // Another project's run, no run, an old one or one after the checks proves nothing (Astra R10 J01-9).
+    expect(accounts({ accountRetention: "The daily deletion job ran on our test project and removed an account" })).toBe(false);
+    const day = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString().slice(0, 10);
+    for (const accountRetentionRunOn of [null, "yes", day(20), day(0)]) expect(accounts({ accountRetentionRunOn })).toBe(false);
+    expect(accounts({ accountRetentionRunOn: day(3) })).toBe(true);
     expect(accounts({ transfers: { ...full.transfers, databaseAndSignIn: "Supabase project region is Frankfurt, agreement saved" } })).toBe(false);
     // Logs that are switched off are exactly what this one has to prove.
     expect(site({ cloudflareLogsOff: "Cloudflare logs and exports are switched off on our account" })).toBe(true);

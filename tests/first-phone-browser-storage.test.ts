@@ -72,11 +72,13 @@ describe("first-phone answers in this browser", () => {
     expect(b.readAnswers()).not.toBeNull();
   });
 
-  it("still saves temporary answers when only an old auto-save cannot be removed", async () => {
+  it("still saves temporary answers when an old auto-save cannot be removed, and says it may still be here (R10 J01-3)", async () => {
     const b = await import("../lib/first-phone/browser");
     data.set(STORAGE_KEY, legacy);
     failRemove = true;
-    expect(() => b.setAnswers(a, false)).not.toThrow();
+    expect(() => b.setAnswers(a, false)).toThrow("Could not confirm");
+    expect(() => b.restoreTemporaryAnswers(a)).toThrow("Could not confirm");
+    expect(data.get(STORAGE_KEY)).toBe(legacy);
     expect(b.readAnswers()).toMatchObject({ ageBand: "11-12" });
   });
 
@@ -110,9 +112,42 @@ describe("first-phone answers in this browser", () => {
     const reloaded = await import("../lib/first-phone/browser");
     expect(reloaded.readAnswers()).toEqual(kept);
     expect(reloaded.answersKept()).toBe(true);
+    // Editing the file's answers doesn't save them either: only the parent's own Keep tick does (R10 J01-1).
+    reloaded.setTabAnswers(a);
+    reloaded.changeAnswers({ ...(a as object), apps: ["roblox"] } as never);
+    reloaded.changeAnswers({ ...(a as object), apps: [] } as never);
+    expect(reloaded.readAnswers()).toMatchObject({ ageBand: "11-12", apps: [] });
+    expect(reloaded.besideKept()).toBe("file");
+    expect(JSON.parse(data.get(STORAGE_KEY)!).choices).toEqual(kept);
     // Clearing removes both.
     reloaded.setTabAnswers(a);
     reloaded.setAnswers(null);
     expect(data.has(STORAGE_KEY)).toBe(false);
+  });
+
+  it("leaves a saved record it can't read alone when a file is loaded or answers change (R10 J01-2)", async () => {
+    const b = await import("../lib/first-phone/browser");
+    const record = JSON.stringify({ keep: true, choices: a });
+    for (const [saved, blocked] of [[record, true], ["{broken", false]] as const) for (const set of [b.setTabAnswers, b.changeAnswers]) {
+      data.set(STORAGE_KEY, saved); failGet = blocked;
+      b.restoreTemporaryAnswers(null, { keepStored: true });
+      expect(b.savedUnreadable()).toBe(true);
+      expect(() => set({ ...(a as object), apps: [] } as never)).toThrow("Could not read saved choices");
+      expect(b.readAnswers()).toMatchObject({ apps: [] });
+      expect(data.get(STORAGE_KEY)).toBe(saved);
+      failGet = false;
+    }
+    // The parent's own clear still removes it.
+    b.setAnswers(null);
+    expect(data.has(STORAGE_KEY)).toBe(false);
+    expect(b.savedUnreadable()).toBe(false);
+  });
+
+  it("never reports a removal that silently did nothing", async () => {
+    const b = await import("../lib/first-phone/browser");
+    b.setAnswers(a, true);
+    window.localStorage.removeItem = () => {};
+    expect(() => b.setAnswers(null)).toThrow("Could not clear saved choices");
+    expect(() => b.restoreTemporaryAnswers(null)).toThrow();
   });
 });

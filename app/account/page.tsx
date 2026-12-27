@@ -72,7 +72,7 @@ function Membership({ sub, state, progress, canUpgrade, queued, storeApp, paymen
         <button className="button button-primary" type="submit">Pay with another card</button></form>
     </>}
     {state.kind === "past_due" && !queued && !storeApp && !payments && claimSignedOff("CLM-400-081") &&
-      <p>Payments are currently closed. You can still cancel your membership.</p>}
+      <p>You can’t make a payment on this page right now. Stripe may still try to take the renewal payment again. You can still cancel your membership.</p>}
     {state.kind === "past_due" && <>
       <p>{state.message} Choose “End now” to end your membership straight away and cancel the unpaid renewal.</p>
       <form action="/api/account/membership" method="post"><input type="hidden" name="action" value="end-now" />
@@ -205,7 +205,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   if (membership) purchases = purchases.filter(p => p.id !== membership.intentId && !past.some(sub => sub.intentId === p.id));
   const accessNote = state.source === "covered" || (!membership && state.kind !== "refunded") ? state.message : null;
   // Beside both buttons, because either one clears this browser. Hidden until the register has it signed off.
-  const clearsHere = claimSignedOff("CLM-400-010") && <p>Signing out here normally clears the plans and progress linked to your account in this browser. Answers saved before signing in may still be here. If clearing fails, use this browser’s site-data settings. To keep your plans, first download a copy under “Saved plans and progress on this browser”. The first-phone answers file doesn’t include your progress. On a shared device, a download may not be safe either.</p>;
+  const clearsHere = claimSignedOff("CLM-400-010") && <p>Signing out here normally clears the plans and progress linked to your account in this browser. Answers saved before signing in may still be here. If clearing fails, use this browser’s site-data settings. To keep your plans, first download a copy under “Saved plans and progress on this browser”. For your first-phone plan, choose “Download my answers” on its page. That file makes the plan again, but not your ticks. On a shared device, a download may not be safe either.</p>;
   return <><SiteHeader /><main className={`kw-backdrop ${styles.screen}`} data-membership-state={unavailable ? undefined : state.kind}>
   <div className="container narrow">
     <div className={`kw-glass kw-glass--tinted ${styles.intro}`}>
@@ -287,9 +287,8 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
       <h3>Account download</h3>
       <p><AppSaveLink href="/api/account/export" name="account-purchases.json" type="application/json">Download account and purchase details</AppSaveLink> (JSON). The file includes your email, purchases, subscriptions, invoice payments and refunds. Amounts are in pence. If you have used a Founding Families invitation, it also includes your free-year record.</p>
       <h3>Saved plans and progress on this browser</h3>
-      {/* Once the fuller words beside the buttons are signed off, this shorter promise goes (outside check A16, J01-17). */}
-      {clearsHere ? <p>While you’re signed in, anyone using this browser can see your saved plans and progress. Remove downloaded copies separately.</p>
-        : <p>While you’re signed in, anyone using this browser can see your saved plans and progress. Signing out clears them from this browser, so download a copy first if you want to keep them. Remove downloaded copies separately.</p>}
+      {/* Never a promise that signing out clears everything (Astra R10 J01-4). The words beside the buttons say what it does. */}
+      {claimSignedOff("CLM-400-090") && <p>While you’re signed in, anyone using this browser can see your saved plans and progress. Remove downloaded copies separately.</p>}
       <p>Your household answers and plan stay in your browser. <Link prefetch={false} href="/plan">Open your plan</Link> to download or clear your answers.{session.user.isCurrent && <> Download your household map from <Link prefetch={false} href="/library/household">Household</Link>.</>} Keep a copy before clearing browser data. On a shared browser, check whose answers are saved before downloading or clearing them.</p>
       <BrowserPrivacy />
       <h3>Account correction or deletion</h3>
@@ -302,7 +301,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
       {clearsHere}
       <form action="/auth/sign-out" method="post"><button className="button button-secondary">Sign out</button></form>
       <h3>Lost a phone, or signed in on a shared one?</h3>
-      {claimSignedOff("CLM-400-070") && <p>This ends your sign-ins on every phone, tablet and computer, including this one. Other devices may still show an open page until they check again. It can’t remove plans saved on your other devices.</p>}
+      {claimSignedOff("CLM-400-070") && <p>This ends your sign-ins on all devices, including this one. Other open pages, even on this device, may still show your information until they check again. It can’t remove plans saved in other browsers, profiles or devices.</p>}
       {appOfflineEnabled() && <p>{OFFLINE_NOTICE.everywhere.wording}</p>}
       {clearsHere}
       <form action="/auth/sign-out-everywhere" method="post"><button className="button button-secondary">Sign out everywhere</button></form>

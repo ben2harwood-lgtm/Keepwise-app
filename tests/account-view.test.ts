@@ -199,7 +199,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     expect(renderToStaticMarkup(await AccountPage({}))).not.toContain("We could not sign you out everywhere");
   });
   it("warns beside every sign-out button that this browser is cleared, once the words are signed off", async () => {
-    const line = "Signing out here normally clears the plans and progress linked to your account in this browser. Answers saved before signing in may still be here. If clearing fails, use this browser’s site-data settings. To keep your plans, first download a copy under “Saved plans and progress on this browser”. The first-phone answers file doesn’t include your progress. On a shared device, a download may not be safe either.";
+    const line = "Signing out here normally clears the plans and progress linked to your account in this browser. Answers saved before signing in may still be here. If clearing fails, use this browser’s site-data settings. To keep your plans, first download a copy under “Saved plans and progress on this browser”. For your first-phone plan, choose “Download my answers” on its page. That file makes the plan again, but not your ticks. On a shared device, a download may not be safe either.";
     const signed = vi.spyOn(trust, "claimSignedOff").mockReturnValue(false);
     expect(renderToStaticMarkup(await AccountPage({}))).not.toContain(line);
     signed.mockReturnValue(true);
@@ -212,9 +212,9 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
   it("identifies the signed-in adult and explains what sign-out leaves on a shared browser", async () => {
     const html = await account();
     expect(html).toContain(`Signed in as ${member.email}.`);
-    expect(html).toContain("Signing out clears them from this browser");
-    expect(html).toContain("anyone using this browser can see your saved plans and progress.");
-    expect(html).toContain("Remove downloaded copies separately.");
+    // Never an unconditional promise that signing out clears everything (Astra R10 J01-4).
+    expect(html).not.toContain("Signing out clears them from this browser");
+    expect(html.includes("anyone using this browser can see your saved plans and progress.")).toBe(claimSignedOff("CLM-400-090"));
   });
   it("withholds a renewal quote when invoices disagree, without hiding the original receipt", async () => {
     const first = sub().payments[0];
@@ -1038,7 +1038,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     // With payments closed there is nothing to pay with, and ending or cancelling stays open.
     const closed = await account();
     expect(closed).not.toContain('value="pay"'); expect(closed).toContain('value="end-now"');
-    expect(closed.includes("Payments are currently closed.")).toBe(claimSignedOff("CLM-400-081"));
+    expect(closed.includes("You can’t make a payment on this page right now.")).toBe(claimSignedOff("CLM-400-081"));
     openTestPayments();
     vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ status: "past_due", cancelAtPeriodEnd }));
     const html = await account();

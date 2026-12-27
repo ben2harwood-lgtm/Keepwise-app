@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { BuyBox } from "./BuyBox";
-import { answersKept, besideKept, keptOnDevice, readAnswers, setAnswers, setTabAnswers } from "../lib/first-phone/browser";
+import { answersKept, besideKept, keptOnDevice, readAnswers, savedUnreadable, setAnswers, setTabAnswers } from "../lib/first-phone/browser";
 import { DEVICE_ONLY_LINE, STORAGE_PROBLEM } from "./FirstPhoneQuestions";
 import {
   assemblePlan,
@@ -269,7 +269,9 @@ export function FirstPhonePlanView({
   );
 }
 
-export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote, notice = null, sales }: {
+export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote, removeProblem, notice = null, sales }: {
+  /** Said when saved answers may still be here after the parent unticked Keep or cleared them. Null until approved. */
+  removeProblem?: string | null;
   storedNote?: React.ReactNode;
   keepNote?: React.ReactNode;
   children?: React.ReactNode;
@@ -300,6 +302,7 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote
     setKept(answersKept() || beside !== null);
     setStored(beside === "file");
     if (beside) setMessage(beside === "file" ? LOADED_MESSAGE : STORAGE_PROBLEM);
+    else if (savedUnreadable()) setMessage(STORAGE_PROBLEM);
     setPlan(assemblePlan(facts, saved, todayLocal()));
   }, [facts]);
 
@@ -336,7 +339,7 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote
       setStored(false);
       setMessage(null);
     } catch {
-      setMessage(STORAGE_PROBLEM);
+      setMessage(keep ? STORAGE_PROBLEM : removeProblem || STORAGE_PROBLEM);
     }
   }
 
@@ -344,7 +347,7 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote
     try {
       setAnswers(null);
     } catch {
-      setMessage(STORAGE_PROBLEM);
+      setMessage(removeProblem || STORAGE_PROBLEM);
       return;
     }
     window.location.assign("/start");

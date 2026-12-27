@@ -2212,11 +2212,9 @@
       ],
       "kind": "privacy",
       "evidence": "components/household/BrowserBoundary.tsx and lib/household/browser-privacy.ts clear the saved choices once sign-out finishes. Checked in a browser on 21 December 2026. tests/account-view.test.ts checks the line.",
-      "scope": "Saved work in the same browser profile and copies downloaded by the adult. Shared-browser isolation still needs a two-adult walk.",
+      "scope": "Saved work in the same browser profile and copies downloaded by the adult. Withdrawn 27 December 2026: clearing on sign-out isn’t certain (Astra R10 J01-4). CLM-400-010 and CLM-400-090 replace it.",
       "owner": "Team 2 Money, account and legal",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "withdrawWhen": "Sign-out stops clearing saved work, or the browser stores it separately for each adult."
     },
     {
@@ -49532,7 +49530,7 @@
     },
     {
       "id": "CLM-400-010",
-      "wording": "Signing out here normally clears the plans and progress linked to your account in this browser. Answers saved before signing in may still be here. If clearing fails, use this browser’s site-data settings. To keep your plans, first download a copy under “Saved plans and progress on this browser”. The first-phone answers file doesn’t include your progress. On a shared device, a download may not be safe either.",
+      "wording": "Signing out here normally clears the plans and progress linked to your account in this browser. Answers saved before signing in may still be here. If clearing fails, use this browser’s site-data settings. To keep your plans, first download a copy under “Saved plans and progress on this browser”. For your first-phone plan, choose “Download my answers” on its page. That file makes the plan again, but not your ticks. On a shared device, a download may not be safe either.",
       "sources": ["app/account/page.tsx"],
       "surfaces": ["/account"],
       "kind": "privacy",
@@ -50024,7 +50022,7 @@
     },
     {
       "id": "CLM-400-052",
-      "wording": "Signing in to a different account clears the saved choices and progress in this browser. To keep your plan, sign back in to the original account and download a copy first.",
+      "wording": "Signing in to a different account clears the previous account’s saved choices and progress in this browser. A downloaded copy stays on the device and someone else could read it. If it’s safe to keep a copy here, sign back in to your original account and download your plan before switching.",
       "sources": ["app/sign-in/page.tsx"],
       "surfaces": ["/sign-in"],
       "kind": "privacy",
@@ -50228,7 +50226,7 @@
     },
     {
       "id": "CLM-400-069",
-      "wording": "We’ve ended your sign-ins. Other devices may still show an open page until they check again.",
+      "wording": "We’ve ended your sign-ins. Other open pages, even on this device, may still show your information until they check again.",
       "sources": ["app/sign-in/page.tsx"],
       "surfaces": ["/sign-in"],
       "kind": "privacy",
@@ -50240,7 +50238,7 @@
     },
     {
       "id": "CLM-400-070",
-      "wording": "This ends your sign-ins on every phone, tablet and computer, including this one. Other devices may still show an open page until they check again. It can’t remove plans saved on your other devices.",
+      "wording": "This ends your sign-ins on all devices, including this one. Other open pages, even on this device, may still show your information until they check again. It can’t remove plans saved in other browsers, profiles or devices.",
       "sources": ["app/account/page.tsx"],
       "surfaces": ["/account"],
       "kind": "privacy",
@@ -50264,7 +50262,7 @@
     },
     {
       "id": "CLM-400-081",
-      "wording": "Payments are currently closed. You can still cancel your membership.",
+      "wording": "You can’t make a payment on this page right now. Stripe may still try to take the renewal payment again. You can still cancel your membership.",
       "sources": ["app/account/page.tsx"],
       "surfaces": ["/account"],
       "kind": "access",
@@ -50359,6 +50357,30 @@
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
       "withdrawWhen": "The purchase, renewal, gift or email behaviour it describes changes."
+    },
+    {
+      "id": "CLM-400-089",
+      "wording": "We couldn’t confirm that your saved answers have gone from this browser. Before anyone else uses it, clear this site’s data in your browser settings.",
+      "sources": ["app/plan/page.tsx"],
+      "surfaces": ["/plan"],
+      "kind": "privacy",
+      "evidence": "lib/first-phone/browser.ts throws when the saved record is still there, or the browser won't say, after the parent unticks Keep or clears their answers. tests/first-phone-browser-storage.test.ts. Asked for by the outside check R10.",
+      "scope": "Beside the answers buttons, only after such a failure. Until approved the older line shows: This browser could not change saved answers. Check the site data in your browser settings. Renumber to the real pull request.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "How saved answers are removed changes."
+    },
+    {
+      "id": "CLM-400-090",
+      "wording": "While you’re signed in, anyone using this browser can see your saved plans and progress. Remove downloaded copies separately.",
+      "sources": ["app/account/page.tsx"],
+      "surfaces": ["/account"],
+      "kind": "privacy",
+      "evidence": "The first and last sentences of CLM-180, which Ben approved on 22 December 2026. The one between them promised that signing out clears everything, which isn't certain (Astra R10 J01-4). CLM-400-010 says what signing out does.",
+      "scope": "Saved plans and progress on this browser. Hidden until approved, with CLM-400-010. Renumber to the real pull request.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The browser stores saved work separately for each adult."
     },
     {
       "id": "CLM-415-002",
@@ -54035,9 +54057,9 @@
     },
     {
       "id": "CLM-8733",
-      "wording": "If a saved plan is still here, use this browser’s site-data settings.",
+      "wording": "To remove them, use this browser’s site-data settings.",
       "lines": [
-        "We also cleared this browser or app, unless it showed you an error.",
+        "Some saved plans or answers may still be in this browser or app.",
         "Copies on your other devices, and files you downloaded, stay there."
       ],
       "sources": ["lib/deletion-copies.ts"],

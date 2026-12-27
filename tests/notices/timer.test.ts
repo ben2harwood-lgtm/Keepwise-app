@@ -39,7 +39,7 @@ describe("the membership timer", () => {
     const notices = ticks.filter((j) => j.name === "notices");
     expect(notices.length * BATCH).toBeGreaterThan(90);
     expect(notices.filter((j) => "alert" in j.body && j.body.alert)).toHaveLength(1);
-    expect(ticks.filter((j) => j.name === "retention")).toHaveLength(1);
+    expect(ticks.filter((j) => j.name === "retention")).toHaveLength(4);
     // Each email costs up to three calls (claim, send, finish) and a run needs a few more: inside 50.
     expect(BATCH * 3 + 14).toBeLessThanOrEqual(50);
   });

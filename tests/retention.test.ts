@@ -191,4 +191,14 @@ describe("POST /api/ops/retention", () => {
     expect(refused.status).toBe(409); expect(await refused.json()).toEqual({ error: "erase_off" });
     expect(fake.calls).toHaveLength(0);
   });
+
+  it("answers with a fault when a started deletion still can't be finished, so the timer tells support", async () => {
+    vi.stubEnv("RETENTION_JOB_SECRET", SECRET); vi.stubEnv("RETENTION_ERASE", "1");
+    mocks.db = fakeDb([]).db;
+    expect((await call(`Bearer ${SECRET}`, { mode: "erase" })).status).toBe(200);
+    // This made-up database has no sign-in service, so the stored deletion can't finish.
+    mocks.db = fakeDb([], { pending: ["p1"] }).db;
+    const stuck = await call(`Bearer ${SECRET}`, { mode: "erase" });
+    expect(stuck.status).toBe(500); expect(await stuck.json()).toMatchObject({ pending: 1, finished: 0 });
+  });
 });

@@ -69,14 +69,15 @@ describe("Change my answers keeps the Keep choice (flow review, 23 Dec)", () => 
     expect(browser.readAnswers()).toEqual(after);
   });
 
-  it("saves changes made after loading a file, because the Keep box is still ticked", async () => {
+  it("keeps changes made after loading a file in this tab, and the saved answers as they were (Astra R10 J01-1)", async () => {
     const browser = await import("../lib/first-phone/browser");
     browser.setAnswers(before, true);
     browser.setTabAnswers(after);
     expect(browser.besideKept()).toBe("file");
     await answerAgain({ ...(after as object), apps: [] });
-    expect(JSON.parse(data.get(STORAGE_KEY)!).choices).toMatchObject({ ageBand: "13-14", apps: [] });
-    expect(browser.besideKept()).toBeNull();
+    expect(browser.readAnswers()).toMatchObject({ ageBand: "13-14", apps: [] });
+    expect(JSON.parse(data.get(STORAGE_KEY)!).choices).toEqual(before);
+    expect(browser.besideKept()).toBe("file");
   });
 
   it("keeps the old kept answers and says so when the browser is full", async () => {

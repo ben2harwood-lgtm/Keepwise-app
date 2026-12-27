@@ -43,7 +43,7 @@ export default async function SignInPage(props: {
           : reason === "link-required"
             ? "This sign-in could not be linked to an existing account. Please contact support using the details on your receipt."
             : signedOut && (searchParams?.signed_out === "1" || searchParams?.signed_out === "everywhere")
-              ? <SignedOutNotice everywhereLine={claimSignedOff("CLM-400-069") ? "We’ve ended your sign-ins. Other devices may still show an open page until they check again." : null} />
+              ? <SignedOutNotice everywhereLine={claimSignedOff("CLM-400-069") ? "We’ve ended your sign-ins. Other open pages, even on this device, may still show your information until they check again." : null} />
               : searchParams?.sent === "1" ? "Your sign-in request was accepted. If an email can be sent to that address, it holds a link and a code. Open the link in this browser, or type the code below." : null;
   const codeForm = available ? (
               <form method="post" action="/auth/code" data-sign-in-code>
@@ -75,7 +75,7 @@ export default async function SignInPage(props: {
                 {paying ? <p>To carry on, use a new sign-in email to confirm it’s you.</p> : deleting && <p>Sign in again to review and confirm account deletion.</p>}
                 <p className="page-lede">Use your own adult email address. We will email you a one-use sign-in link and code; there is no password to remember.</p>
                 {typeof notice === "string" ? <p className="memo" role="status">{notice}</p> : notice}
-                <OtherAccountClears line={claimSignedOff("CLM-400-052") && "Signing in to a different account clears the saved choices and progress in this browser. To keep your plan, sign back in to the original account and download a copy first."} />
+                <OtherAccountClears line={claimSignedOff("CLM-400-052") && "Signing in to a different account clears the previous account’s saved choices and progress in this browser. A downloaded copy stays on the device and someone else could read it. If it’s safe to keep a copy here, sign back in to your original account and download your plan before switching."} />
                 {codeAsked ? codeForm : null}
                 <form method="post" action="/auth/request">
                   <input type="hidden" name="next" value={next} />
