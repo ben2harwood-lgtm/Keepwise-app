@@ -34,11 +34,22 @@ edit there, and works whether or not the group is open.
 ## Ticks
 
 Every check-in then has a tick on each step, so a parent can open a link and come back. Kept in this browser only
-(`lib/household/check-in-ticks.ts`, key `member:check-in:v1`): which steps are ticked, whether the steps are open, the day of
-the check-in was started and the day of the check-in before. Removed when the check-in is finished or the adult signs out, and
-once there is no map in this browser. Ticks 30 days old, damaged or from a finished check-in are deleted the next
-time the household page reads them, and "Clear my ticks" removes them at any time. A tick the browser won't save stays on the
-page, with a warning beside it, until a save works. If ticks can't be cleared the page says so and offers to try again. They are not part of the shared plan.
+(`lib/household/check-in-ticks.ts`, key `member:check-in:v1`): which steps are ticked, whether the steps are open, the day of the
+first tick, which check-in they belong to, and which children (by plan number or random tag) the phone step covered. They are not
+part of the shared plan.
+
+- **Which check-in.** The day of the one before, or the day the plan was made and that there was none. Finishing always changes
+  this, so finished ticks are refused even if the browser wouldn't delete them. A second check-in can't be started on the day of the last.
+- **30 days** from the first tick, including a tick that couldn't be saved at first. After that they're ignored, and deleted the next
+  time the household page opens, as damaged and finished ones are. If a delete fails, the page says so and offers to try again.
+- **Several windows.** Saves and deletes take turns (Web Locks, or straight away in a browser without them) and start from what's
+  stored at that moment. A window showing an older check-in saves nothing and says so. "Clear my ticks" deletes only the record
+  that window last read, so newer ticks stay.
+- **A tick the browser won't save** stays on the page, with a warning beside it, until a save works.
+- **Other children.** If the children with phones change, the phone step is asked again.
+- They go when the adult signs out, and once there is no map in this browser.
+
+"Finish check-in" refuses, and changes nothing, when the last check-in is dated later than the device's day.
 
 ## Email
 
