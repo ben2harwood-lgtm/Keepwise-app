@@ -443,21 +443,34 @@ public class StoreRulesPlugin extends Plugin {
         getActivity().runOnUiThread(() -> {
             if (!filesAllowed()) { call.reject("unavailable"); return; }
             if (sheetOpen()) { call.reject("busy"); return; }
-            String name = call.getString("name");
-            String type = StoreRules.fileMimeType(name, call.getString("type"));
-            if (type == null) { call.reject("Invalid file name or type"); return; }
-            if (StoreRules.base64FileSize(call.getString("base64")) < 0) { call.reject("Invalid file"); return; }
-            Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT)
-                .addCategory(Intent.CATEGORY_OPENABLE)
-                .setType(type)
-                .putExtra(Intent.EXTRA_TITLE, name);
+            // J08-8: claimed before any expensive work. The name, type and base64 (up to about 14 million
+            // characters) are checked on the worker, never on the UI thread.
             saving = call;
-            try {
-                savePicker.launch(intent);
-            } catch (ActivityNotFoundException | IllegalStateException e) {
-                saving = null;
-                call.reject("Save unavailable");
-            }
+            String name = call.getString("name");
+            String requested = call.getString("type");
+            String base64 = call.getString("base64");
+            Activity activity = getActivity();
+            FILE_WRITER.execute(() -> {
+                String type = StoreRules.fileMimeType(name, requested);
+                boolean valid = type != null && StoreRules.base64FileSize(base64) >= 0;
+                if (activity.isFinishing() || activity.isDestroyed()) return;
+                activity.runOnUiThread(() -> {
+                    if (saving != call) return;
+                    if (!valid) { saving = null; call.reject("Invalid file"); return; }
+                    // Still allowed now the check is done (the page may have changed or been covered meanwhile).
+                    if (!filesAllowed()) { saving = null; call.reject("unavailable"); return; }
+                    Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT)
+                        .addCategory(Intent.CATEGORY_OPENABLE)
+                        .setType(type)
+                        .putExtra(Intent.EXTRA_TITLE, name);
+                    try {
+                        savePicker.launch(intent);
+                    } catch (ActivityNotFoundException | IllegalStateException e) {
+                        saving = null;
+                        call.reject("unavailable");
+                    }
+                });
+            });
         });
     }
 

@@ -69,12 +69,13 @@ enum FileRules {
     /// Looks only at the length and characters: nothing is decoded.
     static func base64Size(_ base64: String?) -> Int? {
         guard let base64 else { return nil }
-        let chars = Array(base64.utf8)
+        // J08-8: the length first, with nothing copied, so an oversized request is refused before any allocation.
+        let chars = base64.utf8
         let length = chars.count
         guard length > 0, length <= maxBase64Chars, length % 4 == 0 else { return nil }
         let equals = UInt8(ascii: "=")
-        let padding = chars[length - 1] == equals ? (chars[length - 2] == equals ? 2 : 1) : 0
-        for c in chars[0..<(length - padding)] {
+        let padding = chars.last == equals ? (chars.dropLast().last == equals ? 2 : 1) : 0
+        for c in chars.dropLast(padding) {
             let ok = (c >= 65 && c <= 90) || (c >= 97 && c <= 122) || (c >= 48 && c <= 57) || c == 43 || c == 47
             if !ok { return nil }
         }
@@ -219,16 +220,42 @@ extension StoreRulesPlugin {
                   !self.filesBlocked else {
                 return call.reject("unavailable")
             }
-            guard let name = call.getString("name"), FileRules.mimeType(name: name, type: call.getString("type")) != nil,
-                  FileRules.base64Size(call.getString("base64")) != nil else {
-                return call.reject("Invalid file")
-            }
+            // J08-8: only the length is looked at here (no copy). The sheet is claimed before any expensive work,
+            // and the checks, decoding and file writing happen off the main thread.
+            let name = call.getString("name")
+            let type = call.getString("type")
+            let base64 = call.getString("base64")
+            guard let base64, base64.utf8.count <= FileRules.maxBase64Chars else { return call.reject("Invalid file") }
             guard presenter.presentedViewController == nil, FileSheets.shared.claim() else { return call.reject("busy") }
             let sheets = FileSheets.shared
-            guard let data = FileRules.decode(call.getString("base64")), let file = sheets.write(data, name: name) else {
-                sheets.release()
-                return call.reject("Save failed")
+            DispatchQueue.global(qos: .userInitiated).async {
+                guard let name, FileRules.mimeType(name: name, type: type) != nil, let data = FileRules.decode(base64) else {
+                    return DispatchQueue.main.async {
+                        sheets.release()
+                        call.reject("Invalid file")
+                    }
+                }
+                let file = sheets.write(data, name: name)
+                DispatchQueue.main.async {
+                    guard let file else {
+                        sheets.release()
+                        return call.reject("failed")
+                    }
+                    // Still allowed now the work is done (the page may have changed or been covered meanwhile).
+                    guard presenter.viewIfLoaded?.window != nil, presenter.presentedViewController == nil,
+                          FileRules.isSite(webView.url, site: self.keepWiseSite), !self.filesBlocked else {
+                        sheets.remove(file.deletingLastPathComponent())
+                        sheets.release()
+                        return call.reject("unavailable")
+                    }
+                    self.presentShareSheet(file: file, call: call, webView: webView, presenter: presenter)
+                }
             }
+        }
+    }
+
+    private func presentShareSheet(file: URL, call: CAPPluginCall, webView: WKWebView, presenter: UIViewController) {
+            let sheets = FileSheets.shared
             let folder = file.deletingLastPathComponent()
             let sheet = UIActivityViewController(activityItems: [file], applicationActivities: nil)
             sheet.excludedActivityTypes = FileRules.excludedActivities
@@ -266,7 +293,6 @@ extension StoreRulesPlugin {
             // Gone without a final callback: the next becoming-active check finishes it.
             sheets.openSheetCheck = { settle(completed: false, activityChosen: true) }
             presenter.present(sheet, animated: true)
-        }
     }
 
     /// Prints the page on screen with the system print sheet. Creates no file.
