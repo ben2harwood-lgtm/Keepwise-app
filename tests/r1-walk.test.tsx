@@ -151,6 +151,7 @@ function fixtureDb(fetch: typeof globalThis.fetch) {
 async function eraseBuyer(tokens: Set<string>) {
   const receipt = "a".repeat(64);
   const hash = receiptHash(receipt);
+  let left: string | null = adult.auth_subject;
   const steps: string[] = [];
   const db = fixtureDb(async (input, init) => {
     const { pathname, searchParams } = new URL(String(input));
@@ -166,10 +167,10 @@ async function eraseBuyer(tokens: Set<string>) {
     if (pathname === "/rest/v1/kwe_erasure_jobs" && searchParams.get("receipt_hash") === "eq." + hash) {
       if (init?.method === "PATCH") {
         expect(JSON.parse(String(init.body))).toEqual({ subject: null });
-        steps.push("clear subject");
+        steps.push("clear subject"); left = null;
         return Response.json(null);
       }
-      return Response.json([{ subject: adult.auth_subject }]);
+      return Response.json([{ subject: left }]);
     }
     throw new Error("Unexpected erasure request");
   });
