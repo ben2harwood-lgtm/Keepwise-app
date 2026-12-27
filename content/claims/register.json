@@ -59914,22 +59914,6 @@
       "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
     },
     {
-      "id": "CLM-429-285",
-      "wording": "**Comments.**",
-      "sources": [
-        "content/platforms/pinterest-bereal.mdx"
-      ],
-      "surfaces": [
-        "/library/platforms/pinterest-bereal"
-      ],
-      "kind": "sources",
-      "evidence": "Astra's 26 Dec answer on PR 429 at 83f0c51f: B55 J04-24, source https://help.pinterest.com/en/article/comment-on-a-pin. List label added to keep the list style. Factual fix, 27 Dec 2026. Ben has not read this wording.",
-      "scope": "Guide copy describing a third-party app's settings or age rules as at 27 December 2026. Menus and rules change; not legal advice.",
-      "owner": "Content: members' app guides from the answer-bank review (PR 366 split)",
-      "status": "pending-ben",
-      "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
-    },
-    {
       "id": "CLM-429-286",
       "wording": "Check these together:",
       "sources": [
