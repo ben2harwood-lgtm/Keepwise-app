@@ -9,6 +9,7 @@ vi.mock("../lib/sync/held", () => ({ sharingHeld: () => mocks.held }));
 vi.mock("../lib/auth/session", () => ({ getAdultSession: mocks.session, getAuthClient: mocks.client, verifyProviderIdentity: mocks.verify }));
 vi.mock("../lib/db", () => ({ getDb: mocks.db }));
 vi.mock("next/headers", () => ({ cookies: () => ({ get: () => mocks.cookie ? { value: mocks.cookie } : undefined }) }));
+import { adultTag } from "../lib/household/adult-tag";
 import { POST } from "../app/auth/delete-account/route";
 import Page from "../app/account/delete/page";
 import { deleteProviderUser, eraseAccount, erasureReceipt, ERASURE_COOKIE, finishErasure, receiptHash } from "../lib/account-erasure";
@@ -25,8 +26,10 @@ let acknowledgementFails = false;
 const pendingIntent = { id: "server-intent", tier: "system", amount_pence: 7900, currency: "GBP",
   price_id: "price_fixture", session_id: "cs_test_fixture", created_at: "2026-11-01T00:00:00Z", provider_context: null };
 let pending: (typeof pendingIntent)[];
+// As the page made for this adult sends it.
+const OWNER = `&owner=${encodeURIComponent(adultTag("server-adult"))}`;
 function request(body = "confirm=delete", origin: string | null = APP, cookie = "") {
-  return new NextRequest(`${APP}/auth/delete-account`, { method: "POST", body, headers: {
+  return new NextRequest(`${APP}/auth/delete-account`, { method: "POST", body: body + OWNER, headers: {
     "content-type": "application/x-www-form-urlencoded", ...(origin ? { origin } : {}), cookie,
   } });
 }

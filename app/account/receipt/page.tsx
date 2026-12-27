@@ -3,6 +3,8 @@ import styles from "../../member.module.css";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { SiteHeader } from "../../../components/SiteHeader";
+import { AdultPage } from "../../../components/household/AdultPage";
+import { adultTag } from "../../../lib/household/adult-tag";
 import { SiteFooter } from "../../../components/SiteFooter";
 import { PrintButton } from "../../checklist/PrintButton";
 import { accountPurchases } from "../../../lib/billing/account";
@@ -24,7 +26,7 @@ export default async function ReceiptPage(props: { searchParams: Promise<{ purch
   // If the subscription cannot be read, keep the receipt but never guess its period or renewal.
   const sub = await memberSubscription(db, session.user).catch(() => undefined);
   const receipt = receiptMembership(session.user, purchase, sub);
-  return <><SiteHeader /><main className={`kw-backdrop ${styles.screen}`} data-membership-state={receipt.state?.kind}>
+  return <><SiteHeader /><AdultPage owner={adultTag(session.user.id)}><main className={`kw-backdrop ${styles.screen}`} data-membership-state={receipt.state?.kind}>
   <div className="container narrow"><div className="kw-glass">
     <h1 className="page-title">Purchase receipt</h1><p>Seller: {sellerDisclosure}</p>
     <p>Account: {session.user.email}</p><p>Reference: {purchase.id}</p>
@@ -35,5 +37,5 @@ export default async function ReceiptPage(props: { searchParams: Promise<{ purch
     <p>Status: {receipt.refunded ? "Refund confirmed" : "Paid"}</p>
     {purchase.session_id?.startsWith("cs_test_local_") && <p>Fictional local payment. This is a rehearsal receipt.</p>}
     <p><PrintButton /></p><Link prefetch={false} href="/account">Back to your account</Link>
-  </div></div></main><SiteFooter /></>;
+  </div></div></main></AdultPage><SiteFooter /></>;
 }

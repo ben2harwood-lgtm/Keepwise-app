@@ -3,6 +3,8 @@ import { redirect } from "next/navigation";
 import { getAdultSession } from "../../../lib/auth/session";
 import { foundingDisclosed } from "../../../lib/billing/founding";
 import { getDb } from "../../../lib/db";
+import { AdultPage } from "../../../components/household/AdultPage";
+import { adultTag } from "../../../lib/household/adult-tag";
 import { MemberFrame } from "../../../lib/member/ui";
 import { MONTHLY_REMINDERS, YEARLY_REMINDERS } from "../../../lib/notices/schedule";
 import { optInOpen, readChoices, type NoticeChoices } from "../../../lib/notices/choices";
@@ -40,7 +42,7 @@ export default async function EmailsPage(props: { searchParams?: Promise<{ resul
   // The same two lines whether or not anything can be bought.
   const foundingMessage = founding && <li>A message before your free year ends. It will not renew or charge you.</li>;
   const foundingFeedback = founding && <p>We may also ask for feedback. You can stop those messages at any time by emailing hello@keepwise.uk.</p>;
-  return <MemberFrame title="Your emails">
+  return <MemberFrame title="Your emails"><AdultPage owner={adultTag(session.user.id)}>
     {params.result && RESULTS[params.result] && <p role="status">{RESULTS[params.result]}</p>}
     <p>We email {session.user.email}. We never send marketing, and no email says anything about what’s in your household plan.</p>
     {/* Reminders left on after a membership ends can still be turned off here. */}
@@ -77,5 +79,5 @@ export default async function EmailsPage(props: { searchParams?: Promise<{ resul
       {foundingFeedback}
       <p>Nothing here is being bought, so there are no purchase or renewal emails. You can manage your account from <a href="/account">your account page</a>.</p>
     </article>}
-  </MemberFrame>;
+  </AdultPage></MemberFrame>;
 }

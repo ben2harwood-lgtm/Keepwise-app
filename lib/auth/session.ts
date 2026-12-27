@@ -232,6 +232,15 @@ export async function getAdultSession(): Promise<AdultSession> {
   } catch { return { status: "unavailable", user: null }; }
 }
 
+/** The adult this very token signs in, or null when it signs in nobody. Throws when that can't be checked. */
+export async function tokenAdult(token: string): Promise<string | null> {
+  const client = getAuthClient();
+  const db = getDb();
+  if (!client || !db) throw new Error("auth_unavailable");
+  const identity = await verifyProviderIdentity(client, token);
+  return identity ? (await identityStore(db).find(identity.id))?.id ?? null : null;
+}
+
 /**
  * Ends the sign-in at the provider: this browser's, or every one the adult has. Signing out here only clears this
  * browser too, so its caller may ignore a failure. "Sign out everywhere" must not.

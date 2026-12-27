@@ -5,9 +5,13 @@ import Link from "next/link";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { ClearHiddenChoices, OtherAccountClears, SignedOutNotice } from "../../components/household/ClearSavedChoices";
+import { AdultField } from "../../components/household/AdultField";
+import { AdultPage } from "../../components/household/AdultPage";
+import { adultTag } from "../../lib/household/adult-tag";
 import { brand } from "../../lib/brand";
 import { authConfigured, getAdultSession } from "../../lib/auth/session";
 import { safeReturnPath } from "../../lib/auth/policy";
+import { LOCAL_SIGN_OUT } from "../../lib/household/gate-words";
 import { claimSignedOff } from "../../lib/trust/claims";
 import { keptSignIn } from "../../lib/auth/renewal";
 
@@ -53,9 +57,7 @@ export default async function SignInPage(props: {
                 <button className={codeAsked ? "button button-primary" : "button button-secondary"} type="submit">Sign in with the code</button>
               </form>
   ) : null;
-  return (
-    <>
-      <SiteHeader descriptor="Your account" />
+  const content = (
       <main>
         <section className="page-hero">
           <div className="container narrow">
@@ -65,8 +67,12 @@ export default async function SignInPage(props: {
               <>
                 <p className="page-lede">Signed in as {session.user.email}.</p>
                 {stillSignedIn && <p className="memo" role="status">{stillSignedIn}</p>}
-                <p><Link className="button button-primary" href={next} prefetch={false}>Continue</Link></p>
-                <form method="post" action="/auth/sign-out">
+                {stillSignedIn && <form method="post" action="/auth/sign-out-everywhere"><AdultField id={session.user.id} />
+                  <button className="button button-primary" type="submit">Sign out everywhere</button>
+                </form>}
+                <p><Link className={`button button-${stillSignedIn ? "secondary" : "primary"}`} href={next} prefetch={false}>Continue</Link></p>
+                {stillSignedIn && claimSignedOff("CLM-400-092") && <p>{LOCAL_SIGN_OUT}</p>}
+                <form method="post" action="/auth/sign-out"><AdultField id={session.user.id} />
                   <button className="button button-secondary" type="submit">Sign out and clear saved choices</button>
                 </form>
               </>
@@ -93,6 +99,11 @@ export default async function SignInPage(props: {
           </div>
         </section>
       </main>
+  );
+  return (
+    <>
+      <SiteHeader descriptor="Your account" />
+      {session.status === "authenticated" ? <AdultPage owner={adultTag(session.user.id)}>{content}</AdultPage> : content}
       <SiteFooter />
     </>
   );

@@ -1,6 +1,5 @@
 "use server";
 
-import { createHash } from "node:crypto";
 import { cookies } from "next/headers";
 import { SESSION_COOKIE } from "../auth/policy";
 import { keepSecondsLeft, keptSignIn, RENEW_COOKIE, signedOutSince } from "../auth/renewal";
@@ -9,6 +8,7 @@ import { hasLibraryAccess } from "../access";
 import { claimSignedOff } from "../trust/claims";
 import { appOfflineEnabled } from "../pwa/app-offline";
 import { OFFLINE_KEPT_WINDOW_MS, OFFLINE_WINDOW_MS } from "./offline-window";
+import { adultTag } from "./adult-tag";
 import { PLAN_KEPT_COOKIE, planKeptTag } from "./plan-kept-cookie";
 
 /** No browser choices, email or account id cross this boundary. Never treat a failed check as sign-out. */
@@ -21,7 +21,6 @@ export async function browserSession() {
   const session = await getAdultSession();
   if (session.status === "unavailable" || (waiting && ["absent", "expired"].includes(session.status))) throw new Error("Account check unavailable");
   if (session.status !== "authenticated") return null;
-  const tag = (purpose: string) => createHash("sha256").update(`keepwise:${purpose}:v1:${session.user.id}`).digest("base64");
   const expires = session.expiresAt * 1000;
   // A4: whether the library is open to this adult, and how long the app may reopen the plan offline, measured on
   // the server's clock so a phone clock set back before this check can't stretch it.
@@ -42,5 +41,5 @@ export async function browserSession() {
   // Whole seconds on both sides, so a sign-in stopping at its 30 days is never a fraction short of saying so.
   const keepUntil = keep > 0 ? Math.floor(now / 1000) + keep / 1000 : 0;
   const ends = claimSignedOff("CLM-400-053") && keepUntil <= session.expiresAt;
-  return { owner: tag("browser"), backup: tag("household-download"), expires, member, offline, kept, ends };
+  return { owner: adultTag(session.user.id), backup: adultTag(session.user.id, "household-download"), expires, member, offline, kept, ends };
 }

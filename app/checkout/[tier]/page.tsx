@@ -4,6 +4,8 @@ import styles from "../../member.module.css";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import { AdultPage } from "../../../components/household/AdultPage";
+import { adultTag } from "../../../lib/household/adult-tag";
 import { SiteFooter } from "../../../components/SiteFooter";
 import { SiteHeader } from "../../../components/SiteHeader";
 import { canSell, legalReady, libraryRequirements, paymentMethod, sellerDisclosure, supplyLimits } from "../../../lib/legal";
@@ -61,11 +63,13 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
   // KW-A8D renewal: why it is not offered (null when it is), and when access ends (only while the setting is on).
   let renewalNote: string | null = null;
   let endsAt: string | null = null;
+  let adult: string | null = null;
   if (ready) {
     const session = await getAdultSession();
     if (session.status !== "authenticated") redirect(`/sign-in?next=${encodeURIComponent(checkoutPath(params.tier, plan))}`);
     // Already a member, refunded or a payment under way: no second checkout is offered (KW-A9).
     const user = session.user;
+    adult = adultTag(user.id);
     if (params.tier === "system") found = await purchaseDetails(user);
     // A saved renewal link or a lapsed purchase must not send subscribers or covered adults to one-off payment.
     if ((params.tier === "stay-current" || found.standing === "ended") && (user.hasSubscriptionWindow || user.viaHousehold)) {
@@ -113,9 +117,7 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
     : available ? (testing ? testNote : "Continue to payment for your household membership.")
     : CLOSED;
 
-  return (
-    <>
-      <SiteHeader descriptor="Checkout" />
+  const content = (
       <main className={`kw-backdrop ${styles.screen}`}>
         <section className="container narrow">
           <div className={`kw-glass kw-glass--tinted ${styles.intro}`}>
@@ -206,6 +208,11 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
           </div>
         </section>
       </main>
+  );
+  return (
+    <>
+      <SiteHeader descriptor="Checkout" />
+      {adult ? <AdultPage owner={adult}>{content}</AdultPage> : content}
       <SiteFooter
         companySurface="/checkout/[tier]"
         note={ready ? `${brand.name} household membership.` : undefined}

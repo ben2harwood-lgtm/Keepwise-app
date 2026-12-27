@@ -33,6 +33,9 @@ import { deletionState } from "../../lib/account-erasure";
 import { BrowserPrivacy } from "./BrowserPrivacy";
 import { syncDisclosed } from "../../lib/sync/switch";
 import { householdBrowsers } from "../../lib/sync/leave";
+import { AdultField } from "../../components/household/AdultField";
+import { AdultPage } from "../../components/household/AdultPage";
+import { adultTag } from "../../lib/household/adult-tag";
 import AppSaveLink from "../../components/AppSaveLink";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Your account" };
@@ -206,7 +209,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   const accessNote = state.source === "covered" || (!membership && state.kind !== "refunded") ? state.message : null;
   // Beside both buttons, because either one clears this browser. Hidden until the register has it signed off.
   const clearsHere = claimSignedOff("CLM-400-010") && <p>Signing out here normally clears the plans and progress linked to your account in this browser. Answers saved before signing in may still be here. If clearing fails, use this browser’s site-data settings. To keep your plans, first download a copy under “Saved plans and progress on this browser”. For your first-phone plan, choose “Download my answers” on its page. That file makes the plan again, but not your ticks. On a shared device, a download may not be safe either.</p>;
-  return <><SiteHeader /><main className={`kw-backdrop ${styles.screen}`} data-membership-state={unavailable ? undefined : state.kind}>
+  return <><SiteHeader /><AdultPage owner={adultTag(session.user.id)}><main className={`kw-backdrop ${styles.screen}`} data-membership-state={unavailable ? undefined : state.kind}>
   <div className="container narrow">
     <div className={`kw-glass kw-glass--tinted ${styles.intro}`}>
       <h1 className="page-title">Your account</h1><p>Signed in as {session.user.email}.</p>
@@ -214,7 +217,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     {searchParams?.result === "still-signed-in" && <div className="memo">
       <p role="alert">We could not sign you out everywhere, so your other devices may still be signed in. Please try again.</p>
       {clearsHere}
-      <form action="/auth/sign-out-everywhere" method="post"><button className="button button-primary">Sign out everywhere</button></form>
+      <form action="/auth/sign-out-everywhere" method="post"><AdultField id={session.user.id} /><button className="button button-primary">Sign out everywhere</button></form>
     </div>}
     {confirmed && <p role="status">{messages[result]}</p>}
     {result && Object.prototype.hasOwnProperty.call(progressNotes, result) && <p role="status">{progressNotes[result]}</p>}
@@ -292,19 +295,19 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
       <p>Your household answers and plan stay in your browser. <Link prefetch={false} href="/plan">Open your plan</Link> to download or clear your answers.{session.user.isCurrent && <> Download your household map from <Link prefetch={false} href="/library/household">Household</Link>.</>} Keep a copy before clearing browser data. On a shared browser, check whose answers are saved before downloading or clearing them.</p>
       <BrowserPrivacy />
       <h3>Account correction or deletion</h3>
-      {queue?.due && <ScheduledDeletion due={queue.due} />}
+      {queue?.due && <ScheduledDeletion due={queue.due} adult={session.user.id} />}
       {deletion && !queue && <p>We could not check for scheduled deletion. Please reload this page.</p>}
       {deletion && <p><Link prefetch={false} href="/account/delete">Delete my account</Link></p>}
       <p>Contact <a href={`mailto:${brand.supportEmail}`}>{brand.supportEmail}</a> to correct or delete your account. No deletion request has been submitted by viewing this page.</p>
       <p>After account deletion we keep payment records, including amounts, dates and provider references. See the <Link href="/privacy">privacy notice</Link> for retention and provider details.</p>
       <p>Remove downloaded files and backups separately on each device, especially if you share it.</p>
       {clearsHere}
-      <form action="/auth/sign-out" method="post"><button className="button button-secondary">Sign out</button></form>
+      <form action="/auth/sign-out" method="post"><AdultField id={session.user.id} /><button className="button button-secondary">Sign out</button></form>
       <h3>Lost a phone, or signed in on a shared one?</h3>
       {claimSignedOff("CLM-400-070") && <p>This ends your sign-ins on all devices, including this one. Other open pages, even on this device, may still show your information until they check again. It can’t remove plans saved in other browsers, profiles or devices.</p>}
       {appOfflineEnabled() && <p>{OFFLINE_NOTICE.everywhere.wording}</p>}
       {clearsHere}
-      <form action="/auth/sign-out-everywhere" method="post"><button className="button button-secondary">Sign out everywhere</button></form>
+      <form action="/auth/sign-out-everywhere" method="post"><AdultField id={session.user.id} /><button className="button button-secondary">Sign out everywhere</button></form>
     </section>
-  </div></main><SiteFooter /></>;
+  </div></main></AdultPage><SiteFooter /></>;
 }
