@@ -82,9 +82,21 @@ test("taps are explicit, immutable and go to fixed bundled pages", () => {
   assert.match(java("WidgetData"), /"emergency\.html"[\s\S]*"check-in\.html"[\s\S]*"lock\.html#card"/);
   assert.match(widgets, /WidgetData\.page\(intent\.getStringExtra\(WidgetData\.EXTRA\)\)/);
   assert.match(java("MainActivity"), /setIntent\(intent\);\s*openShared\(intent\);\s*openWidget\(intent\);/);
-  // Like a share: the page about to load decides the lock (CLM-8810), and it loads on the next turn, as openShared does.
-  assert.match(java("StoreRulesPlugin"), /void openFromWidget\(String page\) \{\s*openingShare\(\);\s*view\(\)\.post\(\(\) -> view\(\)\.loadUrl\(local\(page\)\)\);\s*\}/);
-  assert.match(java("StoreRulesPlugin"), /void openingShare\(\) \{\s*shareNavigation = true;\s*shareAt = SystemClock\.elapsedRealtime\(\);\s*supersedeQueuedLock\(\);/);
+  // J09-1: the page about to load decides the lock (CLM-8810). The tap's page is tracked until it arrives; until then
+  // the page being left stays covered, any queued lock screen is dropped, and no new one is queued.
+  const plugin = java("StoreRulesPlugin");
+  const open = plugin.split("void openFromWidget(String page) {")[1].split("\n    }")[0];
+  assert.match(open, /widgetPage = target;/);
+  assert.match(open, /supersedeQueuedLock\(\);/);
+  assert.match(open, /view\(\)\.setVisibility\(View\.INVISIBLE\);/);
+  assert.match(open, /view\(\)\.post\(\(\) -> \{ if \(tap == widgetTap && target\.equals\(widgetPage\)\) view\(\)\.loadUrl\(target\); \}\);/);
+  assert.match(open, /checkWidgetPage\(tap, target, 1\);/);
+  assert.doesNotMatch(open, /openingShare/);
+  const intercept = plugin.split("private boolean intercept(String target) {")[1].split("\n    }")[0];
+  assert.match(intercept, /if \(!HouseholdLock\.requiresUnlock\(target\) \|\| session\.unlocked \|\| !enabled\(\)\) return false;\s*\/\/[^\n]*\n\s*if \(widgetPage != null\) return true;/);
+  // It is shown only once it has arrived, and if it never does, Home opens (never the lock screen).
+  assert.match(plugin.split("void pageLoaded(WebView web) {")[1], /^[\s\S]*?if \(widgetPageArrived\(web\.getUrl\(\)\)\) return;\s*if \(awaitingLockPage\)/);
+  assert.match(plugin.split("private void checkWidgetPage(")[1].split("\n    }")[0], /view\(\)\.loadUrl\(local\("index\.html"\)\)/);
 });
 
 test("the check-in widget redraws when the date, time or time zone changes, with no new permission", () => {

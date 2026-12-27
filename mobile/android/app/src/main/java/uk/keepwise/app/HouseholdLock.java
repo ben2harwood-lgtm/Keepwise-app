@@ -32,6 +32,25 @@ final class HouseholdLock {
         return navigating && lockedHere && sinceStart >= 0 && sinceStart < 2_000;
     }
 
+    /** J09-1: how many times a widget's page is loaded before giving up and opening Home instead. */
+    static final int WIDGET_LOAD_ATTEMPTS = 3;
+
+    enum WidgetWait { SHOW, RETRY, HOME }
+
+    /** J09-1: a widget's page still hasn't arrived: show it (it is on screen after all), load it again, or go Home. */
+    static WidgetWait widgetWait(boolean onScreen, int attempt) {
+        if (onScreen) return WidgetWait.SHOW;
+        return attempt < WIDGET_LOAD_ATTEMPTS ? WidgetWait.RETRY : WidgetWait.HOME;
+    }
+
+    /** The same document: equal apart from the #fragment. Null is never the same as anything. */
+    static boolean sameDocument(String a, String b) {
+        if (a == null || b == null) return false;
+        int hashA = a.indexOf('#');
+        int hashB = b.indexOf('#');
+        return (hashA < 0 ? a : a.substring(0, hashA)).equals(hashB < 0 ? b : b.substring(0, hashB));
+    }
+
     static boolean requiresUnlock(String url) {
         if (url == null) return false;
         try {

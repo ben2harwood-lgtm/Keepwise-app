@@ -51,4 +51,21 @@ public class HouseholdLockTest {
         assertFalse(HouseholdLock.awaitingNewPage(false, true, 0));
         assertFalse(HouseholdLock.awaitingNewPage(true, false, 0));
     }
+
+    @Test public void aWidgetPageThatNeverArrivesEndsAtHomeNotTheLock() {
+        assertEquals(HouseholdLock.WidgetWait.SHOW, HouseholdLock.widgetWait(true, 1));
+        assertEquals(HouseholdLock.WidgetWait.SHOW, HouseholdLock.widgetWait(true, HouseholdLock.WIDGET_LOAD_ATTEMPTS));
+        assertEquals(HouseholdLock.WidgetWait.RETRY, HouseholdLock.widgetWait(false, 1));
+        assertEquals(HouseholdLock.WidgetWait.RETRY, HouseholdLock.widgetWait(false, HouseholdLock.WIDGET_LOAD_ATTEMPTS - 1));
+        assertEquals(HouseholdLock.WidgetWait.HOME, HouseholdLock.widgetWait(false, HouseholdLock.WIDGET_LOAD_ATTEMPTS));
+    }
+
+    @Test public void fragmentOnlyChangesAreTheSameDocument() {
+        assertTrue(HouseholdLock.sameDocument("https://localhost/lock.html", "https://localhost/lock.html#card"));
+        assertTrue(HouseholdLock.sameDocument("https://localhost/lock.html#card", "https://localhost/lock.html#card"));
+        assertFalse(HouseholdLock.sameDocument("https://keepwise.uk/library/household", "https://localhost/emergency.html"));
+        assertFalse(HouseholdLock.sameDocument("https://localhost/index.html", "https://localhost/lock.html#card"));
+        assertFalse(HouseholdLock.sameDocument(null, "https://localhost/lock.html#card"));
+        assertFalse(HouseholdLock.sameDocument("https://localhost/lock.html", null));
+    }
 }
