@@ -49976,7 +49976,7 @@
     },
     {
       "id": "CLM-400-047",
-      "wording": "Cancelling renewal does not refund the period you have paid for. If your membership had already renewed when you cancelled, we may still take that renewal payment. Your account page shows every payment.",
+      "wording": "Cancelling renewal does not refund the period you have paid for. If your membership had already renewed when you cancelled, we may still take that renewal payment.",
       "sources": ["lib/notices/templates.ts"],
       "surfaces": ["Membership and gift emails"],
       "kind": "access",
@@ -50434,7 +50434,7 @@
     },
     {
       "id": "CLM-400-132",
-      "wording": "We also refund any later payment this cancellation covers. Your account page shows every payment.",
+      "wording": "We also refund any later payment this cancellation covers.",
       "sources": ["lib/notices/templates.ts"],
       "surfaces": ["Refund email"],
       "kind": "access",

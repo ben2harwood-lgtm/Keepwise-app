@@ -397,7 +397,7 @@ export function acknowledgement(f: {
       { p: `Your membership will not renew. Your contract ends on ${day} unless you turn renewal back on.`, strong: true },
       { p: f.pastDue
         ? "We may still take the payment already due for this period. To cancel that unpaid renewal as well, choose “End now” on your account page."
-        : "Cancelling renewal does not refund the period you have paid for. If your membership had already renewed when you cancelled, we may still take that renewal payment. Your account page shows every payment." },
+        : "Cancelling renewal does not refund the period you have paid for. If your membership had already renewed when you cancelled, we may still take that renewal payment." },
     ], foot);
   }
   if (f.action === "refund") {
@@ -409,7 +409,7 @@ export function acknowledgement(f: {
       : kept ? `Your KeepWise Family access continues until ${ukDay(familyEnd)} and will not renew.`
       : UPGRADE_REFUND_CLAIMS.every(claimSignedOff) ? `Your Family Plus upgrade ended on ${day}. If your Family payment is still inside its refund period when we refund Plus, your Family access continues until ${ukDay(familyEnd)} and will not renew. Otherwise, your membership ended with Family Plus.`
       : "The membership that payment was for has ended and will not renew. The one exception is a refund for a Family Plus upgrade: your account page shows whether your Family membership carries on.";
-    const later = f.laterPayments && claimSignedOff("CLM-400-132") ? " We also refund any later payment this cancellation covers. Your account page shows every payment." : "";
+    const later = f.laterPayments && claimSignedOff("CLM-400-132") ? " We also refund any later payment this cancellation covers." : "";
     return render("KeepWise: your cancellation and refund", "We received your cancellation", [
       { p: `On ${day} you asked us to cancel with a full refund of ${gbpPence(f.amountPence)} to the card you paid with. ${outcome}${later}`, strong: true },
       { p: `This confirms your request. Once issued, refunds usually take 5 to 10 working days to arrive. No future renewal payments are due for that membership. If you have started a new membership since, it carries on. Your account page shows it.` },

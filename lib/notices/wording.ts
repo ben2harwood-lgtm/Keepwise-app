@@ -6,16 +6,20 @@ export const PAYMENT_FAILED_CLAIMS = ["CLM-400-136", "CLM-400-137", "CLM-400-139
 /** What happened to Family after a Plus refund that isn't confirmed yet. */
 export const UPGRADE_REFUND_CLAIMS = ["CLM-400-131", "CLM-400-143", "CLM-400-144"];
 
+/** Required membership emails: the confirmation, reminders, the renewal's 14 days (s266) and the end notice (s261(3)(a)). */
+export const REQUIRED_EMAIL_CLAIMS = ["CLM-160", ...["030", "031", "032", "033", "034", "035", "047", "048", "049", "050", "055", "063", "064",
+  "130", "132", "133", "134", "135"].map(n => `CLM-400-${n}`), ...UPGRADE_REFUND_CLAIMS];
+/** What the account and the library say about refunds and payments we can't check. */
+const ACCOUNT = ["100", "101", "102", "103"].map(n => `CLM-400-${n}`);
 /**
- * Lines the law's own emails need (the end notice, s261(3)(a), and the renewal's 14 days, s266). Until each is approved the
- * earlier words are sent, never nothing, so real money can't be taken before then (lib/billing/available.ts).
+ * Until Ben approves every line above, the earlier words are sent, never nothing, and no real money is taken
+ * (lib/billing/available.ts). tests/notices/required-wording.test.ts finds any line missing here.
  */
-const REQUIRED = ["CLM-400-130", ...UPGRADE_REFUND_CLAIMS, "CLM-400-132", "CLM-400-133", "CLM-400-134", "CLM-400-135"];
-export const requiredEmailWordingReady = () => REQUIRED.every(claimSignedOff);
+export const requiredEmailWordingReady = () => [...REQUIRED_EMAIL_CLAIMS, ...ACCOUNT].every(claimSignedOff);
 
 /** The corrected lines a gift buyer reads. They read as one, so until all are approved the earlier words show. */
-const GIFT = Array.from({ length: 13 }, (_, i) => `CLM-400-${160 + i}`);
+export const GIFT = Array.from({ length: 13 }, (_, i) => `CLM-400-${160 + i}`);
 export const giftWordingReady = () => GIFT.every(claimSignedOff);
 /** Gift lines already in use that Ben has not approved yet. With those above, no gift is sold for real money until he has. */
-const GIFT_SALE = ["024", "036", "037", "038", "039", "040", "041", "042", "043", "044", "045", "060", "061"].map(n => `CLM-400-${n}`);
+export const GIFT_SALE = ["024", "036", "037", "038", "039", "040", "041", "042", "043", "044", "045", "060", "061"].map(n => `CLM-400-${n}`);
 export const giftSaleWordingReady = () => giftWordingReady() && GIFT_SALE.every(claimSignedOff);
