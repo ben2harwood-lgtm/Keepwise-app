@@ -83,6 +83,13 @@ public class MainActivity extends BridgeActivity {
                 super.doUpdateVisitedHistory(view, url, reload);
                 rules.checkHistory(url);
             }
+
+            // J09-4: the new page is about to be drawn; a page replacing a locked one shows only now.
+            @Override
+            public void onPageCommitVisible(WebView view, String url) {
+                super.onPageCommitVisible(view, url);
+                rules.pageCommitVisible(url);
+            }
         });
         // Older WebViews: as soon as the page has loaded (the guard runs once per page either way).
         bridge.addWebViewListener(new WebViewListener() {

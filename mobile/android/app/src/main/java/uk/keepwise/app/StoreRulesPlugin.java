@@ -145,8 +145,9 @@ public class StoreRulesPlugin extends Plugin {
 
     private boolean intercept(String target) {
         if (!HouseholdLock.requiresUnlock(target) || session.unlocked || !enabled()) return false;
-        // J09-1: a widget's page is on its way. The locked page stays covered, and no lock screen is queued over it.
-        if (widgetPage != null) return true;
+        // J09-1, J09-4: a widget's or share's page is on its way. The locked page stays covered, and no lock screen is
+        // queued over the page that is coming.
+        if (widgetPage != null || coveredUntilDrawn) return true;
         if (awaitingLockPage || StoreRules.isBlocked(target) ||
                 !target.startsWith(getContext().getString(R.string.keepwise_site) + "/")) return true;
         pending = target;
@@ -162,6 +163,35 @@ public class StoreRulesPlugin extends Plugin {
         shareNavigation = true;
         shareAt = SystemClock.elapsedRealtime();
         supersedeQueuedLock();
+        if (lockedHere()) coverUntilDrawn();
+    }
+
+    // J09-4: a locked page is being replaced by an unprotected one. The view stays covered until the new page is
+    // actually drawn (onPageCommitVisible), not just started or committed, so the locked page can't show through.
+    private boolean coveredUntilDrawn;
+    private int drawWait;
+
+    private void coverUntilDrawn() {
+        coveredUntilDrawn = true;
+        int draw = ++drawWait;
+        view().setVisibility(View.INVISIBLE);
+        // If the new page never draws, fall back to the normal check (for a locked page: the lock screen).
+        view().postDelayed(() -> {
+            if (draw != drawWait || !coveredUntilDrawn) return;
+            coveredUntilDrawn = false;
+            if (!away) showUnlessLocked();
+        }, 3_000);
+    }
+
+    /** J09-4: a page has been drawn (onPageCommitVisible). Only now does a page replacing a locked one show. */
+    void pageCommitVisible(String url) {
+        if (widgetPageArrived(url)) return;
+        if (!coveredUntilDrawn || widgetPage != null) return;
+        // The locked page itself redrawing: still covered.
+        if (HouseholdLock.requiresUnlock(url) && !session.unlocked && enabled()) return;
+        coveredUntilDrawn = false;
+        drawWait++;
+        if (!away) showUnlessLocked();
     }
 
     /** An unprotected destination is about to load: drop a lock-screen load still queued for the page being left. */
@@ -197,7 +227,7 @@ public class StoreRulesPlugin extends Plugin {
         boolean shareArrived = shareNavigation && !local("lock.html").equals(url);
         if (shareArrived) shareNavigation = false;
         if (awaitingLockPage || StoreRules.isBlocked(url)) return;
-        if (!intercept(url) && shareArrived && !away) view().setVisibility(View.VISIBLE);
+        if (!intercept(url) && shareArrived && !away && !coveredUntilDrawn) view().setVisibility(View.VISIBLE);
     }
 
     void pageLoaded(WebView web) {
@@ -205,13 +235,14 @@ public class StoreRulesPlugin extends Plugin {
             afterUnlock = null;
             web.clearHistory();
         }
-        if (widgetPageArrived(web.getUrl())) return;
+        // J09-4: a widget's page shows once drawn (pageCommitVisible), or after its check (checkWidgetPage).
+        if (widgetPage != null) return;
         if (awaitingLockPage) {
             if (!local("lock.html").equals(web.getUrl())) return;
             awaitingLockPage = false;
             web.clearHistory();
         }
-        if (!intercept(web.getUrl()) && !away) web.setVisibility(View.VISIBLE);
+        if (!intercept(web.getUrl()) && !away && !coveredUntilDrawn) web.setVisibility(View.VISIBLE);
     }
 
     // J09-1: the bundled page a widget tap is opening (none of the three is protected), from the tap until that page
@@ -312,7 +343,9 @@ public class StoreRulesPlugin extends Plugin {
     }
 
     private void showUnlessLocked() {
-        if (!awaitingLockPage && !intercept(view().getUrl())) view().setVisibility(View.VISIBLE);
+        if (!awaitingLockPage && !coveredUntilDrawn && widgetPage == null && !intercept(view().getUrl())) {
+            view().setVisibility(View.VISIBLE);
+        }
     }
 
     @PluginMethod public void lockStatus(PluginCall call) {

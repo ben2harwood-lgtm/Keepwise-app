@@ -93,9 +93,11 @@ test("taps are explicit, immutable and go to fixed bundled pages", () => {
   assert.match(open, /checkWidgetPage\(tap, target, 1\);/);
   assert.doesNotMatch(open, /openingShare/);
   const intercept = plugin.split("private boolean intercept(String target) {")[1].split("\n    }")[0];
-  assert.match(intercept, /if \(!HouseholdLock\.requiresUnlock\(target\) \|\| session\.unlocked \|\| !enabled\(\)\) return false;\s*\/\/[^\n]*\n\s*if \(widgetPage != null\) return true;/);
+  assert.match(intercept, /if \(!HouseholdLock\.requiresUnlock\(target\) \|\| session\.unlocked \|\| !enabled\(\)\) return false;\s*(\/\/[^\n]*\n\s*)*if \(widgetPage != null( \|\| coveredUntilDrawn)?\) return true;/);
   // It is shown only once it has arrived, and if it never does, Home opens (never the lock screen).
-  assert.match(plugin.split("void pageLoaded(WebView web) {")[1], /^[\s\S]*?if \(widgetPageArrived\(web\.getUrl\(\)\)\) return;\s*if \(awaitingLockPage\)/);
+  // J09-4: shown once drawn (pageCommitVisible) or by its own check, never by the page-loaded path.
+  assert.match(plugin.split("void pageLoaded(WebView web) {")[1], /^[\s\S]*?if \(widgetPage != null\) return;\s*if \(awaitingLockPage\)/);
+  assert.match(plugin.split("void pageCommitVisible(String url) {")[1], /^\s*if \(widgetPageArrived\(url\)\) return;/);
   assert.match(plugin.split("private void checkWidgetPage(")[1].split("\n    }")[0], /view\(\)\.loadUrl\(local\("index\.html"\)\)/);
 });
 

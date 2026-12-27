@@ -174,7 +174,22 @@ test("Android: a share that only changes the #fragment never leaves the web view
   assert.match(resume, /postDelayed\([\s\S]*shareAt == at && !away[\s\S]*showUnlessLocked\(\)/);
   assert.match(plugin, /private boolean lockedHere\(\) \{\s*return HouseholdLock\.requiresUnlock\(view\(\)\.getUrl\(\)\) && !session\.unlocked && enabled\(\);/);
   const history = body(plugin, "void checkHistory(");
-  assert.match(history, /if \(!intercept\(url\) && shareArrived && !away\) view\(\)\.setVisibility\(View\.VISIBLE\);/);
+  assert.match(history, /if \(!intercept\(url\) && shareArrived && !away && !coveredUntilDrawn\) view\(\)\.setVisibility\(View\.VISIBLE\);/);
+});
+
+test("Android (J09-4): a page replacing a locked one shows only once drawn, never at start or commit", () => {
+  assert.match(body(plugin, "void openingShare()"), /supersedeQueuedLock\(\);\s*if \(lockedHere\(\)\) coverUntilDrawn\(\);/);
+  // While it is covered: no other path shows the view, and no lock screen is queued over the page that is coming.
+  assert.match(body(plugin, "private boolean intercept("), /if \(widgetPage != null \|\| coveredUntilDrawn\) return true;/);
+  assert.match(body(plugin, "void pageLoaded("), /!away && !coveredUntilDrawn\) web\.setVisibility\(View\.VISIBLE\);/);
+  assert.match(body(plugin, "private void showUnlessLocked()"), /!coveredUntilDrawn && widgetPage == null/);
+  // Shown from onPageCommitVisible, unless it is the locked page itself; a page that never draws falls back in time.
+  const drawn = body(plugin, "void pageCommitVisible(");
+  assert.match(drawn, /if \(HouseholdLock\.requiresUnlock\(url\) && !session\.unlocked && enabled\(\)\) return;/);
+  assert.match(drawn, /coveredUntilDrawn = false;[\s\S]*showUnlessLocked\(\)/);
+  assert.match(body(plugin, "private void coverUntilDrawn()"), /postDelayed\([\s\S]*showUnlessLocked\(\)/);
+  assert.match(source("android/app/src/main/java/uk/keepwise/app/MainActivity.java"),
+    /public void onPageCommitVisible\(WebView view, String url\) \{\s*super\.onPageCommitVisible\(view, url\);\s*rules\.pageCommitVisible\(url\);/);
 });
 
 test("a reminder tap or Home note supersedes a queued lock screen on both platforms", () => {
