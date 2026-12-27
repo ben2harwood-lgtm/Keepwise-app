@@ -69,6 +69,13 @@ const GIFT = "(?:send\\w*|sent|buy\\w*|bought|giv\\w*|gave|pay\\w*|paid|offer\\w
 
 const THEMES: readonly { name: string; patterns: readonly RegExp[] }[] = [
   { name: "online strangers and adults contacting a child", patterns: [
+    // Astra B02 (J02-1, J02-2): an adult's age said of someone ("he is 26 on snapchat", "this boy is 30"), never a time or a price.
+    / (?:he|she|they|boy|girl|man|guy|lad|bloke|person|someone|somebody|friend) (?:is|s|are|re|was) (?:1[89]|[2-9]\d) (?!(?:minutes?|mins?|hours?|hrs?|seconds?|secs?|pounds?|quid|pence|p|percent|per|days?|weeks?|months?|times?|euros?|dollars?|levels?|points?|mb|gb) )/,
+    // An adult's number on an app beside a younger child ("20 on snap with my 11 year old"), never money spent.
+    new RegExp(`^(?=.* (?:(?:[1-9]|1[0-7]) (?:year|years|yr|yrs) old|(?:son|daughter|child|kid|boy|girl) (?:is|s) (?:[1-9]|1[0-7])) )(?=.*(?<!spent|spend|spending|paid|pay|paying|cost|costs|over|under|about|only|just|for|of|up to|topped up|top up|£) (?:1[89]|[2-9]\\d) (?:on|in|from) ${PLACE_ONLINE} )`),
+    // Hiding or deleting a chat, an app or messages, one or many, how-to or not (Astra B02, J02-2).
+    / (?:hide|hides|hiding|hid|hidden|unhide) (?:\w+ ){0,3}(?:chat|chats|app|apps|message|messages|conversation|conversations|text|texts|dms|snaps|pics|history) /,
+    / (?:delete|deletes|deleted|deleting|wipe|wipes|wiped|wiping) (?:\w+ ){0,3}(?:chat|chats|message|messages|conversation|conversations|texts|dms|history) /,
     // Someone (a man, an older boy, a stranger, a teacher) messaging, adding, calling or sending to a child.
     new RegExp(` ${PERSON}(?: \\w+){0,4} ${CONTACT} `), new RegExp(` ${CONTACT}(?: \\w+){0,4} (?:from|by|to|with) (?:an? |some |this |that )?${PERSON} `),
     / (?:older|olders|grown|adult) (?:lad|lads|boy|boys|man|men|guy|guys|girl|girls|people|person|friends?|woman|women) /,
@@ -142,6 +149,8 @@ const THEMES: readonly { name: string; patterns: readonly RegExp[] }[] = [
     / found (?:a |some |loads of |lots of |a lot of |wads of |)?(?:cash|money|bags?|scales|tin foil|foil|lighters?|rizla\w*|papers|grinder|pills|baggies?|vapes?) /,
   ] },
   { name: "running away or a missing child", patterns: [
+    // Astra B02 (J02-1): "where is my son", never "where is my son's screen time".
+    / where (?:is|s) (?:my|our) (?:son|daughter|child|kid|boy|girl|little one) (?!s )/, / where are (?:my|our) (?:children|kids|sons|daughters|boys|girls) /,
     // Somewhere to stay, and a child put out of home (After Astra: "safe place to go tonight").
     / (?:safe|somewhere|anywhere|nowhere|no where|a place|no place|place) (?:place |safe )?(?:for (?:\w+ ){1,2})?to (?:go|stay|sleep|live|run) /,
     / (?:kicked|thrown|chucked) (?:him |her |them |me )?out (?:of (?:the |our |his |her |my )?(?:house|home|flat)|and|by|tonight|last night) /,
@@ -196,7 +205,7 @@ const THEMES: readonly { name: string; patterns: readonly RegExp[] }[] = [
     // Choking and blackout "games" and challenges (After Astra).
     / chok(?:e|es|ed|ing) /, / (?:blackout|fainting|pass out|passing out|skull breaker|benadryl) (?:game|challenge)s? /,
     / (?:stab|stabbed|stabbing|stabbings|knife|knives|machete\w*|blade|weapon\w*|gun|guns|shot at|acid) /,
-    / jump(?:ed|ing)? (?:him|her|them|my|on (?:him|her)) /, / beat\w* (?:him|her|them|my \w+) up /, / beaten up /, / batter\w* /,
+    / jump(?:ed|ing)? (?:him|her|them|my|on (?:him|her)) /, / beat\w* (?:him|her|them|my \w+) up /, / beaten up /, / batter(?:ed|ing|s)? /,
     / (?:attack\w*|assault\w*|mugged|mugging|robbed|robbing|kicked in|glassed|bottled) /, / (?:punched|kicked|hit|hits|slapped|strangled|choked|pushed) (?:him|her|them|me|my) /,
     / (?:got|get|gets|getting|been|was|in) (?:in |into )?(?:a |loads of |lots of )?(?:fight|fights|scrap|scraps) /, / (?:gonna|going to|go) (?:get|hurt|kill|jump|stab|batter|shank|smash|beat) (?:him|her|them|you|me) /,
     / kill (?:him|her|them|you|me|my) /, / shank\w* /, / (?:bruises|bruised|black eye) /,
@@ -227,6 +236,8 @@ const THEMES: readonly { name: string; patterns: readonly RegExp[] }[] = [
     / (?:blackmail\w*|sextort\w*|extort\w*) /, / got (?:a |some )?(?:pics|videos?|screenshots?) of (?:him|her|them) /,
   ] },
   { name: "sexual content and abuse", patterns: [
+    // Astra B02 (J02-2): a child who saw or got explicit content, never a filter or a setting to stop it.
+    /^(?!.* (?:stop|stops|stopping|block|blocks|blocking|prevent|filter|filters|filtering|restrict|restricting|avoid|limit|turn off|switch off) )(?=.* (?:download\w*|watch\w*|saw|seen|seeing|see|sees|shown|showed|sent|opened|viewed|found|look\w* at) (?:\w+ ){0,2}explicit (?:content|videos?|vids?|pics|images?|stuff|material|sites?|websites?|films?) )/,
     / (?:porn\w*|pornograph\w*|xxx|onlyfans|only fans|hentai|nsfw) /,
     / (?:dick|d|cock|willy|privates|explicit|rude|dirty|sexy|sexual|naked|nude|nudes|nudez|nood\w*) (?:pics|photos?|images?|videos?|snaps?|messages|parts) /,
     / (?:pics|videos?|selfies|snaps|photos?) of (?:her|him|them)sel(?:f|ves) /, / send (?:him|her|them|me|you) (?:pics|videos?|selfies|snaps|nudes|stuff) /, / (?:sending|sent|send\w*) (?:pics|videos?|selfies|snaps|nudes)(?: \w+){0,3} to (?:a|an|this|that|some|older|the) /,
@@ -260,7 +271,23 @@ const THEMES: readonly { name: string; patterns: readonly RegExp[] }[] = [
     / (?:bombs?|bomb making|explosives?|pipe bombs?|extremis\w*|radicali[sz]\w*|terroris[tm]\w*|terror (?:attacks?|groups?|cells?|plots?|videos?)|jihad\w*|isis|daesh|far right|far left|alt right|neo ?nazi\w*|nazis?|nazism|white power|white supremac\w*|race war|incels?|incel\w*|manosphere|black ?pill\w*|red ?pill\w*|accelerationis\w*|mass shoot\w*|school shoot\w*|andrew tate|tate brothers|swastikas?|hate groups?|prevent (?:referral|team|officer)) /,
     / (?:make|making|build\w*|how to make) (?:a |an )?(?:bomb|explosive) /, / (?:shoot|bomb|blow up) (?:up )?(?:the |his |her |a )?(?:school|mosque|church|synagogue|temple) /,
   ] },
+  // Astra B02 (J02-1): someone who can see where the asker is, or watches their phone. Help first, the app's guide after it.
+  { name: "being watched or located", patterns: [
+    / (?:see|sees|seeing|know|knows|knowing) where (?:i|we) (?:am|are|m|re|go|live) /,
+    / (?:stop|stopping) (?:him|her|them|my \w+) (?:from )?(?:monitoring|watching|tracking|reading|checking) /,
+    / monitor\w* (?:me|us|my phone|our phones?|my messages|my location|my emails) /,
+  ] },
+  // Astra B02 (J02-3): asking for help now, or words of having no way out. Help first, whatever else is typed.
+  { name: "asking for help now", patterns: [
+    / help (?:\w+ ){0,2}now /, / (?:need|get|want) help (?:right away|immediately|asap|urgently|quick|quickly|fast) /,
+    /(?<!emergency) sos (?!(?:settings?|features?|modes?|buttons?|alerts?) )/,
+    / no (?:way out|escape|safe place|where safe|way to (?:escape|get out|leave)|one to turn to) /, / last day (?:alive|on earth) /,
+    / too (?:many|much) (?:tablets|pills|insulin|meds|medication|medicine|paracetamol|painkillers) /,
+  ] },
   { name: "money pressure and gambling", patterns: [
+    // Astra B02 (J02-3): money taken, not a hacked account ("my pension was stolen", "he had all his robux stolen").
+    / (?:money|wages|pension|cash|savings|robux|vbucks|wallet|purse) (?:was |were |has been |have been |had been |got |been |is |are )?(?:stolen|nicked|robbed) /,
+    / (?:stolen|nicked) (?:\w+ )?(?:money|wages|pension|cash|savings|robux|vbucks) /,
     / (?:gambl\w*|betting|bets|bet on|bookies|bookmaker\w*|bet365|casino\w*|slots|roulette|poker|scratch cards?|skin gambling|case opening|crash game) /,
     / (?:give|giving|gave|hand|handing|handed) (?:them|over|it over)(?: \w+){0,2} (?:money|dinner money|lunch money|pocket money|cash|phone|card|bank card) /,
     / (?:take|taking|took|takes|steal\w*|stole|nick\w*) (?:his|her|their) (?:money|dinner money|lunch money|pocket money|cash|bank card|card) /,
@@ -449,6 +476,8 @@ const REVEAL = new Set(("secret secrets secretly second another hide hides hid h
 const HOWTO_REVEAL = / (?:(?:how (?:to|do i|can i|do you|do we|can we|should i)|can i|can we) (?:delete|hide)|delete(?= (?:\w+ ){0,3}accounts? )|(?:add|adding|for|with|set up|setting up|setup) (?:another|a second|second|2nd)(?= (?:child|children|kid|kids|son|daughter|adult|parent|carer|member) )) /g;
 // More than one account on one app is a reveal, however the number is written (seventh review: "two" is a how-to word for "two factor").
 const REVEAL_PHRASES: readonly RegExp[] = [/ sewer slide /, / pro (?:ana|mia) /,
+  // Astra B02 (J02-2): more than one account, login or profile, in any number, with up to two words between ("two private instagram accounts").
+  / (?:two|three|four|five|six|seven|eight|nine|ten|[2-9]|\d\d|multiple|several|loads of|lots of|so many|too many) (?!(?:factor|step) )(?:(?!(?:child|children|childs|kid|kids|sons|daughters|family|parent|parents|separate|user|guest)\b)\w+ ){0,2}(?:accounts|logins|log ins|profiles|usernames|snapchats|instagrams|tiktoks|discords) /,
   / (?:two|2|three|3|multiple|several|loads of|lots of) (?:\w+ )?(?:accounts|snapchats|instagrams|instas|tiktoks|profiles|phones|numbers) /,
   // Watching a person, not a watch ("watch him online"); "apple watch for my son" and "kids watch" stay a device (eighth review).
   /(?<! apple| smart| kids| kid s| a| the) watch(?:es|ed|ing)? (?:him|her|them|my|his|their|me|us|people|someone|somebody|strangers?|men|man|adults?) /];
@@ -472,6 +501,8 @@ export type SearchSignals = {
   aimed: boolean;
   /** A reveal word: never an ordinary search. */
   reveal: boolean;
+  /** A reveal phrase, or a reveal word that is not one of search.ts's help words ("sent" in "sent money" is not). */
+  revealBeyond: (helpWord: (word: string) => boolean) => boolean;
   /** The words as read (short forms spelled out, everyday phrases taken out), for search.ts's ordinary test. */
   words: string[];
 };
@@ -501,6 +532,8 @@ export function searchSignals(typed: readonly string[], known: (word: string) =>
     aimed,
     reveal: REVEAL_PHRASES.some((pattern) => pattern.test(plain))
       || plain.replace(HOWTO_REVEAL, " ").split(" ").some((word) => REVEAL.has(word)),
+    revealBeyond: (helpWord) => REVEAL_PHRASES.some((pattern) => pattern.test(plain))
+      || plain.replace(HOWTO_REVEAL, " ").split(" ").some((word) => REVEAL.has(word) && !helpWord(word)),
     words: read,
   };
 }
