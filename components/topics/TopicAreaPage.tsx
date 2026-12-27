@@ -5,7 +5,7 @@ import { SiteHeader } from "../SiteHeader";
 import { Tag } from "../marketing/Sections";
 import { showStatus } from "../marketing/product";
 import { SiteFooter } from "../SiteFooter";
-import { URGENT_LINE } from "../../lib/safety/line-fixes";
+import { urgentLine } from "../../lib/safety/line-fixes";
 import type { TopicArea } from "../../lib/topics/areas";
 import { isFreeSiteOnly, servedPath } from "../../lib/release";
 import { guidesForArea } from "../../lib/guides";
@@ -54,7 +54,7 @@ export function TopicAreaPage({ area }: { area: TopicArea }) {
         <div className={`narrow ${styles.body}`}>
           {urgent && (
             <p className={styles.urgent}>
-              {URGENT_LINE.signed}{" "}
+              {urgentLine()}{" "}
               <Link href="/emergency">If something is happening right now</Link>
             </p>
           )}

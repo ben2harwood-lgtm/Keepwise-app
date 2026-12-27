@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
-import { URGENT_LINE } from "../../lib/safety/line-fixes";
+import { urgentLine } from "../../lib/safety/line-fixes";
 import { FirstPhoneQuestions } from "../../components/FirstPhoneQuestions";
 
 export const metadata: Metadata = {
@@ -32,7 +32,7 @@ export default function StartPage() {
             </p>
             {/* Red-team 18 Dec (L2): a parent in a crisis can land here first. */}
             <p className="fp-urgent">
-              {URGENT_LINE.signed}{" "}
+              {urgentLine()}{" "}
               <Link href="/emergency#child-threatened" prefetch={false}>
                 <strong>Is your child being threatened or blackmailed right now?</strong> Go straight to help with threats and blackmail.
               </Link>

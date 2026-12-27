@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 import { useMember } from "../lib/member/browser";
-import { URGENT_LINE } from "../lib/safety/line-fixes";
+import { urgentLine } from "../lib/safety/line-fixes";
 import type { Conversation, MemberSchema } from "../lib/member/types";
 
 export function MemberPractice({ conversation, schema }: { conversation: Conversation; schema: MemberSchema }) {
@@ -13,7 +13,7 @@ export function MemberPractice({ conversation, schema }: { conversation: Convers
 /** On every conversation, before and after an opening is chosen: a pretend one can turn into a real disclosure. */
 function IfItBecomesReal() {
   return <section><h2>If it turns out to be real</h2>
-    <p><strong>{URGENT_LINE.signed}</strong></p>
+    <p><strong>{urgentLine()}</strong></p>
     <p>If your child tells you something worrying, stop practising and listen. Tell them you’re glad they told you. Don’t promise to keep it secret, and don’t press them for details.</p>
     <p>If anyone is in immediate danger or someone is threatening violence, call 999 now. Also call 999 now if a serious crime is happening or has just happened. If you suspect abuse, blackmail or sexual pressure and it’s not an emergency, call the police on 101 now. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101. Don’t wait for the school. For suspected online child sexual abuse or grooming, you can also <a href="https://www.ceop.police.uk/ceop-reporting/">report to CEOP</a>.</p>
     <p>If your child is frightened of someone at home or school, find another trusted adult together. Don’t tell the person they fear.</p>

@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { amountPending, MemberTool } from "../components/MemberTool";
 import { getMemberSchema, getTools } from "../lib/member/content";
 import { emptyMember, toolDefaults, toolPrint } from "../lib/member/state";
-import { URGENT_LINE } from "../lib/safety/line-fixes";
+import { urgentLine } from "../lib/safety/line-fixes";
 
 const member = vi.hoisted(() => ({ ready: true, readError: false }));
 vi.mock("../lib/member/browser", () => ({ useMember: () =>
@@ -58,7 +58,7 @@ describe("corrected sheet words", () => {
   it("puts the signed 999 line first on the two-home sheet, and lets adults choose no contact", () => {
     const item = tool("caregiver-sheet");
     const [first] = toolPrint(item, { ...toolDefaults(item), handover: "none" });
-    expect(first[1].startsWith(URGENT_LINE.signed)).toBe(true);
+    expect(first[1].startsWith(urgentLine())).toBe(true);
     expect(JSON.stringify(toolPrint(item, { ...toolDefaults(item), handover: "none" }))).toContain("No direct contact between the adults.");
   });
 });

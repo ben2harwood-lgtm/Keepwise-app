@@ -8,7 +8,7 @@ import { claimSignedOff, trustPageClaim } from "../../lib/trust/claims";
 import { FRESHNESS_DAYS } from "../../lib/trust/freshness";
 import { salesShown, servedPath } from "../../lib/release";
 import { brand } from "../../lib/brand";
-import { URGENT_LINE } from "../../lib/safety/line-fixes";
+import { urgentLine } from "../../lib/safety/line-fixes";
 import { legal } from "../../lib/legal";
 import styles from "../../components/trust/Trust.module.css";
 
@@ -112,7 +112,7 @@ export default function TrustPage() {
                 someone you trust.
               </p>
               <p>
-                KeepWise doesn&rsquo;t receive incident reports or monitor emergencies. {URGENT_LINE.signed} If something has
+                KeepWise doesn&rsquo;t receive incident reports or monitor emergencies. {urgentLine()} If something has
                 already happened, go to <Link href="/first-hour">the first hour after a scam</Link> or the{" "}
                 <Link href="/emergency">emergency signpost</Link>.
               </p>
