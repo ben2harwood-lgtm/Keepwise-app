@@ -11,8 +11,9 @@ import java.util.Iterator;
 import java.util.Set;
 
 /**
- * A5: the app home hands the widgets its check-in reminder choice: Widgets.update({ checkIn: "monthly" }).
- * Only from the bundled pages, never from a website page, and only the one checked value (WidgetData.checkIn).
+ * A5: the app home hands the widgets its check-in reminder choice and when the last scheduled reminder is due:
+ * Widgets.update({ checkIn: "monthly", until }) or ({ checkIn: "off" }). Only from the bundled pages, never from a
+ * website page, and only those checked values (WidgetData.checkIn).
  */
 @CapacitorPlugin(name = "Widgets")
 public class WidgetsPlugin extends Plugin {
@@ -40,7 +41,8 @@ public class WidgetsPlugin extends Plugin {
             Iterator<String> names = data.keys();
             while (names.hasNext()) keys.add(names.next());
         }
-        String choice = data == null ? null : WidgetData.checkIn(keys, data.opt(WidgetData.KEY));
+        String choice = data == null ? null : WidgetData.checkIn(keys, data.opt(WidgetData.KEY), data.opt(WidgetData.UNTIL));
+        long until = data == null ? -1 : WidgetData.lastReminder(data.opt(WidgetData.UNTIL));
         if (choice == null) {
             call.reject("Invalid widget data");
             return;
@@ -55,7 +57,7 @@ public class WidgetsPlugin extends Plugin {
                 call.reject("Not available here");
                 return;
             }
-            Widgets.saveCheckIn(getContext(), choice);
+            Widgets.saveCheckIn(getContext(), choice, until);
             Widgets.refresh(getContext());
             call.resolve();
         });

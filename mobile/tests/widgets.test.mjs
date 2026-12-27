@@ -11,7 +11,7 @@ const java = name => read(`android/app/src/main/java/uk/keepwise/app/${name}.jav
 const res = path => read(`android/app/src/main/res/${path}`);
 const logic = createRequire(import.meta.url)("../www/logic.js");
 
-function home(saved, Widgets) {
+function home(saved, Widgets, extra = {}) {
   const pending = new Map();
   const elements = {};
   const radios = ["off", "monthly", "quarterly"].map(value => ({ value, addEventListener(name, fn) { this[name] = fn; } }));
@@ -24,6 +24,7 @@ function home(saved, Widgets) {
     async schedule({ notifications }) { notifications.forEach(n => pending.set(n.id, n)); },
   };
   const context = vm.createContext({
+    ...extra,
     Capacitor: { Plugins: { LocalNotifications: notes, Widgets } },
     navigator: { onLine: false }, location: { hash: "" },
     localStorage: { getItem: () => saved, setItem(key, value) { saved = value; }, removeItem() { saved = null; } },
@@ -44,17 +45,38 @@ function home(saved, Widgets) {
   };
 }
 
-test("the home hands the widgets only the reminder choice, once it is confirmed", async () => {
+test("the home hands the widgets only the reminder choice, once it is confirmed, and when its schedule ends", async () => {
   const sent = [];
   const app = home("off", { update: async data => { sent.push(JSON.stringify(data)); } });
   await settle();
   assert.deepEqual(sent, ['{"checkIn":"off"}']);
   app.choose("quarterly");
   await settle();
-  assert.equal(sent.at(-1), '{"checkIn":"quarterly"}');
+  // J09-8: the last of the 8 quarterly reminders just scheduled.
+  const until = logic.reminderDates("quarterly", new Date()).at(-1).getTime();
+  assert.equal(sent.at(-1), JSON.stringify({ checkIn: "quarterly", until }));
   app.choose("off");
   await settle();
   assert.equal(sent.at(-1), '{"checkIn":"off"}');
+});
+
+test("a failed hand-over to the widgets is tried again, but never over a newer one (J09-8)", async () => {
+  const sent = [];
+  let failures = 2;
+  const timers = [];
+  home("off", { update: async data => {
+    sent.push(JSON.stringify(data));
+    if (failures-- > 0) throw new Error("not now");
+  } }, { setTimeout: (fn, ms) => { timers.push(ms); fn(); } });
+  for (let i = 0; i < 10; i++) await settle();
+  // Switching reminders off reaches the widget even after two failures: three tries in all, a second apart.
+  assert.deepEqual(sent, ['{"checkIn":"off"}', '{"checkIn":"off"}', '{"checkIn":"off"}']);
+  assert.deepEqual(timers, [1000, 1000]);
+  // It gives up after three tries.
+  const gaveUp = [];
+  home("off", { update: async data => { gaveUp.push(data); throw new Error("refused"); } }, { setTimeout: (fn) => fn() });
+  for (let i = 0; i < 10; i++) await settle();
+  assert.equal(gaveUp.length, 3);
 });
 
 test("without the widget bridge (iPhone, a browser) or when it fails, the home carries on", async () => {
@@ -164,7 +186,7 @@ test("the code word widget has no word to show, and Who to contact shows no name
     /getString\((?!text\))|prefs|checkIn/);
   // The plugin takes one checked value and only from the bundled pages.
   const plugin = java("WidgetsPlugin");
-  assert.match(plugin, /WidgetData\.checkIn\(keys, data\.opt\(WidgetData\.KEY\)\)/);
+  assert.match(plugin, /WidgetData\.checkIn\(keys, data\.opt\(WidgetData\.KEY\), data\.opt\(WidgetData\.UNTIL\)\)/);
   assert.match(plugin, /url\.startsWith\(getBridge\(\)\.getLocalUrl\(\) \+ "\/"\)/);
   // J09-6: main frame only (no JavascriptInterface bridge), and never a call left over from a page that has gone.
   assert.match(plugin, /WebViewFeature\.WEB_MESSAGE_LISTENER/);

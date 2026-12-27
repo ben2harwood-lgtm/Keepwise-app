@@ -9,7 +9,9 @@ import android.content.SharedPreferences;
 import android.os.SystemClock;
 import android.view.View;
 import android.widget.RemoteViews;
+import java.time.Instant;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 
 /**
  * A5 Home Screen widgets: drawing them and their taps. No network, no account, nothing from the household plan.
@@ -26,8 +28,25 @@ final class Widgets {
         return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
     }
 
-    static void saveCheckIn(Context context, String choice) {
-        prefs(context).edit().putString(WidgetData.KEY, WidgetData.stored(choice)).apply();
+    /** J09-8: the choice, and for a reminder, when the last one actually scheduled is due (off: none). */
+    static void saveCheckIn(Context context, String choice, long until) {
+        String stored = WidgetData.stored(choice);
+        SharedPreferences.Editor edit = prefs(context).edit().putString(WidgetData.KEY, stored);
+        if (WidgetData.OFF.equals(stored) || until <= 0) edit.remove(WidgetData.UNTIL);
+        else edit.putLong(WidgetData.UNTIL, until);
+        edit.apply();
+    }
+
+    /** J09-8: when the last scheduled reminder is due, on this phone's clock, or null if none is known. */
+    static LocalDateTime lastReminder(Context context) {
+        Object raw;
+        try {
+            raw = prefs(context).getAll().get(WidgetData.UNTIL);
+        } catch (RuntimeException unreadable) {
+            raw = null;
+        }
+        long until = WidgetData.lastReminder(raw);
+        return until > 0 ? Instant.ofEpochMilli(until).atZone(ZoneId.systemDefault()).toLocalDateTime() : null;
     }
 
     static String checkIn(Context context) {
@@ -102,10 +121,11 @@ final class Widgets {
     static RemoteViews checkInViews(Context context) {
         RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_check_in);
         String title = context.getString(R.string.widget_check_in);
-        int days = WidgetData.daysUntil(checkIn(context), LocalDateTime.now());
+        int days = WidgetData.daysUntil(checkIn(context), LocalDateTime.now(), lastReminder(context));
         String spoken;
         if (days < 0) {
-            // No reminder on this phone: like the home ring, no count. A tap still opens the check-in.
+            // No reminder on this phone, or none left in the schedule (J09-8): like the home ring, no count. A tap
+            // still opens the check-in.
             views.setViewVisibility(R.id.widget_count, View.GONE);
             views.setViewVisibility(R.id.widget_unit, View.GONE);
             spoken = title;

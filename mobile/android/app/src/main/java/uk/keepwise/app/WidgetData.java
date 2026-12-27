@@ -13,6 +13,8 @@ import java.util.Set;
 final class WidgetData {
     static final String OFF = "off";
     static final String KEY = "checkIn";
+    /** J09-8: when the last reminder actually scheduled on this phone is due (ms since 1970). */
+    static final String UNTIL = "until";
 
     /** The intent a widget tap sends to MainActivity, and which widget it came from. */
     static final String ACTION = "uk.keepwise.app.OPEN_FROM_WIDGET";
@@ -27,10 +29,21 @@ final class WidgetData {
         return OFF.equals(value) || "monthly".equals(value) || "quarterly".equals(value);
     }
 
-    /** Widgets.update({ checkIn }): exactly one key, checkIn, and one of the three choices. Anything else: null. */
-    static String checkIn(Set<String> keys, Object value) {
-        if (keys == null || keys.size() != 1 || !keys.contains(KEY)) return null;
-        return value instanceof String && isChoice(value) ? (String) value : null;
+    /**
+     * Widgets.update: { checkIn: "off" }, or { checkIn: "monthly" or "quarterly", until: when the last reminder
+     * actually scheduled is due } (J09-8). Exactly those keys. Anything else: null.
+     */
+    static String checkIn(Set<String> keys, Object value, Object until) {
+        if (keys == null || !keys.contains(KEY) || !(value instanceof String) || !isChoice(value)) return null;
+        if (OFF.equals(value)) return keys.size() == 1 ? OFF : null;
+        return keys.size() == 2 && keys.contains(UNTIL) && lastReminder(until) > 0 ? (String) value : null;
+    }
+
+    /** J09-8: the last scheduled reminder's time in ms, or -1 unless it is a positive whole number. */
+    static long lastReminder(Object until) {
+        if (!(until instanceof Number)) return -1;
+        long whole = ((Number) until).longValue();
+        return whole > 0 && ((Number) until).doubleValue() == (double) whole ? whole : -1;
     }
 
     /**
@@ -46,12 +59,28 @@ final class WidgetData {
      * reminderProgress: 6pm on the 1st of the month; quarterly only in January, April, July and October.
      */
     static int daysUntil(String choice, LocalDateTime now) {
+        LocalDateTime due = nextDue(choice, now);
+        return due == null ? -1 : (int) ChronoUnit.DAYS.between(now.toLocalDate(), due.toLocalDate());
+    }
+
+    /**
+     * J09-8: as daysUntil, but only while that reminder is one actually scheduled: none known (null), or the next
+     * date is after the last scheduled reminder, and there is no count (-1). The app home schedules 12 monthly or
+     * 8 quarterly reminders and tops them up when it opens; the widget never counts past them.
+     */
+    static int daysUntil(String choice, LocalDateTime now, LocalDateTime lastReminder) {
+        LocalDateTime due = nextDue(choice, now);
+        if (due == null || lastReminder == null || due.isAfter(lastReminder)) return -1;
+        return (int) ChronoUnit.DAYS.between(now.toLocalDate(), due.toLocalDate());
+    }
+
+    private static LocalDateTime nextDue(String choice, LocalDateTime now) {
         int step = "monthly".equals(choice) ? 1 : "quarterly".equals(choice) ? 3 : 0;
-        if (step == 0 || now == null) return -1;
+        if (step == 0 || now == null) return null;
         LocalDateTime due = now.toLocalDate().withDayOfMonth(1).atTime(18, 0);
         if (!due.isAfter(now)) due = due.plusMonths(1);
         while (step == 3 && (due.getMonthValue() - 1) % 3 != 0) due = due.plusMonths(1);
-        return (int) ChronoUnit.DAYS.between(now.toLocalDate(), due.toLocalDate());
+        return due;
     }
 
     /** J09-5: how long WidgetTapActivity's in-process hand-off stays good for MainActivity to pick up. */

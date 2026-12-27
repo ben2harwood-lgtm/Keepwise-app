@@ -12,22 +12,54 @@ public class WidgetDataTest {
     private static Set<String> keys(String... names) { return new HashSet<>(Arrays.asList(names)); }
     private static LocalDateTime at(int y, int m, int d, int h, int min) { return LocalDateTime.of(y, m, d, h, min); }
 
+    private static final Long UNTIL = 1_830_000_000_000L;
+
     @Test public void acceptsOnlyTheThreeChoices() {
-        assertEquals("off", WidgetData.checkIn(keys("checkIn"), "off"));
-        assertEquals("monthly", WidgetData.checkIn(keys("checkIn"), "monthly"));
-        assertEquals("quarterly", WidgetData.checkIn(keys("checkIn"), "quarterly"));
+        assertEquals("off", WidgetData.checkIn(keys("checkIn"), "off", null));
+        assertEquals("monthly", WidgetData.checkIn(keys("checkIn", "until"), "monthly", UNTIL));
+        assertEquals("quarterly", WidgetData.checkIn(keys("checkIn", "until"), "quarterly", UNTIL));
         for (Object bad : new Object[] {null, "", "Monthly", " monthly", "weekly", "2027-01-01", 1, true,
                 Collections.singletonList("monthly")}) {
-            assertNull(String.valueOf(bad), WidgetData.checkIn(keys("checkIn"), bad));
+            assertNull(String.valueOf(bad), WidgetData.checkIn(keys("checkIn"), bad, null));
+            assertNull(String.valueOf(bad), WidgetData.checkIn(keys("checkIn", "until"), bad, UNTIL));
         }
     }
 
     @Test public void refusesAnyOtherKey() {
-        assertNull(WidgetData.checkIn(null, "monthly"));
-        assertNull(WidgetData.checkIn(keys(), "monthly"));
-        assertNull(WidgetData.checkIn(keys("checkin"), "monthly"));
-        assertNull(WidgetData.checkIn(keys("checkIn", "names"), "monthly"));
-        assertNull(WidgetData.checkIn(keys("checkIn", "codeWord"), "monthly"));
+        assertNull(WidgetData.checkIn(null, "monthly", UNTIL));
+        assertNull(WidgetData.checkIn(keys(), "monthly", UNTIL));
+        assertNull(WidgetData.checkIn(keys("checkin", "until"), "monthly", UNTIL));
+        assertNull(WidgetData.checkIn(keys("checkIn", "names"), "monthly", UNTIL));
+        assertNull(WidgetData.checkIn(keys("checkIn", "until", "codeWord"), "monthly", UNTIL));
+        // Off carries nothing else.
+        assertNull(WidgetData.checkIn(keys("checkIn", "until"), "off", UNTIL));
+    }
+
+    @Test public void aReminderComesWithWhenItsScheduleEnds() {
+        // J09-8: a reminder choice without a valid end of schedule is refused.
+        assertNull(WidgetData.checkIn(keys("checkIn"), "monthly", null));
+        for (Object bad : new Object[] {null, 0, -1L, 1.5, "1830000000000", true}) {
+            assertNull(String.valueOf(bad), WidgetData.checkIn(keys("checkIn", "until"), "monthly", bad));
+            assertEquals(String.valueOf(bad), -1, WidgetData.lastReminder(bad));
+        }
+        assertEquals(1_830_000_000_000L, WidgetData.lastReminder(1_830_000_000_000L));
+        assertEquals(1_830_000_000_000L, WidgetData.lastReminder(1.83e12));
+        assertEquals(7L, WidgetData.lastReminder(Integer.valueOf(7)));
+    }
+
+    @Test public void theCountStopsWhenTheScheduledRemindersRunOut() {
+        LocalDateTime last = at(2027, 12, 1, 18, 0);
+        // Inside the schedule: the same count as the home ring.
+        assertEquals(WidgetData.daysUntil("monthly", at(2027, 1, 15, 9, 0)),
+            WidgetData.daysUntil("monthly", at(2027, 1, 15, 9, 0), last));
+        assertEquals(1, WidgetData.daysUntil("monthly", at(2027, 11, 30, 9, 0), last));
+        // The last scheduled reminder itself still counts; after it, nothing is scheduled, so no count.
+        assertEquals(0, WidgetData.daysUntil("monthly", at(2027, 12, 1, 9, 0), last));
+        assertEquals(-1, WidgetData.daysUntil("monthly", at(2027, 12, 1, 19, 0), last));
+        assertEquals(-1, WidgetData.daysUntil("quarterly", at(2028, 3, 2, 9, 0), last));
+        // No known schedule: no count.
+        assertEquals(-1, WidgetData.daysUntil("monthly", at(2027, 1, 15, 9, 0), null));
+        assertEquals(-1, WidgetData.daysUntil("off", at(2027, 1, 15, 9, 0), last));
     }
 
     @Test public void storedValuesFailToOff() {
