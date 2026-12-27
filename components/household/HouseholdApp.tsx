@@ -11,7 +11,7 @@ import { MEMBER_CHANGE_EVENT, useMember } from "../../lib/member/browser";
 import type { MemberSchema } from "../../lib/member/types";
 import { OUTSIDE_VIEWER, SLICE, isPersonId, type HouseholdMap, type Person, type PersonId } from "../../lib/household/state";
 import { RELATIONS } from "../../lib/household/catalogue";
-import { saveTicks } from "../../lib/household/check-in-ticks";
+import { clearWithPlan } from "../../lib/household/check-in-ticks";
 import { approved } from "../../lib/household/copy";
 import { stillStored, storeHousehold } from "../../lib/household/store";
 import { YEARLY } from "../../lib/household/yearly-copy";
@@ -68,7 +68,8 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
   // Check-in ticks go with the map, however it was removed (here, "Clear everything" below, or the Sharing page).
   const noMap = member.ready && !member.readError && !(member.state.version === 2 && member.state.slices[SLICE] !== undefined);
   const [ticksLeft, setTicksLeft] = useState(false);
-  useEffect(() => { setTicksLeft(noMap && !saveTicks(null)); }, [noMap]);
+  const clearTicks = () => { void clearWithPlan().then(ok => setTicksLeft(!ok)); };
+  useEffect(() => { if (noMap) clearTicks(); else setTicksLeft(false); }, [noMap]);
   const [cleared, setCleared] = useState<string | null>(null);
   // A browser that stopped sharing but couldn't tell the household (offline): its id, to try again.
   const [unlisted, setUnlisted] = useState<string | null>(null);
@@ -211,7 +212,7 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
         : message)}
     </p>
     {ticksLeft && approved("yearly-check-in") && <p role="alert" className={styles.small}>{YEARLY.notCleared}{" "}
-      <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => setTicksLeft(!saveTicks(null))}>{YEARLY.clear}</button></p>}
+      <button type="button" className={`button button-secondary ${styles.button}`} onClick={clearTicks}>{YEARLY.clear}</button></p>}
     {unlisted && <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => { void retry(); }}>Try again to take this browser off the list</button>}
   </div>;
 }

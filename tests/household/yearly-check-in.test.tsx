@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CheckIn } from "../../components/household/CheckIn";
 import { MapHome } from "../../components/household/MapHome";
 import { Glance } from "../../components/household/HouseholdGlance";
-import { loadTicks, readTicks, startTicks, withChanges, STEPS, TICKS_KEY } from "../../lib/household/check-in-ticks";
+import { clearFinished, clearTicks, heldFor, kidsChanged, phoneKids, readTicks, saveHeld, settled, startTicks, tidyTicks, withPending, STEPS, TICKS_KEY } from "../../lib/household/check-in-ticks";
 import { anniversary, buildPlan, checkInState, yearlyCheckIn } from "../../lib/household/plan";
 import { MARKS_SLICE, SLICE, addDays, addPerson, confirmBand, finishCheckIn, joinHousehold, markDone, readHouseholdMap, readHouseholdMarks, setLater, startMap, tagEveryone, updatePerson, type HouseholdMap } from "../../lib/household/state";
 import { stillStored, storeHousehold } from "../../lib/household/store";
@@ -187,12 +187,18 @@ describe("ticks", () => {
     expect(readTicks(ticks, map, "2027-04-04")).toEqual(ticks);
     expect(readTicks(ticks, map, "2027-05-03")).toEqual(ticks);
     expect(readTicks(ticks, map, "2027-05-04")).toBeNull();
-    expect(readTicks(ticks, map, "2027-04-03")).toBeNull();
+    // A tab past midnight and one still on the day before share them; a day the device got wrong is never trusted.
+    expect(readTicks(ticks, map, "2027-04-03")).toEqual(ticks);
+    expect(readTicks(ticks, map, "2027-04-02")).toBeNull();
   });
   it("are dropped once any adult finishes the check-in", () => {
     expect(readTicks(ticks, finishCheckIn(map, "2027-04-05"), "2027-04-05")).toBeNull();
+    // Even one finished on the day the plan was made, whose date is the same as the plan's.
+    const first = { ...startTicks(map, made), done: ["changed" as const] };
+    expect(readTicks(first, map, made)).toEqual(first);
+    expect(readTicks(first, finishCheckIn(map, made), made)).toBeNull();
   });
-  it.each([null, 3, "x", {}, { ...ticks, name: "Ellie" }, { ...ticks, done: ["other"] }, { ...ticks, done: ["ai", "ai"] }, { ...ticks, v: 2 }, { ...ticks, day: "soon" }])("ignore a damaged record: %j", (bad) => {
+  it.each([null, 3, "x", {}, { ...ticks, name: "Ellie" }, { ...ticks, done: ["other"] }, { ...ticks, done: ["ai", "ai"] }, { ...ticks, v: 1 }, { ...ticks, kids: [1] }, { ...ticks, day: "soon" }])("ignore a damaged record: %j", (bad) => {
     expect(readTicks(bad, map, "2027-04-04")).toBeNull();
   });
   it("are described in the privacy notice as soon as they can be saved, and not before", () => {
@@ -206,22 +212,109 @@ describe("ticks", () => {
     expect(readFileSync("scripts/gate/privacy-allow.json", "utf8")).toContain("member:check-in:v1");
     expect(STEPS).toHaveLength(7);
   });
+  /** One browser's storage, with the plan its windows have saved. */
+  function browser(plan: HouseholdMap, record?: unknown) {
+    const kept = new Map<string, string>();
+    const can = { save: true, remove: true };
+    const put = (next: HouseholdMap) => kept.set("member:slices:v2", JSON.stringify(storeHousehold({}, next)));
+    put(plan);
+    if (record !== undefined) kept.set(TICKS_KEY, typeof record === "string" ? record : JSON.stringify(record));
+    vi.stubGlobal("window", { localStorage: {
+      getItem: (k: string) => kept.get(k) ?? null,
+      setItem: (k: string, v: string) => { if (!can.save) throw new Error("full"); kept.set(k, v); },
+      removeItem: (k: string) => { if (!can.remove) throw new Error("stuck"); kept.delete(k); },
+    } });
+    return { can, put, raw: () => kept.get(TICKS_KEY) ?? null, record: () => JSON.parse(kept.get(TICKS_KEY) ?? "null") };
+  }
+  const hold = (plan: HouseholdMap, day: string, changes: object) => { heldFor(plan, day).pending = { day, changes, kids: phoneKids(plan) }; };
+
   it("keep every change that couldn't be saved, on top of what was", () => {
     const saved = { ...ticks, done: ["changed" as const, "ai" as const] };
-    expect(withChanges(saved, { again: true, practice: true, ai: false }).done).toEqual(["changed", "again", "practice"]);
+    expect(withPending(saved, { day: "2027-04-04", changes: { again: true, practice: true, ai: false }, kids: [] }, map, "2027-04-04")!.done).toEqual(["changed", "again", "practice"]);
+  });
+  it("count the 30 days from the first tick, even one that was saved later", async () => {
+    const at = browser(map);
+    at.can.save = false;
+    hold(map, "2027-04-04", { changed: true });
+    expect((await saveHeld(map, "2027-04-04")).result).toBe("failed");
+    at.can.save = true;
+    expect((await saveHeld(map, "2027-04-05")).result).toBe("saved");
+    expect(at.record().day).toBe("2027-04-04");
+    // One that's never saved runs out as well.
+    hold(map, "2027-04-04", { ai: true });
+    expect(heldFor(map, "2027-05-03").pending).not.toBeNull();
+    expect(heldFor(map, "2027-05-04").pending).toBeNull();
+  });
+  it("add to another window's ticks for the same check-in", async () => {
+    const at = browser(map, { ...ticks, done: ["ai"] });
+    hold(map, "2027-04-04", { changed: true });
+    await saveHeld(map, "2027-04-04");
+    expect(at.record().done).toEqual(["changed", "ai"]);
+  });
+  it("are never written over a newer check-in's by a window showing the older one", async () => {
+    const later = finishCheckIn(map, "2027-04-04");
+    const newer = { ...startTicks(later, "2027-04-05"), done: ["ai" as const] };
+    for (const record of [newer, undefined]) {
+      const at = browser(later, record);
+      hold(map, "2027-04-05", { changed: true });
+      expect((await saveHeld(map, "2027-04-05")).result).toBe("newer");
+      expect(at.record()).toEqual(record ?? null);
+    }
+  });
+  it("are cleared only if they're the ones this window last saw", async () => {
+    const at = browser(map, ticks);
+    const seen = at.raw();
+    at.can.remove = false;
+    expect(await clearTicks(seen)).toBe("failed");
+    at.can.remove = true;
+    hold(map, "2027-04-04", { ai: true });
+    await saveHeld(map, "2027-04-04");
+    expect(await clearTicks(seen)).toBe("changed");
+    expect(at.record().done).toEqual(["changed", "ai"]);
+    expect(await clearTicks(at.raw())).toBe("cleared");
+    expect(at.raw()).toBeNull();
+    expect(await clearTicks(seen)).toBe("cleared");
+  });
+  it("of a finished check-in go without touching a newer one's", async () => {
+    const at = browser(map, ticks);
+    at.can.remove = false;
+    expect(await clearFinished(map)).toBe(at.raw());
+    at.can.remove = true;
+    expect(await clearFinished(map)).toBeNull();
+    expect(at.raw()).toBeNull();
+    const later = finishCheckIn(map, "2027-04-04");
+    const next = browser(later, startTicks(later, "2027-04-05"));
+    await clearFinished(map);
+    expect(next.raw()).not.toBeNull();
+  });
+  it("ask for the phone step again when the children with phones change", () => {
+    const covered = phoneKids(map);
+    const reviewed = withPending(null, { day: made, changes: { phones: true, ai: true }, kids: covered }, map, made)!;
+    expect(settled(reviewed, covered)!.done).toContain("phones");
+    const other = updatePerson(addPerson({ ...map, people: map.people.filter(p => p.role !== "child") }, "child", made, "11-12"), "p2", { devices: ["iphone"] });
+    expect(phoneKids(other)).toHaveLength(1);
+    expect(kidsChanged(reviewed, phoneKids(other))).toBe(true);
+    expect(settled(reviewed, phoneKids(other))!.done).toEqual(["ai"]);
+    // A tick still waiting to be saved doesn't cover the new child either, and other steps don't bring it back.
+    expect(withPending(null, { day: made, changes: { phones: true }, kids: covered }, other, made)!.done).toEqual([]);
+    expect(withPending(reviewed, { day: made, changes: { again: true }, kids: phoneKids(other) }, other, made)!.done).toEqual(["again", "ai"]);
   });
   it.each([
-    ["too old", ticks, map, "2027-05-04", true],
-    ["damaged", "{oops", map, "2027-04-04", true],
-    ["from a finished check-in", ticks, finishCheckIn(map, "2027-04-05"), "2027-04-05", true],
-    ["from a newer check-in in another tab", { ...ticks, since: "2027-04-04" }, map, "2027-04-04", false],
-    ["from a later day, in a tab whose date has moved on", { ...ticks, day: "2027-04-05" }, map, "2027-04-04", false],
-    ["still in use", ticks, map, "2027-04-04", false],
-  ] as const)("are deleted from the browser when they're of no more use: %s", (_, record, plan, day, gone) => {
-    const kept = new Map([[TICKS_KEY, typeof record === "string" ? record : JSON.stringify(record)]]);
-    vi.stubGlobal("window", { localStorage: { getItem: (k: string) => kept.get(k) ?? null, removeItem: (k: string) => kept.delete(k) } });
-    loadTicks(plan, day);
-    expect(kept.has(TICKS_KEY)).toBe(!gone);
+    ["too old", ticks, map, map, "2027-05-04", true],
+    ["damaged", "{oops", map, map, "2027-04-04", true],
+    ["from a finished check-in", ticks, finishCheckIn(map, "2027-04-05"), finishCheckIn(map, "2027-04-05"), "2027-04-05", true],
+    ["from a newer check-in in another tab", startTicks(finishCheckIn(map, "2027-04-04"), "2027-04-04"), map, finishCheckIn(map, "2027-04-04"), "2027-04-04", false],
+    ["from a later day, in a tab whose date has moved on", { ...ticks, day: "2027-04-05" }, map, map, "2027-04-04", false],
+    ["still in use", ticks, map, map, "2027-04-04", false],
+  ] as const)("are deleted from the browser when they're of no more use: %s", async (_, record, shown, stored, day, gone) => {
+    const at = browser(stored, record);
+    expect(await tidyTicks(shown, day)).toBeNull();
+    expect(at.raw() === null).toBe(gone);
+    if (!gone) return;
+    // A delete the browser refuses is reported, not swallowed.
+    const stuck = browser(stored, record);
+    stuck.can.remove = false;
+    expect(await tidyTicks(shown, day)).toBe(stuck.raw());
   });
 });
 

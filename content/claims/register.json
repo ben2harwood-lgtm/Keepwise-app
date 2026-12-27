@@ -45008,7 +45008,7 @@
     },
     {
       "id": "CLM-416-004",
-      "wording": "You can tick each step once you’ve looked at it. This browser can remember your ticks for up to 30 days from when you start. Anyone using your signed-in browser could see them. Your browser may clear them sooner.",
+      "wording": "You can tick each step once you’ve looked at it. This browser can remember your ticks for up to 30 days from your first tick. Anyone using your signed-in browser could see them. Your browser may clear them sooner.",
       "sources": [
         "lib/household/yearly-copy.ts"
       ],
@@ -45189,7 +45189,7 @@
     },
     {
       "id": "CLM-437-004",
-      "wording": "Some steps aren’t ticked. Finish anyway? Your ticks will be cleared.",
+      "wording": "Some steps aren’t ticked. Finish anyway? We’ll try to clear this check-in’s ticks.",
       "sources": [
         "lib/household/yearly-copy.ts"
       ],
@@ -45338,7 +45338,7 @@
     },
     {
       "id": "CLM-437-012",
-      "wording": "We use this browser to remember which check-in steps you tick, whether the steps are open and when you started. It also keeps the date of your last check-in or, before your first, the day you made your plan. These ticks are separate from your household plan and are not sent to us. They stop being used 30 days after you start, and are deleted the next time you open your household page. Finishing the check-in or signing out deletes them sooner, and you can clear them without deleting your plan. Someone using your signed-in browser could see them.",
+      "wording": "We use this browser to remember which check-in steps you tick, whether the steps are open and the day of your first tick. If you tick the step about children’s phones, it also keeps the number or random tag your plan gives each child it covers, not their names. It keeps the date of your last check-in or, before your first, the day you made your plan. These ticks are separate from your household plan and are not sent to us. We stop using these ticks 30 days after your first tick and try to delete them the next time you open your household page. We also try to delete them when you finish or sign out here. You can clear them without deleting your plan. Someone using your signed-in browser could see them.",
       "sources": [
         "app/privacy/page.tsx"
       ],
@@ -45348,6 +45348,74 @@
       "kind": "privacy",
       "evidence": "components/household/CheckIn.tsx, lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts, features/calendar-reminders/logic.ts, tests/household/yearly-check-in.test.tsx and tests/household/yearly-browser.mjs.",
       "scope": "Privacy notice, library section. Shown only when every row in the yearly-check-in group is approved.",
+      "owner": "KW-352/yearly-check-in",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": []
+    },
+    {
+      "id": "CLM-437-013",
+      "wording": "Your ticks have changed in another window. We’ve kept the newer ticks. Check them before clearing anything.",
+      "sources": [
+        "lib/household/yearly-copy.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "components/household/CheckIn.tsx, lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts, features/calendar-reminders/logic.ts, tests/household/yearly-check-in.test.tsx and tests/household/yearly-browser.mjs.",
+      "scope": "Member dashboard and household page. Fixed words and local plan dates only.",
+      "owner": "KW-352/yearly-check-in",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": []
+    },
+    {
+      "id": "CLM-437-014",
+      "wording": "A newer check-in has started. We’ve kept its ticks. Check the latest check-in before trying again.",
+      "sources": [
+        "lib/household/yearly-copy.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "components/household/CheckIn.tsx, lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts, features/calendar-reminders/logic.ts, tests/household/yearly-check-in.test.tsx and tests/household/yearly-browser.mjs.",
+      "scope": "Member dashboard and household page. Fixed words and local plan dates only.",
+      "owner": "KW-352/yearly-check-in",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": []
+    },
+    {
+      "id": "CLM-437-015",
+      "wording": "Your last check-in is dated later than today. Check your device’s date and time before finishing. Your saved dates haven’t changed.",
+      "sources": [
+        "lib/household/yearly-copy.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/CheckIn.tsx, lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts, features/calendar-reminders/logic.ts, tests/household/yearly-check-in.test.tsx and tests/household/yearly-browser.mjs.",
+      "scope": "Member dashboard and household page. Fixed words and local plan dates only.",
+      "owner": "KW-352/yearly-check-in",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": []
+    },
+    {
+      "id": "CLM-437-016",
+      "wording": "The children with phones have changed. Review this step again.",
+      "sources": [
+        "lib/household/yearly-copy.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/CheckIn.tsx, lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts, features/calendar-reminders/logic.ts, tests/household/yearly-check-in.test.tsx and tests/household/yearly-browser.mjs.",
+      "scope": "Member dashboard and household page. Fixed words and local plan dates only.",
       "owner": "KW-352/yearly-check-in",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
