@@ -195,6 +195,11 @@ describe("ticks", () => {
   it.each([null, 3, "x", {}, { ...ticks, name: "Ellie" }, { ...ticks, done: ["other"] }, { ...ticks, done: ["ai", "ai"] }, { ...ticks, v: 2 }, { ...ticks, day: "soon" }])("ignore a damaged record: %j", (bad) => {
     expect(readTicks(bad, map, "2027-04-04")).toBeNull();
   });
+  it("are described in the privacy notice as soon as they can be saved, and not before", () => {
+    const page = readFileSync("app/privacy/page.tsx", "utf8");
+    expect(page).toContain('const ticksNotice = () => groupApproved("yearly-check-in");');
+    expect(page).toContain("{ticksNotice() && <p>We use this browser to remember which check-in steps you tick,");
+  });
   it("are listed for the privacy check and cleared at sign-out", () => {
     const source = readFileSync("lib/household/check-in-ticks.ts", "utf8");
     expect(source).toContain('"member:check-in:v1"');
@@ -210,6 +215,7 @@ describe("ticks", () => {
     ["damaged", "{oops", map, "2027-04-04", true],
     ["from a finished check-in", ticks, finishCheckIn(map, "2027-04-05"), "2027-04-05", true],
     ["from a newer check-in in another tab", { ...ticks, since: "2027-04-04" }, map, "2027-04-04", false],
+    ["from a later day, in a tab whose date has moved on", { ...ticks, day: "2027-04-05" }, map, "2027-04-04", false],
     ["still in use", ticks, map, "2027-04-04", false],
   ] as const)("are deleted from the browser when they're of no more use: %s", (_, record, plan, day, gone) => {
     const kept = new Map([[TICKS_KEY, typeof record === "string" ? record : JSON.stringify(record)]]);

@@ -45337,6 +45337,23 @@
       ]
     },
     {
+      "id": "CLM-416-021",
+      "wording": "We use this browser to remember which check-in steps you tick, whether the steps are open and when you started. We also keep the date of your last check-in or, before your first, the day you made your plan. These ticks are separate from your household plan and are not sent to us. They stop being used 30 days after you start, and are deleted the next time you open your household page. Finishing the check-in or signing out deletes them sooner, and you can clear them without deleting your plan. Someone using your signed-in browser could see them.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "components/household/CheckIn.tsx, lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts, features/calendar-reminders/logic.ts, tests/household/yearly-check-in.test.tsx and tests/household/yearly-browser.mjs.",
+      "scope": "Privacy notice, library section. Shown only when every row in the yearly-check-in group is approved.",
+      "owner": "KW-352/yearly-check-in",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": []
+    },
+    {
       "id": "CLM-417-001",
       "wording": "Add the apps your child uses. If we have a guide, it will appear here at the top.",
       "sources": [

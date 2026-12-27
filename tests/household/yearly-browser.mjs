@@ -1,5 +1,6 @@
 // The yearly family check-in in a real browser, with made-up people and an intercepted origin. Flips no build flag.
-// Run with: PLAYWRIGHT_CHROMIUM_EXECUTABLE=/opt/pw-browsers/chromium node tests/household/yearly-browser.mjs [folder for pictures]
+// Runs with the tests wherever Chrome is found (yearly-walk.test.ts), at one size. By hand, at every size:
+// PLAYWRIGHT_CHROMIUM_EXECUTABLE=/opt/pw-browsers/chromium node tests/household/yearly-browser.mjs [folder for pictures]
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { build } from "esbuild";
@@ -7,10 +8,10 @@ import { chromium } from "playwright-core";
 
 const shots = process.argv[2];
 const origin = "https://fictional-household.test", TICKS = "member:check-in:v1";
-const { outputFiles } = await build({
+const bundle = async copy => { const { outputFiles } = await build({
   bundle: true, outdir: "out", write: false, loader: { ".module.css": "local-css" }, external: ["/images/*"],
   define: { "process.env.NODE_ENV": '"production"', "process.env.KEEPWISE_RELEASE": '"r1"',
-    "process.env.KEEPWISE_DASHBOARD_COPY": '"dashboard,times,child,yearly-check-in"' },
+    "process.env.KEEPWISE_DASHBOARD_COPY": JSON.stringify(copy) },
   banner: { js: "var process = { env: {} };" },
   stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
     import React from "react";
@@ -34,24 +35,25 @@ const { outputFiles } = await build({
   ` },
 });
 const css = ["tokens","brand","globals"].map(name => readFileSync("app/" + name + ".css", "utf8")).join("\n");
-const html = `<!doctype html><html lang="en-GB"><meta name="viewport" content="width=device-width,initial-scale=1">
+return `<!doctype html><html lang="en-GB"><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>${css}\n${outputFiles.find(f => f.path.endsWith(".css")).text}</style>
 <body><header>Adult navigation</header><main class="container"></main>
-<script>${outputFiles.find(f => f.path.endsWith(".js")).text}</script></body></html>`;
+<script>${outputFiles.find(f => f.path.endsWith(".js")).text}</script></body></html>`; };
+const html = await bundle("dashboard,times,child,yearly-check-in"), closed = await bundle("dashboard,times,child");
 
 const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE });
 try {
-  for (const [width, colorScheme] of [[320,"light"],[375,"light"],[375,"dark"],[1280,"light"]]) {
+  for (const [width, colorScheme] of [[320,"light"],[375,"light"],[375,"dark"],[1280,"light"]].slice(...(process.env.ONE_SIZE ? [1, 2] : [0]))) {
     const page = await browser.newPage({ timezoneId: "Europe/London", viewport: { width, height: 812 }, colorScheme, deviceScaleFactor: shots ? 2 : 1 });
     page.setDefaultTimeout(5000);
     const errors = [];
     page.on("pageerror", e => errors.push(e.message));
-    let adult = "a";
+    let adult = "a", shown = html;
     await page.exposeFunction("testSession", () => adult === null ? null : ({ owner: adult, backup: btoa(adult.repeat(32)), expires: Date.parse("2028-06-01") }));
     await page.clock.install({ time: new Date("2028-01-02T18:00:00Z") });
     await page.route("**/*", route => {
       const file = "public" + new URL(route.request().url()).pathname;
-      return route.request().isNavigationRequest() ? route.fulfill({ contentType: "text/html", body: html })
+      return route.request().isNavigationRequest() ? route.fulfill({ contentType: "text/html", body: shown })
         : /^public\/images\/[\w/-]+\.\w+$/.test(file) && existsSync(file) ? route.fulfill({ path: file }) : route.abort();
     });
     const picture = async (name, part = page) => { if (shots) await part.screenshot({ path: `${shots}/${name}-${width}-${colorScheme}.png`, timeout: 20000 }); };
@@ -105,6 +107,11 @@ try {
     await warning.waitFor(); await fits(); await picture("unsaved", card);
     await card.getByRole("checkbox", { name: /Look over your whole plan/ }).check();
     assert.equal(await warning.count(), 2);
+    // Going to another app and coming back takes the card off the page for a moment. The changes are still there.
+    await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+    await page.waitForTimeout(300);
+    assert.equal(await warning.count(), 2);
+    assert.equal(await card.locator("input:checked").count(), 4);
     await page.evaluate(() => { window.full = false; });
     await card.getByRole("checkbox", { name: /Talk about using AI/ }).check();
     await warning.first().waitFor({ state: "detached" });
@@ -202,6 +209,15 @@ try {
     adult = "b";
     await page.reload();
     await page.waitForFunction(k => localStorage.getItem(k) === null, TICKS);
+    // With the wording not approved: no ticks, the earlier words, and "Not now" sets aside steps opened by an age group alone.
+    shown = closed;
+    await page.goto(origin + "/library/household");
+    await page.evaluate(() => window.seed(["2027-10-03", "2028-01-02"]));
+    await card.getByText("Four steps.").waitFor();
+    assert.equal(await card.getByRole("checkbox").count(), 0);
+    await card.getByRole("button", { name: "Not now" }).click();
+    await card.getByRole("button", { name: "Start one now" }).waitFor();
+    assert.equal(await card.getByText("Four steps.").count(), 0);
     assert.deepEqual(errors, []);
     await page.close();
     console.log(`yearly check-in ok at ${width} ${colorScheme}`);

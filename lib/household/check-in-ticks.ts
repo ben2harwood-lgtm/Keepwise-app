@@ -37,10 +37,10 @@ function parsed(raw: string): unknown {
   try { return JSON.parse(raw); } catch { return null; }
 }
 
-/** Nothing could use this record again. One from a newer check-in, saved by another tab, is kept. */
+/** Nothing could use this record again. One from a newer check-in or a later day, saved by another tab, is kept. */
 function spent(value: unknown, map: Pick<HouseholdMap, "madeOn" | "checkIns">, today: string): boolean {
   const ticks = readShape(value);
-  return !ticks || ticks.since < sinceOf(map) || ticks.day > today || today >= addDays(ticks.day, TICKS_DAYS);
+  return !ticks || ticks.since < sinceOf(map) || today >= addDays(ticks.day, TICKS_DAYS);
 }
 
 export function loadTicks(map: Pick<HouseholdMap, "madeOn" | "checkIns">, today: string): Ticks | null {
@@ -68,4 +68,22 @@ export function saveTicks(ticks: Ticks | null): boolean {
     else window.localStorage.removeItem(TICKS_KEY);
     return true;
   } catch { return false; }
+}
+
+/**
+ * What this page still holds: changes the browser wouldn't save, and whether the steps are open. The card is taken off
+ * the page and put back whenever the adult returns to the tab (sharing is checked again), so it can't hold these itself.
+ * In memory only, for one adult and one check-in.
+ */
+export interface Held { changes: Changes; open: boolean }
+let held: { by: string; value: Held } | null = null;
+const holder = (map: Pick<HouseholdMap, "madeOn" | "checkIns">) => {
+  try { return `${checkMember()?.owner ?? ""} ${map.madeOn} ${sinceOf(map)}`; } catch { return null; }
+};
+export function heldFor(map: Pick<HouseholdMap, "madeOn" | "checkIns">): Held | null {
+  return held && held.by === holder(map) ? held.value : null;
+}
+export function hold(map: Pick<HouseholdMap, "madeOn" | "checkIns">, value: Held | null) {
+  const by = holder(map);
+  held = by === null || !value ? null : { by, value };
 }

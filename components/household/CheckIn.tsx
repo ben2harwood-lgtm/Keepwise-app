@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState, type ReactNode } from "react";
 import { downloadCalendarReminder } from "../../features/calendar-reminders/download";
 import { AGE_BAND_LABELS, PHONES } from "../../lib/household/catalogue";
 import { CHECK_IN_DAYS, bandsToConfirm, checkInState, rechecks, withdrawnGuide, yearlyCheckIn, type Plan } from "../../lib/household/plan";
-import { loadTicks, saveTicks, startTicks, withChanges, TICKS_KEY, type Changes, type Step, type Ticks } from "../../lib/household/check-in-ticks";
+import { heldFor, hold, loadTicks, saveTicks, startTicks, withChanges, TICKS_KEY, type Changes, type Step, type Ticks } from "../../lib/household/check-in-ticks";
 import { approved } from "../../lib/household/copy";
 import { addDays, confirmBand, finishCheckIn, type HouseholdMap, type Person } from "../../lib/household/state";
 import { YEARLY as Y } from "../../lib/household/yearly-copy";
@@ -21,6 +21,7 @@ import { useViewer } from "./viewer";
 const Y_PHONES = "/library/first-phone";
 const Y_AGREEMENT = "/library/tools/family-agreement";
 const AI_GUIDE = "/guides/ai-and-schoolwork";
+const PRACTICE = "/library/practice";
 const USUAL: Step[] = ["changed", "again", "practice", "ai"];
 
 export function CheckIn({ map, plan, today, save, onEdit, onConfirmed }: {
@@ -38,7 +39,8 @@ export function CheckIn({ map, plan, today, save, onEdit, onConfirmed }: {
   const [finishedOn, setFinishedOn] = useState("");
   const recorded = finishedOn !== "" && state.last === finishedOn;
   // A withdrawn guide is never something to pick. The whole plan still shows it, with its warning.
-  const again = rechecks(plan).filter(a => !withdrawn(a));
+  const due = rechecks(plan);
+  const again = due.filter(a => !withdrawn(a));
   // The yearly steps and the ticks open together, once their wording is approved.
   const fuller = approved("yearly-check-in");
   // A child's age group alone is one question, asked on the closed card: a finished check-in must look finished.
@@ -50,24 +52,26 @@ export function CheckIn({ map, plan, today, save, onEdit, onConfirmed }: {
   const [ticks, setTicks] = useState<Ticks | null>(null);
   // Changes this browser wouldn't save stay here, on top of whatever is stored, until a save works.
   const changes = useRef<Changes>({});
+  const waiting = () => Object.keys(changes.current) as Step[];
   const [unsaved, setUnsaved] = useState<Step[]>([]);
   const [notCleared, setNotCleared] = useState("");
   const [asking, setAsking] = useState(false);
   const begun = `${map.madeOn} ${state.last ?? ""}`;
   useEffect(() => {
     if (!fuller) return;
-    changes.current = {};
-    setUnsaved([]);
+    const kept = heldFor(map);
+    changes.current = kept?.changes ?? {};
+    setUnsaved(waiting());
     setAsking(false);
+    const read = (saved: Ticks | null) => setTicks(waiting().length ? withChanges(saved ?? startTicks(map, today), changes.current) : saved);
     const saved = loadTicks(map, today);
-    setTicks(saved);
-    setOpen(!!saved?.open);
+    read(saved);
+    setOpen(kept?.open ?? !!saved?.open);
     const onStorage = (event: StorageEvent) => {
       if (event.key !== TICKS_KEY && event.key !== null) return;
       const latest = loadTicks(map, today);
-      const waiting = Object.keys(changes.current).length > 0;
-      setTicks(waiting ? withChanges(latest ?? startTicks(map, today), changes.current) : latest);
-      if (latest) setOpen(latest.open);
+      read(latest);
+      if (latest) show(latest.open);
     };
     window.addEventListener("storage", onStorage);
     return () => window.removeEventListener("storage", onStorage);
@@ -75,13 +79,19 @@ export function CheckIn({ map, plan, today, save, onEdit, onConfirmed }: {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fuller, begun, today]);
 
+  function show(isOpen: boolean) {
+    setOpen(isOpen);
+    hold(map, { changes: changes.current, open: isOpen });
+  }
+  const toHeading = () => requestAnimationFrame(() => document.getElementById("check-in")?.focus({ preventScroll: true }));
   /** Save on top of what's stored now: another tab may have ticked something since. */
   function keep(isOpen: boolean) {
     const next = { ...withChanges(loadTicks(map, today) ?? ticks ?? startTicks(map, today), changes.current), open: isOpen };
     const saved = saveTicks(next);
     if (saved) changes.current = {};
     setTicks(next);
-    setUnsaved(Object.keys(changes.current) as Step[]);
+    setUnsaved(waiting());
+    if (fuller) show(isOpen);
   }
   function tick(step: Step, on: boolean) {
     changes.current = { ...changes.current, [step]: on };
@@ -95,10 +105,11 @@ export function CheckIn({ map, plan, today, save, onEdit, onConfirmed }: {
       changes.current = {};
       setUnsaved([]);
       setTicks(null);
+      hold(map, { changes: {}, open });
     }
     setNotCleared(cleared ? "" : problem);
     // The button that was pressed has gone, so the keyboard goes to the card's heading.
-    if (cleared) requestAnimationFrame(() => document.getElementById("check-in")?.focus({ preventScroll: true }));
+    toHeading();
   }
   const done = (step: Step, title: string): ReactNode => fuller && <div className={styles.noPrint}>
     <label className={styles.tick}>
@@ -131,7 +142,10 @@ export function CheckIn({ map, plan, today, save, onEdit, onConfirmed }: {
       return focusOn("check-in-confirm");
     }
     setAsking(false);
-    if (!save(finishCheckIn(map, today))) return setNote(fuller ? Y.notRecorded : "");
+    if (!save(finishCheckIn(map, today))) {
+      setNote(fuller ? Y.notRecorded : "");
+      return toHeading();
+    }
     setOpen(false);
     setNote("");
     setFinishedOn(today);
@@ -166,10 +180,10 @@ export function CheckIn({ map, plan, today, save, onEdit, onConfirmed }: {
       {fuller && <p className={`${styles.small} ${styles.noPrint}`}>{Y.calendar.before}</p>}
       <div className={`${styles.row} ${styles.noPrint}`}>
         <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => calendar(state.dueOn)}>{fuller ? Y.calendar.button : "Add it to your calendar"}</button>
-        <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => { setOpen(true); setAside(false); setFinishedOn(""); setNote(""); }}>{yearlyNext && !yearlyCheckIn(map, today) ? Y.startShorter : "Start one now"}</button>
+        <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => { show(true); setAside(false); setFinishedOn(""); setNote(""); }}>{yearlyNext && !yearlyCheckIn(map, today) ? Y.startShorter : "Start one now"}</button>
       </div>
     </> : <>
-      <p style={{ marginTop: 0 }}>{!fuller ? "Fifteen minutes, ideally together. Four steps." : `${yearly ? Y.intro : Y.usual} ${Y.freely}${state.due ? "" : ` ${Y.early}`}`}</p>
+      <p style={{ marginTop: 0 }}>{!fuller ? "Fifteen minutes, ideally together. Four steps." : `${yearly ? Y.intro : Y.usual} ${Y.freely}${state.due || state.last === today ? "" : ` ${Y.early}`}`}</p>
       {fuller && <>
         <p>{beforeNumber}<a href="tel:999">999</a>{afterNumber} {Y.told} <Link href="/emergency">{Y.help}</Link></p>
         <p className={`${styles.small} ${styles.noPrint}`}>{Y.ticks}</p>
@@ -190,13 +204,14 @@ export function CheckIn({ map, plan, today, save, onEdit, onConfirmed }: {
               {a.link ? <a href={a.link.href}>{a.title}</a> : a.title}
               <ActionState map={map} action={a} today={today} />
             </li>)}</ul>
-          </> : <p style={{ margin: 0 }}>{fuller ? Y.nothingDue : "Nothing is due a recheck. Pick any action from this week instead."}</p>}
+          </> : <p style={{ margin: 0 }}>{fuller ? (due.length ? Y.withdrawn : Y.nothingDue) : "Nothing is due a recheck. Pick any action from this week instead."}</p>}
           {done("again", "Look again at one thing")}
         </li>
         <li className={styles.task}>
           <h3 className={styles.h3}>3. One practice round</h3>
           <p style={{ margin: 0 }}>Try one made-up message or call together and talk about what gave it away.</p>
-          <p style={{ margin: 0 }}><Link href="/library/practice">Open practice</Link></p>
+          {!withdrawnGuide(PRACTICE, today) ? <p style={{ margin: 0 }}><Link href={PRACTICE}>Open practice</Link></p>
+            : fuller && <p style={{ margin: 0 }}>{Y.withdrawn}</p>}
           {done("practice", "One practice round")}
         </li>
         <li className={styles.task}>
@@ -222,7 +237,7 @@ export function CheckIn({ map, plan, today, save, onEdit, onConfirmed }: {
         </div>
       </div> : <div className={`${styles.actions} ${styles.noPrint}`}>
         <button type="button" id="check-in-finish" className={`button button-primary ${styles.button}`} onClick={() => finish()}>{fuller ? Y.finish : "We’ve done our check-in"}</button>
-        {!state.due && <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => { setOpen(false); setAside(true); if (ticks) keep(false); }}>Not now</button>}
+        {!state.due && <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => { show(false); setAside(true); if (ticks) keep(false); }}>Not now</button>}
         {fuller && !!ticks?.done.length && !notCleared && clearButton}
       </div>}
     </>}
