@@ -48195,7 +48195,7 @@
     },
     {
       "id": "CLM-366-827",
-      "wording": "If the missing phone has banking apps or payment cards on it, or a bank card was with it, contact each bank or card provider straight away, whether the phone was lost or stolen. Use another phone and the number on your card or statement. Ask them to secure banking access on the missing phone and suspend its wallet payments. Report any payment you don't recognise. Don't wait for the lock to work.",
+      "wording": "If the missing phone has banking apps or payment cards on it, or a bank card was with it, contact each bank, card and payment provider linked to it straight away, whether the phone was lost or stolen. Use another phone and the number on your card or statement. Ask them to secure banking access on the missing phone and suspend its wallet payments. If a physical card is missing too, report it lost or stolen and ask them to block it. Report any payment you don't recognise. Don't wait for the lock to work.",
       "sources": [
         "content/guides/hacked-account-or-lost-phone.mdx"
       ],
@@ -48203,7 +48203,7 @@
         "/guides/hacked-account-or-lost-phone"
       ],
       "kind": "boundary",
-      "evidence": "Practice check A18 F9 (25 Dec 2026): the Met says to contact banks so they can cancel or freeze accounts linked to a stolen phone (https://www.met.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/mobile-phone-advice/). EMERGENCY OR CHILD-SAFETY WORDING: needs Astra's check and then Ben's sign-off. Ben has not read this wording. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), a stolen phone: after trying to lock it; covers Astra A20 J01-15, A22 J02-7 and A23 J01-11 (https://www.takefive-stopfraud.org.uk/protect-yourself/stolen-mobile-phone/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded again 26 Dec 2026 to the final shared words: Final shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md, final set for the recheck), a stolen phone: after trying to lock it; Astra A20 J01-15, A22 J02-7, A23 J01-11. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "evidence": "Practice check A18 F9 (25 Dec 2026): the Met says to contact banks so they can cancel or freeze accounts linked to a stolen phone (https://www.met.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/mobile-phone-advice/). EMERGENCY OR CHILD-SAFETY WORDING: needs Astra's check and then Ben's sign-off. Ben has not read this wording. Reworded 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md), a stolen phone: after trying to lock it; covers Astra A20 J01-15, A22 J02-7 and A23 J01-11 (https://www.takefive-stopfraud.org.uk/protect-yourself/stolen-mobile-phone/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded again 26 Dec 2026 to the final shared words: Final shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md, final set for the recheck), a stolen phone: after trying to lock it; Astra A20 J01-15, A22 J02-7, A23 J01-11. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026: Rolling shared-words.md item 10, whole line, final 27 Dec 13:25. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "UK reporting and help routes as at 25 December 2026. Not legal advice.",
       "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
@@ -48707,7 +48707,7 @@
     },
     {
       "id": "CLM-366-928",
-      "wording": "Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you're afraid of them, get domestic abuse advice first, from a device they can't check.",
+      "wording": "Could someone who hurts or controls you be watching this device or your accounts? If you're afraid of them, don't change anything yet. Use a device they can't check and get domestic abuse advice first.",
       "sources": [
         "content/guides/hacked-account-or-lost-phone.mdx"
       ],
@@ -48715,7 +48715,7 @@
         "/guides/hacked-account-or-lost-phone"
       ],
       "kind": "boundary",
-      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) part 2. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md) part 2. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026: Rolling shared-words.md item 1, final 27 Dec 13:25; also placed after the 999 line in A lost or stolen phone, per item 10. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
       "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
@@ -49033,7 +49033,7 @@
     },
     {
       "id": "CLM-366-948",
-      "wording": "Calling back helps you check who it is, but even a familiar number can be taken over. If you're unsure, don't send money.",
+      "wording": "Call your child on the number you already had for them. Even that number can be taken over. If you're unsure, don't send money.",
       "sources": [
         "content/guides/hi-mum-texts.mdx"
       ],
@@ -49041,7 +49041,7 @@
         "/guides/hi-mum-texts"
       ],
       "kind": "boundary",
-      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Kept from the earlier line, split so the callback steps can follow (Astra A22 J02-13). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026 after Astra rolling recheck: Astra R15 W7.8 J01-7, without its leading \"Hang up.\" because the next sentence starts with it (https://stopthinkfraud.campaign.gov.uk/how-to-spot-fraud/how-to-spot-phone-fraud/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Kept from the earlier line, split so the callback steps can follow (Astra A22 J02-13). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026 after Astra rolling recheck: Astra R15 W7.8 J01-7, without its leading \"Hang up.\" because the next sentence starts with it (https://stopthinkfraud.campaign.gov.uk/how-to-spot-fraud/how-to-spot-phone-fraud/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026: Astra Q01 W6.2 J01-1; its leading \"Hang up.\" is the start of the landline line just before it (https://www.psni.police.uk/safety-and-support/keeping-safe/scams-and-fraud/whatsapp-family-impersonation-scam). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
       "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
@@ -49066,24 +49066,8 @@
       "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
     },
     {
-      "id": "CLM-366-950",
-      "wording": "Then call the number you already trust.",
-      "sources": [
-        "content/guides/hi-mum-texts.mdx"
-      ],
-      "surfaces": [
-        "/guides/hi-mum-texts"
-      ],
-      "kind": "boundary",
-      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Kept from the earlier callback line (Astra A22 J02-13). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
-      "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
-      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
-      "status": "pending-ben",
-      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
-    },
-    {
       "id": "CLM-366-951",
-      "wording": "If you live in Scotland or it happened there, call Police Scotland on 101. In Northern Ireland, call the police on 101 if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss. Otherwise, in England, Wales or Northern Ireland, report it to Report Fraud at reportfraud.police.uk or on 0300 123 2040.",
+      "wording": "If it's still happening, call 999 in an emergency or 101 otherwise. If you live in Scotland or it happened there, call Police Scotland on 101 from Scotland or 0300 426 0101 from elsewhere in the UK. In England and Wales, call 101 if the victim is vulnerable, the suspect is known or easily identified in the UK, or a crime is about to happen. In Northern Ireland, call the police on 101 if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the victim may be vulnerable, or if the police could preserve evidence or prevent a loss. For other scams in England, Wales or Northern Ireland, report to Report Fraud at reportfraud.police.uk or on 0300 123 2040.",
       "sources": [
         "content/guides/hi-mum-texts.mdx",
         "content/guides/parcel-texts.mdx"
@@ -49093,7 +49077,7 @@
         "/guides/parcel-texts"
       ],
       "kind": "boundary",
-      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-16 replacement, keeping the service name Report Fraud before its address (https://www.reportfraud.police.uk/reporting-a-fraud/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded again 26 Dec 2026 to the final shared words: Astra A22 J02-16 (Scotland rule, Report Fraud) with Final shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md, final set for the recheck) part 11 Northern Ireland scam and 101 lines; the live-crime sentence is replaced by part 11 \"A scam that's still happening\" at the top of the page. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026 after Astra rolling recheck: rolling shared-words.md (27 Dec) item 3, in one paragraph; Astra R16 W14.5. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-16 replacement, keeping the service name Report Fraud before its address (https://www.reportfraud.police.uk/reporting-a-fraud/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded again 26 Dec 2026 to the final shared words: Astra A22 J02-16 (Scotland rule, Report Fraud) with Final shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md, final set for the recheck) part 11 Northern Ireland scam and 101 lines; the live-crime sentence is replaced by part 11 \"A scam that's still happening\" at the top of the page. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026 after Astra rolling recheck: rolling shared-words.md (27 Dec) item 3, in one paragraph; Astra R16 W14.5. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026: Rolling shared-words.md item 3, newest version (27 Dec). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026: Rolling shared-words.md item 3 (one paragraph), final 27 Dec 13:25. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
       "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
@@ -49149,7 +49133,7 @@
     },
     {
       "id": "CLM-366-955",
-      "wording": "**If you think the suspicious message tricked you into installing malware, such as a fake delivery app,** stop signing into accounts on that phone. Protect your bank using another device first. The NCSC advises a factory reset as soon as possible. This erases personal data stored on the device. Don't make a new backup first. Restore only a backup you know predates the infection. Change passwords entered since installation, including any entered during reset, and change reused passwords elsewhere.",
+      "wording": "**If you think the suspicious message tricked you into installing malware, such as a fake delivery app,** stop signing into accounts on that phone. Protect your bank using another device first. The NCSC advises a factory reset as soon as possible. This erases personal data stored on the device. Don't make a new backup first. Restore only a backup you know predates the infection. Change passwords for every account or app you signed into since installation, including automatic sign-ins. Change any password used during reset too. Change those passwords everywhere else you reused them.",
       "sources": [
         "content/guides/parcel-texts.mdx"
       ],
@@ -49157,7 +49141,7 @@
         "/guides/parcel-texts"
       ],
       "kind": "boundary",
-      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-17 replacement (https://www.ncsc.gov.uk/guidance/scam-missed-parcel-sms-messages). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026 after Astra rolling recheck: Astra R16 W1.11 J01-5 (blocker) (https://www.ncsc.gov.uk/guidance/scam-missed-parcel-sms-messages). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-17 replacement (https://www.ncsc.gov.uk/guidance/scam-missed-parcel-sms-messages). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026 after Astra rolling recheck: Astra R16 W1.11 J01-5 (blocker) (https://www.ncsc.gov.uk/guidance/scam-missed-parcel-sms-messages). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026: Astra Q01 W7.3 J01-2 (https://www.ncsc.gov.uk/guidance/scam-missed-parcel-sms-messages). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
       "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
@@ -49267,7 +49251,7 @@
     },
     {
       "id": "CLM-366-962",
-      "wording": "Is your child going to meet them, already with them, or missing? Call 999 now. Don't confront the person, and don't arrange a meeting yourself.",
+      "wording": "Is the abuse happening now, or is your child going to meet them, already with them, or missing? Call 999 now. Don't confront the person, and don't arrange a meeting yourself.",
       "sources": [
         "content/guides/cyberbullying.mdx",
         "content/guides/deepfake-of-your-child.mdx",
@@ -49279,7 +49263,7 @@
         "/guides/ai-companions"
       ],
       "kind": "boundary",
-      "evidence": "Added 26 Dec 2026 (urgent guides, final shared words): Final shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md, final set for the recheck) part 7, grooming, before anything else. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "evidence": "Added 26 Dec 2026 (urgent guides, final shared words): Final shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md, final set for the recheck) part 7, grooming, before anything else. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026: Rolling shared-words.md item 13, final 27 Dec 13:25. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
       "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
@@ -49337,7 +49321,7 @@
     },
     {
       "id": "CLM-366-965",
-      "wording": "Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. Don't hand anything over. Use a different phone if you can, because the scammer may still be on the landline. If the scam is still happening and it isn't an emergency, call the police on 101.",
+      "wording": "If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don't hand anything over. If the scam is still happening and it isn't an emergency, call the police on 101.",
       "sources": [
         "content/guides/hi-mum-texts.mdx",
         "content/guides/parcel-texts.mdx"
@@ -49347,7 +49331,7 @@
         "/guides/parcel-texts"
       ],
       "kind": "boundary",
-      "evidence": "Added 26 Dec 2026 (urgent guides, final shared words): Final shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md, final set for the recheck) part 11, a scam that's still happening; replaces Astra A22 J02-16's live-crime sentence. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026 after Astra rolling recheck: rolling shared-words.md (27 Dec) item 2, first thing on the page; Astra R16 W14.6 (blocker). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "evidence": "Added 26 Dec 2026 (urgent guides, final shared words): Final shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md, final set for the recheck) part 11, a scam that's still happening; replaces Astra A22 J02-16's live-crime sentence. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026 after Astra rolling recheck: rolling shared-words.md (27 Dec) item 2, first thing on the page; Astra R16 W14.6 (blocker). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026: Rolling shared-words.md item 2, final 27 Dec 13:25. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
       "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
@@ -49532,6 +49516,86 @@
       ],
       "kind": "boundary",
       "evidence": "Added 27 Dec 2026: Ben's page item 67, words drafted by the platforms branch (guide-fixes/astra-26-dec/platforms-words.md) from Astra B12 D35.24; own words. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 27 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-977",
+      "wording": "**Don't send money or reply with codes or card details.** If you've already sent money or shared banking details or a banking code, contact your bank immediately on a trusted number. Check with your child using a number you already know.",
+      "sources": [
+        "content/guides/hi-mum-texts.mdx"
+      ],
+      "surfaces": [
+        "/guides/hi-mum-texts"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 27 Dec 2026: Astra R26 W10.1 J01-6 (blocker) (https://stopthinkfraud.campaign.gov.uk/recovery-from-fraud/recovering-losses/what-to-do-if-youve-shared-personal-information/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 27 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-978",
+      "wording": "It's easier to agree this before it happens. Take five minutes now to agree that if a message from a new number asks for money, you'll always call your family member on a number you already know is theirs. Never call the new number. If you can't confirm the request, don't send money. Agree that nobody will take offence at the check. The free [family code word and callback card](/code-word) puts the rule and your trusted numbers on one card.",
+      "sources": [
+        "content/guides/hi-mum-texts.mdx"
+      ],
+      "surfaces": [
+        "/guides/hi-mum-texts"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 27 Dec 2026: Astra R25 W20.2 J01-1 (https://stopthinkfraud.campaign.gov.uk/how-to-spot-fraud/how-to-spot-a-fake-text-message/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 27 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-979",
+      "wording": "Phone missing? Lock it remotely if you can and contact your mobile provider straight away. If your banking details may be at risk, contact your bank immediately. Account taken over? Recover it, secure it, warn your contacts and check for money taken.",
+      "sources": [
+        "content/guides/hacked-account-or-lost-phone.mdx"
+      ],
+      "surfaces": [
+        "/guides/hacked-account-or-lost-phone"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 27 Dec 2026: Astra R26 W2.1 J01-1 (blocker): guide summary, also shown on /guides (https://www.met.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/mobile-phone-advice/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 27 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-980",
+      "wording": "Once you're sure you can't get the phone back, erase its data remotely using Erase in Find My or Factory reset in Find Hub. Keep a stolen iPhone listed in Find My so Activation Lock stays on.",
+      "sources": [
+        "content/guides/hacked-account-or-lost-phone.mdx"
+      ],
+      "surfaces": [
+        "/guides/hacked-account-or-lost-phone"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 27 Dec 2026: Astra R26 W9.1 J01-5 (blocker) (https://support.apple.com/en-gb/120837). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "scope": "UK reporting and help routes as at 27 December 2026. Not legal advice.",
+      "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "A police, helpline or reporting service changes the route this relies on, or Ben's sign-off changes the words."
+    },
+    {
+      "id": "CLM-366-981",
+      "wording": "It can help your child understand that it isn't their fault and that they can come to you.",
+      "sources": [
+        "content/guides/nudify-apps.mdx"
+      ],
+      "surfaces": [
+        "/guides/nudify-apps"
+      ],
+      "kind": "boundary",
+      "evidence": "Added 27 Dec 2026: Astra R26 W11.1 J01-7 (https://www.iwf.org.uk/resources/ai-child-abuse-imagery-parent-guide/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
       "scope": "UK reporting and help routes as at 27 December 2026. Not legal advice.",
       "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
