@@ -111,6 +111,21 @@ describe("in the apps", () => {
     await expect(saveFile({ name: "a.txt", type: "text/plain", data: "x" })).resolves.toBe("failed");
   });
 
+  it("keeps the native refusal codes, so a busy or locked tap doesn't say it failed", async () => {
+    const save = vi.fn();
+    const print = vi.fn();
+    setup({ app: true, bridge: { fileSupport: async () => ({ save: true, print: true }), saveFile: save, print } });
+    for (const [error, outcome] of [[new Error("busy"), "busy"], [new Error("unavailable"), "unavailable"],
+      [{ code: "busy", message: "Sheet open" }, "busy"], [new Error("failed"), "failed"], [new Error("Busy"), "failed"],
+      ["busy", "failed"], [undefined, "failed"]] as const) {
+      save.mockRejectedValueOnce(error);
+      await expect(saveFile({ name: "a.txt", type: "text/plain", data: "x" })).resolves.toBe(outcome);
+      print.mockRejectedValueOnce(error);
+      await expect(printPage()).resolves.toBe(outcome);
+    }
+    expect(fileMessage("busy", "Saved.", "Could not save.")).toBe("");
+  });
+
   it("refuses files over the native size cap without calling the bridge", async () => {
     const native = vi.fn();
     setup({ app: true, bridge: { fileSupport: async () => ({ save: true, print: true }), saveFile: native } });

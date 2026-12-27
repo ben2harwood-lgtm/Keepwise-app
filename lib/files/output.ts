@@ -7,8 +7,9 @@
  * says yes, and app/globals.css hides [data-kw-save] / [data-kw-print] without them.
  *
  * Results are honest: "started" means a browser was asked to download or print (as before). In the apps,
- * "saved" means Android's save-to-file picker wrote the file, "shared" means the iPhone share sheet completed
- * (shared or saved), and "opened" means the print sheet completed. Anything else must not be followed by a "saved" or "prepared" line.
+ * "shared" means the file was handed over: Android's save-to-file picker wrote it, or the iPhone share sheet
+ * completed (shared or saved). "saved" is accepted too. "opened" means the print sheet completed. Only those may be followed by a "saved" or "prepared" line.
+ * The native side rejects with "busy", "unavailable" or "failed" as the error message; anything else counts as "failed".
  */
 
 /** "busy": the app already has a save or print sheet open, so this tap did nothing. */
@@ -31,6 +32,13 @@ let support: Promise<FileSupport> | null = null;
 function bridge(): FileBridge | undefined {
   if (typeof window === "undefined") return undefined;
   return (window as Window & { Capacitor?: { Plugins?: { StoreRules?: FileBridge } } }).Capacitor?.Plugins?.StoreRules;
+}
+
+/** Reads the code a native rejection carries (Capacitor puts it in the error's message, sometimes in code). */
+function rejected(error: unknown): "busy" | "unavailable" | "failed" {
+  const { message, code } = (error ?? {}) as { message?: unknown; code?: unknown };
+  for (const value of [code, message]) if (value === "busy" || value === "unavailable") return value;
+  return "failed";
 }
 
 /** True inside the iPhone and Android apps (app/layout.tsx sets data-app before first paint). */
@@ -117,8 +125,8 @@ export async function saveFile(file: { name: string; type: string; data: string 
     const reply = await native.saveFile({ name: appFileName(file.name), type: file.type, base64: await toBase64(blob) });
     const outcome = reply?.outcome;
     return outcome === "saved" || outcome === "shared" || outcome === "cancelled" || outcome === "busy" ? outcome : "failed";
-  } catch {
-    return "failed";
+  } catch (error) {
+    return rejected(error);
   }
 }
 
@@ -160,8 +168,8 @@ export async function printPage(): Promise<PrintOutcome> {
     const reply = await native.print();
     const outcome = reply?.outcome;
     return outcome === "opened" || outcome === "cancelled" || outcome === "busy" ? outcome : "failed";
-  } catch {
-    return "failed";
+  } catch (error) {
+    return rejected(error);
   }
 }
 
