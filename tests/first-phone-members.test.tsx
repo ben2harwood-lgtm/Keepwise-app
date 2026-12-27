@@ -243,7 +243,7 @@ describe("KW-A4 printable pack", () => {
     "If someone pressures me to keep a secret or move to a private chat, I can stop and get help from someone I trust.",
     "We agree where my phone stays overnight, charged earlier and unplugged. I can still reach a phone if I need help.",
     "WhatsApp: under 13, only an account a parent manages, where WhatsApp offers one. We’ll wait before deciding.",
-    "Roblox: if we agree to use it, we set it up together and look at its privacy settings together.",
+    "Roblox: if we agree to use it, we set it up together and look at its privacy settings together. Under 18, Roblox’s UK terms say a parent or legal guardian creates the account with their child and accepts the terms.",
   ];
   const ADULTS = [
     "You can come to us, another adult you trust or Childline. You will not be in trouble for asking for help, even if a rule was broken.",
@@ -341,6 +341,7 @@ describe("KW-A4 printable pack", () => {
         const also: Record<string, string> = {
           youtube: " Under 18, YouTube asks for a parent’s permission.",
           minecraft: " Check the PEGI 7 rating, multiplayer and chat first.",
+          roblox: " Under 18, Roblox’s UK terms say a parent or legal guardian creates the account with their child and accepts the terms.",
           fortnite: " Check the age rating of each game in it first.",
           discord: " Under 18, a parent has to agree to the terms.",
           chatgpt: " Under 18, OpenAI asks for a parent’s permission and for you to read the terms together.",

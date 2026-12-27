@@ -1,6 +1,6 @@
 "use client";
 
-import { MAX_ANSWERS_FILE_CHARS, STORAGE_KEY, parseChoices, serialiseKeptChoices, type FirstPhoneChoices } from "./choices";
+import { MAX_ANSWERS_FILE_CHARS, STORAGE_KEY, parseChoices, parseKeptChoices, serialiseKeptChoices, type FirstPhoneChoices } from "./choices";
 
 // Client navigation keeps this tab's answers in memory. Reloading drops them.
 let temporary: FirstPhoneChoices | null = null;
@@ -10,6 +10,10 @@ let storageClearFailed = false;
 let from: "file" | "unsaved" | null = null;
 // For "unsaved": the kept record they were meant to replace, exactly as it was stored.
 let meantToReplace: string | null = null;
+// The children an adult said this tab's answers are for. Kept answers carry theirs in their own record.
+let temporaryFor: number[] = [];
+// The same, when the kept record couldn't be rewritten to hold them: for this tab, and that record only.
+let namedHere: { raw: string; children: number[] } | null = null;
 
 function checkedCopy(choices: FirstPhoneChoices | null): FirstPhoneChoices | null {
   if (choices === null) return null;
@@ -37,7 +41,7 @@ function isOldAutoSave(stored: string): boolean {
   try { return stored.length <= MAX_ANSWERS_FILE_CHARS && parseChoices(JSON.parse(stored)) !== null; } catch { return false; }
 }
 
-type Stored = { state: "none" | "damaged" | "blocked"; raw: string | null } | { state: "kept"; raw: string; choices: FirstPhoneChoices };
+type Stored = { state: "none" | "damaged" | "blocked"; raw: string | null } | { state: "kept"; raw: string; choices: FirstPhoneChoices; children: number[] };
 
 /**
  * What this device holds. "blocked" means the browser wouldn't say, which is never the same as nothing saved, or as
@@ -54,8 +58,8 @@ export function storedAnswers(): Stored {
     const record = JSON.parse(raw);
     // Old auto-saves had just the four answers. Do not reveal them on a shared browser.
     if (parseChoices(record)) { clearStoredKey(); return { state: "none", raw: null }; }
-    const choices = record?.keep === true && Object.keys(record).length === 2 && parseChoices(record.choices);
-    if (choices) return { state: "kept", raw, choices: { ...choices, apps: [...choices.apps] } };
+    const kept = parseKeptChoices(record);
+    if (kept) return { state: "kept", raw, ...kept };
   } catch { /* Damaged. */ }
   return { state: "damaged", raw };
 }
@@ -90,6 +94,34 @@ export function answersToBackUp() {
   return stored.state === "kept" ? stored.choices : readAnswers();
 }
 
+/** The children an adult said the answers on show are for. Empty until they have. New answers start empty again. */
+export function answersFor(): number[] {
+  if (temporary) return [...temporaryFor];
+  const stored = storedAnswers();
+  if (stored.state !== "kept") return [];
+  return namedHere?.raw === stored.raw ? [...namedHere.children] : stored.children;
+}
+
+/** The adult says the answers on show are for this child too. Kept answers remember it, or this tab does if they can't. */
+export function answersAreFor(child: number) {
+  if (temporary) {
+    temporaryFor = [...new Set([...temporaryFor, child])];
+    return;
+  }
+  const stored = storedAnswers();
+  if (stored.state !== "kept" || answersFor().includes(child)) return;
+  const children = [...answersFor(), child];
+  try { window.localStorage.setItem(STORAGE_KEY, serialiseKeptChoices(stored.choices, children)); }
+  catch { namedHere = { raw: stored.raw, children }; }
+}
+
+/** The children already named for exactly these answers. Any other answers belong to nobody yet. */
+function childrenFor(choices: FirstPhoneChoices): number[] {
+  const stored = storedAnswers();
+  const now = temporary ?? (stored.state === "kept" ? stored.choices : null);
+  return now && JSON.stringify(parseChoices(now)) === JSON.stringify(parseChoices(choices)) ? answersFor() : [];
+}
+
 /** True when this device holds a readable kept record (the parent ticked Keep), whatever this tab shows. */
 export function keptOnDevice(): boolean {
   return storedAnswers().state === "kept";
@@ -121,6 +153,7 @@ export function restoreTemporaryAnswers(choices: FirstPhoneChoices | null, { kee
   const next = checkedCopy(choices);
   const cleared = keepStored ? "gone" : clearStoredKey();
   temporary = next;
+  temporaryFor = [];
   from = next && "file";
   meantToReplace = null;
   if (cleared !== "gone") throw new Error("Could not confirm that saved choices were cleared");
@@ -136,15 +169,18 @@ export function restoreTemporaryAnswers(choices: FirstPhoneChoices | null, { kee
  */
 export function setAnswers(choices: FirstPhoneChoices | null, keep = false) {
   if (choices && keep) {
-    window.localStorage.setItem(STORAGE_KEY, serialiseKeptChoices(choices));
+    // Ticking Keep on the answers already on show doesn't change whose they are.
+    window.localStorage.setItem(STORAGE_KEY, serialiseKeptChoices(choices, childrenFor(choices)));
     storageClearFailed = false;
     temporary = from = meantToReplace = null;
     return;
   }
   const next = checkedCopy(choices);
+  const children = next ? childrenFor(next) : [];
   const cleared = clearStoredKey();
   if (cleared !== "kept" || !next) {
     temporary = next;
+    temporaryFor = children;
     from = meantToReplace = null;
   }
   if (cleared === "kept") throw new Error("Could not clear saved choices");
@@ -157,6 +193,7 @@ export function setAnswers(choices: FirstPhoneChoices | null, keep = false) {
  */
 export function setTabAnswers(choices: FirstPhoneChoices, why: "file" | null = "file") {
   const unreadable = savedUnreadable();
+  temporaryFor = childrenFor(choices);
   temporary = checkedCopy(choices);
   from = why;
   meantToReplace = null;
@@ -171,12 +208,14 @@ export function setTabAnswers(choices: FirstPhoneChoices, why: "file" | null = "
  */
 export function changeAnswers(choices: FirstPhoneChoices, started: string | null) {
   if (temporary && from !== "unsaved") {
+    temporaryFor = childrenFor(choices);
     temporary = checkedCopy(choices);
     return;
   }
   const stored = storedAnswers();
   if (started === null || stored.state !== "kept" || stored.raw !== started) return setTabAnswers(choices, null);
   try { setAnswers(choices, true); } catch {
+    temporaryFor = childrenFor(choices);
     temporary = checkedCopy(choices);
     from = "unsaved";
     meantToReplace = started;

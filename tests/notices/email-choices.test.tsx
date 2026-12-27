@@ -46,15 +46,15 @@ describe("weekly radar sign-up hold", () => {
       member.open = false; // No purchase, a free Founding year, or cover from someone else's membership.
       const html = renderToStaticMarkup(await EmailsPage({}));
       expect(db.rpc).toHaveBeenCalledWith("kwn_member_open", { adult, at: expect.any(String) });
-      expect(html).toContain("Quarterly check-in reminders are unavailable just now.");
+      expect(html).toContain("Quarterly check-in reminders are only for adults with their own paid membership.");
       expect(html).not.toMatch(/first reminder|type="checkbox"/);
       // Someone who already chose them can still see and stop them, without being promised another.
       db.maybeSingle.mockResolvedValue({ data: { checkin_since: "2026-12-01" }, error: null });
       const lapsed = renderToStaticMarkup(await EmailsPage({}));
       expect(lapsed).toContain('name="checkin"');
-      expect(lapsed).not.toContain("first reminder");
+      expect(lapsed).toContain("If you stay eligible, your first reminder comes");
       member.open = null; // Not a yes or a no.
-      expect(renderToStaticMarkup(await EmailsPage({}))).toContain("We couldn’t load your choices just now.");
+      expect(renderToStaticMarkup(await EmailsPage({}))).toContain("We couldn’t load your choices. Try again shortly.");
     } finally { member.open = true; }
   });
 

@@ -39,7 +39,7 @@ vi.mock("../lib/household/state", async (original) => ({
 const printPage = vi.hoisted(() => vi.fn());
 vi.mock("../lib/files/output", async (original) => ({ ...await original<object>(), printPage }));
 
-import { FirstPhonePack, whichChild } from "../components/FirstPhonePack";
+import { FirstPhonePack } from "../components/FirstPhonePack";
 import { FirstPhoneWalkthrough, keysFor } from "../components/FirstPhoneWalkthrough";
 import { SLICE } from "../lib/household/state";
 import { MEMBER_SLICES_KEY } from "../lib/member/state";
@@ -51,9 +51,12 @@ let data: Map<string, string>;
 let blocked = false;
 let listeners: Record<string, (event?: unknown) => void>;
 
-const answers = (ageBand: AgeBand) => {
-  data.set(STORAGE_KEY, serialiseKeptChoices({ ageBand, childPhone: "iphone", parentPhone: "iphone", apps: [] }));
+/** Kept answers, and the children an adult said they are for. */
+const answers = (ageBand: AgeBand, children = [1], rest: object = {}) => {
+  data.set(STORAGE_KEY, serialiseKeptChoices({ ageBand, childPhone: "iphone", parentPhone: "iphone", apps: [], ...rest }, children));
 };
+/** Lets a save finish. */
+const settle = () => new Promise((done) => setTimeout(done, 0));
 const ticks = (child: number, completed: Record<string, Record<string, string>>) => data.set(PROGRESS_KEY, JSON.stringify({
   version: 3, child,
   completed: Object.fromEntries(Object.entries(completed).map(([n, done]) => [`${n}:iphone`, { version: 2, activeStage: "today", completed: done }])),
@@ -72,6 +75,7 @@ beforeEach(() => {
     removeEventListener: () => {},
   });
   vi.stubGlobal("document", { getElementById: () => null });
+  vi.stubGlobal("navigator", { locks: { request: async (_name: string, work: () => unknown) => work() } });
 });
 afterEach(() => vi.unstubAllGlobals());
 
@@ -97,47 +101,53 @@ const pack = () => shown(FirstPhonePack as never);
 const walk = () => shown(FirstPhoneWalkthrough as never);
 const view = (tree: El) => (tree.props.children as El).props as { onPrint: () => void; child: number; progress: { completed: object } };
 
-describe("one child for the heading and the ticks (J01-9)", () => {
-  it("asks when the household map and the saved ticks give different numbers, and then uses that child's ticks only", () => {
+describe("one child for the heading, the answers and the ticks (J01-9, R38 J01-1)", () => {
+  it("asks again when the household map numbers the child differently, and never swaps to other ticks itself", () => {
     answers("13-14");
     mapFor.children = ["5-10", "13-14"];
     ticks(1, { 1: { "today:iphone-date-of-birth": tick }, 2: {} });
-    expect(whichChild(1, 2, null)).toBeNull();
-    expect(whichChild(1, 2, 3)).toBeNull();
-    expect(whichChild(1, null, null)).toBe(1);
-    expect(whichChild(2, 2, null)).toBe(2);
     data.set(MEMBER_SLICES_KEY, JSON.stringify({ [SLICE]: {} }));
     const ask = pack();
-    expect(html(ask)).toContain("may belong to different children");
+    expect(html(ask)).toContain("Your household map has a child of this age as Child 2");
     expect(html(ask)).not.toContain("Your first-phone checklist");
-    (ask.props.onChoose as (n: number) => void)(2);
-    expect(html(pack())).toContain("checklist for Child 2");
-    expect(html(pack())).not.toContain("Marked complete by you");
-    expect(view(pack()).progress.completed).toEqual({});
-    // The ticks change to another child in another tab: the choice no longer stands.
+    (ask.props.onPrint as () => void)();
+    expect(html(pack())).toContain("checklist for Child 1");
+    // The ticks change to another child in another tab: nobody has said the answers are for that one.
     ticks(3, {});
     listeners.storage({ key: PROGRESS_KEY });
-    expect(html(pack())).toContain("Your ticks are saved for Child 3");
+    expect(html(pack())).toContain("may be for a different child from the saved ticks");
+  });
+
+  it("makes no pack or steps for Child 2 from Child 1's answers until an adult says so", async () => {
+    answers("13-14");
+    ticks(2, { 1: { "today:iphone-date-of-birth": tick } });
+    expect(html(pack())).toContain("may be for a different child from the saved ticks");
+    hooks.slots = []; hooks.effects = [];
+    const ask = walk();
+    expect(html(ask)).toContain("Which child are these answers for?");
+    expect(html(ask)).not.toContain("marked complete");
+    (ask.props.onConfirm as () => void)();
+    await settle();
+    expect(html(walk())).toContain("0 of 21 marked complete");
+    hooks.slots = []; hooks.effects = [];
+    expect(html(pack())).toContain("checklist for Child 2");
   });
 });
 
-describe("agreement ticks stay with the child they were made for", () => {
-  it("shows no ticked promise once the pack is for another child, and brings it back for the first", () => {
-    answers("13-14");
-    mapFor.children = ["13-14", "13-14"];
-    data.set(MEMBER_SLICES_KEY, JSON.stringify({ [SLICE]: {} }));
+describe("agreement ticks stay with the pack they were made for", () => {
+  it("clears every ticked promise once the child or any answer changes (R38 J01-3)", () => {
+    answers("13-14", [1, 2]);
     ticks(1, {});
     const props = () => (pack().props.children as El).props as unknown as {
       child: number; agreementTicks: Record<string, boolean>; onAgreementTick: (line: string, on: boolean) => void };
-    props().onAgreementTick("A promise", true);
-    expect(props()).toMatchObject({ child: 1, agreementTicks: { "A promise": true } });
-    ticks(2, {});
-    listeners.storage({ key: PROGRESS_KEY });
-    expect(props().child).toBe(2);
-    expect(props().agreementTicks).toEqual({});
-    ticks(1, {});
-    listeners.storage({ key: PROGRESS_KEY });
-    expect(props().agreementTicks).toEqual({ "A promise": true });
+    for (const change of [() => ticks(2, {}), () => answers("13-14", [1], { parentPhone: "android" }), () => answers("13-14", [1], { apps: ["whatsapp"] })]) {
+      answers("13-14", [1, 2]); ticks(1, {}); listeners.storage?.({ key: PROGRESS_KEY });
+      props().onAgreementTick("A promise", true);
+      expect(props()).toMatchObject({ child: 1, agreementTicks: { "A promise": true } });
+      change();
+      listeners.storage({ key: PROGRESS_KEY });
+      expect(props().agreementTicks).toEqual({});
+    }
   });
 });
 
@@ -149,7 +159,7 @@ describe("a pack never prints an older version (J01-10)", () => {
     ticks(1, { 1: { "today:iphone-date-of-birth": tick } });
     listeners.storage({ key: PROGRESS_KEY });
     expect(html(pack())).toContain("Marked complete by you on 20 December 2026.");
-    answers("13-14");
+    answers("13-14", [1, 2]);
     listeners.beforeprint();
     expect(html(pack())).toContain("aged 13 to 14");
     ticks(2, { 2: {} });
@@ -159,24 +169,47 @@ describe("a pack never prints an older version (J01-10)", () => {
 });
 
 describe("unsaved changes (J01-11)", () => {
-  it("says they are not saved, offers both ways out, and gives no completion record or pack link", () => {
+  const plan = buildFirstPhonePlan({ ageBand: "11-12", childPhone: "iphone", parentPhone: "iphone", apps: [] });
+  const keys = keysFor(plan);
+  const press = (key: string) => (walk().props.onToggle as (k: string, on: boolean) => void)(key, true);
+  const saved = (completed: object) => JSON.stringify({ version: 3, child: 1, completed: { "1:iphone": { version: 2, activeStage: "today", completed } } });
+
+  it("adds to what another tab saved in the meantime (R38 J01-2)", async () => {
     answers("11-12");
     ticks(1, { 1: {} });
-    const plan = buildFirstPhonePlan({ ageBand: "11-12", childPhone: "iphone", parentPhone: "iphone", apps: [] });
-    const keys = keysFor(plan);
-    let tree = walk();
-    // Another tab saves first, so this tab's ticks are refused.
-    const theirs = JSON.stringify({ version: 3, child: 1, completed: { "1:iphone": { version: 2, activeStage: "today", completed: { [keys[1]]: tick } } } });
+    walk();
+    data.set(PROGRESS_KEY, saved({ [keys[1]]: tick }));
+    press(keys[0]);
+    press(keys[2]);
+    await settle();
+    expect(html(walk())).toContain(`3 of ${keys.length} marked complete`);
+    expect(Object.keys(JSON.parse(data.get(PROGRESS_KEY)!).completed["1:iphone"].completed).sort()).toEqual([keys[0], keys[1], keys[2]].sort());
+  });
+
+  it("says they are not saved, offers both ways out, and gives no completion record or pack link", async () => {
+    answers("11-12");
+    ticks(1, { 1: {} });
+    walk();
+    // This browser can't keep two tabs apart, so nothing is saved.
+    vi.stubGlobal("navigator", {});
+    const theirs = saved({ [keys[1]]: tick });
     data.set(PROGRESS_KEY, theirs);
-    for (const key of keys) { (tree.props.onToggle as (k: string, on: boolean) => void)(key, true); tree = walk(); }
-    const page = html(tree);
+    for (const key of keys) press(key);
+    await settle();
+    const page = html(walk());
     expect(page).toContain("have not been saved");
     expect(page).not.toContain("Completion record");
-    expect(renderToStaticMarkup(tree)).not.toContain('href="/library/first-phone/pack"');
+    expect(renderToStaticMarkup(walk())).not.toContain('href="/library/first-phone/pack"');
     expect(data.get(PROGRESS_KEY)).toBe(theirs);
     // A change elsewhere never wipes unsaved work; the parent does that themselves.
     listeners.storage({ key: PROGRESS_KEY });
     expect(html(walk())).toContain("have not been saved");
+    // Going back fails: the ticks on the page stay, and the parent is told (R38 J01-6).
+    blocked = true;
+    (walk().props.onReload as () => void)();
+    expect(html(walk())).toContain("The ones on this page are still here, but they are not saved.");
+    expect(html(walk())).toContain(`${keys.length} of ${keys.length} marked complete`);
+    blocked = false;
     (walk().props.onReload as () => void)();
     expect(html(walk())).toContain(`1 of ${keys.length} marked complete`);
     expect(html(walk())).not.toContain("have not been saved");
@@ -184,20 +217,31 @@ describe("unsaved changes (J01-11)", () => {
 });
 
 describe("answers or ticks that can't be read (J01-12)", () => {
-  it("says which one, changes nothing, and still opens the steps and an unticked pack", () => {
+  it("says which one, changes nothing, and still opens the steps and an unticked pack", async () => {
     answers("11-12");
-    data.set(PROGRESS_KEY, "{broken");
+    const broken = "";
+    data.set(PROGRESS_KEY, broken);
     expect(html(walk())).toContain("We couldn’t read your saved ticks");
     (walk().props.onBlank as () => void)();
     (walk().props.onToggle as (k: string, on: boolean) => void)("today:iphone-date-of-birth", true);
+    await settle();
     expect(html(walk())).toContain("1 of 21 marked complete");
-    expect(data.get(PROGRESS_KEY)).toBe("{broken");
+    expect(html(walk())).toContain("last only while this page is open");
+    expect(html(walk())).not.toContain("Try saving again");
+    expect(data.get(PROGRESS_KEY)).toBe(broken);
     hooks.slots = [];
     (pack().props.onBlank as () => void)();
     const page = html(pack());
     expect(page).toContain("so none are shown here");
     expect(page).not.toContain("checklist for Child");
-    expect(data.get(PROGRESS_KEY)).toBe("{broken");
+    expect(data.get(PROGRESS_KEY)).toBe(broken);
+    // The ticks can be read again when it prints. It was opened unticked, so it prints unticked (R38 J01-4).
+    ticks(1, { 1: { "today:iphone-date-of-birth": tick } });
+    listeners.beforeprint();
+    expect(html(pack())).not.toContain("checklist for Child");
+    expect(html(pack())).not.toContain("Marked complete by you");
+    (view(pack()) as unknown as { onSavedTicks: () => void }).onSavedTicks();
+    expect(html(pack())).toContain("checklist for Child 1");
   });
 
   it("does not call unreadable or blocked answers \"no answers\"", () => {

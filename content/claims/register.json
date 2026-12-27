@@ -52928,7 +52928,7 @@
     },
     {
       "id": "CLM-8653",
-      "wording": "If you email us, we will see your email address and message. Use an email account only you can open. Someone who can read your emails could see your message and our reply. If the law says we must, or we need to protect someone, we may tell the police, emergency services or people whose job is to protect children and adults at risk. We share only what they need to know. We cannot give emergency help by email.",
+      "wording": "If you email us, we will see your email address and message. Use an email account only you can open. Someone who can read your emails could see your message and our reply. If the law says we must, or we need to protect someone, we may tell the police, emergency services or people whose job is to look after children and adults at risk. We share only what they need to know. We cannot give emergency help by email.",
       "lines": [
         "You can ask what we know about you.",
         "You can ask us to correct it, delete it or stop using it.",
@@ -56192,9 +56192,9 @@
       "surfaces": ["/library/first-phone/pack"],
       "kind": "boundary",
       "evidence": "Words from the outside check B16, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "Members' pages and the steps they share, before sign-in opens.",
+      "scope": "Members' pages and the steps they share, before sign-in opens. Withdrawn 27 December 2026: the pack no longer offers another child’s ticks (Astra R38 J01-1).",
       "owner": "KW-MEMBER-LINES",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -56205,9 +56205,9 @@
       "surfaces": ["/library/first-phone/pack"],
       "kind": "boundary",
       "evidence": "Words from the outside check B16, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "Members' pages and the steps they share, before sign-in opens.",
+      "scope": "Members' pages and the steps they share, before sign-in opens. Withdrawn 27 December 2026: the pack no longer offers another child’s ticks (Astra R38 J01-1).",
       "owner": "KW-MEMBER-LINES",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -56230,9 +56230,9 @@
       "surfaces": ["/library/first-phone/pack"],
       "kind": "boundary",
       "evidence": "Words from the outside check B16, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "Members' pages and the steps they share, before sign-in opens.",
+      "scope": "Members' pages and the steps they share, before sign-in opens. Withdrawn 27 December 2026: the pack no longer offers another child’s ticks (Astra R38 J01-1).",
       "owner": "KW-MEMBER-LINES",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -63408,7 +63408,7 @@
     },
     {
       "id": "CLM-499-654",
-      "wording": "First back up everything you want to keep. Check your photos, contacts and other files on the new device, including copies from any memory card. Before opening the SIM tray, follow the maker’s steps to decrypt any memory card if needed and eject it in Settings.",
+      "wording": "First back up everything you want to keep. Check your photos, contacts and other files on the new device. If there’s a memory card, first check you have a working backup of the files you need. Follow the maker’s steps to decrypt it if needed and eject it in Settings.",
       "sources": ["lib/programmes/catalogue.ts"],
       "surfaces": ["/library/programmes"],
       "kind": "boundary",
@@ -63420,7 +63420,7 @@
     },
     {
       "id": "CLM-499-656",
-      "wording": "Take out any memory card. Move any phone numbers you’re keeping. Check banking and sign-in codes work on the new device before continuing. Take out any physical SIM left in the old device.",
+      "wording": "Move any phone numbers you’re keeping. Check banking and sign-in codes work on the new device before continuing. Switch the phone off before taking out any physical SIM or memory card.",
       "sources": ["lib/programmes/catalogue.ts"],
       "surfaces": ["/library/programmes"],
       "kind": "boundary",
@@ -65410,6 +65410,106 @@
       "owner": "KW-MEMBER-LINES",
       "status": "pending-ben",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
+    },
+    {
+      "id": "CLM-499-822",
+      "wording": "Under 18, Roblox’s UK terms say a parent or legal guardian creates the account with their child and accepts the terms.",
+      "sources": ["components/FirstPhonePack.tsx"],
+      "surfaces": ["/library/first-phone/pack"],
+      "kind": "sources",
+      "evidence": "Roblox Terms of Use for the EEA, UK and Switzerland, section 2.1, as cited by Astra (R38, J01-16), 27 Dec 2026.",
+      "scope": "Members' pages and the steps they share, before sign-in opens.",
+      "owner": "KW-MEMBER-LINES",
+      "status": "pending-ben",
+      "withdrawWhen": "The source or what the page does changes."
+    },
+    {
+      "id": "CLM-499-823",
+      "wording": "Your household map has a child of this age as Child",
+      "lines": ["These answers and ticks are for Child … .", "Your household map has a child of this age as Child … .", "Check which child this pack is for before printing.", "It’s for Child …", "Choose the child on your set-up steps"],
+      "sources": ["components/FirstPhonePack.tsx"],
+      "surfaces": ["/library/first-phone/pack"],
+      "kind": "boundary",
+      "evidence": "CheckChild shows this when the saved answers were confirmed for one child number and the household map gives another (tests/first-phone-pack-current.test.tsx).",
+      "scope": "Members' pages and the steps they share, before sign-in opens.",
+      "owner": "KW-MEMBER-LINES",
+      "status": "pending-ben",
+      "withdrawWhen": "The source or what the page does changes."
+    },
+    {
+      "id": "CLM-499-824",
+      "wording": "These answers may be for a different child from the saved ticks. On your set-up steps, choose which child the answers are for. Then come back to print the pack.",
+      "sources": ["components/FirstPhonePack.tsx"],
+      "surfaces": ["/library/first-phone/pack"],
+      "kind": "boundary",
+      "evidence": "CheckChild shows this until an adult has said whose answers these are (answersBelong in lib/member/first-phone.ts).",
+      "scope": "Members' pages and the steps they share, before sign-in opens.",
+      "owner": "KW-MEMBER-LINES",
+      "status": "pending-ben",
+      "withdrawWhen": "The source or what the page does changes."
+    },
+    {
+      "id": "CLM-499-825",
+      "wording": "Ticks you make here last only while this page is open. We couldn’t read your saved ticks, and we have not changed them.",
+      "lines": ["We still couldn’t read your saved ticks.", "The ones on this page are still here."],
+      "sources": ["components/FirstPhoneWalkthrough.tsx"],
+      "surfaces": ["/library/first-phone"],
+      "kind": "boundary",
+      "evidence": "Shown for ticks made after the saved record couldn't be read. Nothing is written (tests/first-phone-pack-current.test.tsx).",
+      "scope": "Members' pages and the steps they share, before sign-in opens.",
+      "owner": "KW-MEMBER-LINES",
+      "status": "pending-ben",
+      "withdrawWhen": "The source or what the page does changes."
+    },
+    {
+      "id": "CLM-499-826",
+      "wording": "The ones on this page are still here, but they are not saved.",
+      "lines": ["We couldn’t read your saved ticks."],
+      "sources": ["components/FirstPhoneWalkthrough.tsx"],
+      "surfaces": ["/library/first-phone"],
+      "kind": "boundary",
+      "evidence": "Shown when going back to the saved ticks fails. The ticks on the page stay (tests/first-phone-pack-current.test.tsx).",
+      "scope": "Members' pages and the steps they share, before sign-in opens.",
+      "owner": "KW-MEMBER-LINES",
+      "status": "pending-ben",
+      "withdrawWhen": "The source or what the page does changes."
+    },
+    {
+      "id": "CLM-499-827",
+      "wording": "Which child are these answers for?",
+      "lines": ["If they’re for another child, answer the four questions again for that child.", "Use these answers for Child …", "Answer the questions for Child …"],
+      "sources": ["components/FirstPhoneWalkthrough.tsx"],
+      "surfaces": ["/library/first-phone"],
+      "kind": "boundary",
+      "evidence": "WhoseAnswers asks before answers can be used with another child's ticks (Astra R38 J01-1).",
+      "scope": "Members' pages and the steps they share, before sign-in opens.",
+      "owner": "KW-MEMBER-LINES",
+      "status": "pending-ben",
+      "withdrawWhen": "The source or what the page does changes."
+    },
+    {
+      "id": "CLM-499-828",
+      "wording": "Landline? Use another line or wait 10 to 15 minutes before calling back.",
+      "sources": ["components/free-tools/CodeWordBuilder.tsx"],
+      "surfaces": ["/code-word"],
+      "kind": "boundary",
+      "evidence": "Astra R38 J01-9. The same wait as the fridge card, from Age UK and Report Fraud.",
+      "scope": "Members' pages and the steps they share, before sign-in opens.",
+      "owner": "KW-MEMBER-LINES",
+      "status": "pending-ben",
+      "withdrawWhen": "The source or what the page does changes."
+    },
+    {
+      "id": "CLM-499-829",
+      "wording": "The person in that link isn’t on your household map now. Choose who this is for.",
+      "sources": ["components/programmes/ProgrammesApp.tsx"],
+      "surfaces": ["/library/programmes"],
+      "kind": "boundary",
+      "evidence": "Shown when a saved link names someone who is no longer on the map. Nobody is chosen (Astra R38 J01-8).",
+      "scope": "Members' pages and the steps they share, before sign-in opens.",
+      "owner": "KW-MEMBER-LINES",
+      "status": "pending-ben",
+      "withdrawWhen": "The source or what the page does changes."
     },
     {
       "id": "CLM-8739",

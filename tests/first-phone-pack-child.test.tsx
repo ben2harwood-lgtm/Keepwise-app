@@ -1,7 +1,8 @@
 import React from "react";
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { FirstPhonePackView, mapChildNumber } from "../components/FirstPhonePack";
+import { FirstPhonePackView } from "../components/FirstPhonePack";
+import { mapChildNumber } from "../lib/member/first-phone";
 import { buildFirstPhonePlan } from "../lib/first-phone/plan";
 import { EMPTY_PROGRESS } from "../lib/first-phone/progress";
 import { SIGNPOST } from "../lib/signpost";

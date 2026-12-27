@@ -8,20 +8,18 @@ import {
   CONVERSATION_STAGES,
   CannotRead,
   NoAnswersYet,
+  allKeys,
   isTicked,
   makerOf,
-  readSavedPlan,
-  readSavedProgress,
   recheckFor,
   tickLine,
 } from "./FirstPhoneWalkthrough";
 import { formatDay, type FactSet, type FirstPhonePlan as Plan, type PlanAppLine } from "../lib/first-phone/assemble";
 import { STORAGE_KEY, type AgeBand, type AppId } from "../lib/first-phone/choices";
 import type { Step } from "../lib/first-phone/facts";
-import { EMPTY_PROGRESS, PROGRESS_KEY, progressFor, taskKey, todayLocal, type ChildNumber, type PhonePlans, type Progress } from "../lib/first-phone/progress";
-import { checkMember } from "../lib/household/browser-privacy";
-import { SLICE, readHouseholdMap, type StoredMap } from "../lib/household/state";
-import { MAX_SLICES_CHARS, MEMBER_SLICES_KEY } from "../lib/member/state";
+import { EMPTY_PROGRESS, PROGRESS_KEY, progressFor, taskKey, todayLocal, type PhonePlans, type Progress } from "../lib/first-phone/progress";
+import { answersBelong, mapChildNumber, readSavedPlan, readSavedProgress, storedHouseholdMap } from "../lib/member/first-phone";
+import { MEMBER_SLICES_KEY } from "../lib/member/state";
 import { printPage } from "../lib/files/output";
 
 /**
@@ -46,6 +44,7 @@ const YOUNGER_ONLY_IF: Partial<Record<AppId, string>> = {
 const ALSO: Partial<Record<AppId, string>> = {
   youtube: "Under 18, YouTube asks for a parent’s permission.",
   minecraft: "Check the PEGI 7 rating, multiplayer and chat first.",
+  roblox: "Under 18, Roblox’s UK terms say a parent or legal guardian creates the account with their child and accepts the terms.",
   fortnite: "Check the age rating of each game in it first.",
   discord: "Under 18, a parent has to agree to the terms.",
   chatgpt: "Under 18, OpenAI asks for a parent’s permission and for you to read the terms together.",
@@ -98,33 +97,6 @@ export function SignpostBlock({ text }: { text: string }) {
   );
 }
 
-/**
- * The number the household map gives the child this plan is for: the one child on the map in the plan's age band,
- * counted as the map counts (personLabel in lib/household/state.ts). Null when the map can't tell: no map, a single
- * child (the map then says "Your child"), no child of that age, or two of the same age. The pack then keeps the
- * number its ticks are saved under. When the two numbers differ, the adult chooses (whichChild).
- */
-export function mapChildNumber(map: Pick<StoredMap, "people"> | null, ageBand: AgeBand): number | null {
-  const children = map?.people.filter((p) => p.role === "child") ?? [];
-  if (children.length < 2) return null;
-  const matches = children.filter((p) => p.ageBand === ageBand);
-  return matches.length === 1 ? children.indexOf(matches[0]) + 1 : null;
-}
-
-/** This browser's household map, read as the household page reads it. Null when there is none or it can't be read. */
-function storedHouseholdMap(): StoredMap | null {
-  try {
-    checkMember();
-    const raw = window.localStorage.getItem(MEMBER_SLICES_KEY);
-    if (raw === null || raw.length > MAX_SLICES_CHARS) return null;
-    const slices: unknown = JSON.parse(raw);
-    const map = typeof slices === "object" && slices !== null ? (slices as Record<string, unknown>)[SLICE] : undefined;
-    return map === undefined ? null : readHouseholdMap(map);
-  } catch {
-    return null;
-  }
-}
-
 function Box({ on }: { on: boolean }) {
   return <span className={`pack-box${on ? " is-on" : ""}`} aria-hidden="true">{on ? "✓" : ""}</span>;
 }
@@ -137,6 +109,7 @@ export function FirstPhonePackView({
   agreementTicks = {},
   onAgreementTick,
   onPrint,
+  onSavedTicks,
 }: {
   plan: Plan<Step>;
   progress: Progress;
@@ -146,6 +119,8 @@ export function FirstPhonePackView({
   agreementTicks?: Record<string, boolean>;
   onAgreementTick?: (line: string, checked: boolean) => void;
   onPrint?: () => void;
+  /** Only while an unticked pack is open. */
+  onSavedTicks?: () => void;
 }) {
   const review = recheckFor(plan, progress);
   const childLines = [...CHILD_LINES, ...plan.apps.map((app) => appAgreementLine(app, plan.choices.ageBand))];
@@ -179,6 +154,7 @@ export function FirstPhonePackView({
         <Link className="button button-secondary" href="/library/first-phone">
           Back to the set-up steps
         </Link>
+        {onSavedTicks && <button type="button" className="button button-secondary" onClick={onSavedTicks}>Go back to your saved ticks</button>}
         <p className="fine">
           This pack uses the answers and ticks saved in this browser. Changes to the agreement boxes last only while this
           page is open. Other people may see a printed copy or PDF, so keep it somewhere private.
@@ -256,18 +232,22 @@ export function FirstPhonePackView({
 interface Loaded {
   plan: Plan<Step> | null;
   plans: PhonePlans | null;
+  /** False until an adult has said that the answers are for the child whose ticks are open. */
+  belong: boolean;
   onMap: number | null;
   unreadable: "answers" | "ticks" | null;
 }
 
 export function readPack(facts: FactSet<Step>): Loaded {
-  const loaded: Loaded = { plan: null, plans: null, onMap: null, unreadable: "answers" };
+  const loaded: Loaded = { plan: null, plans: null, belong: false, onMap: null, unreadable: "answers" };
   try {
     loaded.plan = readSavedPlan(facts, todayLocal());
     loaded.unreadable = "ticks";
     if (loaded.plan) {
       loaded.onMap = mapChildNumber(storedHouseholdMap(), loaded.plan.choices.ageBand);
-      loaded.plans = readSavedProgress(facts, loaded.plan.choices.childPhone).plans;
+      const { plans } = readSavedProgress(allKeys(facts), loaded.plan.choices.childPhone);
+      loaded.belong = answersBelong(plans);
+      loaded.plans = plans;
     }
     loaded.unreadable = null;
   } catch { /* unreadable says which record it was */ }
@@ -275,32 +255,27 @@ export function readPack(facts: FactSet<Step>): Loaded {
 }
 
 /**
- * One child for the heading and the ticks (Astra B16 J01-9). An age band can't prove which child this is, so when the
- * household map and the saved ticks give different numbers, this is null until the adult chooses.
+ * Before a pack can name a child (Astra B16 J01-9, R38 J01-1). Without onPrint, nobody has said whose answers these are,
+ * and only the set-up steps can settle that. With it, they have, but the household map numbers a child of this age
+ * differently, so the adult looks once more.
  */
-export function whichChild(ticksChild: number, onMap: number | null, chosen: number | null): number | null {
-  if (onMap === null || onMap === ticksChild) return ticksChild;
-  return chosen === ticksChild || chosen === onMap ? chosen : null;
-}
-
-export function ChooseChild({ ticksChild, onMap, onChoose }: { ticksChild: number; onMap: number; onChoose: (child: number) => void }) {
+export function CheckChild({ child, onMap, onPrint }: { child: number; onMap: number | null; onPrint?: () => void }) {
   return (
     <div role="alert" data-choose-child>
-      <p>These answers and saved ticks may belong to different children. Your ticks are saved for Child {ticksChild}. Your household map has a child of this age as Child {onMap}. Choose which child this pack is for before printing.</p>
-      {[ticksChild, onMap].sort((a, b) => a - b).map((child) => (
-        <React.Fragment key={child}>
-          <button type="button" className="button button-secondary" onClick={() => onChoose(child)}>Child {child}</button>{" "}
-        </React.Fragment>
-      ))}
+      {onPrint
+        ? <p>These answers and ticks are for Child {child}. Your household map has a child of this age as Child {onMap}. Check which child this pack is for before printing.</p>
+        : <p>These answers may be for a different child from the saved ticks. On your set-up steps, choose which child the answers are for. Then come back to print the pack.</p>}
+      {onPrint && <button type="button" className="button button-secondary" onClick={onPrint}>It’s for Child {child}</button>}{" "}
+      <Link className="button button-secondary" href="/library/first-phone">Choose the child on your set-up steps</Link>
     </div>
   );
 }
 
 export function FirstPhonePack({ facts, signpost }: { facts: FactSet<Step>; signpost: string }) {
   const [loaded, setLoaded] = useState<Loaded | null>(null);
-  const [chosen, setChosen] = useState<{ child: number; from: string } | null>(null);
+  const [checked, setChecked] = useState<string | null>(null);
   const [blank, setBlank] = useState(false);
-  const [agreementTicks, setAgreementTicks] = useState<Record<string, boolean>>({});
+  const [agreement, setAgreement] = useState<{ for: string; ticks: Record<string, boolean> }>({ for: "", ticks: {} });
   const shown = useRef<HTMLDivElement>(null);
 
   const load = useCallback(() => setLoaded(readPack(facts)), [facts]);
@@ -329,35 +304,33 @@ export function FirstPhonePack({ facts, signpost }: { facts: FactSet<Step>; sign
       </p>
     );
   }
-  const { plan, plans, onMap, unreadable } = loaded;
+  const { plan, onMap, belong, unreadable } = loaded;
   if (unreadable === "answers" || (unreadable === "ticks" && !blank)) {
     return <CannotRead what={unreadable} onRetry={load} blankLabel="Open an unticked pack"
       onBlank={unreadable === "ticks" ? () => setBlank(true) : undefined} />;
   }
   if (!plan) return <NoAnswersYet />;
 
-  // A choice stands only for the answers and numbers it was made for.
-  const from = plans ? [plans.child, onMap, plan.choices.ageBand, plan.choices.childPhone].join() : "";
-  const child = plans && whichChild(plans.child, onMap, chosen?.from === from ? chosen.child : null);
-  if (plans && child === null) {
-    return <ChooseChild ticksChild={plans.child} onMap={onMap!} onChoose={(picked) => setChosen({ child: picked, from })} />;
+  // An unticked pack stays unticked, even if the saved ticks can be read again when it prints.
+  const plans = blank ? null : loaded.plans;
+  // Everything the pack is made from. A choice or a ticked promise ends when any of it changes.
+  const from = JSON.stringify([plans?.child ?? null, plan.choices]);
+  if (plans && !belong) return <CheckChild child={plans.child} onMap={onMap} />;
+  if (plans && onMap !== null && onMap !== plans.child && checked !== `${from} ${onMap}`) {
+    return <CheckChild child={plans.child} onMap={onMap} onPrint={() => setChecked(`${from} ${onMap}`)} />;
   }
-
-  // A promise ticked for one child, or for other answers, never shows on another child's pack.
-  const scope = `${child ?? "blank"},${plan.choices.ageBand},${plan.choices.childPhone}|`;
-  const scopedTicks = Object.fromEntries(Object.entries(agreementTicks)
-    .filter(([key]) => key.startsWith(scope)).map(([key, on]) => [key.slice(scope.length), on]));
 
   return (
     <div ref={shown}>
       <FirstPhonePackView
         plan={plan}
-        child={child}
-        progress={plans && child ? progressFor({ ...plans, child: child as ChildNumber }, plan.choices.childPhone) : EMPTY_PROGRESS}
+        child={plans?.child ?? null}
+        progress={plans ? progressFor(plans, plan.choices.childPhone) : EMPTY_PROGRESS}
         signpost={signpost}
-        agreementTicks={scopedTicks}
-        onAgreementTick={(line, checked) =>
-          setAgreementTicks((current) => ({ ...current, [scope + line]: checked }))}
+        agreementTicks={agreement.for === from ? agreement.ticks : {}}
+        onAgreementTick={(line, on) =>
+          setAgreement((now) => ({ for: from, ticks: { ...(now.for === from && now.ticks), [line]: on } }))}
+        onSavedTicks={blank ? () => { setBlank(false); load(); } : undefined}
         onPrint={() => {
           flushSync(load);
           // The pack may have given way to a question or a problem. Then there is nothing to print yet.

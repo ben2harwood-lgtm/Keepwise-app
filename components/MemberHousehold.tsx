@@ -18,6 +18,7 @@ import { copyIsOlder } from "../lib/member/copy-date";
 import { formatDay } from "../lib/first-phone/assemble";
 import { keptOnDevice } from "../lib/first-phone/browser";
 import { MEMBER_CHANGE_EVENT, NotPutBack, downloadBackup, readBackup, restoreBackup, updateMember } from "../lib/member/browser";
+import { withoutTicking } from "../lib/member/first-phone";
 import { recordBackup } from "../lib/household/storage-keep";
 import { deleteRecords } from "../features/something-happened/browser";
 import { INCIDENT_KEYS } from "../features/something-happened/key";
@@ -145,8 +146,8 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
       : "Couldn’t check whether this browser shares the household plan, so nothing was replaced. Try again, or open the Sharing page.");
     return true;
   }
-  function applyBackup(incoming: MemberBackup) {
-    restoreBackup(incoming, schema);
+  async function applyBackup(incoming: MemberBackup) {
+    await withoutTicking(() => restoreBackup(incoming, schema));
     setBackup(incoming);
     setPendingBackup(null);
     setReady(true);
@@ -189,7 +190,7 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
           return { ...member, slices };
         });
       } else {
-        restoreBackup(emptyBackup(schema), schema, { clear: true });
+        await withoutTicking(() => restoreBackup(emptyBackup(schema), schema, { clear: true }));
         // Cleared on purpose: no note later saying the plan has gone.
         void forgetKept?.().catch(() => undefined);
       }
@@ -297,7 +298,7 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
               setEmptyAtPreview(savedNothing(schema));
               setOverwriteAsked(false);
               setMessage("Download ready to preview.");
-            } else if (!await refusedWhileSharing() && sequence === selection.current) applyBackup(parsed);
+            } else if (!await refusedWhileSharing() && sequence === selection.current) await applyBackup(parsed);
           } catch (error) { if (sequence === selection.current) setMessage(restoreProblem(error)); }
         }} />
       </label>
@@ -320,7 +321,7 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
               return;
             }
           }
-          try { applyBackup(pendingBackup); }
+          try { await applyBackup(pendingBackup); }
           catch (error) { setMessage(restoreProblem(error)); }
         }}>Replace saved choices</button>{" "}
         <button type="button" style={memberButton} className="button button-secondary" onClick={() => {

@@ -109,9 +109,23 @@ export function parseAnswersFile(text: unknown): FirstPhoneChoices | null {
   }
 }
 
-/** Only browser records carry the opt-in. An exported file never grants it. */
-export function serialiseKeptChoices(choices: FirstPhoneChoices): string {
+/**
+ * Only browser records carry the opt-in, and the numbers of the children an adult said these answers are for. An
+ * exported file holds neither.
+ */
+export function serialiseKeptChoices(choices: FirstPhoneChoices, children: readonly number[] = []): string {
   const checked = parseChoices(choices);
   if (!checked) throw new Error("Invalid saved choices");
-  return JSON.stringify({ keep: true, choices: checked });
+  return JSON.stringify({ keep: true, choices: checked, ...(children.length && { children }) });
+}
+
+/** A kept record, or null when it isn't one we wrote. */
+export function parseKeptChoices(record: unknown): { choices: FirstPhoneChoices; children: number[] } | null {
+  if (typeof record !== "object" || record === null) return null;
+  const { keep, choices, children = [], ...rest } = record as Record<string, unknown>;
+  const checked = parseChoices(choices);
+  if (keep !== true || !checked || Object.keys(rest).length) return null;
+  if (!Array.isArray(children) || children.length > 8 || new Set(children).size !== children.length
+    || !children.every((n) => Number.isInteger(n) && n >= 1 && n <= 8)) return null;
+  return { choices: checked, children };
 }

@@ -159,6 +159,7 @@ export function CodeWordBuilder() {
               <div className={`${styles.printCard} ${styles.walletCard}`} aria-label="Wallet card preview">
                 <h3>Stop. Hang up. Call back.</h3>
                 <p>Never share a code or password. Asked for money? Call back on a saved number, even if they know our word.</p>
+                <p>Landline? Use another line or wait 10 to 15 minutes before calling back.</p>
                 <Numbers people={filled} />
                 {backup.trim() && <p>Can&apos;t reach them? Call {backup.trim()}.</p>}
                 <p>Bank worries? Call <strong>159</strong> or the number on your card.</p>
