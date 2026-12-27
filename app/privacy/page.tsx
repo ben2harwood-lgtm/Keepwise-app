@@ -71,7 +71,8 @@ export default async function PrivacyPage() {
             </section>}
             <section>
               <h2>Who we share it with</h2>
-              <p>The companies we name, and suppliers they authorise, help us provide this service. They handle information for us under written agreements. Some also have legal duties of their own.</p>
+              {/* Until our provider checks are finished the notice names no company, so this would be untrue. */}
+              {(checked || accounts) && <p>The companies we name, and suppliers they authorise, help us provide this service. They handle information for us under written agreements. Some also have legal duties of their own.</p>}
               <p>We may give necessary information to the police, emergency services or safeguarding authorities when the law requires it or when this is necessary to protect a child or someone at risk. We share only what is needed. Our inbox is not an emergency service.</p>
               <p>How long we keep safeguarding records depends on any continuing risk, the need for follow-up, any investigation or legal claim and any legal duty to keep them. We review these records and delete them when we no longer need them for those reasons.</p>
               <p>When the law requires it, that is our legal basis. Otherwise, we may rely on a recognised legitimate interest when sharing information is necessary to safeguard a child or an adult at risk. You can object to this use. Where sharing is necessary to protect someone’s life, we may rely on a separate legal basis called vital interests.</p>
