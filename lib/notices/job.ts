@@ -57,6 +57,8 @@ export interface RunReport {
   failed: Record<NoticeKind, number>;
   /** Undelivered reminders needing support, including previous runs. Omitted on confirmation-only runs. */
   renewalSupport?: { kind: NoticeKind; unresolved: number }[];
+  /** Emails the provider accepted after another run had taken the send over, not known to have arrived. Daily run only. */
+  lateReceipts?: { kind: NoticeKind; key: string; provider_id: string; accepted_at: string }[];
   skipped: { capped: number; batched: number; claimed: number; noUnsubscribeLink: number; noRadarIssue: boolean; nearMidnight: number; expired: number };
 }
 
@@ -208,6 +210,11 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
   const done = await send(db, sender, due, report, options);
   // Check the ledger after sending, including bounces and expired windows that are no longer due.
   done.renewalSupport = await rpc(db, "kwn_renewal_support", { at, lease_minutes: LEASE_MINUTES });
+  // This also clears receipts after 30 days. A fault here must not undo a run that has sent its emails.
+  if (!dryRun) {
+    try { done.lateReceipts = await rpc(db, "kwn_late_receipts", { at }); }
+    catch { console.error("notice_late_receipts_unreadable"); }
+  }
   return done;
 }
 
@@ -336,7 +343,7 @@ async function send(db: SupabaseClient, sender: EmailSender | null, due: Due[], 
     // Keep the rendered correction date on the day of dispatch: don't start one
     // that could straddle UK midnight (it waits for the next run, a few minutes later).
     if (DATED_NOTICES.has(d.kind) && nearUkMidnight(new Date())) { report.skipped.nearMidnight += 1; pending(d, "nearMidnight"); continue; }
-    // The claim's time names this claim: only it can finish the send (kwn_claim_token.sql), never a slower earlier worker.
+    // The claim's time names this claim: only it can finish the send (kwn_late_receipts.sql), never a slower earlier worker.
     const claimedAt = new Date().toISOString();
     const [claimed] = await rpc<{ id: string; basis_at: string }>(db, "kwn_claim",
       { adult: d.userId, what: d.kind, send_key: d.key, at: claimedAt, lease_minutes: LEASE_MINUTES,
@@ -355,28 +362,31 @@ async function send(db: SupabaseClient, sender: EmailSender | null, due: Due[], 
     // A new basis (nothing went, or the window has passed) gets a new key.
     const basis = new Date(claimed.basis_at ?? Date.now());
     const rendered = d.render(basis)!;
+    const finish = async (outcome: "sent" | "failed" | "unknown", provider: string | null) =>
+      await rpcValue<boolean>(db, "kwn_finish", { send: claim, claimed: claimedAt, outcome, provider, at: new Date().toISOString() }) !== false;
+    let ours = true;
     const headers = d.optIn ? optInHeaders(origin, d.userId, d.optIn, env) : undefined;
     try {
       if (sender.name === "resend") nextSend = Date.now() + 125;
       const result = await sender.send({ to: d.email, subject: rendered.subject, text: rendered.text, html: rendered.html,
         headers, idempotencyKey: `${claim}:${basis.getTime()}` });
-      await rpcValue(db, "kwn_finish", { send: claim, claimed: claimedAt, outcome: "sent", provider: result.id, at: new Date().toISOString() });
+      ours = await finish("sent", result.id);
       // Delivery normally arrives later as the provider's event (POST /api/notices/events).
-      if (result.delivered) {
+      if (ours && result.delivered) {
         const at = new Date().toISOString();
         await rpcValue(db, "kwn_delivery_event", { provider: result.id, event: "sent", at });
         await rpcValue(db, "kwn_delivery_event", { provider: result.id, event: "delivered", at });
       }
-      report.sent[d.kind] += 1;
-      reportLate(d);
+      if (ours) { report.sent[d.kind] += 1; reportLate(d); }
     } catch (error) {
-      await rpcValue(db, "kwn_finish", { send: claim, claimed: claimedAt, outcome: definitelyNotSent(error) ? "failed" : "unknown", provider: null,
-        at: new Date().toISOString() });
-      report.failed[d.kind] += 1;
-      pending(d, "failed");
+      ours = await finish(definitelyNotSent(error) ? "failed" : "unknown", null);
+      if (ours) { report.failed[d.kind] += 1; pending(d, "failed"); }
       // A provider-wide problem (key refused, rate limit) would fail every send: stop and retry next run.
       if (!(error instanceof SendFailed) || error.reason === "status_401" || error.reason === "status_403" || error.reason === "status_429") stopped = true;
     }
+    // Too late: another run has taken this send over, and its outcome stands. That isn't a failed email. If the provider
+    // accepted ours, the database has kept the receipt (kwn_late_receipts.sql).
+    if (!ours) { report.skipped.claimed += 1; pending(d, "claimed"); }
   }
   return report;
 }
