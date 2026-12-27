@@ -9,19 +9,21 @@ import { HOME_ABUSE_HELP } from "../../../../lib/safety/home-abuse-help";
  */
 export const WORDS = {
   practising: "Practising with a made-up situation? Don’t call, sign in or change anything. If this is really happening, follow the steps below now.",
-  distress: "Worried about your child? Call 999 now if there may have been an overdose or serious self-injury, or if you can’t keep them from harm. If you can keep them from harm for now, stay with them and get urgent advice today. Open “Someone needs human help” above.",
+  distress: "Worried about your child? Call 999 now if there may have been an overdose or serious self-injury, or if you can’t keep them from harm. If none of those applies, stay with them and get urgent advice today. Open “Someone needs human help” above.",
+  // Before anything that disconnects a device, locks a phone or calls the bank: the shared line.
+  abuse: "Could someone who hurts or controls you be watching this device or your accounts? If you’re afraid of them, don’t change anything yet. Use a device they can’t check and get domestic abuse advice first.",
   // A scam: the same steps as the scam card on /emergency.
   hangUp: "Hang up now. Stop replying and don’t send more money. If they could see or control your screen, or you installed their app, disconnect that device from the internet. Turn off Wi-Fi and mobile data, or unplug the network cable. Use another trusted device.",
   screen: "Can someone see or control your screen? Disconnect that device from the internet now.",
   landline: "On a call with them? Hang up, and use a different phone for your bank if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
   scamBank: "Sent money, approved a payment, or shared a bank login, bank code or card details? Call your bank or card provider now on the number on your card or statement, or dial 159 yourself, even if nothing has left your account.",
-  scamReport: "Is it still happening? Call 999 if someone is coming to collect cash or a card, and don’t hand anything over. If it’s still happening but nobody is coming, call the police on 101.",
-  scamNi: "Then report it, using the links below. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going.",
+  scamReport: "If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don’t hand anything over. If the scam is still happening and it isn’t an emergency, call the police on 101.",
+  scamNi: "Then report it, using the links below. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the victim may be vulnerable, or if the police could preserve evidence or prevent a loss.",
   scamNext: "Open the fraud reporting steps for your UK nation",
   // A lost or stolen phone.
   theft: "Call 999 now if the theft is happening or has just happened, the person who took the phone may still be nearby, someone has been hurt or threatened, or anyone feels unsafe.",
   missing: "Is a child missing? Call 999 now if they’re a young child, may be in danger, or you’re not sure. Otherwise call 101 now. You don’t have to wait 24 hours.",
-  phoneBank: "If the missing phone or tablet has banking apps or payment cards on it, or a bank card was with it, contact each bank or card provider straight away, whether the phone was lost or stolen. Use another phone and the number on your card or statement. Ask them to secure banking access on the missing phone or tablet and suspend its wallet payments. Report any payment you don’t recognise. Don’t wait for the lock to work.",
+  phoneBank: "If the missing phone or tablet has banking apps or payment cards on it, or a bank card was with it, contact each bank, card and payment provider linked to it straight away, whether the phone was lost or stolen. Use another phone and the number on your card or statement. Ask them to secure banking access on the missing phone or tablet and suspend its wallet payments. If a physical card is missing too, report it lost or stolen and ask them to block it. Report any payment you don’t recognise. Don’t wait for the lock to work.",
   sim: "Ask your mobile network to block the SIM or eSIM, even if you couldn’t lock the device.",
   secure: "From a device you trust, secure your email, device account and banking access.",
   theftReport: "For a theft that isn’t an emergency, call 101 or report it on your police force’s website.",
@@ -36,13 +38,13 @@ export const WORDS = {
   violence: "If anyone is in immediate danger or someone is threatening violence, call 999 now.",
   police: "Call the police on 101 now if your child has been hurt, if there are other threats, or if frightening or harassing messages keep coming. Call them too if your child is targeted because of their race, religion, disability, sexuality or being transgender, if someone is pushing them for money, pictures or a meeting, or if you suspect abuse. You don’t need to collect evidence first.",
   adult: "If an adult is doing this, it may be abuse. Don’t speak to that person about it. If a child is in immediate danger, call 999. Otherwise call the police on 101 now.",
-  rhcFirst: "Report the bullying in the app first. In the UK, Report Harmful Content, run by SWGfL, offers advice about non-criminal harmful content. If the problem continues, check its reporting page for how long to wait before asking for a review.",
+  rhcFirst: "If any of the police warnings above apply, contact the police first. Otherwise, report the bullying in the app. In the UK, Report Harmful Content, run by SWGfL, offers advice about non-criminal harmful content. If the problem continues, check its reporting page to see whether it covers the app and how long to wait before asking for a review.",
   rhcAge: "Anyone aged 13 or over can report for themselves. For a child under 13, a parent or guardian can fill in the form for them. The service has limited capacity, may not reply and cannot take reports of sexual images of under-18s.",
   rhcElse: "Under-19s in the UK can also talk to Childline. Outside the UK, use the app’s reporting tools and local official support. Don’t wait for an app or a review if someone is in danger.",
   // A nude or sexual image of a child.
   image: "Don’t open, save, screenshot, copy, download or forward a nude or sexual image or video of an under-18, and don’t ask a child to show or resend it.",
   haveIt: "If you already have it, in a message or on your device, ask the police straight away what to do with it, and don’t keep it longer than they tell you to.",
-  imagePolice: "If it shows another child, or it has been passed on without the agreement of anyone pictured, contact the police. Call 999 in immediate danger, otherwise 101 in the UK. You can report without seeing the picture or video.",
+  imagePolice: "If an adult asked a child for the picture or video, or you suspect pressure, blackmail or abuse, contact the police now, even if the child says they agreed. Contact the police too if it shows another child or was shared without everyone pictured agreeing. Call 999 in immediate danger, otherwise 101 in the UK. You can report without seeing the picture or video.",
   policeLink: "The link below is a police contact route, not an image-removal service. Outside the UK, use your local police contact route.",
   // Ordinary choices Astra failed in B14 (E14.20, 96, 138, 140, 142, 169): a muted chat, a game purchase and a teenager's job offer.
   mute: "Mute the chat, and keep the calls you need switched on. In WhatsApp, an @all message can still alert someone who has muted the group, so look for @all in the notification settings and mute that too if you need to. Check whether group calls can still ring. Try it before a school night.",

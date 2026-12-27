@@ -69,7 +69,7 @@ export const journeys: readonly Journey[] = [
   ], capability: { slug: "ai-companion-boundaries", label: "Open the existing adult fictional boundary and exit practice" }, review: "" },
   { id: 8, title: "Is the message real, and what if we already paid?", task: "Use a fictional message saying a relative needs a payment. Choose the stage; this page does not decide whether a message is genuine.", choices: [
     { label: "Check before I act", action: "Choose an independent callback route already known to the family, rather than the number or link in the message. If you cannot establish who asked, leave the request uncertain and defer the payment.", href: guide("scams-money-muling"), next: "Read the request-checking guide" },
-    { label: "I already acted", routeGroup: "money", action: when([W.violence, W.hangUp, W.landline, W.scamReport, W.scamBank, PASSED_ON, W.scamNi, W.ni101, "We can’t promise you’ll get money back."],
+    { label: "I already acted", routeGroup: "money", action: when([W.violence, W.scamReport, W.abuse, W.hangUp, W.landline, W.scamBank, PASSED_ON, W.scamNi, W.ni101, "We can’t promise you’ll get money back."],
       W.violence + "\n" + W.screen + "\n" + W.landline + "\n" + CALL_BANK + "\n" + PASSED_ON), href: open ? "/emergency#scam" : help, next: open ? W.scamNext : "Open the emergency help page" },
   ], review: "Recheck through the official provider." },
   { id: 9, title: "Leaving the class chat could mean being excluded", task: "Choose your role. Keep one friend reachable through a channel you already use.", choices: [
@@ -104,11 +104,11 @@ export const journeys: readonly Journey[] = [
   { id: 16, title: "My teen wants to earn, sell or become a creator", task: "Use fictional opportunities only. Choose the next task before sharing details or sending money.", choices: [
     { label: "First job", action: when([W.job], "Find the organisation through an independent official route."), href: guide("scams-money-muling"), next: "Read earnings and money-move warning signs" },
     { label: "Marketplace or sponsorship", action: when([W.mule, W.offer], PASSED_ON), href: guide("scams-money-muling"), next: "Choose the money-request guidance" },
-    { label: "Details or money already sent", routeGroup: "money", action: when([W.violence, W.hangUp, W.landline, W.scamReport, W.scamBank, PASSED_ON, W.password, W.scamNi, W.ni101, "We can’t promise you’ll get money back."],
+    { label: "Details or money already sent", routeGroup: "money", action: when([W.violence, W.scamReport, W.abuse, W.hangUp, W.landline, W.scamBank, PASSED_ON, W.password, W.scamNi, W.ni101, "We can’t promise you’ll get money back."],
       W.violence + "\n" + W.screen + "\n" + W.landline + "\n" + CALL_BANK + "\n" + PASSED_ON), href: open ? "/emergency#scam" : help, next: open ? W.scamNext : "Open the emergency help page" },
   ], capability: { slug: "first-earnings-lab", label: "Try the existing fictional first-earnings practice" }, review: "Check each new opportunity independently. Nothing here establishes a job, buyer or sponsor as genuine." },
   { id: 17, title: "The phone is lost or the account is locked", task: "From a second device, choose the situation. Make a paper fallback containing only the provider name, official help route and which adult owns the recovery channel. No passwords or recovery codes.", choices: [
-    { label: "Lost phone or tablet", routeGroup: "device", action: when([W.theft, W.missing, MARK_LOST, W.phoneBank, W.sim, W.secure, W.theftReport, W.map, W.ni101, CANT_FIND],
+    { label: "Lost phone or tablet", routeGroup: "device", action: when([W.theft, W.missing, W.abuse, HELPLINES, MARK_LOST, W.phoneBank, W.sim, W.secure, W.theftReport, W.map, W.ni101, CANT_FIND],
       W.violence + "\n" + MARK_LOST + "\n" + CANT_FIND), href: lostOrHacked, next: "Open the free lost phone steps" },
     { label: "Locked account or unfamiliar activity", routeGroup: "account", action: when([W.violence, W.watched, HELPLINES, W.accountBank, W.recover], W.violence), href: lostOrHacked, next: "Open the free hacked account steps" },
   ], review: "Recheck the paper route after an account or device change. Recovery is not guaranteed." },
