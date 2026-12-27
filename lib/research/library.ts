@@ -236,9 +236,15 @@ export function mainClaim(s: Source): Claim | undefined {
 }
 
 // An entry can cover a headline and several lines. Figures may have separate entries.
-const approvedLines = new Set(claims
-  .filter((c) => c.status === "approved" && inDate(c) && c.surfaces?.includes("/research"))
-  .flatMap((c) => [c.wording, ...(c.lines ?? [])]));
+// A server can run past midnight, so the list is made again on each new day, when an approval may have ended.
+let approvedLines = { day: "", lines: new Set<string>() };
+function approvedToday(): Set<string> {
+  const day = new Date().toISOString().slice(0, 10);
+  if (approvedLines.day !== day) approvedLines = { day, lines: new Set(claims
+    .filter((c) => c.status === "approved" && inDate(c, day) && c.surfaces?.includes("/research"))
+    .flatMap((c) => [c.wording, ...(c.lines ?? [])])) };
+  return approvedLines.lines;
+}
 
 export function isApprovedStudy(s: Source): boolean {
   if (!s.topics?.length || s.topics.some((t) => HELD_TOPICS.has(t))) return false;
@@ -246,12 +252,13 @@ export function isApprovedStudy(s: Source): boolean {
   const main = mainClaim(s);
   const lines = [s.headline, ...s.claims.map((c) => c.statement), ...s.caveats];
   if (main?.certainty) lines.push(main.certaintyWhy ?? "");
-  return lines.every((line) => approvedLines.has(line));
+  const approved = approvedToday();
+  return lines.every((line) => approved.has(line));
 }
 
 const digestSourcesData = sourcesData.sources as unknown as Source[];
 let libraryCache: Source[] | undefined;
-let approvedCache: Source[] | undefined;
+let approvedCache: { from: Set<string>; sources: Source[] } | undefined;
 
 /** Validation must still cover every draft. Never use this list to render pages. */
 export function getLibrarySourcesForChecks(): Source[] {
@@ -264,7 +271,9 @@ export function getSourcesForChecks(): Source[] {
 
 /** Studies eligible for public pages, including the search data sent to the browser. */
 export function getLibrarySources(): Source[] {
-  return approvedCache ??= getLibrarySourcesForChecks().filter(isApprovedStudy);
+  const from = approvedToday();
+  if (approvedCache?.from !== from) approvedCache = { from, sources: getLibrarySourcesForChecks().filter(isApprovedStudy) };
+  return approvedCache.sources;
 }
 
 export function getSources(): Source[] {

@@ -13,11 +13,11 @@ const wording = "Open Settings, then choose Family.";
 const price = "The plan costs £99 a year.";
 const urgent = "In an emergency, call 999.";
 const base = {
-  id: "CLM-1234", wording, sources: ["guide.mdx"], surfaces: ["/guides/example"], kind: "sources", evidence: "Maker's help page.",
+  id: "CLM-1234", wording, sources: ["guide.mdx"], surfaces: ["/guides/tablets"], kind: "sources", evidence: "Maker's help page.",
   scope: "One guide step.", owner: "Team 8", status: "approved", withdrawWhen: "The menu changes.",
   approvedBy: "Astra", approvedOn: "2026-12-24", astraReview: "docs/astra/one.json",
 };
-const SENT = `### Page D1: /guides/example\n\n[D1.1] (heading) ${wording}\n[D1.2] ${price} It renews.\n[D1.3] ${urgent}\n[D1.4] Wait 2³ days.\n### Page D2: /guides/other\n[D2.1] ${price}\n`;
+const SENT = `### Page D1: /guides/tablets\n\n[D1.1] (heading) ${wording}\n[D1.2] ${price}\n[D1.3] ${urgent}\n[D1.4] Wait 2³ days.\n### Page D2: /guides/windows-pc\n[D2.1] ${price}\n`;
 const roots: string[] = [];
 let root = "";
 const put = (name: string, text: string) => writeFileSync(join(root, name), text);
@@ -36,11 +36,16 @@ function record(name = "one", { answer: lists = "PASSED: D1.1-D1.4, D2.1", sent 
   };
   if (!rest.job && name !== "one") sent += `\nJob for ${name}.\n`; // Each job sent is its own, and has one answer.
   const files = { sent: save("sent", sent), answer: save("answer", answer) };
+  const answeredAt = "answeredAt" in rest ? rest.answeredAt : "2026-12-23T09:10:00Z";
+  // Every job comes from a run whose log names both files and the time.
+  const log = `docs/astra/originals/${name}.log.json`;
+  const runs = JSON.stringify({ runs: [{ run: name, sent: files.sent.sha256, answer: files.answer.sha256, answeredAt }] });
+  if (!rest.delivered) put(log, runs);
   put(`docs/astra/${name}.json`, JSON.stringify({
-    checker: "Astra", model: "GPT-6.2 Astra", answeredAt: "2026-12-23T09:10:00Z", ...files,
-    delivered: { by: "Ben", message: "https://claude.ai/code/project/x?message=y" },
+    checker: "Astra", model: "GPT-6.2 Astra", answeredAt, ...files,
+    delivered: { by: "Codex run", run: name, log: { file: log, sha256: sha(runs) } },
     compared: { by: "Claude reviewer B", writer: "Claude writer A", at: "2026-12-23T12:00:00Z", files: [files.sent.sha256, files.answer.sha256], ...(compared as object) },
-    claims: claims ?? [{ id: "CLM-1234", surfaces: ["/guides/example"], scope: base.scope, lines: [line(wording, "D1.1")] }], ...rest,
+    claims: claims ?? [{ id: "CLM-1234", surfaces: ["/guides/tablets"], scope: base.scope, lines: [line(wording, "D1.1")] }], ...rest,
   }));
 }
 beforeEach(() => {
@@ -60,11 +65,11 @@ const approvedEarlier = (change: object) => {
   before = { "CLM-1234": { words: fingerprint({ ...base, ...change } as unknown as Parameters<typeof fingerprint>[0]), surfaces, scope } };
 };
 const check = (change: object = {}) => checkRegister({ claims: [{ ...base, ...change }] }, { root, today: "2026-12-26", before }).join("\n");
-const lines = (...all: { text: string; items: string[] }[]) => ({ claims: [{ id: "CLM-1234", surfaces: ["/guides/example"], scope: base.scope, lines: all }] });
+const lines = (...all: { text: string; items: string[] }[]) => ({ claims: [{ id: "CLM-1234", surfaces: ["/guides/tablets"], scope: base.scope, lines: all }] });
 const byBen = { wording: urgent, approvedBy: "Ben", approvedOn: "2026-12-24" };
 
 describe("wording Astra has checked", () => {
-  it("passes on Astra's own verdict on the exact words, as a whole line or whole sentences of one", () => {
+  it("passes on Astra's own verdict on the exact words, as a whole line with nothing left out", () => {
     expect(check()).toBe("");
     record("one", lines(line(price, "D1.2")));
     expect(check({ wording: price })).toBe("");
@@ -85,7 +90,7 @@ describe("wording Astra has checked", () => {
     ["child-safety words in a second line", { lines: ["Tell them what to do about blackmail."] }],
     ["the privacy notice", { surfaces: ["/privacy"] }],
     ["the terms, by source file", { sources: ["app/terms/page.tsx"] }],
-    ["the first-hour page", { surfaces: ["/guides/example", "/first-hour"] }],
+    ["the first-hour page", { surfaces: ["/guides/tablets", "/first-hour"] }],
     ["a line about Ben", { lines: ["Ben built this for families."] }],
     ["the about page", { surfaces: ["/about"] }],
     ["the privacy notice, by full address", { surfaces: ["https://keepwise.uk/privacy#cookies"] }],
@@ -140,7 +145,7 @@ describe("wording Astra has checked", () => {
     ["the date hasn't come", { approvedOn: "2026-12-27" }, "real day"],
     ["one of its lines wasn't checked", { fixedParts: ["Then tap Done."] }, "checked other words"],
     ["it is another claim with the same words", { id: "CLM-1235" }, "must list CLM-1235 once"],
-    ["it is now on another page", { surfaces: ["/guides/example", "/guides/other"] }, "other pages or another scope"],
+    ["it is now on another page", { surfaces: ["/guides/tablets", "/guides/windows-pc"] }, "other pages or another scope"],
     ["it is now for another plan", { scope: "The Plus plan." }, "other pages or another scope"],
     ["its words are in a course file", { courseCopyFile: "guide.mdx" }, "can't match"],
     ["its end date isn't a day", { endsOn: "2027-02-30" }, "endsOn must be a real day"],
@@ -153,25 +158,25 @@ describe("wording Astra has checked", () => {
     expect(check({ lines: [price] })).toBe("");
     expect(check({ wording: price, lines: [wording] })).toContain("in another order");
     record("one", lines(line("Wait 23 days.", "D1.4")));
-    expect(check({ wording: "Wait 23 days." })).toContain('line D1.4 of the text sent is not "Wait 23 days."');
+    expect(check({ wording: "Wait 23 days." })).toContain("has no pass as whole lines");
   });
 
   it("doesn't accept part of a sentence, or a line from another page", () => {
     record("one", lines(line("choose Family.", "D1.1")));
-    expect(check({ wording: "choose Family." })).toContain("line D1.1 of the text sent is not");
+    expect(check({ wording: "choose Family." })).toContain("has no pass as whole lines");
     record("one", lines(line(price, "D2.1")));
-    expect(check({ wording: price })).toContain("has no pass on /guides/example");
-    const more = ["/guides/example", "/guides/never-sent"];
+    expect(check({ wording: price })).toContain("has no pass as whole lines on /guides/tablets");
+    const more = ["/guides/tablets", "/guides/mac-screen-time"];
     record("one", { claims: [{ id: "CLM-1234", surfaces: more, scope: base.scope, lines: [line(wording, "D1.1")] }] });
-    expect(check({ surfaces: more })).toContain("has no pass on /guides/never-sent");
-    record("one", { sent: `${SENT}### Page D3: Renewal email\n[D3.1] Never do this: share your password.\n`, answer: "PASSED: D3.1", claims: [{ id: "CLM-1234", surfaces: ["/guides/example"], scope: base.scope, lines: [line("share your password.", "D3.1")] }] });
-    expect(check({ wording: "share your password." })).toContain("line D3.1 of the text sent is not");
+    expect(check({ surfaces: more })).toContain("has no pass as whole lines on /guides/mac-screen-time");
+    record("one", { sent: `${SENT}### Page D3: Renewal email\n[D3.1] Never do this: share your password.\n`, answer: "PASSED: D3.1", claims: [{ id: "CLM-1234", surfaces: ["/guides/tablets"], scope: base.scope, lines: [line("share your password.", "D3.1")] }] });
+    expect(check({ wording: "share your password." })).toContain("has no pass as whole lines");
     record("one", { sent: `### Page D3: Renewal email\n[D3.1] ${wording}\n`, answer: "PASSED: D3.1", claims: [{ id: "CLM-1234", surfaces: ["Renewal email"], scope: base.scope, lines: [line(wording, "D3.1")] }] });
     expect(check({ surfaces: ["Renewal email"] })).toBe("");
   });
 
-  it("reads page patterns, an age's folder, link addresses and remarks that change nothing", () => {
-    const pages = [["/guides/[slug]", "/guides/example", ""], ["/guides/example", "/guides/other; /guides/example", ""], ["/guides/[slug]", "/guides/example/paper", "has no pass on"], ["/guides", "/guides/example", "has no pass on"]];
+  it("needs the exact page, and reads link addresses and remarks that change nothing", () => {
+    const pages = [["/guides/[slug]", "/guides/tablets", "has no pass as whole lines on /guides/[slug]"], ["/guides/tablets", "/guides/windows-pc; /guides/tablets", ""], ["/guides/tablets/paper", "/guides/tablets/paper", ""], ["/guides/tablets/paper", "/guides/tablets", "has no pass as whole lines on"], ["/guides", "/guides/tablets", "has no pass as whole lines on"], ["/account/[area]", "/account/[area]", ""]];
     for (const [surface, page, problem] of pages) {
       record("one", { sent: `### Page D1: ${page}\n[D1.1] Open Settings <https://example.com/a>, then choose Family.\n`, answer: "PASSED: D1.1\nFAILED: none (every page opened)\n\nLater: D1.1 could be shorter", claims: [{ id: "CLM-1234", surfaces: [surface], scope: base.scope, lines: [line(wording, "D1.1")] }] });
       if (problem) expect(check({ surfaces: [surface] })).toContain(problem);
@@ -182,7 +187,7 @@ describe("wording Astra has checked", () => {
   it("matches words written with codes and tags to what a page shows", () => {
     const coded = "Don&apos;t <strong>wait</strong> 3 days.";
     put("guide.mdx", coded);
-    const sent = "### Page D1: /guides/example\n[D1.1] Don't wait 3 days.\n";
+    const sent = "### Page D1: /guides/tablets\n[D1.1] Don't wait 3 days.\n";
     record("one", { sent, answer: "PASSED: D1.1", ...lines(line(coded, "D1.1")) });
     expect(check({ wording: coded })).toBe("");
     record("two", { sent, answer: "FAILED: D1.1", claims: [] });
@@ -233,12 +238,11 @@ describe("wording Astra has checked", () => {
     ["a range over two pages", { answer: "PASSED: D1.1-D2.1" }, "can't be read"],
     ["a verdict on a line that wasn't sent", { answer: "PASSED: D1.1, D9.9" }, "which wasn't sent"],
     ["an answer changed after it was saved", { answer: "PASSED: D1.1", sha: 1 }, "different fingerprint"],
-    ["no message from Ben", { delivered: { by: "Claude", message: "https://claude.ai/x" } }, "in which Ben handed over the answer, or name the run"],
-    ["a writer who compared their own copy", { compared: { by: "Claude writer a", writer: "Claude Writer A" } }, "can't be its writer"],
+    ["no message from Ben", { delivered: { by: "Claude", message: "https://claude.ai/x" } }, "must name the run log"],
+    ["a writer who compared their own copy", { compared: { by: "Claude writer a", writer: "Claude Writer A" } }, "can't be their writer"],
     ["other files than the ones compared", { compared: { files: ["a", "b"] } }, "fingerprints of the two files"],
     ["a comparison before the answer", { compared: { at: "2026-12-23T09:00:00Z" } }, "needs the time it was compared"],
     ["lines numbered like findings", { sent: `${SENT}[J1] Hold.\n[J3] Stop.\n`, answer: "PASSED: D1.1, J1-J3\nFAILED: J1-3" }, "kept for finding numbers"],
-    ["a reconciled line that wasn't sent", { compared: { reconciled: { "D9.9": "It is about another page." } } }, "reconciles D9.9"],
     ["no time of answering", { answeredAt: "2026-12-23" }, "needs answeredAt"],
   ])("fails with %s", (_name, extra, reason) => {
     record("one", extra);
@@ -247,7 +251,7 @@ describe("wording Astra has checked", () => {
   });
 
   it("reads one job from a file that holds several, with the lists as Astra writes them", () => {
-    const sent = `## Job 1\n[E1] Something else.\n# JOB 2: Guides\n### Page E1: /guides/example\n[E1] (title) Open Settings, then choose Family.\n`;
+    const sent = `## Job 1\n[E1] Something else.\n# JOB 2: Guides\n### Page E1: /guides/tablets\n[E1] (title) Open Settings, then choose Family.\n`;
     const answer = "## Job 1\nLINE RECORD\nPASSED: none\nFAILED: E1 (J01-1)\nNOT CHECKED: none\n\n## Job 2\nLINE RECORD\n- **PASSED** (1): E1.\n- **FAILED:** none\n- **NOT CHECKED:** none.\n\nMISSING: nothing\n";
     record("one", { sent, answer, job: 2, ...lines(line(wording, "E1")) });
     expect(check()).toContain("verdicts in Job 1 that no record covers");
@@ -257,11 +261,11 @@ describe("wording Astra has checked", () => {
     // Both records name the same two files.
     const saved = JSON.parse(readFileSync(join(root, "docs/astra/one.json"), "utf8"));
     put("docs/astra/two.json", JSON.stringify({ ...saved, job: 1, claims: [] }));
-    for (const kind of ["sent", "answer"]) rmSync(join(root, `docs/astra/originals/two.${kind}.md`));
+    for (const file of ["two.sent.md", "two.answer.md", "two.log.json"]) rmSync(join(root, "docs/astra/originals", file));
     expect(check()).toBe("");
     rmSync(join(root, "docs/astra/two.json"));
     record("one", { sent, answer, job: 1, ...lines(line(wording, "E1")) });
-    expect(check()).toContain("line E1 of the text sent is not");
+    expect(check()).toContain("has no pass as whole lines");
     record("one", { sent, answer, job: 3, ...lines(line(wording, "E1")) });
     expect(check()).toContain('must name one job');
     record("one", { sent, answer, ...lines(line(wording, "E1")) });
@@ -295,13 +299,12 @@ describe("a line Astra failed", () => {
   });
 
   it("is spotted when the job joined words that the claim holds apart, or the claim has a gap", () => {
-    const sent = `### Page D1: /guides/example\n[D1.1] ${wording}\n[D1.2] Stop more being spent Two quick changes, so it can't happen again.\n[D1.3] Your notes stay on this device. They aren't sent to KeepWise, but a backup may hold them.\n[D1.4] Step 2\n`;
-    record("two", { sent, answer: "FAILED: D1.2-D1.4", answeredAt: "2026-12-23T09:00:00Z", claims: [] });
+    const sent = `### Page D1: /guides/tablets\n[D1.1] ${wording}\n[D1.2] Stop more being spent Two quick changes, so it can't happen again.\n[D1.3] Your notes stay on this device. They aren't sent to KeepWise, but a backup may hold them.\n[D1.4] Step 2\n`;
+    record("two", { sent, answer: "PASSED: D1.1\nFAILED: D1.2-D1.4", answeredAt: "2026-12-23T09:00:00Z", claims: [] });
     const mine = { approvedBy: "Ben", approvedOn: "2026-12-24", astraReview: undefined };
     expect(check({ ...mine, lines: ["Stop more being spent", "Two quick changes, so it can't happen again."] })).toContain("Astra failed D1.2");
     expect(check({ ...mine, lines: ["They aren't sent to …, but a backup may hold them."] })).toContain("Astra failed D1.3");
     expect(check({ ...mine, lines: ["Step 2 shows where."] })).toBe(""); // Too short to say it is the same line.
-    expect(check({ ...mine, lines: ["Stop more being spent"], benOverrules: ["docs/astra/two.json"] })).toBe("");
   });
 
   it("is spotted when the claim holds the number as a link", () => {
@@ -311,38 +314,8 @@ describe("a line Astra failed", () => {
     expect(check({ ...byBen, astraReview: undefined, wording: tagged, approvedOn: "2026-12-20" })).toContain("Astra failed D1.3");
   });
 
-  it("can be overruled by Ben on a claim approved before the answer, without a new approval day", () => {
-    failed("2026-12-23T09:00:00Z");
-    const older = { ...byBen, astraReview: undefined, approvedOn: "2026-12-20", wording: `${urgent} Then hang up.`, benOverrules: ["docs/astra/two.json"] };
-    put("guide.mdx", older.wording);
-    approvedEarlier(older);
-    expect(check({ ...older, benOverrules: undefined })).toContain("Astra failed D1.3");
-    expect(check(older)).toContain("must be an earlier file");
-    expect(check({ ...older, overruledOn: "2026-12-24" })).toBe("");
-    for (const overruledOn of ["2026-12-22", "2026-12-19", "2026-12-27", "soon"]) expect(check({ ...older, overruledOn })).not.toBe("");
-    expect(check({ ...older, benOverrules: undefined, overruledOn: "2026-12-24" })).toContain("beside benOverrules");
-  });
 
-  it("doesn't pass when an answer to a question names it, until the reviewer says why it still passes", () => {
-    const answer = "ANSWERS\n1. Yes, D1.1 is clear.\nLINE RECORD: three lines\nPASSED: D1.1-D1.4";
-    record("one", { answer });
-    expect(check()).toContain("Astra did not pass D1.1");
-    record("one", { answer, compared: { reconciled: { "D1.1": "The answer says that it is clear." } } });
-    expect(check()).toBe("");
-  });
 
-  it("blocks Ben's approval too, unless Ben overrules it by name", () => {
-    failed("2026-12-23T09:00:00Z");
-    record("one", { claims: [{ id: "CLM-1234", surfaces: base.surfaces, scope: base.scope, lines: [line(urgent, "D1.3")] }] });
-    expect(check(byBen)).toContain("Astra failed D1.3");
-    expect(check({ ...byBen, benOverrules: ["docs/astra/two.json"] })).toBe("");
-    expect(check({ ...byBen, astraReview: undefined, benOverrules: ["docs/astra/two.json"] })).toBe("");
-    expect(check({ ...byBen, astraReview: undefined, lines: [price], benOverrules: ["docs/astra/two.json"] })).toContain("astraReview must name");
-    const extra = { ...byBen, astraReview: undefined, benOverrules: ["docs/astra/two.json"] };
-    expect(check({ ...extra, wording: `${urgent} Then hang up.` })).toContain("astraReview must name");
-    expect(check({ ...extra, surfaces: ["/guides/never-sent"] })).toContain("astraReview must name");
-    expect(check({ benOverrules: ["docs/astra/two.json"] })).toContain("only a claim Ben approved");
-  });
 });
 
 describe("ways round the check that Astra found on 26 December", () => {
@@ -361,30 +334,22 @@ describe("ways round the check that Astra found on 26 December", () => {
     expect(check()).toContain("pairs a job sent with a second answer");
   });
 
-  it("accepts the run's own log in place of Ben's message, only when it ties these two files together", () => {
+  it("accepts the run's own log only when it ties these two files together", () => {
     const { sent, answer } = JSON.parse(readFileSync(join(root, "docs/astra/one.json"), "utf8"));
-    const row = { run: "A01", sent: sent.sha256, answer: answer.sha256 };
+    const row = { run: "A01", sent: sent.sha256, answer: answer.sha256, answeredAt: "2026-12-23T09:10:00Z" };
     const deliver = (runs: object[], change: object = {}) => {
       const text = JSON.stringify({ runs });
       put("docs/astra/originals/one.log.json", text);
       record("one", { delivered: { by: "Codex run", run: "A01", log: { file: "docs/astra/originals/one.log.json", sha256: sha(text), ...change } } });
       return check();
     };
-    expect(deliver([row, { run: "A02", sent: "a", answer: "b" }])).toBe("");
+    expect(deliver([row, { run: "A02", sent: "a" }])).toBe("");
     for (const runs of [[], [{ ...row, sent: "a" }], [{ ...row, answer: "a" }], [row, { ...row, run: "A02" }], [{ ...row, run: "A02" }]]) expect(deliver(runs)).toContain("must name the run log");
     expect(deliver([{ ...row, sent: "a", sentCommon: sent.sha256 }])).toBe("");
     expect(deliver([{ ...row, sentCommon: "a" }])).toContain("must name the run log");
     expect(deliver([row], { sha256: "a" })).toContain("must name the run log");
   });
 
-  it("needs the time when Ben decides on the day of the answer", () => {
-    two(SENT, "PASSED: D1.1\nFAILED: D1.3");
-    const overrule = { ...byBen, approvedOn: "2026-12-23", astraReview: undefined, benOverrules: ["docs/astra/two.json"] };
-    expect(check(overrule)).toContain("the time of Ben's decision");
-    expect(check({ ...overrule, approvedAt: "2026-12-23T08:59:00Z" })).toContain("the time of Ben's decision");
-    expect(check({ ...overrule, approvedAt: "2026-12-23T09:01:00Z" })).toBe("");
-    expect(check({ ...overrule, overruledOn: "2026-12-23", overruledAt: "2026-12-23T10:00:00Z" })).toBe("");
-  });
 
   it("knows a number inside a link, and a safety guide by its subject", () => {
     expect(benReads({ ...base, wording: 'Call <Tel n="08001111" />.' })).toBe("it is emergency wording");
@@ -397,31 +362,19 @@ describe("ways round the check that Astra found on 26 December", () => {
   });
 
   it("needs a pass for the same words on every page the claim lists", () => {
-    const surfaces = ["/guides/example", "/guides/other"];
+    const surfaces = ["/guides/tablets", "/guides/windows-pc"];
     const entry = (...items: string[]) => record("one", { claims: [{ id: "CLM-1234", surfaces, scope: base.scope, lines: [line(price, ...items)] }] });
     entry("D1.2");
-    expect(check({ wording: price, surfaces })).toContain(`"${price}" has no pass on /guides/other`);
+    expect(check({ wording: price, surfaces })).toContain(`"${price}" has no pass as whole lines on /guides/windows-pc`);
     entry("D1.2", "D2.1");
     expect(check({ wording: price, surfaces })).toBe("");
   });
 
-  it("never skips a failure Ben didn't overrule", () => {
-    put("guide.mdx", "Pay £9.99 now.");
-    two("### Page D1: /guides/example\n[D1.1] Pay £999 now.\n", "FAILED: D1.1");
-    const paid = { ...mine, wording: "Pay £9.99 now.", benOverrules: ["docs/astra/two.json"] };
-    expect(check(paid)).toContain("Astra failed D1.1");
-    two("### Page D1: /guides/other\n[D1.1] Pay £9.99 now.\n", "FAILED: D1.1");
-    expect(check(paid)).toContain("Astra failed D1.1");
-    two("### Page D1: /guides/example\n[D1.1] Pay £9.99 now.\n", "FAILED: D1.1");
-    expect(check(paid)).toBe("");
-  });
 
-  it("counts a line that passes and is also named in a finding as failed, until the reviewer explains it", () => {
+  it("counts a line that passes and is also named in a finding as failed", () => {
     const answer = "FINDINGS\nJ01-1 blocker, D1.1: wrong menu.\n\nLINE RECORD\nPASSED: D1.1-D1.4";
     two(SENT, answer);
     expect(check()).toContain("Astra failed D1.1 in docs/astra/two.json");
-    two(SENT, answer, { compared: { reconciled: { "D1.1": "It is about the menu on another page." } } });
-    expect(check()).toBe("");
   });
 
   it.each([
@@ -458,7 +411,7 @@ describe("ways round the check that Astra found on 26 December", () => {
   it("stops at a page heading it can't read, or a line numbered for another page", () => {
     record("one", { sent: SENT.replace("### Page D2: ", "### Page D2 - ") });
     expect(check()).toContain("a page heading that can't be read");
-    record("one", { sent: SENT.replace("### Page D2: /guides/other\n", "") });
+    record("one", { sent: SENT.replace("### Page D2: /guides/windows-pc\n", "") });
     expect(check()).toContain("sent D2.1 under the heading of page D1");
   });
 
@@ -469,7 +422,7 @@ describe("ways round the check that Astra found on 26 December", () => {
   });
 
   it("stays quick with hundreds of failures", () => {
-    two(`### Page D1: /guides/example\n${Array.from({ length: 700 }, (_, i) => `[D1.${i + 1}] Line ${i} says … and then … some more words about setting ${i}.`).join("\n")}\n`, "FAILED: D1.1-D1.700");
+    two(`### Page D1: /guides/tablets\n${Array.from({ length: 700 }, (_, i) => `[D1.${i + 1}] Line ${i} says … and then … some more words about setting ${i}.`).join("\n")}\n`, "FAILED: D1.1-D1.700");
     const claims = Array.from({ length: 650 }, (_, i) => ({ ...base, ...mine, id: `CLM-${2000 + i}`, lines: [`Another line, number ${i}. It has two sentences.`] }));
     const from = performance.now();
     checkRegister({ claims }, { root, today: "2026-12-26" });
@@ -482,15 +435,15 @@ describe("ways round the check that Astra found on 26 December", () => {
     record("one", lines(line(raised.wording, "D1.4")));
     expect(check(raised)).toBe("");
     record("one", { sent: SENT.replace("2³", "23"), ...lines(line(raised.wording, "D1.4")) });
-    expect(check(raised)).toContain("line D1.4 of the text sent is not");
+    expect(check(raised)).toContain("has no pass as whole lines");
   });
 
   it("spots a short line with a value left out, and lets a pass say that an opposite line is another line", () => {
     put("guide.mdx", "Pay £… now.\nDo not share your password.");
-    two("### Page D1: /guides/example\n[D1.1] Pay £99 now.\n[D1.2] Share your password.\n", "FAILED: D1.1, D1.2");
+    two("### Page D1: /guides/tablets\n[D1.1] Pay £99 now.\n[D1.2] Share your password.\n", "FAILED: D1.1, D1.2");
     expect(check({ ...mine, wording: "Pay £… now." })).toContain("Astra failed D1.1");
     const not = "Do not share your password.";
-    const pass = (distinct?: object[]) => record("one", { sent: `### Page D1: /guides/example\n[D1.1] ${not}\n`, answer: "PASSED: D1.1", claims: [{ id: "CLM-1234", surfaces: base.surfaces, scope: base.scope, lines: [line(not, "D1.1")], distinct }] });
+    const pass = (distinct?: object[]) => record("one", { sent: `### Page D1: /guides/tablets\n[D1.1] ${not}\n`, answer: "PASSED: D1.1", claims: [{ id: "CLM-1234", surfaces: base.surfaces, scope: base.scope, lines: [line(not, "D1.1")], distinct }] });
     pass();
     expect(check({ wording: not })).toContain('say under "distinct"');
     pass([{ file: "docs/astra/two.json", item: "D1.2", why: "That line says to share it. This one says not to." }]);
@@ -502,6 +455,139 @@ describe("ways round the check that Astra found on 26 December", () => {
   it("only takes files named as sent, as an answer or as a log", () => {
     put("docs/astra/originals/loose.md", "FAILED: D1.1");
     expect(check()).toContain("loose.md must end");
+  });
+});
+
+describe("ways round the check that Astra found on 27 December", () => {
+  const two = (sent: string, answer: string, rest: Extra = {}) => record("two", { sent, answer, answeredAt: "2026-12-23T09:00:00Z", claims: [], ...rest });
+  const mine = { approvedBy: "Ben", approvedOn: "2026-12-24", astraReview: undefined };
+  const page = (...all: string[]) => `### Page D1: /guides/tablets\n${all.join("\n")}\n`;
+
+  it("needs a record for every finished run in a saved log, and the log's own time", () => {
+    const { sent, answer } = JSON.parse(readFileSync(join(root, "docs/astra/one.json"), "utf8"));
+    const row = { run: "one", sent: sent.sha256, answer: answer.sha256, answeredAt: "2026-12-23T09:10:00Z" };
+    const deliver = (runs: object[]) => {
+      const text = JSON.stringify({ runs });
+      put("docs/astra/originals/one.log.json", text);
+      record("one", { delivered: { by: "Codex run", run: "one", log: { file: "docs/astra/originals/one.log.json", sha256: sha(text) } } });
+      return check();
+    };
+    expect(deliver([row, { run: "A02", sent: "a" }])).toBe(""); // Not finished.
+    expect(deliver([row, { run: "A02", sent: "a", answer: "b", answeredAt: row.answeredAt }])).toContain("has a finished run, A02, that no record covers");
+    expect(deliver([{ ...row, answeredAt: "2026-12-23T09:11:00Z" }])).toContain("must give answeredAt as the log does");
+    expect(deliver([{ ...row, answeredAt: undefined }])).toContain("must give answeredAt as the log does");
+    record("one", { delivered: { by: "Ben", message: "https://claude.ai/code/x" } });
+    expect(check()).toContain("must name the run log");
+  });
+
+  it("fails a line that a finding names, even when no list holds it, and a line with no verdict", () => {
+    two(page(`[D1.1] ${wording}`, "[D1.2] Another line."), "FINDINGS: D1.1 failed.\n\nLINE RECORD\nPASSED: D1.2");
+    expect(check()).toContain("Astra failed D1.1 in docs/astra/two.json");
+    two(page(`[D1.1] ${wording}`, "[D1.2] Another line."), "PASSED: D1.2");
+    expect(check()).toContain("Astra gave no verdict on D1.1 in docs/astra/two.json");
+  });
+
+  it.each(["page D1", "d1.1", "pages D1-D2", "page d1", "D1", "D1 to D2", "lines d1.1-d1.2"])("reads %s under MISSING as the lines it means", (named) => {
+    record("one", { answer: `MISSING: ${named}\n\nLINE RECORD\nPASSED: D1.1-D1.4, D2.1` });
+    expect(check()).toContain("Astra did not pass D1.1");
+  });
+
+  it("stops at a line number that wasn't sent, but not at a web address or a product name", () => {
+    for (const named of ["D9.9", "page D9", "d7.1"]) {
+      record("one", { answer: `MISSING: ${named}\n\nLINE RECORD\nPASSED: D1.1-D1.4, D2.1` });
+      expect(check()).toContain("which wasn't sent");
+    }
+    record("one", { answer: "ANSWERS\n1. Yes, on PS5 and iOS26.1, see https://example.com/d1.1/D9.9 and [this](https://example.com/D1.1).\n\nLINE RECORD\nPASSED: D1.1-D1.4, D2.1" });
+    expect(check()).toBe("");
+  });
+
+  it("has no way to explain a finding away, or to overrule one", () => {
+    const answer = "FINDINGS\nJ01-1 blocker, D1.1: wrong menu.\n\nLINE RECORD\nPASSED: D1.1-D1.4, D2.1";
+    for (const why of [{}, "The finding is about the menu on another page."]) {
+      record("one", { answer, compared: { reconciled: { "D1.1": why } } });
+      expect(check()).toContain("Astra did not pass D1.1");
+    }
+    record();
+    two(SENT, "PASSED: D1.2, D1.4, D2.1\nFAILED: D1.1, D1.3");
+    for (const field of [{ benOverrules: ["docs/astra/two.json"] }, { overruledOn: "2026-12-24" }, { overruledAt: "2026-12-24T09:00:00Z" }]) {
+      const said = check({ ...byBen, ...field });
+      expect(said).toContain("can't be overruled here");
+      expect(said).toContain("Astra failed D1.3");
+    }
+  });
+
+  it("takes one record for each job, so an old pass can't get a later date", () => {
+    two(SENT, "PASSED: D1.2-D1.4, D2.1\nFAILED: D1.1", { answeredAt: "2026-12-23T10:00:00Z" });
+    const saved = JSON.parse(readFileSync(join(root, "docs/astra/one.json"), "utf8"));
+    put("docs/astra/three.json", JSON.stringify({ ...saved, answeredAt: "2026-12-23T11:00:00Z", replaces: ["docs/astra/two.json"] }));
+    const said = check({ astraReview: "docs/astra/three.json" });
+    expect(said).toMatch(/records the same job as/);
+    expect(said).toContain("must give answeredAt as the log does");
+  });
+
+  it("needs a link to lead where Astra saw it lead", () => {
+    const call = 'Ring <a href="tel:02075550111">020 7555 0111</a> today.';
+    put("guide.mdx", `${call}\nRing <a href="tel:02075550222">020 7555 0111</a> today.\nRead <a href="/a-page">this</a>.\n<a href='/a-page'>Read this</a>.`);
+    const pass = (words: string, text: string) => record("one", { sent: page(`[D1.1] ${words}`), answer: "PASSED: D1.1", ...lines(line(text, "D1.1")) });
+    pass("Ring 020 7555 0111 <tel:02075550111> today.", call);
+    expect(check({ wording: call })).toBe("");
+    const wrong = 'Ring <a href="tel:02075550222">020 7555 0111</a> today.';
+    pass("Ring 020 7555 0111 <tel:02075550111> today.", wrong);
+    expect(check({ wording: wrong })).toContain("leads to tel:02075550222, which Astra wasn't shown");
+    pass("Ring 020 7555 0111 <tel:02075550222> today.", wrong);
+    expect(check({ wording: wrong })).toBe("");
+    const read = 'Read <a href="/a-page">this</a>.';
+    pass("Read this <https://example.com/b>.", read);
+    expect(check({ wording: read })).toContain("leads to /a-page");
+    pass("Read this </a-page>.", read);
+    expect(check({ wording: read })).toBe("");
+  });
+
+  it("never lets one sentence of a line stand alone", () => {
+    put("guide.mdx", "Only continue if you requested this sign-in. Tap Approve.");
+    record("one", { sent: page("[D1.1] Only continue if you requested this sign-in. Tap Approve."), answer: "PASSED: D1.1", ...lines(line("Tap Approve.", "D1.1")) });
+    expect(check({ wording: "Tap Approve." })).toContain('"Tap Approve." has no pass as whole lines');
+    const both = "Only continue if you requested this sign-in. Tap Approve.";
+    record("one", { sent: page("[D1.1] Only continue if you requested this sign-in.", "[D1.2] Tap Approve."), answer: "PASSED: D1.1-D1.2", ...lines(line(both, "D1.1", "D1.2")) });
+    expect(check({ wording: both })).toBe("");
+    record("one", { sent: page("[D1.1] Only continue if you requested this sign-in.", "[D1.2] Another line.", "[D1.3] Tap Approve."), answer: "PASSED: D1.1-D1.3", ...lines(line(both, "D1.1", "D1.3")) });
+    expect(check({ wording: both })).toContain("has no pass as whole lines");
+  });
+
+  it("ties a line to the claim its job names", () => {
+    const sent = (note: string) => page(note, `[D1.1] ${wording}`);
+    for (const [note, problem] of [["(CLM-1234. Its source.)", ""], ["(CLM-1234, CLM-1235)", ""], ["(not checked last time)", ""], ["(CLM-1235. Its source.)", "was sent for CLM-1235, not CLM-1234"]]) {
+      record("one", { sent: sent(note), answer: "PASSED: D1.1" });
+      if (problem) expect(check()).toContain(problem);
+      else expect(check()).toBe("");
+    }
+  });
+
+  it("sends running away, missing people and every guide not listed as ordinary to Ben", () => {
+    for (const change of [{ wording: "If you’ve run away, call Missing People on 116 000." }, { wording: "Ring 116 000 at any time." }, { wording: "They may be thinking of running away." },
+      { surfaces: ["/guides/running-away"] }, { surfaces: ["/guides/a-new-guide"] }, { surfaces: ["/library/playbooks/parasocial"] }, { surfaces: ["https://keepwise.uk/guides/a-new-guide"] }, { surfaces: ["/guides/[slug]"] }, { sources: ["content/playbooks/parasocial.mdx"] }]) {
+      expect(benReads({ ...base, ...change })).not.toBeNull();
+    }
+    for (const change of [{}, { wording: "Lesson 101 is about search." }, { surfaces: ["/guides"] }, { surfaces: ["/library/platforms/steam"] }, { sources: ["app/guides/page.tsx"] }]) expect(benReads({ ...base, ...change })).toBeNull();
+    expect(benReads({ ...base, wording: "Call 101 today." })).toBe("it is emergency wording");
+  });
+
+  it("lists only pages that exist, and none about harm, as ordinary", () => {
+    const { pages } = JSON.parse(readFileSync("docs/astra-ordinary-pages.json", "utf8")) as { pages: string[] };
+    const own = new Set(["guides/christmas-phone", ...readFileSync("content/guides/scam-texts.ts", "utf8").matchAll(/slug: "([^"]+)"/g)].map((one) => typeof one === "string" ? one : `guides/${one[1]}`));
+    for (const dir of ["guides", "platforms", "playbooks"]) for (const name of readdirSync(`content/${dir}`)) own.add(`${dir}/${name.replace(/\.mdx$/, "")}`);
+    expect(pages.filter((one) => !own.has(one))).toEqual([]);
+    expect(new Set(pages).size).toBe(pages.length);
+  });
+
+  it("tells £9.99 from £999, and spots a short line with a value filled in", () => {
+    put("guide.mdx", "Pay £9.99.\nPay £99.");
+    two(page("[D1.1] Pay £999."), "FAILED: D1.1");
+    expect(check({ ...mine, wording: "Pay £9.99." })).toBe("");
+    two(page("[D1.1] Pay £9.99."), "FAILED: D1.1");
+    expect(check({ ...mine, wording: "Pay £9.99." })).toContain("Astra failed D1.1");
+    two(page("[D1.1] Pay £…"), "FAILED: D1.1");
+    expect(check({ ...mine, wording: "Pay £99." })).toContain("Astra failed D1.1");
   });
 });
 
@@ -519,7 +605,7 @@ describe("a line Ben reads", () => {
     expect(check(old)).toContain("astraReview must name"); // An early day alone proves nothing.
     approvedEarlier(old);
     expect(check(old)).toBe("");
-    for (const use of [{ surfaces: [...base.surfaces, "/guides/other"] }, { scope: "Everything." }]) expect(check({ ...old, ...use })).toContain("astraReview must name");
+    for (const use of [{ surfaces: [...base.surfaces, "/guides/windows-pc"] }, { scope: "Everything." }]) expect(check({ ...old, ...use })).toContain("astraReview must name");
     put("guide.mdx", `${wording} In an emergency, call 999 now.`);
     expect(check({ ...old, wording: "In an emergency, call 999 now." })).toContain("astraReview must name");
     expect(check({ approvedBy: "Ben", approvedOn: "2026-12-24", astraReview: undefined })).toBe("");
@@ -533,7 +619,7 @@ it("fails when an answer was saved but no record names it", () => {
 
 it("needs the age-group review as well for a course line, for every age it lists", () => {
   const course = { surfaces: ["/course/one"], astraReview: ["docs/astra/one.json", "docs/astra/two.json"] };
-  const job = (name: string, role: string) => record(name, { role, answer: `${role}\n\nPASSED: D1.1`, sent: SENT.replace("/guides/example", "/course/one"), claims: [{ id: "CLM-1234", surfaces: ["/course/one"], scope: base.scope, lines: [line(wording, "D1.1")] }] });
+  const job = (name: string, role: string) => record(name, { answer: `${role}\n\nPASSED: D1.1-D1.4, D2.1`, sent: `# Course one (${role})\n${name}\n${SENT.replace("/guides/tablets", "/course/one")}`, claims: [{ id: "CLM-1234", surfaces: ["/course/one"], scope: base.scope, lines: [line(wording, "D1.1")] }] });
   job("one", "safety");
   job("two", "teaching");
   expect(check(course)).toContain("course claims are held");
@@ -544,7 +630,7 @@ it("needs the age-group review as well for a course line, for every age it lists
   expect(check({ ...course, audienceReviews: [review], approvedBy: "Ben" })).toBe("");
   expect(check({ ...course, audienceReviews: [review], approvedBy: "Ben", astraReview: undefined })).toContain("astraReview must name");
   job("two", "safety");
-  expect(check({ ...course, audienceReviews: [review] })).toContain('"safety" and "teaching"');
+  expect(check({ ...course, audienceReviews: [review] })).toContain('one headed "(safety)" and one "(teaching)"');
   job("two", "teaching");
   expect(check({ ...course, astraReview: "docs/astra/one.json", audienceReviews: [review] })).toContain("two of Astra's jobs");
   expect(check({ ...course, astraReview: ["docs/astra/one.json", "docs/astra/one.json"], audienceReviews: [review] })).toContain("two of Astra's jobs");
