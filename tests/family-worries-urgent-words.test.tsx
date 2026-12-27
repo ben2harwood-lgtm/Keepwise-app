@@ -69,7 +69,7 @@ describe("open", () => {
   });
   it("calls the bank before the network for a lost phone", async () => {
     const { journeys, WORDS } = await load("worries-help");
-    inOrder(choice(journeys, 17, "Lost phone or tablet").action, [WORDS.missing, "mark the device as lost", WORDS.phoneBank, WORDS.sim, WORDS.secure, WORDS.theftReport, WORDS.map]);
+    inOrder(choice(journeys, 17, "Lost phone or tablet").action, [WORDS.missing, WORDS.abuse, "mark the device as lost", WORDS.phoneBank, WORDS.sim, WORDS.secure, WORDS.theftReport, WORDS.map]);
   });
   it("warns about a partner or ex, with helplines, before the bank or any account change", async () => {
     const { journeys, WORDS, HELPLINES } = await load("worries-help");
@@ -78,7 +78,7 @@ describe("open", () => {
   it("warns about the landline before the bank number and 159, and links to the scam card", async () => {
     const { journeys, WORDS } = await load("worries-help");
     const scam = choice(journeys, 8, "I already acted");
-    inOrder(scam.action, [WORDS.violence, WORDS.hangUp, WORDS.landline, WORDS.scamReport, WORDS.scamBank]);
+    inOrder(scam.action, [WORDS.violence, WORDS.scamReport, WORDS.abuse, WORDS.hangUp, WORDS.landline, WORDS.scamBank]);
     expect(scam.href).toBe("/emergency#scam");
     expect(readFileSync("app/emergency/page.tsx", "utf8")).toContain('id="scam"');
   });
@@ -87,7 +87,7 @@ describe("open", () => {
     expect(choice(journeys, 16, "First job").action).toBe(WORDS.job);
     expect(choice(journeys, 16, "Marketplace or sponsorship").action.startsWith(WORDS.mule)).toBe(true);
     const sent = choice(journeys, 16, "Details or money already sent");
-    inOrder(sent.action, [WORDS.violence, WORDS.hangUp, WORDS.landline, WORDS.scamReport, WORDS.scamBank, WORDS.password]);
+    inOrder(sent.action, [WORDS.violence, WORDS.scamReport, WORDS.abuse, WORDS.hangUp, WORDS.landline, WORDS.scamBank, WORDS.password]);
     expect(sent.href).toBe("/emergency#scam");
     const closed = await load("");
     expect(choice(closed.journeys, 16, "Details or money already sent").action).toContain("Call your bank or card provider now");
