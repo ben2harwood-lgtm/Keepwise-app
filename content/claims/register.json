@@ -50541,10 +50541,10 @@
         "/code-word"
       ],
       "kind": "boundary",
-      "evidence": "Earlier /code-word wording, shown again at the join while codeWordFixesHeld() holds the dashboard thread's corrections (lib/free-tools/code-word-fixes.ts). Registered 27 Dec 2026 because the joined build had replaced it; not new wording.",
+      "evidence": "Earlier /code-word wording, shown again at the join while codeWordFixesHeld() holds the dashboard thread's corrections (lib/free-tools/code-word-fixes.ts). Registered 27 Dec 2026 because the joined build had replaced it; not new wording. Withdrawn 27 Dec 2026: the held version shows the joined build's lines instead.",
       "scope": "Practice call, right answer, held version.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "codeWordFixesHeld() is set to false, or Ben or Astra's recheck changes the line."
     },
     {
@@ -50560,8 +50560,8 @@
         "/code-word"
       ],
       "kind": "boundary",
-      "evidence": "Earlier /code-word wording, shown again at the join while codeWordFixesHeld() holds the dashboard thread's corrections (lib/free-tools/code-word-fixes.ts). Registered 27 Dec 2026 because the joined build had replaced it; not new wording.",
-      "scope": "If it has already happened, held version.",
+      "evidence": "Earlier /code-word wording kept in the dashboard thread's corrected version only. Held: codeWordFixesHeld() keeps it off /code-word, which shows the joined build's held lines instead. Registered 27 Dec 2026 at the join.",
+      "scope": "If it has already happened, corrected version, held.",
       "owner": "Team 6 Free tools",
       "status": "pending-ben",
       "withdrawWhen": "codeWordFixesHeld() is set to false, or Ben or Astra's recheck changes the line."
@@ -50576,8 +50576,8 @@
         "/code-word"
       ],
       "kind": "boundary",
-      "evidence": "Earlier /code-word wording, shown again at the join while codeWordFixesHeld() holds the dashboard thread's corrections (lib/free-tools/code-word-fixes.ts). Registered 27 Dec 2026 because the joined build had replaced it; not new wording.",
-      "scope": "Step 1, keep it spoken, held version.",
+      "evidence": "Earlier /code-word wording kept in the dashboard thread's corrected version only. Held: codeWordFixesHeld() keeps it off /code-word, which shows the joined build's held lines instead. Registered 27 Dec 2026 at the join.",
+      "scope": "Step 1, keep it spoken, corrected version, held.",
       "owner": "Team 6 Free tools",
       "status": "pending-ben",
       "withdrawWhen": "codeWordFixesHeld() is set to false, or Ben or Astra's recheck changes the line."
@@ -50592,10 +50592,10 @@
         "/code-word"
       ],
       "kind": "boundary",
-      "evidence": "Earlier /code-word wording, shown again at the join while codeWordFixesHeld() holds the dashboard thread's corrections (lib/free-tools/code-word-fixes.ts). Registered 27 Dec 2026 because the joined build had replaced it; not new wording.",
+      "evidence": "Earlier /code-word wording, shown again at the join while codeWordFixesHeld() holds the dashboard thread's corrections (lib/free-tools/code-word-fixes.ts). Registered 27 Dec 2026 because the joined build had replaced it; not new wording. Withdrawn 27 Dec 2026: the held version shows the joined build's lines instead.",
       "scope": "Wallet card, held version.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "codeWordFixesHeld() is set to false, or Ben or Astra's recheck changes the line."
     },
     {
@@ -50608,8 +50608,8 @@
         "/code-word"
       ],
       "kind": "boundary",
-      "evidence": "Earlier /code-word wording, shown again at the join while codeWordFixesHeld() holds the dashboard thread's corrections (lib/free-tools/code-word-fixes.ts). Registered 27 Dec 2026 because the joined build had replaced it; not new wording.",
-      "scope": "Fridge card, step 3, held version.",
+      "evidence": "Earlier /code-word wording kept in the dashboard thread's corrected version only. Held: codeWordFixesHeld() keeps it off /code-word, which shows the joined build's held lines instead. Registered 27 Dec 2026 at the join.",
+      "scope": "Fridge card, step 3, corrected version, held.",
       "owner": "Team 6 Free tools",
       "status": "pending-ben",
       "withdrawWhen": "codeWordFixesHeld() is set to false, or Ben or Astra's recheck changes the line."
@@ -55649,9 +55649,9 @@
       "surfaces": ["/code-word"],
       "kind": "boundary",
       "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening. Withdrawn 27 December 2026: the dashboard thread's /code-word corrections (Astra B35, B36, R39 to R41, lib/free-tools/code-word-fixes.ts) replace this line at the join.",
+      "scope": "The public pages, before the 3 January opening.",
       "owner": "KW-PUBLIC-LINES",
-      "status": "withdrawn",
+      "status": "pending-ben",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -55661,9 +55661,9 @@
       "surfaces": ["/code-word"],
       "kind": "boundary",
       "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening. Withdrawn 27 December 2026: the dashboard thread's /code-word corrections (Astra B35, B36, R39 to R41, lib/free-tools/code-word-fixes.ts) replace this line at the join.",
+      "scope": "The public pages, before the 3 January opening.",
       "owner": "KW-PUBLIC-LINES",
-      "status": "withdrawn",
+      "status": "pending-ben",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -55673,9 +55673,9 @@
       "surfaces": ["/code-word"],
       "kind": "boundary",
       "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening. Withdrawn 27 December 2026: the dashboard thread's /code-word corrections (Astra B35, B36, R39 to R41, lib/free-tools/code-word-fixes.ts) replace this line at the join.",
+      "scope": "The public pages, before the 3 January opening.",
       "owner": "KW-PUBLIC-LINES",
-      "status": "withdrawn",
+      "status": "pending-ben",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -55685,9 +55685,9 @@
       "surfaces": ["/code-word"],
       "kind": "boundary",
       "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening. Withdrawn 27 December 2026: the dashboard thread's /code-word corrections (Astra B35, B36, R39 to R41, lib/free-tools/code-word-fixes.ts) replace this line at the join.",
+      "scope": "The public pages, before the 3 January opening.",
       "owner": "KW-PUBLIC-LINES",
-      "status": "withdrawn",
+      "status": "pending-ben",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -55697,9 +55697,9 @@
       "surfaces": ["/code-word"],
       "kind": "boundary",
       "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening. Withdrawn 27 December 2026: the dashboard thread's /code-word corrections (Astra B35, B36, R39 to R41, lib/free-tools/code-word-fixes.ts) replace this line at the join.",
+      "scope": "The public pages, before the 3 January opening.",
       "owner": "KW-PUBLIC-LINES",
-      "status": "withdrawn",
+      "status": "pending-ben",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -55710,9 +55710,9 @@
       "surfaces": ["/code-word"],
       "kind": "boundary",
       "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening. Withdrawn 27 December 2026: the dashboard thread's /code-word corrections (Astra B35, B36, R39 to R41, lib/free-tools/code-word-fixes.ts) replace this line at the join.",
+      "scope": "The public pages, before the 3 January opening.",
       "owner": "KW-PUBLIC-LINES",
-      "status": "withdrawn",
+      "status": "pending-ben",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -55818,9 +55818,9 @@
       "surfaces": ["/code-word"],
       "kind": "boundary",
       "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening. Withdrawn 27 December 2026: the dashboard thread's /code-word corrections (Astra B35, B36, R39 to R41, lib/free-tools/code-word-fixes.ts) replace this line at the join.",
+      "scope": "The public pages, before the 3 January opening.",
       "owner": "KW-PUBLIC-LINES",
-      "status": "withdrawn",
+      "status": "pending-ben",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -55830,9 +55830,9 @@
       "surfaces": ["/code-word"],
       "kind": "boundary",
       "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening. Withdrawn 27 December 2026: the dashboard thread's /code-word corrections (Astra B35, B36, R39 to R41, lib/free-tools/code-word-fixes.ts) replace this line at the join.",
+      "scope": "The public pages, before the 3 January opening.",
       "owner": "KW-PUBLIC-LINES",
-      "status": "withdrawn",
+      "status": "pending-ben",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -55842,9 +55842,9 @@
       "surfaces": ["/code-word"],
       "kind": "boundary",
       "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening. Withdrawn 27 December 2026: the dashboard thread's /code-word corrections (Astra B35, B36, R39 to R41, lib/free-tools/code-word-fixes.ts) replace this line at the join.",
+      "scope": "The public pages, before the 3 January opening.",
       "owner": "KW-PUBLIC-LINES",
-      "status": "withdrawn",
+      "status": "pending-ben",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -55854,9 +55854,9 @@
       "surfaces": ["/code-word"],
       "kind": "boundary",
       "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening. Withdrawn 27 December 2026: the dashboard thread's /code-word corrections (Astra B35, B36, R39 to R41, lib/free-tools/code-word-fixes.ts) replace this line at the join.",
+      "scope": "The public pages, before the 3 January opening.",
       "owner": "KW-PUBLIC-LINES",
-      "status": "withdrawn",
+      "status": "pending-ben",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -55866,9 +55866,9 @@
       "surfaces": ["/code-word"],
       "kind": "boundary",
       "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening. Withdrawn 27 December 2026: the dashboard thread's /code-word corrections (Astra B35, B36, R39 to R41, lib/free-tools/code-word-fixes.ts) replace this line at the join.",
+      "scope": "The public pages, before the 3 January opening.",
       "owner": "KW-PUBLIC-LINES",
-      "status": "withdrawn",
+      "status": "pending-ben",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -55891,9 +55891,9 @@
       "surfaces": ["/code-word"],
       "kind": "boundary",
       "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening. Withdrawn 27 December 2026: the dashboard thread's /code-word corrections (Astra B35, B36, R39 to R41, lib/free-tools/code-word-fixes.ts) replace this line at the join.",
+      "scope": "The public pages, before the 3 January opening.",
       "owner": "KW-PUBLIC-LINES",
-      "status": "withdrawn",
+      "status": "pending-ben",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -55903,9 +55903,9 @@
       "surfaces": ["/code-word"],
       "kind": "boundary",
       "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening. Withdrawn 27 December 2026: the dashboard thread's /code-word corrections (Astra B35, B36, R39 to R41, lib/free-tools/code-word-fixes.ts) replace this line at the join.",
+      "scope": "The public pages, before the 3 January opening.",
       "owner": "KW-PUBLIC-LINES",
-      "status": "withdrawn",
+      "status": "pending-ben",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -56959,9 +56959,9 @@
       "surfaces": ["/code-word"],
       "kind": "boundary",
       "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening. Withdrawn 27 December 2026: the dashboard thread's /code-word corrections (Astra B35, B36, R39 to R41, lib/free-tools/code-word-fixes.ts) replace this line at the join.",
+      "scope": "The public pages, before the 3 January opening.",
       "owner": "KW-PUBLIC-LINES",
-      "status": "withdrawn",
+      "status": "pending-ben",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -56983,9 +56983,9 @@
       "surfaces": ["/code-word"],
       "kind": "boundary",
       "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening. Withdrawn 27 December 2026: the dashboard thread's /code-word corrections (Astra B35, B36, R39 to R41, lib/free-tools/code-word-fixes.ts) replace this line at the join.",
+      "scope": "The public pages, before the 3 January opening.",
       "owner": "KW-PUBLIC-LINES",
-      "status": "withdrawn",
+      "status": "pending-ben",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -57007,9 +57007,9 @@
       "surfaces": ["/code-word"],
       "kind": "boundary",
       "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening. Withdrawn 27 December 2026: the dashboard thread's /code-word corrections (Astra B35, B36, R39 to R41, lib/free-tools/code-word-fixes.ts) replace this line at the join.",
+      "scope": "The public pages, before the 3 January opening.",
       "owner": "KW-PUBLIC-LINES",
-      "status": "withdrawn",
+      "status": "pending-ben",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -66973,9 +66973,9 @@
       "surfaces": ["/code-word"],
       "kind": "boundary",
       "evidence": "Astra R38 J01-9. The same wait as the fridge card, from Age UK and Report Fraud.",
-      "scope": "Members' pages and the steps they share, before sign-in opens. Withdrawn 27 December 2026: the dashboard thread's /code-word corrections (Astra B35, B36, R39 to R41, lib/free-tools/code-word-fixes.ts) replace this line at the join.",
+      "scope": "Members' pages and the steps they share, before sign-in opens.",
       "owner": "KW-MEMBER-LINES",
-      "status": "withdrawn",
+      "status": "pending-ben",
       "withdrawWhen": "The source or what the page does changes."
     },
     {

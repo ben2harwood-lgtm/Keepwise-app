@@ -38,7 +38,7 @@ export default function CodeWordPage() {
               AI can copy a voice from a short clip. If someone who sounds like your child, parent or partner calls in a panic asking for money, you need a plan you made before that moment. Here&apos;s one you can make together now.
             </p>
             <ul className={styles.meta} aria-label="About this tool">
-              <li>{CODE_WORD_SHARE ? "KeepWise uses what you type only to make your printable callback cards." : "Nothing saved or sent"}</li>
+              <li>{CODE_WORD_SHARE ? "KeepWise uses what you type only to make your printable callback cards." : fixed ? "Nothing saved or sent" : "We don’t save or receive what you type"}</li>
               <li>Your word stays off the card</li>
             </ul>
           </div>
@@ -93,7 +93,8 @@ export default function CodeWordPage() {
                   { label: "Send the money. He knew our word.", right: false, why: "The word can be overheard, guessed or said under pressure, and he said it before you asked. A request for money is the signal to stop, whatever they know. Hang up and call back on his saved number, then on someone who's with him." },
                   { label: "Keep him talking and ask more questions.", right: false, why: "Questions buy the caller time to build pressure, and a cloned voice can be convincing. Ending the call takes the pressure off: then call back on a number you already have." },
                   // The "two-minute delay" and "a real emergency survives a callback" are gone from both versions (Astra R41 J01-7).
-                  { label: "Say you'll call straight back, hang up, and ring his saved number.", right: true, why: `If you can't reach him, call the backup person on your card. ${SIGNED_999}` },
+                  // Held: the joined build's answer (Astra A3.52), led by Ben's signed 999 line.
+                  { label: "Hang up and ring his saved number, from another phone if you can.", right: true, why: `${SIGNED_999} If you can't reach him, check with the backup person on your card before you send anything. If the landline they rang is your only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes.` },
                 ]}
               />
             </div>
@@ -113,7 +114,7 @@ export default function CodeWordPage() {
             ) : (
             <div className={styles.panelBody}>
               <p>
-                Children and teenagers get these too: a text from &ldquo;Mum&rdquo; on a new number, or a voice note from a friend asking for a code that just arrived. The same rule fits every age: stop, hang up, call back on the number you already have.
+                Children and teenagers get these too: a text from &ldquo;Mum&rdquo; on a new number, or a voice note from a friend asking for a code that just arrived. The same rule fits every age: stop, hang up, call back on the number you already have. Never share a code that arrives on your phone. Tell an adult you trust.
               </p>
               {/* No ranking of who is targeted most, and no promise about being told off (Astra R41 J01-15, J01-12). */}
             </div>
@@ -123,7 +124,9 @@ export default function CodeWordPage() {
           <section className={styles.screenOnly} aria-labelledby="next">
             <h2 id="next" className={styles.panelTitle}>If it has already happened</h2>
             <p className={styles.lede} style={{ fontSize: "var(--kw-text-body)" }}>
-              Money sent, or details given? Go to <Link href="/first-hour">the first hour after a scam</Link>.
+              {fixed
+                ? <>Money sent, or details given? Go to <Link href="/first-hour">the first hour after a scam</Link>.</>
+                : <>Sent money or shared bank details? If the scammer rang your landline, use another phone, or wait at least 10 to 15 minutes. Call your bank now on the number on your card or statement. Then go to <Link href="/first-hour">the first hour after a scam</Link>.</>}
               {servedPath("/family-pact") && <> Next, try the <Link href="/family-pact">Family AI &amp; Trust Pact</Link>.</>}
             </p>
             <p className={styles.source}>

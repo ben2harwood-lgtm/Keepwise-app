@@ -129,7 +129,7 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
           <ul>
             <li><strong>Good:</strong> two everyday words that don&apos;t go together, like &ldquo;kettle zebra&rdquo;. Easy to remember when you&apos;re frightened. Don&apos;t use the examples on this page as your own word.</li>
             <li><strong>Avoid:</strong> pet names, birthdays, street names, football teams, or anything that has ever been posted online or in a group chat.</li>
-            <li><strong>Keep it spoken:</strong> don&apos;t text it, email it or type it into an app, including this one. Tell new people face to face.</li>
+            <li><strong>Keep it spoken:</strong> don&apos;t text it, email it or type it into an app, including this one. Only tell close family who are part of the plan, face to face.</li>
             {/* No "ask them for the word" while still on the call (Astra R41 J01-6): the corrected list says hang up first. */}
             <li><strong>Change it</strong> if you think someone outside the family has heard it.</li>
           </ul>
@@ -174,7 +174,7 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
             </>
           ) : (
           <p>
-            A voice can be copied from a few seconds of video, and a word can be overheard or said under pressure. So the rule is the same every time: hang up, then call back on a number you already have saved. Not the number that called you, and not one they give you.
+            A voice can be copied from a few seconds of video, and a word can be overheard or said under pressure. So the rule is the same every time: hang up, then call back on a number you already have saved. Not the number that called you, and not one they give you. If the landline they rang is your only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes.
           </p>
           )}
           <div className={styles.callout}>
@@ -226,7 +226,7 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
               </div>
             </>
           ) : (
-            <p className={styles.privacyNote}>Nothing you type here is saved or sent.</p>
+            <p className={styles.privacyNote}>We don’t save or receive what you type here. Print before you leave. On a shared device, clear the boxes when you finish.</p>
           )}
         </div>
       </section>
@@ -268,7 +268,8 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
                 <div className={`${styles.printCard} ${styles.walletCard} ${styles.walletFixed}`} aria-label="Wallet card preview">
                   <p><strong>{SIGNED_999}</strong></p>
                   <h3>Stop. Hang up. Call back.</h3>
-                  <p>Money, codes or secrecy asked for? Call back on a saved number, even if they sound right or know our word.</p>
+                  <p>Never share a code or password. Asked for money? Call back on a saved number, even if they know our word.</p>
+                  <p>Landline? Use another line or wait 10 to 15 minutes before calling back.</p>
                   <Numbers people={filled} />
                   {backup.trim() && <p>Can&apos;t reach them? Call {backup.trim()}.</p>}
                   <p>{HELD_BANK}</p>
@@ -284,8 +285,10 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
                   <li><strong>Stop.</strong> Money, a code, a password or &ldquo;don&apos;t tell anyone&rdquo;? That&apos;s the signal.</li>
                   {fixed
                     ? <li><strong>{FIX.HANG_UP_FIRST.lead}</strong> {LANDLINE}</li>
-                    : <li><strong>Hang up.</strong></li>}
-                  <li><strong>Call back</strong> on a number we already have. Even if they knew the word.</li>
+                    : <li><strong>Hang up,</strong> even if they know our word. Never say it for them, and never share a code.</li>}
+                  {fixed
+                    ? <li><strong>Call back</strong> on a number we already have. Even if they knew the word.</li>
+                    : <li><strong>Call back</strong> on a number we already have. On the same landline, wait at least 10 to 15 minutes first.</li>}
                 </ol>
                 <Numbers people={filled} />
                 {backup.trim() && <p>If we can&apos;t reach them, we call {backup.trim()}.</p>}

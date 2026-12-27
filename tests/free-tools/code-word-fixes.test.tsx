@@ -71,7 +71,8 @@ describe("family code word: Astra B35 and B36", () => {
     const { CODE_WORD_FIXES: FIX } = await import("../../lib/free-tools/code-word-fixes");
     const text = await page(true);
     const html = parsePage(await builder(false)).text.replace(/\s+/g, " ");
-    expect(text).toContain("Say you'll call straight back");
+    // Held: the joined build's held lines (Astra's earlier findings), never the pending corrections.
+    expect(text).toContain("Hang up and ring his saved number, from another phone if you can.");
     const { NOW_TITLE: _label, ...rest } = FIX;
     const pending: string[] = Object.values(rest).flatMap((line) => (typeof line === "string" ? [line] : Object.values(line)));
     for (const line of pending) {
