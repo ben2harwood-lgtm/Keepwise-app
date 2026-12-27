@@ -79,7 +79,7 @@ export const TRACKS: readonly Track[] = [
     activities: [...AGES_17_18, ...L1_17_18, ...L3_17_18] },
   { id: "adults", name: "For adults", ages: "Parents, carers and helpers", route: "alongside", course: "any route, alongside your child",
     how: "On your own, or with another adult. 5 to 10 minutes each.",
-    adult: { wrong: "“That one catches careful people. What would you check next?”", easy: "Do it alone or with someone you trust. You can skip any question.", stop: "Stop if it feels too close to something that happened to you, and talk to someone you trust." },
+    adult: { wrong: "“That one catches careful people. What would you check next?”", easy: "You can do all of this alone, aloud or in your head. You can skip any question.", stop: "Stop if it feels too close to something that happened to you. “Need help now?” on this page has places to start." },
     activities: [...ADULTS, ...L1_ADULTS, ...L2_ADULTS, ...L3_ADULTS] },
 ];
 

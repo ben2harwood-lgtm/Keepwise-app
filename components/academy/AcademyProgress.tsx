@@ -80,6 +80,7 @@ export function ActivityDone({ baseSchema, track, activity }: { baseSchema: Memb
   const key = `${track}/${activity}`;
   const day = progress.done[key];
   return <div className={styles.row}>
+    {track === "adults" && !day && <p className={styles.small} style={{ margin: 0, flexBasis: "100%" }}>You can finish without this. Marking it done saves the activity and the date in this browser, where anyone else using it may see them.</p>}
     {day
       ? <><p className={styles.celebrate}>Done on {new Date(`${day}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" })}.</p>
         <button type="button" className={`button button-secondary ${styles.button}`} disabled={!ready} onClick={() => save((p) => markActivity(p, key, false, todayLocal()))}>Undo</button></>

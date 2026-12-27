@@ -7,6 +7,7 @@ import { MemberFrame } from "../../../../../lib/member/ui";
 import { SessionPlayer } from "../../../../../components/course/SessionPlayer";
 import { SessionData, summaries } from "../../../../../components/course/SessionData";
 import { ActivityDone } from "../../../../../components/academy/AcademyProgress";
+import { AdultHelp } from "../../../../../components/academy/AdultHelp";
 import { PaperActivity } from "../../../../../components/academy/PaperActivity";
 import { SomethingReal } from "../../../../../components/academy/SomethingReal";
 import { openPractice, relatedTo } from "../../../../../lib/academy/practice-library";
@@ -27,6 +28,7 @@ export default async function ActivityPage({ params }: { params: Promise<{ track
   return <MemberFrame title={activity.title}>
     <div className={styles.stack}>
       <p className={styles.small} style={{ margin: 0 }}><a href={`/library/academy/${track.id}`}>{track.name}</a> · {PILLARS[activity.pillar]} · about {activity.minutes} minutes</p>
+      {track.id === "adults" && <AdultHelp child />}
       <div className={`${styles.row} ${styles.noPrint}`}>
         <a className={`button button-primary ${styles.button}`} href="#mission">Your mission · {activity.mission.title}</a>
         <span className={styles.small}>

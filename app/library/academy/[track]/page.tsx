@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { requireLibraryAccess } from "../../../../lib/guard";
 import { getMemberSchema } from "../../../../lib/member/content";
 import { MemberFrame } from "../../../../lib/member/ui";
+import { AdultHelp } from "../../../../components/academy/AdultHelp";
 import { TrackStatus } from "../../../../components/academy/AcademyProgress";
 import { openTracks } from "../../../../lib/academy/open-tracks";
 import { itemPath, openPractice } from "../../../../lib/academy/practice-library";
@@ -27,6 +28,7 @@ export default async function TrackPage({ params }: { params: Promise<{ track: s
   return <MemberFrame title={`Academy: ${track.name}`}>
     <div className={styles.stack}>
       <p className={styles.lede}>{track.how}</p>
+      {track.id === "adults" && <AdultHelp />}
       <TrackStatus baseSchema={getMemberSchema()} track={trackSummary(track)} />
       <ol className={styles.list}>{track.activities.map((a) => <li key={a.id}>
         <article className={`${styles.glass} ${styles.card}`}>
