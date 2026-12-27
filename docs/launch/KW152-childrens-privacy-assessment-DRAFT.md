@@ -1,5 +1,7 @@
 # KW152 · Children's privacy assessment
 
+**Replaced on 27 December 2026** by the [assessment for the opening build](CHILDRENS_PRIVACY_ASSESSMENT.md). Kept for its detail on closed features.
+
 **DRAFT · not approved · not legal advice**
 
 Internal review for Ben, safeguarding lead · 16 December 2026 · repository snapshot `e8d2e8ca326d`

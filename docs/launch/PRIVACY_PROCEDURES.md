@@ -51,6 +51,11 @@ A parent may name a child or a relative in an email. The website's tools don't s
   For a passing mention in an email, the notice on the website is usually enough. Write down the reason when it isn't obvious.
 - Never contact a member of the household on our own initiative.
 
+## If we learn that an account belongs to a child
+
+Accounts are for adults. Follow the [deletion steps](SUPPORT_DRILL.md), including the question about whether it is safe to write to that address. Explain it kindly,
+say that the guides are free to read without an account, and don't ask for proof of age. If anything suggests the child is at risk, use "Someone may be in danger" first.
+
 ## Why we may use each kind of information
 
 | What | Legal reason | Why it is fair |
