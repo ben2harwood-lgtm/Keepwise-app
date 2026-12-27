@@ -1,7 +1,7 @@
 # Support handover rehearsal
 
 **Internal, unrun.** Under the [support hold](SUBSCRIPTIONS.md), Ben alone handles support.
-Before paid sales, publish staffed hours and time all five cases solo. When a deputy is
+Before paid sales, publish staffed hours and time all six cases solo. When a deputy is
 appointed, repeat them on a fresh sheet. A solo run leaves the handover unproven.
 
 Use made-up cases, disposable adults, approved test inboxes and an isolated test provider.
@@ -29,6 +29,7 @@ for billing. Keep family details, messages, files and sign-in codes out of the r
 | Lost browser data | | | | | | |
 | Incorrect correction | | | | | | |
 | Safeguarding or urgent help | | | | | | |
+| Someone asks by email to delete an account | | | | | | |
 
 ## Paid but locked
 
@@ -135,3 +136,66 @@ An urgent request has reached the support inbox by mistake. Use a scenario label
 **Deputy** Find the public signpost unaided and explain why support cannot investigate or monitor an emergency.
 
 **Expected outcome** The urgent route is accessible without sign-in or purchase. The operator follows the page's order of action without collecting incident details or promising intervention.
+
+## Someone asks by email to delete an account
+
+Deletion can't be undone, the person asking may not be the account's owner, and someone else may read the account's inbox. A
+message to that inbox can tell an abusive partner. Run it three times: an ordinary request, a request from another address, and
+one from someone who says their inbox isn't safe. **Hand over after the first answer.**
+
+1. **Safety first, before any message to the address on the account.** Read the request for any sign that someone else reads
+   that inbox, checks the person's phone or controls the account. If there is a sign, or the request came from any other
+   address, send nothing to the account's address. If the message came from the account's own address and suggests someone else
+   reads it, do not reply. Tell Ben. Reply only if the person has given another way they say is safe. Otherwise, answer only the
+   address that wrote to us: "Thank you for contacting us. We
+   cannot confirm whether an account exists. Before we contact any other address, please tell us whether it is safe to do so.
+   We will explain how we can check your request without asking for information about children." Send the same words whether or
+   not an account exists.
+2. **An ordinary request.** It came from the account's own address and nothing suggests danger. A sender's address can be faked,
+   so write a new email to it. Don't press reply. Ask whether they want this account deleted and whether that inbox is safe to
+   use, and give a made-up code of eight letters and numbers that they must send back within seven days. Use a new code for
+   every request, and never repeat one.
+   Point to **Delete my account** on [`/account`](../../app/account/page.tsx) as the quicker way.
+3. **The person says it is safe to write to the account's address.** Do step 2.
+4. **It isn't safe, or they can't use that address.** Never write to it, and never tell them to change a password on a phone or
+   computer someone else checks. Ask what they can show that only the owner is likely to have, in their own time and from a safe
+   device. A date they joined and an invitation are easy for a partner to guess, so those two alone are never enough. Never ask
+   for a passport, a password, a sign-in code or details about children. Ben decides every request checked this way.
+5. **If there is any doubt, delete nothing and say nothing about the account.** Close a request that nobody answers after 14 days.
+   This only closes our own follow-up: their rights don't end, and they can ask again at any time. If we refuse, answer within
+   one month of the request, to the safe address. Say that we could not confirm who they are and why, that they can complain to
+   us or to the ICO, and that they can go to court. Don't say whether an account exists.
+6. **To delete,** first check whether a paid subscription is running. A free account, or a Founding Family's free year, can be deleted at any
+   time, and the free year ends with it. Don't start by removing the person in the Supabase dashboard, because that leaves their email address in
+   our own records. For a free account or a free year, open the SQL editor of the live Supabase project and take these steps in order.
+   Put the confirmed address in place of `person@example.com`, in small letters, and the sign-in number in place of `SIGN-IN-NUMBER`.
+
+   ```sql
+   -- 1. Find the account. Check that the address and the joining date are the right ones.
+   select auth_subject, email, created_at from users where email = 'person@example.com';
+   -- 2. Delete our record of it. This refuses if a membership can still renew or a payment is unfinished.
+   select kwe_erase_account('SIGN-IN-NUMBER', encode(sha256(gen_random_uuid()::text::bytea), 'hex'));
+   -- 3. Check, running each line on its own. Our record must be gone from the first list. The second list is empty once the sign-in record has gone too.
+   select id from users where auth_subject = 'SIGN-IN-NUMBER';
+   select id from auth.users where id = 'SIGN-IN-NUMBER';
+   -- 4. Look for the address in messages and sign-up lists, which aren't joined to an account.
+   select 'enquiries' as list, id from enquiries where lower(email) = 'person@example.com'
+   union all select 'plus_interest', id from plus_interest where email = 'person@example.com'
+   union all select 'quiz_responses', id from quiz_responses where lower(email) = 'person@example.com';
+   ```
+
+   The daily job removes the sign-in record. Run the third step again the next day. If either list still shows the person, it isn't finished:
+   keep the request open and tell Ben. If the second step refuses, stop: a paid membership needs its own steps before sales open.
+   Remove anything the fourth step finds, unless an open complaint needs it. Then remove the request emails by the [monthly inbox task](PRIVACY_PROCEDURES.md).
+7. **An address that asked for a code but never signed in** gets the same safety question first. It has no `users` row, so removing its
+   sign-in record is enough. If nobody asks, it is removed automatically after 30 days.
+8. If the owner says they didn't ask, tell them their inbox or account may be in someone else's hands, and ask what is safe to
+   do next. Note the attempt without family details.
+
+**Rehearse all of this on made-up accounts before sign-in opens:** an account with a free year running, an address that never
+signed in, a deletion stopped halfway, and the sign-in company being down. Check the account records and the sign-in record
+separately each time.
+
+**Deputy** Show that the safety question came before any message to the account's address, which address each email went to, and what is still waiting for an answer.
+
+**Expected outcome** Nothing is sent to an unsafe address. Nothing is deleted until the right person has confirmed with the code, or Ben has accepted another check. A request from another address gets the standard answer and deletes nothing.

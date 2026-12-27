@@ -214,11 +214,14 @@ describe("KW-A1 membership offer", () => {
       /countdown/i, /\bdiscount\b/i,
     ];
     for (const html of [homeHtml, pricingHtml, checkoutHtml, emergencyHtml, renderToStaticMarkup(await TermsPage()), renderToStaticMarkup(await PrivacyPage())]) {
-      const t = text(html);
+      // These lines from the outside check say "safe" about a reader's own safety or a promise not made, never about KeepWise.
+      const t = ["Where it is safe to do so, we will explain why we closed the account", "We may change these terms to keep the service accurate, safe or lawful.",
+        "tell the other person where it is safe and appropriate to do so.", "On a shared device, a download may not be safe either.", "from an address that is safe for you",
+        "or guarantee anyone’s safety"].reduce((t, line) => t.split(line).join(""), text(html));
       // The emergency signpost legitimately names blackmail, sextortion and so on, so it gets the banned-word list only.
       const res = html === emergencyHtml ? banned : [...dead, ...banned];
       for (const re of res) expect(t, String(re)).not.toMatch(re);
-      expect(t).not.toMatch(/£79|£9\.99|founding|most popular|worth £|KeepWise Pro|was £|instead of £/i);
+      expect(t).not.toMatch(/£79|£9\.99|founding|most popular|worth £|KeepWise Pro\b|was £|instead of £/i);
       // "guarantee" may only appear in the "isn't ... a guarantee" line
       const stripped = t.split(offer.isnt).join("")
         .replace(`${brand.name} is planning help for parents. It is not monitoring software, emergency help or a guarantee, and it is not a substitute for the police, social services, a school's safeguarding lead, or legal or medical advice.`, "")

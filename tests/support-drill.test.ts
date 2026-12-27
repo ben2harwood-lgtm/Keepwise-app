@@ -13,6 +13,7 @@ it("gives each support case a route, a deputy task and an expected outcome", () 
     "Lost browser data",
     "Incorrect correction",
     "Safeguarding or urgent help",
+    "Someone asks by email to delete an account",
   ]);
   for (const section of cases) {
     expect(section).toMatch(/\[`\/[^\n`]+`\]\(/);

@@ -12,6 +12,7 @@ import { getCurrentUser } from "../../lib/access";
 import { renewalNotice } from "../../components/RenewalNotice";
 import { planNotice } from "../../components/StandingNote";
 import { isFreeSiteOnly } from "../../lib/release";
+import { claimSignedOff } from "../../lib/trust/claims";
 import { salesOpen } from "../../lib/sales-open";
 
 // Per request: membership is read from the signed-in adult's session, never baked in when the site is built.
@@ -48,7 +49,8 @@ export default async function PlanPage() {
         <section className="container narrow">
           <div className="kw-glass">
             {isMember && await renewalNotice(user)}
-            <FirstPhonePlan facts={publicFacts} isMember={isMember} notice={notice} sales={sales} keepNote={<KeepAnswersNote />}>
+            <FirstPhonePlan facts={publicFacts} isMember={isMember} notice={notice} sales={sales} keepNote={<KeepAnswersNote />}
+              storedNote={claimSignedOff("CLM-400-068") && <p className="fine">The answers from your file are only in this tab. The answers saved on this device are the ones you kept before. To save these instead, untick the box, then tick it again.</p>}>
               {sales && !isMember && !notice && <PurchaseNotes surface="/plan" />}
             </FirstPhonePlan>
           </div>

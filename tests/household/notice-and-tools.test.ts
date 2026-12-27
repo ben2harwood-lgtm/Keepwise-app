@@ -24,7 +24,7 @@ describe("notice and tools together", () => {
 
   it("every privacy-page line in the group sits behind the group's own switch", () => {
     const page = readFileSync("app/privacy/page.tsx", "utf8");
-    const gated = [...page.matchAll(/\{toolsNotice\(\) && ([\s\S]*?)\}\n/g)].map((m) => m[1]).join("\n");
+    const gated = [...page.matchAll(/\{toolsNotice\(\) && (<>[\s\S]*?<\/>|[\s\S]*?)\}\n/g)].map((m) => m[1]).join("\n");
     const onPage = noticeRows.filter((c) => c.sources.includes("app/privacy/page.tsx"));
     expect(onPage.length).toBe(4);
     for (const row of onPage) expect(gated, row.id).toContain(row.wording);

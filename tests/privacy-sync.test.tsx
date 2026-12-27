@@ -83,17 +83,19 @@ describe("privacy notice: household sharing", () => {
       vi.stubEnv("RETENTION_JOB_SECRET", "x".repeat(32)); vi.stubEnv("RETENTION_ERASE", erase);
       const { default: Page } = await import("../app/privacy/page");
       const html = renderToStaticMarkup(await Page());
-      expect(html.includes("This runs automatically once a month."), erase).toBe(running);
-      expect(html.includes("That is not running yet"), erase).toBe(!running);
-      expect(html).toContain("we keep the date it ended and wait at least 24 months from then too");
+      expect(html.includes("We remove these unused sign-in records automatically"), erase).toBe(running);
+      expect(html.includes("we delete your account 24 months after the latest of these dates"), erase).toBe(running);
+      expect(html.includes("Automatic deletion is not running yet."), erase).toBe(!running);
+      expect(html.includes("we plan to delete your account 24 months after the latest of these dates"), erase).toBe(!running);
+      expect(html).toContain("We still wait at least 24 months after any household cover ends.");
     }
   });
   it("states the retention rule (household cover, last sign-in, accounts with no membership of their own), on or off", async () => {
     const { default: Page } = await import("../app/privacy/page");
     const html = renderToStaticMarkup(await Page()).replace(/&#x27;/g, "'");
-    expect(html).toContain("never while a membership, your own or your household's, covers you");
-    expect(html).toContain("24 months after your membership ends or after your last sign-in, whichever is later");
-    expect(html).toContain("24 months after it was made or last signed in to, whichever is later");
+    expect(html).toContain("your account while your own membership or a household membership covers you.");
+    for (const date of ["the end of your own membership, including a free year;", "your last sign-in;", "the end of any household membership that covered you."]) expect(html).toContain(`<li>${date}</li>`);
+    expect(html).toContain("we use the date you created your account or last signed in, whichever came later");
     expect(html).not.toContain("membership you paid for (contract). To keep payment records the tax rules require (legal obligation). To keep the site secure (legitimate interests). For an adult");
   });
 });

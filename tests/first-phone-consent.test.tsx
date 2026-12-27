@@ -128,7 +128,7 @@ it.each([
   expect(today).toHaveBeenCalledTimes(2);
 });
 
-it("resets persistence when loading a file and clears temporary answers from the account", async () => {
+it("a loaded file is never saved and leaves the kept answers alone; the account button clears both (A05 J03-9)", async () => {
   const data = browser();
   const plan = assemblePlan(publicFacts, choices);
   vi.mocked(useState).mockReturnValueOnce([plan, vi.fn()]);
@@ -139,9 +139,10 @@ it("resets persistence when loading a file and clears temporary answers from the
   const file = new File([JSON.stringify(replacement)], "answers.json");
   input.props.onChange({ target: { files: [file] } });
   await vi.waitFor(() => expect(readAnswers()).toEqual(replacement));
-  expect(data.size).toBe(0);
+  expect(JSON.parse(data.get(STORAGE_KEY)!)).toEqual({ keep: true, choices });
   BrowserPrivacy().props.children.find((child: React.ReactElement) => child.type === "button").props.onClick();
   expect(readAnswers()).toBeNull();
+  expect(data.size).toBe(0);
 });
 
 it("keeps only an explicit choice, forgets it on withdrawal, and resets for replacements", async () => {

@@ -68,4 +68,34 @@ describe("Change my answers keeps the Keep choice (flow review, 23 Dec)", () => 
     expect(data.has(STORAGE_KEY)).toBe(false);
     expect(browser.readAnswers()).toEqual(after);
   });
+
+  it("saves changes made after loading a file, because the Keep box is still ticked", async () => {
+    const browser = await import("../lib/first-phone/browser");
+    browser.setAnswers(before, true);
+    browser.setTabAnswers(after);
+    expect(browser.besideKept()).toBe("file");
+    await answerAgain({ ...(after as object), apps: [] });
+    expect(JSON.parse(data.get(STORAGE_KEY)!).choices).toMatchObject({ ageBand: "13-14", apps: [] });
+    expect(browser.besideKept()).toBeNull();
+  });
+
+  it("keeps the old kept answers and says so when the browser is full", async () => {
+    const browser = await import("../lib/first-phone/browser");
+    browser.setAnswers(before, true);
+    vi.spyOn(window.localStorage, "setItem").mockImplementation(() => { throw new Error("full"); });
+    await answerAgain(after);
+    expect(browser.readAnswers()).toEqual(after);
+    expect(browser.besideKept()).toBe("unsaved");
+    expect(JSON.parse(data.get(STORAGE_KEY)!).choices).toEqual(before);
+  });
+
+  it("never saves answers whose box was unticked, even when another tab has kept others", async () => {
+    const browser = await import("../lib/first-phone/browser");
+    browser.setAnswers(after);
+    data.set(STORAGE_KEY, JSON.stringify({ keep: true, choices: before }));
+    await answerAgain({ ...(after as object), apps: [] });
+    expect(browser.readAnswers()).toMatchObject({ ageBand: "13-14", apps: [] });
+    expect(JSON.parse(data.get(STORAGE_KEY)!).choices).toEqual(before);
+    expect(browser.besideKept()).toBeNull();
+  });
 });

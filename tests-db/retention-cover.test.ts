@@ -517,19 +517,22 @@ describe("before claiming full retention coverage (Astra, PR 76 round 7)", () =>
     } finally { await rows("select kws_set_access_days(null)"); }
   });
 
-  it("an abandoned sign-up (a sign-in account with no account row) is listed 24 months on and deleted under its own lock", async () => {
+  it("an abandoned sign-up (a sign-in account with no account row) is listed 30 days on and deleted under its own lock", async () => {
     const make = async (madeDaysAgo: number, signedInDaysAgo: number | null) => {
       const subject = randomUUID();
       await rows("insert into auth.users (id, email, created_at, last_sign_in_at) values ($1, $2, $3, $4)",
         [subject, `s-${subject}@example.test`, ago(madeDaysAgo), signedInDaysAgo === null ? null : ago(signedInDaysAgo)]);
       return subject;
     };
-    const old = await make(800, null); const recent = await make(100, null); const usedRecently = await make(900, 30);
+    const old = await make(31, null); const recent = await make(29, null); const usedRecently = await make(900, 29);
+    const askedAgain = await make(100, null);
+    await rows("update auth.users set confirmation_sent_at = $2 where id = $1", [askedAgain, ago(5)]);
     const withAccount = await adult(900, 800);
     const signIns = async () => (await rows<{ auth_subject: string }>("select * from kws_lapsed_signins($1::timestamptz, 500)", [AT()])).map(r => r.auth_subject);
     const found = await signIns();
     expect(found).toContain(old);
     expect(found).not.toContain(recent); expect(found).not.toContain(usedRecently); expect(found).not.toContain(withAccount.subject);
+    expect(found).not.toContain(askedAgain);
     await expect(stack.sql("select kws_erase_signin($1::uuid, $2::timestamptz)", [recent, AT()])).rejects.toThrow(/not_lapsed/);
     // The adult finished signing in after listing: an account row now exists, so nothing is deleted.
     await rows("insert into users (email, auth_subject) values ($1, $2)", [`s-${old}@example.test`, old]);
@@ -538,5 +541,32 @@ describe("before claiming full retention coverage (Astra, PR 76 round 7)", () =>
     await stack.sql("select kws_erase_signin($1::uuid, $2::timestamptz)", [old, AT()]);
     expect(await rows("select 1 from auth.users where id = $1", [old])).toHaveLength(0);
     expect(await rows("select 1 from auth.users where id = $1", [recent])).toHaveLength(1);
+  });
+
+  it("clears finished receipts, unused codes and unlinked grants on time, and nothing else", async () => {
+    const hash = () => randomUUID().replace(/-/g, "") + randomUUID().replace(/-/g, "");
+    const [unfinished, fresh, finished] = [hash(), hash(), hash()];
+    for (const one of [unfinished, fresh, finished]) await rows("insert into kwe_erasure_jobs(receipt_hash, subject) values ($1, $2)", [one, randomUUID()]);
+    await rows("update kwe_erasure_jobs set subject = null, finished_at = $2 where receipt_hash = $1", [finished, ago(2)]);
+    await rows("update kwe_erasure_jobs set subject = null where receipt_hash = $1", [fresh]);
+    const grant = async (columns: string, values: unknown[]) => (await rows<{ id: string }>(
+      `insert into kw_founding_grants(${columns}) values (${values.map((_, i) => `$${i + 1}`).join(", ")}) returning id`, values))[0].id;
+    const unused = await grant("code_hash, expires_at", [hash(), ago(31)]);
+    const waiting = await grant("code_hash, expires_at", [hash(), ago(29)]);
+    const unlinked = await grant("redeemed_at, ends_at", [ago(1200), ago(800)]);
+    const recentlyEnded = await grant("redeemed_at, ends_at", [ago(400), ago(35)]);
+    const linked = await grant("recipient_id, redeemed_at, ends_at", [(await adult(1300, 5)).id, ago(1200), ago(800)]);
+    const [{ done }] = await rows<{ done: Record<string, number> }>("select kws_clear_short_records($1::timestamptz) as done", [AT()]);
+    expect(done).toEqual({ receipts: 1, codes: 1, grants: 1 });
+    const receipts = (await rows<{ receipt_hash: string }>("select receipt_hash from kwe_erasure_jobs")).map(r => r.receipt_hash);
+    expect(receipts).toContain(unfinished); expect(receipts).toContain(fresh); expect(receipts).not.toContain(finished);
+    const grants = (await rows<{ id: string }>("select id from kw_founding_grants")).map(r => r.id);
+    for (const kept of [waiting, recentlyEnded, linked]) expect(grants).toContain(kept);
+    for (const gone of [unused, unlinked]) expect(grants).not.toContain(gone);
+    await expect(rows("select kws_clear_short_records(now() + interval '1 day')")).rejects.toThrow(/cutoff_not_allowed/);
+    for (const role of ["anon", "authenticated"]) {
+      const [r] = await rows<{ ok: boolean }>("select has_function_privilege($1, 'kws_clear_short_records(timestamptz)', 'execute') as ok", [role]);
+      expect(r.ok).toBe(false);
+    }
   });
 });

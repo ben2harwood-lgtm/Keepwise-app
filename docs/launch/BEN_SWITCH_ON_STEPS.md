@@ -26,7 +26,7 @@ Send each answer to the Keepwise coordinator chat. Words in quotes are ready to 
    (`NEXT_PUBLIC_LEGAL_ADDRESS`) in the Cloudflare build settings. Supply both addresses even if they match.
    Check `NEXT_PUBLIC_REGISTERED_IN` (defaults to England and Wales). Set `NEXT_PUBLIC_SUPPORT_EMAIL=hello@keepwise.uk`.
    Ben is the sole support owner, with no deputy yet. Before paid sales, publish staffed hours and time
-   [the five support cases](SUBSCRIPTIONS.md#support-staffed-hours-and-a-demonstrated-deputy-handover) with Ben alone.
+   [the six support cases](SUBSCRIPTIONS.md#support-staffed-hours-and-a-demonstrated-deputy-handover) with Ben alone.
    Keep sales within what Ben can support.
    Enter `NEXT_PUBLIC_ICO_NUMBER` only once registered in the company's name and leave
    `NEXT_PUBLIC_VAT_LINE` blank unless VAT applies. Rebuild after changes. The name, number, registered office,

@@ -51,9 +51,11 @@ export function PurchaseNotes({ surface }: { surface: BuySurface }) {
 // Register-only line for the companion About page (CLM-868, Ben said yes on 19 Dec 2026).
 // FRM SYSTEMS LTD is registered in England and Wales.
 const ico = "Registered with the ICO, reference";
-export function icoRegistration(existing: string) {
+export function icoRegistration(existing: string, legalName: string = company.legalName) {
   const ref = company.icoRef?.trim();
-  if (!ref || !/^Z[A-Z]?\d{6,7}$/.test(ref) || !approved(ico) ||
+  const today = new Date().toISOString().slice(0, 10);
+  // Out of date, the line goes, and the notice returns to Draft with it.
+  if (!ref || today < company.icoFrom || today > company.icoUntil || company.legalName !== legalName.toUpperCase() || !/^Z[A-Z]?\d{6,7}$/.test(ref) || !approved(ico) ||
       (existing !== "to be confirmed" && existing !== ref)) return null;
   return <p><a href={`https://ico.org.uk/ESDWebPages/Entry/${ref}`} rel="noopener noreferrer">{ico} {ref}</a></p>;
 }

@@ -27,7 +27,7 @@ real PostgreSQL 18.6 and a stand-in for the hosted sign-in and data service (`sc
 20. `supabase/migrations/kwn_ack.sql` (cancellation, end-now and refund acknowledgements, before deploying the membership route and notices job)
 21. `supabase/migrations/kwsync_leave_everywhere.sql` (sync: "Leave on all my browsers" works even after this browser was removed; apply after file 13 and before file 23)
 22. `supabase/migrations/kwn_renewal_support.sql` (unresolved reminder counts for support, before running the daily notices job)
-23. `supabase/migrations/kws_retention_followup.sql` (apply after files 15, 17 and 21 to lock households, cover and devices in order when leaving. Each real retention run records `MEMBERSHIP_ACCESS_DAYS` for legacy cover and deletes abandoned sign-ups after 24 months)
+23. `supabase/migrations/kws_retention_followup.sql` (apply after files 15, 17 and 21 to lock households, cover and devices in order when leaving. Each real retention run records `MEMBERSHIP_ACCESS_DAYS` for legacy cover and deletes abandoned sign-ups. File 40 sets that to 30 days)
 24. `supabase/migrations/kwn_cancellation.sql` (after file 20, before deploying the membership and notices routes). Rehearse the [cancellation job and support procedure](../notices/NOTICES.md#cancellations) before live charging.
 25. `supabase/migrations/kwn_cancellation_dates.sql` (apply before the G3 checkout webhook, account and notices code. Include `email.sent` in the signed webhook events.)
 26. `supabase/migrations/kws_gift.sql` (after the retention and cancellation changes, before the final plan binding. Gift checkout stays closed.)
@@ -44,6 +44,7 @@ real PostgreSQL 18.6 and a stand-in for the hosted sign-in and data service (`sc
 37. `supabase/migrations/kws_rejoin.sql` (after file 36, before deploying the code that calls `kws_can_rejoin`: an adult whose membership is over can buy again with the same account)
 38. `supabase/migrations/kws_gift_email.sql` (after file 37, before deploying the code that calls `kwn_due_gift_confirmations`: gift buyers get their confirmation by email)
 39. `supabase/migrations/kws_gift_refund.sql` (after file 38, before deploying the code that calls `kws_gift_refund_work` and `kws_retire_unstarted`: a cancelled gift gets an emailed record, a failed gift refund is retried, and a checkout that never reached Stripe can be started again)
+40. `supabase/migrations/kws_short_retention.sql` (after file 39, before sign-in opens. The daily retention job then removes unused sign-in records after 30 days, finished deletion receipts after 24 hours, unused invitation codes 30 days after they expire, and free-year records with no account 24 months after the year ended)
 
 - Set a separate random server-only `ERASURE_RECEIPT_SECRET` of at least 32 characters for the site. Never reuse the service role key. Missing or short values prevent new self-service deletion requests. Scheduled retention generates a random receipt per job and retries provider deletion by stored hash, independently of the site's signing key.
 - Before offering scheduled deletion, rehearse the notices and retention jobs with test data, including cancellation recovery, a late terminal webhook and withdrawal. The existing retention run consumes due requests only after provider cancellation. Run it frequently enough for period-end requests. A dry run only lists candidates. R0 middleware blocks operations routes. Arrange a separate authorised job host for rollback, or reconcile outstanding requests before rollback and resume the jobs before reopening. Confirm that no provider checkout can complete before using explicit `BILLING_MODE=off` to retire unpaid intents on erasure.
@@ -108,11 +109,11 @@ The email must link to that address with two things added, exactly:
 | `NEXT_PUBLIC_REGISTERED_IN` | Place of registration. Defaults to England and Wales. |
 | `NEXT_PUBLIC_REGISTERED_OFFICE` | Required registered office address, even when the trading address is the same. |
 | `NEXT_PUBLIC_LEGAL_ADDRESS` | Required trading address for correspondence and cancellations. |
-| `NEXT_PUBLIC_ICO_NUMBER` | ICO registration number in the company's name. The privacy notice stays in draft without it. |
+| `NEXT_PUBLIC_ICO_NUMBER` | Leave unset, or the same reference as `lib/company.ts`. A different one hides the ICO line and keeps the notice in draft. |
 | `NEXT_PUBLIC_VAT_LINE` | Optional VAT wording; omitted when empty. |
 | `NEXT_PUBLIC_HOSTING_PROVIDER` | Privacy notice hosting name; defaults to Cloudflare (Ben's choice); set it only to override. |
-| `NEXT_PUBLIC_DATA_PROVIDER` | Privacy notice database/sign-in name; defaults to our database and sign-in provider. |
-| `NEXT_PUBLIC_EMAIL_SENDER` | Privacy notice sender name; defaults to our email sender. |
+| `NEXT_PUBLIC_DATA_PROVIDER` | Privacy notice database/sign-in name. Must be `Supabase`, the company checked in `lib/privacy-verification.ts`, or the notice stays in draft. |
+| `NEXT_PUBLIC_EMAIL_SENDER` | Privacy notice sender name. Must be `Resend`, for the same reason. |
 | `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` | Page-count analytics; disabled while /api/events is outside the launch list. |
 | `LAUNCH_ALL` | `1` switches the off-list pages back on. Leave unset. |
 | `LIBRARY_PREVIEW` | `1` opens the members' pages without payment, outside production only (never on a hosted build). Leave unset. |
