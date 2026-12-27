@@ -9,7 +9,7 @@ import { DISCLOSURE_FIRST, DISCLOSURE_SAY, DISCLOSURE_STEPS } from "./help";
 export { DISCLOSURE_SAY };
 
 /** The line that opens the player's and the paper's start panel, before anything else. */
-export const START_LINE = "If anyone is in immediate danger or someone is threatening violence, call 999 now. If something real comes up, stop the practice. Children and young people under 19 can call Childline free, any time, on 0800 1111.";
+export const START_LINE = "If anyone is in immediate danger or someone is threatening violence, call 999 now. If something real comes up, stop the practice. Children and young people under 19 can call Childline free, any time, on 0800 1111. If you can’t tell the adult with you, tell another one, like a teacher.";
 
 export function StartLine() {
   return <p><strong>{START_LINE}</strong> <a href="/emergency">See what to do next</a>.</p>;

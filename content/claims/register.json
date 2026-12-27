@@ -46380,7 +46380,7 @@
         "Youngest player’s age?",
         "Fictional practice. No call or message is sent. Read together or silently. You can point instead of speaking and stop without saying why.",
         "Sample on paper",
-        "If anyone is in immediate danger or someone is threatening violence, call 999 now. If something real comes up, stop the practice. Children and young people under 19 can call Childline free, any time, on 0800 1111.",
+        "If anyone is in immediate danger or someone is threatening violence, call 999 now. If something real comes up, stop the practice. Children and young people under 19 can call Childline free, any time, on 0800 1111. If you can’t tell the adult with you, tell another one, like a teacher.",
         "See what to do next",
         "Let the youngest player choose first, then talk it through together. You can switch routes, but switching starts this session again.",
         "Before you start:",
@@ -46388,12 +46388,13 @@
         "If a child tells you something worrying",
         "If anyone is in immediate danger or someone is threatening violence, call 999 now. Call 999 now if there may have been an overdose or serious self-injury, or if you can’t keep them from harm.",
         "If you can keep them from harm for now, stay with them and get urgent advice today. For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000.",
-        "Stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.”",
+        "Stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing. If someone has hurt you, it isn’t your fault.”",
         "Let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger. Don’t investigate or confront anyone, and don’t promise to keep it secret. Tell them who you’ll tell and what happens next.",
         "Don’t open, view, ask to see, save, screenshot, copy, download or forward any pictures or videos.",
         "If they’re frightened of you, or of someone at home or school, help them reach another adult they trust, or Childline. Don’t tell the person they fear.",
         "If a child may be unsafe, don’t wait for a helpline to open. Call the police on 101, or contact children’s social services where the child lives. In Scotland, that’s the council’s social work service. In Northern Ireland, that’s the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times.",
         "Children and young people under 19 can call Childline free, any time, on 0800 1111.",
+        "If the person telling you is 18 or over, they can still call Childline until they turn 19. If it isn’t an emergency, help them call the police on 101 or contact the council’s adult social care team. In Scotland, that’s the council’s social work service. In Northern Ireland, that’s the Adult Protection Gateway Service at the local Health and Social Care Trust. Don’t involve anyone who may be harming them.",
         "Afterwards, write down what they said, in their words, and when. Keep the note where the person you’re worried about can’t find it: not on a shared device or account, and not on the family sheet.",
         "If anyone is in immediate danger or someone is threatening violence, call 999 now. For police help that isn’t an emergency, call 101.",
         "If you’re worried, tell an adult you trust. If they can’t help, or the worry is about the adult with you, tell another adult you trust. If you’re under 19, you can call Childline free, any time, on 0800 1111 or contact Childline online at childline.org.uk. If someone checks your phone or browser, you can ask a trusted person to use another device, or speak to them in person.",
@@ -46659,6 +46660,19 @@
             "adults"
           ],
           "review": "docs/reviews/course-fix-y-2026-12-27-f.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-27"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "8-11",
+            "12-14",
+            "15-18",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-27-h.md",
           "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
           "author": "Claude writer (course thread)",
           "on": "2026-12-27"

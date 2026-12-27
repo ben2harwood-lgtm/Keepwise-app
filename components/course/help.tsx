@@ -75,7 +75,7 @@ export const HELP_NOW: readonly string[] = [...HELP_URGENT, ...HELP_SECTIONS.fla
 export const PRETEND_NUMBERS = "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, you can dial 159 yourself if your bank and phone provider take part. Otherwise, use the number on your card or statement. Your phone provider sets the call charge. 159 will never call you.";
 
 /** What the adult says and does if a child tells them something worrying (NSPCC guidance on responding to a disclosure). */
-export const DISCLOSURE_SAY = "Thank you for telling me. I’m listening. You did the right thing.";
+export const DISCLOSURE_SAY = "Thank you for telling me. I’m listening. You did the right thing. If someone has hurt you, it isn’t your fault.";
 /** The lines before the spoken words: 999 first (shared script, course/drafts/disclosure-script-2026-12-27.md). */
 export const DISCLOSURE_FIRST = [
   "If anyone is in immediate danger or someone is threatening violence, call 999 now. Call 999 now if there may have been an overdose or serious self-injury, or if you can’t keep them from harm.",
@@ -88,6 +88,7 @@ export const DISCLOSURE_STEPS = [
   "If a child may be unsafe, don’t wait for a helpline to open. Call the police on 101, or contact children’s social services where the child lives. In Scotland, that’s the council’s social work service. In Northern Ireland, that’s the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times.",
   "For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
   "Children and young people under 19 can call Childline free, any time, on 0800 1111.",
+  "If the person telling you is 18 or over, they can still call Childline until they turn 19. If it isn’t an emergency, help them call the police on 101 or contact the council’s adult social care team. In Scotland, that’s the council’s social work service. In Northern Ireland, that’s the Adult Protection Gateway Service at the local Health and Social Care Trust. Don’t involve anyone who may be harming them.",
   "Afterwards, write down what they said, in their words, and when. Keep the note where the person you’re worried about can’t find it: not on a shared device or account, and not on the family sheet.",
 ] as const;
 

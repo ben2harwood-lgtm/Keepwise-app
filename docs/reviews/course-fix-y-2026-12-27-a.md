@@ -6,7 +6,6 @@ Date: 2026-12-27
 
 Restated on 22 December 2026 by the course writer from the reviewer's own record, with the claim that holds each line in place of the reviewer's line label. The verdicts and the words are the reviewer's, unchanged. A line held by more than one claim appears once for each.
 
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: If anyone is in immediate danger or someone is threatening violence, call 999 now. If something real comes up, stop the practice. Children and young people under 19 can call Childline free, any time, on 0800 1111.
 - CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Let the youngest player choose first, then talk it through together. You can switch routes, but switching starts this session again.
 - CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: If a child tells you something worrying
 - CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: If anyone is in immediate danger or someone is threatening violence, call 999 now. Call 999 now if there may have been an overdose or serious self-injury, or if you can’t keep them from harm.

@@ -3,7 +3,7 @@
  "note": "Full rendered course copy for CLM-232, kept out of register.json so it is not bundled into the worker. Checked by tests/course/publication.test.ts.",
  "courseCopy": [
   {
-   "fingerprint": "2cafebc95e2c02dbdddf199e483c32e6bd88ef220c7634c7c88094ca0b0a3350",
+   "fingerprint": "9249aa31e11095ef1dca461b0e5b725f3e272e6809f5239876594966346e47cc",
    "surfaces": [
     "/course/the-voice-and-the-ask",
     "/course/the-voice-and-the-ask/paper"
@@ -819,7 +819,7 @@
     "Fictional practice. No call or message is sent. Read together or silently. You can point instead of speaking and stop without saying why.",
     "Short practice round",
     "Sample on paper",
-    "If anyone is in immediate danger or someone is threatening violence, call 999 now. If something real comes up, stop the practice. Children and young people under 19 can call Childline free, any time, on 0800 1111.",
+    "If anyone is in immediate danger or someone is threatening violence, call 999 now. If something real comes up, stop the practice. Children and young people under 19 can call Childline free, any time, on 0800 1111. If you can’t tell the adult with you, tell another one, like a teacher.",
     "See what to do next",
     ".",
     "Let the youngest player choose first, then talk it through together. You can switch routes, but switching starts this session again.",
@@ -828,13 +828,14 @@
     "If a child tells you something worrying",
     "If anyone is in immediate danger or someone is threatening violence, call 999 now. Call 999 now if there may have been an overdose or serious self-injury, or if you can’t keep them from harm.",
     "If you can keep them from harm for now, stay with them and get urgent advice today. For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000.",
-    "Stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.”",
+    "Stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing. If someone has hurt you, it isn’t your fault.”",
     "Let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger. Don’t investigate or confront anyone, and don’t promise to keep it secret. Tell them who you’ll tell and what happens next.",
     "Don’t open, view, ask to see, save, screenshot, copy, download or forward any pictures or videos.",
     "If they’re frightened of you, or of someone at home or school, help them reach another adult they trust, or Childline. Don’t tell the person they fear.",
     "If a child may be unsafe, don’t wait for a helpline to open. Call the police on 101, or contact children’s social services where the child lives. In Scotland, that’s the council’s social work service. In Northern Ireland, that’s the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times.",
     "For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
     "Children and young people under 19 can call Childline free, any time, on 0800 1111.",
+    "If the person telling you is 18 or over, they can still call Childline until they turn 19. If it isn’t an emergency, help them call the police on 101 or contact the council’s adult social care team. In Scotland, that’s the council’s social work service. In Northern Ireland, that’s the Adult Protection Gateway Service at the local Health and Social Care Trust. Don’t involve anyone who may be harming them.",
     "Afterwards, write down what they said, in their words, and when. Keep the note where the person you’re worried about can’t find it: not on a shared device or account, and not on the family sheet.",
     "If anyone is in immediate danger or someone is threatening violence, call 999 now. For police help that isn’t an emergency, call 101.",
     "If you’re worried, tell an adult you trust. If they can’t help, or the worry is about the adult with you, tell another adult you trust. If you’re under 19, you can call Childline free, any time, on 0800 1111 or contact Childline online at childline.org.uk. If someone checks your phone or browser, you can ask a trusted person to use another device, or speak to them in person.",
@@ -1002,7 +1003,7 @@
     "· Try the saved number. No answer, or someone else may have the phone? Ask another trusted person. Don’t pay while checking.",
     "· A reply goes back to the same sender. Which number do you already have for him?"
    ],
-   "coreFingerprint": "debef13030c6992dd078207412405e8aed524f025df7e72260a7706226385069",
+   "coreFingerprint": "405a4d2d87ed12cddb8fbc7faffdc3fb3d9f89e11c8b47579ff9953cf9987538",
    "coreOnly": [
     {
      "route": "together",
@@ -1048,7 +1049,7 @@
    ]
   },
   {
-   "fingerprint": "fbdad1fd4a8308573edd9999ae9e218885c317b0e425b93a1c5acfc6c25ca0ea",
+   "fingerprint": "a5dbb60c8a5f2df17241fd476eb2a1e43d179351d5d8bc026f23d244fe5809f2",
    "surfaces": [
     "/course/ai-writes-it-doesnt-know",
     "/course/ai-writes-it-doesnt-know/paper"
@@ -2018,7 +2019,7 @@
     "Pick the route that fits the youngest person taking part. You can switch routes. Switching starts this session again and clears this round’s answers. Finished sessions stay marked.",
     "Fictional practice. No call or message is sent. Read together or silently. You can point instead of speaking and stop without saying why.",
     "Start part two",
-    "If anyone is in immediate danger or someone is threatening violence, call 999 now. If something real comes up, stop the practice. Children and young people under 19 can call Childline free, any time, on 0800 1111.",
+    "If anyone is in immediate danger or someone is threatening violence, call 999 now. If something real comes up, stop the practice. Children and young people under 19 can call Childline free, any time, on 0800 1111. If you can’t tell the adult with you, tell another one, like a teacher.",
     "See what to do next",
     ".",
     "Before you start:",
@@ -2026,13 +2027,14 @@
     "If a child tells you something worrying",
     "If anyone is in immediate danger or someone is threatening violence, call 999 now. Call 999 now if there may have been an overdose or serious self-injury, or if you can’t keep them from harm.",
     "If you can keep them from harm for now, stay with them and get urgent advice today. For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000.",
-    "Stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.”",
+    "Stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing. If someone has hurt you, it isn’t your fault.”",
     "Let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger. Don’t investigate or confront anyone, and don’t promise to keep it secret. Tell them who you’ll tell and what happens next.",
     "Don’t open, view, ask to see, save, screenshot, copy, download or forward any pictures or videos.",
     "If they’re frightened of you, or of someone at home or school, help them reach another adult they trust, or Childline. Don’t tell the person they fear.",
     "If a child may be unsafe, don’t wait for a helpline to open. Call the police on 101, or contact children’s social services where the child lives. In Scotland, that’s the council’s social work service. In Northern Ireland, that’s the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times.",
     "For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
     "Children and young people under 19 can call Childline free, any time, on 0800 1111.",
+    "If the person telling you is 18 or over, they can still call Childline until they turn 19. If it isn’t an emergency, help them call the police on 101 or contact the council’s adult social care team. In Scotland, that’s the council’s social work service. In Northern Ireland, that’s the Adult Protection Gateway Service at the local Health and Social Care Trust. Don’t involve anyone who may be harming them.",
     "Afterwards, write down what they said, in their words, and when. Keep the note where the person you’re worried about can’t find it: not on a shared device or account, and not on the family sheet.",
     "If anyone is in immediate danger or someone is threatening violence, call 999 now. For police help that isn’t an emergency, call 101.",
     "If you’re worried, tell an adult you trust. If they can’t help, or the worry is about the adult with you, tell another adult you trust. If you’re under 19, you can call Childline free, any time, on 0800 1111 or contact Childline online at childline.org.uk. If someone checks your phone or browser, you can ask a trusted person to use another device, or speak to them in person.",
@@ -2179,7 +2181,7 @@
     "· It may just say yes. Where could you see the guide’s own page?",
     "· Naming a guide isn’t the guide’s words. Can you find the page?"
    ],
-   "coreFingerprint": "2fd2491f7dd93ab1cef14ad385b50a7f219a1346586f98fd5fc8a932fd02a785",
+   "coreFingerprint": "74ed3cd77fb08bac26cbc121e7bb5bf8130e350946bd67fd588b8249427e1265",
    "coreOnly": [
     {
      "route": "together",
@@ -2218,7 +2220,7 @@
    ]
   },
   {
-   "fingerprint": "613d26aecd80a8da02761276e5723d02154011adefabc3b28e442689368bb519",
+   "fingerprint": "9cf62e13b3feba362de823c537dbc99e1f9e37109b96bf385ae90ba71c710867",
    "surfaces": [
     "/course/a-source-can-exist",
     "/course/a-source-can-exist/paper"
@@ -3196,7 +3198,7 @@
     "Pick the route that fits the youngest person taking part. You can switch routes. Switching starts this session again and clears this round’s answers. Finished sessions stay marked.",
     "Fictional practice. No call or message is sent. Read together or silently. You can point instead of speaking and stop without saying why.",
     "Start part two",
-    "If anyone is in immediate danger or someone is threatening violence, call 999 now. If something real comes up, stop the practice. Children and young people under 19 can call Childline free, any time, on 0800 1111.",
+    "If anyone is in immediate danger or someone is threatening violence, call 999 now. If something real comes up, stop the practice. Children and young people under 19 can call Childline free, any time, on 0800 1111. If you can’t tell the adult with you, tell another one, like a teacher.",
     "See what to do next",
     ".",
     "Before you start:",
@@ -3204,13 +3206,14 @@
     "If a child tells you something worrying",
     "If anyone is in immediate danger or someone is threatening violence, call 999 now. Call 999 now if there may have been an overdose or serious self-injury, or if you can’t keep them from harm.",
     "If you can keep them from harm for now, stay with them and get urgent advice today. For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000.",
-    "Stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.”",
+    "Stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing. If someone has hurt you, it isn’t your fault.”",
     "Let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger. Don’t investigate or confront anyone, and don’t promise to keep it secret. Tell them who you’ll tell and what happens next.",
     "Don’t open, view, ask to see, save, screenshot, copy, download or forward any pictures or videos.",
     "If they’re frightened of you, or of someone at home or school, help them reach another adult they trust, or Childline. Don’t tell the person they fear.",
     "If a child may be unsafe, don’t wait for a helpline to open. Call the police on 101, or contact children’s social services where the child lives. In Scotland, that’s the council’s social work service. In Northern Ireland, that’s the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times.",
     "For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
     "Children and young people under 19 can call Childline free, any time, on 0800 1111.",
+    "If the person telling you is 18 or over, they can still call Childline until they turn 19. If it isn’t an emergency, help them call the police on 101 or contact the council’s adult social care team. In Scotland, that’s the council’s social work service. In Northern Ireland, that’s the Adult Protection Gateway Service at the local Health and Social Care Trust. Don’t involve anyone who may be harming them.",
     "Afterwards, write down what they said, in their words, and when. Keep the note where the person you’re worried about can’t find it: not on a shared device or account, and not on the family sheet.",
     "If anyone is in immediate danger or someone is threatening violence, call 999 now. For police help that isn’t an emergency, call 101.",
     "If you’re worried, tell an adult you trust. If they can’t help, or the worry is about the adult with you, tell another adult you trust. If you’re under 19, you can call Childline free, any time, on 0800 1111 or contact Childline online at childline.org.uk. If someone checks your phone or browser, you can ask a trusted person to use another device, or speak to them in person.",
@@ -3384,7 +3387,7 @@
     "· A link isn’t the words. What do the swap’s own rules say?",
     "· The rules say ‘one free plant for each plant you bring’. Tell people that, or nothing."
    ],
-   "coreFingerprint": "a8bb37f35990f205944a553cbc39c594644412513bf854fb40d505810eded5fc",
+   "coreFingerprint": "8e4d2038e7ad2079447866d75d752ce80c5ddaf2bc67d5c439ed3526d963c8e0",
    "coreOnly": [
     {
      "route": "together",
@@ -3423,7 +3426,7 @@
    ]
   },
   {
-   "fingerprint": "56bbd90133cd432ecafaf450bf0d9ccfc25a521eb21c7ffcc9448497cfc036c1",
+   "fingerprint": "3a0d553d1fc839728b215fa997e4f2fcc47e935237915cbeb7e224f4fe131cd5",
    "surfaces": [
     "/course/what-never-goes-in",
     "/course/what-never-goes-in/paper"
@@ -4295,7 +4298,7 @@
     "Pick the route that fits the youngest person taking part. You can switch routes. Switching starts this session again and clears this round’s answers. Finished sessions stay marked.",
     "Fictional practice. No call or message is sent. Read together or silently. You can point instead of speaking and stop without saying why.",
     "Start part two",
-    "If anyone is in immediate danger or someone is threatening violence, call 999 now. If something real comes up, stop the practice. Children and young people under 19 can call Childline free, any time, on 0800 1111.",
+    "If anyone is in immediate danger or someone is threatening violence, call 999 now. If something real comes up, stop the practice. Children and young people under 19 can call Childline free, any time, on 0800 1111. If you can’t tell the adult with you, tell another one, like a teacher.",
     "See what to do next",
     ".",
     "Before you start:",
@@ -4303,13 +4306,14 @@
     "If a child tells you something worrying",
     "If anyone is in immediate danger or someone is threatening violence, call 999 now. Call 999 now if there may have been an overdose or serious self-injury, or if you can’t keep them from harm.",
     "If you can keep them from harm for now, stay with them and get urgent advice today. For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000.",
-    "Stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.”",
+    "Stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing. If someone has hurt you, it isn’t your fault.”",
     "Let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger. Don’t investigate or confront anyone, and don’t promise to keep it secret. Tell them who you’ll tell and what happens next.",
     "Don’t open, view, ask to see, save, screenshot, copy, download or forward any pictures or videos.",
     "If they’re frightened of you, or of someone at home or school, help them reach another adult they trust, or Childline. Don’t tell the person they fear.",
     "If a child may be unsafe, don’t wait for a helpline to open. Call the police on 101, or contact children’s social services where the child lives. In Scotland, that’s the council’s social work service. In Northern Ireland, that’s the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times.",
     "For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
     "Children and young people under 19 can call Childline free, any time, on 0800 1111.",
+    "If the person telling you is 18 or over, they can still call Childline until they turn 19. If it isn’t an emergency, help them call the police on 101 or contact the council’s adult social care team. In Scotland, that’s the council’s social work service. In Northern Ireland, that’s the Adult Protection Gateway Service at the local Health and Social Care Trust. Don’t involve anyone who may be harming them.",
     "Afterwards, write down what they said, in their words, and when. Keep the note where the person you’re worried about can’t find it: not on a shared device or account, and not on the family sheet.",
     "If anyone is in immediate danger or someone is threatening violence, call 999 now. For police help that isn’t an emergency, call 101.",
     "If you’re worried, tell an adult you trust. If they can’t help, or the worry is about the adult with you, tell another adult you trust. If you’re under 19, you can call Childline free, any time, on 0800 1111 or contact Childline online at childline.org.uk. If someone checks your phone or browser, you can ask a trusted person to use another device, or speak to them in person.",
@@ -4449,7 +4453,7 @@
     "· A bedroom photo can still show private things. What could stand in for it?",
     "· The story still works, and nothing private goes in."
    ],
-   "coreFingerprint": "5285d3502c68e804a52e2c3d007a1d8b40b27e73b9fdf98c6f617503e43e6a02",
+   "coreFingerprint": "71fe781d61a77bd58cf15137f70314409029ff8ae1043aeafc6fb516a82620e0",
    "coreOnly": [
     {
      "route": "together",
@@ -4488,7 +4492,7 @@
    ]
   },
   {
-   "fingerprint": "93328f872305ecd0c6184bb62793b99ee2c92bba9de2c16d855f17781992a361",
+   "fingerprint": "1e750b4c3ca794c04e65b8c4bf2cff543b02ad9cf294cb8803fde63238c77cc9",
    "surfaces": [
     "/course/ai-and-schoolwork",
     "/course/ai-and-schoolwork/paper"
@@ -5339,7 +5343,7 @@
     "Pick the route that fits the youngest person taking part. You can switch routes. Switching starts this session again and clears this round’s answers. Finished sessions stay marked.",
     "Fictional practice. No call or message is sent. Read together or silently. You can point instead of speaking and stop without saying why.",
     "Start part two",
-    "If anyone is in immediate danger or someone is threatening violence, call 999 now. If something real comes up, stop the practice. Children and young people under 19 can call Childline free, any time, on 0800 1111.",
+    "If anyone is in immediate danger or someone is threatening violence, call 999 now. If something real comes up, stop the practice. Children and young people under 19 can call Childline free, any time, on 0800 1111. If you can’t tell the adult with you, tell another one, like a teacher.",
     "See what to do next",
     ".",
     "Before you start:",
@@ -5347,13 +5351,14 @@
     "If a child tells you something worrying",
     "If anyone is in immediate danger or someone is threatening violence, call 999 now. Call 999 now if there may have been an overdose or serious self-injury, or if you can’t keep them from harm.",
     "If you can keep them from harm for now, stay with them and get urgent advice today. For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000.",
-    "Stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.”",
+    "Stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing. If someone has hurt you, it isn’t your fault.”",
     "Let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger. Don’t investigate or confront anyone, and don’t promise to keep it secret. Tell them who you’ll tell and what happens next.",
     "Don’t open, view, ask to see, save, screenshot, copy, download or forward any pictures or videos.",
     "If they’re frightened of you, or of someone at home or school, help them reach another adult they trust, or Childline. Don’t tell the person they fear.",
     "If a child may be unsafe, don’t wait for a helpline to open. Call the police on 101, or contact children’s social services where the child lives. In Scotland, that’s the council’s social work service. In Northern Ireland, that’s the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times.",
     "For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
     "Children and young people under 19 can call Childline free, any time, on 0800 1111.",
+    "If the person telling you is 18 or over, they can still call Childline until they turn 19. If it isn’t an emergency, help them call the police on 101 or contact the council’s adult social care team. In Scotland, that’s the council’s social work service. In Northern Ireland, that’s the Adult Protection Gateway Service at the local Health and Social Care Trust. Don’t involve anyone who may be harming them.",
     "Afterwards, write down what they said, in their words, and when. Keep the note where the person you’re worried about can’t find it: not on a shared device or account, and not on the family sheet.",
     "If anyone is in immediate danger or someone is threatening violence, call 999 now. For police help that isn’t an emergency, call 101.",
     "If you’re worried, tell an adult you trust. If they can’t help, or the worry is about the adult with you, tell another adult you trust. If you’re under 19, you can call Childline free, any time, on 0800 1111 or contact Childline online at childline.org.uk. If someone checks your phone or browser, you can ask a trusted person to use another device, or speak to them in person.",
@@ -5487,7 +5492,7 @@
     "· That could break the rule for this task. Who sets the rule?",
     "· Changed words are still AI work handed in as yours. What does the teacher allow for this task?"
    ],
-   "coreFingerprint": "faa0ff3078464dde5cda8ca763f4731177687e366dd6d4133270aeffa09a1cdb",
+   "coreFingerprint": "e90864f46ef21aa493e76f5187a1df48cf0e00b08c5f0d3a26d3812c026bd810",
    "coreOnly": [
     {
      "route": "together",
@@ -5526,7 +5531,7 @@
    ]
   },
   {
-   "fingerprint": "3db63bd66a74f73c23233cda0c263a0ea8e316af840626a682ead1dd83ea3f72",
+   "fingerprint": "e68dfd2ee14ecacb1109bffb124b4a00982aae273b91dc17c12dce17c2360ad4",
    "surfaces": [
     "/course/real-changed-or-cant-tell-yet",
     "/course/real-changed-or-cant-tell-yet/paper"
@@ -6527,7 +6532,7 @@
     "Pick the route that fits the youngest person taking part. You can switch routes. Switching starts this session again and clears this round’s answers. Finished sessions stay marked.",
     "Fictional practice. No call or message is sent. Read together or silently. You can point instead of speaking and stop without saying why.",
     "Start part two",
-    "If anyone is in immediate danger or someone is threatening violence, call 999 now. If something real comes up, stop the practice. Children and young people under 19 can call Childline free, any time, on 0800 1111.",
+    "If anyone is in immediate danger or someone is threatening violence, call 999 now. If something real comes up, stop the practice. Children and young people under 19 can call Childline free, any time, on 0800 1111. If you can’t tell the adult with you, tell another one, like a teacher.",
     "See what to do next",
     ".",
     "Before you start:",
@@ -6535,13 +6540,14 @@
     "If a child tells you something worrying",
     "If anyone is in immediate danger or someone is threatening violence, call 999 now. Call 999 now if there may have been an overdose or serious self-injury, or if you can’t keep them from harm.",
     "If you can keep them from harm for now, stay with them and get urgent advice today. For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000.",
-    "Stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.”",
+    "Stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing. If someone has hurt you, it isn’t your fault.”",
     "Let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger. Don’t investigate or confront anyone, and don’t promise to keep it secret. Tell them who you’ll tell and what happens next.",
     "Don’t open, view, ask to see, save, screenshot, copy, download or forward any pictures or videos.",
     "If they’re frightened of you, or of someone at home or school, help them reach another adult they trust, or Childline. Don’t tell the person they fear.",
     "If a child may be unsafe, don’t wait for a helpline to open. Call the police on 101, or contact children’s social services where the child lives. In Scotland, that’s the council’s social work service. In Northern Ireland, that’s the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times.",
     "For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
     "Children and young people under 19 can call Childline free, any time, on 0800 1111.",
+    "If the person telling you is 18 or over, they can still call Childline until they turn 19. If it isn’t an emergency, help them call the police on 101 or contact the council’s adult social care team. In Scotland, that’s the council’s social work service. In Northern Ireland, that’s the Adult Protection Gateway Service at the local Health and Social Care Trust. Don’t involve anyone who may be harming them.",
     "Afterwards, write down what they said, in their words, and when. Keep the note where the person you’re worried about can’t find it: not on a shared device or account, and not on the family sheet.",
     "If anyone is in immediate danger or someone is threatening violence, call 999 now. For police help that isn’t an emergency, call 101.",
     "If you’re worried, tell an adult you trust. If they can’t help, or the worry is about the adult with you, tell another adult you trust. If you’re under 19, you can call Childline free, any time, on 0800 1111 or contact Childline online at childline.org.uk. If someone checks your phone or browser, you can ask a trusted person to use another device, or speak to them in person.",
@@ -6710,7 +6716,7 @@
     "· Use only this pretend case. Don’t search online, upload a picture or contact anyone. The prepared clue shows the same photo in another town two years ago. Don’t pass it on as today’s.",
     "· Possible isn’t the same as here and today. Where else could you look?"
    ],
-   "coreFingerprint": "27949ad0492a6df5614a8bf4bfc9807d1e1519e7b83db17d80e9c5655cb08506",
+   "coreFingerprint": "bd28ed3d86186e453914a07c4a99b3c838eb2369de67aac891f7bc476df1f499",
    "coreOnly": [
     {
      "route": "together",
@@ -6749,7 +6755,7 @@
    ]
   },
   {
-   "fingerprint": "d1051f5a1da4f7ccc0bc18c78a858c3e22f849bcd15c8095fd12e187f7da6ee6",
+   "fingerprint": "1960840f4e86008847c5b570428369751840d06e04b2e802aa4b94aefc69c73b",
    "surfaces": [
     "/course/who-posted-it-first",
     "/course/who-posted-it-first/paper"
@@ -7809,7 +7815,7 @@
     "Pick the route that fits the youngest person taking part. You can switch routes. Switching starts this session again and clears this round’s answers. Finished sessions stay marked.",
     "Fictional practice. No call or message is sent. Read together or silently. You can point instead of speaking and stop without saying why.",
     "Start part two",
-    "If anyone is in immediate danger or someone is threatening violence, call 999 now. If something real comes up, stop the practice. Children and young people under 19 can call Childline free, any time, on 0800 1111.",
+    "If anyone is in immediate danger or someone is threatening violence, call 999 now. If something real comes up, stop the practice. Children and young people under 19 can call Childline free, any time, on 0800 1111. If you can’t tell the adult with you, tell another one, like a teacher.",
     "See what to do next",
     ".",
     "Before you start:",
@@ -7817,13 +7823,14 @@
     "If a child tells you something worrying",
     "If anyone is in immediate danger or someone is threatening violence, call 999 now. Call 999 now if there may have been an overdose or serious self-injury, or if you can’t keep them from harm.",
     "If you can keep them from harm for now, stay with them and get urgent advice today. For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000.",
-    "Stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.”",
+    "Stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing. If someone has hurt you, it isn’t your fault.”",
     "Let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger. Don’t investigate or confront anyone, and don’t promise to keep it secret. Tell them who you’ll tell and what happens next.",
     "Don’t open, view, ask to see, save, screenshot, copy, download or forward any pictures or videos.",
     "If they’re frightened of you, or of someone at home or school, help them reach another adult they trust, or Childline. Don’t tell the person they fear.",
     "If a child may be unsafe, don’t wait for a helpline to open. Call the police on 101, or contact children’s social services where the child lives. In Scotland, that’s the council’s social work service. In Northern Ireland, that’s the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times.",
     "For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
     "Children and young people under 19 can call Childline free, any time, on 0800 1111.",
+    "If the person telling you is 18 or over, they can still call Childline until they turn 19. If it isn’t an emergency, help them call the police on 101 or contact the council’s adult social care team. In Scotland, that’s the council’s social work service. In Northern Ireland, that’s the Adult Protection Gateway Service at the local Health and Social Care Trust. Don’t involve anyone who may be harming them.",
     "Afterwards, write down what they said, in their words, and when. Keep the note where the person you’re worried about can’t find it: not on a shared device or account, and not on the family sheet.",
     "If anyone is in immediate danger or someone is threatening violence, call 999 now. For police help that isn’t an emergency, call 101.",
     "If you’re worried, tell an adult you trust. If they can’t help, or the worry is about the adult with you, tell another adult you trust. If you’re under 19, you can call Childline free, any time, on 0800 1111 or contact Childline online at childline.org.uk. If someone checks your phone or browser, you can ask a trusted person to use another device, or speak to them in person.",
@@ -7981,7 +7988,7 @@
     "· The clip might be old. When did it first appear?",
     "· Someone may know, but who posted it first?"
    ],
-   "coreFingerprint": "a9e4bd985a2ffd8b89111d10d46500dc766b33863300359243ee22c8ac7e6a46",
+   "coreFingerprint": "ef0ea7b159be150357b45b6a9caee4b38b9397b608cdbdc53ba67b3e9e60cebc",
    "coreOnly": [
     {
      "route": "together",
@@ -8020,7 +8027,7 @@
    ]
   },
   {
-   "fingerprint": "27d02bbfd688686f35a2cbda1736ae4aec8b24ba12d568cd7128915828bcbf7f",
+   "fingerprint": "d37cb4d5805d63ebe19582f0660d61d0684201faae034873d8961d276846edc3",
    "surfaces": [
     "/course/the-code-on-your-phone",
     "/course/the-code-on-your-phone/paper"
@@ -9030,7 +9037,7 @@
     "Pick the route that fits the youngest person taking part. You can switch routes. Switching starts this session again and clears this round’s answers. Finished sessions stay marked.",
     "Fictional practice. No call or message is sent. Read together or silently. You can point instead of speaking and stop without saying why.",
     "Start part two",
-    "If anyone is in immediate danger or someone is threatening violence, call 999 now. If something real comes up, stop the practice. Children and young people under 19 can call Childline free, any time, on 0800 1111.",
+    "If anyone is in immediate danger or someone is threatening violence, call 999 now. If something real comes up, stop the practice. Children and young people under 19 can call Childline free, any time, on 0800 1111. If you can’t tell the adult with you, tell another one, like a teacher.",
     "See what to do next",
     ".",
     "Before you start:",
@@ -9038,13 +9045,14 @@
     "If a child tells you something worrying",
     "If anyone is in immediate danger or someone is threatening violence, call 999 now. Call 999 now if there may have been an overdose or serious self-injury, or if you can’t keep them from harm.",
     "If you can keep them from harm for now, stay with them and get urgent advice today. For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000.",
-    "Stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.”",
+    "Stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing. If someone has hurt you, it isn’t your fault.”",
     "Let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger. Don’t investigate or confront anyone, and don’t promise to keep it secret. Tell them who you’ll tell and what happens next.",
     "Don’t open, view, ask to see, save, screenshot, copy, download or forward any pictures or videos.",
     "If they’re frightened of you, or of someone at home or school, help them reach another adult they trust, or Childline. Don’t tell the person they fear.",
     "If a child may be unsafe, don’t wait for a helpline to open. Call the police on 101, or contact children’s social services where the child lives. In Scotland, that’s the council’s social work service. In Northern Ireland, that’s the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times.",
     "For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
     "Children and young people under 19 can call Childline free, any time, on 0800 1111.",
+    "If the person telling you is 18 or over, they can still call Childline until they turn 19. If it isn’t an emergency, help them call the police on 101 or contact the council’s adult social care team. In Scotland, that’s the council’s social work service. In Northern Ireland, that’s the Adult Protection Gateway Service at the local Health and Social Care Trust. Don’t involve anyone who may be harming them.",
     "Afterwards, write down what they said, in their words, and when. Keep the note where the person you’re worried about can’t find it: not on a shared device or account, and not on the family sheet.",
     "If anyone is in immediate danger or someone is threatening violence, call 999 now. For police help that isn’t an emergency, call 101.",
     "If you’re worried, tell an adult you trust. If they can’t help, or the worry is about the adult with you, tell another adult you trust. If you’re under 19, you can call Childline free, any time, on 0800 1111 or contact Childline online at childline.org.uk. If someone checks your phone or browser, you can ask a trusted person to use another device, or speak to them in person.",
@@ -9192,7 +9200,7 @@
     "· You call the centre. Staff confirm your original slot. Never read out or send a sign-in code.",
     "· Already shared it? Tell a trusted adult now. Show which service sent the code. Use Help now to get the account back. Someone could use it to sign in. How could you reach the centre another way?"
    ],
-   "coreFingerprint": "ed38febf1c4c23879ab85dd8ee96976e102447a05ef2ec2f868604ea336acf1b",
+   "coreFingerprint": "451e94678c4eb0f63822f6748bc44420df8fc86a48263e09a9438e24ef775373",
    "coreOnly": [
     {
      "route": "together",
@@ -9231,7 +9239,7 @@
    ]
   },
   {
-   "fingerprint": "bd5b6da280679a305f9d1e6a0a7deae7794abcee0d1dba612840c012409f4b25",
+   "fingerprint": "1248a92eed45301caf3e286b7f16de2ce9e48968ff91b3cff8e41fbdeadbe682",
    "surfaces": [
     "/course/when-you-cant-tell",
     "/course/when-you-cant-tell/paper"
@@ -10284,7 +10292,7 @@
     "Pick the route that fits the youngest person taking part. You can switch routes. Switching starts this session again and clears this round’s answers. Finished sessions stay marked.",
     "Fictional practice. No call or message is sent. Read together or silently. You can point instead of speaking and stop without saying why.",
     "Start part two",
-    "If anyone is in immediate danger or someone is threatening violence, call 999 now. If something real comes up, stop the practice. Children and young people under 19 can call Childline free, any time, on 0800 1111.",
+    "If anyone is in immediate danger or someone is threatening violence, call 999 now. If something real comes up, stop the practice. Children and young people under 19 can call Childline free, any time, on 0800 1111. If you can’t tell the adult with you, tell another one, like a teacher.",
     "See what to do next",
     ".",
     "Before you start:",
@@ -10292,13 +10300,14 @@
     "If a child tells you something worrying",
     "If anyone is in immediate danger or someone is threatening violence, call 999 now. Call 999 now if there may have been an overdose or serious self-injury, or if you can’t keep them from harm.",
     "If you can keep them from harm for now, stay with them and get urgent advice today. For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000.",
-    "Stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.”",
+    "Stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing. If someone has hurt you, it isn’t your fault.”",
     "Let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger. Don’t investigate or confront anyone, and don’t promise to keep it secret. Tell them who you’ll tell and what happens next.",
     "Don’t open, view, ask to see, save, screenshot, copy, download or forward any pictures or videos.",
     "If they’re frightened of you, or of someone at home or school, help them reach another adult they trust, or Childline. Don’t tell the person they fear.",
     "If a child may be unsafe, don’t wait for a helpline to open. Call the police on 101, or contact children’s social services where the child lives. In Scotland, that’s the council’s social work service. In Northern Ireland, that’s the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times.",
     "For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
     "Children and young people under 19 can call Childline free, any time, on 0800 1111.",
+    "If the person telling you is 18 or over, they can still call Childline until they turn 19. If it isn’t an emergency, help them call the police on 101 or contact the council’s adult social care team. In Scotland, that’s the council’s social work service. In Northern Ireland, that’s the Adult Protection Gateway Service at the local Health and Social Care Trust. Don’t involve anyone who may be harming them.",
     "Afterwards, write down what they said, in their words, and when. Keep the note where the person you’re worried about can’t find it: not on a shared device or account, and not on the family sheet.",
     "If anyone is in immediate danger or someone is threatening violence, call 999 now. For police help that isn’t an emergency, call 101.",
     "If you’re worried, tell an adult you trust. If they can’t help, or the worry is about the adult with you, tell another adult you trust. If you’re under 19, you can call Childline free, any time, on 0800 1111 or contact Childline online at childline.org.uk. If someone checks your phone or browser, you can ask a trusted person to use another device, or speak to them in person.",
@@ -10478,7 +10487,7 @@
     "· A reply can’t prove who sent it. The club page confirms where training is, but we still don’t know who sent the text. You don’t need to reply.",
     "· Agree the journey with a trusted adult who knows the plan. Decide who will meet you and what to do if they aren’t there. If you’re already with staff, stay with them until they confirm the change. If nobody answers, stay with them and tell another adult if you’re worried."
    ],
-   "coreFingerprint": "fdc4947529e18a350508d531210cf23fc2d1d2f77a9b2ecb475dae2ef30783ae",
+   "coreFingerprint": "7c6cd9c2bd3960dbcf547cc8185cc36f4796dec1294d365cd6fbf23e82c36135",
    "coreOnly": [
     {
      "route": "together",
@@ -10517,7 +10526,7 @@
    ]
   },
   {
-   "fingerprint": "e9f37d89712d920e26eef11e19977f86a31916b67bfae2982d889fce7f478277",
+   "fingerprint": "a4c55ee8ea1e99aa01fc68720adf60ca6ca7337989cddaed435b991913fcfe3a",
    "surfaces": [
     "/course/our-family-plan",
     "/course/our-family-plan/paper"
@@ -10987,13 +10996,14 @@
       "For the adult: if a child tells you something worrying",
       "If anyone is in immediate danger or someone is threatening violence, call 999 now. Call 999 now if there may have been an overdose or serious self-injury, or if you can’t keep them from harm.",
       "If you can keep them from harm for now, stay with them and get urgent advice today. For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000.",
-      "Stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.”",
+      "Stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing. If someone has hurt you, it isn’t your fault.”",
       "Let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger. Don’t investigate or confront anyone, and don’t promise to keep it secret. Tell them who you’ll tell and what happens next.",
       "Don’t open, view, ask to see, save, screenshot, copy, download or forward any pictures or videos.",
       "If they’re frightened of you, or of someone at home or school, help them reach another adult they trust, or Childline. Don’t tell the person they fear.",
       "If a child may be unsafe, don’t wait for a helpline to open. Call the police on 101, or contact children’s social services where the child lives. In Scotland, that’s the council’s social work service. In Northern Ireland, that’s the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times.",
       "For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
       "Children and young people under 19 can call Childline free, any time, on 0800 1111.",
+      "If the person telling you is 18 or over, they can still call Childline until they turn 19. If it isn’t an emergency, help them call the police on 101 or contact the council’s adult social care team. In Scotland, that’s the council’s social work service. In Northern Ireland, that’s the Adult Protection Gateway Service at the local Health and Social Care Trust. Don’t involve anyone who may be harming them.",
       "Afterwards, write down what they said, in their words, and when. Keep the note where the person you’re worried about can’t find it: not on a shared device or account, and not on the family sheet.",
       "See what to do next, including pressure or threats:",
       "keepwise.uk/emergency",
@@ -11423,13 +11433,14 @@
       "For the adult: if a child tells you something worrying",
       "If anyone is in immediate danger or someone is threatening violence, call 999 now. Call 999 now if there may have been an overdose or serious self-injury, or if you can’t keep them from harm.",
       "If you can keep them from harm for now, stay with them and get urgent advice today. For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000.",
-      "Stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.”",
+      "Stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing. If someone has hurt you, it isn’t your fault.”",
       "Let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger. Don’t investigate or confront anyone, and don’t promise to keep it secret. Tell them who you’ll tell and what happens next.",
       "Don’t open, view, ask to see, save, screenshot, copy, download or forward any pictures or videos.",
       "If they’re frightened of you, or of someone at home or school, help them reach another adult they trust, or Childline. Don’t tell the person they fear.",
       "If a child may be unsafe, don’t wait for a helpline to open. Call the police on 101, or contact children’s social services where the child lives. In Scotland, that’s the council’s social work service. In Northern Ireland, that’s the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times.",
       "For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
       "Children and young people under 19 can call Childline free, any time, on 0800 1111.",
+      "If the person telling you is 18 or over, they can still call Childline until they turn 19. If it isn’t an emergency, help them call the police on 101 or contact the council’s adult social care team. In Scotland, that’s the council’s social work service. In Northern Ireland, that’s the Adult Protection Gateway Service at the local Health and Social Care Trust. Don’t involve anyone who may be harming them.",
       "Afterwards, write down what they said, in their words, and when. Keep the note where the person you’re worried about can’t find it: not on a shared device or account, and not on the family sheet.",
       "See what to do next, including pressure or threats:",
       "keepwise.uk/emergency",
@@ -11847,13 +11858,14 @@
       "For the adult: if a child tells you something worrying",
       "If anyone is in immediate danger or someone is threatening violence, call 999 now. Call 999 now if there may have been an overdose or serious self-injury, or if you can’t keep them from harm.",
       "If you can keep them from harm for now, stay with them and get urgent advice today. For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000.",
-      "Stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing.”",
+      "Stop the activity and say: “Thank you for telling me. I’m listening. You did the right thing. If someone has hurt you, it isn’t your fault.”",
       "Let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger. Don’t investigate or confront anyone, and don’t promise to keep it secret. Tell them who you’ll tell and what happens next.",
       "Don’t open, view, ask to see, save, screenshot, copy, download or forward any pictures or videos.",
       "If they’re frightened of you, or of someone at home or school, help them reach another adult they trust, or Childline. Don’t tell the person they fear.",
       "If a child may be unsafe, don’t wait for a helpline to open. Call the police on 101, or contact children’s social services where the child lives. In Scotland, that’s the council’s social work service. In Northern Ireland, that’s the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times.",
       "For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
       "Children and young people under 19 can call Childline free, any time, on 0800 1111.",
+      "If the person telling you is 18 or over, they can still call Childline until they turn 19. If it isn’t an emergency, help them call the police on 101 or contact the council’s adult social care team. In Scotland, that’s the council’s social work service. In Northern Ireland, that’s the Adult Protection Gateway Service at the local Health and Social Care Trust. Don’t involve anyone who may be harming them.",
       "Afterwards, write down what they said, in their words, and when. Keep the note where the person you’re worried about can’t find it: not on a shared device or account, and not on the family sheet.",
       "See what to do next, including pressure or threats:",
       "keepwise.uk/emergency",
@@ -11876,7 +11888,7 @@
     "Pick the route that fits the youngest person taking part. You can switch routes. Switching starts this session again and clears this round’s answers. Finished sessions stay marked.",
     "Fictional practice. No call or message is sent. Read together or silently. You can point instead of speaking and stop without saying why.",
     "Start part two",
-    "If anyone is in immediate danger or someone is threatening violence, call 999 now. If something real comes up, stop the practice. Children and young people under 19 can call Childline free, any time, on 0800 1111.",
+    "If anyone is in immediate danger or someone is threatening violence, call 999 now. If something real comes up, stop the practice. Children and young people under 19 can call Childline free, any time, on 0800 1111. If you can’t tell the adult with you, tell another one, like a teacher.",
     "See what to do next",
     ".",
     "Before you start:",
@@ -12005,7 +12017,7 @@
     "If a clip or photo claims to be happening now, then I leave it unshared if I can’t verify its date and place.",
     "If someone asks to move money through my account, or money arrives that I didn’t expect, then I stop contact and tell my bank now. I don’t wait for money to arrive. I don’t spend, withdraw or send it on, even “back”. I tell an adult I trust about any pressure."
    ],
-   "coreFingerprint": "9a149a21781f6f091a57bf1effa21611e1193aad28baff3b4608bed6f893ecbe",
+   "coreFingerprint": "ca428e78fdd5afe55422ff5c1f3ac7dab70b822df37731b3ffd7aacf4cb09a10",
    "coreOnly": [
     {
      "route": "together",
