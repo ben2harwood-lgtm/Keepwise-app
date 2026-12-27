@@ -18,7 +18,7 @@ import { madeUpEvent, eventDigest, madeUpSessionId } from "./made-up-event.mjs";
 import { refundDayEnds } from "../../lib/billing/uk-days.mjs";
 import path from "node:path";
 
-const TABLES = ["users", "purchases", "subscriptions", "billing_intents", "kwe_erasure_jobs", "kw_founding_grants"];
+const TABLES = ["users", "purchases", "subscriptions", "billing_intents", "kwe_erasure_jobs", "kw_founding_grants", "kwe_delete_requests"];
 /** Read only: the auto-renewing membership the account page shows (KW-S2). They change only through kws_apply_event. */
 const READ_TABLES = [...TABLES, "billing_subscriptions", "billing_payments", "kwn_payment_dates", "notice_choices", "kws_refund_holds", "notice_acknowledgements", "kws_start_requests"];
 const FUNCTIONS = [
@@ -28,7 +28,7 @@ const FUNCTIONS = [
   ...(process.env.ASK_TEST_ADULTS?.trim() ? ["kw_ask_take", "kw_ask_outcome", "kw_ask_prune"] : []),
   "kws_prepare_upgrade", "kws_create_intent", "kws_can_rejoin", "kws_bind_subscription", "kws_apply_event", "kws_note_start_now", "kws_note_cancel_info", "kws_lapsed_members", "kws_erase_lapsed", "kws_set_access_days", "kws_lapsed_signins", "kws_erase_signin", "kws_clear_short_records", "kw005_create_intent", "kw005_bind_session", "kw005_apply_event", "kwa8b_create_intent", "kwa8b_retire_intent", "kwa8d_create_renewal", "kwe_erase_account", "kws_access_window", "kws_household_window", "kws_household_browsers", "kws_leave_households",
   "kws_upgrade_request", "kwe_deletion_state", "kwe_queue_deletion", "kwe_cancel_deletion", "kws_hold_refund", "kws_release_refund", "kws_close_refund",
-  "kwe_find_person", "kwe_erase_account_at", "kwe_erase_unjoined",
+  "kwe_find_person", "kwe_delete_checked",
   "kw_funnel_increment", "kw_funnel_prune", "kw_funnel_counts",
   "kw_plus_register", "kw_plus_withdraw", "kw_plus_claim",
   "kws_gifts_for", "kws_save_gift_confirmation", "kws_issue_gift", "kws_redeem_gift", "kws_refund_gift", "kws_gift_refund_work", "kws_retire_unstarted",
@@ -304,9 +304,7 @@ export function createStandIn({ sql, asRole, appUrl, outboxDir, now, otpTtlSecon
 
   async function updateErasureJob(request, url) {
     const row = await readJson(request);
-    // A deletion asked for by email is acknowledged by the reference it began with.
-    const column = url.searchParams.has("reference") ? "reference" : "receipt_hash";
-    const hash = url.searchParams.get(column);
+    const hash = url.searchParams.get("receipt_hash");
     const subject = url.searchParams.get("subject");
     // A verified recovery sign-in rebinds the pending job to its freshly issued receipt.
     if (Object.keys(row).join(",") === "receipt_hash" && /^[a-f0-9]{64}$/.test(row.receipt_hash ?? "")
@@ -316,7 +314,7 @@ export function createStandIn({ sql, asRole, appUrl, outboxDir, now, otpTtlSecon
     }
     if (Object.keys(row).join(",") !== "subject" || row.subject !== null || !/^eq\.[a-f0-9]{64}$/.test(hash ?? ""))
       throw notHandled("this erasure acknowledgement");
-    await asRole(apiRole(request), `update kwe_erasure_jobs set subject=null where ${column}=$1`, [hash.slice(3)]);
+    await asRole(apiRole(request), "update kwe_erasure_jobs set subject=null where receipt_hash=$1", [hash.slice(3)]);
     return { status: 204 };
   }
 

@@ -6,6 +6,18 @@
 -- column, and put back kwe_block_pending_identity from kwe_account_erasure.sql.
 begin;
 
+-- File 32 was changed before it was ever used, and holds checks this deletion relies on. A database built from the older
+-- file must not go on as if it had them. There is no upgrade: nothing real was ever built from it.
+do $$ begin
+  if to_regclass('public.kws_refund_holds') is null
+    or not exists(select from pg_proc where oid = to_regprocedure('public.kwe_deletion_state(uuid)') and strpos(prosrc, 'gift_only') > 0)
+    or not exists(select from pg_proc where oid = to_regprocedure('public.kwe_erase_account(uuid,text,jsonb)') and strpos(prosrc, 'is not true') > 0)
+    or not exists(select from pg_proc where oid = to_regprocedure('public.kwe_erase_account_core(uuid,text,jsonb)')
+      and strpos(prosrc, 'p->''provider_session'' = ''null''::jsonb') > 0) then
+    raise exception 'This database was built from an older kwe_deletion_queue.sql (file 32). Build it again from the current files.';
+  end if;
+end $$;
+
 -- A fresh sign-in replaces the receipt of a pending job (lib/auth/complete.ts). The first receipt's hash stays here.
 alter table kwe_erasure_jobs add column reference text unique;
 update kwe_erasure_jobs set reference = receipt_hash;
@@ -44,12 +56,14 @@ end $$;
 create function kwe_find_person(address text) returns jsonb
 language plpgsql security definer set search_path = public, pg_temp as $$
 #variable_conflict use_variable
-declare wanted text := lower(trim(address));
+-- Taken first, so a form record that arrives while this looks counts as not seen.
+declare wanted text := lower(trim(address)); seen timestamptz := clock_timestamp();
 begin
   if coalesce(wanted, '') = '' then raise exception 'invalid_address'; end if;
   perform 1 from users u where lower(trim(u.email)) = wanted order by u.id for share;
   perform 1 from auth.users a where lower(trim(a.email)) = wanted order by a.id for share;
   return jsonb_build_object(
+    'seen', seen,
     'accounts', (select coalesce(jsonb_agg(jsonb_build_object('id', u.id, 'auth_subject', u.auth_subject,
         'created_at', u.created_at)), '[]') from users u where lower(trim(u.email)) = wanted),
     -- With the sign-in of an account found above, even when its address is different.
