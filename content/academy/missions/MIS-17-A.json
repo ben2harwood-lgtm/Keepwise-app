@@ -12,8 +12,8 @@
       "mis-17-a-objective"
     ],
     "behaviours": [
-      "Produce a cost breakdown with a cash outlay, period or balance, and an explicit list of assumptions.",
-      "Tell a named person an if-then plan at a set time."
+      "Work out what you’d really pay, what’s left over and what you still don’t know.",
+      "Make an if-then plan, which can stay private."
     ],
     "prerequisites": [],
     "expectedTime": null,
@@ -29,7 +29,7 @@
         "region": "GB",
         "limits": [
           "Fictional, handwritten or verbal calculations only. No bank data or live payment entry.",
-          "Adult or facilitator note: if someone gets stuck, say 'Many people find this step hard. What would you look at next?' Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.",
+          "Adult or facilitator note: Take your time. Ask “What would I look at next?” You can use paper, talk it through or stop. Stop if it feels like a real situation, or if anyone is upset.",
           "Talk questions: How did you work out the cash cost? What assumption could change your answer?"
         ]
       }
@@ -102,22 +102,22 @@
     },
     {
       "id": "make-breakdown",
-      "instruction": "For coins, calculate the shortfall, compare bundles and record cash outlay and leftover coins. For recurring payments, add the fee and the four paid periods and write what the result covers.",
+      "instruction": "For coins: how many more do you need? Compare the packs. What does each cost, and how many coins would be left? For the monthly payments: add the £2 setup fee to the four payments of £5. What does that total cover?",
       "alternative": "Say the amounts aloud or use an offline calculator. You can record the result on paper."
     },
     {
       "id": "check-and-label",
-      "instruction": "Check your result: coins need 300 more, cost £3 and leave zero. Recurring payments total £22 for the stated four months. Mark renewal unknown in the recurring case and repeat if an input changes.",
+      "instruction": "Check your answer. You need 300 more coins. The £3 pack leaves none. The £6.50 pack leaves 400. So £3 is the least you’d pay for this item now. Four payments of £5 make £20, and the £2 setup fee makes it £22. That covers four months. We don’t know what happens after that.",
       "alternative": null
     },
     {
       "id": "if-then-plan",
-      "instruction": "Make a real plan. Pick one person: a friend or someone at home who spends on games. Say their name aloud; do not write it down. Pick one time: before the next purchase. Tell them your plan: “If a shop shows a clock or a 'last chance', then I work out the total in pounds before I decide.” Then ask them to say it back to you.",
-      "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
+      "instruction": "Make a plan for yourself: “If a shop shows a clock or a ‘last chance’, then I work out the full price in pounds before I decide”. Say it, write it or keep it in your head. You don’t have to tell anyone.",
+      "alternative": null
     }
   ],
-  "expectedOutput": "A private short calculation showing cash paid, the covered period or leftover coins, known fees and remaining unknowns. One if-then plan told to a named person at a set time.",
-  "safeStop": "Stop when the arithmetic and the assumptions are written. Leave any unsupported total open. No decision about affordability or payment is part of this exercise.",
+  "expectedOutput": "A short sum showing what you’d pay, what’s left over or how long it covers, and what you still don’t know. And a plan you can keep to yourself.",
+  "safeStop": "Stop when you have the total, or when you can see what’s missing. You don’t have to write anything down. You aren’t choosing whether to buy, and not buying is always a fine answer.",
   "evidence": "read-reflect",
   "checkId": null,
   "privacyBoundary": "Use only the supplied invented figures. No account identifiers, receipts, bank data or payment details."

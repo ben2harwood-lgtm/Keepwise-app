@@ -13,7 +13,7 @@
     ],
     "behaviours": [
       "Create an independent sharing copy from an invented sample, preserving the original and documenting the limited checks.",
-      "Tell a named person an if-then plan at a set time."
+      "Make an if-then plan, which can stay private."
     ],
     "prerequisites": [],
     "expectedTime": null,
@@ -29,7 +29,7 @@
         "region": "GB",
         "limits": [
           "Synthetic PNG rehearsal only, using an offline image editor that can create and reopen PNG. Other formats are outside the exercise.",
-          "Adult or facilitator note: if someone gets stuck, say 'Many people find this step hard. What would you look at next?' Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.",
+          "Adult or facilitator note: Take your time. Ask “What would I look at next?” You can use paper, talk it through or stop. Stop if it feels like a real situation, or if anyone is upset.",
           "Talk questions: What was different between the original and the copy? What did you not check?"
         ]
       }
@@ -88,31 +88,31 @@
   "steps": [
     {
       "id": "make-sample",
-      "instruction": "In an offline image editor, make a white canvas with a circle on the left and the fictional label ‘Practice Room, 6 pm’ on the right. Save it locally as ‘practice-original.png’.",
-      "alternative": "Use the written sample as a description if you cannot use an image editor. Record that you are rehearsing the edits in text."
+      "instruction": "In an offline image editor, make a white canvas with a circle on the left and the fictional label ‘Practice Room, 6 pm’ on the right. Save it as ‘practice-original.png’ in a folder that doesn’t copy itself to the cloud. If you’re not sure, do it the other way.",
+      "alternative": "Write it or think it: ‘Original: a circle on the left. Practice Room, 6 pm, on the right.’ You don’t need an image editor."
     },
     {
       "id": "make-copy",
       "instruction": "Start with a new blank canvas. Redraw only the circle and save as ‘practice-copy.png’. Keep the first file untouched. This exercise needs no import of the original or copy of its layers.",
-      "alternative": null
+      "alternative": "Write it or think it: ‘Copy: a circle only.’ Keep both descriptions. Add ‘Words only. No files or location details checked.’"
     },
     {
       "id": "reopen",
       "instruction": "Close and reopen the copy. Check that it displays the circle and that the sample label is absent. Open the original separately and check that the label is still visible.",
-      "alternative": "For the text-only comparison, read the original description and your new description aloud. Say which content changed."
+      "alternative": "Compare your two descriptions. What is missing from the copy? You can then skip step 4, because it’s about files."
     },
     {
       "id": "record-scope",
-      "instruction": "Record whether you reopened both files and what you saw. If an offline inspector can show the exact copy’s location field, note the field you inspected and its result. Otherwise write ‘Location metadata not examined’. Do not treat the exercise as a check of all metadata or file contents.",
+      "instruction": "Note whether you opened both files again and what you saw. If your editor can show the copy’s location details offline, note only ‘location there’, ‘no location’ or ‘not checked’. Never copy a location into your notes. This doesn’t check everything a file can hold.",
       "alternative": null
     },
     {
       "id": "if-then-plan",
-      "instruction": "Make a real plan. Pick one person: a friend or someone at home who shares pictures. Say their name aloud; do not write it down. Pick one time: the next time either of you shares a picture. Tell them your plan: “If I share a picture, then I check the copy I am sending and not just the original.” Then ask them to say it back to you.",
-      "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
+      "instruction": "Make a plan for yourself: “If I share a picture, then I check the copy I’m sending, not just the original”. Say it, write it or keep it in your head. You don’t have to tell anyone.",
+      "alternative": null
     }
   ],
-  "expectedOutput": "A local PNG copy plus a note of the visible checks and the status of the location metadata field. A text-only rehearsal produces a draft description and an explicit record that no files were tested. One if-then plan told to a named person at a set time.",
+  "expectedOutput": "A copy without the private part, and a note of what you checked and what you didn’t. If you used words only, two descriptions and a note that no files were checked. And a plan you can keep to yourself.",
   "safeStop": "Stop the image task if PNG creation or reopening is unavailable, either file cannot be read, or you are unsure which file is the copy. Use the written rehearsal and keep any unexamined fields unknown.",
   "evidence": "adult-confirmed",
   "checkId": null,
