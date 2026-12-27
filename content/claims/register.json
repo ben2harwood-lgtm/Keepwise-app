@@ -52603,18 +52603,6 @@
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
-      "id": "CLM-8819",
-      "wording": "If you think he's in danger, call 999.",
-      "sources": ["app/code-word/page.tsx"],
-      "surfaces": ["/code-word"],
-      "kind": "boundary",
-      "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening.",
-      "owner": "KW-PUBLIC-LINES",
-      "status": "pending-ben",
-      "withdrawWhen": "The source, the maker's instructions or what the site does changes."
-    },
-    {
       "id": "CLM-8820",
       "wording": "Never share a code that arrives on your phone.",
       "sources": ["app/code-word/page.tsx"],
@@ -52796,18 +52784,6 @@
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
-      "id": "CLM-8835",
-      "wording": "Money or secrecy asked for?",
-      "sources": ["components/free-tools/CodeWordBuilder.tsx"],
-      "surfaces": ["/code-word"],
-      "kind": "boundary",
-      "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening.",
-      "owner": "KW-PUBLIC-LINES",
-      "status": "pending-ben",
-      "withdrawWhen": "The source, the maker's instructions or what the site does changes."
-    },
-    {
       "id": "CLM-8836",
       "wording": "Never share a code or password.",
       "sources": ["components/free-tools/CodeWordBuilder.tsx"],
@@ -52847,18 +52823,6 @@
     {
       "id": "CLM-8839",
       "wording": "Never say it for them, and never share a code.",
-      "sources": ["components/free-tools/CodeWordBuilder.tsx"],
-      "surfaces": ["/code-word"],
-      "kind": "boundary",
-      "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening.",
-      "owner": "KW-PUBLIC-LINES",
-      "status": "pending-ben",
-      "withdrawWhen": "The source, the maker's instructions or what the site does changes."
-    },
-    {
-      "id": "CLM-8840",
-      "wording": "On the same landline, wait 10 to 15 minutes first.",
       "sources": ["components/free-tools/CodeWordBuilder.tsx"],
       "surfaces": ["/code-word"],
       "kind": "boundary",
@@ -53373,18 +53337,6 @@
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
-      "id": "CLM-8883",
-      "wording": "Researchers found similar links when devices were available overnight.",
-      "sources": ["content/evidence/phones-out-of-bedrooms-at-night.json"],
-      "surfaces": ["/trust/evidence/phones-out-of-bedrooms-at-night"],
-      "kind": "sources",
-      "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening.",
-      "owner": "KW-PUBLIC-LINES",
-      "status": "pending-ben",
-      "withdrawWhen": "The source, the maker's instructions or what the site does changes."
-    },
-    {
       "id": "CLM-8884",
       "wording": "Charging devices outside bedrooms is a family rule worth trying.",
       "sources": ["content/evidence/phones-out-of-bedrooms-at-night.json"],
@@ -53637,30 +53589,6 @@
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
-      "id": "CLM-8905",
-      "wording": "If your child's phone has Android 17 or later, a parent can also set controls on the phone itself, locked by a PIN: Settings > Parental controls > Set up parental controls PIN.",
-      "sources": ["lib/first-phone/facts.ts"],
-      "surfaces": ["/start", "/plan", "/sample"],
-      "kind": "sources",
-      "evidence": "docs/launch/research/first-phone-facts-2026-11-11.md, checked again 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening.",
-      "owner": "KW-PUBLIC-LINES",
-      "status": "pending-ben",
-      "withdrawWhen": "The source, the maker's instructions or what the site does changes."
-    },
-    {
-      "id": "CLM-8906",
-      "wording": "They are separate from Family Link.",
-      "sources": ["lib/first-phone/facts.ts"],
-      "surfaces": ["/start", "/plan", "/sample"],
-      "kind": "sources",
-      "evidence": "docs/launch/research/first-phone-facts-2026-11-11.md, checked again 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening.",
-      "owner": "KW-PUBLIC-LINES",
-      "status": "pending-ben",
-      "withdrawWhen": "The source, the maker's instructions or what the site does changes."
-    },
-    {
       "id": "CLM-8907",
       "wording": "In the UK, a child under 13 still needs a parent to manage their Google Account.",
       "sources": ["lib/first-phone/facts.ts"],
@@ -53723,30 +53651,6 @@
     {
       "id": "CLM-8912",
       "wording": "Google's getting-started page says iOS 16 or later, and other Google pages name older versions.",
-      "sources": ["lib/first-phone/facts.ts"],
-      "surfaces": ["/start", "/plan", "/sample"],
-      "kind": "sources",
-      "evidence": "docs/launch/research/first-phone-facts-2026-11-11.md, checked again 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening.",
-      "owner": "KW-PUBLIC-LINES",
-      "status": "pending-ben",
-      "withdrawWhen": "The source, the maker's instructions or what the site does changes."
-    },
-    {
-      "id": "CLM-8913",
-      "wording": "Before you add supervision to an account a child under 13 already has, read Google's page on what is deleted.",
-      "sources": ["lib/first-phone/facts.ts"],
-      "surfaces": ["/start", "/plan", "/sample"],
-      "kind": "sources",
-      "evidence": "docs/launch/research/first-phone-facts-2026-11-11.md, checked again 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening.",
-      "owner": "KW-PUBLIC-LINES",
-      "status": "pending-ben",
-      "withdrawWhen": "The source, the maker's instructions or what the site does changes."
-    },
-    {
-      "id": "CLM-8914",
-      "wording": "Google says it deletes their YouTube videos, comments and playlists, and films they bought or rented there.",
       "sources": ["lib/first-phone/facts.ts"],
       "surfaces": ["/start", "/plan", "/sample"],
       "kind": "sources",
@@ -53997,18 +53901,6 @@
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
-      "id": "CLM-8935",
-      "wording": "Your child can only reach other people they'd need in an emergency if you add them as approved contacts.",
-      "sources": ["lib/first-phone/facts.ts"],
-      "surfaces": ["/start", "/plan", "/sample"],
-      "kind": "sources",
-      "evidence": "docs/launch/research/first-phone-facts-2026-11-11.md, checked again 27 Dec 2026. Waiting for its recheck.",
-      "scope": "The public pages, before the 3 January opening.",
-      "owner": "KW-PUBLIC-LINES",
-      "status": "pending-ben",
-      "withdrawWhen": "The source, the maker's instructions or what the site does changes."
-    },
-    {
       "id": "CLM-8936",
       "wording": "With \"Only contacts I add\" on, are you asked to review a new number?",
       "sources": ["lib/first-phone/facts.ts"],
@@ -54132,6 +54024,174 @@
     {
       "id": "CLM-8946",
       "wording": "When a fake looks real, act as soon as you can, even if it happened a while ago.",
+      "sources": ["lib/topics/areas.ts"],
+      "surfaces": ["/topics"],
+      "kind": "boundary",
+      "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
+      "scope": "The public pages, before the 3 January opening.",
+      "owner": "KW-PUBLIC-LINES",
+      "status": "pending-ben",
+      "withdrawWhen": "The source, the maker's instructions or what the site does changes."
+    },
+    {
+      "id": "CLM-8947",
+      "wording": "If you think he's in danger, call 999 now.",
+      "sources": ["app/code-word/page.tsx"],
+      "surfaces": ["/code-word"],
+      "kind": "boundary",
+      "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
+      "scope": "The public pages, before the 3 January opening.",
+      "owner": "KW-PUBLIC-LINES",
+      "status": "pending-ben",
+      "withdrawWhen": "The source, the maker's instructions or what the site does changes."
+    },
+    {
+      "id": "CLM-8948",
+      "wording": "If the scammer rang your landline, use another phone, or wait at least 10 to 15 minutes.",
+      "sources": ["app/code-word/page.tsx"],
+      "surfaces": ["/code-word"],
+      "kind": "boundary",
+      "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
+      "scope": "The public pages, before the 3 January opening.",
+      "owner": "KW-PUBLIC-LINES",
+      "status": "pending-ben",
+      "withdrawWhen": "The source, the maker's instructions or what the site does changes."
+    },
+    {
+      "id": "CLM-8949",
+      "wording": "Families who choose a membership help pay for KeepWise.",
+      "sources": ["app/trust/page.tsx"],
+      "surfaces": ["/trust"],
+      "kind": "boundary",
+      "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
+      "scope": "The public pages, before the 3 January opening.",
+      "owner": "KW-PUBLIC-LINES",
+      "status": "pending-ben",
+      "withdrawWhen": "The source, the maker's instructions or what the site does changes."
+    },
+    {
+      "id": "CLM-8950",
+      "wording": "Call back on a saved number, even if they know our word.",
+      "sources": ["components/free-tools/CodeWordBuilder.tsx"],
+      "surfaces": ["/code-word"],
+      "kind": "boundary",
+      "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
+      "scope": "The public pages, before the 3 January opening.",
+      "owner": "KW-PUBLIC-LINES",
+      "status": "pending-ben",
+      "withdrawWhen": "The source, the maker's instructions or what the site does changes."
+    },
+    {
+      "id": "CLM-8951",
+      "wording": "or the number on your card.",
+      "sources": ["components/free-tools/CodeWordBuilder.tsx"],
+      "surfaces": ["/code-word"],
+      "kind": "boundary",
+      "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
+      "scope": "The public pages, before the 3 January opening.",
+      "owner": "KW-PUBLIC-LINES",
+      "status": "pending-ben",
+      "withdrawWhen": "The source, the maker's instructions or what the site does changes."
+    },
+    {
+      "id": "CLM-8952",
+      "wording": "On the same landline, wait at least 10 to 15 minutes first.",
+      "sources": ["components/free-tools/CodeWordBuilder.tsx"],
+      "surfaces": ["/code-word"],
+      "kind": "boundary",
+      "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
+      "scope": "The public pages, before the 3 January opening.",
+      "owner": "KW-PUBLIC-LINES",
+      "status": "pending-ben",
+      "withdrawWhen": "The source, the maker's instructions or what the site does changes."
+    },
+    {
+      "id": "CLM-8953",
+      "wording": "Researchers found similar links when devices were in the bedroom at bedtime.",
+      "sources": ["content/evidence/phones-out-of-bedrooms-at-night.json"],
+      "surfaces": ["/trust/evidence/phones-out-of-bedrooms-at-night"],
+      "kind": "sources",
+      "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
+      "scope": "The public pages, before the 3 January opening.",
+      "owner": "KW-PUBLIC-LINES",
+      "status": "pending-ben",
+      "withdrawWhen": "The source, the maker's instructions or what the site does changes."
+    },
+    {
+      "id": "CLM-8954",
+      "wording": "If your child's phone has Android 17 or later, a parent can set controls on the phone itself instead, locked by a PIN: Settings > Parental controls > Set up parental controls PIN.",
+      "sources": ["lib/first-phone/facts.ts"],
+      "surfaces": ["/start", "/plan", "/sample"],
+      "kind": "sources",
+      "evidence": "docs/launch/research/first-phone-facts-2026-11-11.md, checked again 27 Dec 2026. Waiting for its recheck.",
+      "scope": "The public pages, before the 3 January opening.",
+      "owner": "KW-PUBLIC-LINES",
+      "status": "pending-ben",
+      "withdrawWhen": "The source, the maker's instructions or what the site does changes."
+    },
+    {
+      "id": "CLM-8955",
+      "wording": "If a child under 13 already has an account, read Google's page on what is deleted before you add supervision.",
+      "sources": ["lib/first-phone/facts.ts"],
+      "surfaces": ["/start", "/plan", "/sample"],
+      "kind": "sources",
+      "evidence": "docs/launch/research/first-phone-facts-2026-11-11.md, checked again 27 Dec 2026. Waiting for its recheck.",
+      "scope": "The public pages, before the 3 January opening.",
+      "owner": "KW-PUBLIC-LINES",
+      "status": "pending-ben",
+      "withdrawWhen": "The source, the maker's instructions or what the site does changes."
+    },
+    {
+      "id": "CLM-8956",
+      "wording": "Google says it deletes their YouTube videos, chats, comments, posts, playlists and subscriptions, and videos they bought or rented there.",
+      "sources": ["lib/first-phone/facts.ts"],
+      "surfaces": ["/start", "/plan", "/sample"],
+      "kind": "sources",
+      "evidence": "docs/launch/research/first-phone-facts-2026-11-11.md, checked again 27 Dec 2026. Waiting for its recheck.",
+      "scope": "The public pages, before the 3 January opening.",
+      "owner": "KW-PUBLIC-LINES",
+      "status": "pending-ben",
+      "withdrawWhen": "The source, the maker's instructions or what the site does changes."
+    },
+    {
+      "id": "CLM-8957",
+      "wording": "Google recommends downloading their data first.",
+      "sources": ["lib/first-phone/facts.ts"],
+      "surfaces": ["/start", "/plan", "/sample"],
+      "kind": "sources",
+      "evidence": "docs/launch/research/first-phone-facts-2026-11-11.md, checked again 27 Dec 2026. Waiting for its recheck.",
+      "scope": "The public pages, before the 3 January opening.",
+      "owner": "KW-PUBLIC-LINES",
+      "status": "pending-ben",
+      "withdrawWhen": "The source, the maker's instructions or what the site does changes."
+    },
+    {
+      "id": "CLM-8958",
+      "wording": "If you limit calls and texts to contacts, add the other people your child would need in an emergency as approved contacts.",
+      "sources": ["lib/first-phone/facts.ts"],
+      "surfaces": ["/start", "/plan", "/sample"],
+      "kind": "sources",
+      "evidence": "docs/launch/research/first-phone-facts-2026-11-11.md, checked again 27 Dec 2026. Waiting for its recheck.",
+      "scope": "The public pages, before the 3 January opening.",
+      "owner": "KW-PUBLIC-LINES",
+      "status": "pending-ben",
+      "withdrawWhen": "The source, the maker's instructions or what the site does changes."
+    },
+    {
+      "id": "CLM-8959",
+      "wording": "Immediate danger: 999.",
+      "sources": ["components/free-tools/CodeWordBuilder.tsx"],
+      "surfaces": ["/code-word"],
+      "kind": "boundary",
+      "evidence": "Words from the outside check B08 or B09, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
+      "scope": "The public pages, before the 3 January opening.",
+      "owner": "KW-PUBLIC-LINES",
+      "status": "pending-ben",
+      "withdrawWhen": "The source, the maker's instructions or what the site does changes."
+    },
+    {
+      "id": "CLM-8960",
+      "wording": "Not open until it passes its checks",
       "sources": ["lib/topics/areas.ts"],
       "surfaces": ["/topics"],
       "kind": "boundary",

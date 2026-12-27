@@ -158,10 +158,10 @@ export function CodeWordBuilder() {
             <div>
               <div className={`${styles.printCard} ${styles.walletCard}`} aria-label="Wallet card preview">
                 <h3>Stop. Hang up. Call back.</h3>
-                <p>Money or secrecy asked for? Call back on a saved number, even if they sound right or know our word. Never share a code or password.</p>
+                <p>Never share a code or password. Asked for money? Call back on a saved number, even if they know our word.</p>
                 <Numbers people={filled} />
                 {backup.trim() && <p>Can&apos;t reach them? Call {backup.trim()}.</p>}
-                <p>Worried about your bank? Call <strong>159</strong> or the number on your bank card.</p>
+                <p>Bank worries? Call <strong>159</strong> or the number on your card.</p>
               </div>
               <p className={`${styles.cardCaption} ${styles.screenOnly}`}>Wallet card, 85 × 54 mm</p>
             </div>
@@ -171,7 +171,7 @@ export function CodeWordBuilder() {
                 <ol>
                   <li><strong>Stop.</strong> Money, a code, a password or &ldquo;don&apos;t tell anyone&rdquo;? That&apos;s the signal.</li>
                   <li><strong>Hang up,</strong> even if they know our word. Never say it for them, and never share a code.</li>
-                  <li><strong>Call back</strong> on a number we already have. On the same landline, wait 10 to 15 minutes first.</li>
+                  <li><strong>Call back</strong> on a number we already have. On the same landline, wait at least 10 to 15 minutes first.</li>
                 </ol>
                 <Numbers people={filled} />
                 {backup.trim() && <p>If we can&apos;t reach them, we call {backup.trim()}.</p>}

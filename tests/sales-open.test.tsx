@@ -118,7 +118,7 @@ describe.each([["closed", "", false], ["open", "off", true]])("with sales built 
  * Never add a page here that is rendered per request.
  */
 const BUILT_IN_ADVANCE = ["app/checklist/page.tsx", "app/how-it-works/page.tsx", "app/page.tsx", "app/sample/page.tsx",
-  "app/trust/page.tsx", "app/what-you-get/page.tsx"];
+  "app/trust/page.tsx", "app/trust/report/page.tsx", "app/what-you-get/page.tsx"];
 /** Shown on those pages too. The header's "Pricing" link is the same known gap, on every page. */
 const SHARED = ["components/SiteHeader.tsx", "components/TrustNotes.tsx", "components/free-tools/WhatNext.tsx"];
 /** Only on buying routes, which middleware closes to everyone (isSalesPath). */

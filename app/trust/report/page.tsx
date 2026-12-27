@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { TrustShell } from "../../../components/trust/TrustShell";
 import { checkedLabel } from "../../../components/topics/PlatformEntryPage";
+import { salesShown } from "../../../lib/release";
 import { getCorrections } from "../../../lib/trust/corrections";
 import { freshnessSummary } from "../../../lib/trust/freshness";
 import { getLastWatchRun, getRechecks } from "../../../lib/trust/rechecks";
@@ -98,7 +99,7 @@ export default function ReportPage() {
       <section className={`kw-glass ${styles.panel}`} aria-labelledby="r-complaints">
         <h2 id="r-complaints" className={styles.h2}>Complaints</h2>
         <p className={styles.prose}>
-          Memberships haven’t opened yet.{" "}
+          {!salesShown() && "Memberships haven’t opened yet. "}
           Our yearly report will say how many complaints we received, what they were about and what we changed, including complaints about the free guides.
         </p>
       </section>

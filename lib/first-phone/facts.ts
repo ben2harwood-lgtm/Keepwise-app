@@ -99,7 +99,7 @@ export interface AppFact {
 
 // A16
 const ANDROID_17_ON_DEVICE =
-  "If your child's phone has Android 17 or later, a parent can also set controls on the phone itself, locked by a PIN: Settings > Parental controls > Set up parental controls PIN. They are separate from Family Link. In the UK, a child under 13 still needs a parent to manage their Google Account.";
+  "If your child's phone has Android 17 or later, a parent can set controls on the phone itself instead, locked by a PIN: Settings > Parental controls > Set up parental controls PIN. In the UK, a child under 13 still needs a parent to manage their Google Account.";
 // A13
 const FAMILY_LINK_IN_A_BROWSER =
   "Some settings can be managed in a web browser at familylink.google.com. Google's FAQ says nearly all settings can be managed there. Its getting-started page says only some can, and that the app is needed to find the child's device or to manage screen time and apps remotely.";
@@ -867,10 +867,10 @@ const androidSteps: Step[] = [
       "New account for a child under 13: Family Link > select child's profile (top left) > Add child.",
       // B1-Android path
       "Or on a brand-new Android phone: at the Google sign-in step tap Create account (or More options > For my child), enter your child's details, then sign in as the parent to give consent.",
+      // A22, checked again 27 Dec 2026 on Google's page about YouTube and supervision. It comes before the step that deletes.
+      "If a child under 13 already has an account, read Google's page on what is deleted before you add supervision. Google says it deletes their YouTube videos, chats, comments, posts, playlists and subscriptions, and videos they bought or rented there. Google recommends downloading their data first.",
       // B1-Android path
       "If your child already has an account: on the child's phone, Settings > Google > All services > under \"Kids & Family\" tap Parental controls > Let's do this.",
-      // A22; checked again 27 Dec 2026 on Google's page about YouTube and supervision
-      "Before you add supervision to an account a child under 13 already has, read Google's page on what is deleted. Google says it deletes their YouTube videos, comments and playlists, and films they bought or rented there.",
       // A22
       "You sign in with your own Google Account to give consent. One consent method uses a credit card, which may show a temporary hold but is not charged.",
     ],
@@ -1080,7 +1080,7 @@ const androidSteps: Step[] = [
       // B6-Android limit
       "Google says plainly that WhatsApp and other chat apps are not limited by this, and says to block those apps instead.",
       // B6-Android limit
-      "Calls to 999 are not affected. Your child can only reach other people they'd need in an emergency if you add them as approved contacts. Anyone can still leave voicemail.",
+      "Calls to 999 are not affected. If you limit calls and texts to contacts, add the other people your child would need in an emergency as approved contacts. Anyone can still leave voicemail.",
       // A23 limit
       "Contacts a parent created only inside Family Link can be lost when the child updates their account at 13, unless they are synced to Google Contacts.",
     ],

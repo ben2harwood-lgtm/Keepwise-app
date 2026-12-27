@@ -147,7 +147,8 @@ export default function TrustPage() {
             <h2 id="q-money" className={styles.h2}>7. Who pays for KeepWise?</h2>
             <div className={styles.prose}>
               <p>
-                The guides are free. When memberships open, the families who choose one will help pay for KeepWise.
+                The guides are free.{" "}
+                {salesShown() ? "Families who choose a membership help pay for KeepWise." : "When memberships open, the families who choose one will help pay for KeepWise."}
                 {trustPageClaim("CLM-009", INDEPENDENCE) && ` ${INDEPENDENCE}`}
               </p>
               <p>
