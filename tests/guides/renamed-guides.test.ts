@@ -10,6 +10,8 @@ import { getGuide, guideMetaDescription, guideTabTitle } from "../../lib/guides"
 import { SHARE_METADATA } from "../../lib/search";
 import { generateMetadata } from "../../app/guides/[slug]/page";
 import { GuidePage } from "../../components/guides/GuidePage";
+import { answerOffline } from "../../lib/ask/answer";
+import { ASK_KEYWORDS } from "../../lib/ask/library";
 
 // The live address, as tests/search-go-live.test.tsx sets it, so the search tags can switch on.
 vi.mock("../../lib/brand", async (importOriginal) => {
@@ -50,7 +52,7 @@ describe("renamed guides", () => {
   afterEach(() => { vi.unstubAllEnvs(); });
 
   // A shared link's preview and the page head mustn't name the subject either (coordinator, 27 Dec, after Q04 J01-1).
-  const subject = /nudif|deepfake|fake|nude|sexual|image|blackmail|abuse/i;
+  const subject = /nudif|undress|deepfake|fake|nude|sexual|image|blackmail|abuse/i;
   it.each(["ai-photo-apps", "picture-help"])("%s has a neutral title, description, share card and structured data", async (slug) => {
     const guide = getGuide(slug)!;
     expect(guideMetaDescription(guide)).toBe("Steps for parents on pictures and apps, with official help links.");
@@ -73,5 +75,23 @@ describe("renamed guides", () => {
   it("keeps the summary as the description for other guides", () => {
     const guide = getGuide("cyberbullying")!;
     expect(guideMetaDescription(guide)).toBe(guide.summary);
+  });
+
+  // Ask still finds the renamed guides from the subject words, through server-side keywords only (lib/ask/library.ts).
+  it.each([["What are nudify apps?", "ai-photo-apps"], ["What are undress apps?", "ai-photo-apps"]])("Ask: %s cites %s", async (q, slug) => {
+    const result = await answerOffline(q);
+    expect(result.status).toBe("answer");
+    if (result.status === "answer") {
+      expect(result.sentences.some(s => s.cite.startsWith(`guide:${slug}#`))).toBe(true);
+      expect(JSON.stringify(result)).not.toContain("keywords");
+    }
+  });
+
+  it("keeps the Ask keywords out of the guide files, so no page or head tag can show them", () => {
+    for (const [slug, words] of Object.entries(ASK_KEYWORDS)) {
+      const file = fs.readFileSync(path.join(process.cwd(), "content", "guides", `${slug}.mdx`), "utf8");
+      const head = file.slice(0, file.indexOf("\n---", 4));
+      for (const word of words) expect(head.toLowerCase()).not.toContain(word.toLowerCase());
+    }
   });
 });
