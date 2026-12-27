@@ -13,7 +13,8 @@ import { PAYMENT_RETENTION } from "../../lib/payment-retention";
 import { approved as groupApproved } from "../../lib/household/copy";
 import { capabilityVisible } from "../../features/_shell/catalogue";
 import { manifest as somethingHappened } from "../../features/something-happened/manifest";
-import { companyIntro, legal, noticeDetails, privacyChecked, noticesReady, retentionRunning, sharingOn, syncLive } from "../../lib/legal";
+import { deletionRuns } from "../../lib/billing/retention-run";
+import { companyIntro, legal, noticeDetails, privacyChecked, noticesReady, sharingOn, syncLive } from "../../lib/legal";
 import { CHECKINS_FOR_FREE_ACCOUNTS } from "../../lib/notices/choices";
 import { manifest as photoCleaner } from "../../features/photo-cleaner/manifest";
 
@@ -37,6 +38,7 @@ export default async function PrivacyPage() {
   // Only the checks this notice needs: the free site names no database, email sender or payment company.
   const scope = membership ? "payments" : accounts ? "accounts" : "site";
   const checked = privacyChecked(scope);
+  const running = accounts && await deletionRuns();
   const registration = icoRegistration(legal.icoNumber, legal.name);
   return (
     <>
@@ -44,7 +46,7 @@ export default async function PrivacyPage() {
       <main>
         <section className="section">
           <div className="container legal-content">
-            {!noticesReady(scope, email, !!registration) && <p role="status">Draft. We are still checking how this service handles your information.</p>}
+            {!noticesReady(scope, email, !!registration, running) && <p role="status">Draft. We are still checking how this service handles your information.</p>}
             <h1 className="page-title">Privacy notice, in plain English</h1>
             <PrivacySummary accounts={accounts} membership={membership} />
             {(identity || email || registration) && <section>
@@ -56,7 +58,7 @@ export default async function PrivacyPage() {
               {registration}
             </section>}
             {accounts
-              ? <AccountPrivacy checked={checked} membership={membership} course={course} email={email} />
+              ? <AccountPrivacy running={running} checked={checked} membership={membership} course={course} email={email} />
               : <FreePrivacy checked={checked} />}
             {email && <section>
               <h2>If you contact us</h2>
@@ -156,8 +158,7 @@ function FreePrivacy({ checked }: { checked: boolean }) {
   );
 }
 
-function AccountPrivacy({ checked, membership, course, email }: { checked: boolean; membership: boolean; course: boolean; email: string | null }) {
-  const running = retentionRunning();
+function AccountPrivacy({ checked, running, membership, course, email }: { checked: boolean; running: boolean; membership: boolean; course: boolean; email: string | null }) {
   return (
     <>
       <section>

@@ -1,7 +1,7 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import { AUTH_HEADERS } from "../../../../lib/auth/policy";
 import { getDb } from "../../../../lib/db";
-import { eraseLapsedMembers } from "../../../../lib/billing/retention";
+import { ACCOUNTS_PER_RUN, eraseLapsedMembers } from "../../../../lib/billing/retention";
 import { retentionRunning } from "../../../../lib/legal";
 
 export const runtime = "nodejs";
@@ -28,7 +28,7 @@ export async function POST(request: Request) {
   const db = getDb();
   if (!db) return Response.json({ error: "unavailable" }, { status: 503, headers: AUTH_HEADERS });
   try {
-    const result = await eraseLapsedMembers(db, new Date(), { dryRun: mode === "dry-run" });
+    const result = await eraseLapsedMembers(db, new Date(), { dryRun: mode === "dry-run", perRun: ACCOUNTS_PER_RUN });
     // Anything that could not be removed is a fault, so the timer tells support (workers/timer/worker.mjs).
     return Response.json(result, { status: result.faults ? 500 : 200, headers: AUTH_HEADERS });
   } catch {

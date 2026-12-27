@@ -17,10 +17,15 @@ import { claimSignedOff } from "../../../lib/trust/claims";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Your emails" };
 
-const RESULTS: Record<string, string> = {
-  saved: "Saved. Your email choices are updated.",
-  held: "We couldn’t save that just now. Nothing has changed. Please try again in a few minutes.",
-};
+const SAVED = "Saved. Your email choices are updated.";
+const HELD = "We couldn’t save that just now. Nothing has changed. Please try again in a few minutes.";
+
+/** Anyone can write a result into the address, so "Saved" needs the saved choice itself to agree with it. */
+function resultWords(result: string | undefined, choices: NoticeChoices | null): string | null {
+  if (result === "held") return HELD;
+  if (!choices || (result !== "on" && result !== "off")) return null;
+  return choices.checkin === (result === "on") ? SAVED : null;
+}
 
 /** Radar stays unsubscribe-only until an editor, the next issue and cover are confirmed. */
 export default async function EmailsPage(props: { searchParams?: Promise<{ result?: string }> }) {
@@ -29,11 +34,15 @@ export default async function EmailsPage(props: { searchParams?: Promise<{ resul
   const params = (await props.searchParams) ?? {};
   let choices: NoticeChoices | null = null;
   // Nobody is offered reminders the sender would not send them.
-  let sends = true;
-  try {
-    const db = getDb();
-    if (db) [choices, sends] = await Promise.all([readChoices(db, session.user.id), optInOpen(db, session.user.id)]);
-  } catch { choices = null; }
+  let sends = false;
+  const db = getDb();
+  // Read apart, so a failed eligibility check never hides the way to turn an email off (Astra R75 J01-2).
+  if (db) [choices, sends] = await Promise.all([
+    readChoices(db, session.user.id).catch(() => null),
+    optInOpen(db, session.user.id).catch(() => false),
+  ]);
+  const offered = optInEmailsReady() && sends;
+  const result = resultWords(params.result, choices);
   const purchase = await latestPurchaseCopyFor(session.user.id);
   const stopRadar = choices?.radar && unsubscribeQuery(session.user.id, "radar");
   // Someone who has bought still gets these emails while buying is closed.
@@ -43,16 +52,16 @@ export default async function EmailsPage(props: { searchParams?: Promise<{ resul
   const foundingMessage = founding && <li>A message before your free year ends. It will not renew or charge you.</li>;
   const foundingFeedback = founding && <p>We may also ask for feedback. You can stop those messages at any time by emailing hello@keepwise.uk.</p>;
   return <MemberFrame title="Your emails"><AdultPage owner={adultTag(session.user.id)}>
-    {params.result && RESULTS[params.result] && <p role="status">{RESULTS[params.result]}</p>}
+    {result && <p role="status">{result}</p>}
     <p>We email {session.user.email}. We never send marketing, and no email says anything about what’s in your household plan.</p>
-    {/* Reminders left on after a membership ends can still be turned off here. */}
-    {!optInEmailsReady() || (!sends && !choices?.checkin) ? <article className="card"><h2>Emails you can choose</h2>
+    {/* Reminders already on can always be turned off here, whether or not they are being sent. */}
+    {choices && !choices.checkin && !offered ? <article className="card"><h2>Emails you can choose</h2>
       <p>Quarterly check-in reminders are unavailable just now.</p></article>
     : choices ? <form action="/api/notices/choices" method="post" className="card">
       <input type="hidden" name="form" value="emails" />
       <h2>Emails you can choose</h2>
       <p><label><input type="checkbox" name="checkin" defaultChecked={choices.checkin} /> A reminder at the start of each quarter to do your family check-in.</label></p>
-      {sends && <p>Your first reminder comes at the start of the next quarter. Each reminder has a link to stop it.</p>}
+      {offered && <p>Your first reminder comes at the start of the next quarter. Each reminder has a link to stop it.</p>}
       <button className="button" type="submit">Save my choices</button>
     </form> : <p role="status">We couldn’t load your choices just now. Please try again in a few minutes.</p>}
     {stopRadar && <p><a href={`/emails/unsubscribe?${stopRadar}`}>Stop the weekly scam radar</a></p>}

@@ -22,7 +22,7 @@ const listed = (lines: string[]) => lines.length > LISTED ? [...lines.slice(0, L
  * undelivered, and about notices past their last safe day. A missed reminder is marked as told only once the
  * provider accepts the email, so a failed alert is tried again on the next run. Returns the number of lines sent.
  */
-export async function alertOwner(db: SupabaseClient, sender: EmailSender | null, report: RunReport, now: Date): Promise<number> {
+export async function alertOwner(db: SupabaseClient, sender: EmailSender | null, report: RunReport, now: Date, deletionStopped = false): Promise<number> {
   const at = now.toISOString();
   const { data, error } = await db.rpc("kwn_note_missed", { at, within_days: MISSED_WITHIN_DAYS });
   if (error) throw new Error("notices_kwn_note_missed");
@@ -31,6 +31,7 @@ export async function alertOwner(db: SupabaseClient, sender: EmailSender | null,
   // One left over from this run's batch goes in the next, a few minutes later.
   const late = report.exceptions.filter((e) => e.reason !== "batched").map((e) => `${e.kind} ${e.key}: ${e.reason}, last safe day ${e.lastSafeDay}`);
   const lines = [
+    ...(deletionStopped ? ["Automatic deletion is switched on but has not finished a run in the last day. The privacy notice shows as a draft until it does. Check the timer and RETENTION_JOB_SECRET."] : []),
     ...(missed.length ? ["Renewals that went ahead without a reminder arriving first. The member can cancel for 12 months, so check each one:",
       ...listed(missed.map((m) => `${m.kind} ${m.key}`))] : []),
     ...(unresolved.length ? ["Reminders to check in notice_sends:", ...unresolved] : []),
@@ -39,7 +40,7 @@ export async function alertOwner(db: SupabaseClient, sender: EmailSender | null,
   if (!lines.length || !sender) return 0;
   const text = ["See docs/notices/NOTICES.md, When a reminder fails.", "", ...lines].join("\n");
   const digest = createHash("sha256").update(text).digest("hex");
-  await sender.send({ to: SUPPORT, subject: "KeepWise renewal emails need attention", text, html: `<pre>${text}</pre>`,
+  await sender.send({ to: SUPPORT, subject: "KeepWise jobs need attention", text, html: `<pre>${text}</pre>`,
     // The same facts on the same day are one email, however often the job runs.
     idempotencyKey: `renewal-support:${at.slice(0, 10)}:${digest}` });
   if (missed.length) {

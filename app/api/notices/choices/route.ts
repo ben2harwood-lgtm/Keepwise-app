@@ -24,6 +24,7 @@ export async function POST(request: Request): Promise<Response> {
     const db = getDb();
     if (!db) return back("held");
     await saveCheckin(db, session.user.id, form.has("checkin"));
-    return back("saved");
+    // The page says "Saved" only when the choice it reads back is this one (Astra R75 J01-1).
+    return back(form.has("checkin") ? "on" : "off");
   } catch { return back("held"); }
 }

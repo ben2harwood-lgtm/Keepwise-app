@@ -473,6 +473,8 @@ describe("kws_subscriptions", () => {
     expect(await rows("select 1 from auth.users where id = $1", [authId])).toHaveLength(0);
     for (const user of [endedToday.user, pastDue.user, staleLive.user, oneOff.user, withRenewal.user, withPurchase.user, withLegacySub.user,
       twoMixed.user, neverPaid.user, older.user, refundedAndEnded.user]) expect(await rows("select 1 from users where id = $1", [user])).toHaveLength(1);
+    // Earlier deletions left to finish: a few each run (Astra Q03 J01-8), so three later runs clear them.
+    for (const hour of ["06", "12", "18"]) { vi.setSystemTime(new Date(`2026-12-01T${hour}:00:00Z`)); await call("erase"); }
     expect(await rows("select 1 from kwe_erasure_jobs where subject is not null")).toEqual([]);
     } finally { vi.useRealTimers(); }
   });

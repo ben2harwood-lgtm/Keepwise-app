@@ -9,10 +9,14 @@
 --    repeated request show the result. An unfinished deletion keeps its receipt until it is done.
 -- 3. Founding Families codes that were never used: 30 days after they expire. Used invitations: within 24 months of the
 --    end of the free year, whether or not the account is still open (Astra R10 J01-6). An open account keeps only the
---    date its cover ended (kws_cover_seen), so its own 24 months, and a household's, never end sooner.
+--    date its cover ended (kws_cover_seen), so its own 24 months, and a household's, never end sooner. "One code per
+--    adult" therefore holds for as long as we hold that record. We keep no mark after it: every code is handed out by
+--    us, so the few who could use a second one years later are people we chose to invite again (Astra Q03 J01-7).
 -- Rollback: re-apply kws_lapsed_signins and kws_erase_signin from kws_retention_followup.sql; drop function
 --   kws_clear_short_records(timestamptz), kws_signin_due(auth.users); drop trigger kwe_receipt_finished on
---   kwe_erasure_jobs; drop function kwe_note_finished(); alter table kwe_erasure_jobs drop column finished_at.
+--   kwe_erasure_jobs; drop function kwe_note_finished(); alter table kwe_erasure_jobs drop column finished_at;
+--   drop function kws_erase_lapsed_signins(timestamptz, integer), kws_note_retention_run(), kws_last_retention_run();
+--   alter table kws_settings drop column retention_ran_at.
 begin;
 
 create function kws_signin_due(a auth.users) returns timestamptz
@@ -55,6 +59,35 @@ begin
   delete from auth.users where id = subject;
 end $$;
 
+-- The same for every one that is due, in one request, because the site's host limits how many requests a run can make
+-- (Astra Q03 J01-8). One that can't be deleted never stops the rest: signed in meanwhile is held, anything else a fault.
+create function kws_erase_lapsed_signins(at timestamptz, max_rows integer default 500) returns jsonb
+language plpgsql security definer set search_path = public, pg_temp set timezone = 'UTC' as $$
+declare one uuid; found_rows integer := 0; erased integer := 0; held integer := 0; faults integer := 0;
+begin
+  for one in select l.auth_subject from kws_lapsed_signins(at, max_rows) l loop
+    found_rows := found_rows + 1;
+    begin
+      perform kws_erase_signin(one, at);
+      erased := erased + 1;
+    exception when raise_exception then held := held + 1;
+      when others then faults := faults + 1;
+    end;
+  end loop;
+  return jsonb_build_object('found', found_rows, 'erased', erased, 'held', held, 'faults', faults);
+end $$;
+
+-- When a deletion run last finished. The privacy notice says deletion runs only while this is recent, and support is
+-- told when it isn't, so a timer that stopped, or lost its secret, can't go unnoticed (Astra Q03 J01-9).
+alter table kws_settings add column retention_ran_at timestamptz;
+create function kws_note_retention_run() returns void
+language sql security definer set search_path = public, pg_temp as $$
+  insert into kws_settings (id, retention_ran_at) values (true, now())
+  on conflict (id) do update set retention_ran_at = excluded.retention_ran_at
+$$;
+create function kws_last_retention_run() returns timestamptz
+language sql stable security definer set search_path = public, pg_temp as $$ select retention_ran_at from kws_settings where id $$;
+
 alter table kwe_erasure_jobs add column finished_at timestamptz;
 -- Receipts finished before this file count from now.
 update kwe_erasure_jobs set finished_at = now() where subject is null;
@@ -94,7 +127,9 @@ begin
   return jsonb_build_object('receipts', receipts, 'codes', codes, 'grants', grants);
 end $$;
 
-revoke all on function kws_signin_due(auth.users), kwe_note_finished(), kws_clear_short_records(timestamptz)
+revoke all on function kws_signin_due(auth.users), kwe_note_finished(), kws_clear_short_records(timestamptz),
+  kws_erase_lapsed_signins(timestamptz, integer), kws_note_retention_run(), kws_last_retention_run()
   from public, anon, authenticated;
-grant execute on function kws_clear_short_records(timestamptz) to service_role;
+grant execute on function kws_clear_short_records(timestamptz), kws_erase_lapsed_signins(timestamptz, integer),
+  kws_note_retention_run(), kws_last_retention_run() to service_role;
 commit;

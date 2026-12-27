@@ -53,9 +53,28 @@ describe("weekly radar sign-up hold", () => {
       const lapsed = renderToStaticMarkup(await EmailsPage({}));
       expect(lapsed).toContain('name="checkin"');
       expect(lapsed).not.toContain("first reminder");
+      // A failed eligibility check, or a sender that is switched off, never hides the way to stop them (Astra R75 J01-2).
       member.open = null; // Not a yes or a no.
+      expect(renderToStaticMarkup(await EmailsPage({}))).toContain('name="checkin"');
+      vi.stubEnv("NOTICES_SENDER", "");
+      const off = renderToStaticMarkup(await EmailsPage({}));
+      expect(off).toContain('name="checkin"'); expect(off).not.toContain("first reminder");
+      db.maybeSingle.mockResolvedValue({ data: null, error: { message: "down" } });
       expect(renderToStaticMarkup(await EmailsPage({}))).toContain("We couldn’t load your choices just now.");
     } finally { member.open = true; }
+  });
+
+  it("says a choice is saved only when the saved choice agrees (Astra R75 J01-1)", async () => {
+    const page = async (result: string) => renderToStaticMarkup(await EmailsPage({ searchParams: Promise.resolve({ result }) }));
+    db.maybeSingle.mockResolvedValue({ data: { checkin_since: "2026-12-01" }, error: null });
+    expect(await page("on")).toContain("Saved. Your email choices are updated.");
+    for (const result of ["off", "saved", "constructor"]) expect(await page(result)).not.toContain("Saved.");
+    db.maybeSingle.mockResolvedValue({ data: null, error: null });
+    expect(await page("off")).toContain("Saved. Your email choices are updated.");
+    expect(await page("on")).not.toContain("Saved.");
+    db.maybeSingle.mockResolvedValue({ data: null, error: { message: "down" } });
+    for (const result of ["on", "off"]) expect(await page(result)).not.toContain("Saved.");
+    expect(await page("held")).toContain("Nothing has changed.");
   });
 
   it("tells a Founding Family about the message before their free year ends, and nobody else", async () => {
@@ -82,9 +101,9 @@ describe("weekly radar sign-up hold", () => {
   });
 
   it("still lets members start and stop check-ins", async () => {
-    expect((await save("form=emails&checkin=on")).headers.get("location")).toBe("/library/emails?result=saved");
+    expect((await save("form=emails&checkin=on")).headers.get("location")).toBe("/library/emails?result=on");
     expect(db.rpc).toHaveBeenCalledWith("kwn_set_choices", { adult, checkin: true, radar: false, at: expect.any(String) });
-    expect((await save("form=emails")).headers.get("location")).toBe("/library/emails?result=saved");
+    expect((await save("form=emails")).headers.get("location")).toBe("/library/emails?result=off");
     expect(db.rpc).toHaveBeenCalledWith("kwn_unsubscribe", { adult, what: "checkin", at: expect.any(String) });
   });
 
@@ -99,7 +118,7 @@ describe("weekly radar sign-up hold", () => {
 
   it("never clears or re-grants an existing radar choice when starting check-ins", async () => {
     db.maybeSingle.mockResolvedValue({ data: { radar_since: "2026-12-01" } });
-    expect((await save("form=emails&checkin=on")).headers.get("location")).toBe("/library/emails?result=saved");
+    expect((await save("form=emails&checkin=on")).headers.get("location")).toBe("/library/emails?result=on");
     expect(db.rpc).not.toHaveBeenCalled();
     expect(db.update).toHaveBeenCalledWith({ checkin_since: expect.any(String), updated_at: expect.any(String) });
     expect(db.eq).toHaveBeenLastCalledWith("user_id", adult);
@@ -108,7 +127,7 @@ describe("weekly radar sign-up hold", () => {
 
   it("leaves both timestamps alone when check-ins are already on", async () => {
     db.maybeSingle.mockResolvedValue({ data: { checkin_since: "2026-11-01", radar_since: "2026-12-01" } });
-    expect((await save("form=emails&checkin=on")).headers.get("location")).toBe("/library/emails?result=saved");
+    expect((await save("form=emails&checkin=on")).headers.get("location")).toBe("/library/emails?result=on");
     expect(db.rpc).not.toHaveBeenCalled();
     expect(db.update).not.toHaveBeenCalled();
   });

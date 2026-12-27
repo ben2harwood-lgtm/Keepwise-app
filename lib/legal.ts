@@ -15,7 +15,7 @@ import { syncLive as sharingLive, syncDisclosed } from "./sync/switch";
 
 const detail = (value: string | undefined) => value?.trim() || "to be confirmed";
 /** Companies House numbers with no letters are for England and Wales. Any other company must name its own place. */
-const registrationPlace = (number: string | undefined) => /^\d{6,8}$/.test(number?.trim() ?? "") ? "England and Wales" : undefined;
+const registrationPlace = (number: string | undefined) => /^\d{8}$/.test(number?.trim() ?? "") ? "England and Wales" : undefined;
 function supportAddress(address?: string) {
   return validEmail(address) && !/@example\.com$/i.test(address) ? address : undefined;
 }
@@ -117,21 +117,22 @@ export function privacyChecked(scope?: NoticeScope): boolean {
 
 /**
  * What the notice says must also be how this site is set up: the inbox it names is the one that was checked, sign-in uses
- * the database project that was checked, our own emails go through the named sender, and automatic deletion is on.
+ * the database project that was checked, our own emails go through the named sender, and automatic deletion
+ * is on and has run in the last day (lib/billing/retention-run.ts).
  */
-function setUpAsChecked(scope: NoticeScope | undefined, email: string | null): boolean {
+function setUpAsChecked(scope: NoticeScope | undefined, email: string | null, deletionRuns: boolean): boolean {
   const { supportInboxAddress, databaseProject } = PRIVACY_VERIFICATION;
   if (!email || email !== supportInboxAddress || brand.supportEmail !== email) return false;
   if (scope === "site") return true;
   let host = "";
   try { host = new URL(process.env.SUPABASE_URL ?? "").hostname; } catch { /* Not set. */ }
-  return host === `${databaseProject}.supabase.co` && senderSettings()?.kind === "resend" && retentionRunning();
+  return host === `${databaseProject}.supabase.co` && senderSettings()?.kind === "resend" && deletionRuns;
 }
 
 /** The notice and the terms leave Draft only together: company details, the ICO line, every provider check and a matching set-up. */
-export function noticesReady(scope: NoticeScope | undefined, email: string | null, icoShown: boolean): boolean {
+export function noticesReady(scope: NoticeScope | undefined, email: string | null, icoShown: boolean, deletionRuns = false): boolean {
   // Accounts come with the household tools, so their part of the notice ("notice", lib/household/approval.mjs) must be approved too.
-  return legalReady() && icoShown && privacyChecked(scope) && setUpAsChecked(scope, email) && (scope === "site" || groupApproved("notice"));
+  return legalReady() && icoShown && privacyChecked(scope) && setUpAsChecked(scope, email, deletionRuns) && (scope === "site" || groupApproved("notice"));
 }
 
 function companyReady(): boolean {

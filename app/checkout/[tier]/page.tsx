@@ -89,6 +89,8 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
   // A membership that is over and can be bought again gets the same checkout as a first one.
   const standing = found.rejoin ? "none" : found.standing;
   const recurring = !local && params.tier === "system";
+  // Prices and plan details never show without the seller's own details beside them (Astra R75 J01-4).
+  const seller = canSell();
   // One reading of the clock for the pause, the key information and the tick, so the page shows one set of words.
   const now = new Date();
   const offered = ready && standing === "none" && !renewalNote;
@@ -104,7 +106,7 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
   const renewalStart = endsAt && available ? (accessOpen(endsAt)
     ? `Your membership runs until ${endDateWords(endsAt)}. The new period starts on that date.`
     : `Your membership ended on ${endDateWords(endsAt)}. The new period starts when you pay.`) : null;
-  const lede = standing !== "none" ? standingWords({ ...found, standing })
+  const lede = standing !== "none" ? standingWords({ ...found, standing }, ready)
     : renewalNote ? renewalNote
     : paused ? (claimSignedOff("CLM-400-086") ? "Checkout is paused. Please come back after midnight UK time. Nothing has been charged."
       : "Checkout pauses from 11.15pm on 31 December while the new year’s terms start. Please come back after midnight. Nothing has been charged.")
@@ -126,7 +128,7 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
             {lede && <p className="page-lede" role={standing !== "none" || renewalNote || paused || refused || startMissing || wordingChanged ? "status" : undefined}>{lede}</p>}
             {testing && lede !== testNote && <p data-test-billing>{testNote}</p>}
             <div className="trust-rail">
-              <span className="chip chip-green" data-kw-buy>{config.price}</span>
+              {seller && <span className="chip chip-green" data-kw-buy>{config.price}</span>}
               {ready && <><span className="chip">Sign-in required</span>
               <span className="chip chip-copper">18+ parent/carer confirmation required</span></>}
             </div>
@@ -151,15 +153,15 @@ export default async function CheckoutPage(props: { params: Promise<{ tier: stri
                 <p>{paymentMethod} {supplyLimits}</p>
                 <p>{libraryRequirements}</p>
               </>}
-              {params.tier === "system" && <nav aria-label="Choose your membership" data-kw-buy>
+              {seller && params.tier === "system" && <nav aria-label="Choose your membership" data-kw-buy>
                 {Object.keys(plans).filter(isOfferedPlan).map(id => <p key={id}>
                   <Link href={checkoutPath("system", id)} aria-current={id === plan ? "page" : undefined}>
                     {plans[id].name} · {gbpPence(plans[id].pence)} a {plans[id].interval}
                   </Link>
                 </p>)}
               </nav>}
-              {note && <p data-kw-buy>{note}</p>}
-              {!available && params.tier === "system" && plannedTerms() && <p data-kw-buy>{plannedTerms()}</p>}
+              {seller && note && <p data-kw-buy>{note}</p>}
+              {seller && !available && params.tier === "system" && plannedTerms() && <p data-kw-buy>{plannedTerms()}</p>}
               {renewalStart && <p data-renewal-start>{renewalStart}</p>}
               {available ? <>
                 <p>{offer.refund}</p>

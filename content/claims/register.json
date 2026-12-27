@@ -50419,6 +50419,18 @@
       "withdrawWhen": "A failed check closes the page or loses what was typed."
     },
     {
+      "id": "CLM-400-094",
+      "wording": "If you have used a Founding Families invitation, it also includes your free-year record while we still hold it.",
+      "sources": ["app/account/page.tsx"],
+      "surfaces": ["/account"],
+      "kind": "privacy",
+      "evidence": "The record is deleted within 24 months of the free year ending (supabase/migrations/kws_short_retention.sql). Asked for by the outside check Q03 J01-7.",
+      "scope": "Account download. Until approved the older line, CLM-5522, shows without “while we still hold it”; no record is old enough to be deleted before 2029. Renumber to the real pull request.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "How long the free-year record is kept changes."
+    },
+    {
       "id": "CLM-415-002",
       "wording": "Does the data protection law stop me taking photographs of my children at school?",
       "sources": [

@@ -14,7 +14,7 @@ vi.mock("../lib/billing/standing", async importOriginal => {
 });
 const signed = vi.hoisted(() => ({ yes: true, only: null as string[] | null }));
 vi.mock("../lib/trust/claims", async original => ({ ...await original<typeof import("../lib/trust/claims")>(), claimSignedOff: (id: string) => signed.only ? signed.only.includes(id) : signed.yes }));
-import { purchaseDetails, purchaseStanding, STANDING_WORDS } from "../lib/billing/standing";
+import { purchaseDetails, purchaseStanding, STANDING_WORDS, standingWords } from "../lib/billing/standing";
 import { LibraryLockedView } from "../components/LibraryLocked";
 import { salesShown } from "../lib/release";
 import CheckoutPage from "../app/checkout/[tier]/page";
@@ -203,6 +203,13 @@ describe("KW-A9 checkout page: no second checkout, and refusals land on plain wo
     const html = renderToStaticMarkup(await CheckoutPage({ params: Promise.resolve({ tier: "system" }), searchParams: Promise.resolve({ refused: "1" }) }));
     expect(text(html)).toContain("We could not start checkout just now. Nothing was charged.");
     expect(html).toContain('action="/api/billing/checkout"'); expect(html).toContain('href="/pricing"');
+  });
+});
+
+describe("an ended membership while nothing can be bought (Astra R75 J01-3)", () => {
+  it("is not told it can start again, and is once sales open", () => {
+    expect(standingWords({ standing: "ended" }, false)).toBe("Your membership has ended.");
+    expect(standingWords({ standing: "ended" }, true)).toBe(STANDING_WORDS.ended);
   });
 });
 

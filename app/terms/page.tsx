@@ -6,6 +6,7 @@ import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { brand } from "../../lib/brand";
 import { icoRegistration } from "../../components/TrustNotes";
+import { deletionRuns } from "../../lib/billing/retention-run";
 import { companyIntro, legal, noticesReady, libraryRequirements, noticeDetails, paymentMethod, sharingOn, supplyLimits, syncLive } from "../../lib/legal";
 import { CANCEL_NOTICE, firstRenewalDate, MINIMUM_COMMITMENT, PRICE_CHANGES, SUBSCRIPTION_BILLING_READY } from "../../lib/checkout";
 import { foundingDisclosed, foundingTerms } from "../../lib/billing/founding";
@@ -20,6 +21,7 @@ export const metadata: Metadata = { ...searchMetadata("/terms"), title: "Terms, 
 
 export default async function TermsPage() {
   const { accounts, membershipProposed, membership, identity, seller, email } = await noticeDetails();
+  const running = accounts && await deletionRuns();
   return (
     <>
       <SiteHeader descriptor="Terms" />
@@ -27,7 +29,7 @@ export default async function TermsPage() {
         <section className="section">
           <div className="container legal-content">
             {/* The same test as the privacy notice, so the terms never leave Draft alone. */}
-            {!noticesReady(membership ? "payments" : accounts ? "accounts" : "site", email, !!icoRegistration(legal.icoNumber, legal.name))
+            {!noticesReady(membership ? "payments" : accounts ? "accounts" : "site", email, !!icoRegistration(legal.icoNumber, legal.name), running)
               && <p role="status">Draft. These terms are not yet in force.</p>}
             <h1 className="page-title">Terms, in plain English</h1>
             {membership && <dl className="card" aria-label="Membership at a glance">

@@ -3,6 +3,8 @@ import { createHash, timingSafeEqual } from "node:crypto";
 import { AUTH_HEADERS, appOrigin } from "../../../../lib/auth/policy";
 import { getDb } from "../../../../lib/db";
 import { funnelEnabled } from "../../../../lib/funnel";
+import { deletionRuns } from "../../../../lib/billing/retention-run";
+import { retentionRunning } from "../../../../lib/legal";
 import { alertOwner } from "../../../../lib/notices/owner-alert";
 import { recoverCancellations } from "../../../../lib/notices/cancellation-recovery";
 import { runNotices, UNREADABLE } from "../../../../lib/notices/job";
@@ -23,7 +25,7 @@ function authorised(request: Request): boolean {
 /**
  * POST {"mode":"dry-run"} counts what is due; POST {"mode":"send"} sends it (once a day). Add "only":"confirmations"
  * for the purchase-confirmation retry run, or "renewals" for the evening renewal notes (docs/notices/NOTICES.md). "batch" caps the emails one call sends, and
- * "alert": true also tells support about reminders that failed or never arrived.
+ * "alert": true also tells support about reminders that failed or never arrived, and about automatic deletion that has stopped.
  */
 export async function POST(request: Request) {
   if (!authorised(request)) return Response.json({ error: "not_allowed" }, { status: 404, headers: AUTH_HEADERS });
@@ -62,7 +64,7 @@ export async function POST(request: Request) {
     // The support email is separate from the member emails: if it fails, the run still answers with what was sent.
     let alerted: number | "failed" = 0;
     if (alert === true && mode === "send" && !only) {
-      try { alerted = await alertOwner(db, sender, report, new Date()); } catch { alerted = "failed"; console.error("owner_alert_failed"); }
+      try { alerted = await alertOwner(db, sender, report, new Date(), retentionRunning() && !(await deletionRuns())); } catch { alerted = "failed"; console.error("owner_alert_failed"); }
     }
     return Response.json(alert === true ? { ...report, alerted } : report,
       // What could be read was sent. The error makes the timer try again and tell support.

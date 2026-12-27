@@ -4,9 +4,9 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { stubSender } from "./helpers/sender-env";
 
-const f = vi.hoisted(() => ({ host: null as string | null, approved: false, ready: false, details: vi.fn(), session: vi.fn(), choices: vi.fn() }));
+const f = vi.hoisted(() => ({ host: null as string | null, approved: false, ready: false, seller: true, details: vi.fn(), session: vi.fn(), choices: vi.fn() }));
 vi.mock("next/headers", () => ({ headers: async () => new Headers(f.host ? { host: f.host } : {}) }));
-vi.mock("../lib/legal", async original => ({ ...await original<typeof import("../lib/legal")>(), canSell: () => true }));
+vi.mock("../lib/legal", async original => ({ ...await original<typeof import("../lib/legal")>(), canSell: () => f.seller }));
 vi.mock("../lib/account-release.mjs", async original => ({ ...await original<typeof import("../lib/account-release.mjs")>(),
   get SUBSCRIPTION_BILLING_READY() { return f.ready; } }));
 vi.mock("../lib/trust/claims", async original => ({ ...await original<typeof import("../lib/trust/claims")>(),
@@ -104,6 +104,18 @@ describe("what checkout says", () => {
     expect(html.includes("to ask for a full refund of that payment.")).toBe(approved);
     expect(html.includes("You can ask for a full refund within 14 days of each payment.")).toBe(!approved);
     expect(html).not.toMatch(/It starts the day you pay|Nothing was charged|Get a full refund within/);
+  });
+  it("shows no price or plan detail while the seller's own details are missing (Astra R75 J01-4)", async () => {
+    vi.stubEnv("BILLING_MODE", "off"); f.approved = true;
+    try {
+      f.seller = false;
+      for (const tier of ["system", "stay-current"] as const) {
+        const html = await checkout({}, tier);
+        expect(html).toContain(CLOSED); expect(html).toContain('href="/start"');
+        expect(html).not.toMatch(/£|renew automatically|extends your household|Choose your membership/);
+      }
+    } finally { f.seller = true; }
+    expect(await checkout({})).toMatch(/£99/);
   });
   it.each([[30, false], [365, true]])("a one-off renewal gives its real length (%s days)", async (days, year) => {
     vi.stubEnv("BILLING_MODE", "off"); vi.stubEnv("MEMBERSHIP_ACCESS_DAYS", String(days));

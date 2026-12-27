@@ -139,8 +139,10 @@ export async function lockedStanding(adult: AccessUser | null): Promise<Standing
 }
 
 /** The words for a standing, or null for none. A renewal that is still being taken has not ended the membership. */
-export function standingWords({ standing, state }: StandingDetails): string | null {
+export function standingWords({ standing, state }: StandingDetails, sales: boolean): string | null {
   if (standing === "none") return null;
+  // Nobody is told they can start again while nothing can be bought (Astra R75 J01-3).
+  if (standing === "ended" && !sales && state?.kind !== "expired") return membershipMessages.ended;
   // Until these are approved: a payment Stripe calls paid has been received, and nothing approved is true of one it is
   // still processing. Either way the page offers no second purchase.
   if (standing === "confirming" && !claimSignedOff("CLM-400-011")) return claimSignedOff("CLM-043") ? membershipMessages.waiting : null;

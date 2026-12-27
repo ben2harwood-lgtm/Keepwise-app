@@ -17,6 +17,8 @@ vi.mock("../lib/auth/session", () => ({ getAdultSession: account.session }));
 vi.mock("../lib/db", () => ({ getDb: () => ({ from: (table: string) => ({ select: () => ({ eq: async (column: string, id: string) => {
   return table === "billing_subscriptions" ? account.subscriptions(column, id) : { data: null, error: { message: "unavailable" } };
 } }) }) }) }));
+// These tests are about the words. tests/retention.test.ts covers how recent a run must be.
+vi.mock("../lib/billing/retention-run", async () => ({ deletionRuns: async () => (await import("../lib/legal")).retentionRunning() }));
 vi.mock("../lib/billing/account", () => ({ accountPurchases: account.purchases }));
 vi.mock("../lib/privacy-verification", async (original) => {
   const actual = await original<typeof import("../lib/privacy-verification")>();
@@ -270,9 +272,9 @@ describe("legal notices by release", () => {
     fixture();
     vi.stubEnv("KEEPWISE_RELEASE", "r0m");
     const { noticesReady } = await import("../lib/legal");
-    expect(noticesReady("accounts", "support@fixture.example", true)).toBe(true);
+    expect(noticesReady("accounts", "support@fixture.example", true, true)).toBe(true);
     vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "");
-    expect(noticesReady("accounts", "support@fixture.example", true)).toBe(false);
+    expect(noticesReady("accounts", "support@fixture.example", true, true)).toBe(false);
     expect(noticesReady("site", "support@fixture.example", true)).toBe(true);
   });
 

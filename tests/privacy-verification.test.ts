@@ -67,8 +67,11 @@ describe("evidence that proves nothing (outside check A16, J01-3)", () => {
     for (const word of ["did not run", "has not run since launch", "is absent", "is on but erased no accounts", "answered dryRun true and one account erased", "is disabled", "has stopped", "ran as a dry run", "failed on its last run", "didn't run"]) {
       expect(accounts({ accountRetention: `On project abcdefghijklmnopqrst the daily deletion job ${word}` })).toBe(false);
     }
+    for (const claim of ["Project abcdefghijklmnopqrst has no scheduled deletion job.", "No accounts were deleted on project abcdefghijklmnopqrst.", "Project abcdefghijklmnopqrst deletes accounts every day"]) {
+      expect(accounts({ accountRetention: claim })).toBe(false); // Astra Q03 J01-9
+    }
     // Another project's run, no run, an old one or one after the checks proves nothing (Astra R10 J01-9).
-    expect(accounts({ accountRetention: "The daily deletion job ran on our test project and removed an account" })).toBe(false);
+    expect(accounts({ accountRetention: "On our test project the scheduled run removed the made-up account" })).toBe(false);
     const day = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString().slice(0, 10);
     for (const accountRetentionRunOn of [null, "yes", day(20), day(0)]) expect(accounts({ accountRetentionRunOn })).toBe(false);
     expect(accounts({ accountRetentionRunOn: day(3) })).toBe(true);

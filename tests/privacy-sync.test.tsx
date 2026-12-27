@@ -4,6 +4,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
 // Describes the legal pages as they will be once the sharing pull request lifts the hold (lib/sync/held.ts).
 vi.mock("../lib/sync/held", () => ({ sharingHeld: () => false }));
+const ran = vi.hoisted(() => ({ recently: true }));
+vi.mock("../lib/billing/retention-run", async () => ({ deletionRuns: async () => ran.recently && (await import("../lib/legal")).retentionRunning() }));
 
 afterEach(() => { vi.unstubAllEnvs(); vi.resetModules(); });
 
@@ -89,6 +91,12 @@ describe("privacy notice: household sharing", () => {
       expect(html.includes("we plan to delete your account 24 months after the latest of these dates"), erase).toBe(!running);
       expect(html).toContain("We still wait at least 24 months after any household cover ends.");
     }
+    // Switched on, but no run has finished in the last day (Astra Q03 J01-9).
+    ran.recently = false;
+    try {
+      const { default: Page } = await import("../app/privacy/page");
+      expect(renderToStaticMarkup(await Page())).toContain("Automatic deletion is not running yet.");
+    } finally { ran.recently = true; }
   });
   it("states the retention rule (household cover, last sign-in, accounts with no membership of their own), on or off", async () => {
     const { default: Page } = await import("../app/privacy/page");

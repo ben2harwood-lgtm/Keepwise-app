@@ -544,6 +544,19 @@ describe("before claiming full retention coverage (Astra, PR 76 round 7)", () =>
     await stack.sql("select kws_erase_signin($1::uuid, $2::timestamptz)", [old, AT()]);
     expect(await rows("select 1 from auth.users where id = $1", [old])).toHaveLength(0);
     expect(await rows("select 1 from auth.users where id = $1", [recent])).toHaveLength(1);
+    // All that are due go in one request, and nobody else does (Astra Q03 J01-8).
+    const [{ gone }] = await rows<{ gone: { found: number; erased: number; held: number; faults: number } }>("select kws_erase_lapsed_signins($1::timestamptz, 500) as gone", [AT()]);
+    expect(gone.erased).toBeGreaterThan(0); expect(gone).toMatchObject({ found: gone.erased, held: 0, faults: 0 });
+    expect(await signIns()).toEqual([]);
+    for (const kept of [recent, askedAgain, usedLongAgo, usedRecently, withAccount.subject]) expect(await rows("select 1 from auth.users where id = $1", [kept])).toHaveLength(1);
+    await expect(rows("select kws_erase_lapsed_signins(now() + interval '1 day')")).rejects.toThrow(/cutoff_not_allowed/);
+  });
+
+  it("remembers when a deletion run last finished", async () => {
+    await rows("select kws_set_access_days(null)");
+    await rows("select kws_note_retention_run()");
+    const [{ ran }] = await rows<{ ran: Date }>("select kws_last_retention_run() as ran");
+    expect(Math.abs(Date.now() - new Date(ran).getTime())).toBeLessThan(60_000);
   });
 
   it("clears finished receipts, unused codes and old free-year records on time, and nothing else", async () => {

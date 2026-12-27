@@ -39,7 +39,7 @@ function WaitingDeadline({ payment }: { payment: MemberPayment }) {
 export function StandingNote({ standing, state, payment, rejoin, sales }: StandingDetails & { sales: boolean }) {
   if (standing === "none") return null;
   const showMessage = state?.kind === "waiting" || state?.kind === "expired";
-  const words = showMessage ? state.message : standingWords({ standing, state });
+  const words = showMessage ? state.message : standingWords({ standing, state }, sales);
   const paidAt = typeof payment === "string" ? payment : payment?.paidAt;
   const showDeadline = showMessage || ((standing === "past_due" || state?.kind === "ended") &&
     typeof payment === "object" && paymentRefund(payment).right);

@@ -288,7 +288,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     <section className="kw-glass">
       <h2>Privacy controls</h2>
       <h3>Account download</h3>
-      <p><AppSaveLink href="/api/account/export" name="account-purchases.json" type="application/json">Download account and purchase details</AppSaveLink> (JSON). The file includes your email, purchases, subscriptions, invoice payments and refunds. Amounts are in pence. If you have used a Founding Families invitation, it also includes your free-year record.</p>
+      <p><AppSaveLink href="/api/account/export" name="account-purchases.json" type="application/json">Download account and purchase details</AppSaveLink> (JSON). The file includes your email, purchases, subscriptions, invoice payments and refunds. Amounts are in pence. {claimSignedOff("CLM-400-094") ? "If you have used a Founding Families invitation, it also includes your free-year record while we still hold it." : "If you have used a Founding Families invitation, it also includes your free-year record."}</p>
       <h3>Saved plans and progress on this browser</h3>
       {/* Never a promise that signing out clears everything (Astra R10 J01-4). The words beside the buttons say what it does. */}
       {claimSignedOff("CLM-400-090") && <p>While you’re signed in, anyone using this browser can see your saved plans and progress. Remove downloaded copies separately.</p>}
