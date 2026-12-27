@@ -3,8 +3,9 @@
 import React, { useRef, useState } from "react";
 import { memberButton, memberInput } from "../../../lib/member/ui";
 import { approved } from "../../../lib/household/copy";
-import { EMERGENCY, MAX_QUERY_CHARS, searchOutcome, type SearchEntry, type SearchKind } from "../search";
+import { EMERGENCY, MAX_INPUT_CHARS, searchOutcome, type SearchEntry, type SearchKind } from "../search";
 import styles from "./search.module.css";
+import { useForgetOnLeave } from "./forget";
 
 const labels: Record<SearchKind, string> = { guide: "Guide", lesson: "Lesson", tool: "Tool" };
 /** The search's status lines, shared with the dashboard's Find a guide or tool row (components/household/FindRow.tsx). */
@@ -45,7 +46,7 @@ export function SearchView({ entries, query, kind, onQuery, onKind }: {
     <div className={styles.fields}>
       <p className={styles.field}><label htmlFor="library-search-input">Search guides, lessons and tools</label>
         <input ref={input} id="library-search-input" type="search" autoComplete="off" spellCheck={false} value={query}
-          maxLength={MAX_QUERY_CHARS} style={memberInput} onChange={(event) => onQuery(event.target.value)} /></p>
+          maxLength={MAX_INPUT_CHARS} style={memberInput} onChange={(event) => onQuery(event.target.value)} /></p>
       <p className={styles.field}><label htmlFor="library-search-kind">Show</label>
         <select id="library-search-kind" value={kind ?? ""} style={memberInput}
           onChange={(event) => onKind((event.target.value || undefined) as SearchKind | undefined)}>
@@ -74,5 +75,7 @@ export function SearchView({ entries, query, kind, onQuery, onKind }: {
 export default function LibrarySearch({ entries }: { entries: readonly SearchEntry[] }) {
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState<SearchKind | undefined>(undefined);
+  // What was typed goes when the page is left or comes back from the browser's back-forward cache (Astra B02, J02-7).
+  useForgetOnLeave(() => setQuery(""));
   return <SearchView entries={entries} query={query} kind={kind} onQuery={setQuery} onKind={setKind} />;
 }

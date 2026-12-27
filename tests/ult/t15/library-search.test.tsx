@@ -118,8 +118,14 @@ describe("Something's happened is listed only when it's open", () => {
     expect(JSON.stringify(index)).not.toContain(SOMETHING_HAPPENED);
   });
 
-  it.each(["a photo of my daughter is going round", "sent money"])("is second for %s, only when open", (query) => {
+  it.each(["a photo of my daughter is going round"])("is second for %s, only when open", (query) => {
     expect(links(query, opened)[1]).toBe(SOMETHING_HAPPENED);
+    expect(links(query)).not.toContain(SOMETHING_HAPPENED);
+  });
+
+  // Astra B02 (J02-4): a scam opens the first hour, then Find official help, then Something's happened, never help third.
+  it.each(["sent money", "scam", "scammed", "i was scammed on whatsapp"])("is third for %s, after Find official help, only when open", (query) => {
+    expect(links(query, opened).slice(0, 3)).toEqual(["/first-hour", "/emergency", SOMETHING_HAPPENED]);
     expect(links(query)).not.toContain(SOMETHING_HAPPENED);
   });
 
@@ -157,10 +163,10 @@ describe("the placement plan's search phrases, on the real index", () => {
     ["stolen phone", "/guides/hacked-account-or-lost-phone"],
     ["hacked", "/guides/hacked-account-or-lost-phone"],
   ])("opens %s with %s, with Find official help in reach", (query, first) => {
-    // Scams: the first hour, then Something's happened. Open (After Astra, PLAN.md): a hacked account or a lost phone
+    // Scams: the first hour, then Find official help (Astra B02, J02-4). Open (After Astra, PLAN.md): a hacked account or a lost phone
     // leads with Something's happened, then Find official help; bullying with Find official help, then Something's
     // happened. Closed: the guide, then Find official help (the emergency thread's order).
-    const open = first === "/first-hour" ? [first, SOMETHING_HAPPENED]
+    const open = first === "/first-hour" ? [first, "/emergency"]
       : first === "/guides/cyberbullying" ? ["/emergency", SOMETHING_HAPPENED] : [SOMETHING_HAPPENED, "/emergency"];
     expect(links(query, opened).slice(0, 2)).toEqual(open);
     expect(links(query)[0]).toBe(first);
