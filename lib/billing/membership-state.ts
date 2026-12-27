@@ -1,4 +1,5 @@
 /** Display only. Library access still requires the verified window in lib/access.ts. */
+import { claimSignedOff } from "../trust/claims";
 import { ownEndsAt, type AccessUser } from "../access";
 import { accessOpen, endDateWords, renewalOpen } from "../membership";
 import { expectedPence, gbpPence, plans } from "../pricing";
@@ -18,7 +19,7 @@ export type MembershipState = { message: string } & (
   | { kind: "active" | "expired"; source: "manual"; control: null; canRenew: boolean }
   | { kind: "active" | "expired"; source: "covered"; control: null }
   | { kind: "cancelling"; source: "automatic"; control: typeof resume }
-  | { kind: "past_due"; source: "automatic"; control: Control }
+  | { kind: "past_due"; source: "automatic"; control: Control | null }
   | { kind: "ended"; source: "automatic"; control: null; endedAt: string | null }
   | { kind: "expired"; source: "automatic"; control: Control | null }
   | { kind: "refunded"; source: "automatic" | "manual"; control: null }
@@ -37,6 +38,7 @@ export const membershipMessages = {
   waiting: "Payment received. Your membership is waiting for confirmation.",
   ended: "Your membership has ended.",
   past_due: "Your renewal payment failed.",
+  paused: "Your membership is paused because a payment is outstanding. You can still end your subscription.",
   collecting: "Your renewal payment is being taken.",
   collectingOpen: "Your membership stays open while we wait for it.",
   unconfirmed: "We have not been able to confirm your renewal payment, so this membership is paused. It opens again when the payment goes through.",
@@ -132,6 +134,10 @@ export function membershipState(adult: AccessUser, sub: MemberSubscription | nul
   // Other refunds end the subscription, even before the cancellation webhook arrives.
   if (intent?.refunded || sub.payments.some(p => p.refunded)) return {
     kind: "refunded", source: "automatic", control: null, message: ended };
+  // Stripe has stopped asking for the payment but the subscription is still there. It is closed, not over, and can be ended.
+  if (!facts.endedNow && !sub.endedAt && ["unpaid", "paused"].includes(sub.status)) return {
+    kind: "past_due", source: "automatic", control: null,
+    message: claimSignedOff("CLM-400-103") ? membershipMessages.paused : membershipMessages.past_due };
   if (facts.endedNow || sub.endedAt || !["active", "trialing", "past_due", "incomplete"].includes(sub.status)) return {
     kind: "ended", source: "automatic", control: null, endedAt: sub.endedAt,
     message: sub.endedAt ? `Your membership has ended (${ukDay(sub.endedAt)}).` : ended };

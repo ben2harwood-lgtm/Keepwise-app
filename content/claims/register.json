@@ -50373,6 +50373,42 @@
       "withdrawWhen": "The purchase standings change."
     },
     {
+      "id": "CLM-400-101",
+      "wording": "Cancelling ends your membership straight away, including Family Plus if you have it. We also refund every payment for it made since this one.",
+      "sources": ["app/account/page.tsx"],
+      "surfaces": ["/account"],
+      "kind": "access",
+      "evidence": "Beside Refund this payment when that payment is still inside its legal cancellation period and later payments were made. Code: refundedTogether and refundAndEnd in lib/billing/membership-account.ts. Until approved, “A refund ends your membership straight away.” shows. See tests/membership-actions.test.ts and tests/account-view.test.ts. Replaces CLM-400-013 and CLM-400-056 in that case only. SI 2026/1275, regulations 4 and 11.",
+      "scope": "Household membership.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "A cancellation stops refunding the later payments."
+    },
+    {
+      "id": "CLM-400-102",
+      "wording": "in a few minutes. Send your cancellation before the deadline, even if we haven’t confirmed your request yet.",
+      "sources": ["app/account/page.tsx"],
+      "surfaces": ["/account"],
+      "kind": "access",
+      "evidence": "Follows the link “Check your account again” (CLM-400-066) and replaces CLM-400-054, which told someone cancelling to wait before trying again. CLM-400-014, just before it, gives the support email.",
+      "scope": "Household membership and gifts.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The cancellation route or its deadline changes."
+    },
+    {
+      "id": "CLM-400-103",
+      "wording": "Your membership is paused because a payment is outstanding. You can still end your subscription.",
+      "sources": ["lib/billing/membership-state.ts"],
+      "surfaces": ["/account", "/library"],
+      "kind": "access",
+      "evidence": "Shown when Stripe reports the subscription as unpaid or paused: closed but not over, with End now beside it. Until approved, “Your renewal payment failed.” shows. See tests/account-view.test.ts.",
+      "scope": "Household membership.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "An unpaid or paused subscription can no longer be ended from the account."
+    },
+    {
       "id": "CLM-415-002",
       "wording": "Does the data protection law stop me taking photographs of my children at school?",
       "sources": [
