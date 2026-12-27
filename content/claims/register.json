@@ -24673,13 +24673,13 @@
         "/privacy"
       ],
       "kind": "privacy",
-      "evidence": "CLM-002 and tests/questionnaire-pii.test.ts cover the first-phone inputs.",
+      "evidence": "CLM-1227-024 and tests/questionnaire-pii.test.ts cover the first-phone inputs. CLM-1227-024 replaced CLM-002 on 27 Dec 2026.",
       "scope": "Free first-phone questions and plan only. No claim about contact messages, downloads or member records.",
       "owner": "KW-TRUST-B",
       "status": "approved",
       "approvedBy": "Ben",
       "approvedOn": "2026-12-19",
-      "withdrawWhen": "CLM-002 is withdrawn or the questions accept names or uploads."
+      "withdrawWhen": "CLM-1227-024 is withdrawn or the questions accept names or uploads."
     },
     {
       "id": "CLM-878",
@@ -24729,7 +24729,7 @@
       "status": "approved",
       "approvedBy": "Ben",
       "approvedOn": "2026-12-19",
-      "withdrawWhen": "CLM-002 or CLM-877 is withdrawn or the first-phone plan can store names or screenshots."
+      "withdrawWhen": "CLM-1227-024 or CLM-877 is withdrawn or the first-phone plan can store names or screenshots."
     },
     {
       "id": "CLM-732",
@@ -45765,7 +45765,7 @@
       "sources": [
         "components/marketing/product.ts"
       ],
-      "surfaces": ["/", "/what-you-get", "/how-it-works"],
+      "surfaces": ["/", "/what-you-get"],
       "kind": "boundary",
       "evidence": "Describes /checklist: free, no sign-in. Corrects home page wording after the outside checks of 26 and 27 Dec 2026 (run-28-dec/R12, roll-8/Q01). Words only: the layout is unchanged (Ben, 27 Dec 2026).",
       "scope": "The First Phone checklist entry.",
