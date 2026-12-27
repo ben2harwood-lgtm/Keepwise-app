@@ -106,9 +106,15 @@ describe("renewing with the provider", () => {
     expect(String(url)).toBe("https://supabase.example/auth/v1/logout?scope=local");
     expect(init).toMatchObject({ method: "POST", headers: { Authorization: `Bearer ${token(S - 30 * DAY)}` } });
   });
-  it("ends when the provider stops saying when the adult signed in", async () => {
-    vi.stubGlobal("fetch", answer(200, { access_token: jwt({ iat: S, exp: S + 3600 }), refresh_token: "next-renew-token" }));
-    expect(await renewSession("renew-token")).toEqual({ status: "ended" });
+  it.each([
+    ["no sign-in time", jwt({ iat: S, exp: S + 3600 })], ["a sign-in time in the future", token(S + DAY)],
+    ["only a renewal", jwt({ iat: S, exp: S + 3600, amr: [{ method: "token_refresh", timestamp: S }] })],
+    ["no end", jwt({ iat: S, amr: [{ method: "otp", timestamp: S - DAY }] })], ["an end already past", token(S - DAY, S - 7200)],
+    ["no readable token", "madeup"],
+  ])("refuses an answer with %s, without signing anyone out (R69 J01-4)", async (_, access_token) => {
+    const call = answer(200, { access_token, refresh_token: "next-renew-token" }); vi.stubGlobal("fetch", call);
+    expect(await renewSession("renew-token")).toEqual({ status: "unavailable" });
+    expect(call).toHaveBeenCalledOnce();
   });
   it("never sends the token over plain http in production", async () => {
     vi.stubEnv("NODE_ENV", "production"); vi.stubEnv("SUPABASE_URL", "http://localhost:1");
@@ -141,6 +147,20 @@ describe("middleware", () => {
   it("changes nothing while the provider is down", async () => {
     vi.stubGlobal("fetch", answer(503));
     expect((await visit("/library", { ...KEPT })).headers.get("set-cookie")).toBeNull();
+  });
+  it("after an answer it can't use, keeps the old cookie, gives no session, and works again on the next good answer (R69 J01-4)", async () => {
+    vi.stubGlobal("fetch", answer(200, { access_token: jwt({ iat: S, exp: S + 3600 }), refresh_token: "next-renew-token" }));
+    for (const path of ["/library", "/sign-in"]) {
+      const response = await visit(path, { ...KEPT });
+      expect(response.headers.get("set-cookie")).toBeNull();
+      expect(response.headers.get("x-middleware-request-cookie") ?? "").not.toContain(SESSION_COOKIE);
+    }
+    vi.stubGlobal("fetch", good());
+    // The cookie's date still comes from the first sign-in, so the wait never adds to the 30 days.
+    expect((await visit("/library", { ...KEPT })).cookies.get(RENEW_COOKIE)).toMatchObject({ value: `${MARK}.next-renew-token`, maxAge: 28 * DAY });
+    // If the provider then says the old token is spent, the adult signs in again.
+    vi.stubGlobal("fetch", answer(400, { error_code: "refresh_token_already_used" }));
+    expect((await visit("/library", { ...KEPT })).cookies.get(RENEW_COOKIE)?.maxAge).toBe(0);
   });
   it.each(["/account", "/account/delete", "/api/account/membership", "/checkout/system", "/gift", "/plan", "/sign-in"])("renews for %s", async path => {
     const call = good(); vi.stubGlobal("fetch", call);

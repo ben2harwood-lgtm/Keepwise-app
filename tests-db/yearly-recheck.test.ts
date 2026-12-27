@@ -27,6 +27,8 @@ beforeAll(async () => {
   stack = await startStack({ dir: path.join(process.cwd(), ".local-stack", "yearly-recheck"), pgPort: await freePort(), apiPort: 0,
     appUrl: "http://localhost:3996", reset: true });
 });
+/** The time of the claim that holds send $1 now. */
+const OWN_CLAIM = "(select claimed_at from notice_sends where id = $1)";
 afterAll(async () => { await stack?.stop(); delete process.env.KEEPWISE_YEARLY_RECHECK; });
 
 let n = 0;
@@ -62,7 +64,7 @@ const choice = async (user: string) =>
     "select checkin_since, radar_since, recheck_since from notice_choices where user_id = $1", [user]))[0];
 async function markSent(user: string, key: string, when: string) {
   const [c] = await rows<{ id: string }>("select * from kwn_claim($1, 'recheck', $2, $3, 15, 23)", [user, key, when]);
-  await rows("select kwn_finish($1, 'sent', $3, $2)", [c.id, when, pid("em")]);
+  await rows(`select kwn_finish($1, 'sent', $3, $2, ${OWN_CLAIM})`, [c.id, when, pid("em")]);
 }
 
 describe("kwn_yearly_recheck", () => {
@@ -151,7 +153,7 @@ describe("kwn_yearly_recheck", () => {
     for (let i = 0; i < 5; i += 1) {
       const [c] = await rows<{ id: string; attempt: number }>("select * from kwn_claim($1, 'recheck', $2, $3, 15, 23)", [u, key, new Date(when).toISOString()]);
       expect(c?.attempt).toBe(i + 1);
-      await rows("select kwn_finish($1, 'failed', null, $2)", [c.id, new Date(when).toISOString()]);
+      await rows(`select kwn_finish($1, 'failed', null, $2, ${OWN_CLAIM})`, [c.id, new Date(when).toISOString()]);
       when += 7 * 3_600_000;
     }
     expect(await rows("select * from kwn_claim($1, 'recheck', $2, $3, 15, 23)", [u, key, new Date(when).toISOString()])).toEqual([]);

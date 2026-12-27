@@ -9,7 +9,7 @@ import {
   ensureAdultIdentity, getAuthClient, resolveAdultSession, verifyProviderIdentity,
   type IdentityStore, type SessionIo,
 } from "../lib/auth/session";
-import { appOrigin, cookieOptions, EMAIL_COOKIE, FLOW_COOKIE, isTemporaryAuthFailure, safeReturnPath, SESSION_COOKIE, tokenExpiry } from "../lib/auth/policy";
+import { appOrigin, cookieOptions, EMAIL_COOKIE, FLOW_COOKIE, isTemporaryEmailFailure, isTemporarySessionFailure, safeReturnPath, SESSION_COOKIE, tokenExpiry } from "../lib/auth/policy";
 
 const NOW = Date.parse("2026-10-31T09:00:00Z");
 const adult = { id: "app-adult", auth_subject: "provider-adult", email: "adult@example.test", is_admin: false };
@@ -198,17 +198,27 @@ describe("verified adult session", () => {
       expect(await verifyProviderIdentity(client(status, code), token())).toBeNull();
     }
     for (const status of [302, 408, 429, 503]) await expect(verifyProviderIdentity(client(status), token())).rejects.toThrow("auth_unavailable");
-    for (const error of [{}, ...[0, 302, 408, 429, 500, 503].map(status => ({ status }))]) expect(isTemporaryAuthFailure(error)).toBe(true);
-    for (const [status, code] of [[400, "otp_expired"], [403, "otp_expired"], [422, "otp_expired"], [403, "bad_jwt"]] as const) {
-      expect(isTemporaryAuthFailure({ status, code })).toBe(false);
+    for (const error of [{}, ...[0, 302, 408, 429, 500, 503].map(status => ({ status }))]) {
+      expect(isTemporaryEmailFailure(error)).toBe(true); expect(isTemporarySessionFailure(error)).toBe(true);
     }
+    for (const [status, code] of [[400, "otp_expired"], [403, "otp_expired"], [422, "otp_expired"], [403, "user_banned"]] as const) {
+      expect(isTemporaryEmailFailure({ status, code })).toBe(false);
+    }
+    // About our key or an existing sign-in, never about the emailed code, and the other way round (R69 J01-2).
+    for (const code of ["bad_jwt", "session_not_found", "session_expired"]) {
+      expect(isTemporaryEmailFailure({ status: 403, code }), code).toBe(true);
+      expect(isTemporarySessionFailure({ status: 403, code }), code).toBe(false);
+    }
+    expect(isTemporaryEmailFailure({ name: "AuthSessionMissingError", status: 400 })).toBe(true);
+    expect(isTemporarySessionFailure({ name: "AuthSessionMissingError", status: 400 })).toBe(false);
+    expect(isTemporarySessionFailure({ status: 403, code: "otp_expired" })).toBe(true);
   });
   it("treats a 4xx that names no refusal of the credential as an outage (A02 J01-8, A07 J21-1)", async () => {
     const client = (error: object) => ({ auth: { getUser: async () => ({ data: { user: null }, error }) } }) as unknown as SupabaseClient;
     // A readable 401 about our key, a gateway's JSON 403, a timeout, and codes about something else.
     for (const error of [{ status: 401 }, { status: 403 }, { status: 401, code: "no_authorization" }, { status: 408, code: "bad_jwt" },
       { status: 400, code: "validation_failed" }, { status: 403, code: "" }, { status: 400, code: 400 }]) {
-      expect(isTemporaryAuthFailure(error), JSON.stringify(error)).toBe(true);
+      expect(isTemporaryEmailFailure(error), JSON.stringify(error)).toBe(true); expect(isTemporarySessionFailure(error), JSON.stringify(error)).toBe(true);
       await expect(verifyProviderIdentity(client(error), token())).rejects.toThrow("auth_unavailable");
     }
   });
@@ -351,8 +361,16 @@ describe("KW-S2 auto-renewing membership access", () => {
   });
 });
 
-it("uses only the verified browser token's own issuance time for deletion freshness", async () => {
-  const jwt = token(undefined, { iat: NOW / 1000 - 601 });
-  expect(await resolveAdultSession(jwt, io(), NOW)).toMatchObject({ status: "authenticated", signedInAt: NOW / 1000 - 601 });
+it("never takes a token's issue time as proof of the email address (R69 J01-5)", async () => {
+  const seconds = NOW / 1000;
+  for (const claims of [{ iat: seconds }, { iat: seconds, amr: [] }, { iat: seconds, amr: [{ method: "token_refresh", timestamp: seconds }] },
+    { iat: seconds, amr: [{ method: "password", timestamp: seconds }] }]) {
+    const session = await resolveAdultSession(token(undefined, claims), io(), NOW);
+    expect(session.status).toBe("authenticated");
+    expect(session).not.toHaveProperty("signedInAt");
+  }
+  // A new code gives a new token that says so, and the same adult can then go on.
+  const jwt = token(undefined, { iat: seconds, amr: [{ method: "otp", timestamp: seconds - 5 }] });
+  expect(await resolveAdultSession(jwt, io(), NOW)).toMatchObject({ status: "authenticated", signedInAt: seconds - 5 });
   expect(await resolveAdultSession(jwt, { ...io(), verify: async () => null }, NOW)).toEqual({ status: "invalid", user: null });
 });

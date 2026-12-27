@@ -140,6 +140,13 @@ describe("one-use provider callback (fixtures)", () => {
       expect(reasonOf(response)).toBe("unavailable");
       expect(response.headers.get("set-cookie")).toBeNull();
     });
+  it.each(["", "&token_hash=", "&token_hash=short", `&token_hash=${HASH.slice(0, 10)}%20`])("a damaged link leaves the emailed code usable (R69 J01-3): %s", async damaged => {
+    for (const type of ["email", "recovery", ""]) {
+      const response = await callback(new NextRequest(`${ORIGIN}/auth/callback?state=${NONCE}${type ? `&type=${type}` : ""}${damaged}`, { headers: { cookie: link().headers.get("cookie")! } }));
+      expect(new URL(response.headers.get("location")!).searchParams.get("reason")).toBe("invalid");
+      expect(response.headers.get("set-cookie")).toBeNull();
+    }
+  });
   it("keeps the waiting browser until a provider token has been accepted", async () => {
     mocks.verifyOtp.mockRejectedValueOnce(new Error("verify did not complete"));
     expect((await callback(link())).headers.get("set-cookie")).toBeNull();

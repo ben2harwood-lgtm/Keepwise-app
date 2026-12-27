@@ -5,10 +5,11 @@ import { cookies } from "next/headers";
 import { unstable_noStore as noStore } from "next/cache";
 import { getDb } from "../db";
 import { fetchWithoutRedirects } from "../no-redirect-fetch";
+import { supabaseUrl } from "../supabase-url";
 import type { AccessUser } from "../access";
 import type { AdultIdentity } from "../household/contracts";
-import { appOrigin, isTemporaryAuthFailure, SESSION_COOKIE, tokenExpiry } from "./policy";
-import { KEEP_SECONDS, provedAt, tokenTime, signedOutSince } from "./renewal";
+import { appOrigin, isTemporarySessionFailure, SESSION_COOKIE, tokenExpiry } from "./policy";
+import { KEEP_SECONDS, provedAt, signedOutSince } from "./renewal";
 import { accessOpen, membershipAccessDays, membershipEndsAt } from "../membership";
 
 export interface VerifiedIdentity { id: string; email: string }
@@ -21,7 +22,10 @@ interface MembershipWindow {
 }
 export type AdultSession =
   | { status: "authenticated"; user: AccessUser; expiresAt: number;
-    /** When the adult last used an emailed link or code. Renewal does not change it, unlike the token's issue time. */
+    /**
+     * When the adult last used an emailed link or code. Renewal does not change it, unlike the token's issue time.
+     * Missing when the provider did not say: deleting, paying and gift codes then ask for a new code.
+     */
     signedInAt?: number }
   | { status: "absent" | "expired" | "invalid" | "unlinked" | "unavailable"; user: null };
 export interface SessionIo {
@@ -39,15 +43,9 @@ export interface IdentityStore {
 }
 
 function authConfig(): { url: string; key: string } | null {
-  const url = process.env.SUPABASE_URL;
+  const url = supabaseUrl();
   const key = process.env.SUPABASE_ANON_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !key || !process.env.SUPABASE_SERVICE_ROLE_KEY || !appOrigin()) return null;
-  try {
-    const parsed = new URL(url);
-    if (parsed.protocol !== "https:" && !(process.env.NODE_ENV !== "production" &&
-        parsed.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(parsed.hostname))) return null;
-    if (parsed.username || parsed.password || parsed.search || parsed.hash) return null;
-  } catch { return null; }
   return { url, key };
 }
 export function authConfigured(): boolean { return authConfig() !== null; }
@@ -63,10 +61,16 @@ const AUTH_REQUEST_TIMEOUT_MS = 8000;
 function createAuthClient(url: string, key: string, signal?: AbortSignal): SupabaseClient {
   return createClient(url, key, {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
-    global: { fetch: (input, init) => {
+    global: { fetch: async (input, init) => {
       const deadline = signal ?? AbortSignal.timeout(AUTH_REQUEST_TIMEOUT_MS);
       const requestSignal = init?.signal ? AbortSignal.any([deadline, init.signal]) : deadline;
-      return fetchWithoutRedirects(input, { ...init, cache: "no-store", signal: requestSignal });
+      const response = await fetchWithoutRedirects(input, { ...init, cache: "no-store", signal: requestSignal });
+      if (response.status !== 408 && response.status !== 429 && response.status < 500) return response;
+      // The library turns any answer that names session_not_found into "no session" and drops its status, so a timeout,
+      // a limit or a fault would read as signed out (R69 J01-2). Keep the status and leave the body out.
+      await response.body?.cancel().catch(() => undefined);
+      return new Response(JSON.stringify({ msg: `auth_unavailable: ${response.status}` }),
+        { status: response.status, headers: { "content-type": "application/json" } });
     } },
   });
 }
@@ -75,7 +79,7 @@ export async function verifyProviderIdentity(client: SupabaseClient, token: stri
   const { data, error } = await client.auth.getUser(token);
   if (error) {
     // Only the service's own refusal of this token makes it invalid (lib/auth/policy.ts); anything else is an outage.
-    if (!isTemporaryAuthFailure(error)) return null;
+    if (!isTemporarySessionFailure(error)) return null;
     throw new Error("auth_unavailable");
   }
   const user = data.user;
@@ -132,9 +136,8 @@ export async function resolveAdultSession(token: string | null | undefined, io: 
   try {
     const verified = await io.verify(token);
     if (!verified) return { status: "invalid", user: null };
-    // Only tokens with a sign-in time are ever renewed (./renewal.ts), so without one the issue time is the sign-in.
-    const signedInAt = proved ?? tokenTime(token, "iat");
-    const timing = signedInAt ? { signedInAt } : {};
+    // Never the issue time: a renewed token has a new one, and it proves nothing about the email address (R69 J01-5).
+    const timing = proved ? { signedInAt: proved } : {};
     const adult = await io.findAdult(verified.id);
     if (!adult) return { status: "unlinked", user: null };
     if (adult.auth_subject !== verified.id) return { status: "invalid", user: null };
@@ -234,7 +237,7 @@ export async function getAdultSession(): Promise<AdultSession> {
  * browser too, so its caller may ignore a failure. "Sign out everywhere" must not.
  */
 export async function revokeProviderSession(token: string | undefined, scope: "local" | "global" = "local"): Promise<boolean> {
-  const url = process.env.SUPABASE_URL;
+  const url = supabaseUrl();
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!token || !url || !key) return false;
   const controller = new AbortController();

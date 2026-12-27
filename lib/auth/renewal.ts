@@ -4,6 +4,8 @@
  * last emailed code. The limit is read from the token here, never from the cookie's date, and never extends.
  * Edge-safe: no Node built-ins, because middleware imports this file.
  */
+import { supabaseUrl } from "../supabase-url";
+
 export const SESSION_COOKIE = "kw_adult_session";
 export const RENEW_COOKIE = "kw_adult_renew";
 /**
@@ -35,6 +37,8 @@ const time = (value: unknown): number | null =>
   typeof value === "number" && Number.isSafeInteger(value) && value > 0 ? value : null;
 export const tokenTime = (token: string, field: "iat" | "exp"): number | null => time(tokenClaims(token)?.[field]);
 
+/** The provider's names for a sign-in with an emailed link or code (supabase.com/docs/guides/auth/jwt-fields). */
+const EMAIL_METHODS: ReadonlySet<unknown> = new Set(["otp", "magiclink", "email/signup", "invite", "recovery", "email_change"]);
 /**
  * When the adult last proved the email address was theirs, in seconds. Renewal gives a token a new issue time, so
  * anything that needs a recent sign-in must use this and never `iat`. Null when the provider did not say.
@@ -42,7 +46,7 @@ export const tokenTime = (token: string, field: "iat" | "exp"): number | null =>
 export function provedAt(token: string): number | null {
   const claims = tokenClaims(token);
   if (!claims || !Array.isArray(claims.amr)) return null;
-  const times = claims.amr.flatMap(entry => entry && typeof entry === "object" && entry.method !== "token_refresh"
+  const times = claims.amr.flatMap(entry => entry && typeof entry === "object" && EMAIL_METHODS.has(entry.method)
     ? time(entry.timestamp) ?? [] : []);
   return times.length ? Math.max(...times) : null;
 }
@@ -70,7 +74,7 @@ export type Renewal =
   | { status: "renewed"; session: string; renew: string; sessionSeconds: number; keepSeconds: number }
   /** Signed out elsewhere, account deleted, or the 30 days are over. */
   | { status: "ended" }
-  /** The provider could not be reached. Keep the cookie and try again on the next page. */
+  /** The provider could not be reached, or its answer can't be used. Keep the cookie and try again on the next page. */
   | { status: "unavailable" };
 
 /**
@@ -100,13 +104,11 @@ async function refused(response: Response): Promise<boolean> {
  */
 export async function renewSession(renew: string, env = process.env, now = Date.now()): Promise<Renewal> {
   if (!validRenewToken(renew)) return { status: "ended" };
-  const url = env.SUPABASE_URL;
+  const url = supabaseUrl(env);
   const key = env.SUPABASE_ANON_KEY ?? env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !key) return { status: "unavailable" };
   try {
     const target = new URL("/auth/v1/token?grant_type=refresh_token", url);
-    const local = env.NODE_ENV !== "production" && ["localhost", "127.0.0.1", "[::1]"].includes(target.hostname);
-    if (target.protocol !== "https:" && !local) return { status: "unavailable" };
     // Never follow a redirect with a token. Cloudflare refuses the "error" setting, so a redirect comes back as a 3xx,
     // which is not ok (tests/worker/outbound.test.ts).
     const response = await fetch(target, {
@@ -120,8 +122,15 @@ export async function renewSession(renew: string, env = process.env, now = Date.
     }
     const expires = tokenTime(body.access_token, "exp");
     const sessionSeconds = expires === null ? 0 : Math.min(3600, Math.floor(expires - now / 1000));
+    const proved = provedAt(body.access_token);
+    // An answer that doesn't say when the adult signed in, or how long it lasts, doesn't show that the 30 days are over
+    // (R69 J01-4). Its tokens are refused and never stored. The cookie here still works: the provider takes the token
+    // before the current one at any time, so the next page asks again. The cookie's own date still ends it at 30 days,
+    // the adult has no session until an answer is right, and signing in with a new code replaces it at once.
+    if (proved === null || proved > now / 1000 + EARLY_SECONDS) return { status: "unavailable" };
     const keepSeconds = keepSecondsLeft(body.access_token, now);
-    if (sessionSeconds <= 0 || keepSeconds <= 0) {
+    if (keepSeconds > 0 && sessionSeconds <= 0) return { status: "unavailable" };
+    if (keepSeconds <= 0) {
       // The provider has just renewed a sign-in that is over here, so end it there too.
       await fetch(new URL("/auth/v1/logout?scope=local", url), {
         method: "POST", cache: "no-store", redirect: "manual", signal: AbortSignal.timeout(RENEW_TIMEOUT_MS),

@@ -74,3 +74,43 @@ it("the sign-in client reads a sign-in ended on another device as signed out, no
     expect(await verifyProviderIdentity(getAuthClient()!, "madeup"), error_code).toBeNull();
   }
 });
+
+/** R69 J01-2: the library drops the status of any answer that names session_not_found, so these must not reach it. */
+it.each([408, 429, 500, 503, 507, 520])("a %s is an outage for a sign-in and an emailed code, even when it names session_not_found", async status => {
+  const { getAuthClient, verifyProviderIdentity } = await import("../lib/auth/session");
+  const { isTemporaryEmailFailure } = await import("../lib/auth/policy");
+  for (const error_code of ["session_not_found", "bad_jwt", "otp_expired"]) {
+    answer = () => new Response(JSON.stringify({ code: status, error_code, msg: "No" }), { status, headers: { "content-type": "application/json" } });
+    await expect(verifyProviderIdentity(getAuthClient()!, "madeup"), error_code).rejects.toThrow("auth_unavailable");
+    const { error } = await getAuthClient()!.auth.verifyOtp({ email: "adult@example.test", token: "123456", type: "email" });
+    expect(error?.status, error_code).toBe(status);
+    expect(isTemporaryEmailFailure(error!), error_code).toBe(true);
+  }
+});
+
+/** R69 J01-8: the key or token has already gone by the time a redirect to https arrives. */
+it("no Supabase client sends anything over plain http, except to this computer outside production", async () => {
+  answer = () => Response.json([]);
+  const clients = async () => {
+    vi.resetModules();
+    const { getDb } = await import("../lib/db");
+    const { getAuthClient, revokeProviderSession } = await import("../lib/auth/session");
+    const { renewSession } = await import("../lib/auth/renewal");
+    await renewSession("renew-token");
+    return { db: getDb() !== null, auth: getAuthClient() !== null, revoked: await revokeProviderSession("madeup", "global") };
+  };
+  const none = { db: false, auth: false, revoked: false };
+  const all = { db: true, auth: true, revoked: true };
+  for (const url of ["http://provider.example", "http://127.0.0.1.provider.example", "ftp://localhost", "https://a:b@provider.example", "not an address"]) {
+    vi.stubEnv("SUPABASE_URL", url);
+    expect(await clients(), url).toEqual(none);
+  }
+  vi.stubEnv("SUPABASE_URL", "http://127.0.0.1:54321");
+  vi.stubEnv("NODE_ENV", "production");
+  expect(await clients()).toEqual(none);
+  expect(calls).toEqual([]);
+  vi.stubEnv("NODE_ENV", "test");
+  expect(await clients()).toEqual(all);
+  vi.stubEnv("SUPABASE_URL", "https://provider.example"); vi.stubEnv("NODE_ENV", "production");
+  expect(await clients()).toEqual(all);
+});

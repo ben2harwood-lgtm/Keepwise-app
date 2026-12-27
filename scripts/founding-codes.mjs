@@ -10,6 +10,8 @@ import { createHash, randomBytes } from "node:crypto";
 const [command, ...args] = process.argv.slice(2);
 const url = process.env.SUPABASE_URL; const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
 if (!url || !key) { console.error("Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in this shell first."); process.exit(2); }
+// The same rule as lib/supabase-url.ts: the key never leaves over plain http, except to this computer.
+if (!/^(https:\/\/|http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/?$)/.test(url)) { console.error("SUPABASE_URL must start with https://."); process.exit(2); }
 const db = createClient(url, key, { auth: { persistSession: false } });
 const digest = code => createHash("sha256").update(code).digest("hex");
 const fail = message => { console.error(message); process.exit(1); };

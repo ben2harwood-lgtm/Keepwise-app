@@ -512,6 +512,7 @@ function fakeDb(due: { missed?: unknown[]; support?: unknown[]; acks?: unknown[]
     }
     if (name === "kwn_note_missed") return { data: due.missed ?? [], error: null };
     if (name === "kwn_missed_alerted") return { data: 1, error: null };
+    if (name === "kwn_late_receipts") return { data: [], error: null };
     if (name === "kwn_finish") return { data: null, error: null };
     return { data: null, error: { message: "unknown" } };
   } };
@@ -886,6 +887,22 @@ describe("notices job", () => {
     await runNotices(db, sender, options);
     expect(calls.find((c) => c.name === "kwn_finish")?.args.outcome).toBe("unknown");
     expect(calls.find((c) => c.name === "kwn_claim")?.args.window_hours).toBe(23);
+  });
+  it("a send another run has taken over is not a failed email, and is told once (R69 J01-7)", async () => {
+    for (const send of [async () => ({ id: "late-receipt" }), async () => { throw new SendFailed("status_422", false); }]) {
+      const { db, calls } = fakeDb({ renewals: [renewalRow(1), renewalRow(2)] });
+      const real = (db as unknown as { rpc: (n: string, a: Record<string, unknown>) => Promise<{ data: unknown; error: unknown }> }).rpc;
+      (db as unknown as { rpc: typeof real }).rpc = async (name, args) => {
+        const result = await real(name, args);
+        if (name === "kwn_late_receipts") return { data: [{ kind: "renewal_late", key: "k", provider_id: "late-receipt", accepted_at: args.at }], error: null };
+        return name === "kwn_finish" && args.send === "claim-1" ? { data: false, error: null } : result;
+      };
+      const report = await runNotices(db, { name: "outbox", send } as EmailSender, options);
+      expect(calls.filter((c) => c.name === "kwn_finish").map((c) => c.args.send)).toEqual(["claim-1", "claim-2"]);
+      expect(report.skipped.claimed).toBe(1);
+      expect(report.sent.renewal_late + report.failed.renewal_late).toBe(1);
+      expect(report.lateReceipts).toHaveLength(1);
+    }
   });
   it("only a provider refusal or our own pre-check counts as definitely not sent", () => {
     expect(definitelyNotSent(new SendFailed("status_422", false))).toBe(true);

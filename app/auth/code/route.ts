@@ -4,7 +4,7 @@ import { getAuthClient } from "../../../lib/auth/session";
 import { completeSignIn } from "../../../lib/auth/complete";
 import { isReviewerCode, isReviewerEmail, reserveReviewerAttempt, reviewerAccessToken, reviewerRightCode } from "../../../lib/auth/reviewer";
 import {
-  appOrigin, AUTH_HEADERS, clearFlow, EMAIL_COOKIE, FLOW_COOKIE, isTemporaryAuthFailure, readAuthForm,
+  appOrigin, AUTH_HEADERS, clearFlow, EMAIL_COOKIE, FLOW_COOKIE, isTemporaryEmailFailure, readAuthForm,
   readSignInCode, safeReturnPath, sameOriginPost, validEmail,
 } from "../../../lib/auth/policy";
 import { KEEP_COOKIE } from "../../../lib/auth/renewal";
@@ -58,7 +58,7 @@ export async function POST(request: NextRequest) {
     } else {
       const { data, error } = await client.auth.verifyOtp({ email, token: code, type: "email" });
       // A wrong or expired code keeps this browser's request, so a typo can be fixed within the ten minutes.
-      if (error) return back(isTemporaryAuthFailure(error) ? "unavailable" : "code-invalid");
+      if (error) return back(isTemporaryEmailFailure(error) ? "unavailable" : "code-invalid");
       token = data.session?.access_token;
       if (request.cookies.get(KEEP_COOKIE)?.value === "1") renewToken = data.session?.refresh_token;
     }
