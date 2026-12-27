@@ -1,5 +1,6 @@
 import { searchMetadata } from "@/lib/search";
 import React from "react";
+import { WatchedDevice } from "../../components/safety/WatchedDevice";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { brand } from "../../lib/brand";
@@ -102,6 +103,7 @@ export default function FirstHourPage() {
           <div className="narrow">
             <p className={`${styles.kicker} ${styles.screenOnly}`}>Free · no account · nothing to buy</p>
             <h1 className={styles.title}>The first hour after a scam</h1>
+            <WatchedDevice />
             <p className={`${styles.lede} ${styles.screenOnly}`}>
               <Link href="/guides/hacked-account-or-lost-phone" prefetch={false}>Lost phone or hacked account? Start here.</Link>
             </p>

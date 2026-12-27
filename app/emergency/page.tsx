@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { brand } from "../../lib/brand";
 import { BULLYING_HELP, PICTURE_HELP, pictureHelpHeld } from "../../lib/safety/picture-help";
+import { WatchedDevice } from "../../components/safety/WatchedDevice";
 import { HOME_ABUSE_HELP, homeAbuseHelpHeld } from "../../lib/safety/home-abuse-help";
 import { EMERGENCY_ORDER } from "../../lib/safety/emergency-order";
 import { EMERGENCY_LINES as NEW, HURT_CHILD_HELP, helpPageLinesHeld } from "../../lib/safety/help-page-lines";
@@ -181,6 +182,7 @@ export default function EmergencyPage() {
             </p>
             {fixed && !missingChildHelpHeld() && <p><strong><Tappable line={NEW.MISSING} /></strong></p>}
             {fixed && <p><Tappable line={NEW.NI_101} /></p>}
+            <WatchedDevice />
           </div>
         </section>
 

@@ -53528,6 +53528,18 @@
       "owner": "Team 6 Free tools",
       "status": "pending-ben",
       "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-162",
+      "wording": "If you're in immediate danger, call 999. Someone who checks this device may see pages you visit or calls you make. If you can, use a device they can't check. If you're under 19, you can call Childline free on 0800 1111, day or night.",
+      "sources": ["lib/safety/watched-device.ts"],
+      "surfaces": ["/emergency", "/first-hour", "/topics/online-harms", "/guides/[slug]"],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held, so it shows on no page. Asked for by Astra's check of the children's privacy assessment on 27 December 2026 (R09 J01-1, answer 3). Childline's number and hours: childline.org.uk/get-support/talking-childline-counsellor.",
+      "scope": "Held safety warning beside sensitive help.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or Childline changes its number or hours."
     }
   ]
 }
