@@ -473,6 +473,28 @@ textarea.input {
     padding: 8mm;
     font-size: 11pt;
   }
+  /* With the Astra B35/B36 lines on, the wallet card carries more: tighter type and two columns of numbers keep it
+     within 85.6 x 54 mm with four contacts and a backup (measured 48 mm in Chromium print emulation, 27 Dec 2026). */
+  .walletCard.walletFixed {
+    padding: 2.5mm;
+    font-size: 6.5pt;
+    line-height: 1.15;
+  }
+  .walletFixed h3 {
+    margin: 0 0 0.6mm;
+    font-size: 8pt;
+  }
+  .walletFixed p,
+  .walletFixed .numbers {
+    margin: 0 0 0.6mm;
+  }
+  .walletFixed .numbers {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 2mm;
+  }
+  .walletFixed .numbers div {
+    line-height: 1.1;
+  }
   .pactSheet {
     width: auto;
     padding: 0;

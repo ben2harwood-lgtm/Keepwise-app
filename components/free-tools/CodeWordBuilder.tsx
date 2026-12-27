@@ -182,7 +182,7 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
           </p>
           <div className={styles.preview}>
             <div>
-              <div className={`${styles.printCard} ${styles.walletCard}`} aria-label="Wallet card preview">
+              <div className={`${styles.printCard} ${styles.walletCard}${fixed ? ` ${styles.walletFixed}` : ""}`} aria-label="Wallet card preview">
                 <h3>Stop. Hang up. Call back.</h3>
                 {fixed && <p><strong>{SIGNED_999}</strong></p>}
                 {fixed
@@ -191,6 +191,8 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
                 <Numbers people={filled} />
                 {backup.trim() && <p>Can&apos;t reach them? Call {backup.trim()}.</p>}
                 {fixed && <p>{FIX.NO_ANSWER}</p>}
+                {/* Shared words, part 11: Ben's landline line goes above the bank's number and 159. */}
+                {fixed && <p>{LANDLINE}</p>}
                 <p>Worried about your bank? Call <strong>159</strong>.</p>
               </div>
               <p className={`${styles.cardCaption} ${styles.screenOnly}`}>Wallet card, 85 × 54 mm</p>
