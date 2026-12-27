@@ -536,9 +536,35 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     expect(await account()).toContain('data-membership-state="active"');
   });
 
+  it("offers another membership on the account page only when no new payment is under way", async () => {
+    openTestPayments();
+    vi.mocked(memberSubscription).mockResolvedValue(sub({ status: "canceled", endedAt: "2027-05-20T12:00:00Z" }));
+    signIn({ ...member, isCurrent: false, accessEndsAt: "2027-05-20T12:00:00Z" });
+    const next = "12345678-1234-4234-8234-123456789abc";
+    const invoice = { object: "invoice", id: "in_next", livemode: false, status: "open",
+      parent: { type: "subscription_details", subscription_details: { subscription: "sub_next" } },
+      payments: { object: "list", has_more: false, data: [{ payment: { type: "payment_intent", payment_intent: "pi_next" } }] } };
+    const session = { object: "checkout.session", id: "cs_test_next", livemode: false, client_reference_id: next, status: "complete",
+      payment_status: "unpaid", mode: "subscription", payment_intent: null, subscription: "sub_next", invoice: "in_next" };
+    const show = async (rows: unknown[] | null) => {
+      database.now = { rpc: async () => ({ data: true, error: null }),
+        from: () => ({ select: () => ({ eq: () => ({ eq: async () => ({ data: rows, error: rows ? null : {} }) }) }) }) };
+      return (await account()).includes('href="/checkout/system"');
+    };
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => String(url).includes("/subscriptions/") ? Response.json({ object: "subscription", id: "sub_x", livemode: false, status: "canceled" })
+      : Response.json(String(url).includes("/payment_intents/") ? { object: "payment_intent", id: "pi_next", livemode: false, status: "processing" }
+        : String(url).includes("/invoices/") ? invoice : session)));
+    try {
+      expect(await show([])).toBe(true);
+      expect(await show([{ id: next, session_id: "cs_test_next", refunded: false, retired_at: null, paid_at: null }])).toBe(false);
+      expect(await show(null)).toBe(false);
+    } finally { vi.unstubAllGlobals(); }
+  });
+
   it("dates an unpaid account without inventing a refund period or a receipt", async () => {
     signIn({ ...member, hasPaidPurchase: false, isCurrent: false });
     vi.mocked(accountPurchases).mockResolvedValue([]);
+    database.now = { from: () => ({ select: () => ({ eq: () => ({ eq: async () => ({ data: [], error: null }) }) }) }) };
     vi.setSystemTime(new Date("2027-06-01T23:30:00Z"));
     const locked = (await memberPages())[1];
     for (const page of [locked, await account()]) {

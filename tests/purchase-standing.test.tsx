@@ -32,11 +32,14 @@ function configure() {
   stubSender();
   vi.stubEnv("STRIPE_WEBHOOK_SECRET", "whsec_" + "f".repeat(40)); vi.stubEnv("STRIPE_PRICE_SYSTEM", "price_fixture");
 }
-function fakes(rows: Record<string, unknown>[], session: Record<string, unknown> = {}, payment: Record<string, unknown> = {}) {
+function fakes(rows: Record<string, unknown>[], session: Record<string, unknown> = {}, payment: Record<string, unknown> = {}, invoice: Record<string, unknown> = {}) {
   const eq2 = vi.fn(async () => ({ data: rows, error: null }));
-  const db = { from: vi.fn(() => ({ select: vi.fn(() => ({ eq: vi.fn(() => ({ eq: eq2 })) })) })) } as unknown as SupabaseClient;
+  const db = { from: vi.fn(() => ({ select: vi.fn(() => ({ eq: vi.fn(() => ({ eq: eq2, data: [], error: null })) })) })) } as unknown as SupabaseClient;
   const fetcher = vi.fn(async (input: string | URL | Request, init?: RequestInit) => {
     expect(init?.method).toBe("GET"); expect(init?.body).toBeUndefined();
+    if (String(input).includes("/invoices/")) return Response.json({ object: "invoice", id: "in_fixture", livemode: false, status: "open",
+      parent: { type: "subscription_details", subscription_details: { subscription: "sub_fixture" } },
+      payments: { object: "list", has_more: false, data: [{ status: "open", payment: { type: "payment_intent", payment_intent: "pi_fixture" } }] }, ...invoice });
     return String(input).includes("/payment_intents/")
       ? Response.json({ object: "payment_intent", id: "pi_fixture", livemode: false, status: "processing", ...payment })
       : Response.json({ object: "checkout.session", id: "cs_test_fixture", livemode: false, client_reference_id: INTENT,
@@ -80,13 +83,61 @@ describe("KW-A9 purchase standing (server side, read-only)", () => {
   it.each([
     ["an open checkout", { status: "open", payment_intent: null }, {}],
     ["a failed payment", {}, { status: "requires_payment_method" }],
-    ["another adult's checkout", { client_reference_id: "other" }, {}],
-    ["a live object in test mode", { livemode: true }, {}],
   ])("%s reads as none, so checkout stays offered", async (_label, session, payment) => {
     configure(); const { db, fetcher } = fakes([bound], session, payment);
     expect(await purchaseStanding(adult, db, fetcher)).toBe("none");
   });
-  it("no payment settings, no bound checkout, a retired one or a provider error read as none", async () => {
+  // Stripe leaves payment_intent empty on a subscription checkout. The payment hangs off its first invoice.
+  const subscribed = { mode: "subscription", payment_intent: null, subscription: "sub_fixture", invoice: "in_fixture" };
+  it.each([
+    ["still processing", "pending", {}, {}],
+    ["paid a moment later", "confirming", {}, { status: "paid" }],
+    ["failed", "none", { status: "requires_payment_method" }, {}],
+    ["cleared", "none", {}, { status: "void" }],
+    ["waiting for something we do not know", "unavailable", { status: "requires_action" }, {}],
+    ["for another subscription", "unavailable", {}, { parent: { type: "subscription_details", subscription_details: { subscription: "sub_other" } } }],
+  ])("a subscription checkout whose first bill is %s reads as %s", async (_label, standing, payment, invoice) => {
+    configure(); const { db, fetcher } = fakes([bound], subscribed, payment, invoice);
+    expect(await purchaseStanding(adult, db, fetcher)).toBe(standing);
+  });
+  it("a subscription checkout with no invoice to look at is not called unpaid", async () => {
+    configure(); const { db, fetcher } = fakes([bound], { ...subscribed, invoice: null });
+    expect(await purchaseStanding(adult, db, fetcher)).toBe("unavailable");
+  });
+  it.each([
+    ["another adult's checkout", { client_reference_id: "other" }],
+    ["a live object in test mode", { livemode: true }],
+  ])("%s proves nothing, so no checkout is offered", async (_label, session) => {
+    configure(); const { db, fetcher } = fakes([bound], session);
+    expect(await purchaseStanding(adult, db, fetcher)).toBe("unavailable");
+  });
+  it("a failed read of our own records is not called unpaid", async () => {
+    configure();
+    const failed = (table: string) => ({ from: (name: string) => ({ select: () => ({ eq: () => name === "billing_intents"
+      ? { eq: async () => name === table ? { data: null, error: {} } : { data: [], error: null } }
+      : Promise.resolve(name === table ? { data: null, error: {} } : { data: [], error: null }) }) }) }) as unknown as SupabaseClient;
+    for (const table of ["billing_subscriptions", "billing_intents"]) expect(await purchaseStanding(adult, failed(table)), table).toBe("unavailable");
+    expect(await purchaseStanding(adult, failed("nothing"))).toBe("none");
+  });
+  it("no page offers a purchase while the payment can't be checked, and the words wait for approval", async () => {
+    const WORDS = "We can’t check your payment just now. Please don’t pay again. Reload your account in a few minutes.";
+    try {
+      for (const only of [[], ["CLM-400-100"]]) {
+        signed.only = only;
+        configure(); vi.mocked(purchaseDetails).mockResolvedValueOnce({ standing: "unavailable" });
+        for (const html of [
+          renderToStaticMarkup(await CheckoutPage({ params: Promise.resolve({ tier: "system" }) })),
+          renderToStaticMarkup(<LibraryLockedView sales email="adult@example.test" standing="unavailable" />),
+          renderToStaticMarkup(await planNotice(adult, async () => "unavailable") as React.ReactElement),
+        ]) {
+          expect(html).toContain('href="/account"');
+          expect(html).not.toMatch(/data-buy-box|action="\/api\/billing|href="\/checkout|no membership yet/);
+          expect(text(html).includes(WORDS)).toBe(only.length === 1);
+        }
+      }
+    } finally { signed.only = null; }
+  });
+  it("no payment settings, no bound checkout or a retired one read as none, and a provider error as unavailable", async () => {
     let { db, fetcher } = fakes([bound]);
     expect(await purchaseStanding(adult, db, fetcher)).toBe("none"); // billing off
     configure();
@@ -94,7 +145,7 @@ describe("KW-A9 purchase standing (server side, read-only)", () => {
     expect(await purchaseStanding(adult, db, fetcher)).toBe("none");
     expect(fetcher).not.toHaveBeenCalled();
     ({ db } = fakes([bound]));
-    expect(await purchaseStanding(adult, db, vi.fn(async () => { throw Error("offline"); }))).toBe("none");
+    expect(await purchaseStanding(adult, db, vi.fn(async () => { throw Error("offline"); }))).toBe("unavailable");
   });
 });
 

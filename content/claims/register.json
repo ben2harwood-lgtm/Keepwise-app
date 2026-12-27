@@ -50361,6 +50361,18 @@
       "withdrawWhen": "The purchase, renewal, gift or email behaviour it describes changes."
     },
     {
+      "id": "CLM-400-100",
+      "wording": "We can’t check your payment just now. Please don’t pay again. Reload your account in a few minutes.",
+      "sources": ["lib/billing/standing.ts"],
+      "surfaces": ["/library", "/plan", "/checkout/system", "/checkout/stay-current"],
+      "kind": "access",
+      "evidence": "Shown when our records or Stripe can't say whether this adult's own checkout was paid. Until approved, the page shows only the way to the account. No page offers a purchase beside it. See tests/purchase-standing.test.tsx.",
+      "scope": "Household membership checkout.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The purchase standings change."
+    },
+    {
       "id": "CLM-415-002",
       "wording": "Does the data protection law stop me taking photographs of my children at school?",
       "sources": [

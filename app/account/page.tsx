@@ -14,7 +14,7 @@ import { accountPurchases, refundEligible, type AccountPurchase } from "../../li
 import { localBillingRequest, localBillingUrl } from "../../lib/billing/local";
 import { salesOpen } from "../../lib/sales-open";
 import { paymentsHere } from "../../lib/billing/available";
-import { canRejoin } from "../../lib/billing/standing";
+import { purchaseDetails } from "../../lib/billing/standing";
 import { servedPath } from "../../lib/release";
 import { brand } from "../../lib/brand";
 import { isStoreApp } from "../../lib/store-app";
@@ -167,7 +167,8 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   const own = membership && state.source === "covered"
     ? membershipState(session.user, membership, { purchase, own: true, endedNow: !!progress }) : state;
   const billing = !unavailable && own.kind === "ended" && getDb();
-  const rejoin = billing ? await canRejoin(billing, session.user) : false;
+  // The same check as the other pages, so a new payment still being taken is not followed by an offer to pay again.
+  const rejoin = !!billing && (await purchaseDetails(session.user, billing)).rejoin === true;
   // A redirect can be replayed or arrive before the billing webhook. Confirm against this adult's records.
   const result = searchParams?.result;
   const renewable = own.control && membership?.status !== "incomplete" ? membership : null;

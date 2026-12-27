@@ -1,23 +1,25 @@
 /**
  * Where a signed-in adult's household membership purchase stands, for what the pages say (KW-A9).
  * Display only: it never grants access (lib/access.ts does) and never changes a purchase. Read-only
- * provider lookups; any doubt answers "none", and the checkout route still refuses a duplicate itself.
+ * provider lookups; any doubt answers "unavailable", which offers no purchase, and the checkout route still refuses a duplicate itself.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { AccessUser } from "../access";
 import { getDb } from "../db";
 import { salesOpen } from "../sales-open";
 import { claimSignedOff } from "../trust/claims";
-import { stripeConfig, stripeRequest } from "./fulfilment";
+import { list, object, providerId, stripeConfig, stripeRequest } from "./fulfilment";
 import { accountPurchases } from "./account";
+import { fetchInvoice, invoiceSubscription } from "./subscription-events";
 import { memberSubscription, type MemberPayment } from "./membership-account";
 import { membershipMessages, membershipState, type MembershipState } from "./membership-state";
 
 /**
  * member: paid. ended: paid, but the access period (MEMBERSHIP_ACCESS_DAYS, KW-A8D) has passed; renewal is offered.
  * refunded: closed, cannot buy again here. confirming: paid, notice not stored yet. pending: still being processed.
+ * unavailable: we could not find out, so nothing says they have not paid.
  */
-export type Standing = "member" | "ended" | "refunded" | "confirming" | "pending" | "none" | "closed" | "past_due" | "waiting";
+export type Standing = "member" | "ended" | "refunded" | "confirming" | "pending" | "none" | "closed" | "past_due" | "waiting" | "unavailable";
 
 /** Checkout wording is a projection of the adult's own membership, never their household cover. */
 function standingFor(state: MembershipState): Standing {
@@ -78,24 +80,25 @@ export async function purchaseDetails(adult: AccessUser | null, db: SupabaseClie
     if (state.kind !== "ended" || !await canRejoin(db, adult)) return found;
     // They may already have paid for the next one. If that can't be read, make no offer.
     const next = await openCheckout(db, adult, fetcher).catch(() => null);
-    if (next === null) return found;
+    if (next === null || next === "unavailable") return found;
     return next === "none" ? { ...found, rejoin: true } : { standing: next };
   }
   try {
     const rows = await db.from("billing_intents").select("id,session_id,refunded,retired_at,paid_at")
       .eq("user_id", adult.id).eq("tier", "system");
-    if (rows.error || !rows.data) return details(state);
+    if (rows.error || !rows.data) return { standing: "unavailable" };
     const purchase = rows.data.find(row => row.refunded || (row.paid_at && !row.retired_at));
     if (purchase) return details(membershipState(adult, sub ?? null, { purchase, own: true }),
       sub === null ? purchase.paid_at : undefined);
     const standing = await openCheckout(db, adult, fetcher, rows.data);
-    return standing === "none" ? details(state) : { standing };
-  } catch { return details(state); }
+    if (standing !== "none") return { standing };
+    return sub === undefined ? { standing: "unavailable" } : details(state);
+  } catch { return { standing: "unavailable" }; }
 }
 
 /** What the payment provider says about a checkout with no payment on record yet. Read only. */
 async function openCheckout(db: SupabaseClient, adult: AccessUser, fetcher: typeof fetch,
-  known?: { id: string; session_id: string | null; retired_at: string | null; paid_at: string | null }[]): Promise<"confirming" | "pending" | "none"> {
+  known?: { id: string; session_id: string | null; retired_at: string | null; paid_at: string | null }[]): Promise<"confirming" | "pending" | "none" | "unavailable"> {
   let rows = known;
   if (!rows) {
     const read = await db.from("billing_intents").select("id,session_id,refunded,retired_at,paid_at").eq("user_id", adult.id).eq("tier", "system");
@@ -108,12 +111,25 @@ async function openCheckout(db: SupabaseClient, adult: AccessUser, fetcher: type
   const session = await stripeRequest(config, `/v1/checkout/sessions/${open.session_id}`, undefined, undefined, fetcher);
   const live = config.mode === "live";
   if (session.object !== "checkout.session" || session.livemode !== live || session.id !== open.session_id ||
-      session.client_reference_id !== open.id || session.status !== "complete") return "none";
+      session.client_reference_id !== open.id) return "unavailable";
+  if (session.status === "open" || session.status === "expired") return "none";
   if (session.payment_status === "paid") return "confirming";
-  if (session.payment_status !== "unpaid" || typeof session.payment_intent !== "string" || !/^pi_[A-Za-z0-9_]{1,120}$/.test(session.payment_intent)) return "none";
-  const payment = await stripeRequest(config, `/v1/payment_intents/${session.payment_intent}`, undefined, undefined, fetcher);
-  return payment.object === "payment_intent" && payment.livemode === live && payment.id === session.payment_intent &&
-    payment.status === "processing" ? "pending" : "none";
+  if (session.status !== "complete" || session.payment_status !== "unpaid") return "unavailable";
+  let paymentId = session.payment_intent;
+  if (session.mode === "subscription") {
+    // Stripe leaves payment_intent empty here. The payment belongs to the subscription's first bill.
+    const invoice = await fetchInvoice(providerId(session.invoice, "in"), config, fetcher);
+    if (invoiceSubscription(invoice) !== session.subscription) return "unavailable";
+    if (invoice.status === "paid") return "confirming";
+    if (invoice.status === "void") return "none";
+    const payments = list(invoice.payments);
+    if (payments.length !== 1) return "unavailable";
+    paymentId = object(payments[0].payment).payment_intent;
+  }
+  const payment = await stripeRequest(config, `/v1/payment_intents/${providerId(paymentId, "pi")}`, undefined, undefined, fetcher);
+  if (payment.object !== "payment_intent" || payment.livemode !== live || payment.id !== paymentId) return "unavailable";
+  return payment.status === "processing" ? "pending"
+    : payment.status === "requires_payment_method" || payment.status === "canceled" ? "none" : "unavailable";
 }
 
 /** Locked pages describe household access too. Checkout itself always uses the adult's own billing. */
@@ -145,6 +161,7 @@ export function standingWords({ standing, state }: StandingDetails): string | nu
   // still processing. Either way the page offers no second purchase.
   if (standing === "confirming" && !claimSignedOff("CLM-400-011")) return claimSignedOff("CLM-043") ? membershipMessages.waiting : null;
   if (standing === "pending" && !claimSignedOff("CLM-400-012")) return null;
+  if (standing === "unavailable" && !claimSignedOff("CLM-400-100")) return null;
   return state?.kind === "expired" && state.source === "automatic" ? state.message : STANDING_WORDS[standing];
 }
 
@@ -159,4 +176,5 @@ export const STANDING_WORDS: Record<Exclude<Standing, "none">, string> = {
   refunded: "This account's membership was refunded, so the members' pages are closed. It cannot be bought again here.",
   confirming: "We are confirming your payment. Reload in a moment to see your confirmation. There is no need to pay again.",
   pending: "Your payment is still being processed. The library opens once the payment has gone through and your confirmation has reached you. There is no need to pay again.",
+  unavailable: "We can’t check your payment just now. Please don’t pay again. Reload your account in a few minutes.",
 };

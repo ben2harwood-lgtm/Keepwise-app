@@ -44,7 +44,7 @@ function instant(value: unknown): string {
   return new Date(value * 1000).toISOString();
 }
 
-function invoiceSubscription(invoice: Record<string, unknown>): string {
+export function invoiceSubscription(invoice: Record<string, unknown>): string {
   const parent = object(invoice.parent);
   if (parent.type !== "subscription_details") throw new Error("stripe_invoice_parent");
   return providerId(object(parent.subscription_details).subscription, "sub");
@@ -56,7 +56,7 @@ function subscriptionPeriod(invoice: Record<string, unknown>) {
   return object(lines[0].period);
 }
 
-async function fetchInvoice(id: string, config: StripeConfig, fetcher: typeof fetch): Promise<Record<string, unknown>> {
+export async function fetchInvoice(id: string, config: StripeConfig, fetcher: typeof fetch): Promise<Record<string, unknown>> {
   const invoice = modeObject(await stripeRequest(config, `/v1/invoices/${id}?expand[]=payments`, undefined, undefined, fetcher), "invoice", config);
   if (invoice.id !== id) throw new Error("stripe_invoice");
   return invoice;
