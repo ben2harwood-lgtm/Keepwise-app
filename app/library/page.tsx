@@ -5,6 +5,8 @@ import { AGE_BANDS, byType } from "@/lib/content";
 import { canAccessLibrary } from "@/lib/guard";
 import { getCurrentUser } from "@/lib/access";
 import { renewalNotice } from "@/components/RenewalNotice";
+import { AdultPage } from "@/components/household/AdultPage";
+import { adultTag } from "@/lib/household/adult-tag";
 import { LibraryLocked } from "@/components/LibraryLocked";
 import { getPlatformCatalogue } from "@/lib/catalogue";
 import { PlatformExplorer } from "@/components/PlatformExplorer";
@@ -160,7 +162,8 @@ async function MemberHome() {
   const notice = await renewalNotice(user, { accountLinked: !!servedPath("/account") });
   const refund = await refundablePurchase(user);
   const changes = servedPath("/library/whats-changing") ? familyChanges() : null;
-  return (
+  // The renewal and refund details are this adult's own, so the page is marked with whose it is (R73 J01-1).
+  const page = (
     <main className={`kw-backdrop ${styles.dashboard}`} data-member-home>
       <div className="container">
         <div className={styles.intro}>
@@ -211,6 +214,7 @@ async function MemberHome() {
       </div>
     </main>
   );
+  return user ? <AdultPage owner={adultTag(user.id)}>{page}</AdultPage> : page;
 }
 
 function LibrarySection({

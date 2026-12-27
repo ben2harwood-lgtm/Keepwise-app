@@ -270,6 +270,24 @@ describe.skipIf(!existsSync(chrome))("a saved plan when the sign-in is over", ()
     await expect.poll(() => page.textContent("#held")).toContain("You are signed out on this browser.");
   });
 
+  it("keeps the sign-in form open, and the plan hidden but kept, while the server can't say who is signed in", async () => {
+    await saved(); failing = true;
+    const page = await open("/sign-in");
+    await ready(page);
+    expect(await page.evaluate(() => document.body.innerText)).not.toContain("Saved choices are unavailable");
+    expect(await plan(page)).toBe("mine");
+    // Signing in again as the same adult opens it.
+    failing = false;
+    const again = await open("/library");
+    await ready(again);
+    expect(await plan(again)).toBe("mine");
+    // A page made for an adult, any other page, and a sign-out that isn't confirmed all stay shut.
+    failing = true; made = "a";
+    await (await open("/sign-in")).getByText("Saved choices are unavailable").waitFor();
+    made = "";
+    for (const path of ["/library", "/sign-in?signed_out=1", "/sign-in?reason=still-signed-in"]) await (await open(path)).getByText("Saved choices are unavailable").waitFor();
+  });
+
   it("keeps it when the deletion was refused, and after that sign-in's hour ends", async () => {
     const page = await saved();
     refused = true;

@@ -99,6 +99,8 @@ export function BrowserGate({ children, checkAction, words }: Props) {
     // The adult the server made this page for, if it holds anything of theirs. Read before the page is let go.
     const madeFor = () => document.querySelector<HTMLElement>("[data-kw-adult]")?.dataset.kwAdult;
     let page = madeFor();
+    // The server was asked who is signed in and gave no answer. Nothing here was being cleared.
+    let unanswered = false;
     const timers = new Set<number>();
     const later = (run: () => void, ms: number) => { timers.add(window.setTimeout(run, ms)); };
     // Two reasons to hide the page: its own time is up, or another tab is signing out.
@@ -214,7 +216,8 @@ export function BrowserGate({ children, checkAction, words }: Props) {
       if (gone) return;
       const { pathname, search } = window.location;
       const params = new URLSearchParams(search);
-      const checkNow: CheckSession = inTime(() => check.current());
+      const asking: CheckSession = inTime(() => check.current());
+      const checkNow: CheckSession = async () => { try { return await asking(); } catch (error) { unanswered = true; throw error; } };
       const watch = (account: NonNullable<typeof opened>) => {
         opened = account;
         unwatch = watchSession(account, checkNow, reload, {
@@ -263,6 +266,11 @@ export function BrowserGate({ children, checkAction, words }: Props) {
       if (gone) return;
       // Anything still on its way is too late: it must not open or clear this browser behind the retry screen.
       lockBrowser();
+      // Someone who can't be checked must still be able to sign in again. Saved plans stay hidden and are kept, and a
+      // sign-in as the same adult opens them. Not after a sign-out, whose clearing has to be seen to finish.
+      const params = new URLSearchParams(window.location.search);
+      if (unanswered && window.location.pathname === "/sign-in" && page === undefined && madeFor() === undefined &&
+        !params.has("signed_out") && !saysStillSignedIn(window.location)) return show(null, { hidden: true });
       setState("blocked");
     });
     return () => {

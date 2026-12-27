@@ -2,6 +2,8 @@ import React from "react";
 import { PurchaseNotes } from "./TrustNotes";
 import Link from "next/link";
 import { BuyBox } from "./BuyBox";
+import { AdultPage } from "./household/AdultPage";
+import { adultTag } from "../lib/household/adult-tag";
 import { getCurrentUser } from "../lib/access";
 import { offer } from "../lib/offer";
 import { unpaidMessage } from "../lib/billing/membership-state";
@@ -23,6 +25,8 @@ import { ConfirmationDownload, ConfirmationGate } from "./notices/ConfirmationGa
  */
 export async function LibraryLocked({ returned = false }: { returned?: boolean } = {}) {
   const user = await getCurrentUser();
+  // The address and payment dates here are one adult's own, so the page is marked with whose it is (R73 J01-1).
+  const own = (page: React.JSX.Element) => user ? <AdultPage owner={adultTag(user.id)}>{page}</AdultPage> : page;
   // Team 12: a paid membership opens once its purchase confirmation has been given (CCR 2013 reg 16(4)(b)).
   const details = await lockedMembership(user);
   const { standing } = details;
@@ -32,21 +36,21 @@ export async function LibraryLocked({ returned = false }: { returned?: boolean }
   if (waiting) {
     // Never put another invoice's deadline beside the copy the adult is about to save.
     const matched = typeof details.payment === "object" && details.payment.invoice === waiting.invoice;
-    return <>
+    return own(<>
       <aside className="container narrow" aria-label="Membership status">
         <StandingNote sales={false} standing="waiting" state={matched ? details.state : undefined} payment={matched ? details.payment : undefined} />
       </aside>
       <ConfirmationGate waiting={waiting} />
-    </>;
+    </>);
   }
   // A refunded buyer keeps their record of the purchase.
   const record = user && standing === "refunded" ? await latestPurchaseCopyFor(user.id) : null;
   // "waiting" here means the payment is known but its confirmation isn't stored yet: Stripe sends the two separately.
   const confirming = user && (standing === "confirming" || standing === "waiting" || (standing === "none" && returned));
-  return <>
+  return own(<>
     {confirming && <RefreshWhileConfirming />}
     <LibraryLockedView sales={await salesOpen()} record={record?.invoice ?? null} email={user?.email ?? null} returned={returned} {...details} />
-  </>;
+  </>);
 }
 
 /**

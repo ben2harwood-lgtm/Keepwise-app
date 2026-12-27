@@ -135,7 +135,8 @@ export async function eraseLapsedMembers(db: SupabaseClient, now: Date,
   }
   if (!dryRun) {
     const { mine, left } = turn(due, now, perRun);
-    result.faults += left.filter(row => Date.parse(at) - Date.parse(row.due) > OVERDUE_MS).length;
+    const overdue = (row: Row) => Date.parse(at) - Date.parse(row.due) > OVERDUE_MS;
+    result.faults += left.filter(overdue).length;
     for (const row of mine) {
       try {
         const key = receipt(row.auth_subject);
@@ -148,12 +149,13 @@ export async function eraseLapsedMembers(db: SupabaseClient, now: Date,
         const reason = error instanceof Error ? error.message : "erasure_unavailable";
         result.held.push({ user: row.user_id, reason });
         // An open checkout or subscription holds an account on purpose, and a rule that changed since the listing is fine.
-        if (!EXPECTED_HOLD.test(reason)) result.faults += 1;
+        // One still held days later needs a person.
+        if (!EXPECTED_HOLD.test(reason) || overdue(row)) result.faults += 1;
       }
     }
   }
 
-  // The proof that deletion really runs (lib/billing/retention-run.ts).
-  if (!dryRun && (await db.rpc("kws_note_retention_run")).error) throw new Error("retention_unavailable");
+  // The proof that deletion really runs (lib/billing/retention-run.ts). A run that left something undone isn't one.
+  if (!dryRun && !result.faults && (await db.rpc("kws_note_retention_run")).error) throw new Error("retention_unavailable");
   return result;
 }

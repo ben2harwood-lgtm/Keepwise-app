@@ -145,7 +145,7 @@ describe("eraseLapsedMembers", () => {
       const mine = calls.filter(c => c.fn === "kws_erase_lapsed").map(c => String(c.args.subject));
       expect(mine).toHaveLength(ACCOUNTS_PER_RUN); mine.forEach(s => tried.add(s));
       // These have waited for years, so each one left behind is a fault support hears about.
-      expect(result.faults).toBe(members.length - ACCOUNTS_PER_RUN);
+      expect(result.faults).toBe(members.length - result.erased);
     }
     expect(tried.size).toBe(12);
     // One that fell due yesterday can wait for the next run.
@@ -233,8 +233,14 @@ describe("POST /api/ops/retention", () => {
     vi.mocked(refusing.db.rpc).mockImplementation(((fn: string) => Promise.resolve(fn === "kws_erase_lapsed_signins" ? { data: { found: 1, erased: 0, held: 0, faults: 1 }, error: null }
       : { data: fn === "kws_lapsed_members" ? [] : null, error: null })) as never);
     expect((await call(`Bearer ${SECRET}`, { mode: "erase" })).status).toBe(500);
-    mocks.db = fakeDb([row(1)], { refuse: { s1: "payment_in_progress" } }).db;
+    // An open payment holds an account on purpose, until it has held it for days. A run with a fault proves nothing.
+    const today = { ...row(1), due: new Date(Date.now() - 3_600_000).toISOString() };
+    const held = fakeDb([today], { refuse: { s1: "payment_in_progress" } }); mocks.db = held.db;
     expect((await call(`Bearer ${SECRET}`, { mode: "erase" })).status).toBe(200);
+    expect(held.calls.some(c => c.fn === "kws_note_retention_run")).toBe(true);
+    const old = fakeDb([row(1)], { refuse: { s1: "payment_in_progress" } }); mocks.db = old.db;
+    expect((await call(`Bearer ${SECRET}`, { mode: "erase" })).status).toBe(500);
+    expect(old.calls.some(c => c.fn === "kws_note_retention_run")).toBe(false);
   });
 });
 

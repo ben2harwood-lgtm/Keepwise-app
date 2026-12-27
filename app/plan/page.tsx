@@ -4,6 +4,8 @@ import styles from "../member.module.css";
 import type { Metadata } from "next";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
+import { AdultPage } from "../../components/household/AdultPage";
+import { adultTag } from "../../lib/household/adult-tag";
 import { FirstPhonePlan } from "../../components/FirstPhonePlan";
 import { PLAN_TITLE } from "../../lib/first-phone/assemble";
 import { publicFacts } from "../../lib/first-phone/plan";
@@ -36,9 +38,7 @@ export default async function PlanPage() {
   const isMember = !freeOnly && await canAccessLibrary();
   const user = freeOnly ? null : await getCurrentUser();
   const notice = isMember || freeOnly ? null : await planNotice(user);
-  return (
-    <>
-      <SiteHeader descriptor="First-phone plan" />
+  const content = (
       <main className={`kw-backdrop ${styles.screen}`}>
         <section className="container narrow">
           <div className={`kw-glass kw-glass--tinted ${styles.intro}`}>
@@ -57,6 +57,12 @@ export default async function PlanPage() {
           </div>
         </section>
       </main>
+  );
+  return (
+    <>
+      <SiteHeader descriptor="First-phone plan" />
+      {/* The notices are about one adult's membership (R73 J01-1). */}
+      {user ? <AdultPage owner={adultTag(user.id)}>{content}</AdultPage> : content}
       <SiteFooter />
     </>
   );
