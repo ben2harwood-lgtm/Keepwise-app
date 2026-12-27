@@ -117,6 +117,9 @@ test("taps are explicit, immutable and go to fixed bundled pages", () => {
     assert.match(manifest, new RegExp(`<receiver android:name="\\.${name}"[^>]*android:exported="false">`), name);
   }
   assert.match(java("MainActivity"), /setIntent\(intent\);\s*openShared\(intent\);\s*openWidget\(intent\);/);
+  // J09-9: a waiting or still-reading shared picture (or its failure note) can't replace the widget's page later.
+  assert.match(java("MainActivity").split("private void openWidget(Intent intent) {")[1].split("\n    }")[0],
+    /pending\.cancel\(\);\s*reads\.replace\([^;]*\);\s*rules\.openFromWidget\(page\);/);
   // J09-1: the page about to load decides the lock (CLM-8810). The tap's page is tracked until it arrives; until then
   // the page being left stays covered, any queued lock screen is dropped, and no new one is queued.
   const plugin = java("StoreRulesPlugin");

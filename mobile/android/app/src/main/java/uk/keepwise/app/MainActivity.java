@@ -163,7 +163,12 @@ public class MainActivity extends BridgeActivity {
      */
     private void openWidget(Intent intent) {
         String page = Widgets.take(intent);
-        if (page != null && rules != null) rules.openFromWidget(page);
+        if (page == null || rules == null) return;
+        // J09-9: a picture still waiting or being read, or its failure note, must not replace the widget's page
+        // (emergency help) afterwards. Drop it, as a newer share would.
+        pending.cancel();
+        reads.replace(bridge == null ? null : bridge.getWebView());
+        rules.openFromWidget(page);
     }
 
     /**
