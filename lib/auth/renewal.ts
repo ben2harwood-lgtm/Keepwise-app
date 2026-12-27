@@ -73,14 +73,19 @@ export type Renewal =
   /** The provider could not be reached. Keep the cookie and try again on the next page. */
   | { status: "unavailable" };
 
+/** The sign-in service's own words for "this sign-in is over" (github.com/supabase/auth, internal/tokens/service.go). */
+const OVER = new Set(["refresh_token_not_found", "refresh_token_already_used", "session_not_found", "session_expired",
+  "user_not_found", "user_banned", "validation_failed"]);
 /**
- * True only when the sign-in service itself says no. A page from a proxy or firewall, or a complaint about our key, can
+ * True only when the sign-in service itself says this sign-in is over. Any other code, a page from a proxy or firewall, or a complaint about our key, can
  * carry the same status, and must not sign anyone out.
  */
 async function refused(response: Response): Promise<boolean> {
   if (![400, 401, 403, 404, 422].includes(response.status)) return false;
-  const body = await response.json().catch(() => null) as { error_code?: unknown; error?: unknown } | null;
-  return typeof body?.error_code === "string" || body?.error === "invalid_grant";
+  const body = await response.json().catch(() => null) as { error_code?: unknown; code?: unknown; error?: unknown } | null;
+  // Its newer answers put the same words in "code", where older ones repeat the status number.
+  const code = typeof body?.error_code === "string" ? body.error_code : body?.code;
+  return (typeof code === "string" && OVER.has(code)) || body?.error === "invalid_grant";
 }
 
 /**

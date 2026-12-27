@@ -197,7 +197,9 @@ describe("verified adult session", () => {
     for (const status of [401, 403]) expect(await verifyProviderIdentity(client(status), token())).toBeNull();
     for (const status of [302, 429, 503]) await expect(verifyProviderIdentity(client(status), token())).rejects.toThrow("auth_unavailable");
     for (const error of [{}, ...[0, 302, 429, 500, 503].map(status => ({ status }))]) expect(isTemporaryAuthFailure(error)).toBe(true);
-    for (const status of [400, 403, 422]) expect(isTemporaryAuthFailure({ status })).toBe(false);
+    for (const status of [400, 403, 422]) expect(isTemporaryAuthFailure({ status, code: "otp_expired" })).toBe(false);
+    // A complaint about our key or a gateway's own refusal says nothing about the adult's code.
+    for (const status of [401, 403]) expect(isTemporaryAuthFailure({ status })).toBe(true);
   });
   it("requires provider-confirmed email and ignores user-supplied verification metadata", async () => {
     const getUser = vi.fn().mockResolvedValue({ data: { user: {

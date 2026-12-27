@@ -74,10 +74,15 @@ describe("renewing with the provider", () => {
     vi.stubGlobal("fetch", answer(status, { code: status, error_code: "refresh_token_not_found", msg: "Invalid Refresh Token" }));
     expect(await renewSession("renew-token")).toEqual({ status: "ended" });
     // The same status from a firewall page, or about our own key, is not about this sign-in.
-    for (const body of ["<p>Blocked</p>", JSON.stringify({ message: "Invalid API key", hint: "Check your key" }), JSON.stringify({ error: "blocked" }), ""]) {
+    for (const body of ["<p>Blocked</p>", JSON.stringify({ message: "Invalid API key", hint: "Check your key" }), JSON.stringify({ error: "blocked" }), "",
+      JSON.stringify({ error_code: "" }), JSON.stringify({ code: status, error_code: "over_request_rate_limit" })]) {
       vi.stubGlobal("fetch", vi.fn(async () => new Response(body, { status })));
       expect(await renewSession("renew-token")).toEqual({ status: "unavailable" });
     }
+  });
+  it("reads the newer answers, which put the reason in code", async () => {
+    vi.stubGlobal("fetch", answer(400, { code: "session_expired", message: "Session expired" }));
+    expect(await renewSession("renew-token")).toEqual({ status: "ended" });
   });
   it.each([429, 500, 503])("a %i keeps the cookie for next time", async status => {
     vi.stubGlobal("fetch", answer(status)); expect(await renewSession("renew-token")).toEqual({ status: "unavailable" });

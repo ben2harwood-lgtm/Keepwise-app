@@ -85,10 +85,11 @@ export function readSignInCode(value: unknown): string | null {
 
 /**
  * Supabase can return transport and service failures, and redirects we don't follow, instead of throwing them. An answer
- * it can't read (an empty or HTML page from a redirect or an outage) has no status at all. A refusal always has one.
+ * it can't read (an empty or HTML page from a redirect or an outage) has no status at all. A real refusal always has a status and a code; a complaint about our key, or a gateway's own page,
+ * has no code.
  */
-export function isTemporaryAuthFailure(error: { status?: number }): boolean {
-  return error.status === undefined || error.status < 400 || error.status === 429 || error.status >= 500;
+export function isTemporaryAuthFailure(error: { status?: number; code?: string }): boolean {
+  return !error.code || error.status === undefined || error.status < 400 || error.status === 429 || error.status >= 500;
 }
 
 export function validEmail(value: unknown): value is string {
