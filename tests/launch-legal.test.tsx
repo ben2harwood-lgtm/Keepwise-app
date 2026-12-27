@@ -20,16 +20,21 @@ vi.mock("../lib/db", () => ({ getDb: () => ({ from: (table: string) => ({ select
 vi.mock("../lib/billing/account", () => ({ accountPurchases: account.purchases }));
 vi.mock("../lib/privacy-verification", async (original) => {
   const actual = await original<typeof import("../lib/privacy-verification")>();
-  const full = {
-    ...actual.PRIVACY_VERIFICATION, checkedOn: "2026-12-12", checkedBy: "fixture",
-    cloudflareLogsOff: "dashboard", cloudflareRetentionTerms: "private evidence", cloudflareRetentionDays: 14,
-    transfers: { cloudflare: "United States under the UK Extension to the EU-US Data Privacy Framework",
-      stripe: "UK Addendum", databaseAndSignIn: "UK Addendum", emailSender: "UK Addendum for the mail provider" },
-    accountRetention: "monthly job", paymentRecordRetention: "yearly purge",
-  };
+  const { verifiedRecord: full } = await import("./helpers/privacy-record");
   return { ...actual, get PRIVACY_VERIFICATION() { return verified.value ? full : actual.PRIVACY_VERIFICATION; } };
 });
 
+// The fixture seller, registered with the ICO in its own name, with the registration line approved.
+vi.mock("../lib/company", async original => {
+  const { company } = await original<typeof import("../lib/company")>();
+  return { company: { ...company, legalName: "FIXTURE SELLER LTD", icoRef: "ZC332779", icoFrom: "2026-01-01", icoUntil: "2099-12-31" } };
+});
+vi.mock("../lib/trust/claims-slim.generated.json", async original => {
+  const { claims } = await original<typeof import("../lib/trust/claims-slim.generated.json")>();
+  // The website's list leaves pending lines out, so take this one from the register.
+  const line = (await import("../content/claims/register.json")).claims.find(c => c.id === "CLM-869");
+  return { claims: [...claims.filter(c => c.id !== "CLM-869"), { ...line, status: "approved", approvedBy: "Ben", approvedOn: "2026-12-20" }] };
+});
 vi.mock("react", async (original) => ({
   ...await original<typeof import("react")>(),
   useEffect: (effect: () => void) => effect(),
@@ -47,6 +52,15 @@ const fixture = () => {
     "RETENTION_ERASE", "SUPPORT_EMAIL"]) vi.stubEnv(key, "");
   configureTestSales();
   vi.stubEnv("NEXT_PUBLIC_HOSTING_PROVIDER", "Cloudflare");
+  vi.stubEnv("NEXT_PUBLIC_DATA_PROVIDER", "Supabase");
+  vi.stubEnv("NEXT_PUBLIC_EMAIL_SENDER", "Resend");
+  vi.stubEnv("NEXT_PUBLIC_ICO_NUMBER", "ZC332779");
+  // The site set up as the record says: the checked database project, and automatic deletion on.
+  vi.stubEnv("SUPABASE_URL", "https://abcdefghijklmnopqrst.supabase.co");
+  vi.stubEnv("RETENTION_JOB_SECRET", "x".repeat(32));
+  vi.stubEnv("RETENTION_ERASE", "1");
+  // The household tools' part of the notice is approved.
+  vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "notice");
   verified.value = true;
   vi.stubEnv("NEXT_PUBLIC_BRAND_NAME", "Fixture Brand");
 };
@@ -81,12 +95,12 @@ describe("legal notices by release", () => {
     vi.stubEnv("PLUS_ON_SALE", "1");
     vi.stubEnv("SUPPORT_EMAIL", "  notices@fixture.example  ");
     vi.stubEnv("NEXT_PUBLIC_HOSTING_PROVIDER", "Fixture Hosting");
-    vi.stubEnv("NEXT_PUBLIC_DATA_PROVIDER", "Fixture Data");
-    vi.stubEnv("NEXT_PUBLIC_EMAIL_SENDER", "Fixture Mail");
+    vi.stubEnv("NEXT_PUBLIC_DATA_PROVIDER", "Supabase");
+    vi.stubEnv("NEXT_PUBLIC_EMAIL_SENDER", "Resend");
     const { terms, privacy } = await notices();
     for (const html of [terms, privacy]) {
       expect(html).toContain("notices@fixture.example");
-      expect(html).not.toMatch(/support@fixture|Stripe|Cloudflare|Fixture (Hosting|Data|Mail)|adequacy|United States|six years|log exports|request logs/i);
+      expect(html).not.toMatch(/support@fixture|Stripe|Cloudflare|Fixture Hosting|Supabase|Resend|adequacy|United States|six years|log exports|request logs/i);
       expect(html).not.toMatch(/Nothing on .* is for a child to use|family course|certificate|Mark session finished/);
     }
     expect(privacy).toContain('id="children"');
@@ -104,13 +118,14 @@ describe("legal notices by release", () => {
     expect({ terms: paragraphs(terms), privacy: paragraphs(privacy) }).toMatchSnapshot();
   });
 
-  it("omits withdrawn R0 hosting claims and discloses support handling and qualified rights", async () => {
+  it("states only checked R0 hosting facts and discloses support handling and qualified rights", async () => {
     fixture();
     vi.stubEnv("KEEPWISE_RELEASE", "r0");
     const { privacy } = await notices();
-    expect(privacy).not.toContain("14 days");
+    // UK GDPR article 13 asks for the period and the safeguards, so a checked notice states both.
+    expect(privacy).toContain("up to 14 days");
+    expect(privacy).toContain("Read <a href=\"https://www.cloudflare.com/privacypolicy/\">Cloudflare’s privacy policy</a>");
     expect(privacy).not.toMatch(/request logs|log exports/i);
-    expect(privacy).not.toContain("United States under the UK Extension");
     expect(privacy).not.toContain("private evidence");
     const support = privacy.split("If you contact us")[1].split("</section>")[0];
     expect(support).toContain("We use your email address and message to answer your question and deal with any follow-up or complaint. Please leave out children’s personal details.");
@@ -125,7 +140,7 @@ describe("legal notices by release", () => {
     vi.stubEnv("KEEPWISE_RELEASE", release);
     vi.stubEnv("NEXT_PUBLIC_HOSTING_PROVIDER", "Other Host");
     const { privacy } = await notices();
-    expect((await import("../lib/legal")).privacyNoticeReady()).toBe(false);
+    expect((await import("../lib/legal")).privacyChecked()).toBe(false);
     expect(privacy).not.toMatch(/Other Host|Cloudflare|request logs|log exports|UK Extension|UK Addendum for the mail provider/i);
     expect(privacy).toContain("Draft");
     expect(privacy).toContain("not yet confirmed");
@@ -223,7 +238,7 @@ describe("legal notices by release", () => {
     try {
       const { terms } = await notices();
       expect(terms).toContain("Checkout is closed");
-      expect(terms.includes("there is nothing to cancel or refund")).toBe(!ready);
+      expect(terms.includes("so there are no payments to refund")).toBe(!ready);
       // One anchor either way: the "Checkout is closed" line carries it (gift email), so price pages can link here.
       expect(terms.match(/id="cancelling"/g)?.length ?? 0).toBe(1);
     } finally { vi.doUnmock("../lib/checkout"); }
@@ -248,6 +263,16 @@ describe("legal notices by release", () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+
+  it("stays a draft for accounts until the household tools' part of the notice is approved", async () => {
+    fixture();
+    vi.stubEnv("KEEPWISE_RELEASE", "r0m");
+    const { noticesReady } = await import("../lib/legal");
+    expect(noticesReady("accounts", "support@fixture.example", true)).toBe(true);
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "");
+    expect(noticesReady("accounts", "support@fixture.example", true)).toBe(false);
+    expect(noticesReady("site", "support@fixture.example", true)).toBe(true);
   });
 
   it("offers inherited access only while sharing is live", async () => {
@@ -325,8 +350,7 @@ describe("launch legal settings and copy", () => {
       for (const path of ["../app/terms/page", "../app/privacy/page"]) {
         const Page = (await import(path)).default;
         const html = renderToStaticMarkup(await Page());
-        expect(html).toContain("Draft. These terms are not yet in force.");
-        expect(html).toContain("to be confirmed");
+        expect(html).toContain(path.includes("terms") ? "not yet in force." : "Draft. We are still checking");
       }
     }
     for (const email of [undefined, "hello@example.com", " hello@example.com ", " hello@keepwise.uk "]) {
@@ -359,8 +383,8 @@ describe("launch legal settings and copy", () => {
     for (const state of ["1", "closed"]) {
     vi.stubEnv("FOUNDING_FAMILIES", state);
     const open = text(renderToStaticMarkup(await PrivacyPage()));
-    for (const line of ["we also email you for feedback", "any purchase details and any free-year record", "If you join as a Founding Family.", "we record that your account used one", "Replying is optional",
-      "We only quote you with your consent", "We delete your feedback 24 months after your free year ends"]) expect(open).toContain(line);
+    for (const line of ["we would also like to ask you for feedback", "any purchase details and any free-year record", "If you join as a Founding Family.", "we record when it was issued and used", "You never have to reply",
+      "We will ask separately before publishing your words", "We delete your feedback 24 months after your free year ends"]) expect(open).toContain(line);
     }
   });
 
@@ -374,8 +398,8 @@ describe("launch legal settings and copy", () => {
     onTestFinished(() => vi.doUnmock("../lib/checkout"));
     vi.stubEnv("PLUS_ON_SALE", "1");
     vi.stubEnv("KEEPWISE_STUDY", "1"); // The full draft includes the study-only family course.
-    vi.stubEnv("NEXT_PUBLIC_DATA_PROVIDER", "Fixture Data");
-    vi.stubEnv("NEXT_PUBLIC_EMAIL_SENDER", "Fixture Mail");
+    vi.stubEnv("NEXT_PUBLIC_DATA_PROVIDER", "Supabase");
+    vi.stubEnv("NEXT_PUBLIC_EMAIL_SENDER", "Resend");
     const { legalReady, canSell } = await import("../lib/legal");
     expect(legalReady()).toBe(true); expect(canSell()).toBe(true);
     const { gbpPence, expectedPence } = await import("../lib/pricing");
@@ -386,8 +410,8 @@ describe("launch legal settings and copy", () => {
     ]) {
       const Page = (await import(path)).default;
       const html = renderToStaticMarkup(await Page());
-      expect(html).not.toContain("Draft. These terms are not yet in force.");
-      expect(text(html)).toContain(companyDisclosure);
+      expect(html).not.toContain("not yet in force.");
+      expect(text(html)).toContain("Fixture Brand is run by Fixture Seller Ltd. We are registered at Companies House in Scotland, company number TEST0001.");
       let expected = draft.split(start)[1].split(end)[0]
         .replace(/\[TO CONFIRM AT BUILD:.*?\]/s, "").replace(/ \[Confirm.*?\]/gs, "")
         .split("**").join("").replace(/^-/gm, "");
@@ -395,16 +419,17 @@ describe("launch legal settings and copy", () => {
         // The drafts name the product Keepwise since 14 Nov (7786e97); the page still reads brand.name.
         "[NAME]": "Fixture Brand", "Keepwise": "Fixture Brand", "[LEGAL NAME]": "Fixture Seller Ltd", "[ADDRESS]": "1 Example Street, Test Town",
         "[COMPANY NUMBER]": "TEST0001", "[REGISTERED IN]": "Scotland", "[REGISTERED OFFICE]": "2 Example Lane, Test City",
-        "[EMAIL]": "support@fixture.example", "[ICO NUMBER]": "FIXTURE-ICO", "[VAT LINE]": "Fixture VAT wording",
-        "[HOSTING PROVIDER]": "Cloudflare", "[DATABASE AND SIGN-IN PROVIDER]": "Fixture Data",
-        "[ACCOUNT TRANSFER]": "UK Addendum", "[EMAIL TRANSFER]": "UK Addendum for the mail provider", "[PAYMENT TRANSFER]": "UK Addendum",
-        "[EMAIL SENDER]": "Fixture Mail", "£99": gbpPence(expectedPence("family-year")), "£11": gbpPence(expectedPence("family-month")), "£199": gbpPence(expectedPence("plus-year")),
+        "[EMAIL]": "support@fixture.example", "[ICO NUMBER]": "ZC332779", "[VAT LINE]": "Fixture VAT wording",
+        "[HOSTING DAYS]": "14", "[EMAIL DAYS]": "30", "[BACKUP DAYS]": "7", "[LOG DAYS]": "9",
+        "[INBOX WORDS]": "Zoho keeps our inbox in the EU, whose data protection arrangements the UK recognises.",
+        "[STRIPE WORDS]": "Stripe handles payment information in the UK, the EU and the United States.",
+        "£99": gbpPence(expectedPence("family-year")), "£11": gbpPence(expectedPence("family-month")), "£199": gbpPence(expectedPence("plus-year")),
       })) expected = expected.split(key).join(value);
       expect(text(html)).toContain(expected.replace(/\s+/g, " ").trim());
     }
   });
 
-  it("defaults to England and Wales and Cloudflare, uses generic names for the other providers, and omits optional VAT without blocking readiness", async () => {
+  it("defaults to England and Wales and Cloudflare, stays in draft while the other companies are unnamed, and omits optional VAT without blocking readiness", async () => {
     fixture();
     vi.stubEnv("NEXT_PUBLIC_REGISTERED_IN", undefined); vi.stubEnv("NEXT_PUBLIC_COMPANY_NUMBER", "01234567");
     for (const key of ["NEXT_PUBLIC_VAT_LINE", "NEXT_PUBLIC_HOSTING_PROVIDER", "NEXT_PUBLIC_DATA_PROVIDER", "NEXT_PUBLIC_EMAIL_SENDER"]) vi.stubEnv(key, "");
@@ -412,9 +437,10 @@ describe("launch legal settings and copy", () => {
     expect(canSell()).toBe(true); expect(legal.vatLine).toBe("");
     const Page = (await import("../app/privacy/page")).default;
     const html = text(renderToStaticMarkup(await Page()));
-    expect(html).toContain("registered in England and Wales under company number 01234567");
+    expect(html).toContain("registered at Companies House in England and Wales, company number 01234567");
     expect(html).not.toContain("VAT");
-    for (const name of ["Cloudflare", "our database and sign-in provider", "our email sender"]) expect(html).toContain(name);
+    expect(html).toContain("Draft. We are still checking");
+    for (const name of ["our database and sign-in provider", "our email sender"]) expect(html).not.toContain(name);
     expect(html).not.toMatch(/visits|counted|TO CONFIRM|\[Confirm/);
   });
 
@@ -425,8 +451,8 @@ describe("launch legal settings and copy", () => {
     const html = renderToStaticMarkup(await Page());
     expect(html).toContain('id="children"');
     const kids = text(html.split('id="children"')[1].split("</section>")[0]);
-    for (const phrase of ["without an account", "We don't save them or send them anywhere", "Forget progress on this device",
-      "Cloudflare", "same rights over your information", "Childline for free on 0800 1111"]) expect(kids).toContain(phrase);
+    for (const phrase of ["without giving us your name", "Accounts are for adults.", "We don't save them or send them anywhere", "Forget progress on this device",
+      "Cloudflare", "You can ask what we know about you", "Childline free on 0800 1111", "call 999", "A call may show in your phone’s history"]) expect(kids).toContain(phrase);
     expect(text(html)).not.toContain("is for adults. We do not knowingly collect");
     expect(kids).toContain("You can leave the certificate blank"); expect(kids).not.toMatch(/never ask for/);
   });
@@ -435,18 +461,18 @@ describe("launch legal settings and copy", () => {
     fixture(); verified.value = false;
     const Page = (await import("../app/privacy/page")).default;
     const html = text(renderToStaticMarkup(await Page()));
-    expect(html).toContain("Draft. These terms are not yet in force.");
-    expect(html).toContain("provisional until we have checked them with each provider");
-    expect(html.match(/Provisional until checked:/g)).toHaveLength(2);
+    // One plain Draft line, and nothing the record has not confirmed.
+    expect(html.match(/Draft\. We are still checking how this service handles your information\./g)).toHaveLength(1);
+    expect(html.match(/Provisional until checked:/g)).toHaveLength(1);
     verified.value = true; vi.resetModules();
     const checked = text(renderToStaticMarkup(await (await import("../app/privacy/page")).default()));
     expect(checked).not.toMatch(/Draft\.|[Pp]rovisional/);
   });
 
-  it("keeps the privacy notice in draft while the ICO number alone is missing", async () => {
-    fixture(); verified.value = true; vi.stubEnv("NEXT_PUBLIC_ICO_NUMBER", "");
+  it("keeps the privacy notice in draft while the ICO number alone does not match the company’s", async () => {
+    fixture(); verified.value = true; vi.stubEnv("NEXT_PUBLIC_ICO_NUMBER", "ZA000000");
     const html = text(renderToStaticMarkup(await (await import("../app/privacy/page")).default()));
-    expect(html).toContain("Draft. These terms are not yet in force."); expect(html).not.toMatch(/[Pp]rovisional/);
+    expect(html).toContain("Draft. We are still checking how this service handles your information."); expect(html).not.toMatch(/[Pp]rovisional/);
   });
 
   async function checkout() {
@@ -505,21 +531,92 @@ it("keeps build notes off the public pages and lists the launch conditions the w
   expect(draft).toContain("(`/account/delete`) is not on the launch list");
 });
 
-it("holds the two deletion disclosures pending approval and renders the registered wording on approval", async ({ onTestFinished }) => {
+it("holds the deletion disclosure pending approval and renders the registered wording on approval", async () => {
   fixture();
   vi.stubEnv("KEEPWISE_RELEASE", "r1");
   const { claims } = await import("../content/claims/register.json");
-  const ids = ["CLM-1000", "CLM-1001"];
+  const ids = ["CLM-1001"];
   const copy = claims.filter(c => ids.includes(c.id));
-  expect(copy).toHaveLength(2);
+  expect(copy).toHaveLength(1);
   const current = text((await notices()).privacy);
   for (const c of copy) expect(current.includes(c.wording)).toBe(c.status === "approved");
   vi.resetModules();
-  const slim = (await import("../lib/trust/claims-slim.generated.json")).claims;
-  vi.doMock("../lib/trust/claims-slim.generated.json", () => ({
-    claims: slim.map(c => ids.includes(c.id) ? { ...c, status: "approved" } : c),
-  }));
-  onTestFinished(() => vi.doUnmock("../lib/trust/claims-slim.generated.json"));
+  const { claims: slim } = await import("../lib/trust/claims-slim.generated.json");
+  for (const id of ids) if (!slim.some(c => c.id === id)) slim.push({ ...claims.find(c => c.id === id)!, status: "approved" } as never);
   const approved = text((await notices()).privacy);
   for (const c of copy) expect(approved).toContain(c.wording);
+});
+
+describe("what the practice review asked the notice to say", () => {
+  it("tells children we can see visits too, and says what happens to an address nobody signed in with", async () => {
+    fixture();
+    const { privacy } = await notices(), page = text(privacy);
+    expect(page).toContain("We can see some records for up to 14 days.");
+    expect(page).toContain("We remove these unused sign-in records automatically 30 days after you last asked for a code.");
+    vi.stubEnv("RETENTION_ERASE", "");
+    const off = text((await notices()).privacy);
+    expect(off).toContain("That automatic deletion is not running yet.");
+    expect(off).toContain("Draft. We are still checking"); // The notice waits for the job, never promises it.
+    vi.stubEnv("KEEPWISE_RELEASE", "r0");
+    expect(text((await notices()).privacy)).not.toContain("sign-in code");
+  });
+
+  it("stays in draft while a data agreement or a part's own date is missing", async () => {
+    fixture();
+    vi.resetModules();
+    const { PRIVACY_VERIFICATION: record } = await import("../lib/privacy-verification");
+    const [agreements, day] = [record.agreements, record.accountsCheckedOn];
+    try {
+      record.agreements = { ...agreements, supportInbox: null };
+      vi.stubEnv("KEEPWISE_RELEASE", "r0");
+      expect((await notices()).privacy).toContain("Draft. We are still checking");
+      Object.assign(record, { agreements, accountsCheckedOn: null });
+      expect((await notices()).privacy).not.toContain("Draft");
+      vi.stubEnv("KEEPWISE_RELEASE", "r0m");
+      expect((await notices()).privacy).toContain("Draft. We are still checking");
+    } finally { Object.assign(record, { agreements, accountsCheckedOn: day }); }
+  });
+});
+
+describe("companies nobody has checked", () => {
+  it("opens the free site's notice on its own checks, and keeps sign-in in draft until its checks are done", async () => {
+    fixture();
+    vi.resetModules();
+    const { PRIVACY_VERIFICATION: record } = await import("../lib/privacy-verification");
+    const later = { transfers: { ...record.transfers }, emailSenderRetentionDays: record.emailSenderRetentionDays,
+      databaseBackupDays: record.databaseBackupDays, accountRetention: record.accountRetention, paymentRecordRetention: record.paymentRecordRetention };
+    try {
+      Object.assign(record, { emailSenderRetentionDays: null, databaseBackupDays: null, accountRetention: null, paymentRecordRetention: null,
+        transfers: { ...record.transfers, databaseAndSignIn: null, emailSender: null, stripe: null } });
+      expect((await notices()).privacy).toContain("Draft. We are still checking");
+      vi.stubEnv("KEEPWISE_RELEASE", "r0");
+      expect((await notices()).privacy).not.toContain("Draft");
+    } finally { Object.assign(record, later); }
+  });
+
+  it.each(["NEXT_PUBLIC_DATA_PROVIDER", "NEXT_PUBLIC_EMAIL_SENDER"])("keeps the sign-in notice in draft and unnamed when %s is another company or missing", async key => {
+    for (const value of ["Other Company", ""]) {
+      fixture();
+      vi.stubEnv(key, value);
+      vi.resetModules();
+      const { privacy } = await notices();
+      expect(privacy).toContain("Draft. We are still checking");
+      expect(privacy).not.toMatch(/Other Company|our email sender|our database and sign-in provider/);
+      // The free site's notice names neither, so it isn't held.
+      vi.stubEnv("KEEPWISE_RELEASE", "r0");
+      expect((await notices()).privacy).not.toContain("Draft. We are still checking");
+    }
+  });
+});
+
+describe("what the notice says about complaints and messages", () => {
+  it.each(["r0", "r1"])("tells people they can complain to us and to the ICO on %s", async release => {
+    fixture();
+    vi.stubEnv("KEEPWISE_RELEASE", release);
+    const { privacy } = await notices();
+    expect(privacy).toContain("You can complain to us by email or post");
+    expect(privacy).toContain("We will acknowledge your complaint within 30 days");
+    expect(privacy).toContain("https://ico.org.uk/make-a-complaint/");
+    expect(privacy).toContain("Zoho runs our inbox for us. Zoho keeps our inbox in the EU");
+  });
 });

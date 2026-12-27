@@ -154,7 +154,7 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
       const outcome = await downloadBackup(current, schema);
       if (outcome === "cancelled" || outcome === "busy") return;
       if (!fileDone(outcome)) { setMessage("Could not download valid saved choices. Nothing was changed."); return; }
-      recordBackup(todayLocal());
+      if (approved("storage")) recordBackup(todayLocal()); // Shown only by StorageNotice, so never kept while that is closed.
       setBackup(current);
       setMessage("Download prepared from your saved choices.");
     } catch { setMessage("Could not download valid saved choices. Nothing was changed."); }

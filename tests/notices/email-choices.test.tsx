@@ -4,6 +4,7 @@ import EmailsPage from "../../app/library/emails/page";
 import { POST } from "../../app/api/notices/choices/route";
 import { readUnsubscribe } from "../../lib/notices/tokens";
 
+const paid = vi.hoisted(() => ({ value: true, viaGift: false }));
 const adult = "0b7e3c1a-9a4f-4c4e-8f6a-2d3e4f5a6b7c";
 const origin = "https://keepwise.example";
 const member = { open: true as boolean | null };
@@ -13,7 +14,7 @@ const db = {
   rpc: vi.fn(async (name: string): Promise<{ data?: unknown; error: unknown }> => name === "kwn_member_open" ? { data: member.open, error: null } : { error: null }),
 };
 vi.mock("../../lib/auth/session", () => ({ getAdultSession: async () =>
-  ({ status: "authenticated", user: { id: adult, email: "adult@example.test" } }) }));
+  ({ status: "authenticated", user: { id: adult, email: "adult@example.test", hasPaidPurchase: paid.value, viaGift: paid.viaGift } }) }));
 vi.mock("../../lib/db", () => ({ getDb: () => db }));
 
 function save(body: string) {
@@ -25,6 +26,7 @@ function save(body: string) {
 describe("weekly radar sign-up hold", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    paid.value = true; paid.viaGift = false;
     vi.stubEnv("APP_URL", origin);
     vi.stubEnv("NOTICES_SENDER", "outbox");
     vi.stubEnv("NOTICES_FROM", "mail@example.test");
@@ -46,9 +48,24 @@ describe("weekly radar sign-up hold", () => {
       expect(db.rpc).toHaveBeenCalledWith("kwn_member_open", { adult, at: expect.any(String) });
       expect(html).toContain("Quarterly check-in reminders are unavailable just now.");
       expect(html).not.toMatch(/first reminder|type="checkbox"/);
+      // Someone who already chose them can still see and stop them, without being promised another.
+      db.maybeSingle.mockResolvedValue({ data: { checkin_since: "2026-12-01" }, error: null });
+      const lapsed = renderToStaticMarkup(await EmailsPage({}));
+      expect(lapsed).toContain('name="checkin"');
+      expect(lapsed).not.toContain("first reminder");
       member.open = null; // Not a yes or a no.
       expect(renderToStaticMarkup(await EmailsPage({}))).toContain("We couldn’t load your choices just now.");
     } finally { member.open = true; }
+  });
+
+  it("tells a Founding Family about the message before their free year ends, and nobody else", async () => {
+    vi.stubEnv("FOUNDING_FAMILIES", "1");
+    paid.value = false;
+    expect(renderToStaticMarkup(await EmailsPage({}))).not.toMatch(/free year|feedback/);
+    paid.viaGift = true;
+    const html = renderToStaticMarkup(await EmailsPage({}));
+    expect(html).toContain("A message before your free year ends. It will not renew or charge you.");
+    expect(html).toContain("You can stop those messages at any time by emailing hello@keepwise.uk.");
   });
 
   it("does not promise radar when the sender is off", async () => {

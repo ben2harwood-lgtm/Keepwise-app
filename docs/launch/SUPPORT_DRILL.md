@@ -1,7 +1,7 @@
 # Support handover rehearsal
 
 **Internal, unrun.** Under the [support hold](SUBSCRIPTIONS.md), Ben alone handles support.
-Before paid sales, publish staffed hours and time all five cases solo. When a deputy is
+Before paid sales, publish staffed hours and time all six cases solo. When a deputy is
 appointed, repeat them on a fresh sheet. A solo run leaves the handover unproven.
 
 Use made-up cases, disposable adults, approved test inboxes and an isolated test provider.
@@ -29,6 +29,7 @@ for billing. Keep family details, messages, files and sign-in codes out of the r
 | Lost browser data | | | | | | |
 | Incorrect correction | | | | | | |
 | Safeguarding or urgent help | | | | | | |
+| Someone asks by email to delete an account | | | | | | |
 
 ## Paid but locked
 
@@ -139,7 +140,8 @@ An urgent request has reached the support inbox by mistake. Use a scenario label
 ## Someone asks by email to delete an account
 
 Deleting can't be undone. The person asking may not own the account, and someone they're afraid of may read its inbox.
-Rehearse this with made-up people before sign-in opens, once from the account's address and once from another.
+Rehearse this with made-up people before sign-in opens: once from the account's address, once from another, and once for someone
+who says their inbox isn't safe. Include a free year, an address that never signed in and a deletion stopped halfway.
 **Hand over once safe contact is agreed.**
 
 **1. Ask about safe contact first**
@@ -164,7 +166,8 @@ Rehearse this with made-up people before sign-in opens, once from the account's 
    delete anything." Send the same words whether or not there is an account, and don't look first. Don't add that they can
    delete it themselves at [`/account`](../../app/account/page.tsx) unless they ask how.
 3. Go on only if the reply says yes and has the code.
-4. If the answer is no, stop and tell Ben.
+4. If the answer is no, stop and tell Ben. If they say they didn't ask, tell them someone else may be using their inbox or account,
+   and ask what is safe to do next. Don't tell them to change a password on a device someone else checks.
 5. If nobody answers in 14 days, delete nothing and close the request. They can ask again at any time.
 
 **Another check.** Use this when the address isn't safe or they can't use it. Ask for a few things only the account holder is
@@ -195,7 +198,7 @@ If there's any doubt, delete nothing.
 
 The script counts what this address sent through the website's forms, in the enquiries, plus_interest and quiz_responses tables.
 Delete each record in Supabase, or write down why we keep it. Then give the script your answer. Do this even when there's no account.
-Look at their other emails to us too. Delete them, or write down why we keep them.
+Look at their other emails to us too. Delete them in the [monthly inbox task](PRIVACY_PROCEDURES.md), or write down why we keep them.
 
 **6. If something holds it up**
 

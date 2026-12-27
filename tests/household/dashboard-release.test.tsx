@@ -68,9 +68,9 @@ it("requires a complete register, Ben and a dated editor for every section", () 
   expect(dashboardApprovals(pend("CLM-7610"),"2026-12-11")).toContain("w3-due,w3-lesson,notice");
   expect(dashboardApprovals(pend("CLM-7610"),"2026-12-11")).not.toContain("w3-look-closer");
   expect(dashboardApprovals(pend("CLM-7605"),"2026-12-11")).toContain("w3-due,w3-look-closer");
-  // The notice never opens on its own: with no wave 3 group complete it stays closed too.
+  // Once approved, the notice opens on its own: sign-in shows it before any wave 3 group is open.
   const noW3 = signed.map(c => /^KW-352\/w3-/.test(c.owner) ? {...c,status:"pending-ben"} : c);
-  expect(dashboardApprovals(noW3,"2026-12-11")).toBe(`dashboard,times,child,provider,directory,sharing-details,storage,relative,yearly-check-in,menu,search,${LATER}`);
+  expect(dashboardApprovals(noW3,"2026-12-11")).toBe(`dashboard,times,child,provider,directory,notice,sharing-details,storage,relative,yearly-check-in,menu,search,${LATER}`);
   // A new row under a split owner that no group claims closes every group of that owner until it is placed.
   const stray = [...signed, {...signed.find(c => c.id === "CLM-7400")!, id:"CLM-7499"}];
   expect(dashboardApprovals(stray,"2026-12-11")).not.toMatch(/w3-carer|w3-two-homes/);

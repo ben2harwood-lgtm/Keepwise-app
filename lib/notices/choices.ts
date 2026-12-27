@@ -2,6 +2,12 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { OptInKind } from "./tokens";
 
+/**
+ * Quarterly reminders go only to adults with a paid membership of their own (kwn_due_optin, kwn_member_open), so a free
+ * account or an invited family can't choose them yet. Set this only once the database sends to them too.
+ */
+export const CHECKINS_FOR_FREE_ACCOUNTS: boolean = false;
+
 export interface NoticeChoices { checkin: boolean; radar: boolean }
 
 export async function readChoices(db: SupabaseClient, userId: string): Promise<NoticeChoices> {

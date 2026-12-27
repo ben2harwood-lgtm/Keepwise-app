@@ -1,6 +1,7 @@
 import React from "react";
 import { redirect } from "next/navigation";
 import { getAdultSession } from "../../../lib/auth/session";
+import { foundingDisclosed } from "../../../lib/billing/founding";
 import { getDb } from "../../../lib/db";
 import { MemberFrame } from "../../../lib/member/ui";
 import { MONTHLY_REMINDERS, YEARLY_REMINDERS } from "../../../lib/notices/schedule";
@@ -35,6 +36,10 @@ export default async function EmailsPage(props: { searchParams?: Promise<{ resul
   const stopRadar = choices?.radar && unsubscribeQuery(session.user.id, "radar");
   // Someone who has bought still gets these emails while buying is closed.
   const buyer = purchase !== null || await salesOpen();
+  const founding = session.user.viaGift === true && foundingDisclosed();
+  // The same two lines whether or not anything can be bought.
+  const foundingMessage = founding && <li>A message before your free year ends. It will not renew or charge you.</li>;
+  const foundingFeedback = founding && <p>We may also ask for feedback. You can stop those messages at any time by emailing hello@keepwise.uk.</p>;
   return <MemberFrame title="Your emails">
     {params.result && RESULTS[params.result] && <p role="status">{RESULTS[params.result]}</p>}
     <p>We email {session.user.email}. We never send marketing, and no email says anything about what’s in your household plan.</p>
@@ -53,19 +58,23 @@ export default async function EmailsPage(props: { searchParams?: Promise<{ resul
       <h2>Emails we always send</h2>
       <ul>
         <li>Sign-in codes, when you ask for one.</li>
+        {foundingMessage}
         {claimSignedOff("CLM-400-017") && <li>A confirmation of your household membership purchase, explaining your 14 days to cancel and how to do it.</li>}
         <li>{YEARLY_REMINDERS}</li>
         <li>Monthly memberships only. {MONTHLY_REMINDERS}</li>
         <li>A note on the day your membership renews, saying you have 14 days to cancel and get that payment back.</li>
         {claimSignedOff("CLM-400-018") && <li>A record of your cancellation or refund request once we receive it. A refund request can be acknowledged before the money is returned.</li>}
       </ul>
+      {foundingFeedback}
       {purchase && <ConfirmationDownload invoice={purchase.invoice} />}
       <p>We always send the renewal emails, so they can’t be turned off while your membership renews. For memberships bought from 1 January 2027 the law requires the reminders too, and for yearly memberships the renewal note. <a href="/account">Cancel or manage your membership</a>.</p>
     </article> : <article className="card">
       <h2>Emails we always send</h2>
       <ul>
         <li>Sign-in codes, when you ask for one.</li>
+        {foundingMessage}
       </ul>
+      {foundingFeedback}
       <p>Nothing here is being bought, so there are no purchase or renewal emails. You can manage your account from <a href="/account">your account page</a>.</p>
     </article>}
   </MemberFrame>;

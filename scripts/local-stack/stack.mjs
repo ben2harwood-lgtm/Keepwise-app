@@ -34,6 +34,8 @@ create table if not exists auth.users (
   email text unique not null,
   email_confirmed_at timestamptz,
   last_sign_in_at timestamptz,
+  confirmation_sent_at timestamptz,
+  recovery_sent_at timestamptz,
   created_at timestamptz not null default now()
 );
 create schema if not exists local_stack;

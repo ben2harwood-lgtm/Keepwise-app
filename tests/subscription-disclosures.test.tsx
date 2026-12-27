@@ -74,7 +74,8 @@ describe.each(["2026-12-18", "2027-01-08"])("G1 contract made on %s", day => {
       }
     }
     for (const copy of [checkout, terms, mail.text, mail.html, record.text, record.html]) {
-      for (const line of [seller, ...common, "Minimum commitment", duration, `£${pence / 100}`]) {
+      // The terms give the same company facts in their own sentence (lib/legal.ts companyIntro).
+      for (const line of [...(copy === terms ? ["Fixture Seller Ltd", "company number TEST0001", "2 Example Lane, Test City", "1 Example Street, Test Town", "hello@keepwise.uk", "Fixture VAT wording"] : [seller]), ...common, "Minimum commitment", duration, `£${pence / 100}`]) {
         expect(copy.includes(line), line).toBe(true);
       }
     }
