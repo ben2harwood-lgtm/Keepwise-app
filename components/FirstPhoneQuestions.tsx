@@ -6,7 +6,8 @@ import React, { useEffect, useReducer, useRef, useState } from "react";
 import { OFFLINE_QUESTIONS } from "./OfflineNote";
 import {
   AGE_BANDS,
-  AGE_BAND_LABELS,
+  PLAN_AGE_HINT,
+  PLAN_AGE_LABELS,
   APP_IDS,
   APP_LABELS,
   CHILD_PHONES,
@@ -133,6 +134,7 @@ export function FirstPhoneQuestionsView({
       <h2 className="fp-question" id="fp-question" tabIndex={-1}>
         {QUESTIONS[step]}
       </h2>
+      {step === 0 && <p className="fp-hint">{PLAN_AGE_HINT}</p>}
       {step === 3 && <p className="fp-hint">Tap every one that applies.</p>}
 
       {step === 0 && (
@@ -140,7 +142,7 @@ export function FirstPhoneQuestionsView({
           {AGE_BANDS.map((band) => (
             <Option
               key={band}
-              label={AGE_BAND_LABELS[band]}
+              label={PLAN_AGE_LABELS[band]}
               selected={state.ageBand === band}
               onClick={() => onAction({ type: "age", value: band })}
             />

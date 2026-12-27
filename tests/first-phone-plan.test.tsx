@@ -32,7 +32,7 @@ import {
 } from "../components/FirstPhonePlan";
 import {
   AGE_BANDS,
-  AGE_BAND_LABELS,
+  PLAN_AGE_LABELS,
   APP_IDS,
   APP_LABELS,
   CHILD_PHONES,
@@ -337,7 +337,7 @@ describe("KW-A2 the fact file", () => {
     for (const id of ["android-iphone", "none-iphone"] as const) {
       const p = pairings.find((x) => x.id === id)!;
       const where = p.where.join(" ");
-      expect(where).toContain("Apple's instructions only cover a parent using their own iPhone, iPad or Mac.");
+      expect(where).toContain("Most of Apple's instructions are for a parent using their own iPhone, iPad or Mac. If you have no Apple device, Apple says you can still create a Child Account directly on your child's iPhone.");
       expect(where).toContain("The other route Apple documents is to set Screen Time on your child's iPhone itself, locked with a Screen Time passcode.");
       expect(where).toContain("Settings > Screen Time > Passcode & Management > Lock Screen Time Settings");
       expect(p.cannot.join(" ")).toContain("In the UK a child under 13 cannot have an Apple Account without a parent's help and consent, and must be in a Family Sharing group.");
@@ -348,7 +348,7 @@ describe("KW-A2 the fact file", () => {
       for (const n of p.notSaid) expect(n.text).not.toMatch(/\byou (?:can|should|could|must)\b|\btry\b/i);
     }
     const android = pairings.find((x) => x.id === "android-iphone")!;
-    expect(android.where[0]).toContain("No Apple page describes an Android app or a parent using an Android phone.");
+    expect(android.where[1]).toBe("No Apple page we read describes an Android app for parents.");
     expect(android.notSaid.map((n) => n.text).join(" ")).toContain("Apple's pages do not describe following a child's location from an Android phone.");
   });
 
@@ -360,7 +360,7 @@ describe("KW-A2 the fact file", () => {
       }
     }
     expect(pairing.cannot).toContain("Where a family group is set up, Apple says a parent who is with the child can approve a request on the child's phone: for an app, open it in the App Store, tap Approve and enter the parent's Apple Account password; for a website or more time, enter the Screen Time passcode.");
-    expect(pairing.cannot).toContain("Where a family group is set up, a family member's missing device can be located with Find Devices on iCloud.com.");
+    expect(pairing.cannot).toContain("Where a family group is set up, Find Devices on iCloud.com can look for a family member's missing device. It only shows where the device is if it was already sharing its location.");
     expect(pairing.notSaid).toContainEqual({
       text: "Apple's pages do not say whether Ask to Buy, Ask to Browse or Allowed Contacts can be used without a family group. Every Apple page for those three starts from the parent's device and a family group.",
       link: { label: "Apple's page on Screen Time on the phone itself", url: "https://support.apple.com/en-gb/guide/iphone/iphbfa595995/ios" },
@@ -417,14 +417,14 @@ describe("KW-A2 the plan function", () => {
       expect(plan.apps.map((a) => a.id), where).toEqual(choices.apps);
       for (const line of plan.apps) {
         const fact = apps.find((a) => a.id === line.id)!;
-        expect(line.line).toBe(`${fact.ageLine} Your age band is ${AGE_BAND_LABELS[choices.ageBand]}.`);
+        expect(line.line).toBe(`${fact.ageLine} Your age band is ${PLAN_AGE_LABELS[choices.ageBand]}.`);
         expect(line.source).toBe(fact.source);
       }
       expect(plan.laterStages).toEqual([
         { id: "agree-together", title: "Agree together", date: null },
         { id: "recheck-30-day", title: "30-day re-check", date: null },
       ]);
-      expect(plan.summary).toContain(AGE_BAND_LABELS[choices.ageBand]);
+      expect(plan.summary).toContain(PLAN_AGE_LABELS[choices.ageBand]);
       expect(plan.lastChecked).toBe("2026-11-11");
       expect(plan.sources).toHaveLength(1 + 10 + choices.apps.length);
       for (const group of plan.sources) expect(group.urls.length).toBe(new Set(group.urls).size);
@@ -435,7 +435,7 @@ describe("KW-A2 the plan function", () => {
     const plan = buildFirstPhonePlan(good);
     expect(plan.apps[0].line).toBe("WhatsApp's UK terms say 13 or over to use it on your own. Your age band is 11 to 12.");
     expect(buildFirstPhonePlan({ ...good, ageBand: "5-10", apps: ["roblox"] }).apps[0].line)
-      .toBe("Roblox's terms say accounts are open from age 5. Your age band is 10 or under.");
+      .toBe("Roblox's terms say accounts are open from age 5. Your age band is 5 to 10.");
   });
 
   it("uses no clock: the same choices give the same plan, and only a passed-in date dates the re-check", () => {
@@ -520,7 +520,7 @@ describe("KW-A2 /start: four questions, one screen each", () => {
     const t = text(html);
     expect(t).toContain("Question 1 of 4");
     expect(t).toContain(QUESTIONS[0]);
-    for (const label of ["10 or under", "11 to 12", "13 to 14", "15 to 16", "17 to 18"]) expect(t).toContain(label);
+    for (const label of ["5 to 10", "11 to 12", "13 to 14", "15 to 16", "17 to 18"]) expect(t).toContain(label);
     expect(t).toContain("Your answers stay on this device. We never receive them.");
     expect(t).not.toMatch(/safety check|Household System|What we ask, and what we never ask/i);
     expect(html).not.toMatch(/<form|<input|<textarea|<select/);
@@ -534,7 +534,7 @@ describe("KW-A2 /start: four questions, one screen each", () => {
 
   it("walks the four screens with the exact labels, a back button and the progress line", () => {
     const h = harness();
-    expect(h.labels()).toEqual(["10 or under", "11 to 12", "13 to 14", "15 to 16", "17 to 18", "Back"]);
+    expect(h.labels()).toEqual(["5 to 10", "11 to 12", "13 to 14", "15 to 16", "17 to 18", "Back"]);
     expect(h.button("Back")!.props.disabled).toBe(true);
     h.click("11 to 12");
     expect(text(h.html())).toContain("Question 2 of 4");
