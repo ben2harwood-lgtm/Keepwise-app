@@ -48661,7 +48661,7 @@
     },
     {
       "id": "CLM-8393",
-      "wording": "If Whispers stay available, check that it's on, and turn it on if it isn't.",
+      "wording": "If Whispers stay available, check that **Block Whispers from Strangers** is on, and turn it on if it isn't.",
       "sources": [
         "content/guides/twitch-settings.mdx"
       ],
@@ -48669,7 +48669,7 @@
         "/guides/twitch-settings"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (free guides, after Astra's 26 Dec answers, B60 J05-18): Astra's words; source https://help.twitch.tv/articles/en_US/Knowledge/how-to-use-whispers. Ben has not read this wording.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (free guides, after Astra's 26 Dec answers, B60 J05-18): Astra's words; source https://help.twitch.tv/articles/en_US/Knowledge/how-to-use-whispers. Ben has not read this wording. Reworded 26 Dec 2026 (free guides, after Astra's 26 Dec answers, Astra 28 Dec R20 W6.2): Astra's words; source https://help.twitch.tv/articles/en_US/Knowledge/how-to-use-whispers. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -48837,7 +48837,7 @@
     },
     {
       "id": "CLM-4724",
-      "wording": "Open **Time limits** → **Daily limit** → **Weekly schedule**. Choose each day and its allowance. Each device gets its own allowance.",
+      "wording": "Open **Time limits**. Turn on **Daily limit** if it's off, then select **Weekly schedule**. Choose each day and its allowance. Each device gets its own allowance.",
       "sources": [
         "content/guides/first-android.mdx"
       ],
@@ -48845,7 +48845,7 @@
         "/guides/first-android"
       ],
       "kind": "sources",
-      "evidence": "Revised 20 Dec 2026 after Astra's round 1 review. First-party sources: https://support.google.com/families/answer/7103340?hl=en-GB Reworded 26 Dec 2026 (free guides, after Astra's 26 Dec answers, B56 J01-10): Astra's words; source https://support.google.com/families/answer/7103340?hl=en-GB. Ben has not read this wording.",
+      "evidence": "Revised 20 Dec 2026 after Astra's round 1 review. First-party sources: https://support.google.com/families/answer/7103340?hl=en-GB Reworded 26 Dec 2026 (free guides, after Astra's 26 Dec answers, B56 J01-10): Astra's words; source https://support.google.com/families/answer/7103340?hl=en-GB. Ben has not read this wording. Reworded 26 Dec 2026 (free guides, after Astra's 26 Dec answers, Astra 28 Dec R17 W9.1): Astra's words; source https://support.google.com/families/answer/7103340?hl=en-GB. Ben has not read this wording. Reworded 26 Dec 2026 (free guides, after Astra's 26 Dec answers, Astra 28 Dec R17 W9.1): Astra's words, less the repeated Screen time step; source https://support.google.com/families/answer/7103340?hl=en-GB. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -49868,7 +49868,7 @@
     },
     {
       "id": "CLM-5191",
-      "wording": "Ask your teen to open **User Settings** → **Family Center** → **My Family**.",
+      "wording": "Ask your teen to open **User Settings** → **Account** → **Family Center** → **My Family**. On mobile, look for **Family Center** directly in **User Settings**.",
       "sources": [
         "content/guides/discord-family-center.mdx"
       ],
@@ -49876,7 +49876,7 @@
         "/guides/discord-family-center"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 3 review. First-party sources: https://support.discord.com/hc/en-us/articles/14155043715735-Family-Center-for-Parents-and-Guardians; https://support.discord.com/hc/en-us/articles/33362401287959-How-Teens-Experience-Discord-in-the-UK Ben has not checked it yet. Reworded 26 Dec 2026 (free guides, after Astra's 26 Dec answers, B60 J05-4): Astra's words; source https://support.discord.com/hc/en-us/articles/14155060633623-Family-Center-for-Teens. Ben has not read this wording.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 3 review. First-party sources: https://support.discord.com/hc/en-us/articles/14155043715735-Family-Center-for-Parents-and-Guardians; https://support.discord.com/hc/en-us/articles/33362401287959-How-Teens-Experience-Discord-in-the-UK Ben has not checked it yet. Reworded 26 Dec 2026 (free guides, after Astra's 26 Dec answers, B60 J05-4): Astra's words; source https://support.discord.com/hc/en-us/articles/14155060633623-Family-Center-for-Teens. Ben has not read this wording. Reworded 26 Dec 2026 (free guides, after Astra's 26 Dec answers, Astra 28 Dec R17 W8.1): Astra's words; source https://support.discord.com/hc/en-us/articles/14155060633623-Family-Center-for-Teens. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -54271,7 +54271,7 @@
     },
     {
       "id": "CLM-7637",
-      "wording": "Choose \"Only contacts I add\" to restrict direct calls and texts and require approval for group-chat members.",
+      "wording": "Choose **Only contacts I add** to restrict ordinary phone calls and messages in supported apps. In Google Messages, every group-chat member needs approval. Approving their numbers also allows direct calls and texts. These limits don't cover WhatsApp or Google Chat.",
       "sources": [
         "content/guides/first-android.mdx"
       ],
@@ -54279,7 +54279,7 @@
         "/guides/first-android"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (free guides, after Astra's 26 Dec answers, B56 J01-1): Astra's words; source https://support.google.com/families/answer/15843584?hl=en-GB. Ben has not read this wording.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (free guides, after Astra's 26 Dec answers, B56 J01-1): Astra's words; source https://support.google.com/families/answer/15843584?hl=en-GB. Ben has not read this wording. Reworded 26 Dec 2026 (free guides, after Astra's 26 Dec answers, Astra 28 Dec R17 W9.6): Astra's words; source https://support.google.com/families/answer/15843584?hl=en-GB. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -56257,7 +56257,7 @@
     },
     {
       "id": "CLM-8052",
-      "wording": "By default, only parents can add them to groups. Review invitations before accepting.",
+      "wording": "On a parent-managed account, only parents can add the child to groups by default. Review invitations before accepting.",
       "sources": [
         "content/guides/whatsapp-settings.mdx"
       ],
@@ -56265,7 +56265,7 @@
         "/guides/whatsapp-settings"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Sources: https://faq.whatsapp.com/1082491466048496/?cms_platform=web&helpref=uf_share Ben has not checked it yet. Reworded 26 Dec 2026 (free guides, after Astra's 26 Dec answers, B59 J04-8): Astra's words; source https://www.whatsapp.com/parentalcontrols (opened by us 26 Dec). Ben has not read this wording.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Sources: https://faq.whatsapp.com/1082491466048496/?cms_platform=web&helpref=uf_share Ben has not checked it yet. Reworded 26 Dec 2026 (free guides, after Astra's 26 Dec answers, B59 J04-8): Astra's words; source https://www.whatsapp.com/parentalcontrols (opened by us 26 Dec). Ben has not read this wording. Reworded 26 Dec 2026 (free guides, after Astra's 26 Dec answers, Astra 28 Dec R20 W7.3): Astra's words; source https://faq.whatsapp.com/1374700371009788/. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -56769,7 +56769,7 @@
     },
     {
       "id": "CLM-8341",
-      "wording": "Turn on Ghost Mode to hide their location from other people on Snap Map.",
+      "wording": "Turn on Ghost Mode to hide their location on Snap Map. Anyone they're sharing their live location with may still see it. Stop live location sharing separately.",
       "sources": [
         "content/guides/snapchat-family-center.mdx"
       ],
@@ -56777,7 +56777,7 @@
         "/guides/snapchat-family-center"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (free guides, after Astra's 26 Dec answers, B59 J04-5; GROUP-B changed fact (Snapchat Map)): Astra's words; source https://help.snapchat.com/hc/en-gb/articles/7012322854932-How-do-I-turn-on-Ghost-Mode. Ben has not read this wording.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. Reworded 26 Dec 2026 (free guides, after Astra's 26 Dec answers, B59 J04-5; GROUP-B changed fact (Snapchat Map)): Astra's words; source https://help.snapchat.com/hc/en-gb/articles/7012322854932-How-do-I-turn-on-Ghost-Mode. Ben has not read this wording. Reworded 26 Dec 2026 (free guides, after Astra's 26 Dec answers, Astra 28 Dec R20 W2.2): Astra's words; source https://values.snap.com/privacy/privacy-by-product/snap-map?lang=en-GB. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: answer-bank guide fixes",
       "status": "pending-ben",
@@ -57441,7 +57441,7 @@
     },
     {
       "id": "CLM-430-112",
-      "wording": "Select your child and follow the prompts to turn on sharing on their supported Android or Fitbit device.",
+      "wording": "Select your child and follow the prompts to turn on sharing on their supported Android device.",
       "sources": [
         "content/guides/first-android.mdx"
       ],
@@ -57449,7 +57449,7 @@
         "/guides/first-android"
       ],
       "kind": "sources",
-      "evidence": "Added 26 Dec 2026 (free guides, after Astra's 26 Dec answers, B56 J01-12): Astra's words (\"enable\" as \"turn on\"); source https://support.google.com/families/answer/7103413?hl=en-GB. Ben has not read this wording.",
+      "evidence": "Added 26 Dec 2026 (free guides, after Astra's 26 Dec answers, B56 J01-12): Astra's words (\"enable\" as \"turn on\"); source https://support.google.com/families/answer/7103413?hl=en-GB. Ben has not read this wording. Reworded 26 Dec 2026 (free guides, after Astra's 26 Dec answers, Astra 28 Dec R17 W9.19): Astra's words; source https://support.google.com/families/answer/9116646?hl=en-GB. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings, UK rules or where to get help as at 26 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: free guides from the answer-bank review (PR 430)",
       "status": "pending-ben",
@@ -58433,7 +58433,7 @@
     },
     {
       "id": "CLM-430-174",
-      "wording": "They could explain it, draw it or show their notes and drafts. If they find that difficult, explore what they need help with.",
+      "wording": "They could explain their method or draw it using a practice example. Keep confidential assessment work private. If they find that difficult, explore what they need help with.",
       "sources": [
         "content/guides/ai-and-schoolwork.mdx"
       ],
@@ -58441,7 +58441,7 @@
         "/guides/ai-and-schoolwork"
       ],
       "kind": "sources",
-      "evidence": "Added 26 Dec 2026 (free guides, after Astra's 26 Dec answers, B57 J02-14): Astra's words; source https://www.jcq.org.uk/knowledge-hub/ai-use-in-assessments-your-role-in-protecting-the-integrity-of-qualifications/. Ben has not read this wording.",
+      "evidence": "Added 26 Dec 2026 (free guides, after Astra's 26 Dec answers, B57 J02-14): Astra's words; source https://www.jcq.org.uk/knowledge-hub/ai-use-in-assessments-your-role-in-protecting-the-integrity-of-qualifications/. Ben has not read this wording. Reworded 26 Dec 2026 (free guides, after Astra's 26 Dec answers, Astra 28 Dec R17 W1.7): Astra's words; source https://www.jcq.org.uk/knowledge-hub/coursework/. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings, UK rules or where to get help as at 26 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: free guides from the answer-bank review (PR 430)",
       "status": "pending-ben",
@@ -59137,7 +59137,7 @@
     },
     {
       "id": "CLM-430-218",
-      "wording": "Use an up-to-date, unmodified version of Minecraft, because older and modified versions aren't covered by these controls.",
+      "wording": "Use an up-to-date, unmodified version of Minecraft for the latest safety features. Minecraft doesn't provide parental controls for versions earlier than 1.16.4 or for modified versions.",
       "sources": [
         "content/guides/minecraft-settings.mdx"
       ],
@@ -59145,7 +59145,7 @@
         "/guides/minecraft-settings"
       ],
       "kind": "sources",
-      "evidence": "Added 26 Dec 2026 (free guides, after Astra's 26 Dec answers, B58 J03-13): Astra's words, joined; source https://help.minecraft.net/hc/en-us/articles/19615552270221-Accounts-Required-to-Play-Minecraft and https://www.minecraft.net/en-us/article/parental-controls. Ben has not read this wording.",
+      "evidence": "Added 26 Dec 2026 (free guides, after Astra's 26 Dec answers, B58 J03-13): Astra's words, joined; source https://help.minecraft.net/hc/en-us/articles/19615552270221-Accounts-Required-to-Play-Minecraft and https://www.minecraft.net/en-us/article/parental-controls. Ben has not read this wording. Reworded 26 Dec 2026 (free guides, after Astra's 26 Dec answers, Astra 28 Dec R19 W1.13): Astra's words; source https://www.minecraft.net/en-us/article/parental-controls. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings, UK rules or where to get help as at 26 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: free guides from the answer-bank review (PR 430)",
       "status": "pending-ben",
@@ -60161,7 +60161,7 @@
     },
     {
       "id": "CLM-430-289",
-      "wording": "Open **Settings** → **Content Display Preferences**.",
+      "wording": "Open **Settings** → **Content Preferences** and find **Content Display Preferences**.",
       "sources": [
         "content/guides/twitch-settings.mdx"
       ],
@@ -60169,7 +60169,7 @@
         "/guides/twitch-settings"
       ],
       "kind": "sources",
-      "evidence": "Added 26 Dec 2026 (free guides, after Astra's 26 Dec answers, B60 J05-20): Astra's words; source https://help.twitch.tv/articles/en_US/Knowledge/how-to-customize-content. Ben has not read this wording.",
+      "evidence": "Added 26 Dec 2026 (free guides, after Astra's 26 Dec answers, B60 J05-20): Astra's words; source https://help.twitch.tv/articles/en_US/Knowledge/how-to-customize-content. Ben has not read this wording. Reworded 26 Dec 2026 (free guides, after Astra's 26 Dec answers, Astra 28 Dec R20 W6.11): Astra's words; source https://help.twitch.tv/s/article/how-to-customize-content?language=en_US. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings, UK rules or where to get help as at 26 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: free guides from the answer-bank review (PR 430)",
       "status": "pending-ben",
@@ -60209,7 +60209,7 @@
     },
     {
       "id": "CLM-430-292",
-      "wording": "If anyone is in immediate danger or someone is threatening violence, call **999** now. If you suspect abuse, blackmail or sexual pressure, call the police on **101** now.",
+      "wording": "If anyone is in immediate danger or someone is threatening violence, call **999** now. If you suspect abuse, blackmail or sexual pressure, call the police on **101** now. In Northern Ireland, Tesco Mobile and giffgaff customers should call [028 9065 0222](tel:02890650222) instead of 101.",
       "sources": [
         "content/guides/twitch-settings.mdx"
       ],
@@ -60217,7 +60217,7 @@
         "/guides/twitch-settings"
       ],
       "kind": "sources",
-      "evidence": "Added 26 Dec 2026 (free guides, after Astra's 26 Dec answers, B60 J05-21): shared words (part 1 signed 999 line; part 4 police first; part 6 evidence line ending) with Astra's \"report and block together\"; source chosen-words-2026-12-26.md parts 1, 4, 6; https://www.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Merged 27 Dec with CLM-430-293 into one entry (review: a lone line matched approved /emergency wording).",
+      "evidence": "Added 26 Dec 2026 (free guides, after Astra's 26 Dec answers, B60 J05-21): shared words (part 1 signed 999 line; part 4 police first; part 6 evidence line ending) with Astra's \"report and block together\"; source chosen-words-2026-12-26.md parts 1, 4, 6; https://www.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Merged 27 Dec with CLM-430-293 into one entry (review: a lone line matched approved /emergency wording). Reworded 26 Dec 2026 (free guides, after Astra's 26 Dec answers, Astra 28 Dec R20 W6.14 (shared words part 4)): Astra's words; source https://www.nidirect.gov.uk/contacts/police-service-northern-ireland. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings, UK rules or where to get help as at 26 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: free guides from the answer-bank review (PR 430)",
       "status": "pending-ben",
@@ -60570,7 +60570,7 @@
     },
     {
       "id": "CLM-430-307",
-      "wording": "It works on Android phones and tablets, Chromebooks, Googlebooks and some Fitbit devices.",
+      "wording": "It works on compatible Android phones and tablets, Chromebooks and Googlebooks.",
       "sources": [
         "content/guides/first-android.mdx"
       ],
@@ -60578,7 +60578,7 @@
         "/guides/first-android"
       ],
       "kind": "sources",
-      "evidence": "Added 26 Dec 2026 (free guides, after Astra's 26 Dec answers, coordinator 27 Dec (Family Link facts re-read: Googlebooks can be supervised)): own words; the earlier sentence with Googlebooks added; source https://support.google.com/families/answer/7101025 (re-read 27 Dec by the first-phone thread, lib/first-phone/facts.ts a91d24c60). Ben has not read this wording.",
+      "evidence": "Added 26 Dec 2026 (free guides, after Astra's 26 Dec answers, coordinator 27 Dec (Family Link facts re-read: Googlebooks can be supervised)): own words; the earlier sentence with Googlebooks added; source https://support.google.com/families/answer/7101025 (re-read 27 Dec by the first-phone thread, lib/first-phone/facts.ts a91d24c60). Ben has not read this wording. Reworded 26 Dec 2026 (free guides, after Astra's 26 Dec answers, Astra 28 Dec R17 W9.21): Astra's words; source https://support.google.com/families/answer/9116646?hl=en-GB. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings, UK rules or where to get help as at 26 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: free guides from the answer-bank review (PR 430)",
       "status": "pending-ben",
@@ -60643,6 +60643,54 @@
       ],
       "kind": "sources",
       "evidence": "Added 26 Dec 2026 (free guides, after Astra's 26 Dec answers, coordinator 27 Dec: no overnight charging): own words matching first-phone; London Fire Brigade page opened 27 Dec; source https://www.london-fire.gov.uk/safety/the-home/electrical-items/batteries-and-chargers/. Ben has not read this wording.",
+      "scope": "Guide copy describing third-party settings, UK rules or where to get help as at 26 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: free guides from the answer-bank review (PR 430)",
+      "status": "pending-ben",
+      "withdrawWhen": "The app maker, regulator or service changes the setting, rule or wording this relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-430-312",
+      "wording": "Snapchat, Instagram and WhatsApp have AI built in. The same rule applies there: an AI can sound friendly and personal, but it isn't a person or a friend, and you shouldn't assume what you type is private.",
+      "sources": [
+        "content/guides/ai-chatbots.mdx"
+      ],
+      "surfaces": [
+        "/guides/ai-chatbots"
+      ],
+      "kind": "sources",
+      "evidence": "Added 26 Dec 2026 (free guides, after Astra's 26 Dec answers, Astra 28 Dec R26 W4.1): Astra's words; source https://about.fb.com/news/2026/05/incognito-chat-whatsapp-meta-ai/. Ben has not read this wording.",
+      "scope": "Guide copy describing third-party settings, UK rules or where to get help as at 26 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: free guides from the answer-bank review (PR 430)",
+      "status": "pending-ben",
+      "withdrawWhen": "The app maker, regulator or service changes the setting, rule or wording this relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-430-313",
+      "wording": "Ask your teen to show you the servers they're in and what each one is for. Check each server's rules and who moderates it. Also check who can send your teen private messages and friend requests. Leaving a server is always fine.",
+      "sources": [
+        "content/guides/discord-family-center.mdx"
+      ],
+      "surfaces": [
+        "/guides/discord-family-center"
+      ],
+      "kind": "sources",
+      "evidence": "Added 26 Dec 2026 (free guides, after Astra's 26 Dec answers, Astra 28 Dec R26 W6.1): Astra's words; source https://support.discord.com/hc/en-us/articles/14155043715735-Family-Center-for-Parents-and-Guardians. Ben has not read this wording.",
+      "scope": "Guide copy describing third-party settings, UK rules or where to get help as at 26 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: free guides from the answer-bank review (PR 430)",
+      "status": "pending-ben",
+      "withdrawWhen": "The app maker, regulator or service changes the setting, rule or wording this relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-430-314",
+      "wording": "The settings help. Keep talking about the games your child plays and who they play with. Agree where the console lives, when it goes off, and one rule: if anyone in a game asks for a password, a code, money, a photo or to move to another app, your child stops and tells you, and won't be in trouble.",
+      "sources": [
+        "content/guides/game-consoles.mdx"
+      ],
+      "surfaces": [
+        "/guides/game-consoles"
+      ],
+      "kind": "sources",
+      "evidence": "Added 26 Dec 2026 (free guides, after Astra's 26 Dec answers, Astra 28 Dec R26 W8.2): Astra's words; source https://saferinternet.org.uk/blog/new-ofcom-research-reinforces-the-need-for-openconversations-around-online-gaming. Ben has not read this wording.",
       "scope": "Guide copy describing third-party settings, UK rules or where to get help as at 26 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: free guides from the answer-bank review (PR 430)",
       "status": "pending-ben",
