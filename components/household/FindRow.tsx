@@ -20,11 +20,17 @@ export function FindRow({ entries }: { entries: readonly SearchEntry[] }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const input = useRef<HTMLInputElement>(null);
+  const opener = useRef<HTMLButtonElement>(null);
   // What was typed goes when the page is left or comes back from the browser's back-forward cache (Astra B02, J02-7).
   useForgetOnLeave(() => { setQuery(""); setOpen(false); });
   const start = () => {
     setOpen(true);
     requestAnimationFrame(() => input.current?.focus());
+  };
+  // Closing puts focus back on the button that opened the box, never on the page (Astra R40 J01-16).
+  const close = () => {
+    setOpen(false);
+    requestAnimationFrame(() => opener.current?.focus());
   };
   useEffect(() => {
     if (window.location.hash === "#" + FIND_ID) start();
@@ -36,8 +42,11 @@ export function FindRow({ entries }: { entries: readonly SearchEntry[] }) {
   const results = outcome.results.slice(0, SHOWN);
   const typed = query.trim().length > 0;
   const status = <p role="status" className={styles.findStatus}>{searchStatus(typed, results.length, outcome.matched, query)}</p>;
-  return <section id={FIND_ID} className={styles.find} aria-label={FIND_WORDS.label} role="search" tabIndex={-1}>
-    {!open ? <button type="button" className={styles.findButton} aria-expanded={false} onClick={start}>
+  // The menu's item on this page focuses this section (MemberMenu focusTarget), which opens the box even when the
+  // address already ends in #find-a-guide and no hashchange comes (Astra R40 J01-16).
+  return <section id={FIND_ID} className={styles.find} aria-label={FIND_WORDS.label} role="search" tabIndex={-1}
+    onFocus={(event) => { if (event.target === event.currentTarget && !open) start(); }}>
+    {!open ? <button type="button" ref={opener} className={styles.findButton} aria-expanded={false} onClick={start}>
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
       <span>{FIND_WORDS.label}</span>
     </button> : <>
@@ -47,7 +56,7 @@ export function FindRow({ entries }: { entries: readonly SearchEntry[] }) {
         <input ref={input} type="search" autoComplete="off" spellCheck={false} maxLength={MAX_INPUT_CHARS} value={query}
           onChange={(event) => setQuery(event.target.value)} onKeyDown={(event) => {
             // Escape clears what was typed, then closes the box.
-            if (event.key === "Escape") { if (query) setQuery(""); else setOpen(false); }
+            if (event.key === "Escape") { if (query) setQuery(""); else close(); }
           }} />
       </label>
       {outcome.matched && status}

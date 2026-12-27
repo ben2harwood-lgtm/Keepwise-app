@@ -45,7 +45,7 @@ describe("J06-2: saved choices changed after the preview opened", () => {
     const picker = block("const sequence = ++selection.current;", "Could not restore the file.");
     expect(picker).toContain("current = readBackup(schema)");
     expect(picker).toContain("needsPreview(schema, parsed, current)");
-    expect(picker).toContain("savedNow(schema) !== before");
+    expect(picker).toContain("!unchanged(before, now)");
   });
 
   it("asks again with CLM-3997 once restore-recheck is open; closed, it closes the preview and replaces nothing", async () => {
@@ -74,7 +74,8 @@ describe("J06-3: what the page shows after a restore", () => {
     expect(apply).toContain("setBackup(saved)");
     expect(apply).not.toContain("setBackup(incoming)");
     // A double-clicked Replace: the second press finds the selection moved on and says nothing (review, 26 Dec).
-    expect(apply).toContain("selection.current += 1");
+    expect(apply).toContain("dropPreview()");
+    expect(block("function dropPreview()", "function applyBackup(")).toContain("selection.current += 1");
   });
   it("says kept answers were kept once restore-kept is open (Astra's words); closed, the earlier line", async () => {
     const { restoredMessage } = await import("../../components/MemberHousehold");

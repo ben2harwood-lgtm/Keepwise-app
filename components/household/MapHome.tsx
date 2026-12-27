@@ -8,7 +8,8 @@ import {
 import { approved } from "../../lib/household/copy";
 import { allActions, bandsToConfirm, buildPlan, checkInState, nextReview, type PlannedAction } from "../../lib/household/plan";
 import { keepEditMarks } from "../../lib/household/store";
-import { TIMES_STEP, checkInHint, orderedWeek, stepId, takeStepTarget, timesFirst, todaySteps, tonightAgreed } from "../../lib/household/today";
+import { TIMES_STEP, checkInHint, orderedWeek, setupConcern, stepId, takeStepTarget, timesFirst, todaySteps, tonightAgreed } from "../../lib/household/today";
+import { aimAtPerson, sameTabClick } from "../../lib/household/concern";
 import {
   addDays, addPerson, confirmBand, nextPersonId, owners, removePerson, setHomes, setLater, setOwner, toggleIn,
   undoDone, updatePerson, type HouseholdMap, type Link, type Person,
@@ -97,7 +98,7 @@ export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] 
   if (justMade && startedWithTimes && !timesNow && !firstDone && tonightAgreed(map, today)) setFirstDone(true);
   const showFirst = justMade && !!step && !firstDone;
   // The approved order (the plan's own) until "Agree tonight's phone time" opens with its reordering (Astra B05 J05-11).
-  const week = approved("times") && approved("times-step") ? orderedWeek(plan) : plan.thisWeek;
+  const week = approved("times") && approved("times-step") ? orderedWeek(plan, setupConcern(map)) : plan.thisWeek;
   // The folded sections (accounts, the record) wait for Ben (group household-page); closed, they show as before.
   const folded = approved("household-page");
   // With the page folded, This week's link to a due family check-in says so (CLM-3943, the check-in's one date).
@@ -378,18 +379,20 @@ function BedtimeRule({ map, action, save }: Omit<ActionProps, "today">) {
   const away = familyTimes ? map.times?.school : person.away;
   const time = away === "not-decided" ? "Not decided yet" : away ?? "Not answered yet";
   const place = charge ? CHARGE_PLACES[charge] : "Not answered yet";
-  // Where the phone stays overnight, not where it charges (CLM-422-361, group overnight-place; fire advice). Closed: as before.
+  // Where the phone stays overnight, never where it charges (CLM-422-361, group overnight-place; London Fire Brigade,
+  // Astra R39 J01-3, R40 J01-10). Closed: nothing about the place shows, and its saved answer is kept as it is.
   const stays = approved("overnight-place");
-  const placeLabel = stays ? "Where the phone stays overnight" : "Overnight charging place";
+  const placeLabel = "Where the phone stays overnight";
+  const timeRow = familyTimes && (!away || away === "not-decided") ? <a href="#routines" onClick={toRoutines}>Phone away on school nights</a> : "Phone away on school nights";
   return <div>
     <div className={styles.noPrint}>
       <div className={styles.row}>
-        <label className={styles.field}>{placeLabel}
+        {stays && <label className={styles.field}>{placeLabel}
           <select className={styles.select} value={charge ?? ""} onChange={e => save(updatePerson(map, person.id, { charge: e.target.value as Person["charge"] }))}>
             <option disabled value="">Choose a place</option>
             {keys(CHARGE_PLACES).map(id => <option key={id} value={id}>{CHARGE_PLACES[id]}</option>)}
           </select>
-        </label>
+        </label>}
         {!familyTimes && <label className={styles.field}>Phone away on school nights
           <select className={styles.select} value={away ?? ""} onChange={e => save(updatePerson(map, person.id, { away: e.target.value as Person["away"] }))}>
             <option disabled value="">Choose a time</option>
@@ -398,11 +401,12 @@ function BedtimeRule({ map, action, save }: Omit<ActionProps, "today">) {
         </label>}
       </div>
     </div>
-    {away && away !== "not-decided" && charge && charge !== "not-decided"
-      ? <div>Phone away at {time} on school nights, {stays ? "overnight in" : "charging in"} {place}</div>
+    {!stays ? <div>{timeRow} · {time}</div>
+      : away && away !== "not-decided" && charge && charge !== "not-decided"
+      ? <div>Phone away at {time} on school nights, overnight in {place}</div>
       // With household-wide times (group times) the time is set once, in Routines on this page: while it is unset, the
       // row's own words link there, so a parent can answer it (flow review, 23 Dec). No new words.
-      : <div>{familyTimes && (!away || away === "not-decided") ? <a href="#routines" onClick={toRoutines}>Phone away on school nights</a> : "Phone away on school nights"} · {time}<br />{placeLabel} · {place}</div>}
+      : <div>{timeRow} · {time}<br />{placeLabel} · {place}</div>}
     <strong>{action.status === "done" ? `Bedtime schedule checked on ${formatDay(action.doneOn!)}` : "Bedtime schedule still to check"}</strong>
   </div>;
 }
@@ -432,7 +436,8 @@ function ActionCard({ map, action, today, save }: ActionProps) {
     {action.key.startsWith("bedtime:") && <BedtimeRule map={map} action={action} save={save} />}
     {action.link && !withdrawn(action) && <p style={{ margin: 0 }}><a href={action.link.href}>{action.link.label}</a></p>}
     {action.programme && <p className={styles.noPrint} style={{ margin: 0 }}>
-      <NextLink href={`/library/programmes#person=${action.people[0]}`}>Or follow it step by step in Programmes<span className="visually-hidden"> ({action.title})</span></NextLink>
+      {/* The person goes in this tab's memory, never the address (Astra R40 J01-6). */}
+      <NextLink href="/library/programmes" onClick={(e) => { if (sameTabClick(e)) aimAtPerson(action.people[0]); }}>Or follow it step by step in Programmes<span className="visually-hidden"> ({action.title})</span></NextLink>
     </p>}
     <div className={`${styles.row} ${styles.noPrint}`}>
       {owners(map).length > 0 && <OwnerSelect map={map} action={action} today={today} save={save} />}
@@ -570,7 +575,8 @@ export function PersonCard({ map, person, open, editing, onEdit, save, today, on
     </div>}
     <div className={`${styles.row} ${styles.noPrint}`}>
       <button type="button" className={`button button-secondary ${styles.button}`} aria-expanded={editing} onClick={onEdit}>{editing ? "Done editing" : viewing.me(person) ? "Edit your details" : `Edit ${label}`}</button>
-      {!editing && <NextLink className={`${styles.small} ${styles.tapLink}`} href={`/library/programmes#person=${person.id}`}>
+      {!editing && <NextLink className={`${styles.small} ${styles.tapLink}`} href="/library/programmes"
+        onClick={(e) => { if (sameTabClick(e)) aimAtPerson(person.id); }}>
         Start a programme{viewing.me(person) ? "" : <span className="visually-hidden"> for {label}</span>}
       </NextLink>}
       {editing && person.role !== "you" && !viewing.me(person) && !removing && <button type="button" ref={askButton} className={`button button-secondary ${styles.button}`}

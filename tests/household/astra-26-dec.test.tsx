@@ -65,11 +65,23 @@ describe("B03 J03-2: clearing never stops before Something's happened records", 
     const deleted = vi.fn(() => true);
     expect(clearRest(() => false, () => true, deleted)).toEqual(["Household choices were cleared, but we couldn’t clear course progress. Try again."]);
     expect(deleted).toHaveBeenCalledTimes(1);
-    // Unreadable storage is not "no records": deletion is tried and checked.
+    // Unreadable storage is not "no records": with clear-words open the dialog lists them, so deletion is tried and checked.
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,clear-words");
     const tried = vi.fn(() => false);
     expect(clearRest(() => true, () => null, tried)).toEqual(["Household choices were cleared, but we couldn’t clear your Something’s happened records. Try again."]);
     expect(tried).toHaveBeenCalledTimes(1);
     expect(clearRest(() => false, () => null, () => false)).toHaveLength(2);
+    // Closed, an unreadable check leaves the records out of the dialog, so they are never deleted (Astra R40 J01-5).
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard");
+    const hidden = vi.fn(() => true);
+    expect(clearRest(() => true, () => null, hidden)).toEqual([]);
+    expect(hidden).not.toHaveBeenCalled();
+    // What the dialog showed when it opened decides, not a later check.
+    expect(clearRest(() => true, () => true, hidden, false)).toEqual([]);
+    expect(hidden).not.toHaveBeenCalled();
+    expect(clearRest(() => true, () => true, hidden, true)).toEqual([]);
+    expect(hidden).toHaveBeenCalledTimes(1);
+    vi.unstubAllEnvs();
     const none = vi.fn(() => true);
     expect(clearRest(() => true, () => false, none)).toEqual([]);
     expect(none).not.toHaveBeenCalled();
@@ -108,8 +120,11 @@ describe("B03 J03-3: Download first and Confirm clear", () => {
   it("drops a download's result that lands after a clear, and disables Confirm while it runs", () => {
     const source = readFileSync("components/MemberHousehold.tsx", "utf8");
     const download = source.slice(source.indexOf("async function download()"), source.indexOf("function askToClear"));
-    expect(download.indexOf("attempt !== selection.current")).toBeGreaterThan(-1);
-    expect(download.indexOf("attempt !== selection.current")).toBeLessThan(download.indexOf("setBackup(current)"));
+    expect(download).toContain("attempt === selection.current && sameAdult(adult)");
+    expect(download.indexOf("if (!current_()) return;")).toBeGreaterThan(-1);
+    expect(download.indexOf("if (!current_()) return;")).toBeLessThan(download.indexOf("Download prepared from your saved choices."));
+    // The screen is never set back to the choices as they were when the download began (Astra R40 J01-4).
+    expect(download).not.toContain("setBackup(");
     expect(source).toMatch(/disabled=\{clearing \|\| downloading\} onClick=\{clear\}/);
   });
 });
@@ -118,7 +133,8 @@ describe("B05 J05-4: Today's step links keep the step out of the address", () =>
   it("links to #this-week and passes the step once, in this tab's memory", () => {
     const glance = readFileSync("components/household/HouseholdGlance.tsx", "utf8");
     expect(glance).not.toContain("stepId(");
-    expect(glance).toContain('href={home + "#this-week"} onClick={() => aimAtStep(a.key)}');
+    // Only a click that opens the link in this tab hands the step over (Astra R40 J01-7).
+    expect(glance).toContain('href={home + "#this-week"} onClick={(e) => { if (sameTabClick(e)) aimAtStep(a.key); }}');
     aimAtStep("bedtime:p3");
     expect(takeStepTarget()).toBe("bedtime:p3");
     expect(takeStepTarget()).toBeNull();

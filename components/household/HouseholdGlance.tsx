@@ -3,7 +3,9 @@ import React, { useEffect, useMemo, useState, type ReactNode } from "react";
 import { openProblem } from "../../features/something-happened/open";
 import NextLink from "next/link";
 import { sliceReaders } from "../../features/_shell/generated-state";
-import { useMember } from "../../lib/member/browser";
+import { MEMBER_CHANGE_EVENT, useMember } from "../../lib/member/browser";
+import { checkMember } from "../../lib/household/browser-privacy";
+import { sameTabClick } from "../../lib/household/concern";
 import type { MemberSchema } from "../../lib/member/types";
 import { AGE_BAND_LABELS, DEVICES, SPEND_RULES } from "../../lib/household/catalogue";
 import { allActions, bandsToConfirm, buildPlan, checkInState, nextReview, yearlyCheckIn, type Pillar } from "../../lib/household/plan";
@@ -104,8 +106,24 @@ function useKeptProblem(problem: TodaySlots["problem"], ready: boolean, today: s
   const open = approved("problem-line") && !!servedPath(PROBLEM_HREF);
   const [kept, setKept] = useState<TodaySlots["problem"]>(null);
   useEffect(() => {
-    if (!open || problem !== undefined || !ready) return;
-    try { setKept(openProblem(today)); } catch { setKept(null); }
+    // Read again whenever records or saved choices change, here or in another tab, and the tab comes back into view, so
+    // a cleared or finished record's reminder goes; nothing shows once the account can't be checked (Astra R40 J01-8).
+    if (!open || problem !== undefined || !ready) { setKept(null); return; }
+    const read = () => {
+      try { checkMember(); setKept(openProblem(today)); } catch { setKept(null); }
+    };
+    const shown = () => { if (document.visibilityState === "visible") read(); };
+    read();
+    window.addEventListener("storage", read);
+    window.addEventListener(MEMBER_CHANGE_EVENT, read);
+    window.addEventListener("pageshow", read);
+    document.addEventListener("visibilitychange", shown);
+    return () => {
+      window.removeEventListener("storage", read);
+      window.removeEventListener(MEMBER_CHANGE_EVENT, read);
+      window.removeEventListener("pageshow", read);
+      document.removeEventListener("visibilitychange", shown);
+    };
   }, [open, problem, ready, today]);
   return problem !== undefined ? problem : open ? kept : undefined;
 }
@@ -249,7 +267,7 @@ export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_
             const owner = a.owner ? name(a.owner) : null;
             // Opens this step on the household page, not just the top of it.
             return <li key={a.key}>
-              <NextLink href={home + "#this-week"} onClick={() => aimAtStep(a.key)}><StepIcon pillar={a.pillar} />
+              <NextLink href={home + "#this-week"} onClick={(e) => { if (sameTabClick(e)) aimAtStep(a.key); }}><StepIcon pillar={a.pillar} />
                 <span><b>{a.title}</b><small>About {a.minutes} min{owner ? " · " + owner : ""}</small></span>
                 <span aria-hidden="true">→</span></NextLink>
             </li>;

@@ -72,7 +72,7 @@ export function orderedWeek(plan: Plan, concern = setupConcern()): PlannedAction
  * The steps in Today's order, at most TODAY_STEPS. `times` is the times and times-step groups together: closed, This
  * week keeps the plan's own order, as approved on 20 December (Astra B05 J05-11).
  */
-export function todaySteps(map: HouseholdMap, plan: Plan, today: string, times: boolean, concern = setupConcern()): TodayStep[] {
+export function todaySteps(map: HouseholdMap, plan: Plan, today: string, times: boolean, concern = setupConcern(map)): TodayStep[] {
   const steps: TodayStep[] = (times ? orderedWeek(plan, concern) : plan.thisWeek).map((action) => ({ kind: "action", action }));
   if (timesFirst(map, today, times)) steps.unshift({ kind: "times", minutes: TIMES_STEP.minutes });
   return steps.slice(0, TODAY_STEPS);
@@ -80,11 +80,9 @@ export function todaySteps(map: HouseholdMap, plan: Plan, today: string, times: 
 
 /**
  * The step a Today link opens, held in this tab's memory only, never in the address (Astra B05 J05-4). Taken once by
- * the household page.
+ * the household page, for the adult who set it (lib/household/concern.ts, Astra R40 J01-7).
  */
-let aimedStep: string | null = null;
-export const aimAtStep = (key: string) => { aimedStep = key; };
-export const takeStepTarget = () => { const key = aimedStep; aimedStep = null; return key; };
+export { aimAtStep, takeStepTarget } from "./concern";
 
 /** The household page id of a plan step's card, for links that open that step. */
 export const stepId = (key: string) => "step-" + key.replace(/[^a-zA-Z0-9-]/g, "-");

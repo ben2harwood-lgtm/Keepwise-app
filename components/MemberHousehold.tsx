@@ -17,12 +17,12 @@ import { fileDone } from "../lib/files/output";
 import { copyIsOlder } from "../lib/member/copy-date";
 import { formatDay } from "../lib/first-phone/assemble";
 import { keptOnDevice } from "../lib/first-phone/browser";
-import { MEMBER_CHANGE_EVENT, downloadBackup, readBackup, restoreBackup, updateMember } from "../lib/member/browser";
+import { MEMBER_CHANGE_EVENT, SavedChoicesChanged, downloadBackup, readBackup, restoreBackup, savedState, updateMember } from "../lib/member/browser";
 import { recordBackup } from "../lib/household/storage-keep";
 import { deleteRecords } from "../features/something-happened/browser";
 import { INCIDENT_KEYS } from "../features/something-happened/key";
 import { PairingNote } from "./FirstPhonePlan";
-import { rememberConcern } from "../lib/household/concern";
+import { forgetSelections } from "../lib/household/concern";
 import { CONVERSATION_STAGES, isTicked, keysFor, recheckFor, tickLine } from "./FirstPhoneWalkthrough";
 import { COPY_ALSO, COPY_HOLDS, COPY_OTHERS, COPY_PARTS, PRACTICE_NONE, PRACTICE_SAVED, UPDATES_LINK } from "../lib/household/fold-words";
 
@@ -49,10 +49,14 @@ export function incidentLine(records: boolean | null): string | null {
  * may be there: deletion is tried and checked. Returns every part that may remain, in the existing words.
  */
 export function clearRest(forgetCourses: () => boolean = forgetCourseProgress, incidents: () => boolean | null = hasIncidents,
-  deleteIncidents: () => boolean = () => deleteRecords()): string[] {
+  deleteIncidents: () => boolean = () => deleteRecords(), listed?: boolean): string[] {
   const left: string[] = [];
   if (!forgetCourses()) left.push("Household choices were cleared, but we couldn’t clear course progress. Try again.");
-  if (incidents() !== false && !deleteIncidents()) left.push("Household choices were cleared, but we couldn’t clear your Something’s happened records. Try again.");
+  const found = incidents();
+  // Records are deleted only when the dialog listed them (Astra R40 J01-5): with clear-words closed and storage that
+  // can't be read, the dialog leaves them out, so they stay. `listed` is what the dialog showed when it opened.
+  const shown = listed ?? incidentLine(found) !== null;
+  if (found !== false && shown && !deleteIncidents()) left.push("Household choices were cleared, but we couldn’t clear your Something’s happened records. Try again.");
   return left;
 }
 
@@ -70,7 +74,31 @@ function stepCount(progress: MemberBackup["progress"]) {
 
 /** What is saved in this browser right now, as one string to compare (Astra A08 J06-2). Unreadable is its own value. */
 export function savedNow(schema: MemberSchema): string {
-  try { return JSON.stringify(readBackup(schema)); } catch { return "unreadable"; }
+  return savedState(schema);
+}
+
+/**
+ * Whether saved choices are still as they were. An unreadable read is never evidence that nothing changed (Astra R40
+ * J01-1): two failed reads don't compare equal. The only way past unreadable storage is the preview's explicit recovery.
+ */
+export function unchanged(before: string | null, now: string): boolean {
+  return before !== null && before !== "unreadable" && now === before;
+}
+
+/** The existing line for saved choices that can't be read: also shown when a restore can't be read back (R40 J01-3). */
+export const UNREADABLE = "Saved choices could not be read. Download is unavailable until you restore a valid file or clear everything saved in this browser.";
+
+/** The adult this page acts for: undefined on a page with no account, null once the account is unavailable. */
+type Adult = ReturnType<typeof checkMember> | null;
+export function accountNow(): Adult {
+  try { return checkMember(); } catch { return null; }
+}
+/**
+ * Still the adult who started the operation (Astra R40 J01-2): checked after every wait and just before a restore,
+ * clear or download result. Never true once the account is unavailable.
+ */
+export function sameAdult(start: Adult, now: Adult = accountNow()): boolean {
+  return start !== null && now === start;
 }
 
 /**
@@ -154,6 +182,12 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
   const [pendingBackup, setPendingBackup] = useState<MemberBackup | null>(null);
   // What was saved here when the adult last confirmed (the preview opening, or a fresh press after a change).
   const confirmed = useRef<string | null>(null);
+  // The adult the open preview belongs to (Astra R40 J01-2). Null with no preview open.
+  const previewFor = useRef<{ adult: Adult } | null>(null);
+  // The preview opened on saved choices that can't be read: it says so, and Replace is the explicit recovery (R40 J01-1).
+  const [recovering, setRecovering] = useState(false);
+  // Clear everything's line for Something's happened records, fixed when the dialog opens (Astra R40 J01-5).
+  const [incidents, setIncidents] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
   const [message, setMessage] = useState("");
   const [scope, setScope] = useState<ClearScope | null>(null);
@@ -171,8 +205,13 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
   }, [scope]);
   useEffect(() => {
     function load() {
+      // A preview opened by an adult who has since left goes, with anything still waiting on it (Astra R40 J01-2).
+      if (previewFor.current && !sameAdult(previewFor.current.adult)) {
+        selection.current += 1; confirmed.current = null; previewFor.current = null;
+        setPendingBackup(null); setRecovering(false);
+      }
       try { setBackup(readBackup(schema)); setReady(true); setMessage(""); }
-      catch { setBackup(emptyBackup(schema)); setReady(false); setMessage("Saved choices could not be read. Download is unavailable until you restore a valid file or clear everything saved in this browser."); }
+      catch { setBackup(emptyBackup(schema)); setReady(false); setMessage(UNREADABLE); }
     }
     load(); window.addEventListener("storage", load); window.addEventListener(MEMBER_CHANGE_EVENT, load);
     return () => { window.removeEventListener("storage", load); window.removeEventListener(MEMBER_CHANGE_EVENT, load); };
@@ -196,51 +235,64 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
       : "Couldn’t check whether this browser shares the household plan, so nothing was replaced. Try again, or open the Sharing page.");
     return true;
   }
-  function applyBackup(incoming: MemberBackup) {
-    const keptAnswers = !!incoming.choices && keptOnDevice();
-    restoreBackup(incoming, schema);
-    // Show what was actually saved: kept first-phone answers and their steps stay as they were (Astra A08 J06-3).
-    let saved = incoming;
-    try { saved = readBackup(schema); } catch { /* Shown as the file; the load listener corrects it. */ }
-    setBackup(saved);
-    setPendingBackup(null);
-    rememberConcern(null);
-    confirmed.current = null;
-    // A second press still waiting on its sharing check (a double click) must not report on this finished restore.
+  /** Closes the preview and stops anything still waiting on it. */
+  function dropPreview() {
     selection.current += 1;
+    confirmed.current = null; previewFor.current = null;
+    setPendingBackup(null); setRecovering(false);
+  }
+  /** `expected` is what the adult confirmed: restoreBackup checks it in the step that writes (Astra R40 J01-1). */
+  function applyBackup(incoming: MemberBackup, expected: string) {
+    const keptAnswers = !!incoming.choices && keptOnDevice();
+    restoreBackup(incoming, schema, { expected });
+    // A second press still waiting on its sharing check (a double click) must not report on this finished restore.
+    dropPreview();
+    forgetSelections();
+    // Show what was actually saved: kept first-phone answers and their steps stay as they were (Astra A08 J06-3). If it
+    // can't be read back, no plan shows, never the file's (Astra R40 J01-3), and the page says the choices can't be read.
+    let saved: MemberBackup;
+    try { saved = readBackup(schema); }
+    catch { setBackup(emptyBackup(schema)); setReady(false); setMessage(UNREADABLE); return; }
+    setBackup(saved);
     setReady(true);
     setMessage(restoredMessage(keptAnswers));
   }
   async function download() {
     if (downloading) return;
     const attempt = selection.current;
+    const adult = accountNow();
     // A new attempt never leaves the last one's "prepared" line on screen (Astra B34 J03-4).
     setMessage("");
     setDownloading(true);
+    // Cleared or restored meanwhile, or the adult has left: nothing about this download shows (Astra B03 J03-3, R40 J01-4).
+    const current_ = () => attempt === selection.current && sameAdult(adult);
     try {
-      const current = readBackup(schema);
-      const outcome = await downloadBackup(current, schema);
-      // Cleared or restored meanwhile: the old choices never come back on screen (Astra B03 J03-3).
-      if (attempt !== selection.current) return;
+      const outcome = await downloadBackup(readBackup(schema), schema);
+      if (!current_()) return;
       if (outcome === "cancelled" || outcome === "busy") return;
       if (!fileDone(outcome)) { setMessage("Could not download valid saved choices. Nothing was changed."); return; }
       recordBackup(todayLocal());
-      setBackup(current);
+      // The screen is never set back to the choices as they were when the download began: another tab may have cleared
+      // or changed them since (Astra R40 J01-4). The storage and change listeners keep the screen current.
       setMessage("Download prepared from your saved choices.");
-    } catch { if (attempt === selection.current) setMessage("Could not download valid saved choices. Nothing was changed."); }
+    } catch { if (current_()) setMessage("Could not download valid saved choices. Nothing was changed."); }
     finally { setDownloading(false); }
   }
   function askToClear(value: ClearScope) {
     if (ready) setMessage("");
+    setIncidents(value === "all" ? incidentLine(hasIncidents()) : null);
     setScope(value);
   }
   async function clear() {
     if (!scope || clearing || downloading) return;
     setClearing(true);
     selection.current += 1;
+    const adult = accountNow();
     const mark = await prepareClear().catch(() => "unknown" as const);
     const pause = mark === "marked" ? " Sharing is paused on this browser. Other adults keep their copy." : "";
     try {
+      // The adult who pressed Confirm, checked again after the wait and before anything is deleted (Astra R40 J01-2).
+      if (!sameAdult(adult)) { setMessage(""); return; }
       if (mark !== "private" && mark !== "marked") {
         setMessage("Nothing was cleared. We couldn’t check or pause sharing here. Try again or stop sharing on the Sharing page first.");
         return;
@@ -260,9 +312,9 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
         // Cleared on purpose: no note later saying the plan has gone.
         void forgetKept?.().catch(() => undefined);
       }
-      setPendingBackup(null);
-      rememberConcern(null);
-      const left = scope === "all" ? clearRest() : [];
+      dropPreview();
+      forgetSelections();
+      const left = scope === "all" ? clearRest(forgetCourseProgress, hasIncidents, () => deleteRecords(), incidents !== null) : [];
       if (left.length) { setMessage(left.join(" ") + pause); return; }
       setMessage((scope === "map"
         ? "Household map, done marks and programme progress cleared. Your other choices are still here."
@@ -323,7 +375,7 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
               <li>First-phone answers and dated steps</li>
               <li>Practice choices</li>
               <li>Saved sheets, tools and their choices</li>
-              {(() => { const line = incidentLine(hasIncidents()); return line && <li>{line}</li>; })()}
+              {incidents && <li>{incidents}</li>}
             </>}
             <li>The household map and its done marks</li>
             <li>Programme progress</li>
@@ -346,34 +398,49 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
           const input = event.currentTarget; const selected = input.files?.[0]; input.value = "";
           if (!selected) return;
           const sequence = ++selection.current;
-          setPendingBackup(null);
-          // What is saved as the adult picks the file. Anything that changes it later asks again (Astra A08 J06-2).
+          setPendingBackup(null); setRecovering(false); previewFor.current = null; confirmed.current = null;
+          // What is saved as the adult picks the file, and whose account it is. Anything that changes either later
+          // asks again or stops (Astra A08 J06-2, R40 J01-2).
           const before = savedNow(schema);
+          const adult = accountNow();
+          const stillHere = () => sequence === selection.current && sameAdult(adult);
           if (selected.size > MAX_DOWNLOAD_BYTES) { setMessage("That file is too large. Nothing was loaded."); return; }
           try {
             const text = await selected.text();
-            if (sequence !== selection.current) return;
+            if (!stillHere()) return;
             const parsed = checkMember() ? await openBackup(text, schema) : parseBackupFile(text, schema);
-            if (sequence !== selection.current) return;
+            if (!stillHere()) return;
             if (!parsed) { setMessage("Choose a household download made with this account. Older files without an account link cannot be restored here."); return; }
             // Compare with what is saved now, not the page's earlier copy (Astra A08 J06-2).
             let current = backup;
             try { current = readBackup(schema); } catch { /* Unreadable: the earlier copy decides, as before. */ }
             const preview = () => {
-              confirmed.current = savedNow(schema);
+              const now = savedNow(schema);
+              confirmed.current = now;
+              previewFor.current = { adult };
+              setRecovering(now === "unreadable");
               setPendingBackup(parsed);
               setMessage("Download ready to preview.");
             };
-            if (needsPreview(schema, parsed, current)) preview();
+            if (needsPreview(schema, parsed, current) || before === "unreadable") preview();
             else if (!await refusedWhileSharing() && sequence === selection.current) {
-              // Saved choices changed during the sharing check: show the preview rather than replace them unseen.
-              if (savedNow(schema) !== before) preview(); else applyBackup(parsed);
+              if (!sameAdult(adult)) { setMessage("Sign in again before restoring a download."); return; }
+              // Saved choices changed during the sharing check, or can't be read: show the preview rather than replace
+              // them unseen (Astra A08 J06-2, R40 J01-1).
+              const now = savedNow(schema);
+              if (!unchanged(before, now)) preview();
+              else {
+                try { applyBackup(parsed, before); }
+                catch (error) { if (error instanceof SavedChoicesChanged) preview(); else throw error; }
+              }
             }
           } catch { if (sequence === selection.current) setMessage("Could not restore the file. Check that browser storage is available."); }
         }} />
       </label>
       {pendingBackup && <div>
         <h3>Preview household download</h3>
+        {/* Saved choices that can't be read: Replace is the explicit recovery, never a silent overwrite (R40 J01-1). */}
+        {recovering && <p>{UNREADABLE}</p>}
         {(() => { const line = restoredAnswersLine(!!pendingBackup.choices, keptOnDevice()); return line && <p>{line}</p>; })()}
         {restoreDateLines(pendingBackup, backup).map((line) => <p key={line}>{line}</p>)}
         {(() => { const line = noMapLine(pendingBackup, backup); return line && <p>{line}</p>; })()}
@@ -382,23 +449,32 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
         <p>Restoring replaces this browser’s household choices and progress.</p>
         <button type="button" style={memberButton} className="button button-primary" onClick={async () => {
           const sequence = selection.current;
+          const owner = previewFor.current;
           if (await refusedWhileSharing() || sequence !== selection.current) return;
+          // The preview belongs to the adult who opened it: checked after the wait, before anything is written (R40 J01-2).
+          if (!owner || !sameAdult(owner.adult)) { dropPreview(); setMessage("Sign in again before restoring a download."); return; }
           // Saved choices changed since the adult last confirmed: ask again, whatever the wording state (A08 J06-2).
+          // Unreadable passes only when this preview opened on unreadable choices and said so: the explicit recovery.
           const now = savedNow(schema);
-          if (now !== confirmed.current) {
+          const expected = confirmed.current;
+          const recovery = recovering && expected === "unreadable" && now === "unreadable";
+          const changed = () => {
             const { keepPreview, message: line } = changedSincePreview();
-            selection.current += 1;
-            if (keepPreview) confirmed.current = now; else { setPendingBackup(null); confirmed.current = null; }
+            if (keepPreview) { selection.current += 1; confirmed.current = now; setRecovering(now === "unreadable"); }
+            else dropPreview();
             setMessage(line);
-            return;
+          };
+          if (expected === null || (!recovery && !unchanged(expected, now))) { changed(); return; }
+          try { applyBackup(pendingBackup, expected); }
+          catch (error) {
+            if (error instanceof SavedChoicesChanged) changed();
+            else setMessage("Could not restore the file. Check that browser storage is available.");
           }
-          try { applyBackup(pendingBackup); }
-          catch { setMessage("Could not restore the file. Check that browser storage is available."); }
         }}>Replace saved choices</button>{" "}
         <button type="button" style={memberButton} className="button button-secondary" onClick={() => {
           // Any restore still waiting on its sharing check must not finish after Cancel (Astra A08 J06-1).
           selection.current += 1; confirmed.current = null;
-          setPendingBackup(null); setMessage("Preview closed.");
+          dropPreview(); setMessage("Preview closed.");
         }}>Cancel restore</button>
       </div>}
       <p role="status" aria-live="polite">{!folded || from === "copy" ? message : ""}</p>

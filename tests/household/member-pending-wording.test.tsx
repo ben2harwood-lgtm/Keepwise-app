@@ -192,11 +192,9 @@ const OLDER: Older[] = [
   // Today's foot list (approved 20 Dec). CLM-417-004's fixed part "Find an app or device" is PR 417's search label.
   { line: "Find an app or device guide", file: "app/library/page.tsx", parts: ['"Find an app or device guide"'], source: "the dashboard page",
     render: async () => serverMarkup(await (await import("../../app/library/page")).default({})) },
-  // The callback practice step for an older relative. CLM-3643's fixed part is the relative view's own step (relative).
-  { line: "Practise hanging up. Call back on a number you already know.", file: "lib/household/plan.ts",
-    parts: ["Practise hanging up. Call back on a number you already know."], source: "MapHome",
-    render: () => renderToStaticMarkup(<ViewerProvider viewer={null}>
-      <MapHome map={homes.family} today={day} justMade={false} save={() => true} clear={noop} /></ViewerProvider>) },
+  // The callback practice step for an older relative ("Practise hanging up. Call back on a number you already know.") no
+  // longer shows while plan-safety is closed: no instruction to call back shows without Ben's landline line before it
+  // (Astra R40 J01-11; tests/household/plan-safety.test.ts), so it is not an older line on these pages.
   // The full app guides catalogue members keep while app-guides is closed. CLM-417-010 names the same guide in PR 417's short list.
   { line: "Google Maps location sharing", file: "lib/member/data/app-guides.json", parts: ['"title": "Google Maps location sharing"'],
     source: "PlatformExplorer", render: explorer },

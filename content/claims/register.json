@@ -29767,7 +29767,7 @@
     },
     {
       "id": "CLM-422-315",
-      "wording": "If a child may be unsafe, don’t wait for a helpline to open. Call 999 if they’re in immediate danger. Otherwise call the police on 101, or contact children’s social services where the child lives. In Northern Ireland, that’s the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times.",
+      "wording": "Call 999 if anyone is in immediate danger, a crime is happening now, or someone is seriously hurt or dangerously ill. For other concerns about a child’s safety, don’t wait for a helpline to open. Call the police on 101, or contact children’s social services where the child lives. In Northern Ireland, that’s the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 wherever this sheet says 101.",
       "sources": [
         "components/household/CarerBrief.tsx"
       ],
@@ -29775,7 +29775,7 @@
         "/library/household"
       ],
       "kind": "boundary",
-      "evidence": "Astra B04 J04-4 (26 Dec). components/household/CarerBrief.tsx (CARER_SAFETY); tests/household/carer-homes.test.tsx. Group carer-safety, which w3-carer and w3-two-homes need; closed, the brief stays closed as before. Copied word for word from emergency-pages/practice-fixes/chosen-words-2026-12-26.md (part 11, children's services at night). Replaces CLM-7434. Emergency and safeguarding wording: flagged for Ben's page.",
+      "evidence": "Astra B04 J04-4 (26 Dec). components/household/CarerBrief.tsx (CARER_SAFETY); tests/household/carer-homes.test.tsx. Group carer-safety, which w3-carer and w3-two-homes need; closed, the brief stays closed as before. Copied word for word from emergency-pages/practice-fixes/chosen-words-2026-12-26.md (part 11, children's services at night). Replaces CLM-7434. Reworded 28 Dec: Astra R40 J01-9's opening words, so the 999 line matches the sheet's first line (CLM-422-311) and a crime happening now is never sent to 101; then the paper form of the shared Northern Ireland 101 line, word for word from astra-batches/rolling/shared-words.md item 4 (Astra R39 J01-2, W3.13). Only 028 9065 0222 is a link (tel:). Emergency and safeguarding wording: flagged for Ben's page.",
       "scope": "Adult-held carer brief, on screen or printed on its own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/carer-safety",
       "status": "pending-ben",
@@ -29844,7 +29844,7 @@
         "/library/household"
       ],
       "kind": "boundary",
-      "evidence": "Astra B04 J04-8 (26 Dec). components/household/CarerBrief.tsx (CARER_SAFETY); tests/household/carer-homes.test.tsx. Group carer-safety, which w3-carer and w3-two-homes need; closed, the brief stays closed as before. Astra's words, in place of CLM-7407's \"No devices on our map.\", which was wrong when another child has devices.",
+      "evidence": "Astra B04 J04-8 (26 Dec). components/household/CarerBrief.tsx (CARER_SAFETY); tests/household/carer-homes.test.tsx. Group carer-safety, which w3-carer and w3-two-homes need; closed, the brief stays closed as before. Astra's words, in place of CLM-7407's \"No devices on our map.\", which was wrong when another child has devices. Fixed part reworded 28 Dec: \"Phone stays overnight in\" in place of \"Phone charges overnight in\" (London Fire Brigade; Astra R39 J01-3, W3.26, and R40 J01-10). The brief and the shared rules show only with this group, so the charging words never show.",
       "scope": "Adult-held carer brief, on screen or printed on its own. Fixed map choices only: no names, numbers, places or the code word.",
       "owner": "KW-352/carer-safety",
       "status": "pending-ben",
@@ -29855,7 +29855,7 @@
         "Our child",
         "Age",
         "Devices:",
-        "Phone charges overnight in"
+        "Phone stays overnight in"
       ]
     },
     {
@@ -29984,6 +29984,22 @@
         "Backup adult, if available",
         "Emergency"
       ]
+    },
+    {
+      "id": "CLM-422-406",
+      "wording": "Tonight’s carer brief",
+      "sources": [
+        "components/household/CarerBrief.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "The carer brief's heading when no child is ticked for tonight (Astra R40 J01-15): the heading follows the children ticked, not every child on the map, and never implies a child is in the carer's care when none is ticked. components/household/CarerBrief.tsx (CARER_SAFETY.noChildTitle, briefTitle); tests/household/carer-picks.test.tsx. Group carer-safety, which w3-carer and w3-two-homes need; closed, the brief stays closed as before.",
+      "scope": "Adult-held carer brief, on screen or printed on its own. Fixed map choices only: no names, numbers, places or the code word.",
+      "owner": "KW-352/carer-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
       "id": "CLM-422-326",
@@ -49624,7 +49640,7 @@
     },
     {
       "id": "CLM-422-356",
-      "wording": "Add and verify a replacement before removing an old method.",
+      "wording": "Check which account this device uses. Make sure you have a way to get back in without this phone. Add and verify a replacement before removing an old recovery method.",
       "sources": [
         "lib/household/plan-safety-copy.ts"
       ],
@@ -49633,7 +49649,7 @@
         "/library/household"
       ],
       "kind": "boundary",
-      "evidence": "Account recovery steps. Astra B38 J04-B6 proposed words, in place of Microsoft's \"Remove any that are out of date.\"; also added for Apple. lib/household/plan.ts. Group plan-safety, closed: the plan reads exactly as before. tests/household/plan-safety.test.ts.",
+      "evidence": "Account recovery steps. Astra B38 J04-B6 proposed words, in place of Microsoft's \"Remove any that are out of date.\"; also added for Apple. Reworded 28 Dec to Astra R40 J01-12's words: Apple also uses trusted devices and recovery contacts, and Microsoft can make you wait 30 days. Follows the shared abuse question (CLM-422-401; Astra R39 J01-1, W2.7). lib/household/plan.ts. Group plan-safety; closed, the recovery steps show without either \"Remove any\" step (R40 J01-11). tests/household/plan-safety.test.ts.",
       "scope": "Member dashboard and household page, household plan steps. Fixed words only.",
       "owner": "KW-352/plan-safety",
       "status": "pending-ben",
@@ -49692,7 +49708,7 @@
     },
     {
       "id": "CLM-422-360",
-      "wording": "Money taken? Contact your bank immediately. Secure affected accounts. Report what happened. You don’t need to collect evidence first.",
+      "wording": "Otherwise, if money or bank details may be at risk, call your bank now. Secure affected accounts. Report what happened. You don’t need to collect evidence first.",
       "sources": [
         "lib/household/plan-safety-copy.ts"
       ],
@@ -49701,7 +49717,92 @@
         "/library/household"
       ],
       "kind": "boundary",
-      "evidence": "\"Read the first-hour steps once\". Astra B38 J04-B5 proposed words, after the signed 999 line (CLM-421-001), in place of \"you'll know the order: bank, accounts, evidence, report\". Leaves out Astra's image line: this action is about scams. lib/household/plan.ts. Group plan-safety, closed: the plan reads exactly as before. tests/household/plan-safety.test.ts.",
+      "evidence": "\"Read the first-hour steps once\". Astra B38 J04-B5 proposed words, after the signed 999 line (CLM-421-001), in place of \"you'll know the order: bank, accounts, evidence, report\". Leaves out Astra's image line: this action is about scams. Reworded 28 Dec to Astra R39 J01-1's bank continuation (W2.11), word for word: it follows the signed 999 line and the shared abuse question (CLM-422-401). These words are Astra's, not in shared-words.md: flagged. Emergency wording: flagged for Ben's page. lib/household/plan.ts. Group plan-safety, closed: the plan reads exactly as before. tests/household/plan-safety.test.ts.",
+      "scope": "Member dashboard and household page, household plan steps. Fixed words only.",
+      "owner": "KW-352/plan-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-401",
+      "wording": "Could someone who hurts or controls you be watching this device or your accounts? If you’re afraid of them, don’t change anything yet. Use a device they can’t check and get domestic abuse advice first.",
+      "sources": [
+        "lib/household/plan-safety-copy.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "The shared abuse question, word for word from astra-batches/rolling/shared-words.md item 1 (27 Dec), for Astra R39 J01-1 (W2.7, W2.11): first in the account recovery check, and in \"Read the first-hour steps once\" after the signed 999 line (CLM-421-001) and before the bank line (CLM-422-360). The shared line is used in place of Astra's own proposal, as the shared words say. lib/household/plan-safety-copy.ts (watched), lib/household/plan.ts. Group plan-safety; closed, nothing shows. tests/household/plan-safety.test.ts. Emergency and domestic abuse wording: flagged for Ben's page.",
+      "scope": "Member dashboard and household page, household plan steps. Fixed words only.",
+      "owner": "KW-352/plan-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-402",
+      "wording": "On the iPhone or iPad, open Settings, tap the name at the top, then Sign-In & Security, then Two-Factor Authentication.",
+      "sources": [
+        "lib/household/plan-safety-copy.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Account recovery steps, Apple. Astra R40 J01-12: Apple lists trusted phone numbers under Two-Factor Authentication (support.apple.com/en-gb/122621). lib/household/plan-safety-copy.ts (appleWhere), lib/household/plan.ts. Group plan-safety; closed, the earlier path. tests/household/plan-safety.test.ts.",
+      "scope": "Member dashboard and household page, household plan steps. Fixed words only.",
+      "owner": "KW-352/plan-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-403",
+      "wording": "Sign in at myaccount.google.com and choose Security & sign-in.",
+      "sources": [
+        "lib/household/plan-safety-copy.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Account recovery steps, Google. Astra R40 J01-12: Google now calls the section Security & sign-in (support.google.com/accounts/answer/183723). lib/household/plan-safety-copy.ts (googleWhere), lib/household/plan.ts. Group plan-safety; closed, the earlier path. tests/household/plan-safety.test.ts.",
+      "scope": "Member dashboard and household page, household plan steps. Fixed words only.",
+      "owner": "KW-352/plan-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-404",
+      "wording": "If a phone is lost or an account is taken over, you’ll need another way to get back in.",
+      "sources": [
+        "lib/household/plan-safety-copy.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Why the account recovery check matters. Astra R40 J01-12: a recovery phone and email are not how every account is recovered (Apple trusted devices and recovery contacts; Microsoft's 30-day wait). In place of \"the recovery phone and email are how you get it back\". lib/household/plan-safety-copy.ts (recoveryWhy), lib/household/plan.ts. Group plan-safety; closed, as before. tests/household/plan-safety.test.ts.",
+      "scope": "Member dashboard and household page, household plan steps. Fixed words only.",
+      "owner": "KW-352/plan-safety",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-405",
+      "wording": "Many providers offer filters for devices using your home broadband. Check mobile data separately. The router’s admin password is often left as it came.",
+      "sources": [
+        "lib/household/plan-safety-copy.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "\"Check the home broadband router\". Astra R40 J01-14's words (BT, NSPCC: home broadband filters don't cover a phone on mobile data), in place of \"filters that cover every device at home\", then the line's existing second half. lib/household/plan-safety-copy.ts (router), lib/household/plan.ts. Group plan-safety; closed, as before. tests/household/plan-safety.test.ts.",
       "scope": "Member dashboard and household page, household plan steps. Fixed words only.",
       "owner": "KW-352/plan-safety",
       "status": "pending-ben",
@@ -49717,7 +49818,7 @@
         "/library/household"
       ],
       "kind": "boundary",
-      "evidence": "London Fire Brigade advises not leaving phones charging overnight; the first-phone steps, pack and programmes now say where the phone stays overnight (review thread, Astra J02-41, 27 Dec). The saved field (charge) is unchanged. The same words go in components/household/CarerBrief.tsx (overnightLine) and lib/household/plan.ts (the bedtime action title). Shown only when group overnight-place is open; closed, the earlier charging words stay.",
+      "evidence": "London Fire Brigade advises not leaving phones charging overnight; the first-phone steps, pack and programmes now say where the phone stays overnight (review thread, Astra J02-41, 27 Dec). The saved field (charge) is unchanged. The same words go in lib/household/plan.ts (the bedtime action title). Shown only when group overnight-place is open; closed (Astra R39 J01-3, R40 J01-10), nothing about the place shows on the household page and the bedtime action uses its existing record name, \"Check the bedtime schedule on <whose> phone\": the charging words never show. The carer brief's \"Phone stays overnight in\" is CLM-422-320 (carer-safety), which both sheets need.",
       "scope": "Member household page and carer brief. Adult-held; local record only.",
       "owner": "KW-352/overnight-place",
       "status": "pending-ben",

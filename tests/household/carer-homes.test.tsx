@@ -1,4 +1,6 @@
+import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
+import { claims } from "../../content/claims/register.json";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CARER_SAFETY, CarerBrief, SharedRules, TWO_HOMES_SAFETY } from "../../components/household/CarerBrief";
 import { Glance } from "../../components/household/HouseholdGlance";
@@ -178,8 +180,12 @@ describe("carer and two-home views", () => {
     const page = whole.slice(whole.indexOf("Carer brief ·"));
     // J04-1: the first instruction under the title, before the phone rules and anything about calls.
     const first = page.indexOf(plain(CARER_SAFETY.first));
-    expect(first).toBeGreaterThan(page.indexOf("While you're looking after the children"));
-    expect(first).toBeLessThan(page.indexOf("Tonight"));
+    // No child is ticked yet, so the heading claims no child is in the carer's care (Astra R40 J01-15).
+    expect(page).not.toMatch(/While you're looking after/);
+    expect(first).toBeGreaterThan(page.indexOf("Tonight's carer brief"));
+    // The "Tonight" section, not the heading "Tonight's carer brief".
+    expect(page.search(/Tonight(?!')/)).toBeGreaterThan(-1);
+    expect(first).toBeLessThan(page.search(/Tonight(?!')/));
     expect(first).toBeLessThan(page.indexOf(plain(CARER_SAFETY.calls)));
     expect(page).toContain("Phones away by 8.30 pm.");
     expect(page).toContain(plain(CARER_SAFETY.morning) + " 7.15 am.");
@@ -215,11 +221,17 @@ describe("carer and two-home views", () => {
     expect(CARER_SAFETY.first).toBe(first);
     expect(CARER_SAFETY.signed).toBe(signed);
     // Ben's signed line leads, Astra's line (seriously hurt or ill) follows it (shared words part 1).
-    expect(page).toContain("While you're looking after the children Emergency " + signed + " " + first);
+    expect(page).toContain("Tonight's carer brief Emergency " + signed + " " + first);
     expect(page).not.toMatch(/badly hurt|call 999 first/);
     // Nothing tells the carer to call the parent first; the disclosure line comes before the night route.
     expect(page.indexOf(plain(CARER_SAFETY.tells))).toBeLessThan(page.indexOf(plain(CARER_SAFETY.night)));
     expect(page).toContain("Regional Emergency Social Work Service on 0800 197 9995 at other times.");
+    // Astra R40 J01-9: the later child-safety line starts with the same 999 cases as the first, so a crime happening now
+    // is never sent to 101; then the paper Northern Ireland 101 line (shared words item 4; R39 J01-2, W3.13).
+    expect(plain(CARER_SAFETY.night)).toMatch(/^Call 999 if anyone is in immediate danger, a crime is happening now, or someone is seriously hurt or dangerously ill\. For other concerns about a child's safety, /);
+    expect(page).toContain("In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 wherever this sheet says 101.");
+    expect(page.indexOf("028 9065 0222")).toBeGreaterThan(page.indexOf("police on 101"));
+    expect(page).not.toMatch(/Otherwise call the police on 101|Call 999 if they're in immediate danger/);
     expect(page).toContain("If you're under 19, you can call Childline free, any time, on 0800 1111, or chat at childline.org.uk.");
     // One callback rule only.
     expect(page.match(/number you already know is theirs/g)).toHaveLength(1);
@@ -230,7 +242,7 @@ describe("carer and two-home views", () => {
     vi.stubEnv("KEEPWISE_DASHBOARD_COPY", CARER);
     const one = updatePerson(startMap({ adults: [], children: ["5-10"], older: [] }, day), "p2", { devices: [] });
     const page = brief(one);
-    expect(page).toContain("While you're looking after our child");
+    expect(page).toContain("Tonight's carer brief");
     expect(page).toContain(CARER_SAFETY.noTime.replace(/’/g, "'"));
     // A child prints only once ticked; "No devices listed for this child." is checked in carer-picks.test.tsx.
     expect(page).not.toMatch(/No phone time is set|No devices on our map|Phone-free places|phones stay away until/);
@@ -285,13 +297,19 @@ describe("carer and two-home views", () => {
   });
 });
 
-describe("Where the phone stays overnight (fire advice, CLM-422-361)", () => {
-  it("says stays, not charges, once overnight-place opens; closed, the earlier words", async () => {
+describe("Where the phone stays overnight (fire advice, CLM-422-361, CLM-422-320)", () => {
+  it("never says the phone charges overnight, whatever overnight-place's state (Astra R39 J01-3, R40 J01-10)", async () => {
     const { overnightLine } = await import("../../components/household/CarerBrief");
-    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,child");
-    expect(overnightLine("the kitchen")).toBe("Phone charges overnight in the kitchen.");
-    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,child,overnight-place");
-    expect(overnightLine("the kitchen")).toBe("Phone stays overnight in the kitchen.");
+    for (const groups of ["dashboard,times,child", "dashboard,times,child,overnight-place"]) {
+      vi.stubEnv("KEEPWISE_DASHBOARD_COPY", groups);
+      expect(overnightLine("the kitchen")).toBe("Phone stays overnight in the kitchen.");
+    }
+    // The sheets' words sit in carer-safety's CLM-422-320, which both sheets need, so they never show before it opens.
+    const row = claims.find((c) => c.id === "CLM-422-320")!;
+    expect(row.owner).toBe("KW-352/carer-safety");
+    expect(row.fixedParts).toContain("Phone stays overnight in");
+    expect(JSON.stringify(claims.filter((c) => c.status !== "withdrawn").map((c) => [c.wording, c.fixedParts ?? [], (c as { lines?: string[] }).lines ?? []]))).not.toContain("charges overnight in");
+    expect(readFileSync("components/household/CarerBrief.tsx", "utf8")).not.toMatch(/charges overnight/);
     vi.unstubAllEnvs();
   });
 });

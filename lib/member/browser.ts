@@ -54,6 +54,10 @@ function backupFor(member: MemberState, schema: MemberSchema): MemberBackup {
 export function readBackup(schema: MemberSchema): MemberBackup {
   return backupFor(readMember(schema), schema);
 }
+/** What is saved in this browser right now, as one string to compare (Astra A08 J06-2). Unreadable is its own value. */
+export function savedState(schema: MemberSchema): string {
+  try { return JSON.stringify(readBackup(schema)); } catch { return "unreadable"; }
+}
 type StorageEntry = readonly [key: string, value: string | null];
 function memberEntries(member: MemberState): StorageEntry[] {
   const { lessons, tools, practice } = member;
@@ -86,12 +90,16 @@ function replaceEntries(entries: readonly StorageEntry[]): void {
  * The file's answers and steps are restored only where nothing is kept (for this tab, as the file holds no Keep tick).
  * Only `clear` (Clear everything) removes the kept record. An unreadable record is cleared, as before.
  */
-export function restoreBackup(backup: MemberBackup, schema: MemberSchema, { clear = false } = {}): void {
+export function restoreBackup(backup: MemberBackup, schema: MemberSchema, { clear = false, expected }: { clear?: boolean; expected?: string } = {}): void {
   const parsed = parseBackup(backup, schema);
   if (!parsed) throw new Error("Invalid backup");
   if (checkMember() && !belongsToAccount(backup) && JSON.stringify(parsed) !== JSON.stringify(emptyBackup(schema))) {
     throw new Error("Invalid backup account");
   }
+  // What the adult confirmed is checked in the same step that writes, with nothing awaited between the check and the
+  // write (Astra R40 J01-1). "unreadable" matches only "unreadable": the household page passes it only after its
+  // preview has said the saved choices could not be read, as an explicit recovery.
+  if (expected !== undefined && savedState(schema) !== expected) throw new SavedChoicesChanged();
   const keep = !clear && keptOnDevice();
   replaceEntries([
     ...memberEntries(parsed.member),
@@ -99,6 +107,10 @@ export function restoreBackup(backup: MemberBackup, schema: MemberSchema, { clea
   ]);
   restoreTemporaryAnswers(keep ? null : parsed.choices, { keepStored: keep });
   announce();
+}
+/** restoreBackup found saved choices other than the ones the adult confirmed, and wrote nothing. */
+export class SavedChoicesChanged extends Error {
+  constructor() { super("Saved choices changed"); }
 }
 export function updateMember(schema: MemberSchema, change: (current: MemberState) => MemberState): MemberState {
   const current = readMember(schema);

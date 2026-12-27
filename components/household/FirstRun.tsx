@@ -67,7 +67,7 @@ export function FirstRun({ today, onDone }: { today: string; onDone: (map: House
           const map = firstMap(who, answers.devices, answers.confirmed, today);
           // The concern leads the first step in this tab only. It is never saved (lib/household/today.ts), and only
           // remembered once the map is saved, so a failed save leaves nothing behind for another map (Astra B05 J05-21).
-          if (onDone(map) !== false) rememberConcern(concern, map.people.at(-1)!.id);
+          if (onDone(map) !== false) rememberConcern(concern, map.people.at(-1)!.id, map);
           else rememberConcern(null);
         }}>Draw my household map</button>}
     </div>}

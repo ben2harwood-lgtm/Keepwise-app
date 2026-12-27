@@ -37,12 +37,16 @@ function useFocus() {
  * routine; the 101, children's services and picture lines are the shared words (emergency-pages chosen words, 26 Dec).
  */
 /**
- * Where the phone stays overnight (CLM-422-361, group overnight-place, pending): London Fire Brigade advises against
- * charging overnight, so the sheet no longer says the phone charges there (review thread, Astra J02-41). Closed: as before.
+ * Where the phone stays overnight: London Fire Brigade advises against charging overnight, so the sheet never says the
+ * phone charges there (Astra J02-41, R39 J01-3, R40 J01-10). Both sheets show only once carer-safety is open, and its
+ * CLM-422-320 holds these words ("Phone stays overnight in"), so there is no closed fallback to the charging words.
  */
 export function overnightLine(place: string): string {
-  return approved("overnight-place") ? `Phone stays overnight in ${place}.` : `Phone charges overnight in ${place}.`;
+  return `Phone stays overnight in ${place}.`;
 }
+
+/** The Northern Ireland number in CARER_SAFETY.night: the only link in that line (shared words, item 4). */
+export const NI_101 = "028 9065 0222";
 
 export const CARER_SAFETY = {
   /**
@@ -60,7 +64,13 @@ export const CARER_SAFETY = {
   callsHeading: "Unexpected calls and messages",
   calls: "If someone may be in immediate danger, call 999 yourself. For any other unusual request, hang up or stop replying. Don’t send money or give out details. Check with an adult you trust using a number you already know is theirs.",
   tells: "If a child tells you something worrying, listen. Say ‘You did the right thing telling me. It isn’t your fault. I need to tell someone who can help.’ Don’t promise to keep it secret. Don’t contact anyone who may be involved. Get help straight away, even if you can reach a parent.",
-  night: "If a child may be unsafe, don’t wait for a helpline to open. Call 999 if they’re in immediate danger. Otherwise call the police on 101, or contact children’s social services where the child lives. In Northern Ireland, that’s the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times.",
+  /**
+   * Astra R40 J01-9: the 999 line here matches the sheet's first line, so a crime happening now is never sent to 101. Then
+   * the paper form of the shared Northern Ireland 101 line, word for word (shared-words.md item 4; R39 J01-2, W3.13).
+   */
+  night: "Call 999 if anyone is in immediate danger, a crime is happening now, or someone is seriously hurt or dangerously ill. For other concerns about a child’s safety, don’t wait for a helpline to open. Call the police on 101, or contact children’s social services where the child lives. In Northern Ireland, that’s the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 wherever this sheet says 101.",
+  /** The heading when no child is ticked for tonight (Astra R40 J01-15). */
+  noChildTitle: "Tonight’s carer brief",
   picture: "Don’t open, save, screenshot, copy, download or forward a nude or sexual image or video of an under-18, and don’t ask a child to show or resend it.",
   already: "If you already have it, in a message or on your device, ask the police straight away what to do with it, and don’t keep it longer than they tell you to.",
   privacy: "The brief leaves out personal names, personal phone numbers and the code word. Check what it shows before printing. Keep it private and collect it afterwards.",
@@ -71,6 +81,18 @@ export const CARER_SAFETY = {
   noTime: "Tonight’s phone time isn’t shown here. Check it with the adult before they leave.",
   morning: "If tomorrow is a school day, phones stay away until",
 } as const;
+
+/** The brief's heading for the number of children ticked for tonight. */
+export function briefTitle(children: number): string {
+  if (children === 0) return CARER_SAFETY.noChildTitle;
+  return children > 1 ? "While you’re looking after the children" : "While you’re looking after our child";
+}
+
+/** The child-safety line, with only the Northern Ireland number as a link (shared words, item 4). */
+function NightLine() {
+  const [before, after] = CARER_SAFETY.night.split(NI_101);
+  return <p className={styles.briefLine} data-carer-night>{before}<a href="tel:+442890650222">{NI_101}</a>{after}</p>;
+}
 
 const briefDay = (day: string) => new Date(day + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
 
@@ -102,8 +124,8 @@ export function CarerBrief({ map, today, onClose }: { map: HouseholdMap; today: 
       {brief.children.map(pick)}
     </fieldset>
     <p className={styles.briefKicker}>Carer brief · {NIGHT_WORDS[brief.night]} · {briefDay(today)}</p>
-    <h2 id="carer-title" ref={top} tabIndex={-1} className={styles.briefTitle}>{brief.children.length > 1
-      ? "While you’re looking after the children" : "While you’re looking after our child"}</h2>
+    {/* From the children ticked for tonight, not every child on the map (Astra R40 J01-15). */}
+    <h2 id="carer-title" ref={top} tabIndex={-1} className={styles.briefTitle}>{briefTitle(children.length)}</h2>
     <div className={styles.briefPart} data-carer-emergency>
       <h3 className={styles.h3}>{CARER_SAFETY.emergency}</h3>
       <p className={styles.briefBig} data-carer-signed>{CARER_SAFETY.signed}</p>
@@ -146,7 +168,7 @@ export function CarerBrief({ map, today, onClose }: { map: HouseholdMap; today: 
     </div>
 
     <p className={styles.briefLine}>{CARER_SAFETY.tells}</p>
-    <p className={styles.briefLine}>{CARER_SAFETY.night}</p>
+    <NightLine />
     <p className={styles.briefLine}>{CARER_SAFETY.picture} {CARER_SAFETY.already}</p>
     <p className={styles.briefLine}>{CARER_SAFETY.childline}</p>
   </section>;
