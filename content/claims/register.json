@@ -45282,7 +45282,8 @@
         "Smartwatches",
         "Other AI apps",
         "AI companions",
-        "Which tablet do they use?"
+        "Which tablet do they use?",
+        "Kindle e-reader (Amazon’s help)"
       ]
     },
     {
@@ -56282,13 +56283,15 @@
       "id": "CLM-8116",
       "wording": "Under Manage spending, turn on Require approval for every purchase for the card.",
       "sources": [
-        "content/platforms/game-consoles.mdx"
+        "content/platforms/game-consoles.mdx",
+        "content/platforms/minecraft.mdx"
       ],
       "surfaces": [
-        "/library/platforms/game-consoles"
+        "/library/platforms/game-consoles",
+        "/library/platforms/minecraft"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review. Structural or editorial wording, or sources listed on the page. Ben has not checked it yet. 27 Dec 2026: the same sentence now also stands on the Minecraft guide (Astra B53 J02-28, https://support.microsoft.com/en-gb/family-safety/spending-limits-in-family-safety).",
       "scope": "Guide copy describing third-party settings or UK rules as at 20 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: members' app guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
@@ -57492,7 +57495,7 @@
         "/library/platforms/ai-chatbots"
       ],
       "kind": "sources",
-      "evidence": "Astra's 26 Dec answer on PR 429 at 83f0c51f: B52 J01-27, source https://support.microsoft.com/en-us/privacy/microsoft-copilot/young-people. Astra's replacement wording, adjusted only to fit the page. Factual fix, 27 Dec 2026. Ben has not read this wording.",
+      "evidence": "Astra's 26 Dec answer on PR 429 at 83f0c51f: B52 J01-27, source https://www.anthropic.com/legal/consumer-terms (as cited by Astra for this service; not opened by us). Astra's replacement wording, adjusted only to fit the page. Factual fix, 27 Dec 2026. Ben has not read this wording.",
       "scope": "Guide copy describing a third-party app's settings or age rules as at 27 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: members' app guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
@@ -57508,7 +57511,7 @@
         "/library/platforms/ai-chatbots"
       ],
       "kind": "sources",
-      "evidence": "Astra's 26 Dec answer on PR 429 at 83f0c51f: B52 J01-27, source https://support.microsoft.com/en-us/privacy/microsoft-copilot/young-people. Astra's replacement wording, adjusted only to fit the page. Factual fix, 27 Dec 2026. Ben has not read this wording.",
+      "evidence": "Astra's 26 Dec answer on PR 429 at 83f0c51f: B52 J01-27, source https://www.talkie-ai.com/static/service (as cited by Astra for this service; not opened by us). Astra's replacement wording, adjusted only to fit the page. Factual fix, 27 Dec 2026. Ben has not read this wording.",
       "scope": "Guide copy describing a third-party app's settings or age rules as at 27 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: members' app guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
@@ -57524,7 +57527,7 @@
         "/library/platforms/ai-chatbots"
       ],
       "kind": "sources",
-      "evidence": "Astra's 26 Dec answer on PR 429 at 83f0c51f: B52 J01-27, source https://support.microsoft.com/en-us/privacy/microsoft-copilot/young-people. Astra's replacement wording, adjusted only to fit the page. Factual fix, 27 Dec 2026. Ben has not read this wording.",
+      "evidence": "Astra's 26 Dec answer on PR 429 at 83f0c51f: B52 J01-27, source https://replika.com/legal/terms/en (as cited by Astra for this service; not opened by us). Astra's replacement wording, adjusted only to fit the page. Factual fix, 27 Dec 2026. Ben has not read this wording.",
       "scope": "Guide copy describing a third-party app's settings or age rules as at 27 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: members' app guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
@@ -57556,7 +57559,7 @@
         "/library/platforms/ai-chatbots"
       ],
       "kind": "sources",
-      "evidence": "Astra's 26 Dec answer on PR 429 at 83f0c51f: B52 J01-27, source https://support.microsoft.com/en-us/privacy/microsoft-copilot/young-people. Astra's replacement wording, adjusted only to fit the page. Factual fix, 27 Dec 2026. Ben has not read this wording.",
+      "evidence": "Astra's 26 Dec answer on PR 429 at 83f0c51f: B52 J01-27, source https://help.openai.com/en/articles/8313401-is-chatgpt-safe-for-all-ages (as cited by Astra for this service; not opened by us). Astra's replacement wording, adjusted only to fit the page. Factual fix, 27 Dec 2026. Ben has not read this wording.",
       "scope": "Guide copy describing a third-party app's settings or age rules as at 27 December 2026. Menus and rules change; not legal advice.",
       "owner": "Content: members' app guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
@@ -59859,6 +59862,86 @@
       "evidence": "Replaces line C19.2 after Astra's B13 check of the /apps pages (26 Dec 2026), which failed the old summary. Source: https://support.google.com/youtubekids/answer/10495678?hl=en-gb. Ben has not read this wording.",
       "scope": "Summary describing a third-party app's settings or age rules as at 26 December 2026. Menus and rules change; not legal advice.",
       "owner": "Store apps thread: Astra B13 fixes for /apps pages",
+      "status": "pending-ben",
+      "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-429-282",
+      "wording": "Check the balance.",
+      "sources": [
+        "content/platforms/minecraft.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/minecraft"
+      ],
+      "kind": "sources",
+      "evidence": "Astra's 26 Dec answer on PR 429 at 83f0c51f: B53 J02-28, source https://support.microsoft.com/en-gb/family-safety/spending-limits-in-family-safety. Kept from the old line \"Check the balance and require approval for card purchases.\" (CLM-5809, withdrawn). Factual fix, 27 Dec 2026. Ben has not read this wording.",
+      "scope": "Guide copy describing a third-party app's settings or age rules as at 27 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: members' app guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-429-283",
+      "wording": "Open Family Link and select your child.",
+      "sources": [
+        "content/platforms/google-family-link.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/google-family-link"
+      ],
+      "kind": "sources",
+      "evidence": "Astra's 26 Dec answer on PR 429 at 83f0c51f: B52 J01-17, source https://support.google.com/families/answer/15843584?hl=en-GB. Astra's words with \"On your own Android device\" left out, because parents can use Family Link on an iPhone. Factual fix, 27 Dec 2026. Ben has not read this wording.",
+      "scope": "Guide copy describing a third-party app's settings or age rules as at 27 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: members' app guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-429-284",
+      "wording": "Check both together.",
+      "sources": [
+        "content/platforms/pinterest-bereal.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/pinterest-bereal"
+      ],
+      "kind": "sources",
+      "evidence": "Astra's 26 Dec answer on PR 429 at 83f0c51f: B55 J04-23, source https://help.pinterest.com/en-gb/article/resources-for-parents-and-caregivers-of-teens (opened 27 Dec: mutual followers and group-board collaborators). Astra's words. Factual fix, 27 Dec 2026. Ben has not read this wording.",
+      "scope": "Guide copy describing a third-party app's settings or age rules as at 27 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: members' app guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-429-285",
+      "wording": "**Comments.**",
+      "sources": [
+        "content/platforms/pinterest-bereal.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/pinterest-bereal"
+      ],
+      "kind": "sources",
+      "evidence": "Astra's 26 Dec answer on PR 429 at 83f0c51f: B55 J04-24, source https://help.pinterest.com/en/article/comment-on-a-pin. List label added to keep the list style. Factual fix, 27 Dec 2026. Ben has not read this wording.",
+      "scope": "Guide copy describing a third-party app's settings or age rules as at 27 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: members' app guides from the answer-bank review (PR 366 split)",
+      "status": "pending-ben",
+      "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-429-286",
+      "wording": "Check these together:",
+      "sources": [
+        "content/platforms/reddit.mdx"
+      ],
+      "surfaces": [
+        "/library/platforms/reddit"
+      ],
+      "kind": "sources",
+      "evidence": "Astra's 26 Dec answer on PR 429 at 83f0c51f: B55 J04-30, source https://support.reddithelp.com/hc/en-us/articles/360043470591-Can-I-opt-out-of-chat. Replaces the wrong path \"In Settings, then Account:\"; our words. Factual fix, 27 Dec 2026. Ben has not read this wording.",
+      "scope": "Guide copy describing a third-party app's settings or age rules as at 27 December 2026. Menus and rules change; not legal advice.",
+      "owner": "Content: members' app guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
       "withdrawWhen": "The app maker changes the setting, age rule or wording this relies on, or a recheck finds it no longer matches."
     }
