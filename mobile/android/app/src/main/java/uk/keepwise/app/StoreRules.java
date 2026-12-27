@@ -132,4 +132,15 @@ final class StoreRules {
     static boolean isFreshDocument(Long size) {
         return size != null && size == 0L;
     }
+
+    /**
+     * J08-2: where the save may write. Only a content:// document URI the picker granted write access to, from a
+     * provider that isn't the app's own (a file:// URI or one of the app's providers would be written with the app's
+     * own access). Unknown own authorities (null) refuse.
+     */
+    static boolean isSaveTarget(String scheme, String authority, boolean documentUri, boolean writeGranted,
+            java.util.Set<String> ownAuthorities) {
+        return "content".equals(scheme) && authority != null && !authority.isEmpty() && documentUri && writeGranted &&
+            ownAuthorities != null && !ownAuthorities.contains(authority);
+    }
 }

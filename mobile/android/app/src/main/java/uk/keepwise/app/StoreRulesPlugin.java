@@ -33,10 +33,17 @@ import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.ActivityCallback;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.ProviderInfo;
 import android.database.Cursor;
+import android.os.Process;
 import android.provider.DocumentsContract;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -467,11 +474,11 @@ public class StoreRulesPlugin extends Plugin {
         if (result.getResultCode() != Activity.RESULT_OK || target == null) { call.reject("Save failed"); return; }
         // The next save waits until this write has finished.
         saving = call;
-        ContentResolver resolver = getContext().getContentResolver();
+        Context context = getContext().getApplicationContext();
         fileWriter.execute(() -> {
             String base64 = call.getString("base64");
             call.getData().remove("base64");
-            boolean done = writeNewDocument(resolver, target, base64);
+            boolean done = writeNewDocument(context, target, base64);
             getActivity().runOnUiThread(() -> {
                 if (saving == call) saving = null;
                 if (done) {
@@ -490,7 +497,21 @@ public class StoreRulesPlugin extends Plugin {
      * picker can hand back an existing file). Opened with "w", never "wt". On a failed write the provider is told
      * (closeWithError, where it supports it) and the call fails; nothing is deleted. Worker thread only.
      */
-    private static boolean writeNewDocument(ContentResolver resolver, Uri target, String base64) {
+    private static boolean writeNewDocument(Context context, Uri target, String base64) {
+        // J08-2: only a content:// document that the picker granted this app write access to, and never one of the
+        // app's own providers (where the app's own access would apply).
+        boolean document;
+        try {
+            document = DocumentsContract.isDocumentUri(context, target);
+        } catch (RuntimeException e) {
+            document = false;
+        }
+        boolean granted = context.checkUriPermission(target, Process.myPid(), Process.myUid(),
+            Intent.FLAG_GRANT_WRITE_URI_PERMISSION) == PackageManager.PERMISSION_GRANTED;
+        if (!StoreRules.isSaveTarget(target.getScheme(), target.getAuthority(), document, granted, ownAuthorities(context))) {
+            return false;
+        }
+        ContentResolver resolver = context.getContentResolver();
         if (!StoreRules.isFreshDocument(documentSize(resolver, target))) return false;
         byte[] bytes;
         try {
@@ -521,6 +542,22 @@ public class StoreRulesPlugin extends Plugin {
             written = false;
         }
         return written;
+    }
+
+    /** The authorities of this app's own content providers, or null if they can't be read. */
+    private static Set<String> ownAuthorities(Context context) {
+        try {
+            PackageInfo info = context.getPackageManager().getPackageInfo(context.getPackageName(), PackageManager.GET_PROVIDERS);
+            Set<String> authorities = new HashSet<>();
+            if (info.providers != null) {
+                for (ProviderInfo provider : info.providers) {
+                    if (provider.authority != null) authorities.addAll(Arrays.asList(provider.authority.split(";")));
+                }
+            }
+            return authorities;
+        } catch (PackageManager.NameNotFoundException | RuntimeException e) {
+            return null;
+        }
     }
 
     /** The document's size in bytes, or null if the provider doesn't say. */

@@ -159,4 +159,23 @@ public class StoreRulesTest {
         // A provider that won't say how big the file is: not known to be new, so not written.
         assertFalse(StoreRules.isFreshDocument(null));
     }
+
+    @Test
+    public void savesOnlyToAGrantedDocumentFromAnotherApp() {
+        java.util.Set<String> own = new java.util.HashSet<>(java.util.Arrays.asList("uk.keepwise.app.fileprovider"));
+        String downloads = "com.android.providers.downloads.documents";
+        assertTrue(StoreRules.isSaveTarget("content", downloads, true, true, own));
+        // Not content://, not a document, no write grant, or no provider named.
+        assertFalse(StoreRules.isSaveTarget("file", "", true, true, own));
+        assertFalse(StoreRules.isSaveTarget("file", null, true, true, own));
+        assertFalse(StoreRules.isSaveTarget("CONTENT", downloads, true, true, own));
+        assertFalse(StoreRules.isSaveTarget(null, downloads, true, true, own));
+        assertFalse(StoreRules.isSaveTarget("content", downloads, false, true, own));
+        assertFalse(StoreRules.isSaveTarget("content", downloads, true, false, own));
+        assertFalse(StoreRules.isSaveTarget("content", "", true, true, own));
+        // The app's own provider: its own access would apply, whatever the picker said.
+        assertFalse(StoreRules.isSaveTarget("content", "uk.keepwise.app.fileprovider", true, true, own));
+        // Can't tell which providers are the app's own: refuse.
+        assertFalse(StoreRules.isSaveTarget("content", downloads, true, true, null));
+    }
 }
