@@ -51665,6 +51665,54 @@
       "withdrawWhen": "The course, the shared safety words or the source changes."
     },
     {
+      "id": "CLM-415-097",
+      "wording": "Family tech agreements",
+      "sources": [
+        "lib/member/sources.ts"
+      ],
+      "surfaces": [
+        "/library/courses/screen-routines"
+      ],
+      "kind": "boundary",
+      "evidence": "Title of the source at https://esafety.gov.au/parents/resources/family-tech-agreement, checked on 27 December 2026. Added because it says to review an agreement regularly.",
+      "scope": "Source link under a member course. It names the page and claims nothing more.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The page changes its title, moves or is withdrawn."
+    },
+    {
+      "id": "CLM-415-098",
+      "wording": "Fake news, hoaxes and misinformation",
+      "sources": [
+        "lib/member/sources.ts"
+      ],
+      "surfaces": [
+        "/library/courses/scams-deepfakes-and-persuasive-content"
+      ],
+      "kind": "boundary",
+      "evidence": "Title of the source at https://www.nspcc.org.uk/keeping-children-safe/online-safety/inappropriate-explicit-content/fake-news/, checked on 27 December 2026. Added because it says to check before sharing.",
+      "scope": "Source link under a member course. It names the page and claims nothing more.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The page changes its title, moves or is withdrawn."
+    },
+    {
+      "id": "CLM-415-099",
+      "wording": "Choose a reminder everyone involved can use, such as a charging place, a spoken reminder or an agreed signal.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/screen-routines"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces a line in the prepared course after the outside check of 26 December 2026 (B25 J04-18, in its own words).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
       "id": "CLM-415-090",
       "wording": "Mute the chat, and keep the calls you need switched on. In WhatsApp, an @all message can still alert someone who has muted the group, so look for @all in the notification settings and mute that too if you need to. Check whether group calls can still ring. Try it before a school night.",
       "sources": [

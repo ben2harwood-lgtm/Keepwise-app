@@ -29,6 +29,8 @@ export const FIXES: readonly Fix[] = [
   { course: "group-chats-and-messaging", lesson: 2, part: "do", old: "Agree one adult response, such as “Show me what you want help with and we’ll work out what you need.”",
     now: "Agree one adult response, such as “Thanks for telling me. Tell me what happened. You don’t need to show me anything. We’ll work out what to do together.”" },
   { course: "screen-routines", lesson: 0, part: "understand", old: "A routine works better when you name the part of the day you want to improve.", now: "Name one part of the day you want to improve." },
+  { course: "screen-routines", lesson: 1, part: "understand", old: "A shared charging place or an agreed end-of-game signal gives a cue that everyone can see.",
+    now: "Choose a reminder everyone involved can use, such as a charging place, a spoken reminder or an agreed signal." },
   { course: "social-media-and-online-pressure", lesson: 0, part: "understand", old: "Knowing the reason makes it easier to find a suitable way to meet it.",
     now: "Find out the reason first, then look for a way to meet it." },
   { course: "social-media-and-online-pressure", lesson: 0, part: "do", old: "Use the provider’s current terms and help to find the account rules that apply to your situation.",

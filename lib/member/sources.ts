@@ -56,6 +56,8 @@ const addedPages: Record<string, Page[]> = {
   "screen-routines": [
     { title: "Balancing Screen Time", publisher: "Welsh Government",
       url: "https://www.gov.wales/parenting-give-it-time/balancing-screen-time" },
+    { title: "Family tech agreements", publisher: "eSafety Commissioner, Australia",
+      url: "https://esafety.gov.au/parents/resources/family-tech-agreement" },
     { title: "Association Between Portable Screen-Based Media Device Access or Use and Sleep Outcomes: A Systematic Review and Meta-analysis", publisher: "JAMA Pediatrics, 2016",
       url: "https://pubmed.ncbi.nlm.nih.gov/27802500/" },
   ],
@@ -82,6 +84,7 @@ const addedPages: Record<string, Page[]> = {
       url: "https://stopthinkfraud.campaign.gov.uk/how-to-spot-fraud/how-to-spot-phone-fraud" },
     { title: "Misinformation", publisher: "Hwb, Welsh Government", date: "2025-11-26",
       url: "https://hwb.gov.wales/keeping-safe-online/parents-and-carers/topics/misinformation/" },
+    nspcc("Fake news, hoaxes and misinformation", "inappropriate-explicit-content/fake-news"),
   ],
   "conversations-without-the-lecture": [
     { title: "How to talk about being safe online", publisher: "Kids Online Safety, UK Government",
