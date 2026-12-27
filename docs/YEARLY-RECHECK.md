@@ -13,22 +13,32 @@ new is stored about the household. A missed year gives one fuller check-in, not 
 
 ## What it adds
 
-The four usual steps, then: look over the whole plan; check each child's phone again (only with a child's phone on the
+The card has its own words once the group opens, for the usual check-in too: 999 and what to do if someone tells you something
+worrying come before the steps, nobody has to show messages, and the calendar line says who may see the entry. A guide the
+correction log has withdrawn is never linked. The four usual steps, then: look over the whole plan; check each child's phone again (only with a child's phone on the
 map); talk about the family agreement again (only with a child). Links show only for pages this release serves. A child's change of
 age group or a new phone needs nothing here: step 1 already asks, and the plan follows the map.
 
 ## Finishing, and age groups on their own
 
-"We've done our check-in" always finishes it, answered or not, and takes the adult to the top of the card, where it says so.
+"Finish check-in" asks first when a step isn't ticked. Then it finishes, age groups answered or not, and takes the adult to the top of the card, where it says so.
 A child's age group that still needs an answer is then a question on the closed card, on Today and, when nothing else is left, under This week. It no longer opens the
 whole check-in. When a check-in is due, the dashboard card says so instead of showing a past date.
+
+The date it leads to is read from the plan, so a change in another tab is never shown out of date.
+
+An edit on the household page replaces the whole map. `save` in `components/household/HouseholdApp.tsx` therefore refuses one
+made from an older copy (`stillStored` in `lib/household/store.ts`), shows the latest plan and saves nothing. This covers every
+edit there, and works whether or not the group is open.
 
 ## Ticks
 
 Every check-in then has a tick on each step, so a parent can open a link and come back. Kept in this browser only
 (`lib/household/check-in-ticks.ts`, key `member:check-in:v1`): which steps are ticked, whether the steps are open, the day of
 the check-in was started and the day of the check-in before. Removed when the check-in is finished or the adult signs out, and
-once there is no map in this browser. Ticks more than 30 days old are ignored. They are not part of the shared plan.
+once there is no map in this browser. Ticks 30 days old, damaged or from a finished check-in are deleted the next
+time the household page reads them, and "Clear my ticks" removes them at any time. A tick the browser won't save stays on the
+page, with a warning beside it, until a save works. If ticks can't be cleared the page says so and offers to try again. They are not part of the shared plan.
 
 ## Email
 

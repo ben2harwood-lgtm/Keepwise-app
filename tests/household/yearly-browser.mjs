@@ -15,11 +15,13 @@ const { outputFiles } = await build({
   stdin: { resolveDir: process.cwd(), loader: "tsx", contents: `
     import React from "react";
     import { createRoot } from "react-dom/client";
+    import { beginSignOut } from "./lib/household/browser-privacy";
     import { BrowserGate } from "./components/household/BrowserBoundary";
     import { HouseholdApp } from "./components/household/HouseholdApp";
     import { HouseholdGlance } from "./components/household/HouseholdGlance";
     import { startMap, tagEveryone, splitHousehold, updatePerson } from "./lib/household/state";
     const baseSchema = { lessonKeys: [], tools: [], practice: [], phoneStepKeys: [] };
+    window.beginSignOut = beginSignOut;
     window.seed = (done = ["2027-04-04","2027-07-04","2027-10-03"]) => {
       const map = tagEveryone(splitHousehold({...updatePerson(startMap({adults:["partner"],children:["11-12"],older:[]}, "2027-01-03"), "p3", {devices:["iphone"]}),
         checkIns: done})[0]);
@@ -45,7 +47,7 @@ try {
     const errors = [];
     page.on("pageerror", e => errors.push(e.message));
     let adult = "a";
-    await page.exposeFunction("testSession", () => ({ owner: adult, backup: btoa(adult.repeat(32)), expires: Date.parse("2028-06-01") }));
+    await page.exposeFunction("testSession", () => adult === null ? null : ({ owner: adult, backup: btoa(adult.repeat(32)), expires: Date.parse("2028-06-01") }));
     await page.clock.install({ time: new Date("2028-01-02T18:00:00Z") });
     await page.route("**/*", route => {
       const file = "public" + new URL(route.request().url()).pathname;
@@ -70,14 +72,14 @@ try {
     await fits();
     // Keyboard and touch: every tick is at least 44px tall and works with the space bar.
     for (const label of await card.locator("label").all()) assert.ok((await label.boundingBox()).height >= 44);
-    await card.getByRole("checkbox", { name: "Done: What’s changed?" }).focus();
+    await card.getByRole("checkbox", { name: "Reviewed: What’s changed?" }).focus();
     await page.keyboard.press("Space");
-    await card.getByRole("checkbox", { name: "Done: Check each child’s phone again" }).check();
+    await card.getByRole("checkbox", { name: "Reviewed: Review phone settings with each child who has a phone" }).check();
     await picture("yearly", card);
     // Follow a link and come back: the place is kept.
     await card.getByRole("link", { name: "Open the phone steps" }).click();
     await page.waitForURL("**/library/first-phone");
-    await page.goto(origin + "/library/household#check-in");
+    await page.goBack();
     await card.getByRole("checkbox").first().waitFor();
     await page.waitForFunction(() => document.querySelectorAll("section[aria-labelledby=check-in] input:checked").length === 2);
     const kept = JSON.parse(await page.evaluate(k => localStorage.getItem(k), TICKS));
@@ -85,7 +87,50 @@ try {
     assert.doesNotMatch(await page.evaluate(() => localStorage.getItem("member:slices:v2")), /"changed"|"phones"/);
     // Finishing with the age group unanswered still finishes, and says so on screen with the focus there.
     const before = await page.evaluate(() => localStorage.getItem("member:slices:v2"));
-    await card.getByRole("button", { name: "We’ve done our check-in" }).click();
+    const stored = () => page.evaluate(() => localStorage.getItem("member:slices:v2"));
+    // Not everything is ticked, so it asks first, and going back changes nothing.
+    const finish = async () => { await card.getByRole("button", { name: "Finish check-in" }).click(); await card.getByRole("button", { name: "Finish anyway" }).click(); };
+    await card.getByRole("button", { name: "Finish check-in" }).click();
+    await page.waitForFunction(() => document.activeElement?.id === "check-in-confirm");
+    await picture("confirm", card); await fits();
+    await card.getByRole("button", { name: "Keep going" }).click();
+    await page.waitForFunction(() => document.activeElement?.id === "check-in-finish");
+    assert.equal(await stored(), before);
+    assert.equal(await card.locator("input:checked").count(), 2);
+    // This browser stops saving for one tick, then saves again: neither tick is lost.
+    await page.evaluate(k => { const set = Storage.prototype.setItem; window.full = true;
+      Storage.prototype.setItem = function (key, value) { if (window.full && key === k) throw new Error("full"); return set.call(this, key, value); }; }, TICKS);
+    await card.getByRole("checkbox", { name: /One practice round/ }).check();
+    const warning = card.getByText("This change hasn’t been saved. Keep this page open and try again.");
+    await warning.waitFor(); await fits(); await picture("unsaved", card);
+    await card.getByRole("checkbox", { name: /Look over your whole plan/ }).check();
+    assert.equal(await warning.count(), 2);
+    await page.evaluate(() => { window.full = false; });
+    await card.getByRole("checkbox", { name: /Talk about using AI/ }).check();
+    await warning.first().waitFor({ state: "detached" });
+    assert.equal(JSON.parse(await page.evaluate(k => localStorage.getItem(k), TICKS)).done.length, 5);
+    await card.getByRole("button", { name: "Clear my ticks" }).click();
+    assert.equal(await page.evaluate(k => localStorage.getItem(k), TICKS), null);
+    assert.equal(await card.locator("input:checked").count(), 0);
+    await card.getByRole("checkbox").first().check();
+    // Another window has changed the plan and this page hasn't heard yet: nothing is overwritten, and the latest one shows.
+    const newer = before.replace('"iphone"', '"ipad"');
+    assert.notEqual(newer, before);
+    await page.evaluate(v => localStorage.setItem("member:slices:v2", v), newer);
+    await finish();
+    await card.getByText("Your check-in wasn’t recorded. Check the latest plan before you try again.").waitFor();
+    await page.getByText("because your household plan changed in another window").waitFor();
+    assert.equal(await stored(), newer);
+    await page.waitForFunction(() => document.querySelectorAll("section[aria-labelledby=check-in] input[type=checkbox]").length === 6);
+    await page.evaluate(v => { localStorage.setItem("member:slices:v2", v); window.dispatchEvent(new StorageEvent("storage", { key: "member:slices:v2" })); }, before);
+    // The ticks can't be cleared: the check-in still counts, and the page says which part failed.
+    await page.evaluate(k => { const remove = Storage.prototype.removeItem; window.stuck = true;
+      Storage.prototype.removeItem = function (key) { if (window.stuck && key === k) throw new Error("stuck"); return remove.call(this, key); }; }, TICKS);
+    await finish();
+    await card.getByText("Your check-in was recorded, but we couldn’t clear its ticks from this browser. Try clearing them again.").waitFor();
+    await page.evaluate(() => { window.stuck = false; });
+    await card.getByRole("button", { name: "Clear my ticks" }).click();
+    await page.waitForFunction(k => localStorage.getItem(k) === null, TICKS);
     const recorded = card.getByText(/^Check-in recorded\./);
     await recorded.waitFor();
     await page.waitForFunction(() => document.activeElement?.id === "check-in");
@@ -99,7 +144,7 @@ try {
     // The child's age group is asked in the same visit.
     await card.getByRole("button", { name: "Yes, still right" }).click();
     await card.getByRole("button", { name: "Yes, still right" }).waitFor({ state: "detached" });
-    await card.getByRole("button", { name: "We’ve done our check-in" }).click();
+    await finish();
     await card.getByText(/The next one is on/).waitFor();
     assert.equal(await page.evaluate(k => localStorage.getItem(k), TICKS), null);
     assert.equal(await card.getByRole("checkbox").count(), 0);
@@ -113,8 +158,8 @@ try {
     await page.evaluate(() => window.seed(["2027-04-04","2027-07-04"]));
     await page.clock.setFixedTime(new Date("2027-10-03T18:00:00Z"));
     await page.goto(origin + "/library/household#check-in");
-    await card.getByRole("button", { name: "We’ve done our check-in" }).click();
-    await card.getByText("Check-in recorded. The next one is on 2 January 2028. It’s the yearly one, so allow about half an hour.").waitFor();
+    await finish();
+    await card.getByText("Check-in recorded. The next one is on 2 January 2028. It’s the longer yearly one. You can do it in stages.").waitFor();
     assert.equal(await page.locator("#check-in").textContent(), "Family check-in");
     await page.clock.setFixedTime(new Date("2028-01-03T18:00:00Z"));
     await page.evaluate(() => window.seed(["2027-04-04","2027-07-04","2027-10-03","2028-01-02"]));
@@ -145,7 +190,15 @@ try {
     await page.evaluate(() => { localStorage.removeItem("member:slices:v2"); window.dispatchEvent(new StorageEvent("storage", { key: "member:slices:v2" })); });
     await ticksGone();
     await tickAgain();
-    // Another adult signing in on this browser finds no ticks.
+    // Signing out takes them too, and so does another adult signing in on this browser.
+    await page.evaluate(() => window.beginSignOut());
+    adult = null;
+    await page.reload();
+    await ticksGone();
+    adult = "a";
+    await page.reload();
+    await page.waitForFunction(() => !!window.seed && localStorage.getItem("keepwise:member-owner:v1") !== null);
+    await tickAgain();
     adult = "b";
     await page.reload();
     await page.waitForFunction(k => localStorage.getItem(k) === null, TICKS);

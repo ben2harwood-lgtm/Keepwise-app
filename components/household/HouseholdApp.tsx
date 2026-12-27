@@ -7,12 +7,14 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { sliceReaders } from "../../features/_shell/generated-state";
 import { householdDisplay, useLocalDay } from "./display";
-import { useMember } from "../../lib/member/browser";
+import { MEMBER_CHANGE_EVENT, useMember } from "../../lib/member/browser";
 import type { MemberSchema } from "../../lib/member/types";
 import { OUTSIDE_VIEWER, SLICE, isPersonId, type HouseholdMap, type Person, type PersonId } from "../../lib/household/state";
 import { RELATIONS } from "../../lib/household/catalogue";
 import { saveTicks } from "../../lib/household/check-in-ticks";
-import { storeHousehold } from "../../lib/household/store";
+import { approved } from "../../lib/household/copy";
+import { stillStored, storeHousehold } from "../../lib/household/store";
+import { YEARLY } from "../../lib/household/yearly-copy";
 import { markClearedHere, recheckSharing, retryLeave, setViewer, sharingHint, stopSharing, type StopResult } from "../../lib/sync/client";
 import { useSharingHere } from "../../lib/sync/viewer";
 import { FirstPhoneStart } from "./FirstPhoneStart";
@@ -65,7 +67,8 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
   }
   // Check-in ticks go with the map, however it was removed (here, "Clear everything" below, or the Sharing page).
   const noMap = member.ready && !member.readError && !(member.state.version === 2 && member.state.slices[SLICE] !== undefined);
-  useEffect(() => { if (noMap) saveTicks(null); }, [noMap]);
+  const [ticksLeft, setTicksLeft] = useState(false);
+  useEffect(() => { setTicksLeft(noMap && !saveTicks(null)); }, [noMap]);
   const [cleared, setCleared] = useState<string | null>(null);
   // A browser that stopped sharing but couldn't tell the household (offline): its id, to try again.
   const [unlisted, setUnlisted] = useState<string | null>(null);
@@ -79,13 +82,22 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
       return false;
     }
     setCleared(null);
-    return update((member) => {
+    let stale = false;
+    const saved = update((member) => {
       if (member.version !== 2) return member;
+      // Another tab or adult has changed the plan since this page last read it: show the latest one instead.
+      if (display.view === "map" && next && !stillStored(member.slices, display.map)) {
+        stale = true;
+        window.dispatchEvent(new Event(MEMBER_CHANGE_EVENT));
+        throw new Error("Household changed elsewhere");
+      }
       // Another tab may have created the map since the first-run preview was shown.
       if (display.view !== "map" && next && member.slices[SLICE] !== undefined) throw new Error("Household already started");
       const slices = storeHousehold(member.slices, next);
       return { ...member, slices };
     });
+    if (stale && approved("yearly-check-in")) setCleared(YEARLY.changedElsewhere);
+    return saved;
   }
 
   /**
@@ -198,6 +210,8 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
         : unknownHere ? "Saved in this browser. We can’t confirm yet whether this browser shares the household plan, so this change may be sent to the other adults."
         : message)}
     </p>
+    {ticksLeft && approved("yearly-check-in") && <p role="alert" className={styles.small}>{YEARLY.notCleared}{" "}
+      <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => setTicksLeft(!saveTicks(null))}>{YEARLY.clear}</button></p>}
     {unlisted && <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => { void retry(); }}>Try again to take this browser off the list</button>}
   </div>;
 }

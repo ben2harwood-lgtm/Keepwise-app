@@ -44958,20 +44958,21 @@
         "/library/household"
       ],
       "kind": "boundary",
-      "evidence": "lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts and tests/household/yearly-check-in.test.tsx.",
+      "evidence": "components/household/CheckIn.tsx, lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts, features/calendar-reminders/logic.ts, tests/household/yearly-check-in.test.tsx and tests/household/yearly-browser.mjs.",
       "scope": "Member dashboard and household page. Fixed words and local plan dates only.",
       "owner": "KW-352/yearly-check-in",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
-        "About 30 min · Everyone",
+        "Longer check-in · Do it in stages",
         "Time for your yearly family check-in",
-        "Done"
+        "Reviewed",
+        "Start a shorter check-in today"
       ]
     },
     {
       "id": "CLM-416-002",
-      "wording": "It’s the yearly one, so allow about half an hour.",
+      "wording": "It’s the longer yearly one. You can do it in stages.",
       "sources": [
         "lib/household/yearly-copy.ts"
       ],
@@ -44980,7 +44981,7 @@
         "/library/household"
       ],
       "kind": "boundary",
-      "evidence": "lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts and tests/household/yearly-check-in.test.tsx.",
+      "evidence": "components/household/CheckIn.tsx, lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts, features/calendar-reminders/logic.ts, tests/household/yearly-check-in.test.tsx and tests/household/yearly-browser.mjs.",
       "scope": "Member dashboard and household page. Fixed words and local plan dates only.",
       "owner": "KW-352/yearly-check-in",
       "status": "pending-ben",
@@ -44989,7 +44990,7 @@
     },
     {
       "id": "CLM-416-003",
-      "wording": "Once a year your check-in is a fuller one. Allow about half an hour, ideally together.",
+      "wording": "Around once a year, we add a few extra steps. Start with what matters most. Check phones separately if you need more time.",
       "sources": [
         "lib/household/yearly-copy.ts"
       ],
@@ -44998,7 +44999,7 @@
         "/library/household"
       ],
       "kind": "boundary",
-      "evidence": "lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts and tests/household/yearly-check-in.test.tsx.",
+      "evidence": "components/household/CheckIn.tsx, lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts, features/calendar-reminders/logic.ts, tests/household/yearly-check-in.test.tsx and tests/household/yearly-browser.mjs.",
       "scope": "Member dashboard and household page. Fixed words and local plan dates only.",
       "owner": "KW-352/yearly-check-in",
       "status": "pending-ben",
@@ -45007,7 +45008,7 @@
     },
     {
       "id": "CLM-416-004",
-      "wording": "Tick each step as you go. Your ticks stay in this browser, so you can stop and come back.",
+      "wording": "You can tick each step once you’ve looked at it. This browser can remember your ticks for up to 30 days from when you start. Anyone using your signed-in browser could see them. Your browser may clear them sooner.",
       "sources": [
         "lib/household/yearly-copy.ts"
       ],
@@ -45016,16 +45017,18 @@
         "/library/household"
       ],
       "kind": "privacy",
-      "evidence": "lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts and tests/household/yearly-check-in.test.tsx.",
+      "evidence": "components/household/CheckIn.tsx, lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts, features/calendar-reminders/logic.ts, tests/household/yearly-check-in.test.tsx and tests/household/yearly-browser.mjs.",
       "scope": "Member dashboard and household page. Fixed words and local plan dates only.",
       "owner": "KW-352/yearly-check-in",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
-      "fixedParts": []
+      "fixedParts": [
+        "Clear my ticks"
+      ]
     },
     {
       "id": "CLM-416-005",
-      "wording": "This browser couldn’t save your ticks, so they may be gone when you come back.",
+      "wording": "This change hasn’t been saved. Keep this page open and try again.",
       "sources": [
         "lib/household/yearly-copy.ts"
       ],
@@ -45034,12 +45037,14 @@
         "/library/household"
       ],
       "kind": "privacy",
-      "evidence": "lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts and tests/household/yearly-check-in.test.tsx.",
+      "evidence": "components/household/CheckIn.tsx, lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts, features/calendar-reminders/logic.ts, tests/household/yearly-check-in.test.tsx and tests/household/yearly-browser.mjs.",
       "scope": "Member dashboard and household page. Fixed words and local plan dates only.",
       "owner": "KW-352/yearly-check-in",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
-      "fixedParts": []
+      "fixedParts": [
+        "Try saving again"
+      ]
     },
     {
       "id": "CLM-416-006",
@@ -45052,7 +45057,7 @@
         "/library/household"
       ],
       "kind": "boundary",
-      "evidence": "lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts and tests/household/yearly-check-in.test.tsx.",
+      "evidence": "components/household/CheckIn.tsx, lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts, features/calendar-reminders/logic.ts, tests/household/yearly-check-in.test.tsx and tests/household/yearly-browser.mjs.",
       "scope": "Member dashboard and household page. Fixed words and local plan dates only.",
       "owner": "KW-352/yearly-check-in",
       "status": "pending-ben",
@@ -45064,7 +45069,7 @@
     },
     {
       "id": "CLM-416-007",
-      "wording": "Phones and apps change in a year. Go through the phone steps again on each one.",
+      "wording": "Phones and apps change. Check the settings together on phones you’re responsible for. Leave this for later if it isn’t safe or you need another adult’s agreement.",
       "sources": [
         "lib/household/yearly-copy.ts"
       ],
@@ -45073,19 +45078,19 @@
         "/library/household"
       ],
       "kind": "boundary",
-      "evidence": "lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts and tests/household/yearly-check-in.test.tsx.",
+      "evidence": "components/household/CheckIn.tsx, lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts, features/calendar-reminders/logic.ts, tests/household/yearly-check-in.test.tsx and tests/household/yearly-browser.mjs.",
       "scope": "Member dashboard and household page. Fixed words and local plan dates only.",
       "owner": "KW-352/yearly-check-in",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
-        "Check each child’s phone again",
+        "Review phone settings with each child who has a phone",
         "Open the phone steps"
       ]
     },
     {
       "id": "CLM-416-008",
-      "wording": "Does it still fit? If not, make a new one together.",
+      "wording": "If you have an agreement, what still works? Agree any changes together where it’s safe to do so. Different homes can have different rules.",
       "sources": [
         "lib/household/yearly-copy.ts"
       ],
@@ -45094,13 +45099,13 @@
         "/library/household"
       ],
       "kind": "boundary",
-      "evidence": "lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts and tests/household/yearly-check-in.test.tsx.",
+      "evidence": "components/household/CheckIn.tsx, lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts, features/calendar-reminders/logic.ts, tests/household/yearly-check-in.test.tsx and tests/household/yearly-browser.mjs.",
       "scope": "Member dashboard and household page. Fixed words and local plan dates only.",
       "owner": "KW-352/yearly-check-in",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
-        "Talk about your family agreement again",
+        "Review or make a family agreement",
         "Open the agreement maker"
       ]
     },
@@ -45115,13 +45120,220 @@
         "/library/household"
       ],
       "kind": "boundary",
-      "evidence": "lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts and tests/household/yearly-check-in.test.tsx.",
+      "evidence": "components/household/CheckIn.tsx, lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts, features/calendar-reminders/logic.ts, tests/household/yearly-check-in.test.tsx and tests/household/yearly-browser.mjs.",
       "scope": "Member dashboard and household page. Fixed words and local plan dates only.",
       "owner": "KW-352/yearly-check-in",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
       "fixedParts": [
-        "About 1 min"
+        "One age-group question"
+      ]
+    },
+    {
+      "id": "CLM-416-010",
+      "wording": "Allow about 15 minutes for the conversation. Some checks take longer and can be done another day.",
+      "sources": [
+        "lib/household/yearly-copy.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/CheckIn.tsx, lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts, features/calendar-reminders/logic.ts, tests/household/yearly-check-in.test.tsx and tests/household/yearly-browser.mjs.",
+      "scope": "Member dashboard and household page. Fixed words and local plan dates only.",
+      "owner": "KW-352/yearly-check-in",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "You can do this on your own, skip a step or come back later.",
+        "Finishing today will change your next check-in date."
+      ]
+    },
+    {
+      "id": "CLM-416-011",
+      "wording": "If someone tells you something worrying, stop the check-in and listen. Tell them it isn’t their fault.",
+      "sources": [
+        "lib/household/yearly-copy.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/CheckIn.tsx, lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts, features/calendar-reminders/logic.ts, tests/household/yearly-check-in.test.tsx and tests/household/yearly-browser.mjs.",
+      "scope": "Safeguarding line on the household page's check-in. Needs Ben's own sign-off after the outside check.",
+      "owner": "KW-352/yearly-check-in",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Get help now"
+      ]
+    },
+    {
+      "id": "CLM-416-012",
+      "wording": "Your check-in was recorded, but we couldn’t clear its ticks from this browser. Try clearing them again.",
+      "sources": [
+        "lib/household/yearly-copy.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "components/household/CheckIn.tsx, lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts, features/calendar-reminders/logic.ts, tests/household/yearly-check-in.test.tsx and tests/household/yearly-browser.mjs.",
+      "scope": "Member dashboard and household page. Fixed words and local plan dates only.",
+      "owner": "KW-352/yearly-check-in",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "We couldn’t clear your ticks from this browser. Try clearing them again."
+      ]
+    },
+    {
+      "id": "CLM-416-013",
+      "wording": "Some steps aren’t ticked. Finish anyway? Your ticks will be cleared.",
+      "sources": [
+        "lib/household/yearly-copy.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/CheckIn.tsx, lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts, features/calendar-reminders/logic.ts, tests/household/yearly-check-in.test.tsx and tests/household/yearly-browser.mjs.",
+      "scope": "Member dashboard and household page. Fixed words and local plan dates only.",
+      "owner": "KW-352/yearly-check-in",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Finish check-in",
+        "Keep going",
+        "Finish anyway"
+      ]
+    },
+    {
+      "id": "CLM-416-014",
+      "wording": "Your check-in wasn’t recorded. Check the latest plan before you try again.",
+      "sources": [
+        "lib/household/yearly-copy.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/CheckIn.tsx, lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts, features/calendar-reminders/logic.ts, tests/household/yearly-check-in.test.tsx and tests/household/yearly-browser.mjs.",
+      "scope": "Member dashboard and household page. Fixed words and local plan dates only.",
+      "owner": "KW-352/yearly-check-in",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Your other plan tasks haven’t changed."
+      ]
+    },
+    {
+      "id": "CLM-416-015",
+      "wording": "This change wasn’t saved, because your household plan changed in another window. Check the latest plan, then make the change again.",
+      "sources": [
+        "lib/household/yearly-copy.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/CheckIn.tsx, lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts, features/calendar-reminders/logic.ts, tests/household/yearly-check-in.test.tsx and tests/household/yearly-browser.mjs.",
+      "scope": "Member dashboard and household page. Fixed words and local plan dates only.",
+      "owner": "KW-352/yearly-check-in",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": []
+    },
+    {
+      "id": "CLM-416-016",
+      "wording": "Nothing needs another look today. Go on to the next step.",
+      "sources": [
+        "lib/household/yearly-copy.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/CheckIn.tsx, lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts, features/calendar-reminders/logic.ts, tests/household/yearly-check-in.test.tsx and tests/household/yearly-browser.mjs.",
+      "scope": "Member dashboard and household page. Fixed words and local plan dates only.",
+      "owner": "KW-352/yearly-check-in",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "This guide is being checked. Leave this step for now."
+      ]
+    },
+    {
+      "id": "CLM-416-017",
+      "wording": "Do you have a new phone, console, app or AI tool? Has anyone joined or left your household? Update the map first, and your plan will change to match.",
+      "sources": [
+        "lib/household/yearly-copy.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/CheckIn.tsx, lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts, features/calendar-reminders/logic.ts, tests/household/yearly-check-in.test.tsx and tests/household/yearly-browser.mjs.",
+      "scope": "Member dashboard and household page. Fixed words and local plan dates only.",
+      "owner": "KW-352/yearly-check-in",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": []
+    },
+    {
+      "id": "CLM-416-018",
+      "wording": "Take one made-up example and talk about what you’d keep private. Skip this if it doesn’t apply.",
+      "sources": [
+        "lib/household/yearly-copy.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/CheckIn.tsx, lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts, features/calendar-reminders/logic.ts, tests/household/yearly-check-in.test.tsx and tests/household/yearly-browser.mjs.",
+      "scope": "Member dashboard and household page. Fixed words and local plan dates only.",
+      "owner": "KW-352/yearly-check-in",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Talk about using AI"
+      ]
+    },
+    {
+      "id": "CLM-416-019",
+      "wording": "Nobody has to show private messages or explain what they typed. Anyone can skip a question, or talk to another adult they trust.",
+      "sources": [
+        "lib/household/yearly-copy.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "components/household/CheckIn.tsx, lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts, features/calendar-reminders/logic.ts, tests/household/yearly-check-in.test.tsx and tests/household/yearly-browser.mjs.",
+      "scope": "Safeguarding line on the household page's check-in. Needs Ben's own sign-off after the outside check.",
+      "owner": "KW-352/yearly-check-in",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": []
+    },
+    {
+      "id": "CLM-416-020",
+      "wording": "The calendar reminder is a file called household-reminder.ics. Open it to add the date. Anyone who can see that calendar may see “Household review”. If you added an earlier date, remove it yourself.",
+      "sources": [
+        "lib/household/yearly-copy.ts"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "components/household/CheckIn.tsx, lib/household/plan.ts yearlyCheckIn, lib/household/check-in-ticks.ts, features/calendar-reminders/logic.ts, tests/household/yearly-check-in.test.tsx and tests/household/yearly-browser.mjs.",
+      "scope": "Member dashboard and household page. Fixed words and local plan dates only.",
+      "owner": "KW-352/yearly-check-in",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off.",
+      "fixedParts": [
+        "Save a calendar reminder",
+        "Open the calendar file to add the date."
       ]
     },
     {

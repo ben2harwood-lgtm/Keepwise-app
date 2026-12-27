@@ -2,7 +2,8 @@
 /**
  * The steps ticked in the family check-in that's under way, so opening a link and coming back keeps your place.
  * Kept in this browser only: step names, whether the steps are open, the day it was started and the last check-in's
- * day. Never sent, and not part of the shared plan. Finishing the check-in removes it. The "member:" start matters:
+ * day. Never sent, and not part of the shared plan. Finishing the check-in removes it, and so does reading it once it
+ * is too old, damaged or from a check-in that has since been finished. The "member:" start matters:
  * sign-out and a change of adult clear those keys (lib/household/browser-privacy.ts).
  */
 import { boolean, oneOf, readRecord, uniqueTextList, validDay } from "../../contracts/primitives";
@@ -22,20 +23,42 @@ export function startTicks(map: Pick<HouseholdMap, "madeOn" | "checkIns">, today
   return { v: 1, since: sinceOf(map), day: today, open: true, done: [] };
 }
 
+const readShape = (value: unknown) => readRecord<Ticks>(value, {
+  v: (x: unknown) => x === 1, since: validDay, day: validDay, open: boolean, done: uniqueTextList(oneOf(STEPS), STEPS.length),
+});
+
 /** The saved ticks if they belong to this check-in, else null. */
 export function readTicks(value: unknown, map: Pick<HouseholdMap, "madeOn" | "checkIns">, today: string): Ticks | null {
-  const ticks = readRecord<Ticks>(value, {
-    v: (x: unknown) => x === 1, since: validDay, day: validDay, open: boolean, done: uniqueTextList(oneOf(STEPS), STEPS.length),
-  });
+  const ticks = readShape(value);
   return ticks && ticks.since === sinceOf(map) && ticks.day <= today && today < addDays(ticks.day, TICKS_DAYS) ? ticks : null;
+}
+
+function parsed(raw: string): unknown {
+  try { return JSON.parse(raw); } catch { return null; }
+}
+
+/** Nothing could use this record again. One from a newer check-in, saved by another tab, is kept. */
+function spent(value: unknown, map: Pick<HouseholdMap, "madeOn" | "checkIns">, today: string): boolean {
+  const ticks = readShape(value);
+  return !ticks || ticks.since < sinceOf(map) || ticks.day > today || today >= addDays(ticks.day, TICKS_DAYS);
 }
 
 export function loadTicks(map: Pick<HouseholdMap, "madeOn" | "checkIns">, today: string): Ticks | null {
   try {
     checkMember();
     const raw = window.localStorage.getItem(TICKS_KEY);
-    return raw === null ? null : readTicks(JSON.parse(raw), map, today);
+    if (raw === null) return null;
+    const value = parsed(raw);
+    const ticks = readTicks(value, map, today);
+    if (!ticks && spent(value, map, today)) window.localStorage.removeItem(TICKS_KEY);
+    return ticks;
   } catch { return null; }
+}
+
+/** The steps with these changes made: true ticks one, false unticks it. */
+export type Changes = Partial<Record<Step, boolean>>;
+export function withChanges(ticks: Ticks, changes: Changes): Ticks {
+  return { ...ticks, done: STEPS.filter(step => changes[step] ?? ticks.done.includes(step)) };
 }
 
 export function saveTicks(ticks: Ticks | null): boolean {
