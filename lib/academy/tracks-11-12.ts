@@ -114,7 +114,7 @@ export const AGES_11_12: Activity[] = [{
       "You didn’t share where you are just because a box asked. “No” is a full answer, also to family and friends.",
       "The rule: leave it off, unless you want to share and you’ve agreed it with a grown-up you trust. Even then, ask three things. Who sees it? For how long? How do I turn it off?",
       "If you can’t find all three answers, leave it off. Never share where you are with someone you only know online.",
-      "Has someone pushed you to share, or does someone checking on you worry you? Tell a grown-up you trust now. It can be a different one, like a teacher. If you’re afraid of the person, tell a grown-up before you change any settings.",
+      "Has someone pushed you to share, or does someone checking on you worry you? Tell a grown-up you trust now. It can be a different one, like a teacher. If you’re afraid of the person, don’t tell them. Tell a different grown-up you trust before you change any settings.",
     ] },
     { kind: "choice", title: "Nan and the bus", lead: "Your nan is meeting you off the bus. It’s a new route for you. She asks to see where you are on her phone until you get there. What do you do?", options: [
       ok("Say no thanks, and agree when you’ll text or call her", "Yes. You can say no, even to family. A text or a call can be enough. If the bus is late or the plan changes, call Nan or another grown-up you trust."),
@@ -134,7 +134,7 @@ export const AGES_11_12: Activity[] = [{
       hmm("Look for a way to pick who sees you", "It’s good to ask who can see you. But this game says all players can, and there’s no grown-up to check it with. What could you do in the park without it?"),
     ] },
     { kind: "say", title: "Teach it back", prompt: "Say it, point to it or think it. What are the three things to ask? You can use the made-up map game to show how. Then finish: “If an app or a friend asks where I am, then I ...”", example: ["Example: “If an app or a friend asks where I am, then I leave it off. I can always say no. If I want to share, I check with a grown-up I trust first. I ask who sees it, for how long, and how I turn it off.”"] },
-    end("check who can see you on a made-up phone.", ["Recall, aloud or in your head: what can you always say, and what are the three things to ask?", "Come back in a week and try the map game again. Your practice answers aren’t saved."]),
+    end("check who can see you on a made-up phone.", ["Recall, aloud or in your head: what can you always say, and what are the three things to ask?", "Come back in a week and try the map game question again. Your practice answers aren’t saved."]),
   ],
   mission: { title: "Location check", steps: [
     "Pick a day this week to do this with a grown-up you trust.",
@@ -175,7 +175,7 @@ export const AGES_11_12: Activity[] = [{
       { from: "Zed, your friend (made up)", text: "football at 3? need to know by 2 so i can book" },
     ], options: [
       no("Open the game, because its clock is running out", "A clock makes things feel big. Who set that clock? Now look at who is waiting for an answer."),
-      hmm("Leave them both until the cakes are done", "It’s good to stay with your cousin. But Zed needs an answer by 2. Will the cakes be done by then?"),
+      ok("Leave them both until the cakes are done", "Yes. You can stay with your cousin, and you don’t owe anyone a quick answer. Zed wants to book by 2, so you may miss this game. If you’d like to play, you could tell Zed before then."),
       no("Look at both, then see what else is new", "It’s easy for one look to turn into ten. Pick the one ping that needs you. Which is it?"),
       ok("Tell Zed yes or no, then turn off the game’s pings", "Yes. Zed needs an answer by 2, and “no” is fine. The game just wants you back, and it can wait."),
     ] },
@@ -262,7 +262,7 @@ export const AGES_11_12: Activity[] = [{
       ok("Ask your teacher to have a word with Leo about it", "Yes. Asking for help is a right answer too. Your teacher can talk to Leo, or help you tell him how you feel."),
     ] },
     { kind: "choice", title: "Moon Drums", lead: "Now you need a drum beat for a science video. It will go on the class page. Your grown-up is out. You find this on Jo P’s own music page. What do you do?", cards: [{ from: "Jo P’s page (made up)", text: "Moon Drums. I made this! Free to use in school videos. Please say it’s by Jo P." }], options: [
-      hmm("Leave it, because it’s wrong to use other people’s music", "You don’t have to use it, and it’s good that you care. But some people want to share. Read Jo’s page again. What does it say you can do?"),
+      ok("Leave it, and make your own drum beat", "Yes. You don’t have to use anyone’s music, even when they say you can. If you make your own, you can put your own name on it."),
       ok("Wait, and ask your teacher before you use it", "Yes. Asking is a right answer too. You don’t need to message Jo. Don’t message someone you don’t know on your own. You can read the page with your teacher."),
       no("Use it with no name, because the page says it’s free", "You’re right that you can use it. Jo asks for one thing back. Read the last line. What is it?"),
       ok("Use it, and put “Moon Drums by Jo P” in the video", "Yes. You know who made it, you know you may use it, and you said whose it is. That’s all three."),

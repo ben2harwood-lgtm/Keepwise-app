@@ -16,7 +16,7 @@ export const LINES = [
  * has already happened. Each question opens on a tap, so the lesson stays close. The abuse advice comes before the
  * bank, because a call or a changed password can alert the other person.
  */
-export function AdultHelp({ child = false, young = false }: { child?: boolean; young?: boolean }) {
+export function AdultHelp({ child, young = false }: { child?: "script" | "link"; young?: boolean }) {
   return <section id="help-now" tabIndex={-1} className={styles.glass} aria-labelledby="help-now-title">
     <h2 id="help-now-title" className={styles.h2}>Need help now?</h2>
     <p style={{ margin: 0 }}><strong>If anyone is in immediate danger or someone is threatening violence, call 999 now.</strong></p>
@@ -29,14 +29,18 @@ export function AdultHelp({ child = false, young = false }: { child?: boolean; y
       <ul className={styles.steps}>{LINES.map((line) => <li key={line}>{line}</li>)}</ul>
     </details>
     <details className={styles.help} data-print-open>
+      <summary>Is someone threatening you, or pushing you for money or pictures?</summary>
+      <p>Stop replying. Don’t pay, and don’t send anything else. If nobody is in immediate danger and nobody is threatening violence, call the police on 101 now. <a href="/emergency#sextortion">Get help with threats and blackmail now.</a></p>
+    </details>
+    <details className={styles.help} data-print-open>
       <summary>Is a scam still happening?</summary>
       <p>Call 999 if someone is coming to collect cash or a card, and don’t hand anything over. If it’s still happening but nobody is coming, call the police on 101.</p>
     </details>
     <details className={styles.help} data-print-open>
       <summary>Already paid, shared bank details or a code, or let someone into your device?</summary>
       <p>If you’re afraid of someone who may be watching your accounts, open the first question above before you call.</p>
-      <p>If money or bank details may be at risk, call your bank now. Did a scammer ring you? Hang up. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then use the number on your card.</p>
       <p>Can someone see or control your screen? Disconnect that device from the internet now: turn off its Wi-Fi and mobile data, or unplug its network cable. Then use a different phone if you can.</p>
+      <p>If money or bank details may be at risk, call your bank now. Did a scammer ring you? Hang up. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then use the number on your card.</p>
       <p><a href="/first-hour">See the first steps after a scam</a></p>
     </details>
     <details className={styles.help} data-print-open>
@@ -45,7 +49,7 @@ export function AdultHelp({ child = false, young = false }: { child?: boolean; y
     </details>
     {child && <details className={styles.help} data-print-open>
       <summary>Worried about a child?</summary>
-      <p><a href="#if-something-real">See what to say and who to call</a></p>
+      <p><a href={child === "script" ? "#if-something-real" : "/emergency"}>See what to say and who to call</a></p>
     </details>}
     <PrintOpen />
   </section>;

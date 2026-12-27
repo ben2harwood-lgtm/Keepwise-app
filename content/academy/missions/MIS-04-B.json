@@ -241,7 +241,7 @@
         "url": "https://www.ncsc.gov.uk/guidance/recovering-a-hacked-account",
         "locale": "en-GB",
         "checkedDate": "2026-11-27",
-        "conditions": "If someone may be in your account. If money or bank details may be at risk, contact your bank first. Then use the account provider’s official recovery page.",
+        "conditions": "Use this if someone may be in your account. If someone may be watching your account, get advice from a device they can’t check before you change anything. A change can alert them. If money or bank details may be at risk, contact your bank first. Then use the account provider’s official recovery page.",
         "free": true
       },
       {
@@ -297,11 +297,11 @@
     {
       "id": "if-then-plan",
       "instruction": "Make a plan for yourself: “If I get a problem with money, an account, a parcel or a device, then I start from the help I chose, not from the message.” Say it, write it or keep it in your head. You don’t have to tell anyone.",
-      "alternative": "Tell someone if you want to. Doing it on your own counts as finished."
+      "alternative": "You can share your plan or keep it to yourself. Both count as finished."
     }
   ],
   "expectedOutput": "At least one way to get help that you can find yourself, and a time to check it again. A plan for yourself. Sharing it is up to you.",
-  "safeStop": "Has this really happened to you? Stop here. If you’re afraid of someone who may be watching your accounts, open the help at the top of this page first. Otherwise, if money or bank details may be at risk, call your bank now, using the number on your card. If someone is controlling your device from somewhere else, disconnect it from the internet and use another device you trust. If someone may be in your account, use the provider’s official recovery page. This is practice, so don’t try a test payment, sign-in or report.",
+  "safeStop": "Has this really happened to you? Stop here. If you’re afraid of someone who may be watching your accounts or controlling your device, open the help at the top of this page first. Otherwise, if someone is controlling your device from somewhere else, disconnect it from the internet and use another device you trust. If money or bank details may be at risk, call your bank now, using the number on your card. If someone may be in your account, use the provider’s official recovery page. This is practice, so don’t try a test payment, sign-in or report.",
   "evidence": "adult-confirmed",
   "checkId": null,
   "privacyBoundary": "Leave out bank details, passwords, codes, messages, names and numbers. Someone else may find a note or a bookmark, so only keep one if that’s all right for you. KeepWise doesn’t save what you do in a mission."

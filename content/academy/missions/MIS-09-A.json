@@ -119,7 +119,7 @@
     {
       "id": "if-then-plan",
       "instruction": "Make a plan for yourself: “If our change gets in the way of something important, then I stop it straight away.” Say it, write it or keep it in your head. You don’t have to tell anyone.",
-      "alternative": "Tell someone if you want to. Doing it on your own counts as finished."
+      "alternative": "You can share your plan or keep it to yourself. Both count as finished."
     }
   ],
   "expectedOutput": "One small change, a way to undo it and a day to talk about it. Or a made-up family you talked through. A plan for yourself. Sharing it is up to you.",

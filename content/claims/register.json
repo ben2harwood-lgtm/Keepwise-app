@@ -10572,7 +10572,7 @@
     },
     {
       "id": "CLM-2851",
-      "wording": "A QR code is a picture that holds a web address or other text, so you can’t tell where it goes by looking.",
+      "wording": "A QR code can hold a web address or other text, so you can’t tell where it goes by looking.",
       "sources": [
         "lib/academy/tracks-scams-money.ts"
       ],
@@ -10580,7 +10580,7 @@
         "/library/academy/15-16"
       ],
       "kind": "sources",
-      "evidence": "Canadian Centre for Cyber Security ITSAP.00.141 (https://www.cyber.gc.ca/en/guidance/security-considerations-qr-codes-itsap00141) and FTC consumer alert Dec 2023 (https://consumer.ftc.gov/consumer-alerts/2023/12/scammers-hide-harmful-links-qr-codes-steal-your-information); source records content/sources/04/SRC-04-QR.json and SRC-04-QR-PREVIEW.json consulted 27 Nov 2026. Non-UK sources; no UK source found yet.",
+      "evidence": "Canadian Centre for Cyber Security ITSAP.00.141 (https://www.cyber.gc.ca/en/guidance/security-considerations-qr-codes-itsap00141) and FTC consumer alert Dec 2023 (https://consumer.ftc.gov/consumer-alerts/2023/12/scammers-hide-harmful-links-qr-codes-steal-your-information); source records content/sources/04/SRC-04-QR.json and SRC-04-QR-PREVIEW.json consulted 27 Nov 2026. Non-UK sources; no UK source found yet. Reworded 27 December 2026 after Astra’s review (runs F01 to F16).",
       "scope": "Ages 15-16 QR activity only. No statistic.",
       "owner": "KW-EDU-L1",
       "status": "pending-ben",
@@ -10588,7 +10588,7 @@
     },
     {
       "id": "CLM-2852",
-      "wording": "Many phone cameras show the web address before you open it.",
+      "wording": "Some phone cameras show the web address before you open it.",
       "sources": [
         "lib/academy/tracks-scams-money.ts"
       ],
@@ -10596,7 +10596,7 @@
         "/library/academy/15-16"
       ],
       "kind": "sources",
-      "evidence": "Same two sources as the QR claim (SRC-04-QR, SRC-04-QR-PREVIEW, consulted 27 Nov 2026). Phrased as 'many', not all; behaviour varies by phone and app. Builder has not tested on devices.",
+      "evidence": "Same two sources as the QR claim (SRC-04-QR, SRC-04-QR-PREVIEW, consulted 27 Nov 2026). Phrased as 'many', not all; behaviour varies by phone and app. Builder has not tested on devices. Reworded 27 December 2026 after Astra’s review (runs F01 to F16).",
       "scope": "Ages 15-16 QR activity only. No statistic.",
       "owner": "KW-EDU-L1",
       "status": "pending-ben",
@@ -10612,10 +10612,10 @@
         "/library/academy/13-14"
       ],
       "kind": "sources",
-      "evidence": "Common phone behaviour on iOS and Android messaging and browser apps. No dated source consulted by the builder; reviewer or Ben to confirm on a real iPhone and Android phone before approval. Hedged with 'on many phones'.",
+      "evidence": "Common phone behaviour on iOS and Android messaging and browser apps. No dated source consulted by the builder; reviewer or Ben to confirm on a real iPhone and Android phone before approval. Hedged with 'on many phones'. Withdrawn 27 December 2026: The press and hold tip was taken out.",
       "scope": "Ages 13-14 links activity only. No statistic.",
       "owner": "KW-EDU-L1",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The source page changes, a route or number changes, or the wording changes."
     },
     {
@@ -10684,12 +10684,10 @@
         "/library/academy/17-18"
       ],
       "kind": "sources",
-      "evidence": "Stop Scams UK, 159 page (http://stopscamsuk.org.uk/159), read 18 Dec 2026: connects callers directly with their bank; lists participating banks. Also /first-hour step 2, last checked 6 Dec 2026.",
+      "evidence": "Stop Scams UK, 159 page (http://stopscamsuk.org.uk/159), read 18 Dec 2026: connects callers directly with their bank; lists participating banks. Also /first-hour step 2, last checked 6 Dec 2026. Withdrawn 27 December 2026: Astra’s review changed these words. CLM-2451, which Ben has approved, says it now.",
       "scope": "Ages 17-18 activities; UK only. No statistic.",
       "owner": "KW-EDU-L1",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "withdrawWhen": "The source page changes, a route or number changes, or the wording changes.",
       "audienceReviews": [
         {
@@ -10705,6 +10703,22 @@
       ]
     },
     {
+      "id": "CLM-398-020",
+      "wording": "You can also dial 159 yourself, if your bank takes part. If a call says it’s from 159, hang up.",
+      "sources": [
+        "lib/academy/tracks-13-16.ts"
+      ],
+      "surfaces": [
+        "/library/academy/15-16"
+      ],
+      "kind": "sources",
+      "evidence": "Stop Scams UK, 159 page (stopscamsuk.org.uk/159), read 2026-12-18: you dial 159 yourself, it never calls you, and not every bank takes part. Ages 15 to 16 only: these words replace the ones in CLM-2451 there, after Astra’s review (runs F01 to F16), 27 December 2026.",
+      "scope": "Ages 15 to 16, the mission in “Easy money job offers”.",
+      "owner": "KW-EDU-L1",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page changes, a route or number changes, or the wording changes."
+    },
+    {
       "id": "CLM-2857",
       "wording": "In England, Wales and Northern Ireland, report fraud to Report Fraud online or on 0300 123 2040. In Scotland, call Police Scotland on 101.",
       "sources": [
@@ -10715,12 +10729,10 @@
         "/library/academy/adults"
       ],
       "kind": "sources",
-      "evidence": "Report Fraud (https://www.reportfraud.police.uk/reporting-a-fraud/) and mygov.scot, Report online crime to police (https://www.mygov.scot/online-safety/report-online-crime-to-police, source updated 26 Mar 2026); source records content/sources/11/SRC-11-REPORT.json and SRC-11-SCOTLAND.json consulted 27 Nov 2026. Same routes as approved CLM-233. Builder could not re-read reportfraud.police.uk on 18 Dec 2026 (403).",
+      "evidence": "Report Fraud (https://www.reportfraud.police.uk/reporting-a-fraud/) and mygov.scot, Report online crime to police (https://www.mygov.scot/online-safety/report-online-crime-to-police, source updated 26 Mar 2026); source records content/sources/11/SRC-11-REPORT.json and SRC-11-SCOTLAND.json consulted 27 Nov 2026. Same routes as approved CLM-233. Builder could not re-read reportfraud.police.uk on 18 Dec 2026 (403). Withdrawn 27 December 2026: Astra’s review changed these words. CLM-398-021 replaces it.",
       "scope": "Ages 17-18 and adult recovery activities; UK only. No statistic.",
       "owner": "KW-EDU-L1",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "withdrawWhen": "The source page changes, a route or number changes, or the wording changes.",
       "audienceReviews": [
         {
@@ -10735,6 +10747,23 @@
           "on": "2026-12-22"
         }
       ]
+    },
+    {
+      "id": "CLM-398-021",
+      "wording": "In England, Wales and Northern Ireland, report fraud to Report Fraud at reportfraud.police.uk or on 0300 123 2040. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going. In Scotland, call Police Scotland on 101.",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": [
+        "/library/academy/17-18",
+        "/library/academy/adults"
+      ],
+      "kind": "sources",
+      "evidence": "Report Fraud (https://www.reportfraud.police.uk/reporting-a-fraud/) and mygov.scot, Report online crime to police (https://www.mygov.scot/online-safety/report-online-crime-to-police, source updated 26 Mar 2026); source records content/sources/11/SRC-11-REPORT.json and SRC-11-SCOTLAND.json consulted 27 Nov 2026. Same routes as approved CLM-233. Builder could not re-read reportfraud.police.uk on 18 Dec 2026 (403). Replaces CLM-2857, which Ben approved. Changed 27 December 2026 after Astra’s review (runs F01 to F16).",
+      "scope": "Ages 17-18 and adult recovery activities; UK only. No statistic.",
+      "owner": "KW-EDU-L1",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page changes, a route or number changes, or the wording changes."
     },
     {
       "id": "CLM-2858",
@@ -10747,12 +10776,10 @@
         "/library/academy/adults"
       ],
       "kind": "sources",
-      "evidence": "FCA, Recovery room scams (https://www.fca.org.uk/consumers/recovery-room-scams), page updated 19 Jan 2026, read 18 Dec 2026: fraudsters approach people who have already lost money, typically by cold call, with upfront charges. Report Fraud recovery fraud page (SRC-04-RECOVERY, consulted 27 Nov 2026). 'Often' is a hedge, not a figure.",
+      "evidence": "FCA, Recovery room scams (https://www.fca.org.uk/consumers/recovery-room-scams), page updated 19 Jan 2026, read 18 Dec 2026: fraudsters approach people who have already lost money, typically by cold call, with upfront charges. Report Fraud recovery fraud page (SRC-04-RECOVERY, consulted 27 Nov 2026). 'Often' is a hedge, not a figure. Withdrawn 27 December 2026: Astra’s review changed these words. CLM-398-022 replaces it.",
       "scope": "Recovery scam activities, ages 17-18 and adults. No statistic.",
       "owner": "KW-EDU-L1",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "withdrawWhen": "The source page changes, a route or number changes, or the wording changes.",
       "audienceReviews": [
         {
@@ -10769,8 +10796,25 @@
       ]
     },
     {
+      "id": "CLM-398-022",
+      "wording": "An unexpected offer to get your money back for a fee is a warning sign of another scam.",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": [
+        "/library/academy/17-18",
+        "/library/academy/adults"
+      ],
+      "kind": "sources",
+      "evidence": "FCA, Recovery room scams (https://www.fca.org.uk/consumers/recovery-room-scams), page updated 19 Jan 2026, read 18 Dec 2026: fraudsters approach people who have already lost money, typically by cold call, with upfront charges. Report Fraud recovery fraud page (SRC-04-RECOVERY, consulted 27 Nov 2026). 'Often' is a hedge, not a figure. Replaces CLM-2858, which Ben approved. Changed 27 December 2026 after Astra’s review (runs F01 to F16).",
+      "scope": "Recovery scam activities, ages 17-18 and adults. No statistic.",
+      "owner": "KW-EDU-L1",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page changes, a route or number changes, or the wording changes."
+    },
+    {
       "id": "CLM-2859",
-      "wording": "Most phone providers let you forward a scam text to 7726 for free.",
+      "wording": "Only forward a scam text to 7726 if it has no pictures or videos. It is free.",
       "sources": [
         "lib/academy/tracks-scams-money.ts"
       ],
@@ -10778,7 +10822,7 @@
         "/library/academy/13-14"
       ],
       "kind": "sources",
-      "evidence": "NCSC, Report a scam text message (https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-text-message), read 18 Dec 2026: 'most phone providers' let you report for free by forwarding to 7726.",
+      "evidence": "NCSC, Report a scam text message (https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-text-message), read 18 Dec 2026: 'most phone providers' let you report for free by forwarding to 7726. Reworded 27 December 2026 after Astra’s review (runs F01 to F16).",
       "scope": "Ages 13-14 links activity only. No statistic.",
       "owner": "KW-EDU-L1",
       "status": "pending-ben",
@@ -10795,12 +10839,10 @@
         "/library/academy/adults"
       ],
       "kind": "sources",
-      "evidence": "/first-hour step 6 (app/first-hour/page.tsx), last checked 6 Dec 2026 against the Payment Systems Regulator and Financial Ombudsman Service. Builder has not re-read those pages on 18 Dec 2026.",
+      "evidence": "/first-hour step 6 (app/first-hour/page.tsx), last checked 6 Dec 2026 against the Payment Systems Regulator and Financial Ombudsman Service. Builder has not re-read those pages on 18 Dec 2026. Withdrawn 27 December 2026: Astra’s review changed these words. CLM-398-023 replaces it.",
       "scope": "Recovery activities; UK only. No amounts or refund promises. No statistic.",
       "owner": "KW-EDU-L1",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "withdrawWhen": "The source page changes, a route or number changes, or the wording changes.",
       "audienceReviews": [
         {
@@ -10817,6 +10859,23 @@
       ]
     },
     {
+      "id": "CLM-398-023",
+      "wording": "Some bank transfer scams are covered by refund rules, with limits and exceptions. Ask your bank to explain its decision. If you disagree, you can complain.",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": [
+        "/library/academy/17-18",
+        "/library/academy/adults"
+      ],
+      "kind": "sources",
+      "evidence": "/first-hour step 6 (app/first-hour/page.tsx), last checked 6 Dec 2026 against the Payment Systems Regulator and Financial Ombudsman Service. Builder has not re-read those pages on 18 Dec 2026. Replaces CLM-2860, which Ben approved. Changed 27 December 2026 after Astra’s review (runs F01 to F16).",
+      "scope": "Recovery activities; UK only. No amounts or refund promises. No statistic.",
+      "owner": "KW-EDU-L1",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page changes, a route or number changes, or the wording changes."
+    },
+    {
       "id": "CLM-2861",
       "wording": "If this has left you very low, Samaritans are there any time on 116 123.",
       "sources": [
@@ -10827,12 +10886,10 @@
         "/library/academy/adults"
       ],
       "kind": "sources",
-      "evidence": "/first-hour step 7 (app/first-hour/page.tsx), last checked 6 Dec 2026 against Samaritans. Builder has not re-read the Samaritans site on 18 Dec 2026.",
+      "evidence": "/first-hour step 7 (app/first-hour/page.tsx), last checked 6 Dec 2026 against Samaritans. Builder has not re-read the Samaritans site on 18 Dec 2026. Withdrawn 27 December 2026: Astra’s review changed these words. CLM-398-024 replaces it.",
       "scope": "Recovery activities; UK only. No statistic.",
       "owner": "KW-EDU-L1",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "withdrawWhen": "The source page changes, a route or number changes, or the wording changes.",
       "audienceReviews": [
         {
@@ -10847,6 +10904,23 @@
           "on": "2026-12-22"
         }
       ]
+    },
+    {
+      "id": "CLM-398-024",
+      "wording": "If this has left you very low, you can call Samaritans free, any time, on 116 123.",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": [
+        "/library/academy/17-18",
+        "/library/academy/adults"
+      ],
+      "kind": "sources",
+      "evidence": "/first-hour step 7 (app/first-hour/page.tsx), last checked 6 Dec 2026 against Samaritans. Builder has not re-read the Samaritans site on 18 Dec 2026. Replaces CLM-2861, which Ben approved. Changed 27 December 2026 after Astra’s review (runs F01 to F16).",
+      "scope": "Recovery activities; UK only. No statistic.",
+      "owner": "KW-EDU-L1",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page changes, a route or number changes, or the wording changes."
     },
     {
       "id": "CLM-2862",
@@ -10942,7 +11016,7 @@
     },
     {
       "id": "CLM-2867",
-      "wording": "To starlight.example, because I can see it just after https://",
+      "wording": "It goes to starlight.example, because I can see it just after https://",
       "sources": [
         "lib/academy/tracks-scams-money.ts"
       ],
@@ -10950,7 +11024,7 @@
         "/library/academy/13-14"
       ],
       "kind": "sources",
-      "evidence": "Made-up practice address in tracks-scams-money.ts. See SRC-04-URI (RFC 3986 sections 3.2 and 3.2.2) for address structure.",
+      "evidence": "Made-up practice address in tracks-scams-money.ts. See SRC-04-URI (RFC 3986 sections 3.2 and 3.2.2) for address structure. Reworded 27 December 2026 after Astra’s review (runs F01 to F16).",
       "scope": "Incorrect choice for the second cinema address. The feedback explains the misleading label.",
       "owner": "KW-EDU-L1",
       "status": "pending-ben",
@@ -10990,7 +11064,7 @@
     },
     {
       "id": "CLM-2870",
-      "wording": "Yes. Even a voice note sent in the chat could reach whoever took over the account. If your friend didn’t send the message, tell the others.",
+      "wording": "Even a voice note sent in the chat could reach whoever took over the account.",
       "sources": [
         "lib/academy/tracks-scams-money.ts"
       ],
@@ -10998,7 +11072,7 @@
         "/library/academy/17-18"
       ],
       "kind": "sources",
-      "evidence": "The fictional group trip exercise considers a takeover of the friend’s chat account. A voice note stays in that chat. CLM-2855 covers the independent phone check.",
+      "evidence": "The fictional group trip exercise considers a takeover of the friend’s chat account. A voice note stays in that chat. CLM-2855 covers the independent phone check. Reworded 27 December 2026 after Astra’s review (runs F01 to F16).",
       "scope": "Feedback for the correct choice in the group trip payment exercise.",
       "owner": "KW-EDU-L1",
       "status": "pending-ben",
@@ -11178,19 +11252,19 @@
       "sources": ["lib/academy/tracks-privacy-ai.ts"],
       "surfaces": ["/library/academy/15-16"],
       "kind": "sources",
-      "evidence": "Read 2026-12-18. Google Photos Help, “Share photos and videos” and “Stop sharing” (https://support.google.com/photos/answer/6280921?hl=en): “If someone already downloaded or copied photos or videos you shared, turning off sharing will not delete those downloads or copies.” Source record content/sources/08/src-08-photos-stop.json (consulted 2026-11-27). One provider’s page; the principle is general but the wording is that provider’s.",
+      "evidence": "Read 2026-12-18. Google Photos Help, “Share photos and videos” and “Stop sharing” (https://support.google.com/photos/answer/6280921?hl=en): “If someone already downloaded or copied photos or videos you shared, turning off sharing will not delete those downloads or copies.” Source record content/sources/08/src-08-photos-stop.json (consulted 2026-11-27). One provider’s page; the principle is general but the wording is that provider’s. Withdrawn 27 December 2026: The sentence was taken out.",
       "scope": "Ages 15 to 16, “Put a sharing mistake right”. Written about sharing by album or link; not a legal statement.",
       "owner": "KW-EDU-L3",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
       "id": "CLM-2952",
-      "wording": "On an iPhone, you can cancel an Apple subscription in Settings: tap your name, then Subscriptions.",
+      "wording": "On an iPhone, you can cancel an Apple subscription in Settings. Tap your name, then Subscriptions.",
       "sources": ["lib/academy/tracks-privacy-ai.ts"],
       "surfaces": ["/library/academy/17-18"],
       "kind": "sources",
-      "evidence": "Read 2026-12-18. Apple Support, “Cancel a subscription from Apple” (https://support.apple.com/en-gb/118428): iPhone steps are Settings, tap your name, Subscriptions, tap the subscription, Cancel Subscription. Source record content/sources/17/src-apple-billing-subscription-route.json (consulted 2026-11-27). Menus move; the activity says to search for “Subscriptions”.",
+      "evidence": "Read 2026-12-18. Apple Support, “Cancel a subscription from Apple” (https://support.apple.com/en-gb/118428): iPhone steps are Settings, tap your name, Subscriptions, tap the subscription, Cancel Subscription. Source record content/sources/17/src-apple-billing-subscription-route.json (consulted 2026-11-27). Menus move; the activity says to search for “Subscriptions”. Reworded 27 December 2026 after Astra’s review (runs F01 to F16).",
       "scope": "Ages 17 to 18, “Cancel it properly”. Apple-billed subscriptions only.",
       "owner": "KW-EDU-L3",
       "status": "pending-ben",
@@ -26436,7 +26510,7 @@
     },
     {
       "id": "CLM-1600",
-      "wording": "Three longer tracks for after the basics: a parent and a teenager together, grown-ups using AI at work, and grandparents helping with a first phone.",
+      "wording": "Three longer tracks for after the basics: a teenager with an adult they trust, grown-ups using AI at work, and grandparents helping with a first phone.",
       "sources": [
         "lib/academy/advanced.ts"
       ],
@@ -26446,7 +26520,7 @@
         "/library/advanced/[track]/[session]"
       ],
       "kind": "boundary",
-      "evidence": "Draft page wording for the dark advanced library (KW-ADVLIB, pricing/family-plus-round3 16 Dec). Describes the pages themselves; no outside source.",
+      "evidence": "Draft page wording for the dark advanced library (KW-ADVLIB, pricing/family-plus-round3 16 Dec). Describes the pages themselves; no outside source. Reworded 27 December 2026 after Astra’s review (runs F01 to F16).",
       "scope": "Advanced library pages only, behind ADVANCED_LIBRARY_PREVIEW on a local development or test server.",
       "owner": "KW-ADVLIB",
       "status": "pending-ben",
@@ -26508,7 +26582,7 @@
     },
     {
       "id": "CLM-1604",
-      "wording": "Anyone can skip a question.",
+      "wording": "Anyone can skip a question. Nobody has to say who they would tell.",
       "sources": [
         "lib/academy/advanced.ts"
       ],
@@ -26526,7 +26600,7 @@
     },
     {
       "id": "CLM-1605",
-      "wording": "A parent and a teenager do each session side by side. The teenager reads, the parent asks. About 10 minutes each.",
+      "wording": "A teenager and an adult they trust do each session side by side. Either of you can read aloud or ask the questions. Make up your answers if you like, and stop at any time without saying why. About 10 minutes each.",
       "sources": [
         "content/academy-advanced/teens.ts"
       ],
@@ -26535,7 +26609,7 @@
         "/library/advanced/teens"
       ],
       "kind": "boundary",
-      "evidence": "Draft track description for the dark advanced library (KW-ADVLIB). Describes the format only.",
+      "evidence": "Draft track description for the dark advanced library (KW-ADVLIB). Describes the format only. Reworded 27 December 2026 after Astra’s review (runs F01 to F16).",
       "scope": "Advanced library, Teens, together track only.",
       "owner": "KW-ADVLIB",
       "status": "pending-ben",
@@ -26577,7 +26651,7 @@
     },
     {
       "id": "CLM-1610",
-      "wording": "A screenshot can travel far beyond the chat it came from. Ask before you share someone else’s words or picture.",
+      "wording": "A screenshot can travel far beyond the chat it came from. With everyday messages, ask before you share someone else’s words or picture. If someone could get hurt, get help now. You don’t need permission for that.",
       "sources": [
         "content/academy-advanced/teens.ts"
       ],
@@ -26586,7 +26660,7 @@
         "/library/advanced/teens/group-chat-screenshots"
       ],
       "kind": "boundary",
-      "evidence": "Draft session summary (KW-ADVLIB). Practice advice consistent with the existing course and programmes in this repo (callback on a number you already have: components/course/hints.ts; lib/programmes/catalogue.ts). No statistics and no effectiveness claim.",
+      "evidence": "Draft session summary (KW-ADVLIB). Practice advice consistent with the existing course and programmes in this repo (callback on a number you already have: components/course/hints.ts; lib/programmes/catalogue.ts). No statistics and no effectiveness claim. Reworded 27 December 2026 after Astra’s review (runs F01 to F16).",
       "scope": "Advanced library session “Screenshots in the group chat”: made-up practice scenario only.",
       "owner": "KW-ADVLIB",
       "status": "pending-ben",
@@ -26611,7 +26685,7 @@
     },
     {
       "id": "CLM-1612",
-      "wording": "Some apps can show your location to friends. Choose together who sees it, and when it is switched off.",
+      "wording": "Some apps can show other people where you are. You can keep that off. If you want to share it, choose who sees it and when it stops.",
       "sources": [
         "content/academy-advanced/teens.ts"
       ],
@@ -26620,7 +26694,7 @@
         "/library/advanced/teens/who-sees-where-you-are"
       ],
       "kind": "boundary",
-      "evidence": "Draft session summary (KW-ADVLIB). Practice advice consistent with the existing course and programmes in this repo (callback on a number you already have: components/course/hints.ts; lib/programmes/catalogue.ts). No statistics and no effectiveness claim.",
+      "evidence": "Draft session summary (KW-ADVLIB). Practice advice consistent with the existing course and programmes in this repo (callback on a number you already have: components/course/hints.ts; lib/programmes/catalogue.ts). No statistics and no effectiveness claim. Reworded 27 December 2026 after Astra’s review (runs F01 to F16).",
       "scope": "Advanced library session “Who sees where you are”: made-up practice scenario only.",
       "owner": "KW-ADVLIB",
       "status": "pending-ben",
@@ -26628,7 +26702,7 @@
     },
     {
       "id": "CLM-1613",
-      "wording": "Chatbots can help you understand homework, but schools have their own rules, and the answers can be wrong.",
+      "wording": "Chatbots can help you understand homework, and their answers can be wrong. Ask what your school and the task allow.",
       "sources": [
         "content/academy-advanced/teens.ts"
       ],
@@ -26637,7 +26711,7 @@
         "/library/advanced/teens/ai-and-homework"
       ],
       "kind": "boundary",
-      "evidence": "Draft session summary (KW-ADVLIB). Practice advice consistent with the existing course and programmes in this repo (callback on a number you already have: components/course/hints.ts; lib/programmes/catalogue.ts). No statistics and no effectiveness claim.",
+      "evidence": "Draft session summary (KW-ADVLIB). Practice advice consistent with the existing course and programmes in this repo (callback on a number you already have: components/course/hints.ts; lib/programmes/catalogue.ts). No statistics and no effectiveness claim. Reworded 27 December 2026 after Astra’s review (runs F01 to F16).",
       "scope": "Advanced library session “AI and homework”: made-up practice scenario only.",
       "owner": "KW-ADVLIB",
       "status": "pending-ben",
@@ -26662,7 +26736,7 @@
     },
     {
       "id": "CLM-1615",
-      "wording": "Games and apps are built to make spending quick. Agree a spending plan before the next offer appears.",
+      "wording": "Some games and apps make it quick to spend. Agree a spending plan before the next offer appears.",
       "sources": [
         "content/academy-advanced/teens.ts"
       ],
@@ -26671,7 +26745,7 @@
         "/library/advanced/teens/spending-in-apps"
       ],
       "kind": "boundary",
-      "evidence": "Draft session summary (KW-ADVLIB). Practice advice consistent with the existing course and programmes in this repo (callback on a number you already have: components/course/hints.ts; lib/programmes/catalogue.ts). No statistics and no effectiveness claim.",
+      "evidence": "Draft session summary (KW-ADVLIB). Practice advice consistent with the existing course and programmes in this repo (callback on a number you already have: components/course/hints.ts; lib/programmes/catalogue.ts). No statistics and no effectiveness claim. Reworded 27 December 2026 after Astra’s review (runs F01 to F16).",
       "scope": "Advanced library session “Spending in apps and games”: made-up practice scenario only.",
       "owner": "KW-ADVLIB",
       "status": "pending-ben",
@@ -44479,7 +44553,7 @@
     },
     {
       "id": "CLM-2400",
-      "wording": "Creators are meant to make clear when a post is an ad, with words like “ad” or “paid partnership”. Many do. Some don’t.",
+      "wording": "Creators are meant to make it clear from the start when a post is an ad.",
       "sources": [
         "lib/academy/tracks-13-16.ts"
       ],
@@ -44487,7 +44561,7 @@
         "/library/academy/13-14"
       ],
       "kind": "sources",
-      "evidence": "ASA/CAP, Influencers' guide to making clear that ads are ads (2026 edition), https://www.asa.org.uk/resource/influencers-guide.html, read 18 Dec 2026: content that is advertising needs to be disclosed clearly. 'Many do, some don't' is an observation, not a figure.",
+      "evidence": "ASA/CAP, Influencers' guide to making clear that ads are ads (2026 edition), https://www.asa.org.uk/resource/influencers-guide.html, read 18 Dec 2026: content that is advertising needs to be disclosed clearly. 'Many do, some don't' is an observation, not a figure. Reworded 27 December 2026 after Astra’s review (runs F01 to F16).",
       "scope": "Ages 13-14 academy activity 'Ad or opinion?' only. No statistic.",
       "owner": "KW-EDU-K1",
       "status": "pending-ben",
@@ -44508,8 +44582,8 @@
     {
       "id": "CLM-2451",
       "wording": "You can also dial 159 yourself, if your bank takes part. 159 will never call you.",
-      "sources": ["lib/academy/tracks-17-adults.ts", "lib/academy/tracks-13-16.ts", "lib/academy/tracks-scams-money.ts"],
-      "surfaces": ["/library/academy/15-16", "/library/academy/17-18", "/library/academy/adults"],
+      "sources": ["lib/academy/tracks-17-adults.ts", "lib/academy/tracks-scams-money.ts"],
+      "surfaces": [ "/library/academy/17-18", "/library/academy/adults"],
       "kind": "sources",
       "evidence": "Read 2026-12-18. Stop Scams UK, 159 Phone number (stopscamsuk.org.uk/159): 159 is a route back when you get an unexpected phone call about a financial matter and connects customers of many UK banks to their bank. No coverage figure is used in the wording. Reworded 2026-12-21 after the outside check: Stop Scams UK (stopscamsuk.org.uk/159) says you dial 159 yourself, it never calls you, and most but not all banks take part.",
       "scope": "Ages 15 to 16 academy mission “Bank app check”. Not every bank takes part.",
@@ -44535,11 +44609,11 @@
     },
     {
       "id": "CLM-2452",
-      "wording": "The NCSC recommends passkeys over passwords where they’re offered, and a password manager makes long passwords easy.",
+      "wording": "The NCSC, which gives the UK’s official advice on online security, recommends passkeys where they’re offered.",
       "sources": ["lib/academy/tracks-13-16.ts"],
       "surfaces": ["/library/academy/15-16"],
       "kind": "sources",
-      "evidence": "Read 2026-12-18. NCSC, Passkeys: what you need to know (ncsc.gov.uk/passkeys): “The NCSC recommends users opt for passkeys over passwords wherever they are available.” Password manager point: ncsc.gov.uk/collection/top-tips-for-staying-secure-online/password-managers, read 2026-12-18.",
+      "evidence": "Read 2026-12-18. NCSC, Passkeys: what you need to know (ncsc.gov.uk/passkeys): “The NCSC recommends users opt for passkeys over passwords wherever they are available.” Password manager point: ncsc.gov.uk/collection/top-tips-for-staying-secure-online/password-managers, read 2026-12-18. Reworded 27 December 2026 after Astra’s review (runs F01 to F16).",
       "scope": "Ages 15 to 16 academy activity “Two-step and passwords”, feedback on the password choice.",
       "owner": "KW-EDU-K2",
       "status": "pending-ben",
@@ -44547,11 +44621,11 @@
     },
     {
       "id": "CLM-2453",
-      "wording": "Cleared means the money has arrived. It doesn’t tell you whose money it is.",
+      "wording": "Cleared doesn’t tell you whose money it is.",
       "sources": ["lib/academy/tracks-13-16.ts"],
       "surfaces": ["/library/academy/15-16"],
       "kind": "sources",
-      "evidence": "Reworded 2026-12-21 after the 15 to 16 age-group review. Read 2026-12-21: Lloyds Bank cheque clearing (lloydsbank.com/legal/current-accounts/cheque-clearing.html), a cheque can be returned unpaid up to 11.59pm on the next working day; Financial Ombudsman Service, cheques and bankers’ drafts, once a cheque has cleared the money is the customer’s. So the older line about a cleared cheque being taken back was too flat. This wording says only that clearing does not show where the money came from.",
+      "evidence": "Reworded 2026-12-21 after the 15 to 16 age-group review. Read 2026-12-21: Lloyds Bank cheque clearing (lloydsbank.com/legal/current-accounts/cheque-clearing.html), a cheque can be returned unpaid up to 11.59pm on the next working day; Financial Ombudsman Service, cheques and bankers’ drafts, once a cheque has cleared the money is the customer’s. So the older line about a cleared cheque being taken back was too flat. This wording says only that clearing does not show where the money came from. Reworded 27 December 2026 after Astra’s review (runs F01 to F16).",
       "scope": "Ages 15 to 16 academy activity “Easy money job offers”, a made-up cheque paid in by a fake employer.",
       "owner": "KW-EDU-K2",
       "status": "pending-ben",
@@ -44559,11 +44633,11 @@
     },
     {
       "id": "CLM-2454",
-      "wording": "Many apps give some buyer or seller help when you pay through them. Outside the app, they usually can’t.",
+      "wording": "Some apps help buyers or sellers when the payment goes through the app. Each app has its own rules, and you can lose that help if you pay outside it.",
       "sources": ["lib/academy/tracks-13-16.ts"],
       "surfaces": ["/library/academy/15-16"],
       "kind": "sources",
-      "evidence": "Read 2026-12-18. Example: Vinted Help, Buyer Protection (vinted.co.uk/help/550): Buyer Protection applies to orders completed through its “Buy now” button. Phrased as “many apps” because each app’s help differs.",
+      "evidence": "Read 2026-12-18. Example: Vinted Help, Buyer Protection (vinted.co.uk/help/550): Buyer Protection applies to orders completed through its “Buy now” button. Phrased as “many apps” because each app’s help differs. Reworded 27 December 2026 after Astra’s review (runs F01 to F16).",
       "scope": "Ages 15 to 16 academy activity “Buying and selling online”, the “What you just did” step.",
       "owner": "KW-EDU-K2",
       "status": "pending-ben",
@@ -44571,11 +44645,11 @@
     },
     {
       "id": "CLM-2455",
-      "wording": "A fair question to ask. Even if your friend’s explanation sounds convincing, say no. Don’t share your account details or use your account to receive and pass on their money.",
+      "wording": "Even if your friend’s explanation sounds convincing, say no. Don’t share your account details or use your account to receive and pass on their money.",
       "sources": ["lib/academy/tracks-13-16.ts"],
       "surfaces": ["/library/academy/15-16"],
       "kind": "sources",
-      "evidence": "Applies the activity’s rule to stop if a job asks you to pass money on. See CLM-2450 for the money mule guidance behind this scenario.",
+      "evidence": "Applies the activity’s rule to stop if a job asks you to pass money on. See CLM-2450 for the money mule guidance behind this scenario. Reworded 27 December 2026 after Astra’s review (runs F01 to F16).",
       "scope": "Ages 15 to 16 academy activity “Easy money job offers”, feedback for asking a friend about the payments job.",
       "owner": "KW-EDU-K2",
       "status": "pending-ben",
@@ -44623,12 +44697,10 @@
       "sources": ["lib/academy/tracks-17-adults.ts"],
       "surfaces": ["/library/academy/17-18"],
       "kind": "sources",
-      "evidence": "Report Fraud, courier fraud (reportfraud.police.uk/courier-fraud), read 2026-12-21: use a different phone line or wait before calling back. The 10 to 15 minute wait is the wording Ben signed off for /emergency on 2026-12-21 (PR 374, CLM-8300 to 8322), from Which? and Age UK advice. A dial tone is not offered as a test: a recorded one can be played down an open line.",
+      "evidence": "Report Fraud, courier fraud (reportfraud.police.uk/courier-fraud), read 2026-12-21: use a different phone line or wait before calling back. The 10 to 15 minute wait is the wording Ben signed off for /emergency on 2026-12-21 (PR 374, CLM-8300 to 8322), from Which? and Age UK advice. A dial tone is not offered as a test: a recorded one can be played down an open line. Withdrawn 27 December 2026: Astra’s review changed these words. CLM-398-025 replaces it.",
       "scope": "Academy 17-18 be-the-helper practice feedback. Advice only, hedged with \"some\" and \"can\".",
       "owner": "KW-EDU-K3",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "withdrawWhen": "CLM-209 or its source guidance changes, or the wording changes.",
       "audienceReviews": [
         {
@@ -44642,6 +44714,22 @@
           "on": "2026-12-22"
         }
       ]
+    },
+    {
+      "id": "CLM-398-025",
+      "wording": "Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
+      "sources": [
+        "lib/academy/tracks-17-adults.ts"
+      ],
+      "surfaces": [
+        "/library/academy/17-18"
+      ],
+      "kind": "sources",
+      "evidence": "Report Fraud, courier fraud (reportfraud.police.uk/courier-fraud), read 2026-12-21: use a different phone line or wait before calling back. The 10 to 15 minute wait is the wording Ben signed off for /emergency on 2026-12-21 (PR 374, CLM-8300 to 8322), from Which? and Age UK advice. A dial tone is not offered as a test: a recorded one can be played down an open line. Replaces CLM-2501, which Ben approved. Changed 27 December 2026 after Astra’s review (runs F01 to F16).",
+      "scope": "Academy 17-18 be-the-helper practice feedback. Advice only, hedged with \"some\" and \"can\".",
+      "owner": "KW-EDU-K3",
+      "status": "pending-ben",
+      "withdrawWhen": "CLM-209 or its source guidance changes, or the wording changes."
     },
     {
       "id": "CLM-9000",
@@ -44669,12 +44757,10 @@
         "/library/academy/17-18"
       ],
       "kind": "sources",
-      "evidence": "https://www.fca.org.uk/consumers/recurring-card-payments read 2026-12-21: the card issuer must stop the payments if asked by the end of the business day before, and cannot insist on contacting the business first. The second sentence is KeepWise’s own caution.",
+      "evidence": "https://www.fca.org.uk/consumers/recurring-card-payments read 2026-12-21: the card issuer must stop the payments if asked by the end of the business day before, and cannot insist on contacting the business first. The second sentence is KeepWise’s own caution. Withdrawn 27 December 2026: Astra’s review changed these words. CLM-398-026 replaces it.",
       "scope": "Ages 17 to 18 activity cancel-it-properly. UK recurring card payments only, not Direct Debits.",
       "owner": "KW-EDU-L3",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "withdrawWhen": "The source page or its advice changes, or the wording changes.",
       "audienceReviews": [
         {
@@ -44688,6 +44774,22 @@
           "on": "2026-12-22"
         }
       ]
+    },
+    {
+      "id": "CLM-398-026",
+      "wording": "His card provider has to stop future card payments if he asks by the end of the working day before one is due. That may not end the deal with the company, and he could still owe money, so he needs to cancel there too.",
+      "sources": [
+        "lib/academy/tracks-privacy-ai.ts"
+      ],
+      "surfaces": [
+        "/library/academy/17-18"
+      ],
+      "kind": "sources",
+      "evidence": "https://www.fca.org.uk/consumers/recurring-card-payments read 2026-12-21: the card issuer must stop the payments if asked by the end of the business day before, and cannot insist on contacting the business first. The second sentence is KeepWise’s own caution. Replaces CLM-9001, which Ben approved. Changed 27 December 2026 after Astra’s review (runs F01 to F16).",
+      "scope": "Ages 17 to 18 activity cancel-it-properly. UK recurring card payments only, not Direct Debits.",
+      "owner": "KW-EDU-L3",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page or its advice changes, or the wording changes."
     },
     {
       "id": "CLM-9010",
@@ -44707,7 +44809,7 @@
     },
     {
       "id": "CLM-9011",
-      "wording": "Google’s Family Link calls it purchase approvals.",
+      "wording": "In Google’s Family Link, look for Purchases & download approvals.",
       "sources": [
         "lib/academy/tracks-8-10.ts"
       ],
@@ -44715,7 +44817,7 @@
         "/library/academy/8-10"
       ],
       "kind": "sources",
-      "evidence": "https://support.google.com/families/answer/7039872 read 2026-12-21 (tool served a stored copy retrieved 2026-12-07): Family Link 'Require approval for' options; applies only to Google Play's billing system. (read as a page summary by the builder).",
+      "evidence": "https://support.google.com/families/answer/7039872 read 2026-12-21 (tool served a stored copy retrieved 2026-12-07): Family Link 'Require approval for' options; applies only to Google Play's billing system. (read as a page summary by the builder). Reworded 27 December 2026 after Astra’s review (runs F01 to F16).",
       "scope": "Descriptive name; the menu reads 'Purchases & download approvals' in the existing register entry. ask-before-you-tap mission",
       "owner": "KW-EDU-ACADEMY",
       "status": "pending-ben",
@@ -44855,12 +44957,10 @@
         "/library/academy/15-16"
       ],
       "kind": "sources",
-      "evidence": "Read 2026-12-21. Police Scotland doxxing page: report to the platform, save or screenshot the posts, block the sender. Report Harmful Content child page, https://reportharmfulcontent.com/child/?lang=en-gb: talk to an adult you trust, keep evidence, report, block. UK Government Security, https://www.security.gov.uk/services-resources/gsecs/security-education-and-awareness-centre-seac/campaigns/doxing: screenshots with URLs and timestamps. Order (save before report and block) is our editorial choice. (read as a page summary by the builder).",
+      "evidence": "Read 2026-12-21. Police Scotland doxxing page: report to the platform, save or screenshot the posts, block the sender. Report Harmful Content child page, https://reportharmfulcontent.com/child/?lang=en-gb: talk to an adult you trust, keep evidence, report, block. UK Government Security, https://www.security.gov.uk/services-resources/gsecs/security-education-and-awareness-centre-seac/campaigns/doxing: screenshots with URLs and timestamps. Order (save before report and block) is our editorial choice. (read as a page summary by the builder). Withdrawn 27 December 2026: Astra’s review changed these words. CLM-398-027 replaces it.",
       "scope": "Ages 15 to 16, someone-posted-your-details",
       "owner": "KW-EDU-ACADEMY",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "withdrawWhen": "The source page or its advice changes, or the wording changes.",
       "audienceReviews": [
         {
@@ -44876,8 +44976,8 @@
       ]
     },
     {
-      "id": "CLM-9019",
-      "wording": "Companies House is the official list of UK companies. It’s one check, and it works best with others. A dishonest business can be listed. A small, honest employer may not be, because some are sole traders and not companies.",
+      "id": "CLM-398-027",
+      "wording": "If not, tell an adult you trust, call the police on 101, and report the post in the app. Then you can block the account.",
       "sources": [
         "lib/academy/tracks-13-16.ts"
       ],
@@ -44885,7 +44985,23 @@
         "/library/academy/15-16"
       ],
       "kind": "sources",
-      "evidence": "Read 2026-12-21. GOV.UK, https://www.gov.uk/guidance/searching-the-companies-house-register: a close review of each document during registration is not always possible. Small Business Commissioner, https://www.smallbusinesscommissioner.gov.uk/help-and-guidance/all-advice/guide-to-types-of-businesses/: companies require registration with Companies House, sole traders register with HMRC. GOV.UK, https://www.gov.uk/become-sole-trader: sole traders can take on employees. That a dishonest business can be listed is an inference from the first source, not a quote. (read as a page summary by the builder).",
+      "evidence": "Read 2026-12-21. Police Scotland doxxing page: report to the platform, save or screenshot the posts, block the sender. Report Harmful Content child page, https://reportharmfulcontent.com/child/?lang=en-gb: talk to an adult you trust, keep evidence, report, block. UK Government Security, https://www.security.gov.uk/services-resources/gsecs/security-education-and-awareness-centre-seac/campaigns/doxing: screenshots with URLs and timestamps. Order (save before report and block) is our editorial choice. (read as a page summary by the builder). Replaces CLM-9018, which Ben approved. Changed 27 December 2026 after Astra’s review (runs F01 to F16).",
+      "scope": "Ages 15 to 16, someone-posted-your-details",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page or its advice changes, or the wording changes."
+    },
+    {
+      "id": "CLM-9019",
+      "wording": "Companies House is the official list of UK companies. It’s one check, and it can’t settle it alone. A dishonest business can be listed. A small, honest employer may not be, because some are sole traders and not companies.",
+      "sources": [
+        "lib/academy/tracks-13-16.ts"
+      ],
+      "surfaces": [
+        "/library/academy/15-16"
+      ],
+      "kind": "sources",
+      "evidence": "Read 2026-12-21. GOV.UK, https://www.gov.uk/guidance/searching-the-companies-house-register: a close review of each document during registration is not always possible. Small Business Commissioner, https://www.smallbusinesscommissioner.gov.uk/help-and-guidance/all-advice/guide-to-types-of-businesses/: companies require registration with Companies House, sole traders register with HMRC. GOV.UK, https://www.gov.uk/become-sole-trader: sole traders can take on employees. That a dishonest business can be listed is an inference from the first source, not a quote. (read as a page summary by the builder). Reworded 27 December 2026 after Astra’s review (runs F01 to F16).",
       "scope": "Ages 15 to 16, easy-money",
       "owner": "KW-EDU-ACADEMY",
       "status": "pending-ben",
@@ -44893,7 +45009,7 @@
     },
     {
       "id": "CLM-9020",
-      "wording": "The rule: a real job pays you. It doesn’t ask you to pay first, for a kit, training or a sign-up fee.",
+      "wording": "Stop if a job asks you to pay first, let someone use your account, or pass money on for someone else.",
       "sources": [
         "lib/academy/tracks-13-16.ts"
       ],
@@ -44901,7 +45017,7 @@
         "/library/academy/15-16"
       ],
       "kind": "sources",
-      "evidence": "Read 2026-12-21. GOV.UK, https://www.gov.uk/government/news/new-year-jobseekers-urged-to-watch-out-for-7-signs-of-job-scams: don’t ever send money before starting a job, including training, uniforms or DBS checks. (read as a page summary by the builder).",
+      "evidence": "Read 2026-12-21. GOV.UK, https://www.gov.uk/government/news/new-year-jobseekers-urged-to-watch-out-for-7-signs-of-job-scams: don’t ever send money before starting a job, including training, uniforms or DBS checks. (read as a page summary by the builder). Reworded 27 December 2026 after Astra’s review (runs F01 to F16).",
       "scope": "Ages 15 to 16, easy-money. Wording was already in the file.",
       "owner": "KW-EDU-ACADEMY",
       "status": "pending-ben",
@@ -45079,7 +45195,7 @@
     },
     {
       "id": "CLM-9030",
-      "wording": "First, check the app’s age rule. You must be 18 or over for TikTok LIVE, and Instagram needs a parent’s permission if you’re under 16.",
+      "wording": "TikTok says you must be 18 or over to go live. Instagram says you need a parent’s permission if you’re under 16.",
       "sources": [
         "lib/academy/tracks-13-16.ts"
       ],
@@ -45087,7 +45203,7 @@
         "/library/academy/13-14"
       ],
       "kind": "sources",
-      "evidence": "TikTok community guidelines, accounts and features, read 2026-12-21: 18 and older to go LIVE. Instagram: Meta announcement of April 2025, found through search only because its page would not open; content/platforms/instagram.mdx agrees.",
+      "evidence": "TikTok community guidelines, accounts and features, read 2026-12-21: 18 and older to go LIVE. Instagram: Meta announcement of April 2025, found through search only because its page would not open; content/platforms/instagram.mdx agrees. Reworded 27 December 2026 after Astra’s review (runs F01 to F16).",
       "scope": "Ages 13 to 14, going-live. Recheck before any UK under-16 account rules start.",
       "owner": "KW-EDU-ACADEMY",
       "status": "pending-ben",
@@ -45103,12 +45219,10 @@
         "/library/academy/15-16"
       ],
       "kind": "sources",
-      "evidence": "GOV.UK council rules for child employment permits, read 2026-12-21. In Northern Ireland the Education Authority issues it (nibusinessinfo.co.uk), so the wording names no council. Scotland’s detail was not checked, so it says may.",
+      "evidence": "GOV.UK council rules for child employment permits, read 2026-12-21. In Northern Ireland the Education Authority issues it (nibusinessinfo.co.uk), so the wording names no council. Scotland’s detail was not checked, so it says may. Withdrawn 27 December 2026: Astra’s review changed these words. CLM-398-028 replaces it.",
       "scope": "Ages 15 to 16, easy-money.",
       "owner": "KW-EDU-ACADEMY",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "withdrawWhen": "The rule or the wording changes.",
       "audienceReviews": [
         {
@@ -45122,6 +45236,22 @@
           "on": "2026-12-22"
         }
       ]
+    },
+    {
+      "id": "CLM-398-028",
+      "wording": "If you’re still school age, ask her if she needs a permit for you.",
+      "sources": [
+        "lib/academy/tracks-13-16.ts"
+      ],
+      "surfaces": [
+        "/library/academy/15-16"
+      ],
+      "kind": "sources",
+      "evidence": "GOV.UK council rules for child employment permits, read 2026-12-21. In Northern Ireland the Education Authority issues it (nibusinessinfo.co.uk), so the wording names no council. Scotland’s detail was not checked, so it says may. Replaces CLM-9031, which Ben approved. Changed 27 December 2026 after Astra’s review (runs F01 to F16).",
+      "scope": "Ages 15 to 16, easy-money.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The rule or the wording changes."
     },
     {
       "id": "CLM-9032",
@@ -45241,12 +45371,10 @@
         "/library/academy/11-12"
       ],
       "kind": "sources",
-      "evidence": "999 for serious injury: North West Ambulance Service, “When to call 999”, found by the reviewer 2026-12-21. Moving back, not filming and getting an adult is KeepWise’s own judgement, with no official source.",
+      "evidence": "999 for serious injury: North West Ambulance Service, “When to call 999”, found by the reviewer 2026-12-21. Moving back, not filming and getting an adult is KeepWise’s own judgement, with no official source. Withdrawn 27 December 2026: Astra’s review changed these words. CLM-398-029 replaces it.",
       "scope": "Ages 11 to 12, the-dare-everyone-is-doing. A friend, Kai, is about to do a risky dare and no grown-up is near. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
       "owner": "KW-EDU-ACADEMY",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "withdrawWhen": "The guidance, a number or the wording changes.",
       "audienceReviews": [
         {
@@ -45262,6 +45390,22 @@
       ]
     },
     {
+      "id": "CLM-398-029",
+      "wording": "Yes. You kept back and you got help. Only speak up if you can do it without getting close. If Kai is in danger now or badly hurt, call 999 first. If not, call or find a grown-up you trust now.",
+      "sources": [
+        "lib/academy/tracks-11-12.ts"
+      ],
+      "surfaces": [
+        "/library/academy/11-12"
+      ],
+      "kind": "sources",
+      "evidence": "999 for serious injury: North West Ambulance Service, “When to call 999”, found by the reviewer 2026-12-21. Moving back, not filming and getting an adult is KeepWise’s own judgement, with no official source. Replaces CLM-9035, which Ben approved. Changed 27 December 2026 after Astra’s review (runs F01 to F16).",
+      "scope": "Ages 11 to 12, the-dare-everyone-is-doing. A friend, Kai, is about to do a risky dare and no grown-up is near. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The guidance, a number or the wording changes."
+    },
+    {
       "id": "CLM-9036",
       "wording": "If you’re in danger now, call 999 first. Don’t work through a list. Then tell an adult, and use the KeepWise emergency page at /emergency.",
       "sources": [
@@ -45271,12 +45415,10 @@
         "/library/academy/15-16"
       ],
       "kind": "sources",
-      "evidence": "The signed-off KeepWise /emergency page: call 999 if a child is in immediate danger.",
+      "evidence": "The signed-off KeepWise /emergency page: call 999 if a child is in immediate danger. Withdrawn 27 December 2026: Astra’s review changed these words. CLM-398-030 replaces it.",
       "scope": "Ages 15 to 16, someone-posted-your-details. Your home address has been posted online after a row. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
       "owner": "KW-EDU-ACADEMY",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "withdrawWhen": "The guidance, a number or the wording changes.",
       "audienceReviews": [
         {
@@ -45290,6 +45432,22 @@
           "on": "2026-12-22"
         }
       ]
+    },
+    {
+      "id": "CLM-398-030",
+      "wording": "If anyone is in immediate danger or someone is threatening violence, call 999 now. That comes before everything else here.",
+      "sources": [
+        "lib/academy/tracks-13-16.ts"
+      ],
+      "surfaces": [
+        "/library/academy/15-16"
+      ],
+      "kind": "sources",
+      "evidence": "The signed-off KeepWise /emergency page: call 999 if a child is in immediate danger. Replaces CLM-9036, which Ben approved. Changed 27 December 2026 after Astra’s review (runs F01 to F16).",
+      "scope": "Ages 15 to 16, someone-posted-your-details. Your home address has been posted online after a row. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The guidance, a number or the wording changes."
     },
     {
       "id": "CLM-9037",
@@ -45375,12 +45533,10 @@
         "/library/advanced/teens"
       ],
       "kind": "sources",
-      "evidence": "NSPCC Learning, same page, read 2026-12-21. Not passing it round is KeepWise’s own judgement.",
+      "evidence": "NSPCC Learning, same page, read 2026-12-21. Not passing it round is KeepWise’s own judgement. Withdrawn 27 December 2026: Astra’s review changed these words. CLM-398-031 replaces it.",
       "scope": "Longer session for teens, group-chat-screenshots. A friend, Kit, has sent a worrying message. This is the best answer. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
       "owner": "KW-EDU-ACADEMY",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "withdrawWhen": "The guidance, a number or the wording changes.",
       "audienceReviews": [
         {
@@ -45397,6 +45553,22 @@
           "on": "2026-12-22"
         }
       ]
+    },
+    {
+      "id": "CLM-398-031",
+      "wording": "Tell an adult you trust now what it says, and don’t pass it round",
+      "sources": [
+        "content/academy-advanced/teens.ts"
+      ],
+      "surfaces": [
+        "/library/advanced/teens"
+      ],
+      "kind": "sources",
+      "evidence": "NSPCC Learning, same page, read 2026-12-21. Not passing it round is KeepWise’s own judgement. Replaces CLM-9039, which Ben approved. Changed 27 December 2026 after Astra’s review (runs F01 to F16).",
+      "scope": "Longer session for teens, group-chat-screenshots. A friend, Kit, has sent a worrying message. This is the best answer. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The guidance, a number or the wording changes."
     },
     {
       "id": "CLM-9040",
@@ -45438,12 +45610,10 @@
         "/library/academy/11-12"
       ],
       "kind": "sources",
-      "evidence": "KeepWise’s own judgement: not keeping or passing on a picture of a child. Childline’s screenshot advice is about messages. Sharing added 2026-12-21 after the outside check.",
+      "evidence": "KeepWise’s own judgement: not keeping or passing on a picture of a child. Childline’s screenshot advice is about messages. Sharing added 2026-12-21 after the outside check. Withdrawn 27 December 2026: Astra’s review changed these words. CLM-398-032 replaces it.",
       "scope": "Ages 11 to 12, first-group-chat. Someone shares a picture of J in the chat to laugh at them. The picture is not described. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
       "owner": "KW-EDU-ACADEMY",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "withdrawWhen": "The guidance, a number or the wording changes.",
       "audienceReviews": [
         {
@@ -45457,6 +45627,22 @@
           "on": "2026-12-22"
         }
       ]
+    },
+    {
+      "id": "CLM-398-032",
+      "wording": "Yes. Use your own words. You don’t have to show the picture to anyone. You can also report it in the app. If they don’t help, tell a different grown-up, like a teacher.",
+      "sources": [
+        "lib/academy/tracks-11-12.ts"
+      ],
+      "surfaces": [
+        "/library/academy/11-12"
+      ],
+      "kind": "sources",
+      "evidence": "KeepWise’s own judgement: not keeping or passing on a picture of a child. Childline’s screenshot advice is about messages. Sharing added 2026-12-21 after the outside check. Replaces CLM-9041, which Ben approved. Changed 27 December 2026 after Astra’s review (runs F01 to F16).",
+      "scope": "Ages 11 to 12, first-group-chat. Someone shares a picture of J in the chat to laugh at them. The picture is not described. Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The guidance, a number or the wording changes."
     },
     {
       "id": "CLM-9042",
@@ -45741,12 +45927,10 @@
         "/library/academy/15-16"
       ],
       "kind": "sources",
-      "evidence": "GOV.UK, Money Mule and Financial Exploitation Action Plan (see CLM-2450), opened again by a reviewer on 2026-12-21: money muling is money laundering, a criminal offence, and accounts can be closed. Outside check: Gemini, 21 Dec 2026, clean.",
+      "evidence": "GOV.UK, Money Mule and Financial Exploitation Action Plan (see CLM-2450), opened again by a reviewer on 2026-12-21: money muling is money laundering, a criminal offence, and accounts can be closed. Outside check: Gemini, 21 Dec 2026, clean. Withdrawn 27 December 2026: Astra’s review changed these words. CLM-398-033 replaces it.",
       "scope": "Ages 15 to 16 activity easy-money. No legal advice; kept to “may”.",
       "owner": "KW-EDU-ACADEMY",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "withdrawWhen": "The source page changes, a number or opening hours change, or the wording changes.",
       "audienceReviews": [
         {
@@ -45762,8 +45946,24 @@
       ]
     },
     {
+      "id": "CLM-398-033",
+      "wording": "Letting someone else’s money go through your account can get it closed, and may be against the law.",
+      "sources": [
+        "lib/academy/tracks-13-16.ts"
+      ],
+      "surfaces": [
+        "/library/academy/15-16"
+      ],
+      "kind": "sources",
+      "evidence": "GOV.UK, Money Mule and Financial Exploitation Action Plan (see CLM-2450), opened again by a reviewer on 2026-12-21: money muling is money laundering, a criminal offence, and accounts can be closed. Outside check: Gemini, 21 Dec 2026, clean. Replaces CLM-372-006, which Ben approved. Changed 27 December 2026 after Astra’s review (runs F01 to F16).",
+      "scope": "Ages 15 to 16 activity easy-money. No legal advice; kept to “may”.",
+      "owner": "KW-EDU-ACADEMY",
+      "status": "pending-ben",
+      "withdrawWhen": "The source page changes, a number or opening hours change, or the wording changes."
+    },
+    {
       "id": "CLM-9158",
-      "wording": "Yes. When someone could get hurt, telling an adult who can help comes before asking. If they don’t act today, tell another adult. If Kit is in danger now, call 999.",
+      "wording": "Yes. You don’t need Kit’s permission to get help. If anyone is in immediate danger or someone is threatening violence, call 999 now. If it isn’t an emergency, call the police on 101 with the adult. If that adult doesn’t help, tell a different one straight away.",
       "sources": [
         "content/academy-advanced/teens.ts"
       ],
@@ -45771,7 +45971,7 @@
         "/library/advanced/teens"
       ],
       "kind": "sources",
-      "evidence": "999 when someone is in danger now: NSPCC and the shared wording in CLM-9033. Telling a second adult is KeepWise’s own judgement. Outside check: Gemini, 22 Dec 2026, clean.",
+      "evidence": "999 when someone is in danger now: NSPCC and the shared wording in CLM-9033. Telling a second adult is KeepWise’s own judgement. Outside check: Gemini, 22 Dec 2026, clean. Reworded 27 December 2026 after Astra’s review (runs F01 to F16).",
       "scope": "Longer session for teens, group-chat-screenshots. Reply to the best answer (CLM-9039). Safeguarding or emergency wording: needs an outside check and Ben’s sign-off.",
       "owner": "KW-EDU-ACADEMY",
       "status": "pending-ben",

@@ -1,0 +1,59 @@
+Reviewer: Claude Opus 5.6 reviewer YY
+Author: Claude writers, Academy thread
+Date: 2026-12-27
+
+- CLM-9194 approved for Academy adults: Has this really happened to you? Stop here. If you’re afraid of someone who may be watching your accounts, open the help at the top of this page first. Otherwise, if money or bank details may be at risk, call your bank now, using the number on your card. If you shared a password, use that service’s official help to change it. You don’t need to send a message or a result to anyone for this practice. One card is enough.
+- CLM-9195 approved for Academy adults: Has this really happened to you? Stop here. If you’re afraid of someone who may be watching your accounts or controlling your device, open the help at the top of this page first. Otherwise, if someone is controlling your device from somewhere else, disconnect it from the internet and use another device you trust. If money or bank details may be at risk, call your bank now, using the number on your card. If someone may be in your account, use the provider’s official recovery page. This is practice, so don’t try a test payment, sign-in or report.
+- CLM-9206 approved for Academy adults: Is this happening to you for real? If anyone is in immediate danger or someone is threatening violence, call 999 now. Stop replying to whoever offered the job. Don’t pay, and don’t send any money on. If you’re afraid of someone who may be watching your accounts, open the help at the top of this page first. Otherwise, if you’ve shared bank details, or money has gone out or come in, call your bank now on the number on your card. If you shared a password or ID, use the official help from that account, or from whoever issued the ID. Then report it to Report Fraud on 0300 123 2040. In Scotland, call the police on 101 instead. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going.
+- CLM-9124 approved for Academy 15-16: This part is up to you. You can search your own name, in private. A private window doesn’t hide what you do from everyone. If you find a threat, your address or something upsetting, stop. If someone is coming, nearby or threatening violence, call 999 first. If not, tell an adult you trust now. You don’t have to show anyone.
+- CLM-9128 approved for Academy 15-16: Adult: if your teen says they’ve opened one already, say “thanks for telling me.” If they installed something, disconnect that device from the internet first, use another one for the next steps, and get help to check it. If they paid, or typed in card or bank details, help them call the bank now, on the number on their card. If they typed in a password or a code, help them open the real app, change the password there and anywhere else they used it, and sign out other devices. Look away while they type. If money has gone, report it: Report Fraud on 0300 123 2040 in England and Wales, or the police on 101 in Scotland and Northern Ireland. Stop if it turns into a lecture.
+- CLM-9136 approved for Academy 17-18: Yes. Hanging up is right, and the code stays with you. Call your bank too, on the number on your card, so it knows someone is calling about your loss. Use another phone if you can. If you’ve already shared a code, call your bank now.
+- CLM-398-019 approved for Academy 17-18, adults: England, for women: 0808 2000 247
+- CLM-398-019 approved for Academy 17-18, adults: England, for anyone, including men: Victim Support, 0808 168 9111
+- CLM-398-019 approved for Academy 17-18, adults: Scotland, for anyone: 0800 027 1234
+- CLM-398-019 approved for Academy 17-18, adults: Wales, for anyone: 0808 80 10 800
+- CLM-398-019 approved for Academy 17-18, adults: Northern Ireland, for anyone aged 18 or over: 0808 802 1414
+- CLM-398-019 approved for Academy 17-18, adults: Need help now?
+- CLM-398-019 approved for Academy 17-18, adults: If anyone is in immediate danger or someone is threatening violence, call 999 now.
+- CLM-398-019 approved for Academy 17-18, adults: If you’re afraid of someone who may be watching your accounts or phone, open the first question below before you call your bank or change a password.
+- CLM-398-019 approved for Academy 17-18, adults: You can stop this activity at any point. You don’t have to tell the person with you why. If you’re under 19, you can call Childline free, any time, on 0800 1111, or chat at childline.org.uk.
+- CLM-398-019 approved for Academy 17-18, adults: Afraid of someone close to you?
+- CLM-398-019 approved for Academy 17-18, adults: Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check.
+- CLM-398-019 approved for Academy 17-18, adults: Domestic abuse advice, free, any time
+- CLM-398-019 approved for Academy 17-18, adults: Is someone threatening you, or pushing you for money or pictures?
+- CLM-398-019 approved for Academy 17-18, adults: Stop replying. Don’t pay, and don’t send anything else. If nobody is in immediate danger and nobody is threatening violence, call the police on 101 now.
+- CLM-398-019 approved for Academy 17-18, adults: Get help with threats and blackmail now.
+- CLM-398-019 approved for Academy 17-18, adults: Is a scam still happening?
+- CLM-398-019 approved for Academy 17-18, adults: Call 999 if someone is coming to collect cash or a card, and don’t hand anything over. If it’s still happening but nobody is coming, call the police on 101.
+- CLM-398-019 approved for Academy 17-18, adults: Already paid, shared bank details or a code, or let someone into your device?
+- CLM-398-019 approved for Academy 17-18, adults: If you’re afraid of someone who may be watching your accounts, open the first question above before you call.
+- CLM-398-019 approved for Academy 17-18, adults: Can someone see or control your screen? Disconnect that device from the internet now: turn off its Wi-Fi and mobile data, or unplug its network cable. Then use a different phone if you can.
+- CLM-398-019 approved for Academy 17-18, adults: If money or bank details may be at risk, call your bank now. Did a scammer ring you? Hang up. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then use the number on your card.
+- CLM-398-019 approved for Academy 17-18, adults: See the first steps after a scam
+- CLM-398-019 approved for Academy 17-18, adults: Lost your phone, or locked out?
+- CLM-398-019 approved for Academy 17-18, adults: See what to do about a hacked account or lost phone
+- CLM-398-019 approved for Academy 17-18, adults: Worried about a child?
+- CLM-398-019 approved for Academy 17-18, adults: See what to say and who to call
+- CLM-398-019 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Need help now?
+- CLM-398-019 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: If anyone is in immediate danger or someone is threatening violence, call 999 now.
+- CLM-398-019 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Is someone badly hurt, or might someone hurt you or another person now? You can ring 999 yourself.
+- CLM-398-019 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Has something happened to you, or does something worry you? Stop here and tell a grown-up you trust now. If they don’t help, tell a different one, like a teacher. Are you afraid of the grown-up with you, or of someone else? Don’t tell that person. Tell a different grown-up you trust.
+- CLM-398-019 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Has something happened to you, or does something worry you? You can stop here and tell an adult you trust now. If they don’t help, or you’re afraid of someone at home or school, tell a different adult you trust. Don’t tell the person you’re afraid of.
+- CLM-398-019 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: If you’re under 19, you can call Childline free, any time, on 0800 1111, or chat at childline.org.uk.
+- CLM-398-019 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Is someone threatening you, or pushing you for money or pictures?
+- CLM-398-019 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: If someone is threatening violence, call 999 now. Stop replying. Don’t pay, and don’t send anything else. Tell an adult you trust now. They can help you call the police on 101 about other threats.
+- CLM-398-019 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Get help with threats and blackmail now.
+- CLM-398-019 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Already paid, sent a code or lost a phone?
+- CLM-398-019 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Don’t wait until the end of this page. Tell an adult you trust now. It’s always right to ask for help.
+- CLM-398-019 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Are you afraid of someone who may be watching the account or phone? Don’t change anything yet. Tell a different adult you trust, or call Childline free on 0800 1111, from a phone that person can’t check.
+- CLM-398-019 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Otherwise, if money or bank details may be at risk, whoever the account belongs to should call the bank now, using the number on their card.
+- CLM-398-019 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See the first steps after a scam
+- CLM-398-019 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: If someone may be in your account, or a phone is missing,
+- CLM-398-019 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: see what to do about a hacked account or lost phone
+- CLM-398-019 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: For the adult: has a child told you something worrying?
+- CLM-398-019 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Stop and listen now. The activity can wait.
+- CLM-398-019 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See what to say and who to call
+- CLM-398-019 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: For the adult: are you afraid of someone close to you?
+- CLM-398-019 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Changing a setting, a password or a shared account could show them that you know. Get domestic abuse advice first, from a device they can’t check. These lines are free, any time.
+- CLM-9250 approved for Academy 11-12, 13-14, 15-16, 17-18: You can finish without marking this done. Marking it done saves the activity and the date in this browser, where anyone else using it may see them.
+- CLM-9250 approved for Academy 8-10: You don’t have to mark this done. If you do, this phone, tablet or computer will remember the activity and the date. Other people who use it might see them.

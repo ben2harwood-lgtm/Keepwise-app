@@ -32,7 +32,7 @@ export default async function AdvancedSessionPage({ params }: { params: Promise<
       <p className={styles.small} style={{ margin: 0 }}><a href={`/library/advanced/${track.id}`}>{track.name}</a> · about {session.minutes} minutes, then a family action</p>
       {!academyOpens("/library/advanced") && <p className={styles.small} style={{ margin: 0 }}>{advancedCopy.draft}</p>}
       <p className={styles.lede}>{session.aim}</p>
-      {track.id === "teens" ? <ChildHelp /> : <AdultHelp child={family} />}
+      {track.id === "teens" ? <ChildHelp /> : <AdultHelp child={family ? "script" : undefined} />}
       <section className={styles.glass} aria-labelledby="facilitator-title">
         <h2 id="facilitator-title" className={styles.h2}>Before you start</h2>
         <p style={{ margin: 0 }}>{session.facilitator}</p>

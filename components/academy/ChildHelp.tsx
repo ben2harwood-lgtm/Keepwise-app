@@ -12,14 +12,21 @@ export function ChildHelp({ younger = false, script = true }: { younger?: boolea
     <h2 id="help-now-title" className={styles.h2}>Need help now?</h2>
     <p style={{ margin: 0 }}><strong>If anyone is in immediate danger or someone is threatening violence, call 999 now.</strong></p>
     {younger
-      ? <p style={{ margin: "var(--kw-space-3) 0 0" }}>Has something like this happened to you, or does something worry you? Stop here and tell a grown-up you trust. If they don’t help, or the grown-up with you is the worry, tell a different one, like a teacher. You don’t have to tell the person you’re afraid of.</p>
-      : <p style={{ margin: "var(--kw-space-3) 0 0" }}>Has something like this happened to you, or does something worry you? You can stop here and tell an adult you trust. If they don’t help, or you’re afraid of someone at home or school, tell a different adult you trust. Don’t tell the person you’re afraid of.</p>}
+      ? <>
+        <p style={{ margin: "var(--kw-space-3) 0 0" }}>Is someone badly hurt, or might someone hurt you or another person now? You can ring 999 yourself.</p>
+        <p style={{ margin: "var(--kw-space-3) 0 0" }}>Has something happened to you, or does something worry you? Stop here and tell a grown-up you trust now. If they don’t help, tell a different one, like a teacher. Are you afraid of the grown-up with you, or of someone else? Don’t tell that person. Tell a different grown-up you trust.</p>
+      </>
+      : <p style={{ margin: "var(--kw-space-3) 0 0" }}>Has something happened to you, or does something worry you? You can stop here and tell an adult you trust now. If they don’t help, or you’re afraid of someone at home or school, tell a different adult you trust. Don’t tell the person you’re afraid of.</p>}
     <p style={{ margin: "var(--kw-space-3) 0 0" }}>If you’re under 19, you can call Childline free, any time, on 0800 1111, or chat at childline.org.uk.</p>
+    {!younger && <details className={styles.help} data-print-open>
+      <summary>Is someone threatening you, or pushing you for money or pictures?</summary>
+      <p>If someone is threatening violence, call 999 now. Stop replying. Don’t pay, and don’t send anything else. Tell an adult you trust now. They can help you call the police on 101 about other threats. <a href="/emergency#sextortion">Get help with threats and blackmail now.</a></p>
+    </details>}
     <details className={styles.help} data-print-open>
       <summary>Already paid, sent a code or lost a phone?</summary>
       <p>Don’t wait until the end of this page. Tell an adult you trust now. It’s always right to ask for help.</p>
-      <p>If you’re afraid of someone who may be watching the account or phone, get help with that first, from a device they can’t check.</p>
-      <p>If money or bank details may be at risk, whoever the account belongs to should call the bank now, using the number on their card. <a href="/first-hour">See the first steps after a scam</a></p>
+      <p>Are you afraid of someone who may be watching the account or phone? Don’t change anything yet. Tell a different adult you trust, or call Childline free on 0800 1111, from a phone that person can’t check.</p>
+      <p>Otherwise, if money or bank details may be at risk, whoever the account belongs to should call the bank now, using the number on their card. <a href="/first-hour">See the first steps after a scam</a></p>
       <p>If someone may be in your account, or a phone is missing, <a href="/guides/hacked-account-or-lost-phone">see what to do about a hacked account or lost phone</a>.</p>
     </details>
     <details className={styles.help} data-print-open>

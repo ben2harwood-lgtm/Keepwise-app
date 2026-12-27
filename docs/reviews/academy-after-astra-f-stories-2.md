@@ -1,0 +1,187 @@
+Reviewer: Claude Opus 5.6 reviewer UU
+Author: Claude writers, Academy thread
+Date: 2026-12-27
+
+- CLM-9174 approved for Academy adults: If a choice goes wrong, say ‘That’s a tempting one. What would you look at next?’ Keep it light and short. Nobody has to read aloud. Stop if it feels like a real situation or someone is upset, and use the help near the top of this page.
+- CLM-9174 approved for Academy adults: How would you put your plan in your own words, aloud or in your head?
+- CLM-9174 approved for Academy adults: This is a made-up story. You can pause or stop at any time. If this is happening to you, stop here. Don’t pay and don’t send your ID. If you’ve already paid or shared bank details, call your bank now on the number on your card. If you’ve already sent your ID, report that too, and check your credit report for accounts you didn’t open. The end of this page says who to report it to.
+- CLM-9174 approved for Academy adults: If you’ve sent a copy of your ID, check your credit report. It’s free. Tell the credit reference agency about anything you didn’t apply for.
+- CLM-9174 approved for Academy adults: For fraud in England, Wales or Northern Ireland, contact Report Fraud online or on 0300 123 2040. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going.
+- CLM-9174 approved for Academy adults: You don’t know yet that the job is real, so keep your money and your ID. If you’ve really done this, call your bank now on the number on your card. Then report it, and check your credit report for accounts you didn’t open.
+- CLM-9174 approved for Academy adults: You don’t yet know who sent the offer, so don’t accuse anyone in public. You can report the message in the app instead.
+- CLM-9174 approved for Academy adults: Yes. You can stop here without paying or sending your ID.
+- CLM-9174 approved for Academy adults: Don’t pay this fee. You can’t confirm the job, and a recruitment agency usually can’t charge you for finding you work. If the company says the job is real, still ask what the fee is for before you decide.
+- CLM-9174 approved for Academy adults: In this story, nothing has been paid or sent. What could you do next?
+- CLM-9174 approved for Academy adults: You know where to check the job
+- CLM-9174 approved for Academy adults: The company’s own recruitment team can tell you whether the job and the request are theirs. A yes about the job doesn’t settle the fee. Ask what it’s for, and don’t pay while you’re unsure. A recruitment agency usually can’t charge you for finding you work.
+- CLM-9174 approved for Academy adults: If a job asks for a fee or my ID before an interview, then I don’t pay or send it, and I check through the company’s own website.
+- CLM-9174 approved for Academy adults: Keep your money and your ID for now
+- CLM-9174 approved for Academy adults: You still don’t know whether the job is real, so don’t pay and don’t send your ID. You can leave it there, or check with the company yourself.
+- CLM-9174 approved for Academy adults: Don’t pay the fee
+- CLM-9174 approved for Academy adults: No money has gone in this story. If you’ve really paid, or shared bank details, call your bank now on the number on your card. Then report it. The end of this page says where.
+- CLM-9175 approved for Academy adults: If a choice goes wrong, say ‘That’s a tempting one. What would you look at next?’ Keep it light and short. Nobody has to read aloud. Stop if it feels like a real situation or someone is upset, and use the help near the top of this page.
+- CLM-9175 approved for Academy adults: Does knowing about a payment prove who the caller is?
+- CLM-9175 approved for Academy adults: Would you rather make the call to your bank on your own, or with someone you trust nearby?
+- CLM-9175 approved for Academy adults: How would you put your plan in your own words, aloud or in your head?
+- CLM-9175 approved for Academy adults: This is a made-up story. You can pause or stop at any time. If someone is really asking you to pay to get your money back, end the call. Don’t pay, and don’t share a password or a code. If you’ve already paid or shared bank details, call your bank now. The help near the top of this page says how.
+- CLM-9175 approved for Academy adults: Money or account details at risk? Contact your bank or payment provider now, using its own app or the number on your card.
+- CLM-9175 approved for Academy adults: For fraud in England, Wales or Northern Ireland, contact Report Fraud online or on 0300 123 2040. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going.
+- CLM-9175 approved for Academy adults: Don’t pay a fee to get your money back. End the call, then contact your bank or the company you paid through, using details you find yourself. If you’ve really paid, call your bank now on the number on your card.
+- CLM-9175 approved for Academy adults: End the call and contact my bank or payment provider myself
+- CLM-9175 approved for Academy adults: Yes. Use your bank’s own app, or the number on your card. Ignore any number or link the caller gives you.
+- CLM-9175 approved for Academy adults: You’ve ended the call and found your payment provider’s own number. The caller rings again and wants an answer. What do you do?
+- CLM-9175 approved for Academy adults: Report the fraud
+- CLM-9175 approved for Academy adults: Reporting helps. If money or account details may be at risk, contact your bank or payment provider first, straight away. Then report it to Report Fraud on 0300 123 2040 (England, Wales and Northern Ireland) or Police Scotland on 101 (Scotland). In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going.
+- CLM-9175 approved for Academy adults: Find out where to report fraud where I live
+- CLM-9175 approved for Academy adults: Find my payment provider’s own contact details
+- CLM-9175 approved for Academy adults: Don’t wait to find out. If money or account details may be at risk, contact your bank or payment provider now, using its own app or the number on your card.
+- CLM-9175 approved for Academy adults: You went to your payment provider yourself
+- CLM-9175 approved for Academy adults: You chose to contact your payment provider yourself, not through the caller. They can explain what they can do about the payment. Keep passwords and codes to yourself.
+- CLM-9175 approved for Academy adults: If someone offers to get my money back for a fee, then I end the call and contact my bank or payment provider myself.
+- CLM-9175 approved for Academy adults: Bank first, then report it
+- CLM-9175 approved for Academy adults: You chose to report it. If money or account details may be at risk, contact your bank or payment provider first. Then report the fraud. The end of this page says where.
+- CLM-9175 approved for Academy adults: Contact your bank or payment provider now
+- CLM-9175 approved for Academy adults: Don’t use the caller’s number, and don’t wait to see what happens. If money or account details may be at risk, contact your bank or payment provider now. Use its own app or the number on your card. Then report the fraud.
+- CLM-9176 approved for Academy adults: If a choice goes wrong, say ‘That’s a tempting one. What would you look at next?’ Keep it light and short. Nobody has to read aloud. Stop if it feels like a real situation or someone is upset, and use the help near the top of this page.
+- CLM-9176 approved for Academy adults: How would you put your plan in your own words, aloud or in your head?
+- CLM-9176 approved for Academy adults: This is a made-up story. You can pause or stop at any time. If this is a real text, don’t tap its links or reply. If you’ve already paid or shared bank details or a code, call your bank now on the number on your card. If it happened to someone else, they make the call. You can help if they want you to.
+- CLM-9176 approved for Academy adults: Already paid, or shared bank details or a code? Call the bank first, on the number on the card. To report a scam text in the UK, forward it to 7726. Only forward it if it has no pictures or videos. It is free. If 7726 doesn’t work, ask your phone provider how to report it.
+- CLM-9176 approved for Academy adults: They can read you a few words, or tell you what the message asks for. They can leave out names, addresses, links and codes. Let them choose.
+- CLM-9176 approved for Academy adults: They chose to read it aloud and leave details out. A screenshot could show those details and make another copy. Let them read out just the words they choose. You don’t need to see the screen.
+- CLM-9176 approved for Academy adults: It’s their choice
+- CLM-9176 approved for Academy adults: They choose what to show you and when to talk. You don’t need to see the inbox or keep a copy. If they’ve already paid, or shared bank details or a code, that can’t wait. Offer to help them call their bank now.
+- CLM-9177 approved for Academy adults: Get help another way, and keep your passwords private.
+- CLM-9177 approved for Academy adults: After this, you can get help with a lost phone without giving anyone your passwords.
+- CLM-9177 approved for Academy adults: If a choice goes wrong, say ‘That’s a tempting one. What would you look at next?’ Keep it light and short. Nobody has to read aloud. Stop if it feels like a real situation or someone is upset, and use the help near the top of this page.
+- CLM-9177 approved for Academy adults: What could someone help with without knowing your password?
+- CLM-9177 approved for Academy adults: How would you put your plan in your own words, aloud or in your head?
+- CLM-9177 approved for Academy adults: This is a made-up story. You can pause or stop at any time. Is your phone really missing? Call 999 now if the theft is happening or has just happened, or anyone feels unsafe. For any other theft, call 101. Use another device you trust to lock the phone. Ask your mobile network to block the SIM. If it has banking apps or payment cards on it, contact your bank straight away. Don’t wait for the lock to work.
+- CLM-9177 approved for Academy adults: Lost phone, or stolen? Contact your mobile network straight away. They can block the SIM and the phone.
+- CLM-9177 approved for Academy adults: Locked out of an account, or seen something you didn’t do? Go to the provider’s own recovery page yourself.
+- CLM-9177 approved for Academy adults: How could someone get help with a lost phone without giving anyone a password?
+- CLM-9177 approved for Academy adults: On a made-up trip, an adult loses their phone and can’t reach their usual helper. They have a card that says who to contact if the phone goes missing, and another device they trust. Choose a next step.
+- CLM-9177 approved for Academy adults: A lost phone needs action soon, so don’t wait for one person. The card gives other ways to get help. Lock the phone through its maker’s official help, ask the mobile network to block the SIM, and contact the bank if it has banking apps or payment cards on it. If the theft has just happened or anyone feels unsafe, call 999. For any other theft, call 101.
+- CLM-9177 approved for Academy adults: Don’t share passwords or codes, even with family. Someone you trust can help you find the right help page without them. First, lock the phone, ask the network to block the SIM and tell the bank.
+- CLM-9177 approved for Academy adults: Use the card to lock the phone, block the SIM and tell the bank
+- CLM-9177 approved for Academy adults: Yes. Those come first, and none of them needs the usual helper. The person who owns the phone chooses who helps and what they see.
+- CLM-9177 approved for Academy adults: Don’t give anyone open access. Ask for one thing, such as help finding the official help page. First, lock the phone, ask the network to block the SIM and tell the bank.
+- CLM-9177 approved for Academy adults: The phone is now locked, the SIM is blocked and the bank knows. The adult still needs to get back into an account. Someone they trust can help them find the provider’s help page, or they can do it alone.
+- CLM-9177 approved for Academy adults: Ask someone they trust to help find the help page
+- CLM-9177 approved for Academy adults: Pause, because I’m not sure which help page is genuine
+- CLM-9177 approved for Academy adults: That’s a good reason to pause. Keep passwords and codes private. Go to the provider’s own website yourself, or use the official help at the end of this page.
+- CLM-9177 approved for Academy adults: There’s more than one way to get help
+- CLM-9177 approved for Academy adults: The adult could get help without their usual helper, and kept passwords and codes private. No real account was opened. If your phone really is missing, don’t wait. Lock it from another device you trust, ask your mobile network to block the SIM, and contact your bank if it had banking apps or payment cards on it.
+- CLM-9177 approved for Academy adults: If my phone goes missing and my usual helper is away, then I lock it, ask my network to block the SIM and tell my bank. I keep passwords and codes to myself.
+- CLM-9177 approved for Academy adults: Find the genuine help page first
+- CLM-9177 approved for Academy adults: In this story the phone is already locked, so there’s time to find the right page. Go to the provider’s own website yourself. If your phone really is missing, don’t wait. Lock it from another device you trust, ask your mobile network to block the SIM, and contact your bank if it had banking apps or payment cards on it.
+- CLM-9178 approved for Academy adults: Someone wants to sponsor your video, but hasn’t sent any terms.
+- CLM-9178 approved for Academy adults: If a choice goes wrong, say ‘That’s a tempting one. What would you look at next?’ Keep it light and short. Nobody has to read aloud. Stop if it feels like a real situation or someone is upset, and use the help near the top of this page.
+- CLM-9178 approved for Academy adults: How would you put your plan in your own words, aloud or in your head?
+- CLM-9178 approved for Academy adults: This is a made-up story. Nothing you choose here is sent to anyone. You can pause or stop at any time. Have you already sent someone your address? If you’re in immediate danger or someone is threatening violence, call 999 now. If they harass you or threaten you in another way, call the police on 101.
+- CLM-9178 approved for Academy adults: Work out what you’d make, what you’d be paid, where the video could be used, and how you’d make it clear that it’s an ad. There are no written terms yet.
+- CLM-9178 approved for Academy adults: You don’t know who’s asking yet, so keep your address to yourself. In this story it hasn’t been sent. If you’ve really sent it, stop replying. If someone is threatening violence, call 999 now. For harassment or other threats, call the police on 101.
+- CLM-9178 approved for Academy adults: Ask whether the person and the offer are theirs, and why they need a home address. Ask if there’s another way to deliver. Even if they say yes, you can still say no.
+- CLM-9178 approved for Academy adults: In this story, your address stays private. If you said no, that’s the end of it. If you’re checking, wait for the company’s own answer and written terms before you decide.
+- CLM-9178 approved for Academy adults: You still don’t know whether the offer is genuine. In this story, nothing was sent. You can leave it there, or contact the company yourself.
+- CLM-9179 approved for Academy adults: After this, you can spot when a job offer changes, and refuse to move money for anyone.
+- CLM-9179 approved for Academy adults: If a choice goes wrong, say ‘That’s a tempting one. What would you look at next?’ Keep it light and short. Nobody has to read aloud. Stop if it feels like a real situation or someone is upset, and use the help near the top of this page.
+- CLM-9179 approved for Academy adults: How would you put your plan in your own words, aloud or in your head?
+- CLM-9179 approved for Academy adults: This is a made-up story. You can pause or stop at any time. If you’ve really paid, shared bank details, or had money come in or go out, call your bank now on the number on your card. Don’t move any of the money on.
+- CLM-9179 approved for Academy adults: Already paid, shared bank details, or had money come in or go out? Call your bank now on the number on your card. Don’t send any of the money on. Then report it.
+- CLM-9179 approved for Academy adults: Is someone trying to get you to move money through your account? You can tell the police on 101, even if no money has moved. Call 999 in an emergency.
+- CLM-9179 approved for Academy adults: For fraud in England, Wales or Northern Ireland, contact Report Fraud online or on 0300 123 2040. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going.
+- CLM-9179 approved for Academy adults: Don’t pay to unlock a job. Stop and check with the employer, using contact details you find yourself. If you’ve really paid, call your bank now on the number on your card.
+- CLM-9179 approved for Academy adults: Yes, say no. If you’d like support, choose someone who has nothing to do with the job. Never move money through your account for someone else. If you’ve really shared bank details, or money has come in or gone out, call your bank now on the number on your card. Leave any money where it is. Then report it. The end of this page says where.
+- CLM-9179 approved for Academy adults: You don’t have to prove the job is fake before you refuse to move money. If money has really come in, leave it where it is and call your bank now.
+- CLM-9179 approved for Academy adults: Calling it training doesn’t change what it is. Keep your account out of it and say no. If money has really come in, leave it where it is and call your bank now.
+- CLM-9179 approved for Academy adults: You refused to move the money.
+- CLM-9179 approved for Academy adults: If a job asks me to pay a fee, then I stop and check it myself. If anyone asks me to move money through my account, I refuse. If money arrives, I leave it where it is and call my bank.
+- CLM-9179 approved for Academy adults: You refused to move the money and chose to get support. If you’ve really shared bank details, or money has come in or gone out, call your bank first.
+- CLM-9179 approved for Academy adults: You still don’t know whether the job was real. You don’t need to know that to refuse to move the money.
+- CLM-9180 approved for Academy adults: If a choice goes wrong, say ‘That’s a tempting one. What would you look at next?’ Keep it light and short. Nobody has to read aloud. Stop if it feels like a real situation or someone is upset, and use the help near the top of this page.
+- CLM-9180 approved for Academy adults: How would you put your plan in your own words, aloud or in your head?
+- CLM-9180 approved for Academy adults: This is a made-up story. Nothing you choose here is sent or bought. You can pause or stop at any time.
+- CLM-9180 approved for Academy adults: Which permissions would you turn on for a task that only reads and drafts?
+- CLM-9180 approved for Academy adults: Those permissions would let the helper send a message or spend money. The draft needs neither, so leave them off. In this story, they’re both off before you go on.
+- CLM-9180 approved for Academy adults: Now imagine the helper is reading the opening-hours page. A hidden note on the page tells it to pass on the guest list. What should the helper do?
+- CLM-9180 approved for Academy adults: The guest list stays private, and nothing was sent or bought. For a job like this, allow only reading and drafting, or write the note yourself.
+- CLM-9180 approved for Academy adults: If a tool asks for more access than the job needs, then I leave that access off. If I can’t, I do the job myself.
+- CLM-9180 approved for Academy adults: Keep the guest list private
+- CLM-9180 approved for Academy adults: A webpage can’t give the helper permission to share your guest list. Keep the list private. Find the hours somewhere else, or finish the note yourself.
+- CLM-9181 approved for Academy adults: After this, you can spot when every way back into an account needs the missing phone, and look for one that doesn’t.
+- CLM-9181 approved for Academy adults: If a choice goes wrong, say ‘That’s a tempting one. What would you look at next?’ Keep it light and short. Nobody has to read aloud. Stop if it feels like a real situation or someone is upset, and use the help near the top of this page.
+- CLM-9181 approved for Academy adults: In this story, who should check the spare device?
+- CLM-9181 approved for Academy adults: How would you put your plan in your own words, aloud or in your head?
+- CLM-9181 approved for Academy adults: Lost your phone and can’t sign in to a Google Account? This page lists other ways in. For a work or school account, ask the person who runs it.
+- CLM-9181 approved for Academy adults: Can you still sign in? You can add ways back into your Google Account for next time. You can’t add them while you’re locked out.
+- CLM-9181 approved for Academy adults: The new phone needs the email, and the email needs the old phone. You can say it or draw it, whichever helps you.
+- CLM-9181 approved for Academy adults: The owner can check whether the spare device still opens the right account. Don’t rely on it until they have. Keep any other ways to sign in that already work.
+- CLM-9181 approved for Academy adults: That’s true in this story, because nobody has checked yet. If a real phone is missing, don’t leave it there. Use the lost-phone help on this page now.
+- CLM-9181 approved for Academy adults: The second mailbox needs the missing phone too, so it isn’t another way in. The spare device is still worth checking.
+- CLM-9181 approved for Academy adults: You found the loop. The spare device might be a way in, but the owner still has to check it. The account’s own provider decides who gets back in.
+- CLM-9181 approved for Academy adults: You still need another way in
+- CLM-9181 approved for Academy adults: You found the loop, but nobody has found a way in that works without the phone. If this is a real account, use the provider’s own recovery help now.
+- CLM-9182 approved for Academy adults: If a choice goes wrong, say ‘That’s a tempting one. What would you look at next?’ Keep it light and short. Nobody has to read aloud. Stop if it feels like a real situation or someone is upset, and use the help near the top of this page.
+- CLM-9182 approved for Academy adults: How would you put your plan in your own words, aloud or in your head?
+- CLM-9182 approved for Academy adults: This is a made-up story. Nothing you choose here changes a real account. You can pause or stop at any time.
+- CLM-9182 approved for Academy adults: What would you want to know before you take over a job for an afternoon?
+- CLM-9182 approved for Academy adults: Don’t ask for the code or pass it on. It opens much more than a puzzle. Use the printed sheet. If a real code has already been shared, the account’s owner should change it now.
+- CLM-9182 approved for Academy adults: Today’s job doesn’t include giving anyone lasting access, so leave the settings alone. If this has really happened, tell the account’s owner now, so they can check who can get in and remove access they don’t want.
+- CLM-9182 approved for Academy adults: Leave the settings to the owner
+- CLM-9182 approved for Academy adults: The printed sheet is enough for today. Changes to the account are for its owner to decide. If someone has really been given access, the owner should check it now.
+- CLM-9183 approved for Academy adults: If a choice goes wrong, say ‘That’s a tempting one. What would you look at next?’ Keep it light and short. Nobody has to read aloud. Stop if it feels like a real situation or someone is upset, and use the help near the top of this page.
+- CLM-9183 approved for Academy adults: How would you put your plan in your own words, aloud or in your head?
+- CLM-9183 approved for Academy adults: Replace the line about the empty room with a caption about the work, then share the picture.
+- CLM-9183 approved for Academy adults: The posts no longer say when the room will be empty. The time and place still show. Before you share, look at the picture too, and check whether any of it could put someone at risk.
+- CLM-9183 approved for Academy adults: Read all three posts again as they’d look after your change. What could someone still work out?
+- CLM-9184 approved for Academy adults: If a choice goes wrong, say ‘That’s a tempting one. What would you look at next?’ Keep it light and short. Nobody has to read aloud. Stop if it feels like a real situation or someone is upset, and use the help near the top of this page.
+- CLM-9184 approved for Academy adults: In this story, who can change the sharing setting?
+- CLM-9184 approved for Academy adults: How would you put your plan in your own words, aloud or in your head?
+- CLM-9184 approved for Academy adults: That keeps the album to the one person it was meant for. If the setting changed to anyone with the link, B could open a forwarded link. Nobody has tested a real album here.
+- CLM-9184 approved for Academy adults: If only A is allowed in, passing on the link doesn’t let B in. If anyone with the link can open it, B can too. Before you share real pictures, check that the people in them are happy with who could see them. If you’ve already shared one too widely, turn the link off in its settings, unless that could put you at risk. People may still have copies.
+- CLM-9184 approved for Academy adults: If I share an album, then I check who can open it and who can pass it on. If it’s for certain people only, I keep link sharing off.
+- CLM-9184 approved for Academy adults: A preview can’t show who has opened an album or what copies exist. Check the real service’s sharing settings before you change anything. If you’ve already shared one too widely, turn the link off in its settings, unless that could put you at risk. People may still have copies.
+- CLM-9185 approved for Academy adults: If a choice goes wrong, say ‘That’s a tempting one. What would you look at next?’ Keep it light and short. Nobody has to read aloud. Stop if it feels like a real situation or someone is upset, and use the help near the top of this page.
+- CLM-9185 approved for Academy adults: How would you put your plan in your own words, aloud or in your head?
+- CLM-9185 approved for Academy adults: Good place to stop. If a real shop leaves out a fee or a rule, don’t pay until it’s clear. This made-up shop has no fees, so the least you could pay is £7.
+- CLM-9185 approved for Academy adults: Pause and check it against my own spending limit.
+- CLM-9185 approved for Academy adults: The clock doesn’t change the total. Check your own limit. If it’s shared money, use a rule you both agreed freely.
+- CLM-9185 approved for Academy adults: The clock doesn’t change the total. The cheapest option is still £7. Pause, and decide whether you want to spend it at all.
+- CLM-9185 approved for Academy adults: The least you could spend is £7. That would leave 100 coins after the pass. You haven’t spent anything here.
+- CLM-9185 approved for Academy adults: If a shop shows a countdown clock, then I work out the total in pounds and check my own limit before I decide.
+- CLM-9185 approved for Academy adults: Pause before you pay
+- CLM-9185 approved for Academy adults: Here, the cheapest option costs £7, and the clock doesn’t change that. If a real price or rule is missing, don’t pay until the shop makes it clear. You can always say no.
+- CLM-9186 approved for Academy adults: Find out who bills you, then check that it won’t renew.
+- CLM-9186 approved for Academy adults: After this, you can find out who bills a trial, and tell a cancellation request from a confirmed cancellation.
+- CLM-9186 approved for Academy adults: If a choice goes wrong, say ‘That’s a tempting one. What would you look at next?’ Keep it light and short. Nobody has to read aloud. Stop if it feels like a real situation or someone is upset, and use the help near the top of this page.
+- CLM-9186 approved for Academy adults: How would you put your plan in your own words, aloud or in your head?
+- CLM-9186 approved for Academy adults: Billed by Google Play? Use the account that started the trial. Deleting the app doesn’t cancel it.
+- CLM-9186 approved for Academy adults: Billed by Apple? If you don’t want a trial to renew, Apple says to cancel at least 24 hours before it ends.
+- CLM-9186 approved for Academy adults: The app’s profile shows your account with the app. This receipt says Google Play bills you. Open Google Play yourself, with the account that started the trial, and check there.
+- CLM-9186 approved for Academy adults: Deleting the app doesn’t cancel a Google Play subscription. Open Google Play yourself, with the account that started the trial, and check there.
+- CLM-9186 approved for Academy adults: In this story, you’ve now asked to cancel. The billing page says ‘Cancellation request received. Status pending.’ What can you record?
+- CLM-9186 approved for Academy adults: Don’t leave it there, because the trial could renew and charge you. Get back into the account that started the trial, or contact the billing company’s own help now.
+- CLM-9186 approved for Academy adults: Good check. A notice about another purchase says nothing about this trial. This one is for the right subscription, so it won’t renew, and access ends on 12 December.
+- CLM-9186 approved for Academy adults: Not any notice. It could be about another purchase, or it could be fake. Open the billing account yourself and check the subscription’s name, whether it will renew and when access ends. In this story, they all match.
+- CLM-9186 approved for Academy adults: The first message only said your request had arrived. The later one said renewal was cancelled. No real subscription has changed.
+- CLM-9186 approved for Academy adults: If I don’t want to keep a free trial, then I cancel with whoever bills me before the deadline and check that it won’t renew.
+- CLM-9186 approved for Academy adults: Check before the trial ends
+- CLM-9187 approved for Academy adults: Check what the next person could see of yours before you swap.
+- CLM-9187 approved for Academy adults: After this, you can check what the next person could see of yours when you hand over a shared tablet.
+- CLM-9187 approved for Academy adults: If a choice goes wrong, say ‘That’s a tempting one. What would you look at next?’ Keep it light and short. Nobody has to read aloud. Stop if it feels like a real situation or someone is upset, and use the help near the top of this page.
+- CLM-9187 approved for Academy adults: What did you check, and what was still unknown?
+- CLM-9187 approved for Academy adults: Whose things could still show on the tablet in this story?
+- CLM-9187 approved for Academy adults: How would you put your plan in your own words, aloud or in your head?
+- CLM-9187 approved for Academy adults: Pause, because I can’t find the right setting.
+- CLM-9187 approved for Academy adults: That’s fine. Keep hold of the tablet until you’ve checked. If you’d like help, ask someone you trust. You don’t have to show them your messages or files.
+- CLM-9187 approved for Academy adults: Switching accounts changed the browser. You still don’t know what alerts or downloaded files the next person could see.
+- CLM-9187 approved for Academy adults: You can’t tell that yet. Another alert could still show on the lock screen. Check the alert settings before you hand the tablet over.
+- CLM-9187 approved for Academy adults: The browser now shows the next person’s account. Alerts and downloaded files still need checking before you hand it over. No real tablet has changed.
+- CLM-9187 approved for Academy adults: If I hand a shared device to someone else, then I check my account, my alerts and my downloaded files first. If I can’t check, I wait.
+- CLM-9187 approved for Academy adults: Wait before you hand it over
+- CLM-9187 approved for Academy adults: Check your own account, alerts and downloaded files before anyone else has the tablet. Don’t open the other person’s things. If someone may be checking this tablet, use a different device for anything private.
+- CLM-9188 approved for Academy adults: If a choice goes wrong, say ‘That’s a tempting one. What would you look at next?’ Keep it light and short. Nobody has to read aloud. Stop if it feels like a real situation or someone is upset, and use the help near the top of this page.
+- CLM-9188 approved for Academy adults: What help would they like, if any?
+- CLM-9188 approved for Academy adults: How would you put your plan in your own words, aloud or in your head?
+- CLM-9188 approved for Academy adults: If a message is confusing or asks for permission, they stop. They don’t reply, tap or agree. They ask an adult they trust. If that adult isn’t there, or they don’t feel able to tell them, they ask a different adult they trust. The card shows them how to finish.
+- CLM-9188 approved for Academy adults: If someone tries a new online activity alone, then we agree what to do, when to stop, which adults they can ask and when we look again. They can stop sooner if anything worries them.

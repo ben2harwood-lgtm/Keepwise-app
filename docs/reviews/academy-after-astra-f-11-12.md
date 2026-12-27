@@ -1,0 +1,212 @@
+Reviewer: Claude Opus 5.6 reviewer PP
+Author: Claude writers, Academy thread
+Date: 2026-12-27
+
+- CLM-9108 approved for Academy 11-12: It’s a fair thing to want. But one more post could bring more replies. What could you change on your own phone?
+- CLM-9108 approved for Academy 11-12: It can feel that way. You don’t have to catch up tonight. How could you stop the buzzing for now?
+- CLM-9108 approved for Academy 11-12: Yes. Muting can stop the buzzing, so you can get some sleep. You can catch up tomorrow, or not at all.
+- CLM-9108 approved for Academy 11-12: You made your phone quiet without a fuss. You can mute a chat, stop replying or put the phone down. You can leave a chat too. If you can’t, ask a grown-up you trust for help.
+- CLM-9108 approved for Academy 11-12: The rule: a loud chat, mute it. An unkind chat, don’t join in, and tell a grown-up you trust. If they don’t help, or they’re the worry, tell a different one, like a teacher. It isn’t yours to fix alone.
+- CLM-9108 approved for Academy 11-12: Someone posts a picture of J in the chat. Don’t keep, save or forward J’s picture. If it’s already on your phone, don’t open it again. Tell a grown-up you trust now. What do you do?
+- CLM-9108 approved for Academy 11-12: Yes. Use your own words. You don’t have to show the picture to anyone. You can also report it in the app. If they don’t help, tell a different grown-up, like a teacher.
+- CLM-9108 approved for Academy 11-12: Wait until you can explain it properly
+- CLM-9108 approved for Academy 11-12: It can be hard to find the words. You don’t need the right ones, and you don’t need the picture as proof. Tell a grown-up you trust now.
+- CLM-9108 approved for Academy 11-12: That’s kind, and J may be glad you did. You don’t have to, and J may need more help than you can give. Tell a grown-up you trust too.
+- CLM-9108 approved for Academy 11-12: It may feel like a small joke. To J, each new caption makes it bigger. Already added one, or passed the picture on? Stop there, and tell a grown-up you trust now.
+- CLM-9108 approved for Academy 11-12: It’s hard when it’s your friend. J still needs help. Tell a grown-up you trust now, so it isn’t all on you.
+- CLM-9108 approved for Academy 11-12: Tell a grown-up you trust what you saw
+- CLM-9108 approved for Academy 11-12: Yes. It’s harder when it’s a friend. You can still like your friend and get help for J. If that grown-up doesn’t help, tell a different one.
+- CLM-9108 approved for Academy 11-12: You can ask, but you don’t have to. It isn’t your job to sort it out, and others may have seen it by now. Tell a grown-up you trust, so J can get help.
+- CLM-9108 approved for Academy 11-12: Now it’s a game team chat with 12 people. It pings all the time. They keep calling a new player, Ash, rude names. The grown-up you’d usually ask is at work. What do you do?
+- CLM-9108 approved for Academy 11-12: Yes. You can take a break from it, and you don’t have to message anyone there. Tell a grown-up you trust now too, so Ash can get help. If one is busy, try another, like a teacher.
+- CLM-9108 approved for Academy 11-12: You want to stick up for Ash, and that’s kind. But a row can grow, and then they may turn on you. You don’t have to argue. Tell a grown-up you trust now.
+- CLM-9108 approved for Academy 11-12: Say nothing to anyone, as it’s only a game
+- CLM-9108 approved for Academy 11-12: It may look like part of the game. But the names can still hurt. Tell a grown-up you trust now, so Ash can get help. You can leave the chat too.
+- CLM-9108 approved for Academy 11-12: Mute or leave the chat, and tell a grown-up you trust now
+- CLM-9108 approved for Academy 11-12: Yes. You got away from it, and you got help. If that grown-up is busy, try another, like a teacher. You don’t have to message Ash or argue with anyone. You can report the bullying in the game too.
+- CLM-9108 approved for Academy 11-12: Say it, point to it or think it. What are two things you can do when a chat gets loud or unkind? Then finish: “If someone in a chat is being picked on, then I ...”
+- CLM-9108 approved for Academy 11-12: What to do next
+- CLM-9108 approved for Academy 11-12: Recall, aloud or in your head: what can you do with a loud chat, and what can you do with an unkind one?
+- CLM-9108 approved for Academy 11-12: Come back in a week and try your if-then again. Your practice answers aren’t saved.
+- CLM-9108 approved for Academy 11-12: Your mission: plan what to do in a made-up group chat. Find the steps under “Mission” on this page.
+- CLM-9108 approved for Academy 11-12: A plan for a group chat
+- CLM-9108 approved for Academy 11-12: Pick a day this week to do this with a grown-up you trust.
+- CLM-9108 approved for Academy 11-12: Make up a group chat with a funny name. You don’t need to open a real one.
+- CLM-9108 approved for Academy 11-12: Plan what you’d do if it got loud at night. You could mute it, stop replying or put the phone down.
+- CLM-9108 approved for Academy 11-12: Think of two grown-ups you trust. One can be at school. You can keep their names to yourself.
+- CLM-9108 approved for Academy 11-12: Agree one if-then: “If a chat gets unkind, then I don’t join in, and I tell a grown-up I trust. If they don’t help, I tell another one.”
+- CLM-9108 approved for Academy 11-12: Up to you: the person whose account it is can look, in private, at who can add them to groups. They don’t have to open any messages. Stop if a change could put anyone at risk.
+- CLM-9108 approved for Academy 11-12: For grown-ups: open the WhatsApp guide
+- CLM-9108 approved for Academy 11-12: Grown-up: if they pick a wrong option, say “That one is tempting. What would help here?” Don’t ask to read their chats or see a picture. If they tell you about a real one, stop the practice, say “I’m glad you told me” and listen.
+- CLM-9109 approved for Academy 11-12: After this, you can leave a free game offer that wants your sign-in. You open the game yourself and look there instead.
+- CLM-9109 approved for Academy 11-12: You find a site that says it can swap your old skins, or game outfits, for rare ones. A button says “Sign in with your game account to start trading”. Already signed in on a site like this? Stop, and tell a grown-up you trust now. What do you do?
+- CLM-9109 approved for Academy 11-12: It does look right. But a look can be copied. If you’ve already signed in, tell a grown-up you trust now. The game’s own help page can show you both what to do.
+- CLM-9109 approved for Academy 11-12: Close it, and look for swaps in the game itself
+- CLM-9109 approved for Academy 11-12: Yes. The site never gets your sign-in. If you can’t find swaps in the game, leave it, or ask a grown-up you trust. Already signed in on a site like this? Tell them now.
+- CLM-9109 approved for Academy 11-12: You left the offer and opened the game yourself. So the site didn’t get your sign-in.
+- CLM-9109 approved for Academy 11-12: Some sites make up a prize to get your sign-in. With it, they could take your account. Already signed in, typed in details or installed something? Stop, and tell a grown-up you trust now. If they don’t help, tell a different one, like a teacher.
+- CLM-9109 approved for Academy 11-12: If money or bank details may be at risk, the person whose bank account it is calls the bank first. Then open the game’s own help page together, on a device you trust. Check the email account too. Change your password, and change it anywhere else you used it. Then sign out other devices. If you can’t get in, use the game’s account recovery.
+- CLM-9109 approved for Academy 11-12: The rule: don’t sign in from an offer. Open the game yourself and look there. Keep your password and sign-in codes private, also from friends.
+- CLM-9109 approved for Academy 11-12: A video shows an app that makes free gift card codes. It says: “Just type your account name and do a quick survey.” Already typed something in? Tell a grown-up you trust now. What do you do?
+- CLM-9109 approved for Academy 11-12: Skip it, and look in your game for its own rewards
+- CLM-9109 approved for Academy 11-12: Yes. It wants things from you first, and it’s not from the game. Your game may have its own free rewards. If you’ve already typed something in, tell a grown-up you trust now.
+- CLM-9109 approved for Academy 11-12: A few minutes seems a small price. But you don’t know who gets your answers. Already done it? Tell a grown-up you trust now.
+- CLM-9109 approved for Academy 11-12: It’s smart to look for proof. But comments can be made up. Where would the game show its own rewards?
+- CLM-9109 approved for Academy 11-12: You held back the big one, which is good. Your name still tells them which account is yours. Already typed it in? Don’t give them anything else, and tell a grown-up you trust now.
+- CLM-9109 approved for Academy 11-12: Leave it alone, because you don’t want to join in
+- CLM-9109 approved for Academy 11-12: Yes. You can leave any offer, even a real one. You don’t need a reason.
+- CLM-9109 approved for Academy 11-12: Yes. In this made-up game, the hat is a real reward. You opened the game yourself, and it asks for 3 matches. It doesn’t want your password, a code or money.
+- CLM-9109 approved for Academy 11-12: Yes. Asking is a right answer too. You can look together at where you found it and what it asks for.
+- CLM-9109 approved for Academy 11-12: Find a site that gives you the hat without the matches
+- CLM-9109 approved for Academy 11-12: It sounds quicker, so it’s tempting. But a site like that may want your sign-in. Already signed in on one? Tell a grown-up you trust now.
+- CLM-9109 approved for Academy 11-12: You’re on your own at home. A friend you know from school sends you this. You want it to be true. Already signed in? Stop, and ring a grown-up you trust now. What do you do?
+- CLM-9109 approved for Academy 11-12: Yes. Even if you find the same event there, leave the link alone. Someone else may be using your friend’s account. Tell a grown-up you trust. If you’ve already signed in, tell them now.
+- CLM-9109 approved for Academy 11-12: It’s easy to trust a friend. But someone else could be using their account. Already signed in? Stop, and ring a grown-up you trust now.
+- CLM-9109 approved for Academy 11-12: It’s good to check. But if someone has their account, that person could reply. You could ask when you next see your friend at school. Don’t arrange to meet just to check. What could you do about the link now?
+- CLM-9109 approved for Academy 11-12: Say it, point to it or think it. Why was the blue hat fine, and why leave the friend’s link? Then finish: “If I see a free offer for my game, then I ...”
+- CLM-9109 approved for Academy 11-12: Example: “If I see a free offer for my game, then I open the game myself and look there. I don’t sign in from the link.”
+- CLM-9109 approved for Academy 11-12: What to do next
+- CLM-9109 approved for Academy 11-12: Recall, aloud or in your head: where do you look for a game’s own rewards, and what do you do with the link?
+- CLM-9109 approved for Academy 11-12: Come back in a week and try the friend’s message again. Your practice answers aren’t saved.
+- CLM-9109 approved for Academy 11-12: Your mission: plan a second lock for a made-up game account. Find the steps under “Mission” on this page.
+- CLM-9109 approved for Academy 11-12: Plan a second lock
+- CLM-9109 approved for Academy 11-12: Pick a day this week to do this with a grown-up you trust.
+- CLM-9109 approved for Academy 11-12: Make up a player called Bo, with a game account, an email address and a phone. You don’t need to open a real account.
+- CLM-9109 approved for Academy 11-12: Plan how Bo would get back in if the phone got lost. Bo sorts that out before adding a second lock.
+- CLM-9109 approved for Academy 11-12: Add Bo’s second lock. That means a code or an app as well as the password. Bo keeps the password and codes private, also from friends.
+- CLM-9109 approved for Academy 11-12: Up to you: the person who looks after a real account can check, in private, that they could get back in. Then they can turn on two-step sign-in, if the game has it. Stop if a change could put anyone at risk.
+- CLM-9109 approved for Academy 11-12: What would make it easier to tell someone if you lost your account?
+- CLM-9109 approved for Academy 11-12: Grown-up: if they pick a wrong option, say “That one looks real. Where else could we look?” If they’ve signed in to a site like this before, say “Thanks for telling me. Let’s sort it out now.” If money or bank details may be at risk, the person whose bank account it is calls the bank first. Then use the game’s own help page. Change the password there and anywhere else they used it, and sign out other devices. Stop if it starts to feel like a telling-off.
+- CLM-9110 approved for Academy 11-12: After this, you can say no to sharing where you are. If you ever want to share, you can ask three things first: who sees it, for how long, and how to turn it off.
+- CLM-9110 approved for Academy 11-12: It sounds like people you know. But an app’s friends list can include people you’ve never met. Already tapped yes? Tell a grown-up you trust now. They can help you turn it off.
+- CLM-9110 approved for Academy 11-12: Tap not now, and start drawing
+- CLM-9110 approved for Academy 11-12: Yes. You can draw without sharing where you are. You can leave it off for good.
+- CLM-9110 approved for Academy 11-12: Ask a grown-up you trust before you tap
+- CLM-9110 approved for Academy 11-12: Yes. Asking is a right answer too. Leave it off while you check together. You can still say no.
+- CLM-9110 approved for Academy 11-12: Tap yes for now, and check who sees it after
+- CLM-9110 approved for Academy 11-12: It feels quicker, as you want to draw. But people could see where you are before you check. Already tapped yes? Tell a grown-up you trust now. They can help you turn it off.
+- CLM-9110 approved for Academy 11-12: You didn’t share where you are just because a box asked. “No” is a full answer, also to family and friends.
+- CLM-9110 approved for Academy 11-12: The rule: leave it off, unless you want to share and you’ve agreed it with a grown-up you trust. Even then, ask three things. Who sees it? For how long? How do I turn it off?
+- CLM-9110 approved for Academy 11-12: If you can’t find all three answers, leave it off. Never share where you are with someone you only know online.
+- CLM-9110 approved for Academy 11-12: Say no thanks, and agree when you’ll text or call her
+- CLM-9110 approved for Academy 11-12: Yes. You can say no, even to family. A text or a call can be enough. If the bus is late or the plan changes, call Nan or another grown-up you trust.
+- CLM-9110 approved for Academy 11-12: You want Nan to find you, and that makes sense. But lots of other people may be on that list. You don’t have to share at all. You could text or call Nan instead.
+- CLM-9110 approved for Academy 11-12: Share it with just Nan for this trip, if you want to and a grown-up you trust has agreed
+- CLM-9110 approved for Academy 11-12: Yes. It’s one person and one trip, and you turn it off when you meet. You can still change your mind.
+- CLM-9110 approved for Academy 11-12: You do know them, so this one is hard. But you can make a plan without it, and someone else could be using their phone. Already turned it on? Tell a grown-up you trust now. They can help you turn it off.
+- CLM-9110 approved for Academy 11-12: Say you’ll check the plan with a grown-up you trust first
+- CLM-9110 approved for Academy 11-12: Yes. That’s a full answer. Leave your location off while you ask.
+- CLM-9110 approved for Academy 11-12: Share it just for the meet-up
+- CLM-9110 approved for Academy 11-12: A short time shows less than leaving it on. But you don’t have to share at all. Leave it off for now. Who could look at the plan with you first?
+- CLM-9110 approved for Academy 11-12: Say “I keep my location off”
+- CLM-9110 approved for Academy 11-12: Yes. You can make a plan without sharing where you are. Check it with a grown-up you trust. If your friend keeps asking after you say no, stop replying and tell a grown-up.
+- CLM-9110 approved for Academy 11-12: Good spot. It does tell you how to stop. But “all players” can mean people you don’t know. Already opened it? Close it now, and tell a grown-up you trust.
+- CLM-9110 approved for Academy 11-12: Leave the game closed, and do something else
+- CLM-9110 approved for Academy 11-12: Yes. There’s no rush. Even a short game could show strangers where you are. You can check the game with a grown-up you trust another day, or never play it.
+- CLM-9110 approved for Academy 11-12: Ten minutes feels short. But strangers could still see where you are. Already played? Close it now, and tell a grown-up you trust.
+- CLM-9110 approved for Academy 11-12: Look for a way to pick who sees you
+- CLM-9110 approved for Academy 11-12: It’s good to ask who can see you. But this game says all players can, and there’s no grown-up to check it with. What could you do in the park without it?
+- CLM-9110 approved for Academy 11-12: Say it, point to it or think it. What are the three things to ask? You can use the made-up map game to show how. Then finish: “If an app or a friend asks where I am, then I ...”
+- CLM-9110 approved for Academy 11-12: Example: “If an app or a friend asks where I am, then I leave it off. I can always say no. If I want to share, I check with a grown-up I trust first. I ask who sees it, for how long, and how I turn it off.”
+- CLM-9110 approved for Academy 11-12: What to do next
+- CLM-9110 approved for Academy 11-12: Recall, aloud or in your head: what can you always say, and what are the three things to ask?
+- CLM-9110 approved for Academy 11-12: Your mission: check who can see you on a made-up phone. Find the steps under “Mission” on this page.
+- CLM-9110 approved for Academy 11-12: Pick a day this week to do this with a grown-up you trust.
+- CLM-9110 approved for Academy 11-12: Make up a phone with three apps: a map, a drawing app and a game. You don’t need to open a real phone.
+- CLM-9110 approved for Academy 11-12: Look at each made-up app. Does it need to know where you are? If it doesn’t, turn it off on your made-up phone.
+- CLM-9110 approved for Academy 11-12: Now make up the answers for the map: who sees it, for how long, and how to turn it off. You don’t have to talk about anyone’s real phone.
+- CLM-9110 approved for Academy 11-12: Agree one if-then: “If an app or a person asks where I am, then I leave it off and check with a grown-up I trust. I can still say no.”
+- CLM-9110 approved for Academy 11-12: Up to you: the person whose phone it is can look at its real settings in private. If a change could upset someone or put anyone at risk, leave it alone. Tell a grown-up you trust first.
+- CLM-9110 approved for Academy 11-12: For grown-ups: open the Snapchat guide (for ages 13 and over)
+- CLM-9110 approved for Academy 11-12: When might it help to share where you are?
+- CLM-9110 approved for Academy 11-12: What would make it easier to say no, or to tell someone if sharing worried you?
+- CLM-9110 approved for Academy 11-12: Grown-up: not sharing is a right answer. If they pick a wrong option, say “What could you do without sharing?” If you follow their location, tell them so and say why. Don’t ask to look at their phone, or ask who else can see it. If they seem worried, stop the practice and listen.
+- CLM-9111 approved for Academy 11-12: Yes. The number may go, but you can still talk tomorrow. You can say you needed sleep. If someone keeps pushing you about a streak, tell a grown-up you trust.
+- CLM-9111 approved for Academy 11-12: Send something just to keep the number going
+- CLM-9111 approved for Academy 11-12: That can be tempting. Did you want to say hello, or did the clock make you do it? You’re allowed to let the number go.
+- CLM-9111 approved for Academy 11-12: Some apps use streaks, reminders and pings to bring you back. That doesn’t make them bad. It helps to notice.
+- CLM-9111 approved for Academy 11-12: It feels like a way to clear them. But replying could start another chat. What could you change on your phone?
+- CLM-9111 approved for Academy 11-12: Quiet is a good start. The screen might still light up. What would help you not to look?
+- CLM-9111 approved for Academy 11-12: Yes. The pings can wait, and fewer of them may help you concentrate. Then you can look at them all in one go. Next, check that people who may need you can still get through.
+- CLM-9111 approved for Academy 11-12: One second is hard to stick to. A quick look can interrupt your maths. How could you look at them all later?
+- CLM-9111 approved for Academy 11-12: Focus mode was on. You’ve only just seen a text from home: “Running late. Please walk back with Sam.” What do you do?
+- CLM-9111 approved for Academy 11-12: It let you down today, so that makes sense. But then all the pings come back. First, check your way home with a grown-up you trust. Then, could you let just some pings in?
+- CLM-9111 approved for Academy 11-12: Check your way home first. Later, choose who can get through
+- CLM-9111 approved for Academy 11-12: Yes. Call home, or another grown-up you trust, before you set off. If nobody answers, stay with a grown-up you trust, like a teacher, and ask for help. Later, pick the people you trust who may need to reach you. Test that a call and a message get through.
+- CLM-9111 approved for Academy 11-12: Look at your phone every ten minutes from now on
+- CLM-9111 approved for Academy 11-12: You’d see the next text, but you’d have to keep stopping. First, check your way home with a grown-up you trust. Then, how could the phone let some people through?
+- CLM-9111 approved for Academy 11-12: It’s Saturday, 1.40pm. You’re making cakes with your cousin. Two pings land. Zed is a friend from school. What do you do?
+- CLM-9111 approved for Academy 11-12: Yes. Zed needs an answer by 2, and “no” is fine. The game just wants you back, and it can wait.
+- CLM-9111 approved for Academy 11-12: Say it, point to it or think it. How can you tell a ping that needs you from one that doesn’t? Then finish: “If my phone buzzes while I’m busy, then I ...”
+- CLM-9111 approved for Academy 11-12: What to do next
+- CLM-9111 approved for Academy 11-12: Recall, aloud or in your head: what’s the one thing to ask when your phone buzzes?
+- CLM-9111 approved for Academy 11-12: Come back in a week and try the two pings again. Your practice answers aren’t saved.
+- CLM-9111 approved for Academy 11-12: Your mission: plan focus times for a made-up phone. Find the steps under “Mission” on this page.
+- CLM-9111 approved for Academy 11-12: Plan focus times
+- CLM-9111 approved for Academy 11-12: Pick a day this week to do this with a grown-up you trust.
+- CLM-9111 approved for Academy 11-12: Make up a phone that gets ten pings a day. Some are from people, and some are from apps. You don’t need to open a real phone.
+- CLM-9111 approved for Academy 11-12: Choose which pings can wait for homework or bedtime. Then make up who still needs to get through.
+- CLM-9111 approved for Academy 11-12: Agree where your phones will stay overnight. Anyone who needs theirs close by can keep it, and they don’t have to say why.
+- CLM-9111 approved for Academy 11-12: Agree one if-then: “If I start my homework, then I turn on focus mode, and people I trust can still get through.”
+- CLM-9111 approved for Academy 11-12: Up to you: the person whose phone it is can set this up for real, in private. Test that a call and a message still get through. If they don’t, turn it off again. Stop if a change could put anyone at risk.
+- CLM-9112 approved for Academy 11-12: After this, you can say no to a dare, step away and get help. You can also ask two questions before you join in with a challenge.
+- CLM-9112 approved for Academy 11-12: It’s hard with six people looking. But someone could get hurt. You can say no and step away. Then tell a teacher or another grown-up you trust now.
+- CLM-9112 approved for Academy 11-12: Say “No. Stop filming me” and step away
+- CLM-9112 approved for Academy 11-12: Yes. You can always say no, even if everyone else joins in. Tell a teacher or another grown-up you trust now, because someone could get hurt.
+- CLM-9112 approved for Academy 11-12: Walk away without a word, and find a teacher
+- CLM-9112 approved for Academy 11-12: Yes. You don’t have to explain or argue. You got away, and you got help.
+- CLM-9112 approved for Academy 11-12: Say “Maybe later” and stay to watch
+- CLM-9112 approved for Academy 11-12: It can feel easier than saying no. But someone could get hurt while you watch. Step away, and tell a teacher or another grown-up you trust now.
+- CLM-9112 approved for Academy 11-12: If anyone is in immediate danger or someone is threatening violence, call 999 now. Call 999 if someone is badly hurt too.
+- CLM-9112 approved for Academy 11-12: You said no or walked away. That comes first. Then tell a grown-up you trust now. If they don’t help, tell a different one, like a teacher. Have you already done a dare, and you’re hurt or worried? Tell them now too.
+- CLM-9112 approved for Academy 11-12: For any challenge, ask two questions. One: could someone get hurt or upset? If it’s yes or maybe, don’t do it.
+- CLM-9112 approved for Academy 11-12: Two: would I want to do it if nobody was filming? If it’s no, leave it. If it’s yes, you can still say no.
+- CLM-9112 approved for Academy 11-12: Some challenges can be fun. Filming needs its own yes from each person in it. “No”, “not sure” or no answer means don’t film and don’t share.
+- CLM-9112 approved for Academy 11-12: Your class has a new challenge. You put on odd socks and do a silly dance for ten seconds. Nobody is filming. You think it looks funny. What do you do?
+- CLM-9112 approved for Academy 11-12: Join in, because you want to
+- CLM-9112 approved for Academy 11-12: Yes. You asked both questions and got two good answers. You can stop whenever you like.
+- CLM-9112 approved for Academy 11-12: Say no thanks, because you don’t feel like it
+- CLM-9112 approved for Academy 11-12: Yes. You can say no to a fun one too. You don’t need a reason.
+- CLM-9112 approved for Academy 11-12: Yes. Asking is a right answer too. The two questions can help you both decide.
+- CLM-9112 approved for Academy 11-12: Film everyone’s feet and post it
+- CLM-9112 approved for Academy 11-12: It could look funny. But each person decides if they’re filmed and if it’s shared. Already posted one? Take it down now, and tell a grown-up you trust.
+- CLM-9112 approved for Academy 11-12: The joke on your brother
+- CLM-9112 approved for Academy 11-12: Kai wants to film a joke that could upset your little brother. Nobody has asked him. Kai says: “No one gets hurt. It’s only a joke!” What do you do?
+- CLM-9112 approved for Academy 11-12: Do it, as it’s only a joke
+- CLM-9112 approved for Academy 11-12: Kai makes it sound small. But a joke can hurt someone’s feelings. Already filmed one? Don’t share it, and tell a grown-up you trust now.
+- CLM-9112 approved for Academy 11-12: It’s kind to ask him. But he may say yes just to please you, and the joke could still upset him. What could you do that he’d enjoy too?
+- CLM-9112 approved for Academy 11-12: Leave it, and do something you both enjoy, with no filming
+- CLM-9112 approved for Academy 11-12: Yes. The joke could upset him, so you left it out. If Kai won’t drop it, tell a grown-up you trust now.
+- CLM-9112 approved for Academy 11-12: You’re walking home. No grown-up is near. Kai is about to try a new dare, one that could hurt someone. Kai says: “Do it with me. Don’t be boring!” If Kai is in danger now or badly hurt, call 999 first. What do you do?
+- CLM-9112 approved for Academy 11-12: You want to be there for Kai. But don’t film, and move back. If Kai is in danger now or badly hurt, call 999 first. If not, get a grown-up you trust now.
+- CLM-9112 approved for Academy 11-12: Say “No thanks”, walk away and tell a grown-up now
+- CLM-9112 approved for Academy 11-12: Yes. You said no, and that’s a big thing. You don’t have to stop Kai yourself. If Kai is in danger now or badly hurt, call 999 first. If not, call or find a grown-up you trust now.
+- CLM-9112 approved for Academy 11-12: You’re a loyal friend. But then two of you could get hurt. Move back. If Kai is in danger now or badly hurt, call 999 first. If not, get a grown-up you trust now.
+- CLM-9112 approved for Academy 11-12: Move back, say “Don’t do it, Kai”, and get help now
+- CLM-9112 approved for Academy 11-12: Yes. You kept back and you got help. Only speak up if you can do it without getting close. If Kai is in danger now or badly hurt, call 999 first. If not, call or find a grown-up you trust now.
+- CLM-9112 approved for Academy 11-12: Say it, point to it or think it. What do you do first if a dare could hurt someone? Now find your own way to say no. Make it short. Then finish: “If a dare could hurt someone, then I ...”
+- CLM-9112 approved for Academy 11-12: Example: “If a dare could hurt someone, then I say no, step away and tell a grown-up I trust. If anyone is in danger now or badly hurt, I call 999 first.”
+- CLM-9112 approved for Academy 11-12: Example of a no: “Not for me. I’m off.”
+- CLM-9112 approved for Academy 11-12: What to do next
+- CLM-9112 approved for Academy 11-12: Recall, aloud or in your head: what do you do first if a dare could hurt someone? What are the two questions for any other challenge?
+- CLM-9112 approved for Academy 11-12: Come back in a week and try the sock dance questions again. Your practice answers aren’t saved.
+- CLM-9112 approved for Academy 11-12: Your mission: make up a challenge where nobody could get hurt or upset. Find the steps under “Mission” on this page.
+- CLM-9112 approved for Academy 11-12: Pick a day this week to do this with a grown-up you trust. Other people can join in if they want to.
+- CLM-9112 approved for Academy 11-12: Make up a silly challenge that takes ten seconds. Pick one where nobody could get hurt or upset. Ask the two questions about it.
+- CLM-9112 approved for Academy 11-12: You can stop there. Or try it, if everyone wants to. Put the cameras away. Anyone can say no or stop.
+- CLM-9112 approved for Academy 11-12: Agree one if-then: “If a dare could hurt someone, then I say no, step away, don’t film, and get a grown-up. If anyone is in danger now or badly hurt, I call 999 first.”
+- CLM-9112 approved for Academy 11-12: Grown-up: if they pick a wrong option, say “That’s hard with people watching. What could you do to get away?” Don’t name or look up a risky dare to make the point. If they say they’ve done one, stop the practice. First check if anyone is badly hurt or in danger now, and call 999 if so. Then say “I’m glad you told me” and listen.
+- CLM-9113 approved for Academy 11-12: Yes. Zara was right to want to add a name. But a name doesn’t mean the band said yes. Check that you may use the song you pick in an online video, and do what it asks for the credit.
+- CLM-9113 approved for Academy 11-12: That’s a start. It tells people what they’re hearing. Now ask the other question. Who said you could use it?
+- CLM-9113 approved for Academy 11-12: That’s an easy mistake to make. But short doesn’t always mean yes. Where could you find a song that says you may use it?
+- CLM-9113 approved for Academy 11-12: Yes. Asking for help is a right answer too. Your teacher can talk to Leo, or help you tell him how you feel.
+- CLM-9113 approved for Academy 11-12: Wait, and ask your teacher before you use it
+- CLM-9113 approved for Academy 11-12: Yes. Asking is a right answer too. You don’t need to message Jo. Don’t message someone you don’t know on your own. You can read the page with your teacher.
+- CLM-9113 approved for Academy 11-12: Say it, point to it or think it. How are credit and permission not the same? Think of the band’s song that Zara wanted to use. Then finish: “If I want to use something I didn’t make, then I ...”
+- CLM-9113 approved for Academy 11-12: What to do next
+- CLM-9113 approved for Academy 11-12: Recall, aloud or in your head: what are the three things to do before you use someone’s work?
+- CLM-9113 approved for Academy 11-12: Come back in a week and try the owl photo again. Your practice answers aren’t saved.
+- CLM-9113 approved for Academy 11-12: Your mission: write a proper credit for one picture or song. Find the steps under “Mission” on this page.
+- CLM-9113 approved for Academy 11-12: On that day, use the made-up Moon Drums page. Or pick one picture or song from your own schoolwork. Look for who made it.
+- CLM-9113 approved for Academy 11-12: Write the credit: what it’s called, who made it and where you found it. Add anything else the page asks for, such as a link.
+- CLM-9113 approved for Academy 11-12: Grown-up: if they pick a wrong option, say “I can see why you thought that. Who made it, and what did they say?” Don’t turn it into a law lesson. If you’re not sure about a rule, say “I don’t know. Let’s ask school.” Stop if they start to worry about old work.

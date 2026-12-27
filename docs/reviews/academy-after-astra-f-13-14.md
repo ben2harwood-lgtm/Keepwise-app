@@ -1,0 +1,246 @@
+Reviewer: Claude Opus 5.6 reviewer QQ
+Author: Claude writers, Academy thread
+Date: 2026-12-27
+
+- CLM-9115 approved for Academy 13-14: After this, you can spot clues that a post might be paid for, and say what you’d check before you buy. Creators and friends can both gain from a post.
+- CLM-9115 approved for Academy 13-14: Being honest before counts for something. The code and #gifted are still clues that they may gain something. What else could you check?
+- CLM-9115 approved for Academy 13-14: Yes. They say it was a gift, and they might earn something when people use the code. The post doesn’t tell you for sure. That doesn’t make them a liar, and it does change how much weight to give the post.
+- CLM-9115 approved for Academy 13-14: You asked: what might this person gain? It could be money, a free product, or a reward when someone uses their code. A clue tells you to check. It doesn’t tell you the exact deal.
+- CLM-9115 approved for Academy 13-14: Creators are meant to make it clear from the start when a post is an ad. Look for a clear “Ad” label. If there’s no label, you can’t be sure either way.
+- CLM-9115 approved for Academy 13-14: Already paid for something and it feels wrong? Tell an adult you trust now. If the first one can’t help, try another, such as a teacher.
+- CLM-9115 approved for Academy 13-14: Say thanks, and check what the serum really claims before you decide
+- CLM-9115 approved for Academy 13-14: Yes. You can like your friend and still check. The label only tells you what the seller says, so look for people with nothing to gain too. You can still decide not to buy it.
+- CLM-9115 approved for Academy 13-14: Saving money is a fair reason. But a low price doesn’t tell you if it works, and you don’t have to decide tonight. Before you pay for anything, ask the person who looks after buying.
+- CLM-9115 approved for Academy 13-14: Tell them they’re only trying to make money from you
+- CLM-9115 approved for Academy 13-14: Your friend may just be sharing a deal. You can say no without blaming them. Try: “Thanks, I’m going to leave it.”
+- CLM-9115 approved for Academy 13-14: Say no thanks
+- CLM-9115 approved for Academy 13-14: Yes. You can say no to a friend, and you don’t have to give a reason.
+- CLM-9115 approved for Academy 13-14: You need a new revision notebook. A creator posts one with a clear label. You read reviews from people who bought it. They say the same: plain, and it opens flat. The price is fine, and the person who looks after buying says it’s OK.
+- CLM-9115 approved for Academy 13-14: Decide it must be bad, because nothing in a paid post can be true
+- CLM-9115 approved for Academy 13-14: You never have to buy it. But paid doesn’t mean false. Look at what they claim, and at what you found when you checked.
+- CLM-9115 approved for Academy 13-14: Yes. The label is clear, the claim is small, and it matched what you found when you checked. An ad can be honest. Waiting or not buying would be fine too.
+- CLM-9115 approved for Academy 13-14: Wait, or decide you don’t need it
+- CLM-9115 approved for Academy 13-14: Yes. There’s no rush, and not buying is always fine.
+- CLM-9115 approved for Academy 13-14: A video from a creator has no “ad” label. They say: “Not sponsored, just my honest opinion.” The product is a revision app they say “gets everyone better marks”. The label rule doesn’t help here. What do you do?
+- CLM-9115 approved for Academy 13-14: Ask what they might gain, and check the claim about marks somewhere else
+- CLM-9115 approved for Academy 13-14: Yes. An opinion is worth hearing. Look for a check by someone who isn’t selling or sharing the app. If you can’t find one, you can leave it.
+- CLM-9115 approved for Academy 13-14: Decide every creator is lying, because they’re all selling something
+- CLM-9115 approved for Academy 13-14: Some people just share things they enjoy. Someone can be paid and still mean what they say. What clues could you look for?
+- CLM-9115 approved for Academy 13-14: What tells you a post might be an ad, and how would you check what it claims? Say it, point to it or think it. Then finish: “If a post makes me want to buy, then I ...” Adult: just listen, then ask “what would you check next?”
+- CLM-9115 approved for Academy 13-14: Example: “If a post makes me want to buy, then I look for ‘ad’ or a code, ask what they might gain, and check the claim somewhere else.”
+- CLM-9115 approved for Academy 13-14: What to do next
+- CLM-9115 approved for Academy 13-14: Recall: without scrolling up, think of two clues that a post might be paid.
+- CLM-9115 approved for Academy 13-14: Come back in a week and try the recall again. Your practice answers aren’t saved.
+- CLM-9115 approved for Academy 13-14: Your mission: sort three made-up posts: clearly an ad, maybe an ad, or can’t tell. Find the steps under “Mission” on this page.
+- CLM-9115 approved for Academy 13-14: Sort three posts
+- CLM-9115 approved for Academy 13-14: Pick a time that suits you. An adult you trust can join in. You don’t need to open or show your own feed.
+- CLM-9115 approved for Academy 13-14: Read these made-up posts. One: “#ad These are my favourite pens.” Two: “Use my code SAVE10 on these trainers.” Three: “Loved this film.”
+- CLM-9115 approved for Academy 13-14: Sort them: clearly an ad, maybe an ad, or can’t tell. Choose one and think how you’d check it.
+- CLM-9115 approved for Academy 13-14: Make one if-then plan: “If a post makes me want to buy, then I wait a day and check it somewhere else.”
+- CLM-9116 approved for Academy 13-14: After this, you can say what to do first if your phone goes missing, and plan another way into your accounts before you need it.
+- CLM-9116 approved for Academy 13-14: Worth a try. But someone could open the phone before anyone answers. Tell an adult you trust now, and try to lock it.
+- CLM-9116 approved for Academy 13-14: Your sign-in could stay on someone else’s device. Tell an adult you trust now. They can help you try to lock the phone from a device you trust.
+- CLM-9116 approved for Academy 13-14: It might turn up. But someone could get into your accounts while you wait. Tell an adult you trust now, and try to lock it.
+- CLM-9116 approved for Academy 13-14: Tell an adult you trust, then try to lock it from a device you trust
+- CLM-9116 approved for Academy 13-14: Yes. If a banking app or card is on the phone, whoever the account belongs to calls the bank first. Then ask your mobile provider to block the SIM. Do this even if the lock doesn’t work. If a map shows where the phone is, don’t go there yourself.
+- CLM-9116 approved for Academy 13-14: Your phone may hold the codes that let you into your accounts. If it’s lost, you need another way in.
+- CLM-9116 approved for Academy 13-14: The rule: tell an adult you trust straight away, then try to lock the phone. If you can’t lock it, get help with the bank and your mobile provider anyway. If the first adult can’t help, try another, such as a teacher.
+- CLM-9116 approved for Academy 13-14: Don’t go looking for the phone on your own. If someone took it and may still be nearby, or anyone is hurt or in danger, call 999 first.
+- CLM-9116 approved for Academy 13-14: You’ve told an adult you trust, and your phone is locked. Now your account wants a code sent to the lost phone. You saved your backup codes in the Notes app, on the same phone.
+- CLM-9116 approved for Academy 13-14: Ask your mobile provider for a new SIM, then ask the account for a new code
+- CLM-9116 approved for Academy 13-14: That can work if the account sends codes by text. It may take time, and not every account sends codes that way. What else did you set up?
+- CLM-9116 approved for Academy 13-14: They may want your account for themselves. Don’t pay them, and never give them a password or a code. Already done it? Tell an adult you trust now. If you paid, whoever the account belongs to calls the bank first.
+- CLM-9116 approved for Academy 13-14: Use your recovery email, or backup codes you keep away from the phone
+- CLM-9116 approved for Academy 13-14: Yes. The point is a way in that doesn’t depend on the lost phone. If an account gives you backup codes, keep them somewhere private that you can get to without your phone. You don’t need to tell anyone where.
+- CLM-9116 approved for Academy 13-14: On a school trip
+- CLM-9116 approved for Academy 13-14: Tell the trip leader now, and ask for help to lock the phone
+- CLM-9116 approved for Academy 13-14: Yes. They can help you try to lock it, and contact your mobile provider, and the bank if money could be at risk. If the lock doesn’t work, still get that help. Getting back into your accounts can come afterwards.
+- CLM-9116 approved for Academy 13-14: It makes sense to worry about that. But someone could use the phone while you wait. Tell the trip leader now, so they can help you lock it.
+- CLM-9116 approved for Academy 13-14: Your sign-in could stay on their phone. Tell the trip leader now. They can help you lock yours. If you borrow a device, don’t save your sign-in, and sign out after.
+- CLM-9116 approved for Academy 13-14: What’s your plan if your phone goes missing? Say it, point to it or think it. Then finish: “If my phone goes missing, then I ...” Keep where your codes are to yourself.
+- CLM-9116 approved for Academy 13-14: Example: “If my phone goes missing, then I tell an adult I trust straight away and try to lock it. If I can’t lock it, I still get help. I don’t go looking for it on my own.”
+- CLM-9116 approved for Academy 13-14: What to do next
+- CLM-9116 approved for Academy 13-14: Recall: what do you do first if your phone goes missing?
+- CLM-9116 approved for Academy 13-14: Come back next month and go over your plan. Your practice answers aren’t saved.
+- CLM-9116 approved for Academy 13-14: Your mission: plan a way back into a made-up account. Find the steps under “Mission” on this page.
+- CLM-9116 approved for Academy 13-14: Plan a way back in
+- CLM-9116 approved for Academy 13-14: Start with a made-up account. It sends its sign-in codes to a phone, and the phone is gone.
+- CLM-9116 approved for Academy 13-14: Choose a way in that doesn’t need that phone. It could be a recovery email you can still open, or backup codes kept somewhere private.
+- CLM-9116 approved for Academy 13-14: If you want to, check your own recovery options another time, in private. Nobody needs to see your passwords or codes, or know where you keep them.
+- CLM-9116 approved for Academy 13-14: You can also check how you’d lock or find your own phone, and who else can see where it is. If changing something could cause trouble, leave it and ask an adult you trust for help first.
+- CLM-9116 approved for Academy 13-14: Make one if-then plan: “If my phone goes missing, then I tell an adult I trust straight away and try to lock it.”
+- CLM-9116 approved for Academy 13-14: What would you miss most if your phone was gone?
+- CLM-9116 approved for Academy 13-14: What would make it easier to tell someone straight away?
+- CLM-9116 approved for Academy 13-14: Adult: if the plan has a gap, say “good find, let’s fix that one” and leave it there. Don’t ask to see their accounts or codes. Stop if it feels like a test.
+- CLM-9117 approved for Academy 13-14: Sam wrote it for you. Where else could it end up once you send it on? If you’ve already sent something like this, ask them not to share it. An adult you trust can help.
+- CLM-9117 approved for Academy 13-14: Yes. Sam knows, and the message stays private. You don’t have to reply to your classmate. If you want to, you can say, “No, that was private.”
+- CLM-9117 approved for Academy 13-14: Yes. Sending the screenshot would share Sam’s private words with someone else. You don’t have to give a reason, or reply at all.
+- CLM-9117 approved for Academy 13-14: A smaller piece is still Sam’s message. You can say no to the whole thing, or not reply.
+- CLM-9117 approved for Academy 13-14: Don’t count on a disappearing message staying private. Someone may still find a way to keep it. Once something is shared on, you can’t control where it goes.
+- CLM-9117 approved for Academy 13-14: The rule: if someone sends you something private, don’t pass it on. That’s true for messages, photos and voice notes.
+- CLM-9117 approved for Academy 13-14: Asking for help is different. If a message worries you, tell an adult you trust. You can tell them what happened. You don’t have to show them.
+- CLM-9117 approved for Academy 13-14: If there’s a private picture or video of someone, don’t open, save, screenshot, copy, download or forward it, and don’t show it to anyone. Tell an adult you trust what happened, even if you’ve already passed it on. If the first adult doesn’t help, try another, such as a teacher.
+- CLM-9117 approved for Academy 13-14: Say nothing back for now, and take some time
+- CLM-9117 approved for Academy 13-14: Yes. You don’t have to answer straight away, or at all. When you’re ready, you could ask your friend not to send it round. If it hurts or worries you, tell an adult you trust.
+- CLM-9117 approved for Academy 13-14: Yes. It’s hard to read something like this. You don’t have to speak to Alex. If you want help, talk to an adult you trust. It can be someone outside home, such as a teacher.
+- CLM-9117 approved for Academy 13-14: It would feel fair in the moment. It spreads Alex’s message to more people, and it can come back on you. If it has already gone round, an adult you trust can help.
+- CLM-9117 approved for Academy 13-14: Taking it down now is the right first step. A line like “sorry, I’ve taken it down” lets your friend know.
+- CLM-9117 approved for Academy 13-14: Some people may have seen it. You can still take it down now. If you know someone has a copy, you can ask them not to share it.
+- CLM-9117 approved for Academy 13-14: Take it down now, and say sorry
+- CLM-9117 approved for Academy 13-14: Yes. You can’t undo it all. You can still limit it. If you know someone has a copy, you can ask them not to share it. If it spreads, an adult you trust can help.
+- CLM-9117 approved for Academy 13-14: Ask an adult you trust for help to get it removed
+- CLM-9117 approved for Academy 13-14: Yes. Asking for help is always right. You can take it down now too. You don’t have to wait for them.
+- CLM-9117 approved for Academy 13-14: What would you do before sharing a message or photo that isn’t just yours? Say it, point to it or think it. Then finish: “If someone sends me something private, then I ...”
+- CLM-9117 approved for Academy 13-14: Example: “If someone sends me something private, then I don’t pass it on. If it worries me, I tell an adult I trust what happened, without showing it. Before I post a photo I took, I ask the people in it, and I only post it if they say yes.”
+- CLM-9117 approved for Academy 13-14: What to do next
+- CLM-9117 approved for Academy 13-14: Recall: without scrolling up, what do you do when someone sends you something private?
+- CLM-9117 approved for Academy 13-14: Come back in a week and try the recall again. Your practice answers aren’t saved.
+- CLM-9117 approved for Academy 13-14: Your mission: choose who should see a made-up account. Find the steps under “Mission” on this page.
+- CLM-9117 approved for Academy 13-14: Who sees the posts?
+- CLM-9117 approved for Academy 13-14: Make up an account for someone your age. It has a story, some photos and a friends list.
+- CLM-9117 approved for Academy 13-14: Choose who should see each one: close friends, everyone who follows the account, or nobody. Nobody is always a fine choice.
+- CLM-9117 approved for Academy 13-14: If you want to, check your own privacy settings another time, in private. If someone might react badly to a change, don’t change anything yet. Ask an adult you trust for help first.
+- CLM-9117 approved for Academy 13-14: Make one if-then plan: “If someone sends me something private, then I don’t pass it on. If it worries me, I tell an adult I trust what happened.”
+- CLM-9117 approved for Academy 13-14: What could someone do if a photo of them was shared without asking? If it has happened to you, it isn’t your fault. You can tell an adult you trust.
+- CLM-9117 approved for Academy 13-14: Adult: if your teen says something was shared, stop and say “Thank you for telling me. I’m listening.” Check whether anyone is in danger now. Don’t press for names, and don’t ask to see a picture. If it gets heated, pause the activity and keep helping.
+- CLM-9118 approved for Academy 13-14: After this, you can say why your feed might show what it does and name two things you can try.
+- CLM-9118 approved for Academy 13-14: It might. Some apps use what you watch to help choose what comes next, so the same clips may keep coming. What could you try instead?
+- CLM-9118 approved for Academy 13-14: Yes. That can tell the app what you want more or less of. It may take time, and you can’t control everything it shows you.
+- CLM-9118 approved for Academy 13-14: Yes. You can leave any app, and that’s your choice to make. If you’d miss parts of it, a smaller step is fine too.
+- CLM-9118 approved for Academy 13-14: Yes. A timer is one thing you can try. If it’s still hard to stop, ask someone you trust to help you make a plan.
+- CLM-9118 approved for Academy 13-14: Some apps use what you watch, comment on and share to help choose what you see next. Different apps work differently. It can be great for hobbies.
+- CLM-9118 approved for Academy 13-14: The rule: try changing one thing, and take a break when you want one.
+- CLM-9118 approved for Academy 13-14: You can’t control everything that appears. If upsetting things keep coming, it isn’t your fault. Close the app and tell an adult you trust. It can be someone outside home, such as a teacher.
+- CLM-9118 approved for Academy 13-14: Yes. You can stop following anyone, even someone you liked. Some apps may still suggest the same kind of video, so you could use “not interested” too.
+- CLM-9118 approved for Academy 13-14: It’s tempting to answer back. On some apps, a comment can count as interest, so you may see more. What could you do that gets you away from it?
+- CLM-9118 approved for Academy 13-14: Yes. How a feed makes you feel is a good clue. You don’t have to keep watching.
+- CLM-9118 approved for Academy 13-14: Curiosity is normal. On some apps, watching to the end can count as interest. You can stop at any point. Is that what you want?
+- CLM-9118 approved for Academy 13-14: Keep watching, because the app decides everything you see anyway
+- CLM-9118 approved for Academy 13-14: The app has a lot of say, but you can still close it. What else could you try?
+- CLM-9118 approved for Academy 13-14: Take a break, then search for something you like if you go back
+- CLM-9118 approved for Academy 13-14: Yes. Taking a break is enough by itself. Some apps let you refresh what they suggest. Read what it changes before you use it, and leave any other reset alone.
+- CLM-9118 approved for Academy 13-14: It may help over time. You don’t have to keep looking at videos you don’t want. You can close the app.
+- CLM-9118 approved for Academy 13-14: What’s one reason a feed might show what it does, and one thing you could try? Say it, point to it or think it. Then finish: “If my feed starts to take over, then I ...”
+- CLM-9118 approved for Academy 13-14: Example: “If my feed starts to take over, then I put the phone down, use ‘not interested’ or set a timer.”
+- CLM-9118 approved for Academy 13-14: What to do next
+- CLM-9118 approved for Academy 13-14: Recall: without scrolling up, think of two things you can try when a feed takes over.
+- CLM-9118 approved for Academy 13-14: Come back in a week and try the recall again. Your practice answers aren’t saved.
+- CLM-9118 approved for Academy 13-14: Your mission: tidy a made-up feed. Find the steps under “Mission” on this page.
+- CLM-9118 approved for Academy 13-14: Picture a made-up feed. It has ten game clips, two angry videos and one drawing tip.
+- CLM-9118 approved for Academy 13-14: Choose what you’d press “not interested” on, what you’d look for instead, and when you’d stop.
+- CLM-9118 approved for Academy 13-14: If you want to change your own feed, pick one change and do it in private. Don’t go looking for things that upset you. If something does, close it and tell an adult you trust.
+- CLM-9118 approved for Academy 13-14: Make one if-then plan: “If my feed starts to take over, then I take a break and change one thing.”
+- CLM-9118 approved for Academy 13-14: Adult: if your teen says it’s fine, say “Good, I’m glad. If anything ever bothers you, you can tell me or another adult you trust.” Then let it go. Stop if it turns into a lecture.
+- CLM-9119 approved for Academy 13-14: After this, you can check that you’re allowed to go live, who can watch, what they can see and hear, and how you’ll stop. You can also decide not to.
+- CLM-9119 approved for Academy 13-14: In this made-up story, the app lets people your age go live, and your parent or carer has said yes. In real life, if you’re not sure about either, don’t start. You want to play a new song from your bedroom. The app says “Who can watch: everyone”. Your school hoodie hangs behind you. Through the window you can see the street sign. What do you do first?
+- CLM-9119 approved for Academy 13-14: By then people have seen it, and some may have recorded it. If you’ve already started, end it now. What could you change before you press the button?
+- CLM-9119 approved for Academy 13-14: Change it to friends you know, turn the camera to a plain wall, and turn location sharing off
+- CLM-9119 approved for Academy 13-14: Yes. You’ve checked who can watch and what they can see. Next, listen for sounds that show where you are, and think about how you’ll stop.
+- CLM-9119 approved for Academy 13-14: Don’t go live
+- CLM-9119 approved for Academy 13-14: Yes. You can decide not to at any point, and you don’t need a reason.
+- CLM-9119 approved for Academy 13-14: First, check the app’s age rule and whether you need permission. TikTok says you must be 18 or over to go live. Instagram says you need a parent’s permission if you’re under 16. If you’re not sure, don’t go live.
+- CLM-9119 approved for Academy 13-14: Then do three checks. Who can watch? What can they see and hear? How will I stop?
+- CLM-9119 approved for Academy 13-14: If anything goes wrong on a live, end it straight away and tell an adult you trust. It can be someone outside home, such as a teacher.
+- CLM-9119 approved for Academy 13-14: You’re live, and it’s going well. Then three people start to push you to do something dangerous. You feel silly saying no with everyone watching.
+- CLM-9119 approved for Academy 13-14: boring 😴 do the dare or we’re all leaving
+- CLM-9119 approved for Academy 13-14: You don’t owe them an answer. You don’t have to stay either. End the live now, then tell an adult you trust.
+- CLM-9119 approved for Academy 13-14: Do part of the dare, so that they stay to watch
+- CLM-9119 approved for Academy 13-14: It’s hard to say no with people watching. You don’t owe anyone a dare. End the live now, then tell an adult you trust. If anyone is hurt or in danger, call 999 first.
+- CLM-9119 approved for Academy 13-14: End the live straight away, without answering them
+- CLM-9119 approved for Academy 13-14: Yes. You can stop at any time, with no reason and no goodbye. If anyone is hurt or in danger, call 999 first. Then tell an adult you trust. They can help you report and block the people pushing you.
+- CLM-9119 approved for Academy 13-14: It’s normal to be angry. A row keeps you there with them, and someone may be recording. End the live now, then tell an adult you trust.
+- CLM-9119 approved for Academy 13-14: End the live, then ask Priya what she wants
+- CLM-9119 approved for Academy 13-14: Yes. She didn’t agree to be seen or heard. If you only turn the camera away, people can still hear her. Don’t include her again unless she says yes.
+- CLM-9119 approved for Academy 13-14: You picked those viewers. She didn’t. One of them could record it too. End the live now, then ask what she wants.
+- CLM-9119 approved for Academy 13-14: Asking is right. But people can still see and hear her while she thinks about it. What could you do before you ask?
+- CLM-9119 approved for Academy 13-14: It’s Friday. The app lets people your age go live, and your parent or carer has said yes. Six friends you know in real life want to hear your song. You check the list, and it’s only them. The wall behind you is plain. The app isn’t sharing your location, and you’ve listened for anything that gives away where you are. Everyone at home knows you’ll be live. You know where the stop button is. What do you do?
+- CLM-9119 approved for Academy 13-14: Decide not to, or play it to them another way
+- CLM-9119 approved for Academy 13-14: Yes. You never have to go live, even when everything is ready.
+- CLM-9119 approved for Academy 13-14: Ask an adult you trust to look at your set-up first
+- CLM-9119 approved for Academy 13-14: Yes. Asking for help is always right. You can go through the three checks together, and you can still decide not to.
+- CLM-9119 approved for Academy 13-14: That undoes your first check. People you don’t know could watch. Who did you plan this for?
+- CLM-9119 approved for Academy 13-14: Yes, you can go ahead if you still want to. You can stop or change your mind at any time. A friend could still record it, so only play what you’d be happy for them to keep.
+- CLM-9119 approved for Academy 13-14: What are the three checks, and why does each one matter? Say it, point to it or think it. Then finish: “If I’m about to go live, then I ...” Adult: just listen, then ask “how would you stop?”
+- CLM-9119 approved for Academy 13-14: Example: “If I’m about to go live, then I check I’m allowed, who can watch, what they’ll see and hear, and how I’ll stop. If I’m not sure, I don’t start.”
+- CLM-9119 approved for Academy 13-14: What to do next
+- CLM-9119 approved for Academy 13-14: Recall: without scrolling up, think of the three checks.
+- CLM-9119 approved for Academy 13-14: Come back in a week and try the recall again. Your practice answers aren’t saved.
+- CLM-9119 approved for Academy 13-14: Your mission: practise the three checks on a made-up room, without going live. Find the steps under “Mission” on this page.
+- CLM-9119 approved for Academy 13-14: Pick a time that suits you. An adult you trust can join in. Don’t go live for this. You don’t need an app that does it.
+- CLM-9119 approved for Academy 13-14: Picture this made-up room. There’s a school bag on the chair and a street sign outside the window, and someone is calling your name. What gives away who or where you are? Say it, point to it or think it.
+- CLM-9119 approved for Academy 13-14: If you want to, think about a room where you might film, or look at it through your normal camera without recording. Keep what you find to yourself.
+- CLM-9119 approved for Academy 13-14: Practise stopping without replying. Then think of an adult you trust. You can keep their name to yourself.
+- CLM-9119 approved for Academy 13-14: Make one if-then plan: “If I’m about to go live, then I check I’m allowed, who can watch, what they’ll see and hear, and how I’ll stop.”
+- CLM-9120 approved for Academy 13-14: After this, you can find the site’s name in a web address, compare it with one you already trust, and say what you’d do when you can’t read it.
+- CLM-9120 approved for Academy 13-14: Your last ticket from Starlight Cinema says its website is starlight.example. Then this offer lands in a group chat. What do you do?
+- CLM-9120 approved for Academy 13-14: The start of an address can say anything. Look just before /student and read the name from the end. If you’ve already opened one like this, stop. If you typed in details or paid, tell an adult you trust now.
+- CLM-9120 approved for Academy 13-14: Others may be guessing too. Compare the address with the one on your ticket, or look in the cinema’s own app.
+- CLM-9120 approved for Academy 13-14: A padlock doesn’t tell you who runs a site, or that an offer is real. Compare the name with the one on your ticket.
+- CLM-9120 approved for Academy 13-14: Yes. That isn’t the address on your ticket. You can leave it there. If you want to check the offer, open the cinema’s own app or type the address from your ticket.
+- CLM-9120 approved for Academy 13-14: Read the site’s name from the end, like cinema-deals.example. Words to the left, like “starlight.”, can say anything.
+- CLM-9120 approved for Academy 13-14: Then compare it with an address you already trust. A different name is a reason to leave it. A matching name is a good clue, but it doesn’t prove an offer is real.
+- CLM-9120 approved for Academy 13-14: Already opened a link like this? Stop, and don’t type anything else. If you typed in details or paid, tell an adult you trust now. If money or bank details may be at risk, whoever the account belongs to calls the bank first. If the first adult can’t help, try another, such as a teacher.
+- CLM-9120 approved for Academy 13-14: A second message has the same offer. Starlight Cinema’s own site is starlight.example. Where does this link go, and what would you do?
+- CLM-9120 approved for Academy 13-14: It goes to tickets-now.example, so I’d leave it
+- CLM-9120 approved for Academy 13-14: Yes. Skip https:// and stop before /student. The name ends in tickets-now.example. “starlight.example” is only a label at the start.
+- CLM-9120 approved for Academy 13-14: It goes to starlight.example, because I can see it just after https://
+- CLM-9120 approved for Academy 13-14: That’s what the link wants you to think. Read the name from the end: tickets-now.example. That isn’t the address on your ticket.
+- CLM-9120 approved for Academy 13-14: I’d leave the link, and use the cinema’s app or the address on my ticket
+- CLM-9120 approved for Academy 13-14: Yes. That way you don’t need the link at all. This one goes to tickets-now.example, not the cinema.
+- CLM-9120 approved for Academy 13-14: Leave it, because I’m not sure
+- CLM-9120 approved for Academy 13-14: Yes. Leaving a link is always fine. If you still want to go, look in the cinema’s own app.
+- CLM-9120 approved for Academy 13-14: Open the cinema’s app, or type the address from my ticket
+- CLM-9120 approved for Academy 13-14: Yes. You can look for the offer there, or ask the cinema. You don’t need the link in the email.
+- CLM-9120 approved for Academy 13-14: You read it well. The name matches your ticket. But the words you see in an email can hide a different address. How could you get there without using the link?
+- CLM-9120 approved for Academy 13-14: Decide it goes somewhere else, because “offers/mondays” isn’t the cinema’s name
+- CLM-9120 approved for Academy 13-14: That part comes after the “/”, so it only names a page. Look at what comes just before it. You still don’t have to use the link.
+- CLM-9120 approved for Academy 13-14: Someone else could be using your friend’s account. If you can’t read where a link goes, leave it. Already tapped and typed something in? Tell an adult you trust now.
+- CLM-9120 approved for Academy 13-14: By then the page has loaded and may be asking for something. If you’ve already opened one, stop. If you typed in details or paid, tell an adult you trust now.
+- CLM-9120 approved for Academy 13-14: Good to ask. But someone else could be answering in that chat. How else could you reach your friend?
+- CLM-9120 approved for Academy 13-14: Leave the button alone, and check with your friend another way
+- CLM-9120 approved for Academy 13-14: Yes. You could ask them when you see them at school, or ring a number you already had. You could also look in the cinema’s own app, or just leave it.
+- CLM-9120 approved for Academy 13-14: Here’s a made-up address: starlight.cinema-deals.example/student. Your ticket says starlight.example. Which part would you compare? Say it, point to it or think it. Then finish: “If I can’t read where a link goes, then I ...” Adult: just listen, then ask “what would you look at next?”
+- CLM-9120 approved for Academy 13-14: Example: “If I can’t read where a link goes, then I leave it. I use the app, or an address I already trust.”
+- CLM-9120 approved for Academy 13-14: What to do next
+- CLM-9120 approved for Academy 13-14: Recall: without scrolling up, which part of an address would you compare with one you already trust?
+- CLM-9120 approved for Academy 13-14: Come back in a week and try the recall again. Your practice answers aren’t saved.
+- CLM-9120 approved for Academy 13-14: Your mission: compare three made-up addresses with the one on a pretend ticket. Find the steps under “Mission” on this page.
+- CLM-9120 approved for Academy 13-14: Your pretend cinema ticket says starlight.example. You don’t need to open your messages or touch a real link.
+- CLM-9120 approved for Academy 13-14: Read these three made-up addresses: www.starlight.example/offers, then starlight.example.win-now.example, then starlight-tickets.example/student. Which one has the same site name as the ticket? Say it, point to it or think it.
+- CLM-9120 approved for Academy 13-14: The answer: only the first one matches. A match still doesn’t prove an offer is real, so use an app or address you already trust.
+- CLM-9120 approved for Academy 13-14: Got a real scam text? An adult you trust can help you report it. Only forward a scam text to 7726 if it has no pictures or videos. It is free.
+- CLM-9120 approved for Academy 13-14: Make one if-then plan: “If I can’t read where a link goes, then I leave it and use an app or address I already trust.”
+- CLM-9120 approved for Academy 13-14: If a friend sent you something odd, how could you check it was really them?
+- CLM-9120 approved for Academy 13-14: Adult: if your teen gets one wrong, say “that one is tricky, what would you look at next?” and move on. Don’t ask to see their messages. Stop if it turns into a test.
+- CLM-9121 approved for Academy 13-14: Yes. That’s three places. Mia can take her time and check all three. She can also decide not to share it.
+- CLM-9121 approved for Academy 13-14: Don’t count on an app to take that saved place out when you post. The rule: check the picture, the words and the saved place, then choose who sees it. Not posting is always fine too.
+- CLM-9121 approved for Academy 13-14: Already posted something that shows where you live? If someone is coming, nearby or threatening violence, call 999 first. Otherwise, take it down now and tell an adult you trust. It can be someone outside home, such as a teacher.
+- CLM-9121 approved for Academy 13-14: The new photo has no saved location. But something else still shows where she lives, so Mia should take the post down now and tell an adult she trusts. Then look again at the words and the picture.
+- CLM-9121 approved for Academy 13-14: That’s right, she hasn’t. Mia should take the post down now and tell an adult she trusts, because someone may have seen or copied it. If someone is coming, nearby or threatening violence, call 999 first. She doesn’t have to post it again.
+- CLM-9121 approved for Academy 13-14: The sign is one clue. Mia should take the post down now and tell an adult she trusts. What else still gives away where she lives?
+- CLM-9121 approved for Academy 13-14: A made-up account posts three things in one week. Monday: a photo at the school gate. Wednesday: a caption, “Bus at 8:05 as always”. Friday: a photo with a bag that shows the name of a sports club. Which clues would you take out, so a stranger couldn’t work out this person’s week?
+- CLM-9121 approved for Academy 13-14: The school, the bus time and the club name, because they add up
+- CLM-9121 approved for Academy 13-14: None, because each post alone doesn’t say much, and none of them has an address in it
+- CLM-9121 approved for Academy 13-14: Each post alone is small. Together they can show where someone is, and when. Which clues would you take out?
+- CLM-9121 approved for Academy 13-14: Only the Wednesday caption, because it has a time
+- CLM-9121 approved for Academy 13-14: The time is a big clue, so that helps. The school gate and the club name still show places. What would you do about those?
+- CLM-9121 approved for Academy 13-14: Your friend posts a photo of you outside your front door and tags you. Their camera saves the place. You’d rather it wasn’t up. There’s no adult at home right now. What do you do?
+- CLM-9121 approved for Academy 13-14: It’s their account, but it’s you and your home in the photo, so you get a say. Tell an adult you trust now. You can ring them if they aren’t with you.
+- CLM-9121 approved for Academy 13-14: Ask your friend to take it down, and tell an adult you trust now
+- CLM-9121 approved for Academy 13-14: Yes. You can tell them what happened. You don’t have to show them. If your friend says no, or doesn’t reply, the adult can help you report the post. If someone is coming, nearby or threatening violence, call 999 first.
+- CLM-9121 approved for Academy 13-14: Wait until an adult is home before you do anything
+- CLM-9121 approved for Academy 13-14: Getting help is right, and you don’t have to wait for it. Ring an adult you trust now, or tell a different one, such as a teacher. You can also ask your friend to take it down.
+- CLM-9121 approved for Academy 13-14: Ring an adult you trust, and leave the message to your friend for now
+- CLM-9121 approved for Academy 13-14: Yes. Asking for help is always right. You can tell them what happened. You don’t have to show them, and you don’t have to message your friend yourself.
+- CLM-9121 approved for Academy 13-14: Mia’s made-up photo shows her new bike on the driveway, with a bus stop sign behind it. The caption is “Home sweet home, 7 Oak Road”. Which three places would you check for a clue? Say it, point to it or think it. Then finish: “If I’m about to post a photo, then I ...” Adult: just listen, then ask “which one is easiest to change?”
+- CLM-9121 approved for Academy 13-14: What to do next
+- CLM-9121 approved for Academy 13-14: Recall: without scrolling up, think of the three places a clue can hide.
+- CLM-9121 approved for Academy 13-14: Come back in a week and try the recall again. Your practice answers aren’t saved.
+- CLM-9121 approved for Academy 13-14: Your mission: check Mia’s made-up photo in all three places. Find the steps under “Mission” on this page.
+- CLM-9121 approved for Academy 13-14: Use Mia’s made-up bike photo. There’s a bus stop sign behind the bike, the caption is “Home sweet home, 7 Oak Road”, and the camera saved the place.
+- CLM-9121 approved for Academy 13-14: Find the clue in each of the three places. What would you change, or would you not post it at all? Say it, point to it or think it.
+- CLM-9121 approved for Academy 13-14: If you want to, check one of your own photos in private. You don’t have to say the place or show anyone the photo. If you can’t tell what it gives away, don’t share it.
+- CLM-9121 approved for Academy 13-14: Your phone’s camera settings may let you stop saving the place on new photos. Older photos can still have it. If changing a setting could cause trouble, leave it and ask an adult you trust for help first.
+- CLM-9121 approved for Academy 13-14: Make one if-then plan: “If I want to post a photo, then I check the picture, the words and the saved place first.”
+- CLM-9121 approved for Academy 13-14: How would you like someone to ask before they post a photo of you?
+- CLM-9121 approved for Academy 13-14: Adult: if your teen picks a wrong option, say “that one is tempting, where else could a clue be?” and move on. Don’t look through their real photos or ask to see them. Stop if it turns into a test.

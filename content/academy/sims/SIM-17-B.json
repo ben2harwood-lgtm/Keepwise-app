@@ -223,7 +223,7 @@
       "prompt": "Check before the trial ends",
       "choices": [],
       "outcome": "completed",
-      "feedback": "Find the date the trial ends. If you can't get into the account, or can't see that it won't renew, contact the billing company's own help before that date. Your plan: If I don't want to keep a free trial, then I cancel with whoever bills me before the deadline and check that it won't renew.",
+      "feedback": "Find the date the trial ends. If you can’t get into the account, or can’t see that it won’t renew, contact the billing company’s own help now. Don’t leave it to the last day. Some trials have to be cancelled at least 24 hours before they end. Your plan: If I don't want to keep a free trial, then I cancel with whoever bills me before the deadline and check that it won't renew.",
       "assetIds": []
     }
   ],

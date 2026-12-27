@@ -113,7 +113,7 @@
         "url": "https://www.ncsc.gov.uk/section/respond-recover/hacked-accounts",
         "locale": "en-GB",
         "checkedDate": "2026-11-27",
-        "conditions": "NCSC guidance on what to do if an account is hacked or you can’t get in. If someone may be watching your account, get advice from a device they can’t check before you change anything. A change can alert them.",
+        "conditions": "If someone may be watching your account, get advice from a device they can’t check before you change anything. A change can alert them. NCSC guidance on what to do if an account is hacked or you can’t get in.",
         "free": true
       }
     ]
@@ -152,7 +152,7 @@
     }
   ],
   "expectedOutput": "A one-page card, or a plan you can say: what to check first, what to do if your usual helper is away, and when to look again. And a plan you can keep to yourself.",
-  "safeStop": "Stop whenever anyone wants to. If this is about a real account you can’t get into, use that company’s official help. If someone may be watching your account, get advice from a device they can’t check before you change anything. A change can alert them.",
+  "safeStop": "Stop whenever anyone wants to. If someone may be watching your account, get advice from a device they can’t check before you change anything. A change can alert them. If this is about a real account you can’t get into, use that company’s official help.",
   "evidence": "adult-confirmed",
   "checkId": null,
   "privacyBoundary": "The card stays on paper or in the spoken rehearsal. Put no account information, personal contact details or actual shared phrase on it."

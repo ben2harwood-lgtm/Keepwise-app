@@ -118,7 +118,7 @@
     {
       "id": "if-then-plan",
       "instruction": "Make a plan for yourself: “If a seller asks for a separate bank transfer, then I don’t send it.” Say it, write it or keep it in your head. You don’t have to tell anyone.",
-      "alternative": "Tell someone if you want to. Doing it on your own counts as finished."
+      "alternative": "You can share your plan or keep it to yourself. Both count as finished."
     }
   ],
   "expectedOutput": "Three lines: what you saw, what you don’t know and what you’d check next. Deciding not to buy counts. A plan for yourself. Sharing it is up to you.",

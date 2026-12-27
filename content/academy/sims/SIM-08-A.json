@@ -140,7 +140,7 @@
     },
     {
       "id": "second-look",
-      "prompt": "Now you have a copy that shows only the boat. The app can’t tell you if a location is saved in the file. What would you do?",
+      "prompt": "Now you have a copy that shows only the boat. The app can’t tell you if a location is still saved in the file, even if you tried to remove it. What would you do?",
       "choices": [
         {
           "id": "check",

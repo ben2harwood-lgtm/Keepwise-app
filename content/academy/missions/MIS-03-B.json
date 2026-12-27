@@ -121,7 +121,7 @@
     {
       "id": "if-then-plan",
       "instruction": "Make a plan for yourself: “If a clip says something happened today, then I look for its date and a current notice before I share it.” Say it, write it or keep it in your head. You don’t have to tell anyone.",
-      "alternative": "Tell someone if you want to. Doing it on your own counts as finished."
+      "alternative": "You can share your plan or keep it to yourself. Both count as finished."
     }
   ],
   "expectedOutput": "Three lines: what the caption says, what the records show and what you still don’t know. A plan for yourself. Sharing it is up to you.",

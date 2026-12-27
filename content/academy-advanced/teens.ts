@@ -51,7 +51,7 @@ export const TEENS: AdvancedTrack = {
       "Finish it with an if-then: “If I want to share someone’s everyday words, then I ask them first. If someone could get hurt, then I get help first.”",
     ] },
     talk: ["Why might Theo not want his message passed round?", "What makes it hard to say no in a group chat?"],
-    facilitator: "Adult: if an answer goes wrong, say “that’s a tempting one, whose words are they?” Don’t ask to see a real chat or picture. They can tell you what happened. Stop if it gets close to something that has really happened, and just listen.",
+    facilitator: "Adult: if an answer goes wrong, say “that’s a tempting one, whose words are they?” Don’t ask to see a real chat or picture. They can tell you what happened. Stop if it gets close to something that has really happened, and just listen. Then use the help at the top of this page if you’re worried.",
   }, {
     id: "asking-before-posting", title: "Asking before you post", minutes: 9, claim: "CLM-1611",
     aim: "After this, you can get a clear yes before you post someone’s photo, and stick to what they said yes to.",
@@ -121,7 +121,7 @@ export const TEENS: AdvancedTrack = {
       "Say one if-then each: “If I don’t want to share, then I say no. If I turn it on, then I choose when it stops.”",
     ] },
     talk: ["What can make it hard to say no to sharing where you are?", "How could someone get help if they felt watched?"],
-    facilitator: "Adult: leave real phones out of it. Don’t ask who can see their location, or who they share it with. Try “you can say no to me too”. If they say someone is pushing them, say “thank you for telling me” and drop the exercise. Stop if it starts to feel like an inspection.",
+    facilitator: "Adult: leave real phones out of it. Don’t ask who can see their location, or who they share it with. Try “you can say no to me too”. If they say someone is pushing them, say “thank you for telling me”, stop the exercise, and open “has a child told you something worrying?” at the top of this page. Don’t change any settings yet, because that person might notice. Stop if it starts to feel like an inspection.",
   }, {
     id: "ai-and-homework", title: "AI and homework", minutes: 9, claim: "CLM-1613",
     aim: "After this, you can find out whether a task allows a chatbot, follow the rule, and check an answer before you rely on it.",

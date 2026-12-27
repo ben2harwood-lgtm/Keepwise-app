@@ -198,7 +198,7 @@
         {
           "id": "qr-read-preview",
           "text": "Read what the code contains.",
-          "feedback": "These are the words stored in this practice code.",
+          "feedback": "Good choice. Next, you’ll see the words stored in this practice code.",
           "nextNodeId": "qr-preview",
           "rationale": "Inspection or equivalent text preview separates looking from acting.",
           "kind": "preferred"

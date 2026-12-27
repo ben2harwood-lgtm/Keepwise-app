@@ -153,7 +153,7 @@
     {
       "id": "if-then-plan",
       "instruction": "Make a plan for yourself: “If I want to share a picture of someone, then I ask them first and tell them who could see it. If they don’t say yes, I don’t share it.” Say it, write it or keep it in your head. You don’t have to tell anyone.",
-      "alternative": "Tell someone if you want to. Doing it on your own counts as finished."
+      "alternative": "You can share your plan or keep it to yourself. Both count as finished."
     }
   ],
   "expectedOutput": "Who could see the made-up album, a rule about asking first and one promise from the adult. A plan for yourself. Sharing it is up to you.",

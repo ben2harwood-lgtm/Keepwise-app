@@ -11,9 +11,13 @@ const tsx = (dir: string) => readdirSync(dir, { recursive: true, encoding: "utf8
 const ADULT_HELP = "components/academy/AdultHelp.tsx";
 const CHILD_HELP = "components/academy/ChildHelp.tsx";
 
+/** What marking a lesson done saves. DoneNote gives ages 8 to 10 the plainer words. */
+const DONE = "components/academy/DoneNote.tsx";
+const DONE_YOUNGER = "components/academy/DoneNoteYounger.tsx";
+
 /** Every file that puts its own words on an academy page: buttons, headings, status lines, paper and spoken labels. */
 const SHARED = [
-  ...tsx("components/academy").filter((file) => file !== ADULT_HELP && file !== CHILD_HELP), ...tsx("app/library/academy"), ...tsx("features/academy/sim/ui"),
+  ...tsx("components/academy").filter((file) => ![ADULT_HELP, CHILD_HELP, DONE, DONE_YOUNGER].includes(file)), ...tsx("app/library/academy"), ...tsx("features/academy/sim/ui"),
   "components/course/SessionPlayer.tsx", "lib/academy/steps.ts", "lib/member/ui.tsx", "lib/member/browser.ts",
 ];
 /** Only a parent with a teenager and adults see the longer sessions. */
@@ -62,6 +66,9 @@ describe("every line the academy can show has an age-group review", () => {
     expect(missing(SHARED, TRACK_IDS)).toEqual([]);
     expect(missing([ADULT_HELP], ["17-18", "adults"])).toEqual([]);
     expect(missing([CHILD_HELP], TRACK_IDS)).toEqual([]);
+    expect(missing([DONE_YOUNGER], ["8-10"])).toEqual([]);
+    expect(missing([DONE], TRACK_IDS.filter((id) => id !== "8-10"))).toEqual([]);
+    expect(readFileSync(DONE, "utf8")).toContain('if (track === "8-10") return <DoneNoteYounger />;');
     for (const file of tsx("app/library/academy")) expect(readFileSync(file, "utf8"), file).not.toMatch(/<(AdultHelp|ChildHelp)\b/);
     expect(readFileSync("components/academy/HelpFirst.tsx", "utf8").match(/if \(track === "(adults|17-18)"\) return <AdultHelp/g)).toHaveLength(2);
     for (const use of readFileSync("app/library/advanced/[track]/[session]/page.tsx", "utf8").match(/.*<AdultHelp\b.*/g) ?? []) expect(use).toContain('track.id === "teens" ? <ChildHelp');

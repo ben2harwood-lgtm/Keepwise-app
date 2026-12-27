@@ -182,7 +182,7 @@
         {
           "id": "secrets",
           "text": "Give the caller a password to confirm who I am",
-          "feedback": "Don't give a caller a password or a code. If you've really shared a banking password, a payment code or card details, call your bank now on the number on your card. For any other account, use a device you trust. Change the password there and anywhere else you used it, then sign out other devices. If someone close to you may be watching your accounts, get advice first, because changes could show them that you know. If you're locked out, use the provider's own help page.",
+          "feedback": "Don’t give a caller a password or a code. Have you really shared one? If you’re afraid of someone who may be watching your accounts, get advice first, from a device they can’t check. Otherwise, if it was a banking password, a payment code or card details, call your bank now on the number on your card. For any other account, use a device you trust. Change the password there and anywhere else you used it, then sign out other devices. If you’re locked out, use the provider’s own help page.",
           "nextNodeId": "reroute",
           "rationale": "A private credential cannot establish who is on the other end.",
           "kind": "repair"
@@ -243,7 +243,7 @@
     },
     {
       "id": "reroute",
-      "prompt": "In this story, nothing has been paid and no password has been shared. What could you do now?",
+      "prompt": "In this story, you haven’t paid this caller or shared a password. What could you do now?",
       "choices": [
         {
           "id": "route",

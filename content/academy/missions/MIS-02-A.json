@@ -154,7 +154,7 @@
     {
       "id": "if-then-plan",
       "instruction": "Make a plan for yourself: “If I want to use AI for a task, then I use made-up details and check the rule for that task first.” Say it, write it or keep it in your head. You don’t have to tell anyone.",
-      "alternative": "Tell someone if you want to. Doing it on your own counts as finished."
+      "alternative": "You can share your plan or keep it to yourself. Both count as finished."
     }
   ],
   "expectedOutput": "Four short lines, on paper or in your head: a first use, what to leave out, a rule for schoolwork or work, and who to ask. A time to look at them again. A plan for yourself. Sharing it is up to you.",

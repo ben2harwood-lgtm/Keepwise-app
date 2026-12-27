@@ -143,8 +143,8 @@
     },
     {
       "id": "if-then-plan",
-      "instruction": "Make a plan for yourself: “If a video worries me, then I stop it and tell a grown-up I trust.” Say it, write it or keep it in your head. You don’t have to tell anyone.",
-      "alternative": "Tell someone if you want to. Doing it on your own counts as finished."
+      "instruction": "Make a plan for yourself: “If a video worries me, then I stop it and tell a grown-up I trust.” Say it, write it or keep it in your head. You can keep the plan to yourself. If a video has worried you, tell a grown-up you trust now.",
+      "alternative": "You can share your plan or keep it to yourself. Both count as finished."
     }
   ],
   "expectedOutput": "Two choices compared for a made-up family, ‘try’ or ‘not yet’, and a day to talk again. A plan for yourself. Sharing it is up to you.",

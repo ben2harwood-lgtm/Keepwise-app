@@ -105,14 +105,14 @@ export const AGES_17_18: Activity[] = [{
     "If you want to, show a friend the public event page. That’s optional.",
     "Choose one if-then: “If a ticket offer says bank transfer only, then I walk away and look for official resale.”",
   ] },
-  talk: ["Where would you look first for a ticket to a sold-out gig?", "What would make you walk away from an offer?", "If you’re helping and they say they’ve been caught out, say “Thank you for telling me. You haven’t done anything wrong. Would you like help to call your bank now?” They should call straight away on the number on their card, or 159 if their bank takes part. Reporting comes after that. The last step says who to call. Don’t press for details."],
+  talk: ["Where would you look first for a ticket to a sold-out gig?", "What would make you walk away from an offer?", "If you’re helping and they say they’ve been caught out, say “Thank you for telling me. You haven’t done anything wrong. Would you like help to call your bank now?” They should call straight away on the number on their card, or 159 if their bank takes part. Reporting comes after that. The end of the practice round says who to call. Don’t press for details."],
 }, {
   id: "moving-out-accounts", title: "Accounts when you leave home", pillar: "setup", minutes: 6,
   summary: "Worried that someone is watching your accounts? Start with “Need help now?” on this page, before you change anything. After this, you can plan a way back into your own account, and sort out shared logins by agreement when someone moves in or out.",
   practice: [
     { kind: "choice", title: "Recovery details", lead: `${THINK_BACK} You’re packing to move out. Your own Apple or Google account can still send a code to a parent’s phone. You get on well, and you’re not worried about how they’d react. What do you do?`, options: [
       hmm("Leave it for now, a parent can read you a code if you’re ever locked out", "That works while the number stays the same and they are around. If they change number, you could be locked out. When you’re ready, plan a way in of your own. If a change could put you at risk, leaving it alone is the right choice for now."),
-      ok("Add your own number first, then agree with them when theirs comes off", "Yes. Check that your own number works before theirs comes off. Old details may still get codes for a few days. This scene is about a parent you’re not worried about. If someone may be watching your account, don’t tell them or change anything yet. Get advice first, from a device they can’t check."),
+      ok("Add your own number first, then agree with them when theirs comes off", "Yes. Check that your own number works before theirs comes off. Old details may still get codes for a week or so. This scene is about a parent you’re not worried about. If someone may be watching your account, don’t tell them or change anything yet. Get advice first, from a device they can’t check."),
       no("Delete the recovery number and add nothing", "Then it can be much harder to get back in if you forget your password. Add your own and check it works before you remove theirs."),
       ok("Add your own number and leave theirs as a back-up", "That’s a fair choice if you both want it. Check what they could see or reset, and talk about it. This is only for someone you’re not worried about."),
     ] },
@@ -145,7 +145,7 @@ export const AGES_17_18: Activity[] = [{
   talk: ["What could lock Riley out after the move?", "Who needs a say before you change a shared login?", "If you’re helping: stay with Riley’s made-up account. Don’t ask about their real accounts, or how they’d get back in. If the plan has a gap, say “good find, let’s fix that one” and leave it there. Stop if it feels like a test."],
 }, {
   id: "be-the-helper", title: "Being the family’s helper", pillar: "grow", minutes: 7,
-  summary: "Has a relative just shared a code, or sent money? Their bank comes first. They can ring it now on the number on their card. After this, you can help a relative without taking over or seeing their passwords, and tell them what to do when a caller wants a code.",
+  summary: "Has a relative just shared a code, or sent money? Their bank comes first. If someone rang them, they should hang up and use another phone if they can. They can ring the bank now on the number on their card. After this, you can help a relative without taking over or seeing their passwords, and tell them what to do when a caller wants a code.",
   practice: [
     { kind: "choice", title: "His new online banking", lead: `${THINK_BACK} Your grandad is setting up online banking. He asks you to choose a password for him and write it in his diary. What do you do?`, options: [
       no("Choose it for him and keep a copy in your phone, just in case he forgets", "It sounds helpful. But it puts the key to his money in your hands. Let him make up his own, and keep it to himself."),
@@ -156,7 +156,7 @@ export const AGES_17_18: Activity[] = [{
     { kind: "read", title: "What you just did", body: [
       "A relative may ask you for help with their phone or online banking. You can help them stay in charge of their own things.",
       "Explain, and let them do it where they can. Look away when they enter anything private. Never keep their passwords or codes. They can always say no, and so can you.",
-      "If they’ve already shared a code, or money has gone, their bank comes first. They can ring it now on the number on their card.",
+      "If they’ve already shared a code, or money has gone, their bank comes first. If someone rang them, they should hang up and use another phone if they can. They can ring the bank now on the number on their card.",
     ] },
     { kind: "choice", title: "Setting up his phone", lead: "Grandad then says: “Just do it all for me, love.” What do you do?", options: [
       hmm("Do it for him quickly this once, then show him properly next time he asks", "Quicker today. But he may not know what you changed. Ask which parts he’d like to do himself, and tell him about each step as you go."),

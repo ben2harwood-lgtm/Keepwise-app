@@ -167,10 +167,10 @@
     },
     {
       "id": "done",
-      "prompt": "You kept Contacts off",
+      "prompt": "Contacts is off in this story",
       "choices": [],
       "outcome": "completed",
-      "feedback": "The app only got what it needed for the job. No real setting changed in this story. Your plan: If an app asks for access it does not need, I say no and see if it still does the job. If I already said yes, I can change my mind. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
+      "feedback": "Changing a measurement doesn’t need your contacts, so the app can do without them. No real setting changed in this story. Your plan: If an app asks for access it does not need, I say no and see if it still does the job. If I already said yes, I can change my mind. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
       "assetIds": []
     },
     {
@@ -188,5 +188,5 @@
   ],
   "maxDepth": 2,
   "replay": "allowed",
-  "notice": "This is a made-up story. Already let a real app see your contacts? You can turn that off in the phone’s settings, or ask an adult you trust to help. It may not take back what the app has already seen. If you’re afraid of someone who checks your phone, get help with that first."
+  "notice": "This is a made-up story. If you’re afraid of someone who checks your phone, get help with that first, from a device they can’t check. Don’t change a setting yet. Already let a real app see your contacts? If nobody like that is checking your phone, you can turn it off in the phone’s settings, or ask an adult you trust to help. It may not take back what the app has already seen."
 }

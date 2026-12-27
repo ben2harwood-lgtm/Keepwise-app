@@ -182,7 +182,7 @@
     },
     {
       "id": "checked",
-      "prompt": "You kept your code private",
+      "prompt": "In this story, the code stayed private",
       "choices": [],
       "outcome": "completed",
       "feedback": "You didn’t need the message to find out if the offer was real. Checking in the game and leaving it alone are both good choices. Your plan: If a message asks for my sign-in code, I keep it private. I check in the game I already use, or I leave the message alone. If I have already sent a code, I tell an adult I trust now. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",

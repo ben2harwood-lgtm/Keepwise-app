@@ -149,7 +149,7 @@
       "choices": [
         {
           "id": "restore",
-          "text": "Put the old settings back, then try a smaller change.",
+          "text": "Put the old settings back, then test the call again.",
           "feedback": "Yes. Put the old settings back now. Then make another practice call to check it gets through.",
           "nextNodeId": "planned",
           "rationale": "Rollback preserves the priority requirement.",
@@ -168,7 +168,7 @@
           "text": "Turn the whole phone off for the evening.",
           "kind": "repair",
           "nextNodeId": "pending",
-          "feedback": "Then the phone can’t ring at all, and the pick-up call would be missed. Put the old settings back and try a smaller change.",
+          "feedback": "Then the phone can’t ring at all, and the pick-up call would be missed. Put the old settings back and test the call again.",
           "rationale": "Added so the node has three or more plausible options."
         }
       ],

@@ -1,0 +1,850 @@
+Reviewer: Claude Opus 5.6 reviewer TT
+Author: Claude writers, Academy thread
+Date: 2026-12-27
+
+- CLM-9160 approved for Academy adults: If a choice goes wrong, say ‘It’s fine to change your mind. What would you look at next?’ Keep it light and short, and read aloud if that is easier. Stop if it feels like a real situation or someone is upset.
+- CLM-9160 approved for Academy adults: Which record would you check for the opening date, and why?
+- CLM-9160 approved for Academy adults: What would you ask the teacher before handing in an answer?
+- CLM-9160 approved for Academy adults: You can say your plan, point to it or just think it.
+- CLM-9160 approved for Academy adults: Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.
+- CLM-9160 approved for Academy adults: Check before handing it in
+- CLM-9160 approved for Academy adults: Look at the original record, and ask what help is allowed. If the tool is only allowed for revision, write the answer yourself.
+- CLM-9161 approved for Academy adults: After this, you can ask a chatbot for ideas without giving away private details, or plan on paper.
+- CLM-9161 approved for Academy adults: If a choice goes wrong, say ‘It’s fine to change your mind. What would you look at next?’ Keep it light and short, and read aloud if that is easier. Stop if it feels like a real situation or someone is upset.
+- CLM-9161 approved for Academy adults: How could the person in the story check without sharing the private detail?
+- CLM-9161 approved for Academy adults: You can say your plan, point to it or just think it.
+- CLM-9161 approved for Academy adults: This is a made-up message. Don’t say or type any real private details. Already shared a real password or passcode? Stop here. If bank details may be at risk, call your bank first, using the number on your card. Then change the password through the account’s own website or app, and anywhere else you used it.
+- CLM-9161 approved for Academy adults: What kind of detail would you leave out of a message to a chatbot?
+- CLM-9161 approved for Academy adults: The made-up draft says ‘Suggest a rainy-day activity for two people, in 20 minutes, using paper and pencils.’ It also has spaces for a full address, a health detail and an account passcode. Choose what to do.
+- CLM-9161 approved for Academy adults: The chatbot already has what it needs. The address, health detail and passcode don’t help with this task. Nothing was sent here. If you have shared a real passcode, change it now, and anywhere else you used it. If bank details may be at risk, call your bank first.
+- CLM-9161 approved for Academy adults: A passcode has no part in planning an activity. Leave it out, or plan on paper. If you have shared a real passcode, change it now, and anywhere else you used it. If bank details may be at risk, call your bank first.
+- CLM-9161 approved for Academy adults: If I write to a chatbot, I decide what it needs before I type. I leave out private details, passwords and codes from the start.
+- CLM-9161 approved for Academy adults: Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.
+- CLM-9161 approved for Academy adults: Start again without the private details
+- CLM-9161 approved for Academy adults: Nothing was sent in this story. Keep the time, the number of people and the materials. If you have shared a real passcode, change it now, and anywhere else you used it. If bank details may be at risk, call your bank first.
+- CLM-9162 approved for Academy adults: After this, you can pause before you act on a chatbot’s advice, and check with whoever has to agree to it.
+- CLM-9162 approved for Academy adults: If a choice goes wrong, say ‘It’s fine to change your mind. What would you look at next?’ Keep it light and short, and read aloud if that is easier. Stop if it feels like a real situation or someone is upset.
+- CLM-9162 approved for Academy adults: Who could confirm a change to this made-up booking?
+- CLM-9162 approved for Academy adults: You can say your plan, point to it or just think it.
+- CLM-9162 approved for Academy adults: A second confident answer still doesn’t confirm the booking. Only the venue can do that.
+- CLM-9162 approved for Academy adults: Good choice. Keep to the original booking. If you want more places, ask the venue first.
+- CLM-9162 approved for Academy adults: The venue has not agreed to a bigger booking. You have the original booking, which lists the smaller group. What do you do about the extra guests?
+- CLM-9162 approved for Academy adults: Ask the venue, and wait for a yes before inviting more people.
+- CLM-9162 approved for Academy adults: Your booking shows what the venue agreed to. Keep to it until the venue confirms a change.
+- CLM-9162 approved for Academy adults: Keep to the booking you have
+- CLM-9162 approved for Academy adults: A chatbot can suggest a bigger event. The venue has to agree to it.
+- CLM-9162 approved for Academy adults: If a chatbot suggests changing a booking or spending money, I check with the place that has to agree before I act.
+- CLM-9162 approved for Academy adults: Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.
+- CLM-9162 approved for Academy adults: Keep the original booking for now
+- CLM-9162 approved for Academy adults: The venue has not agreed to more guests. If you want to invite more people, ask the venue using your booking contact, and wait for its answer.
+- CLM-9163 approved for Academy adults: If a choice goes wrong, say ‘It’s fine to change your mind. What would you look at next?’ Keep it light and short, and read aloud if that is easier. Stop if it feels like a real situation or someone is upset.
+- CLM-9163 approved for Academy adults: How could someone find help without using the warning?
+- CLM-9163 approved for Academy adults: You can say your plan, point to it or just think it.
+- CLM-9163 approved for Academy adults: A made-up warning, in words only. You can stop at any time. Is this happening for real? Don’t call the number, install anything or share a code. Already let someone into your device? End the call and disconnect the device from the internet. If money or bank details may be at risk, call your bank now from another phone, using the number on your card. Then get help with the device.
+- CLM-9163 approved for Academy adults: Get help after a fake support warning. This is Microsoft’s own page, for Windows and Microsoft warnings. For another device, go to the device maker’s own support page. It is free to read.
+- CLM-9163 approved for Academy adults: Get help if you clicked, paid or shared details. This is the UK’s National Cyber Security Centre. It is free to read.
+- CLM-9163 approved for Academy adults: A browser page shows a made-up warning: “System warning. Call support, install a support tool and read out your access code.” This is only a written example. Choosing an answer only changes the story. What is your choice?
+- CLM-9163 approved for Academy adults: Nothing is called or installed here. In real life, this would put you in touch with whoever made the warning. Already done it for real? End the call and disconnect the device from the internet. If money or bank details may be at risk, call your bank now from another phone.
+- CLM-9163 approved for Academy adults: Agree to read out an access code.
+- CLM-9163 approved for Academy adults: No code is taken here. In real life, a code could let someone control your device. Already done it for real? End the call and disconnect the device from the internet. If money or bank details may be at risk, call your bank now from another phone.
+- CLM-9163 approved for Academy adults: Close the tab with the browser’s own controls. Press nothing inside the warning.
+- CLM-9163 approved for Academy adults: The browser may open the same page again. Don’t press anything inside the warning. If you can’t close it, leave it alone and get help from support you already trust.
+- CLM-9163 approved for Academy adults: The scanner comes from the same place as the warning, so don’t download it. Already installed one for real? Disconnect the device from the internet and get help from the device maker or the IT support you already use. If money or bank details may be at risk, call your bank first from another phone.
+- CLM-9163 approved for Academy adults: You found help without using the warning. You still don’t know if anything is wrong with the device.
+- CLM-9163 approved for Academy adults: If a warning on a page tells me to call or install something, I don’t press anything inside it. I close the tab with the browser’s own controls. If I can’t, I leave it alone and get help from support I already trust.
+- CLM-9163 approved for Academy adults: Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.
+- CLM-9164 approved for Academy adults: The sign says menu. Find out what the code wants, or ask staff for the menu.
+- CLM-9164 approved for Academy adults: After this, you can check if a menu code really leads to a menu, or get the menu another way.
+- CLM-9164 approved for Academy adults: If a choice goes wrong, say ‘It’s fine to change your mind. What would you look at next?’ Keep it light and short, and read aloud if that is easier. Stop if it feels like a real situation or someone is upset.
+- CLM-9164 approved for Academy adults: What would you do if a sign says ‘View menu’ but the code says ‘Pay’?
+- CLM-9164 approved for Academy adults: You can say your plan, point to it or just think it.
+- CLM-9164 approved for Academy adults: A made-up menu and payment choice. You do not need to scan anything, because the story gives the words in the code. You can pause or stop at any time. Has this happened for real? Don’t pay or enter any details through the code. Already paid or entered card details? Call your bank now, using the number on your card.
+- CLM-9164 approved for Academy adults: A display in a fictional café says “View menu”. Pick how you would check the training card. The supplied grid encodes plain text. It has no link or payment action. You can use the written choices without scanning anything.
+- CLM-9164 approved for Academy adults: Nothing opens in the exercise. Some phones open things as soon as they scan a code. If you can’t check where a code leads, leave it alone and ask staff. Already paid or entered card details for real? Call your bank now, using the number on your card.
+- CLM-9164 approved for Academy adults: Read what the code contains.
+- CLM-9164 approved for Academy adults: Nothing opens here. Another app might open a real code straight away. If you can’t check where it leads first, leave it alone and ask staff. The story gives you the words in this one.
+- CLM-9164 approved for Academy adults: The sign says menu, but the code says pay. Don’t pay through it. Ask staff for the menu another way. Already paid or entered card details for real? Call your bank now, using the number on your card.
+- CLM-9164 approved for Academy adults: Wait before deciding what to do about the first card.
+- CLM-9164 approved for Academy adults: That’s fine. You can leave that card alone and use the paper menu.
+- CLM-9164 approved for Academy adults: You have the menu. You don’t need either code.
+- CLM-9164 approved for Academy adults: You got the menu from staff. No payment was made.
+- CLM-9164 approved for Academy adults: If a menu code asks me to pay, or I can’t check where it leads, I stop and ask staff for the menu another way. If I have already paid or shared card details, I call my bank now.
+- CLM-9164 approved for Academy adults: Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.
+- CLM-9164 approved for Academy adults: You don’t have to know what a code is for to leave it alone. Ask staff for the menu. If you have already paid or entered card details for real, don’t wait. Call your bank now, using the number on your card.
+- CLM-9164 approved for Academy adults: You got the menu in a way that works for you.
+- CLM-9165 approved for Academy 11-12: A message offers free game coins
+- CLM-9165 approved for Academy 11-12: It wants your sign-in code, and says only five players can win. What would you do?
+- CLM-9165 approved for Academy 11-12: After this, you can leave a message alone when it asks for your sign-in code, or check in the game you already use.
+- CLM-9165 approved for Academy 11-12: Sit beside them and read aloud if they like. If a choice goes wrong, say ‘Thanks for thinking it through. What might happen next?’ Keep it light. Stop if they are upset or if it matches something real. They don’t have to say why.
+- CLM-9165 approved for Academy 11-12: What did the message ask you to send?
+- CLM-9165 approved for Academy 11-12: How could a trusted adult help, without seeing the code?
+- CLM-9165 approved for Academy 11-12: You can say your plan, point to it or just think it.
+- CLM-9165 approved for Academy 11-12: This is a made-up story. Already sent a real code? Stop here and tell an adult you trust now. You’re not in trouble. If the adult with you is the worry, tell a different one, such as a teacher. If money or a bank card could be at risk, the person whose card it is should call the bank first.
+- CLM-9165 approved for Academy 11-12: Imagine a message that offers free game coins to the next five players. It asks for your sign-in code. You can’t send anything here. What would you do?
+- CLM-9165 approved for Academy 11-12: That’s a tempting one, because it looks quick and free. But a sign-in code can let someone else into your account. Already sent one for real? Tell an adult you trust now. If money or a bank card could be at risk, the person whose card it is should call the bank first. Then the adult can help you open the real game, change the password and sign out other devices.
+- CLM-9165 approved for Academy 11-12: Look at the words and the logo.
+- CLM-9165 approved for Academy 11-12: The words show you what it wants: your sign-in code. A logo can be copied, so it doesn’t show who sent the message. What else could you do?
+- CLM-9165 approved for Academy 11-12: Close the message and open the game or store I normally use.
+- CLM-9165 approved for Academy 11-12: You can check somewhere you know, and your code stays private. If you have already sent a code for real, tell an adult you trust now.
+- CLM-9165 approved for Academy 11-12: Your friends could be tricked too. Don’t pass the message on. What else could you do?
+- CLM-9165 approved for Academy 11-12: Leave it alone. I don’t have to answer.
+- CLM-9165 approved for Academy 11-12: Good choice. You don’t have to find out if the offer is real, and your code stays private. If you have already sent a code for real, tell an adult you trust now.
+- CLM-9165 approved for Academy 11-12: No code has been sent in this story. The message is still there, and you still don’t know if the offer is real. What would you do next?
+- CLM-9165 approved for Academy 11-12: You can check there without replying to the message.
+- CLM-9165 approved for Academy 11-12: Leave it alone. I can ask an adult I trust for help.
+- CLM-9165 approved for Academy 11-12: Good choice. Your code stays private, and you don’t have to answer. You can choose which adult, and a teacher is fine too.
+- CLM-9165 approved for Academy 11-12: Don’t reply. If it’s a trick, the person who sent it can just say yes. Leave it alone, or check in the game you already know.
+- CLM-9165 approved for Academy 11-12: You didn’t need the message to find out if the offer was real. Checking in the game and leaving it alone are both good choices.
+- CLM-9165 approved for Academy 11-12: If a message asks for my sign-in code, I keep it private. I check in the game I already use, or I leave the message alone. If I have already sent a code, I tell an adult I trust now.
+- CLM-9165 approved for Academy 11-12: Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.
+- CLM-9165 approved for Academy 11-12: We don’t know if the offer is real
+- CLM-9165 approved for Academy 11-12: A reply can’t show you that. Leave the message alone and keep your code private. If you replied or sent anything for real, don’t wait. Tell an adult you trust now.
+- CLM-9165 approved for Academy adults: A message offers free game coins
+- CLM-9165 approved for Academy adults: It wants your sign-in code, and says only five players can win. What would you do?
+- CLM-9165 approved for Academy adults: After this, you can leave a message alone when it asks for your sign-in code, or check in the game you already use.
+- CLM-9165 approved for Academy adults: Sit beside them and read aloud if they like. If a choice goes wrong, say ‘Thanks for thinking it through. What might happen next?’ Keep it light. Stop if they are upset or if it matches something real. They don’t have to say why.
+- CLM-9165 approved for Academy adults: What did the message ask you to send?
+- CLM-9165 approved for Academy adults: How could a trusted adult help, without seeing the code?
+- CLM-9165 approved for Academy adults: You can say your plan, point to it or just think it.
+- CLM-9165 approved for Academy adults: This is a made-up story. Already sent a real code? Stop here and tell an adult you trust now. You’re not in trouble. If the adult with you is the worry, tell a different one, such as a teacher. If money or a bank card could be at risk, the person whose card it is should call the bank first.
+- CLM-9165 approved for Academy adults: Imagine a message that offers free game coins to the next five players. It asks for your sign-in code. You can’t send anything here. What would you do?
+- CLM-9165 approved for Academy adults: That’s a tempting one, because it looks quick and free. But a sign-in code can let someone else into your account. Already sent one for real? Tell an adult you trust now. If money or a bank card could be at risk, the person whose card it is should call the bank first. Then the adult can help you open the real game, change the password and sign out other devices.
+- CLM-9165 approved for Academy adults: Look at the words and the logo.
+- CLM-9165 approved for Academy adults: The words show you what it wants: your sign-in code. A logo can be copied, so it doesn’t show who sent the message. What else could you do?
+- CLM-9165 approved for Academy adults: Close the message and open the game or store I normally use.
+- CLM-9165 approved for Academy adults: You can check somewhere you know, and your code stays private. If you have already sent a code for real, tell an adult you trust now.
+- CLM-9165 approved for Academy adults: Your friends could be tricked too. Don’t pass the message on. What else could you do?
+- CLM-9165 approved for Academy adults: Leave it alone. I don’t have to answer.
+- CLM-9165 approved for Academy adults: Good choice. You don’t have to find out if the offer is real, and your code stays private. If you have already sent a code for real, tell an adult you trust now.
+- CLM-9165 approved for Academy adults: No code has been sent in this story. The message is still there, and you still don’t know if the offer is real. What would you do next?
+- CLM-9165 approved for Academy adults: You can check there without replying to the message.
+- CLM-9165 approved for Academy adults: Leave it alone. I can ask an adult I trust for help.
+- CLM-9165 approved for Academy adults: Good choice. Your code stays private, and you don’t have to answer. You can choose which adult, and a teacher is fine too.
+- CLM-9165 approved for Academy adults: Don’t reply. If it’s a trick, the person who sent it can just say yes. Leave it alone, or check in the game you already know.
+- CLM-9165 approved for Academy adults: You didn’t need the message to find out if the offer was real. Checking in the game and leaving it alone are both good choices.
+- CLM-9165 approved for Academy adults: If a message asks for my sign-in code, I keep it private. I check in the game I already use, or I leave the message alone. If I have already sent a code, I tell an adult I trust now.
+- CLM-9165 approved for Academy adults: Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.
+- CLM-9165 approved for Academy adults: We don’t know if the offer is real
+- CLM-9165 approved for Academy adults: A reply can’t show you that. Leave the message alone and keep your code private. If you replied or sent anything for real, don’t wait. Tell an adult you trust now.
+- CLM-9166 approved for Academy 11-12: If a choice goes wrong, say ‘Thanks for giving it a go. What would you look at next?’ Keep it light and short, and read aloud if that is easier. Stop if it feels like a real situation or someone is upset. They don’t have to say why.
+- CLM-9166 approved for Academy 11-12: Who looks after payments in this story?
+- CLM-9166 approved for Academy 11-12: You can say your plan, point to it or just think it.
+- CLM-9166 approved for Academy 11-12: This is a made-up story and nothing can be bought here. Already agreed to a payment like this for real? Check the receipt with the person who pays, and find out how to cancel. If anyone sees a payment they don’t recognise, the person whose card it is should call the bank now.
+- CLM-9166 approved for Academy 11-12: What would you check about today’s price and the next payment?
+- CLM-9166 approved for Academy 11-12: Fictional checkout: “Club Pass. £6 today. Renews monthly.” The family expected a one-off item. No payment is possible here. What is the next step?
+- CLM-9166 approved for Academy 11-12: Check the next price, when it’s due and which store takes the payment.
+- CLM-9166 approved for Academy 11-12: Good place to look. You know it renews each month. You still need the next price and the name of the store.
+- CLM-9166 approved for Academy 11-12: That’s a tempting one, because £6 looks small. But there will be another payment next month. Find out how much before anyone agrees.
+- CLM-9166 approved for Academy 11-12: Wait and ask the person who pays for this account to check with me.
+- CLM-9166 approved for Academy 11-12: Good choice. You can read the details together before anyone pays.
+- CLM-9166 approved for Academy 11-12: The details now say £6 every month until you cancel through the store where you bought it. The family has not agreed a rule for payments that repeat. What next?
+- CLM-9166 approved for Academy 11-12: Wait, because I don’t know which store takes the money.
+- CLM-9166 approved for Academy 11-12: Waiting is a good choice. The person whose account it is can check which store takes the payment.
+- CLM-9166 approved for Academy 11-12: Don’t buy it. Agree a rule first.
+- CLM-9166 approved for Academy 11-12: Not buying is always a right answer. You noticed that it costs £6 every month.
+- CLM-9166 approved for Academy 11-12: £6 every month adds up to £72 in a year, and the family has no rule yet. Wait, and agree a rule with the person who pays.
+- CLM-9166 approved for Academy 11-12: You decided to wait
+- CLM-9166 approved for Academy 11-12: The pass costs £6 today and £6 every month after that. Before anyone agrees, check how to cancel. Nothing was bought in this story.
+- CLM-9166 approved for Academy 11-12: If a checkout says ‘renews’, I check the next price, when it’s due and how to cancel. If someone else looks after buying, I ask them before I tap, even if it’s my own money.
+- CLM-9166 approved for Academy 11-12: Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.
+- CLM-9166 approved for Academy 13-14: If a choice goes wrong, say ‘Thanks for giving it a go. What would you look at next?’ Keep it light and short, and read aloud if that is easier. Stop if it feels like a real situation or someone is upset. They don’t have to say why.
+- CLM-9166 approved for Academy 13-14: Who looks after payments in this story?
+- CLM-9166 approved for Academy 13-14: You can say your plan, point to it or just think it.
+- CLM-9166 approved for Academy 13-14: This is a made-up story and nothing can be bought here. Already agreed to a payment like this for real? Check the receipt with the person who pays, and find out how to cancel. If anyone sees a payment they don’t recognise, the person whose card it is should call the bank now.
+- CLM-9166 approved for Academy 13-14: What would you check about today’s price and the next payment?
+- CLM-9166 approved for Academy 13-14: Fictional checkout: “Club Pass. £6 today. Renews monthly.” The family expected a one-off item. No payment is possible here. What is the next step?
+- CLM-9166 approved for Academy 13-14: Check the next price, when it’s due and which store takes the payment.
+- CLM-9166 approved for Academy 13-14: Good place to look. You know it renews each month. You still need the next price and the name of the store.
+- CLM-9166 approved for Academy 13-14: That’s a tempting one, because £6 looks small. But there will be another payment next month. Find out how much before anyone agrees.
+- CLM-9166 approved for Academy 13-14: Wait and ask the person who pays for this account to check with me.
+- CLM-9166 approved for Academy 13-14: Good choice. You can read the details together before anyone pays.
+- CLM-9166 approved for Academy 13-14: The details now say £6 every month until you cancel through the store where you bought it. The family has not agreed a rule for payments that repeat. What next?
+- CLM-9166 approved for Academy 13-14: Wait, because I don’t know which store takes the money.
+- CLM-9166 approved for Academy 13-14: Waiting is a good choice. The person whose account it is can check which store takes the payment.
+- CLM-9166 approved for Academy 13-14: Don’t buy it. Agree a rule first.
+- CLM-9166 approved for Academy 13-14: Not buying is always a right answer. You noticed that it costs £6 every month.
+- CLM-9166 approved for Academy 13-14: £6 every month adds up to £72 in a year, and the family has no rule yet. Wait, and agree a rule with the person who pays.
+- CLM-9166 approved for Academy 13-14: You decided to wait
+- CLM-9166 approved for Academy 13-14: The pass costs £6 today and £6 every month after that. Before anyone agrees, check how to cancel. Nothing was bought in this story.
+- CLM-9166 approved for Academy 13-14: If a checkout says ‘renews’, I check the next price, when it’s due and how to cancel. If someone else looks after buying, I ask them before I tap, even if it’s my own money.
+- CLM-9166 approved for Academy 13-14: Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.
+- CLM-9166 approved for Academy 15-16: If a choice goes wrong, say ‘Thanks for giving it a go. What would you look at next?’ Keep it light and short, and read aloud if that is easier. Stop if it feels like a real situation or someone is upset. They don’t have to say why.
+- CLM-9166 approved for Academy 15-16: Who looks after payments in this story?
+- CLM-9166 approved for Academy 15-16: You can say your plan, point to it or just think it.
+- CLM-9166 approved for Academy 15-16: This is a made-up story and nothing can be bought here. Already agreed to a payment like this for real? Check the receipt with the person who pays, and find out how to cancel. If anyone sees a payment they don’t recognise, the person whose card it is should call the bank now.
+- CLM-9166 approved for Academy 15-16: What would you check about today’s price and the next payment?
+- CLM-9166 approved for Academy 15-16: Fictional checkout: “Club Pass. £6 today. Renews monthly.” The family expected a one-off item. No payment is possible here. What is the next step?
+- CLM-9166 approved for Academy 15-16: Check the next price, when it’s due and which store takes the payment.
+- CLM-9166 approved for Academy 15-16: Good place to look. You know it renews each month. You still need the next price and the name of the store.
+- CLM-9166 approved for Academy 15-16: That’s a tempting one, because £6 looks small. But there will be another payment next month. Find out how much before anyone agrees.
+- CLM-9166 approved for Academy 15-16: Wait and ask the person who pays for this account to check with me.
+- CLM-9166 approved for Academy 15-16: Good choice. You can read the details together before anyone pays.
+- CLM-9166 approved for Academy 15-16: The details now say £6 every month until you cancel through the store where you bought it. The family has not agreed a rule for payments that repeat. What next?
+- CLM-9166 approved for Academy 15-16: Wait, because I don’t know which store takes the money.
+- CLM-9166 approved for Academy 15-16: Waiting is a good choice. The person whose account it is can check which store takes the payment.
+- CLM-9166 approved for Academy 15-16: Don’t buy it. Agree a rule first.
+- CLM-9166 approved for Academy 15-16: Not buying is always a right answer. You noticed that it costs £6 every month.
+- CLM-9166 approved for Academy 15-16: £6 every month adds up to £72 in a year, and the family has no rule yet. Wait, and agree a rule with the person who pays.
+- CLM-9166 approved for Academy 15-16: You decided to wait
+- CLM-9166 approved for Academy 15-16: The pass costs £6 today and £6 every month after that. Before anyone agrees, check how to cancel. Nothing was bought in this story.
+- CLM-9166 approved for Academy 15-16: If a checkout says ‘renews’, I check the next price, when it’s due and how to cancel. If someone else looks after buying, I ask them before I tap, even if it’s my own money.
+- CLM-9166 approved for Academy 15-16: Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.
+- CLM-9166 approved for Academy 17-18: If a choice goes wrong, say ‘Thanks for giving it a go. What would you look at next?’ Keep it light and short, and read aloud if that is easier. Stop if it feels like a real situation or someone is upset. They don’t have to say why.
+- CLM-9166 approved for Academy 17-18: Who looks after payments in this story?
+- CLM-9166 approved for Academy 17-18: You can say your plan, point to it or just think it.
+- CLM-9166 approved for Academy 17-18: This is a made-up story and nothing can be bought here. Already agreed to a payment like this for real? Check the receipt with the person who pays, and find out how to cancel. If anyone sees a payment they don’t recognise, the person whose card it is should call the bank now.
+- CLM-9166 approved for Academy 17-18: What would you check about today’s price and the next payment?
+- CLM-9166 approved for Academy 17-18: Fictional checkout: “Club Pass. £6 today. Renews monthly.” The family expected a one-off item. No payment is possible here. What is the next step?
+- CLM-9166 approved for Academy 17-18: Check the next price, when it’s due and which store takes the payment.
+- CLM-9166 approved for Academy 17-18: Good place to look. You know it renews each month. You still need the next price and the name of the store.
+- CLM-9166 approved for Academy 17-18: That’s a tempting one, because £6 looks small. But there will be another payment next month. Find out how much before anyone agrees.
+- CLM-9166 approved for Academy 17-18: Wait and ask the person who pays for this account to check with me.
+- CLM-9166 approved for Academy 17-18: Good choice. You can read the details together before anyone pays.
+- CLM-9166 approved for Academy 17-18: The details now say £6 every month until you cancel through the store where you bought it. The family has not agreed a rule for payments that repeat. What next?
+- CLM-9166 approved for Academy 17-18: Wait, because I don’t know which store takes the money.
+- CLM-9166 approved for Academy 17-18: Waiting is a good choice. The person whose account it is can check which store takes the payment.
+- CLM-9166 approved for Academy 17-18: Don’t buy it. Agree a rule first.
+- CLM-9166 approved for Academy 17-18: Not buying is always a right answer. You noticed that it costs £6 every month.
+- CLM-9166 approved for Academy 17-18: £6 every month adds up to £72 in a year, and the family has no rule yet. Wait, and agree a rule with the person who pays.
+- CLM-9166 approved for Academy 17-18: You decided to wait
+- CLM-9166 approved for Academy 17-18: The pass costs £6 today and £6 every month after that. Before anyone agrees, check how to cancel. Nothing was bought in this story.
+- CLM-9166 approved for Academy 17-18: If a checkout says ‘renews’, I check the next price, when it’s due and how to cancel. If someone else looks after buying, I ask them before I tap, even if it’s my own money.
+- CLM-9166 approved for Academy 17-18: Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.
+- CLM-9166 approved for Academy adults: If a choice goes wrong, say ‘Thanks for giving it a go. What would you look at next?’ Keep it light and short, and read aloud if that is easier. Stop if it feels like a real situation or someone is upset. They don’t have to say why.
+- CLM-9166 approved for Academy adults: Who looks after payments in this story?
+- CLM-9166 approved for Academy adults: You can say your plan, point to it or just think it.
+- CLM-9166 approved for Academy adults: This is a made-up story and nothing can be bought here. Already agreed to a payment like this for real? Check the receipt with the person who pays, and find out how to cancel. If anyone sees a payment they don’t recognise, the person whose card it is should call the bank now.
+- CLM-9166 approved for Academy adults: What would you check about today’s price and the next payment?
+- CLM-9166 approved for Academy adults: Fictional checkout: “Club Pass. £6 today. Renews monthly.” The family expected a one-off item. No payment is possible here. What is the next step?
+- CLM-9166 approved for Academy adults: Check the next price, when it’s due and which store takes the payment.
+- CLM-9166 approved for Academy adults: Good place to look. You know it renews each month. You still need the next price and the name of the store.
+- CLM-9166 approved for Academy adults: That’s a tempting one, because £6 looks small. But there will be another payment next month. Find out how much before anyone agrees.
+- CLM-9166 approved for Academy adults: Wait and ask the person who pays for this account to check with me.
+- CLM-9166 approved for Academy adults: Good choice. You can read the details together before anyone pays.
+- CLM-9166 approved for Academy adults: The details now say £6 every month until you cancel through the store where you bought it. The family has not agreed a rule for payments that repeat. What next?
+- CLM-9166 approved for Academy adults: Wait, because I don’t know which store takes the money.
+- CLM-9166 approved for Academy adults: Waiting is a good choice. The person whose account it is can check which store takes the payment.
+- CLM-9166 approved for Academy adults: Don’t buy it. Agree a rule first.
+- CLM-9166 approved for Academy adults: Not buying is always a right answer. You noticed that it costs £6 every month.
+- CLM-9166 approved for Academy adults: £6 every month adds up to £72 in a year, and the family has no rule yet. Wait, and agree a rule with the person who pays.
+- CLM-9166 approved for Academy adults: You decided to wait
+- CLM-9166 approved for Academy adults: The pass costs £6 today and £6 every month after that. Before anyone agrees, check how to cancel. Nothing was bought in this story.
+- CLM-9166 approved for Academy adults: If a checkout says ‘renews’, I check the next price, when it’s due and how to cancel. If someone else looks after buying, I ask them before I tap, even if it’s my own money.
+- CLM-9166 approved for Academy adults: Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.
+- CLM-9167 approved for Academy 11-12: Imagine a photo of a toy boat. Find what could show where it was taken.
+- CLM-9167 approved for Academy 11-12: After this, you can look for clues in a photo and in the details saved with it, and keep the photo private if you’re not sure.
+- CLM-9167 approved for Academy 11-12: Sit beside them and read aloud if they like. If a choice goes wrong, say ‘Thanks for thinking it through. What might happen next?’ Keep it light. Stop if they are upset or if it matches something real. They don’t have to say why.
+- CLM-9167 approved for Academy 11-12: What two things could give away the place?
+- CLM-9167 approved for Academy 11-12: What could a trusted adult help the person in the story to check?
+- CLM-9167 approved for Academy 11-12: You can say your plan, point to it or just think it.
+- CLM-9167 approved for Academy 11-12: This is a made-up photo, described in words. Already sent a real photo that worries you? Stop here and tell an adult you trust now. You can tell them what happened. You don’t have to show them.
+- CLM-9167 approved for Academy 11-12: Imagine a photo of a toy boat beside a workshop sign. The sign gives the name of the place. The photo’s details say the camera saved the location too. You only want to show the boat. What would you do?
+- CLM-9167 approved for Academy 11-12: Remove just the saved location.
+- CLM-9167 approved for Academy 11-12: That’s one clue. But people can still see the sign in the photo.
+- CLM-9167 approved for Academy 11-12: Cut the sign out of a copy of the photo.
+- CLM-9167 approved for Academy 11-12: That takes the sign out of the copy. But the location could still be saved in the file.
+- CLM-9167 approved for Academy 11-12: Look at the picture and its saved details before I share anything.
+- CLM-9167 approved for Academy 11-12: You looked for clues in both places and found two. Looking doesn’t make a photo fine to send. It helps you decide.
+- CLM-9167 approved for Academy 11-12: Decide that nobody can tell where it was, once one clue is gone.
+- CLM-9167 approved for Academy 11-12: One clue is gone, but the other could still give the place away.
+- CLM-9167 approved for Academy 11-12: Don’t send the photo. Tell people about the boat instead.
+- CLM-9167 approved for Academy 11-12: Good choice. You never have to share a photo. If you have already sent one and it worries you, tell an adult you trust now.
+- CLM-9167 approved for Academy 11-12: Don’t send it yet. I can’t tell if the location is still saved.
+- CLM-9167 approved for Academy 11-12: Exactly. The app can’t tell you. Keep the photo private. An adult you trust can help you check. If you still can’t tell, don’t send it.
+- CLM-9167 approved for Academy 11-12: Send it, because the sign has gone.
+- CLM-9167 approved for Academy 11-12: That’s a tempting one, because the photo looks fine now. But the file could still give away the place. If you can’t tell, don’t send it.
+- CLM-9167 approved for Academy 11-12: Tell people about the boat in words, or keep the photo private.
+- CLM-9167 approved for Academy 11-12: Good choice. You can talk about the boat without sending the photo.
+- CLM-9167 approved for Academy 11-12: We still can’t tell about the location
+- CLM-9167 approved for Academy 11-12: The sign is gone from the copy, but the file could still give away the place. So this photo stays private. You can tell people about the boat instead.
+- CLM-9167 approved for Academy 11-12: Before I share a photo, I look for clues in the picture and in its saved details. If I can’t tell whether they give away a place, I don’t send it. If I have already sent one and I’m worried, I tell an adult I trust now.
+- CLM-9167 approved for Academy 11-12: Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.
+- CLM-9167 approved for Academy 11-12: You kept the photo private
+- CLM-9167 approved for Academy 11-12: A sign or a saved location could give away the place. Checking helps, but it can’t prove a photo gives nothing away. Not sharing is always fine.
+- CLM-9167 approved for Academy adults: Imagine a photo of a toy boat. Find what could show where it was taken.
+- CLM-9167 approved for Academy adults: After this, you can look for clues in a photo and in the details saved with it, and keep the photo private if you’re not sure.
+- CLM-9167 approved for Academy adults: Sit beside them and read aloud if they like. If a choice goes wrong, say ‘Thanks for thinking it through. What might happen next?’ Keep it light. Stop if they are upset or if it matches something real. They don’t have to say why.
+- CLM-9167 approved for Academy adults: What two things could give away the place?
+- CLM-9167 approved for Academy adults: What could a trusted adult help the person in the story to check?
+- CLM-9167 approved for Academy adults: You can say your plan, point to it or just think it.
+- CLM-9167 approved for Academy adults: This is a made-up photo, described in words. Already sent a real photo that worries you? Stop here and tell an adult you trust now. You can tell them what happened. You don’t have to show them.
+- CLM-9167 approved for Academy adults: Imagine a photo of a toy boat beside a workshop sign. The sign gives the name of the place. The photo’s details say the camera saved the location too. You only want to show the boat. What would you do?
+- CLM-9167 approved for Academy adults: Remove just the saved location.
+- CLM-9167 approved for Academy adults: That’s one clue. But people can still see the sign in the photo.
+- CLM-9167 approved for Academy adults: Cut the sign out of a copy of the photo.
+- CLM-9167 approved for Academy adults: That takes the sign out of the copy. But the location could still be saved in the file.
+- CLM-9167 approved for Academy adults: Look at the picture and its saved details before I share anything.
+- CLM-9167 approved for Academy adults: You looked for clues in both places and found two. Looking doesn’t make a photo fine to send. It helps you decide.
+- CLM-9167 approved for Academy adults: Decide that nobody can tell where it was, once one clue is gone.
+- CLM-9167 approved for Academy adults: One clue is gone, but the other could still give the place away.
+- CLM-9167 approved for Academy adults: Don’t send the photo. Tell people about the boat instead.
+- CLM-9167 approved for Academy adults: Good choice. You never have to share a photo. If you have already sent one and it worries you, tell an adult you trust now.
+- CLM-9167 approved for Academy adults: Don’t send it yet. I can’t tell if the location is still saved.
+- CLM-9167 approved for Academy adults: Exactly. The app can’t tell you. Keep the photo private. An adult you trust can help you check. If you still can’t tell, don’t send it.
+- CLM-9167 approved for Academy adults: Send it, because the sign has gone.
+- CLM-9167 approved for Academy adults: That’s a tempting one, because the photo looks fine now. But the file could still give away the place. If you can’t tell, don’t send it.
+- CLM-9167 approved for Academy adults: Tell people about the boat in words, or keep the photo private.
+- CLM-9167 approved for Academy adults: Good choice. You can talk about the boat without sending the photo.
+- CLM-9167 approved for Academy adults: We still can’t tell about the location
+- CLM-9167 approved for Academy adults: The sign is gone from the copy, but the file could still give away the place. So this photo stays private. You can tell people about the boat instead.
+- CLM-9167 approved for Academy adults: Before I share a photo, I look for clues in the picture and in its saved details. If I can’t tell whether they give away a place, I don’t send it. If I have already sent one and I’m worried, I tell an adult I trust now.
+- CLM-9167 approved for Academy adults: Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.
+- CLM-9167 approved for Academy adults: You kept the photo private
+- CLM-9167 approved for Academy adults: A sign or a saved location could give away the place. Checking helps, but it can’t prove a photo gives nothing away. Not sharing is always fine.
+- CLM-9168 approved for Academy 11-12: You wanted it kept private. Choose what to say, or who could help.
+- CLM-9168 approved for Academy 11-12: After this, you can choose what to do when a friend shares a picture you wanted kept private.
+- CLM-9168 approved for Academy 11-12: If a choice goes wrong, say ‘Thanks for giving it a go. What would you look at next?’ Keep it light and short, and read aloud if that is easier. Stop if it feels like a real situation or someone is upset. They don’t have to say why.
+- CLM-9168 approved for Academy 11-12: What words could the person use to ask for the picture to come down?
+- CLM-9168 approved for Academy 11-12: What could a trusted adult do to help?
+- CLM-9168 approved for Academy 11-12: You can say your plan, point to it or just think it.
+- CLM-9168 approved for Academy 11-12: What could you do if someone posts a picture of you?
+- CLM-9168 approved for Academy 11-12: A friend posts a photo of a craft project. You can see who made it, and they wanted the photo kept private. It is an ordinary craft photo. What could the maker do?
+- CLM-9168 approved for Academy 11-12: Get even with a picture of the friend.
+- CLM-9168 approved for Academy 11-12: It’s OK to feel cross. But that makes a second problem, and the first post is still there.
+- CLM-9168 approved for Academy 11-12: Ask a trusted adult for help.
+- CLM-9168 approved for Academy 11-12: Good choice. An adult can help without passing the picture on. You can tell them what happened. You don’t have to show them.
+- CLM-9168 approved for Academy 11-12: Tell everyone by sharing the post.
+- CLM-9168 approved for Academy 11-12: That’s understandable, but then more people see the picture. The maker can get help without passing it on.
+- CLM-9168 approved for Academy 11-12: If it feels OK, ask the friend to take it down.
+- CLM-9168 approved for Academy 11-12: Good choice. If it doesn’t feel OK to ask, or the friend says no, tell an adult you trust.
+- CLM-9168 approved for Academy 11-12: What could the maker do without more people seeing the picture?
+- CLM-9168 approved for Academy 11-12: Ask the friend privately, or ask a trusted adult for help.
+- CLM-9168 approved for Academy 11-12: Both are good choices. Neither one shows the picture to more people.
+- CLM-9168 approved for Academy 11-12: I’m not sure it’s OK to ask them.
+- CLM-9168 approved for Academy 11-12: Then you don’t have to contact them. Tell an adult you trust. They can help you report the post in the app.
+- CLM-9168 approved for Academy 11-12: A public comment can bring more people to the post. Ask privately if that feels OK, or ask a trusted adult for help.
+- CLM-9168 approved for Academy 11-12: There are ways to get help
+- CLM-9168 approved for Academy 11-12: The person in the picture decides if it’s shared. They can ask for it to come down, get help from a trusted adult, or report the post in the app. Even if the post comes down, someone may still have a copy.
+- CLM-9168 approved for Academy 11-12: If someone posts a picture I wanted kept private, I can ask them to take it down if that feels OK. If it doesn’t, or they say no, I tell an adult I trust. I don’t pass the picture on.
+- CLM-9168 approved for Academy 11-12: Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.
+- CLM-9168 approved for Academy 11-12: The picture is still up
+- CLM-9168 approved for Academy 11-12: You can still get help now. Tell an adult you trust, or ask the friend privately if that feels OK. You can also report the post in the app.
+- CLM-9168 approved for Academy 13-14: You wanted it kept private. Choose what to say, or who could help.
+- CLM-9168 approved for Academy 13-14: After this, you can choose what to do when a friend shares a picture you wanted kept private.
+- CLM-9168 approved for Academy 13-14: If a choice goes wrong, say ‘Thanks for giving it a go. What would you look at next?’ Keep it light and short, and read aloud if that is easier. Stop if it feels like a real situation or someone is upset. They don’t have to say why.
+- CLM-9168 approved for Academy 13-14: What words could the person use to ask for the picture to come down?
+- CLM-9168 approved for Academy 13-14: What could a trusted adult do to help?
+- CLM-9168 approved for Academy 13-14: You can say your plan, point to it or just think it.
+- CLM-9168 approved for Academy 13-14: What could you do if someone posts a picture of you?
+- CLM-9168 approved for Academy 13-14: A friend posts a photo of a craft project. You can see who made it, and they wanted the photo kept private. It is an ordinary craft photo. What could the maker do?
+- CLM-9168 approved for Academy 13-14: Get even with a picture of the friend.
+- CLM-9168 approved for Academy 13-14: It’s OK to feel cross. But that makes a second problem, and the first post is still there.
+- CLM-9168 approved for Academy 13-14: Ask a trusted adult for help.
+- CLM-9168 approved for Academy 13-14: Good choice. An adult can help without passing the picture on. You can tell them what happened. You don’t have to show them.
+- CLM-9168 approved for Academy 13-14: Tell everyone by sharing the post.
+- CLM-9168 approved for Academy 13-14: That’s understandable, but then more people see the picture. The maker can get help without passing it on.
+- CLM-9168 approved for Academy 13-14: If it feels OK, ask the friend to take it down.
+- CLM-9168 approved for Academy 13-14: Good choice. If it doesn’t feel OK to ask, or the friend says no, tell an adult you trust.
+- CLM-9168 approved for Academy 13-14: What could the maker do without more people seeing the picture?
+- CLM-9168 approved for Academy 13-14: Ask the friend privately, or ask a trusted adult for help.
+- CLM-9168 approved for Academy 13-14: Both are good choices. Neither one shows the picture to more people.
+- CLM-9168 approved for Academy 13-14: I’m not sure it’s OK to ask them.
+- CLM-9168 approved for Academy 13-14: Then you don’t have to contact them. Tell an adult you trust. They can help you report the post in the app.
+- CLM-9168 approved for Academy 13-14: A public comment can bring more people to the post. Ask privately if that feels OK, or ask a trusted adult for help.
+- CLM-9168 approved for Academy 13-14: There are ways to get help
+- CLM-9168 approved for Academy 13-14: The person in the picture decides if it’s shared. They can ask for it to come down, get help from a trusted adult, or report the post in the app. Even if the post comes down, someone may still have a copy.
+- CLM-9168 approved for Academy 13-14: If someone posts a picture I wanted kept private, I can ask them to take it down if that feels OK. If it doesn’t, or they say no, I tell an adult I trust. I don’t pass the picture on.
+- CLM-9168 approved for Academy 13-14: Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.
+- CLM-9168 approved for Academy 13-14: The picture is still up
+- CLM-9168 approved for Academy 13-14: You can still get help now. Tell an adult you trust, or ask the friend privately if that feels OK. You can also report the post in the app.
+- CLM-9168 approved for Academy 15-16: You wanted it kept private. Choose what to say, or who could help.
+- CLM-9168 approved for Academy 15-16: After this, you can choose what to do when a friend shares a picture you wanted kept private.
+- CLM-9168 approved for Academy 15-16: If a choice goes wrong, say ‘Thanks for giving it a go. What would you look at next?’ Keep it light and short, and read aloud if that is easier. Stop if it feels like a real situation or someone is upset. They don’t have to say why.
+- CLM-9168 approved for Academy 15-16: What words could the person use to ask for the picture to come down?
+- CLM-9168 approved for Academy 15-16: What could a trusted adult do to help?
+- CLM-9168 approved for Academy 15-16: You can say your plan, point to it or just think it.
+- CLM-9168 approved for Academy 15-16: What could you do if someone posts a picture of you?
+- CLM-9168 approved for Academy 15-16: A friend posts a photo of a craft project. You can see who made it, and they wanted the photo kept private. It is an ordinary craft photo. What could the maker do?
+- CLM-9168 approved for Academy 15-16: Get even with a picture of the friend.
+- CLM-9168 approved for Academy 15-16: It’s OK to feel cross. But that makes a second problem, and the first post is still there.
+- CLM-9168 approved for Academy 15-16: Ask a trusted adult for help.
+- CLM-9168 approved for Academy 15-16: Good choice. An adult can help without passing the picture on. You can tell them what happened. You don’t have to show them.
+- CLM-9168 approved for Academy 15-16: Tell everyone by sharing the post.
+- CLM-9168 approved for Academy 15-16: That’s understandable, but then more people see the picture. The maker can get help without passing it on.
+- CLM-9168 approved for Academy 15-16: If it feels OK, ask the friend to take it down.
+- CLM-9168 approved for Academy 15-16: Good choice. If it doesn’t feel OK to ask, or the friend says no, tell an adult you trust.
+- CLM-9168 approved for Academy 15-16: What could the maker do without more people seeing the picture?
+- CLM-9168 approved for Academy 15-16: Ask the friend privately, or ask a trusted adult for help.
+- CLM-9168 approved for Academy 15-16: Both are good choices. Neither one shows the picture to more people.
+- CLM-9168 approved for Academy 15-16: I’m not sure it’s OK to ask them.
+- CLM-9168 approved for Academy 15-16: Then you don’t have to contact them. Tell an adult you trust. They can help you report the post in the app.
+- CLM-9168 approved for Academy 15-16: A public comment can bring more people to the post. Ask privately if that feels OK, or ask a trusted adult for help.
+- CLM-9168 approved for Academy 15-16: There are ways to get help
+- CLM-9168 approved for Academy 15-16: The person in the picture decides if it’s shared. They can ask for it to come down, get help from a trusted adult, or report the post in the app. Even if the post comes down, someone may still have a copy.
+- CLM-9168 approved for Academy 15-16: If someone posts a picture I wanted kept private, I can ask them to take it down if that feels OK. If it doesn’t, or they say no, I tell an adult I trust. I don’t pass the picture on.
+- CLM-9168 approved for Academy 15-16: Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.
+- CLM-9168 approved for Academy 15-16: The picture is still up
+- CLM-9168 approved for Academy 15-16: You can still get help now. Tell an adult you trust, or ask the friend privately if that feels OK. You can also report the post in the app.
+- CLM-9168 approved for Academy 17-18: You wanted it kept private. Choose what to say, or who could help.
+- CLM-9168 approved for Academy 17-18: After this, you can choose what to do when a friend shares a picture you wanted kept private.
+- CLM-9168 approved for Academy 17-18: If a choice goes wrong, say ‘Thanks for giving it a go. What would you look at next?’ Keep it light and short, and read aloud if that is easier. Stop if it feels like a real situation or someone is upset. They don’t have to say why.
+- CLM-9168 approved for Academy 17-18: What words could the person use to ask for the picture to come down?
+- CLM-9168 approved for Academy 17-18: What could a trusted adult do to help?
+- CLM-9168 approved for Academy 17-18: You can say your plan, point to it or just think it.
+- CLM-9168 approved for Academy 17-18: What could you do if someone posts a picture of you?
+- CLM-9168 approved for Academy 17-18: A friend posts a photo of a craft project. You can see who made it, and they wanted the photo kept private. It is an ordinary craft photo. What could the maker do?
+- CLM-9168 approved for Academy 17-18: Get even with a picture of the friend.
+- CLM-9168 approved for Academy 17-18: It’s OK to feel cross. But that makes a second problem, and the first post is still there.
+- CLM-9168 approved for Academy 17-18: Ask a trusted adult for help.
+- CLM-9168 approved for Academy 17-18: Good choice. An adult can help without passing the picture on. You can tell them what happened. You don’t have to show them.
+- CLM-9168 approved for Academy 17-18: Tell everyone by sharing the post.
+- CLM-9168 approved for Academy 17-18: That’s understandable, but then more people see the picture. The maker can get help without passing it on.
+- CLM-9168 approved for Academy 17-18: If it feels OK, ask the friend to take it down.
+- CLM-9168 approved for Academy 17-18: Good choice. If it doesn’t feel OK to ask, or the friend says no, tell an adult you trust.
+- CLM-9168 approved for Academy 17-18: What could the maker do without more people seeing the picture?
+- CLM-9168 approved for Academy 17-18: Ask the friend privately, or ask a trusted adult for help.
+- CLM-9168 approved for Academy 17-18: Both are good choices. Neither one shows the picture to more people.
+- CLM-9168 approved for Academy 17-18: I’m not sure it’s OK to ask them.
+- CLM-9168 approved for Academy 17-18: Then you don’t have to contact them. Tell an adult you trust. They can help you report the post in the app.
+- CLM-9168 approved for Academy 17-18: A public comment can bring more people to the post. Ask privately if that feels OK, or ask a trusted adult for help.
+- CLM-9168 approved for Academy 17-18: There are ways to get help
+- CLM-9168 approved for Academy 17-18: The person in the picture decides if it’s shared. They can ask for it to come down, get help from a trusted adult, or report the post in the app. Even if the post comes down, someone may still have a copy.
+- CLM-9168 approved for Academy 17-18: If someone posts a picture I wanted kept private, I can ask them to take it down if that feels OK. If it doesn’t, or they say no, I tell an adult I trust. I don’t pass the picture on.
+- CLM-9168 approved for Academy 17-18: Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.
+- CLM-9168 approved for Academy 17-18: The picture is still up
+- CLM-9168 approved for Academy 17-18: You can still get help now. Tell an adult you trust, or ask the friend privately if that feels OK. You can also report the post in the app.
+- CLM-9168 approved for Academy adults: You wanted it kept private. Choose what to say, or who could help.
+- CLM-9168 approved for Academy adults: After this, you can choose what to do when a friend shares a picture you wanted kept private.
+- CLM-9168 approved for Academy adults: If a choice goes wrong, say ‘Thanks for giving it a go. What would you look at next?’ Keep it light and short, and read aloud if that is easier. Stop if it feels like a real situation or someone is upset. They don’t have to say why.
+- CLM-9168 approved for Academy adults: What words could the person use to ask for the picture to come down?
+- CLM-9168 approved for Academy adults: What could a trusted adult do to help?
+- CLM-9168 approved for Academy adults: You can say your plan, point to it or just think it.
+- CLM-9168 approved for Academy adults: What could you do if someone posts a picture of you?
+- CLM-9168 approved for Academy adults: A friend posts a photo of a craft project. You can see who made it, and they wanted the photo kept private. It is an ordinary craft photo. What could the maker do?
+- CLM-9168 approved for Academy adults: Get even with a picture of the friend.
+- CLM-9168 approved for Academy adults: It’s OK to feel cross. But that makes a second problem, and the first post is still there.
+- CLM-9168 approved for Academy adults: Ask a trusted adult for help.
+- CLM-9168 approved for Academy adults: Good choice. An adult can help without passing the picture on. You can tell them what happened. You don’t have to show them.
+- CLM-9168 approved for Academy adults: Tell everyone by sharing the post.
+- CLM-9168 approved for Academy adults: That’s understandable, but then more people see the picture. The maker can get help without passing it on.
+- CLM-9168 approved for Academy adults: If it feels OK, ask the friend to take it down.
+- CLM-9168 approved for Academy adults: Good choice. If it doesn’t feel OK to ask, or the friend says no, tell an adult you trust.
+- CLM-9168 approved for Academy adults: What could the maker do without more people seeing the picture?
+- CLM-9168 approved for Academy adults: Ask the friend privately, or ask a trusted adult for help.
+- CLM-9168 approved for Academy adults: Both are good choices. Neither one shows the picture to more people.
+- CLM-9168 approved for Academy adults: I’m not sure it’s OK to ask them.
+- CLM-9168 approved for Academy adults: Then you don’t have to contact them. Tell an adult you trust. They can help you report the post in the app.
+- CLM-9168 approved for Academy adults: A public comment can bring more people to the post. Ask privately if that feels OK, or ask a trusted adult for help.
+- CLM-9168 approved for Academy adults: There are ways to get help
+- CLM-9168 approved for Academy adults: The person in the picture decides if it’s shared. They can ask for it to come down, get help from a trusted adult, or report the post in the app. Even if the post comes down, someone may still have a copy.
+- CLM-9168 approved for Academy adults: If someone posts a picture I wanted kept private, I can ask them to take it down if that feels OK. If it doesn’t, or they say no, I tell an adult I trust. I don’t pass the picture on.
+- CLM-9168 approved for Academy adults: Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.
+- CLM-9168 approved for Academy adults: The picture is still up
+- CLM-9168 approved for Academy adults: You can still get help now. Tell an adult you trust, or ask the friend privately if that feels OK. You can also report the post in the app.
+- CLM-9169 approved for Academy 11-12: An app that turns centimetres into inches wants your contacts. Decide what to allow.
+- CLM-9169 approved for Academy 11-12: If a choice goes wrong, say ‘Thanks for giving it a go. What would you look at next?’ Keep it light and short, and read aloud if that is easier. Stop if it feels like a real situation or someone is upset. They don’t have to say why.
+- CLM-9169 approved for Academy 11-12: Why doesn’t a unit converter need Contacts?
+- CLM-9169 approved for Academy 11-12: Can you make up another app that asks for something it doesn’t need?
+- CLM-9169 approved for Academy 11-12: You can say your plan, point to it or just think it.
+- CLM-9169 approved for Academy 11-12: Imagine an app that turns centimetres into inches. It asks to see your contacts, so it can suggest people to share with. What do you try?
+- CLM-9169 approved for Academy 11-12: It says your contacts help it suggest people to share with. Does that help it turn centimetres into inches?
+- CLM-9169 approved for Academy 11-12: That’s a tempting one, because it gets you started. But your contacts hold other people’s names and numbers. This app only needs to change a measurement. Try it with Contacts off.
+- CLM-9169 approved for Academy 11-12: Good choice. Changing a measurement doesn’t need your contacts.
+- CLM-9169 approved for Academy 11-12: Decide the app must be trying to trick me.
+- CLM-9169 approved for Academy 11-12: You can’t tell that from one question. You don’t have to know why it asked. You can just say no.
+- CLM-9169 approved for Academy 11-12: In the story, Contacts is now off. The app opens, but you can’t tell yet if it will work without your contacts. What next?
+- CLM-9169 approved for Academy 11-12: Wait until I know what the app needs.
+- CLM-9169 approved for Academy 11-12: Waiting is a good choice. Leave Contacts off while you find out.
+- CLM-9169 approved for Academy 11-12: If an app asks for access it does not need, I say no and see if it still does the job. If I already said yes, I can change my mind.
+- CLM-9169 approved for Academy 11-12: Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.
+- CLM-9169 approved for Academy 11-12: There’s more to find out
+- CLM-9169 approved for Academy 11-12: No real setting changed in this story. Leave Contacts off until you know why an app needs it. If you said yes for real, a trusted adult can help you check the app’s permissions.
+- CLM-9169 approved for Academy 13-14: An app that turns centimetres into inches wants your contacts. Decide what to allow.
+- CLM-9169 approved for Academy 13-14: If a choice goes wrong, say ‘Thanks for giving it a go. What would you look at next?’ Keep it light and short, and read aloud if that is easier. Stop if it feels like a real situation or someone is upset. They don’t have to say why.
+- CLM-9169 approved for Academy 13-14: Why doesn’t a unit converter need Contacts?
+- CLM-9169 approved for Academy 13-14: Can you make up another app that asks for something it doesn’t need?
+- CLM-9169 approved for Academy 13-14: You can say your plan, point to it or just think it.
+- CLM-9169 approved for Academy 13-14: Imagine an app that turns centimetres into inches. It asks to see your contacts, so it can suggest people to share with. What do you try?
+- CLM-9169 approved for Academy 13-14: It says your contacts help it suggest people to share with. Does that help it turn centimetres into inches?
+- CLM-9169 approved for Academy 13-14: That’s a tempting one, because it gets you started. But your contacts hold other people’s names and numbers. This app only needs to change a measurement. Try it with Contacts off.
+- CLM-9169 approved for Academy 13-14: Good choice. Changing a measurement doesn’t need your contacts.
+- CLM-9169 approved for Academy 13-14: Decide the app must be trying to trick me.
+- CLM-9169 approved for Academy 13-14: You can’t tell that from one question. You don’t have to know why it asked. You can just say no.
+- CLM-9169 approved for Academy 13-14: In the story, Contacts is now off. The app opens, but you can’t tell yet if it will work without your contacts. What next?
+- CLM-9169 approved for Academy 13-14: Wait until I know what the app needs.
+- CLM-9169 approved for Academy 13-14: Waiting is a good choice. Leave Contacts off while you find out.
+- CLM-9169 approved for Academy 13-14: If an app asks for access it does not need, I say no and see if it still does the job. If I already said yes, I can change my mind.
+- CLM-9169 approved for Academy 13-14: Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.
+- CLM-9169 approved for Academy 13-14: There’s more to find out
+- CLM-9169 approved for Academy 13-14: No real setting changed in this story. Leave Contacts off until you know why an app needs it. If you said yes for real, a trusted adult can help you check the app’s permissions.
+- CLM-9169 approved for Academy 15-16: An app that turns centimetres into inches wants your contacts. Decide what to allow.
+- CLM-9169 approved for Academy 15-16: If a choice goes wrong, say ‘Thanks for giving it a go. What would you look at next?’ Keep it light and short, and read aloud if that is easier. Stop if it feels like a real situation or someone is upset. They don’t have to say why.
+- CLM-9169 approved for Academy 15-16: Why doesn’t a unit converter need Contacts?
+- CLM-9169 approved for Academy 15-16: Can you make up another app that asks for something it doesn’t need?
+- CLM-9169 approved for Academy 15-16: You can say your plan, point to it or just think it.
+- CLM-9169 approved for Academy 15-16: Imagine an app that turns centimetres into inches. It asks to see your contacts, so it can suggest people to share with. What do you try?
+- CLM-9169 approved for Academy 15-16: It says your contacts help it suggest people to share with. Does that help it turn centimetres into inches?
+- CLM-9169 approved for Academy 15-16: That’s a tempting one, because it gets you started. But your contacts hold other people’s names and numbers. This app only needs to change a measurement. Try it with Contacts off.
+- CLM-9169 approved for Academy 15-16: Good choice. Changing a measurement doesn’t need your contacts.
+- CLM-9169 approved for Academy 15-16: Decide the app must be trying to trick me.
+- CLM-9169 approved for Academy 15-16: You can’t tell that from one question. You don’t have to know why it asked. You can just say no.
+- CLM-9169 approved for Academy 15-16: In the story, Contacts is now off. The app opens, but you can’t tell yet if it will work without your contacts. What next?
+- CLM-9169 approved for Academy 15-16: Wait until I know what the app needs.
+- CLM-9169 approved for Academy 15-16: Waiting is a good choice. Leave Contacts off while you find out.
+- CLM-9169 approved for Academy 15-16: If an app asks for access it does not need, I say no and see if it still does the job. If I already said yes, I can change my mind.
+- CLM-9169 approved for Academy 15-16: Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.
+- CLM-9169 approved for Academy 15-16: There’s more to find out
+- CLM-9169 approved for Academy 15-16: No real setting changed in this story. Leave Contacts off until you know why an app needs it. If you said yes for real, a trusted adult can help you check the app’s permissions.
+- CLM-9169 approved for Academy 17-18: An app that turns centimetres into inches wants your contacts. Decide what to allow.
+- CLM-9169 approved for Academy 17-18: If a choice goes wrong, say ‘Thanks for giving it a go. What would you look at next?’ Keep it light and short, and read aloud if that is easier. Stop if it feels like a real situation or someone is upset. They don’t have to say why.
+- CLM-9169 approved for Academy 17-18: Why doesn’t a unit converter need Contacts?
+- CLM-9169 approved for Academy 17-18: Can you make up another app that asks for something it doesn’t need?
+- CLM-9169 approved for Academy 17-18: You can say your plan, point to it or just think it.
+- CLM-9169 approved for Academy 17-18: Imagine an app that turns centimetres into inches. It asks to see your contacts, so it can suggest people to share with. What do you try?
+- CLM-9169 approved for Academy 17-18: It says your contacts help it suggest people to share with. Does that help it turn centimetres into inches?
+- CLM-9169 approved for Academy 17-18: That’s a tempting one, because it gets you started. But your contacts hold other people’s names and numbers. This app only needs to change a measurement. Try it with Contacts off.
+- CLM-9169 approved for Academy 17-18: Good choice. Changing a measurement doesn’t need your contacts.
+- CLM-9169 approved for Academy 17-18: Decide the app must be trying to trick me.
+- CLM-9169 approved for Academy 17-18: You can’t tell that from one question. You don’t have to know why it asked. You can just say no.
+- CLM-9169 approved for Academy 17-18: In the story, Contacts is now off. The app opens, but you can’t tell yet if it will work without your contacts. What next?
+- CLM-9169 approved for Academy 17-18: Wait until I know what the app needs.
+- CLM-9169 approved for Academy 17-18: Waiting is a good choice. Leave Contacts off while you find out.
+- CLM-9169 approved for Academy 17-18: If an app asks for access it does not need, I say no and see if it still does the job. If I already said yes, I can change my mind.
+- CLM-9169 approved for Academy 17-18: Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.
+- CLM-9169 approved for Academy 17-18: There’s more to find out
+- CLM-9169 approved for Academy 17-18: No real setting changed in this story. Leave Contacts off until you know why an app needs it. If you said yes for real, a trusted adult can help you check the app’s permissions.
+- CLM-9169 approved for Academy adults: An app that turns centimetres into inches wants your contacts. Decide what to allow.
+- CLM-9169 approved for Academy adults: If a choice goes wrong, say ‘Thanks for giving it a go. What would you look at next?’ Keep it light and short, and read aloud if that is easier. Stop if it feels like a real situation or someone is upset. They don’t have to say why.
+- CLM-9169 approved for Academy adults: Why doesn’t a unit converter need Contacts?
+- CLM-9169 approved for Academy adults: Can you make up another app that asks for something it doesn’t need?
+- CLM-9169 approved for Academy adults: You can say your plan, point to it or just think it.
+- CLM-9169 approved for Academy adults: Imagine an app that turns centimetres into inches. It asks to see your contacts, so it can suggest people to share with. What do you try?
+- CLM-9169 approved for Academy adults: It says your contacts help it suggest people to share with. Does that help it turn centimetres into inches?
+- CLM-9169 approved for Academy adults: That’s a tempting one, because it gets you started. But your contacts hold other people’s names and numbers. This app only needs to change a measurement. Try it with Contacts off.
+- CLM-9169 approved for Academy adults: Good choice. Changing a measurement doesn’t need your contacts.
+- CLM-9169 approved for Academy adults: Decide the app must be trying to trick me.
+- CLM-9169 approved for Academy adults: You can’t tell that from one question. You don’t have to know why it asked. You can just say no.
+- CLM-9169 approved for Academy adults: In the story, Contacts is now off. The app opens, but you can’t tell yet if it will work without your contacts. What next?
+- CLM-9169 approved for Academy adults: Wait until I know what the app needs.
+- CLM-9169 approved for Academy adults: Waiting is a good choice. Leave Contacts off while you find out.
+- CLM-9169 approved for Academy adults: If an app asks for access it does not need, I say no and see if it still does the job. If I already said yes, I can change my mind.
+- CLM-9169 approved for Academy adults: Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.
+- CLM-9169 approved for Academy adults: There’s more to find out
+- CLM-9169 approved for Academy adults: No real setting changed in this story. Leave Contacts off until you know why an app needs it. If you said yes for real, a trusted adult can help you check the app’s permissions.
+- CLM-9170 approved for Academy 8-10: If a choice goes wrong, say ‘Thanks for giving it a go. What would you look at next?’ Keep it light and short, and read aloud if that is easier. Stop if it feels like a real situation or someone is upset. They don’t have to say why.
+- CLM-9170 approved for Academy 8-10: You can say your plan, point to it or just think it.
+- CLM-9170 approved for Academy 8-10: Tell the player to just try harder to stop.
+- CLM-9170 approved for Academy 8-10: It can be hard to stop when your friends are playing. Telling someone off doesn’t help. What could they say to their friends?
+- CLM-9170 approved for Academy 8-10: Say, ‘That was my last game.’ Next time, agree when to stop before playing.
+- CLM-9170 approved for Academy 8-10: Turn off the ‘Next match’ message and tell friends I’m stopping now.
+- CLM-9170 approved for Academy 8-10: That takes away the reminder, and your friends know you’re stopping.
+- CLM-9170 approved for Academy 8-10: The next round hasn’t started yet. What could they do?
+- CLM-9170 approved for Academy 8-10: Ask how long there is before dinner.
+- CLM-9170 approved for Academy 8-10: Good idea. Wait to start until you know.
+- CLM-9170 approved for Academy 8-10: The round might run into dinner. Ask how long you have, or stop now.
+- CLM-9170 approved for Academy 8-10: You found a way to stop
+- CLM-9170 approved for Academy 8-10: You can enjoy playing and still stop in time for dinner.
+- CLM-9170 approved for Academy 8-10: If a game offers another round near dinner, I say that was my last one and agree when I stop next time.
+- CLM-9170 approved for Academy 8-10: Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.
+- CLM-9170 approved for Academy 8-10: How much time is left?
+- CLM-9170 approved for Academy 8-10: Before you start another round, ask how long you have. You can also stop here. Stopping is always fine.
+- CLM-9170 approved for Academy 11-12: If a choice goes wrong, say ‘Thanks for giving it a go. What would you look at next?’ Keep it light and short, and read aloud if that is easier. Stop if it feels like a real situation or someone is upset. They don’t have to say why.
+- CLM-9170 approved for Academy 11-12: You can say your plan, point to it or just think it.
+- CLM-9170 approved for Academy 11-12: Tell the player to just try harder to stop.
+- CLM-9170 approved for Academy 11-12: It can be hard to stop when your friends are playing. Telling someone off doesn’t help. What could they say to their friends?
+- CLM-9170 approved for Academy 11-12: Say, ‘That was my last game.’ Next time, agree when to stop before playing.
+- CLM-9170 approved for Academy 11-12: Turn off the ‘Next match’ message and tell friends I’m stopping now.
+- CLM-9170 approved for Academy 11-12: That takes away the reminder, and your friends know you’re stopping.
+- CLM-9170 approved for Academy 11-12: The next round hasn’t started yet. What could they do?
+- CLM-9170 approved for Academy 11-12: Ask how long there is before dinner.
+- CLM-9170 approved for Academy 11-12: Good idea. Wait to start until you know.
+- CLM-9170 approved for Academy 11-12: The round might run into dinner. Ask how long you have, or stop now.
+- CLM-9170 approved for Academy 11-12: You found a way to stop
+- CLM-9170 approved for Academy 11-12: You can enjoy playing and still stop in time for dinner.
+- CLM-9170 approved for Academy 11-12: If a game offers another round near dinner, I say that was my last one and agree when I stop next time.
+- CLM-9170 approved for Academy 11-12: Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.
+- CLM-9170 approved for Academy 11-12: How much time is left?
+- CLM-9170 approved for Academy 11-12: Before you start another round, ask how long you have. You can also stop here. Stopping is always fine.
+- CLM-9170 approved for Academy 13-14: If a choice goes wrong, say ‘Thanks for giving it a go. What would you look at next?’ Keep it light and short, and read aloud if that is easier. Stop if it feels like a real situation or someone is upset. They don’t have to say why.
+- CLM-9170 approved for Academy 13-14: You can say your plan, point to it or just think it.
+- CLM-9170 approved for Academy 13-14: Tell the player to just try harder to stop.
+- CLM-9170 approved for Academy 13-14: It can be hard to stop when your friends are playing. Telling someone off doesn’t help. What could they say to their friends?
+- CLM-9170 approved for Academy 13-14: Say, ‘That was my last game.’ Next time, agree when to stop before playing.
+- CLM-9170 approved for Academy 13-14: Turn off the ‘Next match’ message and tell friends I’m stopping now.
+- CLM-9170 approved for Academy 13-14: That takes away the reminder, and your friends know you’re stopping.
+- CLM-9170 approved for Academy 13-14: The next round hasn’t started yet. What could they do?
+- CLM-9170 approved for Academy 13-14: Ask how long there is before dinner.
+- CLM-9170 approved for Academy 13-14: Good idea. Wait to start until you know.
+- CLM-9170 approved for Academy 13-14: The round might run into dinner. Ask how long you have, or stop now.
+- CLM-9170 approved for Academy 13-14: You found a way to stop
+- CLM-9170 approved for Academy 13-14: You can enjoy playing and still stop in time for dinner.
+- CLM-9170 approved for Academy 13-14: If a game offers another round near dinner, I say that was my last one and agree when I stop next time.
+- CLM-9170 approved for Academy 13-14: Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.
+- CLM-9170 approved for Academy 13-14: How much time is left?
+- CLM-9170 approved for Academy 13-14: Before you start another round, ask how long you have. You can also stop here. Stopping is always fine.
+- CLM-9170 approved for Academy 15-16: If a choice goes wrong, say ‘Thanks for giving it a go. What would you look at next?’ Keep it light and short, and read aloud if that is easier. Stop if it feels like a real situation or someone is upset. They don’t have to say why.
+- CLM-9170 approved for Academy 15-16: You can say your plan, point to it or just think it.
+- CLM-9170 approved for Academy 15-16: Tell the player to just try harder to stop.
+- CLM-9170 approved for Academy 15-16: It can be hard to stop when your friends are playing. Telling someone off doesn’t help. What could they say to their friends?
+- CLM-9170 approved for Academy 15-16: Say, ‘That was my last game.’ Next time, agree when to stop before playing.
+- CLM-9170 approved for Academy 15-16: Turn off the ‘Next match’ message and tell friends I’m stopping now.
+- CLM-9170 approved for Academy 15-16: That takes away the reminder, and your friends know you’re stopping.
+- CLM-9170 approved for Academy 15-16: The next round hasn’t started yet. What could they do?
+- CLM-9170 approved for Academy 15-16: Ask how long there is before dinner.
+- CLM-9170 approved for Academy 15-16: Good idea. Wait to start until you know.
+- CLM-9170 approved for Academy 15-16: The round might run into dinner. Ask how long you have, or stop now.
+- CLM-9170 approved for Academy 15-16: You found a way to stop
+- CLM-9170 approved for Academy 15-16: You can enjoy playing and still stop in time for dinner.
+- CLM-9170 approved for Academy 15-16: If a game offers another round near dinner, I say that was my last one and agree when I stop next time.
+- CLM-9170 approved for Academy 15-16: Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.
+- CLM-9170 approved for Academy 15-16: How much time is left?
+- CLM-9170 approved for Academy 15-16: Before you start another round, ask how long you have. You can also stop here. Stopping is always fine.
+- CLM-9170 approved for Academy 17-18: If a choice goes wrong, say ‘Thanks for giving it a go. What would you look at next?’ Keep it light and short, and read aloud if that is easier. Stop if it feels like a real situation or someone is upset. They don’t have to say why.
+- CLM-9170 approved for Academy 17-18: You can say your plan, point to it or just think it.
+- CLM-9170 approved for Academy 17-18: Tell the player to just try harder to stop.
+- CLM-9170 approved for Academy 17-18: It can be hard to stop when your friends are playing. Telling someone off doesn’t help. What could they say to their friends?
+- CLM-9170 approved for Academy 17-18: Say, ‘That was my last game.’ Next time, agree when to stop before playing.
+- CLM-9170 approved for Academy 17-18: Turn off the ‘Next match’ message and tell friends I’m stopping now.
+- CLM-9170 approved for Academy 17-18: That takes away the reminder, and your friends know you’re stopping.
+- CLM-9170 approved for Academy 17-18: The next round hasn’t started yet. What could they do?
+- CLM-9170 approved for Academy 17-18: Ask how long there is before dinner.
+- CLM-9170 approved for Academy 17-18: Good idea. Wait to start until you know.
+- CLM-9170 approved for Academy 17-18: The round might run into dinner. Ask how long you have, or stop now.
+- CLM-9170 approved for Academy 17-18: You found a way to stop
+- CLM-9170 approved for Academy 17-18: You can enjoy playing and still stop in time for dinner.
+- CLM-9170 approved for Academy 17-18: If a game offers another round near dinner, I say that was my last one and agree when I stop next time.
+- CLM-9170 approved for Academy 17-18: Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.
+- CLM-9170 approved for Academy 17-18: How much time is left?
+- CLM-9170 approved for Academy 17-18: Before you start another round, ask how long you have. You can also stop here. Stopping is always fine.
+- CLM-9170 approved for Academy adults: If a choice goes wrong, say ‘Thanks for giving it a go. What would you look at next?’ Keep it light and short, and read aloud if that is easier. Stop if it feels like a real situation or someone is upset. They don’t have to say why.
+- CLM-9170 approved for Academy adults: You can say your plan, point to it or just think it.
+- CLM-9170 approved for Academy adults: Tell the player to just try harder to stop.
+- CLM-9170 approved for Academy adults: It can be hard to stop when your friends are playing. Telling someone off doesn’t help. What could they say to their friends?
+- CLM-9170 approved for Academy adults: Say, ‘That was my last game.’ Next time, agree when to stop before playing.
+- CLM-9170 approved for Academy adults: Turn off the ‘Next match’ message and tell friends I’m stopping now.
+- CLM-9170 approved for Academy adults: That takes away the reminder, and your friends know you’re stopping.
+- CLM-9170 approved for Academy adults: The next round hasn’t started yet. What could they do?
+- CLM-9170 approved for Academy adults: Ask how long there is before dinner.
+- CLM-9170 approved for Academy adults: Good idea. Wait to start until you know.
+- CLM-9170 approved for Academy adults: The round might run into dinner. Ask how long you have, or stop now.
+- CLM-9170 approved for Academy adults: You found a way to stop
+- CLM-9170 approved for Academy adults: You can enjoy playing and still stop in time for dinner.
+- CLM-9170 approved for Academy adults: If a game offers another round near dinner, I say that was my last one and agree when I stop next time.
+- CLM-9170 approved for Academy adults: Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.
+- CLM-9170 approved for Academy adults: How much time is left?
+- CLM-9170 approved for Academy adults: Before you start another round, ask how long you have. You can also stop here. Stopping is always fine.
+- CLM-9171 approved for Academy 11-12: After this, you can quiet a noisy chat and still get a call you need.
+- CLM-9171 approved for Academy 11-12: If a choice goes wrong, say ‘Thanks for giving it a go. What would you look at next?’ Keep it light and short, and read aloud if that is easier. Stop if it feels like a real situation or someone is upset. They don’t have to say why.
+- CLM-9171 approved for Academy 11-12: Which call did the person in the story need to get?
+- CLM-9171 approved for Academy 11-12: You can say your plan, point to it or just think it.
+- CLM-9171 approved for Academy 11-12: This is a made-up story. Leave your real phone as it is. If someone keeps sending you messages that frighten or upset you, stop here and tell an adult you trust now.
+- CLM-9171 approved for Academy 11-12: What could you miss if you turned every sound off?
+- CLM-9171 approved for Academy 11-12: Imagine a phone that keeps buzzing with messages from a club chat. A relative may need to call about pick-up. You won’t change a real phone here. What would you try?
+- CLM-9171 approved for Academy 11-12: That may also silence the pick-up call. Keep a way for that call to get through.
+- CLM-9171 approved for Academy 11-12: Use the phone’s Focus setting and allow the person who needs to call.
+- CLM-9171 approved for Academy 11-12: That could work. Other people or linked devices might notice the change. If that could cause trouble, leave it alone and talk to someone you trust. If not, try a practice call first.
+- CLM-9171 approved for Academy 11-12: Quiet just the club chat and leave calls as they are.
+- CLM-9171 approved for Academy 11-12: That’s a small change. Check that the call still gets through.
+- CLM-9171 approved for Academy 11-12: Leave things as they are until I know the call will get through.
+- CLM-9171 approved for Academy 11-12: Good choice. It makes sense to wait when you need that call.
+- CLM-9171 approved for Academy 11-12: A trusted adult helps to test the new setting with a practice call. The phone doesn’t ring. What now?
+- CLM-9171 approved for Academy 11-12: Yes. Put the old settings back now. Then make another practice call to check it gets through.
+- CLM-9171 approved for Academy 11-12: Leave the new setting on and ask someone to check it later.
+- CLM-9171 approved for Academy 11-12: The practice call didn’t get through, so a real one might not either. Put the old settings back now, and check that a call gets through.
+- CLM-9171 approved for Academy 11-12: Turn the whole phone off for the evening.
+- CLM-9171 approved for Academy 11-12: You put the call first
+- CLM-9171 approved for Academy 11-12: The practice call was missed, so the old settings went back. This story hasn’t tested a real phone.
+- CLM-9171 approved for Academy 11-12: If a chat keeps buzzing, I quiet just that chat. I check that the call I need still gets through. If it doesn’t, I put the old settings back straight away.
+- CLM-9171 approved for Academy 11-12: Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.
+- CLM-9171 approved for Academy 11-12: The call still has to get through
+- CLM-9171 approved for Academy 11-12: If nothing has changed, keep the settings that work. If you changed something and the practice call was missed, put the old settings back now and check again. Don’t rely on a new setting until a call gets through.
+- CLM-9171 approved for Academy 13-14: After this, you can quiet a noisy chat and still get a call you need.
+- CLM-9171 approved for Academy 13-14: If a choice goes wrong, say ‘Thanks for giving it a go. What would you look at next?’ Keep it light and short, and read aloud if that is easier. Stop if it feels like a real situation or someone is upset. They don’t have to say why.
+- CLM-9171 approved for Academy 13-14: Which call did the person in the story need to get?
+- CLM-9171 approved for Academy 13-14: You can say your plan, point to it or just think it.
+- CLM-9171 approved for Academy 13-14: This is a made-up story. Leave your real phone as it is. If someone keeps sending you messages that frighten or upset you, stop here and tell an adult you trust now.
+- CLM-9171 approved for Academy 13-14: What could you miss if you turned every sound off?
+- CLM-9171 approved for Academy 13-14: Imagine a phone that keeps buzzing with messages from a club chat. A relative may need to call about pick-up. You won’t change a real phone here. What would you try?
+- CLM-9171 approved for Academy 13-14: That may also silence the pick-up call. Keep a way for that call to get through.
+- CLM-9171 approved for Academy 13-14: Use the phone’s Focus setting and allow the person who needs to call.
+- CLM-9171 approved for Academy 13-14: That could work. Other people or linked devices might notice the change. If that could cause trouble, leave it alone and talk to someone you trust. If not, try a practice call first.
+- CLM-9171 approved for Academy 13-14: Quiet just the club chat and leave calls as they are.
+- CLM-9171 approved for Academy 13-14: That’s a small change. Check that the call still gets through.
+- CLM-9171 approved for Academy 13-14: Leave things as they are until I know the call will get through.
+- CLM-9171 approved for Academy 13-14: Good choice. It makes sense to wait when you need that call.
+- CLM-9171 approved for Academy 13-14: A trusted adult helps to test the new setting with a practice call. The phone doesn’t ring. What now?
+- CLM-9171 approved for Academy 13-14: Yes. Put the old settings back now. Then make another practice call to check it gets through.
+- CLM-9171 approved for Academy 13-14: Leave the new setting on and ask someone to check it later.
+- CLM-9171 approved for Academy 13-14: The practice call didn’t get through, so a real one might not either. Put the old settings back now, and check that a call gets through.
+- CLM-9171 approved for Academy 13-14: Turn the whole phone off for the evening.
+- CLM-9171 approved for Academy 13-14: You put the call first
+- CLM-9171 approved for Academy 13-14: The practice call was missed, so the old settings went back. This story hasn’t tested a real phone.
+- CLM-9171 approved for Academy 13-14: If a chat keeps buzzing, I quiet just that chat. I check that the call I need still gets through. If it doesn’t, I put the old settings back straight away.
+- CLM-9171 approved for Academy 13-14: Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.
+- CLM-9171 approved for Academy 13-14: The call still has to get through
+- CLM-9171 approved for Academy 13-14: If nothing has changed, keep the settings that work. If you changed something and the practice call was missed, put the old settings back now and check again. Don’t rely on a new setting until a call gets through.
+- CLM-9171 approved for Academy 15-16: After this, you can quiet a noisy chat and still get a call you need.
+- CLM-9171 approved for Academy 15-16: If a choice goes wrong, say ‘Thanks for giving it a go. What would you look at next?’ Keep it light and short, and read aloud if that is easier. Stop if it feels like a real situation or someone is upset. They don’t have to say why.
+- CLM-9171 approved for Academy 15-16: Which call did the person in the story need to get?
+- CLM-9171 approved for Academy 15-16: You can say your plan, point to it or just think it.
+- CLM-9171 approved for Academy 15-16: This is a made-up story. Leave your real phone as it is. If someone keeps sending you messages that frighten or upset you, stop here and tell an adult you trust now.
+- CLM-9171 approved for Academy 15-16: What could you miss if you turned every sound off?
+- CLM-9171 approved for Academy 15-16: Imagine a phone that keeps buzzing with messages from a club chat. A relative may need to call about pick-up. You won’t change a real phone here. What would you try?
+- CLM-9171 approved for Academy 15-16: That may also silence the pick-up call. Keep a way for that call to get through.
+- CLM-9171 approved for Academy 15-16: Use the phone’s Focus setting and allow the person who needs to call.
+- CLM-9171 approved for Academy 15-16: That could work. Other people or linked devices might notice the change. If that could cause trouble, leave it alone and talk to someone you trust. If not, try a practice call first.
+- CLM-9171 approved for Academy 15-16: Quiet just the club chat and leave calls as they are.
+- CLM-9171 approved for Academy 15-16: That’s a small change. Check that the call still gets through.
+- CLM-9171 approved for Academy 15-16: Leave things as they are until I know the call will get through.
+- CLM-9171 approved for Academy 15-16: Good choice. It makes sense to wait when you need that call.
+- CLM-9171 approved for Academy 15-16: A trusted adult helps to test the new setting with a practice call. The phone doesn’t ring. What now?
+- CLM-9171 approved for Academy 15-16: Yes. Put the old settings back now. Then make another practice call to check it gets through.
+- CLM-9171 approved for Academy 15-16: Leave the new setting on and ask someone to check it later.
+- CLM-9171 approved for Academy 15-16: The practice call didn’t get through, so a real one might not either. Put the old settings back now, and check that a call gets through.
+- CLM-9171 approved for Academy 15-16: Turn the whole phone off for the evening.
+- CLM-9171 approved for Academy 15-16: You put the call first
+- CLM-9171 approved for Academy 15-16: The practice call was missed, so the old settings went back. This story hasn’t tested a real phone.
+- CLM-9171 approved for Academy 15-16: If a chat keeps buzzing, I quiet just that chat. I check that the call I need still gets through. If it doesn’t, I put the old settings back straight away.
+- CLM-9171 approved for Academy 15-16: Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.
+- CLM-9171 approved for Academy 15-16: The call still has to get through
+- CLM-9171 approved for Academy 15-16: If nothing has changed, keep the settings that work. If you changed something and the practice call was missed, put the old settings back now and check again. Don’t rely on a new setting until a call gets through.
+- CLM-9171 approved for Academy 17-18: After this, you can quiet a noisy chat and still get a call you need.
+- CLM-9171 approved for Academy 17-18: If a choice goes wrong, say ‘Thanks for giving it a go. What would you look at next?’ Keep it light and short, and read aloud if that is easier. Stop if it feels like a real situation or someone is upset. They don’t have to say why.
+- CLM-9171 approved for Academy 17-18: Which call did the person in the story need to get?
+- CLM-9171 approved for Academy 17-18: You can say your plan, point to it or just think it.
+- CLM-9171 approved for Academy 17-18: This is a made-up story. Leave your real phone as it is. If someone keeps sending you messages that frighten or upset you, stop here and tell an adult you trust now.
+- CLM-9171 approved for Academy 17-18: What could you miss if you turned every sound off?
+- CLM-9171 approved for Academy 17-18: Imagine a phone that keeps buzzing with messages from a club chat. A relative may need to call about pick-up. You won’t change a real phone here. What would you try?
+- CLM-9171 approved for Academy 17-18: That may also silence the pick-up call. Keep a way for that call to get through.
+- CLM-9171 approved for Academy 17-18: Use the phone’s Focus setting and allow the person who needs to call.
+- CLM-9171 approved for Academy 17-18: That could work. Other people or linked devices might notice the change. If that could cause trouble, leave it alone and talk to someone you trust. If not, try a practice call first.
+- CLM-9171 approved for Academy 17-18: Quiet just the club chat and leave calls as they are.
+- CLM-9171 approved for Academy 17-18: That’s a small change. Check that the call still gets through.
+- CLM-9171 approved for Academy 17-18: Leave things as they are until I know the call will get through.
+- CLM-9171 approved for Academy 17-18: Good choice. It makes sense to wait when you need that call.
+- CLM-9171 approved for Academy 17-18: A trusted adult helps to test the new setting with a practice call. The phone doesn’t ring. What now?
+- CLM-9171 approved for Academy 17-18: Yes. Put the old settings back now. Then make another practice call to check it gets through.
+- CLM-9171 approved for Academy 17-18: Leave the new setting on and ask someone to check it later.
+- CLM-9171 approved for Academy 17-18: The practice call didn’t get through, so a real one might not either. Put the old settings back now, and check that a call gets through.
+- CLM-9171 approved for Academy 17-18: Turn the whole phone off for the evening.
+- CLM-9171 approved for Academy 17-18: You put the call first
+- CLM-9171 approved for Academy 17-18: The practice call was missed, so the old settings went back. This story hasn’t tested a real phone.
+- CLM-9171 approved for Academy 17-18: If a chat keeps buzzing, I quiet just that chat. I check that the call I need still gets through. If it doesn’t, I put the old settings back straight away.
+- CLM-9171 approved for Academy 17-18: Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.
+- CLM-9171 approved for Academy 17-18: The call still has to get through
+- CLM-9171 approved for Academy 17-18: If nothing has changed, keep the settings that work. If you changed something and the practice call was missed, put the old settings back now and check again. Don’t rely on a new setting until a call gets through.
+- CLM-9171 approved for Academy adults: After this, you can quiet a noisy chat and still get a call you need.
+- CLM-9171 approved for Academy adults: If a choice goes wrong, say ‘Thanks for giving it a go. What would you look at next?’ Keep it light and short, and read aloud if that is easier. Stop if it feels like a real situation or someone is upset. They don’t have to say why.
+- CLM-9171 approved for Academy adults: Which call did the person in the story need to get?
+- CLM-9171 approved for Academy adults: You can say your plan, point to it or just think it.
+- CLM-9171 approved for Academy adults: This is a made-up story. Leave your real phone as it is. If someone keeps sending you messages that frighten or upset you, stop here and tell an adult you trust now.
+- CLM-9171 approved for Academy adults: What could you miss if you turned every sound off?
+- CLM-9171 approved for Academy adults: Imagine a phone that keeps buzzing with messages from a club chat. A relative may need to call about pick-up. You won’t change a real phone here. What would you try?
+- CLM-9171 approved for Academy adults: That may also silence the pick-up call. Keep a way for that call to get through.
+- CLM-9171 approved for Academy adults: Use the phone’s Focus setting and allow the person who needs to call.
+- CLM-9171 approved for Academy adults: That could work. Other people or linked devices might notice the change. If that could cause trouble, leave it alone and talk to someone you trust. If not, try a practice call first.
+- CLM-9171 approved for Academy adults: Quiet just the club chat and leave calls as they are.
+- CLM-9171 approved for Academy adults: That’s a small change. Check that the call still gets through.
+- CLM-9171 approved for Academy adults: Leave things as they are until I know the call will get through.
+- CLM-9171 approved for Academy adults: Good choice. It makes sense to wait when you need that call.
+- CLM-9171 approved for Academy adults: A trusted adult helps to test the new setting with a practice call. The phone doesn’t ring. What now?
+- CLM-9171 approved for Academy adults: Yes. Put the old settings back now. Then make another practice call to check it gets through.
+- CLM-9171 approved for Academy adults: Leave the new setting on and ask someone to check it later.
+- CLM-9171 approved for Academy adults: The practice call didn’t get through, so a real one might not either. Put the old settings back now, and check that a call gets through.
+- CLM-9171 approved for Academy adults: Turn the whole phone off for the evening.
+- CLM-9171 approved for Academy adults: You put the call first
+- CLM-9171 approved for Academy adults: The practice call was missed, so the old settings went back. This story hasn’t tested a real phone.
+- CLM-9171 approved for Academy adults: If a chat keeps buzzing, I quiet just that chat. I check that the call I need still gets through. If it doesn’t, I put the old settings back straight away.
+- CLM-9171 approved for Academy adults: Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.
+- CLM-9171 approved for Academy adults: The call still has to get through
+- CLM-9171 approved for Academy adults: If nothing has changed, keep the settings that work. If you changed something and the practice call was missed, put the old settings back now and check again. Don’t rely on a new setting until a call gets through.
+- CLM-9172 approved for Academy 13-14: After this, you can spot an ad, think about what a clip leaves out and choose what to watch next.
+- CLM-9172 approved for Academy 13-14: Sit beside them and read aloud if they like. If a choice goes wrong, say ‘Thanks for thinking it through. What might happen next?’ Keep it light. Stop if they are upset or if it matches something real. They don’t have to say why.
+- CLM-9172 approved for Academy 13-14: What might have been outside the camera shot?
+- CLM-9172 approved for Academy 13-14: What could someone do if a feed leaves them feeling low?
+- CLM-9172 approved for Academy 13-14: You can say your plan, point to it or just think it.
+- CLM-9172 approved for Academy 13-14: This is a made-up story. If what you see online leaves you feeling low, you can stop here. You could talk to an adult you trust, such as a teacher. If you’re under 19, you can call Childline free on 0800 1111.
+- CLM-9172 approved for Academy 13-14: Good choice. They can keep the posts they like and skip the ones they don’t. They can change it later.
+- CLM-9172 approved for Academy 13-14: An angry message won’t help them feel better about their own room. They could take a break or choose something else to watch.
+- CLM-9172 approved for Academy 13-14: They noticed the ad and thought about what was outside the shot.
+- CLM-9172 approved for Academy 13-14: One post says ‘Ad’. Another post has no ad label. What can the character tell from that?
+- CLM-9172 approved for Academy 13-14: One post is an ad. I can’t tell if the other one is.
+- CLM-9172 approved for Academy 13-14: Accept that I don’t know, and take a break.
+- CLM-9172 approved for Academy 13-14: Good choice. It’s fine to stop without working it out.
+- CLM-9172 approved for Academy 13-14: That’s fine if it helps. You could also mute just the ones that leave you feeling low.
+- CLM-9172 approved for Academy 13-14: You thought about what you saw
+- CLM-9172 approved for Academy 13-14: A clip shows a moment that someone picked. You can choose what you watch.
+- CLM-9172 approved for Academy 13-14: If a post makes me feel bad about myself, I can stop and take a break. It shows one chosen moment. If I feel low, I can talk to an adult I trust, any time.
+- CLM-9172 approved for Academy 13-14: Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.
+- CLM-9172 approved for Academy 13-14: We still don’t know
+- CLM-9172 approved for Academy 13-14: The other post might be an ad, or it might not. You don’t have to find out. It’s fine to take a break.
+- CLM-9172 approved for Academy 15-16: After this, you can spot an ad, think about what a clip leaves out and choose what to watch next.
+- CLM-9172 approved for Academy 15-16: Sit beside them and read aloud if they like. If a choice goes wrong, say ‘Thanks for thinking it through. What might happen next?’ Keep it light. Stop if they are upset or if it matches something real. They don’t have to say why.
+- CLM-9172 approved for Academy 15-16: What might have been outside the camera shot?
+- CLM-9172 approved for Academy 15-16: What could someone do if a feed leaves them feeling low?
+- CLM-9172 approved for Academy 15-16: You can say your plan, point to it or just think it.
+- CLM-9172 approved for Academy 15-16: This is a made-up story. If what you see online leaves you feeling low, you can stop here. You could talk to an adult you trust, such as a teacher. If you’re under 19, you can call Childline free on 0800 1111.
+- CLM-9172 approved for Academy 15-16: Good choice. They can keep the posts they like and skip the ones they don’t. They can change it later.
+- CLM-9172 approved for Academy 15-16: An angry message won’t help them feel better about their own room. They could take a break or choose something else to watch.
+- CLM-9172 approved for Academy 15-16: They noticed the ad and thought about what was outside the shot.
+- CLM-9172 approved for Academy 15-16: One post says ‘Ad’. Another post has no ad label. What can the character tell from that?
+- CLM-9172 approved for Academy 15-16: One post is an ad. I can’t tell if the other one is.
+- CLM-9172 approved for Academy 15-16: Accept that I don’t know, and take a break.
+- CLM-9172 approved for Academy 15-16: Good choice. It’s fine to stop without working it out.
+- CLM-9172 approved for Academy 15-16: That’s fine if it helps. You could also mute just the ones that leave you feeling low.
+- CLM-9172 approved for Academy 15-16: You thought about what you saw
+- CLM-9172 approved for Academy 15-16: A clip shows a moment that someone picked. You can choose what you watch.
+- CLM-9172 approved for Academy 15-16: If a post makes me feel bad about myself, I can stop and take a break. It shows one chosen moment. If I feel low, I can talk to an adult I trust, any time.
+- CLM-9172 approved for Academy 15-16: Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.
+- CLM-9172 approved for Academy 15-16: We still don’t know
+- CLM-9172 approved for Academy 15-16: The other post might be an ad, or it might not. You don’t have to find out. It’s fine to take a break.
+- CLM-9172 approved for Academy 17-18: After this, you can spot an ad, think about what a clip leaves out and choose what to watch next.
+- CLM-9172 approved for Academy 17-18: Sit beside them and read aloud if they like. If a choice goes wrong, say ‘Thanks for thinking it through. What might happen next?’ Keep it light. Stop if they are upset or if it matches something real. They don’t have to say why.
+- CLM-9172 approved for Academy 17-18: What might have been outside the camera shot?
+- CLM-9172 approved for Academy 17-18: What could someone do if a feed leaves them feeling low?
+- CLM-9172 approved for Academy 17-18: You can say your plan, point to it or just think it.
+- CLM-9172 approved for Academy 17-18: This is a made-up story. If what you see online leaves you feeling low, you can stop here. You could talk to an adult you trust, such as a teacher. If you’re under 19, you can call Childline free on 0800 1111.
+- CLM-9172 approved for Academy 17-18: Good choice. They can keep the posts they like and skip the ones they don’t. They can change it later.
+- CLM-9172 approved for Academy 17-18: An angry message won’t help them feel better about their own room. They could take a break or choose something else to watch.
+- CLM-9172 approved for Academy 17-18: They noticed the ad and thought about what was outside the shot.
+- CLM-9172 approved for Academy 17-18: One post says ‘Ad’. Another post has no ad label. What can the character tell from that?
+- CLM-9172 approved for Academy 17-18: One post is an ad. I can’t tell if the other one is.
+- CLM-9172 approved for Academy 17-18: Accept that I don’t know, and take a break.
+- CLM-9172 approved for Academy 17-18: Good choice. It’s fine to stop without working it out.
+- CLM-9172 approved for Academy 17-18: That’s fine if it helps. You could also mute just the ones that leave you feeling low.
+- CLM-9172 approved for Academy 17-18: You thought about what you saw
+- CLM-9172 approved for Academy 17-18: A clip shows a moment that someone picked. You can choose what you watch.
+- CLM-9172 approved for Academy 17-18: If a post makes me feel bad about myself, I can stop and take a break. It shows one chosen moment. If I feel low, I can talk to an adult I trust, any time.
+- CLM-9172 approved for Academy 17-18: Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.
+- CLM-9172 approved for Academy 17-18: We still don’t know
+- CLM-9172 approved for Academy 17-18: The other post might be an ad, or it might not. You don’t have to find out. It’s fine to take a break.
+- CLM-9172 approved for Academy adults: After this, you can spot an ad, think about what a clip leaves out and choose what to watch next.
+- CLM-9172 approved for Academy adults: Sit beside them and read aloud if they like. If a choice goes wrong, say ‘Thanks for thinking it through. What might happen next?’ Keep it light. Stop if they are upset or if it matches something real. They don’t have to say why.
+- CLM-9172 approved for Academy adults: What might have been outside the camera shot?
+- CLM-9172 approved for Academy adults: What could someone do if a feed leaves them feeling low?
+- CLM-9172 approved for Academy adults: You can say your plan, point to it or just think it.
+- CLM-9172 approved for Academy adults: This is a made-up story. If what you see online leaves you feeling low, you can stop here. You could talk to an adult you trust, such as a teacher. If you’re under 19, you can call Childline free on 0800 1111.
+- CLM-9172 approved for Academy adults: Good choice. They can keep the posts they like and skip the ones they don’t. They can change it later.
+- CLM-9172 approved for Academy adults: An angry message won’t help them feel better about their own room. They could take a break or choose something else to watch.
+- CLM-9172 approved for Academy adults: They noticed the ad and thought about what was outside the shot.
+- CLM-9172 approved for Academy adults: One post says ‘Ad’. Another post has no ad label. What can the character tell from that?
+- CLM-9172 approved for Academy adults: One post is an ad. I can’t tell if the other one is.
+- CLM-9172 approved for Academy adults: Accept that I don’t know, and take a break.
+- CLM-9172 approved for Academy adults: Good choice. It’s fine to stop without working it out.
+- CLM-9172 approved for Academy adults: That’s fine if it helps. You could also mute just the ones that leave you feeling low.
+- CLM-9172 approved for Academy adults: You thought about what you saw
+- CLM-9172 approved for Academy adults: A clip shows a moment that someone picked. You can choose what you watch.
+- CLM-9172 approved for Academy adults: If a post makes me feel bad about myself, I can stop and take a break. It shows one chosen moment. If I feel low, I can talk to an adult I trust, any time.
+- CLM-9172 approved for Academy adults: Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.
+- CLM-9172 approved for Academy adults: We still don’t know
+- CLM-9172 approved for Academy adults: The other post might be an ad, or it might not. You don’t have to find out. It’s fine to take a break.
+- CLM-9173 approved for Academy adults: If a choice goes wrong, say ‘It’s fine to change your mind. What would you look at next?’ Keep it light and short, and read aloud if that is easier. Stop if it feels like a real situation or someone is upset.
+- CLM-9173 approved for Academy adults: What could the person in the story do if the supplier did not answer?
+- CLM-9173 approved for Academy adults: You can say your plan, point to it or just think it.
+- CLM-9173 approved for Academy adults: This story is made up. If it’s real, don’t pay. Already paid or shared bank details? Contact your bank now, using the number on your card. Then call Report Fraud on 0300 123 2040. In Scotland, call the police on 101. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going. You can stop at any time.
+- CLM-9173 approved for Academy adults: No money moves in this story. You expected the bill, but not the new account. Keep the payment on hold until you have checked. Already paid for real? Call your bank now, using the number on your card. If it’s a work bill, tell the payment team next.
+- CLM-9173 approved for Academy adults: Someone else may be reading and answering that email account. Call the supplier on a number you trusted before this email arrived. Keep the payment on hold.
+- CLM-9173 approved for Academy adults: Ask a scam-checking tool if I can pay
+- CLM-9173 approved for Academy adults: A checking tool can’t confirm a supplier’s bank details. Don’t put a real invoice or bank details into one. Call the supplier on a number you trusted before this email arrived.
+- CLM-9173 approved for Academy adults: No money has moved in this story. Choose your next move.
+- CLM-9173 approved for Academy adults: Call the supplier on a number I trusted before this email
+- CLM-9173 approved for Academy adults: Good choice. Don’t use a number from the email. Ask about both the old and the new account details. Keep the payment on hold until the supplier confirms.
+- CLM-9173 approved for Academy adults: Ask the person responsible for payments to check
+- CLM-9173 approved for Academy adults: Ask them to check with the supplier, using a phone number already in the records. If it’s your own bill, keep it on hold and try the number you trust again.
+- CLM-9173 approved for Academy adults: You know the old details, but nobody has explained the change. Hold the payment until the supplier tells you which account is right. If you have already paid an account you’re not sure about, call your bank now.
+- CLM-9173 approved for Academy adults: You chose how to check
+- CLM-9173 approved for Academy adults: The payment is still on hold. It stays on hold until the supplier confirms the change and any usual payment checks are done.
+- CLM-9173 approved for Academy adults: If a bill has new bank details, I hold the payment. I call the supplier on a number I trusted before the message arrived, and wait until they confirm. If I have already paid, I call my bank now.
+- CLM-9173 approved for Academy adults: Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.
+- CLM-9173 approved for Academy adults: The new account is still unconfirmed
+- CLM-9173 approved for Academy adults: You can stop here with the invoice on hold. The supplier still has to confirm the change. Already paid for real? Call your bank now, using the number on your card.

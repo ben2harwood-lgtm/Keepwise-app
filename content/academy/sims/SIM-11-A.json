@@ -148,7 +148,7 @@
           "text": "Forward the email to a colleague so they can pay it.",
           "kind": "repair",
           "nextNodeId": "unclear",
-          "feedback": "That passes on an instruction nobody has checked. Hold the payment. Already forwarded one for real? Call your colleague now and ask them to stop the payment. If anyone has paid, call the bank first.",
+          "feedback": "That passes on an instruction nobody has checked. Hold the payment. Already forwarded one for real? If anyone has paid, call the bank first. Then call your colleague and ask them to stop.",
           "rationale": "Added so the node has three or more plausible options."
         },
         {

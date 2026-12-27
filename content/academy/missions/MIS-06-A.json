@@ -113,7 +113,7 @@
     },
     {
       "id": "choose",
-      "instruction": "The next two steps are optional. Only the adult who manages a real Epic account does them, in private. Read Epic’s guide first. It’s linked further down this page. Epic can send emails about changes to an account. If someone finding out could put anyone at risk, don’t open the account. If it’s fine to go on, open Parental Controls from Epic’s own website. Find the voice setting and remember what it says now. If it already does what you want, leave it alone.",
+      "instruction": "This step and the next one are optional. Only the adult who manages a real Epic account does them, in private. Read Epic’s guide first. It’s linked further down this page. Epic can send emails about changes to an account. If someone finding out could put anyone at risk, don’t open the account. If it’s fine to go on, open Parental Controls from Epic’s own website. Find the voice setting and remember what it says now. If it already does what you want, leave it alone.",
       "alternative": "No account, no PIN or not sure? Skip this step and the next one. You haven’t missed anything."
     },
     {
@@ -128,8 +128,8 @@
     },
     {
       "id": "if-then-plan",
-      "instruction": "Make a plan for yourself: “If someone in a voice chat makes me uncomfortable, then I leave the chat and tell an adult I trust.” Say it, write it or keep it in your head. You don’t have to tell anyone.",
-      "alternative": "Tell someone if you want to. Doing it on your own counts as finished."
+      "instruction": "Make a plan for yourself: “If someone in a voice chat makes me uncomfortable, then I leave the chat and tell an adult I trust.” Say it, write it or keep it in your head. You can keep the plan to yourself. If something has worried you, tell an adult you trust now.",
+      "alternative": "You can share your plan or keep it to yourself. Both count as finished."
     }
   ],
   "expectedOutput": "A choice you made for Sam, and a way to check it. A plan for yourself. Sharing it is up to you.",

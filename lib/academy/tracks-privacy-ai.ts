@@ -40,7 +40,7 @@ export const L3_13_14: Activity[] = [{
       hmm("Nearly. She only needs to crop out the sign", "The sign is one clue. Mia should take the post down now and tell an adult she trusts. What else still gives away where she lives?"),
     ] },
     { kind: "choice", title: "Small clues that add up", lead: "A made-up account posts three things in one week. Monday: a photo at the school gate. Wednesday: a caption, “Bus at 8:05 as always”. Friday: a photo with a bag that shows the name of a sports club. Which clues would you take out, so a stranger couldn’t work out this person’s week?", options: [
-      ok("The school, the bus time and the club name, because they add up", "Yes. Small clues add up. If this was your account, you could take those posts down and check who can see the rest. If someone has already used clues like these to find you or worry you, tell an adult you trust now."),
+      ok("The school, the bus time and the club name, because they add up", "Yes. Small clues add up. If this was your account, you could take those posts down and check who can see the rest. If someone has already used clues like these to find you or worry you, tell an adult you trust now. If they’re coming, nearby or threatening violence, call 999 first."),
       no("None, because each post alone doesn’t say much, and none of them has an address in it", "Each post alone is small. Together they can show where someone is, and when. Which clues would you take out?"),
       hmm("Only the Wednesday caption, because it has a time", "The time is a big clue, so that helps. The school gate and the club name still show places. What would you do about those?"),
     ] },
@@ -77,8 +77,8 @@ export const L3_15_16: Activity[] = [{
     { kind: "read", title: "What you just did", body: [
       "The rule: reduce who can see it first, then tell the person what you did. If there’s something you can’t undo, say that too.",
       "Check who can still open the album, including anyone who has the link. Each app has its own controls. Turning off sharing doesn’t delete copies that people have already saved.",
-      "This is for everyday mistakes. If someone is threatening you, stop replying and don’t pay. Tell an adult you trust, such as a teacher, and call the police on 101. If you’re in immediate danger, call 999.",
-      "If it’s a private picture or video of someone, don’t save it, copy it or send it on. Tell an adult you trust what happened. You don’t have to show them.",
+      "This is for everyday mistakes. If anyone is in immediate danger or someone is threatening violence, call 999 now. For other threats, stop replying and don’t pay. Tell an adult you trust, such as a teacher, and call the police on 101.",
+      "If it’s a private picture or video of someone, don’t open, save, screenshot, copy, download or forward it. Tell an adult you trust what happened. You don’t have to show them.",
     ] },
     { kind: "choice", title: "Someone already saved it", lead: "You take the photo down. A friend in the album tells you two people saved it to their phones. Priya doesn’t know yet. What do you do?", options: [
       no("Tell Priya it’s all gone, so she doesn’t worry about it any more", "That isn’t true, and she may find out. Tell her what you took down and that two people may still have it."),

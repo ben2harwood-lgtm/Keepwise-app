@@ -182,7 +182,7 @@
     {
       "id": "if-then-plan",
       "instruction": "Make a plan for yourself: “If I see a payment I don’t recognise, then I contact my bank straight away, using the number on my card.” Say it, write it or keep it in your head. You don’t have to tell anyone.",
-      "alternative": "Tell someone if you want to. Doing it on your own counts as finished."
+      "alternative": "You can share your plan or keep it to yourself. Both count as finished."
     }
   ],
   "expectedOutput": "A short list of who to contact and what they may ask, on paper or in your head. A plan for yourself. Sharing it is up to you.",

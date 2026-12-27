@@ -234,8 +234,8 @@ export const AGES_15_16: Activity[] = [{
     ] },
     { kind: "choice", title: "The Saturday job", lead: "A café you know has a card in the window for Saturday help. You went in with an adult, met the owner and saw where you’d work. The owner is a sole trader, so the café isn’t on Companies House. She offers you the job and gives you a form. It shows your hours and pay, and asks for your name, sort code and account number for your wages.", options: [
       ok("Check the form with an adult you trust, then take the job if you want it", "Yes. You met her, saw the place, and she hasn’t asked you for money. Check the hours and the pay. If you’re still school age, ask her if she needs a permit for you. Those bank details let her pay you. She never needs your PIN, password or a code."),
-      no("Say no, because a real job never asks for any bank details", "You can say no to any job. It’s good to be careful with bank details too. But an employer needs somewhere to pay your wages. Look at what she asks for, and what she leaves out."),
-      no("Say no, because every real employer is on Companies House", "You can say no to any job. But some small employers are sole traders, and they aren’t companies. Look at what you’ve seen for yourself."),
+      no("Take the job, but tell her a real job never asks for any bank details", "It’s good to be careful with bank details. But an employer needs somewhere to pay your wages. Look at what she asks for, and what she leaves out."),
+      no("Ask her to put the café on Companies House before you decide", "Some small employers are sole traders. They aren’t companies, so they won’t be listed there. Look at what you’ve seen for yourself. You can still say no to any job."),
       ok("Tell her you’d like some time to think about it", "Yes. You can take your time, ask questions or say no. If you decide you want it, check the hours, the pay and the form with an adult you trust first."),
     ] },
     { kind: "choice", title: "A friend’s offer", lead: "Nobody asks you to pay first this time. Your friend says they earn £50 a week from a “payments job”. They message you.", message: { from: "Your friend (made up)", text: "My boss needs more accounts. Let them pay into yours as well. You get £20 each time, just give me your sort code and number." }, options: [
@@ -255,7 +255,7 @@ export const AGES_15_16: Activity[] = [{
     "This part is up to you. If you have a bank app, look at it in private. Check that it locks, and whether alerts show your money on a locked phone. Keep your PIN, codes and balance to yourself. Leave it if someone who worries you could notice a change.",
     "Agree one if-then: “If a job asks me to pay first, lend my account or pass money on, then I stop and tell my bank and an adult I trust.”",
   ], link: { href: "/first-hour", label: "Already paid or shared details? See the first steps after a scam" } },
-  talk: ["What would a real first job ask you for, and what would it never ask for?", "What would you say if a friend wanted someone else’s money paid into your account?", "Adult: if your teen got one wrong, say “that one is tricky, what would you check next?” and move on. Stop if it turns into a row. If they’ve paid, shared bank details or moved money, stop the practice and thank them for telling you. Help them call their bank now, on the number on their card. Then report it: Report Fraud on 0300 123 2040 in England and Wales, or the police on 101 in Scotland and Northern Ireland. If anyone is threatening them, call 101, or 999 if they’re in immediate danger."],
+  talk: ["What would a real first job ask you for, and what would it never ask for?", "What would you say if a friend wanted someone else’s money paid into your account?", "Adult: if your teen got one wrong, say “that one is tricky, what would you check next?” and move on. Stop if it turns into a row. If they’ve paid, shared bank details or moved money, stop the practice and thank them for telling you. If anyone is in immediate danger or someone is threatening violence, call 999 now. For other threats, call 101. Help them call their bank now, on the number on their card. Then report it: Report Fraud on 0300 123 2040 in England and Wales, or the police on 101 in Scotland and Northern Ireland."],
 }, {
   id: "search-yourself", title: "Search yourself", pillar: "grow", minutes: 7,
   summary: "After this, you can say what a public page gives away, choose what to change on your own pages, and tell a friend privately about theirs.",
@@ -269,11 +269,11 @@ export const AGES_15_16: Activity[] = [{
     { kind: "read", title: "What you just did", body: [
       "Public posts and profiles can tell other people things about you, such as your school or where you go.",
       "You can check what’s out there and change some of it. You may not be able to change everything, so what you post now matters too.",
-      "If you find a threat, your address or something that upsets you, stop. Don’t copy it. Tell an adult you trust, such as a teacher. You can tell them what happened. You don’t have to show them.",
+      "If you find a threat, your address or something that upsets you, stop. If someone is coming, nearby or threatening violence, call 999 first. If not, tell an adult you trust now, such as a teacher. You can tell them what happened. You don’t have to show them or make a copy. They can help you call the police on 101 about a threat or your address.",
     ] },
     { kind: "choice", title: "A tagged photo", lead: "A friend posts a photo from a party and tags you. It’s public. You don’t like how you look in it.", options: [
       ok("Remove the tag, then ask your friend to take it down", "Yes. You’re in the photo, so you have a say. If they don’t take it down, you can report it in the app or ask an adult you trust for help."),
-      hmm("Remove the tag from your profile and say nothing to your friend", "That’s enough if it’s all you want. The photo may still be public. If you want it gone, you can ask your friend, report it, or ask an adult you trust for help."),
+      ok("Remove the tag from your profile and say nothing to your friend", "Yes. That’s enough if it’s all you want. The photo may still be public. If you want it gone, you can ask your friend, report it, or ask an adult you trust for help."),
       no("Do nothing, because it’s their post and their call", "Not quite. It’s their post, but you’re in it, so you have a say. You can ask them to take it down, report it, or ask an adult you trust for help."),
       ok("Report the photo to the app as something you don’t want shown", "Yes. You don’t have to ask your friend first, especially if they worry you. An adult you trust can help you report it."),
     ] },
@@ -290,7 +290,7 @@ export const AGES_15_16: Activity[] = [{
     "Choose an adult you trust to try this with. You don’t need to search for anything real.",
     "Read this made-up public profile: “Alex Reed, 15. Hill Street School. Football at Park Road every Tuesday at 6. Photo: me in uniform outside number 12.” Find what a stranger could learn.",
     "Choose what Alex could take out, and what Alex could show to friends only.",
-    "This part is up to you. You can search your own name, in private. A private window doesn’t hide what you do from everyone. If you find a threat, your address or something upsetting, stop and tell an adult you trust. You don’t have to show anyone.",
+    "This part is up to you. You can search your own name, in private. A private window doesn’t hide what you do from everyone. If you find a threat, your address or something upsetting, stop. If someone is coming, nearby or threatening violence, call 999 first. If not, tell an adult you trust now. You don’t have to show anyone.",
     "If you want to change your own page, start with your address, phone number and school. If someone who scares you might notice, get advice from an adult you trust before you change anything.",
     "Agree one if-then: “If I find something about me that shouldn’t be public, then I change it, or ask an adult I trust for help.”",
   ], link: { href: "/guides/what-a-photo-gives-away", label: "Read: what a photo gives away" } },
@@ -356,7 +356,7 @@ export const AGES_15_16: Activity[] = [{
       no("Pay a small deposit by bank transfer to hold it for you", "Not quite. A deposit is still money sent outside the app, and it can be hard to get back. If you’ve already sent one, whoever the account belongs to should call the bank now, using the number on their card. Tell an adult you trust too."),
     ] },
     { kind: "choice", title: "A buyer in a hurry", lead: "Someone buys your old headphones through the app, at the price you asked. You open the app yourself, and the order shows as paid. Then they send this.", message: { from: "Buyer, in the app’s chat (made up)", text: "Hi! Could you post them tomorrow please? It’s for my brother’s birthday on Friday 🎂" }, options: [
-      no("Cancel the sale, because anyone who rushes you is up to something", "You can stop a sale that worries you. A hurry can be a clue, but it isn’t proof. Look at what they want you to do. Has anything moved off the app?"),
+      no("Reply that anyone in a hurry must be a scammer", "A hurry can be a clue, but it isn’t proof. Look at what they want you to do. Has anything moved off the app? You can still stop any sale that worries you."),
       ok("Ask an adult you trust to go over it with you first", "Yes. It’s always fine to ask. Tell them the order shows as paid and the chat is in the app. If you’re both happy, post the parcel the way the app tells you."),
       ok("Say yes, and post them tomorrow the way the app tells you", "Yes. You checked the paid order yourself, and the buyer hasn’t asked you to leave the app. Follow the app’s steps for posting."),
       no("Ask them to pay a bit extra by bank transfer for the quick post", "That moves money off the app, and this time you’d be the one doing it. Look at how the app handles postage."),
@@ -393,7 +393,7 @@ export const AGES_15_16: Activity[] = [{
     { kind: "read", title: "What you just did", body: [
       "If anyone is in immediate danger or someone is threatening violence, call 999 now. That comes before everything else here.",
       "If not, tell an adult you trust, call the police on 101, and report the post in the app. Then you can block the account.",
-      "Don’t copy the post or pass it on. You can report it without saving anything. If it’s easy, note the account name and when you saw it. Don’t reply or hit back.",
+      "Don’t pass the post on. You can get help and report it without a copy, so don’t wait to make one. If it’s easy, note the app, the account name and when you saw it. If the police ask for a copy, an adult you trust can help you. Never copy a private or sexual picture or video. Don’t reply or hit back.",
       "If you’re afraid of someone at home or school, tell a different adult you trust. Don’t tell the person you’re afraid of. You can also call Childline free, any time, on 0800 1111.",
       "Sharing someone’s private details online without their consent is called doxxing. It’s often done to scare or punish someone. It isn’t your fault, whatever the row was about.",
     ] },
@@ -412,7 +412,7 @@ export const AGES_15_16: Activity[] = [{
     { kind: "choice", title: "Someone in your year", lead: "A girl in your year finds her phone number in a comment that says “everyone spam her”. She doesn’t know what to do, so she asks you. What do you suggest?", options: [
       no("Share the comment on your story, and ask everyone to report it", "You want people to help. Sharing it shows her number to more of them. How could you help without passing it on?"),
       hmm("Report the comment yourself, then tell her it’s done", "That helps. Ask her what else she wants. Who could back her up, so she isn’t dealing with it alone?"),
-      ok("Offer to go with her to an adult she trusts, and help her report it and block the account", "Yes. She isn’t alone with it, and you don’t need a copy of her number. If there are threats, or the messages keep coming, call the police on 101. If she’s in immediate danger, call 999 first."),
+      ok("Offer to go with her to an adult she trusts, and help her report it and block the account", "Yes. She isn’t alone with it, and you don’t need a copy of her number. If she’s in immediate danger or someone is threatening violence, call 999 first. For other threats, or if the messages keep coming, call the police on 101."),
       no("Tell her to message the person and ask what their problem is", "Wanting to know why is natural. A message can start a new row, and they have her number. What could she do without replying?"),
     ] },
     { kind: "say", title: "Say it as an if-then", prompt: "What comes first if someone is in danger? What comes next if nobody is? Then finish: “If someone posts my details, or asks me to post someone else’s, then I ...” Say it, point to it or think it.", example: ["Example: “If I’m in danger, then I call 999. If not, I tell an adult I trust, call 101 and report the post. If someone asks me to post another person’s details, then I say no.”"] },
@@ -426,5 +426,5 @@ export const AGES_15_16: Activity[] = [{
     "This part is up to you. Look at your own profile in private. If strangers can see your address, school or phone number, you can take it out. If someone who scares you might notice, get advice from an adult you trust first.",
     "Agree one if-then: “If someone posts my details, then I call 999 if I’m in danger. If not, I tell an adult I trust, call 101 and report the post, and I don’t hit back.”",
   ], link: { href: "/emergency", label: "Open the emergency page" } },
-  talk: ["Why might someone post another person’s address when they’re angry?", "What would help someone choose an adult to tell? You can keep your own choice to yourself.", "Adult: if your teen says this has happened, stop the practice. Say “thank you for telling me, this isn’t your fault. Are you in danger right now?” If anyone is in immediate danger, call 999 now. If not, help them call 101 and report the post. Don’t ask to see it, and don’t copy it. Don’t reply to the person who posted it."],
+  talk: ["Why might someone post another person’s address when they’re angry?", "What would help someone choose an adult to tell? You can keep your own choice to yourself.", "Adult: if your teen says this has happened, stop the practice. Say “thank you for telling me, this isn’t your fault. Are you in danger right now?” If anyone is in immediate danger or someone is threatening violence, call 999 now. If not, help them call 101 and report the post. Don’t ask your teen to show you, and don’t pass it on. If the police want a copy, ask them how to keep it. Never copy a private or sexual picture or video. Don’t reply to the person who posted it."],
 }];

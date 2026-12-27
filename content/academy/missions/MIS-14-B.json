@@ -205,7 +205,7 @@
     },
     {
       "id": "step-2",
-      "instruction": "For each thing you chose, what does the example tell you, and what doesn’t it tell you? You could look at past chats, saved memories, custom instructions, saved files, connected apps, shared links, and whether chats are used for training. The example doesn’t give the training choice, so that one is ‘unknown’.",
+      "instruction": "Choose two things from the example. For each one, what does the example tell you, and what doesn’t it tell you? You could look at past chats, saved memories, custom instructions, saved files, connected apps, shared links, and whether chats are used for training. The example doesn’t give the training choice, so that one is ‘unknown’.",
       "alternative": "Take one at a time. You can leave any of them as ‘unknown’."
     },
     {

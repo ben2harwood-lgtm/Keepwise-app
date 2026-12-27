@@ -134,7 +134,7 @@ export const AGES_8_10: Activity[] = [{
     "You don’t need to open a real account, make a list or say a password. If someone keeps asking for yours, tell a different grown-up you trust, like a teacher.",
     "Agree one if-then: “If anyone asks for my password, then I say no and tell a grown-up I trust.”",
   ] },
-  talk: ["What makes it hard to say no to a friend?", "What could you say if a friend keeps asking?", "Grown-up: if they would tell a friend, say “You want to be kind. How could you help without the password?” If they have shared one, say “Thank you for telling me. You did the right thing.” Stop the lesson and help them change it now, in the game’s own app or website. Change it anywhere else they use the same one. They don’t need to say it out loud. If someone you’re afraid of may be watching the account, get advice first, from a device they can’t check."],
+  talk: ["What makes it hard to say no to a friend?", "What could you say if a friend keeps asking?", "Grown-up: if they would tell a friend, say “You want to be kind. How could you help without the password?” If they have shared one, say “Thank you for telling me. You did the right thing.” Stop the lesson. If someone you’re afraid of may be watching the account, get advice first, from a device they can’t check. Otherwise, help them change the password now, in the game’s own app or website. Change it anywhere else they use the same one. They don’t need to say it out loud."],
 }, {
   id: "when-the-video-wont-stop", title: "When the video won’t stop", pillar: "grow", minutes: 10,
   summary: "After this, you can pick a point to stop before you watch. You can stop when you get there, even if a new video starts.",
@@ -142,7 +142,7 @@ export const AGES_8_10: Activity[] = [{
     { kind: "choice", title: "One more?", lead: "You and your grown-up agreed two videos. In the second one, a hamster wins a tiny race. It ends. Then a third one starts by itself: “Hamster versus Robot”. What do you do?", options: [
       no("Watch it, because it started by itself", "Hamster versus Robot does sound good. But who chose it, you or the app? What did you agree before you sat down?"),
       ok("Pause it, and stop at two like you agreed", "Yes. You chose, not the app. The hamster and the robot can wait for another day."),
-      hmm("Ask your grown-up if you can have one more", "Asking is fair, and sometimes the answer is yes. The video is playing while you ask, though. What could you press first?"),
+      ok("Pause it, and ask your grown-up if you can have one more", "Yes. Asking is always fine. You paused it first, so you’re choosing, not the app. The answer might be yes or no."),
     ] },
     { kind: "read", title: "What you just did", body: [
       "Some apps start the next video by themselves. That’s called autoplay. It can make it hard to stop, and that’s not your fault.",
@@ -170,7 +170,7 @@ export const AGES_8_10: Activity[] = [{
   mission: { title: "Agree your stopping point", steps: [
     "Pick a grown-up to do this with, and pick a day this week.",
     "On that day, practise with the hamster story. Your two videos are over and a third one starts. What would you do? Say it, point to it or think it.",
-    "If you’d like to check a real app, the person whose account it is looks in the settings by themselves. If the switch says “Autoplay”, turn it off. If it says “Disable autoplay”, turn that on. If you can’t find one, use a timer, or something else you can see, hear or feel.",
+    "If you’d like to check a real app, the grown-up who looks after the account looks in the settings by themselves. If the switch says “Autoplay”, turn it off. If it says “Disable autoplay”, turn that on. If you can’t find one, use a timer, or something else you can see, hear or feel.",
     "Choose your stopping point for next time. Say it, draw it or write it down.",
     "Try it once. If it didn’t work, pick a new stopping point together.",
     "Agree one if-then: “If a new video starts by itself, then I pause it and stop.”",
@@ -188,7 +188,7 @@ export const AGES_8_10: Activity[] = [{
     { kind: "read", title: "What you just did", body: [
       "You did two things. You stopped replying, and you told a grown-up you trust.",
       "The rule: if chat turns unkind, stop replying and tell a grown-up you trust. You don’t have to save anything. Just say what happened.",
-      "Is this happening to you now? Tell someone now. You don’t have to finish the lesson.",
+      "Is this happening to you now? Tell a grown-up you trust now. You don’t have to finish the lesson.",
       "If that grown-up doesn’t help, or you’re afraid of them, tell a different one you trust, like a teacher.",
       "Friends can tease for fun. The clue is how the person feels. If it hurts, or they say stop, it isn’t a joke any more.",
     ] },
@@ -214,11 +214,11 @@ export const AGES_8_10: Activity[] = [{
     "Is someone being unkind to you now? Tell a grown-up you trust now. Don’t wait for this mission.",
     "Pick a grown-up to do this with, and pick a day this week.",
     "Think of two grown-ups you trust. One could be somewhere else, like school. You can keep their names to yourself.",
-    "Talk about the made-up block game. Muting means you stop seeing or hearing a player. Blocking stops them contacting you. When could you use them? You don’t need to open a real game. If the grown-up would like to look, they can read the game’s own help page by themselves first.",
+    "Talk about the made-up block game. In many games, muting turns off a player’s chat or voice for you. Blocking usually stops that account sending you messages. When could you use them? You don’t need to open a real game. If the grown-up would like to look, they can read the game’s own help page by themselves first.",
     "Think of one kind thing to say to a friend who is sad about a game. You can say it, or just think it.",
     "Agree one if-then: “If someone is unkind in a game, then I stop replying and tell a grown-up I trust.”",
   ], link: { href: "/guides/cyberbullying", label: "For grown-ups: read the cyberbullying guide" } },
-  talk: ["When is teasing fun? When does it stop being fun?", "What would you want a friend to say to you?", "Grown-up: if they say they would be mean back, say “I can see why. What could you do that ends it?” If they tell you they were unkind, say “Thank you for telling me. Let’s work out how to put it right.” Don’t ask who started it. If they get upset, or something real comes up, stop and listen now. If anyone is in immediate danger or someone is threatening violence, call 999 now. Call the police on 101 now if your child has been hurt, if there are other threats, or if frightening or harassing messages keep coming. You can help them block or report the player. They don’t have to show you the messages."],
+  talk: ["When is teasing fun? When does it stop being fun?", "What would you want a friend to say to you?", "Grown-up: if they say they would be mean back, say “I can see why. What could you do that ends it?” If they tell you they were unkind, say “Thank you for telling me. Let’s work out how to put it right.” Don’t ask who started it. If they get upset, or something real comes up, stop and listen now. If anyone is in immediate danger or someone is threatening violence, call 999 now. Call the police on 101 now if your child has been hurt, if there are other threats, or if frightening or harassing messages keep coming. Call them too if your child is targeted because of their race, religion, disability, sexuality or being transgender, if someone is pushing them for money, pictures or a meeting, or if you suspect abuse. You can help them block or report the player. They don’t have to show you the messages."],
 }, {
   id: "what-game-coins-cost", title: "What game coins really cost", pillar: "setup", minutes: 11,
   summary: "After this, you can turn game coins into pounds and count what’s left over. Then you can choose with a grown-up if it’s worth it.",
@@ -258,5 +258,5 @@ export const AGES_8_10: Activity[] = [{
     "Would it be worth it to you? “No” is a fine answer. If you’d both like to, agree how much you can spend in games each month. It can be nothing.",
     "Agree one if-then: “If I want something in a game, then I say it in pounds and ask before I tap.”",
   ], link: { href: "/guides/roblox-chat-and-spending", label: "Open the Roblox chat and spending guide" } },
-  talk: ["What might make something in a game worth buying, or worth leaving?", "What else could you do with £10?", "Grown-up: if a sum goes wrong, say “Good try. How many bags would we need?” Use real coins or bits of pasta to count. If they have spent money before, say “Thank you for telling me. You did the right thing.” Stop there. Check what was bought by yourself, in the official app or website. If money or bank details may be at risk, whoever the account belongs to should call the bank now, using the number on their card. If something was bought by mistake, look for the app store’s own refund page. Stop if it feels like a maths test."],
+  talk: ["What might make something in a game worth buying, or worth leaving?", "What else could you do with £10?", "Grown-up: if a sum goes wrong, say “Good try. How many bags would we need?” Use real coins or bits of pasta to count. If they have spent money before, say “Thank you for telling me. You did the right thing.” Stop there. By yourself, check what was bought, in the official app or website. If money or bank details may be at risk, whoever the account belongs to should call the bank now, using the number on their card. If something was bought by mistake, look for the app store’s own refund page. Stop if it feels like a maths test."],
 }];
