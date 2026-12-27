@@ -24,6 +24,7 @@ import { LibraryLocked } from "../components/LibraryLocked";
 import { renewalNotice } from "../components/RenewalNotice";
 import { isLaunchPath } from "../lib/launch";
 import { salesOpen } from "../lib/sales-open";
+import { claimSignedOff } from "../lib/trust/claims";
 import EmailsPage from "../app/library/emails/page";
 import PlanPage from "../app/plan/page";
 
@@ -94,14 +95,17 @@ describe.each([["closed", "", false], ["open", "off", true]])("with sales built 
   });
   it("your emails lists purchase emails when buying is open, and always for a buyer", async () => {
     const render = async () => renderToStaticMarkup(await EmailsPage({}));
-    expect((await render()).includes("A confirmation straight after you buy")).toBe(open);
+    expect((await render()).includes("Monthly memberships only.")).toBe(open);
     request.purchase.mockResolvedValue({ invoice: "in_1" });
     const buyer = await render();
-    expect(buyer).toContain("A confirmation straight after you buy");
+    expect(buyer).toContain("Monthly memberships only.");
+    expect(buyer.includes("A confirmation of your household membership purchase")).toBe(claimSignedOff("CLM-400-017"));
+    expect(buyer.includes("A refund request can be acknowledged before the money is returned.")).toBe(claimSignedOff("CLM-400-018"));
     expect(buyer).not.toContain("Nothing here is being bought");
   });
   it("the terms and privacy notice say membership is on sale only when it is", async () => {
     request.session.mockResolvedValue({ status: "absent", user: null });
+    if (open) { request.host = "keepwise.test"; vi.stubEnv("APP_URL", "https://keepwise.test"); } // Test keys never sell on the live address.
     vi.resetModules(); // The seller's details are read when the file loads.
     const { noticeDetails } = await import("../lib/legal");
     const { default: TermsPage } = await import("../app/terms/page");

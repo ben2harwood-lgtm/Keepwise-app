@@ -4,6 +4,7 @@ import { getAdultSession } from "../../../../lib/auth/session";
 import { AUTH_HEADERS, readAuthForm, sameOriginPost } from "../../../../lib/auth/policy";
 import { getDb } from "../../../../lib/db";
 import { stripeConfig } from "../../../../lib/billing/fulfilment";
+import { paymentsAvailable, requestHost } from "../../../../lib/billing/available";
 import { requestCancellation, withRenewalClaim } from "../../../../lib/notices/acknowledgement";
 import { failedRenewalPage, memberSubscription, pastMemberships, setRenewal } from "../../../../lib/billing/membership-account";
 import { upgradeToPlus } from "../../../../lib/billing/upgrade";
@@ -15,6 +16,7 @@ export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 /** These start, restart or settle a charge. */
 const CHARGES = ["upgrade", "resume", "pay"];
+const PAYMENTS = ["upgrade", "pay"];
 const back = (result: string) => new Response(null, { status: 303, headers: { ...AUTH_HEADERS, Location: `/account?result=${result}` } });
 export async function POST(request: Request): Promise<Response> {
   const notifiedAt = new Date();
@@ -25,8 +27,10 @@ export async function POST(request: Request): Promise<Response> {
   if ((CHARGES.includes(action)) && isStoreApp(request.headers.get("user-agent"))) {
     return new Response("Please use the KeepWise website to make this change.", { status: 403, headers: AUTH_HEADERS });
   }
-  // Members, no checkout (r0m) or the quiet opening: nothing may start or restart a charge. Cancelling and refunds stay open.
-  if ((CHARGES.includes(action)) && (isMembersNoCheckout() || holdingOn(request.headers.get("host")))) return new Response("Not found", { status: 404, headers: AUTH_HEADERS });
+  // Members, no checkout (r0m) or the quiet opening: nothing may start or restart a charge. Paying also needs payments to
+  // be open here (lib/billing/available.ts). Cancelling and refunds stay open.
+  if ((CHARGES.includes(action)) && (isMembersNoCheckout() || holdingOn(request.headers.get("host")) ||
+      (PAYMENTS.includes(action) && !paymentsAvailable(requestHost(request))))) return new Response("Not found", { status: 404, headers: AUTH_HEADERS });
   const keys = [...form.keys()];
   const shapeOk = form.getAll("action").length === 1 && (["cancel", "resume", "end-now", "pay"].includes(action)
     ? keys.length === 1

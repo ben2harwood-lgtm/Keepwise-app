@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { companyDisclosure } from "./helpers/company";
 import { configureTestSales } from "./setup/legal-sales";
 
+vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
 vi.mock("../lib/auth/session", () => ({
   getAdultSession: async () => ({ status: "authenticated", user: { id: "adult" } }),
 }));

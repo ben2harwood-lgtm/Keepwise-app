@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { stubSender } from "./helpers/sender-env";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { checkoutConfig, prepareCheckout, databaseCheckoutIo, startNowWording, checkoutOpenNow, checkoutSessionExpiry, START_NOW_DECEMBER, START_NOW_JANUARY, type CheckoutIo, type CheckoutIntent } from "../lib/checkout";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -137,6 +138,7 @@ function nativeFixture() {
   return { intent, row, price, session, item, actions, fetcher, rpc, db, legacy };
 }
 function nativeEnv() {
+  stubSender();
   vi.stubEnv("BILLING_MODE", "test");
   vi.stubEnv("APP_URL", "https://keepwise.test"); vi.stubEnv("STRIPE_SECRET_KEY", "sk_test_fixture");
   vi.stubEnv("STRIPE_PRICE_SYSTEM", "price_system"); vi.stubEnv("STRIPE_WEBHOOK_SECRET", "whsec_" + "f".repeat(40)); vi.stubEnv("NODE_ENV", "test");

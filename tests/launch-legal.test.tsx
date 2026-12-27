@@ -7,6 +7,8 @@ import { SiteHeader } from "../components/SiteHeader";
 import { companyDisclosure } from "./helpers/company";
 import { configureTestSales } from "./setup/legal-sales";
 // Describes the legal pages as they will be once the sharing pull request lifts the hold (lib/sync/held.ts).
+import { stubSender } from "./helpers/sender-env";
+vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
 vi.mock("../lib/sync/held", () => ({ sharingHeld: () => false }));
 
 const verified = vi.hoisted(() => ({ value: true }));
@@ -404,13 +406,13 @@ describe("launch legal settings and copy", () => {
 
   it("defaults to England and Wales and Cloudflare, uses generic names for the other providers, and omits optional VAT without blocking readiness", async () => {
     fixture();
-    vi.stubEnv("NEXT_PUBLIC_REGISTERED_IN", undefined);
+    vi.stubEnv("NEXT_PUBLIC_REGISTERED_IN", undefined); vi.stubEnv("NEXT_PUBLIC_COMPANY_NUMBER", "01234567");
     for (const key of ["NEXT_PUBLIC_VAT_LINE", "NEXT_PUBLIC_HOSTING_PROVIDER", "NEXT_PUBLIC_DATA_PROVIDER", "NEXT_PUBLIC_EMAIL_SENDER"]) vi.stubEnv(key, "");
     const { legal, canSell } = await import("../lib/legal");
     expect(canSell()).toBe(true); expect(legal.vatLine).toBe("");
     const Page = (await import("../app/privacy/page")).default;
     const html = text(renderToStaticMarkup(await Page()));
-    expect(html).toContain("registered in England and Wales under company number TEST0001");
+    expect(html).toContain("registered in England and Wales under company number 01234567");
     expect(html).not.toContain("VAT");
     for (const name of ["Cloudflare", "our database and sign-in provider", "our email sender"]) expect(html).toContain(name);
     expect(html).not.toMatch(/visits|counted|TO CONFIRM|\[Confirm/);
@@ -450,7 +452,7 @@ describe("launch legal settings and copy", () => {
   async function checkout() {
     // Keep the seller checks independent of the New Year's Eve checkout pause.
     vi.useFakeTimers({ now: Date.parse("2026-12-13T12:00:00Z"), toFake: ["Date"] });
-    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("NODE_ENV", "production"); vi.stubEnv("APP_URL", "https://keepwise.test"); stubSender();
     account.session.mockResolvedValue({ status: "authenticated", user: { id: "adult", email: "adult@example.test" } });
     const Page = (await import("../app/checkout/[tier]/page")).default;
     return renderToStaticMarkup(await Page({ params: Promise.resolve({ tier: "system" }) }));

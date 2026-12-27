@@ -10,6 +10,7 @@ import { unsubscribeQuery } from "../../../lib/notices/tokens";
 import { latestPurchaseCopyFor } from "../../../lib/notices/waiting";
 import { ConfirmationDownload } from "../../../components/notices/ConfirmationGate";
 import { salesOpen } from "../../../lib/sales-open";
+import { claimSignedOff } from "../../../lib/trust/claims";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Your emails" };
 
@@ -46,11 +47,11 @@ export default async function EmailsPage(props: { searchParams?: Promise<{ resul
       <h2>Emails we always send</h2>
       <ul>
         <li>Sign-in codes, when you ask for one.</li>
-        <li>A confirmation straight after you buy a membership for your household, with your 14 days to cancel and how to do it.</li>
+        {claimSignedOff("CLM-400-017") && <li>A confirmation of your household membership purchase, explaining your 14 days to cancel and how to do it.</li>}
         <li>{YEARLY_REMINDERS}</li>
         <li>Monthly memberships only. {MONTHLY_REMINDERS}</li>
         <li>A note on the day your membership renews, saying you have 14 days to cancel and get that payment back.</li>
-        <li>A record when you cancel your membership or ask for a refund of it.</li>
+        {claimSignedOff("CLM-400-018") && <li>A record of your cancellation or refund request once we receive it. A refund request can be acknowledged before the money is returned.</li>}
       </ul>
       {purchase && <ConfirmationDownload invoice={purchase.invoice} />}
       <p>We always send the renewal emails, so they can’t be turned off while your membership renews. For memberships bought from 1 January 2027 the law requires the reminders too, and for yearly memberships the renewal note. <a href="/account">Cancel or manage your membership</a>.</p>

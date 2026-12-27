@@ -24,7 +24,7 @@ Send each answer to the Keepwise coordinator chat. Words in quotes are ready to 
 2. **Seller details.** Set the limited company's full name (`NEXT_PUBLIC_LEGAL_NAME`), registration number
    (`NEXT_PUBLIC_COMPANY_NUMBER`), registered office (`NEXT_PUBLIC_REGISTERED_OFFICE`) and trading address
    (`NEXT_PUBLIC_LEGAL_ADDRESS`) in the Cloudflare build settings. Supply both addresses even if they match.
-   Check `NEXT_PUBLIC_REGISTERED_IN` (defaults to England and Wales). Set `NEXT_PUBLIC_SUPPORT_EMAIL=hello@keepwise.uk`.
+   Check `NEXT_PUBLIC_REGISTERED_IN` (defaults to England and Wales for a company number with no letters). Set `NEXT_PUBLIC_SUPPORT_EMAIL=hello@keepwise.uk`.
    Ben is the sole support owner, with no deputy yet. Before paid sales, publish staffed hours and time
    [the five support cases](SUBSCRIPTIONS.md#support-staffed-hours-and-a-demonstrated-deputy-handover) with Ben alone.
    Keep sales within what Ben can support.

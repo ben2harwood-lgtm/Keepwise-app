@@ -17,6 +17,7 @@ import { addPendingClaims } from "./setup/pending-claims";
 import { lintText } from "../lib/content-lint.mjs";
 
 const registration = vi.hoisted(() => ({ icoRef: undefined as string | undefined }));
+vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
 vi.mock("../lib/company", () => ({ company: registration }));
 vi.mock("../lib/access", async original => ({
   ...await original<typeof import("../lib/access")>(), getCurrentUser: vi.fn(async () => null),

@@ -21,7 +21,7 @@ vi.mock("next/headers", () => ({
 vi.mock("next/cache", () => ({ unstable_noStore: () => {} }));
 // KW-A9: the checkout route now refuses without seller details. Made-up details, set before the app loads.
 vi.hoisted(() => Object.assign(process.env, { NEXT_PUBLIC_LEGAL_NAME: "Made-up Seller Ltd",
-  NEXT_PUBLIC_COMPANY_NUMBER: "TEST0002", NEXT_PUBLIC_REGISTERED_OFFICE: "2 Made-up Street, Nowhere",
+  NEXT_PUBLIC_COMPANY_NUMBER: "TEST0002", NEXT_PUBLIC_REGISTERED_IN: "England and Wales", NEXT_PUBLIC_REGISTERED_OFFICE: "2 Made-up Street, Nowhere",
   NEXT_PUBLIC_LEGAL_ADDRESS: "1 Made-up Street, Nowhere", NEXT_PUBLIC_SUPPORT_EMAIL: "help@example.test" }));
 
 import { startStack } from "../scripts/local-stack/stack.mjs";
@@ -627,9 +627,10 @@ describe("KW-A8B synthetic provider through the app routes and local API", () =>
       if (route === "/v1/invoice_payments") return Response.json(invoice.payments);
       throw Error("unexpected synthetic provider request");
     });
-    const checkout = () => checkoutPost(new Request(`${APP}/api/billing/checkout`, { method: "POST",
-      headers: { origin: APP, "content-type": "application/x-www-form-urlencoded" }, body: `tier=system&start_now=${startNowWording().version}` }));
+    const checkout = () => { stubSender(); return checkoutPost(new Request(`${APP}/api/billing/checkout`, { method: "POST",
+      headers: { origin: APP, "content-type": "application/x-www-form-urlencoded" }, body: `tier=system&start_now=${startNowWording().version}` })); };
     const webhook = (id: string, type: string, object: unknown) => {
+      vi.stubEnv("NOTICES_SENDER", ""); // Checkout needs a sender. This test is not about the emails that follow.
       const timestamp = Math.floor(Date.now() / 1000);
       const body = JSON.stringify({ object: "event", id, type, livemode: false, created: now, data: { object } });
       const signature = createHmac("sha256", secret).update(`${timestamp}.${body}`).digest("hex");
@@ -724,7 +725,7 @@ describe("KW-A8C abandoned checkout at today's price through the app route", () 
       headers: { origin: APP, "content-type": "application/x-www-form-urlencoded" }, body: `tier=system&start_now=${startNowWording().version}` }));
     const rows = async () => (await stack.sql("select id,session_id,retired_at from billing_intents where user_id=$1 order by created_at", [adult.id])).rows;
     try {
-      vi.stubEnv("BILLING_MODE", "test"); vi.stubEnv("STRIPE_SECRET_KEY", "sk_test_fixture");
+      stubSender(); vi.stubEnv("BILLING_MODE", "test"); vi.stubEnv("STRIPE_SECRET_KEY", "sk_test_fixture");
       vi.stubEnv("STRIPE_WEBHOOK_SECRET", "whsec_" + "f".repeat(40)); vi.stubEnv("STRIPE_PRICE_SYSTEM", price.id);
       vi.stubGlobal("fetch", fetcher);
       expect((await checkout()).status).toBe(303);
@@ -844,7 +845,7 @@ describe("KW-A8D membership expiry and renewal on real PostgreSQL", () => {
         headers: { origin: APP, "content-type": "application/x-www-form-urlencoded" }, body: `tier=stay-current&start_now=${startNowWording().version}` }));
       const rows = async () => (await stack.sql("select id,session_id,retired_at from billing_intents where user_id=$1 and tier='stay-current' order by created_at", [adult.id])).rows;
       try {
-        vi.stubEnv("BILLING_MODE", "test"); vi.stubEnv("STRIPE_SECRET_KEY", "sk_test_fixture");
+        stubSender(); vi.stubEnv("BILLING_MODE", "test"); vi.stubEnv("STRIPE_SECRET_KEY", "sk_test_fixture");
         vi.stubEnv("STRIPE_WEBHOOK_SECRET", "whsec_" + "f".repeat(40)); vi.stubEnv("STRIPE_PRICE_SYSTEM", price.id);
         if (days) vi.stubEnv("MEMBERSHIP_ACCESS_DAYS", days); else vi.stubEnv("STRIPE_PRICE_MEMBERSHIP", price.id);
         vi.stubGlobal("fetch", fetcher);
@@ -1160,6 +1161,7 @@ describe("KW-ERASE atomic account erasure", () => {
 import { renewalRehearsal, rehearsalCheckout } from "../scripts/local-stack/renewal-rehearsal.mjs";
 import { resolveAdultSession } from "../lib/auth/session";
 import { accessOpen, renewalOpen } from "../lib/membership";
+import { stubSender } from "../tests/helpers/sender-env";
 
 it("synthetic purchase-expiry-renewal journey through the existing checkout and access reader", async () => {
   let session: string;

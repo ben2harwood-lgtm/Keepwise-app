@@ -104,7 +104,7 @@ describe("yearly re-check email", () => {
   it("the one-click page names it", () => {
     const page = readFileSync("app/emails/unsubscribe/page.tsx", "utf8");
     expect(page).toContain('recheck: "yearly re-check reminders"');
-    expect(page).toContain('"done-recheck"');
+    expect(page).toContain('recheck: "Done. You won’t get yearly re-check reminders any more."');
   });
 });
 

@@ -105,7 +105,7 @@ The email must link to that address with two things added, exactly:
 | `NEXT_PUBLIC_SUPPORT_EMAIL` | Set to `hello@keepwise.uk` at build time. The public R1 deletion page uses `brand.supportEmail`, which falls back to this inbox. Seller readiness checks the explicit setting separately. Checkout stays closed if the address is missing, blank, padded with whitespace or a placeholder such as `hello@example.com`. |
 | `NEXT_PUBLIC_LEGAL_NAME` | Full registered name of the limited company. Missing required seller settings keep the legal pages in draft and checkout closed. |
 | `NEXT_PUBLIC_COMPANY_NUMBER` | Required company registration number, including any leading zeros. |
-| `NEXT_PUBLIC_REGISTERED_IN` | Place of registration. Defaults to England and Wales. |
+| `NEXT_PUBLIC_REGISTERED_IN` | Place of registration. Defaults to England and Wales only for a company number with no letters. Any other company must set it, or checkout stays closed. |
 | `NEXT_PUBLIC_REGISTERED_OFFICE` | Required registered office address, even when the trading address is the same. |
 | `NEXT_PUBLIC_LEGAL_ADDRESS` | Required trading address for correspondence and cancellations. |
 | `NEXT_PUBLIC_ICO_NUMBER` | ICO registration number in the company's name. The privacy notice stays in draft without it. |

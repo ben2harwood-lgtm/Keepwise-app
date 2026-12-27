@@ -4,27 +4,27 @@ import { salesOpen } from "./sales-open";
 import { validEmail } from "./auth/policy";
 import { getCurrentUser } from "./access";
 import { accountPurchases } from "./billing/account";
-import { stripeConfig } from "./billing/fulfilment";
 import { hasSubscription } from "./billing/membership-account";
-import { checkoutOpenNow, liveCheckoutAllowed } from "./checkout";
+import { checkoutOpenNow } from "./checkout";
 import { getDb } from "./db";
-import { senderSettings } from "./notices/provider";
 import { PRIVACY_VERIFICATION, VERIFIED_HOST, verificationComplete } from "./privacy-verification";
 import { syncLive as sharingLive, syncDisclosed } from "./sync/switch";
 
 const detail = (value: string | undefined) => value?.trim() || "to be confirmed";
+/** Companies House numbers with no letters are for England and Wales. Any other company must name its own place. */
+const registrationPlace = (number: string | undefined) => /^\d{6,8}$/.test(number?.trim() ?? "") ? "England and Wales" : undefined;
 function supportAddress(address?: string) {
   return validEmail(address) && !/@example\.com$/i.test(address) ? address : undefined;
 }
 export const legal = {
   name: detail(process.env.NEXT_PUBLIC_LEGAL_NAME),
   companyNumber: detail(process.env.NEXT_PUBLIC_COMPANY_NUMBER),
-  registeredIn: process.env.NEXT_PUBLIC_REGISTERED_IN?.trim() || "England and Wales",
+  registeredIn: detail(process.env.NEXT_PUBLIC_REGISTERED_IN?.trim() || registrationPlace(process.env.NEXT_PUBLIC_COMPANY_NUMBER)),
   registeredOffice: detail(process.env.NEXT_PUBLIC_REGISTERED_OFFICE),
   address: detail(process.env.NEXT_PUBLIC_LEGAL_ADDRESS),
   // The ICO registration must be in the selling company's name.
   icoNumber: detail(process.env.NEXT_PUBLIC_ICO_NUMBER),
-  vatLine: process.env.NEXT_PUBLIC_VAT_LINE?.trim() || "",
+  vatLine: /to be confirmed|\btbc\b/i.test(process.env.NEXT_PUBLIC_VAT_LINE ?? "") ? "" : process.env.NEXT_PUBLIC_VAT_LINE?.trim() || "",
   supportEmail: detail(supportAddress(process.env.NEXT_PUBLIC_SUPPORT_EMAIL)),
   // Ben chose Cloudflare (wrangler.jsonc); the setting stays as an override.
   hostingProvider: process.env.NEXT_PUBLIC_HOSTING_PROVIDER?.trim() || VERIFIED_HOST,
@@ -75,9 +75,10 @@ async function hasMembershipOrPurchase() {
 export async function noticeDetails() {
   const accounts = !isPreviewSite() && !!servedPath("/account");
   const membershipProposed = accounts && !!servedPath("/checkout/system");
+  // Loaded here because that file needs canSell from this one.
+  const { paymentsHere } = await import("./billing/available");
   // stripeConfig checks the system price too. The local billing adapter and file outbox never open sales.
-  const billing = membershipProposed && canSell() ? stripeConfig() : null;
-  const selling = await salesOpen() && !!billing && liveCheckoutAllowed(billing.mode) && checkoutOpenNow() && senderSettings()?.kind === "resend";
+  const selling = membershipProposed && await salesOpen() && checkoutOpenNow() && !!(await paymentsHere());
   // This server-side override cannot open checkout.
   const email = supportAddress(process.env.SUPPORT_EMAIL?.trim()) ?? supportAddress(legal.supportEmail) ?? null;
   return {

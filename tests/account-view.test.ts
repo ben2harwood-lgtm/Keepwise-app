@@ -1,4 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import * as legalChecks from "../lib/legal";
+import { stubSender } from "./helpers/sender-env";
 import { renderToStaticMarkup } from "react-dom/server";
 import { companyDisclosure, stubCompany } from "./helpers/company";
 import { hasLibraryAccess, type AccessUser } from "../lib/access";
@@ -51,6 +53,12 @@ function signIn(user: AccessUser) {
   vi.mocked(getAdultSession).mockResolvedValue({ status: "authenticated", user, expiresAt: now / 1000 + 600 });
 }
 
+/** Stripe test keys, a sender and seller details, on an address that is not the live one. */
+function openTestPayments() {
+  stubSender(); vi.spyOn(legalChecks, "canSell").mockReturnValue(true);
+  for (const [key, value] of Object.entries({ APP_URL: "https://keepwise.test", BILLING_MODE: "test", STRIPE_SECRET_KEY: "sk_test_fixture",
+    STRIPE_PRICE_SYSTEM: "price_year", STRIPE_WEBHOOK_SECRET: `whsec_${"f".repeat(40)}` })) vi.stubEnv(key, value);
+}
 beforeEach(() => {
   vi.useFakeTimers({ now, toFake: ["Date"] });
   vi.stubEnv("LAUNCH_ALL", "0");
@@ -1023,6 +1031,12 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     expect(membershipState(member, sub({ status: "past_due", cancelAtPeriodEnd, payments: [] })))
       .toMatchObject({ kind: "past_due", control: { value: cancelAtPeriodEnd ? "resume" : "cancel" } });
     vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ status: "past_due", cancelAtPeriodEnd }));
+    // With payments closed there is nothing to pay with, and ending or cancelling stays open.
+    const closed = await account();
+    expect(closed).not.toContain('value="pay"'); expect(closed).toContain('value="end-now"');
+    expect(closed.includes("Payments are currently closed.")).toBe(claimSignedOff("CLM-400-081"));
+    openTestPayments();
+    vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ status: "past_due", cancelAtPeriodEnd }));
     const html = await account();
     expect(html).toContain("Your renewal payment failed.");
     expect(html).toContain('name="action" value="end-now"');
@@ -1050,12 +1064,15 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     const line = "We have requested your refund. Refunds usually take";
     // Until the register has Ben's approval, the general line stands in for the new one.
     expect(html.includes(line)).toBe(claimSignedOff("CLM-400-006"));
-    expect(html.includes("We could not confirm this yet")).toBe(!claimSignedOff("CLM-400-006"));
+    expect(html.includes("data-unconfirmed")).toBe(!claimSignedOff("CLM-400-006"));
   });
   it("does not confirm an end just because the URL says so", async () => {
     vi.mocked(memberSubscription).mockResolvedValueOnce(sub());
     const html = renderToStaticMarkup(await AccountPage({ searchParams: Promise.resolve({ result: "ended" }) }));
-    expect(html).toContain("We could not confirm this yet");
+    expect(html).toContain("data-unconfirmed");
+    // While the words wait for approval, the support address still shows.
+    expect(html.includes("this message doesn’t confirm that we received your request.")).toBe(claimSignedOff("CLM-400-014"));
+    expect(html.split("data-unconfirmed")[1].split("</p>")[0]).toContain('href="mailto:');
     expect(html).not.toContain("Nothing more will be taken");
   });
   it("after cancelling, offers undo and no cancel; after 14 days there is no refund button", async () => {
