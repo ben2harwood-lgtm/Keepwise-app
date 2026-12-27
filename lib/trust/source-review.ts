@@ -48,6 +48,8 @@ export interface SourceReview {
   steps: number;
   /** Each step's "Says" cell. confirmedCheck requires every one to appear word for word in the guide. */
   says: string[];
+  /** Each step's Source link. confirmedCheck requires every one to be among the guide's own source links. */
+  sources: string[];
 }
 
 /**
@@ -70,8 +72,8 @@ const PASSED = /^PASS(?: after corrections)?\.?$/;
 const AI_REVIEWER = /^AI model \(Claude [A-Za-z]+ \d+(?:\.\d+)?\), reading official (?:help )?pages(?: and legislation)? through a web reader\.?$/;
 const TITLE = /^# Source review: [a-z0-9-]+$/;
 const STEP = /^\d+[a-z]?$/;
-/** The Source cell is one https link, bare or as [title](https://…), and nothing else (review of 8f37d599). */
-const SOURCE = /^(?:https:\/\/\S+|\[[^\]]+\]\(https:\/\/[^\s)]+\))$/;
+/** The Source cell is one bare https link and nothing else; it must be one of the guide's own source links. */
+const SOURCE = /^https:\/\/\S+$/;
 /** The Says cell quotes the guide: no brackets, semicolons or colons to hang a qualification on. */
 const SAYS_BANNED = /[();:]/;
 const ROW = /^\|.*\|$/;
@@ -92,6 +94,7 @@ export function parseReview(markdown: string): SourceReview {
   let titled = false;
   let tables = 0;
   const says: string[] = [];
+  const sources: string[] = [];
 
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
@@ -141,6 +144,7 @@ export function parseReview(markdown: string): SourceReview {
           !sourceOk || !quoted || SAYS_BANNED.test(quoted)) unreadable++;
         else {
           says.push(quoted);
+          if (!advice) sources.push(rawRow[source]);
           if (!advice) steps++;
         }
       }
@@ -160,7 +164,7 @@ export function parseReview(markdown: string): SourceReview {
   const reviewer = value("Reviewer");
   const fingerprint = /^sha256 ([0-9a-f]{64})$/.exec(value("Guide text") ?? "")?.[1] ?? null;
   const aiOnly = !!reviewer && AI_REVIEWER.test(reviewer);
-  return { date: date ? isoDay(date) : null, passed: PASSED.test(value("Result") ?? ""), reviewer, aiOnly, fingerprint, openSteps: unreadable, steps, says };
+  return { date: date ? isoDay(date) : null, passed: PASSED.test(value("Result") ?? ""), reviewer, aiOnly, fingerprint, openSteps: unreadable, steps, says, sources };
 }
 
 /**
@@ -171,7 +175,7 @@ export function confirmedCheck(
   slug: string,
   claimed: unknown,
   raw: string,
-  links: { consultedOn?: string }[],
+  links: { url?: string; consultedOn?: string }[],
   readReview: (slug: string) => string | null = readReviewFile,
 ): string | undefined {
   if (!validDay(claimed)) return undefined;
@@ -181,8 +185,13 @@ export function confirmedCheck(
   if (review.date !== claimed || !review.passed || !review.aiOnly || review.steps === 0 || review.openSteps > 0) return undefined;
   if (review.fingerprint !== guideFingerprint(raw)) return undefined;
   // Each step quotes the guide word for word, so the table can't describe a different or unfinished check.
+  // Quotes come from the guide's body, not its frontmatter.
   const words = (text: string) => text.replace(/\s+/g, " ");
-  if (!review.says.every((quoted) => words(raw).includes(words(quoted)))) return undefined;
+  const body = words(raw.replace(/^---\n[\s\S]*?\n---\n/, ""));
+  if (!review.says.every((quoted) => body.includes(words(quoted)))) return undefined;
+  // Every source read is one of the guide's own source links, exactly as its frontmatter lists it.
+  const urls = new Set(links.map((l) => l.url).filter(Boolean));
+  if (!review.sources.every((url) => urls.has(url))) return undefined;
   const dated = links.filter((l) => l.consultedOn);
   if (!dated.length || !dated.every((l) => l.consultedOn === claimed)) return undefined;
   return claimed;

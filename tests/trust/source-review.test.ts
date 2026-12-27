@@ -12,13 +12,13 @@ const review = (changes: Record<string, string | null> = {}, rows = "| 1 | Open 
   const head = Object.entries(fields).filter(([, v]) => v !== null).map(([k, v]) => `- ${k}: ${v}`).join("\n");
   return `# Source review: example\n\n${head}\n\n| Step | Says | Source | Result |\n|---|---|---|---|\n${rows}\n`;
 };
-const links = [{ consultedOn: "2026-12-21" }, {}];
+const links = [{ url: "https://support.example.org/help-1", consultedOn: "2026-12-21" }, { url: "https://support.example.org/help-2" }];
 const check = (md: string | null, claimed: unknown = "2026-12-21", text = raw, l = links) => confirmedCheck("example", claimed, text, l, () => md);
 
 describe("confirmed source checks", () => {
   it("accepts a passing review of this version, on the same day, with every dated source read that day", () => {
     expect(check(review())).toBe("2026-12-21");
-    expect(check(review({}, "| 1 | Open Settings | https://support.example.org/help-1 | Match. |\n| 2 | Tap Family | [Help 2](https://support.example.org/help-2) | **Corrected** |\n| 3 | Talk first | — | Advice |"))).toBe("2026-12-21");
+    expect(check(review({}, "| 1 | Open Settings | https://support.example.org/help-1 | Match. |\n| 2 | Tap Family | https://support.example.org/help-2 | **Corrected** |\n| 3 | Talk first | — | Advice |"))).toBe("2026-12-21");
     // A Notes column may be there, but a record that confirms a date carries no notes text in it.
     const notes = (note: string) => review().replace("| Step | Says | Source | Result |\n|---|---|---|---|\n| 1 | Open Settings | https://support.example.org/help-1 | Match. |",
       `| Step | Says | Source | Result | Notes |\n| :-: | --- | --- | --- | --- |\n| 1 | Open Settings | https://support.example.org/help-1 | Corrected | ${note} |`);
@@ -43,7 +43,7 @@ describe("confirmed source checks", () => {
     // Astra R21, J01-2 and J01-3.
     ["a bold open step", review({}, "| 1 | Open Settings | https://support.example.org/help-1 | **Open** |"), undefined],
     ["an open step after other words", review({}, "| 1 | Open Settings | https://support.example.org/help-1 | Unreadable. OPEN. |"), undefined],
-    ["an unverified row without outer pipes", review({}, "| 1 | Open Settings | https://support.example.org/help-1 | Match. |\n2 | Tap Family | [Help 2](https://support.example.org/help-2) | Unverified"), undefined],
+    ["an unverified row without outer pipes", review({}, "| 1 | Open Settings | https://support.example.org/help-1 | Match. |\n2 | Tap Family | https://support.example.org/help-2 | Unverified"), undefined],
     ["an unrecognised result", review({}, "| 1 | Open Settings | https://support.example.org/help-1 | See that review. |"), undefined],
     ["a review with no step rows", review({}, "").replace(/\| Step[^]*$/, ""), undefined],
     ["a blank reviewer", review({ Reviewer: "" }), undefined],
@@ -62,7 +62,7 @@ describe("confirmed source checks", () => {
   });
 
   it("refuses an open step in a second table with a :-: delimiter, and a table that isn't a step table", () => {
-    const second = "\n\n| Step | Says | Source | Result |\n| :-: | --- | --- | --- |\n| 2 | Tap Family | [Help 2](https://support.example.org/help-2) | Open |\n";
+    const second = "\n\n| Step | Says | Source | Result |\n| :-: | --- | --- | --- |\n| 2 | Tap Family | https://support.example.org/help-2 | Open |\n";
     expect(check(review() + second)).toBeUndefined();
     const unrelated = `- Date: 21 December 2026\n- Reviewer: AI model (Claude Opus 5.5), reading official pages through a web reader\n- Result: PASS\n- Guide text: sha256 ${guideFingerprint(raw)}\n\n| Source | Notes |\n|---|---|\n| https://support.example.org/help-1 | — |\n`;
     expect(check(unrelated)).toBeUndefined();
@@ -77,7 +77,7 @@ describe("confirmed source checks", () => {
   });
 
   it("refuses a step table hidden in a code block or a comment", () => {
-    const table = "| Step | Says | Source | Result |\n|---|---|---|---|\n| 2 | Tap Family | [Help 2](https://support.example.org/help-2) | Match. |";
+    const table = "| Step | Says | Source | Result |\n|---|---|---|---|\n| 2 | Tap Family | https://support.example.org/help-2 | Match. |";
     const noSteps = review().replace(/\| Step[^]*$/, "");
     for (const wrap of [`\`\`\`\n${table}\n\`\`\``, `~~~\n${table}\n~~~`, `<!--\n${table}\n-->`, table.split("\n").map((l) => `    ${l}`).join("\n")]) {
       expect(check(`${noSteps}\n${wrap}\n`), wrap).toBeUndefined();
@@ -89,7 +89,7 @@ describe("confirmed source checks", () => {
   it("refuses every other form of a field, table or qualifier", () => {
     const fp = guideFingerprint(raw);
     const head = (extra = "") => `# Source review: example\n\n- Date: 21 December 2026\n- Reviewer: AI model (Claude Opus 5.5), reading official pages through a web reader\n- Result: PASS after corrections\n- Guide text: sha256 ${fp}\n${extra}\n| Step | Says | Source | Result |\n|---|---|---|---|\n| 1 | Open Settings | https://support.example.org/help-1 | Match. |\n`;
-    expect(check(head(), "2026-12-21", raw, [{ consultedOn: "2026-12-21" }])).toBe("2026-12-21");
+    expect(check(head(), "2026-12-21", raw, links)).toBe("2026-12-21");
     const cases: [string, string][] = [
  ["numbered Result FAIL", head() + "\n1. Result: FAIL\n"],
  ["heading Result FAIL", head() + "\n## Result: FAIL\n"],
@@ -121,14 +121,14 @@ describe("confirmed source checks", () => {
  ["trailing backslash", head().replace("| 1 | Open Settings | https://support.example.org/help-1 | Match. |","| 1 | Open Settings | https://support.example.org/help-1 | Match. \\|")],
 ];
 
-    for (const [name, md] of cases) expect(check(md, "2026-12-21", raw, [{ consultedOn: "2026-12-21" }]), name).toBeUndefined();
+    for (const [name, md] of cases) expect(check(md, "2026-12-21", raw, links), name).toBeUndefined();
   });
 
   // A third review: prose, headings, notes text and step qualifiers all confirm nothing.
   it("allows only the title, the header fields, step tables and blank lines", () => {
     const T = "| Step | Says | Source | Result | Notes |\n|---|---|---|---|---|\n";
     const head = (extra = "", row = "| 1 | Open Settings | https://support.example.org/help-1 | Match. | — |") => `# Source review: example\n\n- Date: 21 December 2026\n- Reviewer: AI model (Claude Opus 5.5), reading official pages through a web reader\n- Result: PASS after corrections\n- Guide text: sha256 ${guideFingerprint(raw)}\n\n${T}${row}\n${extra}`;
-    const c = (md: string) => check(md, "2026-12-21", raw, [{ consultedOn: "2026-12-21" }]);
+    const c = (md: string) => check(md, "2026-12-21", raw, links);
     expect(c(head())).toBe("2026-12-21");
     const cases: [string, string][] = [
  ["prose human", head("\nBen also checked every step by hand.\n")],
@@ -154,9 +154,9 @@ describe("confirmed source checks", () => {
   // A fourth review: free text in the Source or Says cells, fields after the table, odd whitespace.
   it("takes only a link as the source and only the guide's own words as what it says", () => {
     const md = (row: string, extra = "") => `# Source review: example\n\n- Date: 21 December 2026\n- Reviewer: AI model (Claude Opus 5.5), reading official pages through a web reader\n- Result: PASS\n- Guide text: sha256 ${guideFingerprint(raw)}\n\n| Step | Says | Source | Result |\n|---|---|---|---|\n${row}\n${extra}`;
-    const c = (m: string) => check(m, "2026-12-21", raw, [{ consultedOn: "2026-12-21" }]);
+    const c = (m: string) => check(m, "2026-12-21", raw, links);
     expect(c(md("| 1 | Open Settings | https://support.example.org/help-1 | Match |"))).toBe("2026-12-21");
-    expect(c(md("| 1 | Open Settings | [Help](https://support.example.org/help_1) | Match |"))).toBe("2026-12-21");
+    expect(c(md("| 1 | Open Settings | [Help](https://support.example.org/help-1) | Match |"))).toBeUndefined(); // Bare links only.
     const cases: [string, string][] = [
  ["source says unread", md("| 1 | Open Settings | Page wouldn't load; Ben checked by hand | Match |")],
  ["says qualifier", md("| 1 | Open Settings (NOT CHECKED, step 4 still to do) | Help 1 | Match |")],
@@ -173,10 +173,29 @@ describe("confirmed source checks", () => {
     for (const [name, m] of cases) expect(c(m), name).toBeUndefined();
   });
 
+  // A fifth review: a link's title, a made-up address or frontmatter words can't stand in for a source or a quote.
+  it("takes only the guide's own source links, bare, and quotes only from its body", () => {
+    const md = (row: string, extra = "", hdr = "| Step | Says | Source | Result |\n|---|---|---|---|") => `# Source review: example\n\n- Date: 21 December 2026\n- Reviewer: AI model (Claude Opus 5.5), reading official pages through a web reader\n- Result: PASS\n- Guide text: sha256 ${guideFingerprint(raw)}\n\n${hdr}\n${row}\n${extra}`;
+    const c = (m: string) => check(m, "2026-12-21", raw, links);
+    expect(c(md("| 1 | Open Settings | https://support.example.org/help-1 | Match |\n| 2 | Talk first | — | Advice |"))).toBe("2026-12-21");
+    const cases: [string, string][] = [
+ ["valid bare url", md("| 1 | Open Settings | https://support.apple.com/en-gb/101593 | Match |")],
+ ["valid link", md("| 1 | Open Settings | [Apple Support](https://support.apple.com/en-gb/101593) | Match. |")],
+ ["valid + advice", md("| 1 | Open Settings | https://a.example/x | Match |\n| 2 | Example | — | Advice |")],
+ ["link title qualifier", md("| 1 | Open Settings | [Page would not load, Ben checked by hand](https://a.example/x) | Match |")],
+ ["link title FAIL", md("| 1 | Open Settings | [NOT VERIFIED - step 4 still open](https://a.example/x) | Match |")],
+ ["url text", md("| 1 | Open Settings | https://a.example/x#not-checked-by-ai | Match |")],
+ ["says from frontmatter", md("| 1 | title | https://a.example/x | Match |")],
+ ["Notes col filled", md("| 1 | Open Settings | https://a.example/x | Match | Ben checked |","","| Step | Says | Source | Result | Notes |\n|---|---|---|---|---|")],
+ ["two tables second ok", md("| 1 | Open Settings | https://a.example/x | Match |","\n| Step | Says | Source | Result |\n|---|---|---|---|\n| 2 | Open Settings | https://a.example/y | Match |\n")],
+];
+    for (const [name, m] of cases) expect(c(m), name).toBeUndefined();
+  });
+
   it("refuses an older version of the guide and a source read on another day", () => {
     expect(check(review(), "2026-12-21", raw.replace("Open Settings", "Open Settings, then Family"))).toBeUndefined();
-    expect(check(review(), "2026-12-21", raw, [{ consultedOn: "2026-12-21" }, { consultedOn: "2026-12-12" }])).toBeUndefined();
-    expect(check(review(), "2026-12-21", raw, [{}])).toBeUndefined();
+    expect(check(review(), "2026-12-21", raw, [{ url: "https://support.example.org/help-1", consultedOn: "2026-12-21" }, { url: "https://support.example.org/help-2", consultedOn: "2026-12-12" }])).toBeUndefined();
+    expect(check(review(), "2026-12-21", raw, [{ url: "https://support.example.org/help-1" }])).toBeUndefined();
   });
 
   it("reads the real records and confirms no guide yet, because none records the version it covers", () => {
