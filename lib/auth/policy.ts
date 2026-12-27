@@ -84,12 +84,26 @@ export function readSignInCode(value: unknown): string | null {
 }
 
 /**
- * Supabase can return transport and service failures, and redirects we don't follow, instead of throwing them. An answer
- * it can't read (an empty or HTML page from a redirect or an outage) has no status at all. A real refusal always has a status and a code; a complaint about our key, or a gateway's own page,
- * has no code.
+ * The sign-in service's codes that refuse the credential itself (supabase.com/docs/guides/auth/debugging/error-codes):
+ * the emailed code or link is wrong, expired or used; the token is bad or its session or user is gone.
  */
-export function isTemporaryAuthFailure(error: { status?: number; code?: string }): boolean {
-  return !error.code || error.status === undefined || error.status < 400 || error.status === 429 || error.status >= 500;
+export const CREDENTIAL_REFUSALS = new Set([
+  "otp_expired", "bad_jwt", "session_not_found", "session_expired", "user_not_found", "user_banned",
+  "refresh_token_not_found", "refresh_token_already_used",
+]);
+
+/**
+ * Supabase can return transport and service failures, and redirects we don't follow, instead of throwing them. Only a
+ * 4xx that names one of CREDENTIAL_REFUSALS is a refusal. Everything else is temporary: no status (an answer it can't
+ * read), a timeout (408), a limit (429), a fault (5xx), and a 4xx without such a code, such as a readable 401 about our
+ * key or a gateway's JSON 403, so a sign-in request is never spent on our own or the network's fault.
+ * Its client turns session_not_found (signed out on another device) into an error with that name and no code.
+ */
+export function isTemporaryAuthFailure(error: { name?: string; status?: number; code?: unknown }): boolean {
+  if (error.name === "AuthSessionMissingError") return false;
+  const refusal = error.status !== undefined && error.status >= 400 && error.status < 500 && error.status !== 408 &&
+    error.status !== 429 && typeof error.code === "string" && CREDENTIAL_REFUSALS.has(error.code);
+  return !refusal;
 }
 
 export function validEmail(value: unknown): value is string {

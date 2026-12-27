@@ -1,7 +1,7 @@
 -- Faults in sending found by the outside checks of 26 December 2026. Apply after kws_buying_fixes.sql, with the notices code
 -- that passes day_cap to kwn_claim, claimed_try to kwn_finish and calls kwn_confirmation_downloaded.
 -- Rollback: apply again the blocks named "As in" below from the files they name, after dropping the changed kwn_finish
--- and kwn_due_acks. Keep notice_renewals: it is the only record of a renewal nobody paid for.
+-- and kwn_due_acks. Then apply kwn_claim_token.sql again. Keep notice_renewals: it is the only record of a renewal nobody paid for.
 begin;
 
 alter table notice_sends drop constraint notice_sends_kind_check;
@@ -287,7 +287,9 @@ begin
 end $$;
 
 -- As in kwn_cancellation_dates.sql, but a slow run can no longer finish a claim another run has since taken. claimed_try is the
--- attempt number kwn_claim gave. Without it (rehearsals and tests) only the state is checked, as before.
+-- attempt number kwn_claim gave. It also replaces the function in kwn_claim_token.sql, which matched the claim's time and
+-- lost the record of an email accepted late. Without it (rehearsals and tests) only the state is checked, as before.
+drop function kwn_finish(uuid,text,text,timestamptz,timestamptz);
 drop function kwn_finish(uuid,text,text,timestamptz);
 create function kwn_finish(send uuid, outcome text, provider text, at timestamptz, claimed_try integer default null) returns boolean
 language plpgsql set search_path = public, pg_temp as $$

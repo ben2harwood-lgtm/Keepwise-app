@@ -68,11 +68,17 @@ These walks run under `next start` (Node), where a page can read project files a
 Worker can do neither, so the [Cloudflare bundle workflow](../../.github/workflows/cloudflare-build.yml) also runs
 [`workerd-pages.mjs`](workerd-pages.mjs) on the r1 Worker from its dry run. It opens the member pages in workerd as a
 made-up paid member, an adult with no membership and a signed-out visitor, with a stand-in for the sign-in and data
-provider. It fails on any page that errors or misses its own heading and text, on member text shown to anyone else or
-in a public file, and on a held course in the Worker. For the two non-member visitors it searches every response body, whatever the page ends as (a redirect, not
-found or an error), RSC payload included. Member text includes the opening lines of every legacy library article
-(age-band packs, playbooks, modules, conversations, the what's-changing note), both as written and as the compiled
-body stores them (JSON text runs split at markup, beside the source in `lib/content.generated.mjs`); the age-band, playbook and
+provider. It fails on any page that errors or misses its own heading and text (in the page a reader sees, not only the
+RSC payload), on member text shown to anyone else or in a public file, on held material (held courses, content/ MDX
+the build does not serve) in the Worker, a public file or a response, on a course list that differs from what
+courses.json makes available, and on a missing or empty public folder. For the two non-member visitors it searches every
+response body, whatever the page ends as (a redirect, not found or an error), RSC payload included, plus the payload a
+client navigation and a prefetch ask for; some pages must end a set way for them (the sharing page is public). Signed
+out, it also crawls every public page reachable from the home page. Member text is every prose line, table cell and
+compiled text run of every legacy library article (age-band packs, playbooks, modules, conversations, the what's-changing
+note), both as written and as the compiled body stores them (JSON text runs split at markup, beside the source in
+`lib/content.generated.mjs`), every lesson line, tool label, practice line and app guide field; a line exactly equal to
+public guide wording, or listed as public in the script, is left out. The age-band, playbook and
 conversation pages themselves are off the launch list, so only a `LAUNCH_ALL=1` build opens them. Locally, after the bundle steps in that workflow:
 `npx wrangler deploy --dry-run --outdir .wrangler/dry-run && node scripts/gate/workerd-pages.mjs`. It also checks the family dashboard's approved wording, and every member tool (`/library/x`) the build registers; an r1
 build registers none, so run it with `LAUNCH_ALL=1` on an all-routes build to cover them.

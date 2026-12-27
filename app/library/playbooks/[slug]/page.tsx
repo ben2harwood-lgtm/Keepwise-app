@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getPlaybookOrModule } from "@/lib/content";
 import { ContentArticle } from "@/components/ContentArticle";
-import { requireLibraryAccess } from "@/lib/guard";
+import { canAccessLibrary, requireLibraryAccess } from "@/lib/guard";
 
 export async function generateMetadata(props: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const params = await props.params;
-  const doc = getPlaybookOrModule(params.slug);
+  // The title is member content too: the page guard below does not cover this separate lookup.
+  const doc = (await canAccessLibrary()) ? getPlaybookOrModule(params.slug) : undefined;
   return { title: doc ? doc.title : "Playbook" };
 }
 

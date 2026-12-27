@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getPlatform } from "../../../../lib/content";
 import { ContentArticle } from "../../../../components/ContentArticle";
-import { requireLibraryAccess } from "../../../../lib/guard";
+import { canAccessLibrary, requireLibraryAccess } from "../../../../lib/guard";
 import { getAddedGuides } from "../../../../lib/member/content";
 import { MemberFrame } from "../../../../lib/member/ui";
 
@@ -12,7 +12,8 @@ export async function generateMetadata(props: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const params = await props.params;
-  const doc = getPlatform(params.slug);
+  // The title is member content too: the page guard below does not cover this separate lookup.
+  const doc = (await canAccessLibrary()) ? getPlatform(params.slug) : undefined;
   return { title: doc ? doc.title : "App guide" };
 }
 

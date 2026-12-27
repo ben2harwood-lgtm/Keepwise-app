@@ -73,12 +73,13 @@ describe("the membership timer", () => {
     expect(await tick(blip.env, new Date("2027-01-10T02:00:00Z"), { wait, fetcher })).toEqual([]);
   });
 
-  it.each([[302, "status 302"], [401, "status 401"], [500, "status 500"], [null, "no answer"]])("says so when the alert itself was not accepted (%s)", async (status, problem) => {
-    const t = env((_, body) => (body.only === "cancellations" ? 503 : 200));
-    const fetcher = vi.fn(async () => { if (status === null) throw new Error("offline to nobody@example.test"); return new Response(null, { status }); });
-    expect(await tick(t.env, new Date("2027-01-10T02:00:00Z"), { wait: async () => {}, fetcher }))
-      .toEqual([{ name: "cancellations", problem: "status 503" }, { name: "support alert", problem }]);
-  });
+  it.each([[302, "status 302"], [401, "status 401"], [500, "status 500"], [0, "no answer"]])(
+    "records a support email that Resend did not accept (%i) apart from the failed jobs (A02 J01-11)", async (status, problem) => {
+      const t = env((_path, body) => (body.only === "cancellations" ? 503 : 200)); const wait = vi.fn(async () => {});
+      const fetcher = vi.fn(async () => { if (!status) throw new TypeError("network"); return new Response("{}", { status }); });
+      expect(await tick(t.env, new Date("2027-01-10T08:00:00Z"), { wait, fetcher }))
+        .toEqual([{ name: "cancellations", problem: "status 503" }, { name: "support-alert", problem }]);
+    });
 
   it("runs deletion only with its secret, and treats its switch being off as fine", async () => {
     expect(names("2027-01-10T03:00:00Z")).not.toContain("retention");

@@ -87,6 +87,28 @@ describe("kwn_notices", () => {
     for (const u of [far, cancelled, ended, pastDue]) expect(mine(due, u)).toHaveLength(0);
   });
 
+  it("a send is finished only by the claim that took it, never by a slower earlier worker (A02 J01-10)", async () => {
+    const u = await adult(); await subscription(u, { renewsInDays: 10 });
+    const [d] = mine(await dueRenewals(), u);
+    const take = async (when: string) => (await rows<{ id: string; attempt: number }>("select * from kwn_claim($1, $2, $3, $4, 15, 23)", [u, d.kind, d.key, when]))[0];
+    const finish = async (outcome: string, provider: string | null, when: string, tried: number) =>
+      (await rows<{ ok: boolean }>("select kwn_finish($1, $2, $3, $4, $5) as ok", [first.id, outcome, provider, when, tried]))[0].ok;
+    const row = async () => (await rows<{ state: string; provider_id: string }>("select state, provider_id from notice_sends where id = $1", [first.id]))[0];
+    const first = await take(NOW.toISOString());
+    // The first worker stalls past its lease; a second takes the same send again.
+    const second = await take(at(0.03));
+    expect(second.id).toBe(first.id);
+    expect(await finish("failed", null, at(0.031), first.attempt)).toBe(false);
+    const accepted = pid("em");
+    expect(await finish("sent", accepted, at(0.032), second.attempt)).toBe(true);
+    expect(await row()).toEqual({ state: "sent", provider_id: accepted });
+    // Once finished, neither claim can finish it again.
+    for (const { attempt } of [first, second]) expect(await finish("unknown", null, at(0.033), attempt)).toBe(false);
+    expect(await row()).toEqual({ state: "sent", provider_id: accepted });
+    // One way to do this: the version that matched the claim's time (kwn_claim_token.sql) is gone.
+    expect(await rows("select 1 from pg_proc where proname = 'kwn_finish'")).toHaveLength(1);
+  });
+
   it("changes reminder exactly where the wording says: 30 to 8 days before, then the last 7", async () => {
     const kinds: Record<number, string[]> = {};
     for (const days of [31, 30, 8, 7, 1]) {
