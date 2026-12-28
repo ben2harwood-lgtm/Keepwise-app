@@ -39,6 +39,7 @@ import { AdultPage } from "../../components/household/AdultPage";
 import { APPLE_PAYWALL_PATH, isIosStoreApp } from "../../lib/apple-iap/config";
 import { applePaywallCopy } from "../../lib/apple-iap/copy";
 import { reviewPurchaseOn } from "../../lib/apple-iap/review";
+import { APPLE_MEMBERSHIP_LINK, appleLinkHere } from "../../lib/apple-iap/link";
 import { isReviewerEmail } from "../../lib/auth/reviewer";
 import { adultTag } from "../../lib/household/adult-tag";
 import { APPLE_ACCOUNT, APPLE_MANAGE, APPLE_REFUND, appleLine, appleLinesReady, appleStanding, appleTwiceReady, type AppleStanding } from "../../lib/billing/apple/standing";
@@ -232,6 +233,9 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   // Apple's reviewer has no other way to the purchase screen while sales are closed (lib/apple-iap/review.ts).
   const reviewScreen = reviewPurchaseOn() && isReviewerEmail(session.user.email) && isIosStoreApp((await headers()).get("user-agent")) ? applePaywallCopy()?.heading : null;
   const showApple = apple && appleLinesReady() ? apple : null;
+  // In the iPhone app while Apple sales are open, the membership offer below goes to the purchase screen instead of the
+  // website's checkout (which the app never shows). Not beside the reviewer's own link.
+  const appleOffer = !reviewScreen && await appleLinkHere();
   const accessNote = showApple && state.source === "apple" ? null : state.source === "covered" || (!membership && state.kind !== "refunded") ? state.message : null;
   // Beside both buttons, because either one clears this browser. Hidden until the register has it signed off.
   const clearsHere = claimSignedOff("CLM-400-010") && <p>Signing out here normally clears the plans and progress linked to your account in this browser. Answers saved before signing in may still be here. If clearing fails, use this browser’s site-data settings. To keep your plans, first download a copy under “Saved plans and progress on this browser”. For your first-phone plan, choose “Download my answers” on its page. That file makes the plan again, but not your ticks. On a shared device, a download may not be safe either.{CLEARING_WARNING}</p>;
@@ -263,6 +267,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     {earlier.map(({ sub, state }) => <Membership key={sub.id} sub={sub} state={state} progress={null} storeApp={storeApp} payments={payments} queued={false} canUpgrade={false} />)}
     {reviewScreen && <p><Link prefetch={false} href={APPLE_PAYWALL_PATH}>{reviewScreen}</Link></p>}
     {rejoin && <p data-kw-buy><Link prefetch={false} href="/checkout/system">See the membership</Link></p>}
+    {appleOffer && own.kind === "ended" && <p data-apple-offer><Link prefetch={false} href={APPLE_PAYWALL_PATH}>{APPLE_MEMBERSHIP_LINK}</Link></p>}
     {showApple && <article className="kw-glass" data-apple-membership={showApple.status}>
       <h2>{plans[showApple.plan].name}</h2>
       <p>{APPLE_ACCOUNT.paid} {appleLine(showApple)}</p>
@@ -274,7 +279,8 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     {session.user.viaGift && session.user.accessEndsAt && giftCoversAccess(session.user.accessEndsAt, founding) &&
       <p>Your gift covers library access until {ukDay(session.user.accessEndsAt)}. It does not renew.</p>}
     {!unavailable && state.kind === "unpaid" && !membership && !purchases.some(p => p.tier === "gift" && p.paid_at) && <p>{unpaidMessage()}
-      {purchases.length === 0 && sales && <span data-kw-buy> <Link prefetch={false} href="/checkout/system">See the membership</Link>.</span>}</p>}
+      {purchases.length === 0 && sales && <span data-kw-buy> <Link prefetch={false} href="/checkout/system">See the membership</Link>.</span>}
+      {purchases.length === 0 && appleOffer && <span data-apple-offer> <Link prefetch={false} href={APPLE_PAYWALL_PATH}>{APPLE_MEMBERSHIP_LINK}</Link>.</span>}</p>}
     {await Promise.all(purchases.map(async purchase => {
       if (purchase.tier === "gift") return <article className="card" key={purchase.id}>
         <h2>Gift membership</h2>

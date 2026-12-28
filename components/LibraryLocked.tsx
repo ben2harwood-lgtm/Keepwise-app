@@ -15,6 +15,8 @@ import { endDateWords } from "../lib/membership";
 import { RENEWAL_PATH } from "../lib/launch";
 import { salesOpen } from "../lib/sales-open";
 import { offersAllowed } from "../lib/billing/offers";
+import { APPLE_PAYWALL_PATH } from "../lib/apple-iap/config";
+import { APPLE_MEMBERSHIP_LINK, appleLinkHere } from "../lib/apple-iap/link";
 import { stripePriceId } from "../lib/billing/fulfilment";
 import { confirmationWaitingFor, latestPurchaseCopyFor } from "../lib/notices/waiting";
 import { ConfirmationDownload, ConfirmationGate } from "./notices/ConfirmationGate";
@@ -55,7 +57,7 @@ export async function LibraryLocked({ returned = false }: { returned?: boolean }
   const sales = open && allowed && (standing !== "ended" || stripePriceId("stay-current") !== null);
   return own(<>
     {confirming && <RefreshWhileConfirming />}
-    <LibraryLockedView sales={sales} quiet={open && !allowed} record={record?.invoice ?? null} email={user?.email ?? null} returned={returned} {...details} />
+    <LibraryLockedView sales={sales} quiet={open && !allowed} apple={await appleLinkHere()} record={record?.invoice ?? null} email={user?.email ?? null} returned={returned} {...details} />
   </>);
 }
 
@@ -63,10 +65,11 @@ export async function LibraryLocked({ returned = false }: { returned?: boolean }
  * `email` is the signed-in adult's address, or null when nobody is signed in. `standing` comes from the
  * server for the signed-in adult, so a pending payment reads as pending in any browser (KW-A9).
  * The buy box shows only when nothing is under way. `quiet` is a store app while buying is open on the website: the page
- * neither offers a purchase nor says anything about buying.
+ * neither offers a purchase nor says anything about buying. `apple`: the iPhone app while Apple sales are open
+ * (lib/apple-iap/link.ts), where the way to a membership is the app's own purchase screen instead.
  */
-export function LibraryLockedView({ email, sales, quiet = false, returned = false, standing = "none", state, payment, rejoin, endsAt = null, record = null }:
-  Partial<StandingDetails> & { email: string | null; sales: boolean; quiet?: boolean; returned?: boolean; endsAt?: string | null; record?: string | null }) {
+export function LibraryLockedView({ email, sales, quiet = false, apple = false, returned = false, standing = "none", state, payment, rejoin, endsAt = null, record = null }:
+  Partial<StandingDetails> & { email: string | null; sales: boolean; quiet?: boolean; apple?: boolean; returned?: boolean; endsAt?: string | null; record?: string | null }) {
   // Back from the payment page, but nothing shows a payment on this account: say so, and don't offer a second one straight away.
   // These four lines go on together or not at all. Until they are signed off, a return shows only the way to the account:
   // it proves no payment, and it must not say there is none or offer one.
@@ -106,7 +109,10 @@ export function LibraryLockedView({ email, sales, quiet = false, returned = fals
             <p data-kw-store-only><Link prefetch={false} className="button button-primary" href="/sign-in?next=/library">Sign in to your membership</Link></p>
           )}
           {shown === "refunded" && record && <ConfirmationDownload invoice={record} label="Download your record of purchase" />}
-          {shown === "none" && !unproved && !sales && !quiet && (
+          {(shown === "none" || shown === "ended") && !unproved && apple && (
+            <p data-apple-offer><Link prefetch={false} className="button button-primary" href={APPLE_PAYWALL_PATH}>{APPLE_MEMBERSHIP_LINK}</Link></p>
+          )}
+          {shown === "none" && !unproved && !sales && !quiet && !apple && (
             <div data-members-only>
               <p>Been invited? <Link prefetch={false} className="button button-primary" href="/founding">Use your Founding Families code</Link></p>
               <p className="fine">Membership can’t be bought here at the moment.</p>
@@ -114,7 +120,7 @@ export function LibraryLockedView({ email, sales, quiet = false, returned = fals
           )}
           {shown === "none" && !unproved && <BuyBox sales={sales}><PurchaseNotes surface="/library" /></BuyBox>}
           {shown === "ended" && !unproved && sales && <p data-kw-buy><Link className="button button-primary" href={RENEWAL_PATH}>Renew the membership</Link></p>}
-          {shown === "ended" && !unproved && !sales && !quiet && <p>Membership can’t be bought here at the moment.</p>}
+          {shown === "ended" && !unproved && !sales && !quiet && !apple && <p>Membership can’t be bought here at the moment.</p>}
           {email && shown === "none" && !unproved && <p><Link prefetch={false} href="/account">{sales ? "Purchase details and account controls" : "Account controls"}</Link></p>}
         </div>
       </section>
