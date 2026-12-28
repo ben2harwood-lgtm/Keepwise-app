@@ -32,6 +32,10 @@ export const AGE_BAND_LABELS: Record<AgeBand, string> = {
   "15-16": "15 to 16",
   "17-18": "17 to 18",
 };
+/** The first-phone plan starts at 5, and app rules are checked from 5, so its youngest label says so (Astra B16 J01-15). */
+export const PLAN_AGE_LABELS: Record<AgeBand, string> = { ...AGE_BAND_LABELS, "5-10": "5 to 10" };
+export const PLAN_AGE_HINT =
+  "This plan is for ages 5 to 18. At 18, your child can stop Google Family Link supervision without your permission. They can choose to manage their own Screen Time on Apple devices. Apple may ask them to confirm their age first.";
 export const CHILD_PHONE_LABELS: Record<ChildPhone, string> = {
   iphone: "iPhone",
   android: "Android (Samsung, Pixel and most others)",
@@ -105,9 +109,32 @@ export function parseAnswersFile(text: unknown): FirstPhoneChoices | null {
   }
 }
 
-/** Only browser records carry the opt-in. An exported file never grants it. */
-export function serialiseKeptChoices(choices: FirstPhoneChoices): string {
+/**
+ * Only browser records carry the opt-in, and the numbers of the children an adult said these answers are for. An
+ * exported file holds neither.
+ */
+export function serialiseKeptChoices(choices: FirstPhoneChoices, children: readonly number[] = [], marks: RecordMarks = {}): string {
   const checked = parseChoices(choices);
   if (!checked) throw new Error("Invalid saved choices");
-  return JSON.stringify({ keep: true, choices: checked });
+  return JSON.stringify({ keep: true, ...marks, choices: checked, ...(children.length && { children }) });
+}
+
+/**
+ * Two random marks on a kept record, which say nothing about the family. `id` is new with every save, so a record equals
+ * only itself, even after the same answers were cleared and saved again. `made` stays until the answers are cleared, so
+ * a tab can tell a changed record from one started afresh. Records saved before the marks have neither.
+ */
+export interface RecordMarks { id?: string; made?: string }
+export const newMark = (): string => Array.from(crypto.getRandomValues(new Uint8Array(8)), (byte) => byte.toString(16).padStart(2, "0")).join("");
+export const isMark = (value: unknown): value is string => typeof value === "string" && /^[0-9a-f]{16}$/.test(value);
+
+/** A kept record, or null when it isn't one we wrote. */
+export function parseKeptChoices(record: unknown): { choices: FirstPhoneChoices; children: number[]; made: string | null } | null {
+  if (typeof record !== "object" || record === null) return null;
+  const { keep, id, made, choices, children = [], ...rest } = record as Record<string, unknown>;
+  const checked = parseChoices(choices);
+  if (keep !== true || !checked || Object.keys(rest).length || [id, made].some((mark) => mark !== undefined && !isMark(mark))) return null;
+  if (!Array.isArray(children) || children.length > 8 || new Set(children).size !== children.length
+    || !children.every((n) => Number.isInteger(n) && n >= 1 && n <= 8)) return null;
+  return { choices: checked, children, made: made === undefined ? null : made as string };
 }

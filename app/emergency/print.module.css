@@ -1,3 +1,82 @@
+/* Red-team 18 Dec (L2): the blackmail block, tap-to-call numbers and the situation list. */
+.crisis {
+  padding-block: var(--kw-space-5, 24px);
+}
+
+.crisis h4 {
+  margin: 24px 0 8px;
+}
+
+/* Numbers and links in running text stay inline (WCAG 2.2 SC 2.5.8 inline exception), so tap areas on
+   wrapped lines never overlap and focus rings sit tight around the words. */
+.tel {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* With very large text, a long number may break at its spaces, inside its one link, so no digit runs off the screen. */
+@media (max-width: 22em) {
+  .tel {
+    white-space: normal;
+  }
+}
+
+/* The way out of the abuse at home card. Below the page's own sticky header, and the notch in the store apps. */
+.leave {
+  position: sticky;
+  top: calc(80px + env(safe-area-inset-top, 0px));
+  z-index: 1;
+  padding-block: 4px;
+  background: var(--surface);
+}
+
+/* The store apps hide the header. */
+:global(html[data-app="1"]) .leave {
+  top: calc(8px + env(safe-area-inset-top, 0px));
+}
+
+/* The situation list puts one link on each line, so each gets a full 44px tap height. */
+.jump a {
+  display: inline-block;
+  min-height: 44px;
+}
+
+.tel:focus-visible,
+.crisis a:focus-visible,
+.jump a:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+
+.jump {
+  padding-bottom: var(--kw-space-4, 16px);
+}
+
+/* Above the blackmail card, under the intro. */
+.jumpFirst {
+  padding-top: var(--kw-space-5, 24px);
+}
+
+.jumpTitle {
+  margin: 0 0 4px;
+  font-size: 1.125rem;
+}
+
+.jump ul {
+  margin: 0;
+  padding-left: 1.25em;
+}
+
+.jump li {
+  margin: 0;
+}
+
+.jump a {
+  margin: 0;
+  padding: 10px 0;
+  box-sizing: border-box;
+}
+
 @media print {
   /* The global print rules hide the emergency band and footer on other pages. */
   div.urgent,
@@ -26,7 +105,50 @@
 
   .sheet {
     color: black;
-    font: 11.5pt/1.25 Arial, sans-serif;
+    font: 11pt/1.1 Arial, sans-serif;
+  }
+
+  /* With every correction on, the page needs four sheets. At 10.5pt the list of sources alone ran to a fifth. */
+  .fourSheets {
+    font-size: 10pt;
+  }
+
+  /* The rebuilt help is longer. Two columns waste less of each line, so it still fits on four sheets at the same size. */
+  @page emergency-help {
+    size: A4;
+    margin: 10mm 12mm;
+  }
+
+  .printed {
+    page: emergency-help;
+  }
+
+  .fourSheets .columns {
+    columns: 2;
+    column-gap: 14pt;
+  }
+
+  .fourSheets .columns > div {
+    display: block;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: white;
+  }
+
+  .fourSheets a[href^="https://"]::after {
+    font-size: 8pt;
+  }
+
+  .fourSheets .columns p {
+    margin-top: 1.2pt;
+    line-height: 1.06;
+  }
+
+  /* Both sites' addresses are already printed in the blackmail card. */
+  .fourSheets [id="image-shared"] a::after {
+    content: none;
   }
 
   .sheet h1 {
@@ -36,25 +158,38 @@
   }
 
   .sheet article {
-    margin-top: 8pt;
+    margin-top: 5pt;
     padding: 0;
     border: 0;
     background: white;
-    break-inside: avoid;
+    break-inside: auto;
   }
 
   .sheet article h3 {
     margin: 0;
     color: black;
     font: bold 13pt/1.2 Arial, sans-serif;
+    break-after: avoid;
   }
 
   .sheet p {
     max-width: none;
-    margin: 3pt 0 0;
+    margin: 2pt 0 0;
     color: black !important;
     font: inherit;
     letter-spacing: normal;
+    break-inside: avoid;
+  }
+
+  .sheet article h4 {
+    margin: 4pt 0 0;
+    color: black;
+    font: bold 11pt/1.2 Arial, sans-serif;
+    break-after: avoid;
+  }
+
+  .jump {
+    display: none !important;
   }
 
   .sheet a[href^="https://"]::after {
@@ -63,8 +198,13 @@
     font-size: 9pt;
   }
 
+  /* With the bullying card on, the page runs to a third sheet. The self-harm help is never split across two. */
+  .sheet .whole {
+    break-inside: avoid;
+  }
+
   .sources p {
-    margin: 10pt 0 0;
+    margin: 6pt 0 0;
     font: 9pt/1.2 Arial, sans-serif;
     break-inside: avoid;
   }

@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import FoundingPage from "../app/founding/page";
-import { FOUNDING_TERMS } from "../lib/billing/founding";
+import { foundingTerms } from "../lib/billing/founding";
 import { getAdultSession } from "../lib/auth/session";
 
 const fixture = vi.hoisted(() => ({ ends: null as string | null }));
@@ -33,7 +33,9 @@ describe("Founding Families page", () => {
     const html = renderToStaticMarkup(await page());
     expect(html).toContain('action="/api/billing/founding"');
     expect(html).toContain("data-kw-buy");
-    for (const line of FOUNDING_TERMS) expect(html).toContain(line);
+    // Household sharing is held, so the page can't promise the free year to other adults.
+    for (const line of foundingTerms(false)) expect(html).toContain(line);
+    expect(html).not.toContain("adults you link");
     expect(html).not.toMatch(/card number|£|checkout|subscribe/i);
   });
 

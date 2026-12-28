@@ -27,7 +27,7 @@ real PostgreSQL 18.6 and a stand-in for the hosted sign-in and data service (`sc
 20. `supabase/migrations/kwn_ack.sql` (cancellation, end-now and refund acknowledgements, before deploying the membership route and notices job)
 21. `supabase/migrations/kwsync_leave_everywhere.sql` (sync: "Leave on all my browsers" works even after this browser was removed; apply after file 13 and before file 23)
 22. `supabase/migrations/kwn_renewal_support.sql` (unresolved reminder counts for support, before running the daily notices job)
-23. `supabase/migrations/kws_retention_followup.sql` (apply after files 15, 17 and 21 to lock households, cover and devices in order when leaving. Each real retention run records `MEMBERSHIP_ACCESS_DAYS` for legacy cover and deletes abandoned sign-ups after 24 months)
+23. `supabase/migrations/kws_retention_followup.sql` (apply after files 15, 17 and 21 to lock households, cover and devices in order when leaving. Each real retention run records `MEMBERSHIP_ACCESS_DAYS` for legacy cover and deletes abandoned sign-ups. File 40 sets that to 30 days)
 24. `supabase/migrations/kwn_cancellation.sql` (after file 20, before deploying the membership and notices routes). Rehearse the [cancellation job and support procedure](../notices/NOTICES.md#cancellations) before live charging.
 25. `supabase/migrations/kwn_cancellation_dates.sql` (apply before the G3 checkout webhook, account and notices code. Include `email.sent` in the signed webhook events.)
 26. `supabase/migrations/kws_gift.sql` (after the retention and cancellation changes, before the final plan binding. Gift checkout stays closed.)
@@ -40,6 +40,19 @@ real PostgreSQL 18.6 and a stand-in for the hosted sign-in and data service (`sc
 33. `supabase/migrations/kws_reviewer_lock.sql` (lockout for the store-review sign-in: five wrong codes lock it for six hours. Apply before deploying the code that uses `REVIEWER_EMAIL`; the sign-in stays off while the settings are unset.)
 34. `supabase/migrations/kw_founding_families.sql` (after file 33. Free, invited 12-month Family access by single-use code. No payment rows. Leave `FOUNDING_FAMILIES` unset until Ben invites people.)
 35. `supabase/migrations/kwn_reminder_rules.sql` (after file 28, together with the notices code: monthly reminders before every sixth renewal, and a kept record of any missed reminder)
+36. `supabase/migrations/kws_renewal_grace.sql` (after file 35, before deploying the code with the new checkout tick: access stays open for up to three days while a renewal payment is taken, and the renewal note waits for the first payment attempt)
+37. `supabase/migrations/kws_rejoin.sql` (after file 36, before deploying the code that calls `kws_can_rejoin`: an adult whose membership is over can buy again with the same account)
+38. `supabase/migrations/kws_gift_email.sql` (after file 37, before deploying the code that calls `kwn_due_gift_confirmations`: gift buyers get their confirmation by email)
+39. `supabase/migrations/kws_gift_refund.sql` (after file 38, before deploying the code that calls `kws_gift_refund_work` and `kws_retire_unstarted`: a cancelled gift gets an emailed record, a failed gift refund is retried, and a checkout that never reached Stripe can be started again)
+40. `supabase/migrations/kwe_delete_by_email.sql` (after file 39, before using `scripts/delete-account.mjs`: finds one address, and stops anyone joining with a sign-in that has just been deleted. It refuses a database built from an older file 32)
+41. `supabase/migrations/kws_short_retention.sql` (after file 40, before sign-in opens. The retention job, four times a day, then removes unused sign-in records within 30 days, finished deletion receipts after 24 hours, unused invitation codes 30 days after they expire, and free-year records within 24 months of the year ending)
+42. `supabase/migrations/kwn_claim_token.sql` (after file 41, before deploying the notices code that calls the five-argument `kwn_finish`: a send is finished only by the claim that took it)
+43. `supabase/migrations/kwn_late_receipts.sql` (after file 42. Turn the notices timer off and let any run finish, apply it, deploy the notices code, then turn the timer on: the old way to finish a send without its claim is gone, and an email accepted too late is recorded for 30 days)
+44. `supabase/migrations/kwe_delete_requests.sql` (after file 43, before using `scripts/delete-account.mjs`: each deletion needs a stored approval that names the account, the sign-in and each form record, and exactly those are deleted in one step)
+45. `supabase/migrations/kws_buying_fixes.sql` (after file 44, before buying opens: a cancellation still being checked blocks buying again, and a renewal still being paid for can be ended from the account)
+46. `supabase/migrations/kwn_sending_fixes.sql` (after file 45, before buying opens and together with the notices code. It replaces the `kwn_finish` from file 43 with one that takes the claim’s own id: monthly reminders by calendar six months, each notice matched to its own renewal, a daily sending limit runs can't overshoot (`notice_places`), the only live `kwn_due_acks`, and a confirmation copy that counts only once the buyer says it arrived. Apply it and file 47 in one go, with no notices run between them. Read any “Renewals … cannot be worked out” warning it prints and settle each from Stripe before the notices job runs. If `kwn_yearly_recheck.sql` is used, apply it after this one)
+47. `supabase/migrations/kws_gift_fixes.sql` (after file 46, before gift buying opens and together with the gift page and the notices code: a gift’s dates count only once the buyer says which file arrived, a request counts from when it reached us, an old page can’t replace a newer code, a deleted buyer’s undownloaded gift is refunded, and a test gift is never treated as a real one)
+48. `supabase/migrations/kwa_apple.sql` (after file 47, before deploying the code that calls `kwa_export`, which every account download does: what Apple has been paid for, one membership per household, and web checkout closed to anyone who pays Apple. Safe to apply before then: without Apple’s keys nothing writes to it)
 
 - Set a separate random server-only `ERASURE_RECEIPT_SECRET` of at least 32 characters for the site. Never reuse the service role key. Missing or short values prevent new self-service deletion requests. Scheduled retention generates a random receipt per job and retries provider deletion by stored hash, independently of the site's signing key.
 - Before offering scheduled deletion, rehearse the notices and retention jobs with test data, including cancellation recovery, a late terminal webhook and withdrawal. The existing retention run consumes due requests only after provider cancellation. Run it frequently enough for period-end requests. A dry run only lists candidates. R0 middleware blocks operations routes. Arrange a separate authorised job host for rollback, or reconcile outstanding requests before rollback and resume the jobs before reopening. Confirm that no provider checkout can complete before using explicit `BILLING_MODE=off` to retire unpaid intents on erasure.
@@ -101,14 +114,14 @@ The email must link to that address with two things added, exactly:
 | `NEXT_PUBLIC_SUPPORT_EMAIL` | Set to `hello@keepwise.uk` at build time. The public R1 deletion page uses `brand.supportEmail`, which falls back to this inbox. Seller readiness checks the explicit setting separately. Checkout stays closed if the address is missing, blank, padded with whitespace or a placeholder such as `hello@example.com`. |
 | `NEXT_PUBLIC_LEGAL_NAME` | Full registered name of the limited company. Missing required seller settings keep the legal pages in draft and checkout closed. |
 | `NEXT_PUBLIC_COMPANY_NUMBER` | Required company registration number, including any leading zeros. |
-| `NEXT_PUBLIC_REGISTERED_IN` | Place of registration. Defaults to England and Wales. |
+| `NEXT_PUBLIC_REGISTERED_IN` | Place of registration. Defaults to England and Wales only for a company number with no letters. Any other company must set it, or checkout stays closed. |
 | `NEXT_PUBLIC_REGISTERED_OFFICE` | Required registered office address, even when the trading address is the same. |
 | `NEXT_PUBLIC_LEGAL_ADDRESS` | Required trading address for correspondence and cancellations. |
-| `NEXT_PUBLIC_ICO_NUMBER` | ICO registration number in the company's name. The privacy notice stays in draft without it. |
+| `NEXT_PUBLIC_ICO_NUMBER` | Leave unset, or the same reference as `lib/company.ts`. A different one hides the ICO line and keeps the notice in draft. |
 | `NEXT_PUBLIC_VAT_LINE` | Optional VAT wording; omitted when empty. |
 | `NEXT_PUBLIC_HOSTING_PROVIDER` | Privacy notice hosting name; defaults to Cloudflare (Ben's choice); set it only to override. |
-| `NEXT_PUBLIC_DATA_PROVIDER` | Privacy notice database/sign-in name; defaults to our database and sign-in provider. |
-| `NEXT_PUBLIC_EMAIL_SENDER` | Privacy notice sender name; defaults to our email sender. |
+| `NEXT_PUBLIC_DATA_PROVIDER` | Privacy notice database/sign-in name. Must be `Supabase`, the company checked in `lib/privacy-verification.ts`, or the notice stays in draft. |
+| `NEXT_PUBLIC_EMAIL_SENDER` | Privacy notice sender name. Must be `Resend`, for the same reason. |
 | `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` | Page-count analytics; disabled while /api/events is outside the launch list. |
 | `LAUNCH_ALL` | `1` switches the off-list pages back on. Leave unset. |
 | `LIBRARY_PREVIEW` | `1` opens the members' pages without payment, outside production only (never on a hosted build). Leave unset. |
@@ -118,7 +131,7 @@ The email must link to that address with two things added, exactly:
 | `STRIPE_PRICE_SYSTEM` | `price_…` ID of the recurring annual Family price. |
 | `STRIPE_PRICE_MONTH` | Recurring monthly Family price ID. |
 | `STRIPE_PRICE_PLUS_YEAR` | Recurring annual Family Plus price ID. |
-| `STRIPE_PRICE_MEMBERSHIP` | Dormant July renewal price; leave unset for launch. While it is unset and `MEMBERSHIP_ACCESS_DAYS` is set, a renewal uses `STRIPE_PRICE_SYSTEM`. |
+| `STRIPE_PRICE_MEMBERSHIP` | One-off renewal price, for old one-off memberships only; leave unset for launch. It must be a one-time Stripe price of its own, never `STRIPE_PRICE_SYSTEM`, which repeats. While it is unset no renewal is offered. |
 | `MEMBERSHIP_ACCESS_DAYS` | KW-A8D. Unset (the default): membership access never ends and there is nothing to renew. A whole number from 1 to 9999: access ends that many days after payment, the end date shows to members, and from 30 days before the end a member can renew with one more one-off payment that runs on from the later of the payment day or the current end. Any other value counts as unset. Applies to existing purchases from their payment time. **Launch value: `365`** (Ben, 15 Nov: a year). Set it before the build, as the page filter reads it. |
 | `PLAN_GENERATION_PAUSED`, `ADMIN_LOCAL` | July admin and plan tools, not on the launch list. Leave unset. |
 
@@ -128,6 +141,10 @@ sandbox Worker's server-side secret setting. See [Supabase's key migration guide
 
 ## 5. Sign-in settings on the hosted service
 - Email sign-in on, with email confirmation on. The app refuses a user whose email is not confirmed.
+- **Email is the only sign-in method.** Keep the Phone provider off (Authentication, Sign In / Providers), and every other provider and
+  anonymous sign-ins too. A code sent to a phone looks the same in the sign-in token as an emailed one, so it could pass
+  for the fresh email check that deleting and paying need. As a second guard the app refuses any account that has a phone
+  number. Check this before opening sign-in, and again after any change to the sign-in settings.
 - The provider's built-in email sender delivers only to the project team's own addresses, at 2 messages an hour, and is
   "not meant for production use" (provider docs). Real customers need a separate email sender connected to it. That is a
   new outside service and a decision for Ben.
@@ -167,7 +184,7 @@ Nothing in KW-A8B calls a real payment provider, configures real credentials, pu
 
 In the provider account, Ben will need:
 - Use the three recurring GBP test prices and lookup keys in [SUBSCRIPTIONS.md](SUBSCRIPTIONS.md). No discounts, tax or shipping additions. Live checkout remains closed pending the 8 January review.
-- One webhook endpoint at `<APP_URL>/api/billing/webhook`, configured for these handled events: `invoice.paid`, `invoice.payment_failed`, `customer.subscription.updated`, `customer.subscription.deleted`, `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`, `charge.refunded`, `refund.created`, `refund.updated`. Unsupported events are held with 503. A partial or pending refund is also held; only verified full refunds lock access through this path.
+- One webhook endpoint at `<APP_URL>/api/billing/webhook`, configured for these handled events: `invoice.paid`, `invoice.payment_failed`, `customer.subscription.updated`, `customer.subscription.deleted`, `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`, `charge.refunded`, `refund.created`, `refund.updated`, `refund.failed`. Unsupported events are held with 503. A partial or pending refund is also held; only verified full refunds lock access through this path.
 - Use a Snapshot webhook destination and select the API version pinned in `lib/billing/stripe-api-version.mjs`. The app and hosted rehearsal send that version on their outbound Stripe API requests. The webhook destination has its own version setting.
 - Checkout requires a card-eligible Stripe setup and sends `allowed_payment_method_types` with only `card`. Older unbound intents from the previous request format require reconciliation. Already-bound sessions can still be read. The two `async_payment` events stay handled for any older session. The checkout route also refuses on the server when seller details are missing (`canSell()`).
 - The server API key, the price ID, and this endpoint's signing secret from the **same selected mode**. Test and live use distinct objects and secrets. Stripe's [published Refund object](https://docs.stripe.com/api/refunds/object) has no `livemode`: its absence is accepted on refund notifications, fetched Refunds and listed Refunds; an explicit contradictory field is rejected. The signed outer event and linked Charge, PaymentIntent and Checkout Session must still match the configured mode, with all ID, status, amount and currency bindings intact. A restricted live key must permit the session creation and all price/session/line-item/payment/charge/refund retrieval operations; a hosted rehearsal must establish its actual permissions.

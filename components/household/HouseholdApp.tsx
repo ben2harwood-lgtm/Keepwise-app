@@ -7,11 +7,15 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { sliceReaders } from "../../features/_shell/generated-state";
 import { householdDisplay, useLocalDay } from "./display";
-import { useMember } from "../../lib/member/browser";
+import { MEMBER_CHANGE_EVENT, useMember } from "../../lib/member/browser";
 import type { MemberSchema } from "../../lib/member/types";
 import { OUTSIDE_VIEWER, SLICE, isPersonId, type HouseholdMap, type Person, type PersonId } from "../../lib/household/state";
 import { RELATIONS } from "../../lib/household/catalogue";
-import { storeHousehold } from "../../lib/household/store";
+import { clearWithPlan } from "../../lib/household/check-in-ticks";
+import { approved } from "../../lib/household/copy";
+import { stillStored, storeHousehold } from "../../lib/household/store";
+import { YEARLY } from "../../lib/household/yearly-copy";
+import { currentAccount } from "../../lib/household/browser-privacy";
 import { markClearedHere, recheckSharing, retryLeave, setViewer, sharingHint, stopSharing, type StopResult } from "../../lib/sync/client";
 import { useSharingHere } from "../../lib/sync/viewer";
 import { FirstPhoneStart } from "./FirstPhoneStart";
@@ -20,6 +24,7 @@ import { ViewerProvider } from "./viewer";
 import { ChildCard } from "./ChildCard";
 import { MapHome } from "./MapHome";
 import { SHEET, sheetLines } from "../../lib/household/carer";
+import { afterSave, type Saving } from "../../lib/member/saving";
 import styles from "./household.module.css";
 
 export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, childCard = false }: { baseSchema: MemberSchema; syncOn?: boolean; syncPaused?: boolean; corrections?: boolean; childCard?: boolean }) {
@@ -62,11 +67,19 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
     try { await setViewer(value === "maker" ? null : value === "outside" ? OUTSIDE_VIEWER : value); setChoosing(null); }
     catch { setChoosing("That couldn’t be saved. Reload and try again, or choose on the Sharing page."); }
   }
+  // Check-in ticks go with the map, however it was removed (here, "Clear everything" below, or the Sharing page).
+  const noMap = member.ready && !member.readError && !(member.state.version === 2 && member.state.slices[SLICE] !== undefined);
+  const [ticksLeft, setTicksLeft] = useState(false);
+  const planGone = useRef(noMap);
+  useEffect(() => { planGone.current = noMap; }, [noMap]);
+  const clearOldTicks = () => { void clearWithPlan().then(gone => setTicksLeft(!gone && planGone.current)); };
+  // Once there's a plan again, its check-in card deletes any ticks that aren't its own, and says so if it can't.
+  useEffect(() => { if (noMap) clearOldTicks(); else setTicksLeft(false); }, [noMap]);
   const [cleared, setCleared] = useState<string | null>(null);
   // A browser that stopped sharing but couldn't tell the household (offline): its id, to try again.
   const [unlisted, setUnlisted] = useState<string | null>(null);
-  /** Store a new map, dropping marks for actions that no longer apply. Returns true once saved. */
-  function save(next: HouseholdMap | null): boolean {
+  /** Store a new map, dropping marks for actions that no longer apply. True once saved. */
+  function save(next: HouseholdMap | null, early = true): Saving {
     // This page still says "kept in this browser only", but another window has started sharing: look again, and
     // keep nothing made under that promise (it would be sent).
     if (!here.shared && sharingHint() !== null) {
@@ -75,12 +88,28 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
       return false;
     }
     setCleared(null);
-    return update((member) => {
+    let stale = false;
+    const saving = update((member) => {
+      stale = false;
       if (member.version !== 2) return member;
+      // Another tab or adult has changed the plan since this page last read it: show the latest one instead.
+      if (display.view === "map" && !stillStored(member.slices, display.map)) {
+        stale = true;
+        // Before the save fails, as reading the plan again takes away the message that it did.
+        window.dispatchEvent(new Event(MEMBER_CHANGE_EVENT));
+        throw new Error("Household changed elsewhere");
+      }
       // Another tab may have created the map since the first-run preview was shown.
       if (display.view !== "map" && next && member.slices[SLICE] !== undefined) throw new Error("Household already started");
       const slices = storeHousehold(member.slices, next);
       return { ...member, slices };
+    }, early);
+    // The change may have to wait for another tab, so what it found is known only afterwards.
+    return afterSave(saving, (saved) => {
+      if (stale && approved("yearly-check-in")) setCleared(YEARLY.changedElsewhere);
+      // The page can show the plan gone before it is, and its ticks can't be deleted until then.
+      if (saved && !next) clearOldTicks();
+      return saved;
     });
   }
 
@@ -97,12 +126,16 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
       return;
     }
     if (!shared && !pausedHere && !clearedHere) {
+      const adult = currentAccount();
       // Recorded in any old sharing record first (also with sharing switched off), so a refill is never merged later.
       if (await markClearedHere().catch(() => "unknown" as const) === "unknown") {
         setCleared("Couldn’t check whether this browser shares the plan, so nothing was cleared. Try again, or open the Sharing page.");
         return;
       }
-      save(null); return;
+      // Another adult may have signed in while this waited. save() checks, once it is its turn, that the map is still this one
+      // (Astra roll-44 Q06 J01-3).
+      if (currentAccount() !== adult) return;
+      await save(null); return;
     }
     const result = await stopSharing(schema, false, clearPlan);
     setUnlisted(result.local !== "failed" && result.server === "failed" ? result.device ?? null : null);
@@ -124,8 +157,17 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
     if (firstRunView) setDrafting(true);
     else if (!rechecking) setDrafting(false);
   }, [firstRunView, rechecking]);
-  function start(made: HouseholdMap) {
-    if (display.view === "empty" && save(made)) setJustMade(true);
+  /** True once the new map is saved. */
+  function start(made: HouseholdMap): Saving {
+    if (display.view !== "empty") return false;
+    // Not shown early: the questions, and the answers in them, stay until the map is stored.
+    const saving = save(made, false);
+    // Known before the map shows, so the page opens it as a new one.
+    if (saving !== false) setJustMade(true);
+    return afterSave(saving, (saved) => {
+      if (!saved) setJustMade(false);
+      return saved;
+    });
   }
 
   return <div className={styles.root} data-household>
@@ -182,6 +224,10 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
         </div>
       </section>
       : null}
+    {/* A new phone: the restore control sits in "Keep a copy of your saved plan" below. The link opens that fold. */}
+    {approved("household-page") && firstRunView && display.view === "empty" && <p className={`${styles.bring} ${styles.noPrint}`}>
+      Moving from another phone? <a href="#keep-a-copy">Bring your plan</a>
+    </p>}
     {(firstRunView || (drafting && rechecking)) && <div hidden={!firstRunView} className={styles.firstRun} aria-busy={!member.ready || !loaded}>
       {firstRunView && display.view === "empty" && <FirstPhoneStart schema={schema} today={today} onDone={start} />}
       <FirstRun today={today} onDone={start} />
@@ -194,6 +240,8 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
         : unknownHere ? "Saved in this browser. We can’t confirm yet whether this browser shares the household plan, so this change may be sent to the other adults."
         : message)}
     </p>
+    {ticksLeft && approved("yearly-check-in") && <p role="alert" className={styles.small}>{YEARLY.notCleared}{" "}
+      <button type="button" className={`button button-secondary ${styles.button}`} onClick={clearOldTicks}>{YEARLY.clear}</button></p>}
     {unlisted && <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => { void retry(); }}>Try again to take this browser off the list</button>}
   </div>;
 }

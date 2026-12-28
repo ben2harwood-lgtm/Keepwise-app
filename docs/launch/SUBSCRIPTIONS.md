@@ -13,7 +13,7 @@ The rules apply to subscription contracts made from **1 January 2027** ([SI 2026
 | KeepWise Family | `family-month` | £11 a month | `STRIPE_PRICE_MONTH` | `keepwise_monthly_1100` |
 | KeepWise Family Plus | `plus-year` | £199 a year | `STRIPE_PRICE_PLUS_YEAR` | `keepwise_plus_yearly_19900` |
 
-All three plans renew automatically unless cancelled. Access starts at payment. The first period is
+All three plans renew automatically unless cancelled. The period starts at payment, and access opens once the confirmation is delivered or saved. The first period is
 365 UK days for either annual plan and one calendar month for monthly Family.
 Every payment, including each renewal, carries our 14-day full refund promise alongside statutory rights.
 
@@ -23,11 +23,33 @@ The seller is a limited company. Its verified particulars are outstanding. Check
 
 A £99 gift uses a one-time GBP Stripe price (`STRIPE_PRICE_GIFT`, matching `offer.giftPence`). No founding coupon applies. Neither party enters a subscription. The recipient’s household gets 365 days from redemption. Separate subscriptions continue independently. The page and POST stay closed in both modes while `SUBSCRIPTION_BILLING_READY` is false.
 
-Apply `kws_gift.sql` before the plan migrations, then `kws_gift_confirmation.sql` after `kws_plus_upgrade.sql`. Verified capture sets the minimum refund period. Until the buyer saves the plain-text confirmation on `/gift`, the unused gift stays refundable and the database blocks issue, replacement and redemption. The first save records the copy and release date. Retries return the original copy. No usable code or access comes with the confirmation.
+**Gift buying has its own switch**, `GIFT_SALES_READY` in `lib/account-release.mjs`, off by default. While it is off nobody can buy a gift, whatever is open for memberships, but gift holders can still redeem, cancel, download a code and save their record. A payment page someone opened before it was switched off can still be paid for up to a day, and that gift is honoured. For real money, the gift lines in `lib/notices/wording.ts` must be approved too.
 
-Use the one-off receipt rule for late cancellation information, including after 1 January. `giftDeadlines` uses capture as the gift purchase date and the first save as receipt. Release follows the later of the cancellation deadline and the promised refund deadline, including UK working-day extensions. Check the purchase-date assumption, gift classification and evidence of receipt before sale.
+Apply `kws_gift.sql` before the plan migrations, then `kws_gift_confirmation.sql` after `kws_plus_upgrade.sql`. Verified capture sets the minimum refund period. Until the buyer saves the plain-text confirmation on `/gift`, the unused gift stays refundable and the database blocks issue, replacement and redemption. A download alone counts for nothing (`kws_gift_fixes.sql`): the buyer then says which file arrived, by the UK day printed in it, and only that file’s copy and release date are recorded. Each UK day has one file, kept in `kws_gift_copies` until the buyer confirms one. A later download that breaks off changes nothing in an earlier file. The file’s dates allow an hour for a download that finishes after midnight. No usable code or access comes with the confirmation.
 
-A refund request closes the unused gift before contacting Stripe. The buyer can save a dated cancellation record and retry the same request after the deadline. Only a verified refund event marks the payment refunded. Refunds invalidate unused codes. PR 87 preserves a year already redeemed if the provider later reverses the payment. Confirm that distinction before release. Replacement invalidates the previous code. Only the code hash is stored.
+Use the one-off receipt rule for late cancellation information, including after 1 January. `giftDeadlines` uses capture as the gift purchase date. The legal period counts from the delivered email, or from the saved file if no email arrived. Our promise counts from the file. The new wording gives only that date and says when the law can give longer, because an email marked delivered doesn’t prove when the legal period began. Release follows the later of the cancellation deadline and the promised refund deadline, including UK working-day extensions. Check the purchase-date assumption, gift classification and evidence of receipt before sale.
+
+A refund request closes the unused gift before contacting Stripe. The buyer can save a dated cancellation record and retry the same request after the deadline. A request counts from when it reached our server, so one sent before the deadline is honoured even if we process it a few minutes later. Only a verified refund event marks the payment refunded. Refunds invalidate unused codes. PR 87 preserves a year already redeemed if the provider later reverses the payment. Confirm that distinction before release. Replacement invalidates the previous code. Each code has a number and a replacement must name the one it replaces, so an old page or a request sent twice can’t cancel a newer code. Only the code hash is stored.
+
+**A buyer who deletes their account.** If the code was never downloaded, nobody can ever use the gift, so the database cancels it and the notices job refunds it to the original card. The same happens if the account is removed after long disuse. A code already downloaded still works. The gift page and `unusedGift` in `lib/billing/gift.ts` say “unknown”, never “no”, when the list can’t be read.
+
+**Test gifts.** The live site must have a Supabase project of its own, never the preview’s. As a second guard, a gift bought with a test card gives no access once the database holds a real payment. Check before launch: `select count(*) from billing_intents where starts_with(session_id, 'cs_test_');` on the live database must be 0.
+
+**A gift cancelled by email or post.** It counts from when the buyer sent it, however late we read it (regulation 32(5)), so go by the date on the email or the postmark.
+
+1. Check the sender is the buyer. Find the gift: `select i.id, i.payment_id, i.amount_pence as paid_pence, i.paid_at, i.refunded, i.erased_at, g.refund_requested_at, h.closed_at, h.amount_pence, h.case_ref, g.payment_until, g.refund_until, g.confirmed_at, g.redeemed_at from kws_gifts g join billing_intents i on i.id = g.intent_id left join kws_refund_holds h on h.payment_id = i.payment_id where i.id = '<reference>';`.
+2. **Check where the money is, in this order.**
+   - `amount_pence` filled in and `closed_at` empty: a refund failed, even if `refunded` is true. The money is still owed. Follow "A refund that failed" below.
+   - `closed_at` filled in: someone returned it another way. Look in the support case (`case_ref`) for the date and amount sent before you tell the buyer. If it was less than `paid_pence`, or you can't show it was sent, the rest is still owed.
+   - `refunded` true: **stop, the money has gone back.** Tell the buyer when it went.
+   - Only `refund_requested_at` filled in: the buyer has already cancelled and the refund is under way. Don't ask for a second one. Check it in Stripe.
+3. Check the date. An unsaved gift shows `infinity` for `refund_until`, which means it can still be cancelled. If the buyer has deleted their account (`erased_at` filled in) and never downloaded the code, the refund has already been queued. For any other gift, the date in the file isn't always the last day the law allows: if our confirmation arrived late or never, the law gives 14 days from the day it arrived, or up to 12 months more if it never did. If you can't show when it arrived, treat the cancellation as in time.
+4. If it was sent in time, cancel it the same day, even if the gift has since unlocked: `select kws_cancel_gift_by_notice('<reference>', '<when it was sent, e.g. 2027-01-20 09:30+00>', 'email', '<support case, no personal details>');` (or `'post'`). It answers in words.
+   - `refund queued`: the code is closed. The notices job sends the refund and emails the buyer their record. Check both the next day.
+   - `refund queued: no account…`: the same, but write to the buyer yourself.
+   - `already used…`: the recipient keeps their year and the buyer still gets the money. Refund the whole payment in Stripe the same day, then write to the buyer.
+   - `already refunded`, `already cancelled` or `a refund for this one needs support first…`: go back to step 2.
+5. Reply to the buyer with the date you received it, the amount, and that refunds usually take 5 to 10 working days to arrive.
 
 ## Pricing page and checkout
 
@@ -102,7 +124,7 @@ The DMCC Act 2024 subscription contract rules (Part 4, Chapter 2) apply to contr
    - how to cancel
 2. **Renewal reminders** on a durable medium (email), with the date, the price and how to cancel.
    - Yearly plans get **two** separately timed reminders (s259(6)–(8)): an earlier additional notice, and a second one shortly before renewal. The schedule below applies to both annual plans.
-   - Monthly plans get a reminder before the last payment in each six months from the contract (s258): every sixth renewal.
+   - Monthly plans get a reminder before the last payment in each six months from the contract (s258): usually every sixth renewal.
 3. **One-step online cancel**, at any time, from the account page. No call and no retention maze.
 4. **Fresh cooling-off after a yearly renewal (s264–266).**
    - **Deadline.** The period runs to the end of the 14th day beginning with the day after renewal, counted on the UK calendar (Europe/London). It is modelled separately from our commercial "14 days from payment" refund, and a request is accepted if either one applies.
@@ -110,7 +132,7 @@ The DMCC Act 2024 subscription contract rules (Part 4, Chapter 2) apply to contr
    - **Notice (s266).** On the first day of the period, or as soon as practicable, a separate cooling-off notice is sent. It explains the right, the dates, how to cancel and what is refunded. Stripe's receipt or renewal email does not count as this notice.
 5. **Refunds paid within 14 days** of the request.
 
-**Subscription access starts at payment** (Ben, 11 Dec 2026, replacing the 6 Dec 18 Jan 2027 start). The standalone gift follows the lock rule above. Checkout shows the whole bargain beside the buy button (`keyInfo`): today's total, start today, first renewal date, amount and frequency, reminders, how to cancel, refunds (our promise for every payment, on top of statutory rights; no statutory renewal right is claimed for contracts made before 1 Jan 2027), and who the household is. Below it, an unticked, required box records the buyer's express request to start straight away (`startNowWording`, stored in `kws_start_requests`). The 14 days to cancel any payment end at the end of the 14th UK day after the day of payment (`commercialRefundEnds`); the first paid period uses `firstRenewal` in `lib/billing/subscription.ts`.
+**Subscription access starts at payment** (Ben, 11 Dec 2026, replacing the 6 Dec 18 Jan 2027 start). In practice the paid period starts at payment, and access opens once the confirmation is delivered or saved (`kwn_confirmation.sql`). The standalone gift follows the lock rule above. Checkout shows the whole bargain beside the buy button (`keyInfo`): today's total, start today, first renewal date, amount and frequency, reminders, how to cancel, refunds (our promise for every payment, on top of statutory rights; no statutory renewal right is claimed for contracts made before 1 Jan 2027), and who the household is. Below it, an unticked, required box records the buyer's express request to start straight away (`startNowWording`, stored in `kws_start_requests`). The 14 days to cancel any payment end at the end of the 14th UK day after the day of payment (`commercialRefundEnds`); the first paid period uses `firstRenewal` in `lib/billing/subscription.ts`.
 
 ## Stripe Billing
 
@@ -133,7 +155,8 @@ Install the new `kws_bind_subscription` overload from `kws_family_plans.sql` bef
 
 - **Access.**
   - Access comes from our own records, not from the browser.
-  - A paid, unrefunded invoice grants access to the end of its period, and access stays open while the subscription is `active` or `trialing`.
+  - A paid, unrefunded invoice grants access to the end of its period, and access stays open for up to three more days while the subscription is `active` or `trialing` and the renewal payment is being taken (`kws_renewal_grace.sql`). A failed payment (`past_due`) closes it until a retry succeeds.
+- **Buying again.** Once Stripe has cancelled a membership and its end has passed, the same account can buy a new one (`kws_rejoin.sql`). The old checkout, payments and receipts stay. A refunded membership, or one that can still take money (`past_due`, `unpaid`, `paused`), can't be bought again.
 - **Cancel.**
   - `POST /api/account/membership` with `action=cancel` (same-origin, signed in) sets `cancel_at_period_end=true` and shows the end date.
   - Undo is allowed until that date.
@@ -151,14 +174,15 @@ Install the new `kws_bind_subscription` overload from `kws_family_plans.sql` bef
   The event store keeps its present rules: verified signature, events applied once and in order, provider objects re-fetched, and no metadata trusted for ownership.
 ## Renewal reminder emails
 
-KeepWise sends both reminders via the daily notices job. We email you between 30 and 8 days before each yearly renewal, and again in the 7 days before it, with the date, the price and how to cancel.
+KeepWise sends both reminders through the notices job: between 30 and 8 days before each yearly renewal, and again between 7 and 3 days before it, with the date, the price and how to cancel. Until Ben approves CLM-400-215 and 216 the site gives the second one as “in the 7 days before it”, which is also true. The law asks for reasonable time before the last day to cancel (DMCC Act 2024 s259(4)), so days 2 and 1 are too late to count.
 This is the only reminder schedule. Keep Stripe’s upcoming-renewal and trial-ending emails off. Leave payment receipts on.
-Monthly Family reminders run in the seven days before every sixth renewal payment, counted from the contract.
+Monthly Family reminders use the second window, before the last renewal in each six months, counted from the contract.
 
 Use the UK payment day, never a common start date. These examples follow `firstRenewal` (365 UK days)
-and `DEFAULT_WINDOWS` in `lib/notices/schedule.ts`. The schedule test checks the dates and wording against the job.
+and `REMINDER_DAYS` in `lib/billing/subscription.ts`. The schedule test checks the dates and wording against the job. The expected dates for
+both the site and the database are in one table, `tests/fixtures/renewal-dates.json`.
 
-| Paid and started | First renewal | Early email | Second email |
+| Paid and started | First renewal | Early email from | Second email from |
 |---|---|---|---|
 | 11 December 2026 | 11 December 2027 | 11 November 2027 | 4 December 2027 |
 | 18 December 2026 | 18 December 2027 | 18 November 2027 | 11 December 2027 |
@@ -179,14 +203,28 @@ and the s266 notice for contracts from 1 January 2027. Delivery of cancellation 
   - `invoice.payment_failed` records the subscription's state.
   - `customer.subscription.updated` and `customer.subscription.deleted` record the subscription's state.
   - Refunds of subscription payments are resolved through `invoice_payments`, and only full refunds are recorded.
+  - A refund we owe on an ended membership counts only once Stripe reports it as succeeded. Until then the message is held. If the refund later fails, `refund.failed` or `refund.updated` brings it back and it is asked for again with a new key. After three failures, or when it is not clear the money is owed, it is held for a person (next section).
   Anything unexplained is held with a 503 response.
 - **Access.** `lib/auth/session.ts` reads the window. `lib/access.ts` keeps the library closed until access starts.
+
+### A refund that failed
+
+The support email says how many refunds the card would not take back. It keeps saying so until each one is closed. A payment that was already refunded in part, and is now owed in full, is listed too: Stripe can still return the rest of that one. A stuck refund request also blocks account deletion.
+
+1. Run `select payment_id, refund_id, amount_pence, owed from kws_refund_holds where closed_at is null;` and open each payment in Stripe. While `owed` is true the job is still returning the whole payment by itself: leave it unless the support email counts it. If a refund there is pending, wait. If one for that amount has gone through, close the hold (step 2) and stop there.
+2. Close the hold first: `select kws_close_refund('<payment id>', '<case reference>');` in the database. The reference is letters, numbers, `-` or `_`, never a name or email. If it answers `refund_not_open`, send nothing: someone else has closed it.
+3. Several refunds of one payment can fail. `select refund_id, amount_pence, failed_at from kws_failed_refunds where payment_id = '<payment id>' and settled_at is null;` lists each one behind the total, up to the whole payment. Check in Stripe whether one was a second try at the same money. Run it before step 2, because closing settles them all.
+4. Then return the money another way: `amount_pence`, less anything Stripe already shows as refunded when that amount is the whole payment. Note it in the support case. If you can't send it, keep the case open, because the support email no longer lists it.
+
+A row with no `refund_id` and no refund in Stripe can also be a renewal paid after its own month had passed. It opened nothing. Agree with the member whether to return it, refund the whole payment in Stripe if so, then close the row.
+
+Once a refund of the whole payment is closed, we never ask Stripe for it again. Closing a smaller one settles only that one. A gift buyer can then delete their account at once. A member can after the next notices run, usually within five minutes.
 
 ### As built: step 4 and erasure
 
 - **Account page and `POST /api/account/membership`.** The membership card on the account page offers three actions: one-step cancel (`cancel_at_period_end`), undo, and refund-and-end for any payment still inside a right.
   - Check both the payment-based refund promise and the legal period for the original contract and qualifying renewal. Include late information and the [breach cancellation procedure](BREACH_CANCELLATION.md). For an unpaid renewal use **End now**. Cancelling future renewal alone leaves the current payment outstanding.
-  - Refund-and-end first ends the subscription, recording `cancellation_details[comment]=kws-refund:<pi>` at Stripe. It then refunds the payment in full with the key `kws-refund-<pi>`.
+  - Refund-and-end first ends the subscription, recording `cancellation_details[comment]=kws-refund:<pi>` at Stripe. It then refunds the payment in full with the key `kws-refund-<pi>` (`kws-refund-<pi>-<n>` after n failed tries).
   - A retry of an accepted request finishes after the deadline, and the card offers "Finish my refund" for that case.
   - The account records a cancellation, immediate end or refund request before contacting Stripe. The notices job retries the acknowledgement and unfinished billing independently. Verified billing webhooks update the payment and subscription records.
 - **Erasure** (`kws_erasure.sql`, apply after `kws_subscriptions.sql`). Erasure is refused while a membership can still renew (`subscription_live`). Once the membership has ended, the adult's id and subject are removed from `billing_subscriptions`, and the financial rows stay.
@@ -197,8 +235,8 @@ and the s266 notice for contracts from 1 January 2027. Delivery of cancellation 
   - `kws_membership_due(adult)` covers only paid auto-renewing memberships. That means at least one paid invoice, and every subscription in a terminal status (canceled or incomplete_expired) with `ended_at` set. Each subscription's own anniversary is its `ended_at` + 24 months, worked out in UTC (29 Feb ends fall due on 28 Feb), and the latest anniversary is the due time.
   - **One-off members are not covered.** An adult with any one-off membership (a legacy purchase, a legacy subscription row, or a non-gift paid intent outside a subscription) is never listed. Sign-in works out their access from payment times and `MEMBERSHIP_ACCESS_DAYS`, which can be open-ended. None had been sold when this was written. If any exist when the job is switched on, a person reviews them monthly, or the notice is changed to say how they are handled, before the job runs.
   - Each membership is due on its own anniversary: `ended_at + 24 months`, inclusive. PostgreSQL clamps 29 February to 28 February, so nothing is deleted early. `kws_lapsed_members(at, …)` lists due adults in pages. `kws_erase_lapsed` re-checks under the erasure locks and then runs `kwe_erase_account`, so a membership bought, renewed or revived after listing stops it. Both refuse a missing `at`, or one later than the database's clock. The app passes its clock minus one minute.
-  - `POST /api/ops/retention` with `Authorization: Bearer $RETENTION_JOB_SECRET` (32+ characters; the route is off without it) and `{"mode":"dry-run"}` or `{"mode":"erase"}`. Each run first finishes any erasure whose provider deletion did not complete, by the job's stored id. It then pages through due adults.
-  - **Limit:** a run handles at most 1,000 due adults and starts from the beginning each time. Held adults (for example an open checkout) are retried every run. If 1,000 or more were ever held at once, later ones would wait. The run reports `held`, so watch that number. A cursor kept between runs is the fix if it ever matters.
+  - `POST /api/ops/retention` with `Authorization: Bearer $RETENTION_JOB_SECRET` (32+ characters, for a run by hand. The timer has its own, `RETENTION_TIMER_SECRET`, and the two must differ) and `{"mode":"dry-run"}` or `{"mode":"erase"}`. Each run first finishes any erasure whose provider deletion did not complete, by the job's stored id. It then pages through due adults.
+  - **Limit:** a run handles at most five due adults and five unfinished provider deletions, fewer when checkouts are open or Resend's list has to be asked, to stay inside the host's 50 outgoing requests. The database keeps the last one tried (`kws_retention_work`, `kws_keep_retention_place`) and the next run carries on after it, so a held adult (for example an open checkout) waits for every other one before it is tried again. Any that would be two days late within 12 hours go first, in turns of their own. An account with too many open checkouts for one run has some settled each time. The counts cover everything that is due. Any adult already more than two days late when a run starts makes it answer with a fault, and support is emailed. Only runs with the timer's own key count as proof that deletion runs. Each deletion also takes the address off Resend's list (`lib/suppressions.ts`): the entry's id is stored in the same step, and removed at Resend after it.
 
 ### Hosted subscription rehearsal (B3, Tier 2)
 
@@ -229,7 +267,7 @@ The runner writes private JSON under `.local-stack/hosted-rehearsal/` and prints
 **Accepted hold (Ben, 13 Dec 2026).** Ben is the sole support owner for `hello@keepwise.uk`. There is no deputy yet and no handover has been demonstrated. Limit paid sales to what Ben can support alone.
 
 - [ ] Before paid sales, publish the hours Ben staffs the inbox.
-- [ ] Before paid sales, time all five cases with Ben alone using made-up data. Cover a paying member locked out, a refund, lost browser data, incorrect advice and safeguarding misdirection. Track the oldest unresolved case, escalation and recovery. Use billing references only and record no family incident details.
+- [ ] Before paid sales, time all six cases with Ben alone using made-up data. Cover a paying member locked out, a refund, lost browser data, incorrect advice, safeguarding misdirection and an emailed request to delete an account. Track the oldest unresolved case, escalation and recovery. Use billing references only and record no family incident details.
 
 ### Before `SUBSCRIPTION_BILLING_READY` can be switched on (live sales)
 
@@ -249,12 +287,15 @@ Code (Team 2):
 Settings and accounts (Ben):
 - [ ] Stripe test keys and webhook secret for the rehearsal, then live ones
 - [ ] Stripe: all three test prices above, email receipts on. Keep Stripe’s upcoming-renewal and trial-ending emails off.
+- [ ] Stripe, when a renewal payment keeps failing: choose “cancel the subscription”, never “mark as unpaid” or “leave past due”. An unpaid membership stays closed until the member ends it with “End now”, and can’t be bought again meanwhile. Leave the unpaid bill as it is and don’t have Stripe mark it uncollectible. Keep the retries under one month, so a monthly member never has two unpaid bills at once.
+- [ ] Stripe invoice settings, for “Pay with another card”: hosted invoice page on, card payments only, adaptive pricing and partial payments off. In test mode, fail a renewal, pay with another card, and check that the membership opens again and the new card becomes the subscription’s default (CLM-400-058 depends on it). Also let one end with its bill unpaid, and check that Stripe’s payment page no longer takes the money. A renewal paid after the end is given back at once and never enters our own payment records, so do the accounts from Stripe, and watch Stripe for a refund that fails.
+- [ ] Sign off CLM-400-003, 007, 008 and 009 together before sales open. Until then a member coming back without a payment is told we are confirming it.
 - [ ] Check the [seller settings](HOSTED_SETUP_NOTES.md) and set `NEXT_PUBLIC_SUPPORT_EMAIL=hello@keepwise.uk` before building. Confirm the company name, number, place of registration, registered office, trading address, support email and any VAT wording on checkout, terms, privacy, receipts and notice emails. Check the company's ICO number on the privacy notice.
 - [ ] Apply `kws_subscriptions.sql`, then `kws_erasure.sql`, then `kws_retention.sql`, then (after the sync migrations) `kws_household_access.sql`, `kws_household_leave.sql`, `kws_inactive_retention.sql` and `kws_retention_cover.sql`, before deploying the code. The full order is in `HOSTED_SETUP_NOTES.md`.
 - [ ] Apply `kws_retention_cover.sql` before `/api/sync` is ever served: cover lost before it is applied cannot be known (on install it notes everyone's current cover).
 - [x] Legacy one-off memberships (a paid checkout with no subscription, or a paid purchase) count as open household cover in `kws_household_cover` until refunded or deleted (their end depends on `MEMBERSHIP_ACCESS_DAYS`, which the database can't see; unset means access never ends), and refunds or deletions of them note cover first (triggers on `billing_intents` and `purchases`), so their joiners are kept like any other. No sync household can predate `kws_retention_cover.sql` if the item above is followed.
-- [ ] Before setting `RETENTION_JOB_SECRET` or serving `/api/sync`: the privacy notice states the full retention rule (never while a membership, own or household, covers the adult; 24 months after the later of the membership's end and the last sign-in; for an account with no membership of its own, the later of when it was made and the last sign-in). That wording is in the privacy household-sharing PR. The notice says the job is not running until erasing is switched on: `RETENTION_JOB_SECRET` (32+ characters) for dry runs, plus `RETENTION_ERASE=1`, which the route needs for `mode: erase` and which makes the notice say it runs monthly. Set `RETENTION_ERASE=1` only together with the monthly erase schedule. If sharing is ever switched off after families have used it, set `SYNC_PAUSED=1` rather than just removing `/api/sync`, so people can still leave.
-- [ ] Set `RETENTION_JOB_SECRET` and schedule a monthly `POST /api/ops/retention`: a dry run first, then `erase` (go-live step, Ben)
+- [ ] Before setting `RETENTION_JOB_SECRET` or `RETENTION_TIMER_SECRET`, or serving `/api/sync`: the privacy notice states the full retention rule (never while a membership, own or household, covers the adult; 24 months after the later of the membership's end and the last sign-in; for an account with no membership of its own, the later of when it was made and the last sign-in). That wording is in the privacy household-sharing PR. The notice says the job is not running until erasing is switched on: `RETENTION_JOB_SECRET` (32+ characters) for dry runs, plus `RETENTION_TIMER_SECRET` (32+ characters, different, the timer's alone) and `RETENTION_ERASE=1`, which the route needs for `mode: erase` and which lets the notice leave draft. Set `RETENTION_ERASE=1` only once the daily timer (`wrangler.timer.jsonc`) is deployed. All of this comes before sign-in opens, because unused sign-in records go after 30 days. If sharing is ever switched off after families have used it, set `SYNC_PAUSED=1` rather than just removing `/api/sync`, so people can still leave.
+- [ ] Set `RETENTION_JOB_SECRET`, `RETENTION_TIMER_SECRET` and `RESEND_SUPPRESSIONS_KEY`, deploy the timer, which calls `POST /api/ops/retention` four times a day, and set the repository variable `TIMER_WATCH_URL`: a dry run first, then `erase` (before sign-in opens, Ben)
 - [ ] Privacy notice checks, recorded in `lib/privacy-verification.ts` by a reviewed PR (no setting can skip it; a test refuses a part-filled record). Until then the notice says it is a draft, and its retention and transfer lines say "provisional":
   - Cloudflare: request logging, Logpush and other exports are off in the live dashboard, and Cloudflare's retention terms for request data match the notice
   - for Cloudflare, Stripe, and the database and sign-in provider: where data goes outside the UK, and which safeguard applies to each (UK adequacy, including the UK Extension to the Data Privacy Framework, or the UK Addendum)
@@ -264,12 +305,12 @@ Settings and accounts (Ben):
 
 Live-charging holds (Astra, PRs 78 and 79). Ticks show what is built. Hosted proof is still required before live charging.
 
-- [x] "End now" for a `past_due` membership cancels immediately and voids every open invoice for that subscription. The account confirms nothing more will be taken only once Stripe shows none open. An interrupted void can be finished from the account. "Cancel renewal" still stops future renewals only, as the unpaid-renewal notice explains.
+- [x] "End now" for a `past_due` membership cancels immediately and voids every open invoice for that subscription. The account confirms nothing more will be taken only once Stripe shows none open. An interrupted void can be finished from the account. "Cancel renewal" still stops future renewals only, as the unpaid-renewal notice explains. End now also shows while a renewal is still being paid for, and gives back a payment taken for it. “Refund this payment” inside the legal cancellation period also returns every payment made since under the same contract (`refundedTogether`).
 - [x] G1 tests compare checkout, membership terms and both confirmation formats for all three plans in December 2026 and January 2027, including refunded records (`tests/subscription-disclosures.test.tsx`). AI review until revenue; solicitor review after revenue (Ben, 13 Dec)
 - [x] G2 cooling-off email matches the account controls in tests with mocked Stripe. “End now” clears the unpaid renewal and automatically refunds a payment taken during cancellation. “Cancel renewal” alone leaves it due. Paid renewals use “Refund this payment”. AI review until revenue; solicitor review after revenue (Ben, 13 Dec)
 - [x] A full refund in the Stripe dashboard also ends the subscription (`endRefundedSubscription`). PR 85 is included in `ultimate` (`aade58f`). In either webhook order, `refundPaymentsAfterRefund` leaves earlier payments alone and refunds payments captured at or after the first full refund. A partial refund on one of those payments still needs manual review (503). See [webhook tests](../../tests/billing-subscription-webhook.test.ts).
 - [x] G6 tests cover recording cancellation before Stripe, independent acknowledgement retries, refund recovery and deadline alerts to Ben. See the [email and postal procedure](../notices/NOTICES.md#cancellations). Hosted rehearsal remains open. AI review until revenue; solicitor review after revenue (Ben, 13 Dec)
-- [x] The notices job schedules both yearly reminders about 30 and 7 days before renewal, with the date, price and cancellation instructions (PR 104).
+- [x] The notices job schedules both yearly reminders from 30 and 7 days before renewal, with the date, price and cancellation instructions (PR 104).
 - [x] G3 local tests cover the original order across midnight, renewal liability, delayed capture, dispatch and delivery, separate statutory and promised dates, and the leap-year correction cutoff. AI review until revenue; solicitor review after revenue (Ben, 13 Dec)
 - [x] G8 local tests cover the buyer’s downloadable confirmation, late one-off cancellation dates, the longer working-day promise, cancellation record and one-off checkout (`tests/gift.test.tsx`, `tests/checkout.test.ts`). PostgreSQL and hosted verification remain open.
 - [x] After the correction window closes, purchase confirmations and renewal notices give fixed cancellation deadlines (PR 109). The confirmation instructions now omit the later-date clause whenever the later-arrival extension is absent.
@@ -299,7 +340,7 @@ Household sharing holds (Astra, PR 76 round 7: merged with sharing switched off 
 
 Until these exist there is no sign-in and no sale. Legend: BEN = needs Ben's own sign-in, account, click or spend; SETUP = the setup thread in Ben's signed-in browser; CODE = a PR. Nothing here takes payment: `BILLING_MODE` stays `off` and `SUBSCRIPTION_BILLING_READY` stays false until the readiness review.
 
-Company details for the Worker build settings: FRM SYSTEMS LTD, company number 17364736, 27 Ambleside Gardens, Wembley HA9 8TL. `NEXT_PUBLIC_ICO_NUMBER` stays unset until the ICO register entry appears (the privacy notice stays a draft without it).
+Company details for the Worker build settings: FRM SYSTEMS LTD, company number 17364736, 27 Ambleside Gardens, Wembley HA9 8TL. The ICO reference is in `lib/company.ts`. Leave `NEXT_PUBLIC_ICO_NUMBER` unset, or give the same reference: a different one keeps the privacy notice a draft.
 
 1. **Production Worker in R0 (free site only).** SETUP. Deploy a production Worker, not preview or sandbox, with `KEEPWISE_RELEASE=r0`, `APP_URL=https://keepwise.uk`, `NEXT_PUBLIC_SUPPORT_EMAIL=hello@keepwise.uk`, the company settings above, `LAUNCH_ALL` unset, `BILLING_MODE=off`. Leave `KEEPWISE_HOLDING` unset so visitors see only the "opening soon" page, and follow "Quiet opening" in [CLOUDFLARE_HOSTING.md](CLOUDFLARE_HOSTING.md) before and after adding the domain. Route keepwise.uk and www.keepwise.uk to it (www forwards). Cloudflare zone: `always_use_https` on, minimum TLS 1.2 (it was off and 1.0). Keep Workers logs and Logpush off (`wrangler.jsonc` `observability.enabled=false` is a notice promise). Needs neither Supabase nor Resend, so it goes first.
 2. **Resend sender.** BEN creates the account. SETUP adds the domain keepwise.uk and puts SPF, DKIM and return-path records into Cloudflare DNS; merge Resend and Zoho into one SPF record, never two. Start early: verification can take hours. Choose the EU region if offered. Create a sending-only API key. Add a webhook to `https://keepwise.uk/api/notices/events` for `email.sent`, `email.delivered`, `email.bounced`. Worker secrets: `NOTICES_SENDER=resend`, `NOTICES_FROM`, `NOTICES_REPLY_TO`, `RESEND_API_KEY`, `RESEND_WEBHOOK_SECRET`, `NOTICES_TOKEN_SECRET`, `NOTICES_JOB_SECRET` (32+ random characters each, generated in a shell, never pasted in chat). Cron: daily `POST /api/ops/notices` about 08:00 UK (dry-run first) and `{"mode":"send","only":"confirmations"}` every 15 minutes. Stripe's upcoming-renewal and trial-ending emails stay off. Details: [NOTICES.md](../notices/NOTICES.md), "Switching it on".

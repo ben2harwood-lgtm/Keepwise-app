@@ -7,11 +7,15 @@ import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 import { BuyBox } from "../components/BuyBox";
 import { brand } from "../lib/brand";
+import { priceLine } from "../lib/notices/schedule";
 import { offer } from "../lib/offer";
 import { firstPhoneQuestion, showHomeEntries } from "../lib/home-entries";
 import { salesShown } from "../lib/release";
 import { servedPath, showMembershipToday } from "../components/marketing/served";
 import { FullOffer, WhyNow } from "../components/marketing/Sections";
+
+/** The Sourced card (CLM-433-014). */
+const SOURCED = "Each guide lists its sources. If we correct published advice, we record it in our public correction log.";
 
 /*
  * Home: the front door, "family safety for the AI age" (plan of record: "KeepWise Ultimate: the 10/10 product").
@@ -22,6 +26,9 @@ import { FullOffer, WhyNow } from "../components/marketing/Sections";
 
 export const metadata: Metadata = {
   ...searchMetadata("/"),
+  // This page stays exactly as it is for now (Ben, 22 Dec 2026), so it takes no share tags from the layout.
+  openGraph: null,
+  twitter: null,
   title: { absolute: `${brand.name}: family safety for the AI age` },
   description:
     "AI can fake a voice, a face and a text from someone you love. One household plan for what's real, what to check and who to call, from a child's first phone to a grandparent's landline.",
@@ -75,7 +82,7 @@ function FakeTextExample() {
         </ul>
         <div className="kw-home-rule">
           <p className="kw-home-rule__label">Your family&apos;s rule</p>
-          <p className="kw-home-rule__text">Hang up. Call back on the number you already have.</p>
+          <p className="kw-home-rule__text">Stop. Don’t reply or send money. Call them on the number you already have.</p>
         </div>
       </div>
       <figcaption id="kw-phone-caption" className="kw-home-phone__caption">
@@ -200,7 +207,7 @@ export default function HomePage() {
               If a call or message asks for money or a code, hang up. Call back on a number you already have.
             </h2>
             <p className="kw-home-band__sub">
-              Even if the voice sounds right. Even if they know the family code word. A real person will understand.
+              Even if the voice sounds right. Even if they know the family code word. A real person will understand. If you use the landline they rang, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes after hanging up, because the line can stay connected to the scammer.
             </p>
             <p className="kw-home-band__actions">
               <Link className="button button-primary" href="/code-word" prefetch={false}>Make your family&apos;s callback card, free</Link>
@@ -242,7 +249,9 @@ export default function HomePage() {
             </div>
             <div className="kw-home-trust">
               <div><h3>Your data</h3><p>{offer.data}</p></div>
-              <div><h3>Sourced and dated</h3><p>Every step links to its source and shows when it was last checked. When something changes, we correct it and say so.</p></div>
+              {/* Only what is true for every free guide (CLM-433-014). The old "Sourced and dated" words promised a check
+                  date on every step, which isn't true even with check dates on (Astra roll-25 Q01, J01-5). */}
+              <div><h3>Sourced</h3><p>{SOURCED}</p></div>
               <div><h3>What it isn&apos;t</h3><p>{offer.isnt}</p></div>
             </div>
             {about && <p className="kw-home-fine"><Link href={about}>Who is behind KeepWise</Link></p>}
@@ -255,7 +264,7 @@ export default function HomePage() {
             <div className="container narrow">
               <div className="kw-glass kw-home-price">
                 <h2 id="kw-price-title" className="kw-home-h2">The price</h2>
-                <p className="kw-home-price__line">{offer.priceLine}</p>
+                <p className="kw-home-price__line">{priceLine()}</p>
                 <p className="kw-home-fine">{offer.refund}</p>
                 <BuyBox sales={sales}><PurchaseNotes surface="/" /></BuyBox>
               </div>
@@ -263,7 +272,8 @@ export default function HomePage() {
           </section>
         )}
       </main>
-      <SiteFooter />
+      {/* Ben asked for no changes to this page's wording (22 Dec 2026), so the link added elsewhere waits. */}
+      <SiteFooter trustLink={false} />
     </>
   );
 }

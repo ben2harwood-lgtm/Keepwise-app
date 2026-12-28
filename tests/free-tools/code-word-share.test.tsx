@@ -75,7 +75,8 @@ it("shares only the fixed invitation, even with every card field filled and a pr
   const { CodeWordBuilder } = await import("../../components/free-tools/CodeWordBuilder");
   const { ShareToFamily } = await import("../../components/free-tools/ShareToFamily");
   const contacts = Array.from({ length: 4 }, (_, i) => ({ name: "PRIVATE" + i, number: "0700000000" + i }));
-  for (const value of ["amber zebra", "PRIVATE TITLE", contacts, "PRIVATE BACKUP"]) {
+  // The last two: which card to print, and whether printing waited for a contact check (Astra R41).
+  for (const value of ["amber zebra", "PRIVATE TITLE", contacts, "PRIVATE BACKUP", null, false]) {
     vi.mocked(useState).mockReturnValueOnce([value, vi.fn()]);
   }
   const block = React.Children.toArray(CodeWordBuilder().props.children)

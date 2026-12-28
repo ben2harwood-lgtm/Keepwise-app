@@ -1,0 +1,28 @@
+{
+  "id": "ai-character-insights",
+  "version": 1,
+  "status": "draft",
+  "url": "https://support.character.ai/hc/en-us/articles/53815551510939-Parental-Insights-FAQ",
+  "supportingSection": "The teen invites the parent, who sees time spent but no messages and can't set limits.",
+  "claims": [
+    "ai-apps-compared"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "d668585e8826aa5238a81f1fc0c8d2e1b09f35bd3f1f5605162bbf48d8027c19",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

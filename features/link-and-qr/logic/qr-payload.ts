@@ -1,4 +1,4 @@
-import { explainAddress, type AddressResult } from "./address";
+import { readLink, type LinkResult } from "./sender";
 
 const representableActions = {
   wifi: "Wi-Fi configuration",
@@ -17,7 +17,7 @@ const representableActions = {
 } as const;
 
 export type QrPayload =
-  | { kind: "address"; address: AddressResult }
+  | { kind: "address"; address: LinkResult }
   | { kind: "action"; label: string }
   | { kind: "text"; text: string }
   | { kind: "empty" };
@@ -26,7 +26,7 @@ export function describeQrPayload(payload: string, expected = ""): QrPayload {
   const value = payload.trim();
   if (!value) return { kind: "empty" };
   if (/^https?:/i.test(value) || /^\/\//.test(value)) {
-    return { kind: "address", address: explainAddress(payload, expected) };
+    return { kind: "address", address: readLink(payload, expected) };
   }
   const scheme = value.match(/^([a-z][a-z0-9+.-]*):/i)?.[1].toLowerCase();
   if (/^begin:vcard(?:\r?\n|$)/i.test(value)) return { kind: "action", label: representableActions.vcard };

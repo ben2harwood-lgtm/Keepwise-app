@@ -1,12 +1,14 @@
-import fs from "node:fs";
-import path from "node:path";
-import { parseFrontmatter } from "./frontmatter";
+import sources from "./content.generated.mjs";
+import { GUIDE_CHECK_DATES_OPEN } from "./launch";
 
 /**
- * MDX content library loader (spec §7.6). Reads the MDX files under `content/`,
- * parses frontmatter (lib/frontmatter.ts), and exposes typed lookups for the gated
- * `/library/**` routes. Slugs are the canonical set from `07` (the plan's
- * deep-links resolve against these — a mismatch 404s the plan).
+ * MDX content library loader (spec §7.6). Serves the published MDX under `content/`,
+ * which scripts/generate-mdx.mjs parses at build time into lib/content.generated.mjs
+ * (a Worker has no project files to read), and exposes typed lookups for the gated
+ * `/library/**` routes. Publication is decided at build time: the module holds only the
+ * legacy library MDX that contentTrace() publishes, plus the public guides. Slugs are the
+ * canonical set from `07` (the plan's deep-links resolve against these — a mismatch 404s
+ * the plan).
  *
  * GUARDRAIL: content carries no child-identifiable data; it is generic guidance.
  */
@@ -44,18 +46,6 @@ export interface ContentDoc extends ContentMeta {
   body: string;
 }
 
-const CONTENT_DIR = path.join(process.cwd(), "content");
-
-function walk(dir: string, out: string[] = []): string[] {
-  if (!fs.existsSync(dir)) return out;
-  for (const entry of fs.readdirSync(dir)) {
-    const full = path.join(dir, entry);
-    if (fs.statSync(full).isDirectory()) walk(full, out);
-    else if (entry.endsWith(".mdx")) out.push(full);
-  }
-  return out;
-}
-
 function coerce(data: Record<string, unknown>, fallbackSlug: string): ContentMeta {
   const asArray = (v: unknown): string[] =>
     Array.isArray(v) ? v.map(String) : v ? [String(v)] : [];
@@ -76,18 +66,31 @@ function coerce(data: Record<string, unknown>, fallbackSlug: string): ContentMet
 
 let cache: ContentDoc[] | null = null;
 
-/** All content docs, parsed once per process. */
+/** All content docs, built once per process. */
 export function allContent(): ContentDoc[] {
   if (cache) return cache;
-  const docs = walk(CONTENT_DIR).map((file) => {
-    const raw = fs.readFileSync(file, "utf8");
-    const { data, content } = parseFrontmatter(raw);
-    const fallbackSlug = path.basename(file, ".mdx");
-    return { ...coerce(data, fallbackSlug), body: content };
+  const docs = sources.map(({ file, data, body }) => {
+    const fallbackSlug = file.slice(file.lastIndexOf("/") + 1, -".mdx".length);
+    return { ...coerce(data, fallbackSlug), body };
   });
   docs.sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
   cache = docs;
   return docs;
+}
+
+/**
+ * The frontmatter of a served content/ MDX file, by its path from the repository root (for example
+ * `content/guides/<slug>.mdx`). Undefined for a file that is not served.
+ */
+export function contentFrontmatter(file: string): Record<string, any> | undefined {
+  return sources.find((source) => source.file === file)?.data;
+}
+
+/** The day a guide's sources were fully checked, confirmed when the site was built (scripts/generate-mdx.mjs), or undefined. */
+export function contentCheckedOn(file: string): string | undefined {
+  // Off for opening (lib/launch.ts): no date, even from a generated file built while it was on.
+  if (!GUIDE_CHECK_DATES_OPEN) return undefined;
+  return sources.find((source) => source.file === file)?.checkedOn;
 }
 
 export function byType(type: ContentType): ContentDoc[] {

@@ -11,7 +11,10 @@ import { isStoreApp, isStoreAppBlockedPath } from "./lib/store-app";
 import { syncPaused } from "./lib/sync/switch";
 import { allowHeader, clientIp, isLimitedPath, methodSupported, overLimit } from "./lib/edge-guard";
 import { workerPath } from "./lib/pwa/config";
-import { KEPT_COOKIE, keptSignIn, needsRenewal, RENEW_COOKIE, renewCookieValue, renewSession, SESSION_COOKIE, signedOutSince } from "./lib/auth/renewal";
+import { renamedGuide } from "./lib/guide-renames";
+import { KEPT_COOKIE, keptSignIn, needsRenewal, RENEW_COOKIE, renewCookieValue, renewSession, SESSION_COOKIE, overHere, signInHere, signIns } from "./lib/auth/renewal";
+import { APPLE_PAYWALL_PATH, isAppleAppRequest, isIosStoreApp } from "./lib/apple-iap/config";
+import { appleSalesOpen, isReviewStart, reviewPurchaseOn } from "./lib/apple-iap/review";
 
 /** Switches off every page that is not on the launch list (lib/launch.ts). LAUNCH_ALL=1 turns them all back on.
  * The renewal checkout is served only while MEMBERSHIP_ACCESS_DAYS is set (KW-A8D). */
@@ -27,6 +30,14 @@ export function serve(request: NextRequest) {
     return new NextResponse(null, { status: 308, headers: {
       Location: `https://${LIVE_HOST}${request.nextUrl.pathname.replace(/^\/+/, "/")}${request.nextUrl.search}` } });
   }
+  // Renamed guides (lib/guide-renames.ts): a temporary redirect that nothing caches.
+  const renamed = renamedGuide(request.nextUrl.pathname);
+  if (renamed) {
+    const to = new URL(renamed, request.url);
+    to.search = request.nextUrl.search;
+    return new NextResponse(null, { status: 307, headers: {
+      Location: to.toString(), "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" } });
+  }
   // Per-IP limit on /api and /auth (lib/edge-guard.ts). Webhooks and health checks are exempt.
   if (isLimitedPath(request.nextUrl.pathname) && overLimit(clientIp(request.headers))) {
     return new NextResponse("Too many requests. Please wait a minute and try again.", {
@@ -36,19 +47,27 @@ export function serve(request: NextRequest) {
   // Keep the retirement script reachable on rollback, including in R0.
   if (request.nextUrl.pathname === workerPath) return NextResponse.next();
   // Block purchases before any release or preview exceptions, including client-side navigations.
-  const storeAppPath = isStoreAppBlockedPath(request.nextUrl.pathname);
+  const storeAppPath = isStoreAppBlockedPath(request.nextUrl.pathname) &&
+    !isAppleAppRequest(request.nextUrl.pathname, request.method, request.headers.get("user-agent"));
   const storeApp = isStoreApp(request.headers.get("user-agent"));
   const learn = request.nextUrl.pathname.replace(/\/+$/, "") === "/app/learn";
+  // A7-1: the iPhone purchase screen exists only in the iPhone app with appleIapEnabled() (lib/apple-iap/config.ts).
+  const applePaywall = request.nextUrl.pathname.replace(/\/+$/, "") === APPLE_PAYWALL_PATH;
   // The quiet opening (lib/holding.ts). A sign-in cookie or the app's name is enough to be shown the real site.
   const holding = holdingAnswer(request.nextUrl.pathname,
-    storeApp || request.cookies.has(SESSION_COOKIE) || request.cookies.has(RENEW_COOKIE), request.headers.get("host"));
+    storeApp || signInHere(request.cookies) !== null, request.headers.get("host"));
   let response: NextResponse;
   if (holding === "page") response = holdingPage();
-  else if (holding === "closed" || (storeAppPath && storeApp)) response = notFound();
+  else if ((holding === "closed" && !isReviewStart(request)) || (storeAppPath && storeApp)) response = notFound();
+  else if (applePaywall) response = !isIosStoreApp(request.headers.get("user-agent")) ? notFound()
+    // Its own switches decide, not the launch list, because no website visitor can open it. While sales are closed the page
+    // itself turns away everyone but Apple's reviewer.
+    : isPreviewSite() ? (appleSalesOpen(request.headers.get("host")) ? releaseResponse(request) : notFound())
+      : appleSalesOpen(request.headers.get("host")) || reviewPurchaseOn() ? NextResponse.next() : notFound();
   else if (learn && !isPreviewSite()) response = storeApp ? NextResponse.next() : notFound();
   else response = releaseResponse(request);
   // Keep both variants of buying routes and all store app refusals out of shared caches.
-  if (learn || storeAppPath || (storeApp && response.status === 404)) {
+  if (learn || applePaywall || isStoreAppBlockedPath(request.nextUrl.pathname) || (storeApp && response.status === 404)) {
     response.headers.append("Vary", "User-Agent");
     response.headers.set("Cache-Control", "no-store");
   }
@@ -68,40 +87,49 @@ export function serve(request: NextRequest) {
  * cookies themselves, so a renewal here could undo a sign-out.
  */
 const mayRenew = (path: string, method: string) =>
-  /^\/(account|library|plan|gift|founding|checkout|sign-in|ask|circle|api\/(account|billing|notices|sync))(\/|$)/.test(path) ||
+  /^\/(account|library|plan|gift|founding|checkout|app\/membership|sign-in|ask|circle|api\/(account|billing|notices|sync))(\/|$)/.test(path) ||
   (method === "POST" && /^\/(start|course)(\/|$)/.test(path));
 
 /**
  * Serves the page, first renewing an ended hour for an adult who ticked "Keep me signed in" (lib/auth/renewal.ts).
  * This is the only place a sign-in is renewed. The page sees the new session in the same request. Cookies that a late
- * renewal put back after a sign-out are removed instead.
+ * renewal put back after a sign-out, or of a sign-in that another has replaced, are removed instead.
  */
 export async function middleware(request: NextRequest) {
   const served = serve(request);
-  const late = signedOutSince(request.cookies);
-  const kept = keptSignIn(request.cookies);
-  if (!(late || kept) || served.headers.get("x-middleware-next") !== "1" || !mayRenew(request.nextUrl.pathname, request.method) ||
-      (kept && !needsRenewal(request.cookies.get(SESSION_COOKIE)?.value, kept.token))) return served;
-  const renewal = kept ? await renewSession(kept.token) : { status: "ended" as const };
-  if (renewal.status === "unavailable") return served;
-  const renewed = kept && renewal.status === "renewed"
-    ? { ...renewal, renew: renewCookieValue(kept.mark, renewal.renew) } : null;
+  const here = signInHere(request.cookies);
+  const kept = keptSignIn(here);
+  const due = kept !== null && needsRenewal(here!.session, kept.token);
+  // Each sign-in's cookies have names of their own, so nothing here can touch another one.
+  const over = signIns(request.cookies).filter(signIn => overHere(request.cookies, signIn));
+  if (!(due || over.length) || served.headers.get("x-middleware-next") !== "1" || !mayRenew(request.nextUrl.pathname, request.method) ||
+    isReviewStart(request)) return served; // Its closed answer says nothing about a sign-in.
+  const renewal = due ? await renewSession(kept.token) : null;
+  if (renewal?.status === "unavailable") return served;
+  const renewed = renewal?.status === "renewed" ? { ...renewal, renew: renewCookieValue(kept!.mark, renewal.renew) } : null;
   if (renewed) {
-    request.cookies.set(SESSION_COOKIE, renewed.session);
-    request.cookies.set(RENEW_COOKIE, renewed.renew);
-  } else {
-    request.cookies.delete(SESSION_COOKIE);
-    request.cookies.delete(RENEW_COOKIE);
-    request.cookies.delete(KEPT_COOKIE);
+    request.cookies.set(`${SESSION_COOKIE}-${here!.id}`, renewed.session);
+    request.cookies.set(`${RENEW_COOKIE}-${here!.id}`, renewed.renew);
+  } else if (renewal) over.push(here!);
+  for (const { id } of over) {
+    request.cookies.delete(`${SESSION_COOKIE}-${id}`);
+    request.cookies.delete(`${RENEW_COOKIE}-${id}`);
+    request.cookies.delete(`${KEPT_COOKIE}-${id}`);
   }
   const response = NextResponse.next({ request: { headers: request.headers } });
   served.headers.forEach((value, name) => { if (!name.startsWith("x-middleware-")) response.headers.set(name, value); });
   response.headers.set("Cache-Control", "private, no-store, max-age=0");
   const options = (maxAge: number) => ({ httpOnly: true, sameSite: "lax" as const, path: "/", maxAge,
     secure: process.env.NODE_ENV === "production" || request.nextUrl.protocol === "https:" });
-  response.cookies.set(SESSION_COOKIE, renewed?.session ?? "", options(renewed?.sessionSeconds ?? 0));
-  response.cookies.set(RENEW_COOKIE, renewed?.renew ?? "", options(renewed?.keepSeconds ?? 0));
-  if (!renewed) response.cookies.set(KEPT_COOKIE, "", options(0));
+  if (renewed) {
+    response.cookies.set(`${SESSION_COOKIE}-${here!.id}`, renewed.session, options(renewed.sessionSeconds));
+    response.cookies.set(`${RENEW_COOKIE}-${here!.id}`, renewed.renew, options(renewed.keepSeconds));
+  }
+  for (const { id } of over) {
+    response.cookies.set(`${SESSION_COOKIE}-${id}`, "", options(0));
+    response.cookies.set(`${RENEW_COOKIE}-${id}`, "", options(0));
+    response.cookies.set(`${KEPT_COOKIE}-${id}`, "", options(0));
+  }
   return response;
 }
 
@@ -142,7 +170,7 @@ function releaseResponse(request: NextRequest) {
   if (isFreeSiteOnly() && !isFreeSitePath(path) &&
       !(path === "/account/delete" && deletionRollback() && ["GET", "HEAD"].includes(request.method))) return notFound();
   // Members, no checkout (r0m): every route that can start a purchase is closed.
-  if (isMembersNoCheckout() && isSalesPath(path)) return notFound();
+  if (isMembersNoCheckout() && isSalesPath(path) && !isReviewStart(request)) return notFound(); // The one exception, off unless set (lib/apple-iap/review.ts).
   const study = isStudyBuild();
   if (shouldServe(request.nextUrl.pathname, process.env.LAUNCH_ALL, membershipAccessDays() !== null, study)) {
     const response = NextResponse.next();

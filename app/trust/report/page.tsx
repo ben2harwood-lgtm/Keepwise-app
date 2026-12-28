@@ -4,8 +4,10 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { TrustShell } from "../../../components/trust/TrustShell";
 import { checkedLabel } from "../../../components/topics/PlatformEntryPage";
+import { salesShown } from "../../../lib/release";
 import { getCorrections } from "../../../lib/trust/corrections";
 import { freshnessSummary } from "../../../lib/trust/freshness";
+import { freshnessListAvailable } from "../../../lib/trust/freshness-page";
 import { getLastWatchRun, getRechecks } from "../../../lib/trust/rechecks";
 import { getEvidenceCards } from "../../../lib/trust/evidence";
 import styles from "../../../components/trust/Trust.module.css";
@@ -48,10 +50,13 @@ export default function ReportPage() {
       </section>
       <section className={`kw-glass ${styles.panel}`} aria-labelledby="r-fresh">
         <h2 id="r-fresh" className={styles.h2}>How current our guides are</h2>
-        <p className={styles.prose}>
-          {fresh.inWindow} of {fresh.total} free guides are within their recheck window.{" "}
-          <Link href="/trust/freshness">See every guide</Link>.
-        </p>
+        {/* With no confirmed full check, "0 of 37" would read as every guide being out of date. */}
+        {(fresh.inWindow > 0 || freshnessListAvailable()) && (
+          <p className={styles.prose}>
+            {fresh.inWindow} of {fresh.total} free guides are within their recheck window.
+            {freshnessListAvailable() && <>{" "}<Link href="/trust/freshness">See every guide</Link>.</>}
+          </p>
+        )}
         <h3 className={styles.h3}>Automated source checks</h3>
         <div className={styles.prose}>
           {run ? (
@@ -98,8 +103,8 @@ export default function ReportPage() {
       <section className={`kw-glass ${styles.panel}`} aria-labelledby="r-complaints">
         <h2 id="r-complaints" className={styles.h2}>Complaints</h2>
         <p className={styles.prose}>
-          Memberships haven&rsquo;t opened yet, so there is nothing to report. From the first year of
-          memberships we will report how many complaints we received, what they were about and what we changed.
+          {!salesShown() && "Memberships haven’t opened yet. "}
+          Our yearly report will say how many complaints we received, what they were about and what we changed, including complaints about the free guides.
         </p>
       </section>
       <p className={styles.note}>

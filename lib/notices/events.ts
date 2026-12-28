@@ -27,17 +27,29 @@ export function verifyEvent(secret: string, headers: { id: string | null; timest
   return false;
 }
 
-export interface DeliveryEvent { providerId: string; event: "sent" | "delivered" | "bounced"; at: Date }
+export interface DeliveryEvent { providerId: string; event: "sent" | "delivered" | "bounced"; at: Date;
+  /** The ledger send and the basis of its key, from our own tags (lib/notices/job.ts). */
+  request?: { send: string; basis: number } }
+
+/** Tags come back as a map. The list they were sent as is read too. */
+function requestTag(tags: unknown): DeliveryEvent["request"] {
+  const read = (name: string): unknown => Array.isArray(tags) ? tags.find((t) => t?.name === name)?.value
+    : tags && typeof tags === "object" ? (tags as Record<string, unknown>)[name] : undefined;
+  const send = read("send"); const basis = read("basis");
+  return typeof send === "string" && /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(send) && typeof basis === "string" && /^\d{13}$/.test(basis)
+    ? { send, basis: Number(basis) } : undefined;
+}
 
 /** The delivery event in a verified body, or null for any event we don't act on. */
 export function deliveryEvent(body: string): DeliveryEvent | null {
   let parsed: unknown;
   try { parsed = JSON.parse(body); } catch { return null; }
-  const e = parsed as { type?: unknown; created_at?: unknown; data?: { email_id?: unknown } } | null;
+  const e = parsed as { type?: unknown; created_at?: unknown; data?: { email_id?: unknown; tags?: unknown } } | null;
   const event = e?.type === "email.sent" ? "sent" : e?.type === "email.delivered" ? "delivered" : e?.type === "email.bounced" ? "bounced" : null;
   const providerId = e?.data?.email_id;
   if (!event || typeof providerId !== "string" || !/^[A-Za-z0-9_-]{1,120}$/.test(providerId)) return null;
   const at = typeof e?.created_at === "string" ? new Date(e.created_at) : new Date(NaN);
   if (event !== "bounced" && Number.isNaN(at.getTime())) return null;
-  return { providerId, event, at: Number.isNaN(at.getTime()) ? new Date() : at };
+  const request = requestTag(e?.data?.tags);
+  return { providerId, event, at: Number.isNaN(at.getTime()) ? new Date() : at, ...(request ? { request } : {}) };
 }

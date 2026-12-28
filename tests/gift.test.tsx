@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { stubSender } from "./helpers/sender-env";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import GiftPage from "../app/gift/page";
@@ -15,8 +16,9 @@ import { getAdultSession } from "../lib/auth/session";
 const fixture = vi.hoisted(() => ({ ready: false, rpc: vi.fn(), canSell: true }));
 vi.mock("../lib/checkout", async original => ({
   ...await original<typeof import("../lib/checkout")>(),
-  get SUBSCRIPTION_BILLING_READY() { return fixture.ready; },
+  get SUBSCRIPTION_BILLING_READY() { return fixture.ready; }, GIFT_SALES_READY: true,
 }));
+vi.mock("next/headers", () => ({ headers: async () => new Headers({ host: "keepwise.test" }) }));
 vi.mock("../lib/auth/session", () => ({ getAdultSession: vi.fn(async () => ({ status: "authenticated", signedInAt: Math.floor(Date.now() / 1000), user: { id: "adult" } })) }));
 vi.mock("../lib/db", () => ({ getDb: () => ({ rpc: fixture.rpc }) }));
 vi.mock("../lib/legal", async original => ({ ...await original<typeof import("../lib/legal")>(), canSell: () => fixture.canSell, sellerDisclosure: "Fixture Seller Ltd, help@example.test" }));
@@ -70,7 +72,7 @@ describe("gift page and server actions", () => {
 
   it("shows separate unticked versioned requests and refuses stale or ambiguous terms", async () => {
     vi.useFakeTimers();
-    vi.setSystemTime(new Date("2026-12-20T12:00Z"));
+    vi.setSystemTime(new Date("2026-12-20T12:00Z")); stubSender();
     const old = startNowWording().version;
     const html = renderToStaticMarkup(await page());
     expect(html).toContain("legal right to cancel does not apply to that digital content");
@@ -91,6 +93,7 @@ describe("gift page and server actions", () => {
   });
 
   it("shows the lock before payment and offers only a refund until the deadline", async () => {
+    stubSender();
     const gift = { intent, paid_at: "2026-12-11T09:00Z", amount_pence: offer.giftPence,
       refund_until: "2026-12-30T00:00Z", refundable: true };
     fixture.rpc.mockResolvedValueOnce({ data: [gift], error: null });
@@ -99,7 +102,7 @@ describe("gift page and server actions", () => {
     expect(locked).toContain(`<strong>${GIFT_TERMS}</strong>`);
     expect(locked.indexOf(GIFT_TERMS)).toBeLessThan(locked.indexOf("Continue to checkout for £99"));
     expect(locked).toContain("Gift locked");
-    expect(locked).toContain("30/12/2026");
+    expect(locked).toContain("30 December 2026");
     expect(locked).toContain("Refund this unused gift");
     expect(locked).not.toMatch(/value="(issue|replace)"/);
     fixture.rpc.mockResolvedValueOnce({ data: [{ ...gift, refundable: false }], error: null });
@@ -126,6 +129,16 @@ describe("gift page and server actions", () => {
     expect(giftDeadlines(paid, new Date("2028-01-06T14:00Z")).statutory).toEqual(new Date("2028-01-20T00:00Z"));
   });
 
+  it("works out a release that is always a UK midnight, so the time shown is never early", () => {
+    // Saved at odd seconds, across bank holidays, clock changes and late saves: every one is a UK midnight. (The database can only keep a later moment that has already passed, and an unlocked gift shows no time.)
+    for (let day = 0; day < 800; day += 1) {
+      const paid = new Date(Date.UTC(2026, 11, 20 + (day % 370), 15, 4, 50, 123));
+      const { promised } = giftDeadlines(paid, new Date(paid.getTime() + day * 86_400_000 + 4_321));
+      expect(promised.toLocaleTimeString("en-GB", { timeZone: "Europe/London" })).toBe("00:00:00");
+      expect(promised.getTime() % 60_000).toBe(0);
+    }
+  });
+
   it("supplies the buyer a private, durable copy with both deadlines and no payment or code", async () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2027-01-23T14:00Z"));
@@ -141,14 +154,26 @@ describe("gift page and server actions", () => {
     expect(response.headers.get("cache-control")).toContain("no-store");
     const copy = await response.text();
     for (const phrase of ["Fixture Seller Ltd", intent, "£99", "365 days", "The gift doesn’t renew. Any existing subscription continues separately.",
-      "6 February 2027", "8 February 2027", "9 February 2027", "Refund this unused gift", "I hereby give notice"]) {
+      "6 February 2027", "8 February 2027", "9 February 2027", "Refund this unused gift", "I hereby give notice",
+      "What the recipient gets: One membership for your household", "You need an up-to-date web browser", "Complaints: if something is wrong"]) {
       expect(copy).toContain(phrase);
     }
-    expect(fixture.rpc).toHaveBeenLastCalledWith("kws_save_gift_confirmation", expect.objectContaining({
+    expect(fixture.rpc).toHaveBeenLastCalledWith("kws_gift_confirmation_downloaded", expect.objectContaining({
       buyer: "adult", mode: "test", intent, saved_at: "2027-01-23T14:00:00.000Z",
       release_at: "2027-02-09T00:00:00.000Z", receipt: copy,
     }));
     expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it("takes the buyer's word that the file arrived as its own step", async () => {
+    const saved = () => post("action=saved&day=2027-01-23&intent=" + intent);
+    fixture.rpc.mockResolvedValueOnce({ data: true, error: null });
+    expect((await saved()).headers.get("location")).toBe("/gift");
+    expect(fixture.rpc).toHaveBeenCalledWith("kws_gift_confirmation_saved", { buyer: "adult", mode: "test", intent, day: "2027-01-23" });
+    fixture.rpc.mockResolvedValueOnce({ data: false, error: null }); // Nothing was downloaded that day.
+    expect((await saved()).headers.get("location")).toBe("/gift?result=nofile");
+    for (const day of ["", "&day=23-01-2027", "&day=2027-13-41"]) expect((await post("action=saved&intent=" + intent + day)).status).toBe(400);
+    for (const version of ["", "&version=-1", "&version=x"]) expect((await post("action=replace&intent=" + intent + version)).status).toBe(400);
   });
 
   it("does not backdate availability when the first save follows the correction backstop", async () => {
@@ -180,14 +205,14 @@ describe("gift page and server actions", () => {
       amount_pence: 9900, refund_until: "2027-01-20T00:00Z" }], error: null })
       .mockResolvedValueOnce({ data: { copy: "Original gift confirmation" }, error: null });
     expect(await (await post("action=confirm&intent=" + intent)).text()).toBe("Original gift confirmation");
-    expect(fixture.rpc).toHaveBeenLastCalledWith("kws_save_gift_confirmation", expect.objectContaining({ receipt: null }));
+    expect(fixture.rpc).toHaveBeenLastCalledWith("kws_gift_confirmation_downloaded", expect.objectContaining({ receipt: null }));
   });
 
   it("requires the same origin, a verified adult and server-owned purchase details", async () => {
     expect((await post("action=refund&intent=" + intent, "https://elsewhere.test")).status).toBe(403);
-    expect((await post("action=issue&intent=" + intent + "&buyer=other")).status).toBe(400);
+    expect((await post("action=issue&version=2&intent=" + intent + "&buyer=other")).status).toBe(400);
     vi.mocked(getAdultSession).mockResolvedValueOnce({ status: "absent", user: null });
-    expect((await post("action=issue&intent=" + intent)).headers.get("location")).toContain("/sign-in");
+    expect((await post("action=issue&version=2&intent=" + intent)).headers.get("location")).toContain("/sign-in");
     fixture.canSell = false;
     expect((await post("action=buy&start_now=" + startNowWording().version)).headers.get("location")).toContain("held");
     expect(fixture.rpc).not.toHaveBeenCalled();
@@ -197,18 +222,18 @@ describe("gift page and server actions", () => {
   it.each(["issue", "replace"])("asks for a new emailed code before it will %s a gift code", async action => {
     vi.mocked(getAdultSession).mockResolvedValueOnce({ status: "authenticated", expiresAt: 0,
       signedInAt: Math.floor(Date.now() / 1000) - 3600, user: { id: "adult" } } as never);
-    expect((await post(`action=${action}&intent=${intent}`)).headers.get("location")).toBe("/sign-in?reason=pay&next=%2Fgift");
+    expect((await post(`action=${action}&intent=${intent}&version=2`)).headers.get("location")).toBe("/sign-in?reason=pay&next=%2Fgift");
     expect(fixture.rpc).not.toHaveBeenCalled();
   });
 
   it("downloads a random code privately and sends only its digest to the database in both directions", async () => {
-    const download = await post("action=issue&intent=" + intent);
+    const download = await post("action=issue&version=2&intent=" + intent);
     expect(download.headers.get("cache-control")).toContain("no-store");
     expect(download.headers.get("content-disposition")).toContain("attachment");
     const code = (await download.text()).split("\n")[2];
     expect(code).toMatch(/^[a-f0-9]{4}(-[a-f0-9]{4}){7}$/);
     const digest = createHash("sha256").update(code.replace(/-/g, "")).digest("hex");
-    expect(fixture.rpc).toHaveBeenCalledWith("kws_issue_gift", { buyer: "adult", mode: "test", intent, digest, replacing: false });
+    expect(fixture.rpc).toHaveBeenCalledWith("kws_issue_gift", { buyer: "adult", mode: "test", intent, digest, replacing: false, version: 2 });
     const wording = startNowWording().version;
     const redeem = () => post(`action=redeem&code=${code.toUpperCase()}&start_now=${wording}`);
     expect((await redeem()).headers.get("location")).toBe("/library");
@@ -229,7 +254,7 @@ describe("gift page and server actions", () => {
     }));
     expect((await refund()).headers.get("location")).toContain("held");
     expect((await refund()).headers.get("location")).toBe("/gift?result=refund");
-    expect(fixture.rpc).toHaveBeenCalledWith("kws_refund_gift", { buyer: "adult", intent, mode: "test" });
+    expect(fixture.rpc).toHaveBeenCalledWith("kws_refund_gift", { buyer: "adult", intent, mode: "test", asked_at: expect.any(String) });
     expect(fetch).toHaveBeenCalledTimes(2);
     for (const [url, init] of vi.mocked(fetch).mock.calls) {
       expect(url).toBe("https://api.stripe.com/v1/refunds");

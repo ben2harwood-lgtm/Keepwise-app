@@ -1,0 +1,28 @@
+{
+  "id": "mon-ms-product",
+  "version": 1,
+  "status": "draft",
+  "url": "https://www.microsoft.com/en-gb/microsoft-365/family-safety",
+  "supportingSection": "Whole-device time limits on Windows and Xbox; app and game limits on Windows, Xbox and Android.",
+  "claims": [
+    "monitoring-apps"
+  ],
+  "consulted": "2026-12-28",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-09",
+  "review": null,
+  "contentHash": "c4bfcb0a69ffe7cbac24acfd5bd031cb40e4e9e467d16e4e16979633eacd090b",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

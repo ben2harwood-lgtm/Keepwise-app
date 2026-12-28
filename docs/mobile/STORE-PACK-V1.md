@@ -165,7 +165,7 @@ Google Play (App access, "All or some functionality is restricted"). Proposed CL
 not the base for Apple's note any more; Apple's is below.
 
 > KeepWise is a free companion to the KeepWise household plan. Families set up and pay for their plan on keepwise.uk; the app has no purchase offers or purchase links.
-> Native features: Face ID, fingerprint or passcode lock on the household plan and family code word; Home Screen widgets; offline "Who to contact" page with tap-to-call; local check-in reminders; offline reading of the plan and course lessons.
+> Native features: Face ID, fingerprint or passcode lock on the household plan and family code word; Home Screen widgets (Google Play note only; never in Apple's note); offline "Who to contact" page with tap-to-call; local check-in reminders; offline reading of the plan and course lessons. (Include each only if it is in the submitted build: widgets are Android only for now.)
 > "Who to contact" never needs unlocking and works without a connection. Calls, texts and websites need service.
 > Demo sign-in: [reviewer email] and code [ten digits], entered in Play Console App access. It stays valid at all times while the app is published. The account holds only made-up details. It can be deleted in the app under Account, Delete my account; it is recreated on the next sign-in.
 
@@ -407,7 +407,8 @@ it proves (LISTING.md version 3); a line whose step fails or isn't run comes out
    iPad: record what tapping a number does on an iPad that can't place calls itself.
 4. Reminders: allow notifications, choose Every month, set the phone clock forward, the reminder fires and
    opens the check-in. Repeat with **Every three months**. Switch to Off: nothing more fires.
-5. Learn tab: Courses, Guides and Research switch; open a guide; open a course session; back works.
+5. Learn tab: Courses, Guides and Research switch. Courses shows Member courses, and the family course sessions
+   only if the course is released; open a guide; open a session if shown; open a research card; back works.
 5a. Course resume and offline reading: open a session, leave it part-way, close the app, reopen: it resumes. Count
    the sessions the build offers (the listing names no number until this is recorded). If offline lessons are to be
    claimed: open a lesson online, go offline, reopen it.
@@ -439,10 +440,51 @@ it proves (LISTING.md version 3); a line whose step fails or isn't run comes out
     buy each subscription; access opens; Restore purchases on a second device opens it there; cancel in Apple's
     subscription settings, and access stays to the end of the period; let a sandbox subscription expire, and access
     ends; a member who paid on the web sees no purchase screen; a refund (sandbox) ends access.
+   a. A StoreKit error after the parent confirms in Apple's sheet: the purchase screen currently shows the "try
+      again" line (`copy.failed`), because StoreKit throws and the app reads that as nothing bought. Check on a
+      device in the sandbox whether money can already have been taken at that point (for example a network drop just
+      after confirming): note what the screen shows, whether Subscribe comes back, and whether the purchase later
+      arrives through Restore or on reopening. If it can arrive later, "try again" is wrong there and invites a
+      second purchase: raise it with the Apple client piece before submission.
 13. UK subscription rules (once Ben and the legal check have set what applies; SUBMISSION.md blocker 7): for each
     channel (Apple, Stripe), check the pre-contract information, reminders, cancellation route, end-of-contract
     notice and cooling-off handling the legal view requires, and that the annual price is shown more prominently
     than any monthly equivalent.
+14. iPhone only: saved choices survive Safari's 7-day storage rule. In Safari, WebKit deletes a site's
+   browser storage (localStorage, IndexedDB) after seven days of Safari use with no interaction on that site,
+   and members' household choices, ticked steps and progress live only there. Apple documents no such rule for
+   apps. WebKit says tracking prevention is on by default in WKWebView apps, and its 2020 post says Home Screen
+   web apps keep their own day counter. WebKit also exempted app-bound domains from this deletion in 2020
+   (bug 210674), and keepwise.uk is our app-bound domain, so keep it in WKAppBoundDomains. A pass is likely,
+   but nobody at Apple has confirmed it, so test it. Our worst case: someone who opens the app every day but
+   uses only the bundled home (Who to contact). That home is not keepwise.uk, so keepwise.uk sees no
+   interaction.
+   a. Soak test (the real proof): on a TestFlight build, once sign-in is live on keepwise.uk (latest Fri 8 Jan),
+      sign in on the test iPhone and save household choices, tick two steps and finish one course session; note
+      them (day 1). On days 2 to 10 open the app and use only the bundled home (tap Who to contact, read it,
+      close). Never open Plan, Learn or any keepwise.uk page. On day 11 open Plan, Learn and the household page;
+      if the sign-in has run out, sign in again with the same account. Don't sign out, delete the app or use
+      another account during the soak: those clear the saved data on purpose and would look like a failure.
+      Pass: everything is still there. Must finish before the App Store submission (about 25 Jan).
+   b. Safari control, same phone, same days: on day 1 save choices at keepwise.uk in Safari and close the tab.
+      On days 2 to 10 use Safari only on other sites, tapping something each day. On day 11 check keepwise.uk.
+      If Safari lost them, the rule was live and (a) counts. If Safari kept them, (a) proves nothing: repeat
+      both, or tell the coordinator.
+   c. Quick clock check (rough only): run it only after (a) and (b) are recorded, with freshly saved choices in
+      the app and in Safari. Turn off automatic date and time, then move the clock forward one day at a time for
+      8 days, opening only the bundled home each day, and doing the same in Safari as a control. Use the result
+      only if the Safari control lost its data; otherwise the clock change didn't trigger the rule. Set the
+      clock back afterwards.
+   If the app loses data in (a) or (c), stop the iPhone submission and tell the coordinator. The fixes are Ben's
+   choice: a server copy of the plan (Tier 2, privacy notice change), or the app's own on-device backup.
+15. Saving and printing (A8): on a free tool (calendar date, set-up receipt), the household download and the recovery
+   code page, every Save, Download, Add to calendar and Print control either opens a sheet or is not shown at all.
+   Android: the save-to-file picker opens; save, and the file is in the chosen folder with the right name and
+   contents; the page then says it was saved or prepared. iPhone: the share sheet opens; save to Files, and the
+   file is there; the page then says it was shared or saved. Print opens the system print sheet on both. Cancel
+   each sheet: no "saved", "prepared" or "ready" line appears. On an older build without A8, these controls are
+   hidden, never dead. After saving the recovery code or privacy export, check no copy is left in the app's
+   storage (iPhone: Settings, General, iPhone Storage, KeepWise, Documents and Data stays the same).
 
 ## 7. Release timing: one January opening, once Apple approves
 

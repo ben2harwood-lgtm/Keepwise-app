@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { brand } from "../lib/brand";
 import { salesShown, servedPath } from "../lib/release";
+import { SiteMenu } from "./SiteMenu";
 
 /**
  * Global header. Nav links only to pages on the launch list (lib/launch.ts), so nothing 404s. The descriptor + wordmark read from the configurable brand
@@ -22,8 +23,9 @@ function NavigationLinks() {
       {account && <Link prefetch={false} href={account}>Your account</Link>}
       {about && <Link href={about}>About</Link>}
       <Link href="/emergency">Emergency</Link>
+      {/* Names the plan as /what-you-get does, because /start asks only about a first phone. */}
       <Link className="button button-primary" href="/start">
-        Start your check
+        First-phone plan
       </Link>
     </>
   );
@@ -51,12 +53,9 @@ export function SiteHeader({ descriptor }: { descriptor?: string }) {
         <nav className="nav site-nav--desktop" aria-label="Main navigation">
           <NavigationLinks />
         </nav>
-        <details className="site-menu">
-          <summary>Menu</summary>
-          <div className="nav" role="navigation" aria-label="Main navigation">
-            <NavigationLinks />
-          </div>
-        </details>
+        <SiteMenu>
+          <NavigationLinks />
+        </SiteMenu>
       </div>
     </header>
   );

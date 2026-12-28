@@ -1,6 +1,7 @@
 import { claims } from "../trust/claims-slim.generated.json";
 import { validDay } from "../../contracts/primitives";
 import { isPreviewSite } from "../preview";
+import { canApprove, inDate } from "../trust/approver.mjs";
 
 /**
  * What an adult must be told before the app may open a plan offline: beside "Sign out everywhere" on /account and in
@@ -20,21 +21,22 @@ export const OFFLINE_PLAN_COPY = {
 
 export type OfflinePlanCopy = Partial<Record<keyof typeof OFFLINE_PLAN_COPY, string>>;
 
-function signedOff(id: string, wording: string) {
+/** The two notices describe what the app keeps, so they need Ben's own approval. The short labels can be Astra's. */
+function signedOff(id: string, wording: string, by: (approvedBy: unknown) => boolean = (name) => name === "Ben") {
   const today = new Date().toISOString().slice(0, 10);
   const matches = claims.filter(c => c.id === id);
   const claim = matches[0] as (typeof claims)[number] & { approvedBy?: string; approvedOn?: string };
-  return matches.length === 1 && claim.status === "approved" && claim.approvedBy === "Ben" &&
-    validDay(claim.approvedOn) && claim.approvedOn <= today && claim.wording === wording;
+  return matches.length === 1 && claim.status === "approved" && by(claim.approvedBy) &&
+    validDay(claim.approvedOn) && claim.approvedOn <= today && inDate(claim, today) && claim.wording === wording;
 }
 
 export const offlineNoticeApproved = () => Object.values(OFFLINE_NOTICE).every(({ id, wording }) => signedOff(id, wording));
 
-/** Pending lines show on the preview site only. Live pages get a line once Ben approves it. */
+/** Pending lines show on the preview site only. Live pages get a line once Ben or Astra approves it. */
 export function offlinePlanCopy(): OfflinePlanCopy {
   const copy: OfflinePlanCopy = {};
   for (const [key, { id, wording }] of Object.entries(OFFLINE_PLAN_COPY) as [keyof typeof OFFLINE_PLAN_COPY, { id: string; wording: string }][]) {
-    if (isPreviewSite() || signedOff(id, wording)) copy[key] = wording;
+    if (isPreviewSite() || signedOff(id, wording, canApprove)) copy[key] = wording;
   }
   return copy;
 }

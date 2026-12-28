@@ -14,13 +14,14 @@
     "content-lint": "node scripts/content-lint.mjs",
     "design-lint": "node scripts/design-lint.mjs",
     "build:skins-static": "node scripts/build-static-skins-site.mjs",
-    "pretypecheck": "node scripts/generate-claims-slim.mjs",
+    "pretypecheck": "node scripts/generate-claims-slim.mjs && node scripts/validate-content.mjs --compile && node scripts/generate-mdx.mjs",
     "prelint": "node scripts/generate-claims-slim.mjs",
     "pretest": "node scripts/generate-claims-slim.mjs && node scripts/generate-mdx.mjs && node --input-type=module -e \"import('./features/_shell/generate-index.mjs').then((m) => m.generateCapabilityIndex())\"",
     "test": "vitest run",
     "rehearse:hosted": "node scripts/hosted-rehearsal/rehearse.mjs",
     "test:db": "vitest run --config vitest.db.config.ts",
-    "build:cloudflare": "node scripts/check-anything/copy-ocr.mjs && opennextjs-cloudflare build",
+    "release:ready": "node scripts/release-ready.mjs",
+    "build:cloudflare": "node scripts/check-anything/copy-ocr.mjs && opennextjs-cloudflare build && node scripts/cloudflare/close-image-fetch.mjs",
     "preview:cloudflare": "wrangler dev --local"
   },
   "dependencies": {

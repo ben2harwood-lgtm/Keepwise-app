@@ -20,15 +20,17 @@ vi.mock("react", async original => ({
   useReducer: (_: unknown, initial: unknown) => [initial, vi.fn()],
   useState: vi.fn((initial: unknown) => [initial, vi.fn()]),
   useRef: (current: unknown) => ({ current }),
+  useCallback: (work: unknown) => work,
   useEffect: vi.fn(),
 }));
 afterEach(() => { vi.unstubAllGlobals(); vi.clearAllMocks(); });
 const choices: FirstPhoneChoices = { ageBand: "11-12", childPhone: "iphone", parentPhone: "android", apps: [] };
 
-it("makes a plan without writing answers across visits", () => {
+it("makes a plan without writing answers across visits", async () => {
   const localStorage = { setItem: vi.fn(), removeItem: vi.fn(), getItem: () => null };
   vi.stubGlobal("window", { localStorage, location: { assign: vi.fn() } });
   FirstPhoneQuestions().props.onFinish(choices);
+  await vi.waitFor(() => expect(push).toHaveBeenCalled());
   expect(localStorage.setItem).not.toHaveBeenCalled();
   expect(push).toHaveBeenCalledWith("/plan");
 });
@@ -40,6 +42,14 @@ it("offers an unchecked, shared-browser warning before keeping a plan", () => {
   expect(html).toContain("Anyone using this browser");
   expect(html).toContain('type="checkbox"');
   expect(html).not.toContain('checked=""');
+});
+
+it("puts the leaving note beside the tick box, and drops it once answers are kept", () => {
+  const view = (extra: object) => renderToStaticMarkup(<FirstPhonePlanView sales plan={assemblePlan(publicFacts, { ...choices, apps: [] })}
+    isMember={false} onKeep={vi.fn()} keepNote={<p>Leaving note</p>} {...extra} />);
+  expect(view({})).toContain("</label><p>Leaving note</p>");
+  expect(view({ kept: true })).not.toContain("Leaving note");
+  expect(view({ isMember: true })).not.toContain("Leaving note");
 });
 
 const calendarClaim = claims.find(c => c.id === "CLM-033")!;
@@ -74,7 +84,7 @@ function browser() {
     getItem: (key: string) => data.get(key) ?? null,
     setItem: (key: string, value: string) => data.set(key, value),
     removeItem: (key: string) => data.delete(key),
-  } });
+  }, addEventListener: vi.fn(), removeEventListener: vi.fn() });
   return data;
 }
 
@@ -85,7 +95,7 @@ it("does not show legacy auto-saved answers or infer consent from them", async (
   const reopened = await import("../lib/first-phone/browser");
   expect(reopened.readAnswers()).toBeNull();
   expect(reopened.answersKept()).toBe(false);
-  expect(data.has(STORAGE_KEY)).toBe(false);
+  await vi.waitFor(() => expect(data.has(STORAGE_KEY)).toBe(false));
 });
 
 it.each([
@@ -120,20 +130,34 @@ it.each([
   expect(today).toHaveBeenCalledTimes(2);
 });
 
-it("resets persistence when loading a file and clears temporary answers from the account", async () => {
+it("a loaded file is never saved and leaves the kept answers alone; the account button clears both (A05 J03-9)", async () => {
   const data = browser();
+  const locks = { request: async (_: string, _options: unknown, work?: () => unknown) => (work ?? _options as () => unknown)() };
+  vi.stubGlobal("navigator", { locks });
+  const saved = () => { const { id: _id, made: _made, ...rest } = JSON.parse(data.get(STORAGE_KEY)!); return rest; };
   const plan = assemblePlan(publicFacts, choices);
   vi.mocked(useState).mockReturnValueOnce([plan, vi.fn()]);
   const [view, input] = FirstPhonePlan({ facts: publicFacts, isMember: false, sales: true }).props.children;
   view.props.onKeep(true);
-  expect(JSON.parse(data.get(STORAGE_KEY)!)).toEqual({ keep: true, choices });
+  await vi.waitFor(() => expect(saved()).toEqual({ keep: true, choices }));
   const replacement = { ...choices, childPhone: "android" };
   const file = new File([JSON.stringify(replacement)], "answers.json");
   input.props.onChange({ target: { files: [file] } });
   await vi.waitFor(() => expect(readAnswers()).toEqual(replacement));
-  expect(data.size).toBe(0);
+  expect(saved()).toEqual({ keep: true, choices });
   BrowserPrivacy().props.children.find((child: React.ReactElement) => child.type === "button").props.onClick();
-  expect(readAnswers()).toBeNull();
+  await vi.waitFor(() => expect(readAnswers()).toBeNull());
+  expect(data.size).toBe(0);
+  // A browser that refuses the lock could be saving in another tab, so nothing is removed, and it says so.
+  setAnswers(choices, true);
+  vi.stubGlobal("navigator", { locks: { request: async () => { throw new Error("SecurityError"); } } });
+  BrowserPrivacy().props.children.find((child: React.ReactElement) => child.type === "button").props.onClick();
+  await new Promise((done) => setTimeout(done, 20));
+  expect(data.size).toBe(1);
+  // One without locks never saves anything, so what is there can go.
+  vi.stubGlobal("navigator", {});
+  BrowserPrivacy().props.children.find((child: React.ReactElement) => child.type === "button").props.onClick();
+  await vi.waitFor(() => expect(data.size).toBe(0));
 });
 
 it("keeps only an explicit choice, forgets it on withdrawal, and resets for replacements", async () => {
@@ -158,4 +182,11 @@ it("keeps only an explicit choice, forgets it on withdrawal, and resets for repl
   expect(data.size).toBe(0);
   setAnswers(null);
   expect(readAnswers()).toBeNull();
+});
+
+it("offers to save this tab's answers in one step only beside the note that explains it", () => {
+  const view = (extra: object) => renderToStaticMarkup(<FirstPhonePlanView sales plan={assemblePlan(publicFacts, { ...choices, apps: [] })}
+    isMember={false} onKeep={vi.fn()} {...extra} />);
+  expect(view({ storedNote: <p>Only in this tab</p> })).toContain("Save these answers instead</button>");
+  expect(view({})).not.toContain("Save these answers instead");
 });

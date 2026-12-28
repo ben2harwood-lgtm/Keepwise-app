@@ -6,11 +6,19 @@ import { servedPath } from "@/lib/release";
 import "./glass.css";
 import { STORE_APP_MARKER } from "@/lib/store-app";
 import { brand } from "@/lib/brand";
+import { SHARE_METADATA } from "@/lib/search";
 import { Analytics } from "@/components/Analytics";
 import { PreviewBanner } from "@/components/PreviewBanner";
+import { SkipLink } from "@/components/SkipLink";
+import { EarlyLeave } from "@/components/free-tools/EarlyLeave";
+import { homeAbuseHelpHeld } from "@/lib/safety/home-abuse-help";
 import { OfflineReading } from "@/components/OfflineReading";
+import FileSupport from "@/components/FileSupport";
 import { appOfflineEnabled } from "@/lib/pwa/app-offline";
 import { APP_OFFLINE_PAGES, manifestPath, pwaEnabled } from "@/lib/pwa/config";
+import { AppleTransactionSync } from "@/components/apple/AppleTransactionSync";
+import { appleIapEnabled } from "@/lib/apple-iap/config";
+import { reviewPurchaseOn } from "@/lib/apple-iap/review";
 
 export const metadata: Metadata = {
   ...(pwaEnabled() ? { manifest: manifestPath } : {}),
@@ -21,6 +29,7 @@ export const metadata: Metadata = {
   description:
     "Four questions, an instant first-phone plan, and step-by-step set-up linked to Apple's and Google's own instructions. Not monitoring software.",
   metadataBase: new URL(brand.url),
+  ...SHARE_METADATA,
   // Only individual free pages can opt in through searchMetadata.
   robots: { index: false, follow: false },
 };
@@ -43,14 +52,20 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html:
           `if(navigator.userAgent.includes(${JSON.stringify(STORE_APP_MARKER)})){const root=document.documentElement;root.classList.add("kw-store-app");if(root.setAttribute)root.setAttribute("data-app","1")}`
         }} />
+        {/* First, so it is ready before the skip link can be pressed. See components/free-tools/EarlyLeave.tsx. */}
+        {!homeAbuseHelpHeld() && <EarlyLeave path="/emergency" />}
       </head>
       <body>
+        <SkipLink />
         <PreviewBanner />
         {children}
         <StoreTabs planAvailable={!!servedPath("/library")} />
         <Analytics />
+        <FileSupport />
         {/* Always present, so a build with either flag off retires an earlier worker (KW161, A4). */}
         <OfflineReading web={pwaEnabled()} app={appOffline()} />
+        {/* A7-1 (J01-7): unfinished Apple transactions go to the server from every page, only with the flag on. */}
+        {appleIapEnabled() || reviewPurchaseOn() ? <AppleTransactionSync /> : null}
       </body>
     </html>
   );

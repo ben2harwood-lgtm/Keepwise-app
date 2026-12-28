@@ -1,5 +1,4 @@
-import fs from "node:fs";
-import path from "node:path";
+import generated from "../evidence.generated.json";
 
 /**
  * KW164 "Why we advise this" evidence cards (Team 10 Trust and sources). One JSON file per card in content/evidence/.
@@ -35,15 +34,16 @@ export interface EvidenceCard {
   checkedOn: string;
 }
 
-const DIR = path.join(process.cwd(), "content", "evidence");
-
 let cache: EvidenceCard[] | null = null;
 
+/**
+ * Every card, in display order. Read from lib/evidence.generated.json, which scripts/generate-mdx.mjs writes from
+ * content/evidence at build time: a Cloudflare Worker has no file system to read the folder from at run time.
+ */
 export function getEvidenceCards(): EvidenceCard[] {
   if (cache) return cache;
-  cache = fs.readdirSync(DIR)
-    .filter((f) => f.endsWith(".json"))
-    .map((f) => JSON.parse(fs.readFileSync(path.join(DIR, f), "utf8")) as EvidenceCard)
+  cache = (generated as { file: string; card: EvidenceCard }[])
+    .map(({ card }) => card)
     .sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug));
   return cache;
 }

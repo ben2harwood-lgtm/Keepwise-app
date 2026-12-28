@@ -2,17 +2,22 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { FirstPhonePackView } from "../components/FirstPhonePack";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { FirstPhoneWalkthroughView, keysFor, readSavedProgress, saveProgress } from "../components/FirstPhoneWalkthrough";
+import { FirstPhoneWalkthroughView, allKeys, keysFor } from "../components/FirstPhoneWalkthrough";
 import { apps, pairings, steps } from "../lib/first-phone/facts";
 import { buildFirstPhonePlan } from "../lib/first-phone/plan";
 import {
-  EMPTY_PROGRESS, PROGRESS_KEY, progressFor, setTick, withProgress, type Progress,
+  EMPTY_PROGRESS, PROGRESS_KEY, progressFor, setTick, withProgress, type PhonePlans, type Progress,
 } from "../lib/first-phone/progress";
+import { answersAreFor, answersFor, readAnswers, setAnswers } from "../lib/first-phone/browser";
+import { ProgressCleared, answersBelong, changeProgress, readSavedProgress as read, type Known } from "../lib/member/first-phone";
 import { readBackup, restoreBackup } from "../lib/member/browser";
 import { getMemberSchema } from "../lib/member/content";
 import { parseBackupFile } from "../lib/member/state";
 
 const facts = { apps, pairings, steps };
+const readSavedProgress = (_facts: typeof facts, phone: "iphone" | "android") => read(allKeys(facts), phone);
+/** Makes one change and gives the saved record back. */
+const change = async (phone: "iphone" | "android", edit: (plans: PhonePlans) => PhonePlans) => (await changeProgress(allKeys(facts), phone, [edit])).plans;
 const day = "2026-12-12";
 const plan = buildFirstPhonePlan({ ageBand: "11-12", childPhone: "iphone", parentPhone: "android", apps: [] }, day);
 const keys = keysFor(plan);
@@ -29,22 +34,24 @@ function browser(original?: string) {
     removeItem: (key: string) => values.delete(key),
   };
   vi.stubGlobal("window", { localStorage: storage });
+  // One at a time, in turn, as a browser's own locks work.
+  let turn: Promise<unknown> = Promise.resolve();
+  vi.stubGlobal("navigator", { locks: { request: (_name: string, work: () => unknown) => (turn = turn.catch(() => null).then(work)) } });
   return { ...storage, raw: () => storage.getItem(PROGRESS_KEY) };
 }
 
 afterEach(() => vi.unstubAllGlobals());
 
 describe("first-phone plans in this browser", () => {
-  it("starts a sibling with identical answers at zero and keeps all 21 of the first child's ticks", () => {
+  it("starts a sibling with identical answers at zero and keeps all 21 of the first child's ticks", async () => {
     browser();
-    const start = readSavedProgress(facts, "iphone", true);
     expect(keys).toHaveLength(21);
-    const first = saveProgress(start, withProgress(start.plans, "iphone", complete));
-    saveProgress(first, { ...first.plans, child: 2 });
+    await change("iphone", (plans) => withProgress(plans, "iphone", complete));
+    await change("iphone", (plans) => ({ ...plans, child: 2 }));
     const second = readSavedProgress(facts, "iphone");
     expect(second.plans.child).toBe(2);
-    expect(progressFor(second.plans, "iphone")).toEqual(EMPTY_PROGRESS);
     const progress = progressFor(second.plans, "iphone");
+    expect(progress).toEqual(EMPTY_PROGRESS);
     const view = renderToStaticMarkup(
       <FirstPhoneWalkthroughView plan={plan} progress={progress} child={second.plans.child} />,
     );
@@ -56,44 +63,72 @@ describe("first-phone plans in this browser", () => {
     expect(pack).toContain("checklist for Child 2");
     expect(pack).not.toContain("Marked complete by you");
     const one = setTick(EMPTY_PROGRESS, keys[0], true, "2026-12-13");
-    const edited = saveProgress(second, withProgress(second.plans, "iphone", one));
-    saveProgress(edited, { ...edited.plans, child: 1 });
+    const edited = await change("iphone", (plans) => withProgress(plans, "iphone", one));
+    await change("iphone", (plans) => ({ ...plans, child: 1 }));
     expect(progressFor(readSavedProgress(facts, "iphone").plans, "iphone")).toEqual(complete);
-    expect(progressFor({ ...edited.plans, child: 2 }, "iphone")).toEqual(one);
+    expect(progressFor({ ...edited, child: 2 }, "iphone")).toEqual(one);
   });
 
-  it("keeps all eleven conversation ticks and the stage on their original platform", () => {
+  it("keeps all eleven conversation ticks and the stage on their original platform", async () => {
     browser();
-    const start = readSavedProgress(facts, "iphone");
-    saveProgress(start, withProgress(start.plans, "iphone", complete));
+    await change("iphone", (plans) => withProgress(plans, "iphone", complete));
     const android = readSavedProgress(facts, "android");
     expect(keys.filter((key) => !key.startsWith("today:"))).toHaveLength(11);
     expect(progressFor(android.plans, "android")).toEqual(EMPTY_PROGRESS);
     const tick = setTick(EMPTY_PROGRESS, "agreement:come-to-me", true, "2026-12-13");
-    saveProgress(android, withProgress(android.plans, "android", tick));
+    await change("android", (plans) => withProgress(plans, "android", tick));
     const { plans } = readSavedProgress(facts, "iphone");
     expect(progressFor(plans, "iphone")).toEqual(complete);
     expect(progressFor(plans, "android")).toEqual(tick);
   });
 
-  it("migrates once, splits mixed setup ticks and retains the original through edits and backup restore", () => {
+  it("never puts a late tick into ticks saved after a clear or a restore (Q16 J01-2, J01-4)", async () => {
+    const store = browser();
+    const tick = (plans: PhonePlans) => withProgress(plans, "iphone", complete);
+    const save = (known: Known) => changeProgress(allKeys(facts), "iphone", [tick], known);
+    const { known } = await save(false);
+    expect(known).toMatch(/^[0-9a-f]{16}$/);
+    expect(readSavedProgress(facts, "iphone").known).toBe(known);
+    // Another tab's ticks in the same record keep it the same record.
+    await change("android", (plans) => plans);
+    expect((await save(known)).known).toBe(known);
+    // Cleared, then started again, or a file restored: another record, even with the same ticks in it.
+    const schema = getMemberSchema();
+    const file = readBackup(schema);
+    expect(JSON.stringify(file)).not.toContain(known);
+    const replacements = [() => { store.removeItem(PROGRESS_KEY); return change("iphone", (plans) => plans); }, () => restoreBackup(file, schema)];
+    for (const replace of replacements) {
+      await replace();
+      const now = store.raw();
+      await expect(save(known)).rejects.toBeInstanceOf(ProgressCleared);
+      expect(store.raw()).toBe(now);
+    }
+    // Ticks from before the marks stay without one, so their successors differ too.
+    const old = browser(JSON.stringify(complete));
+    expect((await save(true)).known).toBe(true);
+    old.removeItem(PROGRESS_KEY);
+    await change("iphone", (plans) => plans);
+    await expect(save(true)).rejects.toBeInstanceOf(ProgressCleared);
+  });
+
+  it("migrates once, splits mixed setup ticks and retains the original through edits and backup restore", async () => {
     const original = { ...complete, completed: { ...complete.completed, "today:android-lock": day } };
     const store = browser(JSON.stringify(original));
-    readSavedProgress(facts, "iphone"); // the pack is read-only
+    expect(readSavedProgress(facts, "iphone").older).toBe(true);
     expect(store.setItem).not.toHaveBeenCalled();
-    readSavedProgress(facts, "iphone", true);
-    const loaded = readSavedProgress(facts, "android", true);
-    expect(store.setItem).toHaveBeenCalledTimes(1);
+    await change("iphone", (plans) => plans);
+    const loaded = readSavedProgress(facts, "android");
+    expect(loaded.older).toBe(false);
     expect(progressFor(loaded.plans, "iphone")).toEqual(complete);
     expect(progressFor(loaded.plans, "android").completed).toEqual({ "today:android-lock": day });
-    const updated = saveProgress(loaded, withProgress(loaded.plans, "iphone", EMPTY_PROGRESS));
+    const updated = await change("iphone", (plans) => withProgress(plans, "iphone", EMPTY_PROGRESS));
     const schema = getMemberSchema();
     const backup = readBackup(schema);
     const restored = parseBackupFile(JSON.stringify(backup), schema);
     store.removeItem(PROGRESS_KEY);
     restoreBackup(restored!, schema);
-    const { plans } = readSavedProgress(facts, "iphone", true);
-    expect(plans).toEqual(updated.plans);
+    const { plans } = readSavedProgress(facts, "iphone");
+    expect(plans).toEqual(updated);
     expect(plans.original).toEqual(original);
     expect(progressFor(plans, "iphone")).toEqual(EMPTY_PROGRESS);
   });
@@ -101,7 +136,7 @@ describe("first-phone plans in this browser", () => {
   it("honours July's saved device and does not invent dates or copy conversations onto another phone", () => {
     const original = { version: 1, device: "android", completed: ["today:real-age", "agreement:come-to-me"] };
     browser(JSON.stringify(original));
-    const { plans } = readSavedProgress(facts, "iphone", true);
+    const { plans } = readSavedProgress(facts, "iphone");
     expect(plans.original).toEqual(original);
     expect(progressFor(plans, "iphone")).toEqual(EMPTY_PROGRESS);
     expect(progressFor(plans, "android").completed).toEqual({
@@ -109,50 +144,72 @@ describe("first-phone plans in this browser", () => {
     });
   });
 
-  it("keeps the old bytes and usable progress if migration fails, and can retry", () => {
-    const raw = JSON.stringify(complete, null, 2);
-    const store = browser(raw);
-    store.setItem.mockImplementationOnce(() => { throw new Error("quota"); });
-    const failed = readSavedProgress(facts, "android", true);
-    expect(failed.unsaved).toBe(true);
-    expect(store.raw()).toBe(raw);
-    expect(progressFor(failed.plans, "android")).toEqual(EMPTY_PROGRESS);
-    expect(progressFor(failed.plans, "iphone")).toEqual(complete);
-    expect(readSavedProgress(facts, "iphone", true).plans.original).toEqual(complete);
-    expect(JSON.parse(store.raw()!).version).toBe(3);
-  });
-
-  it("leaves the whole saved record intact on a failed edit and retains the edit for retry", () => {
+  it("leaves the whole saved record intact when a change can't be written, and can try again", async () => {
     const store = browser(JSON.stringify(complete));
-    const before = readSavedProgress(facts, "iphone", true);
+    const before = store.raw();
+    const clear = (plans: PhonePlans) => withProgress(plans, "iphone", EMPTY_PROGRESS);
     store.setItem.mockImplementationOnce(() => { throw new Error("quota"); });
-    const failed = saveProgress(before, withProgress(before.plans, "iphone", EMPTY_PROGRESS));
-    expect(failed.unsaved).toBe(true);
-    expect(store.raw()).toBe(before.raw);
-    const view = renderToStaticMarkup(
-      <FirstPhoneWalkthroughView plan={plan} progress={progressFor(failed.plans, "iphone")} unsaved={failed.unsaved} />,
-    );
+    await expect(change("iphone", clear)).rejects.toThrow("quota");
+    expect(store.raw()).toBe(before);
+    const view = renderToStaticMarkup(<FirstPhoneWalkthroughView plan={plan} progress={EMPTY_PROGRESS} unsaved="failed" />);
     expect(view).toContain('role="alert"');
     expect(view).not.toContain("Progress is saved");
-    expect(progressFor(readSavedProgress(facts, "iphone").plans, "iphone")).toEqual(complete);
-    expect(saveProgress(failed, failed.plans).unsaved).toBeFalsy();
+    await change("iphone", clear);
     expect(progressFor(readSavedProgress(facts, "iphone").plans, "iphone")).toEqual(EMPTY_PROGRESS);
   });
 
-  it("never overwrites an unreadable record or another tab's changes", () => {
+  it("never overwrites an unreadable record, an empty one included", async () => {
     const store = browser();
-    const before = readSavedProgress(facts, "iphone");
-    for (const raw of ["{", '{"version":4}', JSON.stringify({ ...complete, name: "unexpected" })]) {
+    for (const raw of ["", "{", '{"version":4}', JSON.stringify({ ...complete, name: "unexpected" })]) {
       store.setItem(PROGRESS_KEY, raw);
-      expect(() => readSavedProgress(facts, "iphone", true)).toThrow();
-      expect(saveProgress(before, before.plans).unsaved).toBe(true);
+      expect(() => readSavedProgress(facts, "iphone")).toThrow();
+      await expect(change("iphone", (plans) => plans)).rejects.toThrow();
       expect(store.raw()).toBe(raw);
+    }
+  });
+
+  it("keeps both tabs' ticks when they save together, and saves nothing without a lock (Astra R38 J01-2)", async () => {
+    const store = browser();
+    const ticked = (key: string) => (plans: PhonePlans) =>
+      withProgress(plans, "iphone", setTick(progressFor(plans, "iphone"), key, true, day));
+    await Promise.all(keys.map((key) => change("iphone", ticked(key))));
+    expect(Object.keys(progressFor(readSavedProgress(facts, "iphone").plans, "iphone").completed).sort()).toEqual([...keys].sort());
+    const before = store.raw();
+    vi.stubGlobal("navigator", {});
+    await expect(change("iphone", (plans) => ({ ...plans, child: 3 }))).rejects.toThrow("two tabs");
+    expect(store.raw()).toBe(before);
+  });
+
+  it("never uses one child's answers with another child's ticks until an adult says so (Astra R38 J01-1)", async () => {
+    const { choices } = plan;
+    for (const keep of [true, false]) {
+      browser();
+      setAnswers(null);
+      setAnswers(choices, keep);
+      // Nothing to mix up yet: one child, no ticks.
+      expect(answersBelong(readSavedProgress(facts, "iphone").plans, choices)).toBe(true);
+      expect(answersAreFor(1, choices)).toBe("saved");
+      const second = await change("iphone", (plans) => ({ ...withProgress(plans, "iphone", complete), child: 2 }));
+      expect(answersBelong(second, choices)).toBe(false);
+      answersAreFor(2, choices);
+      expect(answersFor()).toEqual([1, 2]);
+      expect(answersBelong(second, choices)).toBe(true);
+      expect(readAnswers()).toEqual(choices);
+      // Other answers belong to nobody until an adult says, whichever child is open.
+      const others = { ...choices, apps: ["roblox" as const] };
+      setAnswers(others, keep);
+      expect(answersFor()).toEqual([]);
+      expect(answersBelong(second, others)).toBe(false);
+      expect(answersBelong({ ...second, child: 1 }, others)).toBe(false);
+      // A page still showing the first answers can't name its child on these.
+      expect(answersAreFor(1, choices)).toBe(false);
+      expect(answersFor()).toEqual([]);
     }
   });
 
   it("rejects unrecognised child, platform, tick and recovery fields in backups", () => {
     browser(JSON.stringify(complete));
-    const { plans } = readSavedProgress(facts, "iphone", true);
+    const { plans } = readSavedProgress(facts, "iphone");
     const schema = getMemberSchema();
     const backup = readBackup(schema);
     for (const invalid of [

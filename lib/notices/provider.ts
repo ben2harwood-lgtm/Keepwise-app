@@ -19,6 +19,8 @@ export interface EmailMessage {
   html: string;
   /** Extra headers, e.g. List-Unsubscribe for opt-in emails. */
   headers?: Record<string, string>;
+  /** Names the request in the provider's own events, so one we could not record is still found. Random ids and times only. */
+  tags?: Record<string, string>;
   /** Our ledger id: the provider uses it so a retried request never sends twice. */
   idempotencyKey: string;
 }
@@ -26,6 +28,8 @@ export interface EmailMessage {
 export interface SendResult { id: string; delivered?: boolean }
 export interface EmailSender {
   readonly name: "resend" | "outbox";
+  /** The sender and reply address. They are part of what the provider compares when a key is used again. */
+  readonly identity?: string;
   send(message: EmailMessage): Promise<SendResult>;
 }
 
@@ -71,6 +75,7 @@ const SEND_TIMEOUT_MS = 10_000;
 export function resendSender(settings: { from: string; replyTo?: string; apiKey: string }, fetcher: typeof fetch = fetch): EmailSender {
   return {
     name: "resend",
+    identity: JSON.stringify([settings.from, settings.replyTo ?? null]),
     async send(message) {
       checkMessage(message);
       let response: Response;
@@ -80,14 +85,15 @@ export function resendSender(settings: { from: string; replyTo?: string; apiKey:
           headers: { Authorization: `Bearer ${settings.apiKey}`, "Content-Type": "application/json",
             "Idempotency-Key": message.idempotencyKey },
           body: JSON.stringify({ from: settings.from, to: [message.to], subject: message.subject, text: message.text,
-            html: message.html, headers: message.headers, ...(settings.replyTo ? { reply_to: settings.replyTo } : {}) }),
-          cache: "no-store",
+            html: message.html, headers: message.headers,
+            ...(message.tags ? { tags: Object.entries(message.tags).map(([name, value]) => ({ name, value })) } : {}), ...(settings.replyTo ? { reply_to: settings.replyTo } : {}) }),
+          cache: "no-store", redirect: "manual",
           signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
         });
       } catch { throw new SendFailed("network", true); }
       if (!response.ok) {
-        // 429 and 5xx are temporary. 4xx means the request itself is wrong: retrying will not help.
-        throw new SendFailed(`status_${response.status}`, response.status === 429 || response.status >= 500);
+        // 429, 5xx and a redirect (never followed: the email would go with it) are temporary. 4xx means the request itself is wrong: retrying will not help.
+        throw new SendFailed(`status_${response.status}`, response.status < 400 || response.status === 429 || response.status >= 500);
       }
       let body: unknown;
       try { body = await response.json(); } catch { body = null; }
@@ -121,7 +127,8 @@ export function senderFromEnv(env: Record<string, string | undefined> = process.
   return settings.kind === "resend" ? resendSender(settings, fetcher) : outboxSender(settings);
 }
 
-function checkMessage(message: EmailMessage) {
+/** Throws SendFailed when the provider would certainly refuse the message. The job asks before it spends a place on it. */
+export function checkMessage(message: Pick<EmailMessage, "to" | "subject" | "headers">) {
   if (!/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(message.to) || message.to.length > 254) throw new SendFailed("recipient", false);
   if (!message.subject || message.subject.length > 200 || /[\r\n]/.test(message.subject)) throw new SendFailed("subject", false);
   for (const [name, value] of Object.entries(message.headers ?? {})) {

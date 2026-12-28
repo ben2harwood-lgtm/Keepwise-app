@@ -1,0 +1,194 @@
+Reviewer: Claude Opus 5.6 reviewer DDD
+Author: Claude writers, Academy thread
+Date: 2026-12-28
+
+Shared labels and help lines, read for every age that meets them, under the claim id of each page that shows them.
+
+- CLM-9160 approved for Academy adults: For adults
+- CLM-9161 approved for Academy adults: For adults
+- CLM-9162 approved for Academy adults: For adults
+- CLM-9163 approved for Academy adults: For adults
+- CLM-9164 approved for Academy adults: For adults
+- CLM-9173 approved for Academy adults: For adults
+- CLM-9174 approved for Academy adults: For adults
+- CLM-9175 approved for Academy adults: For adults
+- CLM-9176 approved for Academy adults: For adults
+- CLM-9177 approved for Academy adults: For adults
+- CLM-9178 approved for Academy adults: For adults
+- CLM-9179 approved for Academy adults: For adults
+- CLM-9180 approved for Academy adults: For adults
+- CLM-9181 approved for Academy adults: For adults
+- CLM-9182 approved for Academy adults: For adults
+- CLM-9183 approved for Academy adults: For adults
+- CLM-9184 approved for Academy adults: For adults
+- CLM-9185 approved for Academy adults: For adults
+- CLM-9186 approved for Academy adults: For adults
+- CLM-9187 approved for Academy adults: For adults
+- CLM-9188 approved for Academy adults: For adults
+- CLM-9190 approved for Academy adults: For adults
+- CLM-9191 approved for Academy adults: For adults
+- CLM-9192 approved for Academy adults: For adults
+- CLM-9193 approved for Academy adults: For adults
+- CLM-9194 approved for Academy adults: For adults
+- CLM-9195 approved for Academy adults: For adults
+- CLM-9202 approved for Academy adults: For adults
+- CLM-9203 approved for Academy adults: For adults
+- CLM-9204 approved for Academy adults: For adults
+- CLM-9205 approved for Academy adults: For adults
+- CLM-9206 approved for Academy adults: For adults
+- CLM-9207 approved for Academy adults: For adults
+- CLM-9208 approved for Academy adults: For adults
+- CLM-9209 approved for Academy adults: For adults
+- CLM-9210 approved for Academy adults: For adults
+- CLM-9211 approved for Academy adults: For adults
+- CLM-9212 approved for Academy adults: For adults
+- CLM-9213 approved for Academy adults: For adults
+- CLM-9214 approved for Academy adults: For adults
+- CLM-9165 approved for Academy 11-12: Ages 11 to 12, with an adult
+- CLM-9167 approved for Academy 11-12: Ages 11 to 12, with an adult
+- CLM-9174 approved for Academy adults: For a Scottish non-emergency fraud report, call Police Scotland on 101.
+- CLM-9179 approved for Academy adults: For a Scottish non-emergency fraud report, call Police Scotland on 101.
+- CLM-9100 approved for Academy 8-10: Family course · AI, Fakes & What to Trust · Together
+- CLM-9102 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What you just did
+- CLM-9103 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What you just did
+- CLM-9104 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What you just did
+- CLM-9105 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What you just did
+- CLM-9106 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What you just did
+- CLM-9109 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What you just did
+- CLM-9110 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What you just did
+- CLM-9111 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What you just did
+- CLM-9112 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What you just did
+- CLM-9113 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What you just did
+- CLM-9116 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What you just did
+- CLM-9117 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What you just did
+- CLM-9118 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What you just did
+- CLM-9119 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What you just did
+- CLM-9120 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What you just did
+- CLM-9121 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What you just did
+- CLM-9124 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What you just did
+- CLM-9125 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What you just did
+- CLM-9126 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What you just did
+- CLM-9127 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What you just did
+- CLM-9128 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What you just did
+- CLM-9129 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What you just did
+- CLM-9132 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What you just did
+- CLM-9133 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What you just did
+- CLM-9134 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What you just did
+- CLM-9135 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What you just did
+- CLM-9136 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What you just did
+- CLM-9137 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What you just did
+- CLM-9138 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What you just did
+- CLM-9141 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What you just did
+- CLM-9142 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What you just did
+- CLM-9143 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What you just did
+- CLM-9144 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What you just did
+- CLM-9145 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What you just did
+- CLM-9146 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What you just did
+- CLM-9147 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What you just did
+- CLM-9148 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What you just did
+- CLM-9149 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What you just did
+- CLM-9150 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What you just did
+- CLM-9151 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What you just did
+- CLM-9152 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What you just did
+- CLM-9102 approved for Academy 8-10, 15-16, 17-18: Say it as an if-then
+- CLM-9105 approved for Academy 8-10, 15-16, 17-18: Say it as an if-then
+- CLM-9124 approved for Academy 8-10, 15-16, 17-18: Say it as an if-then
+- CLM-9125 approved for Academy 8-10, 15-16, 17-18: Say it as an if-then
+- CLM-9126 approved for Academy 8-10, 15-16, 17-18: Say it as an if-then
+- CLM-9127 approved for Academy 8-10, 15-16, 17-18: Say it as an if-then
+- CLM-9129 approved for Academy 8-10, 15-16, 17-18: Say it as an if-then
+- CLM-9133 approved for Academy 8-10, 15-16, 17-18: Say it as an if-then
+- CLM-9134 approved for Academy 8-10, 15-16, 17-18: Say it as an if-then
+- CLM-9137 approved for Academy 8-10, 15-16, 17-18: Say it as an if-then
+- CLM-9102 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See the mission
+- CLM-9103 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See the mission
+- CLM-9104 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See the mission
+- CLM-9105 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See the mission
+- CLM-9106 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See the mission
+- CLM-9109 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See the mission
+- CLM-9110 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See the mission
+- CLM-9111 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See the mission
+- CLM-9112 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See the mission
+- CLM-9113 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See the mission
+- CLM-9116 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See the mission
+- CLM-9117 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See the mission
+- CLM-9118 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See the mission
+- CLM-9119 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See the mission
+- CLM-9120 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See the mission
+- CLM-9121 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See the mission
+- CLM-9124 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See the mission
+- CLM-9125 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See the mission
+- CLM-9126 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See the mission
+- CLM-9127 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See the mission
+- CLM-9128 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See the mission
+- CLM-9129 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See the mission
+- CLM-9132 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See the mission
+- CLM-9133 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See the mission
+- CLM-9134 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See the mission
+- CLM-9135 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See the mission
+- CLM-9136 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See the mission
+- CLM-9137 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See the mission
+- CLM-9138 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See the mission
+- CLM-9141 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See the mission
+- CLM-9142 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See the mission
+- CLM-9143 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See the mission
+- CLM-9144 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See the mission
+- CLM-9145 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See the mission
+- CLM-9146 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See the mission
+- CLM-9147 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See the mission
+- CLM-9148 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See the mission
+- CLM-9149 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See the mission
+- CLM-9150 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See the mission
+- CLM-9151 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See the mission
+- CLM-9152 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See the mission
+- CLM-9105 approved for Academy 8-10: Pick a grown-up to do this with, and pick a day this week.
+- CLM-9109 approved for Academy 11-12, 13-14, 17-18, adults: Teach it back
+- CLM-9110 approved for Academy 11-12, 13-14, 17-18, adults: Teach it back
+- CLM-9111 approved for Academy 11-12, 13-14, 17-18, adults: Teach it back
+- CLM-9112 approved for Academy 11-12, 13-14, 17-18, adults: Teach it back
+- CLM-9113 approved for Academy 11-12, 13-14, 17-18, adults: Teach it back
+- CLM-9116 approved for Academy 11-12, 13-14, 17-18, adults: Teach it back
+- CLM-9117 approved for Academy 11-12, 13-14, 17-18, adults: Teach it back
+- CLM-9118 approved for Academy 11-12, 13-14, 17-18, adults: Teach it back
+- CLM-9119 approved for Academy 11-12, 13-14, 17-18, adults: Teach it back
+- CLM-9120 approved for Academy 11-12, 13-14, 17-18, adults: Teach it back
+- CLM-9121 approved for Academy 11-12, 13-14, 17-18, adults: Teach it back
+- CLM-9136 approved for Academy 11-12, 13-14, 17-18, adults: Teach it back
+- CLM-9138 approved for Academy 11-12, 13-14, 17-18, adults: Teach it back
+- CLM-9147 approved for Academy 11-12, 13-14, 17-18, adults: Teach it back
+- CLM-9148 approved for Academy 11-12, 13-14, 17-18, adults: Teach it back
+- CLM-9149 approved for Academy 11-12, 13-14, 17-18, adults: Teach it back
+- CLM-9151 approved for Academy 11-12, 13-14, 17-18, adults: Teach it back
+- CLM-9152 approved for Academy 11-12, 13-14, 17-18, adults: Teach it back
+- CLM-9114 approved for Academy 13-14: Family course · AI, Fakes & What to Trust · Alongside
+- CLM-9117 approved for Academy 13-14, 15-16: Your friend (made up)
+- CLM-9125 approved for Academy 13-14, 15-16: Your friend (made up)
+- CLM-9118 approved for Academy 13-14: A creator you like
+- CLM-9122 approved for Academy 15-16: Family course · AI, Fakes & What to Trust · Hard cases
+- CLM-9140 approved for Academy adults: Practise what you’d say
+- CLM-9141 approved for Academy adults: Practise what you’d say
+- CLM-9142 approved for Academy adults: Practise what you’d say
+- CLM-9140 approved for Academy adults: If a child may be unsafe, don’t wait for a helpline to open. Call 999 if they’re in immediate danger. Otherwise call the police on 101, or contact children’s social services where the child lives. In Northern Ireland, that’s the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times.
+- CLM-9141 approved for Academy adults: If a child may be unsafe, don’t wait for a helpline to open. Call 999 if they’re in immediate danger. Otherwise call the police on 101, or contact children’s social services where the child lives. In Northern Ireland, that’s the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times.
+- CLM-9141 approved for Academy adults: Now do it for real
+- CLM-9142 approved for Academy adults: Now do it for real
+- CLM-9143 approved for Academy adults: Now do it for real
+- CLM-9141 approved for Academy adults: Domestic abuse advice, free, any time: England, for women: 0808 2000 247. England, for anyone, including men: Victim Support, 0808 168 9111. Scotland, for anyone: 0800 027 1234. Wales, for anyone: 0808 80 10 800. Northern Ireland, for anyone aged 18 or over: 0808 802 1414.
+- CLM-9142 approved for Academy adults: Domestic abuse advice, free, any time: England, for women: 0808 2000 247. England, for anyone, including men: Victim Support, 0808 168 9111. Scotland, for anyone: 0800 027 1234. Wales, for anyone: 0808 80 10 800. Northern Ireland, for anyone aged 18 or over: 0808 802 1414.
+- CLM-9142 approved for Academy adults: Choose one child to talk to, and a day this week.
+- CLM-9144 approved for Academy adults: Say it aloud
+- CLM-9145 approved for Academy adults: Say it aloud
+- CLM-9144 approved for Academy adults: Open: the first hour after a scam
+- CLM-9146 approved for Academy adults: If anyone is in immediate danger or someone is threatening violence, call 999 now. Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check.
+- CLM-9147 approved for Academy adults: Read: hacked account or lost phone
+- CLM-9148 approved for Academy adults: Read: hacked account or lost phone
+- CLM-9149 approved for Academy adults: Read: hacked account or lost phone
+- CLM-9148 approved for Academy adults: Come back in a month and try it again. Your practice answers aren’t saved.
+- CLM-9151 approved for Academy adults: Come back in a month and try it again. Your practice answers aren’t saved.
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, adults: Getting ready for independence. At 17, with an adult you trust nearby. At 18, on your own is fine too. About 10 minutes each.
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: “What made that one look right?” Then talk about what is hard about it.
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, adults: At 17, have an adult they trust nearby. At 18, practising alone is fine too. They don’t have to share their answers.
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, adults: Stop if it gets tense. If something real comes up, stop and listen now. The lesson can wait.
+- CLM-9250 approved for Academy 8-10, 11-12: A teenager and an adult they trust
+- CLM-9250 approved for Academy 17-18: Ages 17 to 18
+- CLM-9250 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Teens, together

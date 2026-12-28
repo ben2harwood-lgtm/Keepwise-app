@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { chromium } from "playwright-core";
-import { serialiseKeptChoices, STORAGE_KEY } from "../../lib/first-phone/choices.ts";
+import { serialiseChoices } from "../../lib/first-phone/choices.ts";
 import { isLaunchPath } from "../../lib/launch.ts";
 import { claimText } from "../approved-wording.mjs";
 import { checkRegister } from "../claims-check.mjs";
@@ -29,6 +29,13 @@ export function publicRoutes(prerendered) {
 // The register quotes source code (including JSX entities), while innerText has decoded them.
 const normalise = (text) => text.replace(/&(?:apos|#39|#x27|rsquo);|[‘’]/gi, "'").replace(/&nbsp;/gi, " ")
   .replace(/&amp;/gi, "&").replace(/&quot;|[“”]/gi, '"').replace(/\s+/g, " ").trim().toLowerCase();
+
+// Remembered by the words alone, never by claim or register, so a changed line or status can't get an old answer.
+const cleaned = new Map();
+const registered = (line) => {
+  if (!cleaned.has(line)) cleaned.set(line, normalise(visibleText(line)));
+  return cleaned.get(line);
+};
 
 // Rendered guides include third-party descriptions and instructions such as "check they are safe".
 // Apply the source gate's outcome rules to product promises, including those assembled across tags.
@@ -55,17 +62,16 @@ export function checkRenderedClaims(route, copy, claims) {
   const spans = [];
   const { pathname } = new URL(route, "http://localhost");
   // A claim can hold more wording than its own line. Shorter parts are pieces of a sentence that turn up in other copy.
-  const more = (claim) => claimText(claim).slice(1)
-    .map((line) => normalise(visibleText(line))).filter((line) => line.split(" ").length >= 5);
+  const more = (claim) => claimText(claim).slice(1).map(registered).filter((line) => line.split(" ").length >= 5);
   const approved = claims.filter((claim) => claim.status === "approved")
-    .flatMap((claim) => [normalise(visibleText(claim.wording)), ...more(claim)]).join("\n");
+    .flatMap((claim) => [registered(claim.wording), ...more(claim)]).join("\n");
   for (const claim of claims) {
     if (claim.status !== "approved") {
       for (const line of more(claim)) {
         if (text.includes(line) && !approved.includes(line)) problems.push(`${route}: ${claim.id} is ${claim.status}: "${line}"`);
       }
     }
-    const wording = normalise(visibleText(claim.wording));
+    const wording = registered(claim.wording);
     if (!wording || !text.includes(wording)) continue;
     if (claim.status !== "approved") {
       problems.push(`${route}: ${claim.id} is ${claim.status}: "${claim.wording}"`);
@@ -94,13 +100,17 @@ export const CRASH_COPY = "This page couldn’t load";
 
 export async function checkPage(page, base, route, claims) {
   const url = new URL(route, base);
-  // Without saved answers /plan sends visitors back to /start. Use the fictional /sample pairing.
-  if (route === "/plan") {
-    const answers = serialiseKeptChoices({ ageBand: "11-12", childPhone: "android", parentPhone: "iphone", apps: [] });
-    await page.addInitScript(({ key, answers }) => localStorage.setItem(key, answers), { key: STORAGE_KEY, answers });
-  }
-  const response = await page.goto(url.href, { waitUntil: "networkidle" });
+  // Answers last only for their tab unless they are kept, so /plan is reached by loading an answers file on
+  // /start. Use the fictional /sample pairing.
+  const response = await page.goto(route === "/plan" ? new URL("/start", base).href : url.href, { waitUntil: "networkidle" });
   if (!response?.ok()) return [`${route}: HTTP ${response?.status() ?? "no response"}`];
+  if (route === "/plan") {
+    // Once the page has been checked and runs. A file chosen before that is heard by nobody.
+    await page.locator("[data-kw-checking]").waitFor({ state: "detached" });
+    await page.locator("input[type=file]").setInputFiles({ name: "first-phone-answers.json", mimeType: "application/json",
+      buffer: Buffer.from(serialiseChoices({ ageBand: "11-12", childPhone: "android", parentPhone: "iphone", apps: [] })) });
+    await page.waitForURL(url.href);
+  }
   if (page.url() !== url.href) return [`${route}: landed on ${page.url()}`];
   if (route === "/plan") await page.locator("[data-pairing]").waitFor();
   const copy = await page.locator("body").innerText();

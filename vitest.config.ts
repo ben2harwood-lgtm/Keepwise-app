@@ -8,6 +8,7 @@ export default defineConfig({
     // The opened site. Tests of the quiet opening (lib/holding.ts) set their own value.
     env: { KEEPWISE_HOLDING: "off" },
     include: ["tests/**/*.test.{ts,tsx}"],
+    setupFiles: ["tests/setup/request-headers.ts"],
     globalSetup: ["tests/setup/capability-index.ts"],
   },
 });

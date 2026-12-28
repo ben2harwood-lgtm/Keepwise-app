@@ -1,5 +1,7 @@
 /**
- * Subscription rules as pure functions (docs/launch/SUBSCRIPTIONS.md, step 2a).
+ * Subscription rules as pure functions (docs/launch/SUBSCRIPTIONS.md, step 2a). Every reminder, renewal, cancellation and
+ * refund date comes from here. The database works out the few it needs with the same rules (kwn_sending_fixes.sql section 1).
+ * tests/fixtures/renewal-dates.json holds the expected dates, and both are tested against it: change all three together.
  * No database, provider or clock access here: callers pass times in, so every rule is testable.
  * Nothing in this module grants access or moves money.
  */
@@ -40,6 +42,9 @@ export function followingRenewal(renewsAt: Date, monthly: boolean, anchor: Date 
   return billingDate(anchor, renewsAt, monthly ? 1 : 12);
 }
 
+/** The nth renewal of a monthly membership, 1 for the first. As kwn_monthly_renewal. */
+export const monthlyRenewal = (contract: Date, n: number) => billingDate(contract, contract, n);
+
 import type { Plan } from "../pricing";
 import { addDays, endOfUkDay, refundDayEnds, startOfUkDay, ukBankHolidays, ukDate, workingDayFrom, UK_EXTRA_BANK_HOLIDAYS } from "./uk-days.mjs";
 // The UK calendar rules (days, bank holidays in every nation, working days) live in uk-days.mjs, shared with the
@@ -61,6 +66,10 @@ export function commercialRefundEnds(paidAt: Date): Date {
   return refundDayEnds(paidAt);
 }
 
+/** How long a live, renewing membership stays open past its last paid period while the renewal payment is taken.
+ * Stripe normally charges about an hour after the period starts. The same number is in kws_renewal_grace.sql. */
+export const RENEWAL_GRACE_DAYS = 3;
+
 export interface CancellationPeriod {
   /** A prepaid gift is never a renewing subscription, even after commencement. */
   oneOffGift?: boolean;
@@ -69,12 +78,16 @@ export interface CancellationPeriod {
   renewal?: boolean;
   renewedAt?: Date;
   plan?: Plan;
-  /** First compliant electronic send or saved durable copy. Null means no evidence of dispatch. */
+  /** A Family Plus upgrade: a change the member chose within the same contract, never an automatic renewal (s265(3)). */
+  upgrade?: boolean;
+  /** First electronic send or saved durable copy. Null means no evidence of dispatch. */
   dispatchedAt?: Date | null;
   /** Actual delivery or saved copy. */
   cancelInfoAt: Date | null;
-  /** Known compliance or omission, independently of the timing of a later copy. */
+  /** What a person found when they checked the information given (kwn_note_info_duty). Null: nobody has. */
   infoDutyMet?: boolean | null;
+  /** With infoDutyMet false: when the first compliant correction went, or null for none yet. Left out, a later dispatch counts as it. */
+  correctedAt?: Date | null;
 }
 
 export interface PaidPeriod extends CancellationPeriod {
@@ -100,33 +113,75 @@ function lastDayOfYearBeginning(day: string): string {
   return day.endsWith("-02-29") ? anniversary : addDays(anniversary, -1);
 }
 
+/**
+ * The UK days before a renewal on which its reminders arrive. Yearly members get both, monthly members the final one. The
+ * final one leaves two clear days before the last day to cancel, because the law asks for a reasonable time before that
+ * day (DMCC Act 2024 s259(4)). As kwn_reminder_days. The public words are in lib/notices/schedule.ts.
+ */
+export const REMINDER_DAYS = { early: { first: 30, last: 8 }, final: { first: 7, last: 3 } } as const;
+
+export function reminderDays(stage: keyof typeof REMINDER_DAYS, renewsAt: Date): { first: string; last: string } {
+  const day = ukDate(renewsAt); const { first, last } = REMINDER_DAYS[stage];
+  return { first: addDays(day, -first), last: addDays(day, -last) };
+}
+
+/** The last UK day to cancel a renewal so that nobody owes it: the day before it. */
+export const lastCancellationDay = (renewsAt: Date) => addDays(ukDate(renewsAt), -1);
+
+/**
+ * The number of the latest monthly renewal, up to this one, that needs a reminder, or 0 (DMCC Act 2024 s258): the last one in
+ * each six months. The first six months start the day after the contract, the next the day after that renewal. Counted in
+ * UK days, so it isn't always every sixth. As kwn_last_reminder_renewal.
+ */
+export function lastReminderRenewal(contract: Date, renewsAt: Date): number {
+  const months = (renewsAt.getUTCFullYear() - contract.getUTCFullYear()) * 12 + renewsAt.getUTCMonth() - contract.getUTCMonth();
+  for (let found = 0; ;) {
+    const start = addDays(ukDate(monthlyRenewal(contract, found)), 1);
+    const later = addMonths(start, 6);
+    // Six months from the 5th end on the 4th. From 31 August they end on the last day of February.
+    const end = later.slice(8) === start.slice(8) ? addDays(later, -1) : later;
+    let next = found + 7;
+    while (ukDate(monthlyRenewal(contract, next)) > end) next -= 1;
+    if (next > months) return found;
+    found = next;
+  }
+}
+
+/**
+ * The last UK day of the right to cancel when a renewal's reminder was missed: twelve months beginning the day after the
+ * renewal (SI 2026/1275 reg 24). As kwn_missed_right_ends. It is honoured by hand: docs/launch/BREACH_CANCELLATION.md.
+ */
+export const missedReminderRightEnds = (renewedAt: Date) => lastDayOfYearBeginning(addDays(ukDate(renewedAt), 1));
+
 const latest = (a: Date, b: Date) => a > b ? a : b;
 
 /**
  * CCR reg 31 counts from receipt, SCR regs 5–6 count a compliant electronic correction as day one.
  * The contractual benefit runs independently from capture and, if later, actual receipt.
  * Older callers without separate event dates describe simultaneous events. Explicit null is never a send.
+ *
+ * Only infoDutyMet says whether the duty was met. Without it nobody knows, so `statutory` is the latest day the law could
+ * give the member, and the words must not say that we broke a duty or met it. An upgrade starts no legal period of its own:
+ * the original contract keeps its rights, on its own payment.
  */
 export function cancelDeadlines(period: CancellationPeriod) {
   const { paidAt, cancelInfoAt, renewal, infoDutyMet } = period;
   const contract = period.contractMade ?? paidAt;
-  const start = renewal ? period.renewedAt ?? paidAt : contract;
+  const start = period.upgrade ? paidAt : renewal ? period.renewedAt ?? paidAt : contract;
   const startDay = ukDate(start);
   const dmcc = !period.oneOffGift && underDmcc(contract);
-  const qualifying = !renewal || (dmcc && period.plan !== "family-month");
-  const correctionLastDay = lastDayOfYearBeginning(addDays(startDay, 1));
+  const qualifying = !period.upgrade && (!renewal || (dmcc && period.plan !== "family-month"));
+  const correctionLastDay = missedReminderRightEnds(start);
   const ordinary = coolingOffEnds(start);
   const sent = period.dispatchedAt === undefined && !period.contractMade ? cancelInfoAt : period.dispatchedAt;
-  const given = dmcc ? sent : cancelInfoAt;
+  const corrected = infoDutyMet === false ? period.correctedAt : undefined;
+  const given = corrected !== undefined ? corrected : dmcc ? sent : cancelInfoAt;
   const givenDay = given && ukDate(given);
-  // A later copy does not undo compliance. Without a separate determination,
-  // honour the extension unless there is evidence of timely provision.
-  const timely = givenDay === startDay;
-  const breached = !(infoDutyMet ?? timely);
+  const longer = !(infoDutyMet ?? givenDay === startDay);
   let statutory = qualifying ? ordinary : null;
-  if (statutory && breached) {
+  if (statutory && longer) {
     const normalDay = addDays(startDay, COOLING_OFF_DAYS);
-    const lastDay = givenDay && givenDay > startDay && givenDay <= correctionLastDay
+    const lastDay = givenDay && (corrected ? givenDay >= startDay : givenDay > startDay) && givenDay <= correctionLastDay
       ? addDays(givenDay, dmcc ? COOLING_OFF_DAYS - 1 : COOLING_OFF_DAYS)
       : dmcc ? lastDayOfYearBeginning(normalDay) : addMonths(normalDay, 12);
     statutory = latest(ordinary, endOfUkDay(lastDay));

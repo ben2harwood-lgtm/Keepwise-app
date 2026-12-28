@@ -1,30 +1,35 @@
 import { isPreviewSite } from "./preview";
 import { servedPath } from "./release";
+import { brand } from "./brand";
 import { salesOpen } from "./sales-open";
 import { validEmail } from "./auth/policy";
 import { getCurrentUser } from "./access";
 import { accountPurchases } from "./billing/account";
-import { stripeConfig } from "./billing/fulfilment";
 import { hasSubscription } from "./billing/membership-account";
-import { checkoutOpenNow, liveCheckoutAllowed } from "./checkout";
+import { approved as groupApproved } from "./household/copy";
+import { checkoutOpenNow } from "./checkout";
 import { getDb } from "./db";
 import { senderSettings } from "./notices/provider";
-import { PRIVACY_VERIFICATION, VERIFIED_HOST, verificationComplete } from "./privacy-verification";
+import { giftWordingReady } from "./notices/wording";
+import { PRIVACY_VERIFICATION, VERIFIED_DATABASE, VERIFIED_EMAIL_SENDER, VERIFIED_HOST, verificationComplete, type NoticeScope } from "./privacy-verification";
 import { syncLive as sharingLive, syncDisclosed } from "./sync/switch";
 
 const detail = (value: string | undefined) => value?.trim() || "to be confirmed";
+/** Companies House numbers with no letters are for England and Wales. Any other company must name its own place. */
+const registrationPlace = (number: string | undefined) => /^\d{8}$/.test(number?.trim() ?? "") ? "England and Wales" : undefined;
 function supportAddress(address?: string) {
   return validEmail(address) && !/@example\.com$/i.test(address) ? address : undefined;
 }
 export const legal = {
   name: detail(process.env.NEXT_PUBLIC_LEGAL_NAME),
   companyNumber: detail(process.env.NEXT_PUBLIC_COMPANY_NUMBER),
-  registeredIn: process.env.NEXT_PUBLIC_REGISTERED_IN?.trim() || "England and Wales",
+  registeredIn: detail(process.env.NEXT_PUBLIC_REGISTERED_IN?.trim() || registrationPlace(process.env.NEXT_PUBLIC_COMPANY_NUMBER)),
   registeredOffice: detail(process.env.NEXT_PUBLIC_REGISTERED_OFFICE),
   address: detail(process.env.NEXT_PUBLIC_LEGAL_ADDRESS),
-  // The ICO registration must be in the selling company's name.
+  // The ICO registration must be in the selling company's name. The notice shows only the reference in lib/company.ts
+  // (components/TrustNotes.tsx icoRegistration): a different value here hides it.
   icoNumber: detail(process.env.NEXT_PUBLIC_ICO_NUMBER),
-  vatLine: process.env.NEXT_PUBLIC_VAT_LINE?.trim() || "",
+  vatLine: /to be confirmed|\btbc\b/i.test(process.env.NEXT_PUBLIC_VAT_LINE ?? "") ? "" : process.env.NEXT_PUBLIC_VAT_LINE?.trim() || "",
   supportEmail: detail(supportAddress(process.env.NEXT_PUBLIC_SUPPORT_EMAIL)),
   // Ben chose Cloudflare (wrangler.jsonc); the setting stays as an override.
   hostingProvider: process.env.NEXT_PUBLIC_HOSTING_PROVIDER?.trim() || VERIFIED_HOST,
@@ -39,8 +44,32 @@ function companyDisclosure(email: string | null) {
     + (email ? ` Email: ${email}.` : "")
     + (legal.vatLine ? ` ${legal.vatLine}` : "");
 }
+/** The same facts for the privacy notice and the terms, with a second way to reach us (outside check A16, J01-5). */
+export function companyIntro(email: string | null): string {
+  const same = legal.registeredOffice === legal.address;
+  return `${brand.name} is run by ${legal.name}. We are registered at Companies House in ${legal.registeredIn}, company number ${legal.companyNumber}. `
+    + (same ? `Our registered office and trading address are ${legal.address}.` : `Our registered office is ${legal.registeredOffice}. Our trading address is ${legal.address}.`)
+    + (email ? ` Email ${email}, or write to us at our trading address.` : " Write to us at our trading address.")
+    + (legal.vatLine ? ` ${legal.vatLine}` : "");
+}
 export const sellerDisclosure = companyDisclosure(legal.supportEmail);
 
+/** What the membership is, as terms s2 sells it. A test checks it matches the terms. */
+export const MEMBERSHIP_INCLUDES = "One membership for your household. It opens the member library: a first-phone plan made from your answers, with set-up steps for iPhone and Android that link to Apple's and Google's own instructions; a printable pack with a checklist, a family agreement, conversation openers and a re-check date; guides to apps, games and devices; short parent courses and practice conversations with fictional replies; household tools and a household planner; guides to common risks; and dated updates on what has changed. Updates to your plan are included while you are a member.";
+
+/** The same membership as MEMBERSHIP_INCLUDES, told to a buyer who is giving it away. Change both together. */
+const GIFT_INCLUDES = "The recipient gets one membership for their household. It opens the member library: a first-phone plan made from their answers, with set-up steps for iPhone and Android that link to Apple's and Google's own instructions; a printable pack with a checklist, a family agreement, conversation openers and a re-check date; guides to apps, games and devices; short parent courses and practice conversations with fictional replies; household tools and a household planner; guides to common risks; and dated updates on what has changed. Updates to their plan are included while their membership lasts.";
+const GIFT_REQUIREMENTS = "The recipient needs an up-to-date web browser and an internet connection to use the library, and access to their email for sign-in codes.";
+const GIFT_STORAGE = "The recipient’s answers, plan and progress are stored in their browser on the device they use. Clearing that browser’s data can delete them. We cannot recover them. They should print or download any plan they want to keep.";
+const GIFT_SHARED = " The exception is the household plan, if they choose to share it with other adults in their household: it is locked on their device and shared through our servers, as our privacy notice explains.";
+
+/** What a gift buyer's contract says beyond the gift rules, in the saved copy (lib/billing/gift.ts) and the email. */
+export const giftContract = () => ({
+  service: giftWordingReady()
+    ? `${GIFT_INCLUDES} ${paymentMethod} ${supplyLimits} ${GIFT_REQUIREMENTS}\n\n${GIFT_STORAGE}${syncLive() ? GIFT_SHARED : ""}`
+    : `What the recipient gets: ${MEMBERSHIP_INCLUDES} ${paymentMethod} ${supplyLimits} ${libraryRequirements}`,
+  complaints: `Complaints: if something is wrong, email ${legal.supportEmail} and tell us what happened. We will look into it and reply. If our content is wrong or does not work properly, we will put it right, or give you some or all of your money back, as UK consumer law provides.`,
+});
 // The same supply conditions appear before payment and in the buyer's saved copy.
 export const paymentMethod = "We accept card payments only, in pounds sterling.";
 export const supplyLimits = "Online only, for one household. The buyer must be a parent or carer aged 18 or over.";
@@ -67,9 +96,10 @@ async function hasMembershipOrPurchase() {
 export async function noticeDetails() {
   const accounts = !isPreviewSite() && !!servedPath("/account");
   const membershipProposed = accounts && !!servedPath("/checkout/system");
+  // Loaded here because that file needs canSell from this one.
+  const { paymentsHere } = await import("./billing/available");
   // stripeConfig checks the system price too. The local billing adapter and file outbox never open sales.
-  const billing = membershipProposed && canSell() ? stripeConfig() : null;
-  const selling = await salesOpen() && !!billing && liveCheckoutAllowed(billing.mode) && checkoutOpenNow() && senderSettings()?.kind === "resend";
+  const selling = membershipProposed && await salesOpen() && checkoutOpenNow() && !!(await paymentsHere());
   // This server-side override cannot open checkout.
   const email = supportAddress(process.env.SUPPORT_EMAIL?.trim()) ?? supportAddress(legal.supportEmail) ?? null;
   return {
@@ -85,15 +115,33 @@ export async function noticeDetails() {
 
 /**
  * The privacy notice's retention periods and transfer safeguards stay provisional, and the notice stays a draft,
- * until every provider check is recorded in lib/privacy-verification.ts (a reviewed PR; there is no setting).
+ * until every provider check it needs is recorded in lib/privacy-verification.ts (a reviewed PR; there is no setting).
+ * Without a scope, every check is needed.
  */
-export function privacyChecked(): boolean {
-  return legal.hostingProvider === VERIFIED_HOST && verificationComplete(PRIVACY_VERIFICATION);
+export function privacyChecked(scope?: NoticeScope): boolean {
+  // The free site's notice names neither the database nor the email sender.
+  const named = scope === "site" || (legal.dataProvider === VERIFIED_DATABASE && legal.emailSender === VERIFIED_EMAIL_SENDER);
+  return named && legal.hostingProvider === VERIFIED_HOST && verificationComplete(PRIVACY_VERIFICATION, scope);
 }
 
-/** The privacy notice leaves Draft only with seller details, the ICO registration and every provider check recorded. */
-export function privacyNoticeReady(): boolean {
-  return legalReady() && legal.icoNumber !== "to be confirmed" && privacyChecked();
+/**
+ * What the notice says must also be how this site is set up: the inbox it names is the one that was checked, sign-in uses
+ * the database project that was checked, our own emails go through the named sender, and automatic deletion
+ * is on and the timer has run it lately (lib/billing/retention-run.ts).
+ */
+function setUpAsChecked(scope: NoticeScope | undefined, email: string | null, deletionRuns: boolean): boolean {
+  const { supportInboxAddress, databaseProject } = PRIVACY_VERIFICATION;
+  if (!email || email !== supportInboxAddress || brand.supportEmail !== email) return false;
+  if (scope === "site") return true;
+  let host = "";
+  try { host = new URL(process.env.SUPABASE_URL ?? "").hostname; } catch { /* Not set. */ }
+  return host === `${databaseProject}.supabase.co` && senderSettings()?.kind === "resend" && deletionRuns;
+}
+
+/** The notice and the terms leave Draft only together: company details, the ICO line, every provider check and a matching set-up. */
+export function noticesReady(scope: NoticeScope | undefined, email: string | null, icoShown: boolean, deletionRuns = false): boolean {
+  // Accounts come with the household tools, so their part of the notice ("notice", lib/household/approval.mjs) must be approved too.
+  return legalReady() && icoShown && privacyChecked(scope) && setUpAsChecked(scope, email, deletionRuns) && (scope === "site" || groupApproved("notice"));
 }
 
 function companyReady(): boolean {
@@ -112,8 +160,8 @@ export function canSell(): boolean {
 
 /** Household sharing is described on the legal pages while it is live or paused (lib/sync/switch.ts). */
 export function syncLive(): boolean { return syncDisclosed(); }
-/** Automatic deletion is switched on: the job secret is set AND RETENTION_ERASE=1 (set only with the monthly erase schedule). */
-export function retentionRunning(secret: string | undefined = process.env.RETENTION_JOB_SECRET,
+/** Automatic deletion is switched on: the timer's own secret is set AND RETENTION_ERASE=1 (set only once the daily timer is deployed). */
+export function retentionRunning(secret: string | undefined = process.env.RETENTION_TIMER_SECRET,
   erase: string | undefined = process.env.RETENTION_ERASE): boolean {
   return (secret ?? "").length >= 32 && erase === "1";
 }

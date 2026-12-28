@@ -1,0 +1,1098 @@
+// A7-1: the iPhone purchase screen, its flag, its pending wording, the transaction stub, and the store guard.
+import { readFileSync } from "node:fs";
+import vm from "node:vm";
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { NextRequest } from "next/server";
+import { afterEach, expect, it, vi } from "vitest";
+import { claims } from "@/content/claims/register.json";
+import { APPLE_PRODUCT_IDS, APPLE_TRANSACTION_PATH, accountToken, appleIapEnabled, isIosStoreApp } from "@/lib/apple-iap/config";
+import { APPLE_START_PATH, APPLE_SUBSCRIPTIONS_URL } from "@/lib/apple-iap/paths";
+import { APPLE_PAYWALL_COPY, APPLE_PAYWALL_GATED_COPY, applePaywallCopy, applePaywallGatedCopy, type ApplePaywallCopy } from "@/lib/apple-iap/copy";
+import { STORE_APP_BLOCKED, isStoreAppBlockedPath } from "@/lib/store-app";
+import { serve as middleware } from "../../middleware";
+
+const page = vi.hoisted(() => ({
+  states: [] as unknown[], at: 0, cleanup: [] as (() => void)[], ua: "", session: { status: "absent", user: null } as unknown,
+}));
+vi.mock("next/headers", () => ({ headers: async () => new Headers({ "user-agent": page.ua }) }));
+vi.mock("next/navigation", () => ({ notFound: () => { throw new Error("NEXT_NOT_FOUND"); } }));
+vi.mock("@/lib/auth/session", () => ({ getAdultSession: async () => page.session }));
+// Run mount effects during render and show their state on the next render.
+vi.mock("react", async original => ({
+  ...await original<typeof import("react")>(),
+  useState: (initial: unknown) => {
+    const at = page.at++;
+    if (!(at in page.states)) page.states[at] = initial;
+    return [page.states[at], (value: unknown) => { page.states[at] = typeof value === "function" ? value(page.states[at]) : value; }];
+  },
+  useEffect: (effect: () => void | (() => void)) => {
+    const cleanup = effect();
+    if (cleanup) page.cleanup.push(cleanup);
+  },
+}));
+
+const IOS = "Mozilla/5.0 (iPhone) Mobile KeepWiseApp/1 (ios)";
+const ANDROID = "Mozilla/5.0 (Linux; Android 14) Mobile KeepWiseApp/1 (android)";
+const WEB = "Mozilla/5.0 (iPhone) Mobile Safari";
+const ACCOUNT = "0b0c6f3e-6a4b-4c1e-9f7a-2d3e4f5a6b7c";
+const copy = Object.fromEntries(Object.entries(APPLE_PAYWALL_COPY).map(([k, v]) => [k, v.wording])) as ApplePaywallCopy;
+// The gated lines as they are today (pending Ben: shown nowhere), and as they would be once approved.
+const GATED_OFF = Object.fromEntries(Object.keys(APPLE_PAYWALL_GATED_COPY).map(k => [k, null])) as Record<keyof typeof APPLE_PAYWALL_GATED_COPY, string | null>;
+const GATED_ON = Object.fromEntries(Object.entries(APPLE_PAYWALL_GATED_COPY).map(([k, v]) => [k, v.wording])) as Record<keyof typeof APPLE_PAYWALL_GATED_COPY, string>;
+const PRODUCTS = [
+  { id: "uk.keepwise.family.yearly", displayName: "Family yearly", displayPrice: "£12.34 test", periodUnit: "year", periodValue: 1 },
+  { id: "uk.keepwise.family.monthly", displayName: "Family monthly", displayPrice: "£5.67 test", periodUnit: "month", periodValue: 1 },
+  { id: "uk.keepwise.familyplus.yearly", displayName: "Weekly", displayPrice: "£1.00", periodUnit: "week", periodValue: 1 },
+];
+
+function plugin() {
+  return {
+    products: vi.fn(async () => ({ products: PRODUCTS })),
+    purchase: vi.fn(async (): Promise<{ status: string; signedTransaction?: string }> =>
+      ({ status: "purchased-verified", signedTransaction: "jws.signed.tx" })),
+    restore: vi.fn(async (): Promise<{ signedTransactions: string[] }> => ({ signedTransactions: ["jws.restored"] })),
+    unfinished: vi.fn(async (): Promise<{ signedTransactions: string[]; unverified: number; waiting?: { productId: string; account: string }[] }> =>
+      ({ signedTransactions: [], unverified: 0 })),
+    finish: vi.fn(async (_options: { signedTransaction: string }) => ({ finished: true })),
+    manageSubscriptions: vi.fn(async () => {}),
+    addListener: vi.fn(async (..._args: unknown[]): Promise<{ remove(): Promise<void> | void }> => ({ remove: async () => {} })),
+  };
+}
+
+function stubDevice(userAgent: string, store: object | null) {
+  const listeners = new Map<string, () => void>();
+  const stored = new Map<string, string>();
+  const window = {
+    sessionStorage: { getItem: (k: string) => stored.get(k) ?? null, setItem: (k: string, v: string) => { stored.set(k, v); },
+      removeItem: (k: string) => { stored.delete(k); } },
+    Capacitor: { Plugins: store ? { AppleStore: store } : {} },
+    location: { assign: vi.fn() },
+    addEventListener: vi.fn((event: string, listener: () => void) => { listeners.set(event, listener); }),
+    removeEventListener: vi.fn((event: string, _listener?: () => void) => { listeners.delete(event); }),
+    fire: (event: string) => listeners.get(event)?.(),
+  };
+  vi.stubGlobal("navigator", { userAgent });
+  vi.stubGlobal("window", window);
+  return window;
+}
+
+async function render(node: React.ReactElement) {
+  page.at = 0;
+  renderToStaticMarkup(node); // mount
+  await new Promise(resolve => setTimeout(resolve, 0));
+  page.at = 0;
+  return renderToStaticMarkup(node);
+}
+
+async function paywallPage() {
+  const { default: Page } = await import("@/app/app/membership/page");
+  return renderToStaticMarkup(await Page());
+}
+
+afterEach(() => {
+  for (const cleanup of page.cleanup.splice(0)) cleanup();
+  vi.useRealTimers();
+  page.states = [];
+  page.ua = "";
+  page.session = { status: "absent", user: null };
+  vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
+  vi.resetModules();
+});
+
+it("is off unless KEEPWISE_APPLE_IAP=1, and stays off in study, LAUNCH_ALL and R0 builds", () => {
+  vi.stubEnv("KEEPWISE_PREVIEW", "1");
+  vi.stubEnv("KEEPWISE_APPLE_IAP", "");
+  expect(appleIapEnabled()).toBe(false);
+  vi.stubEnv("KEEPWISE_APPLE_IAP", "1");
+  expect(appleIapEnabled()).toBe(true);
+  vi.stubEnv("LAUNCH_ALL", "1");
+  expect(appleIapEnabled()).toBe(false);
+  vi.stubEnv("LAUNCH_ALL", "");
+  vi.stubEnv("KEEPWISE_STUDY", "1");
+  expect(appleIapEnabled()).toBe(false);
+  vi.stubEnv("KEEPWISE_STUDY", "");
+  for (const release of ["r0", "R0", " r0 "]) {
+    vi.stubEnv("KEEPWISE_RELEASE", release);
+    expect(appleIapEnabled(), release).toBe(false);
+  }
+  vi.stubEnv("KEEPWISE_RELEASE", "r1");
+  expect(appleIapEnabled()).toBe(true);
+});
+
+it("never on outside the preview site until Ben's switch in the code, whatever else is set", () => {
+  vi.stubEnv("KEEPWISE_APPLE_IAP", "1");
+  for (const release of ["", "r1"]) {
+    vi.stubEnv("KEEPWISE_RELEASE", release);
+    vi.stubEnv("KEEPWISE_PREVIEW", "");
+    expect(appleIapEnabled()).toBe(false);
+    vi.stubEnv("KEEPWISE_PREVIEW", "1");
+    expect(appleIapEnabled()).toBe(true);
+  }
+  expect(readFileSync("lib/apple-iap/config.ts", "utf8")).toMatch(/APPLE_SALES_READY \|\| isPreviewSite/);
+});
+
+it("knows the iPhone app only, and takes only a UUID account id as appAccountToken", () => {
+  expect(isIosStoreApp(IOS)).toBe(true);
+  for (const ua of [ANDROID, WEB, "", null]) expect(isIosStoreApp(ua)).toBe(false);
+  expect(accountToken(ACCOUNT.toUpperCase())).toBe(ACCOUNT);
+  for (const id of ["", "42", "user@example.com", null, undefined]) expect(accountToken(id)).toBeNull();
+});
+
+it("uses TODO-BEN placeholder product ids, matching the StoreKit test file, with test-only prices", () => {
+  expect(readFileSync("lib/apple-iap/config.ts", "utf8")).toContain("TODO-BEN");
+  const storekit = JSON.parse(readFileSync("mobile/ios/App/App/Products.storekit", "utf8"));
+  const subs = storekit.subscriptionGroups.flatMap((g: { subscriptions: object[] }) => g.subscriptions);
+  expect(storekit.subscriptionGroups).toHaveLength(1);
+  expect(subs.map((s: { productID: string }) => s.productID).sort()).toEqual([...APPLE_PRODUCT_IDS].sort());
+  for (const sub of subs) {
+    expect(sub.referenceName).toMatch(/^TEST-ONLY /);
+    expect(sub.introductoryOffer).toBeNull();
+  }
+  // No price is written into the screen or its config: StoreKit's displayPrice only.
+  for (const file of ["components/apple/ApplePaywall.tsx", "components/apple/transactions.ts",
+    "components/apple/AppleTransactionSync.tsx", "lib/apple-iap/config.ts", "lib/apple-iap/copy.ts", "app/app/membership/page.tsx"]) {
+    expect(readFileSync(file, "utf8"), file).not.toMatch(/£|\bpence\b|from "[^"]*pricing"/);
+  }
+});
+
+it("registers every line as pending and shows the screen's wording on the preview only until Ben approves", () => {
+  for (const { id, wording } of Object.values(APPLE_PAYWALL_COPY)) {
+    expect(id).toMatch(/^CLM-393-\d{3}$/);
+    const entry = claims.filter(c => c.id === id);
+    expect(entry).toHaveLength(1);
+    expect(entry[0]).toMatchObject({ wording, status: "pending-ben", sources: ["lib/apple-iap/copy.ts"] });
+  }
+  vi.stubEnv("KEEPWISE_PREVIEW", "");
+  expect(applePaywallCopy()).toBeNull();
+  vi.stubEnv("KEEPWISE_PREVIEW", "1");
+  expect(applePaywallCopy()).toEqual(copy);
+});
+
+it("serves the screen only in the iPhone app with the flag on, never on Android, the web, or a live build with pending wording", async () => {
+  vi.stubEnv("KEEPWISE_PREVIEW", "1");
+  for (const [flag, ua] of [["", IOS], ["1", ANDROID], ["1", WEB]]) {
+    vi.stubEnv("KEEPWISE_APPLE_IAP", flag);
+    page.ua = ua;
+    await expect(paywallPage()).rejects.toThrow("NEXT_NOT_FOUND");
+  }
+  vi.stubEnv("KEEPWISE_APPLE_IAP", "1");
+  page.ua = IOS;
+  stubDevice(IOS, null);
+  const html = await paywallPage();
+  expect(html).toContain(copy.restore);
+  expect(html).toContain(copy.manage);
+  expect(html).toContain(copy.terms);
+  expect(html).toContain('href="/terms"');
+  expect(html).toContain('href="/privacy"');
+  vi.stubEnv("KEEPWISE_PREVIEW", "");
+  await expect(paywallPage()).rejects.toThrow("NEXT_NOT_FOUND");
+});
+
+it("middleware answers the screen only for the iPhone app with the flag on, uncached, and keeps the release gates", () => {
+  const request = (ua: string) => middleware(new NextRequest("https://keepwise.uk/app/membership", { headers: { "user-agent": ua } }));
+  vi.stubEnv("KEEPWISE_PREVIEW", "1");
+  for (const ua of [IOS, ANDROID, WEB]) expect(request(ua).status).toBe(404);
+  vi.stubEnv("KEEPWISE_APPLE_IAP", "1");
+  expect(request(IOS).status).toBe(200);
+  expect(request(IOS).headers.get("cache-control")).toBe("no-store");
+  expect(request(IOS).headers.get("vary")).toContain("User-Agent");
+  expect(request(IOS).headers.get("x-robots-tag")).toContain("noindex");
+  for (const ua of [ANDROID, WEB]) expect(request(ua).status).toBe(404);
+  // R0 (free site only) and the hold (no preview) both switch it off.
+  vi.stubEnv("KEEPWISE_RELEASE", "r0");
+  expect(request(IOS).status).toBe(404);
+  vi.stubEnv("KEEPWISE_RELEASE", "r1");
+  vi.stubEnv("KEEPWISE_PREVIEW", "");
+  expect(request(IOS).status).toBe(404);
+});
+
+it("with the flag on outside preview (after the hold), the screen opens in the iPhone app alone, by its own switches", async () => {
+  vi.doMock("@/lib/apple-iap/config", async original => ({
+    ...await original<typeof import("@/lib/apple-iap/config")>(), appleIapEnabled: () => true,
+  }));
+  vi.resetModules();
+  const { serve: gated } = await import("../../middleware");
+  const { isLaunchPath } = await import("@/lib/launch");
+  vi.stubEnv("KEEPWISE_RELEASE", "r1");
+  expect(isLaunchPath("/app/membership")).toBe(false); // Not a page of the website.
+  const status = () => gated(new NextRequest("https://keepwise.uk/app/membership", { headers: { "user-agent": IOS, host: "keepwise.uk" } })).status;
+  expect(status()).toBe(404); // The site hasn't opened.
+  vi.stubEnv("KEEPWISE_RELEASE", "r0m");
+  expect(gated(new NextRequest("https://keepwise.uk/app/membership", { headers: { "user-agent": IOS } })).status).toBe(404);
+  vi.stubEnv("KEEPWISE_RELEASE", "r1");
+  expect(gated(new NextRequest("https://keepwise.uk/app/membership/x", { headers: { "user-agent": IOS } })).status).toBe(404);
+  for (const ua of [ANDROID, WEB]) expect(gated(new NextRequest("https://keepwise.uk/app/membership", { headers: { "user-agent": ua } })).status).toBe(404);
+  expect(gated(new NextRequest("https://keepwise.uk/app/membership", { headers: { "user-agent": IOS } })).status).toBe(200);
+  vi.doUnmock("@/lib/apple-iap/config");
+});
+
+it("shows StoreKit's price and period, and buys only with the account id as appAccountToken", async () => {
+  const { ApplePaywall } = await import("@/components/apple/ApplePaywall");
+  const store = plugin();
+  const fetch = vi.fn(async () => new Response(null, { status: 501 }));
+  vi.stubGlobal("fetch", fetch);
+  stubDevice(IOS, store);
+  const html = await render(<ApplePaywall copy={copy} gated={GATED_OFF} productIds={APPLE_PRODUCT_IDS} signedIn accountHash={HASH} />);
+  expect(store.products).toHaveBeenCalledWith({ ids: APPLE_PRODUCT_IDS });
+  expect(html).toContain("£12.34 test");
+  expect(html).toContain("£5.67 test");
+  expect(html).not.toContain("Weekly"); // Only one-month and one-year plans.
+  expect(html.indexOf("Family monthly")).toBeLessThan(html.indexOf("Family yearly")); // Config order.
+  expect(html).toContain(copy.yearly);
+  expect(html).toContain(copy.monthly);
+  expect(html).toContain(copy.restore);
+  expect(html).toContain(copy.manage);
+  expect(html).not.toContain(copy.signIn);
+  // No marker the store guard hides, so the screen is not stripped in the app.
+  expect(html).not.toMatch(/data-kw-buy|data-buy|data-kw-store-price/);
+
+  const { sendTransaction } = await import("@/components/apple/ApplePaywall");
+  expect(await sendTransaction("jws.signed.tx")).toEqual({ kind: "retry" }); // The A7-1 stub's 501 records nothing.
+  expect(fetch).toHaveBeenCalledWith(APPLE_TRANSACTION_PATH, expect.objectContaining({
+    method: "POST", body: JSON.stringify({ signedTransaction: "jws.signed.tx", restore: false }),
+  }));
+  const source = readFileSync("components/apple/ApplePaywall.tsx", "utf8");
+  expect(source).toMatch(/store\.purchase\(\{ productId, appAccountToken: start\.accountToken, account: start\.account \}\)/);
+  expect(source).toMatch(/if \(!store \|\| !signedIn \|\| busy\) return;/);
+  // Finished only through the plugin's finish(), after a recorded answer for the signed-in account's hash.
+  expect(readFileSync("components/apple/transactions.ts", "utf8").match(/store\.finish\(/g)).toHaveLength(1);
+  expect(source).not.toMatch(/\.finish\(/);
+  expect(source).not.toMatch(/\.finish\(/);
+});
+
+it("asks the person to sign in first and shows no buy button without an account", async () => {
+  const { ApplePaywall } = await import("@/components/apple/ApplePaywall");
+  const store = plugin();
+  stubDevice(IOS, store);
+  const html = await render(<ApplePaywall copy={copy} gated={GATED_OFF} productIds={APPLE_PRODUCT_IDS} signedIn={false} accountHash={null} />);
+  expect(html).toContain(copy.signIn);
+  expect(html).toContain("/sign-in?next=%2Fapp%2Fmembership");
+  expect(html).not.toContain(`>${copy.subscribe}<`);
+  expect(store.purchase).not.toHaveBeenCalled();
+});
+
+it("makes no StoreKit call on Android or in a browser", async () => {
+  const { ApplePaywall, appleStore } = await import("@/components/apple/ApplePaywall");
+  for (const ua of [ANDROID, WEB]) {
+    page.states = [];
+    const store = plugin();
+    stubDevice(ua, store);
+    expect(appleStore()).toBeNull();
+    const html = await render(<ApplePaywall copy={copy} gated={GATED_OFF} productIds={APPLE_PRODUCT_IDS} signedIn accountHash={HASH} />);
+    expect(html).toContain(copy.unavailable);
+    expect(store.products).not.toHaveBeenCalled();
+    expect(store.addListener).not.toHaveBeenCalled();
+  }
+});
+
+it("the transaction route is closed until our server is set up with Apple's keys", async () => {
+  const { POST } = await import("@/app/api/billing/apple/transaction/route");
+  vi.stubEnv("KEEPWISE_APPLE_IAP", "1"); vi.stubEnv("KEEPWISE_PREVIEW", "1");
+  expect((await POST(new Request("https://keepwise.uk" + APPLE_TRANSACTION_PATH, { method: "POST", headers: { "user-agent": IOS } }))).status).toBe(404);
+});
+
+it("middleware lets only the iPhone app POST to exactly the two Apple routes", () => {
+  const send = (path: string, ua: string, method = "POST") =>
+    middleware(new NextRequest("https://keepwise.uk" + path, { method, headers: { "user-agent": ua } })).status;
+  vi.stubEnv("KEEPWISE_PREVIEW", "1");
+  expect(send(APPLE_TRANSACTION_PATH, IOS)).toBe(200); // Flag off: people who have paid stay members. The route itself is 404 without Apple's keys.
+  vi.stubEnv("KEEPWISE_APPLE_IAP", "1");
+  expect(send(APPLE_TRANSACTION_PATH, IOS)).toBe(200);
+  expect(send(APPLE_START_PATH, IOS)).toBe(200);
+  for (const method of ["GET", "PUT"]) expect(send(APPLE_START_PATH, IOS, method), method).toBe(404);
+  expect(send(APPLE_START_PATH, ANDROID)).toBe(404);
+  const allowed = middleware(new NextRequest("https://keepwise.uk" + APPLE_TRANSACTION_PATH, { method: "POST", headers: { "user-agent": IOS } }));
+  expect(allowed.headers.get("cache-control")).toBe("no-store");
+  for (const method of ["GET", "HEAD", "PUT", "DELETE"]) expect(send(APPLE_TRANSACTION_PATH, IOS, method), method).toBe(404);
+  expect(send(APPLE_TRANSACTION_PATH, ANDROID)).toBe(404);
+  for (const path of [APPLE_TRANSACTION_PATH + "/", APPLE_TRANSACTION_PATH + "/x", "/api/billing/apple", "/api/billing/checkout",
+    "/api/billing/gift", "/api/billing/apple/start/", "/api/billing/apple/other", "/checkout", "/pricing", "/gift"]) expect(send(path, IOS), path).toBe(404);
+});
+
+it("leaves the four web-buying guard layers unchanged", () => {
+  // 1. The website's blocked routes (lib/store-app.ts), still refused to the app by middleware, flag on or off.
+  expect([...STORE_APP_BLOCKED]).toEqual(["/pricing", "/gift", "/checkout", "/api/billing"]);
+  expect(isStoreAppBlockedPath(APPLE_TRANSACTION_PATH)).toBe(true);
+  vi.stubEnv("KEEPWISE_APPLE_IAP", "1");
+  for (const path of ["/pricing", "/checkout", APPLE_TRANSACTION_PATH]) {
+    expect(middleware(new NextRequest("https://keepwise.uk" + path, { headers: { "user-agent": IOS } })).status).toBe(404);
+  }
+  // 2 and 3. The iPhone and Android apps' native URL blocks.
+  expect(readFileSync("mobile/ios/App/App/KeepWiseBridge.swift", "utf8"))
+    .toContain('static let blockedPaths = ["/checkout", "/pricing", "/gift", "/api/billing"]');
+  expect(readFileSync("mobile/android/app/src/main/java/uk/keepwise/app/StoreRules.java", "utf8")).toMatch(/api\/billing/);
+  // 4. The injected store guard still hides buy markers and membership prices.
+  const guard = require("../../mobile/www/store-guard.js") as { CSS: string; PRICE: RegExp };
+  expect(guard.CSS).toContain("[data-kw-buy]");
+  expect(guard.PRICE.test("£9.99 a month")).toBe(true);
+});
+
+// A tiny DOM for the rendered markup, enough for the real store guard (mobile/www/store-guard.js).
+type Node = { nodeType: number; nodeValue?: string; tagName?: string; parentElement: El | null; textContent?: string };
+type El = Node & { childNodes: Node[]; attrs: Map<string, string>; hasAttribute(k: string): boolean;
+  toggleAttribute(k: string, on: boolean): void; closest(selector: string): El | null };
+function parse(html: string): El {
+  const make = (tagName: string, attrs: Map<string, string>, parent: El | null): El => ({
+    nodeType: 1, tagName, attrs, childNodes: [], parentElement: parent,
+    hasAttribute(k) { return this.attrs.has(k); },
+    toggleAttribute(k, on) { if (on) this.attrs.set(k, ""); else this.attrs.delete(k); },
+    closest(selector) {
+      // Attribute selectors and lists of them, as the guard uses; a class selector matches a class attribute word.
+      const parts = selector.split(",").map(part => part.trim());
+      const matches = (el: El) => parts.some(part => part.startsWith(".")
+        ? (el.attrs.get("class") ?? "").split(/\s+/).includes(part.slice(1)) : el.attrs.has(part.match(/^\[([\w-]+)\]$/)![1]));
+      for (let at: El | null = this; at; at = at.parentElement) if (matches(at)) return at;
+      return null;
+    },
+    get textContent() { return this.childNodes.map(c => c.nodeType === 3 ? c.nodeValue : (c as El).textContent).join(""); },
+  });
+  const root = make("BODY", new Map(), null);
+  let at = root;
+  for (const [, close, tag, rawAttrs, text] of html.matchAll(/<(\/?)(\w+)([^>]*)>|([^<]+)/g)) {
+    if (text !== undefined) {
+      at.childNodes.push({ nodeType: 3, nodeValue: text.replace(/&amp;/g, "&").replace(/&#x27;/g, "'"), parentElement: at });
+    } else if (close) at = at.parentElement!;
+    else {
+      const attrs = new Map([...rawAttrs.matchAll(/([\w-]+)(?:="([^"]*)")?/g)].map(([, k, v]) => [k, v ?? ""]));
+      const child = make(tag.toUpperCase(), attrs, at);
+      at.childNodes.push(child);
+      if (!rawAttrs.trim().endsWith("/")) at = child;
+    }
+  }
+  return root;
+}
+
+function guarded(html: string, pathname: string, userAgent: string) {
+  const body = parse(html);
+  const all = (node: Node): Node[] => [node, ...((node as El).childNodes ?? []).flatMap(all)];
+  const document = {
+    body, documentElement: { classList: { contains: () => true, add() {} } }, getElementById: () => ({}),
+    createTreeWalker(root: El, show: number) {
+      const nodes = root.childNodes.flatMap(all).filter(node => show & (1 << (node.nodeType - 1)));
+      return { nextNode: () => nodes.shift() };
+    },
+  };
+  const window = { navigator: { userAgent }, history: { pushState() {}, replaceState() {} }, addEventListener() {} };
+  vm.runInNewContext(readFileSync("mobile/www/store-guard.js", "utf8"), {
+    window, location: { pathname }, document, MutationObserver: class { observe() {} },
+  });
+  const hidden = (text: string) => all(body).some(node => node.nodeType === 1 && (node as El).attrs.has("data-kw-store-price") &&
+    ((node as El).textContent ?? "").includes(text));
+  return { hidden };
+}
+
+it("the real store guard keeps StoreKit's price visible only on the iPhone purchase screen", async () => {
+  const { ApplePaywall } = await import("@/components/apple/ApplePaywall");
+  const store = plugin();
+  store.products.mockResolvedValue({ products: [
+    { id: "uk.keepwise.family.yearly", displayName: "Family yearly", displayPrice: "£79.99 a year", periodUnit: "year", periodValue: 1 },
+  ] });
+  stubDevice(IOS, store);
+  const html = await render(<ApplePaywall copy={copy} gated={GATED_OFF} productIds={APPLE_PRODUCT_IDS} signedIn accountHash={HASH} />);
+  expect(html).toContain("<p>£79.99 a year</p>");
+  expect(html).toContain("data-kw-apple-paywall");
+  expect(guarded(html, "/app/membership", IOS).hidden("£79.99 a year")).toBe(false);
+  for (const path of ["/app/membership/", "/app/membershipx", "/terms", "/account", "/pricing"]) {
+    expect(guarded(html, path, IOS).hidden("£79.99 a year"), path).toBe(true);
+  }
+  for (const ua of [ANDROID, WEB, "Mozilla/5.0 (ios)"]) expect(guarded(html, "/app/membership", ua).hidden("£79.99 a year"), ua).toBe(true);
+  // Outside the screen's root, the same page and app still hide a membership price. Since Q03 J01-7 (merged with
+  // the Apple subscriptions) the guard hides prices only inside something commercial, so the moved price sits in one.
+  const outside = html.replace("data-kw-apple-paywall=\"\"", "data-kw-commercial=\"\"");
+  expect(guarded(outside, "/app/membership", IOS).hidden("£79.99 a year")).toBe(true);
+});
+
+// roll-46 J01-1, J01-2, J01-3 (slots), J01-5 (client half), J01-6, J01-7, J01-9, J01-10, against membership's contract.
+// The component is called as a plain function (hooks are mocked above), so its buttons' handlers can be pressed.
+type Elem = React.ReactElement<{ children?: React.ReactNode; onClick?: () => void; disabled?: boolean }>;
+const flat = (node: React.ReactNode): Elem[] => Array.isArray(node) ? node.flatMap(flat)
+  : React.isValidElement(node) ? [node as Elem, ...flat((node as Elem).props.children)] : [];
+const text = (node: React.ReactNode): string => Array.isArray(node) ? node.map(text).join("")
+  : React.isValidElement(node) ? text((node as Elem).props.children) : typeof node === "string" ? node : "";
+const settle = async () => { for (let i = 0; i < 6; i++) await new Promise(resolve => setImmediate(resolve)); };
+const HASH = "0123456789abcdef";
+const TOKEN = "6f1d2c3b-4a59-4e68-9d7c-8b6a5f4e3d2c";
+type Reply = { status: number; body?: unknown };
+const reply = ({ status, body = {} }: Reply) => ({ status, ok: status >= 200 && status < 300, json: async () => body });
+const STARTED: Reply = { status: 200, body: { accountToken: TOKEN, account: HASH } };
+const RECORDED: Reply = { status: 200, body: { recorded: true, access: "open", until: "2027-12-28", account: HASH } };
+const OUTSTANDING: Reply = { status: 503, body: { error: "later" } };
+
+/** A fake server for the two routes. Each answer can be changed during a test. */
+function server(start: Reply = STARTED, transaction: Reply = RECORDED) {
+  const answers = { start, transaction };
+  const fetch = vi.fn(async (path: string, _init?: RequestInit) =>
+    reply(path === APPLE_START_PATH ? answers.start : path === APPLE_TRANSACTION_PATH ? answers.transaction : { status: 404 }));
+  vi.stubGlobal("fetch", fetch);
+  const sent = () => fetch.mock.calls.filter(([path]) => path === APPLE_TRANSACTION_PATH)
+    .map(([, init]) => JSON.parse(String(init?.body)) as { signedTransaction: string; restore: boolean });
+  return { fetch, answers, sent };
+}
+
+// The preview site shows the buy buttons with the J01-2 and J01-3 slots still empty; live builds need them filled.
+const STATUS = 1; // The screen's second piece of state.
+let label0 = 0; // Each held purchase its own, because a delivery still retrying is shared.
+async function screen(store: ReturnType<typeof plugin>, { signedIn = true, gated = GATED_OFF as object, accountHash = null as string | null,
+  preview = true } = {}) {
+  vi.stubEnv("KEEPWISE_PREVIEW", preview ? "1" : "");
+  const { ApplePaywall } = await import("@/components/apple/ApplePaywall");
+  const props = { copy, gated: gated as typeof GATED_OFF, productIds: APPLE_PRODUCT_IDS, signedIn, accountHash };
+  page.at = 0;
+  ApplePaywall(props); // mount
+  await settle();
+  return () => {
+    page.at = 0;
+    const tree = ApplePaywall(props);
+    return { html: renderToStaticMarkup(tree), button: (label: string) => flat(tree).find(e => e.type === "button" && text(e) === label) };
+  };
+}
+
+async function buyFirst(view: Awaited<ReturnType<typeof screen>>) {
+  view().button(copy.subscribe)!.props.onClick!();
+  await settle();
+  return view();
+}
+
+it("J01-5: asks the server before Apple's sheet, buys with its token, finishes only once recorded for this account", async () => {
+  const store = plugin();
+  const window = stubDevice(IOS, store);
+  const { fetch, sent } = server();
+  const view = await screen(store);
+  await buyFirst(view);
+  expect(fetch.mock.calls[0][0]).toBe(APPLE_START_PATH);
+  expect(JSON.parse(String(fetch.mock.calls[0][1]?.body))).toEqual({ productId: "uk.keepwise.family.monthly" });
+  expect(store.purchase).toHaveBeenCalledWith({ productId: "uk.keepwise.family.monthly", appAccountToken: TOKEN, account: HASH });
+  expect(sent()).toEqual([{ signedTransaction: "jws.signed.tx", restore: false }]);
+  expect(store.finish).toHaveBeenCalledWith({ signedTransaction: "jws.signed.tx" });
+  expect(window.location.assign).toHaveBeenCalledWith("/account");
+});
+
+it("sends the app's signed record with the start request when the plugin has one, and buys without it when not", async () => {
+  const body = (fetch: ReturnType<typeof server>["fetch"]) => JSON.parse(String(fetch.mock.calls[0][1]?.body));
+  type WithRecord = ReturnType<typeof plugin> & { appTransaction?: () => Promise<{ appTransaction?: string }> };
+  // Given: the record goes with the product, as the app really sends it.
+  let store: WithRecord = plugin();
+  store.appTransaction = vi.fn(async () => ({ appTransaction: "app.signed.record" }));
+  stubDevice(IOS, store);
+  let fake = server();
+  await buyFirst(await screen(store));
+  expect(body(fake.fetch)).toEqual({ productId: "uk.keepwise.family.monthly", appTransaction: "app.signed.record" });
+  expect(store.purchase).toHaveBeenCalledTimes(1);
+  // Not given (none, empty, refused, an older app without the method): left out, and the purchase goes ahead.
+  const answers: (undefined | (() => Promise<{ appTransaction?: string }>))[] = [async () => ({}), async () => ({ appTransaction: "" }),
+    async () => { throw new Error("Unavailable"); }, undefined];
+  for (const answer of answers) {
+    page.states = [];
+    store = plugin();
+    if (answer) store.appTransaction = vi.fn(answer);
+    stubDevice(IOS, store);
+    fake = server();
+    await buyFirst(await screen(store));
+    expect(body(fake.fetch), String(answer)).toEqual({ productId: "uk.keepwise.family.monthly" });
+    expect(store.purchase, String(answer)).toHaveBeenCalledWith({ productId: "uk.keepwise.family.monthly", appAccountToken: TOKEN, account: HASH });
+  }
+  // StoreKit never answers: the request goes without it after a short wait.
+  const { startPurchase, APP_RECORD_WAIT_MS } = await import("@/components/apple/transactions");
+  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+  store = plugin();
+  store.appTransaction = vi.fn(() => new Promise<never>(() => undefined));
+  fake = server();
+  const started = startPurchase("uk.keepwise.family.monthly", store as never);
+  await vi.advanceTimersByTimeAsync(APP_RECORD_WAIT_MS);
+  expect(await started).toEqual({ kind: "go", accountToken: TOKEN, account: HASH });
+  expect(body(fake.fetch)).toEqual({ productId: "uk.keepwise.family.monthly" });
+});
+
+it("opened again while an earlier purchase is still waiting, it shows that and never a buy button", async () => {
+  const store = plugin(); stubDevice(IOS, store);
+  const { sent } = server(STARTED, OUTSTANDING);
+  store.unfinished.mockResolvedValue({ signedTransactions: ["jws.waiting"], unverified: 0 });
+  let view = (await screen(store))();
+  expect(view.html).toContain(copy.confirming); expect(view.button(copy.subscribe)).toBeUndefined();
+  expect(sent()).toEqual([{ signedTransaction: "jws.waiting", restore: false }]);
+  // The phone couldn't verify it, or can't say.
+  for (const answer of [async () => ({ signedTransactions: [], unverified: 1 }), async () => { throw new Error("Unavailable"); }, () => new Promise<never>(() => undefined)]) {
+    page.states = []; store.unfinished.mockImplementation(answer);
+    view = (await screen(store))();
+    expect(view.button(copy.subscribe)).toBeUndefined();
+  }
+  page.states = []; store.unfinished.mockResolvedValue({ signedTransactions: [], unverified: 0 });
+  expect((await screen(store))().button(copy.subscribe)).toBeDefined();
+});
+
+it("Ask to Buy: opened again while a parent hasn't answered, it shows the confirming line and no buy button", async () => {
+  const store = plugin(); stubDevice(IOS, store);
+  const { sent } = server();
+  store.unfinished.mockResolvedValue({ signedTransactions: [], unverified: 0, waiting: [{ productId: "uk.keepwise.family.monthly", account: HASH }] });
+  let view = (await screen(store, { gated: GATED_ON, accountHash: HASH }))();
+  expect(view.html).toContain(copy.confirming);
+  expect(view.html).not.toContain(GATED_ON.awaiting);
+  expect(view.html).not.toContain(copy.failed);
+  expect(view.button(copy.subscribe)).toBeUndefined();
+  expect(view.button(copy.restore)).toBeDefined();
+  expect(sent()).toHaveLength(0); // Nothing to send: Apple hasn't made the transaction yet.
+  // Answered (the note is gone), an app build without the note, or somebody else's request on the same phone: buying as usual.
+  for (const waiting of [[], undefined, [{ productId: "uk.keepwise.family.monthly", account: "ffffffffffffffff" }]]) {
+    for (const cleanup of page.cleanup.splice(0)) cleanup(); // The earlier screen has gone.
+    page.states = [];
+    store.unfinished.mockResolvedValue({ signedTransactions: [], unverified: 0, waiting });
+    view = (await screen(store, { accountHash: HASH }))();
+    expect(view.button(copy.subscribe), String(waiting)).toBeDefined();
+    expect(view.html, String(waiting)).not.toContain(copy.confirming);
+  }
+});
+
+it("Restore that brings nothing, or fails, never puts Subscribe back over a purchase already under way", async () => {
+  const note = { productId: "uk.keepwise.family.monthly", account: HASH };
+  for (const [label, held] of [["waiting for a parent", { signedTransactions: [], unverified: 0, waiting: [note] }],
+    ["not verified by the phone", { signedTransactions: [], unverified: 1 }],
+    ["not yet recorded", { signedTransactions: [`jws.under.way.${label0++}`], unverified: 0 }]] as const) {
+    for (const outcome of ["nothing", "failed"]) {
+      for (const cleanup of page.cleanup.splice(0)) cleanup();
+      page.states = [];
+      const store = plugin(); stubDevice(IOS, store); server(STARTED, OUTSTANDING);
+      store.unfinished.mockResolvedValue({ ...held, signedTransactions: [...held.signedTransactions], waiting: "waiting" in held ? [...held.waiting] : [] });
+      if (outcome === "nothing") store.restore.mockResolvedValue({ signedTransactions: [] });
+      else store.restore.mockRejectedValue(new Error("offline"));
+      const view = await screen(store, { gated: GATED_ON, accountHash: HASH });
+      const before = page.states[STATUS];
+      expect(["confirming", "awaiting"], label).toContain(before);
+      const press = view().button(copy.restore)!.props.onClick!;
+      await settle();
+      // From here nothing looks again (this file's stand-in for React would otherwise repeat the first look and hide the fault).
+      store.unfinished.mockImplementation(() => new Promise<never>(() => undefined));
+      press();
+      await settle();
+      expect(store.restore, label).toHaveBeenCalledTimes(1);
+      expect(page.states[STATUS], `${label}, ${outcome}`).toBe(before);
+      const shown = view();
+      expect(shown.button(copy.subscribe), `${label}, ${outcome}`).toBeUndefined();
+      expect(shown.html, `${label}, ${outcome}`).not.toContain(copy.failed);
+    }
+  }
+});
+
+it("Restore pressed while the same purchase is on its way is still sent as a restore", async () => {
+  const { deliverTransaction } = await import("@/components/apple/transactions");
+  const store = plugin(); stubDevice(IOS, store);
+  const bodies: { restore: boolean }[] = [];
+  vi.stubGlobal("fetch", vi.fn(async (_path: string, init?: RequestInit) => {
+    const body = JSON.parse(String(init?.body)); bodies.push(body); await settle();
+    return reply(body.restore ? RECORDED : { status: 409, body: { recorded: false, reason: "needs_support" } });
+  }));
+  const quiet = deliverTransaction(store as never, "jws.settings", false); const pressed = deliverTransaction(store as never, "jws.settings", true);
+  expect(await quiet).toEqual({ kind: "recorded" }); expect(await pressed).toEqual({ kind: "recorded" });
+  expect(bodies.map(b => b.restore)).toEqual([false, true]); expect(store.finish).toHaveBeenCalledTimes(1);
+});
+
+it("J01-5: start's refusals open no sheet: 409 shows the gated line only, 401 asks to sign in", async () => {
+  for (const [answer, gated] of [[{ status: 409, body: { reason: "stripe" } }, GATED_OFF], [{ status: 409, body: { reason: "pending" } }, GATED_ON],
+    [{ status: 401 }, GATED_OFF], [{ status: 200, body: { accountToken: TOKEN, account: "NOT-A-HASH" } }, GATED_OFF],
+    [{ status: 500 }, GATED_OFF]] as const) {
+    page.states = [];
+    const store = plugin();
+    stubDevice(IOS, store);
+    server(answer);
+    const { html, button } = await buyFirst(await screen(store, { gated }));
+    expect(store.purchase, JSON.stringify(answer)).not.toHaveBeenCalled();
+    if (answer.status === 409) {
+      expect(button(copy.subscribe)).toBeUndefined();
+      expect(html.includes(GATED_ON.notNow)).toBe(gated === GATED_ON);
+      expect(html).not.toContain(copy.failed);
+    } else if (answer.status === 401) {
+      expect(html).toContain(copy.signIn);
+      expect(button(copy.subscribe)).toBeUndefined();
+    } else expect(html).toContain(copy.failed); // No sheet opened, nothing bought: try again is honest.
+  }
+});
+
+it("J01-5: 5xx keeps the transaction, says confirmation is outstanding, retries with backoff, never offers buying again", async () => {
+  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+  const store = plugin();
+  const window = stubDevice(IOS, store);
+  const { answers, sent } = server(STARTED, OUTSTANDING);
+  const view = await screen(store);
+  const { html, button } = await buyFirst(view);
+  expect(html).toContain(copy.confirming);
+  expect(html).not.toContain(copy.failed);
+  expect(button(copy.subscribe)).toBeUndefined();
+  expect(sent()).toHaveLength(1);
+  await vi.advanceTimersByTimeAsync(2_000);
+  await settle();
+  expect(sent()).toHaveLength(2);
+  await vi.advanceTimersByTimeAsync(4_000);
+  await settle();
+  expect(sent()).toHaveLength(3);
+  expect(store.finish).not.toHaveBeenCalled();
+  answers.transaction = RECORDED;
+  await vi.advanceTimersByTimeAsync(8_000);
+  await settle();
+  expect(store.finish).toHaveBeenCalledTimes(1);
+  expect(window.location.assign).toHaveBeenCalledWith("/account");
+  expect(store.purchase).toHaveBeenCalledTimes(1);
+});
+
+it("J01-5: 409, another account's hash, 401 and sign-in-again keep the transaction and never retry or offer buying", async () => {
+  for (const [answer, expected] of [
+    [{ status: 409, body: { recorded: false, reason: "other_account" } }, "otherAccount"],
+    [{ status: 409, body: { recorded: false, reason: "needs_support" } }, "needsSupport"],
+    [{ status: 200, body: { recorded: true, access: "open", account: "fedcba9876543210" } }, "otherAccount"],
+    [{ status: 200, body: { recorded: true, access: "open", account: HASH.toUpperCase() } }, "otherAccount"],
+    [{ status: 401 }, "signIn"],
+    [{ status: 409, body: { recorded: false, reason: "sign_in_again" } }, "signIn"],
+  ] as const) {
+    for (const gated of [GATED_OFF, GATED_ON]) {
+      page.states = [];
+      const store = plugin();
+      stubDevice(IOS, store);
+      const { sent } = server(STARTED, answer);
+      const { html, button } = await buyFirst(await screen(store, { gated }));
+      const label = `${JSON.stringify(answer)} ${gated === GATED_ON ? "approved" : "pending"}`;
+      expect(store.finish, label).not.toHaveBeenCalled();
+      expect(sent(), label).toHaveLength(1);
+      expect(button(copy.subscribe), label).toBeUndefined();
+      expect(html, label).not.toContain(copy.failed);
+      if (expected === "signIn") expect(html, label).toContain(copy.signIn);
+      else expect(html.includes(GATED_ON[expected]), label).toBe(gated === GATED_ON);
+    }
+  }
+});
+
+it("J01-5: finished on the server's word for its signed-in account; only the purchase screen also compares, and nothing is stored", async () => {
+  const { sendTransaction } = await import("@/components/apple/transactions");
+  stubDevice(IOS, plugin());
+  server(STARTED, { status: 200, body: { recorded: true, access: "open" } });
+  expect(await sendTransaction("jws")).toEqual({ kind: "unconfirmed" }); // Names no account.
+  expect(await sendTransaction("jws", false, HASH)).toEqual({ kind: "kept", reason: "other_account" });
+  server(STARTED, { status: 200, body: { recorded: true, access: "open", account: "not hex" } });
+  expect(await sendTransaction("jws")).toEqual({ kind: "unconfirmed" });
+  server(STARTED, RECORDED);
+  expect(await sendTransaction("jws")).toEqual({ kind: "recorded" });
+  expect(await sendTransaction("jws", true, HASH)).toEqual({ kind: "recorded" });
+  expect(await sendTransaction("jws", false, "fedcba9876543210")).toEqual({ kind: "kept", reason: "other_account" });
+  // Nothing in the browser's storage: a sign-out and sign-in can't leave an old account behind.
+  const window = stubDevice(IOS, plugin());
+  const setItem = vi.spyOn(window.sessionStorage, "setItem");
+  server();
+  await buyFirst(await screen(plugin(), { accountHash: HASH }));
+  expect(setItem).not.toHaveBeenCalled();
+  expect(readFileSync("components/apple/transactions.ts", "utf8")).not.toMatch(/sessionStorage|localStorage/);
+  expect(readFileSync("components/apple/ApplePaywall.tsx", "utf8")).not.toMatch(/sessionStorage|localStorage/);
+  vi.stubGlobal("fetch", vi.fn(async () => { throw new Error("offline"); }));
+  expect(await sendTransaction("jws")).toEqual({ kind: "retry" });
+});
+
+it("J01-5: the purchase screen compares with its own account, or else with this purchase's start answer", async () => {
+  for (const [accountHash, answered, finished] of [[HASH, HASH, true], [HASH, "fedcba9876543210", false], [null, HASH, true],
+    [null, "fedcba9876543210", false]] as const) {
+    page.states = [];
+    const store = plugin();
+    stubDevice(IOS, store);
+    server(STARTED, { status: 200, body: { recorded: true, access: "open", account: answered } });
+    await buyFirst(await screen(store, { accountHash }));
+    expect(store.finish.mock.calls.length > 0, `${accountHash} ${answered}`).toBe(finished);
+  }
+});
+
+it("J01-5: a start token that isn't a UUID opens no sheet and says subscriptions aren't available, not try again", async () => {
+  for (const token of ["not-a-uuid", "", "6f1d2c3b-4a59-4e68-9d7c-8b6a5f4e3d2", "6f1d2c3b4a594e689d7c8b6a5f4e3d2c"]) {
+    page.states = [];
+    const store = plugin();
+    stubDevice(IOS, store);
+    server({ status: 200, body: { accountToken: token, account: HASH } });
+    const { html, button } = await buyFirst(await screen(store));
+    expect(store.purchase, token).not.toHaveBeenCalled();
+    expect(html, token).toContain(copy.unavailable);
+    expect(html, token).not.toContain(copy.failed);
+    expect(button(copy.subscribe), token).toBeUndefined();
+  }
+  const { startPurchase } = await import("@/components/apple/transactions");
+  server({ status: 200, body: { accountToken: TOKEN.toUpperCase(), account: HASH } });
+  expect(await startPurchase("p")).toEqual({ kind: "go", accountToken: TOKEN.toUpperCase(), account: HASH });
+});
+
+it("J01-6: pending and unverified show the awaiting line (or confirming while it is pending) and never a buy button; only failed shows the failure line", async () => {
+  for (const [outcome, gated] of [["pending", GATED_OFF], ["purchased-unverified", GATED_OFF], ["pending", GATED_ON],
+    ["purchased-unverified", GATED_ON]] as const) {
+    page.states = [];
+    const store = plugin();
+    store.purchase.mockResolvedValue({ status: outcome });
+    stubDevice(IOS, store);
+    const { sent } = server();
+    const { html, button } = await buyFirst(await screen(store, { gated }));
+    expect(button(copy.subscribe), outcome).toBeUndefined();
+    expect(html, outcome).not.toContain(copy.failed);
+    expect(html.includes(GATED_ON.awaiting), outcome).toBe(gated === GATED_ON);
+    // While its own line is pending, the approved "confirming" line stands in, so the person is never left with nothing.
+    expect(html.includes(copy.confirming), outcome).toBe(gated === GATED_OFF);
+    expect(sent()).toHaveLength(0);
+  }
+  for (const outcome of ["cancelled", "failed", "thrown"]) {
+    page.states = [];
+    const store = plugin();
+    if (outcome === "thrown") store.purchase.mockRejectedValue(new Error("Unavailable"));
+    else store.purchase.mockResolvedValue({ status: outcome });
+    stubDevice(IOS, store);
+    server();
+    const { html, button } = await buyFirst(await screen(store, { gated: GATED_ON }));
+    expect(button(copy.subscribe), outcome).toBeDefined();
+    expect(html.includes(copy.failed), outcome).toBe(outcome !== "cancelled");
+    expect(html, outcome).not.toContain(GATED_ON.awaiting);
+  }
+});
+
+it("J01-1, J01-2, J01-3 and the outcome lines: registered pending Ben, slots marked placeholders, shown nowhere until approved", async () => {
+  for (const { id, wording } of Object.values(APPLE_PAYWALL_GATED_COPY)) {
+    const entry = claims.filter(c => c.id === id);
+    expect(entry, id).toHaveLength(1);
+    expect(entry[0]).toMatchObject({ wording, status: "pending-ben", sources: ["lib/apple-iap/copy.ts"] });
+  }
+  for (const key of ["tierFamily", "tierPlus", "prePurchase", "renewal"] as const) {
+    expect(APPLE_PAYWALL_GATED_COPY[key].wording).toMatch(/^PLACEHOLDER, NOT FOR RELEASE: /);
+  }
+  for (const preview of ["", "1"]) {
+    vi.stubEnv("KEEPWISE_PREVIEW", preview);
+    expect(applePaywallGatedCopy()).toEqual(GATED_OFF);
+  }
+  // The slots sit on the screen: under each plan, before the plans, and by the buy buttons, once approved.
+  const store = plugin();
+  stubDevice(IOS, store);
+  expect((await screen(store))().html).not.toMatch(/PLACEHOLDER/);
+  page.states = [];
+  const { html } = (await screen(store, { gated: GATED_ON }))();
+  expect(html.indexOf(GATED_ON.prePurchase)).toBeLessThan(html.indexOf("Family monthly"));
+  expect(html.indexOf("Family monthly")).toBeLessThan(html.indexOf(GATED_ON.tierFamily));
+  expect(html).toContain(GATED_ON.renewal);
+  expect(html.indexOf(GATED_ON.renewal)).toBeLessThan(html.indexOf(copy.terms));
+});
+
+it("J01-7: Restore works when products fail to load, needs a signed-in account, and every outcome shows", async () => {
+  let store = plugin();
+  store.products.mockRejectedValue(new Error("offline"));
+  stubDevice(IOS, store);
+  let fake = server(STARTED, OUTSTANDING);
+  let view = await screen(store, { gated: GATED_ON });
+  expect(view().html).toContain(copy.unavailable);
+  expect(view().button(copy.restore)!.props.disabled).toBe(false);
+  view().button(copy.restore)!.props.onClick!();
+  await settle();
+  expect(store.restore).toHaveBeenCalledTimes(1);
+  expect(fake.sent()).toEqual([{ signedTransaction: "jws.restored", restore: true }]);
+  expect(view().html).toContain(copy.confirming);
+
+  page.states = [];
+  store = plugin();
+  stubDevice(IOS, store);
+  view = await screen(store, { signedIn: false });
+  expect(view().button(copy.restore)!.props.disabled).toBe(true);
+  view().button(copy.restore)!.props.onClick!();
+  await settle();
+  expect(store.restore).not.toHaveBeenCalled();
+
+  for (const gated of [GATED_OFF, GATED_ON]) {
+    page.states = [];
+    store = plugin();
+    store.restore.mockResolvedValue({ signedTransactions: [] });
+    stubDevice(IOS, store);
+    view = await screen(store, { gated });
+    view().button(copy.restore)!.props.onClick!();
+    await settle();
+    expect(view().html).not.toContain(copy.failed);
+    expect(view().html.includes(GATED_ON.nothingToRestore)).toBe(gated === GATED_ON);
+  }
+
+  page.states = [];
+  store = plugin();
+  store.restore.mockRejectedValue(new Error("Unavailable"));
+  stubDevice(IOS, store);
+  view = await screen(store);
+  view().button(copy.restore)!.props.onClick!();
+  await settle();
+  expect(view().html).toContain(copy.failed);
+
+  // Restored and recorded for this account: finished, and the account page.
+  page.states = [];
+  store = plugin();
+  const window = stubDevice(IOS, store);
+  store.restore.mockResolvedValue({ signedTransactions: ["jws.restored.2"] }); // Not the one still retrying above.
+  fake = server(STARTED, { status: 409, body: { recorded: false, reason: "other_account" } });
+  view = await screen(store, { accountHash: HASH, gated: GATED_ON });
+  view().button(copy.restore)!.props.onClick!();
+  await settle();
+  expect(view().html).toContain(GATED_ON.otherAccount);
+  fake.answers.transaction = RECORDED;
+  page.states = [];
+  view = await screen(store, { accountHash: HASH });
+  view().button(copy.restore)!.props.onClick!();
+  await settle();
+  expect(store.finish).toHaveBeenCalledWith({ signedTransaction: "jws.restored.2" });
+  expect(window.location.assign).toHaveBeenCalledWith("/account");
+});
+
+it("J01-7: every page sweeps unfinished transactions at start and on reconnect, and sends renewals, in the iPhone app only", async () => {
+  const { AppleTransactionSync } = await import("@/components/apple/AppleTransactionSync");
+  const { sweepUnfinished } = await import("@/components/apple/transactions");
+  const store = plugin();
+  store.unfinished.mockResolvedValue({ signedTransactions: ["jws.held"], unverified: 1 });
+  const window = stubDevice(IOS, store);
+  const { sent } = server(STARTED, RECORDED);
+  expect(AppleTransactionSync()).toBeNull(); // Shows nothing.
+  await settle();
+  expect(store.unfinished).toHaveBeenCalledTimes(1);
+  expect(sent()).toEqual([{ signedTransaction: "jws.held", restore: false }]);
+  expect(store.finish).toHaveBeenCalledWith({ signedTransaction: "jws.held" });
+  window.fire("online");
+  await settle();
+  expect(store.unfinished).toHaveBeenCalledTimes(2);
+  const [[event, listener]] = store.addListener.mock.calls as unknown as [string, (e: { signedTransaction: string }) => void][];
+  expect(event).toBe("transaction");
+  listener({ signedTransaction: "jws.renewal" });
+  await settle();
+  expect(sent().at(-1)).toEqual({ signedTransaction: "jws.renewal", restore: false });
+  expect(store.purchase).not.toHaveBeenCalled();
+  for (const cleanup of page.cleanup.splice(0)) cleanup();
+  expect(window.removeEventListener).toHaveBeenCalledWith("online", expect.any(Function));
+
+  expect(await sweepUnfinished(store as never)).toEqual({ found: 1, recorded: 1, unverified: 1, signIn: false });
+  store.unfinished.mockRejectedValue(new Error("Unavailable"));
+  expect(await sweepUnfinished(store as never)).toEqual({ found: 0, recorded: 0, unverified: 0, signIn: false });
+
+  for (const ua of [ANDROID, WEB]) {
+    const other = plugin();
+    stubDevice(ua, other);
+    AppleTransactionSync();
+    await settle();
+    expect(other.unfinished).not.toHaveBeenCalled();
+    expect(other.addListener).not.toHaveBeenCalled();
+  }
+  expect(readFileSync("app/layout.tsx", "utf8")).toMatch(/\{appleIapEnabled\(\) \|\| reviewPurchaseOn\(\) \? <AppleTransactionSync \/> : null\}/);
+});
+
+it("J01-9: if Apple's manage sheet fails, Apple's subscriptions page opens instead", async () => {
+  expect(APPLE_SUBSCRIPTIONS_URL).toBe("https://apps.apple.com/account/subscriptions");
+  const store = plugin();
+  let window = stubDevice(IOS, store);
+  let view = await screen(store);
+  view().button(copy.manage)!.props.onClick!();
+  await settle();
+  expect(store.manageSubscriptions).toHaveBeenCalledTimes(1);
+  expect(window.location.assign).not.toHaveBeenCalled();
+  page.states = [];
+  store.manageSubscriptions.mockRejectedValue(new Error("Unavailable"));
+  window = stubDevice(IOS, store);
+  view = await screen(store);
+  view().button(copy.manage)!.props.onClick!();
+  await settle();
+  expect(window.location.assign).toHaveBeenCalledWith(APPLE_SUBSCRIPTIONS_URL);
+});
+
+it("J01-10: listener cleanup works whether addListener returns a Promise or the handle itself", async () => {
+  const { AppleTransactionSync } = await import("@/components/apple/AppleTransactionSync");
+  for (const shape of ["promise", "handle", "throws"]) {
+    for (const mount of ["paywall", "sync"]) {
+      page.states = [];
+      const store = plugin();
+      const remove = vi.fn(() => { if (shape === "throws") throw new Error("gone"); });
+      store.addListener.mockImplementation((() => shape === "promise" ? Promise.resolve({ remove }) : { remove }) as never);
+      stubDevice(IOS, store);
+      if (mount === "paywall") await screen(store);
+      else AppleTransactionSync();
+      expect(() => { for (const cleanup of page.cleanup.splice(0)) cleanup(); }, `${shape} ${mount}`).not.toThrow();
+      await settle();
+      expect(remove, `${shape} ${mount}`).toHaveBeenCalled();
+    }
+  }
+});
+
+it("J01-2, J01-3: live builds show no buy button until the UK information and renewal slots are approved; the preview does", async () => {
+  const filled = (keys: (keyof typeof GATED_ON)[]) => ({ ...GATED_OFF, ...Object.fromEntries(keys.map(k => [k, GATED_ON[k]])) });
+  for (const [gated, preview, shown] of [[GATED_OFF, false, false], [filled(["prePurchase"]), false, false],
+    [filled(["renewal"]), false, false], [filled(["prePurchase", "renewal"]), false, true], [GATED_ON, false, true],
+    [GATED_OFF, true, true]] as const) {
+    page.states = [];
+    const store = plugin();
+    stubDevice(IOS, store);
+    const { fetch } = server();
+    const view = await screen(store, { gated, preview });
+    const label = `${Object.keys(gated).filter(k => (gated as Record<string, unknown>)[k]).join(",")} preview=${preview}`;
+    expect(view().button(copy.subscribe) !== undefined, label).toBe(shown);
+    expect(view().html.includes("Family monthly"), label).toBe(true); // Prices still show.
+    expect(view().button(copy.restore), label).toBeDefined(); // Restore and Manage never depend on the slots.
+    expect(view().button(copy.manage), label).toBeDefined();
+    if (!shown) expect(fetch, label).not.toHaveBeenCalled();
+  }
+});
+
+/** A signed transaction as StoreKit hands it over: the payload names the purchase, the signature differs each time. */
+const jws = (transactionId: string, signature: string) =>
+  `eyJhbGciOiJFUzI1NiJ9.${Buffer.from(JSON.stringify({ transactionId, productId: "p" })).toString("base64url")}.${signature}`;
+
+it("J01-7: one delivery per transactionId, whoever asks and however StoreKit signed it; one sweep at a time", async () => {
+  const { deliverTransaction, sweepUnfinished, transactionKey } = await import("@/components/apple/transactions");
+  expect(transactionKey(jws("2000000123", "a"))).toBe(transactionKey(jws("2000000123", "b")));
+  expect(transactionKey(jws("2000000123", "a"))).not.toBe(transactionKey(jws("2000000124", "a")));
+  expect(transactionKey("jws.signed.tx")).toBe("jws:jws.signed.tx"); // Unreadable: told apart by its text.
+  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+  const store = plugin();
+  stubDevice(IOS, store);
+  const { answers, sent } = server(STARTED, OUTSTANDING);
+  const first = deliverTransaction(store as never, jws("2000000123", "a"));
+  const again = deliverTransaction(store as never, jws("2000000123", "b"), true, undefined, HASH);
+  await settle();
+  expect(sent()).toHaveLength(1);
+  expect(sent()[0].restore).toBe(false);
+  // The later caller's restore goes with the next send of the running delivery.
+  answers.transaction = RECORDED;
+  await vi.advanceTimersByTimeAsync(2_000);
+  await settle();
+  expect(sent()).toHaveLength(2);
+  expect(sent()[1]).toEqual({ signedTransaction: jws("2000000123", "a"), restore: true });
+  expect(await first).toEqual({ kind: "recorded" });
+  expect(await again).toEqual({ kind: "recorded" });
+  expect(store.finish).toHaveBeenCalledTimes(1);
+
+  // A sweep asked for while one runs gets that one.
+  let release = () => {};
+  store.unfinished.mockImplementation(() => new Promise(resolve => { release = () => resolve({ signedTransactions: [jws("2000000125", "a")], unverified: 0 }); }));
+  const one = sweepUnfinished(store as never);
+  const two = sweepUnfinished(store as never);
+  expect(two).toBe(one);
+  release();
+  expect(await one).toEqual({ found: 1, recorded: 1, unverified: 0, signIn: false });
+  expect(store.unfinished).toHaveBeenCalledTimes(1);
+  store.unfinished.mockResolvedValue({ signedTransactions: [], unverified: 0 });
+  await sweepUnfinished(store as never);
+  expect(store.unfinished).toHaveBeenCalledTimes(2); // Once it has finished, the next sweep runs.
+});
+
+it("J01-7: the purchase screen and the every-page sync never both send the same transaction", async () => {
+  const { AppleTransactionSync } = await import("@/components/apple/AppleTransactionSync");
+  const store = plugin();
+  stubDevice(IOS, store);
+  const { sent } = server(STARTED, OUTSTANDING);
+  AppleTransactionSync();
+  await screen(store, { accountHash: HASH });
+  const listeners = (store.addListener.mock.calls as unknown as [string, (e: { signedTransaction: string }) => void][]).map(([, l]) => l);
+  expect(listeners).toHaveLength(2);
+  listeners[0]({ signedTransaction: jws("2000000200", "a") });
+  listeners[1]({ signedTransaction: jws("2000000200", "b") });
+  await settle();
+  expect(sent()).toHaveLength(1);
+  for (const cleanup of page.cleanup.splice(0)) cleanup(); // Stops the retries.
+});
+
+it("unconfirmed (recorded, naming no account) goes to the account page, finished nowhere, wherever it comes from", async () => {
+  const UNNAMED: Reply = { status: 200, body: { recorded: true, access: "open" } };
+  for (const from of ["open", "listener", "restore"] as const) {
+    for (const cleanup of page.cleanup.splice(0)) cleanup();
+    page.states = [];
+    const store = plugin();
+    const window = stubDevice(IOS, store);
+    server(STARTED, UNNAMED);
+    if (from === "open") store.unfinished.mockResolvedValue({ signedTransactions: [jws(`300000000${from.length}`, "a")], unverified: 0 });
+    const view = await screen(store); // accountHash null: the screen can't compare.
+    if (from === "listener") {
+      const [[, listener]] = store.addListener.mock.calls as unknown as [string, (e: { signedTransaction: string }) => void][];
+      listener({ signedTransaction: jws("3000000100", "a") });
+    } else if (from === "restore") view().button(copy.restore)!.props.onClick!();
+    await settle();
+    expect(window.location.assign, from).toHaveBeenCalledWith("/account");
+    expect(store.finish, from).not.toHaveBeenCalled();
+  }
+});
+
+it("the purchase screen closing after a 5xx stops only its own interest: the every-page sync keeps retrying", async () => {
+  const { AppleTransactionSync } = await import("@/components/apple/AppleTransactionSync");
+  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+  const store = plugin(); stubDevice(IOS, store);
+  const { answers, sent } = server(STARTED, OUTSTANDING);
+  const held = jws("2000000300", "a");
+  store.unfinished.mockResolvedValue({ signedTransactions: [held], unverified: 0 });
+  await screen(store, { accountHash: HASH }); // The screen starts the delivery first.
+  const screenGone = page.cleanup.splice(0);
+  AppleTransactionSync(); // The sync's sweep joins it.
+  await settle();
+  expect(sent()).toHaveLength(1);
+  for (const cleanup of screenGone) cleanup(); // The screen closes.
+  await vi.advanceTimersByTimeAsync(2_000);
+  await settle();
+  expect(sent()).toHaveLength(2);
+  answers.transaction = RECORDED;
+  await vi.advanceTimersByTimeAsync(4_000);
+  await settle();
+  expect(store.finish).toHaveBeenCalledWith({ signedTransaction: held });
+  // With every caller gone, it stops.
+  const { deliverTransaction } = await import("@/components/apple/transactions");
+  answers.transaction = OUTSTANDING;
+  let gone = false;
+  const alone = deliverTransaction(store as never, jws("2000000301", "a"), false, () => gone);
+  await settle();
+  gone = true;
+  await vi.advanceTimersByTimeAsync(2_000);
+  expect(await alone).toEqual({ kind: "retry" });
+  expect(sent().filter(b => b.signedTransaction === jws("2000000301", "a"))).toHaveLength(1);
+  for (const cleanup of page.cleanup.splice(0)) cleanup();
+});
+
+it("Restore pressed during a backoff sends at once, not after the wait", async () => {
+  const { deliverTransaction } = await import("@/components/apple/transactions");
+  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+  const store = plugin(); stubDevice(IOS, store);
+  const { answers, sent } = server(STARTED, OUTSTANDING);
+  const held = jws("2000000400", "a");
+  const quiet = deliverTransaction(store as never, held);
+  await settle();
+  await vi.advanceTimersByTimeAsync(2_000 + 4_000 + 8_000); // Now waiting 16 s.
+  await settle();
+  expect(sent()).toHaveLength(4);
+  answers.transaction = RECORDED;
+  const pressed = deliverTransaction(store as never, jws("2000000400", "b"), true);
+  await settle();
+  expect(sent()).toHaveLength(5);
+  expect(sent()[4].restore).toBe(true);
+  expect(await quiet).toEqual({ kind: "recorded" });
+  expect(await pressed).toEqual({ kind: "recorded" });
+});
+
+it("products found empty never cover what an earlier purchase shows; a new account starts the screen again", async () => {
+  const earlier: [{ signedTransactions: string[]; unverified: number }, string][] = [
+    [{ signedTransactions: ["jws.waiting"], unverified: 0 }, copy.confirming], [{ signedTransactions: [], unverified: 1 }, copy.confirming]];
+  for (const [unfinished, line] of earlier) {
+    for (const products of ["empty", "failed"]) {
+      for (const cleanup of page.cleanup.splice(0)) cleanup();
+      page.states = [];
+      const store = plugin(); stubDevice(IOS, store);
+      server(STARTED, OUTSTANDING);
+      store.unfinished.mockResolvedValue(unfinished);
+      if (products === "empty") store.products.mockResolvedValue({ products: [] });
+      else store.products.mockRejectedValue(new Error("offline"));
+      const { html } = (await screen(store))();
+      expect(html, products).toContain(line);
+      expect(html, products).not.toContain(copy.unavailable);
+    }
+  }
+  // An untouched screen with no products still says so.
+  for (const cleanup of page.cleanup.splice(0)) cleanup();
+  page.states = [];
+  const store = plugin(); stubDevice(IOS, store);
+  store.products.mockResolvedValue({ products: [] });
+  expect((await screen(store))().html).toContain(copy.unavailable);
+
+  // Signed in as someone else since: what the screen said about the last account goes, and it looks again.
+  for (const cleanup of page.cleanup.splice(0)) cleanup();
+  page.states = [];
+  const other = plugin(); stubDevice(IOS, other);
+  server();
+  other.unfinished.mockResolvedValue({ signedTransactions: [], unverified: 1 });
+  expect((await screen(other, { accountHash: HASH }))().html).toContain(copy.confirming);
+  other.unfinished.mockImplementation(() => new Promise<never>(() => undefined)); // Not answered yet for the new account.
+  const view = await screen(other, { accountHash: "fedcba9876543210" });
+  expect(view().html).not.toContain(copy.confirming);
+  expect(view().button(copy.subscribe)).toBeUndefined(); // Not looked yet: no buy button.
+  other.unfinished.mockResolvedValue({ signedTransactions: [], unverified: 0 });
+  const fresh = await screen(other, { accountHash: "fedcba9876543210" });
+  expect(fresh().button(copy.subscribe)).toBeDefined();
+  for (const cleanup of page.cleanup.splice(0)) cleanup();
+});

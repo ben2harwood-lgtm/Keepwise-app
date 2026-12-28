@@ -10,5 +10,5 @@ export const metadata = {
 
 export default async function WhatsChangedPage() {
   await requireLibraryAccess();
-  return <MemberFrame title={metadata.title}><MemberGuideChanges showRecent /></MemberFrame>;
+  return <MemberFrame title={metadata.title}><MemberGuideChanges route="/library/whats-changed" showRecent /></MemberFrame>;
 }

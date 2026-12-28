@@ -1,0 +1,28 @@
+{
+  "id": "ai-snapchat-terms",
+  "version": 1,
+  "status": "draft",
+  "url": "https://www.snap.com/terms?lang=en-GB",
+  "supportingSection": "The services, My AI included, aren't directed to under-13s.",
+  "claims": [
+    "ai-apps-compared"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "1e0ef6b6a887cf782eea3db03b324f74f2c40da50f1062507192f914435ac41e",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

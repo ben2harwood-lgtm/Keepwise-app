@@ -5,7 +5,9 @@ import { hasLibraryAccess, type AccessUser } from "../lib/access";
 import { refundDeadline, refundMessage } from "../lib/billing/membership-state";
 import { paymentRefund, ukDay, type MemberPayment } from "../lib/billing/membership-account";
 import { cancelEnds } from "../lib/billing/subscription";
-import { lockedMembership, STANDING_WORDS, type Standing, type StandingDetails } from "../lib/billing/standing";
+import { salesOpen } from "../lib/sales-open";
+import { offersAllowed } from "../lib/billing/offers";
+import { lockedMembership, standingWords, type Standing, type StandingDetails } from "../lib/billing/standing";
 
 /**
  * The next step for a parent whose membership was refunded (KW-STAGE-END N2): the support contact from
@@ -35,21 +37,23 @@ function WaitingDeadline({ payment }: { payment: MemberPayment }) {
 }
 
 /** A payment date and its refund deadline always refer to the same invoice. */
-export function StandingNote({ standing, state, payment }: StandingDetails) {
+export function StandingNote({ standing, state, payment, rejoin, sales }: StandingDetails & { sales: boolean }) {
   if (standing === "none") return null;
   const showMessage = state?.kind === "waiting" || state?.kind === "expired";
+  const words = showMessage ? state.message : standingWords({ standing, state }, sales);
   const paidAt = typeof payment === "string" ? payment : payment?.paidAt;
   const showDeadline = showMessage || ((standing === "past_due" || state?.kind === "ended") &&
     typeof payment === "object" && paymentRefund(payment).right);
   return (
     <div data-standing={standing} data-membership-state={state?.kind ?? (standing === "waiting" ? "waiting" : undefined)}>
-      <p role="status">{showMessage ? state.message : STANDING_WORDS[standing]}</p>
+      {words && <p role="status">{words}</p>}
       {state?.kind === "ended" && state.endedAt && <p>Access ended on {ukDay(state.endedAt)}.</p>}
       {paidAt && <p>Paid: {ukDay(paidAt)}.</p>}
       {standing === "waiting" && typeof payment === "object" && !payment.cancelInfoAt && !payment.refunded
         ? <WaitingDeadline payment={payment} />
         : showDeadline && payment && <p>{refundMessage(payment)}</p>}
       {standing === "refunded" && <RefundedHelp />}
+      {rejoin && sales && <p data-kw-buy><Link prefetch={false} href="/checkout/system">See the membership</Link></p>}
       <Link prefetch={false} className="button button-primary" href="/account">Go to your account</Link>
     </div>
   );
@@ -59,5 +63,5 @@ export function StandingNote({ standing, state, payment }: StandingDetails) {
 export async function planNotice(user: AccessUser | null, standing?: (u: AccessUser) => Promise<Standing>): Promise<React.ReactNode> {
   if (!user || hasLibraryAccess(user)) return null;
   const found = standing ? { standing: await standing(user) } : await lockedMembership(user);
-  return found.standing === "none" ? null : <StandingNote {...found} />;
+  return found.standing === "none" ? null : <StandingNote {...found} sales={await salesOpen() && await offersAllowed()} />;
 }

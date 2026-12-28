@@ -12,6 +12,7 @@ import {
   CONSOLES, PHONES, ACCOUNTS, type Homes, SCHOOL_AI, SCHOOL_DEVICE_HOME, SPEND_RULES, AGE_BANDS, AI_TOOLS, APPS, AWAY_TIMES, CHARGE_PLACES, DEVICES, FREE_PLACES, MAX_TRUSTED, MODES, MORNING_TIMES, RELATIONS, RELATIONS_FOR, ROLES, SHARED, TRUSTED_OUTSIDE, isMobile, keys,
   type AccountId, type SchoolAi, type SchoolDeviceHome, type SpendRule, type AwayTime, type FreePlace, type Mode, type MorningTime, type TrustedOutside, type AgeBand, type AiToolId, type AppKey, type DeviceId, type Mobile, type NewPhone, type Relation, type Role, type SharedId,
 } from "./catalogue";
+import { DESIGN_CHANGES, type DesignChanges } from "./design-changes";
 
 export const SLICE = "household-map";
 export const MAX_PEOPLE = 8;
@@ -69,7 +70,8 @@ export type Person = {
   /**
    * A random tag given when someone is added after the map was made, so two browsers that each add someone with
    * the same first free id can tell different people apart (and the same person apart from an edited copy) when
-   * the shared plan is merged. Not shown, not personal; people from the first questions have none.
+   * the shared plan is merged. Not shown, not personal; people from the first questions have none,
+   * except the adult who made the plan: theirs is made with it, so it also tells one plan from another (check-in-ticks.ts).
    */
   k?: string;
 };
@@ -265,7 +267,7 @@ export function readLogEntry(value: unknown): LogEntry | null {
   if ((what === "own") !== (match[4] !== undefined)) return null;
   return { day: match[1], what, key: match[3], ...(match[4] ? { person: match[4] as PersonId } : {}) };
 }
-const writeLog = ({ day, what, key, person }: LogEntry) => `${day} ${what} ${key}${person ? ` ${person}` : ""}`;
+export const writeLog = ({ day, what, key, person }: LogEntry) => `${day} ${what} ${key}${person ? ` ${person}` : ""}`;
 
 /** The slice reader for "household-marks". Keys follow the fixed action grammar; values the mark grammar. */
 export function readHouseholdMarks(value: unknown): StoredMarks | null {
@@ -357,11 +359,11 @@ export function firstMap(who: FirstPerson, devices: DeviceId[], confirmed: Retur
   return map;
 }
 
-/** "You" is always first. */
+/** "You" is always first. Everyone has a tag from the start, so turning on sharing never makes a child look like a new one. */
 export function startMap(draft: Draft, today: string): HouseholdMap {
-  const people: Person[] = [blank("p1", "you")];
+  const people: Person[] = [{ ...blank("p1", "you"), k: personTag() }];
   const add = (person: Omit<Person, "id">) => {
-    if (people.length < MAX_PEOPLE) people.push({ ...person, id: `p${people.length + 1}` as PersonId });
+    if (people.length < MAX_PEOPLE) people.push({ ...person, id: `p${people.length + 1}` as PersonId, k: personTag() });
   };
   for (const relation of draft.adults) add({ ...blank("p0", "adult"), relation });
   for (const ageBand of draft.children) add({ ...blank("p0", "child"), ageBand, bandOn: today });
@@ -387,7 +389,7 @@ export function nextPersonId(map: HouseholdMap): PersonId | null {
   return null;
 }
 
-/** Everyone gets a tag (people from the first questions have none), so a shared plan never has untagged people. */
+/** Everyone gets a tag (people from the first questions had none before 28 December 2026), so a shared plan never has untagged people. */
 export function tagEveryone(map: StoredMap): StoredMap {
   return map.people.every((person) => person.k !== undefined) ? map
     : { ...map, people: map.people.map((person) => (person.k === undefined ? { ...person, k: personTag() } : person)) };
@@ -494,9 +496,14 @@ export function setFamilyTime<K extends keyof NonNullable<StoredMap["times"]>>(
 }
 
 /** Switch the household between term time, holidays and exams. Term time is stored as no mode at all. */
-export function setMode(map: HouseholdMap, mode: Mode): HouseholdMap {
+export function setMode(map: HouseholdMap, mode: Mode, design: DesignChanges = DESIGN_CHANGES): HouseholdMap {
   const { mode: _old, ...rest } = map;
-  return reopenChanged(map, mode === "term" ? rest : { ...rest, mode });
+  const next: HouseholdMap = mode === "term" ? rest : { ...rest, mode };
+  // Only on the switch itself, so a holiday time the family has cleared is not put back by pressing Holidays again.
+  const school = map.times?.school;
+  if (design.holidayStartsFromTerm && mode === "holiday" && map.mode !== "holiday" && !map.times?.holiday
+    && school && school !== "not-decided") next.times = { ...map.times, holiday: school };
+  return reopenChanged(map, next);
 }
 
 /** Add or remove a phone-free place. An empty list is removed, never stored. */

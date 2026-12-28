@@ -1,0 +1,28 @@
+{
+  "id": "mon-google-location",
+  "version": 1,
+  "status": "draft",
+  "url": "https://support.google.com/families/answer/7103413?hl=en-GB",
+  "supportingSection": "Shows the location of a child's Android device or compatible Fitbit.",
+  "claims": [
+    "monitoring-apps"
+  ],
+  "consulted": "2026-12-28",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-09",
+  "review": null,
+  "contentHash": "9a8aff8a76f854f666bf2cae3fc60571eb9e6d0db122c5bc3d1a4567bab57d35",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

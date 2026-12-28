@@ -1,0 +1,28 @@
+{
+  "id": "mon-apple-communication",
+  "version": 1,
+  "status": "draft",
+  "url": "https://support.apple.com/en-gb/105069",
+  "supportingSection": "Blurs nudity and warns the child, on the device, with checking done on the device; from version 27, gore and violence too, though Apple's pages disagree about live FaceTime calls; a child can choose to view, but under-13s need the Screen Time passcode, if set; a child can report nudity to Apple; on by default for under-18s.",
+  "claims": [
+    "monitoring-apps"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "d85ef75932eee24928245479373ac677b436130684fe1ed0e273953a23505987",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

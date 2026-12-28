@@ -4,6 +4,9 @@
  * follow-up copy (Tier 1). `online-harms` lists only the topics cleared for public pages: the rest
  * wait for the safeguarding review (G2). Public copy only: never import member guide bodies here.
  */
+import { helpPagesHeld } from "../safety/help-pages-held";
+import { LINE_FIXES } from "../safety/line-fixes";
+
 export type Pillar = "Spot the fakes" | "Set up right and live well" | "Grow up AI-wise and online-wise";
 
 export interface FreePage {
@@ -54,10 +57,10 @@ export const AREAS: readonly TopicArea[] = [
     ],
     pillar: "Spot the fakes",
     aiAge: "AI can copy a voice and write a message with no spelling mistakes, so the old tells are fading. What still works is a family routine: stop, then call back on a number you already have.",
-    links: { "The callback routine": "/code-word" },
+    links: { "The callback routine": "/code-word", "“Hi mum” and parcel texts": "/guides/hi-mum-texts" },
     free: [CODE_WORD, FIRST_HOUR],
     planned: [
-      "Check a message: share a text, screenshot or link and see what it asks for. Public once it passes its evaluation",
+      "Check a message: share the wording of a text or a public web address to see what it asks for. Leave out personal details, passwords, codes and private sign-in or password-reset links. Don’t open suspicious links. Not open until it passes its checks",
       "Scam radar: the scams going round now, in plain words",
       "Practice rounds with made-up messages",
     ],
@@ -75,7 +78,7 @@ export const AREAS: readonly TopicArea[] = [
     ],
     pillar: "Grow up AI-wise and online-wise",
     aiAge: "Children meet AI in homework, chat apps and photo apps, often before the family has agreed any rules. The place to start is rules you write together.",
-    links: { "Homework rules": "/family-pact", Deepfakes: "/guides/deepfake-of-your-child" },
+    links: { "Homework rules": "/family-pact", Deepfakes: "/guides/picture-help", "Chatbots and AI companions": "/guides/ai-companions", "Image apps and “nudify” apps": "/guides/ai-photo-apps" },
     free: [
       PACT,
       { href: "/course", label: "AI, Fakes and What to Trust", note: "Try the first session of the family course together." },
@@ -129,7 +132,7 @@ export const AREAS: readonly TopicArea[] = [
     line: "Phones, tablets, computers, consoles, school devices and the router.",
     items: ["Apple Screen Time", "Google Family Link", "Your broadband router", "School devices", "A first phone"],
     pillar: "Set up right and live well",
-    aiAge: "Phones, speakers and computers now come with AI assistants built in. Device and router settings sit underneath every app, so they are the place to start.",
+    aiAge: "Phones, speakers and computers now come with AI assistants built in. Start with the device settings and your home wi-fi, then check each app. Home broadband filters don’t cover mobile data or other networks.",
     links: {
       "Apple Screen Time": "/apps/apple-screen-time",
       "Google Family Link": "/apps/google-family-link",
@@ -152,7 +155,8 @@ export const AREAS: readonly TopicArea[] = [
       "A bedtime agreement",
     ],
     pillar: "Set up right and live well",
-    aiAge: "Endless feeds and AI companions are built to keep people watching and talking. An agreement the family makes together gives everyone the same limits.",
+    aiAge: "Endless feeds and AI companions are built to keep people watching and talking. A family agreement sets limits together, to suit each person’s age.",
+    links: { "A family agreement": "/guides/screen-time-agreement", "A bedtime agreement": "/guides/screen-time-agreement" },
     member: { href: "/library/household", label: "Quarterly family check-in to look at what changed" },
   },
   {
@@ -162,6 +166,7 @@ export const AREAS: readonly TopicArea[] = [
     items: ["What a photo gives away", "Who can see this", "A privacy check-up", "Cleaning up old posts"],
     pillar: "Set up right and live well",
     aiAge: "AI tools can match a face across the web and work out where a photo was taken. Knowing what a photo gives away matters more than it used to.",
+    links: { "A privacy check-up": "/guides/what-a-photo-gives-away" },
   },
   {
     slug: "online-harms",
@@ -169,7 +174,7 @@ export const AREAS: readonly TopicArea[] = [
     line: "Calm, practical guidance for the harder conversations, with official help routes.",
     items: ["Cyberbullying", "Online challenges", "Livestreaming", "Doxxing"],
     pillar: "Grow up AI-wise and online-wise",
-    aiAge: "AI has added new forms of old harms, such as fake images of real people. The first steps stay the same: keep the evidence, and get help from a trusted adult and the official services.",
+    aiAge: helpPagesHeld() && !LINE_FIXES.ONLINE_HARMS.held ? LINE_FIXES.ONLINE_HARMS.text : "AI has added new forms of old harms, such as fake images of real people.",
     free: [EMERGENCY],
     planned: ["More topics, once our safeguarding review clears them"],
   },
@@ -180,6 +185,7 @@ export const AREAS: readonly TopicArea[] = [
     items: ["Ages 5 to 10", "Ages 11 to 12", "Ages 13 to 14", "Ages 15 to 16", "Ages 17 to 18", "Conversation guides"],
     pillar: "Grow up AI-wise and online-wise",
     aiAge: "Children are growing up with AI at school and in their pockets. Growing up AI-wise means learning, a little more each year, to question what they see and to ask before they act.",
+    links: { "Ages 5 to 10": "/guides/growing-up-online", "Ages 11 to 12": "/guides/growing-up-online", "Ages 13 to 14": "/guides/growing-up-online", "Ages 15 to 16": "/guides/growing-up-online", "Ages 17 to 18": "/guides/growing-up-online" },
     free: [PACT],
     member: { href: "/library/academy", label: "Age tracks in the family academy" },
   },
@@ -189,8 +195,8 @@ export const AREAS: readonly TopicArea[] = [
     line: "What to do in the first hour after a scam, a hacked account, a lost phone or a worrying contact.",
     items: ["After a scam", "A hacked account", "A lost phone", "Bullying", "A worrying contact"],
     pillar: "Spot the fakes",
-    aiAge: "When a fake looks real, the first hour matters most. The pages below are free, need no account and sell nothing.",
-    links: { "After a scam": "/first-hour" },
+    aiAge: "When a fake looks real, act as soon as you can, even if it happened a while ago. The pages below are free, need no account and sell nothing.",
+    links: { "After a scam": "/first-hour", Bullying: "/guides/cyberbullying", "A worrying contact": "/emergency" },
     free: [FIRST_HOUR, EMERGENCY],
   },
 ];

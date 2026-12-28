@@ -63,10 +63,6 @@
     {
       "href": "/trust/evidence/check-ai-answers-another-way",
       "label": "Trust centre card on checking AI answers"
-    },
-    {
-      "href": "/guides/ai-and-schoolwork",
-      "label": "Guide: AI and schoolwork"
     }
   ],
   "underpinsGuides": true,

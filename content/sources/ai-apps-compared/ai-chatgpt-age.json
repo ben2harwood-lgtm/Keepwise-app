@@ -1,0 +1,28 @@
+{
+  "id": "ai-chatgpt-age",
+  "version": 1,
+  "status": "draft",
+  "url": "https://help.openai.com/en/articles/8313401-is-chatgpt-safe-for-all-ages",
+  "supportingSection": "Not for under-13s; a parent's consent is needed from 13 to 18.",
+  "claims": [
+    "ai-apps-compared"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "fcd5d098902abbfaf10f4e672f39e409d0c282bc67e11f18970cbd74e995afa7",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

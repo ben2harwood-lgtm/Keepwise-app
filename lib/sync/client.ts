@@ -11,7 +11,10 @@
  * - A joiner's first key is checked by eight digits both adults compare.
  * - Who gets a new key on rotation comes from the roster inside the encrypted record, never from server rows.
  */
-import { readMember, updateMember } from "../member/browser";
+// Sharing's own writes follow checks they must not be parted from by a wait, so all but the last don't take the household
+// lock. Sharing is closed (lib/sync/held.ts): give each of them the lock, with its checks inside, before it opens.
+import { readMember, updateMemberHeld, withHouseholdLock } from "../member/browser";
+import { SHARING_HINT } from "./hint-key";
 import type { MemberSchema } from "../member/types";
 import { portableMap, MARKS_SLICE, OUTSIDE_VIEWER, SLICE, SYNC_SLICE, isPersonId, readHouseholdMap, readHouseholdMarks, readHouseholdSync, tagEveryone, type PersonId, type StoredMap } from "../household/state";
 import { EMPTY, PROGRAMMES_SLICE, readProgrammes } from "../programmes/state";
@@ -81,7 +84,7 @@ function announce(): void {
  * says "kept in this browser only" checks it before saving any change, so nothing made under that promise is sent
  * (lib/sync/viewer.ts, components/household/HouseholdApp.tsx). The sharing record itself stays in IndexedDB.
  */
-export const SHARING_HINT = "keepwise:sync-here:v1";
+export { SHARING_HINT };
 /**
  * A start that never finished (the tab closed mid-way) stops holding other windows after this long without a beat.
  * The starting window renews the note every START_BEAT_MS while it waits, so a slow start keeps holding them; a start
@@ -346,7 +349,7 @@ function readLocal(schema: MemberSchema): SyncedHousehold | null {
  */
 function writeLocal(schema: MemberSchema, value: SyncedHousehold, replace: boolean, applied?: string,
   renames: ReadonlyArray<readonly [string, string]> = []): void {
-  updateMember(schema, (member) => {
+  updateMemberHeld(schema, (member) => {
     if (member.version !== 2) throw new Error("Not opted in");
     const slices = { ...member.slices, [SLICE]: value.map } as typeof member.slices;
     // Kept small on purpose (no plan or content imports here): the same rule as lib/household/store.ts.
@@ -399,7 +402,7 @@ function writeLocal(schema: MemberSchema, value: SyncedHousehold, replace: boole
  */
 function renameLocal(schema: MemberSchema, renames: ReadonlyArray<readonly [string, string]>): boolean {
   let done = false;
-  updateMember(schema, (member) => {
+  updateMemberHeld(schema, (member) => {
     if (member.version !== 2) return member;
     const map = member.slices[SLICE] === undefined ? null : readHouseholdMap(member.slices[SLICE]);
     if (!map) return member;
@@ -773,7 +776,7 @@ function appliedId(schema: MemberSchema): string | null {
  */
 function dropPlan(schema: MemberSchema): void {
   try {
-    updateMember(schema, (member) => {
+    updateMemberHeld(schema, (member) => {
       if (member.version !== 2) return member;
       const slices = { ...member.slices }; delete slices[SLICE]; delete slices[MARKS_SLICE]; delete slices[PROGRAMMES_SLICE]; delete slices[SYNC_SLICE];
       return { ...member, slices };
@@ -1070,11 +1073,11 @@ export async function stopSharing(schema: MemberSchema, everywhere: boolean, cle
   // The plan is cleared only once this browser has really stopped sharing.
   if (clearPlan && local === "done") {
     try {
-      updateMember(schema, (member) => {
+      await withHouseholdLock(() => updateMemberHeld(schema, (member) => {
         if (member.version !== 2) return member;
         const slices = { ...member.slices }; delete slices[SLICE]; delete slices[MARKS_SLICE]; delete slices[PROGRAMMES_SLICE]; delete slices[SYNC_SLICE];
         return { ...member, slices };
-      });
+      }));
       plan = "cleared";
     } catch { plan = "failed"; }
   }

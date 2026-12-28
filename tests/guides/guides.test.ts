@@ -26,7 +26,7 @@ function routeExists(href: string): boolean {
 }
 
 describe("free guides", () => {
-  const aiGuides = ["/guides/ai-companions", "/guides/nudify-apps", "/guides/deepfake-of-your-child"];
+  const aiGuides = ["/guides/ai-companions", "/guides/ai-photo-apps", "/guides/picture-help"];
 
   afterEach(() => vi.unstubAllGlobals());
 
@@ -34,11 +34,12 @@ describe("free guides", () => {
     vi.stubGlobal("React", React);
     for (const doc of [getGuide("cyberbullying")!, getPlaybookOrModule("cyberbullying")!]) {
       const html = renderToStaticMarkup(Mdx({ source: doc.body }).props.children);
-      const warning = "<strong>If a nude or sexual image of anyone under 18 is involved, do not save, screenshot, copy, download or forward it.</strong>";
+      // Shared words part 5 (final) and Astra A21 J01-4 and J01-5.
+      const warning = "<strong>Don&#x27;t open, save, screenshot, copy, download or forward a nude or sexual image or video of an under-18, and don&#x27;t ask a child to show or resend it.</strong>";
       expect(html).toContain(warning);
       const [before, after] = html.split(warning);
       expect(before).not.toMatch(/screenshot|keep the evidence/i);
-      expect(after).toMatch(/Note usernames and links instead\..*For text-only messages[^.]*no image visible, take screenshots/s);
+      expect(after).toMatch(/Note only the account name, time and any link you already have without opening the material\..*For ordinary bullying messages, you can screenshot text if the whole screen is free of nude or sexual pictures, videos, thumbnails and previews\./s);
     }
   });
 
@@ -52,9 +53,11 @@ describe("free guides", () => {
     expect(html).toMatch(/^<h2>First steps<\/h2>/);
     const first = html.split("<h2>")[1];
     const [help, steps] = first.split("<ol>");
-    expect(help).toContain('href="/emergency"');
+    // The lost-phone guide links straight to the domestic abuse numbers, which aren't at the top of /emergency.
+    expect(help).toContain(slug === "hacked-account-or-lost-phone" ? 'href="/emergency#support-options"' : 'href="/emergency"');
     expect(help).toContain('href="/first-hour"');
-    expect(steps.match(/<li>/g)).toHaveLength(3);
+    // The lost-phone guide has five: lock, every bank, the network, the police, the map (Astra A20 J01-15 and J01-16, A22 J02-6).
+    expect(steps.match(/<li>/g)).toHaveLength(slug === "hacked-account-or-lost-phone" ? 5 : 3);
     for (const action of actions) expect(first).toContain(action);
   });
 
@@ -150,7 +153,7 @@ describe("free guides", () => {
     ["code-word-never-replaces-the-callback", "hi-mum-texts", "growing-up-online"],
     ["dont-trust-how-it-looks-or-sounds", "first-android", "instagram-teen-accounts", "tiktok-family-pairing", "what-a-photo-gives-away"],
     ["limit-in-game-spending", "fortnite-settings", "game-consoles", "mac-screen-time", "minecraft-settings", "tablets"],
-    ["make-it-easy-to-tell-you", "ai-companions", "cyberbullying", "deepfake-of-your-child", "nudify-apps", "twitch-settings"],
+    ["make-it-easy-to-tell-you", "ai-companions", "cyberbullying", "picture-help", "ai-photo-apps", "twitch-settings"],
     ["passkeys-first-then-a-password-manager", "hacked-account-or-lost-phone"],
     ["phones-out-of-bedrooms-at-night", "screen-time-agreement", "smartwatches"],
     ["settings-help-talking-matters-more", "broadband-router", "chromebook", "school-devices", "windows-pc", "youtube-settings"],
@@ -197,7 +200,7 @@ describe("free guides", () => {
     expect(older).toMatch(/UK.*at least 13.*own WhatsApp account/i);
     expect(older.match(/^### \d+\./gm)).toHaveLength(6);
     expect(guide.sourceLinks.map(({ url }) => url)).toContain("https://faq.whatsapp.com/695318248185629");
-    expect(guide.updatedAt).toBe("2026-12-20");
+    expect(guide.updatedAt).toBe("2026-12-21"); // Its text last changed on 21 December (cab4af9a; Astra B61, J01-1).
   });
 
   it("shows both UK account options on the public WhatsApp app page", async () => {

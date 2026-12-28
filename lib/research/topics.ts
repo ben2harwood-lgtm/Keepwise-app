@@ -43,7 +43,8 @@ export const TOPICS = [
   { id: "extremism-and-misogyny", theme: "social", name: "Extremism, hate and misogyny online", question: "Are children being pulled towards extreme or hateful content?" },
   // Online safety and harms
   { id: "cyberbullying", theme: "safety", name: "Cyberbullying", question: "How common is cyberbullying and what helps?" },
-  { id: "online-challenges", theme: "safety", name: "Online challenges", question: "Are online challenges a real risk?" },
+  // Held: the 20 Dec research check removed its records (none met the bar); reopen once a verified record exists.
+  { id: "online-challenges", theme: "safety", name: "Online challenges", question: "Are online challenges a real risk?", held: true },
   { id: "livestreaming", theme: "safety", name: "Livestreaming", question: "What are the risks of children livestreaming?" },
   { id: "doxxing", theme: "safety", name: "Doxxing and personal details", question: "What can strangers learn from what children post?" },
   { id: "privacy-and-data", theme: "safety", name: "Privacy and children's data", question: "What happens to children's data online?" },

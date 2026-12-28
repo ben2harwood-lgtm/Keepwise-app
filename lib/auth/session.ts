@@ -4,10 +4,12 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 import { unstable_noStore as noStore } from "next/cache";
 import { getDb } from "../db";
+import { fetchWithoutRedirects } from "../no-redirect-fetch";
+import { supabaseUrl } from "../supabase-url";
 import type { AccessUser } from "../access";
 import type { AdultIdentity } from "../household/contracts";
-import { appOrigin, SESSION_COOKIE, tokenExpiry } from "./policy";
-import { KEEP_SECONDS, provedAt, tokenTime, signedOutSince } from "./renewal";
+import { appOrigin, isTemporarySessionFailure, tokenExpiry } from "./policy";
+import { KEEP_SECONDS, provedAt, signInHere } from "./renewal";
 import { accessOpen, membershipAccessDays, membershipEndsAt } from "../membership";
 
 export interface VerifiedIdentity { id: string; email: string }
@@ -16,11 +18,14 @@ export interface PurchaseAccessRow { user_id: string; tier: string; status: stri
 export interface RenewalAccessRow { user_id: string; paid_at: string | null; refunded: boolean }
 export interface SubscriptionAccessRow { user_id: string; status: string; current_period_end: string | null }
 interface MembershipWindow {
-  access_starts: string; access_ends: string; via_gift?: boolean; subscription_ends?: string | null;
+  access_starts: string; access_ends: string; via_gift?: boolean; subscription_ends?: string | null; via_apple?: boolean;
 }
 export type AdultSession =
   | { status: "authenticated"; user: AccessUser; expiresAt: number;
-    /** When the adult last used an emailed link or code. Renewal does not change it, unlike the token's issue time. */
+    /**
+     * When the adult last used an emailed link or code. Renewal does not change it, unlike the token's issue time.
+     * Missing when the provider did not say: deleting, paying and gift codes then ask for a new code.
+     */
     signedInAt?: number }
   | { status: "absent" | "expired" | "invalid" | "unlinked" | "unavailable"; user: null };
 export interface SessionIo {
@@ -38,15 +43,9 @@ export interface IdentityStore {
 }
 
 function authConfig(): { url: string; key: string } | null {
-  const url = process.env.SUPABASE_URL;
+  const url = supabaseUrl();
   const key = process.env.SUPABASE_ANON_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !key || !process.env.SUPABASE_SERVICE_ROLE_KEY || !appOrigin()) return null;
-  try {
-    const parsed = new URL(url);
-    if (parsed.protocol !== "https:" && !(process.env.NODE_ENV !== "production" &&
-        parsed.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(parsed.hostname))) return null;
-    if (parsed.username || parsed.password || parsed.search || parsed.hash) return null;
-  } catch { return null; }
   return { url, key };
 }
 export function authConfigured(): boolean { return authConfig() !== null; }
@@ -59,13 +58,21 @@ export function getAuthClient(): SupabaseClient | null {
 
 const AUTH_REQUEST_TIMEOUT_MS = 8000;
 
-function createAuthClient(url: string, key: string, signal?: AbortSignal): SupabaseClient {
+/** `answered` hears the status of each answer, for a caller that needs more than "no error". */
+function createAuthClient(url: string, key: string, signal?: AbortSignal, answered?: (status: number) => void): SupabaseClient {
   return createClient(url, key, {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
-    global: { fetch: (input, init) => {
+    global: { fetch: async (input, init) => {
       const deadline = signal ?? AbortSignal.timeout(AUTH_REQUEST_TIMEOUT_MS);
       const requestSignal = init?.signal ? AbortSignal.any([deadline, init.signal]) : deadline;
-      return fetch(input, { ...init, cache: "no-store", signal: requestSignal });
+      const response = await fetchWithoutRedirects(input, { ...init, cache: "no-store", signal: requestSignal });
+      answered?.(response.status);
+      if (response.status !== 408 && response.status !== 429 && response.status < 500) return response;
+      // The library turns any answer that names session_not_found into "no session" and drops its status, so a timeout,
+      // a limit or a fault would read as signed out (R69 J01-2). Keep the status and leave the body out.
+      await response.body?.cancel().catch(() => undefined);
+      return new Response(JSON.stringify({ msg: `auth_unavailable: ${response.status}` }),
+        { status: response.status, headers: { "content-type": "application/json" } });
     } },
   });
 }
@@ -73,11 +80,24 @@ function createAuthClient(url: string, key: string, signal?: AbortSignal): Supab
 export async function verifyProviderIdentity(client: SupabaseClient, token: string): Promise<VerifiedIdentity | null> {
   const { data, error } = await client.auth.getUser(token);
   if (error) {
-    if (error.status && error.status < 500 && error.status !== 429) return null;
+    // Only the service's own refusal of this token makes it invalid (lib/auth/policy.ts); anything else is an outage.
+    if (!isTemporarySessionFailure(error)) return null;
     throw new Error("auth_unavailable");
   }
   const user = data.user;
-  if (!user?.id || !user.email || !user.email_confirmed_at || user.is_anonymous) return null;
+  // The service names the user and the email field in every real answer, even when the email is blank. One without them
+  // says nothing about this adult, so it is an outage and never signs them out (Astra Q11 J01-4).
+  // The same goes for the anonymous mark, which every real answer has, and for a time or a phone number that isn't one
+  // (roll-44 Q02 J01-4). The time is left out when the address isn't confirmed.
+  const confirmed: unknown = user?.email_confirmed_at ?? null; const phone: unknown = user?.phone ?? "";
+  if (typeof user?.id !== "string" || !user.id || typeof user.email !== "string" || typeof user.is_anonymous !== "boolean" ||
+      typeof phone !== "string" || (confirmed !== null && (typeof confirmed !== "string" || (confirmed !== "" && !Number.isFinite(Date.parse(confirmed)))))) {
+    throw new Error("auth_unavailable");
+  }
+  if (!user.email || !confirmed || user.is_anonymous) return null;
+  // KeepWise signs in by email only and never stores a phone number. A code sent to a phone looks the same in the token
+  // as an emailed one ("otp"), so an account that has a phone could pass for a fresh email check (Astra Q11 J01-5).
+  if (phone || user.phone_confirmed_at) return null;
   return { id: user.id, email: user.email };
 }
 
@@ -130,9 +150,8 @@ export async function resolveAdultSession(token: string | null | undefined, io: 
   try {
     const verified = await io.verify(token);
     if (!verified) return { status: "invalid", user: null };
-    // Only tokens with a sign-in time are ever renewed (./renewal.ts), so without one the issue time is the sign-in.
-    const signedInAt = proved ?? tokenTime(token, "iat");
-    const timing = signedInAt ? { signedInAt } : {};
+    // Never the issue time: a renewed token has a new one, and it proves nothing about the email address (R69 J01-5).
+    const timing = proved ? { signedInAt: proved } : {};
     const adult = await io.findAdult(verified.id);
     if (!adult) return { status: "unlinked", user: null };
     if (adult.auth_subject !== verified.id) return { status: "invalid", user: null };
@@ -177,6 +196,7 @@ export async function resolveAdultSession(token: string | null | undefined, io: 
         ...(subscriptionEnd ? { hasSubscriptionWindow: true } : {}),
         accessStartsAt: new Date(window.access_starts).toISOString(), accessEndsAt: new Date(window.access_ends).toISOString(),
         ...(viaGift ? { viaGift: true } : {}),
+        ...(own?.via_apple === true ? { viaApple: true } : {}),
         ...(shared ? { viaHousehold: true } : {}),
         ...(paid && (shared || viaGift) ? { ownAccessEndsAt: subscriptionEnd ? new Date(subscriptionEnd).toISOString() : accessEndsAt } : {}),
       } };
@@ -192,9 +212,8 @@ export async function getAdultSession(): Promise<AdultSession> {
   if (!authConfigured()) return { status: "unavailable", user: null };
   try {
     noStore();
-    const jar = await cookies();
     // A renewal that crossed a sign-out can put a working session back, so it is refused here for every page and route.
-    const token = signedOutSince(jar) ? undefined : jar.get(SESSION_COOKIE)?.value;
+    const token = signInHere(await cookies())?.session;
     const client = getAuthClient();
     const db = getDb();
     if (!client || !db) return { status: "unavailable", user: null };
@@ -227,17 +246,32 @@ export async function getAdultSession(): Promise<AdultSession> {
   } catch { return { status: "unavailable", user: null }; }
 }
 
+/** The adult this very token signs in, or null when it signs in nobody. Throws when that can't be checked. */
+export async function tokenAdult(token: string): Promise<string | null> {
+  const client = getAuthClient();
+  const db = getDb();
+  if (!client || !db) throw new Error("auth_unavailable");
+  const identity = await verifyProviderIdentity(client, token);
+  return identity ? (await identityStore(db).find(identity.id))?.id ?? null : null;
+}
+
 /**
  * Ends the sign-in at the provider: this browser's, or every one the adult has. Signing out here only clears this
  * browser too, so its caller may ignore a failure. "Sign out everywhere" must not.
  */
 export async function revokeProviderSession(token: string | undefined, scope: "local" | "global" = "local"): Promise<boolean> {
-  const url = process.env.SUPABASE_URL;
+  const url = supabaseUrl();
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!token || !url || !key) return false;
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), scope === "global" ? 5000 : 1500);
-  try { return !(await createAuthClient(url, key, controller.signal).auth.admin.signOut(token, scope)).error; }
+  // The service answers a sign-out with 204 and nothing else (supabase/auth openapi.yaml). The library takes any 2xx, so
+  // a page from something in between would read as signed out everywhere (Astra Q11 J01-2).
+  let status = 0;
+  try {
+    const { error } = await createAuthClient(url, key, controller.signal, (s) => { status = s; }).auth.admin.signOut(token, scope);
+    return !error && status === 204;
+  }
   catch { return false; }
   finally { clearTimeout(timeout); }
 }

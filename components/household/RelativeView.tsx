@@ -11,9 +11,12 @@ import { ActionState, CompleteButton } from "./ActionState";
 import { formatDay } from "./parts";
 import { useViewer } from "./viewer";
 import styles from "./household.module.css";
+import { printPage } from "../../lib/files/output";
+import { urgentLine } from "../../lib/safety/line-fixes";
+import { PrintLabel } from "@/components/files/PrintLabel";
 
 export function RelativeView({ map, person, practice, today, save, onClose }: {
-  map: HouseholdMap; person: Person; practice: PlannedAction; today: string; save: (map: HouseholdMap) => boolean; onClose: () => void;
+  map: HouseholdMap; person: Person; practice: PlannedAction; today: string; save: (map: HouseholdMap) => unknown; onClose: () => void;
 }) {
   const { label, phrase, me } = useViewer(map);
   const mine = me(person);
@@ -23,7 +26,7 @@ export function RelativeView({ map, person, practice, today, save, onClose }: {
   return <section className={styles.relative} data-relative-view aria-labelledby="relative-title">
     <div className={`${styles.row} ${styles.noPrint}`}>
       <button type="button" className={`button button-secondary ${styles.button}`} onClick={onClose}>Back to the map</button>
-      <button type="button" className={`button button-primary ${styles.button}`} onClick={() => window.print()}>Print it</button>
+      <button type="button" className={`button button-primary ${styles.button}`} data-kw-print onClick={() => void printPage()}><PrintLabel>Print it</PrintLabel></button>
     </div>
     <p className={`${styles.muted} ${styles.noPrint}`}>
       {mine ? "Your large-type view. Keep it on your tablet or print it for the fridge."
@@ -31,6 +34,7 @@ export function RelativeView({ map, person, practice, today, save, onClose }: {
       {helper && (mine ? ` On the map, you check with ${phrase(helper)}.` : ` On your map, they check with ${phrase(helper)}.`)}
       {" "}Write names and numbers on the printout by hand. We only record the day you practise.
     </p>
+    <p className={styles.relativeLine}><strong>{urgentLine()}</strong></p>
     <h2 id="relative-title" ref={top} tabIndex={-1} className={styles.relativeTitle}>If a call, text or message feels wrong</h2>
     <ol className={styles.relativeSteps}>
       <li><strong>Stop.</strong> Anyone real will wait while you check.</li>
@@ -49,14 +53,15 @@ export function RelativeView({ map, person, practice, today, save, onClose }: {
     </div>
     <dl className={styles.relativeNumbers} aria-label="Numbers to write in by hand">
       {["I check with", "Or", "Or"].map((label, i) => <div key={i}><dt>{label}</dt><dd>
-        {i === 0 && (person.checksWith === "unsure" ? "Not answered yet" : person.checksWith === "outside" ? "Someone outside the household" : null)}
+        {/* On paper the line stays blank for a name and number written by hand. */}
+        {i === 0 && (person.checksWith === "unsure" || person.checksWith === "outside") && <span className={styles.noPrint}>
+          {person.checksWith === "unsure" ? "Not answered yet" : "Someone outside the household"}</span>}
         <span className="visually-hidden">Write a name and number here</span>
       </dd></div>)}
     </dl>
     <p className={styles.relativeLine}>Our family word: ask them for it. Never say it first.</p>
-    <p className={styles.relativeLine}>Worried about your bank? Call <strong>159</strong>, or the number on the back of your bank card.</p>
-    <p className={styles.relativeLine}>Report a scam: Report Fraud on <strong>0300 123 2040</strong>, or Police Scotland on <strong>101</strong> in Scotland.</p>
-    <p className={styles.relativeLine}>In danger right now? Call <strong>999</strong>.</p>
+    <p className={styles.relativeLine}>Worried about your bank? Use a different phone if you can. Call your bank on the number on your card or statement, or dial 159 yourself.</p>
+    <p className={styles.relativeLine}>Report a scam to Report Fraud (formerly Action Fraud) on 0300 123 2040 (England, Wales, NI). In Scotland, report to Police Scotland on 101.</p>
     <p className={`${styles.relativeLine} ${styles.muted}`}>{mine ? "" : `For ${label(person)}. `}No one in this family gets told off for checking.</p>
   </section>;
 }

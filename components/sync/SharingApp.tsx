@@ -14,6 +14,8 @@ import encodeQR from "qr";
 import { sliceReaders } from "../../features/_shell/generated-state";
 import type { MemberSchema } from "../../lib/member/types";
 import { RELATIONS } from "../../lib/household/catalogue";
+import { YEARLY } from "../../lib/household/yearly-copy";
+import { clearWithPlan } from "../../lib/household/check-in-ticks";
 import { OUTSIDE_VIEWER, isPersonId, viewerStands, type PersonId } from "../../lib/household/state";
 import { deviceCode } from "../../lib/sync/crypto";
 import {
@@ -25,6 +27,8 @@ import { HelpIfWorried, QuickExit } from "./HelpIfWorried";
 import { approved } from "../../lib/household/copy";
 import { noticeText } from "./notices";
 import styles from "./sharing.module.css";
+import { printPage } from "../../lib/files/output";
+import { PrintLabel } from "@/components/files/PrintLabel";
 
 const PROBLEMS: Record<string, string> = {
   no_plan: "Make your household plan first, then come back to share it.",
@@ -76,11 +80,14 @@ export function WhatIsShared() {
   </>;
 }
 
+/** `ticksLeft`: the check-in ticks were to go with the plan, and this browser wouldn't delete them. */
+type Stopped = StopResult & { ticksLeft?: boolean };
+
 /** Always shown when this browser shares, whatever the network or sign-in state. */
-function StopHere({ schema, onDone }: { schema: MemberSchema; onDone: (result: StopResult) => void }) {
+function StopHere({ schema, onDone }: { schema: MemberSchema; onDone: (result: Stopped) => void }) {
   const [clear, setClear] = useState(false);
   const [busy, setBusy] = useState(false);
-  const stop = async (everywhere: boolean) => { setBusy(true); try { onDone(await stopSharing(schema, everywhere, clear)); } finally { setBusy(false); } };
+  const stop = async (everywhere: boolean) => { setBusy(true); try { const result = await stopSharing(schema, everywhere, clear); onDone({ ...result, ticksLeft: clear && !await clearWithPlan() }); } finally { setBusy(false); } };
   return <section className={styles.glass} aria-labelledby="stop-h">
     <h2 id="stop-h" className={styles.h2}>Stop sharing</h2>
     <ul className={styles.points}>
@@ -99,7 +106,9 @@ function StopHere({ schema, onDone }: { schema: MemberSchema; onDone: (result: S
   </section>;
 }
 
-function StopReport({ result, onRetry, busy }: { result: StopResult; onRetry: () => void; busy: boolean }) {
+function StopReport({ result, onRetry, busy }: { result: Stopped; onRetry: () => void; busy: boolean }) {
+  const [ticksGone, setTicksGone] = useState(false);
+  const ticksLeft = !!result.ticksLeft && !ticksGone;
   const unreached = result.server === "failed";
   return <section className={styles.glass} role="status" aria-labelledby="stopped-h">
     <h2 id="stopped-h" className={styles.h2}>What happened</h2>
@@ -118,6 +127,8 @@ function StopReport({ result, onRetry, busy }: { result: StopResult; onRetry: ()
       {result.othersTold === false && result.local !== "unconfirmed" && <li>Other tabs: browser storage couldn’t record the stop for other KeepWise tabs. Close any other KeepWise tabs now, in case one of them is joining or recovering.</li>}
       <li>The plan on this browser: {result.plan === "cleared" ? "removed." : result.plan === "kept" ? "kept here." : "couldn’t be removed. Use Household to clear it."}</li>
     </ul>
+    {ticksLeft && approved("yearly-check-in") && <p role="alert">{YEARLY.notCleared}{" "}
+      <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => void clearWithPlan().then(setTicksGone)}>{YEARLY.clear}</button></p>}
     {unreached && result.device && <div className={styles.actions}>
       <button type="button" className={`button button-secondary ${styles.button}`} disabled={busy} onClick={onRetry}>Try again to take {result.everywhere ? "all my browsers" : "this browser"} off the list</button>
     </div>}
@@ -139,7 +150,7 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
   const [codes, setCodes] = useState<Record<string, string>>({});
   const [tags, setTags] = useState<Record<string, string>>({});
   const [approved, setApproved] = useState<{ adult: string; check: string } | null>(null);
-  const [stopped, setStopped] = useState<StopResult | null>(null);
+  const [stopped, setStopped] = useState<Stopped | null>(null);
   const [notes, setNotes] = useState<string[]>([]);
 
   /** Look only. Never sends this browser's edits. */
@@ -265,7 +276,7 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
         <p className={styles.code}>{recoveryCode}</p>
         <p>Print it or write it down now. It won’t be shown again. It stops working when the household’s key changes, which happens whenever an adult or browser leaves or is removed.</p>
         <div className={`${styles.actions} ${styles.noPrint}`}>
-          <button type="button" className={button(true)} onClick={() => window.print()}>Print</button>
+          <button type="button" className={button(true)} data-kw-print onClick={() => void printPage()}><PrintLabel>Print</PrintLabel></button>
           <button type="button" className={button()} onClick={() => setRecoveryCode(null)}>I’ve kept it</button>
         </div>
       </section>}
@@ -417,7 +428,7 @@ function RestoreForm({ busy, onRestore }: { busy: boolean; onRestore: (code: str
 export function SharingOff({ baseSchema, paused = false }: { baseSchema: MemberSchema; paused?: boolean }) {
   const schema = useMemo(() => ({ ...baseSchema, sliceReaders }), [baseSchema]);
   const [state, setState] = useState<"checking" | SharingState>("checking");
-  const [stopped, setStopped] = useState<StopResult | null>(null);
+  const [stopped, setStopped] = useState<Stopped | null>(null);
   const [busy, setBusy] = useState(false);
   useEffect(() => { void sharingState().then(setState, () => setState("unknown")); }, []);
   const retry = () => {

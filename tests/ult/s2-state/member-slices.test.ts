@@ -111,13 +111,13 @@ describe("existing browser records and optional v2 slices", () => {
     vi.useRealTimers();
   });
 
-  it("keeps old member and progress records while removing unconsented answers", () => {
+  it("keeps old member and progress records while removing unconsented answers", async () => {
     store.set(MEMBER_KEY, JSON.stringify(fixture.member));
     store.set(STORAGE_KEY, JSON.stringify(fixture.choices));
     store.set(PROGRESS_KEY, JSON.stringify(fixture.progress));
     expect(readBackup(schema)).toEqual({ ...sliced({}), choices: null });
     expect(readBackup(legacySchema)).toEqual({ ...fixture, choices: null });
-    expect(store.has(STORAGE_KEY)).toBe(false);
+    await vi.waitFor(() => expect(store.has(STORAGE_KEY)).toBe(false));
     expect(setItem).not.toHaveBeenCalled();
   });
 
@@ -149,7 +149,8 @@ describe("existing browser records and optional v2 slices", () => {
     if (!(blob instanceof Blob)) throw new Error("Expected the download to be a JSON blob");
     const file = await blob.text();
     const parsed = parseBackupFile(file, schema);
-    expect(parsed).toEqual(sliced(today));
+    // B03 F4 (25 Dec): the file also carries the day it was saved.
+    expect(parsed).toEqual({ ...sliced(today), savedOn: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/) });
 
     restoreBackup(emptyBackup(schema), schema);
     expect(store.has(MEMBER_SLICES_KEY)).toBe(false);

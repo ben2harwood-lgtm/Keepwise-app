@@ -355,8 +355,9 @@ test("J01-1: with no working WebView, Who to contact shows the bundled page's ow
   assert.equal(band.exec(page)[1], "If a child is in immediate danger, call 999 now.");
   assert.match(calls, /Pattern\.compile\("<p class=\\"band\\"><a \[\^>\]\*>\(\[\^<\]\+\)<\/a><\/p>"\)/);
   const labels = new Set([...page.replace(band, "").matchAll(/<a href="(?:tel|sms):[^"]+" aria-label="([^"]+)">/g)].map(m => m[1]));
-  assert.equal(labels.size, 10);
-  assert.ok(labels.has("999 emergency services") && labels.has("116 123 Samaritans"));
+  // 11 since the blackmail card gained the Revenge Porn Helpline (from main, merged with the Apple subscriptions).
+  assert.equal(labels.size, 11);
+  assert.ok(labels.has("999 emergency services") && labels.has("116 123 Samaritans") && labels.has("0345 6000 459 Revenge Porn Helpline"));
   assert.match(read("android/app/src/main/AndroidManifest.xml"), /android:name="\.EmergencyActivity"[^>]*android:launchMode="singleTop"/);
 });
 

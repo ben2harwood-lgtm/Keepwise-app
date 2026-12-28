@@ -3,10 +3,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { companyDisclosure } from "./helpers/company";
 import { configureTestSales } from "./setup/legal-sales";
 
+vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
 vi.mock("../lib/auth/session", () => ({
   getAdultSession: async () => ({ status: "authenticated", user: { id: "adult" } }),
 }));
-vi.mock("../lib/db", () => ({ getDb: () => null }));
+vi.mock("../lib/db", async () => { const { emptyDb } = await import("./helpers/empty-db"); return { getDb: () => emptyDb() }; });
 
 beforeEach(() => {
   configureTestSales();
@@ -73,7 +74,8 @@ describe.each(["2026-12-18", "2027-01-08"])("G1 contract made on %s", day => {
       }
     }
     for (const copy of [checkout, terms, mail.text, mail.html, record.text, record.html]) {
-      for (const line of [seller, ...common, "Minimum commitment", duration, `£${pence / 100}`]) {
+      // The terms give the same company facts in their own sentence (lib/legal.ts companyIntro).
+      for (const line of [...(copy === terms ? ["Fixture Seller Ltd", "company number TEST0001", "2 Example Lane, Test City", "1 Example Street, Test Town", "hello@keepwise.uk", "Fixture VAT wording"] : [seller]), ...common, "Minimum commitment", duration, `£${pence / 100}`]) {
         expect(copy.includes(line), line).toBe(true);
       }
     }
@@ -85,7 +87,8 @@ describe.each(["2026-12-18", "2027-01-08"])("G1 contract made on %s", day => {
     for (const copy of [checkout, mail.text, mail.html, record.text, record.html]) {
       expect(copy).toContain(tick.label);
       expect(copy.includes("does not apply to that digital content")).toBe(!january);
-      expect(copy.includes("within 14 days after each yearly renewal")).toBe(january && interval === "year");
+      const right = copy === checkout ? "within 14 days after each yearly renewal" : "the law also gives you a right to cancel each yearly renewal";
+      expect(copy.includes(right)).toBe(january && interval === "year");
     }
   });
 });

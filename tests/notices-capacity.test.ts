@@ -32,20 +32,23 @@ function ledger(holdDelivery?: string) {
   }
   const db = {
     from(table: string) {
-      expect(table).toBe("notice_deliveries");
-      return { select: () => ({ gte: (column: string, since: string) => {
-        expect(column).toBe("accepted_at");
-        expect(since).toBe(day(offset).toISOString().slice(0, 10) + "T00:00:00.000Z");
+      expect(table).toBe("notice_places");
+      return { select: () => ({ eq: (column: string, since: string) => {
+        expect(column).toBe("day");
+        expect(since).toBe(day(offset).toISOString().slice(0, 10));
         return { count: [...accepted.values()].filter(d => d === offset).length, error: null };
       } }) };
     },
     async rpc(name: string, args: Record<string, string>) {
       switch (name) {
+        case "kwn_not_ready": return { data: [] };
         case "kwn_renewal_support": return { data: [] };
+        case "kwn_late_receipts": return { data: [] };
         case "kwn_due_acks": return { data: [] };
+        case "kwn_due_gift_confirmations": return { data: [] };
         case "kwn_due_confirmations": return { data: due.bought.filter(r => !accepted.has("purchase_confirmation/" + r.key)) };
         case "kwn_due_renewals":
-          expect(args).toEqual({ at: expect.any(String), early_days: 30, late_days: 7 });
+          expect(args).toEqual({ at: expect.any(String) });
           return { data: due.renewals.filter(r => !accepted.has(r.kind + "/" + r.key)) };
         case "kwn_due_cooling_off":
           expect(args.within_days).toBe(400);
@@ -54,7 +57,7 @@ function ledger(holdDelivery?: string) {
         case "kwn_claim": return { data: [{ id: args.what + "/" + args.send_key, basis_at: args.at }] };
         case "kwn_finish":
           if (args.outcome === "sent") accepted.set(args.provider, offset);
-          return { data: null };
+          return { data: true };
         case "kwn_delivery_event":
           if (args.event === "delivered") deliver(args.provider);
           return { data: null };
@@ -100,11 +103,11 @@ describe("renewal capacity", () => {
       { ...member("early"), kind: "renewal_early", renews_at: day(30).toISOString() },
       { ...member("lastEarly"), kind: "renewal_early", renews_at: day(8).toISOString() },
       { ...member("later"), kind: "renewal_late", renews_at: day(6).toISOString() },
-      { ...member("monthly"), kind: "renewal_monthly", plan: "family-month", renews_at: day(2).toISOString() },
-      { ...member("tomorrow"), kind: "renewal_late", renews_at: day(1).toISOString() },
+      { ...member("monthly"), kind: "renewal_monthly", plan: "family-month", renews_at: day(4).toISOString() },
+      { ...member("lastFinal"), kind: "renewal_late", renews_at: day(3).toISOString() },
     ];
     const report = await run(0, { cap: 3 });
-    expect(attempts.map(a => a.id)).toEqual(["purchase_confirmation/sale", "cooling_off/renewed", "renewal_late/tomorrow"]);
+    expect(attempts.map(a => a.id)).toEqual(["purchase_confirmation/sale", "cooling_off/renewed", "renewal_late/lastFinal"]);
     expect(report.exceptions).toEqual([{ kind: "renewal_early", key: "lastEarly", lastSafeDay: "2028-07-01", reason: "capped" }]);
     await run(0);
     expect(attempts.map(a => a.id)).toEqual(["renewal_early/lastEarly", "renewal_monthly/monthly", "renewal_late/later", "renewal_early/early"]);
@@ -113,7 +116,7 @@ describe("renewal capacity", () => {
   it("lists both the rate-limited attempt and unattempted last-day reminders when Resend stops the run", async () => {
     const { due, run, attempts } = ledger();
     due.renewals = Array.from({ length: 12 }, (_, i) =>
-      ({ ...member("sub" + i), kind: "renewal_late", renews_at: day(-6).toISOString() }));
+      ({ ...member("sub" + i), kind: "renewal_late", renews_at: day(-4).toISOString() }));
     const report = await run(-7);
     expect(attempts).toHaveLength(10);
     expect(report.backlog.renewal_late).toBe(3);
@@ -133,8 +136,8 @@ describe("renewal capacity", () => {
 
   it.each([
     ["renewal_early", -8, "2028-06-23"],
-    ["renewal_late", -1, "2028-06-30"],
-    ["renewal_monthly", -1, "2028-06-30"],
+    ["renewal_late", -3, "2028-06-28"],
+    ["renewal_monthly", -3, "2028-06-28"],
   ] as const)("flags the 210 excess %s reminders only from the last safe UK day", async (kind, last, lastSafeDay) => {
     const { due, run, attempts } = ledger();
     due.renewals = keys.map(key => ({ ...member(key), kind, plan: kind === "renewal_monthly" ? "family-month" : "family-year" }));
@@ -146,25 +149,25 @@ describe("renewal capacity", () => {
     expect(attempts).toHaveLength(0);
   });
 
-  it("delivers 300 eligible monthly reminders by D-1 despite competing confirmations and a 429", async () => {
-    const { due, run, attempts, delivered } = ledger();
+  it("delivers 300 eligible monthly reminders by their last safe day despite competing confirmations and a 429", async () => {
+    const { due, run, accepted, delivered } = ledger();
     due.renewals = keys.map(key => ({ ...member(key), kind: "renewal_monthly", plan: "family-month" }));
     for (let d = -7; d < 0; d++) {
       due.bought = purchases(d);
       expect((await run(d, { only: "confirmations" })).sent.purchase_confirmation).toBe(2);
       const report = await run(d);
       expect(report.sent.purchase_confirmation).toBe(1);
-      expect(attempts.length + 2).toBeLessThanOrEqual(90);
+      expect([...accepted.values()].filter(a => a === d).length).toBeLessThanOrEqual(90);
       if (d === -7) {
         expect(report.failed.renewal_monthly).toBe(1);
         expect(report.backlog.renewal_monthly).toBe(292);
       }
       expect(report.exceptions).toEqual([]);
     }
-    for (const key of keys) expect(delivered.get("renewal_monthly/" + key)).toBeLessThanOrEqual(-1);
+    for (const key of keys) expect(delivered.get("renewal_monthly/" + key)).toBeLessThanOrEqual(-3);
   });
 
-  it("rehearses a deputy taking over the 214 exceptions with hypothetical same-day capacity", async () => {
+  it("rehearses a deputy taking over the 213 exceptions with hypothetical same-day capacity", async () => {
     const held = "cooling_off/sub0";
     const { due, run, attempts, accepted, delivered, deliver } = ledger(held);
     due.cooling = keys.map(cooling);
@@ -172,10 +175,11 @@ describe("renewal capacity", () => {
     await run(0, { only: "confirmations" });
     const first = await run(0);
     const handover = first.exceptions.map(e => e.kind + "/" + e.key);
-    expect(handover).toHaveLength(214);
+    expect(handover).toHaveLength(213);
     expect(first.failed.cooling_off).toBe(1);
-    expect(first.skipped.capped).toBe(213);
-    expect(accepted.size).toBe(89);
+    expect(first.skipped.capped).toBe(212);
+    // The refused one used no place, so another went instead.
+    expect(accepted.size).toBe(90);
 
     // After the refusal's backoff, rerunning alone still leaves 213. Only the fixture has extra slots.
     const check = await run(0, { dryRun: true }, 15);
@@ -220,7 +224,7 @@ describe("renewal capacity", () => {
         expect(accepted.size).toBe(600 + 30 * 3 + 2);
       }
       const report = await run(d);
-      expect(attempts.length + 2).toBeLessThanOrEqual(90);
+      expect([...accepted.values()].filter(a => a === d).length).toBeLessThanOrEqual(90);
       for (let i = 1; i < attempts.length; i++) expect(attempts[i].at - attempts[i - 1].at).toBeGreaterThanOrEqual(100);
       expect(report.sent.purchase_confirmation).toBe(1);
       for (const row of due.bought) expect(delivered.get("purchase_confirmation/" + row.key)).toBe(d);
@@ -241,9 +245,9 @@ describe("renewal capacity", () => {
         }
       }
       if (d === 0) {
-        expect(report.sent.cooling_off).toBe(86);
-        expect(report.backlog.cooling_off).toBe(214);
-        expect(missed.size).toBe(214);
+        expect(report.sent.cooling_off).toBe(87);
+        expect(report.backlog.cooling_off).toBe(213);
+        expect(missed.size).toBe(213);
         expect(report.exceptions).toEqual(keys.filter(key => !accepted.has("cooling_off/" + key)).map(key =>
           ({ kind: "cooling_off", key, lastSafeDay: "2028-07-01", reason: key === "sub0" ? "failed" : "capped" })));
         expect(JSON.stringify(report)).not.toContain("@example.test");
@@ -251,10 +255,10 @@ describe("renewal capacity", () => {
     }
     for (const key of keys) {
       expect(accepted.get("renewal_early/" + key)).toBeLessThanOrEqual(-8);
-      expect(accepted.get("renewal_late/" + key)).toBeLessThanOrEqual(-1);
+      expect(accepted.get("renewal_late/" + key)).toBeLessThanOrEqual(-3);
       expect(accepted.get("cooling_off/" + key)).toBeLessThanOrEqual(3);
       expect(delivered.get("renewal_early/" + key)).toBeLessThanOrEqual(-8);
-      expect(delivered.get("renewal_late/" + key)).toBeLessThanOrEqual(-1);
+      expect(delivered.get("renewal_late/" + key)).toBeLessThanOrEqual(-3);
     }
     expect(missed.size).toBe(0);
     expect(delivered.size).toBe(900 + 34 * 3);

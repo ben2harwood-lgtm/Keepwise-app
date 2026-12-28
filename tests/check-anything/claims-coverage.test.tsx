@@ -24,9 +24,33 @@ export function checkerOpenProblems(open: boolean, list: Claim[]): string[] {
   return mine.filter((c) => c.status !== "approved").map((c) => `${c.id} is ${c.status}`);
 }
 
+const NINE_NINE_NINE = "If someone is in danger right now, call 999.";
+
+/** Problems that keep the checker shut: the call result must start with the 999 line, as PR 374's pages do. */
+export function callResultOpenProblems(open: boolean, html: string): string[] {
+  if (!open) return [];
+  const steps = html.match(/<ol[^>]*data-call-steps[^>]*>([\s\S]*?)<\/ol>/)?.[1];
+  const first = steps?.match(/<li>([\s\S]*?)<\/li>/)?.[1];
+  if (!first) return ["the call result has no steps"];
+  const line = first.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+  return line === NINE_NINE_NINE ? [] : [`the call result starts with "${line}", not the 999 line`];
+}
+
+const callResults = (["check-first", "second-look", "nothing-matched"] as const).map((v) => renderToStaticMarkup(<CallResult verdict={v} />));
+
 describe("checker launch gate", () => {
   it("The checker can't open while any of its lines is unapproved", () => {
     expect(checkerOpenProblems(CHECKER_OPEN, claims)).toEqual([]);
+  });
+  it("The checker can't open unless the call result starts with the 999 line", () => {
+    for (const html of callResults) expect(callResultOpenProblems(CHECKER_OPEN, html)).toEqual([]);
+  });
+  it("puts the 999 line first in every call result, and the gate catches it when it isn't", () => {
+    for (const html of callResults) expect(callResultOpenProblems(true, html)).toEqual([]);
+    const moved = callResults[0].replace(/(<ol[^>]*data-call-steps[^>]*>)(<li>[\s\S]*?<\/li>)(<li>[\s\S]*?<\/li>)/, "$1$3$2");
+    expect(callResultOpenProblems(true, moved)).toHaveLength(1);
+    expect(callResultOpenProblems(false, moved)).toEqual([]);
+    expect(callResultOpenProblems(true, "<section></section>")).toEqual(["the call result has no steps"]);
   });
   it("the gate fails when open with a pending claim or with no claims, and ignores withdrawn ones", () => {
     const base = { wording: "x", surfaces: [CHECKER_PATH] };
@@ -47,7 +71,7 @@ describe("checker launch gate", () => {
 // Same reading of text as the rendered-claims gate: entities and curly quotes decoded, spacing and case ignored.
 const normalise = (text: string) => text.replace(/&(?:apos|#39|#x27|rsquo);|[‘’]/gi, "'").replace(/&nbsp;/gi, " ")
   .replace(/&amp;/gi, "&").replace(/&quot;|[“”]/gi, '"').replace(/\s+/g, " ").trim().toLowerCase();
-const textOf = (html: string) => html.replace(/<[^>]+>/g, " ");
+const textOf = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/\s+([.,;:!?])/g, "$1");
 const listItems = (html: string, selector: RegExp) => [...html.matchAll(selector)].map((m) => textOf(m[1]));
 // A brand name is filled in at run time, so link lines are registered in their source form, "${l.brand}" and all.
 const BRAND = "${l.brand}";

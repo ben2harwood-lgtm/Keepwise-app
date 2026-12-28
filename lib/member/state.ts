@@ -20,7 +20,8 @@ interface BaseMemberState {
 type LegacyMemberState = BaseMemberState & { version: 1 };
 type SlicedMemberState = BaseMemberState & { version: 2; slices: Record<string, Slice> };
 export type MemberState = LegacyMemberState | SlicedMemberState;
-export type MemberBackup = { choices: FirstPhoneChoices | null; progress: Progress | PhonePlans } & (
+/** savedOn: the day a download was made (B03 F4, 25 Dec). Files made before then have none. */
+export type MemberBackup = { choices: FirstPhoneChoices | null; progress: Progress | PhonePlans; savedOn?: string } & (
   { version: 1; member: LegacyMemberState } | { version: 2; member: SlicedMemberState }
 );
 export function emptyMember(schema?: MemberSchema): MemberState {
@@ -112,7 +113,16 @@ export function toolDefaults(tool: Tool): Record<string, string> {
 export function toolPrint(tool: Tool, values: Record<string, string>) {
   const labels = Object.fromEntries((tool.fields ?? []).map((field) => [field.key,
     field.choices?.find(([id]) => id === values[field.key])?.[1] ?? values[field.key]]));
-  return (tool.print ?? []).map(([title, text]) => [title, text.replace(/\{([a-z]+)\}/g, (_, key: string) => labels[key] ?? "")]);
+  const fill = (text: string) => text.replace(/\{([a-z]+)\}/g, (_, key: string) => labels[key] ?? "");
+  // AI homework: the sheet lists no AI help, and says nothing about using it, until the teacher has said yes.
+  const noAiYet = tool.id === "ai-homework-agreement" && values.permission !== "bounded";
+  const instead: Record<string, string> = noAiYet ? {
+    "AI help": values.permission === "none"
+      ? "We will not use AI for this task. We can ask the teacher what other help is allowed."
+      : "We will wait for the teacher’s yes before using AI.",
+    "Afterwards": "{verification}. Submit your own work.",
+  } : {};
+  return (tool.print ?? []).map(([title, text]) => [title, fill(instead[title] ?? text)]);
 }
 export function parseMember(value: unknown, schema: MemberSchema): MemberState | null {
   if (!record(value)) return null;
@@ -192,7 +202,9 @@ export function parseStoredProgress(value: unknown, schema: PhoneSchema): PhoneP
 }
 
 export function parseBackup(value: unknown, schema: MemberSchema): MemberBackup | null {
-  if (!record(value) || !exact(value, ["version", "member", "choices", "progress"])
+  const dated = record(value) && ownValue(value, "savedOn") !== undefined;
+  if (dated && !validDay(value.savedOn)) return null;
+  if (!record(value) || !exact(value, ["version", "member", "choices", "progress", ...(dated ? ["savedOn"] : [])])
     || (value.version !== 1 && value.version !== 2)
     || !record(value.member) || ownValue(value.member, "version")?.value !== value.version) return null;
   const member = parseMember(value.member, schema);
@@ -202,8 +214,10 @@ export function parseBackup(value: unknown, schema: MemberSchema): MemberBackup 
   const backup: MemberBackup = member.version === 1
     ? { version: 1, member, choices, progress }
     : { version: 2, member, choices, progress };
+  if (dated) backup.savedOn = value.savedOn as string;
   return JSON.stringify(backup, null, 2).length <= MAX_MEMBER_FILE_CHARS ? backup : null;
 }
+
 export function parseBackupFile(text: unknown, schema: MemberSchema): MemberBackup | null {
   if (typeof text !== "string" || text.length > MAX_MEMBER_FILE_CHARS) return null;
   try { return parseBackup(JSON.parse(text), schema); } catch { return null; }

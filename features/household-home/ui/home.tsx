@@ -4,8 +4,10 @@ import React, { useEffect, useMemo, useState } from "react";
 import { sliceReaders } from "../../_shell/generated-state";
 import { readAnswers } from "../../../lib/first-phone/browser";
 import { EMPTY_PROGRESS, progressFor, todayLocal } from "../../../lib/first-phone/progress";
-import { readSavedProgress } from "../../../components/FirstPhoneWalkthrough";
+import { allKeys } from "../../../components/FirstPhoneWalkthrough";
+import { answersBelong, readSavedProgress } from "../../../lib/member/first-phone";
 import { useMember } from "../../../lib/member/browser";
+import { afterSave, type Saving } from "../../../lib/member/saving";
 import type { MemberSchema } from "../../../lib/member/types";
 import { buildProgramme, type PhoneContext } from "../programme";
 import { downloadCalendarReminder } from "../../calendar-reminders/download";
@@ -13,6 +15,9 @@ import { startPlan } from "../first-run";
 import { toggleGoal } from "../recheck";
 import { assignOwner, emptyHome, moveAction, readSlice, setConfirmedBy, setReview, toggleConfirmation, toggleSkipped, type HouseholdHomeState } from "../state";
 import { HouseholdHomeView } from "./home-view";
+import { fileMessage } from "../../../lib/files/output";
+import { approved } from "../../../lib/household/copy";
+import { CALENDAR_DONE } from "../../calendar-reminders/ui/button";
 
 const SLICE = "household-home";
 const emptyPhone = { choices: null, progress: EMPTY_PROGRESS };
@@ -32,10 +37,9 @@ export function HouseholdHome({ baseSchema, facts, consultations }: Pick<PhoneCo
     function load() {
       try {
         const choices = readAnswers();
-        setPhone({
-          choices,
-          progress: choices ? progressFor(readSavedProgress(facts, choices.childPhone).plans, choices.childPhone) : EMPTY_PROGRESS,
-        });
+        const plans = choices && readSavedProgress(allKeys(facts), choices.childPhone).plans;
+        // No ticks until an adult has said that these answers are for the child they belong to.
+        setPhone({ choices, progress: plans && answersBelong(plans, choices) ? progressFor(plans, choices.childPhone) : EMPTY_PROGRESS });
       } catch {
         setPhone(emptyPhone);
       }
@@ -45,7 +49,7 @@ export function HouseholdHome({ baseSchema, facts, consultations }: Pick<PhoneCo
     return () => window.removeEventListener("storage", load);
   }, [showPhone, facts]);
 
-  function change(changeHome: (current: HouseholdHomeState) => HouseholdHomeState): boolean {
+  function change(changeHome: (current: HouseholdHomeState) => HouseholdHomeState): Saving {
     setNote("");
     return update((member) => member.version === 2 ? {
       ...member,
@@ -69,14 +73,14 @@ export function HouseholdHome({ baseSchema, facts, consultations }: Pick<PhoneCo
     onConfirmedBy={(id, by) => change((current) => setConfirmedBy(current, id, by))}
     onGoal={(goal) => change((current) => toggleGoal(current, goal))}
     onStart={(event, starter, day) => {
-      if (change((current) => startPlan(current, event, starter, day) ?? current)) {
-        setNote("Plan started. It is saved in this browser only.");
-      }
+      void afterSave(change((current) => startPlan(current, event, starter, day) ?? current), (saved) => {
+        if (saved) setNote("Plan started. It is saved in this browser only.");
+      });
     }}
-    onCalendar={(day) => {
+    onCalendar={async (day) => {
       try {
-        downloadCalendarReminder(day, "review");
-        setNote("Calendar file prepared. Nothing was sent anywhere.");
+        setNote(fileMessage(await downloadCalendarReminder(day, "review"),
+          approved("calendar-words") ? CALENDAR_DONE : "Calendar file prepared. Nothing was sent anywhere.", "Could not prepare a calendar file in this browser."));
       } catch {
         setNote("Could not prepare a calendar file in this browser.");
       }

@@ -76,7 +76,7 @@ const CANON = {
   conversation: ["conversations"],
   currency: ["whats-changing"],
   // Public free guides (Team 8, 2026-12-07), served at /guides/[slug].
-  guide: ["first-iphone", "first-android", "hi-mum-texts", "parcel-texts", "ai-and-schoolwork", "roblox-chat-and-spending", "whatsapp-settings", "snapchat-family-center", "youtube-settings", "ai-chatbots", "broadband-router", "cyberbullying", "discord-family-center", "fortnite-settings", "game-consoles", "growing-up-online", "hacked-account-or-lost-phone", "instagram-teen-accounts", "minecraft-settings", "pinterest-and-bereal", "reddit-for-teens", "school-devices", "screen-time-agreement", "steam-families", "tiktok-family-pairing", "twitch-settings", "what-a-photo-gives-away", "windows-pc", "mac-screen-time", "chromebook", "other-ai-apps", "tablets", "smart-speakers", "smartwatches", "ai-companions", "nudify-apps", "deepfake-of-your-child"],
+  guide: ["first-iphone", "first-android", "hi-mum-texts", "parcel-texts", "ai-and-schoolwork", "roblox-chat-and-spending", "whatsapp-settings", "snapchat-family-center", "youtube-settings", "ai-chatbots", "broadband-router", "cyberbullying", "discord-family-center", "fortnite-settings", "game-consoles", "growing-up-online", "hacked-account-or-lost-phone", "instagram-teen-accounts", "minecraft-settings", "pinterest-and-bereal", "reddit-for-teens", "school-devices", "screen-time-agreement", "steam-families", "tiktok-family-pairing", "twitch-settings", "what-a-photo-gives-away", "windows-pc", "mac-screen-time", "chromebook", "other-ai-apps", "tablets", "smart-speakers", "smartwatches", "ai-companions", "ai-photo-apps", "picture-help"],
 } as const;
 
 function walk(dir: string, out: string[] = []): string[] {

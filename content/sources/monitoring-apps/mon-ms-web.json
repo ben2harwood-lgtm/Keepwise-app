@@ -1,0 +1,28 @@
+{
+  "id": "mon-ms-web",
+  "version": 1,
+  "status": "draft",
+  "url": "https://support.microsoft.com/en-gb/family-safety/filter-websites-and-searches-using-microsoft-family-safety",
+  "supportingSection": "The web and search filter works in Edge and blocks unsupported browsers; a parent can unblock one.",
+  "claims": [
+    "monitoring-apps"
+  ],
+  "consulted": "2026-12-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-09",
+  "review": null,
+  "contentHash": "302aa61e99e225b4238aeda8f5bc1e7b51be2f813ba20d28f89ba574828dce4d",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

@@ -6,10 +6,14 @@
  * its guidance changes (its version goes up), so the plan keeps itself current. Copy rules: calm, specific,
  * no "safe", "protected" or "guarantee", no claims about what an app is suitable for at an age.
  */
+import { DESIGN_CHANGES, type DesignChanges } from "./design-changes";
 import { validDay } from "../../contracts/primitives";
 import { approved } from "./copy";
 import type { ProgrammeId } from "../programmes/catalogue";
 import { getCorrections, type Correction } from "../trust/corrections";
+import { CALLBACK_RULE } from "../../components/free-tools/CallbackCard";
+import { BANK, LANDLINE, SIGNED_999 } from "../free-tools/code-word-fixes";
+import { PLAN_SAFETY as P } from "./plan-safety-copy";
 import { ACCOUNTS, AI_TOOLS, APPS, CONSOLES, DEVICES, PHONES, isMobile, type AccountId } from "./catalogue";
 import { addDays, deviceCheckPerson, isActionKey, isViewer, readMark, personPhrase, type HouseholdMap, type Person, type PersonId } from "./state";
 
@@ -58,12 +62,28 @@ export interface Plan {
 
 const THIS_WEEK = 3;
 const older = (band: string | undefined) => band !== undefined && band !== "5-10";
+/** Astra B37 and B38 (26 Dec): the plan's scam, landline and recovery lines (lib/household/plan-safety-copy.ts). Closed: as before. */
+const safer = () => approved("plan-safety");
+/**
+ * The version of an action whose guidance plan-safety corrects: raised when the group opens, so done marks made on the
+ * earlier guidance come back as "updated" (Astra R40 J01-13).
+ */
+const corrected = () => safer() ? 2 : 1;
+/** The account action's reason, also the recovery check's while plan-safety is closed (R40 J01-12). */
+const ACCOUNT_WHY = "The main account unlocks email, photos and backups. It’s the first thing to know if a phone is lost or taken over.";
+/**
+ * An instruction to call back: only with the safety wording open, and always after Ben's signed landline line (CLM-3635),
+ * because the line they rang may still be connected. Closed, nothing (Astra R40 J01-11).
+ */
+const callBack = (step: string): string[] => safer() ? [LANDLINE, step] : [];
+/** The bedtime action's name in the household record, also its title while overnight-place is closed (R40 J01-10). */
+const bedtimeName = (who: string) => `Check the bedtime schedule on ${who === "you" ? "your" : `${who}’s`} phone`;
 
 const ACCOUNT_STEPS: Record<Exclude<AccountId, "none" | "unsure">, string[]> = {
   apple: [
     "On the iPhone or iPad, open Settings, tap the name at the top, then Sign-In & Security.",
     "Check the trusted phone numbers listed. Each should be one that is still in use.",
-    "If someone else would help them get back in, check Account Recovery lists them.",
+    "If someone else would help them get back in, check Recovery Contacts lists them.",
   ],
   google: [
     "Sign in at myaccount.google.com and choose Security.",
@@ -76,6 +96,24 @@ const ACCOUNT_STEPS: Record<Exclude<AccountId, "none" | "unsure">, string[]> = {
     "Remove any that are out of date.",
   ],
 };
+/**
+ * Closed-plan steps never shown: the removal steps remove a method before a replacement works (R40 J01-11), and two menu
+ * paths are out of date: Google's section is now Security & sign-in, and Apple lists trusted numbers a level further in,
+ * under Two-Factor Authentication (R40 J01-12). The corrected paths open with plan-safety.
+ */
+const REMOVES = /^Remove any |^Sign in at myaccount\.google\.com and choose Security\.$|^On the iPhone or iPad, open Settings, tap the name at the top, then Sign-In & Security\.$/;
+/**
+ * Astra B38 J04-B6: removing an old method before a new one works can lock the owner out, and details nobody added are a
+ * sign of takeover, not housekeeping. The owner checks privately. Open: the shared abuse question first (R39 J01-1, W2.7),
+ * then Astra's R40 J01-12 recovery line and the corrected menu paths. Closed: the steps above without either "Remove any"
+ * step (R40 J01-11, J01-12), so nothing pending shows and nothing is removed first.
+ */
+function accountSteps(account: Exclude<AccountId, "none" | "unsure">): string[] {
+  const steps = ACCOUNT_STEPS[account];
+  if (!safer()) return steps.filter((step) => !REMOVES.test(step));
+  if (account === "apple") return [P.watched, P.privately, P.replaceFirst, P.appleWhere, steps[1], steps[2]];
+  return [P.watched, P.privately, P.replaceFirst, account === "google" ? P.googleWhere : steps[0], steps[1], P.notAdded];
+}
 
 /** Source dates must come from the editor. No date is inferred from the build or review. */
 type Provider = Exclude<AccountId, "none" | "unsure">;
@@ -98,7 +136,16 @@ export const twoStepSources: Record<Provider, { href: string; checkedOn?: string
 
 export const AGREEMENT_DAYS = 30;
 
-const PRACTICE_TITLE = "We practised the callback together";
+// Astra B07 J02-1 (26 Dec): the title stands on its own on Today, so it says what the practice is (CLM-422-301).
+const practiceTitle = () => approved("practise-title") ? "Practise hanging up and calling back on a number you know" : "We practised the callback together";
+
+/** The map's questions already answered: each one is asked (personActions, "answer") only while it is still "unsure". */
+function answeredQuestions(map: HouseholdMap): number {
+  return map.people.reduce((n, person) => n
+    + (person.checksWith !== "unsure" ? 1 : 0)
+    + (person.account !== "unsure" && person.devices.some((d) => d !== "landline" && d !== "basic-phone") ? 1 : 0)
+    + (person.account !== "unsure" && person.account !== "none" && person.recovery !== "unsure" ? 1 : 0), 0);
+}
 
 function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | null): Action[] {
   const label = personPhrase(map, person, viewer);
@@ -113,11 +160,12 @@ function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | nu
   if (person.checksWith === "unsure") actions.push({
     key: `checks:${person.id}`, v: 1, pillar: "spot", people, weight: you ? 92 : person.role === "older" ? 90 : 84, review: 365, minutes: 2,
     title: you ? "Choose who you would check with" : `Choose who ${label} checks with`,
-    why: "Most scams push for speed. Knowing who to call first gives everyone a reason to slow down.",
+    why: safer() ? P.checksWhy : "Most scams push for speed. Knowing who to call first gives everyone a reason to slow down.",
     steps: [
       "Pick someone who answers quickly and is calm under pressure.",
       `Make sure ${who === "you" ? "you have" : `${who} has`} their number saved under a name they recognise.`,
-      "Agree the rule: an urgent request for money, codes or passwords waits until you have spoken to them.",
+      // Closed, the old rule is left out: it implied codes or passwords could be given once someone was asked (R40 J01-11).
+      ...(safer() ? [P.checksRule, P.neverCodes] : []),
     ],
     answer: { person: person.id, field: "checksWith" },
   });
@@ -125,16 +173,20 @@ function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | nu
   if (person.account === "unsure" && person.devices.some((d) => d !== "landline" && d !== "basic-phone")) actions.push({
     key: `account:${person.id}`, v: 1, pillar: "setup", people, weight: 60, review: 365, minutes: 2,
     title: `Note which account ${their} devices sign in with`,
-    why: "The main account unlocks email, photos and backups. It’s the first thing to know if a phone is lost or taken over.",
-    steps: ["On an iPhone or iPad it’s an Apple Account. On Android it’s a Google Account. Windows uses a Microsoft account."],
+    why: ACCOUNT_WHY,
+    // No provider assumed: Windows has local accounts, and Apple and Google sign-in can be skipped at set-up (Astra Q17
+    // J01-9). Open, the parent checks which account the device actually uses; closed, the title alone, nothing untrue.
+    steps: safer() ? [P.whichAccount] : [],
     answer: { person: person.id, field: "account" },
   });
 
   if (person.account !== "unsure" && person.account !== "none" && person.recovery === "unsure") actions.push({
     key: `recovery:${person.id}`, v: 1, pillar: "setup", people, weight: you ? 74 : 68, review: 365, minutes: 10,
     title: `Check how ${who} would get back into ${you ? "your" : "their"} ${ACCOUNTS[person.account]}`,
-    why: "If a phone is lost or an account is taken over, the recovery phone and email are how you get it back.",
-    steps: ACCOUNT_STEPS[person.account],
+    // Not every account recovers by phone and email (Astra R40 J01-12). Closed, the account action's existing reason,
+    // which makes no claim about how an account is recovered.
+    why: safer() ? P.recoveryWhy : ACCOUNT_WHY,
+    steps: accountSteps(person.account),
     answer: { person: person.id, field: "recovery" },
   });
 
@@ -150,12 +202,16 @@ function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | nu
   });
 
   if (person.apps.includes("banking")) actions.push({
-    key: `bank:${person.id}`, v: 1, pillar: "spot", people, weight: person.role === "older" ? 78 : 72, review: 365, minutes: 5,
+    key: `bank:${person.id}`, v: corrected(), pillar: "spot", people, weight: person.role === "older" ? 78 : 72, review: 365, minutes: 5,
     title: you ? "Set your bank-call rule" : `Agree the bank-call rule with ${label}`,
     why: "Calls that claim to be the bank or the police are a common way people are talked into moving money.",
+    // Astra B38 J04-B4: the line can stay open on a landline, so Ben's signed landline line comes before the bank's number
+    // and 159, which stay plain text. Closed, no instruction to call back shows at all: the old one called straight back
+    // on a line that may still be connected (Astra R40 J01-11, "require the safety wording before these instructions").
     steps: [
       "Your bank or the police will never ask you to move money to a “safe account”.",
-      "If a call says it’s your bank, hang up and call the number on the back of your card, or 159.",
+      // The shared abuse question after hanging up and before any call to the bank (shared words item 1; CLM-422-401).
+      ...(safer() ? [P.bankHangUp, P.watched, LANDLINE, BANK] : []),
       "Keep the first-hour steps somewhere you’ll find them.",
     ],
     link: { href: "/first-hour", label: "Open the first-hour steps" },
@@ -163,33 +219,36 @@ function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | nu
 
   if (person.role === "older") {
     actions.push({
-      key: `practised:${person.id}`, v: 1, pillar: "spot", people, weight: 75, review: 180, minutes: 2,
-      title: PRACTICE_TITLE,
+      key: `practised:${person.id}`, v: corrected(), pillar: "spot", people, weight: 75, review: 180, minutes: 2,
+      title: practiceTitle(),
       why: "Trying a made-up call together makes it easier to pause when a real one comes.",
       steps: [
         "Take turns playing a fictional caller who says, “It’s Sam. I’ve lost my phone. Can you send money now?”",
-        "Practise hanging up. Call back on a number you already know.",
+        // Ben's signed landline line (CLM-3635) before every instruction to call back; closed, neither shows (R40 J01-11).
+        ...callBack("Practise hanging up. Call back on a number you already know."),
       ],
     });
     if (person.devices.some((d) => d === "landline" || isMobile(d))) actions.push({
-      key: `calls:${person.id}`, programme: "relative-online", v: 1, pillar: "spot", people, weight: 76, review: 180, minutes: 15,
+      key: `calls:${person.id}`, programme: "relative-online", v: corrected(), pillar: "spot", people, weight: 76, review: 180, minutes: 15,
       title: you ? "Get ready for calls that claim to be family" : `Talk ${label} through calls that claim to be family`,
-      why: "A voice can now be copied from a short clip. A family code word and a callback make a copied voice easy to check.",
+      why: safer() ? `A voice can now be copied from a short clip. ${P.pause}`
+        : "A voice can now be copied from a short clip. A family code word and a callback make a copied voice easy to check.",
       steps: you ? [
         "Know that a call can sound like a family member and still be someone else.",
-        "If a family member calls asking for money, hang up and call them back on the number you already have.",
+        ...callBack("If a family member calls asking for money, hang up and call them back on the number you already have."),
         "Keep the code word card by the phone.",
       ] : [
         "Explain that a call can sound like a family member and still be someone else.",
-        "Agree: if a family member calls asking for money, hang up and call them back on the number you already have.",
+        ...callBack("Agree: if a family member calls asking for money, hang up and call them back on the number you already have."),
         "Give them the code word card to keep by the phone.",
       ],
       link: { href: "/code-word", label: "Make the code word card" },
     });
     actions.push({
-      key: `firsthour:${person.id}`, v: 1, pillar: "spot", people, weight: 58, review: 365, minutes: 5,
+      key: `firsthour:${person.id}`, v: corrected(), pillar: "spot", people, weight: 58, review: 365, minutes: 5,
       title: you ? "Keep the first-hour steps to hand" : `Leave the first-hour steps with ${label}`,
-      why: "If something does go wrong, the first hour matters most. A printed page means no searching.",
+      // Astra B38 J04-B5: "the first hour matters most" overstates one order for every emergency.
+      why: safer() ? "A printed page means no searching." : "If something does go wrong, the first hour matters most. A printed page means no searching.",
       steps: you ? ["Print the first-hour page, or save it on your phone’s home screen.", "Keep it where you’ll find it."]
         : ["Print the first-hour page, or save it on their phone’s home screen.", "Show them where it is."],
       link: { href: "/first-hour", label: "Open the first-hour steps" },
@@ -241,12 +300,14 @@ function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | nu
       steps: ["Open the walkthrough with the phone in hand.", "Go through each setting together, ticking as you go."],
       link: { href: "/library/first-phone", label: "Open the set-up walkthrough" },
     }, {
-      key: `bedtime:${person.id}`, programme: "new-device", v: 1, pillar: "setup", people, weight: 65, review: 120, minutes: 5,
-      title: `${Label} · Where will the phone charge overnight?`,
+      key: `bedtime:${person.id}`, programme: "new-device", v: approved("overnight-place") ? 2 : 1, pillar: "setup", people, weight: 65, review: 120, minutes: 5,
+      // Never where the phone charges overnight (London Fire Brigade; Astra R39 J01-3, R40 J01-10). Closed, the record's
+      // existing name for this action, with nothing about the place.
+      title: approved("overnight-place") ? `${Label} · Where will the phone stay overnight?` : bedtimeName(label),
       why: "Agreeing a bedtime rule doesn’t change the phone’s settings.",
-      steps: ["Choose a place and a time together.", "Check the school-night Downtime schedule on the phone."],
+      steps: ["Choose a place and a time together.", "Check the school-night schedule on the phone."],
       link: phone === "iphone"
-        ? { href: "/library/platforms/apple-screen-time", label: "Check Downtime in Screen Time" }
+        ? { href: "/library/platforms/apple-screen-time", label: "Check the overnight schedule in Screen Time" }
         : { href: "/library/platforms/google-family-link", label: "Check Downtime in Family Link" },
     });
     const tablet = person.devices.find((d) => d === "ipad" || d === "android-tablet");
@@ -301,27 +362,33 @@ function householdActions(map: HouseholdMap): Action[] {
   const actions: Action[] = [];
   const everyone = map.people.map(({ id }) => id);
   if (map.people.length > 1) actions.push({
-    key: "codeword", v: 1, pillar: "spot", people: everyone, weight: 100, review: 180, minutes: 10,
+    key: "codeword", v: corrected(), pillar: "spot", people: everyone, weight: 100, review: 180, minutes: 10,
     title: "Agree a family code word and the callback rule",
-    why: "AI can copy a voice from a short clip. A code word nobody could guess, plus calling back, makes a fake easy to check.",
+    why: safer() ? `AI can copy a voice from a short clip. ${P.pause}`
+      : "AI can copy a voice from a short clip. A code word nobody could guess, plus calling back, makes a fake easy to check.",
     steps: [
       "Choose a word or phrase nobody could find on social media.",
-      "Agree: if a call or message asks for money or codes, hang up and call back on a number you already have.",
+      // The shared callback rule (the code word card), which holds even when a caller knows the word (Astra B38 J04-B3),
+      // after Ben's signed landline line. Closed, neither shows (R40 J01-11): the card itself holds the rule.
+      ...callBack(CALLBACK_RULE),
       "Make the card and give one to each person.",
     ],
     link: { href: "/code-word", label: "Make the code word card" },
   });
   actions.push({
-    key: "firsthour", v: 1, pillar: "spot", people: [map.people[0].id], weight: 48, review: 365, minutes: 5,
+    key: "firsthour", v: corrected(), pillar: "spot", people: [map.people[0].id], weight: 48, review: 365, minutes: 5,
     title: "Read the first-hour steps once",
-    why: "If someone in the family is scammed, you’ll know the order: bank, accounts, evidence, report.",
+    // After the 999 line, the shared abuse question, then the bank line's continuation (Astra R39 J01-1, W2.11).
+    why: safer() ? `${SIGNED_999} ${P.watched} ${P.firstHour}` : "If someone in the family is scammed, you’ll know the order: bank, accounts, evidence, report.",
     steps: ["Read the page through once.", "Save it to your phone’s home screen."],
     link: { href: "/first-hour", label: "Open the first-hour steps" },
   });
   if (map.shared.includes("router")) actions.push({
-    key: "router", v: 1, pillar: "setup", people: everyone, weight: 36, review: 365, minutes: 20,
+    key: "router", v: corrected(), pillar: "setup", people: everyone, weight: 36, review: 365, minutes: 20,
     title: "Check the home broadband router",
-    why: "Many providers offer filters that cover every device at home, and the router’s admin password is often left as it came.",
+    // Home broadband filters don't cover mobile data (Astra R40 J01-14). Closed, no promise about which devices a filter
+    // covers, only the existing line's second half, also the corrected line's last sentence (Astra Q17 J01-10).
+    why: safer() ? P.router : "The router’s admin password is often left as it came.",
     steps: ["Find the admin page address on the router’s label.", "Follow the guide for your provider."],
     link: { href: "/library/platforms/broadband-router", label: "Open the broadband router guide" },
   });
@@ -360,7 +427,7 @@ export function actionName(map: HouseholdMap, key: string, live?: ReadonlyMap<st
     recovery: `Check how ${who} would get back into ${you ? "your" : "their"} main account`,
     twostep: `Turn on two-step sign-in for ${whose} main account`,
     bank: you ? "Set your bank-call rule" : `Agree the bank-call rule with ${who}`,
-    practised: PRACTICE_TITLE,
+    practised: practiceTitle(),
     calls: you ? "Get ready for calls that claim to be family" : `Talk ${who} through calls that claim to be family`,
     firsthour: you ? "Keep the first-hour steps to hand" : `Leave the first-hour steps with ${who}`,
     agreement: `Review the first-phone agreement with ${who}`,
@@ -368,7 +435,7 @@ export function actionName(map: HouseholdMap, key: string, live?: ReadonlyMap<st
     ai: `Look at ${whose} AI tools together`,
     school: `Check what ${whose} school allows for AI and homework`,
     phone: `Run the phone settings check with ${who}`,
-    bedtime: `Check Downtime on ${whose} phone`,
+    bedtime: bedtimeName(who),
     tablet: `Check the tablet settings with ${who}`,
     console: `Check ${whose} console settings`,
     schooldev: `Understand ${whose} school device`,
@@ -396,7 +463,8 @@ export function withdrawnGuide(href: string, today: string, corrections: readonl
  * `actions` is for tests that need a newer guidance version than the live one; `corrections` is the public
  * correction log (newest first), so a done action whose guide was corrected since comes back as "updated".
  */
-export function buildPlan(map: HouseholdMap, today: string, actions = allActions(map), corrections: readonly Correction[] = getCorrections()): Plan {
+export function buildPlan(map: HouseholdMap, today: string, actions = allActions(map), corrections: readonly Correction[] = getCorrections(),
+  design: DesignChanges = DESIGN_CHANGES): Plan {
   const correctionFor = (action: Action, doneOn: string) =>
     action.link ? corrections.find((c) => c.page === pageOf(action.link!.href) && c.fixedOn > doneOn && c.fixedOn <= today) : undefined;
   // A withdrawn guide is flagged on every action that links to it, done or not, so nobody is sent to it.
@@ -440,10 +508,14 @@ export function buildPlan(map: HouseholdMap, today: string, actions = allActions
   const thisWeek = [...varied, ...ranked.filter((a) => !varied.includes(a))].slice(0, THIS_WEEK);
   const soon = addDays(today, 30);
   const comingUp = planned.filter((a) => a.status === "done" && a.reviewOn! <= soon).sort((a, b) => a.reviewOn!.localeCompare(b.reviewOn!));
+  // A question on the map (who someone checks with, their main account, how they get back in) leaves the plan once
+  // answered. With design.answeredCounts on it still counts, as done, so answering it moves the count on instead of
+  // taking one off the total. Off: the approved count, the plan's own steps.
+  const answered = design.answeredCounts ? answeredQuestions(map) : 0;
   return {
     actions: planned, thisWeek, comingUp,
-    done: planned.filter((a) => a.status === "done").length,
-    total: planned.length,
+    done: planned.filter((a) => a.status === "done").length + answered,
+    total: planned.length + answered,
   };
 }
 
@@ -460,6 +532,28 @@ export function checkInState(map: HouseholdMap, today: string): CheckInState {
   const last = map.checkIns.at(-1) ?? null;
   const dueOn = addDays(last ?? map.madeOn, CHECK_IN_DAYS);
   return { last, dueOn, due: dueOn <= today, count: map.checkIns.length };
+}
+
+/** Same month and day `years` later. 29 February becomes 28 February in a year without one. */
+export function anniversary(day: string, years: number): string {
+  const [y, m, d] = day.split("-").map(Number);
+  const last = new Date(Date.UTC(y + years, m, 0)).getUTCDate();
+  return `${String(y + years).padStart(4, "0")}-${String(m).padStart(2, "0")}-${String(Math.min(d, last)).padStart(2, "0")}`;
+}
+
+/** The yearly check-in can come this many days before the plan's anniversary, so a quarter that ends just short of it still counts. */
+export const YEARLY_LEAD_DAYS = 45;
+
+/**
+ * Is a check-in done on `day` the fuller, yearly one? True for the first check-in around each anniversary of the plan.
+ * Worked out from the dates the plan already keeps, so there is never a second date and every adult sees the same.
+ */
+export function yearlyCheckIn(map: Pick<HouseholdMap, "madeOn" | "checkIns">, day: string): boolean {
+  const from = (years: number) => addDays(anniversary(map.madeOn, years), -YEARLY_LEAD_DAYS);
+  let years = Math.max(0, Number(day.slice(0, 4)) - Number(map.madeOn.slice(0, 4)) + 1);
+  while (years > 0 && from(years) > day) years -= 1;
+  const last = map.checkIns.at(-1);
+  return years > 0 && (last === undefined || last < from(years));
 }
 
 export function bandsToConfirm(map: HouseholdMap, today: string): Person[] {

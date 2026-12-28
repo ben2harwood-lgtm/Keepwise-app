@@ -425,6 +425,10 @@
     display: flex; position: absolute; top: 100%; left: 0; right: 0;
     flex-direction: column; align-items: stretch; gap: 16px;
     padding: 20px; background: var(--paper); border: 1px solid var(--line);
+    /* The header stays at the top of the screen, so on a short screen (or a big zoom) the links scroll inside the
+       menu, down to the last one. 96px: the header and the gap above the menu. */
+    max-height: calc(100vh - 96px); max-height: calc(100dvh - 96px);
+    overflow-y: auto; overscroll-behavior: contain;
   }
   .site-menu .nav a:not(.button) { display: block; }
 }
@@ -452,6 +456,23 @@
   color: var(--text);
   font-size: 18px;
   line-height: 1.45;
+}
+.fp-urgent {
+  max-width: 640px;
+  margin: 14px 0 0;
+}
+.fp-urgent a {
+  display: block;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 2px solid var(--kw-color-urgent);
+  border-radius: 12px;
+  color: var(--text);
+  line-height: 1.45;
+}
+.fp-urgent a:focus-visible {
+  outline: 3px solid var(--kw-color-accent);
+  outline-offset: 2px;
 }
 .fp-section {
   border-top: 0;
@@ -519,6 +540,10 @@
 }
 .fp-option.is-selected {
   box-shadow: inset 0 0 0 1px var(--source-blue);
+}
+/* High contrast drops the tint and the shadow, so a chosen answer needs a border of its own. */
+@media (forced-colors: active) {
+  .fp-option.is-selected { border: 4px solid Highlight; }
 }
 .fp-nav {
   display: flex;
@@ -831,3 +856,22 @@ h1, h2, h3, h4 {
 [data-kw-store-only] { display: none; }
 .kw-store-app [data-kw-store-only] { display: block; }
 .kw-store-app [data-kw-buy] { display: none !important; }
+/* The store apps can't save the .html confirmation, so they get their own line (components/notices/ConfirmationGate.tsx). */
+html[data-app="1"] [data-kw-web-only],
+html:not([data-app="1"]) [data-kw-app-only] { display: none !important; }
+/* Saving and printing in the apps (brief A8): hidden unless the native bridge says it can (components/FileSupport). */
+html[data-app="1"]:not([data-files-save="1"]) [data-kw-save],
+html[data-app="1"]:not([data-files-print="1"]):not([data-files-pdf="1"]) [data-kw-print] { display: none !important; }
+/* A save that didn't happen in the apps (lib/files/output.ts announce): one status line above the tab bar. Empty until
+   a message arrives, so screen readers announce it; a tap clears it. */
+.kw-file-status {
+  position: fixed; left: 1rem; right: 1rem; bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); z-index: 60;
+  margin: 0 auto; max-width: 32rem; padding: 0.875rem 1rem; border-radius: 0.75rem;
+  background: var(--kw-color-text-strong); color: var(--kw-color-bg); font-size: 1rem; line-height: 1.4;
+}
+.kw-file-status:empty { padding: 0; background: none; pointer-events: none; }
+
+/* What the server made for one adult stays hidden until the browser check says they are still the one signed in
+   (components/household/AdultPage.tsx). Without scripts nothing would ever show it, and the page has just been made. */
+[data-kw-checking] [data-kw-adult], [data-kw-adult]:not([data-kw-sure]) { visibility: hidden; }
+@media (scripting: none) { [data-kw-checking] [data-kw-adult], [data-kw-adult]:not([data-kw-sure]) { visibility: visible; } }

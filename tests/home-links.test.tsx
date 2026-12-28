@@ -13,7 +13,7 @@ const links = (html: string) => [...html.matchAll(/href="(\/[^"#?]*)/g)].map((m)
 
 it("links straight from the emergency scam card to free first-hour help", () => {
   const html = renderToStaticMarkup(EmergencyPage());
-  const card = html.split("</article>").find((part) => part.includes("A scam, fraud, or money lost")) ?? "";
+  const card = html.split("</article>").find((part) => part.includes("<h3>A scam, fraud, or money lost</h3>")) ?? "";
   expect(card).toMatch(/href="\/first-hour"[^>]*>What to do in the first hour after a scam<\/a>/);
   expect(links(card)).toEqual(["/first-hour"]);
   expect(isFreeSitePath("/first-hour")).toBe(true);
@@ -29,7 +29,7 @@ describe("home links", () => {
     expect(hero.querySelector('a[href="/first-hour"]').text).not.toMatch(/lost phone|hacked account/i);
 
     for (const [slug, label, action] of [
-      ["tablets", /iPad.*Fire tablet/i, /Apple Account on an iPad.*child profile on a Fire/],
+      ["tablets", /iPad.*Fire tablet/i, /existing Child Account to your Family Sharing group.*On a Fire, use a separate child profile/],
       ["windows-pc", /Windows.*PC/i, /own sign-in.*personal Microsoft account/],
       ["hacked-account-or-lost-phone", /lost phone/i, /lock the phone.*Find My.*Find Hub/],
     ] as const) {

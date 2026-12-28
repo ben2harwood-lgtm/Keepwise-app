@@ -517,19 +517,25 @@ describe("before claiming full retention coverage (Astra, PR 76 round 7)", () =>
     } finally { await rows("select kws_set_access_days(null)"); }
   });
 
-  it("an abandoned sign-up (a sign-in account with no account row) is listed 24 months on and deleted under its own lock", async () => {
+  it("an abandoned sign-up (a sign-in account with no account row) is listed within 30 days and deleted under its own lock", async () => {
     const make = async (madeDaysAgo: number, signedInDaysAgo: number | null) => {
       const subject = randomUUID();
       await rows("insert into auth.users (id, email, created_at, last_sign_in_at) values ($1, $2, $3, $4)",
         [subject, `s-${subject}@example.test`, ago(madeDaysAgo), signedInDaysAgo === null ? null : ago(signedInDaysAgo)]);
       return subject;
     };
-    const old = await make(800, null); const recent = await make(100, null); const usedRecently = await make(900, 30);
+    const old = await make(31, null); const recent = await make(28, null); const usedRecently = await make(900, 29);
+    // Signed in once, but the account row was never made: not an unused sign-in, so 24 months (Astra R10 J01-7).
+    const usedLongAgo = await make(900, 100); const usedTwoYearsAgo = await make(900, 800);
+    const askedAgain = await make(100, null);
+    await rows("update auth.users set confirmation_sent_at = $2 where id = $1", [askedAgain, ago(5)]);
     const withAccount = await adult(900, 800);
     const signIns = async () => (await rows<{ auth_subject: string }>("select * from kws_lapsed_signins($1::timestamptz, 500)", [AT()])).map(r => r.auth_subject);
     const found = await signIns();
     expect(found).toContain(old);
     expect(found).not.toContain(recent); expect(found).not.toContain(usedRecently); expect(found).not.toContain(withAccount.subject);
+    expect(found).not.toContain(askedAgain); expect(found).not.toContain(usedLongAgo); expect(found).toContain(usedTwoYearsAgo);
+    await expect(stack.sql("select kws_erase_signin($1::uuid, $2::timestamptz)", [usedLongAgo, AT()])).rejects.toThrow(/not_lapsed/);
     await expect(stack.sql("select kws_erase_signin($1::uuid, $2::timestamptz)", [recent, AT()])).rejects.toThrow(/not_lapsed/);
     // The adult finished signing in after listing: an account row now exists, so nothing is deleted.
     await rows("insert into users (email, auth_subject) values ($1, $2)", [`s-${old}@example.test`, old]);
@@ -538,5 +544,198 @@ describe("before claiming full retention coverage (Astra, PR 76 round 7)", () =>
     await stack.sql("select kws_erase_signin($1::uuid, $2::timestamptz)", [old, AT()]);
     expect(await rows("select 1 from auth.users where id = $1", [old])).toHaveLength(0);
     expect(await rows("select 1 from auth.users where id = $1", [recent])).toHaveLength(1);
+    // All that are due go in one request, and nobody else does (Astra Q03 J01-8).
+    const [{ gone }] = await rows<{ gone: { found: number; erased: number; held: number; faults: number } }>("select kws_erase_lapsed_signins($1::timestamptz, 500) as gone", [AT()]);
+    expect(gone.erased).toBeGreaterThan(0); expect(gone).toMatchObject({ found: gone.erased, held: 0, faults: 0 });
+    expect(await signIns()).toEqual([]);
+    for (const kept of [recent, askedAgain, usedLongAgo, usedRecently, withAccount.subject]) expect(await rows("select 1 from auth.users where id = $1", [kept])).toHaveLength(1);
+    await expect(rows("select kws_erase_lapsed_signins(now() + interval '1 day')")).rejects.toThrow(/cutoff_not_allowed/);
+  });
+
+  it("a sign-in somebody else has locked is a fault at once and goes next time, never a wait that undoes the rest (Astra Q15 J01-10)", async () => {
+    const make = async () => (await rows<{ id: string }>("insert into auth.users (email, created_at) values ($1, $2) returning id", [`l-${randomUUID()}@example.test`, ago(40)]))[0].id;
+    const locked = await make(), refused = await make(), free = await make();
+    const run = async () => (await rows<{ gone: object }>("select kws_erase_lapsed_signins($1::timestamptz, 500) as gone", [AT()]))[0].gone;
+    const other = await stack.connect();
+    try {
+      await other.query("begin"); await other.query("select 1 from auth.users where id = $1 for update", [locked]);
+      // Any other refusal from the database is a fault too: only not_lapsed is expected.
+      await rows(`create function test_refuse() returns trigger language plpgsql as $$ begin
+        if old.id = '${refused}' then raise exception 'something_else'; end if; return old; end $$`);
+      await rows("create trigger test_refuse before delete on auth.users for each row execute function test_refuse()");
+      expect(await run()).toEqual({ found: 3, erased: 1, held: 0, faults: 2 });
+      expect(await rows("select 1 from auth.users where id = $1", [free])).toHaveLength(0);
+    } finally {
+      await other.query("rollback"); await other.end();
+      await rows("drop trigger if exists test_refuse on auth.users"); await rows("drop function if exists test_refuse()");
+    }
+    expect(await run()).toEqual({ found: 2, erased: 2, held: 0, faults: 0 });
+  });
+
+  it("goes on from the last sign-in tried, so ones that can't be deleted never use up every page (Astra roll-44 Q05 J01-15)", async () => {
+    await rows(`insert into auth.users (email, created_at) select 'page-' || n || '@example.test', now() - interval '60 days' + n * interval '1 minute' from generate_series(1, 5) n`);
+    const page = async () => (await rows<{ gone: object }>("select kws_erase_lapsed_signins($1::timestamptz, 2) as gone", [AT()]))[0].gone;
+    const left = async () => (await rows<{ email: string }>("select email from auth.users where email like 'page-%' order by 1")).map(r => r.email[5]);
+    const other = await stack.connect();
+    try {
+      await other.query("begin"); await other.query("select 1 from auth.users where email in ('page-1@example.test', 'page-2@example.test') for update");
+      expect(await page()).toEqual({ found: 2, erased: 0, held: 0, faults: 2 });
+      expect(await page()).toEqual({ found: 2, erased: 2, held: 0, faults: 0 });
+      expect(await page()).toEqual({ found: 1, erased: 1, held: 0, faults: 0 }); expect(await left()).toEqual(["1", "2"]);
+      expect(await rows("select signin_tried_due, signin_tried from kws_settings")).toEqual([{ signin_tried_due: null, signin_tried: null }]);
+    } finally { await other.query("rollback"); await other.end(); }
+    await page(); expect(await left()).toEqual([]);
+    expect(await page()).toEqual({ found: 0, erased: 0, held: 0, faults: 0 });
+  });
+
+  it("takes accounts about to pass the two-day limit first, in turns of their own (Astra roll-44 Q05 J01-8)", async () => {
+    const made: string[] = [];
+    // Due this many hours ago, as an account with no membership is: 24 months after it was made.
+    for (const hours of [60, 40, 30, 20]) {
+      const one = await adult(900, null); made.push(one.id);
+      await rows("update users set created_at = (now() - $2::interval) - interval '24 months' where id = $1", [one.id, `${hours} hours`]);
+      await rows("update auth.users set created_at = (now() - $2::interval) - interval '24 months' where id = $1", [one.subject, `${hours} hours`]);
+    }
+    const work = async () => (await rows<{ work: { accounts: { user_id: string; due: string; urgent: boolean }[] } }>("select kws_retention_work($1::timestamptz, $2::timestamptz, null) as work", [AT(), ago(2)]))[0].work.accounts.filter(a => made.includes(a.user_id));
+    const order = async () => (await work()).map(a => made.indexOf(a.user_id));
+    const all = await work(); expect(all.map(a => a.urgent)).toEqual([true, true, false, false]);
+    const keep = (i: number) => rows("select kws_keep_retention_place(null, null, $1, $2, $3)", [all[i].due, all[i].user_id, all[i].urgent]);
+    try {
+      await keep(2); expect(await order()).toEqual([0, 1, 3, 2]); // a place among the others never sends an urgent one to the back
+      await keep(0); expect(await order()).toEqual([1, 0, 2, 3]);
+    } finally { await rows("select kws_keep_retention_place(null, null, null, null, null)"); await rows("delete from users where id = any($1)", [made]); await rows("delete from auth.users a where a.email like 'c-%' and not exists (select 1 from users u where u.auth_subject = a.id) and a.created_at < now() - interval '700 days'"); }
+  });
+
+  it("stores the address's entry on Resend's list in the same step as the deletion, and nothing about whose it was", async () => {
+    const who = await adult(900, 800), stays = await adult(900, 5);
+    const erase = (subject: string, at: string | null, entry: string) => rows("select kwe_erase_noted($1, $2, $3, '[]', $4)", [subject, digest(), at, entry]);
+    const waiting = async () => (await rows<{ entry: string }>("select * from kwe_suppression_removals order by 1")).map(r => ({ ...r, noted_on: undefined }));
+    await expect(erase(stays.subject, AT(), "entry-stays")).rejects.toThrow(/not_lapsed/); expect(await waiting()).toEqual([]);
+    await erase(who.subject, AT(), "entry-lapsed"); await erase(stays.subject, null, "entry-own");
+    expect(await waiting()).toEqual([{ entry: "entry-lapsed" }, { entry: "entry-own" }]);
+    const [{ work }] = await rows<{ work: { suppressed: string[] } }>("select kws_retention_work($1::timestamptz, $2::timestamptz, 0) as work", [AT(), ago(2)]);
+    expect(work.suppressed.sort()).toEqual(["entry-lapsed", "entry-own"]);
+    await rows(`select kwe_suppressions_removed('["entry-lapsed", "entry-own"]')`); expect(await waiting()).toEqual([]);
+    for (const fn of ["kwe_erase_noted(uuid,text,timestamptz,jsonb,text)", "kwe_suppressions_removed(jsonb)"]) for (const [role, ok] of [["anon", false], ["authenticated", false], ["service_role", true]] as const)
+      expect(await rows("select has_function_privilege($1, $2, 'execute') as ok", [role, fn])).toEqual([{ ok }]);
+    await rows("delete from kwe_erasure_jobs where subject is not null");
+  });
+
+  it("lists the work past a thousand accounts, carrying on after the last one tried (Astra Q15 J01-8)", async () => {
+    type Work = { pending: number; jobs: { receipt_hash: string; created_at: string }[]; found: number; overdue: number; signins: number;
+      accounts: { user_id: string; due: string; urgent: boolean; checkouts: number }[] };
+    const work = async (most: number | null) => (await rows<{ work: Work }>("select kws_retention_work($1::timestamptz, $2::timestamptz, $3) as work", [AT(), ago(2), most]))[0].work;
+    const keep = (job: Work["jobs"][number] | null, account: Work["accounts"][number] | null) => rows("select kws_keep_retention_place($1, $2, $3, $4, $5)",
+      [job?.created_at ?? null, job?.receipt_hash ?? null, account?.due ?? null, account?.user_id ?? null, account?.urgent ?? null]);
+    const before = await work(null);
+    await rows(`with made as (insert into auth.users (email, created_at) select 'many-' || n || '@example.test', now() - interval '900 days' + n * interval '1 second'
+        from generate_series(1, 1010) n returning id, email, created_at)
+      insert into users (email, auth_subject, created_at) select email, id, created_at from made`);
+    try {
+      const all = await work(null);
+      expect(all.found).toBe(before.found + 1010); expect(all.overdue).toBe(before.overdue + 1010);
+      expect(all.signins).toBe(before.signins);
+      // The same accounts, in the same order, as the listing the erasure's own check follows.
+      expect(all.accounts.slice(0, 500).map(a => a.user_id)).toEqual(await listed());
+      const ids = all.accounts.map(a => a.user_id);
+      expect((await work(5)).accounts.map(a => a.user_id)).toEqual(ids.slice(0, 5));
+      await keep(null, all.accounts[1001]);
+      expect((await work(5)).accounts.map(a => a.user_id)).toEqual(ids.slice(1002, 1007));
+      // The end of the list, then its start again. The place outlives the account it names.
+      await keep(null, all.accounts.at(-3)!);
+      await rows("delete from users where id = $1", [ids.at(-3)]);
+      expect((await work(5)).accounts.map(a => a.user_id)).toEqual([...ids.slice(-2), ...ids.slice(0, 3)]);
+
+      // Deletions left to finish keep a place of their own. Every run writes both, and none left clears its place, so an
+      // id never outlives its work (Astra roll-44 Q05 J01-14).
+      for (let i = 0; i < 4; i += 1) await rows("insert into kwe_erasure_jobs(receipt_hash, subject) values ($1, $2)", [digest(), randomUUID()]);
+      const jobs = await work(null);
+      expect(jobs.pending).toBe(before.pending + 4);
+      const hashes = jobs.jobs.map(j => j.receipt_hash);
+      await keep(jobs.jobs.at(-2)!, all.accounts.at(-3)!);
+      const next = await work(3);
+      expect(next.jobs.map(j => j.receipt_hash)).toEqual([hashes.at(-1), hashes[0], hashes[1]]);
+      expect(next.accounts[0].user_id).toBe(ids.at(-2));
+      await keep(null, null);
+      expect(await rows("select job_tried_at, job_tried, account_tried_due, account_tried, account_tried_urgent from kws_settings"))
+        .toEqual([{ job_tried_at: null, job_tried: null, account_tried_due: null, account_tried: null, account_tried_urgent: null }]);
+      expect((await work(1)).accounts[0].user_id).toBe(ids[0]);
+
+      const one = all.accounts.find(a => a.user_id === ids.at(-1))!;
+      expect(one.checkouts).toBe(0);
+      await rows(`insert into billing_intents(user_id, auth_subject, tier, plan, price_id, amount_pence, period_start, period_end, session_id)
+        select id, auth_subject, 'system', 'family-year', 'price_madeup', 9900, now(), now() + interval '1 year', $2 from users where id = $1`, [one.user_id, id("cs_test")]);
+      expect((await work(null)).accounts.find(a => a.user_id === one.user_id)?.checkouts).toBe(1);
+      await expect(rows("select kws_retention_work(now() + interval '1 day', now())")).rejects.toThrow(/cutoff_not_allowed/);
+      for (const fn of ["kws_retention_work(timestamptz,timestamptz,integer)", "kws_keep_retention_place(timestamptz,text,timestamptz,uuid,boolean)"]) {
+        for (const [role, ok] of [["anon", false], ["authenticated", false], ["service_role", true]] as const) {
+          expect(await rows("select has_function_privilege($1, $2, 'execute') as ok", [role, fn])).toEqual([{ ok }]);
+        }
+      }
+    } finally {
+      await rows("delete from billing_intents where user_id in (select id from users where email like 'many-%')");
+      await rows("delete from users where email like 'many-%'"); await rows("delete from auth.users where email like 'many-%'");
+      await rows("delete from kwe_erasure_jobs where subject is not null");
+    }
+  });
+
+  it("remembers when a deletion run last finished", async () => {
+    await rows("select kws_set_access_days(null)");
+    await rows("select kws_note_retention_run()");
+    const [{ ran }] = await rows<{ ran: Date }>("select kws_last_retention_run() as ran");
+    expect(Math.abs(Date.now() - new Date(ran).getTime())).toBeLessThan(60_000);
+  });
+
+  it("one locked household keeps its own free-year record and is a fault, and the rest are still cleared (Astra roll-44 Q05 J01-13)", async () => {
+    const old = async () => {
+      const who = await adult(1300, 5);
+      const [g] = await rows<{ id: string }>("insert into kw_founding_grants(recipient_id, redeemed_at, ends_at) values ($1, $2, $3) returning id", [who.id, ago(1200), ago(800)]);
+      return { ...who, grant: g.id };
+    };
+    const locked = await old(), free = await old(); const other = await stack.connect();
+    const clear = async () => (await rows<{ done: object }>("select kws_clear_short_records($1::timestamptz) as done", [AT()]))[0].done;
+    const kept = async () => (await rows<{ id: string }>("select id from kw_founding_grants where id = any($1)", [[locked.grant, free.grant]])).map(r => r.id);
+    try {
+      await other.query("begin"); await other.query("select pg_advisory_xact_lock(kws_cover_lock_key($1))", [locked.id]);
+      expect(await clear()).toMatchObject({ grants: 1, faults: 1 }); expect(await kept()).toEqual([locked.grant]);
+    } finally { await other.query("rollback"); await other.end(); }
+    expect(await clear()).toMatchObject({ grants: 1, faults: 0 }); expect(await kept()).toEqual([]);
+  });
+
+  it("clears finished receipts, unused codes and old free-year records on time, and nothing else", async () => {
+    const hash = () => randomUUID().replace(/-/g, "") + randomUUID().replace(/-/g, "");
+    const [unfinished, fresh, finished] = [hash(), hash(), hash()];
+    for (const one of [unfinished, fresh, finished]) await rows("insert into kwe_erasure_jobs(receipt_hash, subject) values ($1, $2)", [one, randomUUID()]);
+    await rows("update kwe_erasure_jobs set subject = null, finished_at = $2 where receipt_hash = $1", [finished, ago(2)]);
+    await rows("update kwe_erasure_jobs set subject = null where receipt_hash = $1", [fresh]);
+    const grant = async (columns: string, values: unknown[]) => (await rows<{ id: string }>(
+      `insert into kw_founding_grants(${columns}) values (${values.map((_, i) => `$${i + 1}`).join(", ")}) returning id`, values))[0].id;
+    const unused = await grant("code_hash, expires_at", [hash(), ago(31)]);
+    const waiting = await grant("code_hash, expires_at", [hash(), ago(29)]);
+    const unlinked = await grant("redeemed_at, ends_at", [ago(1200), ago(800)]);
+    const recentlyEnded = await grant("redeemed_at, ends_at", [ago(400), ago(35)]);
+    // Astra R10 J01-6: an account still in use never keeps its invitation past 24 months.
+    const linked = await grant("recipient_id, redeemed_at, ends_at", [(await adult(1300, 5)).id, ago(1200), ago(800)]);
+    // Two days early, so a late run keeps the promise. The account and the household it covered lose no time by it.
+    const recipient = await adult(1300, 1100), partner = await adult(1300, 1100);
+    await household(recipient.id, partner.id);
+    const [{ ends }] = await rows<{ ends: Date }>("select now() - interval '24 months' + interval '1 day' as ends");
+    const nearly = await grant("recipient_id, redeemed_at, ends_at", [recipient.id, ago(1100), ends]);
+    const due = [await dueOf(recipient.id), await dueOf(partner.id)];
+    expect(due.every(day => later(day, 0))).toBe(true);
+    const [{ done }] = await rows<{ done: Record<string, number> }>("select kws_clear_short_records($1::timestamptz) as done", [AT()]);
+    expect(done).toEqual({ receipts: 1, codes: 1, grants: 3, faults: 0 });
+    expect([await dueOf(recipient.id), await dueOf(partner.id)]).toEqual(due);
+    expect(await listed()).not.toContain(recipient.id);
+    const receipts = (await rows<{ receipt_hash: string }>("select receipt_hash from kwe_erasure_jobs")).map(r => r.receipt_hash);
+    expect(receipts).toContain(unfinished); expect(receipts).toContain(fresh); expect(receipts).not.toContain(finished);
+    const grants = (await rows<{ id: string }>("select id from kw_founding_grants")).map(r => r.id);
+    for (const kept of [waiting, recentlyEnded]) expect(grants).toContain(kept);
+    for (const gone of [unused, unlinked, linked, nearly]) expect(grants).not.toContain(gone);
+    await expect(rows("select kws_clear_short_records(now() + interval '1 day')")).rejects.toThrow(/cutoff_not_allowed/);
+    for (const role of ["anon", "authenticated"]) {
+      const [r] = await rows<{ ok: boolean }>("select has_function_privilege($1, 'kws_clear_short_records(timestamptz)', 'execute') as ok", [role]);
+      expect(r.ok).toBe(false);
+    }
   });
 });

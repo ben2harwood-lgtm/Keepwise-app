@@ -6,6 +6,8 @@ export function visibleText(text) {
   return text
     // Link URLs may contain balanced parentheses (two levels deep), and a title in "double", 'single' or (round) quotes.
     .replace(/!?\[([^\]]*)\]\((?:[^()\s]|\((?:[^()\s]|\([^()\s]*\))*\))*(?:\s+(?:"[^"]*"|'[^']*'|\([^()]*\)))?\)/g, "$1")
+    // <Tel n="999" /> shows its number.
+    .replace(/<Tel\s+n="([^"]*)"\s*\/>/g, "$1")
     // Inline tags add nothing to the visible text; block tags and breaks separate words.
     .replace(/<\/?(?:a|abbr|b|code|em|i|kbd|mark|q|s|small|span|strong|sub|sup|u)\b[^>]*>/gi, "")
     .replace(/<\/?[A-Za-z][^>]*>/g, " ")

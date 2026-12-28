@@ -679,6 +679,8 @@ Parent tool: Parental Controls, https://en.help.roblox.com/hc/en-us/articles/304
 (content, chat, spending, screen time, friends; by linking a parent account or using Parent mode on the child's device;
 from 13 the child takes over screen time and blocking, and spending limits end).
 Limit: The terms are worldwide; they give no separate UK age.
+Checked again 2026-12-27: Roblox has its own terms for the UK, the EEA and Switzerland, effective 1 November 2026, with
+the same age: https://en.help.roblox.com/hc/en-us/articles/52986395990932-Roblox-Terms-of-Use-for-the-European-Economic-Area-the-United-Kingdom-and-Switzerland
 Status: CONFIRMED
 
 **C5. Minecraft**
@@ -863,3 +865,68 @@ Statements
 16. Three places where Apple's own pages disagree and I could not tell which is right: whether redeeming a code
     triggers an Ask to Buy request; the exact Ask to Buy menu route (two versions printed); and whether, with Family
     Sharing, the Screen Time passcode may be set on the child's phone (two support articles say no, the guide implies yes).
+
+## Checked again after the outside check, 27 December 2026
+
+The outside check (B08, 26 Dec 2026) named these. Each page below was read again before the words in lib/first-phone/facts.ts changed.
+
+- **A9, A14.** iPhones, iPads and computers other than Googlebooks or Chromebooks can't be supervised. https://support.google.com/families/answer/7101025?hl=en-GB
+- **A11.** The UK App Store says Family Link needs iOS 17.0 or later. Google's getting-started page still says iOS 16 or later. https://apps.apple.com/gb/app/google-family-link/id1150085200
+- **A10.** The location page gives its own iPhone and iPad path. https://support.google.com/families/answer/7103413?hl=en-GB
+- **A22, B1-Android.** Adding supervision to an account a child under 13 already has deletes their YouTube videos, chats, comments, posts and playlists, and films bought or rented there. https://support.google.com/youtubekids/answer/7124142?hl=en-GB
+- **A23.** The create-an-account page now agrees with the others: from 13 until 18, a child needs a parent's approval to stop supervision. https://support.google.com/families/answer/7103338?hl=en-GB
+- **B2-Android, B4-Android.** Daily limit is under Digital Wellbeing on Android 8.1 and later, and under Google > All services on older software. Calls work on a locked phone only if it has a calling plan. https://support.google.com/families/answer/7103340?hl=en-GB
+- **B5-Android.** A blocked site gives two choices, in person or in a message. Only a message reaches Family Link. https://support.google.com/families/answer/7087030?hl=en-GB
+- **B6-Android.** Emergency services are not affected. Family emergency contacts have to be added as approved contacts. An approved contact can add someone else to a call. Requests can be reviewed by email. https://support.google.com/families/answer/15843584?hl=en-GB
+- **B7-Android.** Arrive and leave alerts are off unless location accuracy is on. https://support.google.com/families/answer/7103413?hl=en-GB
+
+## The step lists checked again after the outside check, 27 December 2026
+
+The outside check (B17 for iPhone, B18 for Android, 26 Dec 2026) named these. Each page was read again on 27 December 2026 before the steps in lib/first-phone/facts.ts changed.
+
+- **A5, A19.** The birthday can be checked and corrected at account.apple.com > Personal Information > Birthday. https://support.apple.com/en-gb/102473 An account that is the organiser or a parent/guardian can't be converted to a Child Account, and it may have to join a family group. https://support.apple.com/en-gb/124146
+- **A17.** The four PASS cards Apple takes are CitizenCard, My ID Card, TOTUM and Young Scot. https://support.apple.com/en-gb/126788 A selfie needs version 27.2 or later. https://support.apple.com/en-gb/149095
+- **B1-iPhone.** A child with an account is added with Invite Others. An adult can be set as a parent/guardian. https://support.apple.com/en-gb/108380 Until every device is updated, parents manage the controls on the child's device. https://support.apple.com/en-gb/guide/child-safety/jrzvk3ml3unm/web The child can see their settings at Settings > Family > their name. https://support.apple.com/en-gb/119854
+- **B2-iPhone.** Guided set-up makes the passcode, so the menu can read Change Screen Time Passcode. https://support.apple.com/en-gb/guide/child-safety/ty3v2rlzjie5/web Passcode notifications can be turned off and need 18.5 on both devices. https://support.apple.com/en-gb/guide/iphone/iph272b4c4bd/26/ios/26 Each item under Allow Changes to Settings has to be allowed or blocked. https://support.apple.com/en-gb/guide/child-safety/nzglr8yl0hwv/web
+- **B3-iPhone.** Ask to Buy is not available for payments outside Apple's In-App Purchase. https://support.apple.com/en-gb/118126 On iOS 26 the route is Settings > Family > [child's name] > Ask To Buy > Turn on Ask to Buy. https://support.apple.com/en-gb/guide/iphone/iph00ba7d632/26/ios/26
+- **B4-iPhone.** Without Block at Downtime a child gets a reminder but can carry on. https://support.apple.com/en-gb/guide/iphone/iphb0c7313c9/26/ios/26 If Messages is not always allowed, a child may not be able to message emergency numbers in Downtime. https://support.apple.com/en-gb/guide/iphone/ipha200da319/26/ios/26
+- **B5-iPhone.** Some wellbeing and safety sites open without asking. https://support.apple.com/en-gb/guide/child-safety/jymj24zqwaek/web The iOS 26 route to Web Content. https://support.apple.com/en-gb/guide/iphone/iph3ff83f3b1/26/ios/26 Siri's web answers have their own switch. https://support.apple.com/en-gb/guide/child-safety/k4n88xwnliel/27/web/1.0
+- **B5-iPhone (search).** On an iPhone the YouTube and Google Search account settings still apply. App limits, Chrome filtering and screen time do not. https://families.google/familylink/faq/ and https://support.google.com/families/answer/9037996?hl=en-GB
+- **B6-iPhone.** Hiding messages from new people is described for Contacts Only with Manage Contacts on. https://support.apple.com/en-gb/149088 Gore and violence detection needs version 27 and does not cover live FaceTime calls. https://support.apple.com/en-gb/105069 (149088 can be read as saying it does. The detailed page is followed.)
+- **B7-iPhone.** Setting up family location shares the organiser's location. https://support.apple.com/en-gb/105107 A child's automatic sharing goes to parents and guardians, including any added later. https://support.apple.com/en-gb/guide/iphone/iph6231f621a/ios Find My must have been on before the phone was lost, and erasing can't be undone. https://support.apple.com/en-gb/101593
+- **A24.** 14 days, then the account is disabled and its information deleted after 30 days. Some work or school accounts are disabled at once. https://support.google.com/accounts/answer/1333913?hl=en-GB Changing a birthday can change access and may need an age check. https://support.google.com/accounts/answer/27442?hl=en-GB
+- **B1-Android.** Adding supervision to an under-13's existing account also deletes Maps contributions and location history, cancels Play subscriptions and closes the payments profile. https://support.google.com/families/answer/9468477?hl=en-GB Consent for an under-13's existing account comes first. https://support.google.com/families/answer/9055704?hl=en-GB
+- **B2-Android.** On supervised phones with Android 17, adding users, changing the date and time and resetting need the parental controls PIN. A forgotten PIN with no recovery account means a factory reset. https://support.google.com/android/answer/16766047?hl=en-GB
+- **B3-Android.** Paid content is approved with the parent's password on the child's phone. Only Google Play billing is covered. https://support.google.com/families/answer/7039872?hl=en-GB&co=GENIE.Platform%3DAndroid
+- **B4-Android.** Unlimited apps must also be turned on under Allowed Apps in the weekly schedule. https://support.google.com/families/answer/15938652?hl=en-GB
+- **B5-Android.** The Play setting is the highest rating the parent wants to allow. Books only has an explicit-content filter. https://support.google.com/families/answer/1075738?hl=en-GB Blur still shows explicit text and links. https://support.google.com/websearch/answer/510?hl=en-GB Google says Search settings are changing. https://support.google.com/families/answer/7086922?hl=en-GB Blocking takes about five minutes, and some apps can't be blocked. https://support.google.com/families/answer/7103028?hl=en-GB
+- **B6-Android.** Limited groups can include people who are not approved. Approving a group chat approves each number in it. Changing the default communication app can stop the limits. https://support.google.com/families/answer/15843584?hl=en-GB
+- **B7-Android.** If Set up location is missing, turn on Location sharing for the child. Location Accuracy is set per device. https://support.google.com/families/answer/7103413?hl=en-GB Only parents does not undo permissions already given. https://support.google.com/families/answer/10436839?hl=en-GB
+- **Household habit.** London Fire Brigade says: "Don't leave mobile phones, tablets or e-cigarettes charging overnight." Not linked from the step, because step links go to the phone's maker only. https://www.london-fire.gov.uk/safety/the-home/bedtime-checks/
+### Pairings and apps (outside check B16, 26 Dec 2026)
+
+Each page was read again on 27 December 2026 before the pairings and apps in lib/first-phone/facts.ts changed. Some were read
+as a stored copy a few days or weeks old.
+
+- **A2, A7.** Apple's UK child safety page answers a parent with no Apple device: they can still create a Child Account directly on the child's device, and should set a Screen Time passcode. Connect to Family still uses a parent's device in Apple's steps. https://www.apple.com/uk/child-safety/ ; https://support.apple.com/en-gb/102617
+- **A1.** Parents can't read messages or listen to conversations. https://support.apple.com/en-gb/119854 . Contact limits cover Messages, FaceTime and Phone, and the child approves contact management. https://support.apple.com/en-gb/149088 . Always Allowed apps and people stay available after a Time Allowance is used up. https://support.apple.com/en-gb/guide/child-safety/j103x81xtz4g/web . Upgrade steps: https://support.apple.com/en-gb/guide/child-safety/jrzvk3ml3unm/web
+- **A3.** With Family Sharing, the passcode is reset on the parent's own device. https://support.apple.com/en-gb/102677
+- **A5.** Changing a birthday to under 13 needs the family group and the organiser's approval. https://support.apple.com/en-gb/102473 . Without location sharing, the family can't see where a device is. https://support.apple.com/en-gb/105107
+- **A6.** Updates, the child's own earlier purchases and codes make no request. The approving adult must be in the child's contacts. https://support.apple.com/en-gb/105055 . Ask to Browse covers Safari and other supported browsers. https://support.apple.com/en-gb/127512
+- **A10.** Approvals cover Google Play billing only, not updates, earlier downloads or Family Library items. https://support.google.com/families/answer/7039872?hl=en-GB&co=GENIE.Platform%3DiOS
+- **A14.** Other user profiles aren't supervised. https://support.google.com/families/answer/7158477?hl=en-GB . Apps the phone needs can't be blocked. https://support.google.com/families/answer/7103028?hl=en-GB . Location can be missing when the phone is off, offline or not used lately. https://support.google.com/families/answer/7103413?hl=en-GB . Limits are per device, and calls can still be answered. https://support.google.com/families/answer/7103340?hl=en-GB
+- **A15.** A password reset signs the child out, stops supervision until they sign in, and turns off 2-Step Verification. https://support.google.com/families/answer/7103262?hl=en-GB
+- **A16.** Needs the latest version of Android 17 or later. The recovery email can be verified under Manage your PIN. Web filters: Google app, Chrome and Android System WebView, recent versions. https://support.google.com/android/answer/16766047?hl=en-GB
+- **C1.** The parent reviews requests from unknown contacts. https://www.whatsapp.com/parentalcontrols . The help page (faq.whatsapp.com/899820539143195) could not be opened, so its list of missing features was taken out.
+- **C3.** Maths question or custom passcode; Family Centre in YouTube; Family Link. https://support.google.com/youtubekids/answer/6172308?hl=en-GB
+- **C4.** No spending limit by default; gift cards and some consoles are outside it; Parent mode gives no spending alerts. https://en.help.roblox.com/hc/en-us/articles/30428310121620-Parental-Controls-Overview
+- **C5.** PEGI 7. https://www.minecraft.net/en-us/article/parents--guide-minecraft . No parental controls on modified versions or versions before 1.16.4. https://www.minecraft.net/en-us/article/parental-controls
+- **C6.** Cabined Accounts end when the parent finishes set-up or the player reaches the age. Gift cards still work. https://safety.epicgames.com/cabined-accounts . Under-13s: 100 dollars a day on Epic payments, PIN can override, consoles and in-game currency excluded. https://www.epicgames.com/help/c-45487929/c-43755296/a21768978?lang=en-US . The Fortnite ratings page (pegi.info/node/81) could not be opened.
+- **C7.** Snap stops the service and locks or deletes the account once it knows. https://www.snap.com/terms . Family Centre needs the teen to accept, and location is asked for separately. https://parents.snapchat.com/family-center
+- **C9.** No under-18 can leave the 13+ content setting without a parent's permission. https://about.fb.com/news/2026/04/instagram-expands-teen-accounts-inspired-by-13-content-ratings/
+- **C10.** The terms no longer link a country list. https://discord.com/terms . Family Center: the teen accepts, last 7 days, no message contents. https://support.discord.com/hc/en-us/articles/14155043715735-Family-Center-for-Parents-and-Guardians
+- **C11.** Under-18s ask a parent to read the terms with them. https://openai.com/en-GB/policies/eu-terms-of-use/ . The parent is told if the teen unlinks, and may be contacted about acute distress. https://openai.com/index/introducing-parental-controls/
+- **C12.** Not available for supervised accounts in the UK. https://support.google.com/families/answer/16109150?hl=en-GB . Some features work without signing in. https://support.google.com/gemini/answer/13275745?hl=en-GB
+- **C13.** Covers personal Microsoft accounts only, not work, school or Microsoft 365. https://support.microsoft.com/en-gb/privacy/microsoft-copilot/young-people
+- **Age 16.** Regulations laid 8 December 2026: age 16 for some social media from 26 May 2027. YouTube, Instagram, Snapchat, TikTok and Discord are among those the government expects. Ofcom's final list is due in May. https://www.gov.uk/government/news/childhood-first-government-raises-social-media-age-to-16-from-may-2027
+- **Childline.** 0800 1111, free, day and night. https://www.childline.org.uk/get-support/contacting-childline/

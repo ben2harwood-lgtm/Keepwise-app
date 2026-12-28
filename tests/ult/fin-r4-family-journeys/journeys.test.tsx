@@ -1,6 +1,8 @@
 import React from "react";
 import ts from "typescript";
+import { NextRequest } from "next/server";
 import { shouldServe } from "../../../lib/launch";
+import { middleware } from "../../../middleware";
 import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync, existsSync } from "node:fs";
 import { it, expect, vi, beforeEach } from "vitest";
@@ -38,7 +40,7 @@ it("renders every numbered concern, fixed keyboard-operable choices, return link
     expect(row.choices.length).toBeGreaterThanOrEqual(2);
     for (const choice of row.choices) {
       expect(html).toContain(choiceDestination(choice, false).next);
-      expect(choice.href).toMatch(/^(\/(library|emergency)|https:\/\/)/);
+      expect(choice.href).toMatch(/^(\/(library|emergency|guides\/hacked-account-or-lost-phone)|https:\/\/)/);
     }
   }
   expect(html).toContain('id="top"');
@@ -50,7 +52,7 @@ it("renders every numbered concern, fixed keyboard-operable choices, return link
 it("uses actual registered availability and a usable fallback for every unavailable tool", async () => {
   const unavailable = renderToStaticMarkup(await FamilyWorriesPage());
   expect(unavailable).not.toContain('href="/library/x/');
-  expect(unavailable).toContain("extra practice tool is unavailable");
+  expect(unavailable).not.toContain("extra practice tool is unavailable");
   for (const row of journeys.filter((row) => row.capability)) {
     expect(mocks.capability).toHaveBeenCalledWith(row.capability!.slug, false);
     expect(row.choices.some((choice) => choice.href === "/emergency" || choice.action.length > 0)).toBe(true);
@@ -61,6 +63,41 @@ it("uses actual registered availability and a usable fallback for every unavaila
   expect(preview).toContain('href="/library/x/ai-companion-boundaries"');
   expect(preview).not.toContain('href="/library/x/situation-help"');
   expect(mocks.capability).toHaveBeenCalledWith("ai-companion-boundaries", true);
+});
+
+it("never links Help by situation, even with every capability open: its worries go to pages with the steps", async () => {
+  vi.stubEnv("LAUNCH_ALL", "1");
+  mocks.capability.mockReturnValue({ manifest: {}, Screen: () => null });
+  const html = renderToStaticMarkup(await FamilyWorriesPage());
+  expect(html).not.toContain("situation-help");
+  expect(journeys.some((row) => row.capability?.slug === "situation-help")).toBe(false);
+  // Worry 8 goes to Find official help; worry 17 to the free lost phone and hacked account guide (worry answers).
+  for (const [id, href] of [[8, "/emergency"], [17, "/guides/hacked-account-or-lost-phone"]] as const) {
+    const section = html.slice(html.indexOf(`id="worry-${id}"`), html.indexOf(`id="worry-${id + 1}"`));
+    expect(section).toContain(`href="${href}"`);
+    expect(section).not.toContain("extra practice tool is unavailable");
+  }
+});
+
+it("keeps Help by situation closed in every release, and sends money, lost phone and locked account worries to a page that has the steps", async () => {
+  for (const release of ["r0", "r0m", "r1"]) {
+    vi.stubEnv("KEEPWISE_RELEASE", release);
+    expect(shouldServe("/library/x/situation-help", undefined), release).toBe(false);
+    expect((await middleware(new NextRequest("https://example.invalid/library/x/situation-help"))).status, release).toBe(404);
+  }
+  // Even where every built tool is on, this page never links to it.
+  vi.stubEnv("LAUNCH_ALL", "1");
+  mocks.capability.mockImplementation((slug) => ({ manifest: { slug }, Screen: () => null }));
+  expect(renderToStaticMarkup(await FamilyWorriesPage())).not.toContain("situation-help");
+  const routed = journeys.flatMap((row) => row.choices).filter((choice) => choice.routeGroup);
+  expect(routed.map((choice) => choice.routeGroup)).toEqual(["money", "money", "device", "account"]);
+  const guide = "/guides/hacked-account-or-lost-phone";
+  for (const preview of [true, false]) expect(routed.map((choice) => choiceDestination(choice, preview).href)).toEqual(["/emergency", "/emergency", guide, guide]);
+  for (const release of ["r0", "r0m", "r1"]) {
+    vi.stubEnv("KEEPWISE_RELEASE", release);
+    expect(shouldServe(guide, undefined), release).toBe(true);
+  }
+  expect(JSON.stringify(journeys)).not.toMatch(/navigator/i);
 });
 
 it("serves ordinary entitled navigation separately from preview-only features and legacy guides", async () => {
@@ -106,6 +143,7 @@ it("resolves indexes, details and ordinary destinations without mistaking an ind
     const url = new URL(href, "https://example.invalid");
     const [, , category, slug] = url.pathname.split("/");
     if (url.pathname === "/library" || url.pathname === "/emergency" || url.pathname === "/library/platforms") return existsSync(`app${url.pathname}/page.tsx`);
+    if (url.pathname.startsWith("/guides/")) return existsSync(`content${url.pathname}.mdx`);
     if (category === "playbooks" || category === "platforms") return !!slug && existsSync(`content/${category}/${slug}.mdx`);
     if (category === "tools") return tools.some((tool: { id: string }) => tool.id === slug);
     return false;
@@ -147,7 +185,8 @@ it("hands each bedtime choice to the sibling's exact scoped agreement route", as
 
 it("makes the primary companion choice deliver eligible practice or accurately named support", async () => {
   const fallback = rowMarkup(renderToStaticMarkup(await FamilyWorriesPage()), 7);
-  expect(fallback).toContain("Official human support (practice unavailable)");
+  expect(fallback).toContain("Official human support");
+  expect(fallback).not.toContain("practice unavailable");
   expect(fallback).not.toContain("Adult fictional companion practice");
   expect(fallback).toContain('href="/emergency"');
   vi.stubEnv("LAUNCH_ALL", "1");
@@ -220,9 +259,12 @@ it("uses distinct existing specialist destinations with the generic official sig
   const html = renderToStaticMarkup(await FamilyWorriesPage());
   for (const id of [19, 21]) {
     const row = journeys.find((row) => row.id === id)!;
-    expect(row.choices[0].href).not.toBe(row.choices[1].href);
+    if (id === 19) expect(row.choices.map((choice) => choice.href)).toEqual(Array(2).fill("/emergency#child-threatened"));
+    else expect(row.choices[0].href).not.toBe(row.choices[1].href);
     for (const choice of row.choices) {
-      expect(emergency).toContain(`href="${choice.href}"`);
+      // An emergency page section (A18 F12, 25 Dec): the anchor must exist there. Otherwise the same outside service.
+      if (choice.href.startsWith("/emergency#")) expect(emergency).toContain(`id="${choice.href.slice("/emergency#".length)}"`);
+      else expect(emergency).toContain(`href="${choice.href}"`);
       expect(rowMarkup(html, id)).toContain(`href="${choice.href}"`);
     }
     expect(rowMarkup(html, id)).toContain('href="/emergency"');
@@ -230,26 +272,18 @@ it("uses distinct existing specialist destinations with the generic official sig
   // Row 20 is a bystander, not the depicted person's removal request or an abuse diagnosis.
   const [bullying, image] = journeys[19].choices;
   expect(bullying.href).toBe("/library/platforms");
-  expect(bullying.action).toContain("Report it to the platform first");
-  expect(bullying.action).toContain("optional UK route for ages 13 and over");
-  expect(bullying.action).toContain("non-criminal harmful content");
-  expect(bullying.action).toContain("limited basis");
-  expect(bullying.action).toContain("does not take sexual-image reports involving under-18s");
-  expect(bullying.action).toContain("If under 13, use platform reporting and Childline (under-19s)");
-  expect(bullying.action).toContain("outside the UK, use platform reporting and local official support");
+  expect(bullying.action).not.toContain("platform first"); // Astra, B14 E14.168: never ahead of the police
   expect(image.href).toBe("https://www.gov.uk/contact-police");
   const bystanderSource = readFileSync("content/playbooks/cyberbullying.mdx", "utf8");
   const policeSource = readFileSync("68_AI_Safety_Course_Source_Recheck_Log.md", "utf8");
   expect(policeSource).toContain(image.href);
   const noCopy = "do not save, screenshot, copy, download or forward the image itself";
-  expect(bystanderSource).toContain("do not save, screenshot, copy, download or forward it");
+  expect(bystanderSource).toContain("Don't open, save, screenshot, copy, download or forward a nude or sexual image or video of an under-18");
   expect(image.action).toContain(noCopy);
-  expect(image.action).toContain("If it shows another child, report it to the police");
-  expect(image.action).toContain("UK non-emergency: 101");
   expect(image.action).toContain("Outside the UK, use your local police contact route");
   expect(image.action).toContain("not an image-removal service");
   expect(image.href + image.action).not.toMatch(/ceop|report-remove|contact the (child|person)|send (an|the) image/i);
-  for (const choice of [bullying, image]) expect(choice.action).toContain("Immediate danger in the UK: 999");
+  for (const choice of [bullying, image]) expect(choice.action).toMatch(/^If anyone is in immediate danger or someone is threatening violence, call 999 now\./);
   for (const preview of ["0", "1"]) {
     vi.stubEnv("LAUNCH_ALL", preview);
     const row = rowMarkup(renderToStaticMarkup(await FamilyWorriesPage()), 20);
@@ -258,7 +292,22 @@ it("uses distinct existing specialist destinations with the generic official sig
     expect(row).toContain('href="/emergency"');
     expect(row).not.toMatch(/ceop|report-remove|\/academy\//i);
     expect(row).toContain(noCopy);
-    expect(row).toContain("UK non-emergency: 101");
-    expect(row).toContain("ages 13 and over");
   }
+});
+
+it("shows parents no internal or editorial note, and names a practice tool only where its link is shown", async () => {
+  const notes = /editorial|remains? (held|excluded|required)|safeguarding review|before release|unavailable here|practice unavailable|(voice|secrecy) rehearsal|held pile-on/i;
+  const text = (html: string) => html.replace(/<[^>]+>/g, " ");
+  const closed = renderToStaticMarkup(await FamilyWorriesPage());
+  expect(text(closed)).not.toMatch(notes);
+  // Game coins: no "Use the cost lab" while the cost lab has no link here, and the same for the earnings practice.
+  expect(rowMarkup(closed, 11)).not.toContain("cost lab");
+  expect(rowMarkup(closed, 11)).toContain("Write item coins, bundles needed, pounds charged and leftover coins on paper.");
+  expect(rowMarkup(closed, 16)).not.toContain("earnings practice");
+  vi.stubEnv("LAUNCH_ALL", "1");
+  mocks.capability.mockImplementation((slug) => ({ manifest: { slug }, Screen: () => null }));
+  const open = renderToStaticMarkup(await FamilyWorriesPage());
+  expect(text(open)).not.toMatch(notes);
+  expect(rowMarkup(open, 11)).toContain("Use the cost lab for fictional bundles");
+  expect(rowMarkup(open, 11)).toContain('href="/library/x/real-cost-lab"');
 });

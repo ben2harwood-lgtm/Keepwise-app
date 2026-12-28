@@ -12,7 +12,8 @@ export const manifest = {
   evidenceMethod: "Uses the first-phone source record and versioned publication evidence.",
   limitations: ["Matches only the choices and coverage recorded for this feature."],
   sourceIds: [],
-  reviewStatus: "draft",
+  // Withdrawn 22 Dec 2026: replaced by family updates (/library/whats-changing, docs/trust/FAMILY-UPDATES.md).
+  reviewStatus: "withdrawn",
   release: "dark",
   dependencies: [],
   supportOwner: "KeepWise",

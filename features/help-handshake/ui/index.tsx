@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { memberButton, memberInput } from "../../../lib/member/ui";
+import { appSaveClick } from "../../../lib/files/output";
 
 const phrases = ["Can we talk somewhere quieter?", "I need a hand with something.", "Can you sit with me for a minute?"];
 
@@ -21,7 +23,8 @@ export default function HelpHandshake() {
           <p><strong>Exact card contents</strong></p>
           <blockquote>{phrase}</blockquote>
           <p><a className="button button-primary" style={memberButton}
-            download="help-handshake-card.txt" href={`data:text/plain;charset=utf-8,${encodeURIComponent(phrase)}`}>Download this card to print</a></p>
+            download="help-handshake-card.txt" data-kw-save
+            onClick={(event) => void appSaveClick(event, "help-handshake-card.txt", "text/plain")} href={`data:text/plain;charset=utf-8,${encodeURIComponent(phrase)}`}>Download this card to print</a></p>
         </>}
       </div>
     </section>
@@ -35,7 +38,7 @@ export default function HelpHandshake() {
       </ol>
       <p>Agree a second route in case the first adult is unavailable or hard to approach. Try another trusted adult or <a href="https://www.childline.org.uk/">Childline</a>.</p>
       <p><a href="/emergency">Open official help for something happening now</a></p>
-      <p><a href="/library/practice/trust-come-to-me">Rehearse the existing come-to-me conversation</a> · <a href="/library/first-phone/pack">Open the existing first-phone family agreement</a></p>
+      <p><a href="/library/practice/trust-come-to-me">Rehearse the existing come-to-me conversation</a> · <Link prefetch={false} href="/library/first-phone/pack">Open the existing first-phone family agreement</Link></p>
       <p><a href="https://www.nspcc.org.uk/keeping-children-safe/online-safety/talking-child-online-safety/">NSPCC guidance on listening and finding another trusted adult</a> · Consulted 27 November 2026</p>
     </section>
   </div>;

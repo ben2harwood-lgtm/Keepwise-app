@@ -1,0 +1,28 @@
+{
+  "id": "ai-meta-characters",
+  "version": 1,
+  "status": "draft",
+  "url": "https://about.fb.com/news/2025/10/teen-ai-safety-approach/",
+  "supportingSection": "Meta said in January 2026 that it would pause teens' access to AI characters.",
+  "claims": [
+    "ai-apps-compared"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "5391ba6a316d7a525f34f6cecdb5cfdc7fbb61f130d0ceb9bb14dbc5572359c6",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

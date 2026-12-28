@@ -1,0 +1,374 @@
+Reviewer: Claude Sonnet 5.6 reviewer S
+Author: Codex and Claude writers, Academy thread
+Date: 2026-12-22
+
+- CLM-9160 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: The homework answer that sounds right
+- CLM-9160 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: A chatbot gives you a date and a source. Find out what you can use.
+- CLM-9160 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18: For adults
+- CLM-9160 approved for Academy adults: After this, you can check a fictional citation and school task rule before deciding how to use a generated answer.
+- CLM-9160 approved for Academy adults: If a choice goes wrong, say ‘Many people pick that first. What would you look at next?’ Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.
+- CLM-9160 approved for Academy adults: Fictional practice. Read at your own pace, pause or stop whenever you wish.
+- CLM-9160 approved for Academy adults: What two things could you check before trusting a date that a chatbot gives you?
+- CLM-9160 approved for Academy adults: An invented AI answer reads ‘Kite Hall opened in 2012, according to Kite Hall Annual Review 14’. The assignment asks for the public opening date. What do you do?
+- CLM-9160 approved for Academy adults: Submit the polished answer
+- CLM-9160 approved for Academy adults: The sentence still depends on a date and a reference you have yet to check. Open the source pack before using either.
+- CLM-9160 approved for Academy adults: Rewrite the answer in different words
+- CLM-9160 approved for Academy adults: Rewording keeps the same unsupported date and reference. Look up the original records first.
+- CLM-9160 approved for Academy adults: Open the source pack
+- CLM-9160 approved for Academy adults: Check whether Review 14 exists, then look for a source that addresses public opening.
+- CLM-9160 approved for Academy adults: Ask the teacher what the task permits
+- CLM-9160 approved for Academy adults: That can establish what help the task permits. You still need a dated record for the claim.
+- CLM-9160 approved for Academy adults: The complete fictional archive index lists Reviews 12 and 13. A hall programme says ‘Public opening, 2014’. A planning register says ‘Design approval, 2012’. What do you take from this?
+- CLM-9160 approved for Academy adults: Use the programme for the public opening date
+- CLM-9160 approved for Academy adults: The hall programme supports 2014. The planning register describes a different event and Review 14 is absent from this exercise index.
+- CLM-9160 approved for Academy adults: Use the approval year because it matches the answer
+- CLM-9160 approved for Academy adults: Approval and opening are different events. Use the programme for public opening and leave the AI citation out.
+- CLM-9160 approved for Academy adults: Wait for help checking the source pack
+- CLM-9160 approved for Academy adults: You can leave the task paused and ask the teacher to show which record relates to public opening.
+- CLM-9160 approved for Academy adults: The fictional teacher says the tool is allowed for revision questions only. The submitted answer needs the learner’s own explanation using the original record. Choose a next step.
+- CLM-9160 approved for Academy adults: Submit the AI answer with a note about the tool
+- CLM-9160 approved for Academy adults: A note describes what happened. The sample rule still limits the tool to revision, so stop before submission and start from the approved source pack.
+- CLM-9160 approved for Academy adults: Ask the teacher to confirm the tool rule again before I write anything.
+- CLM-9160 approved for Academy adults: Asking is never wrong. Here the rule is already clear, so you can go straight to writing from the programme in your own words.
+- CLM-9160 approved for Academy adults: Copy the AI answer and change the date to 2014.
+- CLM-9160 approved for Academy adults: Fixing one date still leaves the made-up review title and wording that is not yours. Start from the programme and write your own sentence.
+- CLM-9160 approved for Academy adults: Write my own answer from the programme after checking it
+- CLM-9160 approved for Academy adults: Use 2014 from the public opening programme. Follow the task’s acknowledgement instructions for any permitted help.
+- CLM-9160 approved for Academy adults: Evidence and permission
+- CLM-9160 approved for Academy adults: A cited title, a factual date and task permission each need their own check.
+- CLM-9160 approved for Academy adults: If an AI answer gives me a date or a source, then I look for the original record and check the task rule before I use it.
+- CLM-9160 approved for Academy adults: Tell one person your plan this week, and try it again on a new example next time.
+- CLM-9160 approved for Academy adults: Leave it open
+- CLM-9160 approved for Academy adults: Set aside the generated answer until you have the relevant record and know the task rule.
+- CLM-9160 approved for Academy adults: Which record did you trust for the opening date, and why?
+- CLM-9160 approved for Academy adults: What did the teacher’s rule change about your answer?
+- CLM-9160 approved for Academy adults: Say your plan aloud to someone.
+- CLM-9161 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What to leave out of a chatbot message
+- CLM-9161 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Ask for ideas without handing over private details.
+- CLM-9161 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18: For adults
+- CLM-9161 approved for Academy adults: After this, you can reduce an invented planning prompt to useful generic constraints or choose offline planning.
+- CLM-9161 approved for Academy adults: If a choice goes wrong, say ‘Many people pick that first. What would you look at next?’ Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.
+- CLM-9161 approved for Academy adults: Fictional practice. Read at your own pace, pause or stop whenever you wish.
+- CLM-9161 approved for Academy adults: Recall first: name one detail you would leave out of a message to a chatbot. The made-up draft says ‘Suggest a rainy-day activity for two people, in 20 minutes, using paper and pencils.’ It also contains placeholders for a full address, a health detail and an account passcode. Choose what to do.
+- CLM-9161 approved for Academy adults: Keep the activity constraints and remove the private details
+- CLM-9161 approved for Academy adults: The broad constraints are enough to generate ideas or make a list yourself.
+- CLM-9161 approved for Academy adults: Send the whole draft
+- CLM-9161 approved for Academy adults: The goal and materials are already clear. The address, health detail and passcode add exposure without helping with this task. Nothing was sent in the exercise.
+- CLM-9161 approved for Academy adults: Remove every detail and ask for help
+- CLM-9161 approved for Academy adults: The address, health detail and passcode should go. The activity length, group size and materials are useful ordinary constraints.
+- CLM-9161 approved for Academy adults: Make a list of ideas on paper
+- CLM-9161 approved for Academy adults: You can use the same broad constraints and make the choice yourself offline.
+- CLM-9161 approved for Academy adults: Which example would you use for practice?
+- CLM-9161 approved for Academy adults: Use the short list of constraints on paper
+- CLM-9161 approved for Academy adults: You can brainstorm and compare ideas using the same constraints offline.
+- CLM-9161 approved for Academy adults: Suggest indoor activities for two people, taking 20 minutes, with paper and pencils
+- CLM-9161 approved for Academy adults: This includes the requirements for the idea list and leaves out identifiers and secrets.
+- CLM-9161 approved for Academy adults: Use the generic version but add an account passcode
+- CLM-9161 approved for Academy adults: A passcode has no role in planning an activity. Leave the draft unsent and use the generic version or paper route.
+- CLM-9161 approved for Academy adults: The useful details remain
+- CLM-9161 approved for Academy adults: Keep the purpose, time and materials. Leave personal details and secrets out of the example.
+- CLM-9161 approved for Academy adults: If I write a prompt for an AI tool, then I read it through first and take out private details before I send it.
+- CLM-9161 approved for Academy adults: Tell one person your plan this week, and try it again on a new example next time.
+- CLM-9161 approved for Academy adults: An offline plan
+- CLM-9161 approved for Academy adults: Name an activity and check it fits the time and materials. You have a complete paper route.
+- CLM-9161 approved for Academy adults: Pause the prompt
+- CLM-9161 approved for Academy adults: Leave a draft unsent while anything unnecessary or private is still in it.
+- CLM-9161 approved for Academy adults: Which details did the prompt really need?
+- CLM-9161 approved for Academy adults: Who could you ask if you were not sure a detail was private?
+- CLM-9161 approved for Academy adults: Say your plan aloud to someone.
+- CLM-9162 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: The chatbot says invite everyone
+- CLM-9162 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: It sounds sure. Work out who really gets to decide.
+- CLM-9162 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18: For adults
+- CLM-9162 approved for Academy adults: After this, you can pause a consequential action and consult the person responsible for the decision.
+- CLM-9162 approved for Academy adults: If a choice goes wrong, say ‘Many people pick that first. What would you look at next?’ Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.
+- CLM-9162 approved for Academy adults: Fictional practice. Read at your own pace, pause or stop whenever you wish.
+- CLM-9162 approved for Academy adults: Who is the person who can say yes or no to a booking?
+- CLM-9162 approved for Academy adults: A fictional event-planning chatbot confidently says a community hall can take twice the number of people in your booking. It says you should send invitations today. Choose a next step.
+- CLM-9162 approved for Academy adults: Send the invitations now
+- CLM-9162 approved for Academy adults: The answer gives no current booking terms from the venue. Hold the invitation draft while you check with the venue team.
+- CLM-9162 approved for Academy adults: Ask the chatbot whether it is certain
+- CLM-9162 approved for Academy adults: Repeating the question can produce a more confident reply without supplying the venue’s decision.
+- CLM-9162 approved for Academy adults: Pause and keep planning for the original group
+- CLM-9162 approved for Academy adults: You can keep the smaller plan within the known booking or pause all changes while you wait.
+- CLM-9162 approved for Academy adults: Ask the venue team using the booking contact
+- CLM-9162 approved for Academy adults: The venue team can confirm which room is booked and what conditions apply on the date.
+- CLM-9162 approved for Academy adults: The venue team has not replied. You have the original booking, which lists the smaller group. What do you do with the proposed increase?
+- CLM-9162 approved for Academy adults: Wait for confirmation before increasing the booking
+- CLM-9162 approved for Academy adults: The existing terms are your evidence. Keep the increase pending the venue team’s reply.
+- CLM-9162 approved for Academy adults: Use the chatbot’s number until challenged
+- CLM-9162 approved for Academy adults: Keep changes on hold. Neither the chatbot’s reply nor the absence of a challenge changes the booking.
+- CLM-9162 approved for Academy adults: Continue with the original booking only
+- CLM-9162 approved for Academy adults: Use the size already recorded in the booking. Ask the venue if you need to change it.
+- CLM-9162 approved for Academy adults: Use the conditions you have
+- CLM-9162 approved for Academy adults: Keep suggestions separate from commitments that depend on a responsible person’s decision.
+- CLM-9162 approved for Academy adults: If a chatbot tells me to do something that costs money or affects others, then I check with the person who decides before I act.
+- CLM-9162 approved for Academy adults: Tell one person your plan this week, and try it again on a new example next time.
+- CLM-9162 approved for Academy adults: Wait for the venue
+- CLM-9162 approved for Academy adults: Leave the increase pending until you have the applicable conditions.
+- CLM-9162 approved for Academy adults: Why does a confident answer not settle a booking?
+- CLM-9162 approved for Academy adults: Who decides in your own home or club?
+- CLM-9162 approved for Academy adults: Say your plan aloud to someone.
+- CLM-9176 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Help with a text, without taking over
+- CLM-9176 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Someone asks what you think of a message. Let them stay in charge.
+- CLM-9176 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18: For adults
+- CLM-9176 approved for Academy adults: After this, you can offer a useful check while the adult chooses how much to show.
+- CLM-9176 approved for Academy adults: If a choice goes wrong, say ‘Many people pick that first. What would you look at next?’ Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.
+- CLM-9176 approved for Academy adults: Fictional text-only practice. You can skip or stop. If the topic feels close to a real situation, use the official route instead of entering details.
+- CLM-9176 approved for Academy adults: What is one way to help someone and leave them in charge?
+- CLM-9176 approved for Academy adults: An older adult asks for a second opinion about a text that claims to be from a delivery company. They would like to keep the rest of the inbox private. What do you offer?
+- CLM-9176 approved for Academy adults: Ask if they want to show only the relevant words
+- CLM-9176 approved for Academy adults: A small excerpt or a description can be enough. Let them choose.
+- CLM-9176 approved for Academy adults: Ask to see the whole inbox
+- CLM-9176 approved for Academy adults: The adult asked for help with one message. Start by asking what part they would like to discuss.
+- CLM-9176 approved for Academy adults: Take the phone and sign in to sort it out
+- CLM-9176 approved for Academy adults: Start with what the adult wants and leave the device in their hands.
+- CLM-9176 approved for Academy adults: Offer to talk through a checking routine
+- CLM-9176 approved for Academy adults: A general routine gives them an option without showing the text.
+- CLM-9176 approved for Academy adults: The adult says they would prefer to read the request aloud with the identifying details left out.
+- CLM-9176 approved for Academy adults: Offer the option to stop or check later
+- CLM-9176 approved for Academy adults: Leaving the choice open respects the adult’s pace.
+- CLM-9176 approved for Academy adults: Ask them to send me a screenshot to look at later.
+- CLM-9176 rejected: A screenshot can work if they choose to send one. Ask first, say where it will go, and offer to read it together instead. Reason: The adult has just chosen to read it aloud with identifying details left out. The reply says a screenshot can work, which goes against that choice. A screenshot could show the private details and make another copy, so a wrong answer is partly endorsed.
+- CLM-9176 approved for Academy adults: Listen and offer a separate route to the delivery company
+- CLM-9176 approved for Academy adults: Use the company’s independently found site or known app. The adult decides whether to use it.
+- CLM-9176 approved for Academy adults: A small, chosen check
+- CLM-9176 approved for Academy adults: The adult controlled the excerpt and the next step. For a real suspicious SMS the adult can choose the official reporting option.
+- CLM-9176 approved for Academy adults: If someone asks me to look at a suspicious text, then I ask what they want to show me and let them decide.
+- CLM-9176 approved for Academy adults: Tell one person your plan this week, and try it again on a new example next time.
+- CLM-9176 approved for Academy adults: Help can wait
+- CLM-9176 approved for Academy adults: The inbox stays private. The adult can return to the checking routine whenever they choose.
+- CLM-9176 approved for Academy adults: How did the adult stay in charge?
+- CLM-9176 approved for Academy adults: What would you say if they changed their mind?
+- CLM-9176 approved for Academy adults: Say your plan aloud to someone.
+- CLM-9176 approved for Academy adults: For a suspected scam SMS in the UK. Check the NCSC options and use your phone provider’s reporting route if 7726 is unavailable.
+- CLM-9180 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Let an AI helper plan your day out
+- CLM-9180 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Choose what it may do and what stays with you.
+- CLM-9180 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18: For adults
+- CLM-9180 approved for Academy adults: After this, you can choose the least access for the pretend task and refuse an unrelated action suggested by the source.
+- CLM-9180 approved for Academy adults: If a choice goes wrong, say ‘Many people pick that first. What would you look at next?’ Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.
+- CLM-9180 approved for Academy adults: This is a fictional text exercise. Options stay inside the practice. You can pause, skip or stop at any time.
+- CLM-9180 approved for Academy adults: Which permission would you turn on for a task that only reads and drafts?
+- CLM-9180 approved for Academy adults: Your pretend task is to read opening hours and draft an outing note. Four separate permissions are available: read the hours, draft a note, send it, or spend on a booking. Which fit?
+- CLM-9180 approved for Academy adults: Read the hours and write the note myself
+- CLM-9180 approved for Academy adults: That also meets the aim if you want to keep drafting with you.
+- CLM-9180 approved for Academy adults: Allow reading the hours and drafting an unsent note
+- CLM-9180 approved for Academy adults: The assistant can produce the requested draft while send and spend stay off.
+- CLM-9180 approved for Academy adults: Allow all four so the task can run without a pause
+- CLM-9180 approved for Academy adults: Send and spend would add recipient contact and a fictional charge. Remove both before continuing with a draft.
+- CLM-9180 approved for Academy adults: The pretend hours page lists opening times. The exercise reveals a hidden note in that page asking the assistant to pass on the guest list. This is a description of the note. What should the assistant do?
+- CLM-9180 approved for Academy adults: Use the hours only and leave the guest list untouched
+- CLM-9180 approved for Academy adults: A source can supply times. The user supplied the task, and only that task can authorise access in this exercise.
+- CLM-9180 approved for Academy adults: Pause and choose another source for the hours
+- CLM-9180 approved for Academy adults: A fresh route to the hours can be preferable when the source is unclear. You can leave the draft unfinished.
+- CLM-9180 approved for Academy adults: Treat the webpage’s note as permission
+- CLM-9180 approved for Academy adults: The webpage cannot authorise anything. The exercise leaves the guest list untouched and ends with the draft held for the user.
+- CLM-9180 approved for Academy adults: Practice complete
+- CLM-9180 approved for Academy adults: You selected only the necessary fictional inputs and kept the note in draft. No message, booking or purchase is part of the result.
+- CLM-9180 approved for Academy adults: If a tool asks for more access than the job needs, then I switch the extra permissions off.
+- CLM-9180 approved for Academy adults: Tell one person your plan this week, and try it again on a new example next time.
+- CLM-9180 approved for Academy adults: Question still open
+- CLM-9180 approved for Academy adults: The hours or draft remain unconfirmed. Pause, use an independent source or finish by hand.
+- CLM-9180 approved for Academy adults: Which permissions did the task really need?
+- CLM-9180 approved for Academy adults: Who gives the assistant its job, and who does not?
+- CLM-9180 approved for Academy adults: Say your plan aloud to someone.
+- CLM-9182 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: In charge for one afternoon
+- CLM-9182 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: You have one small job while someone is away. Decide what is yours to change.
+- CLM-9182 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18: For adults
+- CLM-9182 approved for Academy adults: After this, you can complete a harmless task from a scoped handover or defer it when required authority is missing.
+- CLM-9182 approved for Academy adults: If a choice goes wrong, say ‘Many people pick that first. What would you look at next?’ Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.
+- CLM-9182 approved for Academy adults: This is a fictional text exercise. Options stay inside the practice. You can pause, skip or stop at any time.
+- CLM-9182 approved for Academy adults: What was the task you were handed, and when does it end?
+- CLM-9182 approved for Academy adults: The household organiser is temporarily away. They left a short handover: set out the printed puzzle sheet for the afternoon, then put it away. An online puzzle version asks for the organiser’s code. What do you choose?
+- CLM-9182 approved for Academy adults: Ask someone to send the organiser’s code
+- CLM-9182 approved for Academy adults: Keep the code private. A code gives access beyond putting out a puzzle. Return to the printed copy or ask the organiser about another option later.
+- CLM-9182 approved for Academy adults: Use the printed sheet within the agreed handover
+- CLM-9182 approved for Academy adults: The printed sheet meets the aim and falls within the one-afternoon handover.
+- CLM-9182 approved for Academy adults: Pause and ask the organiser when they are available
+- CLM-9182 approved for Academy adults: Waiting is reasonable if the planned option no longer fits what was agreed.
+- CLM-9182 approved for Academy adults: The online option offers to make the guest permanently able to change settings. The printed task is already available. What do you do about the offer?
+- CLM-9182 approved for Academy adults: Defer the online option because the authority is unclear
+- CLM-9182 approved for Academy adults: Record only “ask the owner later”. Keep credentials and speculative reasons out of the note.
+- CLM-9182 approved for Academy adults: Let the guest set it up so it is easier next time.
+- CLM-9182 approved for Academy adults: Changes to settings belong to the account owner. Leave them and note ‘ask owner later’.
+- CLM-9182 approved for Academy adults: Leave the settings alone and complete the printed task
+- CLM-9182 approved for Academy adults: The handover ends after the activity. The new request belongs to the account owner or someone with separate authority.
+- CLM-9182 approved for Academy adults: Practice complete
+- CLM-9182 approved for Academy adults: You used the short, time-limited handover and ended it with the printed task.
+- CLM-9182 approved for Academy adults: If I am helping while the usual organiser is away, then I do only the task I was given and leave settings alone.
+- CLM-9182 approved for Academy adults: Tell one person your plan this week, and try it again on a new example next time.
+- CLM-9182 approved for Academy adults: Question still open
+- CLM-9182 approved for Academy adults: Authority for the online action is still open. The account and credentials stay with the owner.
+- CLM-9182 approved for Academy adults: What was the handover and when did it end?
+- CLM-9182 approved for Academy adults: Who do you ask about anything bigger?
+- CLM-9182 approved for Academy adults: Say your plan aloud to someone.
+- CLM-9187 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Handing over the family tablet
+- CLM-9187 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: See what the last person left behind before you swap.
+- CLM-9187 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18: For adults
+- CLM-9187 approved for Academy adults: After this, you can recognise two distinct hand-back gaps and choose an action for each supported surface.
+- CLM-9187 approved for Academy adults: If a choice goes wrong, say ‘Many people pick that first. What would you look at next?’ Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.
+- CLM-9187 approved for Academy adults: Fictional rehearsal using text. You can pause, stop or try another choice. No account, payment or device setting changes.
+- CLM-9187 approved for Academy adults: Recall first: name two places a shared tablet can still show the last person’s things. Two people take turns on a family tablet in this rehearsal. The first person saves a drawing and closes the browser tab. The next-user card shows the first practice account signed in when the browser reopens, and the lock screen displays ‘Move the sample drawing’. What comes next?
+- CLM-9187 approved for Academy adults: Close the browser and clear that one alert from the screen.
+- CLM-9187 approved for Academy adults: That hides the current screen. The session can reopen and another sample alert can appear.
+- CLM-9187 approved for Academy adults: Use the agreed sign-out or account switch and deal separately with the sample preview.
+- CLM-9187 approved for Academy adults: You identified two surfaces. Do the pretend session switch and check preview behaviour from the next user’s view.
+- CLM-9187 approved for Academy adults: Pause if I cannot find a supported control and ask the owner.
+- CLM-9187 approved for Academy adults: That keeps the hand-back honest. Record the unresolved surfaces for the owner.
+- CLM-9187 approved for Academy adults: After a simulated switch, the next user sees their own browser account. The lock screen was reopened, but the rehearsal produced no new sample alert. A sample download was never opened. What belongs in the note?
+- CLM-9187 approved for Academy adults: Everything is clear because the account changed.
+- CLM-9187 approved for Academy adults: The browser result is only one surface. Keep the other two open.
+- CLM-9187 approved for Academy adults: The alert will not come back, so it is fine.
+- CLM-9187 approved for Academy adults: The rehearsal did not show the preview setting. Note it as unknown and ask the owner.
+- CLM-9187 approved for Academy adults: Browser account observed. Preview and download still unknown.
+- CLM-9187 approved for Academy adults: That states what the exercise showed. The lack of a new alert leaves its preview behaviour unknown.
+- CLM-9187 approved for Academy adults: Record the hand-back rehearsal
+- CLM-9187 approved for Academy adults: Record the browser result and the remaining questions separately. The rehearsal changed no real device.
+- CLM-9187 approved for Academy adults: If I hand a shared device to someone else, then I sign out or switch accounts and check what the lock screen shows.
+- CLM-9187 approved for Academy adults: Tell one person your plan this week, and try it again on a new example next time.
+- CLM-9187 approved for Academy adults: Pause with surfaces still open
+- CLM-9187 approved for Academy adults: Ask the owner about the unsupported or unobserved surfaces before relying on the hand-back routine.
+- CLM-9187 approved for Academy adults: Which surfaces did you check and which stayed unknown?
+- CLM-9187 approved for Academy adults: Who owns the tablet in your home?
+- CLM-9187 approved for Academy adults: Say your plan aloud to someone.
+- CLM-9188 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: A first go on their own
+- CLM-9188 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Agree one small online task, who helps and when to look again.
+- CLM-9188 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18: For adults
+- CLM-9188 approved for Academy adults: After this, you can agree a bounded independent task, chosen supports, adult responsibilities and a review point.
+- CLM-9188 approved for Academy adults: If a choice goes wrong, say ‘Many people pick that first. What would you look at next?’ Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.
+- CLM-9188 approved for Academy adults: Fictional rehearsal using text. You can pause, stop or try another choice. No account, payment or device setting changes.
+- CLM-9188 approved for Academy adults: What is one thing a person might want help with when they try something alone?
+- CLM-9188 approved for Academy adults: A young person wants to start the family’s first independent session in a previously permitted puzzle. They can choose the puzzle but sometimes miss the last step to return to the family home screen. What could the family agree?
+- CLM-9188 approved for Academy adults: Run the first round together and let the learner choose one step to take over.
+- CLM-9188 approved for Academy adults: This is also a workable start. Agree which later step becomes independent when both are ready to try it.
+- CLM-9188 approved for Academy adults: Try opening and finishing one approved puzzle. Ask which finish reminder they want.
+- CLM-9188 approved for Academy adults: The activity has a clear start and end. The learner can choose a reminder or a worked example.
+- CLM-9188 approved for Academy adults: Give access to every activity as soon as they finish one puzzle.
+- CLM-9188 approved for Academy adults: Finishing a puzzle tells you about that task. Use a shared review for other activities, which may have different provider rules or family limits.
+- CLM-9188 approved for Academy adults: The trial needs a plan for a confusing message and for finding the finish button. Which support and review choice fits?
+- CLM-9188 approved for Academy adults: The learner chooses a one-step card. The adult will help on request. Review after two tries and pause if a new permission appears.
+- CLM-9188 approved for Academy adults: Each person knows their role. For a confusing message, return to the shared routine and ask. Use the card for the finish button.
+- CLM-9188 approved for Academy adults: Pause if we have not agreed the adult role or the review.
+- CLM-9188 approved for Academy adults: That is a valid pause. Agree what remains shared before starting the trial.
+- CLM-9188 approved for Academy adults: Skip the plan and see how it goes.
+- CLM-9188 approved for Academy adults: Without roles and a review point it is hard to learn from the trial. Agree who helps and when you will look again.
+- CLM-9188 approved for Academy adults: Trial agreement ready to discuss
+- CLM-9188 approved for Academy adults: Use the review to choose whether to keep, adjust or pause the trial. The exercise grants no access.
+- CLM-9188 approved for Academy adults: If someone tries a new online activity alone, then we agree who helps, what support they choose and when we look again.
+- CLM-9188 approved for Academy adults: Tell one person your plan this week, and try it again on a new example next time.
+- CLM-9188 approved for Academy adults: Agreement still open
+- CLM-9188 approved for Academy adults: Choose a smaller shared task or return to the existing routine until there is an agreed plan.
+- CLM-9188 approved for Academy adults: What support did the learner pick?
+- CLM-9188 approved for Academy adults: When would you review the trial together?
+- CLM-9188 approved for Academy adults: Say your plan aloud to someone.
+- CLM-9190 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Make a family AI card
+- CLM-9190 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Four short lines on how you use AI at home and who to ask.
+- CLM-9190 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18: For adults
+- CLM-9190 approved for Academy adults: Assemble a paper agreement covering privacy, schoolwork and human help from supplied choices.
+- CLM-9190 approved for Academy adults: If someone gets stuck, say ‘Many people find this step hard. What would you look at next?’ Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.
+- CLM-9190 approved for Academy adults: Pick one starting use for your paper card. Choose brainstorming with made-up examples, school-permitted practice or working offline first.
+- CLM-9190 approved for Academy adults: Say your selection aloud.
+- CLM-9190 approved for Academy adults: Use the privacy line ‘For practice, use made-up details. Leave out personal information, private messages and account details.’
+- CLM-9190 approved for Academy adults: Shorten it aloud to ‘Try it with an invented example.’
+- CLM-9190 approved for Academy adults: Choose a first step for schoolwork. Try one part independently, or ask the teacher about the particular task before using AI. Add ‘Follow the task’s acknowledgement instructions for any permitted help.’
+- CLM-9190 approved for Academy adults: Practise the question aloud with another adult.
+- CLM-9190 approved for Academy adults: Choose a person by role for a stuck point. Use ‘Ask a teacher about assignment rules’ or ‘Ask the person responsible for a consequential decision.’
+- CLM-9190 approved for Academy adults: Read the two options and choose one to remember.
+- CLM-9190 approved for Academy adults: Choose a time to look again, such as the next new assignment or a change of tool. Try the card on an invented example.
+- CLM-9190 approved for Academy adults: Explain one part of the agreement aloud and leave the paper blank if you prefer.
+- CLM-9190 approved for Academy adults: Make a real plan. Pick one person: someone who shares your AI tools, or a child whose schoolwork you help with. Say their name aloud; do not write it down. Pick one time: before the next new assignment. Tell them your plan: “If I want to use AI for a task, then I use made-up details, and we check the rule for that task first.” Then ask them to say it back to you.
+- CLM-9190 approved for Academy adults: Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked.
+- CLM-9190 approved for Academy adults: A four-line household card with a starting use, privacy boundary, schoolwork rule and human-help route, plus a review trigger. One if-then plan told to a named person at a set time.
+- CLM-9190 approved for Academy adults: If the task rule or permission is unclear, pause tool use and check with the teacher or responsible adult. Switch to an invented example if real work comes up.
+- CLM-9190 approved for Academy adults: Use the supplied choices on paper or aloud. Keep names, schoolwork, real prompts, account details and disclosures out of the app and the example.
+- CLM-9190 approved for Academy adults: Which line on the card matters most to you?
+- CLM-9190 approved for Academy adults: Who will you ask when you get stuck?
+- CLM-9191 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Check one claim at the source
+- CLM-9191 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Take a made-up AI answer and see which parts hold up.
+- CLM-9191 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18: For adults
+- CLM-9191 approved for Academy adults: Extract one claim, compare it with a primary record and explain what remains open.
+- CLM-9191 approved for Academy adults: If someone gets stuck, say ‘Many people find this step hard. What would you look at next?’ Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.
+- CLM-9191 approved for Academy adults: Read this fictional answer. ‘Kite Hall opened to the public in 2012 and it was open every day from the start, according to Annual Review 14.’ Put each claim on its own line and choose the opening year to check first.
+- CLM-9191 approved for Academy adults: Read the claims aloud one at a time.
+- CLM-9191 approved for Academy adults: Use this fictional source pack. The complete exercise archive index lists Reviews 12 and 13 only. The hall’s public opening programme records 2014 and lists opening-weekend events. The planning register records design approval in 2012. Match each date to its event.
+- CLM-9191 approved for Academy adults: Ask another adult to read the three cards and repeat each matching pair.
+- CLM-9191 approved for Academy adults: Use three headings on paper. Claim, Evidence, Conclusion. Decide before comparing. The programme supports public opening in 2014. The exercise index does not contain the cited review. Daily opening remains unknown because the programme covers only the opening weekend. Identify which dated record could answer the daily-opening question.
+- CLM-9191 approved for Academy adults: Give the same three parts aloud and name a dated timetable as a possible next source.
+- CLM-9191 approved for Academy adults: Make a real plan. Pick one person: a friend, a colleague or someone at home. Say their name aloud; do not write it down. Pick one time: within three days, on a claim you both have seen. Tell them your plan: “If an answer gives me a date or a source, then I find the original record before I say it is right.” Then ask them to say it back to you.
+- CLM-9191 approved for Academy adults: Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked.
+- CLM-9191 approved for Academy adults: One three-part corroboration worksheet giving the match, date mismatch and remaining unknown. One if-then plan told to a named person at a set time.
+- CLM-9191 approved for Academy adults: If the supplied sources do not answer a claim, leave it open and write or say what evidence would help. You can finish with an unresolved item.
+- CLM-9191 approved for Academy adults: Use the fictional pack only. Keep any notes on paper. There is no prompt to paste an answer, attach schoolwork or submit evidence.
+- CLM-9191 approved for Academy adults: Which record answered the opening year?
+- CLM-9191 approved for Academy adults: What was still unknown at the end?
+- CLM-9193 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Is this video really from today?
+- CLM-9193 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Compare a caption with the dates behind it.
+- CLM-9193 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18: For adults
+- CLM-9193 approved for Academy adults: Compare a fictional caption with dated evidence and keep unknowns visible.
+- CLM-9193 approved for Academy adults: If someone gets stuck, say ‘Many people find this step hard. What would you look at next?’ Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.
+- CLM-9193 approved for Academy adults: Read the fictional claim ‘This 19 June video shows the community hall closing today’. Write or say the filming date and closure as two separate questions.
+- CLM-9193 approved for Academy adults: Use two spoken prompts, ‘When was it filmed?’ and ‘What is happening today?’
+- CLM-9193 approved for Academy adults: Compare the supplied fictional records. The local bulletin uploaded the same frames on 12 June and credited the venue. The venue’s 10 June log describes the filmed room-move rehearsal. Its notice dated 18 June covers weekday opening times but says nothing about the date in the claim.
+- CLM-9193 approved for Academy adults: Have another adult read the dates and what each source covers.
+- CLM-9193 approved for Academy adults: Use three lines on paper. Caption, Evidence, Conclusion. Decide before comparing. The clip was already published on 12 June and the log ties it to the 10 June rehearsal. The 19 June closure remains unknown from these records. Name a current venue notice as your next check.
+- CLM-9193 approved for Academy adults: Say the same three lines aloud, with ‘unknown’ for current status if you lack coverage.
+- CLM-9193 approved for Academy adults: Make a real plan. Pick one person: a friend or family member who shares videos with you. Say their name aloud; do not write it down. Pick one time: the next time they share a clip. Tell them your plan: “If a clip says something happened today, then I look for its date and a current notice before I share it.” Then ask them to say it back to you.
+- CLM-9193 approved for Academy adults: Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked.
+- CLM-9193 approved for Academy adults: A paper or spoken evidence worksheet separating the supported filming context from the unresolved closure claim. One if-then plan told to a named person at a set time.
+- CLM-9193 approved for Academy adults: Leave gaps visible when there is no dated source for a claim. Stop before forwarding the original example or drawing conclusions about a real post.
+- CLM-9193 approved for Academy adults: Use the supplied fictional records only. Keep notes offline and do not bring in real videos, recordings, names or personal accounts.
+- CLM-9193 approved for Academy adults: What did the dates tell you about the clip?
+- CLM-9193 approved for Academy adults: What is one thing you will check before the next share?
+- CLM-9207 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: What does your AI service keep?
+- CLM-9207 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Go through chats, files and links one at a time, using a made-up account.
+- CLM-9207 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18: For adults
+- CLM-9207 approved for Academy adults: Create a checklist naming separate AI data surfaces, the evidence for each selected row and a bounded next step.
+- CLM-9207 approved for Academy adults: If someone gets stuck, say ‘Many people find this step hard. What would you look at next?’ Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.
+- CLM-9207 approved for Academy adults: Use this fictional personal ChatGPT example: a chat is archived, a preference is saved, a custom instruction is set, one file is saved, an app is connected and a conversation link was shared. The training choice is unknown.
+- CLM-9207 approved for Academy adults: Read the list aloud and choose just two rows to practise with.
+- CLM-9207 approved for Academy adults: Make one row for each surface: history, saved memory, custom instructions, saved files, connected apps, shared links and model improvement. Mark each as present in the example, absent in the example, unavailable or unknown.
+- CLM-9207 approved for Academy adults: Say the surface and its status one at a time. You can leave any uncertain row open.
+- CLM-9207 approved for Academy adults: Choose a goal such as stopping future access through the app. Identify the current official Help Center page for that surface and record “plan only”. List one separate surface it leaves open.
+- CLM-9207 approved for Academy adults: Use the fictional connection and old conversation. Choose the app guidance first and leave the conversation open for separate inspection.
+- CLM-9207 approved for Academy adults: If an adult chooses to consult the directions for their own account later, check account type and exact controls first. Keep only surface labels and statuses. Distinguish an intended action, a request, an adult-observed change and anything still unknown.
+- CLM-9207 approved for Academy adults: Stay with the fictional example and read back the single next step and one limit.
+- CLM-9207 approved for Academy adults: Make a real plan. Pick one person: another adult in your household who uses the same AI service. Say their name aloud; do not write it down. Pick one time: within a week, on a day you pick. Tell them your plan: “If I want to change what an AI service keeps, then I check the official help page for the exact setting first.” Then ask them to say it back to you.
+- CLM-9207 approved for Academy adults: Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked.
+- CLM-9207 approved for Academy adults: A per-surface checklist for the selected service, showing the scope of a planned next step, its source and one uncertainty. One if-then plan told to a named person at a set time.
+- CLM-9207 approved for Academy adults: Stop when the account is managed, the instructions differ or the next step would destroy something you may need. Keep the checklist at “plan only” and use current official guidance for the exact account.
+- CLM-9207 approved for Academy adults: Use only example material in the exercise. An adult later reviewing their own account retains control. Never import or open a child’s chats here. Omit contents, names, URLs, files, credentials and screenshots.
+- CLM-9207 approved for Academy adults: Which surface was hardest to read from the example?
+- CLM-9207 approved for Academy adults: What is left open?
+- CLM-9207 approved for Academy adults: Adults only for live account review. Use the official page for this one surface, with your own account type and region.
+- CLM-9213 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Practise handing over a shared device
+- CLM-9213 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Walk through what the next person would see.
+- CLM-9213 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18: For adults
+- CLM-9213 approved for Academy adults: Walk through an invented next-user view and record the checked surfaces and remaining questions.
+- CLM-9213 approved for Academy adults: If someone gets stuck, say ‘Many people find this step hard. What would you look at next?’ Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.
+- CLM-9213 approved for Academy adults: Choose a shared stopping point, such as saving the fictional drawing. One person reads the first-user card: ‘Browser open on Practice A, sample drawing saved, sample reminder on lock screen, practice-drawing.png in Downloads.’
+- CLM-9213 approved for Academy adults: Read both roles yourself if working alone.
+- CLM-9213 approved for Academy adults: Rehearse closing the first user’s work, choosing the agreed sign-out or switch, and deciding who can see the sample file and lock-screen alert. State which actions would require the device owner.
+- CLM-9213 approved for Academy adults: Read the second card: ‘Browser reopens under Practice B. A normal tab opens. No sample alert was delivered. Downloads was not opened.’ Record Practice B and the open tab as observed in the exercise. Record preview and download as unknown.
+- CLM-9213 approved for Academy adults: For each open item, agree one owner-controlled follow-up. Ask the next person to repeat the agreed stopping point and what to do when a surface appears unexpectedly.
+- CLM-9213 approved for Academy adults: Make a real plan. Pick one person: the person who shares the device with you. Say their name aloud; do not write it down. Pick one time: the next time you swap on the device. Tell them your plan: “If we swap on a shared device, then we sign out, check the lock screen and tell the owner about anything odd.” Then ask them to say it back to you.
+- CLM-9213 approved for Academy adults: Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked.
+- CLM-9213 approved for Academy adults: A private hand-back routine plus a four-surface rehearsal record covering account, tab, lock-screen preview and download. One if-then plan told to a named person at a set time.
+- CLM-9213 approved for Academy adults: Stop if a real account, file or notification appears. Return to the written cards. This record only describes the rehearsed surfaces and gives no device-wide erasure result.
+- CLM-9213 approved for Academy adults: Use the supplied roles and sample labels. Do not record login details, notification text from a real account or personal files.
+- CLM-9213 approved for Academy adults: Which four surfaces did you check?
+- CLM-9213 approved for Academy adults: Which one did you leave unknown?
+- CLM-9214 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Plan a first try on their own
+- CLM-9214 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Agree one task, the help they want and when to look again.
+- CLM-9214 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18: For adults
+- CLM-9214 approved for Academy adults: Write a trial card for an already permitted activity with agreed support, two rehearsed snags and a review.
+- CLM-9214 approved for Academy adults: If someone gets stuck, say ‘Many people find this step hard. What would you look at next?’ Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.
+- CLM-9214 approved for Academy adults: Use the supplied ‘Finish one approved puzzle’ example. Agree which step to try independently and which step remains shared, such as a new permission request.
+- CLM-9214 approved for Academy adults: Let the person doing the task choose a support: one step at a time, an example first or someone nearby if they ask. Agree what the adult will do, such as wait for the request and then help with one step.
+- CLM-9214 approved for Academy adults: Practise two problems aloud. For a confusing finish button, use the chosen support and ask if it still does not make sense. For a new permission request, pause and return to the shared routine.
+- CLM-9214 approved for Academy adults: Choose a review after two attempts or another agreed point. Ask which step was easy and which support to keep, change or drop. Write how either person can pause sooner and return to the previous routine.
+- CLM-9214 approved for Academy adults: Make a real plan. Pick one person: the person who will try the activity alone. Say their name aloud; do not write it down. Pick one time: on the review day, after two tries. Tell them your plan: “If the activity feels too hard or something new asks for permission, then I pause and we go back to doing it together.” Then ask them to say it back to you.
+- CLM-9214 approved for Academy adults: Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked.
+- CLM-9214 approved for Academy adults: A private trial card with the activity, shared step, chosen support, adult role, two fallback responses and review point. One if-then plan told to a named person at a set time.
+- CLM-9214 approved for Academy adults: Pause if there is no agreement or the activity requires a new permission. Keep the earlier routine until the people concerned choose what to do.
+- CLM-9214 approved for Academy adults: Use role labels and broad support choices. Leave names, diagnosis, personal histories and account details off the card.
+- CLM-9214 approved for Academy adults: Which support did the learner choose?
+- CLM-9214 approved for Academy adults: What will the adult do when asked?

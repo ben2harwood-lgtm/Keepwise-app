@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getPlatform } from "../../../../lib/content";
 import { ContentArticle } from "../../../../components/ContentArticle";
-import { requireLibraryAccess } from "../../../../lib/guard";
+import { canAccessLibrary, requireLibraryAccess } from "../../../../lib/guard";
 import { getAddedGuides } from "../../../../lib/member/content";
 import { MemberFrame } from "../../../../lib/member/ui";
 
@@ -12,7 +12,8 @@ export async function generateMetadata(props: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const params = await props.params;
-  const doc = getPlatform(params.slug);
+  // The title is member content too: the page guard below does not cover this separate lookup.
+  const doc = (await canAccessLibrary()) ? getPlatform(params.slug) : undefined;
   return { title: doc ? doc.title : "App guide" };
 }
 
@@ -34,7 +35,7 @@ export default async function PlatformPage(props: {
     return <MemberFrame title={guide.title}>
       <p>{guide.category} · Prepared 12 November 2026</p>
       {sections.map(([title, text]) => <section key={title}><h2>{title}</h2><p>{text}</p></section>)}
-      <p>Pointer to the maker’s help · <a href={guide.source.url} rel="noreferrer">{guide.source.title}</a></p>
+      <p>Pointer to the maker’s help · {guide.source.url ? <a href={guide.source.url} rel="noreferrer">{guide.source.title}</a> : guide.source.title}</p>
       <p>Source consulted <time dateTime={guide.source.consulted}>{guide.source.consulted}</time></p>
       <p>Menus and eligibility can change. Follow the provider’s current help if a screen differs. No device testing is recorded for this guide.</p>
       <p><Link href="/library/platforms" prefetch={false}>Back to all app guides</Link></p>

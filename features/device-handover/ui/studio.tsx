@@ -19,6 +19,8 @@ import HandBackRehearsal from "./hand-back";
 import styles from "./studio.module.css";
 
 const sliceId = "device-handover";
+/** What this tool keeps, and where (useMember: the member record in this browser's local storage, inside the household backup file). */
+const STORED = "What this browser keeps: your scenario, example device, role, checklist ticks with their dates and the fictional boundary example you checked. They are included in the household backup file when you download it from Household. Anyone who uses this browser profile can see them. To remove them, choose “Clear this rehearsal”.";
 const unknownDevice = "The device, its settings, its accounts and the owner’s actual copy remain unknown.";
 
 function MakerHelp({ kind, device }: Pick<HandoverState, "kind" | "device">) {
@@ -27,7 +29,7 @@ function MakerHelp({ kind, device }: Pick<HandoverState, "kind" | "device">) {
     <p>{detail}</p>
     <ul>
       {links.map(({ id, label, href, consultedOn }) => <li key={id}>
-        <a href={href} rel="noreferrer">{label}</a> · Source consulted <time dateTime={consultedOn}>{formatDay(consultedOn)}</time>
+        <a href={href} rel="noreferrer" referrerPolicy="no-referrer">{label}</a> · Source consulted <time dateTime={consultedOn}>{formatDay(consultedOn)}</time>
       </li>)}
       <li><a href="/library/platforms">Open the device and app catalogue</a></li>
     </ul>
@@ -132,7 +134,7 @@ function RecipientRehearsal({ state, ready, onBoundary }: {
 }
 
 export function HandoverView({
-  state, ready, message, onScenario, onRole, onToggle, onBoundary,
+  state, ready, message, onScenario, onRole, onToggle, onBoundary, onClear,
 }: {
   state: HandoverState;
   ready: boolean;
@@ -141,6 +143,8 @@ export function HandoverView({
   onRole: (role: HandoverRole) => void;
   onToggle: (step: StepId) => void;
   onBoundary: (example: BoundaryId) => void;
+  /** Removes this tool's saved rehearsal from the browser. Left out where nothing is saved (tests, previews). */
+  onClear?: () => void;
 }) {
   const { kind, device, role, marks } = state;
   const heading = handoverRoles[role];
@@ -148,6 +152,7 @@ export function HandoverView({
     <fieldset disabled={!ready} className={styles.setup}>
       <legend>Set up a fictional handover</legend>
       <p>Choose a scenario. Changing the scenario or device starts a fresh rehearsal. This browser keeps the current checklist and example choice.</p>
+      <p>{STORED}</p>
       <p className={styles.field}><label htmlFor="handover-kind">Scenario</label>
         <select id="handover-kind" value={kind}
           onChange={(event) => onScenario(event.target.value as HandoverKind, device)}>
@@ -180,6 +185,7 @@ export function HandoverView({
         ? <DonorRehearsal key={`${kind}/${device}`} state={state} />
         : <RecipientRehearsal key={`${kind}/${device}`} state={state} ready={ready} onBoundary={onBoundary} />}
     </section>
+    {onClear && <p><button type="button" className="button button-secondary" disabled={!ready} onClick={onClear}>Clear this rehearsal</button></p>}
   </>;
 }
 
@@ -195,8 +201,17 @@ export default function DeviceHandover({ baseSchema }: { baseSchema: MemberSchem
     } : member);
   }
 
+  function clear() {
+    update((member) => {
+      if (member.version !== 2) return member;
+      const slices = { ...member.slices };
+      delete slices[sliceId];
+      return { ...member, slices };
+    });
+  }
+
   return <HandoverView
-    state={handover} ready={ready} message={message}
+    state={handover} ready={ready} message={message} onClear={clear}
     onScenario={(kind, device) => change((current) => changeScenario(current, kind, device))}
     onRole={(role) => change((current) => ({ ...current, role }))}
     onToggle={(step) => change((current) => toggleStep(current, step, todayLocal()))}

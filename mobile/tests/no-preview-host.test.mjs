@@ -8,7 +8,8 @@ import { fileURLToPath } from "node:url";
 const repo = join(fileURLToPath(new URL(".", import.meta.url)), "..", "..");
 // A Cloudflare workers.dev address names its account, so none is committed: the mobile preview host comes from the
 // git-ignored mobile/preview-site.local (docs/mobile/README.md, Building).
-const ADDRESS = /[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev/i;
+// "example" as the account part is a placeholder that names no account (the website's holding tests use it).
+const ADDRESS = /[a-z0-9-]+\.(?!example\.)[a-z0-9-]+\.workers\.dev/i;
 // Known leftovers outside the mobile apps: the family study deployment's own docs and config. Remove each entry when
 // its file stops naming the study host; the list may only shrink.
 const LEFTOVERS = new Set([

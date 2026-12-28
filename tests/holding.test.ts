@@ -1,8 +1,13 @@
 import { readFileSync } from "node:fs";
 import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { HOLDING_COPY, holdingHtml } from "../lib/holding";
+import { HOLDING_COPY, holdingHtml, holdingOn } from "../lib/holding";
 import { middleware } from "../middleware";
+import { cookiesOf } from "./helpers/sign-in-cookies";
+const HERE = cookiesOf("adult");
+
+// These tests are about the setting and the release. tests/opening-holds.test.ts covers corrections that still wait.
+vi.mock("../lib/opening-holds", async original => ({ ...(await original<object>()), correctionsHeld: () => [], codeWordWaits: () => false }));
 
 const visit = (path: string, headers: Record<string, string> = {}, method = "GET", origin = "https://keepwise.uk") =>
   middleware(new NextRequest(origin + path, { method, headers: { host: new URL(origin).host, ...headers } }));
@@ -11,7 +16,7 @@ const kind = async (response: Response) => response.headers.get("x-middleware-ne
 
 beforeEach(() => {
   for (const key of ["KEEPWISE_PREVIEW", "KEEPWISE_STUDY", "LAUNCH_ALL"]) vi.stubEnv(key, "");
-  vi.stubEnv("KEEPWISE_RELEASE", "r0m"); vi.stubEnv("KEEPWISE_HOLDING", "1");
+  vi.stubEnv("KEEPWISE_RELEASE", "r0m"); vi.stubEnv("KEEPWISE_HOLDING", "1"); vi.stubEnv("KEEPWISE_READY", "1");
 });
 afterEach(() => vi.unstubAllEnvs());
 
@@ -25,19 +30,19 @@ describe("the quiet opening", () => {
     expect(await kind(response)).toBe("holding");
   });
   it.each(["/sign-in", "/privacy", "/terms", "/trust", "/account/delete", "/account", "/emergency", "/first-hour", "/code-word",
-    "/guides/deepfake-of-your-child", "/emails/unsubscribe", "/founding", "/api/billing/webhook", "/icon.svg",
+    "/guides/picture-help", "/emails/unsubscribe", "/founding", "/api/billing/webhook", "/icon.svg",
     "/fonts/manrope-var.woff2"])("keeps %s open", async (path) => {
     const response = await visit(path);
     expect(await kind(response)).toBe("site");
     expect(response.headers.get("x-robots-tag")).toContain("noindex");
   });
   it.each([["the iPhone app", { "user-agent": "Safari KeepWiseApp/1 (ios)" }], ["the Android app", { "user-agent": "KeepWiseApp/1 (android)" }],
-    ["a signed-in adult", { cookie: "kw_adult_session=a.b.c" }]])("shows %s the real site", async (_, headers) => {
+    ["a signed-in adult", { cookie: `${HERE.current}; ${HERE.session}=a.b.c` }]])("shows %s the real site", async (_, headers) => {
     expect(await kind(await visit("/", headers))).toBe("site");
     expect(await kind(await visit("/what-you-get", headers))).toBe("site");
   });
   it("lets no cache keep a hidden page shown to the app or a member", async () => {
-    const known: Record<string, string>[] = [{ "user-agent": "KeepWiseApp/1 (ios)" }, { cookie: "kw_adult_session=a.b.c" }];
+    const known: Record<string, string>[] = [{ "user-agent": "KeepWiseApp/1 (ios)" }, { cookie: `${HERE.current}; ${HERE.session}=a.b.c` }];
     for (const headers of known) {
       for (const path of ["/", "/guides", "/topics/scams", "/what-you-get", "/library"]) {
         expect((await visit(path, headers)).headers.get("cache-control"), path).toBe("no-store");
@@ -56,10 +61,29 @@ describe("the quiet opening", () => {
     vi.stubEnv("APP_URL", "https://keepwise.uk");
     expect(await kind(await bare())).toBe("holding");
   });
+  it.each(["https://keepwise.uk", "https://www.keepwise.uk"])("treats %s as the real site when the holding setting is missing or sales are early", async address => {
+    expect(holdingOn(new URL(address).host)).toBe(true);
+    for (const value of ["", "off"]) {
+      vi.stubEnv("KEEPWISE_HOLDING", value); vi.stubEnv("KEEPWISE_RELEASE", "r1"); vi.stubEnv("APP_URL", address);
+      expect(holdingOn(new URL(address).host), value).toBe(true);
+      expect(holdingOn(null), value).toBe(true);
+    }
+  });
+  it("keeps the real address closed while the sales release can't sell yet", async () => {
+    vi.stubEnv("KEEPWISE_HOLDING", "off"); vi.stubEnv("APP_URL", "https://keepwise.uk"); vi.stubEnv("KEEPWISE_RELEASE", "r1");
+    expect(await kind(await visit("/"))).toBe("holding");
+    expect(await kind(await visit("/pricing"))).not.toBe("site");
+    expect(await kind(await visit("/emergency"))).toBe("site");
+    vi.stubEnv("KEEPWISE_RELEASE", "r0m");
+    expect(await kind(await visit("/"))).toBe("site");
+    // A rehearsal on another address still opens.
+    vi.stubEnv("KEEPWISE_RELEASE", "r1"); vi.stubEnv("APP_URL", "https://rehearsal.example");
+    expect(await kind(await visit("/", {}, "GET", "https://rehearsal.example"))).toBe("site");
+  });
   it.each(["r0", "r0m", "r1"])("sells nothing to anyone in %s", async (release) => {
     vi.stubEnv("KEEPWISE_RELEASE", release);
     for (const path of ["/pricing", "/checkout/system", "/gift", "/api/billing/checkout", "/api/billing/gift"]) {
-      expect(await kind(await visit(path, { cookie: "kw_adult_session=a.b.c" }))).toBe("closed");
+      expect(await kind(await visit(path, { cookie: `${HERE.current}; ${HERE.session}=a.b.c` }))).toBe("closed");
       expect(["closed", "holding"]).toContain(await kind(await visit(path)));
     }
     expect(await kind(await visit("/api/billing/checkout", {}, "POST"))).toBe("closed");
@@ -77,15 +101,24 @@ describe("the quiet opening", () => {
   });
   it("keeps a renewed sign-in on the real site, and signing in, signing out and leaving open", async () => {
     vi.stubEnv("KEEPWISE_RELEASE", "r1");
-    expect(await kind(await visit("/plan", { cookie: "kw_adult_renew=0.x" }))).toBe("site");
+    expect(await kind(await visit("/plan", { cookie: `${HERE.current}; ${HERE.renew}=${"a".repeat(32)}.x; ${HERE.kept}=${"a".repeat(32)}` }))).toBe("site");
     for (const path of ["/auth/request", "/auth/sign-out", "/auth/sign-out-everywhere", "/auth/delete-account",
       "/api/account/membership", "/api/account/refund", "/api/ops/notices", "/api/ops/retention"]) {
       expect(await kind(await visit(path, {}, "POST"))).toBe("site");
     }
   });
-  it("never replaces the preview site", async () => {
+  it("never replaces the preview site, and never lets a preview open the real address", async () => {
     vi.stubEnv("KEEPWISE_RELEASE", ""); vi.stubEnv("KEEPWISE_PREVIEW", "1");
-    expect(await kind(await visit("/"))).toBe("site");
+    vi.stubEnv("APP_URL", "https://keepwise-preview.example.workers.dev");
+    expect(await kind(await visit("/", { host: "keepwise-preview.example.workers.dev" }))).toBe("site");
+    expect(await kind(await visit("/", { host: "keepwise.uk" }))).toBe("holding");
+  });
+  it("stays closed at every address of the Worker that is set up for keepwise.uk", async () => {
+    vi.stubEnv("APP_URL", "https://keepwise.uk"); vi.stubEnv("KEEPWISE_READY", "");
+    for (const value of ["", "of", "off"]) {
+      vi.stubEnv("KEEPWISE_HOLDING", value);
+      for (const host of ["app.keepwise.uk", "keepwise.co.uk", "keepwise.example.workers.dev"]) expect(holdingOn(host), `${value} ${host}`).toBe(true);
+    }
   });
   it("offers sign-in only where the release has it", () => {
     expect(holdingHtml()).toContain('href="/sign-in"');

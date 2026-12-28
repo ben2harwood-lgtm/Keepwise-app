@@ -5,6 +5,7 @@ import { runContentCommand } from "./scripts/validate-content.mjs";
 import { generateCapabilityIndex } from "./features/_shell/generate-index.mjs";
 import { generateClaimsSlim } from "./scripts/generate-claims-slim.mjs";
 import { generateMdx } from "./scripts/generate-mdx.mjs";
+import { forTheRealSite, launchChecked } from "./scripts/release-ready.mjs";
 
 const launchAll = process.env.LAUNCH_ALL === "1";
 const release = process.env.KEEPWISE_RELEASE ?? "";
@@ -86,10 +87,15 @@ const baseConfig = {
     KEEPWISE_APP_OFFLINE: process.env.KEEPWISE_APP_OFFLINE ?? "",
     KEEPWISE_SEARCH_LIVE: process.env.KEEPWISE_SEARCH_LIVE ?? "",
     KEEPWISE_DELETION_ROLLBACK: process.env.KEEPWISE_DELETION_ROLLBACK ?? "",
+    // Only a build whose exact commit passed every launch check can open keepwise.uk (lib/holding.ts).
+    KEEPWISE_READY: launchChecked(release) ? "1" : "",
     KEEPWISE_RELEASE: release, KEEPWISE_STUDY: study, KEEPWISE_PREVIEW: preview,
     // A runtime switch must never widen an ordinary build. All-routes QA still needs the flag at runtime.
     ...(launchAll ? {} : { LAUNCH_ALL: "" }),
   },
+  // Server actions imported by client components build in their own webpack layer, which gave the Worker a second
+  // copy of supabase-js. Left external, the Cloudflare bundler resolves it once for every route.
+  serverExternalPackages: ["@supabase/supabase-js"],
   // Screenshot reading (Check Anything) runs only in the browser: keep the OCR engine out of the server worker bundle.
   turbopack: { resolveAlias: { "tesseract.js": { browser: "tesseract.js", default: "./features/check-anything/ui/no-ocr-on-server.js" } } },
   // Next 16 no longer runs ESLint during `next build`; lint stays advisory.
@@ -101,6 +107,9 @@ export default async function nextConfig(phase) {
   if (phase === "phase-production-build" && !release && !(preview.trim() === "1" || study.trim() === "1" || launchAll)) {
     throw new Error("Set KEEPWISE_RELEASE to r0, r0m or r1 for a production build.");
   }
+  if (phase === "phase-production-build" && forTheRealSite() && !launchChecked(release)) {
+    throw new Error("This build is for keepwise.uk, and this exact commit hasn't passed every launch check. Run: npm run release:ready");
+  }
   // Preview, study and all-routes QA can expose unpublished child-facing pages.
   if (["r0", "r0m", "r1"].includes(release.trim().toLowerCase()) && (preview.trim() === "1" || study.trim() === "1" || launchAll)) {
     throw new Error("KEEPWISE_RELEASE R0/R0M/R1 cannot be combined with KEEPWISE_PREVIEW, KEEPWISE_STUDY or LAUNCH_ALL enabled.");
@@ -109,19 +118,20 @@ export default async function nextConfig(phase) {
     runContentCommand(["--compile"]);
     generateClaimsSlim();
     await generateCapabilityIndex(undefined, launchAll);
-    // MDX is compiled here, not in the Worker. Like lib/content's cache, dev picks up MDX edits on restart.
+    // MDX is compiled and the served content written here, not read in the Worker. Dev picks up MDX edits on restart.
     await generateMdx();
   }
   if (phase !== "phase-production-build") return baseConfig;
   const { published, excluded } = contentTrace();
   return {
     ...baseConfig,
-    // Include runtime filesystem reads without tracing the raw authoring tree.
+    // Include runtime filesystem reads without tracing the raw authoring tree. The member data, the legacy library
+    // MDX and the compiled MDX are imported by server modules instead (a Worker has no project files to read).
     outputFileTracingIncludes: {
       "/skins/**": ["./brand-design/**"],
-      // Precompiled MDX and parsed frontmatter, read at run time like the MDX files (scripts/generate-mdx.mjs).
-      "/**": ["./lib/mdx.generated.json", "./lib/frontmatter.generated.json"],
-      "/library/**": [...published, ...["app-guides", "conversations", "courses.generated", "tools"].map((file) => `./lib/member/data/${file}.json`)],
+      // Parsed frontmatter, read at run time by the block desk (scripts/generate-mdx.mjs).
+      "/**": ["./lib/frontmatter.generated.json"],
+      "/library/**": published.filter((file) => file.startsWith("./blocks/")),
     },
     outputFileTracingExcludes: { "/**": [...excluded, "./lib/member/data/courses.json", "./evaluation/**", "./features/**/fixtures/**"] },
   };

@@ -29,7 +29,7 @@ it("explains both downloads and retention without offering a closed deletion rou
   expect(html).not.toMatch(/href="\/account\/delete"|action="\/auth\/delete-account"|six years|contact to be confirmed/i);
 });
 
-it.each([STORAGE_KEY, PROGRESS_KEY, null])("only reports a verified local clear (stuck key %s)", stuck => {
+it.each([STORAGE_KEY, PROGRESS_KEY, null])("only reports a verified local clear (stuck key %s)", async stuck => {
   const saved = new Set([STORAGE_KEY, PROGRESS_KEY, "unrelated"]);
   vi.stubGlobal("window", { localStorage: {
     removeItem(key: string) { if (key !== stuck) saved.delete(key); },
@@ -38,6 +38,7 @@ it.each([STORAGE_KEY, PROGRESS_KEY, null])("only reports a verified local clear 
   const status = vi.fn();
   vi.mocked(useState).mockReturnValueOnce(["", status]);
   BrowserPrivacy().props.children.find((child: ReactElement) => child.type === "button").props.onClick();
+  await vi.waitFor(() => expect(status).toHaveBeenCalled());
   expect(saved).toEqual(new Set(stuck ? [stuck, "unrelated"] : ["unrelated"]));
   expect(status).toHaveBeenCalledTimes(1);
   expect(status).toHaveBeenCalledWith(expect.stringMatching(stuck ? /could not clear/ : /cleared from this browser/));

@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MemberHousehold } from "../../components/MemberHousehold";
 import { MemberChanges } from "../../components/MemberChanges";
 import { hasLibraryAccess, type AccessUser } from "../../lib/access";
-import { setAnswers } from "../../lib/first-phone/browser";
+import { answersAreFor, setAnswers } from "../../lib/first-phone/browser";
 import { sliceReaders } from "../../features/_shell/generated-state";
 import { ACADEMY_SLICE, ACTIVITY_KEYS } from "../../lib/academy/progress";
 import { COURSE_PROGRESS_KEY } from "../../lib/course/progress";
@@ -84,7 +84,8 @@ function screen(props?: {
     html: renderToStaticMarkup(tree),
     dialog: renderToStaticMarkup(dialogNode),
     dialogNode,
-    status: nodes.find(node => node.props["aria-live"] === "polite")!.props.children,
+    // The page's message, under whichever fold it belongs to ("Keep a copy" or "Clear everything"). It shows once.
+    status: nodes.filter(node => node.props["aria-live"] === "polite").map(node => node.props.children).join(""),
     button(label: string) {
       return nodes.find(node => node.type === "button" && node.props.children === label);
     },
@@ -107,6 +108,7 @@ beforeEach(() => {
   sharing.sharingState.mockResolvedValue("private");
   sharing.sharingHint.mockReturnValue(null);
   vi.stubGlobal("fetch", network);
+  vi.stubGlobal("navigator", { locks: { request: async (_name: string, options: unknown, work?: () => unknown) => await (work ?? options as () => unknown)() } });
   vi.stubGlobal("window", Object.assign(new EventTarget(), { localStorage: storage, fetch: network }));
   Object.defineProperty(window, "sessionStorage", { get: session });
   const backup = emptyBackup(schema);
@@ -157,11 +159,11 @@ describe("first-phone answers kept for this visit only", () => {
     expect(renderToStaticMarkup(view.tree)).toContain("Your set-up and conversation steps");
     vi.stubGlobal("document", { createElement: () => ({ click: vi.fn() }) });
     const url = vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:fixture");
-    view.click("Download household JSON");
+    await view.click("Download household JSON");
+    await vi.waitFor(() => expect(url).toHaveBeenCalled());
     const blob = url.mock.calls[0][0];
     if (!(blob instanceof Blob)) throw new Error("Expected a JSON download");
     expect(JSON.parse(await blob.text()).choices).toEqual(answers);
-    expect(storage.getItem).not.toHaveBeenCalledWith(STORAGE_KEY);
     expect(bytes.has(STORAGE_KEY)).toBe(false);
   });
 
@@ -173,7 +175,7 @@ describe("first-phone answers kept for this visit only", () => {
     const html = renderToStaticMarkup(MemberChanges({ consultations }));
     expect(html).toContain("Matched source");
     expect(html).not.toContain("Other source");
-    expect(storage.getItem).not.toHaveBeenCalledWith(STORAGE_KEY);
+    expect(bytes.has(STORAGE_KEY)).toBe(false);
   });
 });
 
@@ -185,6 +187,8 @@ describe("first-phone re-check date on the household page", () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date(isoTime));
     restoreBackup({ ...readBackup(schema), choices: family, progress }, schema);
+    // An adult has said that these answers are for both children.
+    for (const child of [1, 2]) answersAreFor(child, family);
     hooks.slots = [];
     hooks.cursor = 0;
     screen();
@@ -254,13 +258,14 @@ describe("household clear controls", () => {
     vi.stubGlobal("document", { createElement: () => ({ click }) });
     const url = vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:fixture");
     screen().click(all);
-    screen().click("Download first");
+    await screen().click("Download first");
     expect(click).toHaveBeenCalledOnce();
     expect(readBackup(schema)).toEqual(before);
     const blob = url.mock.calls[0][0];
     if (!(blob instanceof Blob)) throw new Error("Expected a JSON download");
     const file = new File([blob], "household-choices.json");
-    expect(JSON.parse(await file.text())).toEqual(before);
+    // B03 F4 (25 Dec): a download also carries the day it was saved.
+    expect(JSON.parse(await file.text())).toEqual({ ...before, savedOn: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/) });
     expect(bytes.get(COURSE_PROGRESS_KEY)).toBe(courseProgress);
     await screen().click("Confirm clear everything");
     expect(bytes.has(COURSE_PROGRESS_KEY)).toBe(false);
@@ -316,7 +321,9 @@ describe("household clear controls", () => {
   it.each([[all, "Confirm clear everything"], [mapOnly, "Confirm clear map"]])("rolls back a failed write and reports it for %s", async (open, confirm) => {
     const before = new Map(bytes);
     const write = storage.setItem.getMockImplementation()!;
-    storage.setItem.mockImplementationOnce(write).mockImplementationOnce(() => { throw new Error("quota"); });
+    // The first write goes in and the next step fails: a second write for the map, a removal for everything.
+    if (open === mapOnly) storage.setItem.mockImplementationOnce(write).mockImplementationOnce(() => { throw new Error("quota"); });
+    else storage.removeItem.mockImplementationOnce(() => { throw new Error("quota"); });
     screen().click(open);
     await screen().click(confirm);
     expect(bytes).toEqual(before);
@@ -452,7 +459,10 @@ describe("household clear controls", () => {
     expect(initial.html).toContain("Your set-up and conversation steps");
 
     initial.click(all);
-    screen({ courses, tools }).click("Download first");
+    const downloading = screen({ courses, tools }).click("Download first");
+    // Confirm clear waits for the download to finish (Astra B03 J03-3).
+    expect(screen({ courses, tools }).button("Confirm clear everything")!.props.disabled).toBe(true);
+    await downloading;
     const blob = url.mock.calls[0][0];
     if (!(blob instanceof Blob)) throw new Error("Expected a JSON download");
     const file = new File([blob], "household-choices.json");
@@ -491,5 +501,191 @@ describe("household clear controls", () => {
     expect(householdApp).toContain("Clear only the household map");
     expect(sharingApp).not.toContain("Clear saved household choices");
     expect(sharingApp).toContain("Clear only the household map");
+  });
+});
+
+describe("Astra R40 (28 Dec): restores and downloads in the real controls", () => {
+  const fileOf = (backup: unknown) => new File([JSON.stringify(backup)], "household-choices.json");
+
+  it("J01-1: a preview over unreadable choices says so, and only its own press recovers them", async () => {
+    const file = fileOf(readBackup(schema));
+    bytes.set(MEMBER_KEY, "{not-valid-json");
+    hooks.slots = [];
+    screen();
+    await screen().restore(file);
+    // Nothing is replaced unseen: the preview opens and says the saved choices can't be read.
+    expect(bytes.get(MEMBER_KEY)).toBe("{not-valid-json");
+    expect(screen().html).toContain("Preview household download");
+    expect(screen().html).toContain("Saved choices could not be read.");
+    await screen().click("Replace saved choices");
+    expect(bytes.get(MEMBER_KEY)).not.toBe("{not-valid-json");
+    expect(readBackup(schema).member.lessons).toEqual(JSON.parse(await file.text()).member.lessons);
+  });
+
+  it("J01-1: a preview opened on readable choices never replaces them once they can't be read", async () => {
+    await screen().restore(fileOf(readBackup(schema)));
+    expect(screen().html).not.toContain("Saved choices could not be read.");
+    bytes.set(MEMBER_KEY, "{not-valid-json");
+    await screen().click("Replace saved choices");
+    expect(bytes.get(MEMBER_KEY)).toBe("{not-valid-json");
+  });
+
+  it("J01-3: a restore that can't be read back shows no plan and no success line", async () => {
+    await screen().restore(fileOf(readBackup(schema)));
+    let broken = false;
+    // Reads fail from the moment the restore has written (another tab, a storage fault).
+    window.addEventListener("keepwise:member-change", () => { broken = true; });
+    storage.getItem.mockImplementation((key: string) => { if (broken) throw new Error("blocked"); return bytes.get(key) ?? null; });
+    try {
+      await screen().click("Replace saved choices");
+      const after = screen();
+      expect(after.status).toContain("Saved choices could not be read.");
+      expect(after.status).not.toContain("restored");
+      expect(after.html).not.toContain("Your set-up and conversation steps");
+    } finally {
+      storage.getItem.mockImplementation((key: string) => bytes.get(key) ?? null);
+    }
+  });
+
+  it("J01-4: a download that finishes after another tab changed the choices never puts the old ones back", async () => {
+    vi.stubGlobal("document", { createElement: () => ({ click: vi.fn() }) });
+    vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:fixture");
+    expect(screen().html).not.toContain("No lessons marked complete in this browser.");
+    const pending = screen().click("Download household JSON");
+    // Another tab clears the lessons while the download is being prepared.
+    const stored = JSON.parse(bytes.get(MEMBER_KEY)!);
+    bytes.set(MEMBER_KEY, JSON.stringify({ ...stored, lessons: {} }));
+    window.dispatchEvent(new Event("storage"));
+    await pending;
+    expect(screen().html).toContain("No lessons marked complete in this browser.");
+  });
+});
+
+describe("Astra Q17 (28 Dec): nothing saved or shared meanwhile is replaced or cleared", () => {
+  const fileOf = (backup: unknown) => new File([JSON.stringify(backup)], "household-choices.json");
+  const lesson = () => { const saved = JSON.parse(bytes.get(MEMBER_KEY)!); saved.lessons[schema.lessonKeys[1]] = day; bytes.set(MEMBER_KEY, JSON.stringify(saved)); return bytes.get(MEMBER_KEY); };
+
+  it("J01-1: recovery from one damaged record never overwrites a newer change in another", async () => {
+    const file = fileOf(readBackup(schema));
+    bytes.set(MEMBER_KEY, "{not-valid-json");
+    hooks.slots = []; screen();
+    await screen().restore(file);
+    bytes.set(MEMBER_SLICES_KEY, '{"newer":"elsewhere"}');
+    const before = new Map(bytes);
+    await screen().click("Replace saved choices");
+    expect(bytes).toEqual(before);
+  });
+
+  it("J01-1: a browser without Web Locks takes no file, even when it looks empty, and can still clear", async () => {
+    const saved = readBackup(schema);
+    vi.stubGlobal("navigator", {});
+    const before = new Map(bytes);
+    await screen().restore(fileOf(emptyBackup(schema)));
+    await screen().click("Replace saved choices");
+    expect(bytes).toEqual(before);
+    expect(screen().status).toContain("Could not restore the file.");
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "restore-old-browser");
+    await screen().click("Replace saved choices");
+    vi.unstubAllEnvs();
+    expect(screen().status).toContain("We can’t safely replace saved choices in this browser.");
+    // Clearing on purpose always works. Another tab could still save while a file is taken, so an empty browser takes none.
+    await screen().click("Cancel restore");
+    screen().click(all);
+    await screen().click("Confirm clear everything");
+    await screen().restore(fileOf(saved));
+    await screen().click("Replace saved choices");
+    expect(readBackup(schema).member).toEqual(emptyBackup(schema).member);
+  });
+
+  it("J01-2: a restore or clear stops when sharing starts while it waits", async () => {
+    let during = () => {};
+    vi.stubGlobal("navigator", { locks: { request: async (name: string, options: unknown, work?: () => unknown) => { if (name === "keepwise-household") during(); return await (work ?? options as () => unknown)(); } } });
+    await screen().restore(fileOf(emptyBackup(schema)));
+    const kept = bytes.get(MEMBER_KEY);
+    during = () => { bytes.set("keepwise:sync-here:v1", '{"state":"starting","at":1}'); };
+    await screen().click("Replace saved choices");
+    expect(bytes.get(MEMBER_KEY)).toBe(kept);
+    expect(screen().status).toContain("nothing was replaced");
+    bytes.delete("keepwise:sync-here:v1");
+    screen().click(all);
+    await screen().click("Confirm clear everything");
+    expect(bytes.get(MEMBER_KEY)).toBe(kept);
+    expect(screen().status).toContain("Nothing was cleared.");
+  });
+
+  it("J01-3: a clear never deletes what was saved after its dialog opened, and asks again", async () => {
+    screen().click(all);
+    const newer = lesson();
+    await screen().click("Confirm clear everything");
+    expect(bytes.get(MEMBER_KEY)).toBe(newer);
+    expect(sharing.markClearedHere).not.toHaveBeenCalled();
+    expect(screen().html).toContain("Nothing was changed.");
+    expect(screen().html).toContain("Download first");
+    // Seen now, so a fresh Confirm goes ahead.
+    await screen().click("Confirm clear everything");
+    expect(readBackup(schema)).toEqual(emptyBackup(schema));
+  });
+
+  it("J01-3: nor what was saved while the clear waited its turn", async () => {
+    let newer: string | undefined;
+    vi.stubGlobal("navigator", { locks: { request: async (name: string, options: unknown, work?: () => unknown) => { if (name === "keepwise-household") newer ??= lesson(); return await (work ?? options as () => unknown)(); } } });
+    screen().click(all);
+    await screen().click("Confirm clear everything");
+    expect(bytes.get(MEMBER_KEY)).toBe(newer);
+    expect(screen().html).toContain("Nothing was changed.");
+  });
+});
+
+describe("Astra R40 J01-1 (b-join2 review): restores and clears hold the household Web Lock", () => {
+  it("writes only while holding 'keepwise-household', and re-checks once the lock is held", async () => {
+    let held = false;
+    const turns: boolean[] = [];
+    const request = vi.fn(async (name: string, options: unknown, work?: () => unknown) => {
+      // The first-phone writers' turn (lib/first-phone/lock), taken only inside the household lock (Astra R38 J01-2).
+      if (name !== "keepwise-household") { turns.push(held); return await (work ?? options as () => unknown)(); }
+      // Another tab holds it first: the work runs later, never straight away. Held until the work settles, as Web Locks do.
+      await Promise.resolve();
+      held = true;
+      try { return await work!(); } finally { held = false; }
+    });
+    const household = () => request.mock.calls.filter(([name]) => name === "keepwise-household").length;
+    vi.stubGlobal("navigator", { locks: { request } });
+    const write = (key: string, value: string) => { bytes.set(key, value); };
+    const remove = (key: string) => { bytes.delete(key); };
+    const outside: string[] = [];
+    storage.setItem.mockReset().mockImplementation((key: string, value: string) => { if (!held) outside.push(key); write(key, value); });
+    storage.removeItem.mockReset().mockImplementation((key: string) => { if (!held) outside.push(key); remove(key); });
+    try {
+      const file = new File([JSON.stringify(readBackup(schema))], "household-choices.json");
+      screen().click(all);
+      await screen().click("Confirm clear everything");
+      expect(household()).toBe(1);
+      expect(readBackup(schema)).toEqual(emptyBackup(schema));
+      await screen().restore(file);
+      await screen().click("Replace saved choices");
+      expect(household()).toBe(2);
+      expect(readBackup(schema).member).toEqual(JSON.parse(await file.text()).member);
+      // Cancel pressed while the lock is still held elsewhere: nothing is written once it is granted.
+      const before = new Map(bytes);
+      await screen().restore(new File([JSON.stringify(emptyBackup(schema))], "household-choices.json"));
+      const pending = screen().click("Replace saved choices");
+      screen().click("Cancel restore");
+      await pending;
+      expect(bytes).toEqual(before);
+      expect(outside).toEqual([]);
+      expect(turns.length).toBeGreaterThan(0);
+      expect(turns.every(Boolean)).toBe(true);
+    } finally {
+      storage.setItem.mockImplementation(write);
+      storage.removeItem.mockImplementation(remove);
+    }
+  });
+
+  it("runs at once, with nothing awaited, where the browser has no Web Locks", async () => {
+    const { withHouseholdLock } = await import("../../lib/member/browser");
+    vi.stubGlobal("navigator", {});
+    let ran = false;
+    expect(withHouseholdLock(() => { ran = true; return 7; })).toBe(7);
+    expect(ran).toBe(true);
   });
 });

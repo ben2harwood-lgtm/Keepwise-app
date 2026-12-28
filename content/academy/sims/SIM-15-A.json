@@ -29,9 +29,9 @@
         "limits": [
           "Household digital resilience. For UK adults aged 18 or over.",
           "Read or have the fictional material read aloud. Pause, skip or leave without entering personal details.",
-          "Aim: after this, you can remove an unavailable node and choose a candidate fallback whose prerequisites can be reviewed independently.",
-          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
-          "Talk questions: Where did the drawing loop back on itself? Who owns the accounts in your home? Say your plan aloud to someone."
+          "Aim: after this, you can spot when every way back into an account needs the missing phone, and look for one that doesn't.",
+          "Adult or facilitator note: if a choice goes wrong, say 'That's a tempting one. What would you look at next?' Keep it light and short. Nobody has to read aloud. Stop if it feels like a real situation or someone is upset, and use the help near the top of this page.",
+          "Talk questions: Where did the drawing loop back on itself? In this story, who should check the spare device? How would you put your plan in your own words, aloud or in your head?"
         ]
       }
     ],
@@ -95,11 +95,19 @@
     },
     "helpRoutes": [
       {
+        "id": "help-15-google-lost-phone",
+        "url": "https://support.google.com/accounts/answer/185834?hl=en",
+        "locale": "en-GB",
+        "checkedDate": "2026-12-26",
+        "conditions": "Lost your phone and can't sign in to a Google Account? This page lists other ways in. For a work or school account, ask the person who runs it.",
+        "free": true
+      },
+      {
         "id": "help-15-google-recovery",
         "url": "https://support.google.com/accounts/answer/183723?hl=en",
         "locale": "en-GB",
-        "checkedDate": "2026-11-27",
-        "conditions": "Google Account recovery options for the owner. For a managed workplace or school account, ask its administrator.",
+        "checkedDate": "2026-12-26",
+        "conditions": "Can you still sign in? You can add ways back into your Google Account for next time. You can't add them while you're locked out.",
         "free": true
       }
     ]
@@ -108,7 +116,7 @@
   "nodes": [
     {
       "id": "start",
-      "prompt": "Recall first: what happens if two recovery routes both need the same phone? In a fictional household, replacing the primary phone requires a code sent to the recovery email. Opening that email requires approval on the same primary phone. The phone is now unavailable. What do you try on the drawing?",
+      "prompt": "Recall first: what happens if two recovery routes both need the same phone? In a fictional household, replacing the primary phone requires a code sent to the recovery email. Opening that email requires approval on the same primary phone. The phone is now unavailable. Sketch the two routes on paper, or picture them. What do you try on your drawing?",
       "choices": [
         {
           "id": "repeat",
@@ -121,7 +129,7 @@
         {
           "id": "say-loop",
           "text": "Read the two needs aloud and mark the loop",
-          "feedback": "Phone replacement needs email, which needs phone approval. Reading works as well as drawing.",
+          "feedback": "The new phone needs the email, and the email needs the old phone. You can say it or draw it, whichever helps you.",
           "nextNodeId": "fallback",
           "rationale": "The relationship can be traced without a visual diagram.",
           "kind": "alternative"
@@ -146,7 +154,7 @@
         {
           "id": "review-spare",
           "text": "Add the spare device as a candidate and review its access first",
-          "feedback": "The owner can inspect whether it opens the right account independently. Keep it provisional and preserve the current working factors.",
+          "feedback": "The owner can check whether the spare device still opens the right account. Don't rely on it until they have. Keep any other ways to sign in that already work.",
           "nextNodeId": "done",
           "rationale": "An independently reachable trusted device may break the loop in this model if it actually works.",
           "kind": "preferred"
@@ -154,7 +162,7 @@
         {
           "id": "leave-unknown",
           "text": "Record the loop and mark both recovery availability and timing unresolved",
-          "feedback": "That records what the model shows without assuming a provider result. Use current account-specific help to plan a review later.",
+          "feedback": "That's true in this story, because nobody has checked yet. If a real phone is missing, don't leave it there. Use the lost-phone help on this page now.",
           "nextNodeId": "unclear",
           "rationale": "Unknown is appropriate while the candidate remains untested.",
           "kind": "uncertain"
@@ -162,7 +170,7 @@
         {
           "id": "assume-mail",
           "text": "Count the additional mailbox as independent",
-          "feedback": "The second mailbox also needs the missing phone. Mark it dependent and leave the other candidate open.",
+          "feedback": "The second mailbox needs the missing phone too, so it isn't another way in. The spare device is still worth checking.",
           "nextNodeId": "unclear",
           "rationale": "Adding a candidate with the same prerequisite does not remove the common failure.",
           "kind": "repair"
@@ -177,15 +185,15 @@
       "prompt": "Practice complete",
       "choices": [],
       "outcome": "completed",
-      "feedback": "You found the circle and selected a candidate with an owner-led review. Account recovery still depends on the provider and the actual setup. Your plan: If two recovery routes need the same device, then I mark the loop and check a spare route with the account owner. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "You found the loop. The spare device might be a way in, but the owner still has to check it. The account's own provider decides who gets back in. Your plan: If two recovery routes need the same device, then I mark the loop and check a spare route with the account owner.",
       "assetIds": []
     },
     {
       "id": "unclear",
-      "prompt": "Question still open",
+      "prompt": "You still need another way in",
       "choices": [],
-      "outcome": "inconclusive",
-      "feedback": "The circle is visible, but no independently reachable fallback has been established in the exercise. Your plan: If two recovery routes need the same device, then I mark the loop and check a spare route with the account owner. Tell one person your plan this week, and try it again on a new example next time.",
+      "outcome": "stop-and-seek-help",
+      "feedback": "You found the loop, but nobody has found a way in that works without the phone. If this is a real account, use the provider's own recovery help now. Your plan: If two recovery routes need the same device, then I mark the loop and check a spare route with the account owner.",
       "assetIds": []
     }
   ],
@@ -195,5 +203,5 @@
   ],
   "maxDepth": 2,
   "replay": "allowed",
-  "notice": "This is a fictional text exercise. Options stay inside the practice. You can pause, skip or stop at any time."
+  "notice": "This is a made-up story. You can pause or stop at any time. Is your phone really missing? Stop here. Call 999 now if anyone feels unsafe, the theft is happening, the thief may still be nearby or you need urgent help. In England and Wales, also call 999 if the theft has only just happened. If you’re afraid of someone who may be watching your accounts, get advice first. The help near the top of this page says how. Otherwise, lock the phone from another device you trust, ask your network to block the SIM, and contact your bank if it had banking apps or payment cards on it."
 }

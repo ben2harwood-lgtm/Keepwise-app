@@ -7,18 +7,21 @@ import { commercialRefundEnds } from "./subscription";
 export interface AccountPurchase {
   id: string; tier: BillingTier; amount_pence: number; currency: "GBP";
   paid_at: string | null; period_end: string; refunded: boolean; session_id: string | null;
+  /** Set when the checkout began a subscription. Its period_end is then only an estimate until the first invoice is recorded. */
+  plan?: string;
 }
 async function readPurchases(db: SupabaseClient, adult: AccessUser) {
   const identity = await db.from("users").select("id,auth_subject").eq("id", adult.id).single();
   if (identity.error || identity.data?.id !== adult.id || !identity.data.auth_subject) throw new Error("account_unavailable");
   const subject = identity.data.auth_subject;
-  const result = await db.from("billing_intents").select("id,user_id,auth_subject,tier,amount_pence,currency,paid_at,period_end,refunded,session_id,payment_id,retired_at")
+  const result = await db.from("billing_intents").select("id,user_id,auth_subject,tier,amount_pence,currency,paid_at,period_end,refunded,session_id,payment_id,retired_at,plan")
     .eq("user_id", adult.id);
   if (result.error || !result.data || result.data.some(row => row.user_id !== adult.id || row.auth_subject !== subject)) {
     throw new Error("account_unavailable");
   }
   const purchases: AccountPurchase[] = result.data.filter(row => !row.retired_at).map(row => ({ id: row.id, tier: row.tier, amount_pence: row.amount_pence,
-    currency: row.currency, paid_at: row.paid_at, period_end: row.period_end, refunded: row.refunded, session_id: row.session_id }));
+    currency: row.currency, paid_at: row.paid_at, period_end: row.period_end, refunded: row.refunded, session_id: row.session_id,
+    ...(row.plan ? { plan: row.plan } : {}) }));
   const paymentIds = new Map(result.data.map(row => [row.id, row.payment_id]));
   return { subject, purchases, paymentIds };
 }
@@ -80,7 +83,9 @@ export async function accountExport(db: SupabaseClient, adult: AccessUser) {
   if (founding.error || !Array.isArray(founding.data) || founding.data.some(row => row.recipient_id !== adult.id)) {
     throw new Error("account_unavailable");
   }
-  return { purchases, subscriptions, payments, refunds, founding: founding.data.map(row => ({
+  const apple = await db.rpc("kwa_export", { adult: adult.id });
+  if (apple.error || !Array.isArray(apple.data)) throw new Error("account_unavailable");
+  return { purchases, subscriptions, payments, refunds, apple: apple.data as unknown[], founding: founding.data.map(row => ({
     label: row.label, redeemed_at: row.redeemed_at, ends_at: row.ends_at, revoked_at: row.revoked_at })) };
 }
 

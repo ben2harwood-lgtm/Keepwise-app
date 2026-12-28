@@ -6,7 +6,7 @@
  * public facts only (see `publicFacts` in plan.ts) without the members' text being sent to it.
  */
 import {
-  AGE_BAND_LABELS,
+  PLAN_AGE_LABELS,
   parseChoices,
   type AppId,
   type ChildPhone,
@@ -97,7 +97,7 @@ function summaryFor(choices: FirstPhoneChoices): string {
     choices.parentPhone === "iphone" ? "You use an iPhone."
     : choices.parentPhone === "android" ? "You use an Android phone."
     : "You don't have a smartphone.";
-  return `For a child aged ${AGE_BAND_LABELS[choices.ageBand]} with ${child}. ${parent}`;
+  return `For a child aged ${PLAN_AGE_LABELS[choices.ageBand]} with ${child}. ${parent}`;
 }
 
 /**
@@ -116,7 +116,12 @@ export function assemblePlan<S extends PublicStep>(
     (p) => p.parentPhone === choices.parentPhone && p.childPhone === choices.childPhone,
   );
   if (!pairing) throw new Error("No pairing for those phones");
-  const steps = facts.steps[choices.childPhone];
+  // A check run on the parent's own Apple device isn't put to a parent who chose Android or no smartphone: the plan
+  // has just told them Apple's steps are written for a parent's own iPhone, iPad or Mac. The step then shows no check
+  // line at all, since saying "no check" would be untrue (flow review, 23 Dec 2026).
+  const notOnIphone = choices.childPhone === "iphone" && choices.parentPhone !== "iphone";
+  const steps = facts.steps[choices.childPhone].map((step) =>
+    notOnIphone && step.checkOnParentAppleDevice ? { ...step, checkHidden: true as const } : step);
 
   const apps: PlanAppLine[] = choices.apps.map((id) => {
     const app = facts.apps.find((a) => a.id === id);
@@ -125,7 +130,7 @@ export function assemblePlan<S extends PublicStep>(
       id,
       name: app.name,
       minAge: app.minAge,
-      line: `${app.ageLine} Your age band is ${AGE_BAND_LABELS[choices.ageBand]}.`,
+      line: `${app.ageLine} Your age band is ${PLAN_AGE_LABELS[choices.ageBand]}.`,
       conditions: app.conditions,
       parentPages: app.parentPages,
       parentNote: app.parentNote,

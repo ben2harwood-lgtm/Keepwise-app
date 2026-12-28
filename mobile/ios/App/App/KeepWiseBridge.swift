@@ -32,6 +32,8 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     /// Q03: a share lost before the checker was ready (ShareDelivery.Outcome.lost), reported once on the next Home.
     private var lostShare = LostShare()
     let rules = StoreRulesPlugin()
+    /// A7-1: StoreKit 2 subscriptions (AppleStore.swift). Unused until the website's KEEPWISE_APPLE_IAP flag is on.
+    let appleStore = AppleStorePlugin()
     private var urlObserver: NSKeyValueObservation?
     /// N6: sits in front of Capacitor's navigation delegate to see failed or stalled loads of the site.
     private let siteLoads = SiteLoadWatch()
@@ -58,6 +60,8 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         bridge?.registerPluginInstance(WidgetsPlugin())
         // A8 (J08-3): save and print only from the main frame on the KeepWise site.
         if let capacitor = bridge as? CapacitorBridge { FileCallGate.install(on: capacitor, site: site) }
+        // A7-1: only builds configured with --apple-iap (KWAppleIAP in Info.plist) have the StoreKit plugin.
+        if AppleStorePlugin.enabled { bridge?.registerPluginInstance(appleStore) }
     }
 
     /// N5: the page a Home Screen widget tap asked for (WidgetData.page), until the web view is ready to open it.
@@ -1017,6 +1021,24 @@ enum StoreRules {
         return isBlockedPath(parts.percentEncodedPath)
     }
 
+    /// A7 (roll-46 J01-5): the one exception. With KWAppleIAP on, the iPhone app may POST to exactly the two Apple
+    /// routes on a KeepWise host, written plainly (no encoding, no query, no trailing slash). Every other method, path
+    /// and spelling under /api/billing stays blocked. Mirrors lib/apple-iap/paths.ts and middleware.ts.
+    /// This sees navigations only. The purchase screen's fetch() POSTs never reach decidePolicyFor, so this exception
+    /// changes almost nothing in practice: it only keeps a navigated POST to those two routes from being stopped. What
+    /// actually lets the POSTs through is the server's middleware (isAppleAppRequest).
+    static let appleAppPosts: Set<String> = ["/api/billing/apple/start", "/api/billing/apple/transaction"]
+
+    static func isBlocked(_ url: URL?, method: String?) -> Bool {
+        if method?.uppercased() == "POST", AppleStorePlugin.enabled, let url,
+           let parts = URLComponents(url: url, resolvingAgainstBaseURL: false), parts.scheme == "https",
+           keepwiseHosts.contains((parts.host ?? "").lowercased()), parts.port == nil, parts.query == nil,
+           parts.fragment == nil, appleAppPosts.contains(parts.percentEncodedPath) {
+            return false
+        }
+        return isBlocked(url)
+    }
+
     static func isBlockedPath(_ rawPath: String) -> Bool {
         guard let decoded = rawPath.removingPercentEncoding else { return true }
         var segments: [String] = []
@@ -1394,7 +1416,7 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
 
     override func shouldOverrideLoad(_ navigationAction: WKNavigationAction) -> NSNumber? {
         let url = navigationAction.request.url
-        if StoreRules.isBlocked(url) { return true }
+        if StoreRules.isBlocked(url, method: navigationAction.request.httpMethod) { return true }
         if navigationAction.navigationType == .backForward, navigationAction.targetFrame?.isMainFrame != false,
            lastAccountPages.holds(url: url), let view = bridge?.webView {
             DispatchQueue.main.async { [weak self] in self?.leaveLastAccountPage(view) }

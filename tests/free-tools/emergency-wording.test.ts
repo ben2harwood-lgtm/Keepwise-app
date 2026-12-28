@@ -5,6 +5,8 @@ import EmergencyPage from "../../app/emergency/page";
 import FirstHourPage from "../../app/first-hour/page";
 import styles from "../../components/free-tools/FreeTools.module.css";
 import { claims } from "../../content/claims/register.json";
+import { urgentLine } from "../../lib/safety/line-fixes";
+import { pictureHelpHeld } from "../../lib/safety/picture-help";
 import { getGuide } from "../../lib/guides";
 import { parsePage } from "../../scripts/content/free-launch-link-audit.mjs";
 import { checkRenderedClaims } from "../../scripts/gate/rendered-claims.mjs";
@@ -52,11 +54,13 @@ function compareOffline(compare: Compare) {
   }
 
   const actions = (page: typeof web) => text(page.querySelector("main article, main section.card"))
-    .match(/999|101|Stop all contact\./g)?.join(" → ") ?? "Absent";
+    .match(/999|101|Stop replying\./g)?.join(" → ") ?? "Absent";
   compare("Offline • Blackmail order", actions(web), actions(offline));
 
   // The original parity target gives each blackmail condition its own tap-to-call link.
-  const target = ["999", "999", "101", "999", "101", "101", "999", "999", "0808 808 8000", "999", "101", "0808 800 5000"];
+  const picture = ["999", "101", "101", "101", "101"], bullying = ["999", "101", "101", "101", "0808 800 5000"], school = ["101"];
+  const added = (numbers: string[]) => (pictureHelpHeld() ? [] : numbers);
+  const target = ["999", "999", "999", "101", ...added(picture), ...added(bullying), "999", "101", "101", "999", "999", "0808 808 8000", "999", "101", ...added(school), "0808 800 5000"];
   const linked = offline.querySelectorAll('a[href^="tel:"]').map(text).filter((n: string) => /^(999|101|0808)/.test(n));
   compare("Offline • Call links", target.join(" → "), linked.join(" → "));
 }
@@ -67,10 +71,10 @@ function compareGuides(compare: Compare) {
   for (const slug of ["hi-mum-texts", "parcel-texts"]) {
     compare(slug, scotland, guide(slug).match(/[^.\n]*\bScotland\b[^.\n]*\./g)?.join(" ").trim() ?? "Absent");
   }
-  for (const slug of ["cyberbullying", "deepfake-of-your-child"]) {
+  for (const slug of ["cyberbullying", "picture-help"]) {
     compare(`${slug} • Helpline`, phone, guide(slug).match(/0808 800 5000[^.\n]*/g)?.join(" ") ?? "Absent");
   }
-  for (const slug of ["cyberbullying", "nudify-apps", "ai-companions", "deepfake-of-your-child"]) {
+  for (const slug of ["cyberbullying", "ai-photo-apps", "ai-companions", "picture-help"]) {
     // Select the police paragraph, not an earlier 999 instruction about medical help.
     const body = guide(slug);
     const line = body.split("\n").find(p => p.includes(slug === "cyberbullying" ? "999" : "101")) ?? "";
@@ -78,7 +82,7 @@ function compareGuides(compare: Compare) {
     if (slug !== "cyberbullying") {
       expect(body.indexOf(line) + line.indexOf("999"), slug).toBeLessThan(body.indexOf("101"));
     }
-    const deepfake = slug === "deepfake-of-your-child";
+    const deepfake = slug === "picture-help";
     const advice = line.replace(/^- /, "").split(/(?<=[.!?])\s+/)
       .filter(sentence => sentence.includes("999") || (deepfake && sentence.includes("101"))).join(" ");
     const police = "If there is no immediate danger, contact the police on 101 now.";
@@ -107,14 +111,17 @@ describe("emergency signpost and offline help", () => {
 
   it("leads with the same immediate action", () => {
     const banner = text(web.querySelector(".emergency-band"));
-    expect(banner).toBe("If a child is in immediate danger, call 999 now.");
-    expect(text(offline.querySelector(".band"))).toBe(banner);
+    expect(banner).toBe("If anyone is in immediate danger or someone is threatening violence, call 999 now.");
+    // The page in the apps keeps its approved line (CLM-971) until the held one replaces it (tests/safety/help-pages.test.tsx).
+    expect(["If a child is in immediate danger, call 999 now.", banner]).toContain(text(offline.querySelector(".band")));
   });
 
   it("keeps the same urgent instructions in the printable markup of both pages", () => {
     // The browser check in print.mjs also applies the print stylesheet and checks visibility.
     for (const page of [web, firstHour]) {
       const copy = parsePage(page.toString());
+      // Held in lib/safety/home-abuse-help.ts, and for the screen only on purpose.
+      copy.querySelector("#more-help")?.remove();
       const instructions = () => copy.querySelectorAll(".emergency-band, aside, p, li").map(text)
         .filter((line: string) => urgent.test(line));
       const screen = instructions();
@@ -127,8 +134,8 @@ describe("emergency signpost and offline help", () => {
 
   it("puts police first on the web and dials the displayed numbers offline", () => {
     const card = text(web.querySelector("main article"));
-    expect(card).toContain("Stop all contact.");
-    expect(card.indexOf("999")).toBeLessThan(card.indexOf("Stop all contact."));
+    expect(card).toContain("Stop replying.");
+    expect(card.indexOf("999")).toBeLessThan(card.indexOf("Stop replying."));
     expect(card).toContain("If there is no immediate danger, report the blackmail to police on 101 now.");
     for (const link of offline.querySelectorAll('a[href^="tel:"]')) {
       expect(dialsDisplayedNumber(link), link.toString()).toBe(true);
@@ -146,9 +153,13 @@ describe("emergency signpost and offline help", () => {
 });
 
 describe("shared instructions in first-hour help and free guides", () => {
+  it("keeps the rendered first-hour page clear of pending claims", () => {
+    expect(checkRenderedClaims("/first-hour", text(firstHour), claims)).toEqual([]);
+  });
+
   it("keeps the urgent first-hour banner and Scottish reporting reference", () => {
     expect(text(firstHour.querySelector('[aria-label="Urgent help"]')))
-      .toBe("If someone is in danger, or a crime is happening right now, call 999.");
+      .toBe(urgentLine());
     expect(instructions(web, scam).join(" ")).toContain(scotland);
   });
 
@@ -160,12 +171,13 @@ describe("shared instructions in first-hour help and free guides", () => {
 
   it("keeps the incident-specific emergency instructions", () => {
     expect(instructions(web, blackmail)[0].startsWith(danger)).toBe(true);
-    expect(guide("nudify-apps")).toContain("If someone is blackmailing, sexually pressuring or threatening a child and there is no immediate danger, contact the police on 101 now.");
-    expect(guide("ai-companions")).toContain("If someone may be sexually pressuring, threatening or grooming your child, contact the police on 101 if there is no immediate danger.");
-    expect(guide("hacked-account-or-lost-phone")).toContain("If anyone is in immediate danger, call 999.");
+    expect(guide("ai-photo-apps")).toContain("If someone is blackmailing, sexually pressuring or threatening a child, tell the police. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now.");
+    expect(guide("ai-companions")).toContain("If someone may be sexually pressuring, threatening or grooming your child, tell the police. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now.");
+    expect(guide("hacked-account-or-lost-phone")).toContain("If anyone is in immediate danger or someone is threatening violence, call 999 now.");
+    expect(guide("hacked-account-or-lost-phone")).toContain("Call 999 now if the theft is happening or has just happened, the person who took the phone may still be nearby, someone has been hurt or threatened, or anyone feels unsafe.");
     expect(text(firstHour.querySelector('[aria-labelledby="other"]'))).toContain("If it was stolen, report it to the police on 101.");
-    expect(guide("deepfake-of-your-child")).toContain("Call 999 now if someone is in immediate danger or your child needs an emergency ambulance.");
-    expect(guide("ai-companions")).toContain("If they may have taken an overdose, have seriously hurt themselves, or you cannot keep them from harm, call 999 and ask for an ambulance now.");
+    expect(guide("picture-help")).toContain("Call 999 now if there may have been an overdose or serious self-injury, or if you can't keep them from harm.");
+    expect(guide("ai-companions")).toContain("Call 999 now if there may have been an overdose or serious self-injury, or if you can't keep them from harm.");
     expect(guide("ai-companions")).toContain("call 999 if their life may be at risk.");
     const followUp = "If you become unsure you can keep them from harm, call 999.";
     expect(instructions(web, distress).join(" ")).toContain(followUp);

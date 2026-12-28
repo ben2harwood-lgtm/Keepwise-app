@@ -10,6 +10,11 @@ import { ACADEMY_SLICE } from "../../lib/academy/progress";
 import { requireLibraryAccess } from "../../lib/guard";
 
 vi.mock("../../lib/guard", () => ({ requireLibraryAccess: vi.fn() }));
+// Every lesson is open here; tests/academy/open.test.tsx covers opening a few at a time.
+vi.mock("../../lib/academy/open-tracks", async () => {
+  const { TRACKS } = await import("../../lib/academy/tracks");
+  return { openTracks: () => TRACKS };
+});
 const done: Record<string, string> = {};
 vi.mock("../../lib/member/browser", () => ({
   useMember: () => ({
@@ -51,21 +56,29 @@ it("offers the course in the study without advertising it through Academy", asyn
   }
 });
 
+/** The help box comes first on every page on purpose; what follows it is the page's own first step. */
+const afterHelp = (html: string) => {
+  const [before, box] = html.split('<section id="help-now"');
+  expect(before).not.toContain("href=");
+  expect(box).toContain("call 999 now");
+  return html.slice(html.indexOf("</section>", before.length));
+};
+
 it("puts a ten-year-old’s age link first, then one mission ahead of the activity list and course", async () => {
   vi.stubEnv("LAUNCH_ALL", "1");
-  const hub = renderToStaticMarkup(await AcademyPage()).split("</h1>")[1];
+  const hub = afterHelp(renderToStaticMarkup(await AcademyPage()).split("</h1>")[1]);
   expect(hub.match(/href="([^"]+)"/)?.[1]).toBe("/library/academy/8-10");
-  expect(hub.indexOf("Check that buying needs a grown-up")).toBeGreaterThan(0);
+  expect(hub.indexOf("Check which purchases need a grown-up’s OK")).toBeGreaterThan(0);
   expect(hub).toContain('href="/course"');
   const track = renderToStaticMarkup(await trackPage("8-10"));
-  const first = track.split("</h1>")[1].split("<ol")[0];
+  const first = afterHelp(track.split("</h1>")[1]).split("<ol")[0];
   expect(first.match(/href="[^"]+"/g)).toEqual(['href="/library/academy/8-10/ask-before-you-tap#mission"']);
-  expect(first).toContain("Check that buying needs a grown-up");
+  expect(first).toContain("Check which purchases need a grown-up’s OK");
   expect(track).toContain('href="/course"');
   const activity = renderToStaticMarkup(await activityPage("8-10", "ask-before-you-tap"));
   const intro = activity.split('id="activity-data"')[0];
   expect(intro).toContain('href="#mission"');
-  expect(intro).toContain("Check that buying needs a grown-up");
+  expect(intro).toContain("Check which purchases need a grown-up’s OK");
   expect(activity).toContain('id="mission"');
   expect(activity).toContain('href="#practice"');
   expect(activity).toContain('id="practice"');

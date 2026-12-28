@@ -423,6 +423,14 @@ label:where(:has(> input[type="checkbox"], > input[type="radio"])) {
   text-transform: none;
 }
 
+/* The box sits beside its words: brand.css sizes every input to the full width, which pushed a tick box or radio button
+   away from its label (the lesson's "Mark this lesson complete", Got a new phone?'s choices). Class rules still win. */
+label > input:where([type="checkbox"], [type="radio"]) {
+  width: auto;
+  padding: 0;
+  vertical-align: middle;
+}
+
 .kw-glass--lift {
   transition: transform var(--kw-duration-slow) var(--kw-ease-spring), box-shadow var(--kw-duration-slow) var(--kw-ease), background var(--kw-duration) var(--kw-ease);
 }

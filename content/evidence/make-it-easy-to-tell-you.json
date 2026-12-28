@@ -7,11 +7,11 @@
   "labelNote": "A large national survey supports it, but it shows links rather than proving that encouragement causes children to tell.",
   "evidence": [
     {
-      "title": "Who knows, who helps: the online experiences of children in Australia",
+      "title": "Who knows? Who helps? Children’s help seeking, parental awareness, and barriers to support after online harm",
       "publisher": "eSafety Commissioner (Australia)",
       "year": "2026",
       "url": "https://esafety.gov.au/research/the-online-experiences-of-children-in-australia/who-knows-who-helps",
-      "finding": "In a national survey of 3,454 children aged 10 to 17 and their parents, fewer than half of children who had a harmful experience online told anyone. Many parents didn't know. Children were more likely to tell when their parents encouraged them to talk about uncomfortable online situations."
+      "finding": "An Australian survey included 3,454 children aged 10 to 17 and their parents or carers. For the online harms studied, fewer than half said they told someone about the most recent or most significant incident they were asked about. Children whose parents regularly encouraged them to talk about things online that made them feel uncomfortable or unsafe were more likely to tell them what happened."
     }
   ],
   "unknowns": [
@@ -23,14 +23,14 @@
     "/guides/growing-up-online",
     "/guides/ai-companions",
     "/guides/broadband-router",
-    "/guides/deepfake-of-your-child",
+    "/guides/picture-help",
     "/guides/discord-family-center",
     "/guides/fortnite-settings",
     "/guides/game-consoles",
     "/guides/hacked-account-or-lost-phone",
     "/guides/instagram-teen-accounts",
     "/guides/minecraft-settings",
-    "/guides/nudify-apps",
+    "/guides/ai-photo-apps",
     "/guides/pinterest-and-bereal",
     "/guides/reddit-for-teens",
     "/guides/roblox-chat-and-spending",

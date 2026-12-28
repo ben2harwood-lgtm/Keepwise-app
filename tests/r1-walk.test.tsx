@@ -109,8 +109,10 @@ async function householdReturns(visit: ReturnType<typeof sessions>["visit"]) {
   const output = render(<ViewerProvider viewer={null} flags={{ syncOn: false, shared: false, corrections: false }}>
     <MapHome map={child} today={day} justMade={true} save={() => true} clear={() => {}} />
   </ViewerProvider>);
-  expect(output).toContain("Phone away at 20:30 on school nights, charging in the kitchen");
-  expect(output).toContain("Downtime still to check");
+  // With overnight-place closed, nothing about the place shows, never where the phone charges (Astra R39 J01-3, R40 J01-10).
+  expect(output).toContain("Phone away on school nights · 20:30");
+  expect(output).not.toMatch(/charg/i);
+  expect(output).toContain("Bedtime schedule still to check");
   expect(plan.thisWeek).toHaveLength(3);
   expect(plan.actions.find(a => a.key === "phone:p2")).toMatchObject({
     status: "open", link: { href: "/library/first-phone" },
@@ -151,6 +153,7 @@ function fixtureDb(fetch: typeof globalThis.fetch) {
 async function eraseBuyer(tokens: Set<string>) {
   const receipt = "a".repeat(64);
   const hash = receiptHash(receipt);
+  let left: string | null = adult.auth_subject;
   const steps: string[] = [];
   const db = fixtureDb(async (input, init) => {
     const { pathname, searchParams } = new URL(String(input));
@@ -166,10 +169,10 @@ async function eraseBuyer(tokens: Set<string>) {
     if (pathname === "/rest/v1/kwe_erasure_jobs" && searchParams.get("receipt_hash") === "eq." + hash) {
       if (init?.method === "PATCH") {
         expect(JSON.parse(String(init.body))).toEqual({ subject: null });
-        steps.push("clear subject");
+        steps.push("clear subject"); left = null;
         return Response.json(null);
       }
-      return Response.json([{ subject: adult.auth_subject }]);
+      return Response.json([{ subject: left }]);
     }
     throw new Error("Unexpected erasure request");
   });

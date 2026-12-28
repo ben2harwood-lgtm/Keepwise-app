@@ -4,16 +4,16 @@
  * as a form. The HMAC in the link is the only authority: no session, no cookies. GET does nothing,
  * so link scanners can't unsubscribe anyone.
  */
-import { AUTH_HEADERS, readAuthForm } from "../../../../lib/auth/policy";
+import { AUTH_HEADERS, readMailForm } from "../../../../lib/auth/policy";
 import { getDb } from "../../../../lib/db";
-import { readUnsubscribe } from "../../../../lib/notices/tokens";
+import { readUnsubscribe, unsubscribeQuery } from "../../../../lib/notices/tokens";
 import { unsubscribe } from "../../../../lib/notices/choices";
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 export async function POST(request: Request): Promise<Response> {
   let form: URLSearchParams;
-  try { form = await readAuthForm(request); } catch { return new Response("Invalid request", { status: 400, headers: AUTH_HEADERS }); }
+  try { form = await readMailForm(request); } catch { return new Response("Invalid request", { status: 400, headers: AUTH_HEADERS }); }
   const query = new URL(request.url).searchParams;
   const fromPage = form.get("from") === "page";
   const pick = (name: string) => (fromPage ? form.get(name) : query.get(name)) ?? undefined;
@@ -28,5 +28,5 @@ export async function POST(request: Request): Promise<Response> {
   } catch {
     return fromPage ? page("held") : new Response("Try again later", { status: 503, headers: AUTH_HEADERS });
   }
-  return fromPage ? page(`done-${target.kind}`) : new Response("Unsubscribed", { status: 200, headers: AUTH_HEADERS });
+  return fromPage ? page(`done&${unsubscribeQuery(target.userId, target.kind)}`) : new Response("Unsubscribed", { status: 200, headers: AUTH_HEADERS });
 }

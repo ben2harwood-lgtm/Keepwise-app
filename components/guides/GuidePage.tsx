@@ -8,12 +8,18 @@ import { FreshnessMark } from "./FreshnessMark";
 import { WhatNext } from "../free-tools/WhatNext";
 import { GuideDetails, checkedLabel, recordedDay } from "./GuideLabels";
 import { RecheckReminder } from "../notices/RecheckReminder";
-import { guideArea, type Guide } from "../../lib/guides";
+import { guideArea, guideTabTitle, type Guide } from "../../lib/guides";
 import { Research } from "../trust/Research";
-import { trustClaim } from "../../lib/trust/claims";
+import { checkRuleClaim, guideTemplateClaim } from "../../lib/trust/claims";
+import { CHECK_RULE, CHECK_RULE_CLAIMS, ruleToday, shownCheck } from "../../lib/trust/check-rule";
+import { servedPath } from "../../lib/release";
 import { WhyWeAdvise } from "../trust/WhyWeAdvise";
 import { TwoPhoneTest } from "./TwoPhoneTest";
+import { WatchedDevice } from "../safety/WatchedDevice";
+import { guideNeedsWarning } from "../../lib/safety/watched-device";
 import styles from "./GuidePage.module.css";
+
+const UNCONFIRMED = "No full source check confirmed for this version.";
 
 function SourceList({ heading, links, showDates = true }: { heading: string; links: Guide["sourceLinks"]; showDates?: boolean }) {
   if (!links.length) return null;
@@ -36,11 +42,22 @@ function SourceList({ heading, links, showDates = true }: { heading: string; lin
  * A public guide, /guides/[slug] (Team 8). Server component. Calm product copy: the guide body,
  * source and device records, and links to the pages consulted.
  */
-export function GuidePage({ guide, showFreshness }: { guide: Guide; showFreshness?: boolean }) {
+/** A rule sentence with "[date]" in it, the date shown as a <time>. */
+function dated(template: string, day: string) {
+  const [before, after] = template.split("[date]");
+  return <>{before}<time dateTime={day}>{checkedLabel(day)}</time>{after}</>;
+}
+
+export function GuidePage({ guide, showFreshness, today = ruleToday() }: { guide: Guide; showFreshness?: boolean; today?: string }) {
   const area = guideArea(guide);
+  // The guide check rule (lib/trust/check-rule.ts) decides what shows: a current check, an overdue one, none, or
+  // nothing at all while dates are locked. Each line needs Ben's sign-off and a served guide.
+  const check = shownCheck(guide, today);
+  const ruleLine = (key: keyof typeof CHECK_RULE) =>
+    servedPath(`/guides/${guide.slug}`) && checkRuleClaim(CHECK_RULE_CLAIMS[key], CHECK_RULE[key], "/guides/[slug]");
   return (
     <>
-      <SearchArticle path={`/guides/${guide.slug}`} headline={guide.title} dateModified={guide.updatedAt}
+      <SearchArticle path={`/guides/${guide.slug}`} headline={guideTabTitle(guide)} dateModified={guide.updatedAt}
         parent={{ path: "/guides", name: "Free guides" }} />
       <SiteHeader descriptor={guide.kind === "Family guide" ? "Free family guide" : guide.kind} />
       <main className={styles.page}>
@@ -57,6 +74,7 @@ export function GuidePage({ guide, showFreshness }: { guide: Guide; showFreshnes
             </p>
             <h1 className={styles.title}>{guide.title}</h1>
             <p className={styles.lede}>{guide.summary}</p>
+            {guideNeedsWarning(guide.slug) && <WatchedDevice />}
             <GuideDetails guide={guide} freshness={showFreshness && (
               <FreshnessMark guide={guide} page={`/guides/${guide.slug}`} />
             )} />
@@ -76,7 +94,9 @@ export function GuidePage({ guide, showFreshness }: { guide: Guide; showFreshnes
                 <SourceList heading="Further reading" links={guide.sourceLinks} showDates={false} />
               ) : (
                 <>
-                  <SourceList heading="Checked against" links={guide.sourceLinks.filter((s) => recordedDay(s.consultedOn))} />
+                  {/* "Checked against" only after a recorded full check; a single consulted date is not a full check. */}
+                  <SourceList heading={check.state === "current" ? "Checked against" : "Sources consulted"}
+                    links={guide.sourceLinks.filter((s) => recordedDay(s.consultedOn))} />
                   <SourceList heading="Further reading" links={guide.sourceLinks.filter((s) => !recordedDay(s.consultedOn))} />
                 </>
               )}
@@ -87,7 +107,7 @@ export function GuidePage({ guide, showFreshness }: { guide: Guide; showFreshnes
           )}
 
           <div className={`kw-glass ${styles.sources}`}>
-            <RecheckReminder title={guide.title} path={`/guides/${guide.slug}`} />
+            <RecheckReminder title={guideTabTitle(guide)} path={`/guides/${guide.slug}`} />
           </div>
 
           <WhyWeAdvise
@@ -97,8 +117,18 @@ export function GuidePage({ guide, showFreshness }: { guide: Guide; showFreshnes
             listClassName={styles.sourceList}
           />
 
-          {recordedDay(guide.updatedAt) && trustClaim("Last checked [date]", "/guides/[slug]") && (
-            <p className={styles.note}>Last checked <time dateTime={guide.updatedAt}>{checkedLabel(guide.updatedAt)}</time></p>
+          {/* An edit is not a source check. sourcesCheckedOn is set only when a review record confirms this version
+              (lib/trust/source-review.ts), and the line says an AI model did the checking (Astra B61, J01-2, J01-6). */}
+          {recordedDay(guide.updatedAt) && guideTemplateClaim("Updated [date]", guide.slug) && (
+            <p className={styles.note}>Updated <time dateTime={guide.updatedAt}>{checkedLabel(guide.updatedAt)}</time></p>
+          )}
+          {/* Locked (lib/launch.ts): no check line at all. Otherwise exactly one, by the rule. */}
+          {check.state === "current" && ruleLine("guideChecked") && (
+            <p className={styles.note}>{dated(CHECK_RULE.guideChecked, check.on)}</p>
+          )}
+          {check.state === "overdue" && ruleLine("guideOverdue") && <p className={styles.note}>{CHECK_RULE.guideOverdue}</p>}
+          {check.state === "none" && guideTemplateClaim(UNCONFIRMED, guide.slug) && (
+            <p className={styles.note}>{UNCONFIRMED}</p>
           )}
           <Research surface="/guides/[slug]" />
           <p className={styles.back}>
@@ -107,7 +137,9 @@ export function GuidePage({ guide, showFreshness }: { guide: Guide; showFreshnes
           <WhatNext page="guide" guide={guide} />
         </div>
       </main>
-      <SiteFooter />
+      {/* On a guide page the footer's check date is this guide's own current check, never another guide's, and none
+          when its check is overdue or unconfirmed (lib/trust/check-rule.ts). */}
+      <SiteFooter checkDate={check.state === "current" ? { on: check.on, dueOn: check.dueOn } : null} />
     </>
   );
 }

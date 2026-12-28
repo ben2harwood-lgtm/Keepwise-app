@@ -30,6 +30,7 @@ const READERS = [
   "components/guides/FreshnessMark.tsx",
   "components/notices/RecheckReminder.tsx",
   "content/guides/scam-texts.ts",
+  "lib/apple-iap/copy.ts",
   "lib/household/offline-copy.ts",
   "lib/plus-interest.ts",
   "lib/research/briefs.ts",
@@ -88,6 +89,8 @@ describe("a claim missing from the slim register", () => {
 
     const reminder = render(<RecheckReminder title="A guide" path="/guides/a-guide" />);
     expect(reminder).not.toContain("shared calendar");
+    // A saved file can sync to other devices, so no version of this line may say otherwise.
+    expect(readFileSync("components/notices/RecheckReminderForm.tsx", "utf8")).not.toMatch(/sent anywhere\./);
 
     const privacy = render(await Privacy());
     expect(privacy).not.toMatch(/Privacy at a glance|receipt cookie stays|Plus interest requests/);
@@ -104,6 +107,7 @@ describe("a claim missing from the slim register", () => {
     const { publishedScamTexts } = await import("../../content/guides/scam-texts");
     const { showFreshnessMarks } = await import("../../components/guides/FreshnessMark");
     const { showPlusPanel, withdrawalCopy } = await import("../../lib/plus-interest");
+    const { applePaywallCopy, applePaywallGatedCopy } = await import("../../lib/apple-iap/copy");
     const { offlinePlanCopy } = await import("../../lib/household/offline-copy");
 
     expect(christmasPhoneOpen()).toBe(false);
@@ -112,6 +116,8 @@ describe("a claim missing from the slim register", () => {
     expect(showPlusPanel()).toBe(false);
     expect(withdrawalCopy()).toBeNull();
     expect(offlinePlanCopy()).toEqual({});
+    expect(applePaywallCopy()).toBeNull();
+    expect(Object.values(applePaywallGatedCopy()).every(line => line === null)).toBe(true);
   });
 
   it("publishes no research study, brief or digest", async () => {

@@ -1,0 +1,438 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { unapproved } from "../safety/approved";
+import { parsePage } from "../../scripts/content/free-launch-link-audit.mjs";
+
+type Fixes = typeof import("../../lib/free-tools/code-word-fixes");
+const page = async (held: boolean) => {
+  vi.resetModules();
+  vi.doMock("../../lib/free-tools/code-word-fixes", async (original) => ({ ...(await original<Fixes>()), codeWordFixesHeld: () => held }));
+  const { default: CodeWord } = await import("../../app/code-word/page");
+  return parsePage(renderToStaticMarkup(<CodeWord />)).text.replace(/\s+/g, " ");
+};
+/** The practice call's answers, with the words shown after each choice. */
+const answers = async (held: boolean) => {
+  await page(held);
+  const { default: CodeWord } = await import("../../app/code-word/page");
+  const { TryIt } = await import("../../components/free-tools/TryIt");
+  const find = (node: unknown): React.ReactElement<{ options: { label: string; why: string }[] }> | undefined => {
+    if (!node || typeof node !== "object") return undefined;
+    if (Array.isArray(node)) return node.map(find).find(Boolean);
+    const element = node as React.ReactElement<{ children?: unknown }>;
+    return element.type === TryIt ? element as never : find(element.props?.children);
+  };
+  return find(CodeWord())!.props.options.map(({ label, why }) => `${label} ${why}`).join(" ");
+};
+afterEach(() => { vi.doUnmock("../../lib/free-tools/code-word-fixes"); vi.resetModules(); });
+
+const OLD = [
+  "a two-minute delay costs nothing",
+  "A real emergency survives a callback",
+  "Older relatives may be targeted most",
+  "Ask for our word if you like",
+  "ask them for the word. Never say it for them.",
+  "and he said it before you asked",
+  "Money, codes or secrecy asked for?",
+];
+/** Unsafe or unsupported in either version, so gone from the held page too (Astra R41 J01-7, J01-6, J01-12, J01-14 to J01-16). */
+const NEVER = [
+  "a two-minute delay costs nothing",
+  "A real emergency survives a callback",
+  "Older relatives may be targeted most",
+  "told off for checking",
+  "Ask for our word if you like",
+  "ask them for the word",
+  "Close the page and it's gone",
+  "Prints on one page",
+  "85 × 54",
+  "Fridge card, A5",
+  "Bank worries: 159",
+  "Call 159.",
+];
+const builder = async (fixed: boolean) => {
+  vi.resetModules();
+  const { CodeWordBuilder } = await import("../../components/free-tools/CodeWordBuilder");
+  return renderToStaticMarkup(<CodeWordBuilder fixed={fixed} />);
+};
+const cardText = (html: string, label: string) => parsePage(html.split(`aria-label="${label}"`)[1].split("</div><p")[0]).text.replace(/^>/, "").replace(/\s+/g, " ").trim();
+
+describe("family code word: Astra B35 and B36", () => {
+  it("shows the new lines only once Ben has approved every one", async () => {
+    const { codeWordFixesHeld, CODE_WORD_FIXES, SIGNED_999, LANDLINE, BANK, HELD_BANK, SIGN_IN_CODE } = await import("../../lib/free-tools/code-word-fixes");
+    const { NOW_TITLE: _label, ...rest } = CODE_WORD_FIXES;
+    const lines: string[] = Object.values(rest).flatMap((line) => (typeof line === "string" ? [line] : Object.values(line)));
+    if (!codeWordFixesHeld()) expect(unapproved(lines)).toEqual([]);
+    // The shared lines reused here are already signed or approved word for word.
+    expect(unapproved([SIGNED_999, LANDLINE, BANK, HELD_BANK, SIGN_IN_CODE])).toEqual([]);
+  });
+
+  it("shows no line waiting for Ben while held", async () => {
+    const { CODE_WORD_FIXES: FIX } = await import("../../lib/free-tools/code-word-fixes");
+    const text = await page(true);
+    const html = parsePage(await builder(false)).text.replace(/\s+/g, " ");
+    // Held: the joined build's held lines (Astra's earlier findings), never the pending corrections.
+    expect(text).toContain("Hang up and ring his saved number, from another phone if you can.");
+    const { NOW_TITLE: _label, ...rest } = FIX;
+    const pending: string[] = Object.values(rest).flatMap((line) => (typeof line === "string" ? [line] : Object.values(line)));
+    for (const line of pending) {
+      expect(text, line).not.toContain(line);
+      expect(html, line).not.toContain(line);
+    }
+    expect(text).not.toContain("Hide suggestion");
+  });
+
+  it("held: only Ben's signed and approved lines are added, and the unsafe ones are gone (Astra R41 J01-7)", async () => {
+    const { SIGNED_999, HELD_BANK } = await import("../../lib/free-tools/code-word-fixes");
+    const text = `${await page(true)} ${await answers(true)}`;
+    for (const line of NEVER) expect(text, line).not.toContain(line);
+    expect(text).not.toContain("Ask, never offer");
+    // 999 before step 1, and on both cards; the bank's own number on both cards.
+    expect(text.indexOf(SIGNED_999)).toBeGreaterThan(-1);
+    expect(text.indexOf(SIGNED_999)).toBeLessThan(text.indexOf("Choose your word together, out loud"));
+    const html = await builder(false);
+    for (const label of ["Wallet card preview", "Fridge card preview"]) {
+      const card = cardText(html, label);
+      expect(card.startsWith(SIGNED_999) || card.indexOf(SIGNED_999) < card.indexOf("Stop.")).toBe(true);
+      expect(card).toContain(SIGNED_999);
+      expect(card).toContain(HELD_BANK);
+    }
+    expect(cardText(html, "Wallet card preview").indexOf(SIGNED_999)).toBe(0);
+  });
+
+  it("puts what to do now first, before any step, once open: 999, the line, the bank, the callback, then 101 (Astra Q03)", async () => {
+    const { CODE_WORD_FIXES: FIX, CODE_WORD_LANDLINE: LANDLINE, BANK } = await import("../../lib/free-tools/code-word-fixes");
+    const text = await page(false);
+    const step1 = text.indexOf("Choose your word together, out loud");
+    // 999 (a crime happening now and someone coming to collect included), hang up and the line check, the watching
+    // question, the bank, then the callback, and only then 101, Report Fraud and Northern Ireland (Q03 J01-1 to J01-3).
+    const order = [FIX.EMERGENCY.now, FIX.EMERGENCY.collect, `${FIX.ON_A_CALL.now} ${LANDLINE}`, FIX.STILL_101, FIX.NI_NETWORK, FIX.WATCHING, `${FIX.OTHERWISE} ${BANK}`, FIX.PASSWORD_OR_CODE, `${FIX.ALREADY.ask} ${FIX.ALREADY.link}`, FIX.ON_A_CALL.callBack, FIX.REPORT];
+    for (const line of order) {
+      expect(text.indexOf(line), line).toBeGreaterThan(-1);
+      expect(text.indexOf(line), line).toBeLessThan(step1);
+    }
+    expect(order.map((line) => text.indexOf(line))).toEqual(order.map((line) => text.indexOf(line)).sort((a, b) => a - b));
+    // Nothing before 999, and no 101 before the line check (Q03 J01-1).
+    const box = text.slice(text.indexOf(FIX.NOW_TITLE), step1);
+    expect(box.slice(FIX.NOW_TITLE.length).trim().startsWith(FIX.EMERGENCY.now)).toBe(true);
+    // No 101 before the line check (Q03 J01-1): shared words item 2's 101 sentence comes straight after it, with the
+    // network line straight after that (Astra roll-39 Q01 J01-2, Q03 J01-2); the rest of reporting after the callback.
+    expect(box.indexOf("101")).toBeGreaterThan(box.indexOf(LANDLINE));
+    expect(box.indexOf("101")).toBe(box.indexOf(FIX.STILL_101) + FIX.STILL_101.length - 4);
+    expect(box.slice(box.indexOf(LANDLINE) + LANDLINE.length, box.indexOf(FIX.STILL_101)).trim()).toBe("");
+    expect(box.slice(box.indexOf(FIX.STILL_101) + FIX.STILL_101.length, box.indexOf(FIX.NI_NETWORK)).trim()).toBe("");
+    expect(box.indexOf("101", box.indexOf(FIX.NI_NETWORK) + FIX.NI_NETWORK.length)).toBeGreaterThan(box.indexOf(FIX.ON_A_CALL.callBack));
+    expect(box.indexOf("Report Fraud")).toBeGreaterThan(box.indexOf(LANDLINE));
+    expect(box.indexOf("Northern Ireland")).toBe(box.indexOf(FIX.NI_NETWORK) + "In ".length);
+    expect(box.indexOf("Northern Ireland", box.indexOf(FIX.NI_NETWORK) + FIX.NI_NETWORK.length)).toBeGreaterThan(box.indexOf(FIX.ON_A_CALL.callBack));
+    // The bank before ringing anyone back (Q03 J01-3).
+    expect(box.indexOf(BANK)).toBeLessThan(box.indexOf(FIX.ON_A_CALL.callBack));
+    // The network line right after the 101s (Q03 J01-2).
+    expect(box.slice(box.indexOf(FIX.REPORT) + FIX.REPORT.length, box.lastIndexOf(FIX.NI_NETWORK)).trim()).toBe("");
+    // Said once: not again at the foot of the page.
+    expect(text.split(FIX.WATCHING)).toHaveLength(2);
+  });
+
+  it("puts Ben's landline line before every callback once open, and never changes the shared rule (R41 J01-8)", async () => {
+    const { CODE_WORD_FIXES: FIX, CODE_WORD_LANDLINE: LANDLINE } = await import("../../lib/free-tools/code-word-fixes");
+    const { CALLBACK_RULE } = await import("../../components/free-tools/CallbackCard");
+    const text = `${await page(false)} ${await answers(false)}`;
+    // Each sentence that tells someone to call back, outside the cards' own ordered steps, has the landline line just before it.
+    // The box above step 1 puts the bank between the line check and the callback (Astra Q03 J01-3): checked above.
+    const callbacks = [FIX.HANG_UP_FIRST.rest, FIX.WORD_WHY.callBack, FIX.KEEP_TALKING.callBack, FIX.RULE_WHY.callBack, FIX.MESSAGE.callBack];
+    for (const callBack of callbacks) {
+      const at = text.indexOf(callBack);
+      expect(at, callBack).toBeGreaterThan(-1);
+      expect(text.slice(0, at).trimEnd().endsWith(LANDLINE), callBack).toBe(true);
+    }
+    // The shared rule keeps its words as joined (other pages use it), with the landline line above it.
+    expect(CALLBACK_RULE).toBe("If a call, voice note, text or video asks for money, a code, a password or secrecy, we stop and hang up. We never give anyone a code or a password. We call back on a number we already have, even if they sound right and even if they know our code word.");
+    // Corrected: no "Our rule" box, because the shared rule goes from hanging up straight to calling back (Astra Q18 J01-1).
+    expect(text).not.toContain(CALLBACK_RULE);
+    const step2 = text.indexOf("Agree the callback rule");
+    const order = [FIX.RULE_WHY.lead, LANDLINE, FIX.RULE_WHY.callBack].map((line) => text.indexOf(line, step2));
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+    expect(order[0]).toBeGreaterThan(step2);
+    // Held: the box as before.
+    expect(await page(true)).toContain(CALLBACK_RULE);
+    // No callback without the check: the old joined wording is gone.
+    for (const old of ["hang up, then call back", "Hang up and call back on his saved number", "takes the pressure off: then call back"]) expect(text, old).not.toContain(old);
+  });
+
+  it("uses the reviewer's words exactly (R39 J01-4, J01-5 and J01-2; shared words part 3 and 4)", async () => {
+    const { CODE_WORD_FIXES: FIX } = await import("../../lib/free-tools/code-word-fixes");
+    // Astra roll-41 Q01 J01-1 (W1.7), her words, in place of Ben's signed landline line on the corrected page and cards only.
+    const { CODE_WORD_LANDLINE, LANDLINE: SIGNED_LANDLINE } = await import("../../lib/free-tools/code-word-fixes");
+    expect(CODE_WORD_LANDLINE).toBe("Use a different phone line if you can. If you use the same landline, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes after hanging up. The scammer may still be connected.");
+    expect(SIGNED_LANDLINE).toBe("Use a different phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to the scammer.");
+    const open = `${await page(false)} ${await answers(false)} ${parsePage(await builder(true)).text}`;
+    expect(open).not.toContain(SIGNED_LANDLINE);
+    expect(open.split(CODE_WORD_LANDLINE).length).toBeGreaterThan(5);
+    // Astra roll-39 Q01 J01-1 and J01-2, her words; the cards keep shared words item 2 without its 101 sentence.
+    expect(FIX.EMERGENCY.now).toBe("Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened.");
+    expect(`${FIX.EMERGENCY.collect} ${FIX.STILL_101}`).toBe("If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don't hand anything over. If the scam is still happening and it isn't an emergency, call the police on 101.");
+    expect(FIX.EMERGENCY.collect).toBe("If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don't hand anything over.");
+    // Astra R39 J01-4's words, without the 999 part, which the lines above now carry.
+    expect(`${FIX.ON_A_CALL.now} ${FIX.ON_A_CALL.callBack}`).toBe("Otherwise, if a call worries you, hang up. Use a different phone line if you can. On the same landline, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes after hanging up. Call the person on their usual number.");
+    // Astra roll-39 Q01 J01-4 and J01-5, her words; "so safely" is shared words item 9's "that without risk".
+    expect(FIX.PAID).toBe("Sent money or shared bank details? If you're afraid of someone who watches your accounts or phone, get domestic abuse advice first from a device they can't check. Call your bank on the number on your card or statement as soon as you can do that without risk. Use another line or check the landline is clear first.");
+    expect(FIX.ORIGINAL).toBe("Call their original number, even if they know our word. If they rang your landline, use another line or check it's clear first.");
+    // Shared words item 1, word for word, as the household plan has it (CLM-422-401).
+    const { PLAN_SAFETY } = await import("../../lib/household/plan-safety-copy");
+    expect(FIX.WATCHING).toBe(PLAN_SAFETY.watched);
+    expect(FIX.WATCHING).toBe("Could someone who hurts or controls you be watching this device or your accounts? If you’re afraid of them, don’t change anything yet. Use a device they can’t check and get domestic abuse advice first.");
+    // Shared words item 4, the page version (Astra Q03 J01-2), and item 3 (28 Dec), word for word.
+    expect(FIX.NI_NETWORK).toBe("In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.");
+    expect(FIX.REPORT).toBe("Call 999 in an emergency, including if a crime is happening now or a serious crime is about to happen. For other ongoing scams, call 101. If you live in Scotland or it happened there, call Police Scotland on 101 from Scotland or 0300 426 0101 from elsewhere in the UK. For non-emergencies in England and Wales, call 101 if the victim is vulnerable, the suspect is known or easily identified in the UK, or a crime is about to happen. In Northern Ireland, call the police on 101 if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the victim may be vulnerable, or if the police could preserve evidence or prevent a loss. For other scams in England, Wales or Northern Ireland, report to Report Fraud at reportfraud.police.uk or on 0300 123 2040.");
+  });
+
+  it("removes the unsafe and unsupported lines, and never asks for the word before hanging up", async () => {
+    const { CODE_WORD_FIXES: FIX } = await import("../../lib/free-tools/code-word-fixes");
+    const text = `${await page(false)} ${await answers(false)}`;
+    for (const line of [...OLD, ...NEVER]) expect(text).not.toContain(line);
+    expect(text).not.toContain("call straight back");
+    expect(text).not.toContain("school office");
+    // Step 1 says hang up first, then the landline check, then call (R41 J01-8).
+    const { CODE_WORD_LANDLINE: LANDLINE } = await import("../../lib/free-tools/code-word-fixes");
+    expect(text.split(`${FIX.HANG_UP_FIRST.lead} ${LANDLINE} ${FIX.HANG_UP_FIRST.rest}`)).toHaveLength(2);
+  });
+
+  it("practice answer: checked separately, then who to try, then 999", async () => {
+    const { CODE_WORD_FIXES: FIX, SIGNED_999 } = await import("../../lib/free-tools/code-word-fixes");
+    const NOW = FIX.EMERGENCY.now;
+    const held = await answers(true);
+    expect(held).not.toContain("a two-minute delay costs nothing");
+    expect(held).not.toContain("A real emergency survives a callback");
+    expect(held).toContain(SIGNED_999);
+    const open = await answers(false);
+    const { CODE_WORD_LANDLINE: LANDLINE } = await import("../../lib/free-tools/code-word-fixes");
+    // 999 first in every answer, then hang up, the landline check and only then the callback (Astra Q18 J01-1).
+    // The page's own 999 sentence, not Ben's shorter list: two different lists never sit together (shared words item 0).
+    expect(open).toContain(`${FIX.RIGHT_LABEL} ${NOW} ${FIX.RIGHT_WHY} ${LANDLINE} ${FIX.NO_ANSWER}`);
+    expect(open).toContain(`${NOW} ${FIX.WORD_WHY.lead} ${LANDLINE} ${FIX.WORD_WHY.callBack}`);
+    expect(open).toContain(`${NOW} ${FIX.KEEP_TALKING.lead} ${LANDLINE} ${FIX.KEEP_TALKING.callBack}`);
+    expect(open).not.toContain(SIGNED_999);
+    // The answer you pick says hang up, check the line, then call: never "call back" first.
+    expect(FIX.RIGHT_LABEL.indexOf("Hang up")).toBe(0);
+    expect(FIX.RIGHT_LABEL.indexOf("check the line")).toBeLessThan(FIX.RIGHT_LABEL.indexOf("ring his saved number"));
+    expect(open).not.toContain("Say you'll call back");
+  });
+
+  it("says who to tell when someone at home is the danger, and never to share a code", async () => {
+    const { CODE_WORD_FIXES: FIX } = await import("../../lib/free-tools/code-word-fixes");
+    const text = await page(false);
+    for (const line of [`${FIX.MESSAGE.lead} ${(await import("../../lib/free-tools/code-word-fixes")).CODE_WORD_LANDLINE} ${FIX.MESSAGE.callBack}`, FIX.TELL, FIX.AFRAID, FIX.CHILDLINE, FIX.PRACTISE, FIX.PRIVATELY, FIX.REMEMBER, FIX.WATCHING]) expect(text).toContain(line);
+  });
+
+  it("warns before the first box, and gives both cards the same five short steps in order, with no 101 (Astra Q03)", async () => {
+    const { CODE_WORD_FIXES: FIX, CODE_WORD_LANDLINE: LANDLINE } = await import("../../lib/free-tools/code-word-fixes");
+    const html = await builder(true);
+    expect(html.indexOf(FIX.CARDS_SEEN.replace(/'/g, "&#x27;"))).toBeLessThan(html.indexOf("<input"));
+    const wallet = cardText(html, "Wallet card preview");
+    const fridge = cardText(html, "Fridge card preview");
+    // 999 (crime happening now, someone coming to collect), hang up and check the line, the bank, the callback, and never
+    // a password, PIN or code (Q03 J01-1 to J01-3).
+    const steps = [FIX.EMERGENCY.now, FIX.EMERGENCY.collect, FIX.WALLET_ASKED, LANDLINE, FIX.PAID, FIX.ORIGINAL, FIX.NO_ANSWER, FIX.NEVER_TELL];
+    expect(fridge.indexOf(FIX.NO_ANSWER)).toBeGreaterThan(fridge.indexOf(FIX.ORIGINAL));
+    expect(fridge.indexOf(FIX.NO_ANSWER)).toBeLessThan(fridge.indexOf(FIX.NEVER_TELL));
+    for (const side of [wallet, fridge]) {
+      expect(side.indexOf(FIX.EMERGENCY.now)).toBe(0);
+      for (const line of steps) expect(side, line).toContain(line);
+      expect(steps.map((line) => side.indexOf(line))).toEqual(steps.map((line) => side.indexOf(line)).sort((a, b) => a - b));
+      // Nothing about reporting: no 101, Report Fraud or Northern Ireland numbers on either card.
+      for (const words of ["101", "Report Fraud", "0300 123 2040", "0300 426 0101", "028 9065 0222", "Northern Ireland", "159"]) expect(side, words).not.toContain(words);
+      expect(side).not.toMatch(/told off/);
+    }
+    // The fridge card's heading comes after the 999 lines.
+    expect(fridge.indexOf("Our family callback rule")).toBeGreaterThan(fridge.indexOf(FIX.EMERGENCY.collect));
+    // The wallet card's first face: 999 and the line check; the second: the bank, the callback and the numbers.
+    const faces = html.split('aria-label="Wallet card preview"')[1].split(/class="[^"]*walletFace[^"]*"/).slice(1).map((face) => parsePage(`<div ${face}`).text.replace(/\s+/g, " "));
+    // Three folded faces at 8pt, not smaller type (fresh reader on e264201c8): 999 and the line check; the bank and the
+    // callback; the numbers, "No answer?" and never a password.
+    expect(faces).toHaveLength(3);
+    expect(faces[0]).toContain(LANDLINE);
+    expect(faces[1].indexOf(FIX.PAID)).toBeGreaterThan(-1);
+    expect(faces[2].indexOf(FIX.NO_ANSWER)).toBeGreaterThan(-1);
+    expect(faces[2].indexOf(FIX.NEVER_TELL)).toBeGreaterThan(-1);
+  });
+
+  it("prints a contact's number in full, without the domestic zero after +44 (Astra Q03 J01-5)", async () => {
+    vi.resetModules();
+    const { cardNumber } = await import("../../components/free-tools/CodeWordBuilder");
+    // From the same digits the check reads (Astra roll-39 Q02 J01-3).
+    expect(cardNumber("+44 07700 900123")).toBe("+44 7700 900123");
+    expect(cardNumber("+44 (0)7700 900 123")).toBe("+44 7700 900123");
+    expect(cardNumber("+44 (0) 7700 900 123")).toBe("+44 7700 900123");
+    expect(cardNumber("+44 (020) 7946 0000")).toBe("+44 20 7946 0000");
+    expect(cardNumber("+44 (07700) 900123")).toBe("+44 7700 900123");
+    expect(cardNumber("+447700900123")).toBe("+44 7700 900123");
+    expect(cardNumber("0044 07700 900123")).toBe("+44 7700 900123");
+    expect(cardNumber(" 07700 900123 ")).toBe("07700 900123");
+    expect(cardNumber("020.7946.0000")).toBe("020 7946 0000");
+    expect(cardNumber("0303 123 4567")).toBe("0303 123 4567");
+    expect(cardNumber("016977 0123")).toBe("016977 0123");
+    expect(cardNumber("+44 1632 960000")).toBe("+44 1632 960000");
+    // UK grouping from the same digits (fresh reader on e264201c8).
+    expect(cardNumber("0121 496 0000")).toBe("0121 496 0000");
+    expect(cardNumber("01214960000")).toBe("0121 496 0000");
+    expect(cardNumber("+44 (0)121 496 0000")).toBe("+44 121 496 0000");
+    expect(cardNumber("0118 496 0000")).toBe("0118 496 0000");
+    expect(cardNumber("020 7946 0000")).toBe("020 7946 0000");
+    expect(cardNumber("01632 960000")).toBe("01632 960000");
+    expect(cardNumber("07700 900123")).toBe("07700 900123");
+    for (const n of ["0121 496 0000", "020 7946 0000", "01632 960000", "016977 0123", "07700 900123", "0303 123 4567"]) {
+      expect(cardNumber(n).replace(/\D/g, ""), n).toBe(n.replace(/\D/g, ""));
+    }
+    // What printing reads is what the check passed: every accepted UK form prints with no domestic zero after +44.
+    const { unusableNumber } = await import("../../components/free-tools/CodeWordBuilder");
+    for (const n of ["+44 (0)20 7946 0000", "+44 (020) 7946 0000", "+44 020 7946 0000", "0044 (0)16977 0123"]) {
+      expect(unusableNumber(n), n).toBe(false);
+      expect(cardNumber(n), n).toMatch(/^\+44 [1-9]/);
+    }
+  });
+
+  it("never suggests the page's example pair, kettle zebra (Astra Q03 J01-7)", async () => {
+    vi.resetModules();
+    const { suggestWord, isExamplePair } = await import("../../components/free-tools/CodeWordBuilder");
+    expect(isExamplePair("kettle", "zebra")).toBe(true);
+    expect(isExamplePair("kettle", "pebble")).toBe(false);
+    // Force the generator onto kettle (21st of 30) and zebra (24th of 30) first: it must pick again.
+    const picks = [21, 24, 21, 24, 0, 0];
+    const spy = vi.spyOn(globalThis.crypto, "getRandomValues").mockImplementation(((array: Uint32Array) => { array[0] = picks.shift() ?? 0; return array; }) as never);
+    try {
+      expect(suggestWord()).toBe("amber pebble");
+      expect(picks).toEqual([]);
+    } finally {
+      spy.mockRestore();
+    }
+    for (let i = 0; i < 200; i++) expect(suggestWord()).not.toBe("kettle zebra");
+  });
+
+  it("scopes the privacy line to KeepWise, before the suggestion and the boxes, and turns off spellcheck (Astra Q03 J01-4)", async () => {
+    const { CODE_WORD_FIXES: FIX } = await import("../../lib/free-tools/code-word-fixes");
+    expect(FIX.PRIVACY).toBe("KeepWise doesn't save or send what you type here. Your keyboard or screen reader might keep it.");
+    const open = await page(false);
+    for (const absolute of ["Nothing saved or sent", "Nothing you type here is saved or sent", "save or receive", "isn't saved or sent anywhere"]) expect(open, absolute).not.toContain(absolute);
+    const html = await builder(true);
+    const text = parsePage(html).text.replace(/\s+/g, " ");
+    expect(text.indexOf(FIX.PRIVACY)).toBeGreaterThan(-1);
+    expect(text.indexOf(FIX.PRIVACY)).toBeLessThan(text.indexOf("Suggest a word pair"));
+    expect(text.indexOf(FIX.PRIVACY, text.indexOf("Add the numbers you"))).toBeLessThan(text.indexOf("Card title (optional)"));
+    expect(open.indexOf(FIX.PRIVACY)).toBeLessThan(open.indexOf("Choose your word together, out loud"));
+    const inputs = html.match(/<input[^>]*>/g) ?? [];
+    expect(inputs.length).toBe(10);
+    for (const input of inputs) {
+      expect(input).toMatch(/spellCheck="false"/i);
+      expect(input).toMatch(/autoCorrect="off"/i);
+      expect(input).toMatch(/autoCapitalize="off"/i);
+      expect(input).toMatch(/autoComplete="off"/i);
+    }
+    // Held: as before.
+    expect(await builder(false)).not.toMatch(/spellcheck/);
+  });
+
+  it("warns about listeners before a suggested word, offers clear and one card at a time, and promises no size", async () => {
+    const { CODE_WORD_FIXES: FIX } = await import("../../lib/free-tools/code-word-fixes");
+    const html = await builder(true);
+    const text = parsePage(html).text.replace(/\s+/g, " ");
+    expect(text.indexOf(FIX.LISTENERS)).toBeGreaterThan(-1);
+    expect(text.indexOf(FIX.LISTENERS)).toBeLessThan(text.indexOf("Suggest a word pair"));
+    for (const line of [FIX.COPIES, FIX.PREVIEW, FIX.PRINT.wallet, FIX.PRINT.fridge, FIX.PRINT.clear]) expect(text, line).toContain(line);
+    expect(text).not.toMatch(/Close the page and it/);
+    expect(text).not.toMatch(/\d+ × \d+ mm|A5/);
+    const css = (await import("node:fs")).readFileSync("components/free-tools/FreeTools.module.css", "utf8");
+    expect(css).toMatch(/\.preview\[data-kw-print-only="wallet"\] \.fridgeSlot/);
+    expect(css).toMatch(/\.preview\[data-kw-print-only="fridge"\] \.walletSlot/);
+  });
+
+  it("puts Ben's landline line above the bank on the wallet card too, in the tighter print layout", async () => {
+    const { CODE_WORD_LANDLINE: LANDLINE, CODE_WORD_FIXES: FIX } = await import("../../lib/free-tools/code-word-fixes");
+    vi.resetModules();
+    const { CodeWordBuilder } = await import("../../components/free-tools/CodeWordBuilder");
+    const wallet = (html: string) => parsePage(html.split('aria-label="Wallet card preview"')[1].split("</div><p")[0]).text.replace(/\s+/g, " ");
+    const open = wallet(renderToStaticMarkup(<CodeWordBuilder fixed />));
+    expect(open.indexOf(LANDLINE)).toBeGreaterThan(-1);
+    expect(open.indexOf(LANDLINE)).toBeLessThan(open.indexOf(FIX.PAID));
+    const held = renderToStaticMarkup(<CodeWordBuilder />);
+    expect(wallet(held)).not.toContain(LANDLINE);
+    // Checked at full size with every box at its limit (tests/free-tools/code-word-print-fit.mjs): the held card is one
+    // 85.6 x 54 mm face; the corrected card is three such faces, folded.
+    expect(held).not.toMatch(/walletFold/);
+    expect(renderToStaticMarkup(<CodeWordBuilder fixed />)).toMatch(/walletFold/);
+    const css = (await import("node:fs")).readFileSync("components/free-tools/FreeTools.module.css", "utf8");
+    expect(css).toMatch(/@media print[\s\S]*\.walletCard\.walletFixed \{[^}]*font-size: 6\.5pt/);
+    // Never taller than a wallet: a fixed height, not min-height (R41 J01-16).
+    const print = css.slice(css.indexOf("@media print"));
+    expect(print).toMatch(/\.walletCard \{[^}]*\bheight: 54mm/);
+    expect(print).not.toMatch(/min-height: 54mm/);
+    expect(print).toMatch(/\.walletFold \.walletFace \{[^}]*\bheight: 54mm/);
+  });
+
+  it("flags a contact with only a name or only a number", async () => {
+    const { halfFilled } = await import("../../components/free-tools/CodeWordBuilder");
+    expect(halfFilled({ name: "Mum", number: "" })).toBe(true);
+    expect(halfFilled({ name: " ", number: "07700 900123" })).toBe(true);
+    expect(halfFilled({ name: "Mum", number: "07700 900123" })).toBe(false);
+    expect(halfFilled({ name: "", number: "" })).toBe(false);
+  });
+
+  it("flags a number nobody could dial, keeps it off the cards, and keeps blank cards blank (R41 J01-13)", async () => {
+    const { unusableNumber, needsCheck, cardPeople } = await import("../../components/free-tools/CodeWordBuilder");
+    for (const bad of ["abc", "1", "999", "0770O 900123", "07700 900123 ext 4", "1234567890123456"]) expect(unusableNumber(bad), bad).toBe(true);
+    // An incomplete or overlong UK mobile (Astra Q18 J01-5): 11 digits from 07, 12 after + from +44 7.
+    for (const bad of ["07700 90", "07700 9001", "07700 9001234", "+44 7700 90", "+44 7700 9001234", "+44 (0)7700 900", "0044 7700 900"]) expect(unusableNumber(bad), bad).toBe(true);
+    for (const ok of ["07700 900123", "+44 7700 900123", "+447700900123", "+44 (0)7700 900 123", "+44 (0) 7700 900 123", "0044 7700 900123", "020.7946.0000", "01632 960000", ""]) expect(unusableNumber(ok), ok).toBe(false);
+    // Astra Q03 J01-5: incomplete London numbers, and other incomplete or unknown UK numbers, need checking.
+    for (const bad of ["020 7946", "020 7946 000", "020 7946 00000", "01632 960", "0303 123 456", "7700 900123", "0800 1111", "+44 20 7946", "+44 (0)20 7946 000", "+0 1234 5678", "+44"]) expect(unusableNumber(bad), bad).toBe(true);
+    // UK numbers only (Astra roll-39 Q02 J01-4): no numbering data for other countries here, so +1 212 555 010 fails, and
+    // so does any other overseas number, which the page says (FIX.UK_ONLY).
+    for (const bad of ["+1 212 555 010", "+1 (212) 555-0100", "+33 6 12 34 56 78", "0033 6 12 34 56 78", "+353 1 234 5678"]) expect(unusableNumber(bad), bad).toBe(true);
+    // A complete UK number after +44 with its domestic zero is accepted, and printed without it (cardNumber).
+    for (const ok of ["+44 07700 900123", "+44 020 7946 0000", "0303 123 4567", "+44 20 7946 0000"]) expect(unusableNumber(ok), ok).toBe(false);
+    // 01 numbers can have 10 digits (016977 0123); 02, 03 and 07 still need 11.
+    for (const ok of ["016977 0123", "01697 70123", "+44 16977 0123", "+44 (0)16977 0123", "0044 016977 0123"]) expect(unusableNumber(ok), ok).toBe(false);
+    for (const bad of ["016977 012", "020 7946 012", "0303 123 456", "07700 90012", "+44 20 7946 012", "+44 7700 90012", "01632 9600000"]) expect(unusableNumber(bad), bad).toBe(true);
+    expect(cardPeople([{ name: "Mum", number: "07700 90" }], true)).toEqual([]);
+    expect(needsCheck({ name: "Mum", number: "07700 90" })).toBe(true);
+    expect(needsCheck({ name: "Mum", number: "abc" })).toBe(true);
+    expect(needsCheck({ name: "Grandad", number: "1" })).toBe(true);
+    expect(needsCheck({ name: "", number: "" })).toBe(false);
+    const rows = [{ name: "Mum", number: "abc" }, { name: "Grandad", number: "07700 900123" }, { name: "", number: "" }, { name: "Sam", number: "" }];
+    expect(cardPeople(rows, true)).toEqual([{ name: "Grandad", number: "07700 900123" }]);
+    expect(cardPeople([{ name: "", number: "" }], true)).toEqual([]);
+  });
+
+  it("opens the corrected version by the one switch, with every new line and no 'safe', 'protected' or 'guarantee' (Astra Q18)", async () => {
+    const { CODE_WORD_FIXES: FIX } = await import("../../lib/free-tools/code-word-fixes");
+    const src = (await import("node:fs")).readFileSync("lib/free-tools/code-word-fixes.ts", "utf8");
+    expect(src.match(/export const codeWordFixesHeld = \(\): boolean => (true|false);/g)).toHaveLength(1);
+    const open = `${await page(false)} ${await answers(false)}`;
+    for (const line of [FIX.EMERGENCY.now, FIX.EMERGENCY.collect, FIX.STILL_101, FIX.UK_ONLY, FIX.RIGHT_LABEL, FIX.REPORT, FIX.NI_NETWORK, FIX.PASSWORD_OR_CODE, FIX.PRIVACY]) expect(open, line).toContain(line);
+    const { NOW_TITLE: _label, ...rest } = FIX;
+    for (const line of Object.values(rest).flatMap((line) => (typeof line === "string" ? [line] : Object.values(line)))) {
+      expect(line, line).not.toMatch(/\b(?:safe|safely|protected|guarantee\w*)\b/i);
+    }
+  });
+
+  it("covers a password or a sign-in code given away, after the watching question (Astra Q18 J01-3)", async () => {
+    const { CODE_WORD_FIXES: FIX } = await import("../../lib/free-tools/code-word-fixes");
+    expect(FIX.PASSWORD_OR_CODE).toMatch(/^Gave away a password or a sign-in code\?/);
+    const text = await page(false);
+    expect(text.indexOf(FIX.WATCHING)).toBeLessThan(text.indexOf(FIX.PASSWORD_OR_CODE));
+    expect(text.indexOf(FIX.WATCHING)).toBeLessThan(text.indexOf(FIX.OTHERWISE));
+    // Both cards name codes, passwords and PINs.
+    const html = await builder(true);
+    for (const label of ["Wallet card preview", "Fridge card preview"]) {
+      const card = cardText(html, label);
+      expect(card, label).toContain(FIX.NEVER_TELL);
+      expect(FIX.NEVER_TELL).toMatch(/password, PIN or one-time login code/);
+    }
+  });
+});
+
+describe("Astra roll-24 Q02 W1.5 (CLM-422-474)", () => {
+  it("doesn't assume the account has a password", async () => {
+    const { CODE_WORD_FIXES: FIX } = await import("../../lib/free-tools/code-word-fixes");
+    expect(FIX.PASSWORD_OR_CODE).toBe("Gave away a password or a sign-in code? If you can still get in, change the password if there is one, then sign out all other devices. If you can't, start the service's own account recovery now. Type its address yourself. If you used that password anywhere else, change it there too.");
+  });
+});

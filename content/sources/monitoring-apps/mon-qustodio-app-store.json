@@ -1,0 +1,28 @@
+{
+  "id": "mon-qustodio-app-store",
+  "version": 1,
+  "status": "draft",
+  "url": "https://apps.apple.com/gb/app/qustodio-parental-control-app/id1501720596",
+  "supportingSection": "Listed in the UK App Store with Basic and Complete subscriptions priced in pounds.",
+  "claims": [
+    "monitoring-apps"
+  ],
+  "consulted": "2026-12-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-09",
+  "review": null,
+  "contentHash": "79cfa65ff3b27d4183a16c26826b8a3252211e4d8dfd00854d80c1e3c8ad1026",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

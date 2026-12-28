@@ -1,0 +1,28 @@
+{
+  "id": "mon-norton-uk",
+  "version": 1,
+  "status": "draft",
+  "url": "https://uk.norton.com/products/norton-family",
+  "supportingSection": "Sold in the UK; supported devices and limits on phones.",
+  "claims": [
+    "monitoring-apps"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "accaefb9b0a4e8ebc1de81ac1284f326b542faaa2a57eed64a64335633ff5536",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

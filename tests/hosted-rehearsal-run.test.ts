@@ -1,3 +1,4 @@
+import { stubSender } from "./helpers/sender-env";
 import { recurringPrice, subscriptionLine } from "./helpers/subscription-line";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { readFile, unlink } from "node:fs/promises";
@@ -15,6 +16,9 @@ import { firstRenewal } from "../lib/billing/subscription";
 import type { SubscriptionEvent } from "../lib/billing/subscription-events";
 
 vi.mock("../lib/auth/session", () => ({ getAdultSession: vi.fn() }));
+vi.mock("../lib/legal", async original => ({ ...await original<typeof import("../lib/legal")>(), canSell: () => true }));
+// Emails go after the response, which needs a real request. Here nothing is sent.
+vi.mock("next/server", async original => ({ ...await original<typeof import("next/server")>(), after: vi.fn() }));
 vi.mock("../lib/db", () => ({ getDb: vi.fn() }));
 
 const app = "https://rehearsal.example";
@@ -42,6 +46,7 @@ function accountFixture(start: string) {
   vi.stubEnv("STRIPE_SECRET_KEY", "sk_test_Fixture");
   vi.stubEnv("STRIPE_WEBHOOK_SECRET", secret);
   vi.stubEnv("LIBRARY_PREVIEW", "");
+  stubSender();
   const end = firstRenewal(new Date(start)).toISOString();
   const sub = { id: "row", user_id: "adult", auth_subject: "subject", intent_id: intent, provider_subscription: subscription, billing_intents: { price_id: "price_test" },
     plan: "family-year", status: "active", cancel_at_period_end: false, access_starts: start, current_period_end: end,
@@ -64,13 +69,14 @@ function accountFixture(start: string) {
     }], error: null };
     if (table === "kw_founding_grants") return { data: [], error: null };
     const data = table === "billing_subscriptions" ? [sub] : payments;
-    return { data, error: null, single: () => ({ data: data[0], error: null }) };
+    return { data, error: null, single: () => ({ data: data[0], error: null }), maybeSingle: () => ({ data: null, error: null }) };
   } }) });
   const seen = new Map<string, string>();
   const rpc = vi.fn(async (name: string, { e, digest }: { e: SubscriptionEvent; digest: string }) => {
     if (name === "kwn_request_cancellation") return { data: [{ key: "ack", notified_at: new Date().toISOString() }], error: null };
     if (name === "kwn_complete_cancellation" || name === "kwn_resume") return { data: true, error: null };
     if (name === "kwn_claim_renewal" || name === "kwn_release_renewal") return { data: true, error: null };
+    if (name === "kwa_export") return { data: [], error: null };
     if (name !== "kws_apply_event") throw Error("unexpected RPC");
     if (seen.has(e.id)) return { error: seen.get(e.id) !== digest };
     seen.set(e.id, digest);
@@ -164,7 +170,7 @@ function clockFixture(account: ReturnType<typeof accountFixture>, options: Fixtu
     parent: { type: "subscription_details", subscription_details: { subscription } },
     lines: { object: "list", has_more: false, data: [subscriptionLine("price_test", price, due, next)] },
     payments: { object: "list", has_more: false, data: [{ object: "invoice_payment", invoice: "in_Next", status: "paid",
-      amount_paid: price, currency: "gbp", payment: { type: "payment_intent", payment_intent: "pi_Next" } }] } };
+      amount_paid: price, currency: "gbp", status_transitions: { paid_at: due + 3600 }, payment: { type: "payment_intent", payment_intent: "pi_Next" } }] } };
   async function deliver(id: string, type: string, created = clock.frozen_time) {
     const now = Math.floor(Date.now() / 1000);
     const object = type.startsWith("invoice.") ? renewal : provider;
@@ -225,7 +231,7 @@ function clockFixture(account: ReturnType<typeof accountFixture>, options: Fixtu
     if (path === "/v1/payment_intents/pi_Next") return Response.json({ object: "payment_intent", id: "pi_Next",
       livemode: false, currency: "gbp", status: "succeeded", amount: price, amount_received: price, latest_charge: "ch_Next" });
     if (path === "/v1/charges/ch_Next") return Response.json({ object: "charge", id: "ch_Next", payment_intent: "pi_Next",
-      livemode: false, currency: "gbp", status: "succeeded", paid: true, captured: true, refunded: false, amount_refunded: 0,
+      livemode: false, currency: "gbp", status: "succeeded", paid: true, captured: true, refunded: false, amount_refunded: 0, created: due + 3600,
       amount: price, amount_captured: price, balance_transaction: { object: "balance_transaction", source: "ch_Next",
         type: "charge", currency: "gbp", amount: price, created: due + 3600 } });
   }
@@ -421,7 +427,7 @@ function setup(options: Fixture = {}) {
         object: "invoice", id: invoice, livemode: false, status: "paid", amount_paid: amount,
         parent: { type: "subscription_details", subscription_details: { subscription } },
         payments: { object: "list", has_more: false, data: [
-          { status: "paid", payment: { type: "payment_intent", payment_intent: payment } },
+          { status: "paid", status_transitions: { paid_at: Date.parse(row.paid_at) / 1000 }, payment: { type: "payment_intent", payment_intent: payment } },
         ] },
       }] });
     }
@@ -430,12 +436,15 @@ function setup(options: Fixture = {}) {
     }
     if (refunded && url.pathname === "/v1/charges/" + refund.charge && url.searchParams.get("expand[]") === "balance_transaction") {
       return Response.json({ object: "charge", id: refund.charge, livemode: false, payment_intent: payment, amount, currency: "gbp",
-        status: "succeeded", paid: true, captured: true, amount_captured: amount, refunded, amount_refunded: amount,
+        status: "succeeded", paid: true, captured: true, amount_captured: amount, refunded, amount_refunded: amount, created: Date.parse(row.paid_at) / 1000,
         balance_transaction: { object: "balance_transaction", source: refund.charge, type: "charge", amount, currency: "gbp",
           created: Date.parse(row.paid_at) / 1000 } });
     }
     if (refunded && url.pathname === "/v1/refunds" && url.searchParams.get("charge") === refund.charge) {
       return Response.json({ object: "list", has_more: false, data: [{ ...refund, created: Date.now() / 1000 }] });
+    }
+    if (url.pathname === "/v1/refunds" && !optionsInit?.method?.startsWith("POST") && url.searchParams.get("payment_intent") === payment) {
+      return Response.json({ object: "list", has_more: false, data: refunded ? [{ ...refund, created: Date.now() / 1000 }] : [] });
     }
     // Only the real membership route may write to Stripe.
     if (url.pathname === "/v1/refunds" && optionsInit?.method === "POST") {

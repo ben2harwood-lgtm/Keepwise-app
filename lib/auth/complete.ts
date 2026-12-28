@@ -1,8 +1,9 @@
-import { NextResponse } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { ensureAdultIdentity, identityStore, verifyProviderIdentity } from "./session";
-import { AUTH_HEADERS, clearFlow, clearSession, cookieOptions, SESSION_COOKIE, SESSION_MAX_AGE, tokenExpiry } from "./policy";
-import { keepSecondsLeft, KEPT_COOKIE, newKeptMark, RENEW_COOKIE, renewCookieValue } from "./renewal";
+import { AUTH_HEADERS, clearFlow, clearSession, cookieOptions, dropSignIns, SESSION_COOKIE, SESSION_MAX_AGE, tokenExpiry } from "./policy";
+import { CURRENT_COOKIE, currentMark, KEEP_SECONDS, keepSecondsLeft, KEPT_COOKIE, newKeptMark, newSignInId, RENEW_COOKIE, renewCookieValue } from "./renewal";
+import { adultTag } from "../household/adult-tag";
 import { ERASURE_COOKIE, erasureReceipt, receiptHash } from "../account-erasure";
 
 export type SignInFailure = "invalid" | "unavailable" | "link-required";
@@ -12,7 +13,7 @@ export type SignInFailure = "invalid" | "unavailable" | "link-required";
  * and set this browser's session. `renewToken` is passed only when the adult ticked "Keep me signed in". Returns a failure reason instead of a response when anything is wrong.
  */
 export async function completeSignIn(
-  client: SupabaseClient, db: SupabaseClient, token: string | undefined, requestedEmail: string, destination: URL,
+  request: NextRequest, client: SupabaseClient, db: SupabaseClient, token: string | undefined, requestedEmail: string, destination: URL,
   renewToken?: string,
 ): Promise<NextResponse | SignInFailure> {
   if (!token) return "invalid";
@@ -21,8 +22,10 @@ export async function completeSignIn(
   if (remaining <= 0) return "invalid";
   const verified = await verifyProviderIdentity(client, token);
   if (!verified || verified.email.toLowerCase() !== requestedEmail.toLowerCase()) return "invalid";
+  let adult: Awaited<ReturnType<typeof ensureAdultIdentity>>;
   try {
-    if (!(await ensureAdultIdentity(verified, identityStore(db)))) return "link-required";
+    adult = await ensureAdultIdentity(verified, identityStore(db));
+    if (!adult) return "link-required";
   } catch (error) {
     // A fresh verified sign-in may resume an unfinished provider deletion, but cannot recreate
     // the account or regain membership while it is pending (ULT-M1, from parked d331859).
@@ -31,21 +34,28 @@ export async function completeSignIn(
     // Bind the pending job to a freshly issued receipt for this verified subject, so a lost cookie or a
     // rotated server key never strands the deletion behind a receipt nobody holds.
     const receipt = erasureReceipt(verified.id);
-    const rebound = await db.from("kwe_erasure_jobs").update({ receipt_hash: receiptHash(receipt) }).eq("subject", verified.id);
-    if (rebound.error) throw error;
+    const rebound = await db.from("kwe_erasure_jobs").update({ receipt_hash: receiptHash(receipt) }).eq("subject", verified.id).select("subject,receipt_hash");
+    // An update that matched no job reports no error, and the receipt would then open nothing.
+    if (rebound.error || rebound.data?.length !== 1 || rebound.data[0].subject !== verified.id || rebound.data[0].receipt_hash !== receiptHash(receipt)) throw error;
     const retry = NextResponse.redirect(new URL("/account/delete?state=retry", destination.origin), { status: 303, headers: AUTH_HEADERS });
     retry.cookies.set(ERASURE_COOKIE, receipt, cookieOptions(3600));
-    clearSession(retry);
+    clearSession(retry, request.cookies);
     clearFlow(retry);
     return retry;
   }
   const response = NextResponse.redirect(destination, { status: 303, headers: AUTH_HEADERS });
-  response.cookies.set(SESSION_COOKIE, token, cookieOptions(Math.min(remaining, SESSION_MAX_AGE)));
-  // Always replace the renewal cookie: an earlier tick, or another adult's, must not outlive this sign-in.
+  // An earlier sign-in here, or another adult's, must not outlive this one.
+  dropSignIns(response, request.cookies);
+  const id = newSignInId(adultTag(adult.id));
+  // Another sign-in may be finishing at the same time, and its cookies aren't in this request. Only the one named here counts.
+  response.cookies.set(CURRENT_COOKIE, currentMark(id), cookieOptions(KEEP_SECONDS));
+  response.cookies.set(`${SESSION_COOKIE}-${id}`, token, cookieOptions(Math.min(remaining, SESSION_MAX_AGE)));
   const keep = renewToken ? keepSecondsLeft(token) : 0;
-  const mark = keep ? newKeptMark() : "";
-  response.cookies.set(RENEW_COOKIE, keep ? renewCookieValue(mark, renewToken!) : "", cookieOptions(keep));
-  response.cookies.set(KEPT_COOKIE, mark, cookieOptions(keep));
+  if (keep) {
+    const mark = newKeptMark();
+    response.cookies.set(`${RENEW_COOKIE}-${id}`, renewCookieValue(mark, renewToken!), cookieOptions(keep));
+    response.cookies.set(`${KEPT_COOKIE}-${id}`, mark, cookieOptions(keep));
+  }
   response.cookies.set(ERASURE_COOKIE, "", cookieOptions(0));
   clearFlow(response);
   return response;

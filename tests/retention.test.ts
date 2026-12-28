@@ -1,47 +1,71 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { eraseLapsedMembers, retentionRunTime } from "../lib/billing/retention";
+import { ACCOUNTS_PER_RUN, eraseLapsedMembers, REQUESTS_PER_RUN, retentionRunTime } from "../lib/billing/retention";
 import { receiptHash } from "../lib/account-erasure";
 
 const mocks = vi.hoisted(() => ({ db: null as unknown }));
 vi.mock("../lib/db", () => ({ getDb: () => mocks.db }));
-import { POST } from "../app/api/ops/retention/route";
+import { GET, POST } from "../app/api/ops/retention/route";
+import { dueJobs } from "../workers/timer/worker.mjs";
 
 const row = (i: number) => ({ user_id: `u${String(i).padStart(4, "0")}`, auth_subject: `s${i}`, due: `2024-01-01T00:00:${String(i % 60).padStart(2, "0")}Z` });
-/** A fake database: `members` is the full lapsed list; kws_lapsed_members pages it by (ended, id). */
-function fakeDb(members: ReturnType<typeof row>[], opts: { pending?: string[]; refuse?: Record<string, string>; listError?: boolean; unpaid?: Record<string, unknown[]>;
-  signIns?: { auth_subject: string; due: string }[]; signInRefuse?: string[] } = {}) {
+type Member = ReturnType<typeof row>;
+/** A fake database. `members` is the lapsed list, and kws_retention_work answers from it as the real one does (tests-db/retention-cover.test.ts). */
+function fakeDb(members: Member[], opts: { pending?: string[]; refuse?: Record<string, string>; listError?: boolean; unpaid?: Record<string, unknown[]>;
+  signIns?: { auth_subject: string; due: string }[]; signInRefuse?: string[]; checkouts?: Record<string, number>; removes?: boolean; stuck?: number; suppressed?: string[]; email?: string } = {}) {
+  const signIns = [...(opts.signIns ?? [])];
+  let list = [...members], jobs = [...(opts.pending ?? [])];
+  const place = { job: "", account: "", urgent: false };
   const calls: { fn: string; args: Record<string, unknown> }[] = [];
+  const checkouts = { ...opts.checkouts };
+  /** The next `most` after the last one tried, then from the start again. */
+  const turn = <T,>(rows: T[], key: (r: T) => string, tried: string, most: unknown) => {
+    const sorted = [...rows].sort((x, y) => key(x).localeCompare(key(y)));
+    return [...sorted.filter(r => key(r) > tried), ...sorted.filter(r => key(r) <= tried)].slice(0, most === null ? undefined : most as number);
+  };
   const rpc = vi.fn(async (fn: string, args: Record<string, unknown>) => {
     calls.push({ fn, args });
-    if (fn === "kws_set_access_days") return { data: null, error: null };
-    if (fn === "kws_lapsed_signins") {
-      const sorted = [...(opts.signIns ?? [])].sort((a, b) => a.due.localeCompare(b.due) || a.auth_subject.localeCompare(b.auth_subject));
-      const after = args.after_due ? sorted.findIndex(m => m.due === args.after_due && m.auth_subject === args.after_id) + 1 : 0;
-      return { data: sorted.slice(after, after + (args.max_rows as number)), error: null };
+    if (["kws_set_access_days", "kws_note_retention_run"].includes(fn)) return { data: null, error: null };
+    if (fn === "kws_clear_short_records") return { data: { receipts: 0, codes: 0, grants: 0, faults: opts.stuck ?? 0 }, error: null };
+    // The database deletes them itself, each under its own lock (tests-db/retention-cover.test.ts).
+    if (fn === "kws_erase_lapsed_signins") {
+      const mine = signIns.splice(0, args.max_rows as number);
+      const held = mine.filter(m => opts.signInRefuse?.includes(m.auth_subject)).length;
+      return { data: { found: mine.length, erased: mine.length - held, held, faults: 0 }, error: null };
     }
-    if (fn === "kws_erase_signin") return { data: null, error: opts.signInRefuse?.includes(args.subject as string) ? { message: "P0001: not_lapsed" } : null };
-    if (fn === "kws_lapsed_members") {
+    if (fn === "kws_retention_work") {
       if (opts.listError) return { data: null, error: { message: "boom" } };
-      const sorted = [...members].sort((a, b) => a.due.localeCompare(b.due) || a.user_id.localeCompare(b.user_id));
-      const after = args.after_due ? sorted.findIndex(m => m.due === args.after_due && m.user_id === args.after_id) + 1 : 0;
-      return { data: sorted.slice(after, after + (args.max_rows as number)), error: null };
+      const soon = (m: Member) => Date.parse(m.due) < Date.parse(args.late_before as string) + 12 * 3_600_000;
+      return { data: { pending: jobs.length, jobs: turn(jobs, j => `h-${j}`, place.job, args.most).map(subject => ({ receipt_hash: `h-${subject}`, subject, created_at: "2024-01-01T00:00:00Z" })),
+        found: list.length, overdue: list.filter(m => Date.parse(m.due) < Date.parse(args.late_before as string)).length,
+        // Those within 12 hours of the two-day limit first, each group in its own turns.
+        accounts: [true, false].flatMap(urgent => turn(list.filter(m => soon(m) === urgent), m => m.due + m.user_id, place.urgent === urgent ? place.account : "", null).map(m => ({ ...m, urgent })))
+          .slice(0, args.most === null ? undefined : args.most as number).map(m => ({ ...m, checkouts: checkouts[m.user_id] ?? 0, email: opts.email ?? "" })),
+        signins: signIns.length, suppressed: opts.suppressed ?? [] }, error: null };
     }
-    if (fn === "kws_erase_lapsed") {
+    if (fn === "kws_keep_retention_place") {
+      place.job = args.job_receipt as string ?? "";
+      place.account = args.account_id ? `${args.account_due}${args.account_id}` : ""; place.urgent = args.account_urgent === true;
+      return { data: null, error: null };
+    }
+    if (fn === "kwe_suppressions_removed") return { data: null, error: null };
+    if (fn === "kwa8b_retire_intent") { checkouts[String(args.intent).split("-")[0]] -= 1; return { data: null, error: null }; }
+    if (fn === "kws_erase_lapsed" || fn === "kwe_erase_noted") {
       const reason = opts.refuse?.[args.subject as string];
+      if (!reason && opts.removes) list = list.filter(m => m.auth_subject !== args.subject);
       return { data: null, error: reason ? { message: `P0001: ${reason}` } : null };
     }
     throw new Error(fn);
   });
-  const not = vi.fn(() => ({ limit: async () => ({ data: (opts.pending ?? []).map(subject => ({ receipt_hash: `h-${subject}`, subject })), error: null }) }));
   const cleared: string[] = [];
-  const update = vi.fn(() => ({ eq: async (_col: string, hash: string) => { cleared.push(hash); return { error: null }; } }));
+  const update = vi.fn(() => ({ eq: async (_col: string, hash: string) => { cleared.push(hash); if (opts.removes) jobs = jobs.filter(j => `h-${j}` !== hash); return { error: null }; } }));
   // billing_intents: the unpaid checkouts read for terminal proofs (none unless `unpaid` names the user).
   const intents = (user: string) => { const chain = { eq: (col: string, v: string) => { if (col === "user_id") user = v; return chain; },
     is: () => chain, then: (ok: (r: unknown) => unknown) => ok({ data: opts.unpaid?.[user] ?? [], error: null }) }; return chain; };
-  const from = vi.fn((table: string) => table === "billing_intents" ? { select: () => intents("") } : { select: () => ({ not }), update });
-  return { db: { rpc, from } as unknown as SupabaseClient, calls, from, not, cleared };
+  const from = vi.fn((table: string) => table === "billing_intents" ? { select: () => intents("") } : { update });
+  return { db: { rpc, from } as unknown as SupabaseClient, calls, from, cleared, add: (m: Member) => { list.push(m); } };
 }
+const tried = (calls: { fn: string; args: Record<string, unknown> }[]) => calls.filter(c => c.fn === "kws_erase_lapsed").map(c => String(c.args.subject));
 const receipt = (s: string) => `r-${s}`.padEnd(8, "x");
 
 describe("retention run time", () => {
@@ -74,8 +98,9 @@ describe("eraseLapsedMembers", () => {
   it("a dry run counts pending jobs and lapsed members and changes nothing", async () => {
     const { db, calls } = fakeDb([row(1), row(2), row(3)], { pending: ["p1"] }); const finish = vi.fn();
     const result = await eraseLapsedMembers(db, new Date("2029-03-15T00:00:00Z"), { dryRun: true, finish, receipt });
-    expect(calls[0]).toEqual({ fn: "kws_lapsed_members", args: { at: "2029-03-14T23:59:00.000Z", max_rows: 100 } });
-    expect(calls.some(c => c.fn === "kws_erase_lapsed")).toBe(false); expect(finish).not.toHaveBeenCalled();
+    // It only reads, once.
+    expect(calls).toEqual([{ fn: "kws_retention_work", args: { at: "2029-03-14T23:59:00.000Z", late_before: "2029-03-12T23:59:00.000Z", most: 0 } }]);
+    expect(finish).not.toHaveBeenCalled();
     expect(result).toMatchObject({ pending: 1, finished: 0, found: 3, erased: 0, held: [], dryRun: true });
   });
 
@@ -84,12 +109,19 @@ describe("eraseLapsedMembers", () => {
     const { db, calls } = fakeDb([], { signIns, signInRefuse: ["a003"] });
     const result = await eraseLapsedMembers(db, new Date("2029-03-15T00:00:00Z"), { dryRun: false, finish: vi.fn(), receipt, accessDays: 365 });
     expect(calls[0]).toEqual({ fn: "kws_set_access_days", args: { days: 365 } });
-    expect(calls.filter(c => c.fn === "kws_lapsed_signins")).toHaveLength(2); // paged
-    expect(calls).toContainEqual({ fn: "kws_erase_signin", args: { subject: "a000", at: "2029-03-14T23:59:00.000Z" } });
-    expect(result.signIns).toEqual({ found: 101, erased: 100, held: 1 });
+    // The short time limits go before any account, in one request each.
+    expect(calls.map(c => c.fn)).toEqual(["kws_set_access_days", "kws_clear_short_records", "kws_erase_lapsed_signins", "kws_retention_work", "kws_keep_retention_place"]);
+    expect(result.signIns).toEqual({ found: 101, erased: 100, held: 1, left: 0 });
     const dry = fakeDb([], { signIns });
-    expect((await eraseLapsedMembers(dry.db, new Date("2029-03-15T00:00:00Z"), { dryRun: true, receipt })).signIns).toEqual({ found: 101, erased: 0, held: 0 });
-    expect(dry.calls.some(c => c.fn === "kws_erase_signin")).toBe(false);
+    expect((await eraseLapsedMembers(dry.db, new Date("2029-03-15T00:00:00Z"), { dryRun: true, receipt })).signIns).toEqual({ found: 101, erased: 0, held: 0, left: 0 });
+    expect(dry.calls.some(c => c.fn === "kws_erase_lapsed_signins")).toBe(false);
+  });
+
+  it.each([[501, 501, 0], [1700, 1500, 200]])("a rehearsal over %i unused sign-ins counts what the real run removes, and says what is left (Astra Q15 J01-12)", async (count, found, left) => {
+    const signIns = Array.from({ length: count }, (_, i) => ({ auth_subject: `a${i}`, due: "2028-01-01T00:00:00Z" }));
+    const at = new Date("2029-03-15T00:00:00Z");
+    expect((await eraseLapsedMembers(fakeDb([], { signIns }).db, at, { dryRun: true, receipt })).signIns).toEqual({ found, erased: 0, held: 0, left });
+    expect((await eraseLapsedMembers(fakeDb([], { signIns }).db, at, { dryRun: false, receipt })).signIns).toEqual({ found, erased: found, held: 0, left });
   });
 
   it("erases through the locked re-check with the receipt's hash and the same cutoff, then finishes the provider step", async () => {
@@ -110,20 +142,148 @@ describe("eraseLapsedMembers", () => {
     const second = fakeDb([], { pending: ["s1"] });
     const removeProvider = vi.fn(async () => {}); const rederived = vi.fn(() => { throw new Error("key rotated"); });
     const run2 = await eraseLapsedMembers(second.db, new Date(), { dryRun: false, removeProvider, receipt: rederived });
-    expect(second.from).toHaveBeenCalledWith("kwe_erasure_jobs"); expect(second.not).toHaveBeenCalledWith("subject", "is", null);
+    expect(second.from).toHaveBeenCalledWith("kwe_erasure_jobs");
     expect(removeProvider).toHaveBeenCalledWith(second.db, "s1"); expect(second.cleared).toEqual(["h-s1"]);
     expect(rederived).not.toHaveBeenCalled(); expect(run2).toMatchObject({ pending: 1, finished: 1 });
   });
 
-  it("pages past held accounts so they never block later ones, up to the run's cap", async () => {
-    const members = Array.from({ length: 250 }, (_, i) => row(i + 1));
-    const refuse = Object.fromEntries(members.slice(0, 120).map(m => [m.auth_subject, "payment_in_progress"]));
-    const { db, calls } = fakeDb(members, { refuse });
+  it("lists every account that is due, past a thousand, and one that is held never blocks later ones", async () => {
+    const members = Array.from({ length: 1250 }, (_, i) => row(i + 1));
+    const refuse = Object.fromEntries(members.slice(0, 1020).map(m => [m.auth_subject, "payment_in_progress"]));
+    const { db } = fakeDb(members, { refuse });
     const result = await eraseLapsedMembers(db, new Date(), { dryRun: false, finish: async () => {}, receipt });
-    expect(result).toMatchObject({ found: 250, erased: 130 }); expect(result.held).toHaveLength(120);
-    expect(calls.filter(c => c.fn === "kws_lapsed_members")).toHaveLength(3);
-    const capped = await eraseLapsedMembers(fakeDb(members).db, new Date(), { dryRun: true, maxAccounts: 150 });
-    expect(capped.found).toBe(150);
+    expect(result).toMatchObject({ found: 1250, erased: 230 }); expect(result.held).toHaveLength(1020);
+    expect((await eraseLapsedMembers(fakeDb(members).db, new Date(), { dryRun: true })).found).toBe(1250);
+  });
+
+  const runAt = (start: string, n: number) => new Date(Date.parse(start) + n * 6 * 3_600_000);
+  const small = { dryRun: false, finish: async () => {}, receipt, perRun: ACCOUNTS_PER_RUN, requests: REQUESTS_PER_RUN };
+
+  it("one held account doesn't delay another past its turn, and a missed limit is a fault even once deleted (Astra Q15 J01-8)", async () => {
+    // The reviewer's case: 35 due at once, the first held, runs every six hours.
+    const members = Array.from({ length: 35 }, (_, i) => ({ ...row(i + 1), due: "2029-02-22T02:00:00Z" }));
+    const refuse: Record<string, string> = { s1: "payment_in_progress" };
+    const { db, calls } = fakeDb(members, { refuse, removes: true });
+    const faults: number[] = [];
+    for (let run = 0; run < 8; run += 1) faults.push((await eraseLapsedMembers(db, runAt("2029-02-22T03:00:00Z", run), small)).faults);
+    // Six runs of five, then the held one again just before its limit, and the last ones with it. All within two days.
+    expect(tried(calls)).toEqual([...members.slice(0, 30), members[0], ...members.slice(30, 34), members[34], members[0]].map(m => m.auth_subject));
+    expect(faults).toEqual([0, 0, 0, 0, 0, 0, 0, 0]);
+    // The hold clears after the two-day limit. The run that ends it still says the limit was missed.
+    delete refuse.s1;
+    const late = await eraseLapsedMembers(db, runAt("2029-02-22T03:00:00Z", 9), { ...small, scheduled: true });
+    expect(late).toMatchObject({ erased: 1, overdue: 1, faults: 1 });
+    expect(calls.some(c => c.fn === "kws_note_retention_run")).toBe(false);
+  });
+
+  it("takes one about to miss its limit before newer ones, so a second held account isn't late (Astra roll-44 Q05 J01-8)", async () => {
+    // The reviewer's case: A and B are held in hour 1, B clears in hour 2, and 34 more fall due.
+    const start = "2029-02-22T03:00:00Z", at = (hour: number) => new Date(Date.parse(start) + (hour - 1) * 3_600_000).toISOString();
+    const refuse: Record<string, string> = { s1: "payment_in_progress", s2: "payment_in_progress" };
+    const { db, calls, add } = fakeDb([1, 2].map(i => ({ ...row(i), due: at(0.5) })), { refuse, removes: true });
+    await eraseLapsedMembers(db, runAt(start, 0), small);
+    delete refuse.s2; for (let i = 3; i <= 36; i += 1) add({ ...row(i), due: at(2) });
+    const overdue: number[] = [];
+    for (let run = 1; run <= 7; run += 1) overdue.push((await eraseLapsedMembers(db, runAt(start, run), small)).overdue);
+    expect(tried(calls).filter(s => s === "s2")).toHaveLength(2); expect(overdue).toEqual([0, 0, 0, 0, 0, 0, 0]);
+  });
+
+  it("settles some of the checkouts of an account with too many to fit one run, and lets the others have their turn (Astra roll-44 Q05 J01-16)", async () => {
+    const { db, calls } = fakeDb([row(1), row(2)], { checkouts: { u0001: 22 }, removes: true });
+    const asked: number[] = [];
+    const proofs = async (_db: SupabaseClient, user: string, most?: number) => { if (most) asked.push(most);
+      return Array.from({ length: most ?? 0 }, (_, i) => ({ intent: `${user}-${i}`, provider_session: "cs_test_1" })); };
+    const now = new Date("2029-03-15T03:00:00Z");
+    const first = await eraseLapsedMembers(db, now, { ...small, proofs });
+    // 8 of its own, and half of the 42 left: 1 to read five checkouts and 4 for each. The account behind it goes in the
+    // other half, so one that is always too big never keeps the rest waiting. Before, it alone would have made 80.
+    expect(first).toMatchObject({ erased: 1, held: [{ user: "u0001", reason: "checkouts_left" }] }); expect(asked).toEqual([5]);
+    expect(tried(calls)).toEqual(["s2"]);
+    // Alone, it gets the whole run, and then it fits.
+    expect((await eraseLapsedMembers(db, now, { ...small, proofs })).erased).toBe(0); expect(asked).toEqual([5, 10]);
+    expect((await eraseLapsedMembers(db, now, { ...small, proofs })).erased).toBe(1); expect(tried(calls)).toEqual(["s2", "s1"]);
+    // One that isn't late yet is held on purpose, so it's no fault.
+    const fresh = fakeDb([{ ...row(1), due: "2029-03-15T01:00:00Z" }], { checkouts: { u0001: 20 } });
+    expect((await eraseLapsedMembers(fresh.db, now, { ...small, proofs })).faults).toBe(0);
+  });
+
+  it("counts a household or record the clean-up couldn't clear as a fault, and still deletes accounts", async () => {
+    const { db } = fakeDb([{ ...row(1), due: "2029-03-15T01:00:00Z" }], { stuck: 2 });
+    expect(await eraseLapsedMembers(db, new Date("2029-03-15T03:00:00Z"), small)).toMatchObject({ erased: 1, faults: 2 });
+  });
+
+  describe("Resend's list of addresses it won't send to", () => {
+    const now = new Date("2029-03-15T03:00:00Z"), today = { ...row(1), due: "2029-03-15T01:00:00Z" }, entry = "e169aa45-1ecf-4183-9955-b1499d5701d3", email = "parent+1@example.test";
+    const resend = (...answers: [number, object][]) => { const asked: string[] = [];
+      vi.stubEnv("RESEND_SUPPRESSIONS_KEY", "re_madeup_key");
+      vi.stubGlobal("fetch", vi.fn(async (url: string, init: RequestInit) => { asked.push(`${init.method} ${url}`); expect(init.redirect).toBe("manual"); const [status, body] = answers.shift()!; return Response.json(body, { status }); }));
+      return asked; };
+    afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
+    it("looks the address up before our copy goes and keeps only the entry's id", async () => {
+      const asked = resend([200, { object: "suppression", id: entry, email }]); const { db, calls } = fakeDb([today], { email });
+      expect(await eraseLapsedMembers(db, now, small)).toMatchObject({ erased: 1, faults: 0 });
+      expect(asked).toEqual(["GET https://api.resend.com/suppressions/parent%2B1%40example.test"]);
+      expect(calls.find(c => c.fn === "kwe_erase_noted")?.args).toMatchObject({ subject: "s1", entry });
+      expect(JSON.stringify(calls)).not.toContain(email);
+    });
+    it("deletes as usual when the address isn't on it", async () => {
+      resend([404, { name: "not_found" }]); const { db, calls } = fakeDb([today], { email });
+      expect((await eraseLapsedMembers(db, now, small)).erased).toBe(1); expect(tried(calls)).toEqual(["s1"]);
+    });
+    it.each([[401, { name: "restricted_api_key" }], [500, {}], [302, {}], [404, {}], [200, { object: "suppression", id: entry, email: "other@example.test" }], [200, {}]])(
+      "keeps the account and answers with a fault when Resend can't say (%i %o)", async (status, body) => {
+        resend([status, body]); const { db, calls } = fakeDb([today], { email });
+        expect(await eraseLapsedMembers(db, now, small)).toMatchObject({ erased: 0, faults: 1, held: [{ user: "u0001", reason: "suppression_unknown" }] });
+        expect(calls.some(c => /erase_lapsed$|erase_noted/.test(c.fn))).toBe(false);
+      });
+    it("removes entries left from earlier deletions by their id, and tries again for one that stays", async () => {
+      const asked = resend([200, { object: "suppression", id: entry, deleted: true }], [404, { name: "not_found" }], [500, {}], [200, {}]);
+      const { db, calls } = fakeDb([], { suppressed: [entry, "gone-already", "still-there"] });
+      expect(await eraseLapsedMembers(db, now, small)).toMatchObject({ suppressed: 1, faults: 1 });
+      expect(asked.slice(0, 3)).toEqual([entry, "gone-already", "still-there"].map(e => `DELETE https://api.resend.com/suppressions/${e}`));
+      expect(calls.find(c => c.fn === "kwe_suppressions_removed")?.args).toEqual({ entries: [entry, "gone-already"] });
+    });
+    it("finds out that the key can't use the list even when nobody is due", async () => {
+      resend([401, { name: "restricted_api_key" }]); expect((await eraseLapsedMembers(fakeDb([]).db, now, small)).faults).toBe(1);
+      resend([200, {}]); expect((await eraseLapsedMembers(fakeDb([]).db, now, small)).faults).toBe(0);
+    });
+  });
+
+  it("carries on from its stored place whatever the time of the run, and reaches accounts past the first thousand held", async () => {
+    const members = Array.from({ length: 1005 }, (_, i) => row(i + 1));
+    const refuse = Object.fromEntries(members.slice(0, 1000).map(m => [m.auth_subject, "payment_in_progress"]));
+    const { db, calls } = fakeDb(members, { refuse, removes: true });
+    const now = new Date("2029-03-15T03:00:00Z");
+    for (let run = 0; run < 201; run += 1) await eraseLapsedMembers(db, now, small);
+    expect(new Set(tried(calls)).size).toBe(1005);
+    expect(tried(calls)).toHaveLength(1005);
+  });
+
+  it("gives deletions left to finish the same turns, so ones that keep failing never block the rest", async () => {
+    const pending = Array.from({ length: 12 }, (_, i) => `p${String(i).padStart(2, "0")}`);
+    const { db } = fakeDb([], { pending, removes: true });
+    const asked: string[] = [];
+    const removeProvider = async (_db: SupabaseClient, subject: string) => { asked.push(subject); if (subject < "p07") throw new Error("provider_deletion_pending"); };
+    const results = [];
+    for (let run = 0; run < 3; run += 1) results.push(await eraseLapsedMembers(db, new Date("2029-03-15T03:00:00Z"), { ...small, removeProvider }));
+    expect(asked.slice(0, 12)).toEqual(pending);
+    // Every one still unfinished is a fault, not only the ones this run tried.
+    expect(results.map(r => [r.pending, r.finished, r.faults])).toEqual([[12, 0, 12], [12, 3, 9], [9, 2, 7]]);
+  });
+
+  it("stays inside the host's 50 outgoing requests, and keeps its place when open checkouts make it take fewer", async () => {
+    const members = Array.from({ length: 6 }, (_, i) => row(i + 1)), pending = ["p1", "p2", "p3", "p4", "p5"];
+    const { db, calls } = fakeDb(members, { pending, checkouts: Object.fromEntries(members.map(m => [m.user_id, 3])) });
+    const removeProvider = async () => {};
+    await eraseLapsedMembers(db, new Date(), { ...small, removeProvider });
+    // 8 + 5 × 2 + 2 × (6 + 3 × 3) = 48. A third would make 63.
+    expect(tried(calls)).toEqual(["s1", "s2"]);
+    await eraseLapsedMembers(db, new Date(), { ...small, removeProvider });
+    expect(tried(calls)).toEqual(["s1", "s2", "s3", "s4"]);
+    // With none open, five of each: 8 + 5 × 2 + 5 × 6 = 48.
+    const usual = fakeDb(members, { pending });
+    await eraseLapsedMembers(usual.db, new Date(), { ...small, removeProvider });
+    expect(tried(usual.calls)).toHaveLength(ACCOUNTS_PER_RUN);
   });
 
   it("passes read-only proofs that abandoned checkouts have ended, and holds an account whose checkout may still be paid", async () => {
@@ -155,7 +315,7 @@ describe("eraseLapsedMembers", () => {
 });
 
 describe("POST /api/ops/retention", () => {
-  const SECRET = "x".repeat(40);
+  const SECRET = "x".repeat(40), TIMER = "t".repeat(40);
   const call = (auth: string | null, body: unknown = { mode: "dry-run" }) => POST(new Request("https://app.example/api/ops/retention", {
     method: "POST", headers: auth ? { authorization: auth } : {}, body: JSON.stringify(body) }));
   afterEach(() => { vi.unstubAllEnvs(); });
@@ -180,7 +340,7 @@ describe("POST /api/ops/retention", () => {
     const response = await call(`Bearer ${SECRET}`);
     expect(response.status).toBe(200); expect(response.headers.get("cache-control")).toContain("no-store");
     expect(await response.json()).toMatchObject({ found: 2, erased: 0, dryRun: true });
-    expect(fake.calls.every(c => c.fn === "kws_lapsed_members" || c.fn === "kws_lapsed_signins")).toBe(true);
+    expect(fake.calls.every(c => c.fn === "kws_retention_work")).toBe(true);
   });
 
   it("erases only with RETENTION_ERASE=1, the switch the privacy notice reads", async () => {
@@ -189,5 +349,80 @@ describe("POST /api/ops/retention", () => {
     const refused = await call(`Bearer ${SECRET}`, { mode: "erase" });
     expect(refused.status).toBe(409); expect(await refused.json()).toEqual({ error: "erase_off" });
     expect(fake.calls).toHaveLength(0);
+  });
+
+  it("answers with a fault when a started deletion still can't be finished, so the timer tells support", async () => {
+    vi.stubEnv("RETENTION_JOB_SECRET", SECRET); vi.stubEnv("RETENTION_TIMER_SECRET", TIMER); vi.stubEnv("RETENTION_ERASE", "1");
+    mocks.db = fakeDb([]).db;
+    expect((await call(`Bearer ${SECRET}`, { mode: "erase" })).status).toBe(200);
+    // This made-up database has no sign-in service, so the stored deletion can't finish.
+    mocks.db = fakeDb([], { pending: ["p1"] }).db;
+    const stuck = await call(`Bearer ${SECRET}`, { mode: "erase" });
+    expect(stuck.status).toBe(500); expect(await stuck.json()).toMatchObject({ pending: 1, finished: 0 });
+    // An unused sign-in that can't be removed is a fault too. One that signed in meanwhile isn't, nor is an open payment.
+    const due = [{ auth_subject: "a1", due: "2024-01-01T00:00:00Z" }];
+    const refusing = fakeDb([], { signIns: due, signInRefuse: ["a1"] }); mocks.db = refusing.db;
+    expect((await call(`Bearer ${SECRET}`, { mode: "erase" })).status).toBe(200);
+    vi.mocked(refusing.db.rpc).mockImplementation(((fn: string) => Promise.resolve(fn === "kws_erase_lapsed_signins" ? { data: { found: 1, erased: 0, held: 0, faults: 1 }, error: null }
+      : { data: fn === "kws_retention_work" ? { pending: 0, jobs: [], found: 0, overdue: 0, accounts: [], signins: 1 } : null, error: null })) as never);
+    expect((await call(`Bearer ${SECRET}`, { mode: "erase" })).status).toBe(500);
+    // An open payment holds an account on purpose, until it has held it for days. A run with a fault proves nothing.
+    const today = { ...row(1), due: new Date(Date.now() - 3_600_000).toISOString() };
+    const held = fakeDb([today], { refuse: { s1: "payment_in_progress" } }); mocks.db = held.db;
+    expect((await call(`Bearer ${TIMER}`, { mode: "erase" })).status).toBe(200);
+    expect(held.calls.some(c => c.fn === "kws_note_retention_run")).toBe(true);
+    const old = fakeDb([row(1)], { refuse: { s1: "payment_in_progress" } }); mocks.db = old.db;
+    const late = await call(`Bearer ${TIMER}`, { mode: "erase" });
+    expect(late.status).toBe(500); expect(late.headers.get("x-overdue")).toBe("1");
+    expect(old.calls.some(c => c.fn === "kws_note_retention_run")).toBe(false);
+  });
+});
+
+describe("deletion really runs (Astra Q03 J01-9)", () => {
+  afterEach(() => { vi.unstubAllEnvs(); });
+  it("only a run with the timer's own key is proof, never one started by hand (Astra roll-44 Q05 J01-9)", async () => {
+    const SECRET = "x".repeat(40), TIMER = "t".repeat(40);
+    vi.stubEnv("RETENTION_JOB_SECRET", SECRET); vi.stubEnv("RETENTION_TIMER_SECRET", TIMER); vi.stubEnv("RETENTION_ERASE", "1");
+    const noted = async (secret: string, body: object, headers: Record<string, string> = {}) => {
+      const fake = fakeDb([]); mocks.db = fake.db;
+      expect((await POST(new Request("https://app.example/api/ops/retention", { method: "POST",
+        headers: { authorization: `Bearer ${secret}`, ...headers }, body: JSON.stringify(body) }))).status).toBe(200);
+      return fake.calls.some(c => c.fn === "kws_note_retention_run");
+    };
+    // Exactly what the timer sends.
+    const [job] = dueJobs(new Date("2027-01-10T03:00:00Z")).filter(j => j.name === "retention");
+    expect(await noted(TIMER, job.body)).toBe(true);
+    expect(await noted(SECRET, job.body)).toBe(false);
+    expect(await noted(SECRET, { mode: "erase", scheduled: true })).toBe(false);
+    expect(await noted(TIMER, { mode: "dry-run" })).toBe(false);
+    // Everything from the internet carries this header.
+    expect(await noted(TIMER, job.body, { "cf-connecting-ip": "192.0.2.1" })).toBe(false);
+    // With one key for both, nothing can tell the timer from a person.
+    vi.stubEnv("RETENTION_TIMER_SECRET", SECRET); expect(await noted(SECRET, job.body)).toBe(false);
+  });
+  it("answers a watcher outside our own timer with yes or no and nothing else (Astra roll-44 Q05 J01-17)", async () => {
+    const answer = async () => { const response = await GET(); return [response.status, await response.json()]; };
+    mocks.db = { rpc: async () => ({ data: new Date().toISOString(), error: null }) };
+    expect(await answer()).toEqual([503, { running: false }]); // switched off
+    vi.stubEnv("RETENTION_TIMER_SECRET", "t".repeat(40)); vi.stubEnv("RETENTION_ERASE", "1"); expect(await answer()).toEqual([200, { running: true }]);
+    mocks.db = { rpc: async () => ({ data: new Date(Date.now() - 14 * 3_600_000).toISOString(), error: null }) }; expect(await answer()).toEqual([503, { running: false }]);
+  });
+  it("counts only while the timer has run it lately, whatever the switches say", async () => {
+    const { deletionRuns } = await import("../lib/billing/retention-run");
+    const now = Date.parse("2027-02-10T12:00:00Z"), says = (data: unknown, error: unknown = null) => { mocks.db = { rpc: async () => ({ data, error }) }; };
+    says("2027-02-10T09:00:00Z");
+    expect(await deletionRuns(now)).toBe(false); // switched off
+    vi.stubEnv("RETENTION_TIMER_SECRET", "x".repeat(40)); vi.stubEnv("RETENTION_ERASE", "1");
+    expect(await deletionRuns(now)).toBe(true);
+    // One missed run doesn't change the notice, even when the clocks go back, or when the next one is a little late. Two do.
+    for (const [ran, runs] of [["2027-02-10T00:00:00Z", true], ["2027-02-09T22:35:00Z", true], ["2027-02-09T22:29:00Z", false], ["2027-02-09T18:00:00Z", false],
+      // The database's clock may be a little ahead. Further ahead proves nothing.
+      ["2027-02-10T12:04:00Z", true], ["2027-02-10T12:06:00Z", false], ["2027-02-11T11:00:00Z", false]] as const) {
+      says(ran); expect(await deletionRuns(now), ran).toBe(runs);
+    }
+    for (const [data, error] of [["2027-02-09T11:00:00Z", null], [null, null], [null, { message: "down" }]]) {
+      says(data, error); expect(await deletionRuns(now)).toBe(false);
+    }
+    mocks.db = null; expect(await deletionRuns(now)).toBe(false);
   });
 });

@@ -23,7 +23,7 @@ export function WhyNow({ tone = "deep" }: { tone?: "deep" | "light" }) {
     <section className={look} aria-labelledby="kw-why-title">
       <div className="container">
         <p className="kw-kicker">Why now</p>
-        <h2 id="kw-why-title" className="kw-mk-why__title">The scams changed. Most family rules didn&apos;t.</h2>
+        <h2 id="kw-why-title" className="kw-mk-why__title">Scams have changed. It’s worth checking your family’s rules.</h2>
         <div className="kw-mk-why__grid">
           <div>
             <h3>The voice sounds right</h3>
@@ -31,7 +31,7 @@ export function WhyNow({ tone = "deep" }: { tone?: "deep" | "light" }) {
           </div>
           <div>
             <h3>The text knows your name</h3>
-            <p>&ldquo;Hi Mum, new number&rdquo; and fake parcel texts often arrive in perfect English, at the worst moment, asking for money today.</p>
+            <p>A fake family message or parcel text can look convincing and put you under pressure to pay, click or give details.</p>
           </div>
           <div>
             <h3>The chatbot has no house rules</h3>
@@ -56,7 +56,7 @@ export function Moments() {
         <div className="kw-home-head">
           <p className="kw-home-label">What it feels like</p>
           <h2 id="kw-moments-title" className="kw-home-h2">
-            {moments.length < 7 ? "What you can try with your family." : "Seven moments that turn worry into a family routine."}
+            {moments.length < MOMENTS.length ? "What you can try with your family." : "Six moments that turn worry into a family routine."}
           </h2>
           {moments.some(m => m.status === "planned") && <p className="kw-home-sub">Some are ready today. The rest are being built, and each is marked.</p>}
         </div>

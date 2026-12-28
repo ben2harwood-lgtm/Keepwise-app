@@ -56,7 +56,7 @@ describe("gate: privacy guard", () => {
     const has = (kind: string, value: string) => items.some((i: { kind: string; value: string }) => i.kind === kind && i.value === value);
     expect(has("localStorage", "first-phone:choices:v1")).toBe(true);
     expect(has("sessionStorage", "bsid")).toBe(true);
-    expect(has("cookie", "kw_adult_session")).toBe(true);
+    expect(has("cookie", "kw_adult_session-${…}")).toBe(true);
     expect(has("network", "/api/events")).toBe(true);
     expect(has("network", "https://api.stripe.com${…}")).toBe(true);
     expect(has("network", "https://plausible.io")).toBe(true);
@@ -260,7 +260,7 @@ describe("gate: member pages", () => {
     // A member route may skip the full bar only as a dark route (must answer 404), and never once it is launched.
     expect(result.dark.filter((d: { route: string }) => isLaunchPath(d.route))).toEqual([]);
     expect(result.routes).toContain("/account");
-    expect(result.routes).toContain("/library/tools/household-plan");
+    expect(result.routes).toContain("/library/tools/gaming-spending");
     const self = affectedRoutes(["scripts/gate/member.mjs"]);
     expect(self.routes).toEqual(expect.arrayContaining(["/", "/account", "/library"]));
     expect(self.indirect).toEqual(expect.arrayContaining(["/", "/account", "/library"]));

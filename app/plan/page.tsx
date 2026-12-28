@@ -1,10 +1,13 @@
 import React from "react";
-import { PurchaseNotes } from "../../components/TrustNotes";
+import { KeepAnswersNote, PurchaseNotes, TabOnlyNote } from "../../components/TrustNotes";
 import styles from "../member.module.css";
 import type { Metadata } from "next";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
+import { AdultPage } from "../../components/household/AdultPage";
+import { adultTag } from "../../lib/household/adult-tag";
 import { FirstPhonePlan } from "../../components/FirstPhonePlan";
+import { KEEP_ANSWERS } from "../../lib/first-phone/keep-switch";
 import { PLAN_TITLE } from "../../lib/first-phone/assemble";
 import { publicFacts } from "../../lib/first-phone/plan";
 import { canAccessLibrary } from "../../lib/guard";
@@ -12,7 +15,10 @@ import { getCurrentUser } from "../../lib/access";
 import { renewalNotice } from "../../components/RenewalNotice";
 import { planNotice } from "../../components/StandingNote";
 import { isFreeSiteOnly } from "../../lib/release";
+import { CLEARING_WARNING } from "../../lib/deletion-copies";
+import { claimSignedOff } from "../../lib/trust/claims";
 import { salesOpen } from "../../lib/sales-open";
+import { offersAllowed } from "../../lib/billing/offers";
 
 // Per request: membership is read from the signed-in adult's session, never baked in when the site is built.
 export const dynamic = "force-dynamic";
@@ -31,13 +37,11 @@ export const metadata: Metadata = {
 export default async function PlanPage() {
   // R0 (lib/release.ts): no accounts, so no member button, standing note or buy link.
   const freeOnly = isFreeSiteOnly();
-  const sales = await salesOpen();
+  const sales = await salesOpen() && await offersAllowed();
   const isMember = !freeOnly && await canAccessLibrary();
   const user = freeOnly ? null : await getCurrentUser();
   const notice = isMember || freeOnly ? null : await planNotice(user);
-  return (
-    <>
-      <SiteHeader descriptor="First-phone plan" />
+  const content = (
       <main className={`kw-backdrop ${styles.screen}`}>
         <section className="container narrow">
           <div className={`kw-glass kw-glass--tinted ${styles.intro}`}>
@@ -48,12 +52,26 @@ export default async function PlanPage() {
         <section className="container narrow">
           <div className="kw-glass">
             {isMember && await renewalNotice(user)}
-            <FirstPhonePlan facts={publicFacts} isMember={isMember} notice={notice} sales={sales}>
+            <FirstPhonePlan facts={publicFacts} isMember={isMember} notice={notice} sales={sales} keepNote={KEEP_ANSWERS ? <KeepAnswersNote /> : <TabOnlyNote />}
+              clearLabel={!KEEP_ANSWERS && claimSignedOff("CLM-400-104") ? "Clear my answers from this tab" : undefined}
+              unreadFile={claimSignedOff("CLM-400-105") ? "We couldn’t read that file. Try again." : null}
+              removeProblem={claimSignedOff("CLM-400-089") ? `We couldn’t confirm that your saved answers have gone from this browser. Before anyone else uses it, clear this site’s data in your browser settings.${CLEARING_WARNING}` : null}
+              clearChanged={claimSignedOff("CLM-400-097") ? "Your saved answers changed in another tab, so they weren’t cleared. Check the answers saved now. To clear them, press the button again." : null}
+              keepChanged={claimSignedOff("CLM-400-110") ? "Another tab changed your saved answers. These answers are still only in this tab. To replace the saved answers, choose “Save these answers instead” again." : null}
+              untickChanged={claimSignedOff("CLM-400-112") ? "Your saved answers changed in another tab, so they are still saved on this device. Check them first. To remove them, untick the box again." : null}
+              unreadable={claimSignedOff("CLM-400-113") ? "We couldn’t open the answers saved in this browser. They may still be here. Try again, or answer the four questions to make a plan in this tab only." : null}
+              storedNote={claimSignedOff("CLM-400-068") && <p className="fine">These answers are only in this tab. The answers saved on this device are the ones kept before. To save these in their place, choose “Save these answers instead”.</p>}>
               {sales && !isMember && !notice && <PurchaseNotes surface="/plan" />}
             </FirstPhonePlan>
           </div>
         </section>
       </main>
+  );
+  return (
+    <>
+      <SiteHeader descriptor="First-phone plan" />
+      {/* The notices are about one adult's membership (R73 J01-1). */}
+      {user ? <AdultPage owner={adultTag(user.id)}>{content}</AdultPage> : content}
       <SiteFooter />
     </>
   );

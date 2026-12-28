@@ -18,26 +18,29 @@ import { madeUpEvent, eventDigest, madeUpSessionId } from "./made-up-event.mjs";
 import { refundDayEnds } from "../../lib/billing/uk-days.mjs";
 import path from "node:path";
 
-const TABLES = ["users", "purchases", "subscriptions", "billing_intents", "kwe_erasure_jobs", "kw_founding_grants"];
+const TABLES = ["users", "purchases", "subscriptions", "billing_intents", "kwe_erasure_jobs", "kw_founding_grants", "kwe_delete_requests"];
 /** Read only: the auto-renewing membership the account page shows (KW-S2). They change only through kws_apply_event. */
-const READ_TABLES = [...TABLES, "billing_subscriptions", "billing_payments", "kwn_payment_dates", "notice_choices"];
+const READ_TABLES = [...TABLES, "billing_subscriptions", "billing_payments", "kwn_payment_dates", "notice_choices", "kws_refund_holds", "kws_failed_refunds", "notice_acknowledgements", "kws_start_requests"];
 const FUNCTIONS = [
   ...(process.env.CIRCLE_TEST_ADULTS?.trim() ? ["kw_circle"] : []),
   // KW-RECHECK (dark): only while supabase/migrations/kwn_yearly_recheck.sql is applied.
   ...(process.env.KEEPWISE_YEARLY_RECHECK?.trim() === "1" ? ["kwn_set_recheck", "kwn_due_recheck"] : []),
   ...(process.env.ASK_TEST_ADULTS?.trim() ? ["kw_ask_take", "kw_ask_outcome", "kw_ask_prune"] : []),
-  "kws_prepare_upgrade", "kws_create_intent", "kws_bind_subscription", "kws_apply_event", "kws_note_start_now", "kws_note_cancel_info", "kws_lapsed_members", "kws_erase_lapsed", "kws_set_access_days", "kws_lapsed_signins", "kws_erase_signin", "kw005_create_intent", "kw005_bind_session", "kw005_apply_event", "kwa8b_create_intent", "kwa8b_retire_intent", "kwa8d_create_renewal", "kwe_erase_account", "kws_access_window", "kws_household_window", "kws_household_browsers", "kws_leave_households",
-  "kws_upgrade_request", "kwe_deletion_state", "kwe_queue_deletion", "kwe_cancel_deletion",
+  "kws_prepare_upgrade", "kws_create_intent", "kws_can_rejoin", "kws_bind_subscription", "kws_apply_event", "kws_note_start_now", "kws_note_cancel_info", "kws_lapsed_members", "kws_erase_lapsed", "kws_set_access_days", "kws_lapsed_signins", "kws_erase_signin", "kws_clear_short_records", "kws_erase_lapsed_signins", "kws_note_retention_run", "kws_last_retention_run", "kws_retention_work", "kws_keep_retention_place", "kw005_create_intent", "kw005_bind_session", "kw005_apply_event", "kwa8b_create_intent", "kwa8b_retire_intent", "kwa8d_create_renewal", "kwe_erase_account", "kws_access_window", "kws_household_window", "kws_household_browsers", "kws_leave_households", "kwe_erase_noted", "kwe_suppressions_removed",
+  "kws_upgrade_request", "kwe_deletion_state", "kwe_queue_deletion", "kwe_cancel_deletion", "kws_hold_refund", "kws_owe_refund", "kws_apply_refunded_payment", "kws_release_refund", "kws_close_refund", "kwe_delete_now",
+  "kwe_find_person", "kwe_delete_checked", "kwe_withdraw_delete",
   "kw_funnel_increment", "kw_funnel_prune", "kw_funnel_counts",
   "kw_plus_register", "kw_plus_withdraw", "kw_plus_claim",
-  "kws_gifts_for", "kws_save_gift_confirmation", "kws_issue_gift", "kws_redeem_gift", "kws_refund_gift",
+  "kws_gifts_for", "kws_gift_confirmation_downloaded", "kws_gift_confirmation_saved", "kws_issue_gift", "kws_redeem_gift", "kws_refund_gift", "kws_gift_refund_work", "kws_retire_unstarted",
   "kws_reviewer_reserve", "kws_reviewer_reset",
   "kw_redeem_founding", "kw_revoke_founding", "kw_founding_report",
+  // Apple in-app subscriptions (supabase/migrations/kwa_apple.sql).
+  "kwa_start", "kwa_apply", "kwa_seen", "kwa_unseen", "kwa_standing", "kwa_export", "kwa_to_check", "kwa_checked", "kwa_read_to", "kwa_note_read", "kwa_alerts_due", "kwa_alerts_told", "kwa_tidy",
   // Team 12 notices (supabase/migrations/kwn_notices.sql).
-  "kwn_record_ack", "kwn_due_acks",
+  "kwn_record_ack", "kwn_due_acks", "kwn_note_outcome",
   "kwn_request_cancellation", "kwn_complete_cancellation", "kwn_resume", "kwn_cancellation_work",
   "kwn_claim_renewal", "kwn_release_renewal",
-  "kwn_set_choices", "kwn_unsubscribe", "kwn_due_renewals", "kwn_renewal_support", "kwn_note_missed", "kwn_missed_alerted", "kwn_due_cooling_off", "kwn_due_optin", "kwn_claim", "kwn_finish", "kwn_due_confirmations", "kwn_waiting_confirmation", "kwn_confirmation_saved", "kwn_purchase_copy", "kwn_delivery_event",
+  "kwn_member_open", "kwn_set_choices", "kwn_unsubscribe", "kwn_due_gift_confirmations", "kwn_due_renewals", "kwn_renewal_support", "kwn_note_missed", "kwn_missed_alerted", "kwn_due_cooling_off", "kwn_due_optin", "kwn_claim", "kwn_finish", "kwn_late_receipts", "kwn_reword", "kwn_retry_keys", "kwn_not_ready", "kwn_accepted", "kwn_support_place", "kwn_due_confirmations", "kwn_waiting_confirmation", "kwn_confirmation_saved", "kwn_confirmation_downloaded", "kwn_due_payment_failed", "kwn_purchase_copy", "kwn_delivery_event",
   // Team 4 sync (supabase/migrations/kwsync_household.sql).
   "kwsync_create", "kwsync_state", "kwsync_recovery", "kwsync_recover", "kwsync_put", "kwsync_invite", "kwsync_cancel_invites",
   "kwsync_join", "kwsync_approve", "kwsync_decline", "kwsync_rotate", "kwsync_leave"];
@@ -308,8 +311,8 @@ export function createStandIn({ sql, asRole, appUrl, outboxDir, now, otpTtlSecon
     // A verified recovery sign-in rebinds the pending job to its freshly issued receipt.
     if (Object.keys(row).join(",") === "receipt_hash" && /^[a-f0-9]{64}$/.test(row.receipt_hash ?? "")
       && /^eq\.[0-9a-f-]{36}$/.test(subject ?? "") && !hash) {
-      await asRole(apiRole(request), "update kwe_erasure_jobs set receipt_hash=$1 where subject=$2", [row.receipt_hash, subject.slice(3)]);
-      return { status: 204 };
+      const { rows } = await asRole(apiRole(request), "update kwe_erasure_jobs set receipt_hash=$1 where subject=$2 returning subject, receipt_hash", [row.receipt_hash, subject.slice(3)]);
+      return url.searchParams.has("select") ? { status: 200, body: rows } : { status: 204 };
     }
     if (Object.keys(row).join(",") !== "subject" || row.subject !== null || !/^eq\.[a-f0-9]{64}$/.test(hash ?? ""))
       throw notHandled("this erasure acknowledgement");
@@ -342,9 +345,9 @@ export function createStandIn({ sql, asRole, appUrl, outboxDir, now, otpTtlSecon
       : fn.types[i].endsWith("[]") && Array.isArray(args[arg]) ? args[arg].map(String) : String(args[arg]));
     const call = `public."${name}"(${fn.names.map((arg, i) => `"${arg}" := $${i + 1}::${fn.types[i]}`).join(", ")})`;
     if (fn.returns === "void") { await asRole(role, `select ${call}`, values); return { status: 204 }; }
-    // Like PostgREST: return JSON, boolean and whole-number scalars directly. row_to_json requires a record.
-    if (!fn.many && ["jsonb", "json", "boolean", "integer", "bigint"].includes(fn.returns)) {
-      const scalar = await asRole(role, `select (${call})::text as body`, values);
+    // Like PostgREST: return JSON, text, boolean and whole-number scalars directly. row_to_json requires a record.
+    if (!fn.many && ["jsonb", "json", "text", "boolean", "integer", "bigint"].includes(fn.returns)) {
+      const scalar = await asRole(role, `select to_json(${call})::text as body`, values);
       return { status: 200, body: JSON.parse(scalar.rows[0].body) };
     }
     // A single OUT column (kwn_record_ack returns TABLE(key text)) makes a bare

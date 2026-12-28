@@ -190,6 +190,7 @@ svg {
 .card { padding: 16px; margin: 14px 0; }
 .card > p { margin: 0 0 14px; }
 .card > h2 { margin: 20px 0 8px; }
+.card > h3 { margin: 20px 0 8px; }
 .urgent, .next { display: flex; align-items: center; gap: 14px; }
 .urgent { position: relative; margin: 0; padding: 12px 14px; gap: 12px; font-size: .8125rem; color: var(--muted); }
 .urgent svg {
@@ -273,6 +274,7 @@ svg {
 ol { padding: 0; list-style-position: inside; }
 li { padding: 18px; margin: 12px 0; }
 li::marker { font-weight: 800; }
+.card li a { display: inline-flex; min-height: 48px; align-items: center; }
 .foot a, .card p a, .band a {
   display: inline-flex; align-items: center; justify-content: center; min-height: 48px; min-width: 48px;
   max-width: 100%; padding: 4px; vertical-align: middle;
@@ -366,6 +368,14 @@ details p:last-child { margin-bottom: 0; }
     .foot:has(+ .tabs) { padding: 8px 0 12px; }
   }
 }
+
+/* A jump from one emergency card to another shows that card's words without a second tap. Phones too old for the first
+   rule still scroll to the card's title, and the outline marks it. */
+details:target::details-content { content-visibility: visible; display: block; }
+details:target > summary, .card:target { outline: 3px solid currentColor; outline-offset: -3px; }
+@supports selector(::details-content) { details:target > summary::after { transform: rotate(-45deg); } }
+/* The apps draw behind the status bar, so a jump stops below it. */
+details[id], .card[id] { scroll-margin-top: calc(8px + env(safe-area-inset-top)); }
 
 /*
  * Largest text sizes (iPhone Accessibility sizes, Android's biggest font): the page is narrower than about 22 lines

@@ -6,18 +6,29 @@ import { readFileSync, mkdirSync } from "node:fs";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
+import { generateCapabilityIndex } from "../../features/_shell/generate-index.mjs";
+import { dashboardApprovals } from "../../lib/household/approval.mjs";
 
 const require = createRequire(import.meta.url);
 const { chromium } = (() => { try { return require("playwright-core"); } catch { return require("playwright"); } })();
 const root = fileURLToPath(new URL("../..", import.meta.url));
 const shots = process.argv[2];
+// Today's open groups, as an ordinary build has them. WALK_OPEN=household-page,times-step adds groups still waiting for
+// Ben, to walk the folded page and the phone-time first step as they will be once he approves them.
+const groups = [dashboardApprovals(), process.env.WALK_OPEN ?? ""].filter(Boolean).join(",");
+const open = (group) => groups.split(",").includes(group);
+console.log(`Groups: ${groups}`);
 if (shots) mkdirSync(shots, { recursive: true });
 const origin = "https://fictional-household.test";
+await generateCapabilityIndex(); // Not committed, so a fresh checkout has none.
 const { outputFiles } = await build({
   absWorkingDir: root, bundle: true, write: false, outdir: "out", entryNames: "household",
   loader: { ".module.css": "local-css" },
+  // The design pictures are served files, not modules (public/images).
+  external: ["/images/*", "/fonts/*"],
   define: { "process.env.NODE_ENV": '"production"' },
-  banner: { js: "var process = { env: {} };" },
+  // The sections Ben has approved, exactly as an ordinary build shows them (next.config.mjs).
+  banner: { js: `var process = { env: { KEEPWISE_DASHBOARD_COPY: ${JSON.stringify(groups)} } };` },
   plugins: [{ name: "household-navigation", setup(builder) {
     builder.onResolve({ filter: /^next\/navigation$/ }, () => ({ path: "router", namespace: "household" }));
     builder.onLoad({ filter: /.*/, namespace: "household" }, () => ({
@@ -80,10 +91,25 @@ try {
       // Expiry follows the page clock, so steps that move the clock keep the session.
       window.testSession = async () => { const s = await window.nodeSession(); return s && { ...s, expires: Date.now() + 3600000 }; };
     });
+    // Pressing "Sign out" is what clears this browser. The address the server then sends it to does not, on its own.
+    const signOut = async () => {
+      await page.evaluate(() => {
+        const form = document.body.appendChild(document.createElement("form"));
+        form.setAttribute("action", "/auth/sign-out");
+        form.dispatchEvent(new SubmitEvent("submit", { bubbles: true }));
+      });
+      await page.goto(`${origin}/sign-in?signed_out=1`);
+    };
     const pages = ["/", "/start", "/plan", "/library/first-phone", "/library/first-phone/pack", "/sign-in?signed_out=1"].map(path => origin + path);
-    await context.route("**/*", (route) => route.request().isNavigationRequest() && pages.includes(route.request().url())
-      ? route.fulfill({ contentType: "text/html", body: html })
-      : (outside.push(route.request().url()), route.abort()));
+    await context.route("**/*", (route) => {
+      const url = route.request().url();
+      // The site's own pictures and fonts (public/), served from disk like the real site.
+      const asset = url.startsWith(origin) && new URL(url).pathname.match(/^\/(images|fonts)\/[a-z0-9/-]+\.(webp|png|jpg|woff2)$/);
+      if (asset) return route.fulfill({ path: `${root}/public${asset[0]}` });
+      return route.request().isNavigationRequest() && pages.includes(url)
+        ? route.fulfill({ contentType: "text/html", body: html })
+        : (outside.push(url), route.abort());
+    });
     const page = await context.newPage();
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
@@ -154,6 +180,9 @@ try {
     // Add everyone else afterwards. The full catalogues remain available in the editor.
     await button("Add an adult").click();
     await button("Done editing").click();
+    // Just after a person is added, the add buttons ignore presses for a moment (a double press adds one person).
+    const addSettle = () => page.waitForTimeout(700);
+    await addSettle();
     // A second child starts a separate plan from a short form (devices and apps); AI tools come from the editor.
     await button("Add a child").click();
     const form = page.getByRole("group", { name: "Start a separate plan for this child" });
@@ -161,6 +190,7 @@ try {
     await form.getByRole("button", { name: "iPhone", exact: true }).click();
     await form.getByRole("button", { name: "Roblox", exact: true }).click();
     await form.getByText("Add this child").click();
+    await addSettle();
     await button("Edit Child 2").click();
     await chip("AI tools", "ChatGPT").click();
     await button("Done editing").click();
@@ -182,15 +212,48 @@ try {
     await page.getByRole("heading", { name: "Do one thing now" }).waitFor();
     await shot("3-map");
     const now = page.getByRole("region", { name: "Do one thing now" });
-    // Choosing who does it doesn't finish it: the first action stays until it's answered.
-    await now.getByLabel("Who’s doing this").selectOption({ label: "Partner" });
-    await now.getByLabel("Who’s doing this").selectOption({ label: "Not decided yet" });
-    assert.equal(await page.getByText("Done. That’s the first thing in your household plan").count(), 0);
-    await now.getByLabel("Checks with").selectOption({ label: "Partner" });
-    await page.getByText("Done. That’s the first thing in your household plan").waitFor();
-
-    // This week: the code word leads; mark it done and it moves to Done with a date to look again.
+    // Day one with children at home: tonight's phone time comes first, the family code word second (This week).
     const week = page.getByRole("region", { name: "This week" });
+    const secondStep = () => week.getByRole("listitem").first().getByRole("heading").textContent();
+    // The page's sections are closed folds only with group household-page; otherwise they are open sections, as before.
+    const openFold = async (id) => {
+      if (!open("household-page")) return;
+      const fold = page.locator(`#${id}`);
+      if (!await fold.evaluate((node) => node.open)) await fold.locator(":scope > summary").click();
+    };
+    const done = page.getByText("Done. That’s the first thing in your household plan");
+    const codewordTitle = "Agree a family code word and the callback rule";
+    if (!open("times-step")) {
+      // Until Ben approves the phone-time step (CLM-3897): the code word is the one thing to do now, and This week
+      // lists the plan's next step.
+      assert.equal(await now.getByRole("link", { name: "Agree tonight’s phone time" }).count(), 0);
+      await now.getByRole("heading", { name: codewordTitle }).waitFor();
+      assert.equal(await secondStep(), "Choose who you would check with");
+      const first = now.getByRole("article");
+      await first.getByLabel("Who’s doing this").selectOption({ label: "Partner" });
+      assert.equal(await done.count(), 0);
+      await page.getByRole("region", { name: "Who does what" }).getByText(`Partner: ${codewordTitle}`).waitFor();
+      await page.getByRole("region", { name: "Who does what" }).getByRole("link", { name: "Share the plan with another adult" }).waitFor();
+      await first.getByRole("button", { name: "Mark done" }).click();
+      await done.waitFor();
+      assert.equal(await now.count(), 0);
+    } else {
+    assert.equal(await secondStep(), codewordTitle);
+    // The step's link must land on the times, ready to choose: the Routines fold opens.
+    await now.getByRole("link", { name: "Agree tonight’s phone time" }).click();
+    const tonight = await page.evaluate(() => [5, 6].includes(new Date().getDay()) ? "Weekend nights" : "School nights");
+    const tonightTime = page.getByRole("combobox", { name: `Family phone times · ${tonight}` });
+    assert.ok(await page.locator("#routines-fold").evaluate((node) => node.open), "Agree tonight’s phone time opens Routines");
+    // Leaving it undecided doesn't finish it: the first step stays until a time is agreed.
+    await tonightTime.selectOption("not-decided");
+    await now.getByRole("link", { name: "Agree tonight’s phone time" }).waitFor();
+    assert.equal(await done.count(), 0);
+    await tonightTime.selectOption("20:30");
+    await done.waitFor();
+    assert.equal(await now.count(), 0);
+
+    // This week: with the time agreed, the code word leads; mark it done and it moves to Done with a date to look again.
+    assert.equal(await secondStep(), "Agree a family code word and the callback rule");
     await week.getByRole("heading", { name: "Agree a family code word and the callback rule" }).waitFor();
     // Who does what: the partner takes the code word on, and the share shows under their label.
     const codeword = week.getByRole("article").filter({ has: page.getByRole("heading", { name: "Agree a family code word and the callback rule" }) });
@@ -198,10 +261,13 @@ try {
     await page.getByRole("region", { name: "Who does what" }).getByText("Partner: Agree a family code word and the callback rule").waitFor();
     await page.getByRole("region", { name: "Who does what" }).getByRole("link", { name: "Share the plan with another adult" }).waitFor();
     await codeword.getByRole("button", { name: "Mark done" }).click();
+    }
     await page.getByRole("region", { name: "Your whole plan" }).getByText("Done", { exact: true }).waitFor();
     // The household record lists what was marked and decided, and says it isn't something KeepWise checked.
-    const recordRegion = page.getByRole("region", { name: "Your household record" });
-    await recordRegion.getByText("Recent entries").click();
+    // Folded (household-page): a closed fold, opened by its heading. Otherwise its entries sit under "Recent entries".
+    const recordRegion = open("household-page") ? page.locator("#household-record") : page.getByRole("region", { name: "Your household record" });
+    if (open("household-page")) await recordRegion.getByRole("heading", { name: "Your household record" }).click();
+    else await recordRegion.getByText("Recent entries").click();
     await recordRegion.getByText("Partner took on: Agree a family code word and the callback rule").waitFor();
     await recordRegion.getByText("Marked done: Agree a family code word and the callback rule").waitFor();
 
@@ -247,6 +313,7 @@ try {
         await childCard.getByLabel("Someone different").check();
       } else await mapRegion.getByRole("button", { name: "Add a child" }).click();
       const childForm = page.getByRole("group", { name: "Start a separate plan for this child" });
+      // AI tools come from the editor while the design switch addChildAiTools is off (lib/household/design-changes.ts).
       assert.equal(await childForm.getByRole("group", { name: "AI tools" }).count(), 0);
       assert.ok(await childForm.getByText("Add this child").isDisabled());
       await childForm.getByLabel("Age band").selectOption("13-14");
@@ -280,6 +347,18 @@ try {
     // Grandad is the fictional grandparent. Only the adult uses the plan.
     await relativeView.getByText(/fictional caller/).waitFor();
     assert.equal(await relativeView.locator("input, textarea, select").count(), 0);
+    // For the fridge: one A4 sheet, with a blank line to write on where the screen says "Not answered yet".
+    const sheets = async () => {
+      await page.emulateMedia({ media: "print" });
+      const pdf = Buffer.from(await page.pdf({ format: "A4", preferCSSPageSize: true })).toString("latin1");
+      await page.emulateMedia({ media: "screen" });
+      return (pdf.match(/\/Type\s*\/Page[^s]/g) ?? []).length;
+    };
+    assert.equal(await sheets(), 1, `relative view prints on one A4 sheet before practice at ${name}`);
+    await page.emulateMedia({ media: "print" });
+    assert.equal(await relativeView.getByText("Not answered yet").isVisible(), false, `no "Not answered yet" on paper at ${name}`);
+    await page.emulateMedia({ media: "screen" });
+    await relativeView.getByRole("definition").filter({ hasText: "Not answered yet" }).waitFor();
     await relativeView.getByRole("button", { name: "We practised together" }).click();
     const practised = await readSlices();
     assert.deepEqual(practised["household-map"], added["household-map"]);
@@ -304,6 +383,7 @@ try {
       other: getComputedStyle(document.querySelector("[data-household]").nextElementSibling ?? document.querySelector("[data-household] [role=status]")).visibility,
     }));
     assert.deepEqual(printed, { title: "visible", line: "visible", other: "hidden" }, `print at ${name}`);
+    assert.equal(await sheets(), 1, `relative view prints on one A4 sheet after practice at ${name}`);
     await page.emulateMedia({ media: "screen" });
     await page.getByRole("button", { name: "Back to the map" }).click();
     await page.getByRole("heading", { name: "Large-type view" }).waitFor();
@@ -351,13 +431,18 @@ try {
     assert.equal(after.people[2].bandOn, after.checkIns[0]);
     assert.deepEqual(found2, [], `axe on the check-in at ${name}`);
 
+    // "Keep a copy of your saved plan" and "Clear everything" are closed folds (22 Dec): open them as a parent would.
+    const openFolds = async () => {
+      for (const id of ["keep-a-copy", "clear-everything"]) await openFold(id);
+    };
     const download = async () => {
+      await openFolds();
       const event = page.waitForEvent("download");
-      await page.getByRole("button", { name: "Download household JSON" }).click();
+      await page.getByRole("button", { name: open("household-page") ? "Download your saved plan" : "Download household JSON" }).click();
       const file = await event;
       return readFileSync(await file.path());
     };
-    const restore = (buffer) => page.locator('input[type="file"]').setInputFiles({
+    const restore = async (buffer) => (await openFolds(), page.locator('input[type="file"]')).setInputFiles({
       name: "household-choices.json", mimeType: "application/json", buffer,
     });
     const retained = await download();
@@ -365,14 +450,21 @@ try {
 
     // Agreeing and printing a rule leave the phone check open.
     const bedtime = week.getByRole("article").filter({ hasText: "Where will the phone charge overnight?" });
+    // School nights are one time for the whole family, chosen under Routines.
+    const schoolNights = page.getByRole("combobox", { name: "Family phone times · School nights" });
     const bedtimeKey = "bedtime:p3";
     await bedtime.getByLabel("Overnight charging place").selectOption("kitchen");
-    await bedtime.getByLabel("Phone away on school nights").selectOption("20:30");
+    await openFold("routines-fold");
+    assert.equal(await bedtime.getByLabel("Phone away on school nights").count(), 0);
+    await schoolNights.selectOption("20:30");
+    const timed = (await readSlices())["household-map"];
+    assert.equal(timed.times.school, "20:30");
+    assert.equal(timed.people[2].away, undefined);
     await bedtime.getByText("Still to check", { exact: true }).waitFor();
     assert.equal(await bedtime.getByRole("button", { name: "Mark done" }).count(), 0);
     await page.emulateMedia({ media: "print" });
     await whole.getByText("Phone away at 20:30 on school nights, charging in the kitchen").waitFor();
-    await whole.getByText("Downtime still to check").waitFor();
+    await whole.getByText("Bedtime schedule still to check").waitFor();
     await page.emulateMedia({ media: "screen" });
     assert.deepEqual((await readSlices())["household-marks"], beforeSwap["household-marks"]);
     await bedtime.getByRole("button", { name: "I can't check it now" }).click();
@@ -381,19 +473,20 @@ try {
     assert.equal((await readSlices())["household-marks"].marks[bedtimeKey], ">" + back.toISOString().slice(0, 10));
     await whole.getByText("Set aside for now").click();
     const deferred = whole.getByRole("listitem").filter({ hasText: "Where will the phone charge overnight?" });
-    await deferred.getByText("Downtime still to check").waitFor();
+    await deferred.getByText("Bedtime schedule still to check").waitFor();
     assert.equal(await deferred.getByRole("link").getAttribute("href"), "/library/platforms/google-family-link");
     await deferred.getByText("Bring back").click();
-    await bedtime.getByRole("button", { name: "I checked Downtime on the phone" }).click();
+    await bedtime.getByRole("button", { name: "I checked the bedtime schedule on the phone" }).click();
     assert.equal((await readSlices())["household-marks"].marks[bedtimeKey], after.checkIns[0] + "/1");
     await page.emulateMedia({ media: "print" });
-    await whole.getByText("Downtime checked on").waitFor();
+    await whole.getByText("Bedtime schedule checked on").waitFor();
     await page.emulateMedia({ media: "screen" });
 
     // Clearing saved choices with the controls below the map clears the map on the same page, and it stays cleared.
     const clearAll = page.getByRole("button", { name: "Clear everything saved in this browser" });
     const dialog = page.getByRole("dialog", { name: "Clear everything saved in this browser?" });
     const beforeClear = await page.evaluate(() => ({ ...localStorage }));
+    await openFolds();
     await clearAll.click();
     const cancel = dialog.getByRole("button", { name: "Cancel" });
     for (const fraction of [0.5, 0.1]) {
@@ -416,7 +509,8 @@ try {
     assert.equal(await page.evaluate(() => localStorage.getItem("member:slices:v2")), null);
     await page.reload();
     await who.waitFor();
-    await page.getByLabel("Household JSON file to preview").setInputFiles(backup);
+    await openFolds();
+    await page.getByLabel(open("household-page") ? "Your saved plan file, to preview" : "Household JSON file to preview").setInputFiles(backup);
     await page.getByRole("button", { name: "Replace saved choices" }).click();
     await page.getByRole("heading", { name: "This week" }).waitFor();
     assert.deepEqual(JSON.parse(await page.evaluate(() => localStorage.getItem("member:slices:v2"))), JSON.parse(beforeClear["member:slices:v2"]));
@@ -435,7 +529,7 @@ try {
     await page.getByRole("heading", { name: "Preview household download" }).waitFor();
     await page.evaluate(() => localStorage.setItem("keepwise:course:v1", "a"));
     adult = null;
-    await page.goto(`${origin}/sign-in?signed_out=1`);
+    await signOut();
     await page.waitForFunction(() => !localStorage.getItem("keepwise:member-owner:v1"));
     assert.deepEqual(await page.evaluate(() => Object.keys(localStorage).filter((key) =>
       key.startsWith("member:") || /first-phone|course/.test(key))), []);
@@ -483,7 +577,7 @@ try {
     await who.waitFor();
     assert.equal(await page.evaluate(() => localStorage.getItem("member:slices:v2")), null);
     adult = null;
-    await page.goto(`${origin}/sign-in?signed_out=1`);
+    await signOut();
     await page.waitForFunction(() => !localStorage.getItem("keepwise:member-owner:v1"));
     await page.evaluate(() => localStorage.setItem("keepwise:course:v1", "anonymous"));
     adult = "d";
@@ -497,7 +591,8 @@ try {
     // Enter the free tool, then open the member screens with the same browser record.
     await page.clock.setFixedTime(new Date("2026-12-01T12:00:00Z"));
     await page.goto(origin + "/start");
-    for (const answer of ["11 to 12", "iPhone", "Android", "Roblox", "See my plan"]) await button(answer).click();
+    // Each answer waits out the moment a new question ignores presses (components/FirstPhoneQuestions.tsx SETTLE_MS).
+    for (const answer of ["11 to 12", "iPhone", "Android", "Roblox", "See my plan"]) { await button(answer).click(); await page.waitForTimeout(600); }
     assert.equal(page.url(), origin + "/plan");
     await page.locator("[data-plan]").getByText(/You use an Android phone/).waitFor();
     const keep = page.getByRole("checkbox", { name: /^Keep my answers on this device/ });
@@ -506,7 +601,7 @@ try {
     await page.goto(origin + "/");
     const preview = page.getByRole("region", { name: "Start with your free first-phone plan" });
     await preview.getByText(/Child aged 11 to 12 · iPhone · Your phone: Android phone/).waitFor();
-    await preview.getByText("Fictional member example").waitFor();
+    assert.equal(await preview.getByText("Fictional member example").count(), 0, "no sample household in the bridge");
     await button("Add these choices to my plan").waitFor();
     assert.equal(await readSlices(), null, "preview alone does not create a map");
     await shot("6-preview");
@@ -517,6 +612,7 @@ try {
     assert.equal((await readSlices())["household-marks"], undefined);
     await whole.getByText("Still to do").click();
     await whole.getByText("Run the phone settings check with your child").waitFor();
+    await openFolds();
     await button("Clear only the household map").click();
     await page.getByRole("dialog").getByRole("button", { name: "Confirm clear map" }).click();
     await preview.getByRole("link", { name: "Finish the walkthrough" }).click();
@@ -559,12 +655,14 @@ try {
     const charging = whole.getByRole("listitem").filter({ hasText: "Where will the phone charge overnight?" });
     await charging.getByLabel("Who’s doing this").selectOption({ label: "Partner" });
     await charging.getByLabel("Overnight charging place").selectOption("kitchen");
-    await charging.getByLabel("Phone away on school nights").selectOption("20:30");
-    await charging.getByText("I checked Downtime on the phone").click();
+    await openFold("routines-fold");
+    await schoolNights.selectOption("20:30");
+    assert.equal((await mapSlice()).times.school, "20:30");
+    await charging.getByText("I checked the bedtime schedule on the phone").click();
     await whole.getByRole("listitem").filter({ hasText: "Run the phone settings check" }).getByText("Mark done").click();
     assert.equal((await readSlices())["household-marks"].marks["bedtime:p2"], "2026-12-11/1@p3");
     await page.emulateMedia({ media: "print" });
-    await whole.getByText("Downtime checked on 11 December 2026").waitFor();
+    await whole.getByText("Bedtime schedule checked on 11 December 2026").waitFor();
     await whole.getByText(/We check new apps together before they go on/).waitFor();
     await whole.getByText(/look again 31 December 2026/).waitFor();
     await page.emulateMedia({ media: "screen" });

@@ -1,9 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import type { Simulation } from "../../../contracts/simulation";
 import { todayLocal } from "../../../lib/first-phone/progress";
-import { readMember, updateMember } from "../../../lib/member/browser";
+import { onStoredChange } from "../../../lib/first-phone/stored-change";
+import { MEMBER_CHANGE_EVENT, MemberCleared, readMember, updateMember } from "../../../lib/member/browser";
+import { settle } from "../../../lib/member/saving";
+import type { MemberState } from "../../../lib/member/state";
 import type { MemberSchema } from "../../../lib/member/types";
 import { memberButton } from "../../../lib/member/ui";
 import { sliceReaders } from "../../_shell/generated-state";
@@ -25,6 +28,9 @@ export function MissionView({ link, practiceCase, baseSchema }: {
   const result = progress.completedOn && recordMission(link, { kind: "adult-confirmed" }, progress.completedOn);
   const next = result && practiceCase && nextRevisit(mission, [practiceCase], progress.openedCase ? [progress.openedCase] : []);
 
+  // The saved choices as they were when this page last opened or saved its progress.
+  const opened = useRef<MemberState | undefined>(undefined);
+
   function storedProgress() {
     const member = readMember(schema);
     return member.version === 2 ? readSlice(member.slices[SLICE]) : null;
@@ -38,9 +44,28 @@ export function MissionView({ link, practiceCase, baseSchema }: {
     };
   }
 
+  /** The progress on show was saved, and has been cleared since: it goes from here too, until the adult starts again. */
+  function startAgain() {
+    opened.current = undefined;
+    setProgress(blankProgress);
+    setPractice(undefined);
+  }
+  const hasMission = (member?: MemberState) => member?.version === 2 && SLICE in member.slices;
+
+  function look() {
+    try { if (hasMission(opened.current) && !hasMission(readMember(schema))) startAgain(); } catch { /* Unknown. */ }
+  }
+  useEffect(() => {
+    const stop = onStoredChange(look);
+    window.addEventListener(MEMBER_CHANGE_EVENT, look);
+    return () => { stop(); window.removeEventListener(MEMBER_CHANGE_EVENT, look); };
+  }, []);
+
   function openSaved() {
     try {
       const saved = storedProgress();
+      if (!saved && hasMission(opened.current)) startAgain();
+      opened.current = readMember(schema);
       if (saved) setProgress(merge(saved));
       setMessage(saved ? "Saved progress opened." : "There is no saved mission progress in this browser.");
     } catch {
@@ -50,31 +75,33 @@ export function MissionView({ link, practiceCase, baseSchema }: {
 
   function save() {
     if (!result) return;
-    try {
-      const member = updateMember(schema, (current) => current.version === 2 ? {
-        ...current, slices: { ...current.slices, [SLICE]: merge(readSlice(current.slices[SLICE])) },
-      } : current);
+    void settle<MemberState, void>(() => updateMember(schema, (current) => current.version === 2 ? {
+      ...current, slices: { ...current.slices, [SLICE]: merge(readSlice(current.slices[SLICE])) },
+    } : current, opened.current), (member) => {
+      opened.current = member;
       if (member.version === 2) setProgress(readSlice(member.slices[SLICE]) ?? progress);
       setMessage("Progress saved in this browser.");
-    } catch {
+    }, (error) => {
+      // Cleared since it was opened: a second press never brings it back (Astra roll-20 Q03 J01-8).
+      if (error instanceof MemberCleared) {
+        look();
+        // Only something else was cleared: this progress can still be saved.
+        try { if (opened.current) opened.current = readMember(schema); } catch { /* Unknown. */ }
+      }
       setMessage("Could not save progress. You can continue on this page.");
-    }
+    });
   }
 
   function clearSaved() {
-    try {
-      if (storedProgress()) updateMember(schema, (current) => {
-        if (current.version !== 2 || !(SLICE in current.slices)) return current;
-        const slices = { ...current.slices };
-        delete slices[SLICE];
-        return { ...current, slices };
-      });
-      setProgress(blankProgress);
-      setPractice(undefined);
+    void settle<MemberState | null, void>(() => storedProgress() ? updateMember(schema, (current) => {
+      if (current.version !== 2 || !(SLICE in current.slices)) return current;
+      const slices = { ...current.slices };
+      delete slices[SLICE];
+      return { ...current, slices };
+    }) : null, () => {
+      startAgain();
       setMessage("Mission progress cleared.");
-    } catch {
-      setMessage("Could not clear saved progress.");
-    }
+    }, () => setMessage("Could not clear saved progress."));
   }
 
   return <section>

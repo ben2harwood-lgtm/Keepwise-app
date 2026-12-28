@@ -13,6 +13,9 @@ import { brand } from "../../lib/brand";
 import { offer } from "../../lib/offer";
 import { salesShown } from "../../lib/release";
 
+/** The Sourced card (CLM-433-014). */
+const SOURCED = "Each guide lists its sources. If we correct published advice, we record it in our public correction log.";
+
 export const metadata: Metadata = {
   ...searchMetadata("/how-it-works"),
   title: "How it works",
@@ -111,7 +114,9 @@ export default function HowItWorksPage() {
             </div>
             <div className="kw-home-trust">
               <div><h3>Your data</h3><p>{offer.data}</p></div>
-              <div><h3>Sourced and dated</h3><p>Every step links to its source and shows when it was last checked. When something changes, we correct it and say so.</p></div>
+              {/* Only what is true for every free guide (CLM-433-014). The old "Sourced and dated" words promised a check
+                  date on every step, which isn't true even with check dates on (Astra roll-25 Q01, J01-5). */}
+              <div><h3>Sourced</h3><p>{SOURCED}</p></div>
               <div><h3>What it isn&apos;t</h3><p>{offer.isnt}</p></div>
             </div>
           </div>

@@ -1,0 +1,28 @@
+{
+  "id": "mon-apple-screen-time",
+  "version": 1,
+  "status": "draft",
+  "url": "https://support.apple.com/en-gb/105121",
+  "supportingSection": "Approving apps and websites, time limits and who a child can communicate with.",
+  "claims": [
+    "monitoring-apps"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "14c83add590be2e01572131c3d0c654fc1a85970d501b7a66d2405661c6ad194",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

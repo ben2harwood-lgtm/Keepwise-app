@@ -13,6 +13,8 @@ import {
   taskIds, taskStates, type BoardTask, type Coordination, type CoordinationAction, type RuleId,
 } from "../state";
 import styles from "./coordination.module.css";
+import { printPage } from "../../../lib/files/output";
+import { PrintLabel } from "@/components/files/PrintLabel";
 
 const ruleLabels: Record<RuleId, string> = {
   "ask-for-help": CHILD_LINES[0],
@@ -56,6 +58,8 @@ const reviewStatusLabels = {
 } as const;
 
 const button = "button button-secondary";
+/** What this tool keeps, and where (useMember: the member record in this browser's local storage, inside the household backup file). */
+const STORED = "What this browser keeps: your agreement versions, task owners, dates and review steps. They are included in the household backup file when you download it from Household. Anyone who uses this browser profile can see them. Calendar files and printed sheets go only where you save or print them.";
 type Send = (action: CoordinationAction) => void;
 
 function Agreement({ current, send }: { current: Coordination; send: Send }) {
@@ -197,7 +201,7 @@ function PrintableSheets({ twoHomeLines }: { twoHomeLines: string[][] }) {
             {Object.entries(sheetTitles).map(([id, title]) => <option key={id} value={id}>{title}</option>)}
           </select>
         </label>
-        <button type="button" className={button} onClick={() => window.print()}>Print selected sheet</button>
+        <button type="button" className={button} data-kw-print onClick={() => void printPage()}><PrintLabel>Print selected sheet</PrintLabel></button>
         {sheet === "two-home" && <p><a href="/library/tools/caregiver-sheet">Choose different wording in the Caregiver and Two-Home tool</a></p>}
       </div>
       <article className={`card ${styles.sheet}`}>
@@ -228,24 +232,20 @@ export default function HouseholdCoordination({ schema, twoHomeLines }: {
   const withSlices = useMemo(() => ({ ...schema, sliceReaders }), [schema]);
   const { state, ready, update, message } = useMember(withSlices);
   const [confirmClear, setConfirmClear] = useState(false);
-  const [lockMessage, setLockMessage] = useState("");
   const current = (state.version === 2 && readSlice(state.slices[coordinationSlug])) || freshCoordination();
   const latestAgreement = current.history[current.history.length - 1];
 
+  // useMember's update takes the household save lock, then reads, changes and writes inside it. The revision check in
+  // reviseMemberCoordination refuses a change made from an out-of-date view (another tab saved first).
   function send(action: CoordinationAction) {
-    const change = () => update((latest) => reviseMemberCoordination(latest, current.revision, action, todayLocal()));
-    setLockMessage("");
-    if (navigator.locks?.request) {
-      void navigator.locks.request(coordinationSlug, change).catch(() => {
-        setLockMessage("Could not save here. Close other copies of this page and try again.");
-      });
-    } else change();
+    update((latest) => reviseMemberCoordination(latest, current.revision, action, todayLocal()));
   }
 
   return (
     <>
       <div className="no-print">
         <p>An adult runs this with a young person. Choose from the shared wording below. Your choices stay in this browser.</p>
+        <p>{STORED}</p>
         <fieldset disabled={!ready} className={`kw-glass ${styles.workspace}`}>
           <legend>Household choices</legend>
           <Agreement key={JSON.stringify(latestAgreement)} current={current} send={send} />
@@ -280,7 +280,7 @@ export default function HouseholdCoordination({ schema, twoHomeLines }: {
             ) : null}
           </section>
         </fieldset>
-        <p role="status">{lockMessage || message}</p>
+        <p role="status">{message}</p>
       </div>
       <PrintableSheets twoHomeLines={twoHomeLines} />
     </>

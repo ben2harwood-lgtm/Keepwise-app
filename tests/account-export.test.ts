@@ -28,7 +28,7 @@ const sub = { ...owner, id: first.subscription_id, intent_id: intent.id, provide
   plan: "family-year", status: "canceled", cancel_at_period_end: false, access_starts: first.paid_at,
   current_period_end: refunded.period_end, ended_at: refunded.refunded_at, created_at: first.paid_at };
 
-function database(fail?: string) {
+function database(fail?: string, apple: object[] = []) {
   const rows: Record<string, Record<string, unknown>[]> = {
     users: [{ id: adult.id, auth_subject: owner.auth_subject }, { id: "covered", auth_subject: "covered-subject" }],
     billing_intents: [intent],
@@ -47,7 +47,8 @@ function database(fail?: string) {
       },
     }),
   }));
-  vi.mocked(getDb).mockReturnValue({ from } as unknown as SupabaseClient);
+  const rpc = vi.fn(async () => fail === "kwa_export" ? { data: null, error: { message: "private database error" } } : { data: apple, error: null });
+  vi.mocked(getDb).mockReturnValue({ from, rpc } as unknown as SupabaseClient);
   return { rows, from };
 }
 

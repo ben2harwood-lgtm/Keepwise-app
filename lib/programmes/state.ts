@@ -10,10 +10,10 @@
  */
 import { list, oneOf, readRecord, validDay } from "../../contracts/primitives";
 import { addDays, isPersonId, type HouseholdMap, type PersonId } from "../household/state";
-import { PHASES, PROGRAMMES, PROGRAMME_IDS, fitsPerson, pickAllowed, type Context, type ProgrammeId, type ProgrammeStep } from "./catalogue";
+import { PHASES, PROGRAMMES, PROGRAMME_IDS, fitsPerson, keepsRun, pickAllowed, type Context, type ProgrammeId, type ProgrammeStep } from "./catalogue";
 
 export const PROGRAMMES_SLICE = "household-programmes";
-/** Programmes kept, running and finished. Enough for a busy year; the oldest finished one makes room for a new one. */
+/** Programmes kept, running and finished. Enough for a busy year; at the limit, the reader chooses one to remove. */
 export const MAX_RUNS = 16;
 /** Each slice is capped at 8,000 characters by the member record; stay inside it, as Team 3's slices do. */
 export const MAX_PROGRAMMES_CHARS = 7800;
@@ -84,16 +84,16 @@ export function readProgrammes(value: unknown): StoredProgrammes | null {
 /* ---------- Working with runs (pure; the UI stores the result through useMember) ---------- */
 
 /**
- * Runs for people still on the map, and still a fit for the programme. Runs for someone removed from the map are
- * dropped, and so are runs whose person id now belongs to someone the programme doesn't fit (a removed child's id
- * reused for an adult). The household map also deletes a person's runs when they're removed (Team 3's save).
+ * Runs for people still on the map that the programme still belongs with (a child moving up an age band keeps theirs).
+ * Runs for someone removed from the map are dropped, and so are runs whose person id now belongs to someone the
+ * programme couldn't be for (a removed child's id reused for an adult). The household map also deletes a person's runs when they're removed (Team 3's save).
  */
 export function forMap(stored: StoredProgrammes | null, map: HouseholdMap | null): Run[] {
   if (!stored || !map) return [];
   return stored.runs.filter((run) => {
     if (run.who === "home") return true;
     const person = map.people.find(({ id }) => id === run.who);
-    return person !== undefined && fitsPerson(PROGRAMMES[run.p], person);
+    return person !== undefined && keepsRun(PROGRAMMES[run.p], person);
   });
 }
 
@@ -142,8 +142,17 @@ export function viewRun(map: HouseholdMap, run: Run, today: string, viewer?: Per
 
 export const EMPTY: StoredProgrammes = { version: 1, runs: [] };
 
-/** Start a programme. Returns the record unchanged when it can't be started (already running, or not a fit). */
-export function start(stored: StoredProgrammes, map: HouseholdMap, p: ProgrammeId, who: Who, pick: string | undefined, today: string): StoredProgrammes {
+/** A run finished today with marks, that starting again with another choice would overwrite. */
+export function wouldReplace(stored: StoredProgrammes, p: ProgrammeId, who: Who, pick: string | undefined, today: string): boolean {
+  return stored.runs.some((run) => run.p === p && run.who === who && run.on === today && run.end !== undefined
+    && run.pick !== pick && Object.keys(run.done).length > 0);
+}
+
+/**
+ * Start a programme. Returns the record unchanged when it can't be started (already running, not a fit, full, or it
+ * would overwrite today's finished marks and `replace` isn't set).
+ */
+export function start(stored: StoredProgrammes, map: HouseholdMap, p: ProgrammeId, who: Who, pick: string | undefined, today: string, replace = false): StoredProgrammes {
   if (!validDay(today)) return stored;
   const programme = PROGRAMMES[p];
   if (programme.household ? who !== "home" : who === "home") return stored;
@@ -155,17 +164,13 @@ export function start(stored: StoredProgrammes, map: HouseholdMap, p: ProgrammeI
   if (stored.runs.some((run) => run.p === p && run.who === who && run.end === undefined)) return stored;
   // Started again on the day it was finished: carry on with the same run rather than keep two that look alike.
   const sameDay = stored.runs.find((run) => run.p === p && run.who === who && run.on === today);
-  // Marks carry over only when it's the same device, tool or console; a different pick starts fresh.
+  // Marks carry over only when it's the same device, tool or console; a different pick starts fresh, once confirmed.
+  if (!replace && wouldReplace(stored, p, who, pick, today)) return stored;
   if (sameDay) return { version: 1, runs: stored.runs.map((run) => run === sameDay ? { p, who, ...(pick !== undefined ? { pick } : {}), on: today, done: run.pick === pick ? run.done : {} } : run) };
   const run: Run = { p, who, ...(pick !== undefined ? { pick } : {}), on: today, done: {} };
-  let runs = [...stored.runs, run];
-  // Make room by letting go of the oldest finished programme; with none finished, nothing new starts.
-  while (runs.length > MAX_RUNS) {
-    const oldest = runs.findIndex((r) => r.end !== undefined);
-    if (oldest < 0) return stored;
-    runs = runs.filter((_, i) => i !== oldest);
-  }
-  return { version: 1, runs };
+  // Never let go of a saved programme to make room: the reader removes one themselves.
+  if (stored.runs.length >= MAX_RUNS) return stored;
+  return { version: 1, runs: [...stored.runs, run] };
 }
 
 const sameRun = (a: Run, b: Pick<Run, "p" | "who" | "on">) => a.p === b.p && a.who === b.who && a.on === b.on;

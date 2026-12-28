@@ -38,11 +38,20 @@ jobs:
           if [ -n "$BASE_REF" ]; then node scripts/gate/claims-lint.mjs --base "$BASE_REF"; else node scripts/gate/claims-lint.mjs || true; fi
       - name: Claims register
         run: node scripts/claims-check.mjs
+      - name: Astra's records are only ever added to
+        if: github.event_name == 'pull_request'
+        run: node scripts/astra-approval.mjs --base HEAD^1
       - name: New claim ids carry this pull request's number
         if: github.event_name == 'pull_request'
         env:
           PR: ${{ github.event.pull_request.number }}
         run: node scripts/gate/new-claim-ids.mjs --base origin/ultimate --pr "$PR"
+      - name: New sentences on launch pages are in the claims register
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.sha }}
+        run: |
+          # On a pull request GitHub checks out a merge commit, and its first parent is the main branch it was made from.
+          if [ -n "$BASE_REF" ]; then node scripts/gate/unregistered-wording.mjs --base HEAD^1; else node scripts/gate/unregistered-wording.mjs; fi
       - name: Privacy guard (network calls, storage keys, analytics events)
         run: node scripts/gate/privacy-guard.mjs
       - name: Glossary lint
@@ -51,4 +60,4 @@ jobs:
         run: node scripts/design-lint.mjs --strict
       - name: Summary
         if: always()
-        run: cat "$GATE_OUT"/claims.md "$GATE_OUT"/privacy.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+        run: cat "$GATE_OUT"/claims.md "$GATE_OUT"/wording.md "$GATE_OUT"/privacy.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true

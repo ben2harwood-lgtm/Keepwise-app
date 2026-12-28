@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useId, useState, type FormEvent } from "react";
+import { afterSave, type Saving } from "../../../lib/member/saving";
+import React, { useId, useRef, useState, type FormEvent } from "react";
 import { memberButton, memberInput } from "../../../lib/member/ui";
 import { parsePounds, poundDigits } from "../logic/cost";
 import { billers, categories, intervals, readCommitment, type Commitment } from "../state";
@@ -12,13 +13,16 @@ export const billerLabels = { unknown: "Unsure", apple: "Apple App Store", googl
 export function CommitmentForm({ entry, disabled, onSave }: {
   entry?: Commitment;
   disabled?: boolean;
-  onSave: (entry: Commitment) => boolean;
+  onSave: (entry: Commitment) => Saving;
 }) {
   const [error, setError] = useState("");
   const errorId = useId();
+  // One save at a time: each press would make a new entry (Astra roll-20 Q03 J01-9).
+  const saving = useRef(false);
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (saving.current) return;
     const form = event.currentTarget;
     const values = new FormData(form);
     const enteredAmount = String(values.get("amount") ?? "").trim();
@@ -44,7 +48,14 @@ export function CommitmentForm({ entry, disabled, onSave }: {
       return;
     }
     setError("");
-    if (onSave(commitment) && !entry) form.reset();
+    const entered = () => JSON.stringify([...new FormData(form)]);
+    const before = entered();
+    saving.current = true;
+    void afterSave(onSave(commitment), (saved) => {
+      saving.current = false;
+      // Anything changed since the press is the adult's next entry, and stays.
+      if (saved && !entry && entered() === before) form.reset();
+    });
   }
 
   const amount = entry?.amount == null ? "" : poundDigits(entry.amount);

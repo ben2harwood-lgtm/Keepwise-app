@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { AI_TOOLS, APPS, DEVICES, SHARED, keys } from "../../lib/household/catalogue";
 import { allActions, buildPlan } from "../../lib/household/plan";
 import {
@@ -207,6 +207,16 @@ describe("returning to a household", () => {
     expect(after).toEqual({ ...map, marks: { "practised:p4": today + "/1" } });
     expect(buildPlan(after, "2027-06-09").done).toBe(1);
     expect(buildPlan(after, "2027-06-10").actions.find(a => a.key === "practised:p4")?.status).toBe("recheck");
+  });
+
+  it("titles the practice step as a step to do once practise-title is open, and as before while it is closed", () => {
+    const map = updatePerson(addPerson(family(), "older", today), "p3", { devices: ["iphone"] });
+    const title = () => allActions(map).find(a => a.key === "practised:p4")?.title;
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times");
+    expect(title()).toBe("We practised the callback together");
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,practise-title");
+    expect(title()).toBe("Practise hanging up and calling back on a number you know");
+    vi.unstubAllEnvs();
   });
 
   it.each([0, 1, 7])("fits full choices, swaps, tags, history and marks with %i older relatives", (older) => {

@@ -22,7 +22,7 @@ function ukClock(now) {
 }
 
 /** What to run at this moment. Cancellations and purchase confirmations are due at once, so they run every time. */
-export function dueJobs(now, { retention = false } = {}) {
+export function dueJobs(now) {
   const { hour, minute } = ukClock(now);
   const jobs = [
     { name: "cancellations", path: "/api/ops/notices", body: { mode: "send", only: "cancellations" } },
@@ -34,49 +34,81 @@ export function dueJobs(now, { retention = false } = {}) {
     jobs.push({ name: "notices", path: "/api/ops/notices",
       body: { mode: "send", batch: BATCH, ...(hour === 17 && minute < 5 ? { alert: true } : {}) } });
   }
-  if (retention && hour === 3 && minute < 5) jobs.push({ name: "retention", path: "/api/ops/retention", body: { mode: "erase" } });
+  // A renewal keeps the time of day of the purchase, and its note must go on the renewal day itself. After 8pm the notes
+  // carry on alone all night, so one due just before midnight goes minutes after it, not at 8am.
+  if (hour >= 20 || hour < 8) {
+    jobs.push({ name: "renewals", path: "/api/ops/notices", body: { mode: "send", only: "renewals", batch: BATCH } });
+  }
+  // What Apple tells us arrives by itself. This finds anything missed, a part each hour (lib/billing/apple/catch-up.ts).
+  if (minute >= 30 && minute < 35) jobs.push({ name: "apple", path: "/api/ops/apple", body: {} });
+  // Four times a day, so one failed run never breaks a time limit in the privacy notice (kws_short_retention.sql).
+  // Always listed: a timer that lost this key has to say so, not leave deletion out in silence.
+  if (hour % 6 === 3 && minute < 5) jobs.push({ name: "retention", path: "/api/ops/retention", body: { mode: "erase" } });
   return jobs;
 }
 
 async function call(env, job) {
-  const secret = job.name === "retention" ? env.RETENTION_JOB_SECRET : env.NOTICES_JOB_SECRET;
+  const [name, secret] = job.name === "retention" ? ["RETENTION_TIMER_SECRET", env.RETENTION_TIMER_SECRET] : ["NOTICES_JOB_SECRET", env.NOTICES_JOB_SECRET];
+  if (!secret) return `${name} is missing`;
   try {
     const response = await env.APP.fetch(new Request(new URL(job.path, env.APP_URL), {
-      method: "POST", headers: { Authorization: `Bearer ${secret ?? ""}`, "Content-Type": "application/json" },
+      method: "POST", redirect: "manual", headers: { Authorization: `Bearer ${secret}`, "Content-Type": "application/json" },
       body: JSON.stringify(job.body), signal: AbortSignal.timeout(TIMEOUT_MS),
     }));
     await response.body?.cancel();
-    // Erasing has its own switch (RETENTION_ERASE). Off is a choice, not a fault.
-    if (response.ok || (job.name === "retention" && response.status === 409)) return null;
-    return `status ${response.status}`;
+    // Erasing has its own switch (RETENTION_ERASE), and Apple its own keys. Off is a choice, not a fault.
+    if (response.ok || ((job.name === "retention" || job.name === "apple") && response.status === 409)) return null;
+    const late = job.name === "retention" && response.status === 500 ? Number(response.headers.get("x-overdue")) || 0 : 0;
+    return `status ${response.status}${late ? `, ${late} overdue` : ""}`;
   } catch { return "no answer"; }
 }
 
-/** One email a day per kind of fault. Names the job and the status only. */
+/**
+ * The same fault sends one email a day, and a different one sends its own: the key names the day, the jobs and a digest of what
+ * the email says, because Resend refuses a used key with new words in it. Names the job and the status only. Returns null once Resend has accepted it, or
+ * what went wrong: a redirect, a refused key or a fault means support was not told.
+ */
 async function tellSupport(env, failures, now, fetcher) {
-  if (!env.RESEND_API_KEY || !env.NOTICES_FROM) return;
+  if (!env.RESEND_API_KEY || !env.NOTICES_FROM) return null;
   const names = failures.map((f) => f.name).join("-");
   const text = ["The KeepWise timer could not finish these jobs, after trying twice:", "",
     ...failures.map((f) => `${f.name}: ${f.problem}`), "",
-    "It tries again every five minutes. See docs/notices/NOTICES.md, The timer."].join("\n");
-  await fetcher("https://api.resend.com/emails", {
+    failures.some((f) => f.name === "retention") ? "Deletion (retention) tries again within six hours. Other jobs try again when they are next due." : "It tries again when the job is next due.",
+    "See docs/notices/NOTICES.md, The timer."].join("\n");
+  const digest = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)))].slice(0, 8)
+    .map((byte) => byte.toString(16).padStart(2, "0")).join("");
+  const response = await fetcher("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json",
-      "Idempotency-Key": `timer:${now.toISOString().slice(0, 10)}:${names}` },
-    body: JSON.stringify({ from: env.NOTICES_FROM, to: [SUPPORT], subject: "KeepWise membership emails are not running", text }),
-    signal: AbortSignal.timeout(TIMEOUT_MS),
+      "Idempotency-Key": `timer:${now.toISOString().slice(0, 10)}:${names}:${digest}` },
+    body: JSON.stringify({ from: env.NOTICES_FROM, to: [SUPPORT], subject: "KeepWise timer: a job did not finish", text }),
+    redirect: "manual", signal: AbortSignal.timeout(TIMEOUT_MS),
   });
+  await response.body?.cancel().catch(() => undefined);
+  return response.ok ? null : `status ${response.status}`;
 }
+
+/** The name a failed support email is recorded under, apart from the jobs themselves. */
+export const ALERT = "support-alert";
 
 /** Runs one tick and returns the failures. `wait` and `fetcher` are replaced in tests. */
 export async function tick(env, now, { wait = (ms) => new Promise((done) => setTimeout(done, ms)), fetcher = fetch } = {}) {
   const failures = [];
-  for (const job of dueJobs(now, { retention: Boolean(env.RETENTION_JOB_SECRET) })) {
+  for (const job of dueJobs(now)) {
     let problem = await call(env, job);
-    if (problem) { await wait(RETRY_AFTER_MS); problem = await call(env, job); }
+    if (problem) {
+      const first = problem;
+      await wait(RETRY_AFTER_MS); problem = await call(env, job);
+      // A deletion that missed its time limit is told to support whatever the second try answers. Its own count is newer.
+      if (first.endsWith("overdue") && !problem?.endsWith("overdue")) problem = problem ? `${problem}, after ${first}` : first;
+    }
     if (problem) failures.push({ name: job.name, problem });
   }
-  if (failures.length) { try { await tellSupport(env, failures, now, fetcher); } catch { /* the failed run below still shows */ } }
+  if (failures.length) {
+    // The jobs' own failures still show in the failed run; an alert that did not go is recorded as its own line.
+    const problem = await tellSupport(env, failures, now, fetcher).catch(() => "no answer");
+    if (problem) failures.push({ name: ALERT, problem });
+  }
   return failures;
 }
 

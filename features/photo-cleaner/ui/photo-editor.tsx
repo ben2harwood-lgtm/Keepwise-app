@@ -3,9 +3,11 @@
 import React, { useEffect, useRef, useState, type PointerEvent } from "react";
 import { ResultCard } from "../../_kit/result";
 import { PhotoError, type PhotoInfo } from "../logic/image-file";
+import type { Size } from "../logic/scale";
 import { contains, drawRaster, MAX_REDACTIONS, type Rect } from "../logic/raster";
 import { clipCovers, compilePhoto } from "../logic/verify";
 import styles from "./photo.module.css";
+import { appSaveClick, fileSupport } from "../../../lib/files/output";
 
 const fields = [
   ["x", "From left"],
@@ -24,7 +26,11 @@ function pointerPosition(event: PointerEvent<HTMLDivElement>, crop: Rect): Point
   };
 }
 
-export function PhotoEditor({ image, info }: { image: ImageBitmap; info: PhotoInfo }) {
+const pixels = ({ width, height }: Size) => `${width.toLocaleString("en-GB")} × ${height.toLocaleString("en-GB")}`;
+
+export function PhotoEditor({ image, info, original = image, scaled = false }: {
+  image: ImageBitmap; info: PhotoInfo; original?: Size; scaled?: boolean;
+}) {
   const fullImage = { x: 0, y: 0, width: image.width, height: image.height };
   const [crop, setCrop] = useState<Rect>(fullImage);
   const [redactions, setRedactions] = useState<Rect[]>([]);
@@ -35,6 +41,13 @@ export function PhotoEditor({ image, info }: { image: ImageBitmap; info: PhotoIn
   const [previewError, setPreviewError] = useState(false);
   const [output, setOutput] = useState("");
   const [reviewed, setReviewed] = useState(false);
+  // Browsers can always save; in the apps only when the native bridge says so (lib/files/output.ts).
+  const [canSave, setCanSave] = useState(true);
+  useEffect(() => {
+    let live = true;
+    void fileSupport().then(({ save }) => { if (live) setCanSave(save); }).catch(() => { if (live) setCanSave(false); });
+    return () => { live = false; };
+  }, []);
   const lease = useRef("");
   const revision = useRef(0);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -133,10 +146,14 @@ export function PhotoEditor({ image, info }: { image: ImageBitmap; info: PhotoIn
   return <>
     <section className={styles.section} aria-label="Hidden information">
       <h2>Hidden information</h2>
-      <p>{info.format} {info.format === "JPEG" ? "header" : "file"} · {image.width} × {image.height} pixels as displayed</p>
-      {info.metadata.length > 0
-        ? <ul>{info.metadata.map((label) => <li key={label}>{label}</li>)}</ul>
-        : <p>None of the supported metadata groups were found in the parts examined.</p>}
+      <p>{info.format} photo · {pixels(original)} pixels</p>
+      {scaled && <p>This photo is larger than this tool works with. The copy will be smaller, at {pixels(image)} pixels.
+        {" "}It keeps the same shape.</p>}
+      {info.metadataListed === false
+        ? <p>This tool can’t list the hidden information in HEIC photos. Photos from a phone often include a location.</p>
+        : info.metadata.length > 0
+          ? <ul>{info.metadata.map((label) => <li key={label}>{label}</li>)}</ul>
+          : <p>None of the supported metadata groups were found in the parts examined.</p>}
       <p>The PNG copy keeps the edited picture. Exif, embedded text, colour profiles and other original file metadata are left out.</p>
     </section>
     <section className={styles.section} aria-label="Edit the picture">
@@ -223,6 +240,7 @@ export function PhotoEditor({ image, info }: { image: ImageBitmap; info: PhotoIn
         <li>Look for names, faces, uniforms, badges, reflections, address signs and other location clues.</li>
         <li>Ask people shown if they are comfortable with the intended audience. Check any relevant school or club rules.</li>
         <li>Check who can see or forward the post and what the caption, location tag or other photos reveal.</li>
+        <li>The copy carries pixels only. If someone you share it with needs the picture described, add a short text description alongside it.</li>
       </ul>
       <p>These are checks for you to make. Identifying clues can remain in the picture or be added when you share it.</p>
       <label className={styles.option}>
@@ -239,7 +257,8 @@ export function PhotoEditor({ image, info }: { image: ImageBitmap; info: PhotoIn
         onClick={() => void prepareCopy()}>{encoding ? "Checking the new PNG copy…" : "Prepare and check PNG copy"}</button>
       {error && <p role="alert">{error}</p>}
       {output && <>
-        <p role="status">PNG copy checked and ready to download.</p>
+        {/* Says "ready to download" only where the download link shows: an app that can't save hides it (Astra B34 J03-6). */}
+        {canSave && <p role="status">PNG copy checked and ready to download.</p>}
         <ResultCard
           headingLevel={3}
           title="PNG copy checked"
@@ -249,8 +268,27 @@ export function PhotoEditor({ image, info }: { image: ImageBitmap; info: PhotoIn
             { id: "png-chunks", text: "Only image-data chunks and their required headers were kept.", mode: "observed-test", name: "this tab" },
           ]}
           unknown="The remaining pixels may still reveal identifying details."
-          next={<><a className="button button-primary" href={output} download="photo-copy.png">Download PNG copy</a> The original file stays as it was.</>}
+          next="The original file stays as it was."
+          // In the card's actions row, not inside its text: the card's link colour made the button label unreadable.
+          actions={<a className="button button-primary" href={output} download="photo-copy.png" data-kw-save
+            onClick={(event) => void appSaveClick(event, "photo-copy.png", "image/png")}>Download PNG copy</a>}
         />
+        <section className={styles.outcome} aria-labelledby="photo-removed">
+          <h3 id="photo-removed">Removed from this copy</h3>
+          <p>Any location, date, camera details and other hidden information saved with the original photo.
+            {" "}The copy is a new drawing of the picture’s pixels, so none of that information is carried across.</p>
+          {scaled && <p>The copy is smaller than the original, at {pixels(crop)} pixels.</p>}
+        </section>
+        <section className={styles.outcome} aria-labelledby="photo-kept">
+          <h3 id="photo-kept">Not removed: anything you can see</h3>
+          <p>This tool can’t find or hide things in the picture. Anything you didn’t cover is still there, such as:</p>
+          <ul>
+            <li>faces</li>
+            <li>school badges, uniforms and name labels</li>
+            <li>house numbers, street signs and car number plates</li>
+            <li>reflections in windows, mirrors and glasses</li>
+          </ul>
+        </section>
       </>}
     </section>
   </>;

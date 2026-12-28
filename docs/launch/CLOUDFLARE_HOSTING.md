@@ -24,13 +24,22 @@ terms, trust, account, unsubscribe and invitation pages and urgent help stay ope
 the real site. Nobody can buy, upgrade or restart a cancelled renewal, and nothing is indexed. `KEEPWISE_HOLDING=1` shows
 the page on any address, for testing.
 
-1. Before adding the domain, check that `KEEPWISE_HOLDING` is not `off` on the deployed version. Keep the release at `r0` or
-   `r0m`: pages built in advance (the home page, the site header) can't tell that the page is up, so in `r1` they show
-   buying links that lead nowhere. The zone must have no "Cache Everything" rule for pages, which could keep a hidden page
+**One full launch (Ben, 28 December 2026).** There is no separate free opening. Everything opens together once the iPhone app is
+through. A build for keepwise.uk stops unless `npm run release:ready` has passed on that exact commit, with the build's own settings
+(`KEEPWISE_RELEASE=r1`, `APP_URL` and `NEXT_PUBLIC_APP_URL` set to https://keepwise.uk). It runs every test, and checks that no
+correction or launch feature is still switched off, the privacy notice is finished and buying is ready. A build without that pass
+can't open keepwise.uk, whatever its settings say. The pass is for that commit and those exact settings, and lasts a day, so build
+straight after it. Give the settings in the environment, not in an `.env` file. Only that build goes on keepwise.uk, so no old
+words are ever on that address. Until then, test on another address, and don't add any other domain to the live Worker.
+
+1. Before adding the domain, check that `KEEPWISE_HOLDING` is not `off` on the deployed version. The release is `r1`. Pages
+   built in advance (the home page, the site header) can't tell that the page is up, so invited families and the app stores' reviewers
+   see buying links that lead nowhere until the site opens. Tell them. The zone must have no "Cache Everything" rule for pages, which could keep a hidden page
    and show it to visitors, and no rule that forwards keepwise.uk to www.
 2. Add keepwise.uk and www.keepwise.uk. Open both straight away in a private window: each must show the "opening soon" page.
-   Check /emergency, /first-hour and /privacy as well, and /sign-in in r0m and r1.
-3. To open the site with sales, deploy the `r1` build first, then set `KEEPWISE_HOLDING` to `off` and deploy that change in
+   Check /emergency, /first-hour and /privacy as well, and /sign-in.
+3. To open the site with sales, first switch on `SUBSCRIPTION_BILLING_READY` (Ben's paid release decision). Until then an `r1`
+   build keeps the "opening soon" page on keepwise.uk whatever this setting says. Then deploy the `r1` build, then set `KEEPWISE_HOLDING` to `off` and deploy that change in
    the dashboard. The setting itself needs no rebuild. Opening is Ben's decision.
 4. To close it again, delete the setting and deploy that change in the dashboard. After any rollback, open the site in a
    private window: a version from before this page existed (or one with the setting at `off`) shows the whole site.

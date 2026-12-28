@@ -1,31 +1,45 @@
 "use client";
 import React from "react";
+import { QUICK_EXIT_LINE } from "../../lib/safety/line-fixes";
+import { LEAVE_TO } from "../free-tools/leave";
+import { LeavePage } from "../free-tools/LeavePage";
 import styles from "./sharing.module.css";
 
-/** A neutral page to leave to. Leaving does not clear browser history or call logs, and the screen says so. */
-const EXIT_TO = "https://www.bbc.co.uk/weather";
-export function quickExit() { window.location.replace(EXIT_TO); }
-
-/** One small button, always first on the page, reachable by keyboard. */
+/**
+ * One small control, always first on the page, reachable by keyboard. It is the same link as on /emergency, so it works before
+ * the scripts load. Once they have, it also clears the screen at once. Until its new line is signed it opens the weather page the old line names, in the apps too.
+ */
 export function QuickExit() {
-  return <button type="button" className={`button button-secondary ${styles.button} ${styles.quickExit}`} onClick={quickExit}>Quick exit</button>;
+  const className = `button button-secondary ${styles.button} ${styles.quickExit}`;
+  return <LeavePage className={className} to={QUICK_EXIT_LINE.held ? LEAVE_TO : undefined}>Quick exit</LeavePage>;
 }
 
 /**
  * Support, behind one discreet control so the headings aren't on screen for someone looking over a shoulder.
- * Numbers checked against GOV.UK "Domestic abuse: how to get help" on 7 Dec 2026 (Astra re-checked them).
+ * Numbers checked on 22 Dec 2026 against each service's own page, with a second official source (GOV.UK's
+ * "Domestic abuse: how to get help" gives a wrong Wales number, so it is not the source): nationaldahelpline.org.uk,
+ * mensadviceline.org.uk, sdafmh.org.uk, gov.wales/live-fear-free/contact-live-fear-free, dsahelpline.org.
  * Safeguarding review (G2) to confirm wording before sharing is switched on for families.
  */
 export function HelpIfWorried() {
   return <details className={`${styles.glass} ${styles.details}`}>
     <summary>Support and quick exit</summary>
     <ul className={styles.points}>
+      {!QUICK_EXIT_LINE.held && <li>{QUICK_EXIT_LINE.DANGER}</li>}
       <li>If you’re worried about someone you share with, you can talk to a specialist before you change anything here. Leaving or removing someone changes the list they see.</li>
-      <li>National Domestic Abuse Helpline (England): <a href="tel:08082000247">0808 2000 247</a></li>
-      <li>Men’s Advice Line: <a href="tel:08088010327">0808 801 0327</a></li>
-      <li>Scotland: <a href="tel:08000271234">0800 027 1234</a> · Wales, Live Fear Free: <a href="tel:08088010100">0808 80 10 100</a> · Northern Ireland: <a href="tel:08088021414">0808 802 1414</a></li>
-      <li>In danger now: call 999. If you can’t speak, cough or tap, and on a mobile press 55 when asked.</li>
-      <li>Calling a number leaves it in your phone’s call log. The Quick exit button at the top of this page opens a weather page at once, but it doesn’t clear your browser history or call log.</li>
+      {QUICK_EXIT_LINE.held ? <>
+        <li>National Domestic Abuse Helpline (England): <a href="tel:08082000247">0808 2000 247</a></li>
+        <li>Men’s Advice Line: <a href="tel:08088010327">0808 801 0327</a></li>
+        <li>Scotland: <a href="tel:08000271234">0800 027 1234</a> · Wales, Live Fear Free: <a href="tel:08088010800">0808 80 10 800</a> · Northern Ireland: <a href="tel:08088021414">0808 802 1414</a></li>
+        <li>In danger now: call 999. If you can’t speak, cough or tap, and on a mobile press 55 when asked.</li>
+        <li>Calling a number leaves it in your phone’s call log. The Quick exit button at the top of this page opens a weather page at once, but it doesn’t clear your browser history or call log.</li>
+      </> : <>
+        <li>{QUICK_EXIT_LINE.CALL_LOG} {QUICK_EXIT_LINE.text}</li>
+        {[...QUICK_EXIT_LINE.NUMBERS, QUICK_EXIT_LINE.UNDER_19].map((line) => {
+          const [before, number, after] = line.split(/(08\d\d(?: \d+)+)/);
+          return <li key={line}>{before}<a href={`tel:${number.replace(/ /g, "")}`}>{number}</a>{after}</li>;
+        })}
+      </>}
     </ul>
   </details>;
 }

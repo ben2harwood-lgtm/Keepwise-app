@@ -101,24 +101,7 @@
     "text": "Keep setting up teen accounts and family tools on the apps your child uses now, and talk with them early about what might change in 2027.",
     "why": "The proposed rules aren't law yet, and children who already use these apps will need help with the change if it comes."
   },
-  "links": [
-    {
-      "href": "/guides/instagram-teen-accounts",
-      "label": "Guide: Instagram teen accounts"
-    },
-    {
-      "href": "/guides/tiktok-family-pairing",
-      "label": "Guide: TikTok family pairing"
-    },
-    {
-      "href": "/guides/discord-family-center",
-      "label": "Guide: Discord Family Center"
-    },
-    {
-      "href": "/guides/youtube-settings",
-      "label": "Guide: YouTube settings"
-    }
-  ],
+  "links": [],
   "underpinsGuides": false,
   "checkedOn": "2026-12-21",
   "events": [

@@ -49,12 +49,17 @@ describe("hosted rehearsal settings", () => {
 
 describe("test billing evidence", () => {
   it("requires the closed-checkout message and no payment forms for the sign-in rehearsal", () => {
-    const closed = "This preview does not take payment.";
+    const closed = "<h1 class=\"page-title\">KeepWise Family<!-- --> checkout</h1>Checkout is closed. We plan to offer membership, but you cannot buy it here yet.";
     expect(isClosedCheckoutPage(closed)).toBe(true);
     expect(isClosedCheckoutPage("Test mode. No real money is taken.")).toBe(false);
     for (const action of ["/api/billing/checkout", "/api/billing/local"]) {
       expect(isClosedCheckoutPage(`${closed}<form action="${action}">`)).toBe(false);
+      expect(isClosedCheckoutPage(`${closed}<form method='post' action='${action}'>`)).toBe(false);
+      expect(isClosedCheckoutPage(`${closed}<form action=https://rehearsal.example${action}>`)).toBe(false);
     }
+    expect(isClosedCheckoutPage(`${closed}<a href='https://checkout.stripe.com/c/pay/cs_test_1'>Pay</a>`)).toBe(false);
+    // The free terms carry the same sentence.
+    expect(isClosedCheckoutPage(closed.replace(/<h1.*<\/h1>/, "<h1>Terms</h1>"))).toBe(false);
   });
   it("waits for the sandbox sign-in page and rejects an access portal or other return path", () => {
     const sandbox = valid.REHEARSAL_APP_URL;

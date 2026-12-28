@@ -1,0 +1,28 @@
+{
+  "id": "ai-whatsapp-managed",
+  "version": 1,
+  "status": "draft",
+  "url": "https://blog.whatsapp.com/introducing-parent-managed-accounts-on-whatsapp",
+  "supportingSection": "A special account for pre-teens that a parent sets up and manages, arriving gradually.",
+  "claims": [
+    "ai-apps-compared"
+  ],
+  "consulted": "2026-12-26",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-09",
+  "review": null,
+  "contentHash": "243e9594c03dd09c8d7b347ec661f6db4b222a1e24918c1e816c0c15b4b2f171",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

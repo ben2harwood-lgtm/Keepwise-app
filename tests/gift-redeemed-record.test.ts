@@ -19,16 +19,16 @@ function fakeDb(redeemed: boolean) {
 describe("gift confirmation record", () => {
   it("is a purchase-only record for a gift that was already redeemed", async () => {
     const { db, calls } = fakeDb(true);
-    const text = await giftConfirmation(db, "buyer", "in_1", "test", "https://example.test", "Seller Ltd, 1 High Street");
+    const text = await giftConfirmation(db, "buyer", "in_1", "test", "https://example.test", "Seller Ltd, 1 High Street", { service: "What the recipient gets", complaints: "Complaints" });
     expect(text).toContain("Reference in_1");
     expect(text).toContain("already been redeemed");
     expect(text).not.toMatch(/refund promise|Refund this unused gift|the code is available|cancel my contract/i);
-    expect(calls.some(c => c.fn === "kws_save_gift_confirmation")).toBe(true);
+    expect(calls.some(c => c.fn === "kws_gift_confirmation_downloaded")).toBe(true);
   });
 
   it("still carries the refund and release promises for a gift that has not been redeemed", async () => {
     const { db } = fakeDb(false);
-    const text = await giftConfirmation(db, "buyer", "in_1", "test", "https://example.test", "Seller Ltd, 1 High Street");
+    const text = await giftConfirmation(db, "buyer", "in_1", "test", "https://example.test", "Seller Ltd, 1 High Street", { service: "What the recipient gets", complaints: "Complaints" });
     expect(text).toMatch(/Refund this unused gift/);
     expect(text).toMatch(/the code is available/);
   });

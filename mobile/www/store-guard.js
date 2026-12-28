@@ -19,8 +19,10 @@
   // Q03 J01-7: a price is hidden only inside something commercial: an element marked [data-kw-commercial], a buy
   // marker, or one of the site's known pricing components (offers, price cards, the plan's member box, checkout key
   // information). Scam explanations ("a fake £9.99 a month subscription"), checker results and safety guidance are
-  // never commercial, so they always stay visible.
-  var COMMERCIAL = "[data-kw-commercial],[data-kw-buy],[data-buy],[data-offer],.price-card,[data-member-box],[data-key-info]";
+  // never commercial, so they always stay visible. Apple's purchase screen ([data-kw-apple-paywall]) is commercial too:
+  // its prices show only under the one exemption below (applePaywall), and are hidden everywhere else.
+  var COMMERCIAL = "[data-kw-commercial],[data-kw-buy],[data-buy],[data-offer],.price-card,[data-member-box],[data-key-info]," +
+    "[data-kw-apple-paywall]";
 
   // Tests read the rules without a browser.
   if (typeof module === "object" && module.exports) { module.exports = { CSS: CSS, PRICE: PRICE, COMMERCIAL: COMMERCIAL }; return; }
@@ -60,6 +62,16 @@
     return typeof element.closest === "function" && element.closest(COMMERCIAL) !== null;
   }
 
+  // A7-1: the one exemption. Apple's own in-app purchase screen shows StoreKit's price, only at exactly
+  // /app/membership, only in the iPhone app, and only inside the screen's [data-kw-apple-paywall] root.
+  // Links and forms to /pricing, /checkout, /api/billing and Stripe stay hidden there too (CSS above).
+  function applePaywall(element) {
+    var agent = (window.navigator && window.navigator.userAgent) || "";
+    return location.pathname === "/app/membership" && agent.indexOf("KeepWiseApp/") !== -1 &&
+      agent.indexOf("(ios)") !== -1 && typeof element.closest === "function" &&
+      element.closest("[data-kw-apple-paywall]") !== null;
+  }
+
   // Remove only our own marker, never a site's buy marker or inline styles.
   function checkPrice(element) {
     if (!element || element.nodeType !== 1) return;
@@ -70,7 +82,8 @@
       Array.prototype.some.call(element.childNodes, function (child) {
         return child.nodeType === 1 && child.hasAttribute("data-kw-buy");
       });
-    element.toggleAttribute("data-kw-store-price", upsell || (!commitment && commercial(element) && hasPrice(element)));
+    element.toggleAttribute("data-kw-store-price",
+      !applePaywall(element) && (upsell || (!commitment && commercial(element) && hasPrice(element))));
   }
 
   function scan(node) {

@@ -1,0 +1,28 @@
+{
+  "id": "mon-life360-uk",
+  "version": 1,
+  "status": "draft",
+  "url": "https://www.life360.com/en-gb",
+  "supportingSection": "Offered in the UK; location and driving features.",
+  "claims": [
+    "monitoring-apps"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "2eb2e00761f5a27233cbf9aaa7331dec6c9d8028b96e91bcd9bd62d4d5abcdde",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

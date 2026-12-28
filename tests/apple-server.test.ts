@@ -1,0 +1,428 @@
+/** Our server's side of Apple subscriptions. A made-up authority signs everything, and nothing leaves this machine. */
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { generateKeyPairSync, randomUUID } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { NextRequest } from "next/server";
+import { madeUpApple } from "./helpers/apple-chain";
+import { APPLE_ROOT, readSigned } from "../lib/billing/apple/signed";
+import { APPLE_BUNDLE, appleStore, currentSubscription, readNotice, readPayment, type AppleStore } from "../lib/billing/apple/store";
+import { accountMark } from "../lib/billing/apple/account-mark";
+import { recordFromApp, recordNotice, recordSubscription } from "../lib/billing/apple/record";
+import { catchUp } from "../lib/billing/apple/catch-up";
+import { RequestBudget } from "../lib/notices/request-budget";
+import { serve } from "../middleware";
+import { dueJobs } from "../workers/timer/worker.mjs";
+
+const apple = madeUpApple();
+const DAY = 86_400_000; const NOW = Date.now();
+const p8 = generateKeyPairSync("ec", { namedCurve: "P-256" }).privateKey.export({ type: "pkcs8", format: "pem" }) as string;
+const store: AppleStore = { world: "Production", keyId: "ABCDEFGHIJ", issuer: randomUUID(), key: p8, appId: 42, root: apple.root };
+const adult = { id: randomUUID(), email: "adult@example.test" };
+const ORIGINAL = "2000000111";
+const paid = (more: object = {}) => ({ bundleId: APPLE_BUNDLE, productId: "uk.keepwise.family.monthly", type: "Auto-Renewable Subscription", inAppOwnershipType: "PURCHASED",
+  environment: "Production", transactionId: "2000000222", originalTransactionId: ORIGINAL, appAccountToken: adult.id, purchaseDate: NOW - DAY, expiresDate: NOW + 29 * DAY,
+  signedDate: NOW, price: 11000, currency: "GBP", ...more });
+const renewal = (more: object = {}) => ({ originalTransactionId: ORIGINAL, environment: "Production", autoRenewStatus: 1, signedDate: NOW, ...more });
+const standing = (status = 1, payment: object = {}, renews: object = {}, more: object = {}) => ({ bundleId: APPLE_BUNDLE, appAppleId: 42, environment: "Production",
+  data: [{ lastTransactions: [{ originalTransactionId: ORIGINAL, status, signedTransactionInfo: apple.signed(paid(payment)), signedRenewalInfo: apple.signed(renewal(renews)) }] }], ...more });
+const notice = (more: object = {}, data: object = {}) => apple.signed({ notificationType: "DID_RENEW", notificationUUID: randomUUID(), version: "2.0", signedDate: NOW,
+  data: { bundleId: APPLE_BUNDLE, appAppleId: 42, environment: "Production", signedTransactionInfo: apple.signed(paid()), ...data }, ...more });
+const says = (body: object | null, status = 200) => vi.fn(async (..._args: Parameters<typeof fetch>) => body === null ? new Response(null, { status }) : Response.json(body, { status }));
+/** The database, answering each function as told. */
+const database = (answers: Record<string, unknown> = {}) => {
+  const rpc = vi.fn(async (name: string, _args?: Record<string, unknown>) => ({ data: answers[name] ?? null, error: null }));
+  const from = vi.fn(() => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: answers.users ?? null, error: null }) }) }) }));
+  return { rpc, from, client: { rpc, from } as never };
+};
+afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.restoreAllMocks(); vi.doUnmock("../lib/auth/session"); vi.doUnmock("../lib/db"); vi.resetModules(); });
+
+describe("reading what Apple signed", () => {
+  const read = (signed: unknown, root = apple.root) => readSigned(signed, { root });
+  it("believes a payload only from the authority it expects", async () => {
+    expect(await read(apple.signed({ signedDate: NOW, hello: 1 }))).toMatchObject({ hello: 1 });
+    await expect(readSigned(apple.signed({ signedDate: NOW }))).rejects.toThrow("root");
+    expect(APPLE_ROOT).toMatch(/^63343abf[0-9a-f]{56}$/);
+  });
+  it("refuses a changed payload, another key, another algorithm, a short chain and nonsense", async () => {
+    const good = apple.signed({ signedDate: NOW, plan: "month" }); const [head, , signature] = good.split(".");
+    await expect(read(`${head}.${Buffer.from(JSON.stringify({ signedDate: NOW, plan: "year" })).toString("base64url")}.${signature}`)).rejects.toThrow("signature");
+    await expect(read(apple.signed({ signedDate: NOW }, {}, p8))).rejects.toThrow("signature");
+    await expect(read(apple.signed({ signedDate: NOW }, { alg: "none" }))).rejects.toThrow("header");
+    await expect(read(apple.signed({ signedDate: NOW }, { x5c: apple.x5c.slice(0, 2) }))).rejects.toThrow("header");
+    const other = madeUpApple();
+    await expect(read(other.signed({ signedDate: NOW }, { x5c: [...other.x5c.slice(0, 2), apple.x5c[2]] }))).rejects.toThrow("chain");
+    await expect(read(other.signed({ signedDate: NOW }, { x5c: [other.x5c[0], ...apple.x5c.slice(1)] }))).rejects.toThrow("chain");
+    for (const bad of [undefined, 7, "", "a.b", "a.b.c", "x".repeat(40_000)]) await expect(read(bad)).rejects.toThrow("apple_not_signed");
+  });
+  it("refuses a certificate made for something else, even one whose name holds the right number, and one out of date", async () => {
+    const wrong = madeUpApple({ leafPurpose: "1.2.840.113635.100.6.1.2", signerName: "1.2.840.113635.100.6.11.1" });
+    await expect(read(wrong.signed({ signedDate: NOW }), wrong.root)).rejects.toThrow("purpose");
+    const issuer = madeUpApple({ issuerPurpose: "1.2.840.113635.100.6.2.9" });
+    await expect(read(issuer.signed({ signedDate: NOW }), issuer.root)).rejects.toThrow("purpose");
+    await expect(read(apple.signed({ signedDate: NOW - 60 * DAY }))).rejects.toThrow("certificate dates");
+    await expect(read(apple.signed({ signedDate: NOW + DAY }))).rejects.toThrow("date");
+    await expect(read(apple.signed({}))).rejects.toThrow("date");
+  });
+});
+
+describe("only our own subscriptions", () => {
+  it("reads the plan, the dates and the account", async () => {
+    expect(await readPayment(store, apple.signed(paid({ appAccountToken: adult.id.toUpperCase() })))).toMatchObject({ plan: "family-month", token: adult.id, original: ORIGINAL, price_milli: 11000, currency: "GBP", revoked_at: null });
+    expect((await readPayment(store, apple.signed(paid({ appAccountToken: undefined })))).token).toBeNull();
+  });
+  it.each([["another app", { bundleId: "com.example" }], ["another product", { productId: "uk.keepwise.other" }], ["a one-off purchase", { type: "Consumable" }],
+    ["Family Sharing", { inAppOwnershipType: "FAMILY_SHARED" }], ["no dates", { expiresDate: undefined }], ["a strange account", { appAccountToken: "me" }], ["Xcode", { environment: "Xcode" }]])("refuses %s", async (_name, more) => {
+    await expect(readPayment(store, apple.signed(paid(more)))).rejects.toThrow("apple_not_signed");
+  });
+  it("asks Apple with a pass that lasts five minutes, and checks every part of the answer", async () => {
+    const fetcher = says(standing(4, {}, { gracePeriodExpiresDate: NOW + 6 * DAY }));
+    expect(await currentSubscription(store, ORIGINAL, "Production", fetcher)).toMatchObject({ status: "grace", auto_renew: true, grace_until: new Date(NOW + 6 * DAY).toISOString() });
+    const [url, init] = fetcher.mock.calls[0]; expect(url).toBe(`https://api.storekit.apple.com/inApps/v1/subscriptions/${ORIGINAL}`); expect(init!.redirect).toBe("manual");
+    const pass = JSON.parse(Buffer.from((init!.headers as Record<string, string>).Authorization.split(".")[1], "base64url").toString());
+    expect(pass).toMatchObject({ iss: store.issuer, aud: "appstoreconnect-v1", bid: APPLE_BUNDLE }); expect(pass.exp - pass.iat).toBe(300);
+    await currentSubscription(store, ORIGINAL, "Sandbox", fetcher).catch(() => undefined); expect(String(fetcher.mock.calls[1][0])).toContain("api.storekit-sandbox.apple.com");
+    for (const bad of [standing(1, {}, {}, { appAppleId: 43 }), standing(1, {}, {}, { bundleId: "x" }), standing(1, { originalTransactionId: "9" }), standing(1, {}, { originalTransactionId: "9" }), standing(9), standing(1, { environment: "Sandbox" })])
+      await expect(currentSubscription(store, ORIGINAL, "Production", says(bad))).rejects.toThrow("apple_not_signed");
+    expect(await currentSubscription(store, ORIGINAL, "Production", says({ errorCode: 4040010 }, 404))).toBeNull();
+    for (const status of [401, 404, 429, 500, 302]) await expect(currentSubscription(store, ORIGINAL, "Production", says({}, status))).rejects.toThrow("apple_unavailable");
+  });
+});
+
+describe("putting it on record", () => {
+  it("records how things stand now, whatever the app sent", async () => {
+    const db = database({ kwa_apply: { outcome: "recorded", access: "ended", until: null, name_account: false } });
+    await recordFromApp(db.client, store, apple.signed(paid()), { adult, restore: false, fresh: false }, says(standing(5, { revocationDate: NOW })));
+    expect(db.rpc.mock.calls[0][1]!.e).toMatchObject({ original: ORIGINAL, status: "revoked", token: adult.id, claimer: adult.id, own_only: false, transactions: [{ revoked_at: new Date(NOW).toISOString() }] });
+  });
+  it("records nothing it can't check, so the app and Apple try again", async () => {
+    const db = database();
+    await expect(recordSubscription(db.client, store, ORIGINAL, "Production", { fetcher: says({}, 500) })).rejects.toThrow("apple_unavailable");
+    await expect(recordSubscription(db.client, store, ORIGINAL, "Production", { fetcher: says({ errorCode: 4040010 }, 404) })).rejects.toThrow("apple_purchase_unknown");
+    expect(db.rpc).not.toHaveBeenCalled();
+  });
+  it("counts a test purchase on the live site for the reviewer alone", async () => {
+    const sandbox = () => says(standing(1, { environment: "Sandbox" }, { environment: "Sandbox" }, { environment: "Sandbox" }));
+    const test = apple.signed(paid({ environment: "Sandbox" })); const db = database({ kwa_apply: { outcome: "recorded" }, users: { id: adult.id, email: "review@keepwise.uk" } });
+    expect(await recordFromApp(db.client, store, test, { adult, restore: false, fresh: true }, sandbox())).toEqual({ outcome: "not_allowed" });
+    expect(db.rpc).not.toHaveBeenCalled();
+    vi.stubEnv("REVIEWER_EMAIL", "review@keepwise.uk"); vi.stubEnv("REVIEWER_CODE", "1234567890"); vi.stubEnv("REVIEWER_UNTIL", new Date(NOW + 5 * DAY).toISOString());
+    expect(await recordFromApp(db.client, store, test, { adult: { ...adult, email: "review@keepwise.uk" }, restore: false, fresh: true }, sandbox())).toEqual({ outcome: "recorded" });
+    expect(db.rpc.mock.calls[0][1]!.e).toMatchObject({ own_only: true, environment: "Sandbox" });
+    // The other way round, a real purchase never reaches a test site.
+    expect(await recordFromApp(db.client, { ...store, world: "Sandbox" }, apple.signed(paid()), { adult, restore: false, fresh: true }, says({}))).toEqual({ outcome: "not_allowed" });
+  });
+  it("tells Apple whose it is after a claim, and keeps the claim if that fails", async () => {
+    const quiet = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const db = database({ kwa_apply: { outcome: "recorded", access: "open", until: null, name_account: true } });
+    const fetcher = vi.fn(async (_url: unknown, init?: RequestInit) => init?.method === "PUT" ? new Response(null, { status: 500 }) : Response.json(standing(1, { appAccountToken: undefined })));
+    expect(await recordFromApp(db.client, store, apple.signed(paid({ appAccountToken: undefined })), { adult, restore: true, fresh: true }, fetcher as never)).toMatchObject({ outcome: "recorded" });
+    expect(fetcher.mock.calls[1][0]).toBe(`https://api.storekit.apple.com/inApps/v1/transactions/${ORIGINAL}/appAccountToken`);
+    expect(JSON.parse(String(fetcher.mock.calls[1][1]!.body))).toEqual({ appAccountToken: adult.id }); expect(quiet).toHaveBeenCalledOnce();
+  });
+  it("never answers Apple's request for what a customer has used", async () => {
+    const db = database(); const fetcher = says({});
+    await recordNotice(db.client, store, notice({ notificationType: "CONSUMPTION_REQUEST" }), fetcher);
+    expect(fetcher).not.toHaveBeenCalled(); expect(db.rpc.mock.calls.map(c => c[0])).toEqual(["kwa_seen"]);
+    expect(readFileSync("lib/billing/apple/store.ts", "utf8")).not.toMatch(/consumption\//);
+  });
+  it("refuses a message about another app", async () => {
+    await expect(readNotice(store, notice({}, { bundleId: "x" }))).rejects.toThrow("not ours"); await expect(readNotice(store, notice({}, { appAppleId: 1 }))).rejects.toThrow("not ours");
+    expect(await readNotice(store, notice({ notificationType: "TEST" }, { signedTransactionInfo: undefined }))).toMatchObject({ kind: "TEST", signedPayment: null });
+  });
+  it("gives a short mark for an account that says nothing about it", () => {
+    expect(accountMark(adult.id)).toMatch(/^[0-9a-f]{16}$/); expect(accountMark(adult.id)).toBe(accountMark(adult.id)); expect(accountMark(randomUUID())).not.toBe(accountMark(adult.id));
+  });
+});
+
+describe("the daily check", () => {
+  const run = (db: ReturnType<typeof database>, fetcher: typeof fetch, sender: unknown = null, budget = new RequestBudget()) =>
+    catchUp(budget.db(db.client), store, sender as never, new Date(NOW), budget, budget.fetch(fetcher));
+  const site = (messages: string[], more: object = {}) => vi.fn(async (url: unknown) => String(url).includes("/history")
+    ? Response.json({ notificationHistory: messages.map(signedPayload => ({ signedPayload })), hasMore: false, ...more }) : Response.json(standing()));
+  const names = (db: ReturnType<typeof database>) => db.rpc.mock.calls.map(c => c[0]);
+
+  it("deals with what was missed, checks what is running, and moves its place on", async () => {
+    const [seen, missed] = [randomUUID(), randomUUID()]; const db = database({ kwa_unseen: [missed], kwa_apply: { outcome: "recorded" }, kwa_to_check: [{ original: ORIGINAL, environment: "Production" }], kwa_alerts_due: [] });
+    expect(await run(db, site([notice({ notificationUUID: seen }), notice({ notificationUUID: missed })]) as never)).toEqual({ read: 1, checked: 1, failed: 0, unfinished: false, told: 0 });
+    expect(names(db).filter(n => n === "kwa_apply")).toHaveLength(2); expect(names(db)).toContain("kwa_note_read");
+  });
+  it("keeps its place when Apple or the database fails, and carries on with the rest", async () => {
+    const id = randomUUID(); const db = database({ kwa_unseen: [id], kwa_to_check: [], kwa_alerts_due: [] });
+    const result = await run(db, site([notice({ notificationUUID: id })]) as never);
+    expect(result).toMatchObject({ failed: 1, unfinished: true }); expect(names(db)).not.toContain("kwa_note_read"); expect(names(db)).toContain("kwa_tidy");
+    // One nobody will ever be able to read is reported, and doesn't hold up everything after it.
+    const other = database({ kwa_unseen: [], kwa_to_check: [], kwa_alerts_due: [] });
+    expect(await run(other, site(["not.signed.properly"]) as never)).toMatchObject({ failed: 1, unfinished: false }); expect(names(other)).toContain("kwa_note_read");
+  });
+  // The made-up certificates start today, so what they sign is dated after that.
+  const LATER = NOW + 10 * DAY;
+  /** One run an hour against a made-up Apple that answers any stretch of time twenty at a time, and a database that remembers. */
+  const hourly = async (times: number[], from: number, most: number, broken = -1) => {
+    const all = times.map((at, i) => ({ id: randomUUID(), at, original: `${3000000000 + i}` })).map(m => ({ ...m, signed: notice({ notificationUUID: m.id, signedDate: Math.floor(m.at) },
+      { signedTransactionInfo: apple.signed(paid({ originalTransactionId: m.original })) }) }));
+    const left = new Set<string>(all.map(m => m.id)); let readTo = new Date(from).toISOString(), runs = 0, clock = LATER;
+    const site = vi.fn(async (url: unknown, init?: RequestInit) => {
+      const original = String(url).split("/").at(-1)!;
+      if (!String(url).includes("/history")) {
+        if (original === all[broken]?.original) return new Response(null, { status: 500 });
+        const body = standing(1, { originalTransactionId: original }, { originalTransactionId: original }); body.data[0].lastTransactions[0].originalTransactionId = original; return Response.json(body);
+      }
+      const { startDate, endDate } = JSON.parse(String(init?.body)); const page = Number(new URL(String(url)).searchParams.get("paginationToken") ?? 0);
+      expect(Number.isInteger(startDate) && Number.isInteger(endDate)).toBe(true);
+      const found = all.filter(m => m.at >= startDate && m.at <= endDate);
+      return Response.json({ notificationHistory: found.slice(page * 20, (page + 1) * 20).map(m => ({ signedPayload: m.signed })), hasMore: found.length > (page + 1) * 20, paginationToken: String(page + 1) });
+    });
+    vi.spyOn(Date, "now").mockImplementation(() => clock);
+    while (left.size > (broken < 0 ? 0 : 1) && runs < most) {
+      const db = database(); db.rpc.mockImplementation(async (name: string, args?: Record<string, unknown>) => {
+        const e = args?.e as { notification: { id: string } | null } | undefined;
+        if (name === "kwa_apply") { if (e?.notification) left.delete(e.notification.id); return { data: { outcome: "recorded" }, error: null }; }
+        if (name === "kwa_note_read") {
+          const done = String(args?.done); expect(done > readTo).toBe(true); readTo = done;
+          for (const m of all) if (m.at < Date.parse(done) && all.indexOf(m) !== broken) expect(left.has(m.id)).toBe(false); // Never past one not dealt with.
+        }
+        return { error: null, data: name === "kwa_read_to" ? readTo : name === "kwa_unseen" ? (args?.notes as string[]).filter(id => left.has(id)) : name === "kwa_alerts_due" ? []
+          : name === "kwa_to_check" ? Array.from({ length: 30 }, () => ({ original: ORIGINAL, environment: "Production" })) : null };
+      });
+      const budget = new RequestBudget(); const result = await catchUp(budget.db(db.client), store, null, new Date(clock), budget, budget.fetch(site as never));
+      expect(budget.used).toBeLessThanOrEqual(45); expect(result.checked).toBeGreaterThanOrEqual(3); // Those running are checked every time.
+      if (broken < 0) expect(result.failed).toBe(0);
+      runs += 1; clock += 3_600_000;
+    }
+    return { left: left.size, runs };
+  };
+  it("works through a list far longer than one run, a run at a time, and still checks those that are running each time", async () => {
+    const done = await hourly(Array.from({ length: 400 }, (_, i) => Math.floor(LATER - 3 * DAY + i * (3 * DAY / 400))), LATER - 4 * DAY, 80);
+    expect(done.left).toBe(0);
+  }, 60_000);
+  it("gets through many in the same second", async () => {
+    expect((await hourly(Array.from({ length: 100 }, (_, i) => LATER - 2 * DAY + i), LATER - 3 * DAY - 1, 40)).left).toBe(0);
+  }, 60_000);
+  it("isn't held up for good by one that always fails", async () => {
+    expect((await hourly(Array.from({ length: 120 }, (_, i) => LATER - 6 * DAY + i * 3_600_000), LATER - 7 * DAY - 1, 60, 0)).left).toBe(1);
+  }, 60_000);
+  it("waits for an old one while nothing at all goes through", async () => {
+    // One message, eight days old when we first get to it, and trouble at Apple's end. Passed over only once something else works.
+    const id = randomUUID(); const old = notice({ notificationUUID: id, signedDate: NOW });
+    vi.spyOn(Date, "now").mockImplementation(() => NOW + 8 * DAY);
+    const go = async (due: object[]) => {
+      const db = database({ kwa_unseen: [id], kwa_to_check: due, kwa_apply: { outcome: "recorded" }, kwa_alerts_due: [], kwa_read_to: new Date(NOW - DAY).toISOString() });
+      let asked = 0; const budget = new RequestBudget();
+      const apple = vi.fn(async (url: unknown) => String(url).includes("/history") ? Response.json({ notificationHistory: [{ signedPayload: old }], hasMore: false })
+        : ++asked === 1 ? new Response(null, { status: 503 }) : Response.json(standing()));
+      expect(await catchUp(budget.db(db.client), store, null, new Date(NOW + 8 * DAY), budget, budget.fetch(apple as never))).toMatchObject({ failed: 1, unfinished: true });
+      return names(db).includes("kwa_note_read");
+    };
+    expect(await go([])).toBe(false); expect(await go([{ original: ORIGINAL, environment: "Production" }])).toBe(true);
+  });
+  it("still checks those that are running when Apple's list can't be read", async () => {
+    const db = database({ kwa_to_check: [{ original: ORIGINAL, environment: "Production" }], kwa_apply: { outcome: "recorded" }, kwa_alerts_due: [] });
+    expect(await run(db, vi.fn(async (url: unknown) => String(url).includes("/history") ? new Response(null, { status: 500 }) : Response.json(standing())) as never)).toMatchObject({ checked: 1, failed: 1, unfinished: true });
+    expect(names(db)).not.toContain("kwa_note_read");
+  });
+  it("reports a message about a purchase Apple doesn't know, and isn't held up by it", async () => {
+    const db = database({ kwa_unseen: [randomUUID()], kwa_to_check: [], kwa_alerts_due: [] }); const id = randomUUID(); db.rpc.mockImplementation(async (name: string) =>
+      ({ data: name === "kwa_unseen" ? [id] : ["kwa_to_check", "kwa_alerts_due"].includes(name) ? [] : null, error: null }));
+    const nothing = vi.fn(async (url: unknown) => String(url).includes("/history") ? Response.json({ notificationHistory: [{ signedPayload: notice({ notificationUUID: id }) }], hasMore: false })
+      : Response.json({ errorCode: 4040010 }, { status: 404 }));
+    expect(await run(db, nothing as never)).toMatchObject({ failed: 1, unfinished: false }); expect(names(db)).toContain("kwa_note_read");
+  });
+  it("stops before the host's limit on calls", async () => {
+    const budget = new RequestBudget(); const due = Array.from({ length: 30 }, () => ({ original: ORIGINAL, environment: "Production" }));
+    const db = database({ kwa_to_check: due, kwa_apply: { outcome: "recorded" }, kwa_alerts_due: [{ key: "twice:1", kind: "paying_twice" }] });
+    const sender = { name: "outbox", send: vi.fn(async (_m: { text: string }) => ({ id: "1" })) };
+    const result = await run(db, site([]) as never, sender, budget);
+    expect(result.unfinished).toBe(true); expect(result.checked).toBeGreaterThan(8); expect(budget.used).toBeLessThanOrEqual(45);
+    expect(sender.send.mock.calls[0][0].text).toContain("twice:1"); expect(sender.send.mock.calls[0][0].text).not.toContain(ORIGINAL); expect(names(db)).toContain("kwa_alerts_told");
+  });
+  it("runs once an hour", () => {
+    const at = (time: string) => dueJobs(new Date(`2027-02-01T${time}:00Z`)).some((j: { name: string }) => j.name === "apple");
+    expect([at("03:30"), at("03:35"), at("04:30"), at("04:00")]).toEqual([true, false, true, false]);
+  });
+});
+
+describe("the doors", () => {
+  const IOS = "Mozilla/5.0 (iPhone) KeepWiseApp/1 (ios)", ANDROID = "Mozilla/5.0 KeepWiseApp/1 (android)";
+  const keys = { APPLE_IAP_ENVIRONMENT: "Sandbox", APPLE_IAP_KEY_ID: "ABCDEFGHIJ", APPLE_IAP_ISSUER_ID: randomUUID(), APPLE_IAP_KEY: p8 };
+  beforeEach(() => { vi.stubEnv("KEEPWISE_RELEASE", "r1"); vi.stubEnv("LAUNCH_ALL", ""); vi.stubEnv("KEEPWISE_PREVIEW", "1"); vi.stubEnv("KEEPWISE_APPLE_IAP", "1"); vi.stubEnv("APP_URL", "https://keepwise.example");
+    for (const [name, value] of Object.entries(keys)) vi.stubEnv(name, value); });
+
+  it("needs every key, and a preview never holds real ones", () => {
+    expect(appleStore()).toMatchObject({ world: "Sandbox", appId: null });
+    for (const name of Object.keys(keys)) expect(appleStore({ ...keys, [name]: "" })).toBeNull();
+    expect(appleStore({ ...keys, APPLE_IAP_ENVIRONMENT: "Production" })).toBeNull();
+    expect(appleStore({ ...keys, APPLE_IAP_ENVIRONMENT: "Production", APPLE_IAP_APP_ID: "42", KEEPWISE_PREVIEW: "" })).toMatchObject({ world: "Production", appId: 42 });
+    expect(appleStore({ ...keys, APPLE_IAP_ENVIRONMENT: "Production", APPLE_IAP_APP_ID: "42", KEEPWISE_PREVIEW: "1" })).toBeNull();
+  });
+  it("opens two exact requests to the iPhone app and nothing else under buying", () => {
+    const status = (path: string, method: string, agent: string) => serve(new NextRequest(`https://keepwise.example${path}`, { method, headers: { "user-agent": agent } })).status;
+    for (const path of ["/api/billing/apple/start", "/api/billing/apple/transaction"]) {
+      expect(status(path, "POST", IOS)).toBe(200); expect(status(path, "GET", IOS)).toBe(404); expect(status(path, "POST", ANDROID)).toBe(404); expect(status(`${path}/x`, "POST", IOS)).toBe(404);
+    }
+    for (const path of ["/api/billing/checkout", "/api/billing/apple/notifications", "/checkout/system", "/pricing", "/api/billing/apple/../checkout"]) expect(status(path, "POST", IOS)).toBe(404);
+  });
+  it("keeps Apple's messages and payments already made open while buying is closed", () => {
+    vi.stubEnv("KEEPWISE_PREVIEW", ""); vi.stubEnv("KEEPWISE_RELEASE", "r0m");
+    const status = (path: string, agent = "x") => serve(new NextRequest(`https://keepwise.example${path}`, { method: "POST", headers: { "user-agent": agent } })).status;
+    expect(status("/api/billing/apple/notifications")).toBe(200); expect(status("/api/ops/apple")).toBe(200); expect(status("/api/billing/apple/transaction", IOS)).toBe(200);
+    expect(status("/api/billing/apple/start", IOS)).toBe(404);
+  });
+
+  const post = (path: string, body: unknown, headers: Record<string, string> = {}) => new Request(`https://keepwise.example${path}`, { method: "POST", body: typeof body === "string" ? body : JSON.stringify(body),
+    headers: { "user-agent": IOS, origin: "https://keepwise.example", ...headers } });
+  const signedIn = (session: object, answers: Record<string, unknown> = {}) => {
+    const db = database(answers); vi.resetModules();
+    vi.doMock("../lib/auth/session", () => ({ getAdultSession: async () => session })); vi.doMock("../lib/db", () => ({ getDb: () => db.client })); return db;
+  };
+  const here = (ago = 60_000) => ({ status: "authenticated", user: adult, signedInAt: Math.floor((Date.now() - ago) / 1000) });
+
+  describe("Apple's reviewer, while sales are closed", () => {
+    const reviewer = { id: randomUUID(), email: "app-review@keepwise.uk" };
+    const START = "/api/billing/apple/start"; const LIVE = "https://keepwise.uk";
+    const record = (more: object = {}) => apple.signed({ receiptType: "Sandbox", bundleId: APPLE_BUNDLE, applicationVersion: "1", receiptCreationDate: NOW, ...more });
+    const review = (release = "r0m") => {
+      for (const [name, value] of Object.entries({ KEEPWISE_PREVIEW: "", KEEPWISE_APPLE_IAP: "", KEEPWISE_RELEASE: release, KEEPWISE_HOLDING: "", APP_URL: LIVE, KEEPWISE_REVIEW_PURCHASE: "1",
+        REVIEWER_EMAIL: reviewer.email, REVIEWER_CODE: "0123456789", REVIEWER_UNTIL: new Date(NOW + 20 * DAY).toISOString() })) vi.stubEnv(name, value);
+    };
+    const door = (path: string, method = "POST", agent = IOS) => serve(new NextRequest(`${LIVE}${path}`, { method, headers: { "user-agent": agent, host: "keepwise.uk", cookie: "kw_adult_session=x" } }));
+    const go = async (session: object, body: object = { appTransaction: record() }, headers: Record<string, string> = {}, rpc: Record<string, unknown> = {}) => {
+      const db = signedIn(session, rpc);
+      vi.doMock("../lib/billing/apple/signed", async (real) => { const all = await real<typeof import("../lib/billing/apple/signed")>(); return { ...all, readSigned: (s: unknown, o: object = {}) => all.readSigned(s, { ...o, root: apple.root }) }; });
+      const { POST } = await import("../app/api/billing/apple/start/route");
+      const response = await POST(new Request(`${LIVE}${START}`, { method: "POST", body: JSON.stringify({ productId: "uk.keepwise.family.monthly", ...body }), headers: { "user-agent": IOS, origin: LIVE, ...headers } }));
+      vi.doUnmock("../lib/billing/apple/signed");
+      return { status: response.status, body: await response.text(), type: response.headers.get("content-type"), cache: response.headers.get("cache-control"), db };
+    };
+    const in_ = (user = reviewer) => ({ status: "authenticated", user, signedInAt: Math.floor(NOW / 1000) });
+
+    it("can start one, in the quiet opening and in either release", async () => {
+      for (const release of ["r0m", "r1"]) {
+        review(release); expect(door(START).headers.get("x-middleware-next"), release).toBe("1");
+        const { status, body } = await go(in_()); expect([status, JSON.parse(body)]).toEqual([200, { accountToken: reviewer.id, account: accountMark(reviewer.id) }]);
+      }
+    });
+    it("gives everyone else exactly the closed answer", async () => {
+      vi.stubEnv("KEEPWISE_REVIEW_PURCHASE", ""); review(); vi.stubEnv("KEEPWISE_REVIEW_PURCHASE", "");
+      const shut = door(START); const expected = { status: 404, body: await shut.text(), type: shut.headers.get("content-type"), cache: shut.headers.get("cache-control") };
+      expect(shut.headers.get("x-middleware-next")).toBeNull();
+      const same = async (answer: ReturnType<typeof go>) => { const { db, ...rest } = await answer; expect(rest).toEqual(expected); expect(db.rpc).not.toHaveBeenCalled(); };
+      await same(go(in_())); // The setting is off.
+      review();
+      await same(go(in_(adult as typeof reviewer))); await same(go({ status: "absent" })); await same(go({ status: "unavailable" }));
+      // Not Apple's test shop, or not proved by Apple.
+      for (const appTransaction of [undefined, "Sandbox", record({ receiptType: "Production" }), record({ receiptType: "Xcode" }), record({ bundleId: "another.app" }), madeUpApple().signed({ receiptType: "Sandbox", bundleId: APPLE_BUNDLE, receiptCreationDate: NOW }),
+        apple.signed(paid({ environment: "Sandbox" }))]) await same(go(in_(), { appTransaction, environment: "Sandbox" }));
+      await same(go(in_(), undefined, { origin: "https://elsewhere.example" })); await same(go(in_(), undefined, { "user-agent": ANDROID }));
+      // The day after it ends, and in builds that never sell.
+      vi.stubEnv("REVIEWER_UNTIL", new Date(NOW - DAY).toISOString()); await same(go(in_()));
+      review("r0"); await same(go(in_())); expect(door(START).status).toBe(404);
+      review(); vi.stubEnv("APPLE_IAP_KEY", ""); await same(go(in_()));
+    });
+    it("stays shut to members when sales are switched on in the code but the site hasn't opened", async () => {
+      for (const release of ["r0m", "r1"]) {
+        review(release); vi.stubEnv("KEEPWISE_APPLE_IAP", "1"); vi.resetModules();
+        vi.doMock("../lib/account-release.mjs", async (real) => ({ ...await real<object>(), APPLE_SALES_READY: true }));
+        expect((await import("../lib/apple-iap/config")).appleIapEnabled()).toBe(true);
+        const { serve: again } = await import("../middleware");
+        const ask = () => again(new NextRequest(`${LIVE}${START}`, { method: "POST", headers: { "user-agent": IOS, host: "keepwise.uk" } })).headers.get("x-middleware-next");
+        expect(ask()).toBe("1"); // To the route, which turns them away:
+        const member = await go(in_(adult as typeof reviewer)); expect([member.status, member.body]).toEqual([404, "Not found"]); expect(member.db.rpc).not.toHaveBeenCalled();
+        expect((await go(in_())).status).toBe(200);
+        vi.stubEnv("KEEPWISE_REVIEW_PURCHASE", ""); expect(ask()).toBeNull();
+        vi.doUnmock("../lib/account-release.mjs"); vi.resetModules();
+      }
+    });
+    it("never starts a real purchase, even once sales are open", async () => {
+      review(); vi.stubEnv("KEEPWISE_REVIEW_PURCHASE", ""); vi.stubEnv("KEEPWISE_PREVIEW", "1"); vi.stubEnv("KEEPWISE_APPLE_IAP", "1"); vi.stubEnv("KEEPWISE_HOLDING", "off"); vi.stubEnv("APP_URL", "https://keepwise.example"); vi.stubEnv("APPLE_IAP_ENVIRONMENT", "Sandbox");
+      const home = { origin: "https://keepwise.example" };
+      expect((await go(in_(adult as typeof reviewer), {}, home)).status).toBe(200); expect((await go(in_(), undefined, home)).status).toBe(200);
+      expect((await go(in_(), {}, home)).status).toBe(404); expect((await go(in_(), { appTransaction: record({ receiptType: "Production" }) }, home)).status).toBe(404);
+    });
+    it("changes no sign-in cookies on the way to the closed answer", async () => {
+      review(); const { middleware } = await import("../middleware"); const left = `kw_adult_session-${"ab".repeat(18)}=x`;
+      const answer = await middleware(new NextRequest(`${LIVE}${START}`, { method: "POST", headers: { "user-agent": IOS, host: "keepwise.uk", cookie: left } }));
+      expect(answer.headers.get("set-cookie")).toBeNull();
+      // The same leftovers are cleared on any other page of theirs.
+      expect((await middleware(new NextRequest(`${LIVE}/account`, { headers: { host: "keepwise.uk", cookie: left } }))).headers.get("set-cookie")).toContain("kw_adult_session-");
+    });
+    it("opens that one address and nothing else", () => {
+      review(); const shut = (path: string, method?: string, agent?: string) => expect(door(path, method, agent).status, `${method} ${path}`).toBe(404);
+      for (const method of ["GET", "HEAD", "PUT", "DELETE", "PATCH"]) shut(START, method);
+      for (const path of [`${START}/`, `${START}/x`, "/api/billing/apple", "/api/billing/apple/other", "/api/billing/checkout", "/api/billing/gift", "/checkout/system", "/pricing", "/gift"]) { shut(path); shut(path, "GET"); }
+      expect(door("/app/membership", "GET").headers.get("x-middleware-next")).toBe("1"); // The page itself turns everyone else away, below.
+      shut(START, "POST", ANDROID); shut(START, "POST", "Mozilla/5.0");
+      expect(door("/pricing", "GET", "Mozilla/5.0").headers.get("x-middleware-next")).toBeNull(); shut("/app/membership", "GET", ANDROID); expect(door("/app/membership", "GET", "Mozilla/5.0").headers.get("x-middleware-next")).toBeNull();
+    });
+    it("shows the purchase screen to the reviewer alone", async () => {
+      const page = async (session: object) => {
+        signedIn(session); vi.doMock("next/headers", () => ({ headers: async () => new Headers({ "user-agent": IOS }) }));
+        vi.doMock("../lib/apple-iap/copy", () => ({ applePaywallCopy: () => ({}), applePaywallGatedCopy: () => ({}) }));
+        try { return await (await import("../app/app/membership/page")).default().then(() => "shown", (e: Error) => /404|NOT_FOUND/.test(`${e.message}${(e as { digest?: string }).digest}`) ? "closed" : Promise.reject(e)); }
+        finally { vi.doUnmock("next/headers"); vi.doUnmock("../lib/apple-iap/copy"); }
+      };
+      review(); expect([await page(in_()), await page(in_(adult as typeof reviewer)), await page({ status: "absent" })]).toEqual(["shown", "closed", "closed"]);
+      vi.stubEnv("KEEPWISE_REVIEW_PURCHASE", ""); expect(await page(in_())).toBe("closed");
+    });
+    it("never lets a real payment count for that account, while everyone else's still do", async () => {
+      review(); const recorded = { kwa_apply: { outcome: "recorded" } }; const real = says(standing(1, { appAccountToken: reviewer.id }));
+      const theirs = database({ ...recorded, users: reviewer });
+      const claim = { adult: reviewer, restore: true, fresh: true };
+      expect(await recordSubscription(theirs.client, store, ORIGINAL, "Production", { claim, fetcher: real })).toEqual({ outcome: "not_allowed" });
+      expect(await recordSubscription(theirs.client, store, ORIGINAL, "Production", { fetcher: real })).toEqual({ outcome: "not_allowed" });
+      expect(theirs.rpc).not.toHaveBeenCalled();
+      vi.stubEnv("REVIEWER_CODE", ""); vi.stubEnv("REVIEWER_UNTIL", ""); // And after the review.
+      expect(await recordSubscription(theirs.client, store, ORIGINAL, "Production", { fetcher: real })).toEqual({ outcome: "not_allowed" });
+      const others = database({ ...recorded, users: adult });
+      expect(await recordSubscription(others.client, store, ORIGINAL, "Production", { fetcher: says(standing()) })).toEqual({ outcome: "recorded" });
+    });
+  });
+
+  it("answers whether this household can buy", async () => {
+    const go = async (session: object, answers: Record<string, unknown> = {}, body: unknown = { productId: "uk.keepwise.family.monthly" }, headers = {}) => {
+      signedIn(session, answers); const { POST } = await import("../app/api/billing/apple/start/route");
+      const response = await POST(post("/api/billing/apple/start", body, headers)); return [response.status, await response.json().catch(() => null)];
+    };
+    expect(await go(here())).toEqual([200, { accountToken: adult.id, account: accountMark(adult.id) }]);
+    expect(await go(here(), { kwa_start: "household" })).toEqual([409, { reason: "household" }]);
+    expect((await go(here(), { kwa_start: "surprise" }))[0]).toBe(503);
+    expect((await go({ status: "absent" }))[0]).toBe(401); expect((await go({ status: "unavailable" }))[0]).toBe(503);
+    expect((await go(here(), {}, { productId: "x" }))[0]).toBe(400); expect((await go(here(), {}, "{"))[0]).toBe(400);
+    expect((await go(here(), {}, {}, { origin: "https://elsewhere.example" }))[0]).toBe(403); expect((await go(here(), {}, {}, { "user-agent": ANDROID }))[0]).toBe(404);
+    vi.stubEnv("KEEPWISE_APPLE_IAP", ""); expect((await go(here()))[0]).toBe(404);
+    vi.stubEnv("KEEPWISE_APPLE_IAP", "1"); vi.stubEnv("KEEPWISE_PREVIEW", ""); expect((await go(here()))[0]).toBe(404); // Ben's switch in the code
+    vi.stubEnv("KEEPWISE_PREVIEW", "1"); vi.stubEnv("APPLE_IAP_KEY", ""); expect((await go(here()))[0]).toBe(503);
+  });
+  it("says a payment is recorded only when it is, and gives nothing away when it isn't", async () => {
+    const result = vi.fn(); vi.doMock("../lib/billing/apple/record", async original => ({ ...await original<object>(), recordFromApp: result }));
+    const go = async (session: object, body: unknown = { signedTransaction: "a.b.c", restore: true }) => {
+      signedIn(session); const { POST } = await import("../app/api/billing/apple/transaction/route");
+      const response = await POST(post("/api/billing/apple/transaction", body)); return [response.status, await response.json()];
+    };
+    vi.stubEnv("KEEPWISE_APPLE_IAP", ""); // still open: somebody has already paid
+    result.mockResolvedValue({ outcome: "recorded", access: "open", until: "2027-02-01T00:00:00Z" });
+    expect(await go(here())).toEqual([200, { recorded: true, access: "open", until: "2027-02-01T00:00:00Z", account: accountMark(adult.id) }]);
+    expect(result.mock.calls[0][3]).toEqual({ adult, restore: true, fresh: true });
+    await go(here(700_000)); expect(result.mock.calls[1][3].fresh).toBe(false);
+    for (const [outcome, status, reason] of [["other_account", 409, "other_account"], ["needs_support", 409, "needs_support"], ["not_allowed", 409, "needs_support"], ["sign_in_again", 401, "sign_in_again"]] as const) {
+      result.mockResolvedValue({ outcome }); expect(await go(here())).toEqual([status, { recorded: false, reason }]);
+    }
+    result.mockRejectedValue(new Error("down")); expect((await go(here()))[0]).toBe(503);
+    expect((await go({ status: "absent" }))[0]).toBe(401); expect((await go(here(), { signedTransaction: 5 }))[0]).toBe(400);
+    vi.doUnmock("../lib/billing/apple/record");
+  });
+  it("asks Apple to send a message again unless it was dealt with", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const outcome = vi.fn(); vi.doMock("../lib/billing/apple/record", async original => ({ ...await original<object>(), recordNotice: outcome })); signedIn({});
+    const { NotSigned } = await import("../lib/billing/apple/signed"); const { POST } = await import("../app/api/billing/apple/notifications/route");
+    const send = () => POST(post("/api/billing/apple/notifications", { signedPayload: "x" })).then(r => r.status);
+    outcome.mockResolvedValueOnce(true); expect(await send()).toBe(200);
+    outcome.mockRejectedValueOnce(new NotSigned("x")); expect(await send()).toBe(400);
+    outcome.mockRejectedValueOnce(new Error("down")); expect(await send()).toBe(503);
+    vi.stubEnv("APPLE_IAP_KEY", ""); expect(await send()).toBe(503); vi.doUnmock("../lib/billing/apple/record");
+  });
+  it("lets only the timer start the daily check", async () => {
+    signedIn({}); vi.stubEnv("NOTICES_JOB_SECRET", "s".repeat(32)); const { POST } = await import("../app/api/ops/apple/route");
+    expect((await POST(post("/api/ops/apple", {}))).status).toBe(404); expect((await POST(post("/api/ops/apple", {}, { authorization: `Bearer ${"t".repeat(32)}` }))).status).toBe(404);
+    vi.stubEnv("APPLE_IAP_KEY", ""); expect((await POST(post("/api/ops/apple", {}, { authorization: `Bearer ${"s".repeat(32)}` }))).status).toBe(409);
+  });
+});

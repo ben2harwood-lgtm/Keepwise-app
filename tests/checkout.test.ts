@@ -1,12 +1,13 @@
 import { createHash } from "node:crypto";
+import { stubSender } from "./helpers/sender-env";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { checkoutConfig, prepareCheckout, databaseCheckoutIo, startNowWording, checkoutOpenNow, checkoutSessionExpiry, START_NOW_DECEMBER, START_NOW_JANUARY, type CheckoutIo, type CheckoutIntent } from "../lib/checkout";
+import { buyerTag, checkoutConfig, prepareCheckout, databaseCheckoutIo, startNowWording, checkoutOpenNow, checkoutSessionExpiry, START_NOW_DECEMBER, START_NOW_JANUARY, type CheckoutIo, type CheckoutIntent } from "../lib/checkout";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { offer, plans, pricing } from "../lib/pricing";
 import { POST } from "../app/api/billing/checkout/route";
 vi.mock("../lib/db", () => ({ getDb: vi.fn() }));
 import { getDb } from "../lib/db";
-import { nativeCheckoutSession, nativeTerminalUnpaid, checkoutContext, stripeConfig, renewalSummary } from "../lib/billing/fulfilment";
+import { nativeCheckoutSession, nativeTerminalUnpaid, unpaidCheckout, checkoutContext, stripeConfig, renewalSummary } from "../lib/billing/fulfilment";
 vi.mock("../lib/auth/session", () => ({ getAdultSession: vi.fn(async () => ({ status: "authenticated", signedInAt: Math.floor(Date.now() / 1000), user: { id: "adult" } })) }));
 import { getAdultSession } from "../lib/auth/session";
 // Seller details are read once at import; these route tests open the sale gate unless a test closes it.
@@ -137,12 +138,13 @@ function nativeFixture() {
   return { intent, row, price, session, item, actions, fetcher, rpc, db, legacy };
 }
 function nativeEnv() {
+  stubSender();
   vi.stubEnv("BILLING_MODE", "test");
   vi.stubEnv("APP_URL", "https://keepwise.test"); vi.stubEnv("STRIPE_SECRET_KEY", "sk_test_fixture");
   vi.stubEnv("STRIPE_PRICE_SYSTEM", "price_system"); vi.stubEnv("STRIPE_WEBHOOK_SECRET", "whsec_" + "f".repeat(40)); vi.stubEnv("NODE_ENV", "test");
 }
-function nativePost(tier = "system", extra = `&start_now=${startNowWording().version}`) {
-  return new Request("https://keepwise.test/api/billing/checkout", { method: "POST", body: `tier=${tier}${extra}`, headers: {
+function nativePost(tier = "system", extra = `&start_now=${startNowWording().version}`, buyer: string | null = buyerTag(tier as "system" | "stay-current", { ...adult, id: "adult" })) {
+  return new Request("https://keepwise.test/api/billing/checkout", { method: "POST", body: `tier=${tier}${extra}${buyer === null ? "" : `&buyer=${encodeURIComponent(buyer)}`}`, headers: {
     origin: "https://keepwise.test", "content-type": "application/x-www-form-urlencoded",
   } });
 }
@@ -372,11 +374,12 @@ describe("KW-A8B mode and price-transition fixtures", () => {
     vi.stubEnv("STRIPE_SECRET_KEY", mode === "live" ? "sk_test_fixture" : "sk_live_fixture");
     expect(stripeConfig()).toBeNull();
   });
-  it("requires the webhook secret and base price; permits restricted live keys only in live mode", () => {
+  it("requires the webhook secret but no price; permits restricted live keys only in live mode", () => {
     nativeEnv(); vi.stubEnv("BILLING_MODE", "live"); vi.stubEnv("STRIPE_SECRET_KEY", "rk_live_fixture");
     expect(stripeConfig()?.mode).toBe("live");
     vi.stubEnv("STRIPE_WEBHOOK_SECRET", ""); expect(stripeConfig()).toBeNull();
-    nativeEnv(); vi.stubEnv("STRIPE_PRICE_SYSTEM", ""); expect(stripeConfig()).toBeNull();
+    // Selling needs a price (lib/billing/available.ts). Cancelling, refunds and events for past payments do not.
+    nativeEnv(); vi.stubEnv("STRIPE_PRICE_SYSTEM", ""); expect(stripeConfig()?.mode).toBe("test");
     nativeEnv(); vi.stubEnv("STRIPE_SECRET_KEY", "rk_test_fixture"); expect(stripeConfig()).toBeNull();
   });
   it("only terminal unpaid state can retire an old-price session; late-paid and still-open sessions hold", async () => {
@@ -400,6 +403,29 @@ describe("KW-A8B mode and price-transition fixtures", () => {
     payment.amount_received = 4900;
     await expect(withPayment({ ...f.intent, sessionId: f.session.id })).rejects.toThrow();
     expect(fetcher.mock.calls.every(([, init]) => init?.method === "GET" && init.body === undefined)).toBe(true);
+  });
+  it("a subscription checkout ends only when its own first bill was voided with nothing paid", async () => {
+    const at = (invoice: Record<string, unknown>) => unpaidCheckout({ status: "complete", payment_status: "unpaid", mode: "subscription",
+      subscription: "sub_a", invoice: "in_a" }, 9900, stripeConfig()!, async () => Response.json({ object: "invoice", id: "in_a", livemode: false,
+      billing_reason: "subscription_create", currency: "gbp", amount_due: 9900, amount_paid: 0, status: "void",
+      parent: { type: "subscription_details", subscription_details: { subscription: "sub_a" } }, ...invoice }));
+    nativeEnv();
+    expect(await at({})).toBe("over"); expect(await at({ status: "paid" })).toBe("paid");
+    for (const wrong of [{ amount_paid: 1 }, { amount_due: 1100 }, { currency: "eur" }, { billing_reason: "subscription_cycle" },
+      { parent: { type: "subscription_details", subscription_details: { subscription: "sub_b" } } }]) expect(await at(wrong)).toBe("unclear");
+  });
+  it("refuses a form another adult left open, or one with no buyer, before anything is written", async () => {
+    nativeEnv(); const f = nativeFixture(); vi.mocked(getDb).mockReturnValue(f.db); vi.stubGlobal("fetch", f.fetcher);
+    try {
+      for (const buyer of [null, "", buyerTag("system", { ...adult, id: "someone-else" }), buyerTag("stay-current", { ...adult, id: "adult" })]) {
+        const response = await POST(nativePost("system", undefined, buyer));
+        expect(response.headers.get("location")).toBe("/checkout/system?refused=1");
+      }
+      expect(f.rpc).not.toHaveBeenCalled(); expect(f.fetcher).not.toHaveBeenCalled();
+    } finally { vi.unstubAllGlobals(); }
+    // A renewal form also stops matching once the membership it would extend has changed.
+    const ends = (accessEndsAt: string) => buyerTag("stay-current", { ...adult, accessEndsAt });
+    expect(ends("2027-01-01T00:00:00Z")).not.toBe(ends("2028-01-01T00:00:00Z"));
   });
   it("bound old-price retirement uses GET only and preserves its binding before allocating today's price", async () => {
     nativeEnv(); const f = nativeFixture();
@@ -435,6 +461,20 @@ describe("KW-A8B mode and price-transition fixtures", () => {
     expect(terminal).not.toHaveBeenCalled(); expect(f.fetcher).not.toHaveBeenCalled();
     expect(createSession).not.toHaveBeenCalled();
     expect(f.rpc.mock.calls.map(([name]) => name)).toEqual(["kws_create_intent"]); // reads original intent; no second allocation
+  });
+  it.each([["another price after 16 minutes", { amount_pence: 4900 }, 16 * 60_000, true], ["the same offer after 24 hours", {}, 24 * 3_600_000, true],
+    ["the same offer after an hour", {}, 3_600_000, false]] as const)("starts afresh for a checkout that never reached Stripe: %s", async (_, over, age, fresh) => {
+    nativeEnv(); const f = nativeFixture();
+    const old = { ...f.row, ...over, id: "stuck", session_id: null, created_at: new Date(Date.now() - age).toISOString() };
+    let retired = false;
+    const rpc = vi.fn(async (name: string) => {
+      if (name === "kws_retire_unstarted") retired = true;
+      return { data: retired ? f.row : old, error: null };
+    });
+    const store = databaseCheckoutIo({ ...f.db, rpc } as unknown as SupabaseClient, { ...adult, id: "adult" }, io().createSession, "price_system",
+      nativeTerminalUnpaid(stripeConfig()!, "https://keepwise.test", f.fetcher), f.intent.providerContext!);
+    expect((await store.createIntent("adult", "system")).id).toBe(fresh ? f.row.id : "stuck");
+    expect(retired).toBe(fresh); expect(f.fetcher).not.toHaveBeenCalled();
   });
   it("refuses a terminal result different from the existing binding without re-binding, retiring or allocating again", async () => {
     nativeEnv(); const f = nativeFixture();
@@ -686,7 +726,7 @@ describe("KW-A9 rehearsal repairs at the checkout route", () => {
     } finally { vi.useRealTimers(); }
   });
   it("Astra round 4: Stripe's page states the renewal rule, never a date that can go stale after midnight", () => {
-    expect(renewalSummary()).toBe("Your membership starts as soon as you pay. It renews automatically at £99 a year, 365 days after the day you pay (UK time), unless you cancel. We email you between 30 and 8 days before each renewal, and again in the 7 days before it. Cancel any time from your account page; cancel within 14 days of paying for a full refund.");
+    expect(renewalSummary()).toBe("Your membership starts on the day you pay. It opens when your confirmation email arrives, or as soon as you save the copy on screen. It renews automatically at £99 a year, 365 days after the day you pay (UK time), unless you cancel. We email you between 30 and 8 days before each renewal, and again in the 7 days before it. Cancel any time from your account page; cancel within 14 days of paying for a full refund.");
   });
   function delayed(paymentStatus: string, extra: Record<string, unknown> = {}) {
     nativeEnv(); const f = nativeFixture();

@@ -23,13 +23,18 @@ export function rehearsalSettings(env, authOnly = false) {
   return reasons.length ? { ok: false, reasons } : { ok: true, appUrl, email, key: authOnly ? "" : key };
 }
 
+/** The checkout page itself, not another page with the same sentence, and no way on it to pay. */
 export function isClosedCheckoutPage(text) {
-  return typeof text === "string" && text.includes("This preview does not take payment.")
-    && !text.includes('action="/api/billing/checkout"') && !text.includes('action="/api/billing/local"');
+  if (typeof text !== "string") return false;
+  const page = text.replace(/<!--.*?-->/gs, "");
+  return /<h1\b[^>]*>[^<]* checkout<\/h1>/i.test(page)
+    && page.includes("Checkout is closed. We plan to offer membership, but you cannot buy it here yet.")
+    && !/\baction\s*=\s*["']?[^"'\s>]*\/api\/billing\//i.test(page)
+    && !/\bhref\s*=\s*["']?https:\/\/[^"'\s>/]*\bstripe\.com/i.test(page);
 }
 
 export function isTestCheckoutPage(text) {
-  return typeof text === "string" && text.includes("Test mode. No real money is taken.");
+  return typeof text === "string" && ["Test mode. No real money is taken.", "Test checkout. No real money has been taken."].some(note => text.includes(note));
 }
 
 export function isRehearsalSignIn(url, appUrl) {

@@ -1,0 +1,28 @@
+{
+  "id": "mon-life360-sharing",
+  "version": 1,
+  "status": "draft",
+  "url": "https://support.life360.com/hc/en-us/articles/23053695148823-Share-My-Location",
+  "supportingSection": "Any member can pause sharing; others see it's paused; past history isn't deleted.",
+  "claims": [
+    "monitoring-apps"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "784b3fce81a16fe64ec13f43fb1235f944f0cdc7877f859d4791a58fdd4f4168",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

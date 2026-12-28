@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import styles from "./BedtimeAgreement.module.css";
+import { printPage } from "../lib/files/output";
 
 const SETUPS = {
   unknown: "Not sure yet",
@@ -122,7 +123,7 @@ export function BedtimeAgreement({ journey, preview = true }: { journey: "shorts
       </fieldset>
       <p><a href="/library/tools/screen-routine">Use the Screen-Routine Builder</a> to explore a bedtime cue and an exception together. Copy the choice onto this seven-day plan; this worksheet does not save it.</p>
       <p><a href="/library/platforms/youtube">YouTube guide</a> · {preview && <><a href="/library/playbooks/screen-time-sleep">Sleep guide</a> · </>}<a href={preview ? "/library/conversations" : "/library/practice"}>Conversation starters</a></p>
-      <button type="button" className="button button-primary" onClick={() => window.print()}>Print / save seven-day plan as PDF</button>
+      <button type="button" className="button button-primary" data-kw-print onClick={() => void printPage()}>Print / save seven-day plan as PDF</button>
     </div>
     <article className="agreement-sheet card" style={{ minWidth: 0, overflowWrap: "anywhere" }} aria-labelledby="bed-sheet-title">
       <h2 id="bed-sheet-title">Our seven-day evening agreement</h2>
@@ -131,7 +132,7 @@ export function BedtimeAgreement({ journey, preview = true }: { journey: "shorts
         <dt>What we came for</dt><dd>{plan.watching || "Agree together: __________________"}</dd>
         <dt>Activity worth keeping</dt><dd>{plan.activity || "Agree together: __________________"}</dd>
         <dt>Setup</dt><dd>{SETUPS[plan.setup]} · {DEVICES[plan.device]}</dd>
-        <dt>Change to try</dt><dd>{CONTROLS[plan.control]} — {plan.checked ? "manually tried by us" : "not checked; use the agreed cue until verified"}</dd>
+        <dt>Change to try</dt><dd>{CONTROLS[plan.control]}{plan.control === "fallback" ? null : <> — {plan.checked ? "manually tried by us" : "not checked; use the agreed cue until verified"}</>}</dd>
         <dt>School-night stopping cue</dt><dd>{plan.cue || "Agree a time and ending: __________________"}</dd>
         <dt>Young person will</dt><dd>{plan.child || "Agree together: __________________"}</dd>
         <dt>Adult will</dt><dd>{plan.adult || "Agree together: __________________"}</dd>

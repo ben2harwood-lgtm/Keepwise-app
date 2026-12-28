@@ -11,7 +11,7 @@ import { AREAS } from "../../lib/topics/areas";
 import styles from "../../components/topics/TopicAreaPage.module.css";
 
 const LEAD = "Browse guides and tools for nine areas of family online life.";
-const RANGE = "Scams and AI fakes are the sharpest new worry. Apps, games, devices, screen time and privacy matter just as much, so they are all here too.";
+const RANGE = "Help with scams and AI fakes, alongside apps, games, devices, screen time and privacy.";
 
 export const metadata: Metadata = {
   ...searchMetadata("/topics"),

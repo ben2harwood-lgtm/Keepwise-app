@@ -1,9 +1,11 @@
+import { OfflineNote } from "../components/OfflineNote";
 import React, { Children, isValidElement, type ReactElement, type ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 
+vi.mock("../lib/billing/offers", () => ({ offersAllowed: async () => true }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock("../lib/guard", () => ({ canAccessLibrary: vi.fn(async () => false) }));
 
@@ -31,7 +33,7 @@ import {
 } from "../components/FirstPhonePlan";
 import {
   AGE_BANDS,
-  AGE_BAND_LABELS,
+  PLAN_AGE_LABELS,
   APP_IDS,
   APP_LABELS,
   CHILD_PHONES,
@@ -307,12 +309,18 @@ describe("KW-A2 the fact file", () => {
   it("iPhone steps give the version 27 names and route first, then one line for older software", () => {
     const withEarlierNames = ["iphone-family-group", "iphone-passcode", "iphone-quiet-period", "iphone-content", "iphone-contacts"];
     for (const step of steps.iphone) {
-      const older = step.how.filter((line) => line.startsWith("On older iPhone software:"));
+      // The website step names each version (outside check R29, 27 Dec 2026).
+      const older = step.how.filter((line) => /^On (?:older iPhone software:|iOS 26 or 18,)/.test(line));
       if (withEarlierNames.includes(step.id)) {
         expect(older, step.id).toHaveLength(1);
         expect(step.how[step.how.length - 1], step.id).toBe(older[0]);
       } else if (["iphone-date-of-birth", "iphone-approvals", "iphone-location"].includes(step.id)) {
-        const fallback = "On older iPhone software: Apple's pages in our source give no earlier route; see Apple's page.";
+        // Corrected 27 Dec 2026 (outside check J02-2, J02-14): two of these steps do have a route on older software.
+        const fallback = step.id === "iphone-date-of-birth"
+          ? "On older iPhone software: you can check and correct the birthday in a web browser at account.apple.com."
+          : step.id === "iphone-approvals"
+            ? "On older iPhone software: Settings > Family > [child's name] > Ask To Buy > Turn on Ask to Buy."
+            : "On older iPhone software: see Apple's page for the route.";
         expect(older, step.id).toEqual([fallback]);
         expect(step.how[step.how.length - 1], step.id).toBe(fallback);
       } else expect(older, step.id).toHaveLength(0);
@@ -336,18 +344,19 @@ describe("KW-A2 the fact file", () => {
     for (const id of ["android-iphone", "none-iphone"] as const) {
       const p = pairings.find((x) => x.id === id)!;
       const where = p.where.join(" ");
-      expect(where).toContain("Apple's instructions only cover a parent using their own iPhone, iPad or Mac.");
+      expect(where).toContain("Most of Apple's instructions are for a parent using their own iPhone, iPad or Mac. If you have no Apple device, Apple says you can still create a Child Account directly on your child's iPhone.");
       expect(where).toContain("The other route Apple documents is to set Screen Time on your child's iPhone itself, locked with a Screen Time passcode.");
       expect(where).toContain("Settings > Screen Time > Passcode & Management > Lock Screen Time Settings");
       expect(p.cannot.join(" ")).toContain("In the UK a child under 13 cannot have an Apple Account without a parent's help and consent, and must be in a Family Sharing group.");
-      expect(p.notSaid.filter((n) => n.text.startsWith("Apple's pages do not say")).length).toBeGreaterThanOrEqual(2);
-      expect(p.notSaid.map((n) => n.text).join(" ")).toContain("whether an adult with no Apple device can be the family organiser");
+      // One of the two gaps is now answered (outside check R28 to R32, 27 Dec 2026).
+      expect(p.notSaid.filter((n) => n.text.startsWith("Apple's pages do not say")).length).toBeGreaterThanOrEqual(1);
+      expect(p.notSaid.map((n) => n.text).join(" ")).toContain("Apple explains how to start a family");
       expect(p.stepsNote).toContain("written for a parent's own iPhone, iPad or Mac");
       // No instruction of ours sits beside an unverified point: only the statement and Apple's link.
       for (const n of p.notSaid) expect(n.text).not.toMatch(/\byou (?:can|should|could|must)\b|\btry\b/i);
     }
     const android = pairings.find((x) => x.id === "android-iphone")!;
-    expect(android.where[0]).toContain("No Apple page describes an Android app or a parent using an Android phone.");
+    expect(android.where[1]).toBe("No Apple page we read describes an Android app for parents.");
     expect(android.notSaid.map((n) => n.text).join(" ")).toContain("Apple's pages do not describe following a child's location from an Android phone.");
   });
 
@@ -359,7 +368,7 @@ describe("KW-A2 the fact file", () => {
       }
     }
     expect(pairing.cannot).toContain("Where a family group is set up, Apple says a parent who is with the child can approve a request on the child's phone: for an app, open it in the App Store, tap Approve and enter the parent's Apple Account password; for a website or more time, enter the Screen Time passcode.");
-    expect(pairing.cannot).toContain("Where a family group is set up, a family member's missing device can be located with Find Devices on iCloud.com.");
+    expect(pairing.cannot).toContain("Where a family group is set up, Find Devices on iCloud.com can look for a family member's missing device. It only shows where the device is if it was already sharing its location.");
     expect(pairing.notSaid).toContainEqual({
       text: "Apple's pages do not say whether Ask to Buy, Ask to Browse or Allowed Contacts can be used without a family group. Every Apple page for those three starts from the parent's device and a family group.",
       link: { label: "Apple's page on Screen Time on the phone itself", url: "https://support.apple.com/en-gb/guide/iphone/iphbfa595995/ios" },
@@ -381,7 +390,7 @@ describe("KW-A2 the fact file", () => {
     const p = pairings.find((x) => x.id === "iphone-android")!;
     expect(p.cannot[0]).toBe("On an iPhone you can only approve a request for paid content on your child's phone itself.");
     const software = p.notSaid.find((n) => n.text.includes("iOS 16 or later"))!;
-    expect(software.text).toContain("Google's pages give three different answers");
+    expect(software.text).toContain("The App Store says the Family Link app needs iOS 17 or later.");
     expect(software.link.url).toBe("https://support.google.com/families/answer/7101025?hl=en-GB");
   });
 
@@ -411,18 +420,19 @@ describe("KW-A2 the plan function", () => {
       expect(plan.title).toBe("Before you hand it over");
       expect(plan.choices).toEqual(choices);
       expect(plan.pairing.id, where).toBe(`${choices.parentPhone}-${choices.childPhone}`);
-      expect(plan.steps, where).toEqual(steps[choices.childPhone]);
+      const hide = choices.childPhone === "iphone" && choices.parentPhone !== "iphone";
+      expect(plan.steps, where).toEqual(steps[choices.childPhone].map((s) => hide && s.checkOnParentAppleDevice ? { ...s, checkHidden: true } : s));
       expect(plan.apps.map((a) => a.id), where).toEqual(choices.apps);
       for (const line of plan.apps) {
         const fact = apps.find((a) => a.id === line.id)!;
-        expect(line.line).toBe(`${fact.ageLine} Your age band is ${AGE_BAND_LABELS[choices.ageBand]}.`);
+        expect(line.line).toBe(`${fact.ageLine} Your age band is ${PLAN_AGE_LABELS[choices.ageBand]}.`);
         expect(line.source).toBe(fact.source);
       }
       expect(plan.laterStages).toEqual([
         { id: "agree-together", title: "Agree together", date: null },
         { id: "recheck-30-day", title: "30-day re-check", date: null },
       ]);
-      expect(plan.summary).toContain(AGE_BAND_LABELS[choices.ageBand]);
+      expect(plan.summary).toContain(PLAN_AGE_LABELS[choices.ageBand]);
       expect(plan.lastChecked).toBe("2026-11-11");
       expect(plan.sources).toHaveLength(1 + 10 + choices.apps.length);
       for (const group of plan.sources) expect(group.urls.length).toBe(new Set(group.urls).size);
@@ -433,7 +443,7 @@ describe("KW-A2 the plan function", () => {
     const plan = buildFirstPhonePlan(good);
     expect(plan.apps[0].line).toBe("WhatsApp's UK terms say 13 or over to use it on your own. Your age band is 11 to 12.");
     expect(buildFirstPhonePlan({ ...good, ageBand: "5-10", apps: ["roblox"] }).apps[0].line)
-      .toBe("Roblox's terms say accounts are open from age 5. Your age band is 10 or under.");
+      .toBe("Roblox's terms say accounts are open from age 5. Your age band is 5 to 10.");
   });
 
   it("uses no clock: the same choices give the same plan, and only a passed-in date dates the re-check", () => {
@@ -462,7 +472,8 @@ describe("KW-A2 the plan function", () => {
     for (const phone of CHILD_PHONES) {
       expect(publicFacts.steps[phone]).toHaveLength(10);
       for (const step of publicFacts.steps[phone]) {
-        expect(Object.keys(step).sort()).toEqual(["checkQuestion", "id", "lastChecked", "minutes", "otherSources", "source", "title", "whatItIsFor"]);
+        const flag = step.id in PARENT_DEVICE_CHECKS ? ["checkOnParentAppleDevice"] : [];
+        expect(Object.keys(step).sort()).toEqual([...flag, "checkQuestion", "id", "lastChecked", "minutes", "otherSources", "source", "title", "whatItIsFor"].sort());
       }
     }
     const sent = JSON.stringify(publicFacts);
@@ -484,6 +495,7 @@ describe("KW-A2 the plan function", () => {
 function elements(node: ReactNode): ReactElement[] {
   return Children.toArray(node).flatMap((child) => {
     if (!isValidElement<{ children?: ReactNode }>(child)) return [];
+    if (child.type === OfflineNote) return []; // a hook-using client note; rendered by renderToStaticMarkup instead
     if (typeof child.type === "function") {
       return elements((child.type as (props: unknown) => ReactNode)(child.props));
     }
@@ -516,10 +528,11 @@ describe("KW-A2 /start: four questions, one screen each", () => {
     const t = text(html);
     expect(t).toContain("Question 1 of 4");
     expect(t).toContain(QUESTIONS[0]);
-    for (const label of ["10 or under", "11 to 12", "13 to 14", "15 to 16", "17 to 18"]) expect(t).toContain(label);
+    for (const label of ["5 to 10", "11 to 12", "13 to 14", "15 to 16", "17 to 18"]) expect(t).toContain(label);
     expect(t).toContain("Your answers stay on this device. We never receive them.");
     expect(t).not.toMatch(/safety check|Household System|What we ask, and what we never ask/i);
-    expect(html).not.toMatch(/<form|<input|<textarea|<select/);
+    // Only the hidden picker for an answers file they downloaded (components/FirstPhoneQuestions.tsx).
+    expect(html.replace(/<input type="file"[^>]*hidden=""[^>]*>/, "")).not.toMatch(/<form|<input|<textarea|<select/);
     // The shared site footer (KW-D2P) carries the approved "not ... a guarantee" disclaimer, which content-lint allows;
     // the banned-word scan covers the page's own words, outside that footer.
     const own = text(html.replace(/<footer[\s\S]*<\/footer>/, ""));
@@ -530,7 +543,7 @@ describe("KW-A2 /start: four questions, one screen each", () => {
 
   it("walks the four screens with the exact labels, a back button and the progress line", () => {
     const h = harness();
-    expect(h.labels()).toEqual(["10 or under", "11 to 12", "13 to 14", "15 to 16", "17 to 18", "Back"]);
+    expect(h.labels()).toEqual(["5 to 10", "11 to 12", "13 to 14", "15 to 16", "17 to 18", "Back"]);
     expect(h.button("Back")!.props.disabled).toBe(true);
     h.click("11 to 12");
     expect(text(h.html())).toContain("Question 2 of 4");
@@ -576,6 +589,16 @@ describe("KW-A2 /start: four questions, one screen each", () => {
   });
 });
 
+/** iPhone steps whose check is run on the parent's own Apple device (lib/first-phone/facts.ts). */
+const PARENT_DEVICE_CHECKS = { "iphone-family-group": 1, "iphone-approvals": 1, "iphone-contacts": 1, "iphone-location": 1 };
+
+describe("flagged checks", () => {
+  it("flags exactly the iPhone checks run on the parent's own Apple device", () => {
+    expect(steps.iphone.filter((s) => s.checkOnParentAppleDevice).map((s) => s.id)).toEqual(Object.keys(PARENT_DEVICE_CHECKS));
+    expect(steps.android.some((s) => s.checkOnParentAppleDevice)).toBe(false);
+  });
+});
+
 describe("KW-A2 /plan", () => {
   const visitor = (choices: FirstPhoneChoices) =>
     renderToStaticMarkup(<FirstPhonePlanView sales plan={assemblePlan(publicFacts, choices, "2026-11-11")} isMember={false} />);
@@ -600,8 +623,9 @@ describe("KW-A2 /plan", () => {
     const questions = headings(start);
     expect(questions).toHaveLength(1);
     expect(start).toContain('<main id="no-plan" class="group">');
-    expect(questions[0]).toContain('class="group-target:hidden">Start your first-phone plan</span>');
-    expect(questions[0]).toContain('class="hidden group-target:inline">No first-phone plan on this device yet</span>');
+    expect(text(questions[0]!).trim()).toBe("Start your first-phone plan");
+    // Another tab may have a plan open, so nothing is said about the whole device (Astra roll-24 Q04 J01-15).
+    expect(start).not.toContain("on this device yet");
     expect(headings(plan).map((heading) => text(heading).trim())).toEqual(["Before you hand it over"]);
   });
 
@@ -629,7 +653,7 @@ describe("KW-A2 /plan", () => {
     expect(html).not.toContain("data-pairing");
     expect(text(html)).toContain("Before you hand it over");
     const src = read("components/FirstPhonePlan.tsx");
-    expect(src).toMatch(/if \(!saved\) \{\s*window\.location\.replace\("\/start#no-plan"\);/);
+    expect(src).toMatch(/if \(!saved\) \{\s*showing\.current = null;\s*setPlan\(null\);\s*if \(!problem \|\| !unreadable\) window\.location\.replace\("\/start#no-plan"\);/);
   });
 
   it("shows the pairing note first, in its own box, then steps with title, purpose and time", () => {
@@ -673,7 +697,8 @@ describe("KW-A2 /plan", () => {
       const maker = childPhone === "iphone" ? "Apple" : "Google";
       const noCheck = `There is no check for this step in the ${maker} guidance we used.`;
       for (const render of [visitor, member]) {
-        const page = text(render({ ...good, childPhone }));
+        // A parent on the same maker's phone, so every check is shown (a parent without an iPhone is tested below).
+        const page = text(render({ ...good, childPhone, parentPhone: childPhone }));
         expect(page.split(noCheck)).toHaveLength(2);
         for (const step of steps[childPhone]) {
           if (step.check.includes("give no check for this step")) {
@@ -688,13 +713,31 @@ describe("KW-A2 /plan", () => {
     }
   });
 
+  // Flow review, 23 Dec 2026: the plan tells these parents Apple's steps are written for a parent's own iPhone, iPad or
+  // Mac, so it doesn't then ask them checks run on one. Those steps show no check line at all, never a false "no check".
+  it.each(["android", "none"] as const)("a %s parent of an iPhone child sees no check that needs their own Apple device", (parentPhone) => {
+    for (const render of [visitor, member]) {
+      const page = text(render({ ...good, childPhone: "iphone", parentPhone }));
+      for (const step of steps.iphone) {
+        if (step.id in PARENT_DEVICE_CHECKS) {
+          expect(page, step.id).not.toContain(step.checkQuestion!);
+          expect(page, step.id).toContain(`${step.whatItIsFor} About ${step.minutes} minutes`);
+        } else {
+          expect(page, step.id).toContain(`${step.whatItIsFor} ${step.checkQuestion ?? "There is no check for this step in the Apple guidance we used."} About`);
+        }
+      }
+      expect(page).not.toMatch(/on your Apple device|reach you in Messages|your Family Sharing group\?/);
+      expect(page.split("There is no check for this step in the Apple guidance we used.")).toHaveLength(2);
+    }
+  });
+
   it("a visitor sees the buy box and the membership line; a member sees a button to the set-up steps", () => {
     const v = visitor(good);
     expect(text(v)).toContain("Membership shows you how to do each step and run the checks where available. It also includes your family agreement and printable pack.");
     expect(v.match(/data-buy-box/g)).toHaveLength(1);
     expect(v).toContain('href="/checkout/system"');
     expect(v).not.toContain('href="/library/first-phone"');
-    expect(text(v)).toContain("Prevention planning, not emergency help");
+    expect(text(v)).toContain("KeepWise is for prevention planning, not emergency help");
     const m = member(good);
     expect(m).toContain('href="/library/first-phone"');
     expect(m).not.toContain("data-buy-box");

@@ -1,11 +1,13 @@
+import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { ActionState, CompleteButton } from "../../components/household/ActionState";
 import { MapHome } from "../../components/household/MapHome";
 import { RelativeView } from "../../components/household/RelativeView";
 import { ViewerProvider } from "../../components/household/viewer";
+import styles from "../../components/household/household.module.css";
 import { buildPlan } from "../../lib/household/plan";
-import { markDone, replacePhone, setLater, setOwner, startMap, updatePerson, type HouseholdMap, type PersonId } from "../../lib/household/state";
+import { markDone, replacePhone, setLater, setOwner, startMap, updatePerson, type HouseholdMap, type Link, type PersonId } from "../../lib/household/state";
 
 const today = "2026-12-12";
 const day = "2026-12-11";
@@ -17,33 +19,47 @@ const plan = (map: HouseholdMap, viewer: PersonId | null = null, shared = false)
   </ViewerProvider>
 );
 
+describe("bedtime step with household-wide times (group times)", () => {
+  it("links the unanswered school-night time to Routines, with the row's own words, and stops once the time is set", () => {
+    vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,child");
+    try {
+      const phone = updatePerson(family, "p3", { devices: ["iphone"], charge: "kitchen" });
+      const html = plan(phone).split('id="whole-plan"')[1];
+      expect(html).toContain('<a href="#routines">Phone away on school nights</a> · Not answered yet');
+      const set = plan({ ...phone, times: { ...phone.times, school: "20:30" } } as HouseholdMap).split('id="whole-plan"')[1];
+      expect(set).not.toContain('href="#routines">Phone away on school nights');
+    } finally { vi.unstubAllEnvs(); }
+  });
+});
+
 describe("return state words", () => {
   it("prints the bedtime rule with the current phone's check, even in a closed group", () => {
     const whole = (home: HouseholdMap) => text(plan(home).split('id="whole-plan"')[1]);
     const phone = updatePerson(family, "p3", { devices: ["iphone"], charge: "not-decided" });
     expect(whole(phone)).toContain("Phone away on school nights · Not answered yet");
-    expect(whole(phone)).toContain("Overnight charging place · Not decided yet");
+    // overnight-place closed: nothing about the place, never the charging words (Astra R39 J01-3, R40 J01-10).
+    expect(whole(phone)).not.toMatch(/charging|Where the phone stays overnight/i);
     const map = updatePerson(phone, "p3", { charge: "kitchen", away: "20:30" });
-    const rule = "Phone away at 20:30 on school nights, charging in the kitchen";
+    const rule = "Phone away on school nights · 20:30";
     const open = whole(map);
     expect(open).toContain(rule);
-    expect(open).toContain("Downtime still to check");
-    expect(open).toContain("I checked Downtime on the phone");
+    expect(open).toContain("Bedtime schedule still to check");
+    expect(open).toContain("I checked the bedtime schedule on the phone");
     expect(open).toContain("I can't check it now");
     expect(open).not.toMatch(/\b(safe|protected|guarantee)\b/i);
-    expect(whole(setLater(map, "bedtime:p3", "2026-12-19"))).toContain("Downtime still to check");
+    expect(whole(setLater(map, "bedtime:p3", "2026-12-19"))).toContain("Bedtime schedule still to check");
     const action = buildPlan(map, day).actions.find(a => a.key === "bedtime:p3")!;
     let done = map;
     const button = CompleteButton({ map, action, today: day, save: next => { done = next; } });
-    expect(button?.props.children).toBe("I checked Downtime on the phone");
+    expect(button?.props.children).toBe("I checked the bedtime schedule on the phone");
     button!.props.onClick();
     expect(done.marks).toEqual({ "bedtime:p3": day + "/1" });
     expect(whole(done)).toContain(rule);
-    expect(whole(done)).toContain("Downtime checked on 11 December 2026");
+    expect(whole(done)).toContain("Bedtime schedule checked on 11 December 2026");
     const swapped = whole(replacePhone(done, "p3", "android-phone", today));
     expect(swapped).toContain(rule);
-    expect(swapped).toContain("Downtime still to check");
-    expect(swapped).not.toContain("Downtime checked on");
+    expect(swapped).toContain("Bedtime schedule still to check");
+    expect(swapped).not.toContain("Bedtime schedule checked on");
     expect(swapped).toContain("You changed this phone on 12 December 2026. Check it again on the new one.");
   });
 
@@ -108,5 +124,24 @@ describe("return state words", () => {
     for (const html of [before, after]) expect(html).toContain("Call back on a number you already know.");
     expect(after).toContain("Practised together on 11 December 2026");
     expect(after).not.toContain("We practised together");
+  });
+
+  it("keeps the checks-with words on screen and leaves a blank write-in line on paper", () => {
+    const line = (checksWith: Link) => {
+      const map = updatePerson(family, "p4", { checksWith });
+      const html = renderToStaticMarkup(<RelativeView map={map} person={map.people[3]} today={today}
+        practice={buildPlan(map, today).actions.find(a => a.key === "practised:p4")!} save={() => true} onClose={() => {}} />);
+      return html.match(/<dt>I check with<\/dt><dd>(.*?)<\/dd>/)![1];
+    };
+    const hidden = '<span class="visually-hidden">Write a name and number here</span>';
+    // Screen shows the words; the span that holds them is hidden in print, so only the bordered line is printed.
+    expect(line("unsure")).toBe(`<span class="${styles.noPrint}">Not answered yet</span>${hidden}`);
+    expect(line("outside")).toBe(`<span class="${styles.noPrint}">Someone outside the household</span>${hidden}`);
+    expect(line("p1")).toBe(hidden);
+    const css = readFileSync("components/household/household.module.css", "utf8");
+    expect(styles.noPrint).toBeTruthy();
+    expect(css).toMatch(/@media print \{\n {2}\.noPrint \{ display: none; \}/);
+    // One A4 sheet: tests/household/browser.mjs prints the view and counts the pages.
+    expect(css).toContain("@page relative { size: A4;");
   });
 });

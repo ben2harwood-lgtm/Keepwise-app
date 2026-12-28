@@ -34,6 +34,8 @@ create table if not exists auth.users (
   email text unique not null,
   email_confirmed_at timestamptz,
   last_sign_in_at timestamptz,
+  confirmation_sent_at timestamptz,
+  recovery_sent_at timestamptz,
   created_at timestamptz not null default now()
 );
 create schema if not exists local_stack;
@@ -127,7 +129,7 @@ export async function startStack({ dir, pgPort, apiPort, appUrl, reset = false, 
       /** A second, separate connection (for tests of concurrent transactions). The caller ends it. */
       connect: async () => { const extra = pg.getPgClient(DATABASE); await extra.connect(); return extra; },
       env: { LOCAL_BILLING: "1", BILLING_MODE: "off", NEXT_PUBLIC_LEGAL_NAME: "Fictional Local Seller Ltd",
-        NEXT_PUBLIC_COMPANY_NUMBER: "TEST0001", NEXT_PUBLIC_REGISTERED_OFFICE: "2 Fictional Street, Test Town",
+        NEXT_PUBLIC_COMPANY_NUMBER: "TEST0001", NEXT_PUBLIC_REGISTERED_IN: "England and Wales", NEXT_PUBLIC_REGISTERED_OFFICE: "2 Fictional Street, Test Town",
         NEXT_PUBLIC_LEGAL_ADDRESS: "1 Fictional Street, Test Town", NEXT_PUBLIC_SUPPORT_EMAIL: "help@example.test",
         ERASURE_RECEIPT_SECRET: "local-stack-fictional-erasure-secret",
         SUPABASE_URL: apiUrl, SUPABASE_ANON_KEY: KEYS.anon, SUPABASE_SERVICE_ROLE_KEY: KEYS.service, APP_URL: appUrl },

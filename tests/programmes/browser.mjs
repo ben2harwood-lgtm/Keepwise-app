@@ -116,18 +116,25 @@ try {
     assert.equal(await consoleCard.getByLabel("Which console?").inputValue(), "switch");
     // The secondary-school programme offers only the child; relative-online only the adults.
     assert.deepEqual(await page.getByRole("article", { name: "Starting secondary school" }).getByLabel("Who is it for?").locator("option").allTextContents(), ["Your child"]);
-    assert.deepEqual(await page.getByRole("article", { name: "A relative going online" }).getByLabel("Who is it for?").locator("option").allTextContents(), ["Partner", "Grandparent"]);
+    assert.deepEqual(await page.getByRole("article", { name: "A relative going online" }).getByLabel("Who is it for?").locator("option").allTextContents(), ["Choose someone", "Partner", "Grandparent"]);
+    // A link for one person never quietly starts a programme for another.
+    const otherCard = page.getByRole("article", { name: "A relative going online" });
+    assert.equal(await otherCard.getByRole("button", { name: "Start this programme" }).isDisabled(), true);
+    await otherCard.getByText("This programme doesn’t fit the person you selected.").waitFor();
     await axe("start");
     await shot("1-start");
 
     await consoleCard.getByRole("button", { name: "Start this programme" }).click();
     await page.getByText("Started. The first steps are below.").waitFor();
     const run = page.getByRole("region", { name: "Running now" }).getByRole("article", { name: "A new games console" });
-    await run.getByText("Make a child account for the Nintendo Switch in your family group").first().waitFor();
-    await run.getByRole("button", { name: "Mark done: Make a child account for the Nintendo Switch in your family group" }).first().click();
+    await run.getByText("Set up the right account for the Nintendo Switch").first().waitFor();
+    await run.getByRole("button", { name: "Mark done: Set up the right account for the Nintendo Switch" }).first().click();
     await run.getByText("1 of 7 steps done.").waitFor();
     await page.getByRole("article", { name: "A trip away" }).getByRole("button", { name: "Start this programme" }).click();
     await page.waitForTimeout(500);
+    // A step dated later can still be ticked, but the button says what that means.
+    await run.getByText(/All \d+ steps/).click();
+    await run.getByRole("button", { name: "Mark done: Check spending, friends and settings after a month" }).filter({ hasText: "I’ve already done this" }).waitFor();
     await axe("running");
     await shot("2-running");
 
@@ -142,7 +149,7 @@ try {
     const again = page.getByRole("region", { name: "Running now" }).getByRole("article", { name: "A new games console" });
     await again.getByText("1 of 7 steps done.").waitFor();
     await again.getByText("All 7 steps").click();
-    await again.getByRole("button", { name: "Undo: Make a child account for the Nintendo Switch in your family group" }).click();
+    await again.getByRole("button", { name: "Undo: Set up the right account for the Nintendo Switch" }).click();
     await again.getByText("0 of 7 steps done.").waitFor();
     await again.getByRole("button", { name: "Finish early" }).click();
     await again.getByRole("button", { name: "Yes, finish it now" }).click();

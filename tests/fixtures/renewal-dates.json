@@ -1,0 +1,82 @@
+{
+  "note": "UK dates, worked out by hand by the outside check of 28 December 2026 (Q03, question 3), with the final reminder days as corrected and the extra cases below. lib/billing/subscription.ts and the database (kwn_sending_fixes.sql section 1) are both tested against this file. Never change a date to make a test pass.",
+  "monthly": [
+    {"name": "bought at noon on 31 January 2027", "contract": "2027-01-31T12:00:00Z", "legalEnd": "2027-02-14", "promiseEnd": "2027-02-15", "renewals": [
+        {"n": 1, "day": "2027-02-28"},
+        {"n": 2, "day": "2027-03-31"},
+        {"n": 3, "day": "2027-04-30"},
+        {"n": 4, "day": "2027-05-31"},
+        {"n": 5, "day": "2027-06-30"},
+        {"n": 6, "day": "2027-07-31", "reminder": ["2027-07-24", "2027-07-28"]},
+        {"n": 7, "day": "2027-08-31"},
+        {"n": 8, "day": "2027-09-30"},
+        {"n": 9, "day": "2027-10-31"},
+        {"n": 10, "day": "2027-11-30"},
+        {"n": 11, "day": "2027-12-31"},
+        {"n": 12, "day": "2028-01-31", "reminder": ["2028-01-24", "2028-01-28"]},
+        {"n": 13, "day": "2028-02-29"},
+        {"n": 14, "day": "2028-03-31"},
+        {"n": 15, "day": "2028-04-30"},
+        {"n": 16, "day": "2028-05-31"},
+        {"n": 17, "day": "2028-06-30"},
+        {"n": 18, "day": "2028-07-31", "reminder": ["2028-07-24", "2028-07-28"]},
+        {"n": 19, "day": "2028-08-31"},
+        {"n": 20, "day": "2028-09-30"},
+        {"n": 21, "day": "2028-10-31"},
+        {"n": 22, "day": "2028-11-30"},
+        {"n": 23, "day": "2028-12-31"},
+        {"n": 24, "day": "2029-01-31", "reminder": ["2029-01-24", "2029-01-28"]}
+    ]},
+    {"name": "bought at 23:30 UTC on 31 January 2027", "contract": "2027-01-31T23:30:00Z", "legalEnd": "2027-02-14", "promiseEnd": "2027-02-15", "renewals": [
+        {"n": 1, "day": "2027-02-28"},
+        {"n": 2, "day": "2027-04-01"},
+        {"n": 3, "day": "2027-05-01"},
+        {"n": 4, "day": "2027-06-01"},
+        {"n": 5, "day": "2027-07-01", "reminder": ["2027-06-24", "2027-06-28"]},
+        {"n": 6, "day": "2027-08-01"},
+        {"n": 7, "day": "2027-09-01"},
+        {"n": 8, "day": "2027-10-01"},
+        {"n": 9, "day": "2027-10-31"},
+        {"n": 10, "day": "2027-11-30"},
+        {"n": 11, "day": "2027-12-31", "reminder": ["2027-12-24", "2027-12-28"]},
+        {"n": 12, "day": "2028-01-31"},
+        {"n": 13, "day": "2028-02-29"},
+        {"n": 14, "day": "2028-04-01"},
+        {"n": 15, "day": "2028-05-01"},
+        {"n": 16, "day": "2028-06-01", "reminder": ["2028-05-25", "2028-05-29"]},
+        {"n": 17, "day": "2028-07-01"},
+        {"n": 18, "day": "2028-08-01"},
+        {"n": 19, "day": "2028-09-01"},
+        {"n": 20, "day": "2028-10-01"},
+        {"n": 21, "day": "2028-10-31"},
+        {"n": 22, "day": "2028-11-30", "reminder": ["2028-11-23", "2028-11-27"]},
+        {"n": 23, "day": "2028-12-31"},
+        {"n": 24, "day": "2029-01-31"}
+    ]}
+  ],
+  "yearly": [
+    {"name": "bought on 29 February 2028", "contract": "2028-02-29T12:00:00Z", "legalEnd": "2028-03-14", "promiseEnd": "2028-03-14", "renewals": [
+        {"day": "2029-02-28", "early": ["2029-01-29", "2029-02-20"], "final": ["2029-02-21", "2029-02-25"], "lastToCancel": "2029-02-27", "legalEnd": "2029-03-14"},
+        {"day": "2030-02-28", "early": ["2030-01-29", "2030-02-20"], "final": ["2030-02-21", "2030-02-25"], "lastToCancel": "2030-02-27", "legalEnd": "2030-03-14"},
+        {"day": "2031-02-28", "early": ["2031-01-29", "2031-02-20"], "final": ["2031-02-21", "2031-02-25"], "lastToCancel": "2031-02-27", "legalEnd": "2031-03-14"}
+    ]}
+  ],
+  "renewals": [
+    {"name": "the day the clocks go forward", "at": "2027-03-28T12:00:00Z", "day": "2027-03-28", "early": ["2027-02-26", "2027-03-20"], "final": ["2027-03-21", "2027-03-25"], "lastToCancel": "2027-03-27", "legalEnd": "2027-04-11", "missedRightEnds": "2028-03-28"},
+    {"name": "23:30 UTC on the day the clocks go forward is the next UK day", "at": "2027-03-28T23:30:00Z", "day": "2027-03-29", "early": ["2027-02-27", "2027-03-21"], "final": ["2027-03-22", "2027-03-26"], "lastToCancel": "2027-03-28", "legalEnd": "2027-04-12", "missedRightEnds": "2028-03-29"},
+    {"name": "23:30 UTC the day before they go forward", "at": "2027-03-27T23:30:00Z", "day": "2027-03-27", "early": ["2027-02-25", "2027-03-19"], "final": ["2027-03-20", "2027-03-24"], "lastToCancel": "2027-03-26", "legalEnd": "2027-04-10", "missedRightEnds": "2028-03-27"},
+    {"name": "23:30 UTC the day before the clocks go back is that UK day's morning", "at": "2027-10-30T23:30:00Z", "day": "2027-10-31", "early": ["2027-10-01", "2027-10-23"], "final": ["2027-10-24", "2027-10-28"], "lastToCancel": "2027-10-30", "legalEnd": "2027-11-14", "missedRightEnds": "2028-10-31"},
+    {"name": "23:30 UTC on the day the clocks go back", "at": "2027-10-31T23:30:00Z", "day": "2027-10-31", "early": ["2027-10-01", "2027-10-23"], "final": ["2027-10-24", "2027-10-28"], "lastToCancel": "2027-10-30", "legalEnd": "2027-11-14", "missedRightEnds": "2028-10-31"},
+    {"name": "New Year's Day", "at": "2028-01-01T00:30:00Z", "day": "2028-01-01", "early": ["2027-12-02", "2027-12-24"], "final": ["2027-12-25", "2027-12-29"], "lastToCancel": "2027-12-31", "legalEnd": "2028-01-15", "missedRightEnds": "2029-01-01"},
+    {"name": "1 March after a leap day", "at": "2028-03-01T09:00:00Z", "day": "2028-03-01", "early": ["2028-01-31", "2028-02-22"], "final": ["2028-02-23", "2028-02-27"], "lastToCancel": "2028-02-29", "legalEnd": "2028-03-15", "missedRightEnds": "2029-03-01"},
+    {"name": "28 February before a leap day, when the twelve months begin on 29 February", "at": "2028-02-28T12:00:00Z", "day": "2028-02-28", "early": ["2028-01-29", "2028-02-20"], "final": ["2028-02-21", "2028-02-25"], "lastToCancel": "2028-02-27", "legalEnd": "2028-03-13", "missedRightEnds": "2029-02-28"},
+    {"name": "31 August, a month end", "at": "2027-08-31T12:00:00Z", "day": "2027-08-31", "early": ["2027-08-01", "2027-08-23"], "final": ["2027-08-24", "2027-08-28"], "lastToCancel": "2027-08-30", "legalEnd": "2027-09-14", "missedRightEnds": "2028-08-31"}
+  ],
+  "corrections": [
+    {"name": "told on the renewal day", "renewed": "2028-01-05T10:00:00Z", "dutyMet": true, "given": "2028-01-05T11:00:00Z", "legalEnd": "2028-01-19"},
+    {"name": "told two days later, found to be in time", "renewed": "2028-01-05T10:00:00Z", "dutyMet": true, "given": "2028-01-07T10:00:00Z", "legalEnd": "2028-01-19"},
+    {"name": "wrong at first, put right the same day", "renewed": "2028-01-05T10:00:00Z", "dutyMet": false, "given": "2028-01-05T18:00:00Z", "legalEnd": "2028-01-19"},
+    {"name": "put right on 25 January, which counts as the first day", "renewed": "2028-01-05T10:00:00Z", "dutyMet": false, "given": "2028-01-25T10:00:00Z", "legalEnd": "2028-02-07"},
+    {"name": "never put right", "renewed": "2028-01-05T10:00:00Z", "dutyMet": false, "given": null, "legalEnd": "2029-01-18"}
+  ]
+}

@@ -1,9 +1,10 @@
 import { AREAS } from "./areas";
 import { areaFor, getPlatformEntries } from "./platforms";
+import { guidesForArea } from "../guides";
 
 /**
- * The A–Z "everything we cover" index (brief KW-AG-103): every area, every area item (apps come from the platform
- * guides instead) and every platform entry page. Labels come only from lib/topics/areas.ts and the guides' titles.
+ * The A–Z "everything we cover" index (brief KW-AG-103): every area, every area item that has its own page (apps come
+ * from the platform guides instead) and every platform entry page. Labels come only from lib/topics/areas.ts and the guides' titles.
  */
 export interface AZEntry {
   label: string;
@@ -37,7 +38,13 @@ export function getAZEntries(): AZEntry[] {
   const platforms: AZEntry[] = getPlatformEntries().map((p) => ({ label: p.name, href: `/apps/${p.slug}`, area: areaFor(p).name }));
   const fromAreas: AZEntry[] = AREAS.flatMap((a) => [
     { label: a.name, href: `/topics/${a.slug}`, area: a.name },
-    ...(a.slug === APPS_AREA ? [] : a.items.map((item) => ({ label: item, href: `/topics/${a.slug}`, area: a.name }))),
+    // An item is listed only where it opens its own page: the area's link for it, or a free guide in the area whose
+    // title names it (red-team 18 Dec 2026: bare topic words such as "Doxxing" led to a page with nothing on them).
+    ...(a.slug === APPS_AREA ? [] : a.items.flatMap((item) => {
+      const href = a.links?.[item] ?? guidesForArea(a.slug).find((g) => g.title.toLowerCase().includes(item.toLowerCase()))?.slug;
+      if (!href) return [];
+      return [{ label: item, href: href.startsWith("/") ? href : `/guides/${href}`, area: a.name }];
+    })),
   ]);
 
   // Drop exact duplicate labels, keeping the /apps/ page where there is one.

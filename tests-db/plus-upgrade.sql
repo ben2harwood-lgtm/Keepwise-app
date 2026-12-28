@@ -24,6 +24,7 @@ begin
     perform kws_apply_event(paid, repeat('a',64));
     insert into kws_start_requests(intent_id, requested_at, wording) values (i.id, starts - interval '1 minute',
       case when kwn_start_wording_fits('2026-12-11.2', starts) then '2026-12-11.2' else '2027-01-01.1' end);
+    perform kwn_confirmation_downloaded(adult, family, starts);
     perform kwn_confirmation_saved(adult, family, starts);
     wording := case when kwn_start_wording_fits('2026-12-11.2', now()) then '2026-12-11.2' else '2027-01-01.1' end;
     set local role service_role;
@@ -140,16 +141,16 @@ begin
         and start_wording = wording and start_requested_at = changed + interval '250 milliseconds')
       or not exists(select 1 from kwn_purchase_copy(adult, family) where plan = 'family-year')
       or exists(select 1 from kwn_due_cooling_off(stops, 7) where subscription_id = s.id)
-      or not exists(select 1 from kwn_due_renewals(ends - interval '2 days', 30, 7)
+      or not exists(select 1 from kwn_due_renewals(ends - interval '4 days')
         where subscription_id = s.id and plan = 'plus-year' and anchor_at = ends) then
       raise exception 'wrong notice or receipt';
     end if;
 
     if not exists(select 1 from kwn_due_confirmations(changed) c
       join kwn_payment_dates p on p.invoice_id = c.invoice_id
-      join kwn_due_renewals(ends - interval '2 days', 30, 7) r on r.subscription_id = c.subscription_id
+      join kwn_due_renewals(ends - interval '4 days') r on r.subscription_id = c.subscription_id
       where c.invoice_id = plus and c.contract_made = starts and c.contract_made = p.contract_made
-        and c.contract_made = r.contract_made and p.renewal and p.renewed_at = changed and c.paid_at = changed) then
+        and c.contract_made = r.contract_made and p.renewal and p.renewed_at is null and r.previous_renewed_at is null and r.price_pence is null and c.paid_at = changed) then
       raise exception 'Plus confirmation must share the Family cohort and use the upgrade payment for its own window';
     end if;
     if not exists(select 1 from kwn_due_confirmations(changed) c where c.invoice_id = plus
@@ -157,6 +158,17 @@ begin
       raise exception 'Plus confirmation lost the original Family end date before refund';
     end if;
 
+    -- The refund record: undecided until the refund is confirmed, then whichever way Family went.
+    select a.key into strict cancel_key from kwn_request_cancellation(adult, s.id, 'refund', 'account', changed, plus, null, true) a;
+    if not exists(select 1 from kwn_due_acks(now(), cancel_key) a where a.upgrade and a.family_kept is null
+        and a.family_end = stops and a.ended_on = changed and not a.later_payments) then
+      raise exception 'wrong upgrade refund record before the refund';
+    end if;
+    -- The first record goes out now, so it can only say what depends on the refund.
+    if kwn_note_outcome(cancel_key, true) is not true then raise exception 'outcome not noted'; end if;
+    insert into notice_sends(user_id, kind, key, state, claimed_at, first_claimed_at, basis_at, sent_at, provider_id)
+      values (adult, 'acknowledgement', cancel_key, 'sent', now(), now(), now(), now(), 'em_' || cancel_key);
+    if exists(select 1 from kwn_due_acks(now(), null) a where starts_with(a.key, cancel_key)) then raise exception 'second refund record before the refund'; end if;
     refund := jsonb_build_object('version',1,'id','evt_refund' || plus,'kind','invoice_refunded','subscription',s.provider_subscription,
       'invoice',plus,'paymentId','pi_' || plus,'occurredAt',refunded,
       'family',jsonb_build_object('invoice',family,'cancelInfoAt',starts,'restore',restore));
@@ -176,11 +188,42 @@ begin
         and (not restore or c.membership_until = stops)) then
       raise exception 'Plus refund confirmation lost the Family outcome';
     end if;
+    -- The second says which way it went, with its own day to go out in. Not sent when the first already knew, or once it has gone.
+    if (select count(*) from kwn_due_acks(now(), null) a where starts_with(a.key, cancel_key)) <> 1
+      or not exists(select 1 from kwn_due_acks(now(), cancel_key || ':outcome') a where a.upgrade and a.family_kept = restore
+        and a.family_end = stops and a.ended_on = changed and a.channel = 'account' and a.notified_at = refunded) then
+      raise exception 'wrong upgrade refund record after the refund';
+    end if;
+    perform kwn_note_outcome(cancel_key, false);
+    if exists(select 1 from kwn_due_acks(now(), null) a where starts_with(a.key, cancel_key)) then raise exception 'second refund record not needed'; end if;
+    perform kwn_note_outcome(cancel_key, true);
+    insert into notice_sends(user_id, kind, key, state, claimed_at, first_claimed_at, basis_at, sent_at, delivered_at, provider_id)
+      values (adult, 'acknowledgement', cancel_key || ':outcome', 'sent', now(), now(), now(), now(), now(), 'em_o' || cancel_key);
+    if exists(select 1 from kwn_due_acks(now(), null) a where starts_with(a.key, cancel_key)) then raise exception 'second refund record sent twice'; end if;
+    reset role;
+    delete from notice_acknowledgements where key = cancel_key;
+    delete from notice_sends where key in (cancel_key, cancel_key || ':outcome');
+    set local role service_role;
     if restore then
       if not exists(select 1 from kwn_purchase_copy(adult, family) c
         where c.plan = 'family-year' and not c.refunded and c.membership = 'ending' and c.membership_until = ends) then
         raise exception 'Family confirmation must show access through the restored term';
       end if;
+      -- Its end is still to come, but Stripe has already cancelled it, so the account can be deleted. Undone at once.
+      begin
+        perform kwe_erase_account(subject, repeat('b',64));
+        raise exception 'erased';
+      exception when raise_exception then
+        if sqlerrm <> 'erased' then raise; end if;
+      end;
+      -- The same date without the Plus refund behind it is unexplained, so it is held.
+      begin
+        update billing_payments set refunded = false, refunded_at = null where invoice_id = plus;
+        perform kwe_erase_account(subject, repeat('b',64));
+        raise exception 'erased';
+      exception when raise_exception then
+        if sqlerrm <> 'subscription_live' then raise; end if;
+      end;
       perform kws_apply_event(refund || jsonb_build_object('id','evt_refund' || family,'invoice',family,'paymentId','pi_' || family), repeat('f',64));
       if exists(select 1 from kws_access_window(adult)) then raise exception 'refunded Family still open'; end if;
       if not exists(select 1 from kwn_due_confirmations(refunded) c

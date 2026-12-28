@@ -2,7 +2,7 @@
   "slug": "call-back-on-a-number-you-know",
   "order": 1,
   "advice": "Hang up and call back on a number you already have",
-  "answer": "When a call, voice note or message asks for money or details, end it and contact the person or organisation yourself, using a number you already had or one printed on their card or official website. A scammer can copy a voice, a caller ID or a logo. They can't answer a call you place to the real number.",
+  "answer": "When a call, voice note or message asks for money or details, end it and contact the person or organisation using a number you know is real. If the landline they rang is your only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes. A familiar voice or caller ID doesn't prove who is calling.",
   "label": "expert",
   "labelNote": "Official fraud guidance from police and banks agrees on this step. We found no trial that measures how many losses it prevents.",
   "evidence": [
@@ -22,8 +22,8 @@
     }
   ],
   "unknowns": [
-    "No published trial measures how often a callback stops a loss.",
-    "A callback doesn't help if the number you call was supplied by the scammer, which is why it must be one you already had."
+    "We found no published trial measuring how often a callback prevents a financial loss.",
+    "A callback doesn't help if the number came from the caller. Use one you already have, or find it yourself on the official website, a statement or the back of your card."
   ],
   "usedIn": [
     "/guides/hi-mum-texts",

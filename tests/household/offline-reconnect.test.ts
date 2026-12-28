@@ -71,8 +71,16 @@ it("keeps saving after the offline record would have ended", async () => {
   // The offline window starts again from this check.
   expect(record()).toMatchObject({ owner: "a", issued: asked, expires: asked + 7 * DAY });
   expect(reload).not.toHaveBeenCalled();
+  // The new check's own hour. A kept sign-in then renews again; once it can't, the page carries on under the offline
+  // window, because the device lock has just been passed, and nothing typed is lost to a reload (Q12 J01-8).
   await vi.advanceTimersByTimeAsync(40 * MINUTE);
-  expect(reload).toHaveBeenCalledTimes(1); // The new check's own hour.
+  expect(reload).not.toHaveBeenCalled();
+  phone.onLine = false;
+  await vi.advanceTimersByTimeAsync(60 * MINUTE);
+  expect(reload).not.toHaveBeenCalled();
+  expect(currentAccount()).toMatchObject({ owner: "a", backup: "" });
+  await vi.advanceTimersByTimeAsync(7 * DAY);
+  expect(reload).toHaveBeenCalled();
 });
 
 it.each([["after the page noticed", true], ["before the page noticed", false]])("downloads and restores a backup %s", async (_, noticed) => {
@@ -116,7 +124,8 @@ it.each([["Sign out", beginSignOut], ["Sign out everywhere", beginSignOutEverywh
 
 it("keeps no record while another tab is signing out everywhere", async () => {
   await openedOffline();
-  window.localStorage.setItem(PENDING_KEY, String(Date.now()));
+  const press = "a".repeat(32);
+  window.localStorage.setItem(PENDING_KEY + press, JSON.stringify({ type: "everywhere", adult: "a", press, expires: Date.now() + 1000 }));
   await reconnect();
   expect(record()).toBeNull();
 });

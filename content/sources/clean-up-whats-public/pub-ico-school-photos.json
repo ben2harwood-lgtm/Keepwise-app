@@ -1,0 +1,28 @@
+{
+  "id": "pub-ico-school-photos",
+  "version": 1,
+  "status": "draft",
+  "url": "https://ico.org.uk/for-the-public/schools/photos/",
+  "supportingSection": "Photos taken by schools and by other parents; asking the account owner first.",
+  "claims": [
+    "clean-up-whats-public"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "fde0c06c10cddf42b4844d12abbad228e1e07b2d558faab294cefab66f397e7d",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

@@ -3,7 +3,9 @@ import React, { useRef, useState } from "react";
 import { AGE_BANDS, AGE_BAND_LABELS, AI_TOOLS, APP_LABELS, DEVICES, keys, type DeviceId } from "../../lib/household/catalogue";
 import { firstMap, firstSuggestion, toggleIn, type FirstConcern, type FirstPerson, type HouseholdMap } from "../../lib/household/state";
 import { servedPath } from "../../lib/release";
+import { rememberConcern } from "../../lib/household/today";
 import { Chips } from "./parts";
+import type { Saving } from "../../lib/member/saving";
 import styles from "./household.module.css";
 
 const QUESTIONS = ["Person", "Concern", "Devices"] as const;
@@ -11,7 +13,7 @@ const CONCERNS = { scams: "Scam calls and messages", apps: "Apps and games", ai:
 type Answers = { devices: DeviceId[]; confirmed: ReturnType<typeof firstSuggestion> };
 const empty: Answers = { devices: [], confirmed: null };
 
-export function FirstRun({ today, onDone }: { today: string; onDone: (map: HouseholdMap) => void }) {
+export function FirstRun({ today, onDone }: { today: string; onDone: (map: HouseholdMap) => Saving | void }) {
   const [step, setStep] = useState(0);
   const [who, setWho] = useState<FirstPerson>("you");
   const [concern, setConcern] = useState<FirstConcern>("scams");
@@ -62,7 +64,15 @@ export function FirstRun({ today, onDone }: { today: string; onDone: (map: House
     {step > 0 && <div className={styles.actions}>
       <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => go(step - 1)}>Back</button>
       {step === 2 && <button type="button" className={`button button-primary ${styles.button}`}
-        onClick={() => onDone(firstMap(who, answers.devices, answers.confirmed, today))}>Draw my household map</button>}
+        onClick={() => {
+          const map = firstMap(who, answers.devices, answers.confirmed, today);
+          // The concern leads the first step in this tab only. It is never saved (lib/household/today.ts), and only
+          // remembered once the map is saved, so a failed save leaves nothing behind for another map (Astra B05 J05-21).
+          const saving = onDone(map);
+          rememberConcern(saving === false ? null : concern, map.people.at(-1)!.id, map);
+          // Still waiting its turn: remembered before the map shows, and forgotten if the save fails.
+          if (saving instanceof Promise) void saving.then((saved) => { if (!saved) rememberConcern(null); });
+        }}>Draw my household map</button>}
     </div>}
   </section>;
 }

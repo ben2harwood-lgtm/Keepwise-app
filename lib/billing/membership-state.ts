@@ -1,10 +1,11 @@
 /** Display only. Library access still requires the verified window in lib/access.ts. */
+import { claimSignedOff } from "../trust/claims";
 import { ownEndsAt, type AccessUser } from "../access";
 import { accessOpen, endDateWords, renewalOpen } from "../membership";
 import { expectedPence, gbpPence, plans } from "../pricing";
 import type { AccountPurchase } from "./account";
 import { paymentPeriod, ukDay, type MemberPayment, type MemberSubscription } from "./membership-account";
-import { cancelEnds, commercialRefundEnds } from "./subscription";
+import { cancelEnds, commercialRefundEnds, RENEWAL_GRACE_DAYS } from "./subscription";
 
 const cancel = { value: "cancel", label: "Cancel renewal" } as const;
 const resume = { value: "resume", label: "Keep my membership" } as const;
@@ -17,8 +18,11 @@ export type MembershipState = { message: string } & (
   | { kind: "active"; source: "automatic"; control: typeof cancel; amount: string | null; date: string }
   | { kind: "active" | "expired"; source: "manual"; control: null; canRenew: boolean }
   | { kind: "active" | "expired"; source: "covered"; control: null }
+  /** Paid through Apple, which alone can renew, cancel or refund it (lib/billing/apple/standing.ts). */
+  | { kind: "active"; source: "apple"; control: null }
+  | { kind: "ended"; source: "apple"; control: null; endedAt: string | null }
   | { kind: "cancelling"; source: "automatic"; control: typeof resume }
-  | { kind: "past_due"; source: "automatic"; control: Control }
+  | { kind: "past_due"; source: "automatic"; control: Control | null; paused?: true }
   | { kind: "ended"; source: "automatic"; control: null; endedAt: string | null }
   | { kind: "expired"; source: "automatic"; control: Control | null }
   | { kind: "refunded"; source: "automatic" | "manual"; control: null }
@@ -37,6 +41,11 @@ export const membershipMessages = {
   waiting: "Payment received. Your membership is waiting for confirmation.",
   ended: "Your membership has ended.",
   past_due: "Your renewal payment failed.",
+  paused: "Your membership is paused because a payment is outstanding. You can still end your subscription.",
+  stopped: "Your membership is paused. You can still end your subscription.",
+  collecting: "Your renewal payment is being taken.",
+  collectingOpen: "Your membership stays open while we wait for it.",
+  unconfirmed: "We have not been able to confirm your renewal payment, so this membership is paused. It opens again when the payment goes through.",
 };
 const { waiting, ended } = membershipMessages;
 
@@ -54,7 +63,7 @@ export function refundMessage(payment: MemberPayment | string) {
   if (typeof payment !== "string" && payment.refunded) return null;
   const until = typeof payment === "string" ? commercialRefundEnds(new Date(payment)) : cancelEnds(paymentPeriod(payment));
   const pending = typeof payment !== "string" && !payment.cancelInfoAt;
-  return `Refund deadline: ${refundDeadline(until)}.${pending ? " This date applies if you never receive or save the cancellation information. Check your account again once you have it." : ""}`;
+  return `Refund deadline: ${refundDeadline(until)}.${pending ? " We have no record yet that you have your cancellation details. Once you have them, check your account again, as this date can change." : ""}`;
 }
 
 function renewalAmount(sub: MemberSubscription): string | null {
@@ -82,6 +91,17 @@ function renewalAmount(sub: MemberSubscription): string | null {
   return consistent ? gbpPence(full) : null;
 }
 
+const paidThroughAppleNow = (adult: AccessUser, now: number) => {
+  const end = ownEndsAt(adult);
+  return adult.viaApple === true && end !== null && accessOpen(end, now);
+};
+
+/** The subscription that says where this adult's own membership stands. A web one that is over says nothing once they pay through
+ * Apple: their membership has not ended. The account page still shows the old one, as history. */
+export function subscriptionThatCounts(adult: AccessUser, sub: MemberSubscription | null, facts: Facts = {}): MemberSubscription | null {
+  return sub && paidThroughAppleNow(adult, facts.now ?? Date.now()) && ["ended", "refunded"].includes(membershipState(adult, sub, { ...facts, own: true }).kind) ? null : sub;
+}
+
 /** The session window opens only after confirmation (email or saved copy) and the required start request.
  * A paid invoice without that window must never be treated as either unpaid or already open. */
 export function membershipState(adult: AccessUser, sub: MemberSubscription | null, facts: Facts = {}): MembershipState {
@@ -100,11 +120,13 @@ export function membershipState(adult: AccessUser, sub: MemberSubscription | nul
   const purchase = facts.purchase;
   const end = ownEndsAt(adult);
   if (!sub) {
+    if (paidThroughAppleNow(adult, now)) return { kind: "active", source: "apple", control: null, message: `Your library access runs until ${endDateWords(end!)}.` };
     if (purchase?.refunded) return { kind: "refunded", source: "manual", control: null, message: ended };
     if (!adult.hasPaidPurchase) return purchase?.paid_at
       ? { kind: "waiting", source: "manual", control: null, message: waiting }
       : { kind: "unpaid", source: "none", control: null, message: "" };
     const open = accessOpen(end, now);
+    if (adult.viaApple && end) return { kind: "ended", source: "apple", control: null, endedAt: end, message: `Your membership has ended (${ukDay(end)}).` };
     const message = end == null ? "Your library access has no set end date."
       : !(Date.parse(end) > 0) ? "We could not confirm the end date for your library access."
       : open ? `Your library access runs until ${endDateWords(end)}.` : `Your library access ended on ${endDateWords(end)}.`;
@@ -129,9 +151,21 @@ export function membershipState(adult: AccessUser, sub: MemberSubscription | nul
   // Other refunds end the subscription, even before the cancellation webhook arrives.
   if (intent?.refunded || sub.payments.some(p => p.refunded)) return {
     kind: "refunded", source: "automatic", control: null, message: ended };
+  // Stripe has stopped asking for the payment but the subscription is still there. It is closed, not over, and can be ended.
+  // "paused" can follow a trial with no card on file. It proves no failed payment and no debt, so it never says so.
+  if (!facts.endedNow && !sub.endedAt && sub.status === "paused") return {
+    kind: "past_due", source: "automatic", control: null, paused: true,
+    message: claimSignedOff("CLM-400-192") ? membershipMessages.stopped : "" };
+  if (!facts.endedNow && !sub.endedAt && sub.status === "unpaid") return {
+    kind: "past_due", source: "automatic", control: null,
+    message: claimSignedOff("CLM-400-103") ? membershipMessages.paused : membershipMessages.past_due };
   if (facts.endedNow || sub.endedAt || !["active", "trialing", "past_due", "incomplete"].includes(sub.status)) return {
     kind: "ended", source: "automatic", control: null, endedAt: sub.endedAt,
     message: sub.endedAt ? `Your membership has ended (${ukDay(sub.endedAt)}).` : ended };
+  // An earlier membership's window can still be the latest one on record. It ended before this one began, so it says
+  // nothing about whether this one has been confirmed.
+  const ownEnd = ownEndsAt(adult);
+  const confirmed = adult.hasPaidPurchase && (ownEnd === null || !(Date.parse(ownEnd) <= Date.parse(sub.accessStarts)));
   const control = sub.cancelAtPeriodEnd ? resume : cancel;
   // Only verified paid invoices set the renewal window. The adult's own window can come from an
   // earlier purchase or a gift, and the subscription's own window can advance before an invoice is paid.
@@ -153,11 +187,20 @@ export function membershipState(adult: AccessUser, sub: MemberSubscription | nul
     const guidance = sub.cancelAtPeriodEnd
       ? "You have stopped future renewals."
       : "“Cancel renewal” stops future renewals at the end of the billing period.";
+    // Stripe takes the payment some time after the new period starts. Access stays open meanwhile (kws_renewal_grace.sql).
+    // A renewal stopped before it was due has no new period. One stopped afterwards is still being taken.
+    if (live && (!sub.cancelAtPeriodEnd || Date.parse(sub.currentPeriodEnd) > Date.parse(periodEnd))) {
+      // Never confirmed, so never open: the confirmation comes first.
+      if (!confirmed) return { kind: "waiting", source: "automatic", control, message: waiting };
+      const collecting = now < Date.parse(periodEnd) + RENEWAL_GRACE_DAYS * 86_400_000;
+      const open = accessOpen(ownEndsAt(adult), now) ? ` ${membershipMessages.collectingOpen}` : "";
+      return { kind: "expired", source: "automatic", control, message: `Your last paid period ended on ${ukDay(periodEnd)}. ${collecting ? membershipMessages.collecting + open : membershipMessages.unconfirmed} ${guidance} We may still take a payment already due or in progress.` };
+    }
     return { kind: "expired", source: "automatic", control: live ? control : null,
       message: live ? `${base} ${guidance} We may still take a payment already due or in progress.` : base };
   }
   const future = Date.parse(sub.accessStarts) > now;
-  if (!adult.hasPaidPurchase || future) return {
+  if (!confirmed || future) return {
     kind: "waiting", source: "automatic", control: sub.status === "incomplete" ? null : control,
     message: future ? `Your membership opens on ${ukDay(sub.accessStarts)}.` : waiting };
   const date = ukDay(periodEnd);
@@ -176,7 +219,7 @@ export function renewalMarker(state: MembershipState) {
   if (state.kind === "refunded") return "ended";
   if (state.kind === "cancelling") return "ends";
   if (state.kind !== "active") return state.kind;
-  return state.source === "automatic" ? "renews" : state.source === "manual" ? "one-off" : "covered";
+  return state.source === "automatic" ? "renews" : state.source === "manual" ? "one-off" : state.source;
 }
 
 /** A recorded invoice has a positive amount, a payment date and a real period end. */
@@ -213,7 +256,7 @@ export function receiptMembership(adult: AccessUser, purchase: AccountPurchase, 
     plan: mine?.checkoutPlan ?? mine?.plan,
     amountPence: first?.amountPence ?? purchase.amount_pence,
     paidAt: first?.paidAt ?? purchase.paid_at!,
-    paidThrough: first?.periodEnd ?? (mine || sub === undefined || !purchase.paid_at ? null : purchase.period_end),
+    paidThrough: first?.periodEnd ?? (mine || purchase.plan || sub === undefined || !purchase.paid_at ? null : purchase.period_end),
     refunded: purchase.refunded || first?.refunded === true,
     refund: purchase.refunded ? null : first ? refundMessage(first)
       : sub === null && purchase.paid_at ? refundMessage(purchase.paid_at) : null,

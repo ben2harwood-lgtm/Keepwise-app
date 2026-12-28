@@ -5,6 +5,8 @@ import { AGE_BANDS, byType } from "@/lib/content";
 import { canAccessLibrary } from "@/lib/guard";
 import { getCurrentUser } from "@/lib/access";
 import { renewalNotice } from "@/components/RenewalNotice";
+import { AdultPage } from "@/components/household/AdultPage";
+import { adultTag } from "@/lib/household/adult-tag";
 import { LibraryLocked } from "@/components/LibraryLocked";
 import { getPlatformCatalogue } from "@/lib/catalogue";
 import { PlatformExplorer } from "@/components/PlatformExplorer";
@@ -13,11 +15,18 @@ import { refundablePurchase } from "@/lib/billing/refund";
 import styles from "./dashboard.module.css";
 import { FamilyAgreementScreen } from "@/components/FamilyAgreementBuilder";
 import { HouseholdGlance } from "@/components/household/HouseholdGlance";
+import { StorageNotice } from "@/components/household/StorageNotice";
+import { markPlanKept } from "@/lib/household/plan-kept";
 import { getMemberSchema } from "@/lib/member/content";
 import { approved } from "@/lib/household/copy";
+import { DESIGN_CHANGES } from "@/lib/household/design-changes";
 import { servedPath } from "@/lib/release";
 import { MEMBER_AREAS } from "@/lib/member/areas";
+import { FamilyChangesGlance } from "@/components/changes/FamilyChanges";
+import { familyChanges } from "@/lib/changes/published";
 import { childCardShown } from "@/lib/household/kids";
+import { loadSearchIndex } from "@/features/library-search/index-source";
+import { getCapabilities } from "@/features/_shell";
 
 export const metadata: Metadata = { title: "Guidance library" };
 
@@ -149,9 +158,12 @@ const AREA_ICONS: Record<string, ReactNode> = {
 
 async function MemberHome() {
   const user = await getCurrentUser();
-  const notice = await renewalNotice(user);
+  // The dashboard links to the account beside its title, so the notice never repeats that link underneath.
+  const notice = await renewalNotice(user, { accountLinked: !!servedPath("/account") });
   const refund = await refundablePurchase(user);
-  return (
+  const changes = servedPath("/library/whats-changing") ? familyChanges() : null;
+  // The renewal and refund details are this adult's own, so the page is marked with whose it is (R73 J01-1).
+  const page = (
     <main className={`kw-backdrop ${styles.dashboard}`} data-member-home>
       <div className="container">
         <div className={styles.intro}>
@@ -161,9 +173,16 @@ async function MemberHome() {
         {notice}
         <RefundRequest purchase={refund} />
 
-        <HouseholdGlance baseSchema={getMemberSchema()} childCard={childCardShown()} />
+        <StorageNotice baseSchema={getMemberSchema()} markKept={markPlanKept} />
+        {/* With the menu open and Ben's yes to eveningBesideTimes (lib/household/design-changes.ts), the calmer-evening
+            links sit beside Our phone times, and the list of links at the foot of the page goes: the menu holds them.
+            Otherwise the page is exactly as approved on 20 December. */}
+        <HouseholdGlance baseSchema={getMemberSchema()} childCard={childCardShown()}
+          updates={changes && changes.length > 0 && <FamilyChangesGlance changes={changes} baseSchema={getMemberSchema()} sharingEnabled />}
+          search={approved("search") ? loadSearchIndex(getCapabilities(false)) : undefined}
+          evening={eveningMoved() ? <EveningLinks /> : undefined} />
 
-        <EveningJourneys />
+        {!eveningMoved() && <EveningJourneys />}
 
         {approved("directory") ? <section aria-labelledby="everything-heading" className={styles.areas}>
           <h2 id="everything-heading" className={styles.areasTitle}>Family tools and guides</h2>
@@ -183,7 +202,7 @@ async function MemberHome() {
               </article>;
             })}
           </div>
-        </section> : <div className={styles.featured}>
+        </section> : !eveningMoved() && <div className={styles.featured}>
           {[
             ["/plan", "Your plan"], ["/library/first-phone", "Set-up steps"],
             ["/library/first-phone/pack", "Your printable pack"], ["/library/tools", "Browse household tools"],
@@ -195,6 +214,7 @@ async function MemberHome() {
       </div>
     </main>
   );
+  return user ? <AdultPage owner={adultTag(user.id)}>{page}</AdultPage> : page;
 }
 
 function LibrarySection({
@@ -238,13 +258,23 @@ function LibrarySection({
   );
 }
 
+/**
+ * The menu's change to Today's foot (menu group open and design switch eveningBesideTimes on). Before it opens, the menu
+ * needs four foot links it lacks: your plan, set-up steps, printable pack, household tools (EVENING_FOOT_LINKS_NOT_IN_MENU).
+ */
+const eveningMoved = () => approved("menu") && DESIGN_CHANGES.eveningBesideTimes;
+
+function EveningLinks() {
+  return <ul>
+    <li><Link prefetch={false} href="/library?agreement=shorts">Shorts swallows the evening</Link></li>
+    <li><Link prefetch={false} href="/library?agreement=bedtime">The class chat wakes them, but the phone is essential</Link></li>
+  </ul>;
+}
+
 function EveningJourneys() {
   return <section className={`kw-glass ${styles.action} ${styles.evening}`} aria-labelledby="evening-heading">
     <h2 id="evening-heading">Make room for a calmer evening</h2>
     <p>Keep an activity you value, try one change for seven days and review it together.</p>
-    <ul>
-      <li><Link prefetch={false} href="/library?agreement=shorts">Shorts swallows the evening</Link></li>
-      <li><Link prefetch={false} href="/library?agreement=bedtime">The class chat wakes them, but the phone is essential</Link></li>
-    </ul>
+    <EveningLinks />
   </section>;
 }

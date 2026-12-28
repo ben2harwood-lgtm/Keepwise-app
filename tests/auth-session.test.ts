@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
 import { GET as callback } from "../app/auth/callback/route";
@@ -9,10 +10,14 @@ import {
   ensureAdultIdentity, getAuthClient, resolveAdultSession, verifyProviderIdentity,
   type IdentityStore, type SessionIo,
 } from "../lib/auth/session";
-import { appOrigin, cookieOptions, EMAIL_COOKIE, FLOW_COOKIE, safeReturnPath, SESSION_COOKIE, tokenExpiry } from "../lib/auth/policy";
+import { appOrigin, cookieOptions, EMAIL_COOKIE, FLOW_COOKIE, isTemporaryEmailFailure, isTemporarySessionFailure, safeReturnPath, tokenExpiry } from "../lib/auth/policy";
+import { cookiesOf, setBy } from "./helpers/sign-in-cookies";
+const HERE = cookiesOf("adult");
 
 const NOW = Date.parse("2026-10-31T09:00:00Z");
 const adult = { id: "app-adult", auth_subject: "provider-adult", email: "adult@example.test", is_admin: false };
+/** A database in which this adult has bought nothing. */
+const nothingBought = { from: () => ({ select: () => ({ eq: () => ({ data: [], error: null, eq: async () => ({ data: [], error: null }) }) }) }) } as unknown as SupabaseClient;
 const token = (exp = NOW / 1000 + 3600, extra = {}) =>
   `header.${Buffer.from(JSON.stringify({ exp, ...extra })).toString("base64url")}.untrusted-signature`;
 function io(): SessionIo {
@@ -106,8 +111,8 @@ describe("scoped provider logout", () => {
     }));
     vi.stubGlobal("fetch", fetchProvider);
     let completed = false;
-    const responsePromise = signOut(new NextRequest(`${origin}/auth/sign-out`, { method: "POST", headers: {
-      origin, cookie: `${SESSION_COOKIE}=${browserToken}`,
+    const responsePromise = signOut(new NextRequest(`${origin}/auth/sign-out`, { method: "POST", body: `owner=${HERE.id}`, headers: {
+      origin, cookie: `${HERE.current}; ${HERE.session}=${browserToken}; ${FLOW_COOKIE}=made-up; ${EMAIL_COOKIE}=made-up`, "content-type": "application/x-www-form-urlencoded",
     } })).then((response) => { completed = true; return response; });
     try {
       await vi.advanceTimersByTimeAsync(2000);
@@ -120,7 +125,7 @@ describe("scoped provider logout", () => {
       expect(options?.signal?.aborted).toBe(true);
       const response = await responsePromise;
       expect(response.status).toBe(303);
-      for (const name of [SESSION_COOKIE, FLOW_COOKIE, EMAIL_COOKIE]) expect(response.cookies.get(name)?.maxAge).toBe(0);
+      for (const name of [HERE.session, FLOW_COOKIE, EMAIL_COOKIE]) expect(response.cookies.get(name)?.maxAge).toBe(0);
     } finally {
       releaseProvider();
       await responsePromise;
@@ -192,19 +197,75 @@ describe("verified adult session", () => {
     vi.mocked(other.accessRows).mockRejectedValue(new Error("private DB details"));
     expect(await resolveAdultSession(token(), other, NOW)).toEqual({ status: "unavailable", user: null });
   });
+  it("calls only a refusal an invalid session: a redirect, limit or fault is an outage", async () => {
+    const client = (status: number, code?: string) => ({ auth: { getUser: async () => ({ data: { user: null }, error: { status, code } }) } }) as unknown as SupabaseClient;
+    for (const [status, code] of [[401, "bad_jwt"], [403, "bad_jwt"], [403, "session_not_found"], [404, "user_not_found"]] as const) {
+      expect(await verifyProviderIdentity(client(status, code), token())).toBeNull();
+    }
+    for (const status of [302, 408, 429, 503]) await expect(verifyProviderIdentity(client(status), token())).rejects.toThrow("auth_unavailable");
+    for (const error of [{}, ...[0, 302, 408, 429, 500, 503].map(status => ({ status }))]) {
+      expect(isTemporaryEmailFailure(error)).toBe(true); expect(isTemporarySessionFailure(error)).toBe(true);
+    }
+    for (const [status, code] of [[400, "otp_expired"], [403, "otp_expired"], [422, "otp_expired"], [403, "user_banned"]] as const) {
+      expect(isTemporaryEmailFailure({ status, code })).toBe(false);
+    }
+    // About our key or an existing sign-in, never about the emailed code, and the other way round (R69 J01-2).
+    for (const code of ["bad_jwt", "session_not_found", "session_expired"]) {
+      expect(isTemporaryEmailFailure({ status: 403, code }), code).toBe(true);
+      expect(isTemporarySessionFailure({ status: 403, code }), code).toBe(false);
+    }
+    expect(isTemporaryEmailFailure({ name: "AuthSessionMissingError", status: 400 })).toBe(true);
+    expect(isTemporarySessionFailure({ name: "AuthSessionMissingError", status: 400 })).toBe(false);
+    expect(isTemporarySessionFailure({ status: 403, code: "otp_expired" })).toBe(true);
+  });
+  it("treats a 4xx that names no refusal of the credential as an outage (A02 J01-8, A07 J21-1)", async () => {
+    const client = (error: object) => ({ auth: { getUser: async () => ({ data: { user: null }, error }) } }) as unknown as SupabaseClient;
+    // A readable 401 about our key, a gateway's JSON 403, a timeout, and codes about something else.
+    for (const error of [{ status: 401 }, { status: 403 }, { status: 401, code: "no_authorization" }, { status: 408, code: "bad_jwt" },
+      { status: 400, code: "validation_failed" }, { status: 403, code: "" }, { status: 400, code: 400 }]) {
+      expect(isTemporaryEmailFailure(error), JSON.stringify(error)).toBe(true); expect(isTemporarySessionFailure(error), JSON.stringify(error)).toBe(true);
+      await expect(verifyProviderIdentity(client(error), token())).rejects.toThrow("auth_unavailable");
+    }
+  });
   it("requires provider-confirmed email and ignores user-supplied verification metadata", async () => {
     const getUser = vi.fn().mockResolvedValue({ data: { user: {
-      id: adult.auth_subject, email: adult.email, email_confirmed_at: null,
+      id: adult.auth_subject, email: adult.email, email_confirmed_at: null, is_anonymous: false,
       user_metadata: { email_verified: true, is_admin: true },
     } }, error: null });
     const client = { auth: { getUser } } as unknown as SupabaseClient;
     expect(await verifyProviderIdentity(client, token())).toBeNull();
     getUser.mockResolvedValue({ data: { user: {
-      id: adult.auth_subject, email: adult.email, email_confirmed_at: "2026-10-31T08:00:00Z",
+      id: adult.auth_subject, email: adult.email, email_confirmed_at: "2026-10-31T08:00:00Z", is_anonymous: false,
       user_metadata: { is_admin: true },
     } }, error: null });
     expect(await verifyProviderIdentity(client, token())).toEqual({ id: adult.auth_subject, email: adult.email });
     expect(getUser).toHaveBeenCalledWith(token());
+  });
+  it("an answer that names no user is an outage, never an ended sign-in (Astra Q11 J01-4)", async () => {
+    const says = (user: unknown) => ({ auth: { getUser: async () => ({ data: { user }, error: null }) } }) as unknown as SupabaseClient;
+    for (const user of [null, {}, [], { id: "" }, { id: adult.auth_subject }, { email: adult.email }, { id: 7, email: adult.email },
+      // Half an answer, or one whose parts aren't what they should be (roll-44 Q02 J01-4).
+      { id: adult.auth_subject, email: adult.email }, { id: adult.auth_subject, email: adult.email, email_confirmed_at: "2026-10-31T08:00:00Z" },
+      ...[true, 1, "yes"].map((email_confirmed_at) => ({ id: adult.auth_subject, email: adult.email, email_confirmed_at, is_anonymous: false })),
+      { id: adult.auth_subject, email: adult.email, email_confirmed_at: "2026-10-31T08:00:00Z", is_anonymous: false, phone: 7 }]) {
+      await expect(verifyProviderIdentity(says(user), token()), JSON.stringify(user)).rejects.toThrow("auth_unavailable");
+      const deps = { ...io(), verify: (jwt: string) => verifyProviderIdentity(says(user), jwt) };
+      expect((await resolveAdultSession(token(), deps, NOW)).status).toBe("unavailable");
+    }
+    // Whole answers about an account that may not come in are still refused.
+    const whole = { id: adult.auth_subject, email: adult.email, email_confirmed_at: "2026-10-31T08:00:00Z", is_anonymous: false, phone: "" };
+    expect(await verifyProviderIdentity(says(whole), token())).not.toBeNull();
+    for (const no of [{ email_confirmed_at: undefined }, { is_anonymous: true }, { email: "", is_anonymous: true }]) {
+      expect(await verifyProviderIdentity(says({ ...whole, ...no }), token()), JSON.stringify(no)).toBeNull();
+    }
+  });
+  it("refuses an account that has a phone, whose texted code would look like an emailed one (Astra Q11 J01-5)", async () => {
+    const says = (extra: object) => ({ auth: { getUser: async () => ({ data: { user: { id: adult.auth_subject, email: adult.email,
+      email_confirmed_at: "2026-10-31T08:00:00Z", is_anonymous: false, ...extra } }, error: null }) } }) as unknown as SupabaseClient;
+    for (const extra of [{ phone: "447700900000" }, { phone: "", phone_confirmed_at: "2026-10-31T08:59:00Z" }]) {
+      expect(await verifyProviderIdentity(says(extra), token())).toBeNull();
+    }
+    expect(readFileSync("docs/launch/HOSTED_SETUP_NOTES.md", "utf8")).toContain("Keep the Phone provider off");
   });
 });
 
@@ -234,6 +295,12 @@ describe("auth request policy", () => {
     expect(safeReturnPath("/founding")).toBe("/founding");
     expect(safeReturnPath("/founding?code=private#token")).toBe("/founding");
     expect(safeReturnPath("/founding/extra")).toBe("/library");
+    // One receipt by its reference, and nothing else after it.
+    const receipt = "/account/receipt?purchase=12345678-1234-4234-8234-123456789abc";
+    expect(safeReturnPath(receipt)).toBe(receipt);
+    for (const wrong of ["/account/receipt?purchase=other", `${receipt}&next=x`, `${receipt}#x`, `//evil.test${receipt}`, `${receipt}\n`, "/account/receipt"]) {
+      expect(safeReturnPath(wrong), wrong).toBe("/library");
+    }
   });
   it.each(["https://evil.test", "//evil.test", "/\\evil.test", "/%2f%2fevil.test", "/admin/blocks", "/auth/callback?token_hash=x",
     "/checkout/stay-current", "/plan/other", "/planning"])(
@@ -287,7 +354,7 @@ describe("KW-S2 auto-renewing membership access", () => {
     expect(user).toMatchObject({ hasPaidPurchase: false, isCurrent: true, viaHousehold: true, accessEndsAt: "2027-10-01T00:00:00.000Z" });
     expect(hasLibraryAccess(user)).toBe(true);
     const { purchaseStanding } = await import("../lib/billing/standing");
-    expect(await purchaseStanding(user, null)).toBe("none");
+    expect(await purchaseStanding(user, nothingBought)).toBe("none");
   });
   it("an open household window covers an adult whose own membership ended; an open own window always wins", async () => {
     const { hasLibraryAccess } = await import("../lib/access");
@@ -302,7 +369,7 @@ describe("KW-S2 auto-renewing membership access", () => {
     expect(hasLibraryAccess(covered)).toBe(true);
     // Their own billing standing reads their own ended membership, never the partner's later end date.
     const { purchaseStanding } = await import("../lib/billing/standing");
-    expect(await purchaseStanding(covered, null)).toBe("ended");
+    expect(await purchaseStanding(covered, nothingBought)).toBe("ended");
     const { ownEndsAt } = await import("../lib/access");
     expect(ownEndsAt(covered)).toBe("2026-10-30T00:00:00.000Z");
     // A paid membership that has not started yet (founding) while a partner's is open: still a member.
@@ -331,8 +398,16 @@ describe("KW-S2 auto-renewing membership access", () => {
   });
 });
 
-it("uses only the verified browser token's own issuance time for deletion freshness", async () => {
-  const jwt = token(undefined, { iat: NOW / 1000 - 601 });
-  expect(await resolveAdultSession(jwt, io(), NOW)).toMatchObject({ status: "authenticated", signedInAt: NOW / 1000 - 601 });
+it("never takes a token's issue time as proof of the email address (R69 J01-5)", async () => {
+  const seconds = NOW / 1000;
+  for (const claims of [{ iat: seconds }, { iat: seconds, amr: [] }, { iat: seconds, amr: [{ method: "token_refresh", timestamp: seconds }] },
+    { iat: seconds, amr: [{ method: "password", timestamp: seconds }] }]) {
+    const session = await resolveAdultSession(token(undefined, claims), io(), NOW);
+    expect(session.status).toBe("authenticated");
+    expect(session).not.toHaveProperty("signedInAt");
+  }
+  // A new code gives a new token that says so, and the same adult can then go on.
+  const jwt = token(undefined, { iat: seconds, amr: [{ method: "otp", timestamp: seconds - 5 }] });
+  expect(await resolveAdultSession(jwt, io(), NOW)).toMatchObject({ status: "authenticated", signedInAt: seconds - 5 });
   expect(await resolveAdultSession(jwt, { ...io(), verify: async () => null }, NOW)).toEqual({ status: "invalid", user: null });
 });

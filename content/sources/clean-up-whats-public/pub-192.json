@@ -1,0 +1,28 @@
+{
+  "id": "pub-192",
+  "version": 1,
+  "status": "draft",
+  "url": "https://www.192.com/c01/new-request/",
+  "supportingSection": "Removal for yourself or immediate family; confirm by email; one form for each address.",
+  "claims": [
+    "clean-up-whats-public"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "643d25fbd49c70c2a91d6f64b3ed97966afd7b804fa958766a70d768505632ef",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

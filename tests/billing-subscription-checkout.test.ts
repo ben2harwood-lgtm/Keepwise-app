@@ -37,11 +37,11 @@ function fixture() {
     parent: { type: "subscription_details", subscription_details: { subscription: "sub_new" } },
     lines: { object: "list", has_more: false, data: [subscriptionLine("price_year", 9900, seconds - 300, subscription.items.data[0].current_period_end)] },
     payments: { object: "list", has_more: false, data: [{ object: "invoice_payment", invoice: "in_first", amount_paid: 9900, currency: "gbp",
-      status: "paid", payment: { type: "payment_intent", payment_intent: "pi_first" } }] } };
+      status: "paid", get status_transitions() { return { paid_at: charge.balance_transaction.created, canceled_at: null }; }, payment: { type: "payment_intent", payment_intent: "pi_first" } }] } };
   const payment = { object: "payment_intent", id: "pi_first", livemode: false, status: "succeeded", amount: 9900, amount_received: 9900,
     currency: "gbp", latest_charge: "ch_first" };
-  const charge = { object: "charge", id: "ch_first", livemode: false, payment_intent: "pi_first", amount: 9900, amount_captured: 9900,
-    currency: "gbp", paid: true, captured: true, status: "succeeded",
+  const charge = { object: "charge", id: "ch_first", livemode: false, payment_intent: "pi_first", amount: 9900, amount_captured: 9900, amount_refunded: 0, refunded: false,
+    created: seconds - 300, currency: "gbp", paid: true, captured: true, status: "succeeded",
     balance_transaction: { object: "balance_transaction", source: "ch_first", type: "charge", amount: 9900, currency: "gbp", created: seconds - 300 } };
   const row = { id: INTENT_ID, user_id: "adult", auth_subject: "subject", tier: "system", plan: "family-year", amount_pence: 9900, currency: "GBP",
     price_id: "price_year", session_id: "cs_test_sub", payment_id: null, created_at: intent.createdAt };

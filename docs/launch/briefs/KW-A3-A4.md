@@ -31,23 +31,27 @@ One page, built in the browser from the saved choices and ticks, that prints cle
 footer or buttons; black on white; no page break inside a section). It holds, in order:
 1. **Your first-phone checklist.** Every step for the family's pairing, its tick state and date ("Marked complete by you
    on …" or an empty box), and the pairing note.
-2. **Our family agreement.** The standard child and adult lines start ticked (with tick boxes the parent can untick before
-   printing); chosen app lines start unticked (opt-in) so the agreement never assumes permission. Include signature lines
+2. **Our family agreement.** Every line starts unticked (corrected 27 December 2026), so a printout never looks agreed before it is;
+   chosen app lines are opt-in too, so the agreement never assumes permission. Include signature lines
    for the child and the adults. Use exactly these lines.
    The child's side:
-   - "If something on my phone worries or upsets me, I will tell you."
+   - "If something worries or upsets me, I can tell an adult I trust, at home or somewhere else, or call Childline free on
+     0800 1111."
    - "We check new apps together before they go on."
    - "Downloads, spending and payment links are ask-first."
-   - "If someone pressures me to keep a secret or move to a private chat, I will pause and tell you."
-   - "My phone charges outside my bedroom overnight."
+   - "If someone pressures me to keep a secret or move to a private chat, I can stop and get help from someone I trust."
+   - "We agree where my phone stays overnight, charged earlier and unplugged. I can still reach a phone if I need help."
    - One unticked line per chosen app:
      - When the app's stated minimum age is above the start of the chosen age band (e.g. minimum age 13 for `5-10` or
        `11-12`): "{App}: minimum age {minAge}. We’ll wait before deciding."
      - Otherwise: "{App}: if we agree to use it, we set it up together and look at its privacy settings together."
+     - WhatsApp, YouTube, Minecraft, Fortnite, Discord, ChatGPT and Gemini also carry their maker's condition
+       (`YOUNGER_ONLY_IF` and `ALSO` in `components/FirstPhonePack.tsx`).
    The adults' side:
-   - "You will not be in trouble for telling us about a problem, even if a rule was broken."
+   - "You can come to us, another adult you trust or Childline. You will not be in trouble for asking for help, even if a
+     rule was broken."
    - "We will explain every setting we turn on and why."
-   - "Our phones charge outside bedrooms overnight too."
+   - "We charge our own phones earlier and unplug them before bed too, where we can."
    - "We will look at this agreement again together on {re-check date}." (or provisional/undated re-check line until all
      steps are marked complete with a date)
 3. **Conversation openers.** The titles from the walkthrough's "Agree together" and "After three days" stages.

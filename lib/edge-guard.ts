@@ -15,7 +15,7 @@ export function isLimitedPath(pathname: string): boolean {
   if (!(path === "/api" || path.startsWith("/api/") || path === "/auth" || path.startsWith("/auth/"))) return false;
   // The webhook handlers verify provider signatures. Delivery batches can exceed the interactive limit.
   if (path === "/api/billing/webhook" || path.startsWith("/api/billing/webhook/")) return false;
-  if (path === "/api/notices/events") return false;
+  if (path === "/api/notices/events" || path === "/api/billing/apple/notifications") return false;
   if (path === "/api/health" || path === "/api/healthz" || path === "/api/ops/health") return false;
   return true;
 }

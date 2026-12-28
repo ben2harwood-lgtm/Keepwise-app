@@ -3,6 +3,8 @@
 import { useMemo, useState } from "react";
 import { BedtimeAgreement } from "./BedtimeAgreement";
 import styles from "./BedtimeAgreement.module.css";
+import { printPage } from "../lib/files/output";
+import { PrintLabel } from "@/components/files/PrintLabel";
 
 /**
  * Family AI Safety Agreement builder (spec §7.10 and Phase 3 tools spec).
@@ -179,7 +181,7 @@ function AIAgreement() {
   }, [checked, edits, custom]);
 
   function print() {
-    if (typeof window !== "undefined") window.print();
+    if (typeof window !== "undefined") void printPage();
   }
 
   return (
@@ -265,8 +267,8 @@ function AIAgreement() {
           >
             Add your own rule
           </button>
-          <button type="button" className="button button-primary" onClick={print}>
-            Print / save as PDF
+          <button type="button" className="button button-primary" data-kw-print onClick={print}>
+            <PrintLabel>Print / save as PDF</PrintLabel>
           </button>
         </div>
 

@@ -42,20 +42,43 @@ test("bundled text scales and reflows, with roomy footer and emergency targets",
   assert.match(css, /\.foot a, \.card p a, \.band a\s*\{[^}]*min-height: 48px;[^}]*min-width: 48px/);
 });
 
-test("the whole top instruction calls 999 and every number has a service name", () => {
-  assert.match(help, /class="band"><a href="tel:999"[^>]*>If a child is in immediate danger, call 999 now\.<\/a>/);
-  const names = { 999: "emergency services", 101: "police", "03001232040": "Report Fraud",
-    "08001111": "Childline", 85258: "Shout", 116123: "Samaritans", "08088005000": "NSPCC", 111: "NHS", "08088088000": "Lifeline" };
+// The held page has every held card and correction on: lib/safety/picture-help.ts, missing-child-help.ts and
+// help-page-lines.ts, and the warning in watched-device.ts. It isn't in the apps yet, and the four go on together, so
+// this page can't ship while any of them is still held.
+/** Read as text, because these tests run without a build step. */
+const held = /pictureHelpHeld = \(\): boolean => true;/.test(read("../lib/safety/picture-help.ts"));
+const missingHeld = /missingChildHelpHeld = \(\): boolean => true;/.test(read("../lib/safety/missing-child-help.ts"));
+const linesHeld = /helpPageLinesHeld = \(\): boolean => true;/.test(read("../lib/safety/help-page-lines.ts"));
+const warningHeld = /watchedDeviceHeld = \(\): boolean => true;/.test(read("../lib/safety/watched-device.ts"));
+test("the held cards, corrections and warning go on together", () => assert.ok([missingHeld, linesHeld, warningHeld].every((one) => one === held)));
+test("the page in the apps has the warning only once it is off hold", () =>
+  assert.equal(read("www/emergency.html").includes("Someone who checks this device"), !warningHeld));
+/** The rebuilt page is made by scripts/build-offline-emergency.mjs, from the website's words. */
+const isRebuilt = (help) => help.includes("scripts/build-offline-emergency.mjs");
+test("the rebuilt page is in the apps only once it is off hold", () =>
+  assert.equal(isRebuilt(read("www/emergency.html")), !/helpPagesHeld = \(\): boolean => true;/.test(read("../lib/safety/help-pages-held.ts"))));
+for (const [name, help] of [["in the apps", read("www/emergency.html")], ["held", read("held/emergency.html")]])
+test(`the whole top instruction calls 999 and every number has a service name (${name})`, () => {
+  const rebuilt = isRebuilt(help);
+  assert.match(help, rebuilt ? /class="band"><a href="tel:999"[^>]*>Call 999 now if anyone is in immediate danger, [^<]+ or has just happened\.<\/a>/
+    : /class="band"><a href="tel:999"[^>]*>If a child is in immediate danger, call 999 now\.<\/a>/);
+  const names = { 999: "emergency services", 101: "police", "03001232040": "Report Fraud", "03004260101": "Police Scotland",
+    "02890650222": "police in Northern Ireland", "08001979995": "Regional Emergency Social Work Service", "08001111": "Childline", 85258: "Shout", 116123: "Samaritans", "08088005000": "NSPCC", 111: "NHS", "08088088000": "Lifeline",
+    "08082000247": "National Domestic Abuse", "08081689111": "Victim Support", "08000271234": "Scottish domestic abuse", "08088010800": "Welsh domestic abuse", "08088021414": "Northern Ireland domestic abuse", "03456000459": "Revenge Porn Helpline", "02070080151": "Forced Marriage Unit", "02070085000": "Forced Marriage Unit" };
   const contact = /<a href="(?:tel|sms):(\d+)[^"]*"([^>]*)>([^<]+)<\/a>/g;
   // Count each service once per incident, then check every action including both renewed calls.
-  const links = help.split('<section class="card">').flatMap(section =>
+  const links = help.split(/<section class="card"[^>]*>/).flatMap(section =>
     [...new Set([...section.matchAll(contact)].map(match => match[1]))]);
-  assert.equal(links.length, 16);
   const actions = [...help.matchAll(contact)];
-  assert.deepEqual(actions.map(match => match[1]), [
-    "999", "999", "999", "101", "999", "101", "03001232040", "101",
-    "999", "999", "111", "08088088000", "08001111", "85258", "116123", "999", "101", "08088005000",
-  ]);
+  // The rebuilt page is compared with the website word for word in tests/safety/help-pages.test.tsx.
+  if (!rebuilt) {
+    assert.equal(links.length, 19);
+    assert.deepEqual(actions.map(match => match[1]), [
+      "999", "999", "999", "999", "116123", "101", "08001111", "03456000459",
+      "999", "101", "03001232040", "101",
+      "999", "999", "111", "08088088000", "08001111", "85258", "116123", "999", "101", "08088005000",
+    ]);
+  }
   for (const [,number,attrs,visible] of actions) {
     const label = attrs.match(/aria-label="([^"]+)"/)?.[1] || "";
     assert.equal(visible.replace(/\D/g, ""), number);

@@ -1,16 +1,19 @@
-import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
 import { renderToStaticMarkup } from "react-dom/server";
 import Page from "../app/account/delete/page";
 import { POST } from "../app/auth/delete-account/route";
 import { serve as middleware } from "../middleware";
+import { adultTag } from "../lib/household/adult-tag";
 import { freshForDeletion } from "../lib/account-erasure";
 
-const mocks = vi.hoisted(() => ({ db: vi.fn(), cancel: vi.fn(), session: vi.fn() }));
+const mocks = vi.hoisted(() => ({ db: vi.fn(), cancel: vi.fn(), process: vi.fn(), send: vi.fn(), session: vi.fn(), approved: new Set<string>() }));
+vi.mock("../lib/trust/claims", async (original) => { const real = await original<typeof import("../lib/trust/claims")>(); return { ...real, claimSignedOff: (id: string) => mocks.approved.has(id) || real.claimSignedOff(id) }; });
+vi.mock("../lib/notices/quick-send", () => ({ sendAcknowledgement: mocks.send }));
 vi.mock("../lib/auth/session", () => ({ authConfigured: () => true, getAdultSession: mocks.session }));
 vi.mock("../lib/db", () => ({ getDb: mocks.db }));
-vi.mock("../lib/notices/acknowledgement", () => ({ requestCancellation: mocks.cancel }));
-vi.mock("next/headers", () => ({ headers: async () => new Headers(), cookies: () => ({ get: () => undefined }) }));
+vi.mock("../lib/notices/acknowledgement", () => ({ requestCancellation: mocks.cancel, processCancellation: mocks.process }));
+vi.mock("next/headers", () => ({ headers: async () => new Headers(), cookies: () => ({ get: () => undefined, getAll: () => [] }) }));
 const origin = "https://fixture.example";
 const period = "2030-06-01T23:30:00Z";
 const user = { id: "adult", hasPaidPurchase: true };
@@ -22,7 +25,7 @@ beforeEach(() => {
   vi.stubEnv("APP_URL", origin);
   vi.stubEnv("ERASURE_RECEIPT_SECRET", "r".repeat(32));
   mocks.session.mockResolvedValue({ status: "authenticated", signedInAt: Math.floor(Date.now()/1000), user });
-  mocks.cancel.mockResolvedValue(true);
+  mocks.cancel.mockResolvedValue(true); mocks.process.mockResolvedValue(true); mocks.approved.clear();
   rpc.mockResolvedValue({ data: { due: null, pending: false } });
   subs = [{ id: "own", user_id: user.id, plan: "family-year", status: "active", current_period_end: period }];
   payments = [];
@@ -32,10 +35,10 @@ beforeEach(() => {
   }) }) }) });
 });
 afterEach(() => { vi.unstubAllEnvs(); vi.clearAllMocks(); });
-const page = async () => renderToStaticMarkup(await Page({}));
+const page = async (state?: string) => renderToStaticMarkup(await Page(state ? { searchParams: Promise.resolve({ state }) } : {}));
 const submit = (confirm: string, extra = {}) => POST(new NextRequest(origin + "/auth/delete-account", {
   method: "POST", headers: { origin, "content-type": "application/x-www-form-urlencoded" },
-  body: new URLSearchParams({ confirm, ...extra }),
+  body: new URLSearchParams({ confirm, owner: adultTag(user.id), ...extra }),
 }));
 
 for (const ua of ["Safari", "KeepWiseApp/1 (ios)", "KeepWiseApp/1 (android)"]) {
@@ -130,4 +133,53 @@ it("does not show destructive controls on a stale sign-in and offers email reaut
   const signIn = renderToStaticMarkup(await SignIn({ searchParams: Promise.resolve({ next: "/account/delete" }) }));
   expect(signIn).toContain('action="/auth/request"');
   expect(signIn).toContain('name="next" value="/account/delete"');
+});
+
+it("changes nothing for an adult the page was not made for (R73 J01-2)", async () => {
+  for (const [confirm, extra] of [["delete", {}], ["queue", { period }], ["delete-now", { period }], ["end-now", {}], ["unqueue", {}]] as const) {
+    for (const owner of [adultTag("someone-else"), ""]) expect((await submit(confirm, { ...extra, owner })).headers.get("location")).toBe(origin + "/account/delete?state=confirm");
+  }
+  expect(rpc).not.toHaveBeenCalled(); expect(mocks.cancel).not.toHaveBeenCalled();
+  expect(await page()).toContain(`name="owner" value="${adultTag(user.id)}"`);
+});
+
+describe("deleting now, beside deleting at the end (Astra roll-46 Q04 J01-1)", () => {
+  const approve = () => ["CLM-400-120", "CLM-400-123"].forEach(id => mocks.approved.add(id));
+  it("shows nothing new until both lines are approved", async () => {
+    for (const id of ["CLM-400-120", "CLM-400-123"]) { mocks.approved.clear(); mocks.approved.add(id); expect(await page()).not.toContain("delete-now"); }
+  });
+  it("offers both, says what is lost, and still offers it after a deletion was scheduled", async () => {
+    approve(); const html = await page();
+    expect(html).toContain("Delete my account when my membership ends on 2 June 2030"); expect(html).toContain('value="delete-now"');
+    expect(html).toContain("for you and for anyone else it covers"); expect(html).not.toMatch(/£|data-kw-buy|checkout\/system/);
+    rpc.mockResolvedValueOnce({ data: { due: period, pending: false } }); const queued = await page();
+    expect(queued).toContain("Cancel scheduled deletion"); expect(queued).toContain('value="delete-now"');
+    subs[0].status = "past_due"; expect(await page()).not.toContain('value="delete-now"');
+  });
+  it("stores both halves, sends the record and asks Stripe, and a Stripe fault leaves them stored", async () => {
+    const row = { key: "k1", notified_at: "2027-01-10T10:00:00Z" };
+    for (const answer of [() => mocks.process.mockResolvedValueOnce(true), () => mocks.process.mockRejectedValueOnce(new Error("stripe"))]) {
+      answer(); rpc.mockResolvedValueOnce({ data: [row] });
+      expect((await submit("delete-now", { period })).headers.get("location")).toContain("state=ending");
+    }
+    expect(rpc).toHaveBeenCalledWith("kwe_delete_now", expect.objectContaining({ adult: "adult", sub: "own", period_end: period }));
+    expect(mocks.send).toHaveBeenCalledWith(expect.anything(), "k1");
+    expect(mocks.process).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ id: "own" }), { action: "end-now", invoice_id: null, ...row }, "recovery");
+  });
+  it("does nothing for a stale page, a missing period or a refusal", async () => {
+    expect((await submit("delete-now", { period: "2031-01-01" })).headers.get("location")).toContain("state=membership");
+    expect((await submit("delete-now")).headers.get("location")).toContain("state=confirm"); expect(rpc).not.toHaveBeenCalled();
+    rpc.mockResolvedValueOnce({ data: null, error: { message: "membership_changed" } });
+    expect((await submit("delete-now", { period })).headers.get("location")).toContain("state=held"); expect(mocks.process).not.toHaveBeenCalled();
+  });
+  it("says Apple goes on charging only when we sell through Apple and the line is approved", async () => {
+    const link = "https://apps.apple.com/account/subscriptions"; mocks.approved.add("CLM-400-121"); expect(await page()).not.toContain(link);
+    vi.stubEnv("KEEPWISE_APPLE_IAP", "1"); expect(await page()).toContain(link); mocks.approved.clear(); expect(await page()).not.toContain(link);
+  });
+});
+it("says a cancellation is being finished only from a stored record, never from the address (Astra roll-46 Q04 J01-2)", async () => {
+  subs[0].status = "past_due";
+  const typed = await page("ending"); expect(typed).toContain("End my membership now and continue"); expect(typed).not.toContain("finishing your cancellation");
+  rpc.mockResolvedValueOnce({ data: { due: null, pending: false, ending: true } });
+  const stored = await page(); expect(stored).toContain("finishing your cancellation"); expect(stored).not.toContain("End my membership now and continue");
 });

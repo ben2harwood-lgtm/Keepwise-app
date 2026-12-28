@@ -1,0 +1,28 @@
+{
+  "id": "mon-google-faq",
+  "version": 1,
+  "status": "draft",
+  "url": "https://families.google/intl/en_uk/familylink/faq/",
+  "supportingSection": "What doesn't apply when a child uses an iPhone or a web browser.",
+  "claims": [
+    "monitoring-apps"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "5edca34a946c7c281046a73c50f7a9cd225db7dc13608d703633e973d77942f2",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

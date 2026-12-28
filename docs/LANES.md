@@ -74,6 +74,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 
 | PR / branch | Lane | Builder | Tier | What |
 | --- | --- | --- | --- | --- |
+| `claude/course-cross-cutting-s0x` (PR 334) | Team 8 Content | Codex | 2 | Round 1 repair. Start Together at the recap and give adults the contact scenes in all ten scripts. Separate review and Ben’s wording sign-off pending. |
 | `claude/track-15-16-k2x7` (PR 325) | Team 11 Programmes and academy | Codex | 1 | Rounds 1 and 2. Keep the payments job refusal unconditional and distinguish app checkout from direct bank transfers for ages 15–16. Wording pending Ben |
 | `claude/academy-17-18-track-k3x7` (PR 327) | Team 11 Programmes and academy | Codex (repair) | 1 | Accept both independent bank-app checks and an agreed backup recovery number in the 17–18 practice rounds and printed answer keys |
 | `claude/lessons-accounts-backup-l2x` (PR 335) | Team 11 Programmes and academy | Codex repair | 1 | Adult password and recovery lessons. Clarify where to change the password and when the spare tablet needs the lost phone. Wording pending Ben. |
@@ -83,6 +84,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 | `claude/kw-redteam-infra` (PR 330) | Team 1 Gate and release | Codex (repair) | 2 | Bound per-IP request history, test recovery after rejected retries and exempt the signed email delivery webhook |
 | `astra/kw-app-a3` | Team 13 Store apps | Codex | 2 | Device authentication for the dashboard, household plan and callback card. Independent review and device checks pending. |
 | `astra/kw-research-fix-ai` (PR 358) | Research library | Codex | 2 | Final AI research fixes. Separate family suggestions from findings and keep the Guess relative increase unscaled. Pending Ben. |
+| `astra/kw-research-fix-other` (PR 361) | Research library | Codex | 2 | Restore the Dutch study’s teacher-connectedness finding on the phones in schools card. Claims pending Ben. |
 | `claude/kw-appcards` (PR 313) | KW-APPCARDS | Codex (repair) | 2 | Keep policy numbers in source comparisons and prevent dry confirmations from writing state |
 | `astra/kw-app-a1` | Team 13 Store apps | Codex | 1 | A1 bundled glass shell, local fonts and offline visual checks. Checker and charging stay closed. |
 | `claude/edu-l3-privacy-ai-q7m3` (PR 337) | Team 11 Programmes and academy | Codex | 1 | Correct Mia’s photo retake and saved location feedback for ages 13–14. Wording pending Ben. |
@@ -136,6 +138,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 | `claude/catalogue-honesty-labels` | Team 8 Content | Astra | 1 | Match app, topic and A–Z catalogue labels and links to the routes served in each release |
 | `claude/rendered-claims-proof` | Team 8 Content / Gate and release | Astra | 2 | Check rendered public pages for unapproved claims and unregistered statistics. Second review required. |
 | `claude/member-whats-changed` | Team 8 Content | Astra | 2 | Member guide checks and corrections at `/library/whats-changed`. Off the launch list, second review required |
+| `claude/project-thread-9p7xht` | Team 8 Content / Gate and release | Codex | 2 | PR 349 repair 1. Course drafts held for Ben, editor and independent review. Remove obsolete session 7 allowances. |
 | `claude/learning-review-register` | Team 8 Content | Astra | 1 | [Learning Review register](content/course/learning-review-register.md) with all 32 recommendations, owners, dispositions and dates |
 | `claude/course-new-phone-upgrade` | Team 8 Content | Astra | 2 | Session 10 Together: help a grown-up pause before replying, check a saved contact and practise again a week later |
 | `claude/hold-child-routes-1` | Gate and release | Astra | 2 | Hold Academy and the Family AI and Trust Pact in R0 and R1, suppress closed playbook links and check rendered destinations |
@@ -146,7 +149,7 @@ Live Stripe keys, domain/DNS, publishing a page, sending email to real people, s
 | `claude/first-phone-check-promise-1` | Team 8 Content | Astra | 1 | Show what each free first-phone step can confirm and where there is no check |
 | `claude/first-phone-progress-key-1` | Team 8 Content / Team 3 Household | Astra | 2 | Separate first-phone ticks by child and platform, with migration and backup recovery |
 | `claude/project-thread-4d1yly` | Team 13 Store apps | Claude (Opus, cloud) | 2 | iPhone and Android apps: Capacitor shell, share-to-check, reminders, offline emergency page, CI builds |
-| `claude/kw-yearly-recheck` | Team 3 Household / Team 12 Notices and email | Claude | 2 | [Yearly re-check bundle](YEARLY-RECHECK.md), dark behind `KEEPWISE_YEARLY_RECHECK`: in-app card and optional opt-in email. Claims CLM-1700 to CLM-1715 pending Ben |
+| `claude/kw-yearly-recheck` | Team 3 Household / Team 12 Notices and email | Claude | 2 | [Yearly family check-in](YEARLY-RECHECK.md), closed until its lines are approved (CLM-416-001 to CLM-416-009 and CLM-437-001 to CLM-437-012). An older yearly email stays dark behind `KEEPWISE_YEARLY_RECHECK` (CLM-1710 to CLM-1715 pending Ben) |
 | this PR | Coordination | Claude | 1 | Point this file at the new repo |
 | next | S4 / build thread | Claude | 2 | R0 free-site terms and privacy (old PR 25; Codex passed; waits for Ben's wording approval) |
 | next | Styling thread | Claude | 1 | Narrow-screen clipping fixes (old PR 23) |

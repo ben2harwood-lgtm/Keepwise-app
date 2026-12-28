@@ -10,7 +10,7 @@ vi.mock("../../lib/db", () => ({ getDb: () => ({
   from: () => ({ select: () => ({ eq: async () => ({ data: [], error: null }) }) }),
   rpc: async () => ({ data: { pending: false, due: null }, error: null }),
 }) }));
-vi.mock("next/headers", () => ({ headers: async () => new Headers(), cookies: () => ({ get: () => undefined }) }));
+vi.mock("next/headers", () => ({ headers: async () => new Headers(), cookies: () => ({ get: () => undefined, getAll: () => [] }) }));
 
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -29,11 +29,10 @@ it.each([undefined, "", "help@fixture.example"])("offers sign-in and email when 
   expect(html).toContain('href="/sign-in?next=/account/delete">Sign in</a>');
   expect(safeReturnPath("/account/delete")).toBe("/account/delete");
   expect(safeReturnPath("/account/delete/extra")).toBe("/library");
-  expect(html).toContain("If you cannot sign in");
   expect(html).toContain('href="mailto:' + address + '">' + address + '</a>');
-  expect(html).toContain("request account deletion");
+  expect(html).toContain("If you cannot sign in");
   expect(html).toContain("payment records for six years");
-  expect(html).toContain("Any running membership must end first");
+  expect(html).toContain("If you have a paid subscription, this page explains when deletion can finish.");
   expect(html).not.toMatch(/<form/);
   expect(html).not.toMatch(buying);
 });
@@ -90,9 +89,25 @@ it("explains the tax policy on both deletion views and in the draft notice for a
   const signedOut = renderToStaticMarkup(await Delete({}));
   session.mockResolvedValue({ status: "authenticated", user: { id: "fixture", hasPaidPurchase: true } });
   const privacy = renderToStaticMarkup(await Privacy());
-  expect(privacy).toContain("Draft. These terms are not yet in force.");
+  expect(privacy).toContain("Draft. We are still checking how this service handles your information.");
   expect(privacy).not.toContain("checking how long payment records are kept");
   for (const html of [signedOut, renderToStaticMarkup(await Delete({})), privacy]) {
     expect(html).toContain(PAYMENT_RETENTION);
   }
+});
+
+it("says how we check a deletion asked for by email, in the same words on the website and in the apps, also while sign-in is paused", async () => {
+  const app = readFileSync("mobile/www/account-deletion.html", "utf8");
+  const words = /If you cannot sign in, contact us from an email address that is safe.*?details about children\./.exec(app)?.[0];
+  expect(words).toContain("before we contact that address or delete anything");
+  session.mockResolvedValue({ status: "absent" });
+  vi.stubEnv("KEEPWISE_RELEASE", "r1");
+  const { default: Page } = await import("../../app/account/delete/page");
+  expect(renderToStaticMarkup(await Page({}))).toContain(words);
+  vi.stubEnv("KEEPWISE_RELEASE", "r0");
+  vi.stubEnv("KEEPWISE_DELETION_ROLLBACK", "1");
+  const { default: Paused } = await import("../../app/account/delete/page");
+  const html = renderToStaticMarkup(await Paused({}));
+  expect(html).toContain("Sign-in is paused");
+  expect(html).toContain(words);
 });

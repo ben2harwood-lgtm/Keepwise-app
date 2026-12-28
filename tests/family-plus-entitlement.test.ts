@@ -101,7 +101,7 @@ describe("Family Plus entitlement (pure)", () => {
     ["refunded Plus payment", adult, plus({ payments: [payment({ refunded: true })] }), { purchase }, "refunded"],
     ["past due renewal", adult, plus({ status: "past_due" }), { purchase }, "past_due"],
     ["ended subscription", adult, plus({ status: "canceled", endedAt: "2027-05-01T12:00:00Z" }), { purchase }, "ended"],
-    ["unpaid or incomplete status", adult, plus({ status: "unpaid" }), { purchase }, "ended"],
+    ["unpaid or incomplete status", adult, plus({ status: "unpaid" }), { purchase }, "past_due"],
     ["expired period", { ...adult, accessEndsAt: "2027-05-01T12:00:00Z" }, plus({ currentPeriodEnd: "2027-05-01T12:00:00Z", payments: [payment({ periodEnd: "2027-05-01T12:00:00Z" })] }), { purchase }, "expired"],
     ["waiting for first invoice", { ...adult, hasPaidPurchase: false }, plus({ status: "incomplete", payments: [] }), { purchase: { ...purchase, paid_at: null } }, "waiting"],
     ["access not yet open", adult, plus({ accessStarts: "2027-07-01T12:00:00Z" }), { purchase }, "waiting"],

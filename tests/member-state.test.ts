@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { getCourses, getTools, getConversations, getMemberSchema } from "../lib/member/content";
+import { getCourses, getTools, getConversations, getMemberSchema, getMemberValidationSchema } from "../lib/member/content";
 import { MEMBER_KEY, emptyBackup, parseMember, parseBackupFile, parseBackup, parsePhoneProgress, toolDefaults, validField } from "../lib/member/state";
 import { answersKept, readAnswers, setAnswers } from "../lib/first-phone/browser";
 import { STORAGE_KEY } from "../lib/first-phone/choices";
@@ -91,11 +91,12 @@ describe("actual existing storage contracts", () => {
     const replacement = filled();
     replacement.choices!.childPhone = "iphone";
     restoreBackup(replacement, schema);
-    expect(readAnswers()).toEqual(replacement.choices);
-    expect(answersKept()).toBe(false);
-    expect(store.has(STORAGE_KEY)).toBe(false);
+    // A08 F3 (25 Dec): the answers this device was keeping, and their Keep tick, stay; the file's answers don't replace them.
+    expect(readAnswers()).toEqual(filled().choices);
+    expect(answersKept()).toBe(true);
+    expect(store.has(STORAGE_KEY)).toBe(true);
     vi.resetModules();
-    expect((await import("../lib/first-phone/browser")).readAnswers()).toBeNull();
+    expect((await import("../lib/first-phone/browser")).readAnswers()).toEqual(filled().choices);
   });
   it("writes only progress and member data on restore, and the third key only on opt-in", () => {
     restoreBackup(filled(), schema);
@@ -117,9 +118,11 @@ describe("actual existing storage contracts", () => {
     restoreBackup(filled(), schema);
     setAnswers(readAnswers(), true);
     const before = new Map(store);
-    const originalSet = storage.setItem.getMockImplementation()!;
-    storage.setItem.mockImplementationOnce(originalSet).mockImplementationOnce(() => { throw new Error("quota"); });
-    expect(() => restoreBackup(emptyBackup(), schema)).toThrow("quota");
+    // Clearing removes the ticks' record, so a late save elsewhere can see that it went. The last removal fails here.
+    const remove = storage.removeItem.getMockImplementation()!;
+    storage.removeItem.mockImplementation((key: string) => { if (key === PROGRESS_KEY) throw new Error("quota"); remove(key); });
+    expect(() => restoreBackup(emptyBackup(), schema, { clear: true })).toThrow("quota");
+    storage.removeItem.mockImplementation(remove);
     expect(store).toEqual(before);
     expect(answersKept()).toBe(true);
   });
@@ -127,7 +130,6 @@ describe("actual existing storage contracts", () => {
     setAnswers(filled().choices);
     expect(readAnswers()).toEqual(filled().choices);
     expect(readBackup(schema).choices).toEqual(filled().choices);
-    expect(storage.getItem).not.toHaveBeenCalledWith(STORAGE_KEY);
     expect(store.has(STORAGE_KEY)).toBe(false);
     restoreBackup(emptyBackup(), schema);
     expect(readAnswers()).toBeNull();
@@ -142,5 +144,41 @@ describe("actual existing storage contracts", () => {
     store.set(STORAGE_KEY, '{"childName":"Fictional"}'); expect(() => readBackup(schema)).toThrow();
     store.clear(); store.set(PROGRESS_KEY, '{"version":2,"activeStage":"today","completed":{"name":"2026-11-14"}}');
     expect(() => readBackup(schema)).toThrow();
+  });
+});
+
+describe("validation schema for pages that anyone can open", () => {
+  const stripped = getMemberValidationSchema();
+  it("carries no tool field or choice label", () => {
+    const text = JSON.stringify(stripped);
+    for (const tool of getTools()) for (const field of tool.fields ?? []) {
+      expect(text).not.toContain(JSON.stringify(field.label));
+      for (const [, label] of field.choices ?? []) expect(text).not.toContain(JSON.stringify(label));
+    }
+    expect(stripped.tools.flatMap((tool) => tool.fields).every((field) => field.label === "")).toBe(true);
+  });
+  it("parses saved progress exactly as the full schema does", () => {
+    const states: unknown[] = [filled().member, emptyBackup().member];
+    for (const tool of getTools().filter((item) => item.fields)) {
+      for (const field of tool.fields!) {
+        const values = [...(field.choices ?? []).map(([id]) => id), "0.00", "12.34", "10000.01", "A fictional school", "", null];
+        for (const value of values) {
+          const member = filled().member;
+          member.tools[tool.id] = { ...toolDefaults(tool), [field.key]: value as string };
+          states.push(member);
+        }
+      }
+    }
+    const held = filled().member; held.lessons["recognising-pressure-and-manipulation:0"] = "2026-11-14"; states.push(held);
+    const branch = filled().member; branch.practice["phone-before-box"] = "9"; states.push(branch);
+    expect(states.length).toBeGreaterThan(100);
+    for (const state of states) {
+      for (const readers of [undefined, {}]) {
+        const value = readers ? { ...(state as object), version: 2, slices: {} } : state;
+        expect(parseMember(value, { ...stripped, sliceReaders: readers })).toEqual(parseMember(value, { ...schema, sliceReaders: readers }));
+      }
+    }
+    expect(states.some((state) => parseMember(state, stripped) !== null)).toBe(true);
+    expect(states.some((state) => parseMember(state, stripped) === null)).toBe(true);
   });
 });

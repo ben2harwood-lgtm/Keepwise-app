@@ -1,6 +1,7 @@
 import type { Guide } from "../../lib/guides";
 import { validDay } from "../../contracts/primitives";
 import { claims } from "../../lib/trust/claims-slim.generated.json";
+import { canApprove, inDate } from "../../lib/trust/approver.mjs";
 
 // Drafts live outside the automatic MDX scan. Only publishedScamTexts feeds the public catalogue.
 const impersonation = {
@@ -118,6 +119,11 @@ Only forward messages containing text alone. Forward a suspicious SMS to **7726*
 
 Updated <time dateTime="2026-12-16">16 December 2026</time>`;
 
+/** The approved block ends with its own dated stamp. The guide template already shows the edit date. */
+function withoutStamp(block: string) {
+  return block.replace(/\n\nUpdated <time dateTime="\d{4}-\d{2}-\d{2}">[^<]*<\/time>$/, "");
+}
+
 // Reserved mount point only. No checker route, preview, script or input is connected.
 const CHECKER_OPEN = false;
 
@@ -131,9 +137,11 @@ export const scamTextGuides: Guide[] = drafts.map(({ slug, title, copy, sourceLi
   return {
     slug, title, summary, type: "guide", kind: "Scam guide", areaSlug: "scams-and-money",
     topics: ["scams", "impersonation"], ageBands: [], platforms: [], group: "", order: 100 + index,
-    updatedAt: "2026-12-16", sourceLinks: links,
+    // The guide page prints the one "Updated [date]" stamp from updatedAt: the text last changed on 17 December. The
+    // stamp at the end of the approved block (CLM-233) stays in the register wording but isn't printed twice (Astra B61, J01-1).
+    updatedAt: "2026-12-17", sourceLinks: links,
     sources: links.map(link => link.title),
-    body: [...paragraphs, reportAndShare, ...(CHECKER_OPEN ? ['<div id="scam-checker" />'] : [])].join("\n\n"),
+    body: [...paragraphs, withoutStamp(reportAndShare), ...(CHECKER_OPEN ? ['<div id="scam-checker" />'] : [])].join("\n\n"),
   };
 });
 
@@ -143,5 +151,5 @@ export function publishedScamTexts(): Guide[] {
   return scamTextGuides.filter((guide, index) =>
     [guide.title, drafts[index].copy, reportAndShare].every(wording =>
       claims.some(c => c.surfaces.includes(`/guides/${guide.slug}`) && c.wording === wording &&
-        c.status === "approved" && c.approvedBy === "Ben" && validDay(c.approvedOn) && c.approvedOn <= today)));
+        c.status === "approved" && canApprove(c.approvedBy) && validDay(c.approvedOn) && c.approvedOn <= today && inDate(c, today))));
 }

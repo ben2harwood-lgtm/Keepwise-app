@@ -6,7 +6,7 @@ import { sitemapPaths } from "../../app/sitemap";
 import { FirstPhonePlanView } from "../../components/FirstPhonePlan";
 import { claims } from "../../content/claims/register.json";
 import { assemblePlan } from "../../lib/first-phone/assemble";
-import { parseChoices, STORAGE_KEY } from "../../lib/first-phone/choices";
+import { parseAnswersFile } from "../../lib/first-phone/choices";
 import { publicFacts } from "../../lib/first-phone/plan";
 import { checkPage, checkRenderedClaims, CRASH_COPY, publicRoutes } from "../../scripts/gate/rendered-claims.mjs";
 
@@ -87,17 +87,15 @@ describe("rendered claims gate", () => {
     let html = "";
     let ready = false;
     const page = {
-      addInitScript: async (_fn: unknown, { key, answers }: { key: string; answers: string }) => {
-        expect(key).toBe(STORAGE_KEY);
-        const record = JSON.parse(answers);
-        expect(record.keep).toBe(true);
-        const plan = assemblePlan(publicFacts, parseChoices(record.choices)!, "2026-12-13");
-        html = renderToStaticMarkup(FirstPhonePlanView({ plan, isMember: false, sales: true }));
-      },
-      goto: async () => ({ ok: () => html.includes("data-pairing") }),
+      goto: async (to: string) => { expect(to).toBe("http://localhost:3100/start"); return { ok: () => true }; },
+      waitForURL: async (to: string) => { expect(to).toBe(url); expect(html).toContain("data-pairing"); },
       url: () => url,
       locator: (selector: string) => ({
         waitFor: async () => { ready = selector === "[data-pairing]"; },
+        setInputFiles: async ({ buffer }: { buffer: Buffer }) => {
+          const plan = assemblePlan(publicFacts, parseAnswersFile(buffer.toString())!, "2026-12-13");
+          html = renderToStaticMarkup(FirstPhonePlanView({ plan, isMember: false, sales: true }));
+        },
         innerText: async () => ready ? html.replace(/<[^>]+>/g, " ") : "",
       }),
     };

@@ -8,9 +8,26 @@
 import { randomBytes } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { deleteProviderUser, finishErasure, receiptHash, terminalProofs, type TerminalProof } from "../account-erasure";
+import { forgetSuppressions, suppressionEntry, suppressionsReachable, usesResend } from "../suppressions";
 import { membershipAccessDays } from "../membership";
 
-const PAGE = 100;
+const PAGE = 500;
+/** A real run deletes at most this many pages of unused sign-ins. Far more than we expect in a day. */
+const SIGN_IN_PAGES = 3;
+export const ACCOUNTS_PER_RUN = 5;
+/**
+ * The site's host allows 50 outgoing requests a run on its free plan. The most a run can make: 8 of its own (the access
+ * period, the short records, three pages of sign-ins, the list, its place in the list, the note that it ran), 2 for each
+ * deletion left to finish, and for each account 6, plus 3 for every checkout still open. Where Resend sends our email there
+ * is 1 more for each account and each entry left on its list, and 1 to note those that went (lib/suppressions.ts). A run takes
+ * as many accounts as fit, up to 5. One with too many open checkouts to fit has some of them settled each time it comes round,
+ * at 4 each, until it does (Astra roll-44 Q05 J01-16). The timer runs four times a day, and any account more than two days late
+ * counts as a fault. In an outage the database library may repeat a read, which can go over.
+ */
+export const REQUESTS_PER_RUN = 50;
+const OWN_REQUESTS = 8, JOB_REQUESTS = 2, ACCOUNT_REQUESTS = 6, CHECKOUT_REQUESTS = 3, SETTLE_REQUESTS = 4;
+const OVERDUE_MS = 2 * 86_400_000;
+const EXPECTED_HOLD = /^(?:not_lapsed|cancellation_pending|payment_in_progress|subscription_live|checkouts_left)$/;
 
 /**
  * The run time passed to the database: a minute behind this server's clock, so a small clock difference can never
@@ -24,22 +41,35 @@ export function retentionRunTime(now: Date): Date {
 export type RetentionResult = { at: string; pending: number; finished: number; found: number; erased: number;
   held: { user: string; reason: string }[]; dryRun: boolean;
   /** Sign-in accounts whose adult never finished signing in (no account row), and how many were deleted. */
-  signIns: { found: number; erased: number; held: number } };
+  signIns: { found: number; erased: number; held: number;
+    /** Still due after this run. For a dry run, those a real run would not reach. */
+    left: number };
+  /** Accounts already more than two days late when the run began, whether or not it then deleted them. */
+  overdue: number;
+  /** Something that should have gone could not be removed, for no reason we expect. The run answers with a fault. */
+  faults: number;
+  /** Entries on Resend's list whose accounts have gone and that are still there (lib/suppressions.ts). */
+  suppressed: number;
+  /** Finished deletion receipts, unused invitation codes and old unlinked grants removed (kws_short_retention.sql). */
+  cleared: { receipts: number; codes: number; grants: number; faults: number } | null };
 
-type Row = { user_id: string; auth_subject: string; due: string };
+type Row = { user_id: string; auth_subject: string; due: string; checkouts: number; urgent: boolean; email: string };
+type Job = { receipt_hash: string; subject: string; created_at: string };
+/** What kws_retention_work answers: every count is of the whole list. The rows start with any about to pass its limit, then after the last one tried. */
+type Work = { pending: number; jobs: Job[]; found: number; overdue: number; accounts: Row[]; signins: number; suppressed?: string[] };
 type Steps = {
   finish?: (db: SupabaseClient, receipt: string) => Promise<void>;
   receipt?: (subject: string) => string;
   /** Deletes the sign-in account for a pending job found by its stored receipt hash. */
   removeProvider?: (db: SupabaseClient, subject: string) => Promise<void>;
   /** Read-only provider proofs that the adult's unpaid checkouts have ended (an abandoned checkout must not hold an account for ever). */
-  proofs?: (db: SupabaseClient, userId: string) => Promise<TerminalProof[]>;
+  proofs?: (db: SupabaseClient, userId: string, most?: number) => Promise<TerminalProof[]>;
   /** MEMBERSHIP_ACCESS_DAYS as the app reads it, mirrored to the database so legacy one-off cover ends there too. */
   accessDays?: number | null;
 };
 
 /** Finish one stored erasure job by its own id (the receipt hash), so a rotated signing key cannot strand it. */
-async function finishStoredJob(db: SupabaseClient, job: { receipt_hash: string; subject: string },
+async function finishStoredJob(db: SupabaseClient, job: Job,
   removeProvider: (db: SupabaseClient, subject: string) => Promise<void>): Promise<void> {
   await removeProvider(db, job.subject);
   const done = await db.from("kwe_erasure_jobs").update({ subject: null }).eq("receipt_hash", job.receipt_hash);
@@ -47,15 +77,16 @@ async function finishStoredJob(db: SupabaseClient, job: { receipt_hash: string; 
 }
 
 /**
- * One run. First finishes erasures whose provider deletion did not complete last time (their account rows are
- * gone, so the listing cannot find them again). Then pages through every lapsed member, `maxAccounts` at most,
- * so accounts that are held (for example a checkout still open) never stop later ones.
+ * One run. The short time limits go first. Then it finishes erasures whose provider deletion did not complete last
+ * time (their account rows are gone, so the listing cannot find them again), and then deletes lapsed members, up to
+ * `perRun` of each. The database keeps the last one tried, and each run carries on after it, so an account that is held
+ * (for example a checkout still open) is not tried again until every other one has had its turn.
  */
 export async function eraseLapsedMembers(db: SupabaseClient, now: Date,
-  options: { dryRun: boolean; maxAccounts?: number } & Steps): Promise<RetentionResult> {
+  options: { dryRun: boolean; scheduled?: boolean; perRun?: number; requests?: number } & Steps): Promise<RetentionResult> {
   // Scheduled jobs never issue a browser receipt. Retries use the stored hash, so each job can use a fresh key.
-  const { dryRun, maxAccounts = 1000, finish = (d, r) => finishErasure(d, r), receipt = () => randomBytes(32).toString("hex"),
-    removeProvider = deleteProviderUser, proofs = (d, u) => terminalProofs(d, u), accessDays = membershipAccessDays() } = options;
+  const { dryRun, scheduled = false, perRun = Infinity, requests = Infinity, finish = (d, r) => finishErasure(d, r), receipt = () => randomBytes(32).toString("hex"),
+    removeProvider = deleteProviderUser, proofs = (d, u, most) => terminalProofs(d, u, undefined, most), accessDays = membershipAccessDays() } = options;
   // The database applies the app's own access period to legacy one-off cover (kws_retention_followup.sql), so it is
   // written before anything is listed: a household member is never deleted on a different rule. A dry run changes
   // nothing, so it counts with the setting the last real run wrote.
@@ -63,57 +94,110 @@ export async function eraseLapsedMembers(db: SupabaseClient, now: Date,
     const setting = await db.rpc("kws_set_access_days", { days: accessDays });
     if (setting.error) throw new Error("retention_unavailable");
   }
-  const jobs = await db.from("kwe_erasure_jobs").select("receipt_hash,subject").not("subject", "is", null).limit(maxAccounts);
-  if (jobs.error || !Array.isArray(jobs.data)) throw new Error("retention_unavailable");
-  const pending = jobs.data as { receipt_hash: string; subject: string }[];
-  let finished = 0;
-  if (!dryRun) for (const job of pending) {
-    try { await finishStoredJob(db, job, removeProvider); finished += 1; } catch { /* stays pending for the next run */ }
-  }
-
   const at = retentionRunTime(now).toISOString();
-  const result: RetentionResult = { at, pending: pending.length, finished, found: 0, erased: 0, held: [], dryRun,
-    signIns: { found: 0, erased: 0, held: 0 } };
-  let after: { due: string; id: string } | null = null;
-  while (result.found < maxAccounts) {
-    const listed = await db.rpc("kws_lapsed_members", { at, max_rows: Math.min(PAGE, maxAccounts - result.found),
-      ...(after ? { after_due: after.due, after_id: after.id } : {}) });
-    if (listed.error || !Array.isArray(listed.data)) throw new Error("retention_unavailable");
-    const rows = listed.data as Row[];
-    result.found += rows.length;
-    if (!dryRun) for (const row of rows) {
-      try {
-        const key = receipt(row.auth_subject);
-        const terminal_proofs = await proofs(db, row.user_id);
-        const erased = await db.rpc("kws_erase_lapsed", { subject: row.auth_subject, receipt_hash: receiptHash(key), at, terminal_proofs });
-        if (erased.error) throw new Error(/not_lapsed|cancellation_pending|payment_in_progress|subscription_live|cutoff_not_allowed/.exec(erased.error.message)?.[0] ?? "erasure_unavailable");
-        await finish(db, key);
-        result.erased += 1;
-      } catch (error) {
-        result.held.push({ user: row.user_id, reason: error instanceof Error ? error.message : "erasure_unavailable" });
-      }
+  const result: RetentionResult = { at, pending: 0, finished: 0, found: 0, erased: 0, held: [], dryRun,
+    signIns: { found: 0, erased: 0, held: 0, left: 0 }, overdue: 0, faults: 0, suppressed: 0, cleared: null };
+
+  // The short time limits first, in one request each, so a long list of accounts can never crowd them out.
+  // Abandoned sign-ups: a sign-in account with no account row holds only an email. Each is deleted in the database
+  // under its own lock (kws_erase_signin), which checks again that nobody finished signing in meanwhile.
+  if (!dryRun) {
+    const cleared = await db.rpc("kws_clear_short_records", { at });
+    if (cleared.error) throw new Error("retention_unavailable");
+    result.cleared = cleared.data as RetentionResult["cleared"];
+    result.faults += result.cleared?.faults ?? 0;
+    for (let round = 1; ; round += 1) {
+      const gone = await db.rpc("kws_erase_lapsed_signins", { at, max_rows: PAGE });
+      if (gone.error || !gone.data) throw new Error("retention_unavailable");
+      const { found, erased, held, faults } = gone.data as { found: number; erased: number; held: number; faults: number };
+      result.signIns.found += found; result.signIns.erased += erased; result.signIns.held += held; result.faults += faults;
+      if (found < PAGE) break;
+      // Each page goes on from the last, so one full of sign-ins that can't be deleted doesn't stop here. The rest go next
+      // time, and support hears about it.
+      if (round === SIGN_IN_PAGES) { result.faults += 1; break; }
     }
-    if (rows.length < PAGE) break;
-    const last = rows[rows.length - 1];
-    after = { due: last.due, id: last.user_id };
   }
 
-  // Abandoned sign-ups: a sign-in account with no account row holds only an email. Deleted in the database under
-  // its own lock (kws_erase_signin), which checks again that nobody finished signing in meanwhile.
-  let signAfter: { due: string; id: string } | null = null;
-  while (result.signIns.found < maxAccounts) {
-    const listed = await db.rpc("kws_lapsed_signins", { at, max_rows: Math.min(PAGE, maxAccounts - result.signIns.found),
-      ...(signAfter ? { after_due: signAfter.due, after_id: signAfter.id } : {}) });
-    if (listed.error || !Array.isArray(listed.data)) throw new Error("retention_unavailable");
-    const rows = listed.data as { auth_subject: string; due: string }[];
-    result.signIns.found += rows.length;
-    if (!dryRun) for (const row of rows) {
-      const erased = await db.rpc("kws_erase_signin", { subject: row.auth_subject, at });
-      if (erased.error) result.signIns.held += 1; else result.signIns.erased += 1;
-    }
-    if (rows.length < PAGE) break;
-    const last = rows[rows.length - 1];
-    signAfter = { due: last.due, id: last.auth_subject };
+  const most = dryRun ? 0 : Number.isFinite(perRun) ? perRun : null;
+  const listed = await db.rpc("kws_retention_work", { at, late_before: new Date(Date.parse(at) - OVERDUE_MS).toISOString(), most });
+  const work = listed.data as Work | null;
+  if (listed.error || !work || !Array.isArray(work.jobs) || !Array.isArray(work.accounts) ||
+      ![work.pending, work.found, work.overdue, work.signins].every(Number.isSafeInteger)) throw new Error("retention_unavailable");
+  result.pending = work.pending; result.found = work.found; result.overdue = work.overdue;
+  if (dryRun) {
+    result.signIns.found = Math.min(work.signins, SIGN_IN_PAGES * PAGE);
+    result.signIns.left = work.signins - result.signIns.found;
+    return result;
   }
+  result.signIns.left = work.signins;
+
+  const mine: Row[] = [], resend = usesResend(), entries = work.suppressed ?? [];
+  let left = requests - OWN_REQUESTS - work.jobs.length * JOB_REQUESTS - (entries.length && entries.length + 1);
+  let tooMany: Row | undefined, settle = 0;
+  for (const row of work.accounts) {
+    // With billing off no checkout is asked about (terminalProofs).
+    const cost = ACCOUNT_REQUESTS + (resend ? 1 : 0) + (process.env.BILLING_MODE === "off" ? 0 : row.checkouts * CHECKOUT_REQUESTS);
+    if (cost > left) {
+      if (mine.length || tooMany) break;
+      // The first is too much for one run. It gets half of this one, and those behind it still go in the rest.
+      tooMany = row; settle = work.accounts.length > 1 ? Math.floor(left / 2) : left; left -= settle;
+      continue;
+    }
+    left -= cost;
+    mine.push(row);
+  }
+  // Kept before the first try, so one that stops the run half way can't stop the next run at the same place. Written every
+  // time, because nothing left to try has to clear the last id.
+  const job = work.jobs.at(-1), account = mine.at(-1) ?? tooMany;
+  const kept = await db.rpc("kws_keep_retention_place", { job_at: job?.created_at ?? null, job_receipt: job?.receipt_hash ?? null,
+    account_due: account?.due ?? null, account_id: account?.user_id ?? null, account_urgent: account?.urgent ?? null });
+  if (kept.error) throw new Error("retention_unavailable");
+
+  const hold = (row: Row, reason: string) => {
+    result.held.push({ user: row.user_id, reason });
+    // An open checkout or subscription holds an account on purpose, and a rule that changed since the listing is fine.
+    // One still held days later needs a person, and is already counted below.
+    if (!EXPECTED_HOLD.test(reason) && Date.parse(at) - Date.parse(row.due) <= OVERDUE_MS) result.faults += 1;
+  };
+  for (const one of work.jobs) {
+    try { await finishStoredJob(db, one, removeProvider); result.finished += 1; } catch { /* stays pending for the next run */ }
+  }
+  // Late ones count before any is deleted, so a missed time limit is never hidden by the run that ends it.
+  result.faults += work.pending - result.finished + work.overdue;
+
+  // Addresses still on Resend's list after their account went. With nothing to look up this time, check that the key still can.
+  result.suppressed = entries.length && await forgetSuppressions(db, entries);
+  result.faults += result.suppressed;
+  if (resend && !mine.length && !tooMany && !await suppressionsReachable()) result.faults += 1;
+
+  if (tooMany) {
+    let reason = "checkouts_left";
+    try {
+      for (const proof of await proofs(db, tooMany.user_id, Math.max(1, Math.floor((settle - 1) / SETTLE_REQUESTS)))) {
+        if (proof.provider_session && (await db.rpc("kwa8b_retire_intent", { intent: proof.intent, provider_session: proof.provider_session })).error) throw new Error("erasure_unavailable");
+      }
+    } catch (error) { reason = error instanceof Error ? error.message : "erasure_unavailable"; }
+    hold(tooMany, reason);
+  }
+
+  for (const row of mine) {
+    try {
+      // Looked up before our copy goes. If Resend can't say, the account waits, and the run answers with a fault.
+      const entry = await suppressionEntry(row.email ?? "");
+      const key = receipt(row.auth_subject);
+      const terminal_proofs = await proofs(db, row.user_id);
+      const one = { subject: row.auth_subject, receipt_hash: receiptHash(key), at, terminal_proofs };
+      const erased = entry ? await db.rpc("kwe_erase_noted", { ...one, entry }) : await db.rpc("kws_erase_lapsed", one);
+      if (erased.error) throw new Error(/not_lapsed|cancellation_pending|payment_in_progress|subscription_live|cutoff_not_allowed/.exec(erased.error.message)?.[0] ?? "erasure_unavailable");
+      await finish(db, key);
+      result.erased += 1;
+    } catch (error) {
+      hold(row, error instanceof Error ? error.message : "erasure_unavailable");
+    }
+  }
+
+  // The proof that the timer runs deletion (lib/billing/retention-run.ts). A run someone starts by hand says nothing
+  // about the timer, and one that left something undone isn't proof either.
+  if (scheduled && !result.faults && (await db.rpc("kws_note_retention_run")).error) throw new Error("retention_unavailable");
   return result;
 }

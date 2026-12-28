@@ -1,8 +1,8 @@
 /**
  * Team 12: the purchase confirmation must reach the buyer before the membership starts (Consumer Contracts
  * Regulations 2013 reg 16(4)(b)). kws_access_window opens a membership only once its first payment's
- * confirmation has been given: the email was sent, or the buyer saved the copy the library shows while
- * it waits. This reads the waiting confirmation and records a saved copy.
+ * confirmation has been given: the email was delivered (kwn_confirmation_given), or the buyer said they have the copy the
+ * library lets them download while it waits. This reads the waiting confirmation and records both steps.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { confirmationFor, type NoticeDates } from "./job";
@@ -47,7 +47,14 @@ export async function latestPurchaseCopyFor(adult: string): Promise<WaitingConfi
   try { return await purchaseCopy(db, adult, origin, null); } catch { return null; }
 }
 
-/** Records that the adult saved their copy. False when the payment isn't theirs. */
+/** Records that the adult's copy was sent to their browser. It may not have arrived, so this opens nothing. False when the payment isn't theirs. */
+export async function confirmationDownloaded(db: SupabaseClient, adult: string, invoice: string, at = new Date()): Promise<boolean> {
+  const result = await db.rpc("kwn_confirmation_downloaded", { adult, invoice, at: at.toISOString() });
+  if (result.error) throw new Error("notices_unavailable");
+  return result.data === true;
+}
+
+/** Records that the adult has their copy. False when the payment isn't theirs, or no copy was downloaded first. */
 export async function confirmationSaved(db: SupabaseClient, adult: string, invoice: string, at = new Date()): Promise<boolean> {
   const result = await db.rpc("kwn_confirmation_saved", { adult, invoice, at: at.toISOString() });
   if (result.error) throw new Error("notices_unavailable");

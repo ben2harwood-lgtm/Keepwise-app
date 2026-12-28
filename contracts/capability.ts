@@ -5,7 +5,7 @@ export const CONTENT_STATUSES = ["draft", "held", "published", "withdrawn"] as c
 export type ContentStatus = (typeof CONTENT_STATUSES)[number];
 export const AUDIENCES = ["adult", "younger-together", "pre-teen", "teen", "easy-reading-adult", "facilitator"] as const;
 export const capabilityId = (value: unknown): value is string =>
-  typeof value === "string" && /^KW(?:00[1-9]|0[1-9]\d|1[0-2]\d|13[0-6])$/.test(value);
+  typeof value === "string" && /^KW(?:00[1-9]|0[1-9]\d|1[0-2]\d|13[0-6]|30[1-9]|31[0-8])$/.test(value);
 
 export interface Applicability {
   platform: string;
@@ -58,6 +58,8 @@ export interface CapabilityManifest {
   nextActions?: ManifestAnnouncement[];
   changeNotices?: ManifestAnnouncement[];
   searchTerms?: string[];
+  /** True for a tool built to take a household's real information, kept in the browser. Hides the "fictional examples" preview note. */
+  realInformation?: true;
 }
 
 export function parseCapabilityManifest(value: unknown): CapabilityManifest | null {
@@ -80,7 +82,8 @@ export function parseCapabilityManifest(value: unknown): CapabilityManifest | nu
     nextActions: announcements,
     changeNotices: announcements,
     searchTerms: uniqueTextList(text(80), 30),
-  }, ["nextActions", "changeNotices", "searchTerms"]);
+    realInformation: (value) => value === true,
+  }, ["nextActions", "changeNotices", "searchTerms", "realInformation"]);
   if (!manifest || manifest.dependencies.includes(manifest.id)) return null;
   if (manifest.release === "enabled" && (manifest.reviewStatus !== "published" || !manifest.sourceIds.length)) return null;
   return manifest;

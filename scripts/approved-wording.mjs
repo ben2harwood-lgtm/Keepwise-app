@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
- * Ties each approval to the exact words Ben approved. content/claims/approved-wording.json holds a fingerprint of
+ * Ties each approval to the exact words that Ben or Astra approved. content/claims/approved-wording.json holds a fingerprint of
  * every approved claim. If the wording changes and the approval stays, or two branches merge one's new wording with
  * the other's approval, the fingerprint no longer fits and claims-check.mjs fails.
  *
- * After Ben has approved the exact words now in the register, record them by id:
+ * After the exact words now in the register are approved, record them by id:
  *     node scripts/approved-wording.mjs CLM-1234 CLM-1235
  * There is no way to record everything at once, so a changed line can't be waved through with the rest.
  */
@@ -27,7 +27,7 @@ export const fingerprint = ({ wording, lines = [], fixedParts = [], scenes = [],
 export function approvedWordingProblems({ claims }, recorded) {
   return claims.filter((claim) => claim.status === "approved" && recorded[claim.id] !== fingerprint(claim)).map(({ id }) =>
     `${id}: ${recorded[id] ? "the wording changed after it was approved. Set it back to pending-ben" : "no record of the exact words that were approved"}. ` +
-    `Once Ben has approved these exact words, run: node scripts/approved-wording.mjs ${id}`);
+    `Once these exact words are approved, run: node scripts/approved-wording.mjs ${id}`);
 }
 
 export function record({ claims }, recorded, ids) {

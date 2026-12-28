@@ -100,4 +100,20 @@ describe("fictional device handover", () => {
     expect(recipient).toContain("App session list · Owner item shown");
     expect(recipient).not.toMatch(/Owner checklist|marked complete by you|backup-restore-drill|support.apple.com/i);
   });
+
+  it("says what this browser keeps and offers a clear only where the page saves (full launch, tools group 1)", () => {
+    const actions = { onScenario: () => {}, onRole: () => {}, onToggle: () => {}, onBoundary: () => {} };
+    const withClear = renderToStaticMarkup(<HandoverView state={emptyHandover()} ready message="" {...actions} onClear={() => {}} />);
+    expect(withClear).toContain("included in the household backup file when you download it from Household");
+    expect(withClear).toContain("Anyone who uses this browser profile can see them.");
+    expect(withClear).toContain(">Clear this rehearsal</button>");
+    const preview = renderToStaticMarkup(<HandoverView state={emptyHandover()} ready message="" {...actions} />);
+    expect(preview).not.toContain("Clear this rehearsal</button>");
+  });
+
+  it("cites a source record for every maker link it shows", () => {
+    for (const kind of ["lend", "transfer", "sell", "recycle"] as const) for (const device of ["apple", "android", "other"] as const) {
+      for (const { id } of makerGuidance(kind, device).links) expect(manifest.sourceIds, id).toContain(id);
+    }
+  });
 });

@@ -1,0 +1,28 @@
+{
+  "id": "pub-ico-children-rights",
+  "version": 1,
+  "status": "draft",
+  "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/children-and-the-uk-gdpr/what-data-protection-rights-do-children-have/",
+  "supportingSection": "The right belongs to the child, and when a parent can use it for them.",
+  "claims": [
+    "clean-up-whats-public"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "c745a9e95870a52ec0804a39e0ae09dde27c0598059fe4ae8f5d5bdca200c5a8",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

@@ -1,7 +1,7 @@
 # Support handover rehearsal
 
 **Internal, unrun.** Under the [support hold](SUBSCRIPTIONS.md), Ben alone handles support.
-Before paid sales, publish staffed hours and time all five cases solo. When a deputy is
+Before paid sales, publish staffed hours and time all six cases solo. When a deputy is
 appointed, repeat them on a fresh sheet. A solo run leaves the handover unproven.
 
 Use made-up cases, disposable adults, approved test inboxes and an isolated test provider.
@@ -29,6 +29,7 @@ for billing. Keep family details, messages, files and sign-in codes out of the r
 | Lost browser data | | | | | | |
 | Incorrect correction | | | | | | |
 | Safeguarding or urgent help | | | | | | |
+| Someone asks by email to delete an account | | | | | | |
 
 ## Paid but locked
 
@@ -84,9 +85,9 @@ A member opens a new browser. Their membership works but the saved household cho
 **Hand over once the member has checked for a backup.**
 
 1. In the original test browser, open [`/library/household`](../../app/library/household/page.tsx).
-   Under [Download and restore](../../components/MemberHousehold.tsx), choose **Download household JSON**
+   Open **Keep a copy of your saved plan** ([Download and restore](../../components/MemberHousehold.tsx)) and choose **Download your saved plan**
    if the choices still exist. Otherwise use a private download made before the loss.
-2. In a disposable empty browser with the same test account, choose **Restore household JSON**.
+2. In a disposable empty browser with the same test account, choose **Restore your saved plan**.
    Check the preview. **Cancel restore** if it is wrong. **Replace saved choices** overwrites
    local choices and progress. Confirm only for the intended test file, then reload and compare.
 3. With no usable copy, demonstrate starting again. **Download account and purchase details**
@@ -105,7 +106,7 @@ with a previous entry in the test build. **Hand over once the original reference
 
 1. Find the reporting instructions on [`/trust`](../../app/trust/page.tsx) and the original
    reference on [`/trust/corrections`](../../app/trust/corrections/page.tsx). Capture the page
-   and disputed step. Check [`/trust/freshness`](../../app/trust/freshness/page.tsx) for rechecks.
+   and disputed step. Check [`/trust/report`](../../app/trust/report/page.tsx) for the latest source checks (the freshness page is closed until its wording is signed).
 2. Follow the [correction process](../trust/CORRECTIONS.md). Compare the cited official source
    with the step on the relevant device. Hand the evidence to Trust and sources. If the right
    step is uncertain, propose withdrawal pending verification.
@@ -135,3 +136,126 @@ An urgent request has reached the support inbox by mistake. Use a scenario label
 **Deputy** Find the public signpost unaided and explain why support cannot investigate or monitor an emergency.
 
 **Expected outcome** The urgent route is accessible without sign-in or purchase. The operator follows the page's order of action without collecting incident details or promising intervention.
+
+## Someone asks by email to delete an account
+
+Deleting can't be undone. The person asking may not own the account, and someone they're afraid of may read its inbox or notice
+that the account has gone. A message from an inbox, or a reply to it, shows only who reads that inbox. It never shows who owns the account.
+So every deletion needs a check from outside the inbox and Ben's written approval, and everything we delete is what he approved.
+Rehearse this with made-up people before sign-in opens: once from the account's address, once from another, and once for someone whose
+inbox isn't safe. Include a free year, an address that never signed in and form records we must keep. Someone who can still sign in can
+delete their account themselves at [`/account`](../../app/account/page.tsx). Don't say so unless they ask how.
+**Hand over once it's clear how we may write to them.**
+
+**1. Answer without saying anything about an account**
+
+1. Give the request a case number, such as D-12. Write down the day and time it arrived. The month in step 3 is already running. Don't look the address up.
+2. **Never write to the inbox of the address they want deleted**, even if the request came from it and nothing looks wrong. Don't reply, and don't ask
+   them to sign in, because signing in sends an email there. This holds until the check in step 2 has passed. After that, use only the way Ben wrote down.
+3. Before you write anywhere, read what they said about contact: who must not know, what not to use, and when. If they asked us not to write, don't.
+   **Never press Reply or Forward.** Start a new message with the subject "Your message to KeepWise". Don't use their subject, quote them or mention deletion.
+   A different address can still reach the same inbox: Gmail ignores dots and anything after a plus sign, and mail can be forwarded or read by two people.
+   If the other address looks like the first one, or you aren't sure that only they read it, send nothing and tell Ben.
+4. If they wrote from another address, or gave another way to reach them, and nothing in line 3 stops you, write only there: "Thank you for your message. We can't say whether an
+   account exists for any address. Before we can do anything, we need to check who is asking, in a way that doesn't use the email address you asked about.
+   Please tell us a safe way to reach you, and anything we should avoid. Please don't send passwords, sign-in codes or details about children."
+   Send the same words whether or not there is an account.
+5. If the only address you have is the one they want deleted, send nothing and tell Ben the same day. He decides how we answer in time.
+6. If anything suggests that someone else reads the inbox, checks their phone or controls the account, write that in the private record and tell Ben.
+
+**2. Check who is asking**
+
+1. The proof must come from outside the inbox, and from something a partner wouldn't have. A reply, a code sent to the inbox, the joining date and an invitation
+   aren't enough, even together. Never ask for a passport or for details about children.
+2. Agree with the account holder a safe way to hear from us, and a day when it's safe to delete, because the change can be noticed. Tell them that any free year ends
+   with the account, and any gift whose code was never downloaded is cancelled and refunded.
+3. The proof must also show that this exact account was theirs **when the request arrived**. Someone can take over an address later, or change an older account
+   to it. The script shows the day the account began and asks. We keep no history of addresses, so if nothing shows it, stop and tell Ben.
+4. Ben decides every time. He writes down the case number, what proved it, what shows the account was theirs that day, the safe way to write and the day.
+5. If there's no such proof, stop, delete nothing and hand it to Ben. Never guess. If they say they didn't ask, close the case.
+6. If they asked for only part of it to go, such as one form message, don't use the script. Tell Ben.
+
+**3. Keep to the deadline**
+
+1. Answer without undue delay, and at the latest one calendar month after the day the request arrived. A request that came on 5 March needs an answer by 5 April.
+   If there's no such date, use the last day of that month.
+2. Only if there's a real reason to doubt who they are, and we need something to settle it, the month starts when we have it. Ask straight away. Don't ask just to gain time.
+3. We may take up to two more months, but only if we need them because the request is complex or they've sent several. Tell them before the first month
+   ends, and say why.
+4. Before the month ends, always answer. If the check didn't pass, use step 7: we couldn't confirm who asked, and we've deleted nothing.
+   If there's no safe way to write, send nothing. Ben decides, and writes down why.
+5. Look at every open request once a week. Tell Ben about any that's two weeks old.
+
+**4. Get the approval, then delete**
+
+1. Open a terminal on your own computer that isn't being recorded or shared. Get the latest copy of the website's code and run the
+   [deletion script](../../scripts/delete-account.mjs). Check the project's host against your own notes. Never put a key in the command, a file or chat.
+2. **Prepare it, with Ben.** Type prepare, then the case number, the address and when the request arrived. Type the time from the email's own
+   details, with the seconds and time zone if it shows them. The script shows the account and each form record sent
+   before the request. For each one it asks first whether the proof shows that the person asking sent it. An address on a form isn't proof: anyone can type it, and
+   two people can share it. If you can't tell, answer no. It then stays. Tell Ben, who looks into it, and don't tell the person asking that it exists.
+   If the script says that one arrived close to the request, compare the exact times. For the rest, decide what goes. Look at each record in Supabase, but delete nothing there. Keep one only if there's a reason, such as an open complaint or a legal claim. Write down
+   the reason and when to look again.
+3. **Ben approves it.** He checks the list himself, then writes down the case number, the address, the code, the day the account began, and how many form records to
+   delete and to keep. He also writes which of their emails and feedback to delete and which to keep. The code works once, for 14 days, and only for that list.
+4. **Delete it.** On the agreed day, run the script and type delete. Type the values from Ben's note. If they don't match, stop and tell Ben.
+   The script also looks the address up on Resend's list of addresses it won't send to, and removes it after the deletion. If you gave no Resend key, it asks you
+   to do that by hand first. Write down the reference before you type the address again. Nothing is deleted before that. Then everything on the list goes together, or nothing does.
+5. If it refuses because something has changed or the code ran out, tell Ben. He can approve a new list. Don't write to the inbox about it.
+6. If it says NOT CONFIRMED, wait a minute, run it again and type that reference, then the same address. Don't tell them it's done.
+7. If it says something was found since the approval, that hasn't been touched and may be someone else's. Tell Ben.
+8. If Ben changes his mind, or whenever you close a case without deleting, run the script and type withdraw, so no approval is left waiting.
+9. Never delete the person in the Supabase dashboard. That skips every check and leaves their address in our own records.
+
+**5. Before you tell them**
+
+Do only what Ben's approval covers, within the same deadline. Whatever it keeps, or doesn't mention, stays. Write in the private record what is left and until when.
+
+- **Inbox.** Find their other emails to us, sent copies and any feedback. Select only the messages Ben listed and delete them. Then open Trash, select those same messages
+  and delete them for good. Never empty the whole Trash, because it can hold other families' messages. Write down why we keep any others.
+- **Anyone we gave their information to.** Tell them what has been erased, unless that is impossible or would take effort out of proportion. If the person asks who they are, tell them.
+- **Companies that work for us.** The script has dealt with Resend's list of addresses it won't send to, or told you that the clean-up will. Check the email sender's sent emails, the inbox provider, the payment provider and the database provider for what the approval covers. Delete what we can,
+  and find out when the rest goes.
+- **Logs.** Security and delivery logs can hold the address for a time. Write down when they run out.
+- **Backups.** An old copy can stay until it runs out. Never put a whole old copy back into use. Restore it somewhere separate, and bring back only accounts that are still
+  in the live database. If the live database is lost, stop and tell Ben. Everyone deleted since that copy was made must be deleted again before anyone uses it.
+
+**6. If something holds it up**
+
+1. A running membership, an unfinished payment, or a cancellation or refund that isn't finished stops the script.
+2. Don't end the membership and don't ask them to sign in. Both can send an email to the account's inbox. Tell Ben first, and agree with the account holder what is safe.
+3. Tell them what's holding it up and what happens next, only in the way Ben wrote down.
+4. A hold doesn't stop the clock. If it won't clear within the month, tell Ben, then use step 3 or step 7.
+
+**7. If we say no, or keep something**
+
+1. Payment records: tax and company law make a company keep the accounting records it needs, usually for six years from the end of the financial year they belong to.
+   Keep only what those records need. Automatic removal isn't running yet, so note the date. Without the address they can still lead back to the person through
+   Stripe's references, so they are still their personal data. Never call them anonymous. Our payment provider keeps its own records.
+2. We keep the dates of a free year for up to 24 months after it ends, with nothing that names the person.
+3. Before the deadline, tell them what we deleted, what we kept or refused, for how long and why. If we couldn't confirm who they are, say that
+   and don't say whether there's an account.
+4. Always add: "If you're unhappy with this, you can complain to us by replying. You can also complain to the ICO, the UK's data protection
+   regulator, at ico.org.uk, or go to court."
+
+**8. Tell them it's finished**
+
+Write only when step 5 is done, and only in the way Ben wrote down. Read what they said about contact again, start a new message, and never use Reply, their subject
+or their words (step 1, line 3). If Ben's note is more than a few weeks old, ask him whether that way is still safe. Start with what the script says it removed, and leave out the rest: "We've deleted [your KeepWise
+account, your sign-in, what you sent through our forms]. We still keep [payment records, without your email address, for six years from the end of the financial year they
+belong to, because tax and company law needs them. Payment references in them could still be linked to you]. Copies in protected backups and security logs go when those
+run out, by [date]. We don't use them for anything else. Plans saved on your own devices stay there until you clear them." Then add the words in step 7, line 4.
+Add anything else we kept, for how long and why, but never a form record that wasn't shown to be theirs: tell Ben about that instead. Never say that nothing else is left.
+
+**If there was nothing to delete.** Check that you typed the address correctly, and work through step 5. The script looks only for an account, a sign-in and form records
+with that exact address. Ben decides what to say. Say what we looked for and on which day, never that we hold nothing. Then add the words in step 7, line 4.
+
+**9. Keep a small private record**
+
+Write only this, where only Ben can see it: the case number, the day and time they asked, whether the inbox is unsafe, how we checked, the script's reference, any hold or
+extra time and why, which form records we kept, each line of step 5, what we kept and why, the day we finished and the day we told them. Leave out the address, their messages and
+anything about their family. Ben's approval names the address, so delete it once we've told them. Ben sets the day to delete the record.
+
+**Deputy** Show how we may write to them and why, that nothing went to the account's inbox, what proved who asked, the date the month ends and what's still waiting.
+
+**Expected outcome** Nothing is deleted without proof from outside the inbox and Ben's written approval of the exact list. The person gets a true answer within the month, someone who reads the account's inbox sees nothing from us, and a made-up request learns nothing about the account.

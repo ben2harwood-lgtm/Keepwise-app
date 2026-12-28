@@ -1,0 +1,46 @@
+import { getAdultSession } from "../../../../../lib/auth/session";
+import { AUTH_HEADERS, sameOriginPost } from "../../../../../lib/auth/policy";
+import { recentlyProved } from "../../../../../lib/auth/renewal";
+import { readAppPost } from "../../../../../lib/billing/apple/app-post";
+import { accountMark } from "../../../../../lib/billing/apple/account-mark";
+import { recordFromApp } from "../../../../../lib/billing/apple/record";
+import { NotSigned } from "../../../../../lib/billing/apple/signed";
+import { appleStore } from "../../../../../lib/billing/apple/store";
+import { isIosStoreApp } from "../../../../../lib/apple-iap/config";
+import { getDb } from "../../../../../lib/db";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+const answer = (body: object, status = 200) => Response.json(body, { status, headers: AUTH_HEADERS });
+/** A purchase made with no account is claimed only by someone who has just proved their email address. */
+const FRESH_SECONDS = 600;
+
+/**
+ * The iPhone app hands over a payment Apple has signed. It stays open whether or not anything is on sale, because somebody has
+ * already paid. The app finishes the payment with Apple only after `recorded: true` for the account it asked for, and keeps
+ * and resends it after any 5xx. A refusal never says anything about another account.
+ */
+export async function POST(request: Request): Promise<Response> {
+  const store = appleStore();
+  if (!store || !isIosStoreApp(request.headers.get("user-agent"))) return new Response("Not found", { status: 404, headers: AUTH_HEADERS });
+  if (!sameOriginPost(request)) return answer({ recorded: false, reason: "origin" }, 403);
+  const db = getDb();
+  if (!db) return answer({ recorded: false }, 503);
+  try {
+    const body = await readAppPost(request);
+    if (typeof body?.signedTransaction !== "string" || (body.restore !== undefined && typeof body.restore !== "boolean")) return answer({ recorded: false, reason: "request" }, 400);
+    const session = await getAdultSession();
+    if (session.status === "unavailable") return answer({ recorded: false }, 503);
+    if (session.status !== "authenticated") return answer({ recorded: false, reason: "sign_in" }, 401);
+    const { user, signedInAt } = session;
+    const result = await recordFromApp(db, store, body.signedTransaction,
+      { adult: user, restore: body.restore === true, fresh: recentlyProved(signedInAt, FRESH_SECONDS) });
+    if (result.outcome === "recorded") return answer({ recorded: true, access: result.access, until: result.until, account: accountMark(user.id) });
+    if (result.outcome === "sign_in_again") return answer({ recorded: false, reason: "sign_in_again" }, 401);
+    return answer({ recorded: false, reason: result.outcome === "other_account" ? "other_account" : "needs_support" }, 409);
+  } catch (error) {
+    if (error instanceof NotSigned) return answer({ recorded: false, reason: "needs_support" }, 409);
+    return answer({ recorded: false }, 503);
+  }
+}

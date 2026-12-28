@@ -30,8 +30,8 @@
           "Creating and earning online. For UK adults aged 18 or over.",
           "Read or have the fictional material read aloud. Pause, skip or leave without entering personal details.",
           "Aim: after this, you can separate the promised project from the requested disclosure and find an independent contact route.",
-          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
-          "Talk questions: What did the message want from the creator first? Who could read the terms with you? Say your plan aloud to someone."
+          "Adult or facilitator note: if a choice goes wrong, say 'That's a tempting one. What would you look at next?' Keep it light and short. Nobody has to read aloud. Stop if it feels like a real situation or someone is upset, and use the help near the top of this page.",
+          "Talk questions: What did the message want from the creator first? Who could read the terms with you? How would you put your plan in your own words, aloud or in your head?"
         ]
       }
     ],
@@ -113,7 +113,7 @@
         {
           "id": "terms",
           "text": "Inspect what the terms would need to say",
-          "feedback": "Useful points are the exact deliverable, who pays whom and where the video can be used. There are no written terms yet.",
+          "feedback": "Work out what you'd make, what you'd be paid, where the video could be used, and how you'd make it clear that it's an ad. There are no written terms yet.",
           "nextNodeId": "next",
           "rationale": "Identifying missing terms is useful before choosing what to do.",
           "kind": "alternative"
@@ -121,7 +121,7 @@
         {
           "id": "address",
           "text": "Send the home address first",
-          "feedback": "The address adds exposure before you know who is asking. Keep it out of your reply and pause before continuing.",
+          "feedback": "You don't know who's asking yet, so keep your address to yourself. In this story it hasn't been sent. If you've really sent it, stop replying. If someone is threatening violence, call 999 now. For harassment or other threats, call the police on 101.",
           "nextNodeId": "next",
           "rationale": "Disclosure is a separate choice from interest in the project.",
           "kind": "repair"
@@ -146,7 +146,7 @@
         {
           "id": "check",
           "text": "Keep details private and check through that public contact",
-          "feedback": "Ask whether the specific person and terms are theirs. You can consider the offer after that answer and written terms.",
+          "feedback": "Ask whether the person and the offer are theirs, and why they need a home address. Ask if there's another way to deliver. Even if they say yes, you can still say no.",
           "nextNodeId": "checked-next-step",
           "rationale": "A contact route independently obtained is a better way to check who made the offer.",
           "kind": "preferred"
@@ -177,7 +177,7 @@
       "prompt": "Practice complete",
       "choices": [],
       "outcome": "completed",
-      "feedback": "You chose a next step or decline that leaves private details out. The offer would still need separate consideration. Your plan: If an offer asks for my address before terms, then I keep it private and find the company's contact details myself. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "In this story, your address stays private. If you said no, that's the end of it. If you're checking, wait for the company's own answer and written terms before you decide. Your plan: If an offer asks for my address before terms, then I keep it private and find the company's contact details myself.",
       "assetIds": []
     },
     {
@@ -185,7 +185,7 @@
       "prompt": "Question still open",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "You identified the information gap. No details were shared and the practice did not determine whether the offer was genuine. Your plan: If an offer asks for my address before terms, then I keep it private and find the company's contact details myself. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "You still don't know whether the offer is genuine. In this story, nothing was sent. You can leave it there, or contact the company yourself. Your plan: If an offer asks for my address before terms, then I keep it private and find the company's contact details myself.",
       "assetIds": []
     }
   ],
@@ -195,5 +195,5 @@
   ],
   "maxDepth": 2,
   "replay": "allowed",
-  "notice": "This is a fictional text exercise. Options stay inside the practice. You can pause, skip or stop at any time."
+  "notice": "This is a made-up story. Nothing you choose here is sent to anyone. You can pause or stop at any time. Have you already sent someone your address? If you're in immediate danger or someone is threatening violence, call 999 now. If they harass you or threaten you in another way, call the police on 101."
 }

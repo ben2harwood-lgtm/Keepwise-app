@@ -2,8 +2,11 @@ import React from "react";
 import { notFound } from "next/navigation";
 import { requireLibraryAccess } from "../../../../lib/guard";
 import { MemberFrame } from "../../../../lib/member/ui";
+import { cardTracks } from "../../../../lib/academy/look-closer";
 import { approved } from "../../../../lib/household/copy";
+import { HelpFirst } from "../../../../components/academy/HelpFirst";
 import { LookCloser } from "../../../../components/academy/LookCloser";
+import { SomethingReal } from "../../../../components/academy/SomethingReal";
 import styles from "../../../../components/academy/look-closer.module.css";
 import academy from "../../../../components/academy/academy.module.css";
 
@@ -16,7 +19,7 @@ export const metadata = { title: "Look closer" };
  */
 export default async function LookCloserPage() {
   await requireLibraryAccess();
-  if (!approved("w3-learn")) notFound();
+  if (!approved("w3-look-closer")) notFound();
   return <MemberFrame title="Look closer">
     <div className={academy.stack}>
       <div className={styles.intro}>
@@ -27,8 +30,10 @@ export default async function LookCloserPage() {
           <p>No practice round can tell you whether a real message is fake. Check it another way, such as the official app or a number you already have.</p>
         </div>
       </div>
-      <LookCloser />
+      <HelpFirst />
+      <LookCloser tracks={cardTracks()} />
       <p className={styles.small}>Every card is made up. Answers stay on this screen and are not saved or sent.</p>
+      <SomethingReal />
     </div>
   </MemberFrame>;
 }

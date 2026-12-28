@@ -1,0 +1,28 @@
+{
+  "id": "pub-tiktok-privacy",
+  "version": 1,
+  "status": "draft",
+  "url": "https://www.tiktok.com/legal/report/privacy",
+  "supportingSection": "Form for reporting a privacy problem.",
+  "claims": [
+    "clean-up-whats-public"
+  ],
+  "consulted": "2026-12-22",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-05",
+  "review": null,
+  "contentHash": "d85ae5364f1aa79dce7c7df1d2a6c4ba138c8d8606b5449c51df1a4866f59ec1",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

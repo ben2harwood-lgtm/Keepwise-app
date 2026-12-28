@@ -55,12 +55,12 @@ it("shows the line beside Sign out everywhere only while the switch works", asyn
   const user = { id: "adult", email: "adult@example.test", hasPaidPurchase: false, isCurrent: false, isAdmin: false };
   for (const [list, shown] of [[rows(), true], [rows({ status: "pending-ben" }), false]] as const) {
     await build(list);
-    vi.doMock("next/headers", () => ({ headers: async () => new Headers(), cookies: async () => new Map() }));
+    vi.doMock("next/headers", () => ({ headers: async () => new Headers(), cookies: async () => Object.assign(new Map(), { getAll: () => [] }) }));
     vi.doMock("@/lib/auth/session", () => ({ getAdultSession: async () => ({ status: "authenticated", user, expiresAt: Date.now() / 1000 + 600 }) }));
     vi.doMock("@/lib/db", () => ({ getDb: () => null }));
     const { default: Account } = await import("@/app/account/page");
     const html = renderToStaticMarkup(await Account({}));
-    expect(html).toContain("This signs you out on every phone, tablet and computer");
+    expect(html).toContain("Sign out everywhere</button>");
     expect(html.includes(OFFLINE_NOTICE.everywhere.wording)).toBe(shown);
   }
   for (const path of ["next/headers", "@/lib/auth/session", "@/lib/db"]) vi.doUnmock(path);

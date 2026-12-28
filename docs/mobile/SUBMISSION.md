@@ -107,6 +107,14 @@ allows at most 45 days ahead and then switches itself off).
 - Put the address and code in App Review Information (Apple) and App access (Play), with the notes from
   STORE-PACK-V1.md section 3.
 
+**The reviewer's path to the iPhone purchase screen** (`/app/membership`, for the App Review notes; iPhone only):
+sign in with the review account, then **Account** (the account page) and the link under the membership section.
+While Apple sales are closed that link exists for the review account alone and reads as the purchase screen's heading
+(`app/account/page.tsx`, `reviewScreen`). Once sales are open in the app it reads **See the membership**, for anyone
+signed in with no membership or an ended one (`lib/apple-iap/link.ts`); the locked library (**Library** while signed
+in without a membership) shows the same link as a button. Android never links there. The wording of the note itself
+still needs Ben's approval with the other reviewer notes above.
+
 ## Retake and check the screenshots
 
 1. Use the final signed iPhone, iPad and Android release builds. Record each build and tester in the device

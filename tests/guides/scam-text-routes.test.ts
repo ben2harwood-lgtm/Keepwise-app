@@ -57,13 +57,23 @@ function checkExample(example: string) {
   expect(example).not.toMatch(/https?:|www\.|\w\.[a-z]{2,}\b|\]\(|<|@|\d{3}|family (?:code )?word/i);
 }
 
-async function checkGuide(guide: Guide, action: RegExp) {
+// The drafts still use the earlier routes. The two live guides use Astra A22 J02-16's wording and shared words part 11.
+const draftRoutes = [/England, Wales and Northern Ireland, [^.]*Report Fraud.*0300 123 2040/, /In Scotland, call Police Scotland on 101\b/];
+const liveRoutes = [
+  /Call 999 in an emergency, including if a crime is happening now or a serious crime is about to happen\. In Scotland, also call 999 if the scam is happening right now\. Elsewhere, for other ongoing scams, call 101\./,
+  /For non-emergencies in England and Wales, call 101 if the victim is vulnerable, the suspect is known or easily identified in the UK, or a crime is about to happen\./,
+  /For other scams in England, Wales or Northern Ireland, report to Report Fraud at reportfraud\.police\.uk or on 0300 123 2040\./,
+  /If you live in Scotland or it happened there, and it isn(?:'|&#x27;)t happening now, call Police Scotland on 101 from Scotland or 0300 426 0101 from elsewhere in the UK\./,
+  /In Northern Ireland, call the police on 101 if it happened in the last 24 hours/,
+  /In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101\./,
+];
+
+async function checkGuide(guide: Guide, action: RegExp, routes: RegExp[] = draftRoutes) {
   const html = await renderBody(guide.body);
   expect(hasDistinctAction(html, action), guide.slug).toBe(true);
   const body = text(html);
   expect(body).toMatch(/forward [^.]*to 7726\b/i);
-  expect(body).toMatch(/England, Wales and Northern Ireland, [^.]*Report Fraud.*0300 123 2040/);
-  expect(body).toMatch(/In Scotland, call Police Scotland on 101\b/);
+  for (const route of routes) expect(body).toMatch(route);
   // The first-hour page covers 159 and 999 (tests/free-tools/free-tools.test.tsx).
   expect(html).toContain('href="/first-hour"');
   return body;
@@ -71,9 +81,17 @@ async function checkGuide(guide: Guide, action: RegExp) {
 
 it.each(Object.entries(merged))("%s has its own first steps and reporting options", async (slug, action) => {
   const guide = getGuide(slug)!;
-  checkExample(guide.body.trim().split("\n\n")[0]);
-  const body = await checkGuide(guide, action);
-  expect(body).toMatch(/call 159 if your bank is part of/i);
+  // The page now opens with the 999 line and the bank-first lines (shared words part 1; Astra A22 J02-12), which carry
+  // numbers on purpose. The scam described in the opening paragraph still mustn't: check the last paragraph before the first heading.
+  const intro = guide.body.trim().split(/\n## /)[0].split("\n\n");
+  // Rolling shared words item 2 (final 27 Dec 13:25; Scotland part changed 28 Dec 11:30): a scam that is still happening comes first, with hang up and 999.
+  expect(intro[0]).toMatch(/^If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call\. Use a different phone line if you can\. Call 999 now\. Don't hand anything over\. In Scotland, call 999 if the scam is happening right now, even if the scammer isn't there with you\. In England, Wales or Northern Ireland, if the scam is still happening and it isn't an emergency, call the police on 101\./);
+  expect(intro[0]).toContain("If anyone is in immediate danger or someone is threatening violence, call 999 now.");
+  checkExample(intro[intro.length - 1]);
+  const body = await checkGuide(guide, action, liveRoutes);
+  // Astra R15 W7.10 and R16 W1.8: only a plain SMS goes to 7726.
+  expect(body).toMatch(slug === "hi-mum-texts" ? /Forward it to 7726 for free if it has no pictures or videos\./ : /Forward a plain SMS text to 7726 for free\. Don(?:'|&#x27;)t forward pictures, videos or other attachments\./);
+  expect(body).toMatch(/dial 159 yourself if your bank and phone provider support it/i);
   if (slug === "hi-mum-texts") expect(body).toMatch(/In WhatsApp: .*choose Report, then block/i);
 });
 

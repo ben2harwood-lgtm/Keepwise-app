@@ -1,28 +1,52 @@
-import { isFreeSiteOnly, isSalesPath } from "./account-release.mjs";
+import { isFreeSiteOnly, isSalesPath, SUBSCRIPTION_BILLING_READY } from "./account-release.mjs";
 import { OCR_ASSETS } from "./launch";
+import { codeWordWaits, correctionsHeld } from "./opening-holds";
 import { isPreviewSite } from "./preview";
 
 /**
  * The quiet opening. keepwise.uk answers a visitor with one "opening soon" page while invited families, the store apps
- * and store reviewers use the real site. It is on for keepwise.uk unless the Worker setting KEEPWISE_HOLDING is exactly
+ * and store reviewers use the real site. It is on for keepwise.uk (and www) unless the Worker setting KEEPWISE_HOLDING is exactly
  * "off", so a missing, mistyped or rolled-back setting keeps the site closed. The setting is read on each request, so
  * opening needs no rebuild. "1" turns it on for any address, for testing. It hides pages, it does not protect them:
  * members' pages still check the sign-in themselves. While it is on nobody can start or restart a charge.
  */
 export function holdingOn(host: string | null | undefined, value: string | undefined = process.env.KEEPWISE_HOLDING): boolean {
-  if (siteOpened(value)) return false;
-  return value?.trim() === "1" || (siteHost(host) || configuredHost()) === LIVE_HOST;
+  if (siteOpened(value, host)) return false;
+  // Any address of ours, or any address at all on the Worker that is set up for keepwise.uk (its workers.dev one, say).
+  return value?.trim() === "1" || maybeLive(host);
 }
-/** Opened for everyone, whatever address is asked for. */
-export function siteOpened(value: string | undefined = process.env.KEEPWISE_HOLDING): boolean {
-  return isPreviewSite() || value?.trim().toLowerCase() === "off";
+const opening = (value: string | undefined) => value?.trim().toLowerCase() === "off";
+/** Opened for everyone. Give the address asked for where there is a request, so a wrong or missing APP_URL can't open the real one. */
+export function siteOpened(value: string | undefined = process.env.KEEPWISE_HOLDING, host?: string | null): boolean {
+  // A preview shows unchecked pages, so it never opens the real address, even if it is deployed there by mistake.
+  return (isPreviewSite() && !maybeLive(host)) || (opening(value) && !salesTooEarly(host) && !notReady(host));
+}
+/** Either address may be the real one: the one asked for, which Cloudflare always sends, or the one this Worker is set up for. */
+const maybeLive = (host?: string | null) => isLiveHost(siteHost(host)) || isLiveHost(configuredHost());
+/**
+ * The sales release (r1) can't open keepwise.uk while live buying is still shut in code: every page would offer a
+ * membership nobody can buy. The quiet opening stays up instead. Open the free site with r0 or r0m.
+ */
+function salesTooEarly(host?: string | null): boolean {
+  return process.env.KEEPWISE_RELEASE?.trim().toLowerCase() === "r1" && !SUBSCRIPTION_BILLING_READY && maybeLive(host);
+}
+/**
+ * Everything opens together, once. keepwise.uk can't open while a correction is switched off (lib/opening-holds.ts), nor
+ * from a build that didn't pass every launch check (scripts/release-ready.mjs; next.config.mjs writes KEEPWISE_READY into
+ * the build, so no Worker setting can turn it on). A build made for keepwise.uk fails without those checks, so this is the second lock.
+ */
+function notReady(host?: string | null): boolean {
+  return maybeLive(host) && (process.env.KEEPWISE_READY !== "1" || correctionsHeld().length > 0);
 }
 /** A request that arrives without its host is judged by the address this Worker is set up for, so it stays closed too. */
-function configuredHost(): string {
-  try { return new URL(process.env.APP_URL ?? "").hostname; } catch { return ""; }
+export function configuredHost(): string {
+  // The same setting as appOrigin (lib/auth/policy.ts), which also validates it.
+  try { return siteHost(new URL(process.env.APP_URL ?? process.env.NEXT_PUBLIC_APP_URL ?? "").hostname); } catch { return ""; }
 }
 
 export const LIVE_HOST = "keepwise.uk";
+/** Every name of the real site, www included, for a host already passed through siteHost. */
+export const isLiveHost = (host: string) => host === LIVE_HOST || host.endsWith(`.${LIVE_HOST}`);
 export const siteHost = (host: string | null | undefined) => host?.trim().toLowerCase().replace(/:\d+$/, "").replace(/\.$/, "") ?? "";
 
 export const HOLDING_ROBOTS = "noindex, nofollow, noarchive";
@@ -48,14 +72,15 @@ export const HOLDING_COPY = {
  * pages it links to, and the pages our own emails and invitations link to.
  */
 const OPEN = ["/sign-in", "/auth", "/privacy", "/terms", "/trust", "/account", "/emails/unsubscribe", "/founding",
-  "/emergency", "/first-hour", "/code-word", "/guides/hacked-account-or-lost-phone", "/guides/deepfake-of-your-child",
-  "/guides/nudify-apps", "/guides/ai-companions"];
+  "/emergency", "/first-hour", "/code-word", "/guides/hacked-account-or-lost-phone", "/guides/picture-help",
+  "/guides/ai-photo-apps", "/guides/ai-companions"];
 
 export function openWhileHolding(pathname: string): boolean {
   const path = pathname.replace(/\/+$/, "") || "/";
   if (/^\/api(\/|$)/.test(path)) return true; // Not pages. Each route checks its own caller.
   if (/^\/[^/]+\.(ico|png|svg|txt|xml|webmanifest)$/.test(path) || OCR_ASSETS.includes(path)) return true;
   if (/^\/(fonts|images)\//.test(path)) return true;
+  if (codeWordWaits(path)) return false;
   return OPEN.some(open => path === open || path.startsWith(`${open}/`));
 }
 
@@ -64,6 +89,8 @@ export type HoldingAnswer = "page" | "closed" | null;
 /** "page": show the holding page. "closed": a buying route, shut to everyone. null: carry on as usual. */
 export function holdingAnswer(pathname: string, known: boolean, host: string | null): HoldingAnswer {
   if (!holdingOn(host)) return null;
+  // Invited families and the apps too: nobody sees the code word's old words.
+  if (codeWordWaits(pathname.replace(/\/+$/, "") || "/")) return "page";
   if (known || openWhileHolding(pathname)) return isSalesPath(pathname) ? "closed" : null;
   return "page";
 }

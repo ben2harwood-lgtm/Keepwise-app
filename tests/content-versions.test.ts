@@ -9,10 +9,17 @@ import { allBlocks, selectableBlocks } from "../lib/blocks/registry";
 const date = new Date("2026-11-06T12:00:00Z");
 // Library docs given the dated under-16 social media note (GOV.UK, 8 Dec 2026).
 const UPDATED_2026_12_11 = [
-  "content/platforms/instagram.mdx", "content/platforms/snapchat.mdx", "content/platforms/tiktok.mdx", "content/platforms/youtube.mdx",
-  "content/platforms/discord.mdx", "content/platforms/twitch.mdx", "content/platforms/reddit.mdx", "content/platforms/pinterest-bereal.mdx",
+  "content/platforms/instagram.mdx", "content/platforms/tiktok.mdx", "content/platforms/youtube.mdx",
+  "content/platforms/discord.mdx", "content/platforms/pinterest-bereal.mdx",
   "content/agebands/5-10.mdx", "content/agebands/11-12.mdx", "content/agebands/13-14.mdx", "content/agebands/15-16.mdx", "content/playbooks/age-up-cards.mdx",
 ];
+// Library docs given dated fact corrections (ages, settings and app names, 22 Dec 2026).
+const UPDATED_2026_12_22 = [
+  "content/platforms/roblox.mdx", "content/platforms/snapchat.mdx", "content/platforms/google-family-link.mdx", "content/platforms/minecraft.mdx",
+  "content/platforms/reddit.mdx", "content/platforms/twitch.mdx", "content/platforms/game-consoles.mdx", "content/platforms/apple-screen-time.mdx",
+];
+// Playbooks corrected after a full review of their sources (20 Dec 2026).
+const UPDATED_2026_12_20 = ["content/playbooks/gambling-loot-boxes.mdx", "content/playbooks/cyberbullying.mdx"];
 const sha = (file: string) => createHash("sha256").update(fs.readFileSync(file)).digest("hex");
 describe("existing repository version observation without fabricated provenance", () => {
   it("maps the real loader/registry identities, current bytes and unknown historical source pins", () => {
@@ -27,6 +34,10 @@ describe("existing repository version observation without fabricated provenance"
       expect(source).toMatchObject({ version: null, review: "unknown", reviewedHash: null, publication: "unknown", eligible: false });
       if (source.id === "content/platforms/whatsapp.mdx") {
         expect(source.declaredUpdatedAt).toBe("2026-12-13");
+      } else if (UPDATED_2026_12_22.includes(source.id)) {
+        expect(source.declaredUpdatedAt).toBe("2026-12-22");
+      } else if (UPDATED_2026_12_20.includes(source.id)) {
+        expect(source.declaredUpdatedAt).toBe("2026-12-20");
       } else if (UPDATED_2026_12_11.includes(source.id)) {
         expect(source.declaredUpdatedAt).toBe("2026-12-11");
       } else if (source.id === "content/playbooks/screen-time-sleep.mdx") {

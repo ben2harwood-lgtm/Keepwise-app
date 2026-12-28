@@ -24,9 +24,9 @@ Send each answer to the Keepwise coordinator chat. Words in quotes are ready to 
 2. **Seller details.** Set the limited company's full name (`NEXT_PUBLIC_LEGAL_NAME`), registration number
    (`NEXT_PUBLIC_COMPANY_NUMBER`), registered office (`NEXT_PUBLIC_REGISTERED_OFFICE`) and trading address
    (`NEXT_PUBLIC_LEGAL_ADDRESS`) in the Cloudflare build settings. Supply both addresses even if they match.
-   Check `NEXT_PUBLIC_REGISTERED_IN` (defaults to England and Wales). Set `NEXT_PUBLIC_SUPPORT_EMAIL=hello@keepwise.uk`.
+   Check `NEXT_PUBLIC_REGISTERED_IN` (defaults to England and Wales for a company number with no letters). Set `NEXT_PUBLIC_SUPPORT_EMAIL=hello@keepwise.uk`.
    Ben is the sole support owner, with no deputy yet. Before paid sales, publish staffed hours and time
-   [the five support cases](SUBSCRIPTIONS.md#support-staffed-hours-and-a-demonstrated-deputy-handover) with Ben alone.
+   [the six support cases](SUBSCRIPTIONS.md#support-staffed-hours-and-a-demonstrated-deputy-handover) with Ben alone.
    Keep sales within what Ben can support.
    Enter `NEXT_PUBLIC_ICO_NUMBER` only once registered in the company's name and leave
    `NEXT_PUBLIC_VAT_LINE` blank unless VAT applies. Rebuild after changes. The name, number, registered office,
@@ -55,7 +55,7 @@ Send each answer to the Keepwise coordinator chat. Words in quotes are ready to 
 7. **Email sender.** The sign-in service's own sender only reaches your team, two emails an hour. Real parents need a
    separate sender (a new paid service): pick one and connect it.
 8. **Hosting.** Put the site on a host with the settings from setup notes section 4. Leave `LAUNCH_ALL` and
-   `LIBRARY_PREVIEW` unset, `MEMBERSHIP_ACCESS_DAYS=365`, and `BILLING_MODE=test` until step 9.
+   `LIBRARY_PREVIEW` unset, `MEMBERSHIP_ACCESS_DAYS=365`, and `BILLING_MODE=off` until step 9. Test mode is refused on keepwise.uk, so rehearse with it on another address.
    Host: Cloudflare Workers Free, see CLOUDFLARE_HOSTING.md.
 9. **Go live.** Complete the decisions and approvals above and pass a hosted test-mode rehearsal with the actual
    providers. Live settings and sales remain off until the 8 January review and separate approval from Ben.

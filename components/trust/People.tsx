@@ -5,11 +5,14 @@ import Image from "next/image";
 import Link from "next/link";
 import profiles from "../../content/trust/people.json";
 import block from "../../content/trust/about-block.json";
+import { availability, type Availability } from "../marketing/product";
 import { trustClaim } from "../../lib/trust/claims";
 import { TrustShell } from "./TrustShell";
 import { Research } from "./Research";
 import { Testimonials } from "./Testimonials";
 import styles from "./Trust.module.css";
+
+const courseIsOpen = () => (availability.course as Availability).status !== "planned";
 
 type Person = typeof profiles[number];
 const headline = "Built by an educator and a father, for families facing the AI age.";
@@ -64,7 +67,8 @@ export function PeopleContent({ current }: { current: "/about" | "/trust/people"
       .filter(confirmed),
     story: confirmed(storyTitle) && confirmed(p.story) ? p.story : "",
   }));
-  const youGet = block.youGet.filter(confirmed);
+  // The course line waits until the course opens (outside check B48, J01-1).
+  const youGet = block.youGet.filter(line => (line !== block.courseLine || courseIsOpen()) && confirmed(line));
   const showBlock = current === "/about" && confirmed(block.heading);
   const blockEl = showBlock ? (
 

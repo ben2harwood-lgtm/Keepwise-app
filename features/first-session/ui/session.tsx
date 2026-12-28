@@ -2,6 +2,7 @@
 
 import React, { useId, useMemo, useRef, useState, type FormEvent } from "react";
 import { useMember } from "../../../lib/member/browser";
+import { afterSave } from "../../../lib/member/saving";
 import type { MemberSchema } from "../../../lib/member/types";
 import { sliceReaders } from "../../_shell/generated-state";
 import { readSlice } from "../../household-home/state";
@@ -10,6 +11,7 @@ import { memberButton, memberInput } from "../../../lib/member/ui";
 import { downloadCalendarReminder } from "../../calendar-reminders/download";
 import { EVENTS } from "../../household-home/journeys";
 import { keepCardInHome, planActionCard } from "../action-card";
+import { printPage, fileMessage } from "../../../lib/files/output";
 
 const HOME = "household-home";
 
@@ -70,11 +72,11 @@ export function FirstSession({ baseSchema }: { baseSchema: MemberSchema }) {
       </dl>
       <p className="no-print"><a href={card.href}>Open the next action</a></p>
       <p className="no-print">
-        <button type="button" className="button button-secondary" style={memberButton} onClick={() => window.print()}>Print action card</button>{" "}
-        <button type="button" className="button button-secondary" style={memberButton} onClick={() => {
+        <button type="button" className="button button-secondary" style={memberButton} data-kw-print onClick={() => void printPage()}>Print action card</button>{" "}
+        <button type="button" className="button button-secondary" style={memberButton} data-kw-save onClick={async () => {
           try {
-            downloadCalendarReminder(card.date, "review");
-            setMessage("Calendar file prepared.");
+            setMessage(fileMessage(await downloadCalendarReminder(card.date, "review"),
+              "Calendar file prepared.", "Could not prepare a calendar file in this browser."));
           } catch {
             setMessage("Could not prepare a calendar file in this browser.");
           }
@@ -89,9 +91,11 @@ export function FirstSession({ baseSchema }: { baseSchema: MemberSchema }) {
             changed = true;
             return { ...current, slices: { ...current.slices, [HOME]: home } };
           });
-          const saved = stored && changed;
-          setKept(saved);
-          setMessage(saved ? "Kept in your household plan, in this browser only." : "Could not keep this card in your household plan.");
+          void afterSave(stored, (done) => {
+            const saved = done && changed;
+            setKept(saved);
+            setMessage(saved ? "Kept in your household plan, in this browser only." : "Could not keep this card in your household plan.");
+          });
         }}>{kept ? "Kept in your household plan" : "Keep it in your household plan"}</button>
       </p>
       {kept && <p className="no-print"><a href="/library/x/household-home">Open your household plan</a></p>}

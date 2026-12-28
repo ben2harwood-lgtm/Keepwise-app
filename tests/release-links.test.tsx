@@ -42,7 +42,7 @@ vi.mock("next/navigation", async original => ({
   useRouter: () => ({ push: () => { throw new Error("Unexpected navigation while rendering"); } }),
 }));
 // Static R1 rendering includes the deletion page. This adult has no erasure receipt.
-vi.mock("next/headers", () => ({ headers: async () => new Headers(), cookies: async () => new Map() }));
+vi.mock("next/headers", () => ({ headers: async () => new Headers(), cookies: async () => Object.assign(new Map(), { getAll: () => [] }) }));
 vi.mock("../lib/auth/session", () => ({
   authConfigured: () => false,
   getAdultSession: vi.fn(async () => ({ status: "authenticated", user: { id: "adult", email: "adult@example.invalid", hasPaidPurchase: true } })),
@@ -76,6 +76,7 @@ const origin = new URL(brand.url).origin;
 const status = (path: string) => middleware(new NextRequest(new URL(path, origin))).status;
 const held = [
   "/family-pact", "/library/academy", "/library/academy/adults", "/library/academy/8-10/ask-before-you-tap",
+  "/library/academy/practice", "/library/academy/8-10/practice/sim-09-a", "/library/academy/missions", "/library/academy/8-10/missions/mis-09-a",
   "/course", "/course/record", "/course/the-voice-and-the-ask/paper", "/for-schools/family-challenge",
   "/library/family-agreement", "/library/x/academy", "/library/playbooks/grooming",
 ];
@@ -166,7 +167,7 @@ const slugs: Record<string, string[]> = {
   "/library/platforms": getPlatformCatalogue().map((p) => p.slug),
   "/library/courses": getCourses().map((c) => c.id),
   "/library/practice": getConversations().map((c) => c.id),
-  "/library/tools": getTools().map((t) => t.id),
+  "/library/tools": getTools().filter((t) => t.fields).map((t) => t.id),
 };
 
 async function renderScreen(screen: string, release: string, guest = false) {
@@ -421,8 +422,8 @@ it.each(["r0", "r1"])("%s proves the December claims on signed-out pages", async
   });
 
   // A negative scan alone passes even if an entire claim or its page disappears.
-  // CLM-010 was withdrawn. CLM-004 belongs to the membership section, absent on R0.
-  for (const n of [1, 2, 3, 4, 5, 6, 7, 8, 9, 11]) {
+  // CLM-010 was withdrawn, and CLM-002, which CLM-1227-024 replaced. CLM-004 belongs to the membership section, absent on R0.
+  for (const n of [1, 3, 4, 5, 6, 7, 8, 9, 11]) {
     const id = `CLM-${String(n).padStart(3, "0")}`;
     const claim = claims.find(c => c.id === id)!;
     expect(claim, id).toMatchObject({ status: "approved", approvedBy: "Ben" });

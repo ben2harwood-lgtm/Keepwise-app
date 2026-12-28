@@ -3,12 +3,15 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { readMember, updateMember } from "../../../lib/member/browser";
+import { settle } from "../../../lib/member/saving";
+import type { MemberState } from "../../../lib/member/state";
 import type { MemberSchema } from "../../../lib/member/types";
 import { sliceReaders } from "../../_shell/generated-state";
 import { ACTIONS, type ActionId } from "../../household-home/journeys";
 import { emptyHome, readSlice as readHome } from "../../household-home/state";
 import { applyPack, choosePack, previewPack } from "../logic";
 import { packSlug, readPackFile, readSlice, taskIds, type PackItem, type PortablePack } from "../state";
+import { saveFile, fileMessage } from "../../../lib/files/output";
 
 function itemDetails(item: PackItem) {
   return <>Adult task · source revision {item.source.version}.
@@ -61,19 +64,11 @@ export function PortablePackView({ baseSchema }: { baseSchema: MemberSchema }) {
   const exportHasDates = choosePack(outgoing, true, home, local)?.items.some(({ observation }) => observation);
   const rows = incoming ? previewPack(incoming, local, importDates) : [];
 
-  function download() {
+  async function download() {
     if (!prepared) return;
     try {
-      const url = URL.createObjectURL(new Blob([JSON.stringify(prepared, null, 2)], { type: "application/json" }));
-      try {
-        const link = document.createElement("a");
-        link.href = url;
-        link.download = "household-readiness-pack.json";
-        link.click();
-      } finally {
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-      }
-      setNotice("Household pack prepared for download.");
+      const outcome = await saveFile({ name: "household-readiness-pack.json", type: "application/json", data: JSON.stringify(prepared, null, 2) });
+      setNotice(fileMessage(outcome, "Household pack prepared for download.", "This browser could not prepare the download."));
     } catch {
       setNotice("This browser could not prepare the download.");
     }
@@ -93,18 +88,17 @@ export function PortablePackView({ baseSchema }: { baseSchema: MemberSchema }) {
 
   function apply() {
     if (!incoming) return;
-    try {
-      const next = updateMember(schema, (current) => {
-        if (current.version !== 2) throw new Error();
-        const destination = readSlice(current.slices[packSlug]);
-        const merged = applyPack(incoming, local, destination, selected, importDates);
-        if (!merged) {
-          setLocal(destination);
-          setSelected([]);
-          throw new Error();
-        }
-        return { ...current, slices: { ...current.slices, [packSlug]: merged } };
-      });
+    void settle<MemberState, void>(() => updateMember(schema, (current) => {
+      if (current.version !== 2) throw new Error();
+      const destination = readSlice(current.slices[packSlug]);
+      const merged = applyPack(incoming, local, destination, selected, importDates);
+      if (!merged) {
+        setLocal(destination);
+        setSelected([]);
+        throw new Error();
+      }
+      return { ...current, slices: { ...current.slices, [packSlug]: merged } };
+    }), (next) => {
       flushSync(() => {
         if (next.version === 2) setLocal(readSlice(next.slices[packSlug]));
         setIncoming(null);
@@ -112,9 +106,7 @@ export function PortablePackView({ baseSchema }: { baseSchema: MemberSchema }) {
         setNotice("Selected tasks added to this browser’s pack. Any included dates are historical.");
       });
       addedHeading.current?.focus();
-    } catch {
-      setNotice("Could not add these items. Check the preview and choose the tasks again.");
-    }
+    }, () => setNotice("Could not add these items. Check the preview and choose the tasks again."));
   }
 
   return <>
@@ -132,7 +124,7 @@ export function PortablePackView({ baseSchema }: { baseSchema: MemberSchema }) {
       {prepared && <ul aria-label="Download preview">{prepared.items.map((item) => <li key={item.task}>
         {ACTIONS[item.task].title}. {itemDetails(item)}
       </li>)}</ul>}
-      <button type="button" className={button} disabled={!prepared} onClick={download}>Download selected tasks</button>
+      <button type="button" className={button} disabled={!prepared} data-kw-save onClick={() => void download()}>Download selected tasks</button>
       <p>Keep the file where you intend it to be read. Existing copies stay wherever you save or share them.</p>
     </fieldset>
     <fieldset disabled={!ready || loading} style={{ minWidth: 0 }}>

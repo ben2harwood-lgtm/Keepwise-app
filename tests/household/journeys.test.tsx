@@ -25,6 +25,8 @@ const plan = buildFirstPhonePlan(choices, made);
 const schema = { ...getMemberSchema(), sliceReaders };
 const free = { ...emptyBackup(), choices: plan.choices };
 const completed = keysFor(plan).reduce((progress, key) => setTick(progress, key, true, made), EMPTY_PROGRESS);
+/** An adult has said that these answers are for the open child. */
+const named = () => true;
 const plans = withProgress({ version: 3, child: 1, completed: {} }, "iphone", completed);
 
 function reload(map: HouseholdMap) {
@@ -40,7 +42,7 @@ function reload(map: HouseholdMap) {
 describe("household journeys", () => {
   it("carries only the free age band and phones by choice, without assuming app use or any completed checks", () => {
     const saved = parseBackupFile(JSON.stringify(free), schema)!;
-    const start = firstPhoneStart(saved, schema.phoneStepKeys, later)!;
+    const start = firstPhoneStart(saved, schema.phoneStepKeys, later, named)!;
     expect(saved.member).toEqual(emptyBackup(schema).member);
     expect(start.finished).toBeNull();
     const map = reload(mapFromPhone(start, later));
@@ -50,7 +52,7 @@ describe("household journeys", () => {
     ]);
     expect(buildPlan(map, later).actions).toContainEqual(expect.objectContaining({ key: "phone:p2", status: "open" }));
     expect(map.marks).toEqual({});
-    expect(firstPhoneStart(emptyBackup(), schema.phoneStepKeys, later)).toBeNull();
+    expect(firstPhoneStart(emptyBackup(), schema.phoneStepKeys, later, named)).toBeNull();
     expect(parseBackupFile(JSON.stringify({ ...free, choices: { ...choices, name: "Fictional" } }), schema)).toBeNull();
   });
 
@@ -61,10 +63,15 @@ describe("household journeys", () => {
       { ...free, choices: { ...plan.choices, childPhone: "android" as const }, progress: plans },
       { ...free, progress: incomplete },
     ]) {
-      const start = firstPhoneStart(saved, schema.phoneStepKeys, later)!;
+      const start = firstPhoneStart(saved, schema.phoneStepKeys, later, named)!;
       expect(start.finished).toBeNull();
     }
-    expect(firstPhoneStart({ ...free, progress: plans }, schema.phoneStepKeys, "2026-11-30")?.finished).toBeNull();
+    expect(firstPhoneStart({ ...free, progress: plans }, schema.phoneStepKeys, "2026-11-30", named)?.finished).toBeNull();
+  });
+
+  it("leaves the finished agreement out until an adult has said whose answers these are (R38 J01-1)", () => {
+    expect(firstPhoneStart({ ...free, progress: plans }, schema.phoneStepKeys, later, named)!.finished).toBe(made);
+    expect(firstPhoneStart({ ...free, progress: plans }, schema.phoneStepKeys, later, () => false)!.finished).toBeNull();
   });
 
   it("keeps the agreement and 31 December reprint through an owner, a Downtime observation and a replacement", () => {
@@ -73,7 +80,7 @@ describe("household journeys", () => {
       expect(pack).toContain("We will look at this agreement again together on 31 December 2026.");
       expect(pack).toContain("We check new apps together before they go on.");
     }
-    const start = firstPhoneStart({ ...free, progress: plans }, schema.phoneStepKeys, later)!;
+    const start = firstPhoneStart({ ...free, progress: plans }, schema.phoneStepKeys, later, named)!;
     let map = reload(mapFromPhone(start, later));
     expect(map.marks).toEqual({ "agreement:p2": made + "/1" });
     map = setOwner(map, "bedtime:p2", "p1", later);
@@ -83,7 +90,7 @@ describe("household journeys", () => {
     CompleteButton({ map, action, today: later, save: next => { map = reload(next); } })!.props.onClick();
     expect(map.marks["bedtime:p2"]).toBe(later + "/1@p1");
     const print = (day: string) => renderToStaticMarkup(<MapHome map={map} today={day} justMade={false} save={() => true} clear={() => {}} />);
-    expect(print(later)).toContain("Downtime checked on 11 December 2026");
+    expect(print(later)).toContain("Bedtime schedule checked on 11 December 2026");
     map = markDone(map, "phone:p2", 1, later);
     map = reload(replacePhone(map, "p2", "android-phone", "2026-12-12"));
     const before = buildPlan(map, "2026-12-30");
@@ -93,12 +100,14 @@ describe("household journeys", () => {
     expect(reprint).toContain("look again 31 December 2026");
     for (const line of CONVERSATION_STAGES[0].tasks) expect(reprint).toContain(line.title);
     expect(print(due)).toContain("Review due 31 December 2026");
-    expect(print(due)).toContain("Phone away at 20:30 on school nights, charging in the kitchen");
+    // overnight-place closed: no place and never "charging" (Astra R39 J01-3, R40 J01-10).
+    expect(print(due)).toContain("Phone away on school nights · 20:30");
+    expect(print(due)).not.toMatch(/charging in/);
     expect(buildPlan(map, due).thisWeek).toContainEqual(expect.objectContaining({ key: "agreement:p2", status: "recheck" }));
   });
 
   it("accepts only a fixed agreement mark and forgets it with the child", () => {
-    const start = firstPhoneStart({ ...free, progress: plans }, schema.phoneStepKeys, later)!;
+    const start = firstPhoneStart({ ...free, progress: plans }, schema.phoneStepKeys, later, named)!;
     const map = mapFromPhone(start, later);
     expect(reload(removePerson(map, "p2"))).toMatchObject({ marks: {}, log: [] });
     for (const [key, value] of [["agreement:p2:extra", made + "/1"], ["agreement:p2", "a note"], ["agreement:p2", made + "/r"]]) {

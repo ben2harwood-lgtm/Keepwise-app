@@ -5,7 +5,8 @@ import styles from "../member.module.css";
 import { SiteFooter } from "../../components/SiteFooter";
 import { SiteHeader } from "../../components/SiteHeader";
 import { getAdultSession } from "../../lib/auth/session";
-import { FOUNDING_TERMS, foundingEnds, foundingOpen } from "../../lib/billing/founding";
+import { foundingEnds, foundingOpen, foundingTerms } from "../../lib/billing/founding";
+import { sharingOn } from "../../lib/legal";
 import { getDb } from "../../lib/db";
 import { ukDay } from "../../lib/billing/membership-account";
 
@@ -57,7 +58,7 @@ export default async function FoundingPage({ searchParams }: { searchParams: Pro
         </form>}
         <section className="kw-glass">
           <h2>The short version</h2>
-          <ul>{FOUNDING_TERMS.map(line => <li key={line}>{line}</li>)}</ul>
+          <ul>{foundingTerms(sharingOn()).map(line => <li key={line}>{line}</li>)}</ul>
           <p>Read our <Link href="/terms">terms</Link> and <Link href="/privacy">privacy notice</Link>.</p>
         </section>
       </div>

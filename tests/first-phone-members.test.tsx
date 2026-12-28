@@ -27,6 +27,7 @@ import {
   keysFor,
 } from "../components/FirstPhoneWalkthrough";
 import {
+  AGREEMENT_NOTE,
   FirstPhonePackView,
   RECHECK_LINE,
   SignpostBlock,
@@ -62,6 +63,23 @@ const walk = (p = plan, progress: Progress = EMPTY_PROGRESS) =>
 const printPack = (p: typeof plan, progress: Progress, agreementTicks?: Record<string, boolean>) =>
   renderToStaticMarkup(<FirstPhonePackView plan={p} progress={progress} signpost={SIGNPOST} agreementTicks={agreementTicks} />);
 
+describe("a parent not on an iPhone (flow review, 23 Dec 2026)", () => {
+  it("the walkthrough and printed pack leave out checks run on the parent's own Apple device", () => {
+    const androidPlan = buildFirstPhonePlan({ ...family, parentPhone: "android" }, "2026-11-14");
+    const hidden = androidPlan.steps.filter((s) => s.checkHidden).map((s) => s.id);
+    expect(hidden).toEqual(["iphone-family-group", "iphone-approvals", "iphone-contacts", "iphone-location"]);
+    for (const html of [walk(androidPlan), printPack(androidPlan, EMPTY_PROGRESS)]) {
+      const page = text(html);
+      for (const step of androidPlan.steps) {
+        if (step.checkHidden) expect(page, step.id).not.toContain(step.check);
+        else expect(page, step.id).toContain(step.check);
+      }
+    }
+    // A parent on an iPhone keeps every check.
+    expect(plan.steps.some((s) => s.checkHidden)).toBe(false);
+  });
+});
+
 afterEach(() => {
   delete process.env.LIBRARY_PREVIEW;
 });
@@ -82,12 +100,15 @@ describe("KW-A3 set-up steps", () => {
         expect(own, step.id).toContain(`href="${attr(step.source)}"`);
         expect(text(own), step.id).toContain(`Open ${maker}'s instructions`);
         expect(text(own), step.id).toContain(step.whatItIsFor);
-        for (const line of [...step.how, ...step.limit, step.check]) expect(text(own), `${step.id}: ${line}`).toContain(line);
+        // A check run on the parent's own Apple device is left out for a parent not on an iPhone (tested below).
+        for (const line of [...step.how, ...step.limit, ...(step.checkHidden ? [] : [step.check])]) expect(text(own), `${step.id}: ${line}`).toContain(line);
         expect(own, step.id).toContain(`href="${attr(step.help[0].url)}"`);
         expect(text(own), step.id).toContain("My screen looks different");
-        const checkLabel = step.checkQuestion ? "Check it worked" : "No check for this step";
-        if (!step.checkQuestion) expect(text(own), step.id).not.toContain("Check it worked");
+        const checkLabel = step.checkHidden ? null : step.checkQuestion ? "Check it worked" : "No check for this step";
+        if (!step.checkQuestion || step.checkHidden) expect(text(own), step.id).not.toContain("Check it worked");
+        if (step.checkHidden) expect(text(own), step.id).not.toContain("No check for this step");
         const order = ["What it is for", "How to do it", `Open ${maker}'s instructions`, "What this cannot do", checkLabel, "My screen looks different"]
+          .filter((label): label is string => label !== null)
           .map((label) => text(own).indexOf(label));
         expect(order.every((i) => i > -1), step.id).toBe(true);
         expect([...order].sort((a, b) => a - b), step.id).toEqual(order);
@@ -95,11 +116,12 @@ describe("KW-A3 set-up steps", () => {
     }
   });
 
-  it("keeps the three stages, the two conversation stages' July wording, and the sources date under the steps", () => {
+  it("keeps the three stages, the two conversation stages' wording (never only the parent to tell, Astra B16 J01-6), and the sources date under the steps", () => {
     expect(CONVERSATION_STAGES.map((s) => s.tab)).toEqual(["Agree together", "After three days"]);
-    expect(CONVERSATION_STAGES[0].tasks[0].title).toBe("“Whatever happens on here, you can come to me.”");
+    expect(CONVERSATION_STAGES[0].tasks[0].title).toBe("“Whatever happens on here, you can come to me or another adult you trust.”");
+    expect(CONVERSATION_STAGES[0].tasks[0].detail).toContain("Childline free on 0800 1111");
     expect(CONVERSATION_STAGES[1].tasks[4].detail).toBe(
-      "Say it when nothing is wrong: telling you about a problem will not automatically cost them the phone.");
+      "Say it when nothing is wrong: they can tell you, another adult they trust or Childline, and asking for help will not automatically cost them the phone.");
     const t = text(walk());
     for (const tab of ["Set up today", "Agree together", "After three days"]) expect(t).toContain(tab);
     expect(t).toContain(`Sources last checked ${formatDay(plan.lastChecked)}`);
@@ -215,18 +237,18 @@ describe("walkthrough and printed re-check", () => {
 
 describe("KW-A4 printable pack", () => {
   const CHILD = [
-    "If something on my phone worries or upsets me, I will tell you.",
+    "If something worries or upsets me, I can tell an adult I trust, at home or somewhere else, or call Childline free on 0800 1111.",
     "We check new apps together before they go on.",
     "Downloads, spending and payment links are ask-first.",
-    "If someone pressures me to keep a secret or move to a private chat, I will pause and tell you.",
-    "My phone charges outside my bedroom overnight.",
-    "WhatsApp: minimum age 13. We’ll wait before deciding.",
-    "Roblox: if we agree to use it, we set it up together and look at its privacy settings together.",
+    "If someone pressures me to keep a secret or move to a private chat, I can stop and get help from someone I trust.",
+    "We agree where my phone stays overnight, charged earlier and unplugged. I can still reach a phone if I need help.",
+    "WhatsApp: under 13, only an account a parent manages, where WhatsApp offers one. We’ll wait before deciding.",
+    "Roblox: if we agree to use it, we set it up together and look at its privacy settings together. Under 18, Roblox’s UK terms say a parent or legal guardian creates the account with their child and accepts the terms.",
   ];
   const ADULTS = [
-    "You will not be in trouble for telling us about a problem, even if a rule was broken.",
+    "You can come to us, another adult you trust or Childline. You will not be in trouble for asking for help, even if a rule was broken.",
     "We will explain every setting we turn on and why.",
-    "Our phones charge outside bedrooms overnight too.",
+    "We charge our own phones earlier and unplug them before bed too, where we can.",
     "We will look at this agreement again together. Provisional: about 14 December 2026 if you finish today",
   ];
   const ticked = setTick(EMPTY_PROGRESS, taskKey("today", plan.steps[1].id), true, "2026-11-14");
@@ -271,7 +293,7 @@ describe("KW-A4 printable pack", () => {
     }
   });
 
-  it("preselects only the standard lines and lets the family untick one or opt into an app", () => {
+  it("starts every promise unticked and lets the family tick the ones they agree (Astra B16 J01-13)", () => {
     const html = pack();
     const side = (name: string) => {
       const from = html.indexOf(`data-agreement="${name}"`);
@@ -280,11 +302,10 @@ describe("KW-A4 printable pack", () => {
     const lines = (name: string) => [...side(name).matchAll(/<label[^>]*>([^<]*)<\/label>/g)].map((m) => text(m[1]).trim());
     expect(lines("child")).toEqual(CHILD);
     expect(lines("adults")).toEqual(ADULTS);
-    expect(side("adults").match(/checked=""/g)).toHaveLength(ADULTS.length);
-    expect(side("child").match(/checked=""/g)).toHaveLength(5);
-    const off = pack({ [CHILD[4]]: false });
-    const from = off.indexOf('data-agreement="child"');
-    expect(off.slice(from, off.indexOf("</ul>", from)).match(/checked=""/g)).toHaveLength(4);
+    expect(html).not.toContain('checked=""');
+    expect(text(html)).toContain(AGREEMENT_NOTE);
+    const one = pack({ [CHILD[4]]: true });
+    expect(one.match(/checked=""/g)).toHaveLength(1);
     expect(pack({ [CHILD[6]]: true })).toMatch(/<input[^>]*checked=""[^>]*><label[^>]*>Roblox:/);
     expect(text(html)).toMatch(/Signed \(child\).*Signed \(adult\)/);
   });
@@ -310,10 +331,23 @@ describe("KW-A4 printable pack", () => {
       expect(row![1]).not.toContain("checked");
       const youngest = Number(ageBand.split("-")[0]);
       if (app.minAge !== null && youngest < app.minAge) {
-        expect(row![2]).toBe(`${app.name}: minimum age ${app.minAge}. We’ll wait before deciding.`);
+        const only: Record<string, string> = {
+          whatsapp: "under 13, only an account a parent manages, where WhatsApp offers one.",
+          youtube: "under 13, only a version a parent has turned on.",
+        };
+        expect(row![2]).toBe(`${app.name}: ${only[app.id] ?? `minimum age ${app.minAge}.`} We’ll wait before deciding.`);
         expect(html).not.toMatch(/we set it up/i);
       } else {
-        expect(row![2]).toBe(`${app.name}: if we agree to use it, we set it up together and look at its privacy settings together.`);
+        const also: Record<string, string> = {
+          youtube: " Under 18, YouTube asks for a parent’s permission.",
+          minecraft: " Check the PEGI 7 rating, multiplayer and chat first.",
+          roblox: " Under 18, Roblox’s UK terms say a parent or legal guardian creates the account with their child and accepts the terms.",
+          fortnite: " Check the age rating of each game in it first.",
+          discord: " Under 18, a parent has to agree to the terms.",
+          chatgpt: " Under 18, OpenAI asks for a parent’s permission and for you to read the terms together.",
+          gemini: " A supervised Google Account in the UK can’t use Gemini Apps.",
+        };
+        expect(row![2]).toBe(`${app.name}: if we agree to use it, we set it up together and look at its privacy settings together.${also[app.id] ?? ""}`);
         expect(row![2]).not.toMatch(/^[^:]+: we set it up together/i);
       }
       expect(lintText(row![2])).toEqual([]);
@@ -345,7 +379,7 @@ describe("KW-A4 printable pack", () => {
   it("writes nothing: the pack only reads what is saved", () => {
     const src = read("components/FirstPhonePack.tsx");
     expect(src).not.toMatch(/setItem|removeItem/);
-    expect(src).toContain("window.print()");
+    expect(src).toContain("printPage()");
   });
 });
 

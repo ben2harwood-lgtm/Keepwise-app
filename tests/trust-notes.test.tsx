@@ -1,7 +1,7 @@
 import React from "react";
 import { renderToStaticMarkup as render } from "react-dom/server";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { icoRegistration } from "../components/TrustNotes";
+import { icoRegistration, KeepAnswersNote } from "../components/TrustNotes";
 import { LibraryLockedView } from "../components/LibraryLocked";
 import { salesShown } from "../lib/release";
 import HowItWorks from "../app/how-it-works/page";
@@ -16,7 +16,11 @@ import { configureTestSales } from "./setup/legal-sales";
 import { addPendingClaims } from "./setup/pending-claims";
 import { lintText } from "../lib/content-lint.mjs";
 
-const registration = vi.hoisted(() => ({ icoRef: undefined as string | undefined }));
+// These pages are imported before any company setting is stubbed, so the notice's own company name is still blank.
+const registration = vi.hoisted(() => ({ icoRef: undefined as string | undefined, legalName: "TO BE CONFIRMED", icoFrom: "2026-01-01", icoUntil: "2099-12-31" }));
+// Pages read an empty database here: no earlier checkout is open.
+vi.mock("../lib/db", async () => { const { emptyDb } = await import("./helpers/empty-db"); return { getDb: () => emptyDb() }; });
+vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
 vi.mock("../lib/company", () => ({ company: registration }));
 vi.mock("../lib/access", async original => ({
   ...await original<typeof import("../lib/access")>(), getCurrentUser: vi.fn(async () => null),
@@ -51,6 +55,9 @@ function approve(...lines: string[]) {
     expect(i, wording).toBeGreaterThan(-1);
     claims[i] = Object.assign({}, claims[i], { status: "approved", approvedBy: "Ben", approvedOn: "2026-12-12" });
   }
+  // The phone line also needs the claim it rests on.
+  const base = claims.findIndex(c => c.id === "CLM-1227-024");
+  if (lines.includes(phone)) claims[base] = Object.assign({}, claims[base], { status: "approved", approvedBy: "Ben", approvedOn: "2026-12-12" });
 }
 
 // Start every test from pending, so each one proves its own approval gate,
@@ -73,6 +80,15 @@ afterEach(() => {
   claims.splice(0, claims.length, ...original);
   registration.icoRef = undefined;
   vi.unstubAllEnvs();
+});
+
+it("shows a line Astra approved, and never one a Claude review approved", async () => {
+  approve(device);
+  const i = claims.findIndex(c => c.owner === "KW-TRUST-B" && c.wording === device);
+  claims[i] = Object.assign({}, claims[i], { approvedBy: "Astra" });
+  expect(await privacy()).toContain(device);
+  claims[i] = Object.assign({}, claims[i], { approvedBy: "Claude" });
+  expect(await privacy()).not.toContain(device);
 });
 
 it("keeps the new lines, registration and empty box out while awaiting Ben", async () => {
@@ -98,6 +114,10 @@ it("links only a confirmed ICO reference, with no placeholder or empty link", as
   expect(html).toContain(ico + " ZB123456");
   expect(icoRegistration("ZB123457")).toBeNull();
   expect(render(icoRegistration("ZB123456")!)).toContain(ico + " ZB123456");
+  // Another company's reference, or one out of date, never shows.
+  expect(icoRegistration("ZB123456", "Another Company Ltd")).toBeNull();
+  registration.icoUntil = "2026-01-02";
+  try { expect(icoRegistration("ZB123456")).toBeNull(); } finally { registration.icoUntil = "2099-12-31"; }
 });
 
 it("requires Stripe configuration as well as approval and keeps the payment line alongside the actions", async () => {
@@ -125,7 +145,7 @@ it("keeps renewal and refund together, links the terms and avoids repeating pric
   expect(render(<Home />)).not.toContain(refund);
 });
 
-it("gates each privacy line independently, following the release and the scope of CLM-001 and CLM-002", async () => {
+it("gates each privacy line independently, following the release and the scope of CLM-001 and CLM-1227-024", async () => {
   vi.stubEnv("KEEPWISE_RELEASE", "r0");
   approve(visits, account, payments, phone, device, ads);
   const free = await privacy();
@@ -142,7 +162,7 @@ it("gates each privacy line independently, following the release and the scope o
   });
   const paid = await privacy();
   for (const line of [account, payments, sale]) expect(paid).toContain(line);
-  for (const [id, line] of [["CLM-001", device], ["CLM-002", phone]]) {
+  for (const [id, line] of [["CLM-001", device], ["CLM-1227-024", phone]]) {
     const i = claims.findIndex(c => c.id === id);
     claims[i] = { ...claims[i], status: "withdrawn" };
     expect(await privacy()).not.toContain(line);
@@ -155,7 +175,7 @@ it("only explains what the plan never saves alongside the corresponding question
   expect(await privacy()).not.toContain(storage);
   approve(phone);
   expect(await privacy()).toContain(phone + " " + storage);
-  const i = claims.findIndex(c => c.id === "CLM-002");
+  const i = claims.findIndex(c => c.id === "CLM-1227-024");
   claims[i] = { ...claims[i], status: "withdrawn" };
   expect(await privacy()).not.toContain(storage);
 });
@@ -186,3 +206,10 @@ it.each(["accredited", "Approved by", "CERTIFIED", "endorsed", "NCSC-approved", 
     expect(lintText(text, { filePath: "components/TrustNotes.tsx" }).length).toBeGreaterThan(0);
   },
 );
+
+it("warns that answers can be lost unless they're kept, only once approved", async () => {
+  const wording = "Leaving this page can clear answers you have not kept. To keep them, tick “Keep my answers on this device” first.";
+  expect(render(<KeepAnswersNote />)).toBe("");
+  approve(wording);
+  expect(render(<KeepAnswersNote />)).toContain(wording);
+});
