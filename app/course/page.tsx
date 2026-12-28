@@ -33,7 +33,7 @@ export default function CoursePage() {
             <ul className={styles.meta} aria-label="About this course">
               <li>10 sessions · no timer, and you can stop after any step</li>
               <li>Progress stays here only if you choose</li>
-              <li>Family certificate after all ten</li>
+              <li>For your family certificate, mark all ten sessions finished in this browser.</li>
               <li><Link href="/privacy#children">For children · what we keep</Link></li>
             </ul>
           </div>

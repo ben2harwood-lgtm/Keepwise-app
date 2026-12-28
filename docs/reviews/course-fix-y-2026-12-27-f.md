@@ -14,7 +14,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Children: shared a game, school or other sign-in code that isn’t for a bank? Show a grown-up you trust which game, school or app sent it, and get help from that service together. For reporting, see Help now on this sheet or keepwise.uk/emergency.
 - CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Already shared a key photo or gate code? Tell a grown-up you trust now so they can check who can get in.
 - CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Let’s try that choice again. We don’t know who would answer. Don’t reply or use redial. Show a grown-up you trust. Let them check. If nobody answers, don’t send anything. How else could you reach Kit?
-- CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Example: "If a message asks for money, a code or a password, then I stop and tell a grown-up I trust. We call back on a number we already have."
 - CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: The office answers.
 - CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: A teacher can help you check.
 - CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Leave the money where it is and check another way.

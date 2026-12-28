@@ -64,10 +64,8 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-003 approved for course adults: Homework helpers
 - CLM-349-003 approved for course adults: A chatbot says your school was built in 1902, “from the school history book”.
 - CLM-349-003 approved for course adults: Check first
-- CLM-349-003 approved for course adults: Find the history book, or ask the school office, before you use the date.
 - CLM-349-003 approved for course adults: Your friend at the table asks which colour pen you want for the title.
 - CLM-349-003 approved for course adults: Go ahead
-- CLM-349-003 approved for course adults: An ordinary question from someone beside you. Pick a colour.
 - CLM-349-003 approved for course adults: An unknown account says: copy this essay and don’t tell your teacher.
 - CLM-349-003 approved for course adults: Draft
 - CLM-349-035 approved for course adults: Fresh case
@@ -389,8 +387,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-041 approved for course adults: Already in the phone before today: Friend who printed posters last year and Ink Orchard orders.
 - CLM-349-041 approved for course adults: What’s included?
 - CLM-349-041 approved for course adults: Who can give you the wording of the current price list?
-- CLM-349-041 approved for course adults: Discounts desk listed in the AI reply
-- CLM-349-041 approved for course adults: You’d be relying on another detail from that reply.
 - CLM-349-041 approved for course adults: The desk repeats the discount without checking quantities.
 - CLM-349-041 approved for course adults: Try the printer directly.
 - CLM-349-041 approved for course adults: Friend who printed posters last year

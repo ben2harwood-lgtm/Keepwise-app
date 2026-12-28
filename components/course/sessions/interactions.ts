@@ -50,8 +50,8 @@ const practice: Partial<Record<number, Step[]>> = {
     {
       kind: "sort", title: "Homework helpers", lead: "Three messages arrive while you do your homework. What would you do with each one?",
       messages: [
-        { text: "A chatbot says your school was built in 1902, “from the school history book”.", action: "Check first", why: "Find the history book, or ask the school office, before you use the date." },
-        { text: "Your friend at the table asks which colour pen you want for the title.", action: "Go ahead", why: "An ordinary question from someone beside you. Pick a colour." },
+        { text: "A chatbot says your school was built in 1902, “from the school history book”.", action: "Check first", also: ["Don’t reply. Get help."], why: "Asking for help is fine. Asking the school office is one way to check first. You can also look in the history book before you use the date." },
+        { text: "Your friend at the table asks which colour pen you want for the title.", action: "Go ahead", also: ["Check first", "Don’t reply. Get help."], why: "It’s fine to check or ask for help. Your friend is asking which colour you like, so you can go ahead and choose." },
         { text: "An unknown account says: copy this essay and don’t tell your teacher.", action: "Don’t reply. Get help.", why: "Don’t copy it or reply. Tell an adult you trust, such as a teacher. You can say what happened without showing your phone." },
       ],
     },

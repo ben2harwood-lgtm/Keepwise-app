@@ -35,7 +35,7 @@ export function ArrangeStep({ step, draft, change, feedback, check, onNext, next
       const correct = step.answer.every((item, i) => item === items[i]);
       check({ label: step.title, outcome: correct ? "next" : "stay", feedback: correct ? step.feedback : step.hint });
     } else {
-      const missed = step.messages.findIndex((m, i) => draft[i] !== m.action);
+      const missed = step.messages.findIndex((m, i) => draft[i] !== m.action && !(m.also ?? []).includes(draft[i] as typeof m.action));
       check({
         label: step.title, outcome: missed < 0 ? "next" : "stay",
         feedback: missed < 0 ? step.messages.map(m => m.why).join(" ")

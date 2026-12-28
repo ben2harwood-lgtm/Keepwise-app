@@ -203,11 +203,11 @@ export const ROUTES: readonly Route[] = [
       },
       ...WEEK_LATER,
       teachBack("Teach it back", "Use your notes if you want. Teach your grown-up the four things to look out for, and the one thing we do. Your grown-up asks one question.", [
-        "Example: a threat or trouble, a deadline, a secret, an ask. Then: pause, and check on a trusted number we found separately. No answer? Check face to face or ask another trusted person.",
+        "Example: a threat or trouble, a deadline, a secret, an ask. Pause and tell a grown-up you trust. If someone threatens you or wants a secret chat, a meeting or a private photo, don’t reply, call back, meet them, pay or send more. For other requests, check on a trusted number you found separately. No answer? Ask another trusted person.",
         "Grown-up, ask: \"What would you do if I got a message like that?\" Give your child time. A pause is fine.",
       ]),
       ifThen("Finish this plan. Say it, point, write or pass: \"If a message asks for money, a code or a password, then I ...\" Your grown-up says it back.",
-        "Example: \"If a message asks for money, a code or a password, then I stop and tell a grown-up I trust. We call back on a number we already have.\""),
+        "Example: \"If a message asks for money, a code or a password, then I stop and tell a grown-up I trust. I don’t send anything. If someone threatens me, we get help without calling them back.\""),
       makeCard(MISSION_YOUNG, [PRESSURE, ...FIRST_STEPS_YOUNG, VOUCHER_REPAIR]),
     ],
   },
@@ -229,11 +229,11 @@ export const ROUTES: readonly Route[] = [
             consequence: ["Someone else could get into the account.", "Rewind and leave the code unread."],
           },
           {
-            label: "Wait a while and see what happens", outcome: "stay", feedback: "Waiting is a good start. How could you check whether Mum needs help without sending the code?",
+            label: "Wait a while and see what happens", outcome: "stay", feedback: "Good that you kept the code private. If someone asks for a real banking code or one arrives unexpectedly, contact your bank straight away using the money steps in Help now. How could you also check whether Mum needs help?",
             consequence: ["The voice note still needs checking.", "Ask someone you trust to listen with you."],
           },
           {
-            label: "Leave the code and check another way", outcome: "next", feedback: "Good. Now, how would you check?",
+            label: "Leave the code and check another way", outcome: "next", feedback: "Good. The code stays private. If this happens for real, contact your bank straight away using the money steps in Help now, even if you haven’t shared the code. How would you check whether Mum is OK?",
             consequence: ["The code stays on the phone.", "You have time to check the voice note."],
           },
         ],
@@ -245,7 +245,7 @@ export const ROUTES: readonly Route[] = [
         lead: courseHints
           ? "Who in your contacts would you call to check?"
           : "These are your contacts. Find the one you'd call to check. No hints.",
-        known: "Your phone already had Dad at 07700 900321 and Mum at 07700 900322 before today. The voice note came from 07700 900323, a new number for Mum.",
+        known: "Your phone already had Dad at 07700 900321 and Mum at 07700 900322 before today. The voice note came from 07700 900323. Someone says it’s Mum’s new number.",
         contacts: [
           {
             label: "Dad · 07700 900321", outcome: "next", feedback: "If you’re comfortable asking Dad, he might help you check, on a number you already had. You can also ask another adult you trust.",
@@ -484,7 +484,7 @@ export const ROUTES: readonly Route[] = [
           ok("Report it, and ask a teacher what help is allowed", "Yes. The ask is money for work that should be yours. A teacher can say what help your school allows. Paid or shared payment details? Call your bank or payment provider now. Haven’t paid? Don’t reply or buy it. Report the offer in the app or forward an ordinary scam text to 7726. If you used the work, keep your draft and tell your teacher now, even after submission.",
             ["The offer goes unanswered.", "You can ask about the assignment on your own terms."]),
           hmm("Ignore it and block the sender, then carry on with my coursework", "Ignoring and blocking are good starts. If you're unsure what help is allowed, a teacher can tell you.",
-            ["The sender is blocked for now, but offers can come back.", "You still have questions about what help is allowed."]),
+            ["The sender is blocked for now, but offers can come back.", "You can carry on with your own coursework."]),
         ],
       },
       {

@@ -171,8 +171,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-031 approved for course adults: · You still have the code. How could you reach Pat? Continue.
 - CLM-349-031 approved for course adults: · Pat answers. “I’ve already paid for the shirts. I didn’t send that message.” Continue.
 - CLM-349-031 approved for course adults: · This time Pat only asks which shirt you like. Continue.
-- CLM-349-038 approved for course adults: 1. Check first. Find the history book, or ask the school office, before you use the date.
-- CLM-349-038 approved for course adults: 2. Go ahead. An ordinary question from someone beside you. Pick a colour.
 - CLM-349-038 approved for course adults: · It may just say yes. Where could you see the guide’s own page?
 - CLM-349-038 approved for course adults: · Naming a guide isn’t the guide’s words. Can you find the page?
 - CLM-349-042 approved for course adults: · Mum can check on the number she already had before sending anything. If nobody answers, or someone else may have the phone, she can ask school or another trusted person. Don’t pay while you check. Continue.

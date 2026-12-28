@@ -395,7 +395,7 @@ export const ROUTES: readonly Route[] = [
         title: "What’s included?",
         lead: "Who can give you the wording of the current price list?",
         contacts: [
-          hmm("Discounts desk listed in the AI reply", "You’d be relying on another detail from that reply.",
+          hmm("Discounts desk the AI assistant now suggests", "The same assistant suggested both the discount and the desk.",
             ["The desk repeats the discount without checking quantities.", "Try the printer directly."]),
           hmm("Friend who printed posters last year", "A friend can tell you what happened for them. This year's price list may differ. Who has the current one?",
             ["Your friend remembers a different price.", "Try the printer directly."]),

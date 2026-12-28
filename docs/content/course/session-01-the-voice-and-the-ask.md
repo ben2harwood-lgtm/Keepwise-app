@@ -32,7 +32,7 @@ The [decision table](decision-table.md) still numbers the original cases from 1A
 A message says it’s from our dog walker and asks for the gate code. I haven’t replied. Which number should I use to check?
 
 - The number at the end of the message
-- Look the dog walker up online and ring the number on their website
+- Look online and ring the first number I find for a dog walker with that name
 - The dog walker’s number in our address book
 
 **B and C** · Go straight to your route below. The young player leads. Wait until they finish
@@ -41,7 +41,7 @@ the opening case and choose a contact before asking the one question for their r
 ### Adult key for the opening
 
 - A · Try again — “The number at the end of the message” That number came with the message. Which number did we already have for the dog walker?
-- A · Think again — “Look the dog walker up online and ring the number on their website” A website number can be right, but we don’t know it’s the dog walker’s. Which number did we already have before the message?
+- A · Think again — “Look online and ring the first number I find for a dog walker with that name” A website number can be right, but we don’t know it’s the dog walker’s. Which number did we already have before the message?
 - A · Continue — “The dog walker’s number in our address book” We had that number before the message arrived. We can ask about the walk and keep the code private. Shared a key photo or gate code? Tell a grown-up you trust straight away so they can check who can get in.
 - B · Adult, ask once. What would you do if the first person you rang didn’t answer?
 - C · Adult, ask once. How do you know the caller didn’t choose the number you rang?
@@ -147,7 +147,7 @@ back on a number I already have.” The grown-up says it back.
 
 **2. Find who to call.** These are your contacts. Find the one you'd call to check. No hints.
 
-Your phone already had Dad at 07700 900321 and Mum at 07700 900322 before today. The voice note came from 07700 900323, a new number for Mum.
+Your phone already had Dad at 07700 900321 and Mum at 07700 900322 before today. The voice note came from 07700 900323. Someone says it’s Mum’s new number.
 
 - Dad · 07700 900321
 - Mum · 07700 900323

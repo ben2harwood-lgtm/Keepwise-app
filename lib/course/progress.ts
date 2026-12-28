@@ -80,6 +80,16 @@ export function readCourseProgress(): CourseProgress | null {
   }
 }
 
+/** True when this browser lets the page read course progress (Astra roll-40 Q03: never say "nothing saved" when we couldn't check). */
+export function courseProgressReadable(): boolean {
+  try {
+    window.localStorage.getItem("keepwise:course:v1");
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /** Returns false if the browser refused, so the page never says "saved" when it wasn't. */
 export function writeCourseProgress(progress: CourseProgress): boolean {
   try {

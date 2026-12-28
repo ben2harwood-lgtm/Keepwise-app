@@ -9,6 +9,7 @@ import {
   dayLabel,
   forgetCourseProgress,
   readCourseProgress,
+  courseProgressReadable,
   type CourseProgress,
 } from "../../lib/course/progress";
 import { TOGETHER, ALONGSIDE, HARD_CASES } from "./types";
@@ -37,12 +38,14 @@ function suggestedSession(progress: CourseProgress | null, situation?: (typeof s
  */
 export function CoursePath() {
   const [progress, setProgress] = useState<CourseProgress | null>(null);
+  const [checked, setChecked] = useState<"pending" | "ok" | "failed">("pending");
   const [situationId, setSituationId] = useState("");
   const [ageRoute, setAgeRoute] = useState("");
   const [message, setMessage] = useState("");
 
   useEffect(() => {
     setProgress(readCourseProgress());
+    setChecked(courseProgressReadable() ? "ok" : "failed");
     // Another tab marked or forgot progress: show the same thing here.
     const sync = (event: StorageEvent) => {
       if (event.key === null || event.key === COURSE_PROGRESS_KEY) setProgress(readCourseProgress());
@@ -127,7 +130,11 @@ export function CoursePath() {
           Your path
         </h2>
         <p className={styles.summary} aria-live="polite">
-          {finished === 0
+          {checked === "pending"
+            ? "Checking for saved sessions…"
+            : checked === "failed"
+            ? "We couldn’t check for saved sessions. Progress may still be stored in this browser."
+            : finished === 0
             ? "This browser hasn’t kept any sessions yet. At the end of a session you can choose to mark it finished on this device, or keep a paper record instead."
             : `${finished} of ${COURSE_SESSIONS.length} sessions finished on this device.`}
         </p>

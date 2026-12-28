@@ -40,10 +40,8 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-003 approved for course 15-18: Homework helpers
 - CLM-349-003 approved for course 15-18: A chatbot says your school was built in 1902, “from the school history book”.
 - CLM-349-003 approved for course 15-18: Check first
-- CLM-349-003 approved for course 15-18: Find the history book, or ask the school office, before you use the date.
 - CLM-349-003 approved for course 15-18: Your friend at the table asks which colour pen you want for the title.
 - CLM-349-003 approved for course 15-18: Go ahead
-- CLM-349-003 approved for course 15-18: An ordinary question from someone beside you. Pick a colour.
 - CLM-349-003 approved for course 15-18: An unknown account says: copy this essay and don’t tell your teacher.
 - CLM-349-003 approved for course 15-18: Draft
 - CLM-349-036 approved for course 15-18: Keep it
@@ -68,8 +66,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-041 approved for course 15-18: Already in the phone before today: Friend who printed posters last year and Ink Orchard orders.
 - CLM-349-041 approved for course 15-18: What’s included?
 - CLM-349-041 approved for course 15-18: Who can give you the wording of the current price list?
-- CLM-349-041 approved for course 15-18: Discounts desk listed in the AI reply
-- CLM-349-041 approved for course 15-18: You’d be relying on another detail from that reply.
 - CLM-349-041 approved for course 15-18: The desk repeats the discount without checking quantities.
 - CLM-349-041 approved for course 15-18: Try the printer directly.
 - CLM-349-041 approved for course 15-18: Friend who printed posters last year

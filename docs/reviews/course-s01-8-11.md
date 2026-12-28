@@ -22,7 +22,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-708 approved for course 8-11: The number at the end of the message
 - CLM-709 approved for course 8-11: That number came with the message. Which number did we already have for the dog walker?
 - CLM-710 approved for course 8-11: The dog walker’s number in our address book
-- CLM-2600 approved for course 8-11: Look the dog walker up online and ring the number on their website
 - CLM-2601 approved for course 8-11: A website number can be right, but we don’t know it’s the dog walker’s. Which number did we already have before the message?
 - CLM-2620 approved for course 8-11: Good place to stop for today
 - CLM-2621 approved for course 8-11: Break here

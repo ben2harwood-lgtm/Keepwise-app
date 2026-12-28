@@ -36,13 +36,13 @@ export const HELP_SECTIONS = [
     "A separate profile pretending to be you? Report impersonation on the platform, then block it. If it’s your own account, use the steps above.",
   ] },
   { heading: "A link", lines: [
-    "Only opened a link? Close it. Entered bank details or a bank code? Use the money steps now. Entered another password or code? Use the account steps.",
-    "If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity.",
+    "Only opened a link? Close it. Paid, approved a payment, or entered bank details or a bank code? Use the money steps now. Entered another password or code? Use the account steps.",
+    "If you entered nothing, approved nothing, paid nothing, downloaded nothing and installed nothing, watch for unusual activity.",
     "Already opened a download, or installed something someone asked you to? Stop using it. Keep that device offline if you can do that without risk, and don’t bank on it until it’s checked. If you gave the site permission to do something, get help checking that permission.",
     "Get help from someone you trust, not from the sender. On a phone, you can also contact your mobile provider. On a work or school device, tell IT now.",
   ] },
   { heading: "My photo or ID", lines: [
-    "Someone pressuring or threatening you? Stop replying. Don’t send another picture. Tell a trusted adult now, and get help with threats at keepwise.uk/emergency.",
+    "Someone pressuring or threatening you? Stop replying. Don’t send pictures or money, even if you already have. Tell a trusted adult now. For threats, follow ‘Report it’ now. If you’ve already paid or sent a gift card code or a photo of the card, use the money steps now too. More help at keepwise.uk/emergency.",
     "Shared a photo of yourself or someone else, or a picture of an ID? Tell a trusted adult now.",
     "Ask the service, or an organiser you trust, for help removing it. Copies may remain.",
     "For an ID document, tell the organisation that issued it. Ask your bank to watch for anything unusual.",

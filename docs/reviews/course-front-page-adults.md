@@ -12,4 +12,3 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-031 approved for course adults: Practise deciding what to trust with made-up cases and no scores.
 - CLM-349-031 approved for course adults: 10 sessions · no timer, and you can stop after any step
 - CLM-349-031 approved for course adults: Progress stays here only if you choose
-- CLM-349-031 approved for course adults: Family certificate after all ten

@@ -27,7 +27,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-6027 approved for course 8-11, 12-14, 15-18, adults: Scam website? Use “Report a suspicious website” at ncsc.gov.uk. Don’t open the suspect link.
 - CLM-6028 approved for course 8-11, 12-14, 15-18, adults: App message? Report it in the app, then block the sender.
 - CLM-6230 approved for course 8-11, 12-14, 15-18, adults: Sent money, approved a payment, or shared a bank login, bank code or card details? Could they see your bank screen? Call your bank or payment provider now on the number on your card or statement, even if nothing has left the account.
-- CLM-6234 approved for course 8-11, 12-14, 15-18, adults: Only opened a link? Close it. If you entered nothing, downloaded nothing and installed nothing, watch for unusual activity.
 - CLM-6243 approved for course 12-14, 15-18, adults: Paid or shared payment details? Call your bank or payment provider now. Haven’t paid? Don’t reply or buy it. Report the offer in the app or forward an ordinary scam text to 7726. If you used the work, keep your draft and tell your teacher now, even after submission.
 - CLM-6247 approved for course 15-18, adults: Already gave bank details? Call your bank now. Contact payroll on the usual work number straight away too. Ask where your wages are going. If that changed without your agreement, ask payroll to stop payment or contact its bank immediately if sent.
 - CLM-6248 approved for course 15-18, adults: Tell your manager now and keep the receipt.

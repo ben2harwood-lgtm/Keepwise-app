@@ -18,7 +18,7 @@ const openings: Record<number, Opening> = {
     lead: "A message says it’s from our dog walker and asks for the gate code. I haven’t replied. Which number should I use to check?",
     options: [
       { ...retry("The number at the end of the message", "That number came with the message. Which number did we already have for the dog walker?", ["The sender answers again.", "Pause and try another way."]), repair: "Already shared a key photo or gate code? Tell a grown-up you trust now so they can check who can get in." },
-      { ...hmm("Look the dog walker up online and ring the number on their website", "A website number can be right, but we don’t know it’s the dog walker’s. Which number did we already have before the message?", ["You find several similar names.", "Try the decision again."]), repair: "Already shared a key photo or gate code? Tell a grown-up you trust now so they can check who can get in." },
+      { ...hmm("Look online and ring the first number I find for a dog walker with that name", "A website number can be right, but we don’t know it’s the dog walker’s. Which number did we already have before the message?", ["You find several similar names.", "Try the decision again."]), repair: "Already shared a key photo or gate code? Tell a grown-up you trust now so they can check who can get in." },
       ok("The dog walker’s number in our address book", "We had that number before the message arrived. We can ask about the walk and keep the code private. Shared a key photo or gate code? Tell a grown-up you trust straight away so they can check who can get in.", ["The walker can check the request.", "Explain what made the difference."]),
     ],
     alongside: "Adult, ask once. What would you do if the first person you rang didn’t answer?",

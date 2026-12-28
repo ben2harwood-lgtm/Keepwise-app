@@ -203,7 +203,7 @@ You’ve taken your first paid order: 30 gig posters. You need to quote a price 
 
 Already in the phone before today: Friend who printed posters last year and Ink Orchard orders.
 
-- Discounts desk listed in the AI reply
+- Discounts desk the AI assistant now suggests
 - Friend who printed posters last year
 - Ink Orchard orders
 

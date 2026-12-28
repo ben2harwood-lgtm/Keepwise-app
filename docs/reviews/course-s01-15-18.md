@@ -99,7 +99,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-037 approved for course 15-18: Ignore it and block the sender, then carry on with my coursework
 - CLM-349-037 approved for course 15-18: Ignoring and blocking are good starts. If you're unsure what help is allowed, a teacher can tell you.
 - CLM-349-037 approved for course 15-18: The sender is blocked for now, but offers can come back.
-- CLM-349-037 approved for course 15-18: You still have questions about what help is allowed.
 - CLM-349-037 approved for course 15-18: Your phone has had your sibling Sam saved as 07700 900462 for years. This message came from 07700 900462.
 - CLM-349-037 approved for course 15-18: Sam · 07700 900462
 - CLM-349-037 approved for course 15-18: Can you pick up milk on the way home?

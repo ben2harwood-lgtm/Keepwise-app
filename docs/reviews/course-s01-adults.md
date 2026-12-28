@@ -36,7 +36,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-710 approved for course adults: The dog walker’s number in our address book
 - CLM-712 approved for course adults: Adult, ask once. What would you do if the first person you rang didn’t answer?
 - CLM-713 approved for course adults: Adult, ask once. How do you know the caller didn’t choose the number you rang?
-- CLM-2600 approved for course adults: Look the dog walker up online and ring the number on their website
 - CLM-2601 approved for course adults: A website number can be right, but we don’t know it’s the dog walker’s. Which number did we already have before the message?
 - CLM-2620 approved for course adults: Good place to stop for today
 - CLM-2621 approved for course adults: Break here
@@ -167,7 +166,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-032 approved for course adults: The shop confirms the voucher is valid.
 - CLM-349-032 approved for course adults: You still don’t know who sent the note.
 - CLM-349-032 approved for course adults: Use your notes if you want. Teach your grown-up the four things to look out for, and the one thing we do. Your grown-up asks one question.
-- CLM-349-032 approved for course adults: Example: a threat or trouble, a deadline, a secret, an ask. Then: pause, and check on a trusted number we found separately. No answer? Check face to face or ask another trusted person.
 - CLM-349-032 approved for course adults: Grown-up, ask: "What would you do if I got a message like that?" Give your child time. A pause is fine.
 - CLM-349-032 approved for course adults: Finish this plan. Say it, point, write or pass: "If a message asks for money, a code or a password, then I ..." Your grown-up says it back.
 - CLM-349-033 approved for course adults: Four things to look out for
@@ -182,14 +180,11 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-034 approved for course adults: Someone else could get into the account.
 - CLM-349-034 approved for course adults: Rewind and leave the code unread.
 - CLM-349-034 approved for course adults: Wait a while and see what happens
-- CLM-349-034 approved for course adults: Waiting is a good start. How could you check whether Mum needs help without sending the code?
 - CLM-349-034 approved for course adults: The voice note still needs checking.
 - CLM-349-034 approved for course adults: Ask someone you trust to listen with you.
 - CLM-349-034 approved for course adults: Leave the code and check another way
-- CLM-349-034 approved for course adults: Good. Now, how would you check?
 - CLM-349-034 approved for course adults: You have time to check the voice note.
 - CLM-349-034 approved for course adults: Find who to call
-- CLM-349-034 approved for course adults: Your phone already had Dad at 07700 900321 and Mum at 07700 900322 before today. The voice note came from 07700 900323, a new number for Mum.
 - CLM-349-034 approved for course adults: Dad · 07700 900321
 - CLM-349-034 approved for course adults: Dad picks up.
 - CLM-349-034 approved for course adults: Mum · 07700 900323
@@ -351,7 +346,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-037 approved for course adults: Ignore it and block the sender, then carry on with my coursework
 - CLM-349-037 approved for course adults: Ignoring and blocking are good starts. If you're unsure what help is allowed, a teacher can tell you.
 - CLM-349-037 approved for course adults: The sender is blocked for now, but offers can come back.
-- CLM-349-037 approved for course adults: You still have questions about what help is allowed.
 - CLM-349-037 approved for course adults: Your phone has had your sibling Sam saved as 07700 900462 for years. This message came from 07700 900462.
 - CLM-349-037 approved for course adults: Sam · 07700 900462
 - CLM-349-037 approved for course adults: Can you pick up milk on the way home?

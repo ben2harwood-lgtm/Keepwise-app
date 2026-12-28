@@ -14,7 +14,9 @@ describe("Help now on screen and on paper (Astra round 7, finding 21)", () => {
     for (const section of HELP_SECTIONS) {
       const at = html.indexOf(section.lines[0]);
       expect(at).toBeGreaterThan(-1);
-      expect(html.indexOf("<details>", html.indexOf(section.heading))).toBeGreaterThan(at - 1);
+      expect(html.indexOf(`>${section.heading}<`)).toBeGreaterThan(-1);
+      // Match the heading element, not the same words inside an earlier line ("use ‘Report it’ now").
+      expect(html.indexOf("<details>", html.indexOf(`>${section.heading}<`))).toBeGreaterThan(at - 1);
       for (const line of section.lines) expect(text(html)).toContain(line);
     }
   });
