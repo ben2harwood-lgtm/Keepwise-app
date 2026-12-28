@@ -100,6 +100,12 @@ describe("putting it on record", () => {
     await expect(recordSubscription(db.client, store, ORIGINAL, "Production", { fetcher: says({ errorCode: 4040010 }, 404) })).rejects.toThrow("apple_purchase_unknown");
     expect(db.rpc).not.toHaveBeenCalled();
   });
+  it("still records Family Plus bought in the phone's Settings while it isn't on sale here", async () => {
+    vi.stubEnv("PLUS_ON_SALE", "0"); const plus = { productId: "uk.keepwise.familyplus.yearly" };
+    const db = database({ kwa_apply: { outcome: "recorded" }, users: { id: adult.id, email: adult.email } });
+    expect(await recordFromApp(db.client, store, apple.signed(paid(plus)), { adult, restore: false, fresh: true }, says(standing(1, plus)))).toEqual({ outcome: "recorded" });
+    expect(db.rpc.mock.calls[0][1]!.e).toMatchObject({ plan: "plus-year", status: "active" });
+  });
   it("counts a test purchase on the live site for the reviewer alone", async () => {
     const sandbox = () => says(standing(1, { environment: "Sandbox" }, { environment: "Sandbox" }, { environment: "Sandbox" }));
     const test = apple.signed(paid({ environment: "Sandbox" })); const db = database({ kwa_apply: { outcome: "recorded" }, users: { id: adult.id, email: "review-first4821@keepwise.uk" } });

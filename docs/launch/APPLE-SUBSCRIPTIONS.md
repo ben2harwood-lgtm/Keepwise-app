@@ -59,8 +59,9 @@ which our server can't stop. Its description must say what it really includes on
 
 ## The iPhone app's side
 - The app finishes a purchase with Apple only after the transaction route answers `recorded: true` with a well-formed `account`. Only the
-  purchase screen, which knows who is signed in, also checks that `account` is its own. The phone keeps nothing about the account, except for up to 24 hours
-  while an Ask to Buy request waits: then a note holds the product, the time and which account asked (no name or email).
+  purchase screen, which knows who is signed in, also checks that `account` is its own. The phone keeps nothing about the account, except while
+  an Ask to Buy request waits: then a note holds the product, the time and which account asked (no name or email). It counts for 24 hours, and
+  is deleted when the purchase arrives or the next time the app looks after that.
 - Each purchase is sent once at a time, told apart by the transactionId in what Apple signed (Apple re-signs it each time it hands it over),
   so the purchase screen and the every-page check never both send it. One check of unfinished purchases runs at a time.
 - A purchase Apple took but the phone couldn't verify is never sent. The screen keeps saying it is waiting, and the server learns of it from
