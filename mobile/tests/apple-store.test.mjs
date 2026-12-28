@@ -60,6 +60,9 @@ test("A7: the iPhone app opens exactly the two Apple POST routes, only with KWAp
   assert.match(bridge, /static let appleAppPosts: Set<String> = \["\/api\/billing\/apple\/start", "\/api\/billing\/apple\/transaction"\]/);
   assert.match(bridge, /if method\?\.uppercased\(\) == "POST", AppleStorePlugin\.enabled, let url,/);
   assert.match(bridge, /parts\.port == nil, parts\.query == nil,\s*parts\.fragment == nil, appleAppPosts\.contains\(parts\.percentEncodedPath\)/);
+  // Both checks read the host the same way: lower case, no trailing dot.
+  assert.match(bridge, /keepwiseHosts\.contains\(normalHost\(parts\)\), parts\.port == nil/);
+  assert.match(bridge, /let host = normalHost\(parts\)\s*if host == "stripe\.com"/);
   assert.match(bridge, /if StoreRules\.isBlocked\(url, method: navigationAction\.request\.httpMethod\) \{ return true \}/);
   assert.match(bridge, /static let blockedPaths = \["\/checkout", "\/pricing", "\/gift", "\/api\/billing"\]/);
   const config = source("../lib/apple-iap/config.ts");
