@@ -6,11 +6,12 @@
  * checking the source; they never say whether a real message is fake.
  */
 import React, { useEffect, useRef, useState } from "react";
-import { CARD_TRACKS, cardsFor, roundFrom, shuffle, type Card } from "../../lib/academy/look-closer";
+import { roundFrom, shuffle, type Card, type CardTrack } from "../../lib/academy/look-closer-deal";
 import type { TrackId } from "../../lib/academy/tracks";
 import styles from "./look-closer.module.css";
 
-export function LookCloser() {
+/** `tracks`: each age with its own cards, from the server (lib/academy/look-closer.ts). */
+export function LookCloser({ tracks }: { tracks: readonly CardTrack[] }) {
   // No cards until an age is picked: each card is written and reviewed for one age group.
   const [track, setTrack] = useState<TrackId>();
   const [deck, setDeck] = useState<Card[]>([]);
@@ -27,10 +28,10 @@ export function LookCloser() {
   const card = round[index];
   const option = card && picked !== null ? card.step.options[picked] : undefined;
 
-  function choose(next: TrackId) {
+  function choose(next: CardTrack) {
     moved.current = true;
-    setTrack(next);
-    setDeck(shuffle(cardsFor(next), Math.random));
+    setTrack(next.id);
+    setDeck(shuffle(next.cards, Math.random));
     setOffset(0); setIndex(0); setPicked(null);
   }
   function again() {
@@ -43,8 +44,8 @@ export function LookCloser() {
     <fieldset className={styles.fieldset}>
       <legend className={styles.legend}>Cards for</legend>
       <ul className={styles.chips}>
-        {CARD_TRACKS.map((t) => <li key={t.id}>
-          <button type="button" className={styles.chip} aria-pressed={track === t.id} onClick={() => choose(t.id)}>{t.name}</button>
+        {tracks.map((t) => <li key={t.id}>
+          <button type="button" className={styles.chip} aria-pressed={track === t.id} onClick={() => choose(t)}>{t.name}</button>
         </li>)}
       </ul>
     </fieldset>

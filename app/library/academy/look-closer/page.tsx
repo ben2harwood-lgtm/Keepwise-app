@@ -2,6 +2,7 @@ import React from "react";
 import { notFound } from "next/navigation";
 import { requireLibraryAccess } from "../../../../lib/guard";
 import { MemberFrame } from "../../../../lib/member/ui";
+import { cardTracks } from "../../../../lib/academy/look-closer";
 import { approved } from "../../../../lib/household/copy";
 import { HelpFirst } from "../../../../components/academy/HelpFirst";
 import { LookCloser } from "../../../../components/academy/LookCloser";
@@ -30,7 +31,7 @@ export default async function LookCloserPage() {
         </div>
       </div>
       <HelpFirst />
-      <LookCloser />
+      <LookCloser tracks={cardTracks()} />
       <p className={styles.small}>Every card is made up. Answers stay on this screen and are not saved or sent.</p>
       <SomethingReal />
     </div>

@@ -27,7 +27,7 @@ const { outputFiles } = await build({
     import { SimulationPlayer } from "./features/academy/sim/ui/player";
     import { prepareSimulation } from "./features/academy/sim/ui/records";
     import { ADVANCED_TRACKS, sessionRoute } from "./lib/academy/advanced";
-    import { CARD_TRACKS } from "./lib/academy/look-closer";
+    import { cardTracks } from "./lib/academy/look-closer";
     import { TRACKS, activityRoute } from "./lib/academy/tracks";
     ${stories.map((name, i) => `import story${i} from "./content/academy/sims/${name}";`).join("\n")}
     const lesson = (name, route) => ({ name, kind: "lesson", steps: route.steps, view: <>
@@ -39,7 +39,7 @@ const { outputFiles } = await build({
       ...[${stories.map((_, i) => `story${i}`).join(", ")}].filter((story) => prepareSimulation(story)).map((story) => ({
         name: story.content.id, kind: "story", start: story.startNodeId, nodes: story.nodes,
         view: <SimulationPlayer options={[{ label: "", simulation: story, together: true }]} /> })),
-      ...CARD_TRACKS.map((t) => ({ name: "look-closer-" + t.id, kind: "cards", age: t.name, view: <LookCloser /> })),
+      ...cardTracks().map((t) => ({ name: "look-closer-" + t.id, kind: "cards", age: t.name, view: <LookCloser tracks={cardTracks()} /> })),
     ];
     let mounted;
     window.show = (i) => {
