@@ -161735,7 +161735,7 @@
     },
     {
       "id": "CLM-424-064",
-      "wording": "When the plan was made and last changed, how many times it has changed, and whether there is a recovery code.",
+      "wording": "When the plan was made and last changed, and how many times it has changed.",
       "sources": [
         "components/sync/SharingApp.tsx"
       ],
@@ -161751,7 +161751,10 @@
     },
     {
       "id": "CLM-424-065",
-      "wording": "When each account sends or fetches changes, and a count of its recent requests, to stop misuse. Our server also gets each request’s internet address and browser type, as any website does. No name is sent for any browser.",
+      "wording": "When each account sends or fetches changes.",
+      "lines": [
+        "When each account sends or fetches changes. We also count each account’s recent changes and other requests that change something (not views), to stop misuse. Our server also gets each request’s internet address and browser type, as any website does. No name is sent for any browser."
+      ],
       "sources": [
         "components/sync/SharingApp.tsx"
       ],
@@ -162006,7 +162009,7 @@
     },
     {
       "id": "CLM-424-080",
-      "wording": "Print it or write it down now. It won’t be shown again. It stops working when the household’s key changes, which happens whenever an adult or browser leaves or is removed.",
+      "wording": "Print it or write it down now. It won’t be shown again. It stops working when the household’s key changes, which happens whenever an adult or browser leaves or is removed, or when another adult makes a new one.",
       "sources": [
         "components/sync/SharingApp.tsx"
       ],
@@ -162141,10 +162144,11 @@
     },
     {
       "id": "CLM-424-088",
-      "wording": "Every adult in the household can see whether there is one.",
+      "wording": "Every adult in the household can see whether there is one, when it was made and whether they made it.",
       "lines": [
-        "This household has a printed recovery code for its current key. Making a new one stops the old one working. Every adult in the household can see whether there is one.",
-        "This household has no working recovery code. If every browser is lost, the plan can’t be read by anyone, including us. Every adult in the household can see whether there is one."
+        "This household has a printed recovery code for its current key, made by you on {date}. Making a new one stops the old one working. Every adult in the household can see whether there is one, when it was made and whether they made it.",
+        "This household has a printed recovery code for its current key, made by another adult on {date}. Making a new one stops the old one working. Every adult in the household can see whether there is one, when it was made and whether they made it.",
+        "This household has no working recovery code. If every browser is lost, the plan can’t be read by anyone, including us. Every adult in the household can see whether there is one, when it was made and whether they made it."
       ],
       "sources": [
         "components/sync/SharingApp.tsx"
@@ -162161,7 +162165,10 @@
     },
     {
       "id": "CLM-424-089",
-      "wording": "This household has a printed recovery code for its current key. Making a new one stops the old one working.",
+      "wording": "This household has a printed recovery code for its current key, made by",
+      "lines": [
+        "This household has a printed recovery code for its current key, made by {you | another adult} on {date}. Making a new one stops the old one working."
+      ],
       "sources": [
         "components/sync/SharingApp.tsx"
       ],
@@ -163679,6 +163686,118 @@
       "owner": "Team 4 Sync (words: emergency thread)",
       "status": "pending-ben",
       "withdrawWhen": "Shared item 1 changes, or the sharing screens change."
+    },
+    {
+      "id": "CLM-424-179",
+      "wording": "How many times the household’s key has changed, and when it last changed. The key changes each time an adult or browser leaves or is removed, so this shows how often that has happened.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync, tests-db/sync.test.ts.",
+      "scope": "Start panel: what is shared, what is not, what KeepWise can see, the optional recovery code. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-180",
+      "wording": "Whether there is a recovery code, when it was made and which account made it.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync, tests-db/sync.test.ts.",
+      "scope": "Start panel: what is shared, what is not, what KeepWise can see, the optional recovery code. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-181",
+      "wording": "Invite links: which account made each one, when it expires and whether it has been used. We never store the link’s code, only a scrambled form of it. We see the code itself once, when the link is used to ask to join.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync, tests-db/sync.test.ts.",
+      "scope": "Start panel: what is shared, what is not, what KeepWise can see, the optional recovery code. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-182",
+      "wording": "The household plan is too large to share, so nothing was sent. Remove something from the plan, then try again.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync, tests-db/sync.test.ts.",
+      "scope": "Message under the Sharing page buttons when the plan won't fit the fixed-size locked record. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-183",
+      "wording": "The new recovery code couldn’t be checked in this browser, so it wasn’t saved. Any earlier code still works. Try again.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync, tests-db/sync.test.ts.",
+      "scope": "Message when a new recovery code fails this browser's own check that it opens the current key (nothing is sent). Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-184",
+      "wording": "The household plan is too large to share, so this change wasn’t sent. It is kept here. Remove something from the plan to send it.",
+      "sources": [
+        "components/sync/HouseholdSync.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync, tests-db/sync.test.ts.",
+      "scope": "Status line on /library/household while this browser shares, when the plan won't fit the fixed-size locked record. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-185",
+      "wording": "Make a new recovery code",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync, tests-db/sync.test.ts.",
+      "scope": "Button label in the household list section. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
     }
   ]
 }

@@ -56,13 +56,14 @@ describe("sync handler", () => {
     expect(rpc).not.toHaveBeenCalled();
   });
 
-  it("stores only a hash of the invite token and returns the token once", async () => {
+  it("is sent only a hash of the invite token (the browser makes the token) and stores that", async () => {
     const { db, rpc } = fakeDb({ expires: "2026-12-08T21:00:00Z" });
-    const result = await handleSync(db, U, { action: "invite", device: D }, false);
-    const token = result.body.token as string;
-    expect(token).toMatch(/^[A-Za-z0-9_-]{43}$/);
+    const token = "t".repeat(43);
+    const result = await handleSync(db, U, { action: "invite", device: D, tokenHash: tokenHash(token) }, false);
+    expect(result.body).toEqual({ expires: "2026-12-08T21:00:00Z" });
     expect(rpc).toHaveBeenCalledWith("kwsync_invite", { p_user: U, p_device: D, p_token_hash: tokenHash(token) });
-    expect(JSON.stringify(rpc.mock.calls)).not.toContain(token);
+    expect(readSyncRequest({ action: "invite", device: D })).toBeNull();
+    expect(readSyncRequest({ action: "invite", device: D, tokenHash: token })).toBeNull();
   });
 
   it("passes the server's user id, never one from the body", async () => {

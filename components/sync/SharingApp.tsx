@@ -57,9 +57,11 @@ const PROBLEMS: Record<string, string> = {
   clear_incomplete: "The plan was cleared in this browser, but a copy that had just arrived couldn’t be removed, so it may still be here. Nothing more is sent or brought back. Use “Clear only the household map” or “Clear everything saved in this browser” on the Household page again, then stop sharing below.",
   wrong_household: "This browser’s sharing record doesn’t match the household, so nothing was sent. Stop sharing below, then join again.",
   not_sharing: "Sharing was stopped on this browser, so nothing was sent.",
+  record_too_large: "The household plan is too large to share, so nothing was sent. Remove something from the plan, then try again.",
+  recovery_unchecked: "The new recovery code couldn’t be checked in this browser, so it wasn’t saved. Any earlier code still works. Try again.",
 };
 const say = (error: unknown) =>
-  PROBLEMS[error instanceof SyncProblem ? error.message : ""] ?? "Sharing couldn’t be reached. Nothing was sent and nothing in this browser was changed.";
+  PROBLEMS[error instanceof SyncProblem || (error instanceof Error && error.message === "record_too_large") ? error.message : ""] ?? "Sharing couldn’t be reached. Nothing was sent and nothing in this browser was changed.";
 const time = (iso: string) => new Date(iso).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
 
 /** What the other adults can see and do: said in full before starting, joining and approving. */
@@ -172,7 +174,9 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
     try { setStatus(await peekNow()); } catch (error) { setMessage(say(error)); setStatus(null); }
   }, [signedIn]);
   useEffect(() => {
-    // The invite token travels in the link’s #fragment, which browsers never send to a server.
+    // The invite code is made in the inviting browser, which sends us only its hash, and travels in the link’s #fragment,
+    // which browsers don't send when opening a page. It reaches the server once, when it is used to ask to join (hashed
+    // there to find the invite; never stored or logged).
     // It is taken out of the address at once, so it doesn't stay on screen, in this tab's history or in a copied link.
     const match = /^#join=([A-Za-z0-9_-]{43})$/.exec(window.location.hash);
     if (match) { setToken(match[1]); history.replaceState(null, "", window.location.pathname + window.location.search); }
@@ -234,8 +238,11 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
         <ul className={styles.points}>
           <li>Nothing in the plan. It’s locked in this browser before it is sent, with a key that only your household’s browsers hold, and padded to a fixed size so its length gives nothing away.</li>
           <li>Which accounts share a household, each browser’s public key, and when each browser was added or asked to join.</li>
-          <li>When the plan was made and last changed, how many times it has changed, and whether there is a recovery code.</li>
-          <li>When each account sends or fetches changes, and a count of its recent requests, to stop misuse. Our server also gets each request’s internet address and browser type, as any website does. No name is sent for any browser.</li>
+          <li>When the plan was made and last changed, and how many times it has changed.</li>
+          <li>How many times the household’s key has changed, and when it last changed. The key changes each time an adult or browser leaves or is removed, so this shows how often that has happened.</li>
+          <li>Whether there is a recovery code, when it was made and which account made it.</li>
+          <li>Invite links: which account made each one, when it expires and whether it has been used. We never store the link’s code, only a scrambled form of it. We see the code itself once, when the link is used to ask to join.</li>
+          <li>When each account sends or fetches changes. We also count each account’s recent changes and other requests that change something (not views), to stop misuse. Our server also gets each request’s internet address and browser type, as any website does. No name is sent for any browser.</li>
           <li>The locking is done by the KeepWise page your browser loads from our server, so you are trusting that page as well as the lock.</li>
           <li>If every browser is lost and there is no recovery code, the plan can’t be read by anyone, including us.</li>
         </ul>
@@ -289,7 +296,7 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
       {recoveryCode && <section className={`${styles.glass} ${styles.tinted}`} aria-labelledby="rc-h">
         <h2 id="rc-h" className={styles.h2}>Your recovery code</h2>
         <p className={styles.code}>{recoveryCode}</p>
-        <p>Print it or write it down now. It won’t be shown again. It stops working when the household’s key changes, which happens whenever an adult or browser leaves or is removed.</p>
+        <p>Print it or write it down now. It won’t be shown again. It stops working when the household’s key changes, which happens whenever an adult or browser leaves or is removed, or when another adult makes a new one.</p>
         <div className={`${styles.actions} ${styles.noPrint}`}>
           <button type="button" className={button(true)} data-kw-print onClick={() => void printPage()}><PrintLabel>Print</PrintLabel></button>
           <button type="button" className={button()} onClick={() => setRecoveryCode(null)}>I’ve kept it</button>
@@ -347,9 +354,9 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
             : "Removed. The plan now has a new key, so any printed recovery code no longer works.");
         }} /> : <>
         <h3 className={styles.h3}>Recovery code</h3>
-        <p className={styles.small}>{status.hasRecovery ? "This household has a printed recovery code for its current key. Making a new one stops the old one working."
+        <p className={styles.small}>{status.hasRecovery ? <>This household has a printed recovery code for its current key, made by {status.recoveryMine ? "you" : "another adult"}{status.recoveryMadeOn ? ` on ${status.recoveryMadeOn}` : ""}. Making a new one stops the old one working.</>
           : "This household has no working recovery code. If every browser is lost, the plan can’t be read by anyone, including us."}{" "}
-          Every adult in the household can see whether there is one.</p>
+          Every adult in the household can see whether there is one, when it was made and whether they made it.</p>
         <div className={styles.actions}>
           <button type="button" className={button()} disabled={busy} onClick={() => act(async () => {
             setRecoveryCode(await makeRecoveryCode());

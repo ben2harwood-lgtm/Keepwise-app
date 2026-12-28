@@ -20,7 +20,7 @@ import type { MemberSchema } from "../member/types";
 import { portableMap, MARKS_SLICE, OUTSIDE_VIEWER, SLICE, SYNC_SLICE, isPersonId, readHouseholdMap, readHouseholdMarks, readHouseholdSync, tagEveryone, type PersonId, type StoredMap } from "../household/state";
 import { EMPTY, PROGRAMMES_SLICE, readProgrammes } from "../programmes/state";
 import {
-  checkDigits, forget, importHouseholdKey, isPublicKey, keyFingerprint, makeDeviceKeys, makeHouseholdKey, makeRecoveryCode as newRecoveryCode,
+  checkDigits, forget, importHouseholdKey, sameKey, toBase64, isPublicKey, keyFingerprint, makeDeviceKeys, makeHouseholdKey, makeRecoveryCode as newRecoveryCode,
   openRecord, recoveryCheck, recoveryProof, safetyCode, sealKeyLink, verifyKeyLink, sealRecord, unwrapForDevice, unwrapWithRecovery,
   wrapForDevice, wrapForRecovery,
 } from "./crypto";
@@ -439,6 +439,8 @@ export interface Member { id: string; status: "pending" | "active"; mine: boolea
 interface ActiveState {
   status: "active"; household: string; epoch: number; version: number; iv: string; ciphertext: string;
   wrapped: unknown; keyEpoch: number; hasRecovery: boolean; rotate: boolean; devices: Member[]; links: Record<string, unknown>;
+  /** When the current printed recovery code was made (YYYY-MM-DD, London) and whether this adult made it. */
+  recoveryMadeOn?: string | null; recoveryMine?: boolean;
 }
 type ServerState = ActiveState | { status: "pending"; household: string } | { status: "none" };
 
@@ -660,7 +662,11 @@ export async function makeRecoveryCode(): Promise<string> {
       const code = newRecoveryCode();
       const recovery = await wrapForRecovery(raw, code, me.household, state.epoch);
       const check = await recoveryCheck(await recoveryProof(code, recovery, me.household, state.epoch));
-      await ready();
+      // Checked here before anything is sent, without the server learning the code: the new code opens exactly the
+      // current key, and its proof matches the check value stored with it.
+      const opened = await unwrapWithRecovery(recovery, code, me.household, state.epoch);
+      const opens = sameKey(opened, raw); forget(opened);
+      if (!opens || await recoveryCheck(await recoveryProof(code, recovery, me.household, state.epoch)) !== check) throw new SyncProblem("recovery_unchecked");
       const result = await api<{ ok: boolean }>({ action: "set-recovery", device: me.device, epoch: state.epoch, recovery, recoveryCheck: check });
       if (!result.ok) continue;
       return code;
@@ -693,7 +699,12 @@ export async function confirmJoin(expected: string): Promise<void> {
 
 export async function makeInvite(): Promise<{ token: string; expires: string }> {
   const me = await loadDevice(); if (!me) throw new SyncProblem("not_sharing");
-  return api({ action: "invite", device: me.device });
+  // The code is made here and only its SHA-256 is sent, so the server never has it until someone uses the link.
+  const token = toBase64(globalThis.crypto.getRandomValues(new Uint8Array(32))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const digest = new Uint8Array(await globalThis.crypto.subtle.digest("SHA-256", new TextEncoder().encode(token)));
+  const tokenHash = Array.from(digest, (byte) => byte.toString(16).padStart(2, "0")).join("");
+  const made = await api<{ expires: string }>({ action: "invite", device: me.device, tokenHash });
+  return { token, expires: made.expires };
 }
 export async function cancelInvites(): Promise<void> {
   const me = await loadDevice(); if (!me) throw new SyncProblem("not_sharing");
@@ -739,7 +750,7 @@ export type SyncStatus =
   | { kind: "pending"; code: string }
   | { kind: "confirm"; check: string }
   | { kind: "removed" }
-  | { kind: "synced"; household: string; members: Member[]; hasRecovery: boolean; notices: Notice[]; viewer: PersonId | null; viewerChosen: boolean;
+  | { kind: "synced"; household: string; members: Member[]; hasRecovery: boolean; recoveryMadeOn?: string | null; recoveryMine?: boolean; notices: Notice[]; viewer: PersonId | null; viewerChosen: boolean;
       map: SyncedHousehold["map"]; device: string; checkedAt: string;
       /**
        * False when only looked at (peekNow) and this browser hasn't brought the household's plan in yet (a joiner just
@@ -770,7 +781,8 @@ export async function peekNow(): Promise<SyncStatus> {
   const { me, key } = await currentKey(stored, state);
   const remote = await openContents(key, me.household, state);
   await check();
-  return { kind: "synced", household: me.household, members: state.devices, hasRecovery: state.hasRecovery, notices: [], ...viewerStatus(me, remote.household.map),
+  return { kind: "synced", household: me.household, members: state.devices, hasRecovery: state.hasRecovery,
+    recoveryMadeOn: state.recoveryMadeOn ?? null, recoveryMine: state.recoveryMine === true, notices: [], ...viewerStatus(me, remote.household.map),
     map: remote.household.map, device: me.device, checkedAt: new Date().toISOString(), planHere: me.base !== null };
 }
 
@@ -1033,7 +1045,8 @@ async function syncOnce(schema: MemberSchema): Promise<SyncStatus> {
       version = put.version!;
     }
     if (!await accept({ version, epoch: me.epoch })) continue;
-    return { kind: "synced", household: me.household, members: state.devices, hasRecovery: state.hasRecovery, notices, ...viewerStatus(me, value.map),
+    return { kind: "synced", household: me.household, members: state.devices, hasRecovery: state.hasRecovery,
+      recoveryMadeOn: state.recoveryMadeOn ?? null, recoveryMine: state.recoveryMine === true, notices, ...viewerStatus(me, value.map),
       map: value.map, device: me.device, checkedAt: new Date().toISOString() };
   }
   throw new SyncProblem("busy");

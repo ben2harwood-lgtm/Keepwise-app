@@ -22,7 +22,8 @@ const exactKeys = (value: Record<string, unknown>, keys: string[]) => Object.key
 
 export type SyncRequest =
   | { action: "create"; household: string; device: string; publicKey: string; wrapped: unknown; iv: string; ct: string; recovery: unknown; recoveryCheck: string | null }
-  | { action: "state" | "invite" | "cancel-invites"; device: string }
+  | { action: "state" | "cancel-invites"; device: string }
+  | { action: "invite"; device: string; tokenHash: string }
   | { action: "recovery" }
   | { action: "recover"; household: string; device: string; publicKey: string; epoch: number; wrapped: unknown; base: number; iv: string; ct: string; proof: string }
   | { action: "put"; device: string; epoch: number; base: number; iv: string; ct: string }
@@ -51,7 +52,11 @@ export function readSyncRequest(value: unknown): SyncRequest | null {
         && typeof body.proof === "string" && PROOF.test(body.proof)
         && isUuid(body.device) && isPublicKey(body.publicKey) && isEpoch(body.epoch) && readWrapped(body.wrapped) && isCount(body.base) && sealed()
         ? body as SyncRequest : null;
-    case "state": case "invite": case "cancel-invites":
+    case "invite":
+      // The browser makes the invite code and sends only its SHA-256: the code itself reaches us only when it is used.
+      return exactKeys(body, ["action", "device", "tokenHash"]) && isUuid(body.device) && typeof body.tokenHash === "string"
+        && CHECK.test(body.tokenHash) ? body as SyncRequest : null;
+    case "state": case "cancel-invites":
       return exactKeys(body, ["action", "device"]) && isUuid(body.device) ? body as SyncRequest : null;
     case "put":
       return exactKeys(body, ["action", "device", "epoch", "base", "iv", "ct"]) && isUuid(body.device) && isEpoch(body.epoch)
@@ -131,11 +136,8 @@ export async function handleSync(db: SupabaseClient, user: string, request: Sync
     case "put":
       return ok(await rpc(db, "kwsync_put", { p_user: user, p_device: request.device, p_epoch: request.epoch,
         p_base_version: request.base, p_iv: request.iv, p_ciphertext: request.ct }));
-    case "invite": {
-      const token = newInviteToken();
-      const result = await rpc(db, "kwsync_invite", { p_user: user, p_device: request.device, p_token_hash: tokenHash(token) }) as Record<string, unknown>;
-      return ok({ ...result, token });
-    }
+    case "invite":
+      return ok(await rpc(db, "kwsync_invite", { p_user: user, p_device: request.device, p_token_hash: request.tokenHash }));
     case "cancel-invites":
       await rpc(db, "kwsync_cancel_invites", { p_user: user, p_device: request.device });
       return ok({});
