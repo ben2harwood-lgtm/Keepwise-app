@@ -17,6 +17,7 @@ import * as corrections from "../../lib/trust/corrections";
 import * as trustClaims from "../../lib/trust/claims";
 import * as freshnessPage from "../../lib/trust/freshness-page";
 import { checkRenderedClaims } from "../../scripts/gate/rendered-claims.mjs";
+import { waitingUntouchedOrApproved } from "../helpers/switch-state";
 
 // These tests describe the page with guide check dates on, whatever the build holds (lib/launch.ts). Locked, no check shows at all:
 // tests/trust/guide-check-dates-off.test.tsx.
@@ -53,6 +54,29 @@ function signOff(ids = MEMBER_LINES) {
   vi.spyOn(trustClaims, "checkRuleClaim").mockImplementation((id, wording, surface) =>
     lines.some((c) => c.id === id && c.wording === wording && c.surfaces.includes(surface)));
   return signed as typeof claims;
+}
+
+/** The lines as the real register has them: all still waiting for Ben (clean), or all approved (switched on). */
+const MEMBER_CLAIMS = MEMBER_LINES.map((id) => claims.find((c) => c.id === id)!);
+const REAL_PENDING = MEMBER_CLAIMS.every((c) => c.status === "pending-ben");
+/**
+ * The pending page. The real gate answers for each line against the real register on every surface it lists: closed
+ * while the line waits, open once it is approved by name and date (from that date on). While they wait, the page renders through the real
+ * gate. Once the register approves them (switched on), the pending page is still checked, with the lines held back.
+ */
+function pendingGate() {
+  expect(REAL_PENDING || MEMBER_CLAIMS.every((c) => c.status === "approved")).toBe(true);
+  for (const c of MEMBER_CLAIMS) {
+    expect(waitingUntouchedOrApproved(c as never), c.id).toBe(true);
+    for (const surface of c.surfaces!) {
+      const real = c.sources.includes("lib/trust/check-rule.ts")
+        ? trustClaims.checkRuleClaim(c.id, c.wording, surface) : trustClaims.templateClaim(c.wording, c.sources[0], surface);
+      // Approved lines show from their approval day on (lib/trust/claims.ts signedOff), never before it.
+      const today = new Date().toISOString().slice(0, 10);
+      expect(real, `${c.id} on ${surface}`).toBe(!REAL_PENDING && (c as { approvedOn?: string }).approvedOn! <= today);
+    }
+  }
+  if (!REAL_PENDING) signOff([]);
 }
 
 afterEach(() => {
@@ -183,7 +207,7 @@ describe("member guide changes", () => {
     vi.spyOn(guides, "getGuides").mockReturnValue(catalogue);
 
     // Pending: no date, no check line and no link that promises checks.
-    signOff([]);
+    pendingGate();
     const pending = await renderChanges();
     expect(pending).toContain("haven’t corrected or withdrawn");
     expect(pending).not.toMatch(/Our check was due on|Recent guide checks|An AI model checked|href="\/guides\/|href="\/trust\/freshness"/);
@@ -271,7 +295,7 @@ describe("member guide changes", () => {
     vi.spyOn(guides, "getGuides").mockReturnValue([
       { ...guide, sourcesCheckedOn: undefined, updatedAt: "2026-12-01" }, { ...guide, sourcesCheckedOn: "2999-01-01" },
     ]);
-    signOff([]);
+    pendingGate();
     const pending = await renderChanges();
     expect(pending).not.toMatch(/No full source checks|<time/);
     const html = await renderChanges(signOff());

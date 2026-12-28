@@ -12,7 +12,8 @@ import { isOfferedPlan, isPlan, plans } from "../lib/pricing";
 import { syncDisclosed, syncLive } from "../lib/sync/switch";
 import type { CapabilityManifest } from "../contracts/capability";
 import { capabilityVisible } from "../features/_shell/catalogue";
-import { academyOpens } from "../lib/academy/open.mjs";
+import { ACADEMY_OPEN, academyOpens } from "../lib/academy/open.mjs";
+import { COURSE_SESSIONS } from "../lib/course/sessions";
 import { dashboardApprovals } from "../lib/household/approval.mjs";
 import { COURSE_OPEN, pendingOpen } from "./helpers/switch-state";
 import { brand } from "../lib/brand";
@@ -186,7 +187,25 @@ const slugs: Record<string, string[]> = {
   "/library/courses": getCourses().map((c) => c.id),
   "/library/practice": getConversations().map((c) => c.id),
   "/library/tools": getTools().filter((t) => t.fields).map((t) => t.id),
+  ...switchedSlugs(),
 };
+
+/**
+ * Dynamic addresses that their own switch opens, crawled and audited as pages like the rest: every course session and
+ * its paper (/course on the launch list), and every ACADEMY_OPEN address with its track's list page. Closed, the
+ * middleware answers 404 and they aren't crawled. A link to any other address under them is not served.
+ */
+function switchedSlugs(): Record<string, string[]> {
+  const out: Record<string, Set<string>> = {};
+  const add = (path: string) => { const at = path.lastIndexOf("/"); (out[path.slice(0, at)] ??= new Set()).add(path.slice(at + 1)); };
+  for (const { href } of COURSE_SESSIONS) if (href) { add(href); add(`${href}/paper`); }
+  for (const address of ACADEMY_OPEN as readonly string[]) {
+    // The address, and the track's list page above it (/library/academy/<track>, /library/advanced/<track>).
+    add(address);
+    add(address.split("/").slice(0, 4).join("/"));
+  }
+  return Object.fromEntries(Object.entries(out).map(([base, ids]) => [base, [...ids]]));
+}
 
 /** Awaits every async server component in a tree (React's static renderer can't), leaving everything else as it is. */
 async function resolveServer(node: React.ReactNode): Promise<React.ReactNode> {
@@ -198,15 +217,37 @@ async function resolveServer(node: React.ReactNode): Promise<React.ReactNode> {
   return React.cloneElement(node, undefined, await resolveServer(props.children));
 }
 
+/**
+ * The page file Next would serve for a dynamic address (a course session, an academy activity), with its params: the
+ * match with the fewest dynamic segments, as Next prefers static segments. Every address crawled must have one.
+ */
+function matchPage(path: string) {
+  const parts = path.split("/").filter(Boolean);
+  const found = Object.keys(pages).flatMap((file) => {
+    const segments = file.slice("../app/".length, -"/page.tsx".length).split("/").filter((s) => s && !/^\(.*\)$/.test(s));
+    if (segments.length !== parts.length) return [];
+    const params: Record<string, string> = {};
+    for (const [i, segment] of segments.entries()) {
+      const name = segment.match(/^\[([^.\]]+)\]$/)?.[1];
+      if (name) params[name] = parts[i];
+      else if (segment !== parts[i]) return [];
+    }
+    return [{ load: pages[file], params, dynamicCount: Object.keys(params).length }];
+  }).sort((a, b) => a.dynamicCount - b.dynamicCount);
+  expect(found.length, `no page file for ${path}`).toBeGreaterThan(0);
+  return found[0];
+}
+
 async function renderScreen(screen: string, release: string, guest = false) {
   const { pathname: path, searchParams } = new URL(screen, origin);
   const base = path.slice(0, path.lastIndexOf("/"));
   const slug = path.slice(base.length + 1);
   const route = path === "/checkout/system" ? "/checkout/[tier]" : path;
   const file = `../app${route === "/" ? "" : route}/page.tsx`;
-  const { default: Page } = await (pages[file] ?? pages[`../app${base}/[slug]/page.tsx`])();
+  const dynamic = pages[file] || pages[`../app${base}/[slug]/page.tsx`] ? null : matchPage(path);
+  const { default: Page } = await (pages[file] ?? pages[`../app${base}/[slug]/page.tsx`] ?? dynamic?.load)!();
   if (path === "/account/receipt") searchParams.set("purchase", "test");
-  const props = { params: Promise.resolve({ slug, tier: slug }), searchParams: Promise.resolve(Object.fromEntries(searchParams)) };
+  const props = { params: Promise.resolve({ slug, tier: slug, ...dynamic?.params }), searchParams: Promise.resolve(Object.fromEntries(searchParams)) };
   let page: ReactElement;
   try {
     page = await Page(props);
@@ -336,10 +377,10 @@ it.each(["r0", "r0m", "r1"])("%s renders no internal anchor to a closed or held 
   if (release === "r1") screens.push("/library?agreement=shorts", "/library?agreement=bedtime");
   for (const screen of screens) {
     const document = await renderScreen(screen, release);
-    // A dynamic page opened by its own switch (an ACADEMY_OPEN address, a LAUNCH_PENDING line, a course session) isn't in
-    // the crawled list; it counts as served only while its switch is on and the middleware answers 200. Closed, nothing changes.
-    const switchedOn = (target: string) => { const at = new URL(target, origin).pathname;
-      return academyOpens(at) || pendingOpen(at) || (COURSE_OPEN && at.startsWith("/course/")); };
+    // Course sessions and ACADEMY_OPEN addresses are crawled above (switchedSlugs), so a mistyped one fails. A dynamic
+    // /library/x page opened by its LAUNCH_PENDING line counts as served only while that line is on and the middleware
+    // answers 200. Closed, nothing changes.
+    const switchedOn = (target: string) => pendingOpen(new URL(target, origin).pathname);
     const served = (target: string) => paths.has(target) || (target.startsWith("/api/") && status(target) === 200)
       || (switchedOn(target) && status(target) === 200);
     failures.push(...auditPage(screen, document, origin, served, release === "r0"));

@@ -47,6 +47,12 @@ describe("rendered claims gate", () => {
   });
 
   it("checks the actual first-hour figure, even when the number stays the same but the claim changes", () => {
+    // Held or not, the figure is checked against its claim on /first-hour: its own approved words pass, and the same
+    // figure in changed words fails.
+    const real = claims.find((c) => c.id === "CLM-008")!.wording;
+    expect(real).toContain("lost £576.4 million");
+    expect(checkRenderedClaims("/first-hour", real, claims)).toEqual([]);
+    expect(checkRenderedClaims("/first-hour", real.replace("lost £", "saved £"), claims).join()).toContain("£576.4 million");
     const copy = renderToStaticMarkup(FirstHour()).replace(/<[^>]+>/g, " ");
     // The rebuilt page (lib/safety/help-pages-held.ts) leaves the figure out on purpose, so there it must not come back unnoticed.
     if (!helpPagesHeld()) {
