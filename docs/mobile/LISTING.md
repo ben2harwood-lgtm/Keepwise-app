@@ -75,7 +75,7 @@ then the App Store copy leaves the HOME SCREEN WIDGETS section out (it is marked
 > Voices, faces and texts can now be faked with AI. KeepWise gives your family one plan for it: what to check, who to call and what to agree together, from a child's first phone to a grandparent's landline.
 >
 > A FAMILY CODE WORD
-> Agree a private family code word. If someone asks for money, pause and check using a number you already trust. On iPhone and iPad you can keep your code word and saved plan behind Face ID, Touch ID or your device passcode.
+> Agree a private family code word. If someone asks for money, pause and check using a number you already trust. On iPhone and iPad you can keep your code word card and saved plan behind Face ID, Touch ID or your device passcode.
 >
 > THE FIRST HOUR AFTER A SCAM
 > What to do, in order, if money has moved or an account has been taken over.
@@ -94,7 +94,7 @@ section 6 step 9 has passed on that platform's signed release build (iPhone and 
 Google Play). Until then, delete it, as the note at the top of this file says.*
 
 > HOME SCREEN WIDGETS
-> Add a widget to open Who to contact, see your next check-in or go to your family code word. The widget never shows the word itself.
+> Add a widget to open Who to contact, see your next check-in or go to your family code word card.
 >
 > MEMBERSHIP
 > KeepWise is free to download. The family code word, check-in reminders and some guides work without a membership. The full guide library and member course lessons need an active membership. You can subscribe in the app through Apple. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period, and you can manage or cancel them in your Apple Account settings. If you already have a membership, sign in to use it.
@@ -119,7 +119,7 @@ purchase journey is tested (Q06 J01-2; STORE-PACK-V1.md section 5, steps 5 and 8
 
 - **Short description (80 max):** A family code word, check-in reminders, step-by-step guides and a family course.
 - **Full description:** the App Store description above, with these two changes:
-  1. In A FAMILY CODE WORD, the last sentence reads: "You can keep your code word and saved plan behind your fingerprint, face or screen lock, where your phone supports it."
+  1. In A FAMILY CODE WORD, the last sentence reads: "You can keep your code word card and saved plan behind your fingerprint, face or screen lock, where your phone supports it."
   2. The MEMBERSHIP section reads: "KeepWise is free to download. The family code word, check-in reminders and some guides work without a membership. If you already have a KeepWise membership, sign in to use it. Memberships can't be bought in this app."
 - **Data safety:** STORE-PACK-V1.md section 4, the full-launch inventory. There is no short answer: the website
   inside the app is part of the app for both stores, so sign-in, payment records, household sharing and security records
@@ -256,7 +256,7 @@ planning only. Final store images come from the signed release builds on real de
 | --- | --- | --- |
 | 1 | Home | CLM-9312: "Your family's plan, in one place" |
 | 2 | Who to contact, top of the page, with no call or text started | CLM-168 (approved, unchanged): "Read UK contact numbers offline. Calls, texts and websites need service." Held for Ben with the emergency wording above |
-| 3 | Family code word, locked or with the word hidden | CLM-9313: "A family code word, hidden until you unlock it" |
+| 3 | Family code word, locked or with the word hidden | CLM-9313: "A code word card on when to call back" |
 | 4 | Guides | CLM-9314: "Step-by-step guides for phones, apps, games and AI" |
 | 5 | A course session | CLM-9315: "A family course to work through together". If the session shown needs a membership, add the line "Member lesson: needs a membership." |
 | 6 | iPhone and iPad: the Apple purchase screen (`/app/membership`), showing Apple's price, period, renewal terms and the Terms and privacy links. Android: the reminder screen with a reminder really scheduled on that phone | iPhone and iPad: CLM-9316: "Membership through Apple" with "Renews automatically unless cancelled. Manage it in your Apple Account settings." Android: CLM-167 (approved, unchanged): "Family check-in reminders" |
