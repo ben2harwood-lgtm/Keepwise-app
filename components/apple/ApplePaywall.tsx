@@ -2,9 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { APPLE_PAYWALL_PATH } from "../../lib/apple-iap/config";
-import { APPLE_SUBSCRIPTIONS_URL } from "../../lib/apple-iap/paths";
+import { APPLE_SUBSCRIPTIONS_URL, APPLE_UK_TERMS_URL } from "../../lib/apple-iap/paths";
 import { isPreviewSite } from "../../lib/preview";
 import type { ApplePaywallCopy, ApplePaywallGatedCopy } from "../../lib/apple-iap/copy";
+import { KEY_FACTS, keyFactsReady, planFacts } from "../../lib/apple-iap/facts";
 import { appleStore, deliverTransaction, removeListener, startPurchase, type Sent, type StoreProduct } from "./transactions";
 
 export { appleStore, sendTransaction, type AppleStore, type StoreProduct } from "./transactions";
@@ -54,9 +55,10 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash }:
   // retries and keeps its late answers off the screen.
   const [life] = useState({ current: { gone: false } });
   const [shownFor] = useState({ key: null as string | null }); // Whose screen the state below belongs to.
-  // J01-2, J01-3: no buy button until the UK pre-purchase information and the renewal line are approved and shown.
+  // J01-2, J01-3: no buy button until all the UK information is approved, and shown with the plan's own prices.
   // The preview site (no payments) still shows the buttons, so the screen can be tried there.
-  const slotsFilled = isPreviewSite() || (gated.prePurchase !== null && gated.renewal !== null);
+  const factsReady = keyFactsReady(gated);
+  const informed = (product: StoreProduct) => isPreviewSite() || (factsReady && planFacts(gated, product) !== null);
 
   /**
    * J01-5: what the server's answers come to. Recorded (and so finished) anywhere: the account page.
@@ -127,10 +129,11 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash }:
     };
   }, [productIds, signedIn, accountHash]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  async function buy(productId: string) {
+  async function buy(product: StoreProduct) {
+    const productId = product.id;
     const store = appleStore();
     if (!store || !signedIn || busy) return;
-    if (!slotsFilled) return; // J01-2, J01-3: never a purchase without the UK information and the renewal line.
+    if (!informed(product)) return; // J01-2, J01-3: never a purchase without the UK information and the renewal line.
     setBusy(true);
     try {
       // J01-5: the server first says whether this account may buy, and gives the token Apple links the purchase to.
@@ -184,7 +187,7 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash }:
   }
 
   const signIn = `/sign-in?next=${encodeURIComponent(APPLE_PAYWALL_PATH)}`;
-  const canBuy = signedIn && looked && slotsFilled && !NO_BUYING.includes(status);
+  const canBuy = signedIn && looked && !NO_BUYING.includes(status);
   // role=status only on the result of what the person just did; the screen's standing words are plain text.
   const line = (text: string | null) => text ? <p role="status">{text}</p> : null;
   const plain = (text: string | null) => text ? <p>{text}</p> : null;
@@ -202,7 +205,18 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash }:
       {status === "nothing" ? line(gated.nothingToRestore) : null}
       {status === "failed" ? <p role="alert">{copy.failed}</p> : null}
       {!signedIn || status === "signIn" ? <p><a href={signIn}>{copy.signIn}</a></p> : null}
-      {plain(gated.prePurchase)}
+      {factsReady && products?.length ? (
+        // J01-2: all together, apart from everything else, straight before the plans and with nothing to open or follow.
+        <section aria-labelledby="kw-plan-facts" className="my-4 border p-4">
+          <h2 id="kw-plan-facts">{gated.factsHeading}</h2>
+          <ul>
+            {products.map(product => ({ id: product.id, text: planFacts(gated, product) }))
+              .map(({ id, text }) => text ? <li key={id}>{text}</li> : null)}
+            {KEY_FACTS.map(key => <li key={key}>{gated[key]}</li>)}
+          </ul>
+          <p><a href={APPLE_UK_TERMS_URL}>{gated.appleTermsLink}</a></p>
+        </section>
+      ) : null}
       {products?.length ? (
         <ul>
           {products.map(product => (
@@ -211,15 +225,14 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash }:
               <p id={planId(product.id, "price")}>{product.displayPrice}</p>
               <p>{product.periodUnit === "month" ? copy.monthly : copy.yearly}</p>
               {plain(product.id.includes(".familyplus.") ? gated.tierPlus : gated.tierFamily)}
-              {canBuy ? (
-                <button type="button" disabled={busy} onClick={() => void buy(product.id)}
+              {canBuy && informed(product) ? (
+                <button type="button" disabled={busy} onClick={() => void buy(product)}
                   aria-describedby={`${planId(product.id, "name")} ${planId(product.id, "price")}`}>{copy.subscribe}</button>
               ) : null}
             </li>
           ))}
         </ul>
       ) : null}
-      {plain(gated.renewal)}
       <p>{copy.terms}</p>
       <p><a href="/terms">{copy.termsLink}</a> <span aria-hidden="true">·</span> <a href="/privacy">{copy.privacyLink}</a></p>
       <p>

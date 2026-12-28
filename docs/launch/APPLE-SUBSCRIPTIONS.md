@@ -66,7 +66,11 @@ which our server can't stop. Its description must say what it really includes on
   so the purchase screen and the every-page check never both send it. One check of unfinished purchases runs at a time.
 - A purchase Apple took but the phone couldn't verify is never sent. The screen keeps saying it is waiting, and the server learns of it from
   Apple's notifications and the catch-up timer instead.
-- No buy button shows until the UK pre-purchase information and the renewal line (CLM-393-021, CLM-393-022) are approved, except on the preview.
+- No buy button shows until every line of the UK information is approved (CLM-393-021, CLM-393-022, CLM-400-243 to 249), except on the preview.
+  They show together, straight before the plans. The prices in them come from Apple. A yearly plan also needs its monthly figure, which the app
+  works out from Apple's price (`monthlyPrice`), so an app built before that can't sell the yearly plan.
+- Apple's UK terms (9 December 2026) say Apple sends the renewal reminders and handles the 14-day right to withdraw. Check them again before
+  selling opens: if they change, these lines are wrong.
 - While their wording waits for Ben, "waiting to be confirmed" (CLM-393-014) shows the approved "We're confirming your purchase" line instead.
   "Linked to a different account", "we need to check this purchase", "can't start a subscription right now" and "nothing to restore"
   (CLM-393-015 to 018) show no line at all until approved. The buy buttons stay hidden in each of those states.

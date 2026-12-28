@@ -13,8 +13,10 @@
 import { APPLE_TRANSACTION_PATH, isIosStoreApp } from "../../lib/apple-iap/config";
 import { APPLE_START_PATH } from "../../lib/apple-iap/paths";
 
-/** What the iPhone app's StoreKit plugin returns (mobile/ios/App/App/AppleStore.swift). */
-export type StoreProduct = { id: string; displayName: string; displayPrice: string; periodUnit: string; periodValue: number };
+/** What the iPhone app's StoreKit plugin returns (mobile/ios/App/App/AppleStore.swift). monthlyPrice: a yearly plan's only. */
+export type StoreProduct = {
+  id: string; displayName: string; displayPrice: string; monthlyPrice?: string; periodUnit: string; periodValue: number;
+};
 /** J01-6: distinct outcomes. Only "failed" means nothing was bought. */
 export type PurchaseOutcome = "purchased-verified" | "purchased-unverified" | "pending" | "cancelled" | "failed";
 type Purchase = { status: PurchaseOutcome; signedTransaction?: string };

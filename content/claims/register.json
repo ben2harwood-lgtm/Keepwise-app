@@ -155012,6 +155012,90 @@
       "withdrawWhen": "The plan is renamed, or what a Family membership opens changes, such as courses or tools not being open on the day the app is sent in."
     },
     {
+      "id": "CLM-400-243",
+      "wording": "Before you subscribe",
+      "sources": ["lib/apple-iap/copy.ts"],
+      "surfaces": ["/app/membership"],
+      "kind": "access",
+      "scope": "The KeepWise iPhone app's purchase screen only. Never on Android or the website. Shown nowhere until approved.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "Apple in-app subscriptions are removed from the iPhone app, or Apple's UK terms or the law change.",
+      "evidence": "Facts read 28 December 2026. Heading over the UK information. Gated off: lib/apple-iap/copy.ts applePaywallGatedCopy() returns it only once this exact wording is approved, on every site including preview, and lib/apple-iap/facts.ts shows the UK information all together or not at all; without it nobody can buy. Tests: tests/mobile/apple-paywall.test.tsx."
+    },
+    {
+      "id": "CLM-400-244",
+      "wording": "{name} costs {price}, paid once a year. That works out at {monthly} a month. The least you’ll pay in total is {price}.",
+      "sources": ["lib/apple-iap/copy.ts"],
+      "surfaces": ["/app/membership"],
+      "kind": "access",
+      "scope": "The KeepWise iPhone app's purchase screen only. Never on Android or the website. Shown nowhere until approved.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "Apple in-app subscriptions are removed from the iPhone app, or Apple's UK terms or the law change.",
+      "evidence": "Facts read 28 December 2026. Digital Markets, Competition and Consumers Act 2024, section 256 and Schedule 23 Part 1 (from 1 January 2027 for new contracts), paragraphs 4 to 6: how often payment is due, how much, the monthly equivalent and the least payable in total. {name}, {price} and {monthly} come from Apple for this buyer's own App Store (mobile/ios/App/App/AppleStore.swift): the monthly figure is Apple's price divided by 12. At £99.00 it is £8.25. The least in total is one year, because it can be ended before the first renewal. Gated off: lib/apple-iap/copy.ts applePaywallGatedCopy() returns it only once this exact wording is approved, on every site including preview, and lib/apple-iap/facts.ts shows the UK information all together or not at all; without it nobody can buy. Tests: tests/mobile/apple-paywall.test.tsx."
+    },
+    {
+      "id": "CLM-400-245",
+      "wording": "{name} costs {price}, paid once a month. The least you’ll pay in total is {price}.",
+      "sources": ["lib/apple-iap/copy.ts"],
+      "surfaces": ["/app/membership"],
+      "kind": "access",
+      "scope": "The KeepWise iPhone app's purchase screen only. Never on Android or the website. Shown nowhere until approved.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "Apple in-app subscriptions are removed from the iPhone app, or Apple's UK terms or the law change.",
+      "evidence": "Facts read 28 December 2026. Digital Markets, Competition and Consumers Act 2024, section 256 and Schedule 23 Part 1 (from 1 January 2027 for new contracts), paragraphs 4 to 6. {name} and {price} come from Apple. The least in total is one month, because it can be ended before the first renewal. Gated off: lib/apple-iap/copy.ts applePaywallGatedCopy() returns it only once this exact wording is approved, on every site including preview, and lib/apple-iap/facts.ts shows the UK information all together or not at all; without it nobody can buy. Tests: tests/mobile/apple-paywall.test.tsx."
+    },
+    {
+      "id": "CLM-400-246",
+      "wording": "To cancel, open Settings on your iPhone or iPad, tap your name, then Subscriptions. Choose KeepWise and tap Cancel Subscription. You can also use the “Manage subscription” button on this screen.",
+      "sources": ["lib/apple-iap/copy.ts"],
+      "surfaces": ["/app/membership"],
+      "kind": "access",
+      "scope": "The KeepWise iPhone app's purchase screen only. Never on Android or the website. Shown nowhere until approved.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "Apple in-app subscriptions are removed from the iPhone app, or Apple's UK terms or the law change.",
+      "evidence": "Facts read 28 December 2026. Digital Markets, Competition and Consumers Act 2024, section 256 and Schedule 23 Part 1 (from 1 January 2027 for new contracts), paragraph 8: how to end the contract. Apple Support, Cancel a subscription from Apple (support.apple.com/en-gb/118428): Settings, your name, Subscriptions, the subscription, Cancel Subscription. The button is CLM-393-007 and opens Apple's own screen. Gated off: lib/apple-iap/copy.ts applePaywallGatedCopy() returns it only once this exact wording is approved, on every site including preview, and lib/apple-iap/facts.ts shows the UK information all together or not at all; without it nobody can buy. Tests: tests/mobile/apple-paywall.test.tsx."
+    },
+    {
+      "id": "CLM-400-247",
+      "wording": "We can change the price when your subscription renews, but not how often you pay. Apple will tell you at least 30 days before a price goes up, so you can cancel first.",
+      "sources": ["lib/apple-iap/copy.ts"],
+      "surfaces": ["/app/membership"],
+      "kind": "access",
+      "scope": "The KeepWise iPhone app's purchase screen only. Never on Android or the website. Shown nowhere until approved.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "Apple in-app subscriptions are removed from the iPhone app, or Apple's UK terms or the law change.",
+      "evidence": "Facts read 28 December 2026. Digital Markets, Competition and Consumers Act 2024, section 256 and Schedule 23 Part 1 (from 1 January 2027 for new contracts), paragraph 7: whether the amount or how often can change, and who can change it. Apple's UK terms (apple.com/uk/legal/internet-services/itunes/uk/terms.html, last updated 9 December 2026): Apple emails at least 30 days before a price rise and the subscription can be cancelled before it takes effect. Apple doesn't let us change how often an existing subscription is paid. Gated off: lib/apple-iap/copy.ts applePaywallGatedCopy() returns it only once this exact wording is approved, on every site including preview, and lib/apple-iap/facts.ts shows the UK information all together or not at all; without it nobody can buy. Tests: tests/mobile/apple-paywall.test.tsx."
+    },
+    {
+      "id": "CLM-400-248",
+      "wording": "Apple sends the renewal reminders. If you pay yearly, you get two before each renewal: one 30 to 40 days before your last day to stop it, and one 5 to 10 days before that day. If you pay monthly, you get one every six months.",
+      "sources": ["lib/apple-iap/copy.ts"],
+      "surfaces": ["/app/membership"],
+      "kind": "access",
+      "scope": "The KeepWise iPhone app's purchase screen only. Never on Android or the website. Shown nowhere until approved.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "Apple in-app subscriptions are removed from the iPhone app, or Apple's UK terms or the law change.",
+      "evidence": "Facts read 28 December 2026. Digital Markets, Competition and Consumers Act 2024, section 256 and Schedule 23 Part 1 (from 1 January 2027 for new contracts), paragraph 10: when reminder notices are given. Apple's UK terms (apple.com/uk/legal/internet-services/itunes/uk/terms.html, last updated 9 December 2026): renewals of 12 months or more, one reminder between 30 and 40 days and one between 5 and 10 days before the last date to withdraw; shorter renewals, once every six months. We send none for Apple payments (Ben, 22 December 2026). Gated off: lib/apple-iap/copy.ts applePaywallGatedCopy() returns it only once this exact wording is approved, on every site including preview, and lib/apple-iap/facts.ts shows the UK information all together or not at all; without it nobody can buy. Tests: tests/mobile/apple-paywall.test.tsx."
+    },
+    {
+      "id": "CLM-400-249",
+      "wording": "Full details of these rights are in Apple’s terms",
+      "sources": ["lib/apple-iap/copy.ts"],
+      "surfaces": ["/app/membership"],
+      "kind": "access",
+      "scope": "The KeepWise iPhone app's purchase screen only. Never on Android or the website. Shown nowhere until approved.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "Apple in-app subscriptions are removed from the iPhone app, or Apple's UK terms or the law change.",
+      "evidence": "Facts read 28 December 2026. Link to Apple's UK terms (apple.com/uk/legal/internet-services/itunes/uk/terms.html, last updated 9 December 2026), for the full details that Digital Markets, Competition and Consumers Act 2024, section 256 and Schedule 23 Part 1 (from 1 January 2027 for new contracts), paragraph 11, says the summary must point to. Gated off: lib/apple-iap/copy.ts applePaywallGatedCopy() returns it only once this exact wording is approved, on every site including preview, and lib/apple-iap/facts.ts shows the UK information all together or not at all; without it nobody can buy. Tests: tests/mobile/apple-paywall.test.tsx."
+    },
+    {
       "id": "CLM-393-001",
       "wording": "Membership in the KeepWise app",
       "sources": ["lib/apple-iap/copy.ts"],
@@ -155025,7 +155109,7 @@
     },
     {
       "id": "CLM-393-002",
-      "wording": "Payment is taken from your Apple Account when you confirm. Your subscription renews automatically at the price and for the period shown unless you cancel at least 24 hours before the current period ends. You can manage or cancel it in your Apple Account settings.",
+      "wording": "Apple takes the payment from your Apple Account when you confirm.",
       "sources": ["lib/apple-iap/copy.ts"],
       "surfaces": ["/app/membership"],
       "kind": "boundary",
@@ -155229,15 +155313,15 @@
     },
     {
       "id": "CLM-393-019",
-      "wording": "PLACEHOLDER, NOT FOR RELEASE: what Family membership includes.",
+      "wording": "Family includes guided set-up for a first phone, parent courses, conversations to practise, step-by-step plans for big changes, and tools to keep your household’s plan up to date. It’s online only, for one household. The buyer must be a parent or carer aged 18 or over.",
       "sources": ["lib/apple-iap/copy.ts"],
       "surfaces": ["/app/membership"],
       "kind": "access",
-      "evidence": "Store app A7 iPhone purchase screen, roll-46 J01-1: what each tier includes, under its plans (Family). Gated off: lib/apple-iap/copy.ts applePaywallGatedCopy() returns it only once this claim is approved by Ben with this exact wording, on every site including preview; until then components/apple/ApplePaywall.tsx shows nothing in its place. A placeholder marking the slot: never to be approved as written; Ben and a legal check write the real words, which replace it. Tests: tests/mobile/apple-paywall.test.tsx.",
+      "evidence": "Facts read 28 December 2026. roll-46 J01-1. What a Family member opens: /library/first-phone, /library/courses, /library/practice, /library/programmes and /library/household. The last two sentences repeat CLM-165. Gated off: lib/apple-iap/copy.ts applePaywallGatedCopy() returns it only once this exact wording is approved, on every site including preview, and lib/apple-iap/facts.ts shows the UK information all together or not at all; without it nobody can buy. Tests: tests/mobile/apple-paywall.test.tsx.",
       "scope": "The KeepWise iPhone app's purchase screen only. Never on Android or the website. Shown nowhere until approved.",
       "owner": "Team 13 Store apps",
       "status": "pending-ben",
-      "withdrawWhen": "The real wording replaces this placeholder, or Apple in-app subscriptions are removed from the iPhone app."
+      "withdrawWhen": "What Family opens changes, or any of these isn't open to members on the day the app goes on sale."
     },
     {
       "id": "CLM-393-020",
@@ -155253,27 +155337,27 @@
     },
     {
       "id": "CLM-393-021",
-      "wording": "PLACEHOLDER, NOT FOR RELEASE: UK pre-purchase information.",
+      "wording": "You have 14 days from the date on your receipt to change your mind and get all your money back. If you pay yearly, you also have 14 days after each renewal, and Apple can then keep part of the money for the days you’ve had. To do this, open Purchase History in your Apple Account, choose the subscription and choose Withdraw Transaction.",
       "sources": ["lib/apple-iap/copy.ts"],
       "surfaces": ["/app/membership"],
       "kind": "access",
-      "evidence": "Store app A7 iPhone purchase screen, roll-46 J01-2: the UK information a buyer must have before the purchase. Gated off: lib/apple-iap/copy.ts applePaywallGatedCopy() returns it only once this claim is approved by Ben with this exact wording, on every site including preview; until then components/apple/ApplePaywall.tsx shows nothing in its place. A placeholder marking the slot: never to be approved as written; Ben and a legal check write the real words, which replace it. Tests: tests/mobile/apple-paywall.test.tsx.",
+      "evidence": "Facts read 28 December 2026. roll-46 J01-2. Digital Markets, Competition and Consumers Act 2024, section 256 and Schedule 23 Part 1 (from 1 January 2027 for new contracts), paragraph 11: a summary of the cooling-off rights. Apple's UK terms (apple.com/uk/legal/internet-services/itunes/uk/terms.html, last updated 9 December 2026): withdraw within 14 days of the receipt for all the money back; within 14 days of a renewal of 12 months or more for a refund less a proportionate amount; through Apple Account, Purchase History, Withdraw Transaction. Apple gives no second 14 days when a monthly plan renews, and nor does the Act. Gated off: lib/apple-iap/copy.ts applePaywallGatedCopy() returns it only once this exact wording is approved, on every site including preview, and lib/apple-iap/facts.ts shows the UK information all together or not at all; without it nobody can buy. Tests: tests/mobile/apple-paywall.test.tsx.",
       "scope": "The KeepWise iPhone app's purchase screen only. Never on Android or the website. Shown nowhere until approved.",
       "owner": "Team 13 Store apps",
       "status": "pending-ben",
-      "withdrawWhen": "The real wording replaces this placeholder, or Apple in-app subscriptions are removed from the iPhone app."
+      "withdrawWhen": "Apple in-app subscriptions are removed from the iPhone app, or Apple's UK terms or the law change."
     },
     {
       "id": "CLM-393-022",
-      "wording": "PLACEHOLDER, NOT FOR RELEASE: the renewal and 24-hour cancellation line.",
+      "wording": "Your subscription renews automatically, and you keep paying, until you cancel. You can cancel at any time, with no notice period. To avoid the next payment, it’s best to cancel at least 24 hours before the renewal date, because Apple may take the payment up to 24 hours early. If you cancel later than that, it doesn’t take away your legal rights. Your membership stays open until the end of the time you’ve paid for.",
       "sources": ["lib/apple-iap/copy.ts"],
       "surfaces": ["/app/membership"],
       "kind": "access",
-      "evidence": "Store app A7 iPhone purchase screen, roll-46 J01-3: the renewal line next to the buy buttons. Gated off: lib/apple-iap/copy.ts applePaywallGatedCopy() returns it only once this claim is approved by Ben with this exact wording, on every site including preview; until then components/apple/ApplePaywall.tsx shows nothing in its place. A placeholder marking the slot: never to be approved as written; Ben and a legal check write the real words, which replace it. Tests: tests/mobile/apple-paywall.test.tsx.",
+      "evidence": "Facts read 28 December 2026. roll-46 J01-3. Digital Markets, Competition and Consumers Act 2024, section 256 and Schedule 23 Part 1 (from 1 January 2027 for new contracts), paragraphs 2 and 9: it goes on until ended, and the notice needed. Apple's UK terms (apple.com/uk/legal/internet-services/itunes/uk/terms.html, last updated 9 December 2026): subscriptions renew until cancelled, and Apple charges no more than 24 hours before the next period. The 24 hours is advice, not a cut-off: Regulation 32 of SI 2026/1275 lets a consumer end the contract at any time. Access to the end of the paid period: lib/billing/apple/standing.ts. Gated off: lib/apple-iap/copy.ts applePaywallGatedCopy() returns it only once this exact wording is approved, on every site including preview, and lib/apple-iap/facts.ts shows the UK information all together or not at all; without it nobody can buy. Tests: tests/mobile/apple-paywall.test.tsx.",
       "scope": "The KeepWise iPhone app's purchase screen only. Never on Android or the website. Shown nowhere until approved.",
       "owner": "Team 13 Store apps",
       "status": "pending-ben",
-      "withdrawWhen": "The real wording replaces this placeholder, or Apple in-app subscriptions are removed from the iPhone app."
+      "withdrawWhen": "Apple in-app subscriptions are removed from the iPhone app, or Apple's UK terms or the law change."
     },
     {
       "id": "CLM-1045",
