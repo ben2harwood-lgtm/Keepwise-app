@@ -5,6 +5,7 @@ import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { GuidePage } from "../../../components/guides/GuidePage";
+import { GUIDE_CHECK_DATES_OPEN } from "../../../lib/launch";
 import { getGuide, getGuides, guideMetaDescription, guideTabTitle } from "../../../lib/guides";
 import { ChristmasPhone, christmasPhoneOpen } from "../ChristmasPhone";
 import { christmasCopy, christmasSlug } from "../christmasCopy";
@@ -43,5 +44,8 @@ export default async function GuideRoute({ params }: Props) {
   }
   const guide = getGuide(slug);
   if (!guide) notFound();
+  // With check dates unlocked the page is rendered when it is asked for, so a check that has gone overdue since the
+  // build never shows as current (lib/trust/check-rule.ts).
+  if (GUIDE_CHECK_DATES_OPEN) await connection();
   return <GuidePage guide={guide} showFreshness={await showFreshnessMarks()} />;
 }

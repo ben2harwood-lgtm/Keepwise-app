@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { changedPhone, emptyPhone, nextPhone, parsePhone, phoneAnswered, phoneDone, type PhoneRecord } from "../../features/something-happened/logic/phone";
 import {
-  answerDate, changedSpending, emptySpending, nextSpending, parseSpending, spendingDone, type SpendingRecord,
+  answerDate, changedSpending, emptySpending, newRequest, nextSpending, parseSpending, spendingDone, type SpendingRecord,
 } from "../../features/something-happened/logic/spending";
 
 const on = (day: string) => ({ on: day, ref: "" });
@@ -10,7 +10,7 @@ const today = "2027-01-11";
 describe("a lost or stolen phone", () => {
   const id = (record: PhoneRecord, day = today) => nextPhone(record, day).id;
   const safe: PhoneRecord = {
-    ...emptyPhone, startedOn: today, locked: "yes", open: "no", kind: "lost", card: "no", apps: "no", contacts: { network: on(today) }, accounts: ["email", "device", "banking", "warn", "messages"],
+    ...emptyPhone, startedOn: today, locked: "yes", open: "no", kind: "lost", card: "no", apps: "no", contacts: { network: on(today) }, bankKnows: "yes", accounts: ["email", "device", "banking", "warn", "messages"],
     insured: "no",
   };
   it("locks it, asks if anyone could get in, then calls the network", () => {
@@ -97,9 +97,6 @@ describe("a lost or stolen phone", () => {
     // Locking is quick, so apps alone don't jump ahead of it.
     expect(id({ ...emptyPhone, apps: "yes" })).toBe("lock");
   });
-  it("starts the check-ins again when it's about someone else's phone", () => {
-    expect(changedPhone({ ...safe, who: "me", checkIns: ["week"] }, { who: "child" }).checkIns).toEqual([]);
-  });
   it("never lets a SIM that hasn't come hold up the police, the insurer or a check-in", () => {
     const noSim: PhoneRecord = { ...safe, kind: "stolen", insured: null, accounts: ["email", "device", "banking", "warn"], contacts: { network: on(today), bank: on(today) } };
     expect(id(noSim)).toBe("police");
@@ -112,17 +109,22 @@ describe("a lost or stolen phone", () => {
     expect(phoneDone(told, "accounts")).toBe(false);
     // Accounts still to do never hide the police call after a theft.
     expect(nextPhone({ ...noSim, accounts: ["email"] }, today)).toMatchObject({ id: "accounts", then: [{ id: "police" }] });
-    // Its own SIM is back too, so the messages check goes.
-    expect(id({ ...told, found: true, used: "yes", told: true })).toBe("finished");
+    // Having the phone back says nothing about who has its number, or about cover for the theft.
+    expect(id({ ...told, found: true, used: "yes", told: true })).toBe("insured");
+    expect(id({ ...told, insured: "yes", found: true, used: "yes", told: true })).toBe("insurer");
+    expect(id({ ...told, insured: "no", found: true, used: "yes", told: true })).toBe("sim");
   });
   it("still asks for the bank and accounts when a stolen or open phone comes back", () => {
-    const back: PhoneRecord = { ...emptyPhone, open: "yes", kind: "stolen", found: true, used: "yes" };
+    const back: PhoneRecord = { ...emptyPhone, open: "yes", kind: "stolen", found: true, used: "yes", insured: "no", bankKnows: "yes" };
     expect(id(back)).toBe("bank");
     expect(phoneDone(back, "after")).toBe(false);
-    expect(id({ ...back, contacts: { bank: on(today) } })).toBe("accounts");
-    expect(id({ ...back, contacts: { bank: on(today) }, accounts: safe.accounts })).toBe("police");
-    expect(id({ ...back, contacts: { bank: on(today), police: on(today) }, accounts: safe.accounts })).toBe("tell-back");
-    expect(id({ ...back, contacts: { bank: on(today), police: on(today) }, accounts: safe.accounts, told: true })).toBe("finished");
+    expect(id({ ...back, contacts: { bank: on(today) } })).toBe("network");
+    // It could have been used, so whether it was stolen still matters.
+    expect(id({ ...back, kind: null, contacts: { bank: on(today) } })).toBe("open");
+    expect(id({ ...back, contacts: { bank: on(today), network: on(today) } })).toBe("accounts");
+    expect(id({ ...back, contacts: { bank: on(today), network: on(today) }, accounts: safe.accounts })).toBe("police");
+    expect(id({ ...back, contacts: { bank: on(today), network: on(today), police: on(today) }, accounts: safe.accounts })).toBe("tell-back");
+    expect(id({ ...back, contacts: { bank: on(today), network: on(today), police: on(today) }, accounts: safe.accounts, told: true })).toBe("finished");
   });
   it("refuses a record with a phone number in it", () => {
     expect(parsePhone(safe)).toEqual(safe);
@@ -164,16 +166,18 @@ describe("a child has spent money without asking", () => {
     const picked = changedSpending(first, { shop: "google" });
     expect(picked).toEqual({ ...first, shop: "google" });
     // The wrong company was picked, but it's the same request.
-    expect(changedSpending(picked, { askedShop: "google" })).toMatchObject({ contacts: first.contacts, outcome: "refused", answerOn: null });
+    expect(changedSpending(picked, { askedShop: "google" })).toMatchObject({ contacts: first.contacts, outcome: "refused", answerOn: "2027-01-20" });
     // A new request to the other company starts again.
-    expect(changedSpending(picked, { contacts: { ...picked.contacts, refund: on("2027-01-18") } }))
-      .toMatchObject({ askedShop: "google", contacts: { refund: on("2027-01-18") }, outcome: null, answerOn: null });
+    const fresh = changedSpending({ ...picked, settled: true }, newRequest);
+    expect(fresh).toMatchObject({ shop: "google", askedShop: null, contacts: {}, outcome: null, answerOn: null, arrivesOn: null, settled: false });
+    // Even one made on the same day, with no reference.
+    expect(changedSpending(fresh, { contacts: { refund: on(today) } })).toMatchObject({ askedShop: "google", contacts: { refund: on(today) }, outcome: null });
     // Correcting a date for the same shop loses nothing.
     expect(changedSpending(first, { contacts: { ...first.contacts, refund: on("2027-01-10") } })).toMatchObject({ outcome: "refused", answerOn: "2027-01-20" });
   });
   it("isn't finished until an agreed refund arrives, or the adult ends it", () => {
     const agreed: SpendingRecord = { ...asked, outcome: "agreed", checkIns: ["week", "month"] };
-    expect(id(agreed)).toBe("wait-refund");
+    expect(id(agreed)).toBe("ask-refund");
     expect(spendingDone(agreed, "answer")).toBe(false);
     expect(id({ ...agreed, arrivesOn: "2027-02-01" }, "2027-02-01")).toBe("wait-refund");
     expect(nextSpending({ ...agreed, arrivesOn: "2027-02-01" }, "2027-02-02")).toMatchObject({ id: "chase-refund", on: "2027-02-01" });

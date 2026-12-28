@@ -4,6 +4,7 @@
  * follow-up copy (Tier 1). `online-harms` lists only the topics cleared for public pages: the rest
  * wait for the safeguarding review (G2). Public copy only: never import member guide bodies here.
  */
+import { helpPagesHeld } from "../safety/help-pages-held";
 import { LINE_FIXES } from "../safety/line-fixes";
 
 export type Pillar = "Spot the fakes" | "Set up right and live well" | "Grow up AI-wise and online-wise";
@@ -173,7 +174,7 @@ export const AREAS: readonly TopicArea[] = [
     line: "Calm, practical guidance for the harder conversations, with official help routes.",
     items: ["Cyberbullying", "Online challenges", "Livestreaming", "Doxxing"],
     pillar: "Grow up AI-wise and online-wise",
-    aiAge: !LINE_FIXES.ONLINE_HARMS.held ? LINE_FIXES.ONLINE_HARMS.text : "AI has added new forms of old harms, such as fake images of real people.",
+    aiAge: helpPagesHeld() && !LINE_FIXES.ONLINE_HARMS.held ? LINE_FIXES.ONLINE_HARMS.text : "AI has added new forms of old harms, such as fake images of real people.",
     free: [EMERGENCY],
     planned: ["More topics, once our safeguarding review clears them"],
   },

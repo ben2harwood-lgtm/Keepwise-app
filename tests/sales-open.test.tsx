@@ -28,13 +28,16 @@ import { claimSignedOff } from "../lib/trust/claims";
 import EmailsPage from "../app/library/emails/page";
 import PlanPage from "../app/plan/page";
 
+// These tests are about the setting and the release. tests/opening-holds.test.ts covers corrections that still wait.
+vi.mock("../lib/opening-holds", async original => ({ ...(await original<object>()), correctionsHeld: () => [], codeWordWaits: () => false }));
+
 const user = { id: "adult", email: "adult@example.test", hasPaidPurchase: false, isCurrent: false, isAdmin: false };
 const BUY = /href="\/(pricing|checkout|gift)|value="resume"|Keep my membership/;
 
 beforeEach(() => {
   for (const key of ["KEEPWISE_PREVIEW", "KEEPWISE_STUDY", "LAUNCH_ALL", "SUPPORT_EMAIL", "APP_URL"]) vi.stubEnv(key, "");
   configureTestSales();
-  vi.stubEnv("KEEPWISE_RELEASE", "r1"); vi.stubEnv("KEEPWISE_HOLDING", "");
+  vi.stubEnv("KEEPWISE_RELEASE", "r1"); vi.stubEnv("KEEPWISE_HOLDING", ""); vi.stubEnv("KEEPWISE_READY", "1");
   request.host = "keepwise.uk";
   request.session.mockReset().mockResolvedValue({ status: "authenticated", user, expiresAt: Date.now() / 1000 + 600 });
   request.purchase.mockReset().mockResolvedValue(null);
@@ -45,10 +48,11 @@ afterEach(() => vi.unstubAllEnvs());
 describe("whether anything may be offered", () => {
   it.each([
     ["the setting is missing", "keepwise.uk", "", false], ["the setting is mistyped", "keepwise.uk", "of", false],
-    ["the page is forced on", "localhost:3000", "1", false], ["the site is open", "keepwise.uk", "off", true],
+    ["the page is forced on", "localhost:3000", "1", false], ["the site is open", "keepwise.test", "off", true],
+    ["live buying is still shut in code", "keepwise.uk", "off", false],
     ["it is a test build", "localhost:3000", "", true],
   ])("when %s", async (_, host, setting, open) => {
-    request.host = host; vi.stubEnv("KEEPWISE_HOLDING", setting);
+    request.host = host; vi.stubEnv("KEEPWISE_HOLDING", setting); vi.stubEnv("APP_URL", host === "localhost:3000" ? "" : `https://${host}`);
     expect(await salesOpen()).toBe(open);
   });
   it("stays closed for a request with no host on the live Worker", async () => {
@@ -63,7 +67,8 @@ describe("whether anything may be offered", () => {
 });
 
 describe.each([["closed", "", false], ["open", "off", true]])("with sales built in and the site %s", (_, setting, open) => {
-  beforeEach(() => vi.stubEnv("KEEPWISE_HOLDING", setting));
+  // Live buying is shut in code, so the open site here is a rehearsal's.
+  beforeEach(() => { vi.stubEnv("KEEPWISE_HOLDING", setting); if (open) { request.host = "keepwise.test"; vi.stubEnv("APP_URL", "https://keepwise.test"); } });
   it("the locked library offers a purchase or an invitation code", async () => {
     const html = renderToStaticMarkup(await LibraryLocked({}));
     expect(BUY.test(html)).toBe(open);

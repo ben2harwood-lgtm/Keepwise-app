@@ -11,9 +11,11 @@ import type { Next } from "./logic/shared";
 import { nextSpending, parseSpending } from "./logic/spending";
 
 const read = <R>(parse: Slot<R>["parse"], next: (record: R, today: string) => Next<string, string>) => (problem: Problem, today: string) => {
-  const found = peekRecord({ problem, parse }, today);
-  // A finished picture record asks its questions again if it's opened, so what was kept says it's finished.
-  return found.state === "kept" && !found.finished ? next(found.record, today) : null;
+  const found = peekRecord({ problem, parse });
+  if (found.state !== "kept") return [];
+  // A finished picture plan asks its questions again if it's opened, so what was kept says it's finished. Everything still
+  // open counts, not only what comes first: the soonest day may belong to something shown beside it.
+  return found.plans.filter(({ done }) => !done).map(({ record }) => next(record, today)).flatMap((step) => [step, ...(step.then ?? [])]);
 };
 const PATHS: [Problem, ReturnType<typeof read>][] = [
   ["money", read(parseRecord, nextAction)], ["phone", read(parsePhone, nextPhone)], ["account", read(parseAccount, nextAccount)],
@@ -21,14 +23,14 @@ const PATHS: [Problem, ReturnType<typeof read>][] = [
 ];
 
 /**
- * For the dashboard's one line: whether the signed-in adult has a kept problem that isn't finished, and the day of its
+ * For the dashboard's one line: whether the signed-in adult has a kept plan that isn't finished, and the day of its
  * soonest next step. Null means that step is for now. It never says what the problem or the step is, because the
  * dashboard may be open in front of the child, or whoever it is about.
  */
 export function openProblem(today: string): { on: string | null } | null {
-  const days = PATHS.map(([problem, next]) => next(problem, today))
-    .filter((step) => step !== null && step.id !== "finished")
-    .map((step) => step && step.on && step.on > today ? step.on : null);
+  const days = PATHS.flatMap(([problem, next]) => next(problem, today))
+    .filter((step) => step.id !== "finished")
+    .map((step) => step.on && step.on > today ? step.on : null);
   if (!days.length) return null;
   return { on: days.includes(null) ? null : days.sort()[0] };
 }

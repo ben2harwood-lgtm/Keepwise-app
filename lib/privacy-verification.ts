@@ -105,6 +105,9 @@ export const PROVIDER_WORDS = {
   emailSender: "We use approved contract terms with the UK Addendum to protect these transfers.",
 } as const;
 
+/** What Cloudflare publishes about its standard agreement, for the notice before we have checked our own account. */
+export const INTERIM_TRANSFER_WORDS = "Cloudflare may handle information in the EU, the United States and other countries. The UK recognises the EU’s data protection arrangements. Cloudflare’s standard agreement covers transfers from the UK. For US transfers it relies on the UK Extension to the EU-US Data Privacy Framework. Where UK adequacy rules don’t cover a transfer to Cloudflare, its agreement uses approved contract terms with the UK Addendum.";
+
 /** A check older than this counts as not done: companies change their terms, plans and regions. */
 export const RECHECK_DAYS = 365;
 /** A deletion run proves the job works only if it is this recent when the sign-in checks are dated, */
@@ -152,10 +155,9 @@ function valid(record: PrivacyVerification, field: string): boolean {
   // The notice says "in London", so the evidence has to. Automatic deletion that is switched off removes nobody.
   if (field === "transfers.databaseAndSignIn" && !/\bLondon\b/i.test(value)) return false;
   if (field === "accountRetention" && /\b(?:off|disabled|inactive|stopped|paused|dry[- ]?run|fail(?:s|ed|ing)?|no|not|never|absent|missing|without|n['’]t|(?:erased|removed|deleted|found) (?:no|none|nothing|zero|0))\b|n['’]t\b/i.test(value)) return false;
-  // One whole sentence of it says the one thing that proves it and names the project that was checked, so a run on
-  // another project never counts, even beside the right reference.
-  if (field === "accountRetention" && !(record.databaseProject &&
-    value.split(".").some(sentence => sentence.trim() === runSentence(record.databaseProject!)))) return false;
+  // It is the one sentence that proves it, naming the project that was checked, and nothing else: words before or after it,
+  // on the same line or another, could turn it into a hope or a test on a copy (Astra roll-44 Q05 J01-11).
+  if (field === "accountRetention" && !(record.databaseProject && value.trim().replace(/\.$/, "") === runSentence(record.databaseProject))) return false;
   return saysSomething(value) && (!company || value.toLowerCase().includes(COMPANY[company].toLowerCase()));
 }
 const partComplete = (record: PrivacyVerification, part: NoticeScope) => SCOPE_FIELDS[part].every(field => valid(record, field));

@@ -1,4 +1,5 @@
 import { accountPathAllowed } from "./account-release.mjs";
+import { GUIDE_CHECK_DATES_APPROVAL, guideCheckDatesApproved } from "./trust/guide-check-dates-approval.mjs";
 // One build-time opt-in for the invitation and its exact destination in both releases.
 export const CODE_WORD_SHARE = process.env.NEXT_PUBLIC_CODE_WORD_SHARE === "1";
 export const CODE_WORD_JOIN = "/code-word/join";
@@ -38,6 +39,18 @@ export const CHECKER_PATH = "/library/check";
 export const FRESHNESS_OPEN = false;
 export const FRESHNESS_PATH = "/trust/freshness";
 
+/**
+ * Confirmed guide check dates (lib/trust/source-review.ts, the rule in lib/trust/check-rule.ts). The code is on for
+ * the full launch (FULL-LAUNCH.md, 28 Dec 2026), but dates are locked until the named approval in
+ * lib/trust/guide-check-dates-approval.mjs is valid: an Astra pass on this full version and the day Ben agreed
+ * (Astra roll-25 Q01). Until then GUIDE_CHECK_DATES_OPEN is false: the build records no confirmed date for any guide
+ * (scripts/generate-mdx.mjs), lib/content.ts returns none even from an older generated file, and nothing that shows a
+ * check date, a check gap or the check list, or promises them, renders. That is the normal state, not an error, so
+ * the build doesn't stop. Filling in the record, in its own commit, is what turns dates on.
+ */
+const GUIDE_CHECK_DATES_SWITCH: boolean = true;
+export const GUIDE_CHECK_DATES_OPEN: boolean = GUIDE_CHECK_DATES_SWITCH && guideCheckDatesApproved(GUIDE_CHECK_DATES_APPROVAL);
+
 /** The on-device screenshot reader's own files, served from public/ocr. Listed by name, nothing else under /ocr. */
 export const OCR_ASSETS: readonly string[] = [
   "/ocr/worker.min.js", "/ocr/tesseract-core-relaxedsimd-lstm.wasm.js", "/ocr/tesseract-core-simd-lstm.wasm.js",
@@ -51,7 +64,7 @@ export function isLaunchPath(pathname: string): boolean {
   if (path === CHECKER_PATH || path.startsWith(`${CHECKER_PATH}/`) || OCR_ASSETS.includes(path)) {
     return CHECKER_OPEN; // the checker and its screenshot reader (scripts/check-anything/copy-ocr.mjs) open together
   }
-  if (path === FRESHNESS_PATH) return FRESHNESS_OPEN;
+  if (path === FRESHNESS_PATH) return FRESHNESS_OPEN && GUIDE_CHECK_DATES_OPEN; // a list of guide check dates
   if (/^\/fonts\/[a-z0-9-]+\.woff2$/.test(path)) return true; // Version B type (public/fonts)
   if (/^\/images\/[a-z0-9-]+\/[a-z0-9-]+\.(webp|jpg|png)$/.test(path)) return true; // design pictures (public/images)
   if (!/^\/[a-zA-Z0-9/_-]*$/.test(path)) return false;

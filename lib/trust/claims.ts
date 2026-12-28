@@ -33,10 +33,11 @@ export function trustClaim(wording: string, surface: string) {
   return matches.length === 1 && signedOff(matches[0]) && matches[0].surfaces?.includes(surface);
 }
 
-/** One claim found by its owner, signed off for exactly these words. Any edit to the words closes it until Ben approves again. */
-export function claimCovers(owner: string, wording: string, lines: readonly string[]) {
+/** One claim found by its owner, signed off for exactly these words. Any edit to the words closes it until it is
+ *  approved again. `by` names the one person whose approval counts, where that isn't everyone who can approve. */
+export function claimCovers(owner: string, wording: string, lines: readonly string[], by?: "Ben") {
   const matches = claims.filter(c => c.owner === owner);
-  return matches.length === 1 && signedOff(matches[0]) && matches[0].wording === wording &&
+  return matches.length === 1 && signedOff(matches[0]) && (!by || matches[0].approvedBy === by) && matches[0].wording === wording &&
     JSON.stringify(matches[0].lines) === JSON.stringify(lines);
 }
 
@@ -58,4 +59,15 @@ export function templateClaim(wording: string, source: string, surface: string) 
   const matches = claims.filter(c => c.owner === "KW-TRUST-A" && c.wording === wording);
   return matches.length === 1 && signedOff(matches[0]) &&
     !!matches[0].sources?.includes(source) && !!matches[0].surfaces?.includes(surface);
+}
+
+/**
+ * A sentence of the guide check rule (lib/trust/check-rule.ts), shown on `surface` only once Ben has signed off its
+ * claim, with exactly these words, sourced to the rule file and listing that surface.
+ */
+export function checkRuleClaim(id: string, wording: string, surface: string) {
+  const matches = claims.filter(c => c.id === id);
+  const claim = matches[0];
+  return matches.length === 1 && signedOff(claim) && claim.wording === wording &&
+    !!claim.sources?.includes("lib/trust/check-rule.ts") && !!claim.surfaces?.includes(surface);
 }

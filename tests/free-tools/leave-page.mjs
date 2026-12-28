@@ -132,6 +132,11 @@ try {
     }));
     assert.equal(flashed, "Open another page", "late scripts can't bring the words back");
     assert.equal(await page.evaluate(() => document.title), "Open another page");
+    // A late change to the words of the title alone, which is how React updates one that is already there.
+    assert.equal(await page.evaluate(() => new Promise((done) => {
+      document.querySelector("title").firstChild.nodeValue = "Help";
+      requestAnimationFrame(() => done(document.title));
+    })), "Open another page", "a late title can't come back");
     stalled = false;
     await page.keyboard.press("Enter");
     await page.waitForURL(exit);
@@ -160,16 +165,20 @@ try {
     await page.close();
   }
 
-  // An exit whose words name the weather page opens it in the apps too. The link left behind leads back into KeepWise.
-  {
+  // An exit whose words name the weather page opens it in the apps too, also before the page's scripts have loaded.
+  // The link left behind leads back into KeepWise.
+  for (const early of [false, true]) {
     const page = await browser.newPage({ viewport: { width: 390, height: 700 } });
     const asked = [];
+    const waiting = `<!doctype html><html lang="en-GB"><head><script>${earlyScript}</script></head><body>
+      <a href="https://www.bbc.co.uk/weather" data-leave="https://www.bbc.co.uk/weather">Weather exit</a></body></html>`;
     await page.route("**/*", (route) => {
       const url = route.request().url();
       asked.push(url);
-      return url === `${site}/help` ? route.fulfill({ contentType: "text/html", body: help }) : route.fulfill({ status: 204 });
+      return url === `${site}/help` ? route.fulfill({ contentType: "text/html", body: early ? waiting : help }) : route.fulfill({ status: 204 });
     });
     await page.goto(`${site}/help`);
+    assert.equal(await page.getByText("Weather exit").getAttribute("data-leave"), "https://www.bbc.co.uk/weather");
     await page.evaluate(() => document.documentElement.setAttribute("data-app", "1"));
     asked.length = 0;
     await page.getByText("Weather exit").click({ noWaitAfter: true });

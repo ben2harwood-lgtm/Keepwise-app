@@ -6,6 +6,9 @@ import { Research } from "../../components/trust/Research";
 import { TrustShell } from "../../components/trust/TrustShell";
 import { claimSignedOff, trustPageClaim } from "../../lib/trust/claims";
 import { freshnessListAvailable } from "../../lib/trust/freshness-page";
+import { GUIDE_CHECK_DATES_OPEN } from "../../lib/launch";
+import { CHECK_RULE, CHECK_RULE_CLAIMS } from "../../lib/trust/check-rule";
+import { checkRuleClaim } from "../../lib/trust/claims";
 import { salesShown, servedPath } from "../../lib/release";
 import { brand } from "../../lib/brand";
 import { urgentLine } from "../../lib/safety/line-fixes";
@@ -19,8 +22,6 @@ const REVIEW = "No outside specialist has reviewed our advice yet.";
 // and stay hidden until Ben signs each one. Round 7 (Astra B61) narrowed them to what the review records hold: a full
 // check covers product instructions, an AI model does it, and only some pages get browser checks.
 const LINK_DATE = "A date beside a link tells you when that source was consulted.";
-const FULL_CHECK = "A full source check covers the instructions about how products work.";
-const ADVICE = "We record family advice separately.";
 const AIM = "We aim to compare each product instruction with the maker's official guidance.";
 const SCREEN = "If a screen differs, follow the maker's current help.";
 const AUTO = "Our automatic checks look for certain unsupported promises and unregistered figures.";
@@ -32,7 +33,6 @@ const BEN = "Ben approves the wording separately.";
 const SHOWN = "We show confirmed check dates and any gaps in our guide list.";
 const EDIT = "Editing a guide doesn't renew its source check.";
 const WINDOWS = "We aim to review AI guides every 60 days and setup, scam and family guides every 90 days.";
-const OVERDUE = "We show when a review is overdue.";
 const SEE_GAPS = "See guide check dates and gaps.";
 const NO_LIST = "The guide check list is not available yet.";
 
@@ -43,10 +43,13 @@ const NO_LIST = "The guide check list is not available yet.";
 function currentAnswers() {
   // The list must really be open before anything promises it or links to it (Astra R21, J01-4).
   const list = freshnessListAvailable();
-  const shown = list && trustPageClaim("CLM-7492", SHOWN);
+  // Locked until the approval record unlocks dates (lib/launch.ts): nothing here promises them, the list or its gaps.
+  const dates = GUIDE_CHECK_DATES_OPEN;
+  const shown = dates && list && trustPageClaim("CLM-7492", SHOWN);
   const windows = trustPageClaim("CLM-7493", EDIT) && trustPageClaim("CLM-7495", WINDOWS);
-  const overdue = list && windows && trustPageClaim("CLM-433-004", OVERDUE);
-  const gaps = list && trustPageClaim("CLM-7488", SEE_GAPS);
+  // When a check is overdue, and what then: the rule's own sentence (lib/trust/check-rule.ts).
+  const overdue = dates && list && windows && checkRuleClaim(CHECK_RULE_CLAIMS.overdue, CHECK_RULE.overdue, "/trust");
+  const gaps = dates && list && trustPageClaim("CLM-7488", SEE_GAPS);
   const noList = !list && trustPageClaim("CLM-433-013", NO_LIST);
   return { shown, windows, overdue, gaps, noList, any: shown || windows || gaps || noList };
 }
@@ -96,7 +99,8 @@ export default function TrustPage() {
                 From the official pages of the company or public body involved: Apple, Google, the app makers, the
                 National Cyber Security Centre, Report Fraud, Ofcom and others.
                 {trustPageClaim("CLM-7486", LINK_DATE) && ` ${LINK_DATE}`}
-                {trustPageClaim("CLM-7487", FULL_CHECK) && trustPageClaim("CLM-433-001", ADVICE) && ` ${FULL_CHECK} ${ADVICE}`}
+                {/* What a check date means: the rule's own sentence, written once (lib/trust/check-rule.ts). */}
+                {GUIDE_CHECK_DATES_OPEN && checkRuleClaim(CHECK_RULE_CLAIMS.meaning, CHECK_RULE.meaning, "/trust") && ` ${CHECK_RULE.meaning}`}
               </p>
               <p>
                 For our main advice, such as calling back on a number you already have, <Link href="/trust/evidence">why
@@ -128,7 +132,7 @@ export default function TrustPage() {
             <h2 id="q-current" className={styles.h2}>4. How do you know it&rsquo;s still right?</h2>
             <div className={styles.prose}>
               {current.shown && <p>{SHOWN}</p>}
-              {current.windows && <p>{EDIT} {WINDOWS}{current.overdue && ` ${OVERDUE}`}</p>}
+              {current.windows && <p>{EDIT} {WINDOWS}{current.overdue && ` ${CHECK_RULE.overdue}`}</p>}
               {current.noList && <p>{NO_LIST}</p>}
               {current.gaps && <p><Link href="/trust/freshness">{SEE_GAPS}</Link></p>}
             </div>

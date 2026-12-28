@@ -28,12 +28,11 @@ async function website(held: boolean, missingHeld: boolean, linesHeld: boolean, 
 afterAll(() => { vi.doUnmock("../../lib/safety/watched-device"); vi.doUnmock("../../lib/safety/help-page-lines"); vi.doUnmock("../../lib/safety/picture-help"); vi.doUnmock("../../lib/safety/missing-child-help"); vi.resetModules(); });
 
 const shipped = "mobile/www/emergency.html";
-const next = "mobile/held/emergency.html";
 const versions = [
   { name: "the page in the apps", file: shipped, web: await website(pictureHelpHeld(), missingChildHelpHeld(), helpPageLinesHeld(), watchedDeviceHeld()), count: 8 + Number(!helpPageLinesHeld()) + Number(!pictureHelpHeld()) + Number(!missingChildHelpHeld()) },
-  // Checked now so it's ready to replace the shipped page in the same change that takes the hold off. Then delete it.
-  { name: "the next page, with every held card and correction on", file: next, web: await website(false, false, false, false), count: 11 },
 ];
+// The held page is built from the website's own words, and tests/safety/help-pages.test.tsx checks it. The change that takes
+// helpPagesHeld() off puts that page in the apps and deletes this file.
 
 type Element = (typeof versions)[number]["web"];
 const text = (node: Element): string => node.text.replace(/\s+/g, " ").trim();

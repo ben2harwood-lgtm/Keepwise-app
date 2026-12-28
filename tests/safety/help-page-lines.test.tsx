@@ -62,13 +62,13 @@ describe("corrections to /emergency and /first-hour after Astra's answers of 26 
     const { urgentLine } = await import("../../lib/safety/line-fixes");
     expect(text(emergency.querySelector(".emergency-band"))).toBe(urgentLine());
     inOrder(text(emergency.querySelector("#sextortion")), [E.WHO, urgentLine(), E.SUPPORT, E.STOP, E.PAID, E.PROOF, "police on 101 now", E.IMG_WARNING, E.TELL_ADULT, E.OWN_COPY]);
-    inOrder(text(emergency.querySelector("#grooming")), [E.GROOMING_NOW, E.ARE_YOU_THE_CHILD, "call 101", "report to CEOP"]);
+    inOrder(text(emergency.querySelector("#grooming")), [E.GROOMING_NOW, E.ARE_YOU_THE_CHILD, E.GROOMING_POLICE, "report to CEOP"]);
     inOrder(text(emergency.querySelector("#scam")), [E.STILL_HAPPENING, E.SCAM_STOP, E.WATCHED, E.ABUSE_LINES, E.SCAM_SCREEN, "wait at least 10 to 15 minutes", "Call your bank", "Report Fraud", E.NI_POLICE]);
     inOrder(text(emergency.querySelector("#platform")), [E.HARM_FIRST, E.HARM_OTHER]);
     inOrder(text(emergency.querySelector("#worried")), [E.NIGHT, "0808 800 5000", "Email sent outside those hours will not be received."]);
     inOrder(text(emergency.querySelector("#hurt")), [H.EMERGENCY, E.ARE_YOU_THE_CHILD, H.OTHERWISE, H.CHILD]);
     // Whoever may be involved comes before telling the school.
-    inOrder(text(emergency.querySelector("#school")), ["If someone who works at the school may be involved", "telling the school's safeguarding"]);
+    inOrder(text(emergency.querySelector("#school")), [E.SCHOOL_POLICE, "If someone who works at the school may be involved", "telling the school's safeguarding"]);
     inOrder(text(emergency.querySelector("#image-shared")), ["If someone who works at the school may be involved", "telling the school's safeguarding"]);
     // A bank's number, or 159, never comes before the warning about the landline, in the page or its easy-read version.
     inOrder(text(firstHour.querySelector("#stop")), [F.STILL_HAPPENING, "Hang up", F.WATCHED, F.ABUSE_LINES, F.SCREEN]);
@@ -97,5 +97,15 @@ describe("corrections to /emergency and /first-hour after Astra's answers of 26 
     // One source: the pages may not carry their own copy of a corrected line.
     const pages = readFileSync("app/emergency/page.tsx", "utf8") + readFileSync("app/first-hour/page.tsx", "utf8");
     expect(pages).not.toContain("028 9065 0222 instead");
+  });
+
+  /** Astra failed this shape again and again: it sent threats, and a crime happening now, to 101. */
+  it("never gives 999 for immediate danger alone, with 101 for everything else", async () => {
+    const { HELP_PAGE_LINES } = await import("../../lib/safety/help-page-lines");
+    const { PICTURE_HELP_LINES, BULLYING_HELP_LINES } = await import("../../lib/safety/picture-help");
+    for (const line of [...HELP_PAGE_LINES, ...PICTURE_HELP_LINES, ...BULLYING_HELP_LINES]) {
+      if (!/immediate danger/.test(line) || !/\b101\b/.test(line)) continue;
+      expect(line).toContain("Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened.");
+    }
   });
 });

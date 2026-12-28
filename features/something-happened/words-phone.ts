@@ -14,7 +14,7 @@ export const PHONE = {
   missing: "Is a child missing?",
   unsafe: "Anything else that feels unsafe?",
   mapAsk: "Does a map show where it is?",
-  cantLock: "Step 2 shows who to call, and the network can block the SIM. After those calls, change the password for the phone's Apple or Google account straight away, from another device you trust.",
+  cantLock: "Step 2 shows who to call, and the network can block the SIM. After those calls, if it's safe to do so, change the password for the phone's Apple or Google account straight away, from another device you trust.",
   afterCalls: "Tell the network it's back. Update any police report or insurance claim, and undo any blocks you no longer need.",
   other: "Use another phone or a computer you trust. Someone you trust can help from theirs.",
   android: "On Android, if you set up Remote Lock, you can also lock it from any web browser.",
@@ -32,7 +32,7 @@ export const PHONE = {
 } as const;
 
 export const LOCKED_WORDS = { yes: "Yes, it's marked as lost", cant: "I couldn't lock it, or I'm not sure" } as const;
-export const USED_WORDS = { yes: "Yes, or I'm not sure", no: "No, nobody else had it" } as const;
+export const USED_WORDS = { yes: "Yes, or I'm not sure", no: "No, nobody else had it, and our SIM is still in it" } as const;
 export const OPEN_WORDS = { yes: "Yes, or I'm not sure", no: "No, it was locked and nobody knows the passcode" } as const;
 export const CARD_WORDS = { yes: "Yes, or I'm not sure", no: "No" } as const;
 export const KIND_WORDS = { lost: "Lost, as far as I know", stolen: "Stolen, or I think it was stolen" } as const;
@@ -55,11 +55,12 @@ export const PHONE_STEP_WORDS: Record<PhoneStep, { title: string; done: string }
   after: { title: "Look again later", done },
 };
 export const PHONE_NEXT: Record<PhoneNextId, { title: string; text: string }> = {
-  lock: { title: "Lock the phone", text: "Do it from another device. If it doesn't work after a few minutes, say so in step 1 and carry on." },
+  lock: { title: "Lock the phone", text: "Do it from another device. Don't wait for the lock to work. If it hasn't worked or you're not sure, say so in step 1 and carry on straight away." },
   network: { title: "Call the mobile network", text: "Find the number on its website or a bill." },
   open: { title: "Could someone use it?", text: "Answer the questions in step 2, so we know who to call." },
   card: { title: "Are there bank cards to protect?", text: "Answer the two questions in step 2 about cards and banking apps. If the answer to either is yes, or you're not sure, call each bank or card provider now, even if the phone was locked." },
   bank: { title: "Call the bank", text: "Make any 999 call first. Then call the bank straight away." },
+  "bank-again": { title: "Does the bank know about this too?", text: "You've told us something new since you called. Say in step 2 whether that call covered it. If it didn't, or you're not sure, call each bank or card provider again now." },
   accounts: { title: "Protect your accounts", text: "Start with email. If you're waiting for a code or a new SIM, say so in step 3 and carry on." },
   sim: { title: "Finish protecting your accounts", text: "Do the rest of step 3 when the code or the new SIM comes." },
   police: { title: "Tell the police", text: "You may need the crime reference number for insurance." },

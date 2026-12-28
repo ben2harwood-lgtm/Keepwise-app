@@ -1,5 +1,5 @@
 import { boolean, nullable, oneOf, readRecord, uniqueTextList, validDay } from "../../../contracts/primitives";
-import { CHECK_INS, checkInOn, MAX_EARLIER, NATIONS, PEOPLE, validContact, validEarlier, YES_NO, type CheckIn, type Contact, type Next } from "./shared";
+import { CHECK_INS, checkInOn, dueNow, NATIONS, PEOPLE, validContact, validEarlier, YES_NO, type CheckIn, type Contact, type Next } from "./shared";
 
 /** Someone else has got into an account. Never keeps which account, a username, an email address or a password. */
 export const ACCESS = ["in", "out", "back", "lost", "untried"] as const;
@@ -39,12 +39,18 @@ export const emptyAccount: AccountRecord = {
   noReport: false, checkIns: [],
 };
 
+function settle(record: AccountRecord): AccountRecord {
+  const { recovery } = record.contacts;
+  return {
+    ...record, moved: record.moved && record.email === "gone",
+    answerOn: recovery && record.answerOn && record.answerOn < recovery.on ? null : record.answerOn,
+  };
+}
+
 export function changedAccount(record: AccountRecord, next: Partial<AccountRecord>): AccountRecord {
   const merged = { ...record, ...next };
-  // Check-ins ticked for one person's account say nothing about another's.
-  if (record.who && merged.who !== record.who) merged.checkIns = [];
   // Checks ticked as "doesn't apply" while locked out have to be made once they're back in, and the other way round.
-  if (record.access && merged.access !== record.access) {
+  if (record.access && merged.access && merged.access !== record.access) {
     const shut = (access: AccountRecord["access"]) => access === "out" || access === "lost";
     const wasShut = shut(record.access), isShut = shut(merged.access);
     if (wasShut !== isShut) merged.lock = [];
@@ -52,13 +58,10 @@ export function changedAccount(record: AccountRecord, next: Partial<AccountRecor
     // Locked out again: the old request and its day belong to the last time.
     if (merged.access === "out" && !wasShut && merged.contacts.recovery) {
       const { recovery, ...contacts } = merged.contacts;
-      Object.assign(merged, { contacts, earlier: [...merged.earlier, { ...recovery, answerOn: merged.answerOn }].slice(-MAX_EARLIER), answerOn: null });
+      Object.assign(merged, { contacts, earlier: [...merged.earlier, { ...recovery, answerOn: merged.answerOn }], answerOn: null });
     }
   }
-  const { recovery } = merged.contacts;
-  if (merged.email !== "gone") merged.moved = false;
-  if (recovery && merged.answerOn && merged.answerOn < recovery.on) merged.answerOn = null;
-  return merged;
+  return settle(merged);
 }
 
 const validRequest = (value: unknown) => {
@@ -85,7 +88,7 @@ export function parseAccount(value: unknown): AccountRecord | null {
     }, CONTACTS) !== null,
     earlier: (earlier) => validEarlier(earlier, validRequest), answerOn: nullable(validDay), noReport: boolean, checkIns: uniqueTextList(oneOf(CHECK_INS), CHECK_INS.length),
   });
-  return record && changedAccount(emptyAccount, record);
+  return record && settle(record);
 }
 
 export const ACCOUNT_STEPS = ["money", "access", "others", "report", "after"] as const;
@@ -98,28 +101,41 @@ export type AccountNext = Next<AccountNextId, AccountStep>;
 /** The first look back is after a week. There is nothing to check on the day itself. */
 export const LOOK_BACK = ["week", "month"] as const satisfies readonly CheckIn[];
 
+/** One thing to do now. Reporting stays beside whatever comes first, because in Northern Ireland it can be urgent. */
 export function nextAccount(record: AccountRecord, today: string): AccountNext {
+  const first = nextStep(record, today);
+  if (record.money === null || record.contacts.report || record.noReport || first.id === "report") return first;
+  return { ...first, then: [{ id: "report", step: "report", on: null }, ...(first.then ?? [])] };
+}
+
+function nextStep(record: AccountRecord, today: string): AccountNext {
   const { access, contacts, money } = record;
   const at = (id: AccountNextId, step: AccountStep, on: string | null = null): AccountNext => ({ id, step, on });
   if (money === null) return at("money", "money");
   if (money === "yes" && !contacts.bank) return at("bank", "money");
   if (record.email === null || record.email === "unchecked") return at("email", "access");
   if (access === null || access === "untried") return at("access", "access");
-  if (access === "out" && !contacts.recovery) return at("recover", "access");
+  // A stranger may still hold the email, and it can open their other accounts, so it is never hidden behind the service.
+  const email = record.email === "cant" ? at("email-again", "access") : record.email === "gone" && !record.moved ? at("email-moved", "access") : null;
+  if (access === "out" && !contacts.recovery) return email ? { ...at("recover", "access"), then: [email] } : at("recover", "access");
   if ((access === "in" || access === "back") && record.lock.length < LOCK.length) return at("lock", "access");
-  const chase = access === "out" && record.answerOn && today > record.answerOn ? at("chase-service", "access", record.answerOn) : undefined;
+  const chase = access === "out" && record.answerOn && today > record.answerOn ? at("chase-service", "access", record.answerOn) : null;
+  const beside = (first: AccountNext, ...others: (AccountNext | null)[]): AccountNext => {
+    const then = others.filter((step) => step !== null);
+    return then.length ? { ...first, then } : first;
+  };
   // These can't wait for the service. A day it has missed is shown beside them.
-  if (record.others.length < OTHERS.length) return { ...at("others", "others"), ...(chase && { then: [chase] }) };
-  if (!record.warned) return { ...at("warn", "report"), ...(chase && { then: [chase] }) };
-  if (chase) return chase;
-  if (!contacts.report && !record.noReport) return at("report", "report");
-  const waiting = access === "out" ? (record.answerOn ? at("wait-service", "access", record.answerOn) : at("ask-service", "access"))
-    // A stranger may still hold the email, so this is never finished while it is out of reach, whatever became of the account.
-    : record.email === "cant" ? at("email-again", "access") : record.email === "gone" && !record.moved ? at("email-moved", "access") : null;
+  if (record.others.length < OTHERS.length) return beside(at("others", "others"), chase, email);
+  if (!record.warned) return beside(at("warn", "report"), chase, email);
+  if (chase) return beside(chase, email);
+  if (!contacts.report && !record.noReport) return beside(at("report", "report"), email);
+  const wait = access !== "out" ? null : record.answerOn ? at("wait-service", "access", record.answerOn) : at("ask-service", "access");
   const checkIn = LOOK_BACK.find((id) => !record.checkIns.includes(id));
-  const on = checkIn ? checkInOn(record.startedOn, checkIn) : null;
-  if (checkIn && (!waiting || (on && (on <= today || (waiting.on && on < waiting.on))))) return at("check-in", "after", on);
-  return waiting ?? at("finished", "after");
+  const check = checkIn ? at("check-in", "after", checkInOn(record.startedOn, checkIn)) : null;
+  const checkDue = check !== null && dueNow(check.on, today);
+  if (email) return beside(email, checkDue ? check : null, wait);
+  if (check && (!wait || checkDue || (check.on && wait.on && check.on < wait.on))) return beside(check, wait);
+  return wait ?? at("finished", "after");
 }
 
 export function accountDone(record: AccountRecord, step: AccountStep): boolean {

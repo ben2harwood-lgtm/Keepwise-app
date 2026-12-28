@@ -7,6 +7,7 @@ import path from "node:path";
 import ts from "typescript";
 import { getCourses, getCourse, getTools, getConversations, getAddedGuides, getMemberSchema, existingToolRoutes } from "../lib/member/content";
 import { isLaunchPath } from "../lib/launch";
+import { ADDITIONS, FIXES, correctCourse } from "../lib/member/course-fixes";
 import { publicCourse } from "../lib/member/sources";
 import type { PreparedCourse } from "../lib/member/types";
 import { getPlatformCatalogue, catalogueFromGuides } from "../lib/catalogue";
@@ -60,6 +61,25 @@ describe("prepared member content and single catalogue", () => {
     const [first] = getCourses();
     expect(publicCourse({ ...first, id: "not-listed", sources: [{ title: "Unlisted", url: "https://example.org/" }, { title: "Draft", file: "1_Draft.md" }] }))
       .toMatchObject({ sources: [], guides: [] });
+  });
+  it("shows every correction from the outside check of 26 December, and none of the words it failed", () => {
+    const courses = getCourses();
+    const text = (id: string, lesson: number, part: "understand" | "do" | "output") => {
+      const value = courses.find((course) => course.id === id)!.lessons[lesson][part];
+      return typeof value === "string" ? value : value.join("\n");
+    };
+    for (const { course, lesson, part, old, now } of FIXES) {
+      expect(text(course, lesson, part), now).toContain(now);
+      expect(JSON.stringify(courses), old).not.toContain(JSON.stringify(old).slice(1, -1));
+    }
+    for (const { course, lesson, part, text: added } of ADDITIONS) expect(text(course, lesson, part), added).toContain(added);
+    // The age limit comes before anything else about companion apps.
+    expect(courses.find((course) => course.id === "ai-companions")!.lessons[0].understand[0]).toMatch(/^Many AI companion apps aren’t meant for under-18s/);
+  });
+  it("stops when a correction no longer finds the words it replaces", () => {
+    const raw = (JSON.parse(readFileSync("lib/member/data/courses.json", "utf8")) as PreparedCourse[]).find((course) => course.id === "screen-routines")!;
+    expect(() => correctCourse(raw)).not.toThrow();
+    expect(() => correctCourse({ ...raw, lessons: raw.lessons.map((lesson) => ({ ...lesson, understand: ["Changed."] })) })).toThrow(/screen-routines lesson 1/);
   });
   it("keeps raw prepared data and server loaders out of every member client import graph", () => {
     const seen = new Set<string>();

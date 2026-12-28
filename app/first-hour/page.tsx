@@ -12,6 +12,9 @@ import { EasyRead, EasyReadLink } from "../../components/free-tools/LearningExtr
 import { ImmediateSteps } from "./ImmediateSteps";
 import { Line, Tel } from "./numbers";
 import { precautions } from "./precautions";
+import { CheckedAgainst, Step } from "./Step";
+import { FirstHourHelp } from "./FirstHourHelp";
+import { helpPagesHeld } from "../../lib/safety/help-pages";
 import styles from "../../components/free-tools/FreeTools.module.css";
 
 export const metadata: Metadata = {
@@ -61,22 +64,9 @@ const COPY = {
   CARD: "If you gave card details, call the bank or card provider and ask them to block the card. Don't use a banking app on a device the scammer may have reached.",
 } as const;
 
-function Step({ n, id, title, children }: { n: number; id: string; title: string; children: React.ReactNode }) {
-  return (
-    <section id={id} className={`${styles.solidPanel} ${styles.panel}`} aria-labelledby={`${id}-title`}>
-      <div className={styles.panelHead}>
-        <span className={styles.stepNumber} aria-hidden="true">{n}</span>
-        <h2 id={`${id}-title`} className={styles.panelTitle}>
-          <span className={styles.srOnly}>Step {n}: </span>
-          {title}
-        </h2>
-      </div>
-      <div className={styles.panelBody}>{children}</div>
-    </section>
-  );
-}
 
 export default function FirstHourPage() {
+  if (!helpPagesHeld()) return <FirstHourHelp />;
   return (
     <>
       <header className="site-header">
@@ -159,7 +149,7 @@ export default function FirstHourPage() {
             {fixed && <p><Line text={NEW.WATCHED} /></p>}
             <p className={styles.doFirst}>{COPY.PASSWORD}</p>
             <ul>
-              <li>{COPY.CODE}</li>
+              <li>{fixed ? NEW.CODE : COPY.CODE}</li>
               <li>{fixed ? NEW.EMAIL_FIRST : "Your email can reset everything else, so do it first. Then banking, then anything that uses the same password."}</li>
               {!fixed && <li>Turn on 2-step verification wherever you can.</li>}
               <li>{REMOVE_APP}</li>
@@ -304,9 +294,7 @@ export default function FirstHourPage() {
               <PrintButton label="Print this page" quiet />
             </div>
             <h2 id="sources" className={styles.srOnly}>Sources</h2>
-            <p className={styles.source}>
-              Last checked 6 December 2026 against: Stop Scams UK (159); Report Fraud and Police Scotland (reporting routes); the Payment Systems Regulator (reimbursement rules and protections for vulnerable customers); UK Finance Annual Fraud Report 2026 (authorised push payment fraud losses for 2025); the Financial Ombudsman Service; the National Cyber Security Centre; Samaritans. Steps 1 to 3 re-checked 21 December 2026 against Stop Scams UK, Report Fraud, Stop! Think Fraud, the Metropolitan Police, Age UK, Which?, the Financial Conduct Authority and the National Cyber Security Centre. This is general guidance, not legal or financial advice. {brand.name} is not an emergency service and can&apos;t act for you with your bank or the police.
-            </p>
+            <CheckedAgainst />
           </section>
           <WhatNext page="/first-hour" />
         </div>

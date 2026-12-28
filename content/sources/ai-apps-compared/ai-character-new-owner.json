@@ -1,0 +1,28 @@
+{
+  "id": "ai-character-new-owner",
+  "version": 1,
+  "status": "draft",
+  "url": "https://blog.character.ai/answers-to-frequently-asked-questions-from-smirks-and-pangs/",
+  "supportingSection": "Confirmed under-18 users will lose access to the app in the coming weeks, with a limited time to ask for their data.",
+  "claims": [
+    "ai-apps-compared"
+  ],
+  "consulted": "2026-12-26",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-09",
+  "review": null,
+  "contentHash": "3c69bc7a75beb24449901730ea8c575447a8806376b715b470fd3731800b8da8",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

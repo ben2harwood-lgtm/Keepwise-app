@@ -10,6 +10,8 @@ import type { TopicArea } from "../../lib/topics/areas";
 import { isFreeSiteOnly, servedPath } from "../../lib/release";
 import { guidesForArea } from "../../lib/guides";
 import { WatchedDevice } from "../safety/WatchedDevice";
+import { helpPagesHeld } from "../../lib/safety/help-pages-held";
+import { OnlineHarmsHelp } from "../safety/OnlineHarmsHelp";
 import styles from "./TopicAreaPage.module.css";
 
 /**
@@ -47,7 +49,7 @@ export function TopicAreaPage({ area }: { area: TopicArea }) {
             <p className={styles.kicker}>{area.pillar}</p>
             <h1 className={styles.title}>{area.name}</h1>
             <p className={styles.lede}>{area.line}</p>
-            {area.slug === "online-harms" && <WatchedDevice />}
+            {area.slug === "online-harms" && (helpPagesHeld() ? <WatchedDevice /> : <OnlineHarmsHelp />)}
           </div>
         </section>
 
@@ -88,7 +90,7 @@ export function TopicAreaPage({ area }: { area: TopicArea }) {
               <ul className={styles.cards}>
                 {guides.map((g) => (
                   <li key={g.slug} className={styles.card}>
-                    <Link className={styles.cardLink} href={`/guides/${g.slug}`}>{g.title}<Tag f={{ status: "now" }} /></Link>
+                    <Link className={styles.cardLink} href={`/guides/${g.slug}`}>{g.title}{" "}<Tag f={{ status: "now" }} /></Link>
                   </li>
                 ))}
               </ul>
@@ -101,7 +103,7 @@ export function TopicAreaPage({ area }: { area: TopicArea }) {
               <ul className={styles.cards}>
                 {free.map((f) => (
                   <li key={f.href} className={styles.card}>
-                    <Link className={styles.cardLink} href={f.href}>{f.label}<Tag f={{ status: "now" }} /></Link>
+                    <Link className={styles.cardLink} href={f.href}>{f.label}{" "}<Tag f={{ status: "now" }} /></Link>
                     <span className={styles.cardNote}>{f.note}</span>
                   </li>
                 ))}

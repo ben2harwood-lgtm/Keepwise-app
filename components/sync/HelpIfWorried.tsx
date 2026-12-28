@@ -35,7 +35,7 @@ export function HelpIfWorried() {
         <li>Calling a number leaves it in your phone’s call log. The Quick exit button at the top of this page opens a weather page at once, but it doesn’t clear your browser history or call log.</li>
       </> : <>
         <li>{QUICK_EXIT_LINE.CALL_LOG} {QUICK_EXIT_LINE.text}</li>
-        {QUICK_EXIT_LINE.NUMBERS.map((line) => {
+        {[...QUICK_EXIT_LINE.NUMBERS, QUICK_EXIT_LINE.UNDER_19].map((line) => {
           const [before, number, after] = line.split(/(08\d\d(?: \d+)+)/);
           return <li key={line}>{before}<a href={`tel:${number.replace(/ /g, "")}`}>{number}</a>{after}</li>;
         })}

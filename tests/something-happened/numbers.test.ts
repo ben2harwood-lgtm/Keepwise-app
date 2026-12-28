@@ -49,7 +49,12 @@ describe("phone numbers", () => {
     for (const answer of every(options)) {
       const page = renderToStaticMarkup(createElement(Path as never, { plan, day, initial: { ...(plan as { empty: object }).empty, ...answer } } as never));
       for (const [, href, words] of page.matchAll(/<a[^>]*href="tel:([^"]*)"[^>]*>([^<]*)</g)) expect(words.replace(/^Call /, "").replace(/ /g, "")).toBe(href);
-      for (const text of page.replace(/<a[^>]*href="tel:[^>]*>[^<]*<\/a>/g, " # ").split(/<[^>]*>/)) if (PLAIN.test(text)) left.add(text);
+      // Told not to dial 101 from two networks in Northern Ireland, before there is a 101 to press: on the page, and in each step.
+      for (const part of [page, ...page.split(/<h3>/).slice(1)]) {
+        const press = part.indexOf('href="tel:101"');
+        if (press >= 0) { expect(part.indexOf("instead of 101.")).toBeGreaterThan(-1); expect(part.indexOf("instead of 101.")).toBeLessThan(press); }
+      }
+      for (const text of page.replace(/instead of 101\./g, "").replace(/<a[^>]*href="tel:[^>]*>[^<]*<\/a>/g, " # ").split(/<[^>]*>/)) if (PLAIN.test(text)) left.add(text);
       expect(page).not.toMatch(/<label[^>]*>(?:(?!<\/label>).)*<a /);
     }
     expect([...left]).toEqual([]);

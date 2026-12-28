@@ -5,7 +5,7 @@ export const manifest = {
   slug: "clean-up-whats-public",
   title: "Clean up what’s public about your family",
   audience: ["adult"],
-  jobToBeDone: "Search for what strangers can find about your family, then ask for it to be taken down using ready-made messages.",
+  jobToBeDone: "Check what strangers can find about your family and how to ask for removal. Read the safety warnings first. Don’t search for nude or sexual pictures or videos, and don’t contact anyone if that could put you at risk.",
   applicability: [{ platform: "web", versions: [], locales: ["en-GB"], region: "GB" }],
   mode: "self-reported",
   requiredPermissions: [],
@@ -16,7 +16,7 @@ export const manifest = {
     "This is general information for UK families, not legal advice.",
   ],
   sourceIds: [
-    "pub-google-images-under-18", "pub-google-personal-info", "pub-google-results-about-you", "pub-google-refresh",
+    "pub-google-images-under-18", "pub-google-images-form", "pub-google-personal-info", "pub-google-results-about-you", "pub-google-refresh",
     "pub-bing-request", "pub-192", "pub-open-register", "pub-anonymous-registration", "pub-domestic-abuse", "pub-live-fear-free", "pub-ico-erasure", "pub-ico-children-rights", "pub-ico-school-photos",
     "pub-dfe-photos", "pub-facebook-photo", "pub-instagram-parents", "pub-youtube-privacy", "pub-tiktok-privacy", "pub-internet-archive",
   ],

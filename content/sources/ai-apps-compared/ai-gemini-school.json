@@ -1,0 +1,28 @@
+{
+  "id": "ai-gemini-school",
+  "version": 1,
+  "status": "draft",
+  "url": "https://edu.google.com/intl/ALL_uk/ai/gemini-for-education/",
+  "supportingSection": "Pupils of any age can use Gemini with a school account if the school has switched it on.",
+  "claims": [
+    "ai-apps-compared"
+  ],
+  "consulted": "2026-12-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-09",
+  "review": null,
+  "contentHash": "cc264f238c8f15098056bbcd9337264a33cafabc7a721ae581ad5d0a7cdc1572",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

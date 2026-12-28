@@ -26,13 +26,15 @@ export type PathRecord = {
   contacts: Partial<Record<ContactId, Contact>>;
   /** Paid in cash, by gift card or another way no bank can follow up. */
   noBank: boolean;
-  /** The date the bank gave. It can't put off the usual one unless the bank has also said why (`paused`). */
+  /** The date the bank gave. For a bank transfer it can't put off the usual one unless the bank is still waiting for information (`paused`). */
   promisedOn: string | null;
   /** The day the bank said an agreed refund would arrive. */
   arrivesOn: string | null;
-  /** The bank has said it needs longer, and why. Bank transfers only. */
+  /** The bank says it is still waiting for information. Bank transfers only. Unticked, the usual date counts again. */
   paused: boolean;
   outcome: (typeof OUTCOMES)[number] | null;
+  /** The day the bank gave for its answer to the complaint. We never count one, because it depends on what the complaint is about. */
+  replyOn: string | null;
   /** The date on the bank's final answer to a complaint. */
   finalOn: string | null;
   /** The adult says the money part is over, whatever the answer was. */
@@ -40,12 +42,29 @@ export type PathRecord = {
   secure: (typeof SECURE)[number][];
   keep: (typeof KEEP)[number][];
   checkIns: (typeof CHECK_INS)[number][];
+  /** The adult has decided not to record a report here. */
+  noReport: boolean;
 };
 
 export const emptyRecord: PathRecord = {
-  startedOn: null, who: null, nation: null, payment: null, contacts: {}, noBank: false, promisedOn: null, arrivesOn: null, paused: false, outcome: null, finalOn: null, settled: false,
-  secure: [], keep: [], checkIns: [],
+  startedOn: null, who: null, nation: null, payment: null, contacts: {}, noBank: false, promisedOn: null, arrivesOn: null, paused: false, outcome: null, replyOn: null, finalOn: null, settled: false,
+  secure: [], keep: [], checkIns: [], noReport: false,
 };
+
+/** Payments that always have a bank or card company behind them. */
+const BANKED: readonly PathRecord["payment"][] = ["transfer", "transfer-outside", "not-agreed", "card"];
+
+/** Answers that can't both be true, however they came about: a mistyped day, a changed answer or an old copy. */
+function settle(record: PathRecord): PathRecord {
+  const { bank, complaint } = record.contacts;
+  const next = { ...record };
+  if (bank || BANKED.includes(next.payment)) next.noBank = false;
+  if (next.payment !== "transfer") next.paused = false;
+  if (bank && next.promisedOn && next.promisedOn < bank.on) next.promisedOn = null;
+  if (bank && next.arrivesOn && next.arrivesOn < bank.on) next.arrivesOn = null;
+  if (!complaint || (next.replyOn && next.replyOn < complaint.on)) next.replyOn = null;
+  return next;
+}
 
 /**
  * Moving a call later drops a promised day that would now come before it. The date on the bank's final response is never
@@ -54,18 +73,17 @@ export const emptyRecord: PathRecord = {
 export function changed(record: PathRecord, next: Partial<PathRecord>): PathRecord {
   const merged = { ...record, ...next };
   const { bank, complaint, ombudsman } = merged.contacts;
-  if (bank) merged.noBank = false;
-  // Check-ins ticked for one person say nothing about another.
-  if (record.who && merged.who !== record.who) merged.checkIns = [];
   // Later check-ins count from the bank call. Ticked early, they would hide the new days.
   if (bank && record.contacts.bank && bank.on > record.contacts.bank.on) merged.checkIns = merged.checkIns.filter((id) => id === "today");
   // A new complaint means the money part isn't over.
   if (record.settled && ((complaint && !record.contacts.complaint) || (ombudsman && !record.contacts.ombudsman))) merged.settled = false;
-  if (bank && merged.promisedOn && merged.promisedOn < bank.on) merged.promisedOn = null;
-  if (bank && merged.arrivesOn && merged.arrivesOn < bank.on) merged.arrivesOn = null;
   if (record.outcome !== null && merged.outcome === null) merged.settled = false;
-  return merged;
+  return settle(merged);
 }
+
+/** The bank has said or been told something about this payment, so the page asks whether a different answer means a different payment. */
+export const bankSaid = ({ outcome, promisedOn, arrivesOn, paused, settled, contacts, finalOn }: PathRecord) =>
+  outcome !== null || promisedOn !== null || arrivesOn !== null || paused || settled || contacts.complaint !== undefined || finalOn !== null;
 
 /** Everything or nothing: one value that couldn't have come from this page refuses the whole record. */
 export function parseRecord(value: unknown): PathRecord | null {
@@ -74,9 +92,9 @@ export function parseRecord(value: unknown): PathRecord | null {
     contacts: (contacts) => readRecord<PathRecord["contacts"]>(contacts, {
       bank: validContact, report: validContact, complaint: validContact, ombudsman: validContact,
     }, CONTACTS) !== null,
-    noBank: boolean, promisedOn: nullable(validDay), arrivesOn: nullable(validDay), paused: boolean, outcome: nullable(oneOf(OUTCOMES)), finalOn: nullable(validDay), settled: boolean,
+    noBank: boolean, promisedOn: nullable(validDay), arrivesOn: nullable(validDay), paused: boolean, outcome: nullable(oneOf(OUTCOMES)), replyOn: nullable(validDay), finalOn: nullable(validDay), settled: boolean,
     secure: uniqueTextList(oneOf(SECURE), SECURE.length), keep: uniqueTextList(oneOf(KEEP), KEEP.length),
-    checkIns: uniqueTextList(oneOf(CHECK_INS), CHECK_INS.length),
+    checkIns: uniqueTextList(oneOf(CHECK_INS), CHECK_INS.length), noReport: boolean,
   });
-  return record && changed(emptyRecord, record);
+  return record && settle(record);
 }

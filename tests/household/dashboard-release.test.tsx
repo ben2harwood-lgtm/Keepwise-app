@@ -43,17 +43,18 @@ it("requires a complete register, Ben and a dated editor for every section", () 
   const signedOff = ["KW-352/dashboard","KW-352/times","KW-352/child"];
   // 22 Dec: Ben approved the 122 sensitive lines on his page (the relative's view and the tools' sensitive lines).
   // Each approved row outside the three signed-off sections is one he read, with him as editor that day.
-  const page = new Set(readFileSync("content/claims/approved-wording.json", "utf8").match(/CLM-\d+/g));
+  const page = new Set(readFileSync("content/claims/approved-wording.json", "utf8").match(/CLM-\d+(?:-\d+)?/g));
   expect(rows.every(c => c.status === (signedOff.includes(c.owner) ? "approved" : c.status))).toBe(true);
   expect(rows.filter(c => !signedOff.includes(c.owner) && c.status === "approved")
     .every(c => page.has(c.id) && c.approvedBy === "Ben" && c.editor === "Ben" && c.approvedOn === "2026-12-22")).toBe(true);
   // CLM-7601 was withdrawn on 22 Dec ("What's due this week" now hides when nothing is due): no group uses it.
   // CLM-3887 was withdrawn on 26 Dec: Replace now asks again whenever saved choices changed (Astra A08 J06-2, CLM-3997).
+  // CLM-3994 to 3996 were withdrawn on 26 Dec: the outside check changed those words, now in the worries-help group.
   // 26 Dec, Astra's group B answers: the rows below were replaced by CLM-422-301 to 334 (each in its own closed group).
   const replaced26 = ["CLM-3987","CLM-3989","CLM-3993","CLM-7400","CLM-7403","CLM-7405","CLM-7406","CLM-7407","CLM-7408","CLM-7409","CLM-7410",
     "CLM-7411","CLM-7412","CLM-7414","CLM-7415","CLM-7416","CLM-7417","CLM-7418","CLM-7419","CLM-7426","CLM-7428","CLM-7433","CLM-7434","CLM-7435",
     "CLM-7604","CLM-7605","CLM-7606","CLM-7608"];
-  expect(rows.every(c => c.status === "approved" || c.status === "pending-ben" || (c.status === "withdrawn" && ["CLM-7601", "CLM-3887", ...replaced26].includes(c.id)))).toBe(true);
+  expect(rows.every(c => c.status === "approved" || c.status === "pending-ben" || (c.status === "withdrawn" && ["CLM-7601", "CLM-3887", "CLM-3994", "CLM-3995", "CLM-3996", ...replaced26].includes(c.id)))).toBe(true);
   expect(dashboardApprovals(undefined,"2026-12-21")).toBe("dashboard,times,child");
   const sign = (c: typeof rows[number]) => c.status === "withdrawn" ? c : ({...c,status:"approved",approvedBy:"Ben",approvedOn:"2026-12-11",editor:"fixture",editedOn:"2026-12-10"});
   // Search also shows library search's own rows (Astra B05 J05-9): signed here too.
@@ -62,7 +63,7 @@ it("requires a complete register, Ben and a dated editor for every section", () 
   const W3 = "w3-birthday,w3-school,w3-carer,w3-two-homes,w3-due,w3-lesson,w3-look-closer";
   // 22 Dec: the household page's folds and labels, the times step, the problem line and the singular summary words,
   // then PR 417's short app guides page, then the 23 Dec groups.
-  const LATER = "household-page,problem-line,times-step,plurals,app-guides,practise-title,restore-answers,remove-confirm,holiday-times,restore-date,worries-999,worries-bank,worries-rhc,restore-recheck,restore-kept,library-999,calendar-words,clear-words,restore-no-map,clear-scope,typing-privacy,carer-safety,two-homes-safety,lesson-words,plan-safety,overnight-place,programme-landline,travel-ni,clear-kept,clear-changed,restore-old-browser";
+  const LATER = "household-page,problem-line,times-step,plurals,app-guides,practise-title,restore-answers,remove-confirm,holiday-times,restore-date,worries-help,restore-recheck,restore-kept,library-999,calendar-words,clear-words,restore-no-map,clear-scope,typing-privacy,carer-safety,two-homes-safety,lesson-words,plan-safety,overnight-place,programme-landline,travel-ni,clear-kept,clear-changed,restore-old-browser";
   expect(dashboardApprovals(signed,"2026-12-11")).toBe(`dashboard,times,child,provider,directory,${W3},notice,sharing-details,storage,relative,yearly-check-in,menu,search,${LATER}`);
   // The wave 3 features open only with the privacy notice lines that describe them, never before.
   const noNotice = signed.map(c => c.owner === "KW-352/notice" && c.id === "CLM-7824" ? {...c,status:"pending-ben"} : c);
@@ -88,7 +89,7 @@ it("requires a complete register, Ben and a dated editor for every section", () 
   // Each of the 22 Dec groups is closed today and opens on its own: one pending row closes only its own group.
   for (const group of LATER.split(",")) expect(dashboardApprovals()).not.toContain(group);
   for (const [id, group] of [["CLM-3940","household-page"],["CLM-3896","problem-line"],["CLM-3897","times-step"],["CLM-3977","plurals"],["CLM-422-301","practise-title"],["CLM-3988","restore-answers"],["CLM-422-302","remove-confirm"],["CLM-3990","holiday-times"],["CLM-3992","restore-date"],["CLM-422-303","restore-date"],
-    ["CLM-422-305","library-999"],["CLM-422-309","clear-words"],["CLM-422-310","restore-no-map"],["CLM-3994","worries-999"],["CLM-3995","worries-bank"],["CLM-3996","worries-rhc"]])
+    ["CLM-422-305","library-999"],["CLM-422-309","clear-words"],["CLM-422-310","restore-no-map"],["CLM-415-018","worries-help"],["CLM-415-048","worries-help"],["CLM-415-090","worries-help"],["CLM-415-096","worries-help"],["CLM-415-100","worries-help"],["CLM-415-101","worries-help"]])
     expect(dashboardApprovals(pend(id),"2026-12-11")).toBe(`dashboard,times,child,provider,directory,${W3},notice,sharing-details,storage,relative,yearly-check-in,menu,search,${LATER}`.replace(","+group, ""));
   // CLM-3979 and CLM-3980: Keep a copy's plain words (launch review, 22 Dec), a second run of the same group.
   // CLM-3984 to CLM-3986: Saved sheets and practice in plain words (23 Dec), a third run.

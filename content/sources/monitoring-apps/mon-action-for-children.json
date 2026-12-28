@@ -3,7 +3,7 @@
   "version": 1,
   "status": "draft",
   "url": "https://parents.actionforchildren.org.uk/home-family-life/technology/checking-tracking-your-childs-phone/",
-  "supportingSection": "Tell the child what you check and why; looking without agreement only where there's a risk of harm.",
+  "supportingSection": "Tell the child what you check and why; looking without agreement only where there's a risk of harm that outweighs the child's reaction.",
   "claims": [
     "monitoring-apps"
   ],
@@ -21,7 +21,7 @@
   ],
   "reviewBy": "2027-02-05",
   "review": null,
-  "contentHash": "42c4cb65ffc78da47f5a04e05fb7be70ecc922d7da930fe4c3957b9e6abb6482",
+  "contentHash": "11b0166fef4c7aad01bd88bb2f5115b069966cb5d21932f1fe0edc7639561f27",
   "replacement": null,
   "withdrawalReason": null,
   "licence": "Official source linked; summaries are original wording."

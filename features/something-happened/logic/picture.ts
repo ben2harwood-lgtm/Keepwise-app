@@ -1,6 +1,6 @@
 import { boolean, nullable, oneOf, readRecord, uniqueTextList, validDay } from "../../../contracts/primitives";
 import { addDays } from "./days";
-import { CHECK_INS, checkInOn, MAX_EARLIER, validContact, validEarlier, YES_NO, type CheckIn, type Contact, type Next } from "./shared";
+import { callChanged, CHECK_INS, checkInOn, dueNow, validContact, validEarlier, YES_NO, type CheckIn, type Contact, type Covered, type Next } from "./shared";
 
 /**
  * A picture or video of a child has been shared. Never keeps the picture, a link to it, where it is, or who anyone is.
@@ -10,6 +10,8 @@ export const KINDS = ["sexual", "other"] as const;
 export const SCHOOL = ["yes", "later", "no"] as const;
 export const CONTACTS = ["police", "removal", "school"] as const;
 export type PictureContact = (typeof CONTACTS)[number];
+
+export type SchoolContact = Contact & { reviewOn: string | null };
 
 export type PictureRecord = {
   startedOn: string | null;
@@ -21,13 +23,19 @@ export type PictureRecord = {
   /** A nude or sexual picture only: a child under 13, passed on, or already on the adult's device. A reason to ask the police. */
   advice: (typeof YES_NO)[number] | null;
   contacts: Partial<Record<PictureContact, Contact>>;
-  /** Police calls made before a new threat was reported here, oldest first. Kept for their references. A new threat needs a call of its own. */
+  /** Whether the last police call covers what is happening now. Null asks. */
+  covered: Covered;
+  /** Police calls made before something new happened, oldest first. Kept for their references. */
   earlierPolice: Contact[];
   down: (typeof YES_NO)[number] | null;
   /** The adult has done what they can online, or the child doesn't want it reported. */
   left: boolean;
   /** "later" means the child doesn't want the school to know yet. */
   school: (typeof SCHOOL)[number] | null;
+  /** Times the school was told before something new happened, oldest first, each with the day agreed then. */
+  earlierSchool: SchoolContact[];
+  /** Whether the school has been told about what is happening now. Null asks, once there is a reason to call the police. */
+  schoolKnows: (typeof YES_NO)[number] | null;
   /** The day agreed with the school to look at it again. */
   reviewOn: string | null;
   schoolDone: boolean;
@@ -35,7 +43,7 @@ export type PictureRecord = {
 };
 
 export const emptyPicture: PictureRecord = {
-  startedOn: null, talk: [], kind: null, pressure: null, advice: null, contacts: {}, earlierPolice: [], down: null, left: false, school: null, reviewOn: null,
+  startedOn: null, talk: [], kind: null, pressure: null, advice: null, contacts: {}, covered: null, earlierPolice: [], down: null, left: false, school: null, earlierSchool: [], schoolKnows: null, reviewOn: null,
   schoolDone: false, checkIns: [],
 };
 
@@ -45,20 +53,46 @@ export const callsPolice = (record: PictureRecord) => record.pressure === "yes" 
 export const assessed = (record: PictureRecord) =>
   record.pressure !== null && (record.kind === "other" || (record.kind === "sexual" && record.advice !== null));
 
+function settle(record: PictureRecord): PictureRecord {
+  const { school } = record.contacts;
+  return {
+    ...record, schoolKnows: school ? record.schoolKnows : null,
+    reviewOn: school && record.reviewOn && record.reviewOn < school.on ? null : record.reviewOn,
+  };
+}
+
+/** Something new that an earlier call to the police, or to the school, may say nothing about. "We don't know" in between hides nothing. */
+const worse = (record: PictureRecord, merged: PictureRecord) =>
+  (merged.pressure === "yes" && record.pressure !== "yes") || (merged.advice === "yes" && record.advice !== "yes")
+  || (merged.kind === "sexual" && record.kind === "other") || (callsPolice(merged) && !callsPolice(record)) || (merged.down === "no" && record.down !== "no")
+  || (record.left && !merged.left);
+
 export function changedPicture(record: PictureRecord, next: Partial<PictureRecord>): PictureRecord {
-  const merged = { ...record, ...next };
-  // An earlier call says nothing about a new threat. Taking the answer back puts the call back.
-  if (merged.pressure === "yes" && record.pressure !== "yes" && record.contacts.police && merged.contacts.police) {
-    const { police, ...contacts } = merged.contacts;
-    Object.assign(merged, { contacts, earlierPolice: [...merged.earlierPolice, police].slice(-MAX_EARLIER) });
-  } else if (merged.pressure !== "yes" && merged.earlierPolice.length && !merged.contacts.police) {
-    Object.assign(merged, { contacts: { ...merged.contacts, police: merged.earlierPolice.at(-1) }, earlierPolice: merged.earlierPolice.slice(0, -1) });
-  }
-  const { school } = merged.contacts;
-  if (school && merged.reviewOn && merged.reviewOn < school.on) merged.reviewOn = null;
+  const now = { ...record, ...next };
+  const worry = worse(record, now);
+  const called = callChanged(record, now, { contact: "police", covered: "covered", earlier: "earlierPolice", worse: worry });
+  // Told about something else, the school is told again. The day agreed then is set aside with that talk.
+  const merged = callChanged(record, called, { contact: "school", covered: "schoolKnows", earlier: "earlierSchool", worse: worry, agreed: { reviewOn: null } });
+  if (record.contacts.school && !merged.contacts.school) merged.schoolDone = false;
+  // It isn't down after all: asking for it to be taken down, the school and how the child is all start again.
+  if (record.down === "yes" && merged.down !== "yes") Object.assign(merged, { left: false, schoolDone: false, checkIns: merged.checkIns.filter((id) => id !== "today") });
   // A different answer about the school, or a new worry, opens the school part again.
-  if (record.school && (merged.school !== record.school || (merged.pressure === "yes" && record.pressure !== "yes") || (callsPolice(merged) && !callsPolice(record)))) merged.schoolDone = false;
-  return merged;
+  if (record.school && (merged.school !== record.school || worry)) merged.schoolDone = false;
+  return settle(merged);
+}
+
+const validSchool = (value: unknown) => {
+  if (typeof value !== "object" || value === null) return false;
+  const { reviewOn, ...contact } = value as SchoolContact;
+  return validContact(contact) && (reviewOn === null || validDay(reviewOn));
+};
+
+/** Undoes a wrong answer: the school's last talk covers this after all, and the day agreed in it still stands. */
+export function sameSchool(record: PictureRecord): Partial<PictureRecord> {
+  const last = record.earlierSchool.at(-1);
+  if (!last || record.contacts.school) return {};
+  const { reviewOn, ...school } = last;
+  return { contacts: { ...record.contacts, school }, reviewOn, earlierSchool: record.earlierSchool.slice(0, -1) };
 }
 
 export function parsePicture(value: unknown): PictureRecord | null {
@@ -67,11 +101,11 @@ export function parsePicture(value: unknown): PictureRecord | null {
     contacts: (contacts) => readRecord<PictureRecord["contacts"]>(contacts, {
       police: validContact, removal: validContact, school: validContact,
     }, CONTACTS) !== null,
-    earlierPolice: (earlier) => validEarlier(earlier),
+    covered: nullable(oneOf(YES_NO)), schoolKnows: nullable(oneOf(YES_NO)), earlierPolice: (earlier) => validEarlier(earlier), earlierSchool: (earlier) => validEarlier(earlier, validSchool),
     down: nullable(oneOf(YES_NO)), left: boolean, school: nullable(oneOf(SCHOOL)), reviewOn: nullable(validDay), schoolDone: boolean,
     checkIns: uniqueTextList(oneOf(CHECK_INS), CHECK_INS.length),
   });
-  return record && changedPicture(emptyPicture, record);
+  return record && settle(record);
 }
 
 /** What the picture shows, threats and who is involved are never kept on the device. The page asks again each time. */
@@ -80,7 +114,7 @@ export const keepablePicture = (record: PictureRecord): PictureRecord => ({ ...r
 export const PICTURE_STEPS = ["child", "what", "remove", "school", "after"] as const;
 export type PictureStep = (typeof PICTURE_STEPS)[number];
 export type PictureNextId =
-  | "child" | "what" | "police" | "remove" | "check-removal" | "still-up" | "school-who" | "school" | "school-later" | "review-school" | "wait-removal"
+  | "child" | "what" | "police" | "police-again" | "school-knows" | "remove" | "check-removal" | "still-up" | "school-who" | "school" | "school-later" | "review-school" | "wait-removal"
   | "wait-school" | "check-in" | "finished";
 export type PictureNext = Next<PictureNextId, PictureStep>;
 
@@ -101,12 +135,15 @@ export function nextPicture(record: PictureRecord, today: string): PictureNext {
   const { contacts, school } = record;
   const at = (id: PictureNextId, step: PictureStep, on: string | null = null): PictureNext => ({ id, step, on });
   if (callsPolice(record) && !contacts.police) return at("police", "what");
-  if (record.talk.length < TALK.length) return at("child", "child");
-  if (!assessed(record)) return at("what", "what");
+  if (callsPolice(record) && record.covered === null) return at("police-again", "what");
+  // Nobody knows yet whether the child is in danger, so nothing ordinary comes before asking.
+  const talked = record.talk.length === TALK.length;
+  if (!assessed(record)) return talked ? at("what", "what") : { ...at("what", "what"), then: [at("child", "child")] };
+  if (!talked) return at("child", "child");
   const removal = removalDate(record);
   const review = schoolDate(record);
-  const checkIn = CHECK_INS.find((id) => !record.checkIns.includes(id));
-  const checkOn = checkIn ? checkInOn(record.startedOn, checkIn) : null;
+  const checks = CHECK_INS.filter((id) => !record.checkIns.includes(id)).map((id) => at("check-in", "after", checkInOn(record.startedOn, id)));
+  const overdue = checks.filter(({ on }) => dueNow(on, today));
   // If a child may be unsafe the school is told, even when the child would rather it wasn't.
   const tell = !contacts.school && !record.schoolDone && (school === "yes" || (school === "later" && record.pressure === "yes"));
   // Everything due today, most pressing first. The first is what to do now, and the others are shown beside it.
@@ -115,19 +152,21 @@ export function nextPicture(record: PictureRecord, today: string): PictureNext {
   // The school comes before checking online: neither may hold up the other for long.
   if (school === null) due.push(at("school-who", "school"));
   if (tell) due.push(at("school", "school"));
+  if (contacts.school && record.school !== "no" && callsPolice(record) && record.schoolKnows === null) due.push(at("school-knows", "school"));
   if (removal && today >= removal) due.push(at("check-removal", "remove", removal));
   if (record.down === "no" && !record.left) due.push(at("still-up", "remove"));
   if (review && today >= review.on) due.push(at("review-school", "school", review.on));
-  const check = checkIn ? at("check-in", "after", checkOn) : null;
   // The words of each check-in ask again too. This keeps the question open after the last one.
   const ask = school === "later" && !record.schoolDone && !tell && !contacts.school
     ? at("school-later", "school", checkInOn(record.startedOn, record.checkIns.includes("week") ? "month" : "week")) : null;
+  // Every check-in whose day has come is shown, whether or not anything else is due.
+  due.push(...overdue);
   if (due.length) {
-    for (const other of [check, ask]) if (other?.on && other.on <= today) due.push(other);
+    if (ask?.on && ask.on <= today) due.push(ask);
     return due.length > 1 ? { ...due[0], then: due.slice(1) } : due[0];
   }
 
-  const waits = [check, ask].filter((step) => step !== null);
+  const waits = [...checks.slice(0, 1), ...(ask ? [ask] : [])];
   if (removal) waits.push(at("wait-removal", "remove", removal));
   if (review) waits.push(at("wait-school", "school", review.on));
   // The soonest first. A check-in without a date is due now.
@@ -137,10 +176,10 @@ export function nextPicture(record: PictureRecord, today: string): PictureNext {
 export function pictureDone(record: PictureRecord, step: PictureStep): boolean {
   switch (step) {
     case "child": return record.talk.length === TALK.length;
-    case "what": return assessed(record) && (!callsPolice(record) || record.contacts.police !== undefined);
+    case "what": return assessed(record) && (!callsPolice(record) || (record.contacts.police !== undefined && record.covered !== null));
     case "remove": return record.left || (record.contacts.removal !== undefined && record.down === "yes");
     case "school": return record.school === "no" || record.schoolDone;
-    case "after": return record.checkIns.length === CHECK_INS.length;
+    case "after": return CHECK_INS.every((id) => record.checkIns.includes(id));
   }
 }
 

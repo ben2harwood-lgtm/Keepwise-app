@@ -10,7 +10,8 @@ export const FRESHNESS_PAGE_CLAIMS = [
   "CLM-433-008", // "As at [date]"
   "CLM-8177", "CLM-433-005", // no confirmed checks
   "CLM-8178", // guides without a confirmed check date
-  "CLM-433-006", "CLM-433-007", // who did the checking
+  "CLM-433-016", "CLM-433-007", // what a check date means (lib/trust/check-rule.ts) and who did the checking
+  "CLM-433-019", // the guide list's overdue cell, in place of an overdue date (lib/trust/check-rule.ts)
   "CLM-8181", "CLM-366-627", "CLM-8180", // table caption and empty cells
 ] as const;
 
@@ -18,7 +19,7 @@ export function freshnessPageReady(): boolean {
   return FRESHNESS_PAGE_CLAIMS.every((id) => claimSignedOff(id));
 }
 
-import { FRESHNESS_OPEN } from "../launch";
+import { FRESHNESS_OPEN, GUIDE_CHECK_DATES_OPEN } from "../launch";
 export { FRESHNESS_PATH } from "../launch";
 
 /**
@@ -26,5 +27,6 @@ export { FRESHNESS_PATH } from "../launch";
  * that promises the list, or links to it, shows only then (Astra R21, J01-4).
  */
 export function freshnessListAvailable(): boolean {
-  return FRESHNESS_OPEN && freshnessPageReady();
+  // The list is of guide check dates, so it is closed while those are off (Astra roll-20 Q02).
+  return FRESHNESS_OPEN && GUIDE_CHECK_DATES_OPEN && freshnessPageReady();
 }

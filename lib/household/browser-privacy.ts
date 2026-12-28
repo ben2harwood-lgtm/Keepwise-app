@@ -7,7 +7,8 @@ import { OFFLINE_KEPT_WINDOW_MS } from "./offline-window";
 type Checked = NonNullable<Awaited<ReturnType<typeof browserSession>>>;
 // member and offline (A4) are optional: without them nothing is kept for offline opening.
 // kept: whether the server remembers a saved plan in this browser (unknown offline, so absent there).
-type Account = Omit<Checked, "member" | "offline" | "kept" | "ends"> & Partial<Pick<Checked, "member" | "offline" | "kept" | "ends">>;
+// now: the server's clock (lib/household/server-day.ts).
+type Account = Omit<Checked, "member" | "offline" | "kept" | "ends" | "now"> & Partial<Pick<Checked, "member" | "offline" | "kept" | "ends" | "now">>;
 export type CheckSession = () => Promise<Account | null>;
 export const OWNER_KEY = "keepwise:member-owner:v1";
 /**
@@ -338,7 +339,10 @@ async function clearSavedChoices(mark: string, check: () => void) {
   still();
   // In turn with household choices and ticks being saved, so none is written just after its record has gone. Asked again
   // once it is our turn.
-  await records.withHouseholdLock(() => records.inTurn(() => { still(); for (const key of savedKeys(records)) window.localStorage.removeItem(key); }));
+  await records.withHouseholdLock(() => records.inTurn(() => records.withIncidentLock(() => {
+    still();
+    for (const key of savedKeys(records)) window.localStorage.removeItem(key);
+  })));
   // The last adult's backup date (lib/household/storage-keep.ts) goes with their choices. The plan-here mark stays:
   // this clear was on purpose, so no adult is later told their plan has gone.
   window.localStorage.removeItem("keepwise:backup-at:v1");

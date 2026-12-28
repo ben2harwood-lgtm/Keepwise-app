@@ -55,6 +55,9 @@
 .printed { display: none; }
 
 @media print {
+  /* The household's own apps and devices come first on screen only. Paper keeps the usual order. */
+  .ordered { display: flex; flex-direction: column; }
+  .ordered > * { order: var(--usual); }
   .printed { display: block; }
   .card > summary { break-after: avoid; }
   .card > summary::after { content: none; }

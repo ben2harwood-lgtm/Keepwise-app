@@ -38,13 +38,8 @@ const latest = (record: SpendingRecord) => record.contacts.again ?? record.conta
 export function changedSpending(record: SpendingRecord, next: Partial<SpendingRecord>): SpendingRecord {
   const merged = { ...record, ...next };
   const { refund, again } = merged.contacts, before = record.contacts;
-  if (refund && (refund.on !== before.refund?.on || refund.ref !== before.refund.ref)) {
-    // A new request to a different shop replaces the old one, so nothing the old shop said carries over.
-    if (record.askedShop && merged.shop !== record.askedShop) Object.assign(merged, { contacts: { refund }, outcome: null, answerOn: null, arrivesOn: null, settled: false });
-    merged.askedShop = merged.shop;
-  }
-  // Another shop never promised the last one's day.
-  if (record.askedShop && next.askedShop && next.askedShop !== record.askedShop) merged.answerOn = null;
+  // The page asks whether it's the same request or a new one before a changed shop can be used (`newRequest`).
+  if (refund && !before.refund) merged.askedShop = merged.shop;
   // Asking again starts a new wait.
   if (!before.again && again) Object.assign(merged, { outcome: null, answerOn: null, arrivesOn: null });
   // A new request means the money part isn't over.
@@ -54,6 +49,9 @@ export function changedSpending(record: SpendingRecord, next: Partial<SpendingRe
   if (asked && merged.arrivesOn && merged.arrivesOn < asked.on) merged.arrivesOn = null;
   return merged;
 }
+
+/** A new request to a different company. Nothing the old one said, or was asked, carries over. */
+export const newRequest: Partial<SpendingRecord> = { contacts: {}, askedShop: null, outcome: null, answerOn: null, arrivesOn: null, settled: false };
 
 export function parseSpending(value: unknown): SpendingRecord | null {
   return readRecord<SpendingRecord>(value, {
@@ -67,7 +65,7 @@ export function parseSpending(value: unknown): SpendingRecord | null {
 export const SPENDING_STEPS = ["stop", "refund", "answer", "child", "after"] as const;
 export type SpendingStep = (typeof SPENDING_STEPS)[number];
 export type SpendingNextId =
-  | "stop" | "shop" | "refund" | "child" | "wait-answer" | "chase-answer" | "wait-refund" | "chase-refund" | "again" | "decide" | "check-in" | "finished";
+  | "stop" | "shop" | "refund" | "child" | "wait-answer" | "chase-answer" | "wait-refund" | "chase-refund" | "ask-refund" | "again" | "decide" | "check-in" | "finished";
 export type SpendingNext = Next<SpendingNextId, SpendingStep>;
 
 /** Apple says 24 to 48 hours for an update, and Google up to four days. The others publish nothing we could check. */
@@ -87,10 +85,10 @@ function moneyNext(record: SpendingRecord, today: string): SpendingNext | null {
   const { contacts, outcome, arrivesOn } = record;
   if (record.settled || outcome === "all") return null;
   if (!contacts.refund) return at(record.shop ? "refund" : "shop", "refund");
-  if (outcome === "agreed") return at(arrivesOn && today > arrivesOn ? "chase-refund" : "wait-refund", "answer", arrivesOn);
+  if (outcome === "agreed") return arrivesOn ? at(today > arrivesOn ? "chase-refund" : "wait-refund", "answer", arrivesOn) : at("ask-refund", "answer");
   if (outcome) return at(contacts.again ? "decide" : "again", "answer");
-  const answer = answerDate(record);
-  return answer && at(today > answer.on ? "chase-answer" : "wait-answer", "answer", answer.on);
+  const answer = answerDate(record)!;
+  return at(today > answer.on ? "chase-answer" : "wait-answer", "answer", answer.on);
 }
 
 export function nextSpending(record: SpendingRecord, today: string): SpendingNext {

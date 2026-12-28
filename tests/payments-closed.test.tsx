@@ -26,6 +26,9 @@ import { paymentsAvailable } from "../lib/billing/available";
 import { unsubscribeQuery, type OptInKind } from "../lib/notices/tokens";
 import { buyerTag, checkoutOpenNow, startNowWording } from "../lib/checkout";
 
+// These tests are about sales. tests/opening-holds.test.ts covers corrections that still wait.
+vi.mock("../lib/opening-holds", async original => ({ ...(await original<object>()), correctionsHeld: () => [], codeWordWaits: () => false }));
+
 const CLOSED = "Checkout is closed. We plan to offer membership, but you cannot buy it here yet.";
 const post = (route: typeof buy, path: string, body: Record<string, string>, host?: string) => route(new Request(`https://keepwise.test${path}`, {
   method: "POST", body: new URLSearchParams(body), headers: { origin: process.env.APP_URL || process.env.NEXT_PUBLIC_APP_URL || "https://keepwise.test", ...(host && { host }) } }));
@@ -81,7 +84,7 @@ describe("pay, resume and upgrade share one rule in every release", () => {
   const cases = ["r0", "r0m", "r1"].flatMap(release => [true, false].flatMap(holding => [true, false].flatMap(ready =>
     ["live", "test"].map(mode => [release, holding, ready, mode] as const))));
   it.each(cases)("%s, holding page %s, billing ready %s, %s keys", async (release, holding, ready, mode) => {
-    vi.stubEnv("KEEPWISE_RELEASE", release); vi.stubEnv("KEEPWISE_HOLDING", holding ? "1" : "off"); vi.stubEnv("BILLING_MODE", mode);
+    vi.stubEnv("KEEPWISE_RELEASE", release); vi.stubEnv("KEEPWISE_HOLDING", holding ? "1" : "off"); vi.stubEnv("KEEPWISE_READY", "1"); vi.stubEnv("BILLING_MODE", mode);
     if (mode === "live") for (const [key, value] of Object.entries({ APP_URL: "https://keepwise.uk", STRIPE_SECRET_KEY: "sk_live_fixture" })) vi.stubEnv(key, value);
     f.ready = ready; f.host = mode === "live" ? "keepwise.uk" : "keepwise.test";
     // Real money also waits for the wording the law asks for in our emails.

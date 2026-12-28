@@ -40,5 +40,5 @@ export async function browserSession() {
   // Whole seconds on both sides, so a sign-in stopping at its 30 days is never a fraction short of saying so.
   const keepUntil = keep > 0 ? Math.floor(now / 1000) + keep / 1000 : 0;
   const ends = claimSignedOff("CLM-400-053") && keepUntil <= session.expiresAt;
-  return { owner: adultTag(session.user.id), backup: adultTag(session.user.id, "household-download"), expires, member, offline, kept, ends };
+  return { owner: adultTag(session.user.id), backup: adultTag(session.user.id, "household-download"), expires, member, offline, kept, ends, now };
 }
