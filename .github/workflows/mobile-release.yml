@@ -116,8 +116,8 @@ jobs:
       - name: Check the signed bundle before upload
         run: |
           aab=android/app/build/outputs/bundle/release/app-release.aab
-          # Check the merged release XML, including library declarations. A missing glob fails closed.
-          python3 scripts/check-package.py "$aab" android/app/build/intermediates/merged_manifest*/release/*/AndroidManifest.xml
+          # J01-8: the manifest (with library declarations) and settings are read from inside the bundle itself.
+          python3 scripts/check-package.py "$aab"
       - uses: actions/upload-artifact@v4
         with:
           name: keepwise-android-release-aab

@@ -34,9 +34,77 @@ def check_app(app):
     print(f"Verified iOS share settings for KWCheckerLive={live}")
 
 
-def check_android_shares(manifest, live):
+def proto_fields(data):
+    """Minimal protobuf reader: (field number, wire type, value) for each field of one message."""
+    at, fields = 0, []
+
+    def varint():
+        nonlocal at
+        shift = result = 0
+        while True:
+            if at >= len(data):
+                sys.exit("Invalid Android bundle manifest")
+            byte = data[at]
+            at += 1
+            result |= (byte & 0x7F) << shift
+            if not byte & 0x80:
+                return result
+            shift += 7
+
+    while at < len(data):
+        key = varint()
+        number, wire = key >> 3, key & 7
+        if wire == 0:
+            value = varint()
+        elif wire == 1:
+            value, at = data[at:at + 8], at + 8
+        elif wire == 2:
+            size = varint()
+            value, at = data[at:at + size], at + size
+        elif wire == 5:
+            value, at = data[at:at + 4], at + 4
+        else:
+            sys.exit("Invalid Android bundle manifest")
+        if at > len(data):
+            sys.exit("Invalid Android bundle manifest")
+        fields.append((number, wire, value))
+    return fields
+
+
+def proto_element(data):
+    """aapt2's XmlElement (Resources.proto) as an ElementTree element. Attribute values keep their source strings."""
+    element = ElementTree.Element("")
+    namespace = name = ""
+    for number, wire, value in proto_fields(data):
+        if wire != 2:
+            continue
+        if number == 2:
+            namespace = value.decode()
+        elif number == 3:
+            name = value.decode()
+        elif number == 4:
+            attribute = {n: v for n, w, v in proto_fields(value) if w == 2 and n in (1, 2, 3)}
+            uri = attribute.get(1, b"").decode()
+            key = attribute.get(2, b"").decode()
+            element.set("{%s}%s" % (uri, key) if uri else key, attribute.get(3, b"").decode())
+        elif number == 5:
+            for child_number, child_wire, child in proto_fields(value):
+                if child_number == 1 and child_wire == 2:
+                    element.append(proto_element(child))
+    element.tag = "{%s}%s" % (namespace, name) if namespace else name
+    return element
+
+
+def bundle_manifest(data):
+    """J01-8: the manifest as built into the bundle (base/manifest/AndroidManifest.xml, aapt2 proto XmlNode)."""
+    for number, wire, value in proto_fields(data):
+        if number == 1 and wire == 2:
+            return proto_element(value)
+    sys.exit("Invalid Android bundle manifest")
+
+
+def check_android_shares(root, live):
     android = "{http://schemas.android.com/apk/res/android}"
-    root = ElementTree.parse(manifest).getroot()
     if root.tag != "manifest" or root.find("application") is None:
         sys.exit("Invalid merged manifest")
     aliases = root.findall("application/activity-alias")
@@ -61,16 +129,16 @@ def check_android_shares(manifest, live):
         sys.exit("Invalid Android SEND alias or MIME types")
 
 
-def check_bundle(bundle, manifests):
-    if not manifests:
-        sys.exit("Missing merged manifest for Android bundle")
+def check_bundle(bundle):
+    # J01-8: everything checked comes from inside the bundle itself, never from build folders beside it.
     with zipfile.ZipFile(bundle) as archive:
         paths = set(archive.namelist())
+        if "base/manifest/AndroidManifest.xml" not in paths:
+            sys.exit("Missing base manifest in Android bundle")
         live = checker_live(archive.read("base/assets/public/site.js").decode())
-    for manifest in manifests:
-        check_android_shares(manifest, live)
-    if "base/manifest/AndroidManifest.xml" not in paths:
-        sys.exit("Missing base manifest in Android bundle")
+        manifest = bundle_manifest(archive.read("base/manifest/AndroidManifest.xml"))
+    check_android_shares(manifest, live)
+    print(f"Verified Android share settings for KW_CHECKER_LIVE={live}")
     pairs = {"armeabi-v7a": "arm64-v8a", "x86": "x86_64"}
     libraries = sorted(p for p in paths if p.endswith(".so"))
     print("\n".join(libraries) or "No native libraries in the Android bundle")
@@ -87,10 +155,12 @@ def check_bundle(bundle, manifests):
             sys.exit(f"Review unrecognised native ABI: {path}")
 
 
+if len(sys.argv) != 2:
+    sys.exit("Usage: check-package.py <archived .app or final .aab> (the manifest is read from inside the bundle)")
 package = Path(sys.argv[1])
 if package.suffix == ".app":
     check_app(package)
 elif package.suffix == ".aab":
-    check_bundle(package, sys.argv[2:])
+    check_bundle(package)
 else:
     sys.exit("Expected an archived .app or a final .aab")
