@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 /** The notice, as an adult with an account sees it, with these claims approved on top of the real register. */
-async function notice(approved: string[], { sharing = false, apple = false, accounts = true, page = "privacy" } = {}) {
+async function notice(approved: string[], { sharing = false, apple = false, accounts = true, page = "privacy", checked = false } = {}) {
   vi.resetModules();
   const extra = new Set(approved);
   vi.doMock("../lib/trust/claims", async (original) => {
@@ -12,9 +12,12 @@ async function notice(approved: string[], { sharing = false, apple = false, acco
     return { ...real, claimSignedOff: (id: string) => extra.has(id) || real.claimSignedOff(id) };
   });
   vi.doMock("../lib/billing/apple/store", () => ({ appleStore: () => (apple ? {} : null) }));
+  // Checked: as the notice stands once every company it names has been checked (lib/legal.ts privacyChecked).
+  const { verifiedRecord } = await import("./helpers/privacy-record");
   vi.doMock("../lib/legal", async (original) => ({
     ...await original<typeof import("../lib/legal")>(), syncLive: () => sharing, sharingOn: () => sharing,
     noticeDetails: async () => ({ accounts, membership: accounts, course: true, email: "hello@keepwise.uk", identity: "KeepWise", seller: false }),
+    ...(checked ? { privacyChecked: () => true, PRIVACY_VERIFICATION: verifiedRecord } : {}),
   }));
   const { default: Page } = page === "terms" ? await import("../app/terms/page") : await import("../app/privacy/page");
   return renderToStaticMarkup(await Page()).replace(/&#x27;/g, "'").replace(/&amp;/g, "&");
@@ -39,10 +42,16 @@ describe("lines the outside check asked the privacy notice to add", () => {
   });
 
   it("shows Apple's lines once memberships can be bought through Apple, and sharing's while sharing is on", async () => {
-    const html = await notice([...all.map(({ id }) => id), "CLM-400-238", "CLM-400-120", "CLM-400-121", "CLM-400-123"], { sharing: true, apple: true });
+    const html = await notice([...all.map(({ id }) => id), "CLM-400-238", "CLM-400-120", "CLM-400-121", "CLM-400-123"], { sharing: true, apple: true, checked: true });
     for (const name of ["applePays", "appleWaiting", "appleRecords", "appleEmails", "deleteApple", "deleteNow", "sharingLater", "sharingLinks", "sharingChild", "sharingRecovery", "sharingInvites", "sharingPage"] as const) expect(has(html, NOTICE_ADDITIONS[name].id), name).toBe(true);
     // The child's line sits in the part written for children.
     expect(html.indexOf(NOTICE_ADDITIONS.sharingChild.lines[0])).toBeGreaterThan(html.indexOf('id="children"'));
+  });
+
+  it("doesn't name Stripe in the deletion line until the companies are checked", async () => {
+    const ids = [...all.map(({ id }) => id), "CLM-400-120", "CLM-400-123"];
+    expect(has(await notice(ids), NOTICE_ADDITIONS.deleteNow.id)).toBe(false);
+    expect(has(await notice(ids, { checked: true }), NOTICE_ADDITIONS.deleteNow.id)).toBe(true);
   });
 
   it("says nothing about an account on the free site", async () => {
