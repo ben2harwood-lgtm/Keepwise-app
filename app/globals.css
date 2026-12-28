@@ -836,3 +836,10 @@ html[data-app="1"]:not([data-files-save="1"]) [data-kw-save],
 html[data-app="1"]:not([data-files-print="1"]) [data-kw-print] { display: none !important; }
 /* Server downloads the app web views can't save yet (an .html attachment). Hidden in the apps whatever the bridge says. */
 html[data-app="1"] [data-kw-web-only] { display: none !important; }
+/* A save that didn't happen in the apps (lib/files/output.ts announce): one status line above the tab bar. */
+.kw-file-status {
+  position: fixed; left: 1rem; right: 1rem; bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); z-index: 60;
+  margin: 0 auto; max-width: 32rem; padding: 0.875rem 1rem; border-radius: 0.75rem;
+  background: var(--kw-color-text-strong); color: var(--kw-color-bg); font-size: 1rem; line-height: 1.4;
+}
+.kw-file-status[hidden] { display: none; }

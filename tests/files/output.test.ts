@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   MAX_APP_FILE_BYTES, appSaveClick, applyFileSupport, fileDone, fileMessage, fileSupport, inStoreApp, printPage,
-  resetFileSupportForTests, saveFile, saveFromUrl,
+  SAVE_FAILED_MESSAGE, resetFileSupportForTests, saveFile, saveFromUrl,
 } from "../../lib/files/output";
 
 type Bridge = { fileSupport?: unknown; saveFile?: unknown; print?: unknown };
@@ -14,8 +14,15 @@ function setup({ app, bridge }: { app: boolean; bridge?: Bridge }) {
     removeAttribute: (name: string) => { attrs.delete(name); },
   };
   const link = { href: "", download: "", rel: "", click: vi.fn(), remove: vi.fn() };
-  const append = vi.fn();
-  vi.stubGlobal("document", { documentElement, createElement: vi.fn(() => link), body: { append } });
+  const nodes = new Map<string, { id: string; textContent: string; hidden: boolean; className: string; attrs: Map<string, string>; setAttribute(n: string, v: string): void }>();
+  const status = () => nodes.get("kw-file-status");
+  const append = vi.fn((node: { id?: string }) => { if (node.id) nodes.set(node.id, node as never); });
+  const createElement = vi.fn((tag: string): unknown => {
+    if (tag === "a") return link;
+    const attrs = new Map<string, string>();
+    return { id: "", textContent: "", hidden: false, className: "", attrs, setAttribute: (n: string, v: string) => { attrs.set(n, v); } };
+  });
+  vi.stubGlobal("document", { documentElement, createElement, body: { append }, getElementById: (id: string) => nodes.get(id) ?? null });
   const print = vi.fn();
   vi.stubGlobal("window", {
     print,
@@ -24,7 +31,7 @@ function setup({ app, bridge }: { app: boolean; bridge?: Bridge }) {
   });
   const createObjectURL = vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:file");
   vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => undefined);
-  return { attrs, link, append, print, createObjectURL };
+  return { attrs, link, append, print, createObjectURL, status };
 }
 
 beforeEach(() => { resetFileSupportForTests(); vi.useFakeTimers(); });
@@ -150,7 +157,12 @@ describe("in the apps", () => {
   it("turns a download link into a native save, for this page's own data only", async () => {
     const native = vi.fn(async () => ({ outcome: "saved" }));
     setup({ app: true, bridge: { fileSupport: async () => ({ save: true, print: true }), saveFile: native } });
-    const fetch = vi.fn(async (url: string) => ({ ok: !url.includes("signed-out"), blob: async () => new Blob([decodeURIComponent(url.split(",")[1] ?? "")]) }));
+    const reply = (body: string, type: string, extra: Partial<{ ok: boolean; redirected: boolean }> = {}) => ({
+      ok: true, redirected: false, ...extra, headers: { get: (n: string) => (n === "content-type" ? type : null) },
+      blob: async () => new Blob([body], { type }) });
+    const fetch = vi.fn(async (url: string) => url.startsWith("data:")
+      ? reply(decodeURIComponent(url.split(",")[1] ?? ""), url.slice(5).split(",")[0])
+      : reply("{}", "application/json", { ok: !url.includes("signed-out") }));
     vi.stubGlobal("fetch", fetch);
     const event = (href: string) => ({ preventDefault: vi.fn(), currentTarget: { getAttribute: () => href } });
     const local = event("data:text/plain;charset=utf-8,hi");
@@ -159,8 +171,52 @@ describe("in the apps", () => {
     await expect(saveFromUrl({ name: "a.txt", type: "text/plain", url: "https://elsewhere.example/a.txt" })).resolves.toBe("failed");
     expect(native).toHaveBeenCalledOnce();
     await expect(saveFromUrl({ name: "a.json", type: "application/json", url: "/api/account/export?signed-out" })).resolves.toBe("failed");
-    expect(fetch).toHaveBeenLastCalledWith("https://keepwise.uk/api/account/export?signed-out", { credentials: "same-origin" });
+    expect(fetch).toHaveBeenLastCalledWith("https://keepwise.uk/api/account/export?signed-out", { credentials: "same-origin", redirect: "error" });
     expect(native).toHaveBeenCalledOnce();
+    await expect(saveFromUrl({ name: "a.json", type: "application/json", url: "/api/account/export" })).resolves.toBe("saved");
+    expect(native).toHaveBeenCalledTimes(2);
+  });
+
+  it("never saves a wrong file under a right-looking name (Astra PH01 J01-8)", async () => {
+    const native = vi.fn(async () => ({ outcome: "shared" }));
+    setup({ app: true, bridge: { fileSupport: async () => ({ save: true, print: true }), saveFile: native } });
+    const answer = { body: "", type: "", redirected: false };
+    vi.stubGlobal("fetch", vi.fn(async () => ({ ok: true, redirected: answer.redirected,
+      headers: { get: (n: string) => (n === "content-type" ? answer.type : null) }, blob: async () => new Blob([answer.body], { type: answer.type }) })));
+    const backup = () => saveFromUrl({ name: "backup.json", type: "application/json", url: "/api/account/export" });
+    Object.assign(answer, { body: "<html>Sign in</html>", type: "text/html; charset=utf-8" });
+    await expect(backup()).resolves.toBe("failed");
+    Object.assign(answer, { body: "{not json", type: "application/json" });
+    await expect(backup()).resolves.toBe("failed");
+    Object.assign(answer, { body: "{}", type: "application/json", redirected: true });
+    await expect(backup()).resolves.toBe("failed");
+    Object.assign(answer, { body: "{}", type: "", redirected: false });
+    await expect(backup()).resolves.toBe("failed"); // a server reply that says no type
+    Object.assign(answer, { body: "{\"a\":1}", type: "application/json; charset=utf-8" });
+    await expect(backup()).resolves.toBe("shared");
+    expect(native).toHaveBeenCalledOnce();
+  });
+
+  it("says so when a save in the app didn't happen, and stays quiet for a cancel (Astra PH01 J01-7)", async () => {
+    const native = vi.fn();
+    const { status } = setup({ app: true, bridge: { fileSupport: async () => ({ save: true, print: true }), saveFile: native } });
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => ({ ok: true, redirected: false, headers: { get: () => "text/plain" },
+      blob: async () => new Blob([url], { type: "text/plain" }) })));
+    const click = () => appSaveClick({ preventDefault: vi.fn(), currentTarget: { getAttribute: () => "data:text/plain,hi" } }, "a.txt", "text/plain");
+    native.mockRejectedValueOnce(new Error("failed"));
+    await expect(click()).resolves.toBe("failed");
+    expect(status()?.textContent).toBe(SAVE_FAILED_MESSAGE);
+    expect(status()?.hidden).toBe(false);
+    expect(status()?.attrs.get("role")).toBe("status");
+    native.mockResolvedValueOnce({ outcome: "cancelled" });
+    await expect(click()).resolves.toBe("cancelled");
+    expect(status()?.hidden).toBe(true);
+    native.mockRejectedValueOnce(new Error("busy"));
+    await expect(click()).resolves.toBe("busy");
+    expect(status()?.hidden).toBe(true);
+    native.mockRejectedValueOnce(new Error("unavailable"));
+    await expect(click()).resolves.toBe("unavailable");
+    expect(status()?.textContent).toBe(SAVE_FAILED_MESSAGE);
   });
 });
 

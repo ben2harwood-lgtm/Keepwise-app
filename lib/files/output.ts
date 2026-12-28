@@ -130,31 +130,67 @@ export async function saveFile(file: { name: string; type: string; data: string 
   }
 }
 
-/** Saves what a link points to (a data: or blob: address made on this page). */
+/** The media type without parameters, lower case: "application/json; charset=utf-8" is "application/json". */
+const baseType = (type: string | null | undefined) => (type ?? "").split(";")[0].trim().toLowerCase();
+
+/**
+ * Saves what a link points to (a data: or blob: address made on this page, or a same-origin path such as the
+ * account export). A redirect, or a reply of another type (a sign-in page instead of a backup, say), is refused,
+ * and JSON must parse, so a wrong file is never saved under a right-looking name.
+ */
 export async function saveFromUrl(file: { name: string; type: string; url: string }): Promise<SaveOutcome> {
   try {
-    // Only this page's own content: data and blob URLs, or a same-origin path.
     const url = new URL(file.url, window.location.href);
-    if (url.protocol !== "data:" && url.protocol !== "blob:" && url.origin !== window.location.origin) return "failed";
-    const response = await fetch(url.href, { credentials: "same-origin" });
-    if (!response.ok) return "failed";
+    const local = url.protocol === "data:" || url.protocol === "blob:";
+    if (!local && url.origin !== window.location.origin) return "failed";
+    const response = await fetch(url.href, { credentials: "same-origin", redirect: local ? "follow" : "error" });
+    if (!response.ok || response.redirected) return "failed";
     const blob = await response.blob();
+    const expected = baseType(file.type);
+    const sent = baseType(response.headers.get("content-type")) || baseType(blob.type);
+    // A blob made without a type says nothing; anything that does say must match.
+    if (sent && sent !== expected && !(expected === "audio/wav" && sent === "audio/x-wav")) return "failed";
+    if (!sent && !local) return "failed";
+    if (expected === "application/json") JSON.parse(await blob.text());
     return await saveFile({ name: file.name, type: file.type, data: blob });
   } catch {
     return "failed";
   }
 }
 
+/** Shown in the apps when a save didn't happen and the page has no message of its own (Astra PH01 J01-7). */
+export const SAVE_FAILED_MESSAGE = "The file couldn't be saved. If a file was made, it may be empty or incomplete, so keep any earlier copy.";
+
+/** One polite status line for the whole page, so a failed save is never silent. Cleared by the next save. */
+function announce(message: string): void {
+  if (typeof document === "undefined" || !document.body) return;
+  let region = document.getElementById("kw-file-status");
+  if (!region) {
+    region = document.createElement("p");
+    region.id = "kw-file-status";
+    region.setAttribute("role", "status");
+    region.className = "kw-file-status";
+    document.body.append(region);
+  }
+  region.textContent = message;
+  region.hidden = !message;
+}
+
 /**
  * For an existing <a download> link: in a browser it does nothing and the link downloads as before; in the apps
- * it stops the link and uses the share sheet instead.
+ * it stops the link and uses the share sheet instead, and says so if the file couldn't be saved. A cancel or a
+ * busy tap stays quiet.
  */
 export function appSaveClick(event: { preventDefault(): void; currentTarget: { getAttribute(name: string): string | null } },
   name: string, type: string): Promise<SaveOutcome> | undefined {
   if (!inStoreApp()) return undefined;
   event.preventDefault();
+  announce("");
   const url = event.currentTarget.getAttribute("href");
-  return url ? saveFromUrl({ name, type, url }) : Promise.resolve("failed");
+  return (url ? saveFromUrl({ name, type, url }) : Promise.resolve<SaveOutcome>("failed")).then((outcome) => {
+    if (outcome === "failed" || outcome === "unavailable") announce(SAVE_FAILED_MESSAGE);
+    return outcome;
+  });
 }
 
 /** Prints the page: the browser's print, or the app's print sheet. */

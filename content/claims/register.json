@@ -44220,6 +44220,23 @@
         "YouTube supervised accounts",
         "Microsoft Teams for school"
       ]
+    },
+    {
+      "id": "CLM-1045",
+      "wording": "The file couldn't be saved. If a file was made, it may be empty or incomplete, so keep any earlier copy.",
+      "sources": [
+        "lib/files/output.ts"
+      ],
+      "surfaces": [
+        "/account",
+        "/plan"
+      ],
+      "kind": "sources",
+      "evidence": "Added 28 Dec 2026 for Astra PH01 J01-7 (a failed save in the apps must not be silent). Matches the warning in docs/mobile/SAVE-PRINT-A8.md that Astra wrote for J08-1. Shown only in the iPhone and Android apps, after a save fails. Ben has not read this wording.",
+      "scope": "App-only status line after a failed save. Not shown in browsers.",
+      "owner": "Store apps thread (A8 save and print)",
+      "status": "pending-ben",
+      "withdrawWhen": "The apps' save behaviour changes, or a failed save can no longer leave a partial file."
     }
   ]
 }
