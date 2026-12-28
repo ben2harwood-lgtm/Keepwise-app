@@ -116,12 +116,11 @@ Reviewers still verify the actual wording, scope, model identities and Ben’s p
 - A page that crashes fails, even though its error text has no pending wording. Member pages are not checked for pending
   wording yet.
 - Ben reads emergency and child-safety wording, the final privacy notice and terms, anything about Ben, and the lines listed by id
-  in `BEN_READS`, each after Astra has passed it. Astra's check is enough for the rest (Ben, 22 December 2026). The claim then
-  says `approvedBy: "Astra"`, never Ben, and a Claude review never counts as Astra's. `docs/astra/` holds the text sent and
-  Astra's answer unchanged, and the check reads the verdicts from that answer. It accepts one layout for each, the one our own
-  scripts write, and refuses the rest. A named reviewer compares the saved files with the log of the run. The latest answer on the
-  same words counts: if Astra failed or didn't check them, any approval is blocked, Ben's included, until a later check passes them. Guides that aren't listed in `docs/astra-ordinary-pages.json` go to Ben. The rules and
-  the format are in `scripts/astra-approval.mjs`. Its word list can't judge meaning, so if a line might be about a child's
+  in `BEN_READS`. Those need Astra's pass too. Astra's check is enough for the rest (Ben, 22 December 2026). The claim then
+  says `approvedBy: "Astra"`, never Ben, and a Claude review never counts as Astra's. `scripts/astra-job.mjs` writes each job
+  from the register, `docs/astra/` holds the text sent and Astra's answer unchanged, and the check compares every character of a
+  claim with what was sent. The newest answer about a claim counts. Two named reviewers also mark every claim, and one "Ben" is
+  enough to send it to Ben. The rules and the format are in `scripts/astra-approval.mjs`. If a line might be about a child's
   safety, add `"reader": "Ben"` to its claim.
 - Each approval is tied to the exact words approved (`content/claims/approved-wording.json`). If the words change and
   the approval stays, or a merge joins new words to an old approval, the claims check fails. Set the claim back to
