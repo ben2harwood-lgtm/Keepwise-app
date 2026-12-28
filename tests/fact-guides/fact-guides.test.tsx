@@ -130,7 +130,7 @@ describe("the family map", () => {
       [<MonitoringApps key="c" today={today} mapDevices={["iphone"]} />, <MonitoringApps key="d" today={today} mapDevices={["iphone"]} initialShowMap />],
     ].map((pair) => pair.map((guide) => renderToStaticMarkup(guide)))) {
       expect(closed).toContain("Use my household map");
-      expect(closed).not.toMatch(/On your household map|on your household map come first|We’ve put guides and tools|for a device on your household map|This age comes from/);
+      expect(closed).not.toMatch(/On your household map|apps listed for your children on your household map|We’ve put guides and tools|for a device on your household map|This age comes from/);
       expect(open).toContain("Hide my household details");
       expect(open.match(/We read the map saved in this browser/g)).toHaveLength(1);
     }
@@ -139,6 +139,15 @@ describe("the family map", () => {
     expect(renderToStaticMarkup(<MonitoringApps today={today} mapDevices={["iphone"]} />)).toBe(renderToStaticMarkup(<MonitoringApps today={today} />));
     expect(renderToStaticMarkup(<AiAppsCompared today={today} initialShowMap />)).toContain("We didn’t find any matching apps for a child on a household map in this browser.");
     expect(renderToStaticMarkup(<MonitoringApps today={today} initialShowMap />)).toContain("We didn’t find any matching devices for a child on a household map in this browser.");
+    // A map that can't be read isn't the same as no match, and it says so only once the button is pressed.
+    for (const [closed, usual, open, what] of [
+      [<AiAppsCompared key="a" today={today} mapUnread />, <AiAppsCompared key="b" today={today} />, <AiAppsCompared key="c" today={today} mapUnread initialShowMap />, "apps"],
+      [<MonitoringApps key="d" today={today} mapUnread />, <MonitoringApps key="e" today={today} />, <MonitoringApps key="f" today={today} mapUnread initialShowMap />, "devices"],
+    ] as const) {
+      expect(renderToStaticMarkup(closed)).toBe(renderToStaticMarkup(usual));
+      expect(renderToStaticMarkup(open)).toContain(`We couldn’t read your household map in this browser, so we couldn’t check for matching ${what}.`);
+      expect(renderToStaticMarkup(open)).not.toContain("We didn’t find any matching");
+    }
     const order = (html: string) => [...html.matchAll(/<h3>([^<]+)<\/h3>/g)].map(([, name]) => name);
     expect(order(renderToStaticMarkup(<AiAppsCompared today={today} onMap={["grok"]} />))).toEqual(order(renderToStaticMarkup(<AiAppsCompared today={today} />)));
   });

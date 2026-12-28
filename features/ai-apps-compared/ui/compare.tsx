@@ -45,7 +45,7 @@ function TooYoung() {
   </section>;
 }
 
-export function AiAppsCompared({ today, initialAge = null, onMap = [], initialShowMap = false }: { today: string; initialAge?: AgeId | null; onMap?: readonly string[]; initialShowMap?: boolean }) {
+export function AiAppsCompared({ today, initialAge = null, onMap = [], mapUnread = false, initialShowMap = false }: { today: string; initialAge?: AgeId | null; onMap?: readonly string[]; mapUnread?: boolean; initialShowMap?: boolean }) {
   const [age, setAge] = useState<AgeId | null>(initialAge);
   const [showMap, setShowMap] = useState(initialShowMap);
   const used = showMap ? onMap : [];
@@ -83,7 +83,7 @@ export function AiAppsCompared({ today, initialAge = null, onMap = [], initialSh
       <SourceLinks ids={app.sources} sources={sources} />
     </details>)}
   </div>;
-  const cards = <><p>{LINK_CARE}</p><MapChoice what="apps" shown={showMap} found={used.length > 0} onChange={setShowMap} />{list}</>;
+  const cards = <><p>{LINK_CARE}</p><MapChoice what="apps" shown={showMap} found={used.length > 0} unread={mapUnread} onChange={setShowMap} />{list}</>;
 
   return <div ref={root} className={styles.guide}>
     <CheckedOn checkedOn={checkedOn} today={today} />
@@ -133,6 +133,6 @@ export function AiAppsCompared({ today, initialAge = null, onMap = [], initialSh
 }
 
 export default function AiAppsForFamily({ today, baseSchema }: { today: string; baseSchema: MemberSchema }) {
-  const { use } = useChildrenUse(baseSchema);
-  return <AiAppsCompared today={today} onMap={use?.ai.filter((id) => apps.some((app) => app.id === id))} />;
+  const { use, readError } = useChildrenUse(baseSchema);
+  return <AiAppsCompared today={today} onMap={use?.ai.filter((id) => apps.some((app) => app.id === id))} mapUnread={readError} />;
 }

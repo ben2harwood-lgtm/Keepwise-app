@@ -27,7 +27,7 @@ const MessagesNote = () => <div className={styles.note}>
 const GuideLinks = ({ guides }: { guides: typeof SETUP_GUIDES }) =>
   <ul className={styles.links}>{guides.map(({ href, label }) => <li key={href}><Link href={href} prefetch={false}>{label}</Link></li>)}</ul>;
 
-export function MonitoringApps({ today, initialNeed = null, mapDevices = [], initialShowMap = false }: { today: string; initialNeed?: NeedId | null; mapDevices?: readonly DeviceId[]; initialShowMap?: boolean }) {
+export function MonitoringApps({ today, initialNeed = null, mapDevices = [], mapUnread = false, initialShowMap = false }: { today: string; initialNeed?: NeedId | null; mapDevices?: readonly DeviceId[]; mapUnread?: boolean; initialShowMap?: boolean }) {
   const [need, setNeed] = useState<NeedId | null>(initialNeed);
   const [showMap, setShowMap] = useState(initialShowMap);
   const devices = showMap ? mapDevices : [];
@@ -48,7 +48,7 @@ export function MonitoringApps({ today, initialNeed = null, mapDevices = [], ini
     </div>
     <p className={styles.summary}>No app shows you everything, and none replaces your child being able to come to you. The controls already on the phone are free, so start there.</p>
     <div id="set-up-guides" className="no-print">
-    <MapChoice what="devices" shown={showMap} found={matched || tools.some(onMap)} onChange={setShowMap} />
+    <MapChoice what="devices" shown={showMap} found={matched || tools.some(onMap)} unread={mapUnread} onChange={setShowMap} />
     <p>{matched ? "These guides may help with the devices on your household map:" : "Our guides show you how to set them up:"}</p>
     <GuideLinks guides={first} />
     <details className={styles.more}><summary>Set-up guides for other devices</summary><GuideLinks guides={SETUP_GUIDES.filter((guide) => !first.includes(guide))} /></details>
@@ -112,6 +112,6 @@ export function MonitoringApps({ today, initialNeed = null, mapDevices = [], ini
 }
 
 export default function MonitoringForFamily({ today, baseSchema }: { today: string; baseSchema: MemberSchema }) {
-  const { use } = useChildrenUse(baseSchema);
-  return <MonitoringApps today={today} mapDevices={use?.devices} />;
+  const { use, readError } = useChildrenUse(baseSchema);
+  return <MonitoringApps today={today} mapDevices={use?.devices} mapUnread={readError} />;
 }

@@ -54139,20 +54139,20 @@
       "id": "CLM-9905",
       "wording": "We read the map saved in this browser.",
       "lines": [
-        "This page doesn’t send it anywhere.",
-        "on your household map come first.",
-        "on your household map first.",
+        "In this comparison, apps listed for your children on your household map come first.",
+        "We can use your household map to put your children’s apps first in this comparison.",
         "Anyone who can see this screen will see which ones they are.",
+        "We didn’t find any matching apps for a child on a household map in this browser.",
+        "We couldn’t read your household map in this browser, so we couldn’t check for matching apps.",
+        "This page doesn’t send it anywhere.",
         "Hide my household details",
-        "Use my household map",
-        "We didn’t find any matching",
-        "for a child on a household map in this browser."
+        "Use my household map"
       ],
       "sources": ["features/_kit/map-choice.tsx"],
       "surfaces": ["/library/x/ai-apps-compared"],
       "kind": "privacy",
       "evidence": "Our own feature: features/_kit/map-choice.tsx and features/_kit/family-map.ts. Nothing from the map shows until the parent asks, leaving the page hides it, and it is never printed. See tests/fact-guides/fact-guides.test.tsx.",
-      "scope": "The first message and button always show, whatever the map holds. The rest shows once the button is pressed. Members only, and switched off until launch.",
+      "scope": "The first message and button always show, whatever the map holds and even if it can’t be read. The rest shows once the button is pressed. Members only, and switched off until launch.",
       "owner": "Household programme",
       "status": "pending-ben",
       "withdrawWhen": "The page starts to save or send what a parent enters or what the map holds."
@@ -54163,18 +54163,18 @@
       "lines": [
         "We can put guides and tools that match your children’s devices first.",
         "Anyone who can see this screen may be able to tell which devices your children use.",
+        "We didn’t find any matching devices for a child on a household map in this browser.",
+        "We couldn’t read your household map in this browser, so we couldn’t check for matching devices.",
         "We read the map saved in this browser.",
         "This page doesn’t send it anywhere.",
         "Hide my household details",
-        "Use my household map",
-        "We didn’t find any matching",
-        "for a child on a household map in this browser."
+        "Use my household map"
       ],
       "sources": ["features/_kit/map-choice.tsx"],
       "surfaces": ["/library/x/monitoring-apps"],
       "kind": "privacy",
       "evidence": "Our own feature: features/_kit/map-choice.tsx and features/_kit/family-map.ts. Nothing from the map shows until the parent asks, leaving the page hides it, and it is never printed. See tests/fact-guides/fact-guides.test.tsx.",
-      "scope": "The first message and button always show, whatever the map holds. The rest shows once the button is pressed. Members only, and switched off until launch.",
+      "scope": "The first message and button always show, whatever the map holds and even if it can’t be read. The rest shows once the button is pressed. Members only, and switched off until launch.",
       "owner": "Household programme",
       "status": "pending-ben",
       "withdrawWhen": "The page starts to save or send what a parent enters or what the map holds."
