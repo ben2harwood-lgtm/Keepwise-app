@@ -16,9 +16,14 @@
   // guides talk about amounts lost to scams, and those must stay visible.
   var PRICE = /£\s*\d[\d,]*(?:\.\d{2})?\s*(?:(?:\/|a|per|each|for\s+a)\s*(?:year|yr|month|mo)|yearly|monthly|(?:,\s*)?one\s+payment)\b/i;
   var INLINE = /^(A|B|EM|I|MARK|SMALL|SPAN|STRONG|SUB|SUP|U)$/;
+  // Q03 J01-7: a price is hidden only inside something commercial: an element marked [data-kw-commercial], a buy
+  // marker, or one of the site's known pricing components (offers, price cards, the plan's member box, checkout key
+  // information). Scam explanations ("a fake £9.99 a month subscription"), checker results and safety guidance are
+  // never commercial, so they always stay visible.
+  var COMMERCIAL = "[data-kw-commercial],[data-kw-buy],[data-buy],[data-offer],.price-card,[data-member-box],[data-key-info]";
 
   // Tests read the rules without a browser.
-  if (typeof module === "object" && module.exports) { module.exports = { CSS: CSS, PRICE: PRICE }; return; }
+  if (typeof module === "object" && module.exports) { module.exports = { CSS: CSS, PRICE: PRICE, COMMERCIAL: COMMERCIAL }; return; }
   if (window.__kwStoreGuard) return;
   window.__kwStoreGuard = true;
 
@@ -51,6 +56,10 @@
     return PRICE.test(line);
   }
 
+  function commercial(element) {
+    return typeof element.closest === "function" && element.closest(COMMERCIAL) !== null;
+  }
+
   // Remove only our own marker, never a site's buy marker or inline styles.
   function checkPrice(element) {
     if (!element || element.nodeType !== 1) return;
@@ -61,7 +70,7 @@
       Array.prototype.some.call(element.childNodes, function (child) {
         return child.nodeType === 1 && child.hasAttribute("data-kw-buy");
       });
-    element.toggleAttribute("data-kw-store-price", upsell || (!commitment && hasPrice(element)));
+    element.toggleAttribute("data-kw-store-price", upsell || (!commitment && commercial(element) && hasPrice(element)));
   }
 
   function scan(node) {
@@ -96,6 +105,8 @@
       var m = mutations[i];
       var element = m.type === "characterData" || m.attributeName === "data-kw-buy" ? m.target.parentElement : m.target;
       checkPrice(element);
+      // Marking (or unmarking) something commercial changes what inside it may be hidden.
+      if (m.attributeName === "data-kw-commercial" || m.attributeName === "data-kw-buy") scan(m.target);
       while (element && INLINE.test(element.tagName)) {
         element = element.parentElement;
         checkPrice(element);
@@ -103,6 +114,6 @@
       for (var j = 0; j < m.addedNodes.length; j++) scan(m.addedNodes[j]);
     }
   }).observe(document, { childList: true, subtree: true, characterData: true,
-    attributeFilter: ["data-kw-commitment", "data-kw-buy", "data-member-box"] });
+    attributeFilter: ["data-kw-commitment", "data-kw-buy", "data-member-box", "data-kw-commercial"] });
   refresh();
 })();

@@ -8,7 +8,16 @@ const read = path => readFileSync(new URL(path, import.meta.url), "utf8");
 function element(tagName, ...children) {
   const attrs = new Set();
   const node = {
-    nodeType: 1, tagName, hasAttribute: key => attrs.has(key),
+    nodeType: 1, tagName, hasAttribute: key => attrs.has(key), className: "",
+    // Enough of Element.closest for the guard's commercial selector: [attribute] and .class alternatives.
+    closest(selector) {
+      const parts = selector.split(",").map(part => part.trim());
+      for (let at = this; at; at = at.parentElement) {
+        if (parts.some(part => part.startsWith("[") ? at.hasAttribute?.(part.slice(1, -1).split("=")[0])
+          : part.startsWith(".") && (at.className ?? "").split(" ").includes(part.slice(1)))) return at;
+      }
+      return null;
+    },
     toggleAttribute(key, on) { if (on) attrs.add(key); else attrs.delete(key); },
     style: { setProperty() { attrs.add("inline"); } },
     get textContent() { return this.childNodes.map(c => c.textContent ?? c.nodeValue).join(""); },
@@ -21,11 +30,18 @@ function element(tagName, ...children) {
   return node;
 }
 
-function webView(pathname, commitment, paragraph = element("P", "£99 a year")) {
+// Q03 J01-7: prices are hidden only inside something commercial. The older journeys below model a page's price
+// line, so by default the paragraph sits in a [data-kw-commercial] section; pass commercial = false for anything else.
+function webView(pathname, commitment, paragraph = element("P", "£99 a year"), commercial = true) {
   const location = { pathname };
   const listeners = {};
   let changes;
   paragraph.toggleAttribute("data-kw-commitment", commitment);
+  if (commercial) {
+    const section = element("SECTION");
+    section.toggleAttribute("data-kw-commercial", true);
+    paragraph.parentElement = section;
+  }
   const text = paragraph.childNodes[0];
   const document = {
     body: paragraph, readyState: "complete",
@@ -183,5 +199,49 @@ test("only the plan box with a buy action disappears, including after hydration"
     assert.equal(view.hidden(), false);
     view.replaceLastChild(box, action);
     assert.equal(view.hidden(), true);
+  }
+});
+
+test("Q03 J01-7: a scam warning quoting a fake subscription price is never hidden", () => {
+  const warning = element("P", "Watch out for a fake £9.99 a month subscription renewal text.");
+  assert.equal(webView("/guides", false, warning, false).hidden(), false);
+  const split = element("P", "A fake ", element("STRONG", "£9.99"), " a month subscription");
+  assert.equal(webView("/check", false, split, false).hidden(), false);
+  // The same words inside a checker result or safety guidance block, with no commercial marker, stay visible.
+  const result = element("DIV", element("P", "This looks like a scam: a fake £9.99 a month subscription."));
+  assert.equal(webView("/check/result", false, result, false).hidden(), false);
+  assert.equal(result.childNodes[0].hasAttribute("data-kw-store-price"), false);
+});
+
+test("Q03 J01-7: prices inside commercial elements and known pricing components are still hidden", () => {
+  for (const marker of ["data-kw-commercial", "data-kw-buy", "data-buy", "data-offer", "data-member-box", "data-key-info"]) {
+    const line = element("P", "£9.99 a month");
+    const box = element("SECTION", line);
+    box.toggleAttribute(marker, true);
+    webView("/pricing", false, box, false);
+    assert.equal(line.hasAttribute("data-kw-store-price"), true, marker);
+  }
+  const line = element("P", "£79 a year");
+  const card = element("ARTICLE", line);
+  card.className = "price-card featured";
+  webView("/pricing", false, card, false);
+  assert.equal(line.hasAttribute("data-kw-store-price"), true, ".price-card");
+});
+
+test("Q03 J01-7: marking something commercial after load rechecks what is inside it", () => {
+  const line = element("P", "£9.99 a month");
+  const box = element("SECTION", line);
+  const view = webView("/pricing", false, box, false);
+  assert.equal(line.hasAttribute("data-kw-store-price"), false);
+  view.attribute(box, "data-kw-commercial", true);
+  assert.equal(line.hasAttribute("data-kw-store-price"), true);
+  view.attribute(box, "data-kw-commercial", false);
+  assert.equal(line.hasAttribute("data-kw-store-price"), false);
+});
+
+test("Q03 J01-7: the commercial selector covers the site's markers", async () => {
+  const { COMMERCIAL } = (await import("../www/store-guard.js")).default;
+  for (const part of ["[data-kw-commercial]", "[data-kw-buy]", "[data-buy]", "[data-offer]", ".price-card", "[data-member-box]", "[data-key-info]"]) {
+    assert.ok(COMMERCIAL.split(",").includes(part), part);
   }
 });
