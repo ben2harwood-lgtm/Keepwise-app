@@ -112,12 +112,13 @@ export function choicesFrom(state: QuestionsState): FirstPhoneChoices | null {
   });
 }
 
-function Option({ label, selected, onClick }: { label: string; selected: boolean; onClick: () => void }) {
+function Option({ label, selected, disabled, onClick }: { label: string; selected: boolean; disabled: boolean; onClick: () => void }) {
   return (
     <button
       type="button"
       className={`fp-option${selected ? " is-selected" : ""}`}
       aria-pressed={selected}
+      disabled={disabled}
       onClick={onClick}
     >
       {label}
@@ -125,10 +126,10 @@ function Option({ label, selected, onClick }: { label: string; selected: boolean
   );
 }
 
-function LoadAnswers({ onLoad }: { onLoad: (file: File) => void }) {
+function LoadAnswers({ onLoad, disabled }: { onLoad: (file: File) => void; disabled: boolean }) {
   const input = useRef<HTMLInputElement>(null);
   return <div className="fp-small-actions">
-    <button type="button" className="button button-secondary" onClick={() => input.current?.click()}>Load my answers</button>
+    <button type="button" className="button button-secondary" disabled={disabled} onClick={() => input.current?.click()}>Load my answers</button>
     <input ref={input} type="file" accept="application/json,.json" hidden aria-hidden="true" tabIndex={-1} onChange={(event) => {
       const file = event.target.files?.[0];
       event.target.value = "";
@@ -144,6 +145,7 @@ export function FirstPhoneQuestionsView({
   problem,
   tabNote,
   onLoad,
+  opening = false,
 }: {
   state: QuestionsState;
   onAction: (action: QuestionsAction) => void;
@@ -153,6 +155,8 @@ export function FirstPhoneQuestionsView({
   tabNote?: React.ReactNode;
   /** Opens the plan from a downloaded answers file. */
   onLoad?: (file: File) => void;
+  /** The plan is on its way, made from the answers as they are, so none can be changed. */
+  opening?: boolean;
 }) {
   const { step } = state;
   const choices = choicesFrom(state);
@@ -172,6 +176,7 @@ export function FirstPhoneQuestionsView({
               key={band}
               label={PLAN_AGE_LABELS[band]}
               selected={state.ageBand === band}
+              disabled={opening}
               onClick={() => onAction({ type: "age", value: band })}
             />
           ))}
@@ -185,6 +190,7 @@ export function FirstPhoneQuestionsView({
               key={phone}
               label={CHILD_PHONE_LABELS[phone]}
               selected={state.childPhone === phone}
+              disabled={opening}
               onClick={() => onAction({ type: "child", value: phone })}
             />
           ))}
@@ -198,6 +204,7 @@ export function FirstPhoneQuestionsView({
               key={phone}
               label={PARENT_PHONE_LABELS[phone]}
               selected={state.parentPhone === phone}
+              disabled={opening}
               onClick={() => onAction({ type: "parent", value: phone })}
             />
           ))}
@@ -211,10 +218,11 @@ export function FirstPhoneQuestionsView({
               key={id}
               label={APP_LABELS[id]}
               selected={state.apps.includes(id)}
+              disabled={opening}
               onClick={() => onAction({ type: "toggle-app", id })}
             />
           ))}
-          <Option label={NO_APPS_LABEL} selected={state.noApps} onClick={() => onAction({ type: "no-apps" })} />
+          <Option label={NO_APPS_LABEL} selected={state.noApps} disabled={opening} onClick={() => onAction({ type: "no-apps" })} />
         </div>
       )}
 
@@ -222,7 +230,7 @@ export function FirstPhoneQuestionsView({
         <button
           type="button"
           className="button button-secondary"
-          disabled={step === 0}
+          disabled={step === 0 || opening}
           onClick={() => onAction({ type: "back" })}
         >
           Back
@@ -231,7 +239,7 @@ export function FirstPhoneQuestionsView({
           <button
             type="button"
             className="button button-primary"
-            disabled={!choices}
+            disabled={!choices || opening}
             onClick={(event) => choices && onFinish(choices, event)}
           >
             See my plan
@@ -241,7 +249,7 @@ export function FirstPhoneQuestionsView({
       {problem && <p className="fp-problem" role="alert">{problem}</p>}
       <p className="fine">{DEVICE_ONLY_LINE}</p>
       {tabNote}
-      {step === 0 && onLoad && <LoadAnswers onLoad={onLoad} />}
+      {step === 0 && onLoad && <LoadAnswers onLoad={onLoad} disabled={opening} />}
     </div>
   );
 }
@@ -268,6 +276,8 @@ export function FirstPhoneQuestions({ tabNote, unreadFile }: { tabNote?: React.R
   const [state, dispatch] = useReducer(questionsReducer, initialQuestionsState);
   const router = useRouter();
   const [problem, setProblem] = useState<string | null>(null);
+  // From when the plan starts to open until this page goes. If the plan can't come, the browser leaves for its address.
+  const [opening, setOpening] = useState(false);
   const lastStep = useRef(0);
   // A timer, not the clock: a page clock held still (or set back) must never block answering.
   const settling = useRef(false);
@@ -296,7 +306,7 @@ export function FirstPhoneQuestions({ tabNote, unreadFile }: { tabNote?: React.R
       loading.current++;
       filled.current = false;
       started.current = null;
-      flushSync(() => { dispatch({ type: "forget" }); setProblem(null); });
+      flushSync(() => { dispatch({ type: "forget" }); setProblem(null); setOpening(false); });
     });
     return () => { stop?.(); loading.current++; };
   }, []);
@@ -346,6 +356,7 @@ export function FirstPhoneQuestions({ tabNote, unreadFile }: { tabNote?: React.R
       return;
     }
     setProblem(null);
+    setOpening(true);
     router.push("/plan");
   }
 
@@ -366,5 +377,5 @@ export function FirstPhoneQuestions({ tabNote, unreadFile }: { tabNote?: React.R
   // changes). A separate press, however soon, opens the plan.
   return <FirstPhoneQuestionsView state={state} onAction={act}
     onFinish={(choices, press) => { if (!(settling.current && (press?.detail ?? 1) > 1)) void finish(choices); }} problem={problem}
-    tabNote={tabNote} onLoad={KEEP_ANSWERS ? undefined : (file) => { void load(file); }} />;
+    opening={opening} tabNote={tabNote} onLoad={KEEP_ANSWERS ? undefined : (file) => { void load(file); }} />;
 }

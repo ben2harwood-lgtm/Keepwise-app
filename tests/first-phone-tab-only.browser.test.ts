@@ -26,7 +26,7 @@ const app = `
   const h = React.createElement;
   const root = createRoot(document.getElementById("root"));
   const draw = (path) => ({ "/plan": () => h(FirstPhonePlan, { facts: publicFacts, isMember: false, sales: false }), "/start": () => h(FirstPhoneQuestions) })[path]?.();
-  window.go = (to) => { history.pushState(null, "", to); root.render(h("div", { key: to }, draw(to))); };
+  window.go = async (to) => { await window.slow; history.pushState(null, "", to); root.render(h("div", { key: to }, draw(to))); };
   root.render(draw(location.pathname));
 `;
 const site = "http://127.0.0.1:9";
@@ -147,6 +147,26 @@ describe.skipIf(!existsSync(chrome))("a free plan that lasts only for its tab", 
     expect(await page.locator(".fp-progress").textContent()).toContain("Question 2");
     await page.getByRole("button", { name: "Back", exact: true }).click();
     expect(await page.getByRole("button", { name: "11 to 12", exact: true }).getAttribute("aria-pressed")).toBe("true");
+  });
+
+  it("takes no more answers while a loaded file's plan is opening (roll-38 Q02 J01-5)", async () => {
+    const wanted = await (await fromFile(B)).locator(".fp-summary").textContent();
+    const page = await open("/start");
+    await page.evaluate(() => { let arrive; Object.assign(window, { slow: new Promise((resolve) => { arrive = resolve; }) }); Object.assign(window, { arrive }); });
+    await load(page, serialiseChoices(B));
+    await page.locator(".is-selected").waitFor();
+    expect(await page.locator("button:not([disabled])").count()).toBe(0);
+    await page.getByRole("button", { name: "11 to 12", exact: true }).click({ force: true }).catch(() => undefined);
+    expect(await page.locator(".fp-progress").textContent()).toContain("Question 1");
+    await page.evaluate(() => (window as unknown as { arrive: () => void }).arrive());
+    await plan(page).waitFor();
+    expect(await page.locator(".fp-summary").textContent()).toBe(wanted);
+    // Change my answers: the questions answer again. A file that won't load leaves them open too.
+    await page.evaluate(() => { Object.assign(window, { slow: undefined }); (window as unknown as { go: (to: string) => void }).go("/start"); });
+    await load(page, "not answers");
+    await page.getByText("Nothing was loaded.").waitFor();
+    await page.getByRole("button", { name: "11 to 12", exact: true }).click();
+    await page.getByText("Question 2").waitFor();
   });
 
   /**
