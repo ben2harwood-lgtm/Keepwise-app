@@ -52,7 +52,7 @@ describe("whether anything may be offered", () => {
     ["live buying is still shut in code", "keepwise.uk", "off", false],
     ["it is a test build", "localhost:3000", "", true],
   ])("when %s", async (_, host, setting, open) => {
-    request.host = host; vi.stubEnv("KEEPWISE_HOLDING", setting); vi.stubEnv("APP_URL", host === "keepwise.test" ? "https://keepwise.test" : "");
+    request.host = host; vi.stubEnv("KEEPWISE_HOLDING", setting); vi.stubEnv("APP_URL", host === "localhost:3000" ? "" : `https://${host}`);
     expect(await salesOpen()).toBe(open);
   });
   it("stays closed for a request with no host on the live Worker", async () => {

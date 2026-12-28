@@ -20,8 +20,8 @@ export function siteOpened(value: string | undefined = process.env.KEEPWISE_HOLD
   return isPreviewSite() || (opening(value) && !salesTooEarly(host) && !notReady(host));
 }
 const isLive = (host: string) => host === LIVE_HOST || host.endsWith(`.${LIVE_HOST}`);
-/** Either address may be the real one. When the Worker's own is missing or can't be read, it is taken to be. */
-const maybeLive = (host?: string | null) => isLive(siteHost(host)) || isLive(configuredHost()) || configuredHost() === "";
+/** Either address may be the real one: the one asked for, which Cloudflare always sends, or the one this Worker is set up for. */
+const maybeLive = (host?: string | null) => isLive(siteHost(host)) || isLive(configuredHost());
 /**
  * The sales release (r1) can't open keepwise.uk while live buying is still shut in code: every page would offer a
  * membership nobody can buy. The quiet opening stays up instead. Open the free site with r0 or r0m.

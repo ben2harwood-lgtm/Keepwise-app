@@ -621,10 +621,12 @@ describe("what the notice says about complaints and messages", () => {
     expect(privacy).toContain("Cloudflare runs this website for us. It receives details such as your internet address");
     expect(privacy).toContain("Cloudflare’s standard agreement covers transfers from the UK.");
     expect(privacy).toContain("Zoho runs our inbox for us. It may handle your message outside the UK.");
+    expect(privacy).toContain("We can see security events and visit reports for up to 31 days.");
+    expect(privacy).toContain("It keeps delivery records for six months from delivery.");
     expect(privacy).toContain("Cloudflare handles information for us, as described above. So does Zoho, if you email us.");
     expect(privacy).toContain("It may keep records of this and may use computers outside the UK.");
     // Nothing that only our own checks can show.
-    expect(privacy).not.toMatch(/not yet confirmed|up to \d+ days|in the EU\. Zoho|under written agreements/);
+    expect(privacy).not.toMatch(/not yet confirmed|in the EU\. Zoho|under written agreements/);
   });
 
   it("offers no email route anywhere when the inbox isn't open", async () => {
