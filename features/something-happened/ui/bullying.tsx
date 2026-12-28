@@ -39,8 +39,8 @@ function Listen({ record, change }: BullyingPart) {
   </>;
 }
 
-const police = <>
-  <Police><P className={styles.lead}>{SHARED.police101} {SHARED.noEvidence}</P></Police>
+const police = (ni = true) => <>
+  <Police ni={ni}><P className={styles.lead}>{SHARED.police101} {SHARED.noEvidence}</P></Police>
   <P>{SHARED.policeShort}</P>
 </>;
 const meeting = <P className={styles.lead}>{SHARED.meeting}</P>;
@@ -49,19 +49,20 @@ function Crime(part: BullyingPart) {
   const { record, change } = part;
   return <>
     {meeting}
+    <P>{SHARED.ni101}</P>
     <P>{BULLYING.crime}</P>
     <ul className={styles.list}>{CRIMES.map((crime) => <li key={crime}>{crime}</li>)}</ul>
     <P>{SHARED.notSure}</P>
     <Choice legend="Is any of this happening?" options={YES_NO} words={CRIME_WORDS} value={record.crime} onChange={(crime) => change({ crime })} />
     {record.crime === "yes" && <>
-      {police}
+      {police(false)}
       <DontPay line={BULLYING_HELP.BLACKMAIL.ask} />
       <Earlier calls={record.earlierPolice} onSame={!record.contacts.police && (() => change({
         contacts: { ...record.contacts, police: record.earlierPolice.at(-1)! }, earlierPolice: record.earlierPolice.slice(0, -1),
       }))} />
       {record.contacts.police && <Choice legend="Does your last police call cover everything that’s happening now?" options={YES_NO} words={KNOWN_WORDS} value={record.covered}
         onChange={(covered) => change({ covered })} />}
-      <ContactForm key={`police-${record.earlierPolice.length}`} id="police" words={CONTACT_WORDS.police} part={part} />
+      <ContactForm key={`police-${record.earlierPolice.length}`} draft={`police-${record.earlierPolice.length}`} id="police" words={CONTACT_WORDS.police} part={part} />
     </>}
     {record.crime === "no" && <P>{SHARED.notCrime} {BULLYING.writeFirst}</P>}
     <P className={styles.warning}>{SHARED.adult} {SHARED.police999} {SHARED.police101}</P>
@@ -74,6 +75,7 @@ function Keep({ record, change }: BullyingPart) {
   return <>
     <P className={styles.warning}><strong>{SHARED.warning}</strong> {SHARED.alreadyHave}</P>
     <P>{SHARED.dontShow}</P>
+    <P>{SHARED.ni101}</P>
     <P>{BULLYING.comingBack}</P>
     <P>{BULLYING.first}</P>
     <P>{BULLYING.noRetell}</P>
@@ -103,7 +105,7 @@ function School(part: BullyingPart) {
   return <>
     <Choice legend="Is anyone from your child’s school involved?" options={YES_NO} words={SCHOOL_WORDS} value={record.school}
       onChange={(school) => change({ school })} />
-    {record.school === "no" && <P>{BULLYING.notSchool}</P>}
+    {record.school === "no" && <><P>{SHARED.ni101}</P><P>{BULLYING.notSchool}</P></>}
     {/* Also asked for a complaint already made, because who comes next depends on it. */}
     {(record.school === "yes" || contacts.complaint) && <Choice legend="Where is the school?" options={FOUR_NATIONS} words={FOUR_NATION_WORDS} value={nation} onChange={(next) => change({ nation: next })} />}
     {record.school === "yes" && <>
@@ -124,6 +126,7 @@ function School(part: BullyingPart) {
       onChange={(next) => change({ stopped: next === "none" ? null : next })} />}
     {(contacts.complaint || (record.school === "yes" && again)) && <>
       <h4>If it hasn’t stopped</h4>
+      <P className={styles.warning}>{BULLYING.involved}</P>
       {nation ? <P>{COMPLAIN[nation]}</P> : <P>Choose where the school is to see what you can do.</P>}
       <P>{BULLYING.private}</P>
       <ContactForm id="complaint" words={CONTACT_WORDS.complaint} reference={false} min={contacts.school?.on} max={contacts.further?.on} part={part} />
@@ -184,11 +187,11 @@ function rows(record: BullyingRecord, today: string): Row[] {
 }
 
 export const bullying: Plan<BullyingRecord, BullyingStep, BullyingNextId> = {
-  problem: "bullying", parse: parseBullying, empty: emptyBullying, changed: changedBullying, first: <Hurting />,
+  problem: "bullying", parse: parseBullying, empty: emptyBullying, changed: changedBullying, first: <>{meeting}<Hurting /></>,
   notThis: <><Threats /> {BULLYING.sexual} {BULLYING.grooming} <a href="/emergency#grooming">{BULLYING.help}</a></>,
   begin: (startedOn) => ({ startedOn }),
   steps: BULLYING_STEPS, stepWords: BULLYING_STEP_WORDS, done: bullyingDone, answered: bullyingAnswered, next: nextBullying, nextWords: BULLYING_NEXT,
-  actions: { crime: meeting, police: <>{meeting}{police}</>, "police-again": <>{meeting}{police}</> },
+  actions: { crime: meeting, police: <>{meeting}{police()}</>, "police-again": <>{meeting}{police()}</> },
   bodies: { listen: Listen, crime: Crime, keep: Keep, app: App, school: School, after: After },
   contactSteps: { police: "crime", school: "school", complaint: "school", further: "school" },
   rows, sources: BULLYING_SOURCES,

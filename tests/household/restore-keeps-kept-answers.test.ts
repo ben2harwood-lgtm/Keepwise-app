@@ -1,7 +1,4 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-
-// The full version, for when keeping answers is switched on.
-vi.mock("../../lib/first-phone/keep-switch", () => ({ KEEP_ANSWERS: true }));
 import { STORAGE_KEY } from "../../lib/first-phone/choices";
 import { PROGRESS_KEY } from "../../lib/first-phone/progress";
 import { getMemberSchema } from "../../lib/member/content";
@@ -69,7 +66,7 @@ describe("Restoring a household copy keeps first-phone answers kept on this devi
     member.restoreBackup(file, schema);
     expect(answers.readAnswers()).toEqual(other);
     expect(answers.answersKept()).toBe(false);
-    expect(JSON.parse(data.get(PROGRESS_KEY)!)).toEqual(file.progress);
+    expect(JSON.parse(data.get(PROGRESS_KEY)!)).toEqual({ ...file.progress, made: expect.stringMatching(/^[0-9a-f]{16}$/) });
   });
 
   it("Clear everything still removes them", async () => {

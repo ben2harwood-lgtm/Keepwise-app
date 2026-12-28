@@ -1,11 +1,11 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { answersNow, changeAnswers, markShown, setTabAnswers } from "../lib/first-phone/browser";
-import { KEEP_ANSWERS } from "../lib/first-phone/keep-switch";
+import { answersNow, changeAnswers, clearedSince, markShown, setTabAnswers } from "../lib/first-phone/browser";
 import { inTurn } from "../lib/first-phone/lock";
-import { onStoredChange } from "../lib/first-phone/stored-change";
+import { onLeaving, onStoredChange } from "../lib/first-phone/stored-change";
 import React, { useEffect, useReducer, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { OFFLINE_QUESTIONS } from "./OfflineNote";
 import {
   AGE_BANDS,
@@ -111,12 +111,13 @@ export function choicesFrom(state: QuestionsState): FirstPhoneChoices | null {
   });
 }
 
-function Option({ label, selected, onClick }: { label: string; selected: boolean; onClick: () => void }) {
+function Option({ label, selected, disabled, onClick }: { label: string; selected: boolean; disabled: boolean; onClick: () => void }) {
   return (
     <button
       type="button"
       className={`fp-option${selected ? " is-selected" : ""}`}
       aria-pressed={selected}
+      disabled={disabled}
       onClick={onClick}
     >
       {label}
@@ -124,10 +125,10 @@ function Option({ label, selected, onClick }: { label: string; selected: boolean
   );
 }
 
-function LoadAnswers({ onLoad }: { onLoad: (file: File) => void }) {
+function LoadAnswers({ onLoad, disabled }: { onLoad: (file: File) => void; disabled: boolean }) {
   const input = useRef<HTMLInputElement>(null);
   return <div className="fp-small-actions">
-    <button type="button" className="button button-secondary" onClick={() => input.current?.click()}>Load my answers</button>
+    <button type="button" className="button button-secondary" disabled={disabled} onClick={() => input.current?.click()}>Load my answers</button>
     <input ref={input} type="file" accept="application/json,.json" hidden aria-hidden="true" tabIndex={-1} onChange={(event) => {
       const file = event.target.files?.[0];
       event.target.value = "";
@@ -143,6 +144,7 @@ export function FirstPhoneQuestionsView({
   problem,
   tabNote,
   onLoad,
+  opening = false,
 }: {
   state: QuestionsState;
   onAction: (action: QuestionsAction) => void;
@@ -152,6 +154,8 @@ export function FirstPhoneQuestionsView({
   tabNote?: React.ReactNode;
   /** Opens the plan from a downloaded answers file. */
   onLoad?: (file: File) => void;
+  /** The plan is on its way, made from the answers as they are, so none can be changed. */
+  opening?: boolean;
 }) {
   const { step } = state;
   const choices = choicesFrom(state);
@@ -171,6 +175,7 @@ export function FirstPhoneQuestionsView({
               key={band}
               label={PLAN_AGE_LABELS[band]}
               selected={state.ageBand === band}
+              disabled={opening}
               onClick={() => onAction({ type: "age", value: band })}
             />
           ))}
@@ -184,6 +189,7 @@ export function FirstPhoneQuestionsView({
               key={phone}
               label={CHILD_PHONE_LABELS[phone]}
               selected={state.childPhone === phone}
+              disabled={opening}
               onClick={() => onAction({ type: "child", value: phone })}
             />
           ))}
@@ -197,6 +203,7 @@ export function FirstPhoneQuestionsView({
               key={phone}
               label={PARENT_PHONE_LABELS[phone]}
               selected={state.parentPhone === phone}
+              disabled={opening}
               onClick={() => onAction({ type: "parent", value: phone })}
             />
           ))}
@@ -210,10 +217,11 @@ export function FirstPhoneQuestionsView({
               key={id}
               label={APP_LABELS[id]}
               selected={state.apps.includes(id)}
+              disabled={opening}
               onClick={() => onAction({ type: "toggle-app", id })}
             />
           ))}
-          <Option label={NO_APPS_LABEL} selected={state.noApps} onClick={() => onAction({ type: "no-apps" })} />
+          <Option label={NO_APPS_LABEL} selected={state.noApps} disabled={opening} onClick={() => onAction({ type: "no-apps" })} />
         </div>
       )}
 
@@ -221,7 +229,7 @@ export function FirstPhoneQuestionsView({
         <button
           type="button"
           className="button button-secondary"
-          disabled={step === 0}
+          disabled={step === 0 || opening}
           onClick={() => onAction({ type: "back" })}
         >
           Back
@@ -230,7 +238,7 @@ export function FirstPhoneQuestionsView({
           <button
             type="button"
             className="button button-primary"
-            disabled={!choices}
+            disabled={!choices || opening}
             onClick={(event) => choices && onFinish(choices, event)}
           >
             See my plan
@@ -240,12 +248,19 @@ export function FirstPhoneQuestionsView({
       {problem && <p className="fp-problem" role="alert">{problem}</p>}
       <p className="fine">{DEVICE_ONLY_LINE}</p>
       {tabNote}
-      {step === 0 && onLoad && <LoadAnswers onLoad={onLoad} />}
+      {step === 0 && onLoad && <LoadAnswers onLoad={onLoad} disabled={opening} />}
     </div>
   );
 }
 
 export const BAD_FILE_MESSAGE = "That file is not a first-phone answers file. Nothing was loaded.";
+/** The browser couldn't read the file, so nothing is known about what is in it. The page gives its own words once approved. */
+export const UNREAD_FILE_MESSAGE = "Nothing was loaded.";
+/** The answers in a file the parent chose, or why there are none. */
+export async function answersInFile(file: File): Promise<FirstPhoneChoices | "not-answers" | "unread"> {
+  if (file.size > MAX_ANSWERS_FILE_CHARS) return "not-answers";
+  try { return parseAnswersFile(await file.text()) ?? "not-answers"; } catch { return "unread"; }
+}
 export const STORAGE_PROBLEM =
   "This browser could not change saved answers. Check the site data in your browser settings.";
 
@@ -256,15 +271,24 @@ export const STORAGE_PROBLEM =
 export const SETTLE_MS = 500;
 const MOVES: ReadonlySet<QuestionsAction["type"]> = new Set(["age", "child", "parent", "back"]);
 
-export function FirstPhoneQuestions({ tabNote }: { tabNote?: React.ReactNode } = {}) {
+export function FirstPhoneQuestions({ tabNote, unreadFile, cleared }: {
+  tabNote?: React.ReactNode;
+  unreadFile?: string | null;
+  /** Said when "See my plan" was pressed on answers that another tab has cleared. Null until approved. */
+  cleared?: string | null;
+} = {}) {
   const [state, dispatch] = useReducer(questionsReducer, initialQuestionsState);
   const router = useRouter();
   const [problem, setProblem] = useState<string | null>(null);
+  // From when the plan starts to open until this page goes. If the plan can't come, the browser leaves for its address.
+  const [opening, setOpening] = useState(false);
   const lastStep = useRef(0);
   // A timer, not the clock: a page clock held still (or set back) must never block answering.
   const settling = useRef(false);
   function act(action: QuestionsAction) {
     if (settling.current) return;
+    // Answering by hand replaces a file that is still being read.
+    loading.current++;
     if (MOVES.has(action.type)) {
       settling.current = true;
       window.setTimeout(() => { settling.current = false; }, SETTLE_MS);
@@ -277,22 +301,49 @@ export function FirstPhoneQuestions({ tabNote }: { tabNote?: React.ReactNode } =
   const started = useRef<string | null>(null);
   // Whether these questions were filled in from answers this browser held.
   const filled = useRef(false);
+  // The newest file chosen. An older one, or one still being read when the parent goes on without it, is dropped.
+  const loading = useRef(0);
+  // Set while this page is put aside by the browser: its answers have gone, and it starts again when it comes back.
+  const left = useRef(false);
 
-  // Start from the answers already kept on this device, if there are any.
-  useEffect(() => {
+  function forget() {
+    loading.current++;
+    filled.current = false;
+    started.current = null;
+    dispatch({ type: "forget" });
+    setProblem(null);
+    setOpening(false);
+  }
+
+  /** Starts from the answers already kept on this device, if there are any. */
+  function fill() {
     // Storage that can't be read does not prevent making a temporary plan.
     const now = answersNow();
     started.current = now.started;
     filled.current = now.choices !== null;
     if (now.choices) dispatch({ type: "restore", choices: now.choices });
     if (now.started !== null) markShown(now.started);
-    // Cleared since, in another tab or while this page was in the browser's history: they go from here too.
+  }
+
+  useEffect(() => {
+    // A page brought back by Back or Forward starts afresh, as after a reload. Drawn at once, because the browser may set
+    // the page aside straight after this (Astra roll-29 Q03 J01-2).
+    const stop = onLeaving(() => { left.current = true; flushSync(forget); });
+    return () => { stop(); loading.current++; };
+  }, []);
+
+  useEffect(() => {
+    fill();
     return onStoredChange(() => {
+      if (left.current) {
+        left.current = false;
+        return fill();
+      }
+      // Cleared since in another tab, even if other answers were saved after that: they go from here too.
       const { choices, problem } = answersNow();
-      if (!filled.current || choices || problem) return;
-      filled.current = false;
-      started.current = null;
-      dispatch({ type: "forget" });
+      if (!filled.current || (!clearedSince(started.current) && (choices || problem))) return;
+      forget();
+      fill();
     }, [STORAGE_KEY]);
   }, []);
 
@@ -304,10 +355,19 @@ export function FirstPhoneQuestions({ tabNote }: { tabNote?: React.ReactNode } =
   }, [state.step]);
 
   async function finish(choices: FirstPhoneChoices) {
+    loading.current++;
+    // What these answers were made from, as it was when the parent pressed.
+    const from = started.current;
     try {
-      await inTurn((alone) => changeAnswers(choices, started.current, alone));
+      const saved = await inTurn((alone) => changeAnswers(choices, from, alone));
+      if (saved === "gone") {
+        forget();
+        fill();
+        setProblem(cleared ?? null);
+        return;
+      }
       // Pressed again, after being offline or going back, these are the answers it began from.
-      started.current = answersNow().started;
+      started.current = saved.started;
       filled.current = true;
     } catch {
       // The answers are still available in memory when storage is blocked.
@@ -322,14 +382,21 @@ export function FirstPhoneQuestions({ tabNote }: { tabNote?: React.ReactNode } =
       return;
     }
     setProblem(null);
+    setOpening(true);
     router.push("/plan");
   }
 
   async function load(file: File) {
-    const text = file.size > MAX_ANSWERS_FILE_CHARS ? "" : await file.text().catch(() => "");
-    const loaded = parseAnswersFile(text);
-    if (!loaded) return setProblem(BAD_FILE_MESSAGE);
-    setTabAnswers(loaded);
+    const mine = ++loading.current;
+    const loaded = await answersInFile(file);
+    if (mine !== loading.current) return;
+    if (loaded === "unread") return setProblem(unreadFile || UNREAD_FILE_MESSAGE);
+    if (loaded === "not-answers") return setProblem(BAD_FILE_MESSAGE);
+    // Something saved here can't be read. The file's answers still open in this tab, and the plan page says so.
+    try { setTabAnswers(loaded); } catch { /* Held in this tab all the same. */ }
+    // The questions show the same answers, in case the plan can't open yet.
+    filled.current = true;
+    dispatch({ type: "restore", choices: loaded });
     openPlan();
   }
 
@@ -337,5 +404,5 @@ export function FirstPhoneQuestions({ tabNote }: { tabNote?: React.ReactNode } =
   // changes). A separate press, however soon, opens the plan.
   return <FirstPhoneQuestionsView state={state} onAction={act}
     onFinish={(choices, press) => { if (!(settling.current && (press?.detail ?? 1) > 1)) void finish(choices); }} problem={problem}
-    tabNote={tabNote} onLoad={KEEP_ANSWERS ? undefined : (file) => { void load(file); }} />;
+    opening={opening} tabNote={tabNote} onLoad={(file) => { void load(file); }} />;
 }

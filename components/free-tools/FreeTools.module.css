@@ -499,6 +499,27 @@ textarea.input {
     padding: 8mm;
     font-size: 11pt;
   }
+  /* The corrected fridge card carries the shared 999, reporting and Northern Ireland lines: slightly tighter type keeps it
+     on one A4 page at actual size with every box filled (tests/free-tools/code-word-print-fit.mjs; Astra Q18). */
+  .fridgeCard.fridgeFixed {
+    padding: 6mm;
+    font-size: 10pt;
+    line-height: 1.3;
+  }
+  .fridgeFixed p,
+  .fridgeFixed ol {
+    margin: 0 0 1.6mm;
+  }
+  /* No empty space after it, so a full card never spills a blank second sheet. */
+  .printCard.fridgeFixed {
+    margin-bottom: 0;
+  }
+  .stack:has(.fridgeFixed),
+  .panel:has(.fridgeFixed),
+  .panelBody:has(.fridgeFixed) {
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+  }
   /* Both versions of the wallet card: tighter type and two columns of numbers keep it within 85.6 x 54 mm. */
   .walletCard.walletFixed {
     padding: 2.5mm;
@@ -530,6 +551,11 @@ textarea.input {
     box-sizing: border-box;
     height: 54mm;
     padding: 2.5mm;
+  }
+  /* Slightly closer lines on the folded card, so the shared 999 line for someone coming to collect fits at 7.5pt (Astra Q18). */
+  .walletFold p,
+  .walletFold h3 {
+    margin-bottom: 0.35mm;
   }
   .walletFold .walletFace + .walletFace {
     border-top: 1px dashed #000;
@@ -597,6 +623,13 @@ textarea.input {
   .firstHour .stack {
     display: block;
     padding: 0;
+  }
+
+  .firstHour .hero p {
+    max-width: none;
+    margin: 3pt 0 0;
+    font: 10.5pt/1.17 Arial, sans-serif;
+    letter-spacing: normal;
   }
 
   .firstHour .title {

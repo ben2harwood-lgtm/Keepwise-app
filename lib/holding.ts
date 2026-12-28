@@ -11,23 +11,31 @@ import { isPreviewSite } from "./preview";
  * members' pages still check the sign-in themselves. While it is on nobody can start or restart a charge.
  */
 export function holdingOn(host: string | null | undefined, value: string | undefined = process.env.KEEPWISE_HOLDING): boolean {
-  if (siteOpened(value)) return false;
-  return value?.trim() === "1" || (siteHost(host) || configuredHost()) === LIVE_HOST;
+  if (siteOpened(value, host)) return false;
+  return value?.trim() === "1" || (siteHost(host) || configuredHost()) === LIVE_HOST || (opening(value) && notReady(host));
 }
-/** Opened for everyone, whatever address is asked for. */
-export function siteOpened(value: string | undefined = process.env.KEEPWISE_HOLDING): boolean {
-  return isPreviewSite() || (value?.trim().toLowerCase() === "off" && !salesTooEarly() && !correctionsWait());
+const opening = (value: string | undefined) => value?.trim().toLowerCase() === "off";
+/** Opened for everyone. Give the address asked for where there is a request, so a wrong or missing APP_URL can't open the real one. */
+export function siteOpened(value: string | undefined = process.env.KEEPWISE_HOLDING, host?: string | null): boolean {
+  return isPreviewSite() || (opening(value) && !salesTooEarly(host) && !notReady(host));
 }
+const isLive = (host: string) => host === LIVE_HOST || host.endsWith(`.${LIVE_HOST}`);
+/** Either address may be the real one: the one asked for, which Cloudflare always sends, or the one this Worker is set up for. */
+const maybeLive = (host?: string | null) => isLive(siteHost(host)) || isLive(configuredHost());
 /**
  * The sales release (r1) can't open keepwise.uk while live buying is still shut in code: every page would offer a
  * membership nobody can buy. The quiet opening stays up instead. Open the free site with r0 or r0m.
  */
-function salesTooEarly(): boolean {
-  return process.env.KEEPWISE_RELEASE?.trim().toLowerCase() === "r1" && !SUBSCRIPTION_BILLING_READY && configuredHost() === LIVE_HOST;
+function salesTooEarly(host?: string | null): boolean {
+  return process.env.KEEPWISE_RELEASE?.trim().toLowerCase() === "r1" && !SUBSCRIPTION_BILLING_READY && maybeLive(host);
 }
-/** keepwise.uk can't open while a page would still show words whose correction is switched off (lib/opening-holds.ts). */
-function correctionsWait(): boolean {
-  return configuredHost() === LIVE_HOST && correctionsHeld().length > 0;
+/**
+ * Everything opens together, once. keepwise.uk can't open while a correction is switched off (lib/opening-holds.ts), nor
+ * from a build that didn't pass every launch check (scripts/release-ready.mjs; next.config.mjs writes KEEPWISE_READY into
+ * the build, so no Worker setting can turn it on). A build made for keepwise.uk fails without those checks, so this is the second lock.
+ */
+function notReady(host?: string | null): boolean {
+  return maybeLive(host) && (process.env.KEEPWISE_READY !== "1" || correctionsHeld().length > 0);
 }
 /** A request that arrives without its host is judged by the address this Worker is set up for, so it stays closed too. */
 export function configuredHost(): string {
@@ -78,6 +86,8 @@ export type HoldingAnswer = "page" | "closed" | null;
 /** "page": show the holding page. "closed": a buying route, shut to everyone. null: carry on as usual. */
 export function holdingAnswer(pathname: string, known: boolean, host: string | null): HoldingAnswer {
   if (!holdingOn(host)) return null;
+  // Invited families and the apps too: nobody sees the code word's old words.
+  if (codeWordWaits(pathname.replace(/\/+$/, "") || "/")) return "page";
   if (known || openWhileHolding(pathname)) return isSalesPath(pathname) ? "closed" : null;
   return "page";
 }

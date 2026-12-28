@@ -212,11 +212,20 @@ export interface GuideStep {
  * isn't between two letters or digits. Every visible character otherwise stays, so a dropped "not", a dropped
  * condition or a changed handle no longer matches (Astra Q22, J01-6).
  */
+/**
+ * Emphasis taken out only where CommonMark certainly renders it (Astra roll-25 Q01, J01-1): the opening marker
+ * follows the start, a space or an opening quote or bracket and comes before a character that isn't a space or *,
+ * and the closing marker comes after such a character and before the end, a space or closing punctuation. Anything
+ * else, such as the literal asterisks in 12*#*34, is left in, and a * left in means the step can't be matched.
+ */
+const BOLD = /(^|[\s(\[“‘"'])\*\*([^\s*][^*\n]*?(?<=[^\s*]))\*\*(?=$|[\s.,;:!?)\]’'"”])/gu;
+const ITALIC = /(^|[\s(\[“‘"'])\*([^\s*][^*\n]*?(?<=[^\s*]))\*(?=$|[\s.,;:!?)\]’'"”])/gu;
+
 export function stepText(text: string): string | null {
   const shown = text
     .replace(/\[([^\[\]\n]+)\]\((https:\/\/[^\s()<>]+)\)/g, "$1")
-    .replace(/\*\*(?=\S)([^*\n]+?)(?<=\S)\*\*/g, "$1")
-    .replace(/\*(?=\S)([^*\n]+?)(?<=\S)\*/g, "$1");
+    .replace(BOLD, "$1$2")
+    .replace(ITALIC, "$1$2");
   if (/[\[\]\\`~<>*]|&[#a-zA-Z0-9]+;/.test(shown)) return null;
   if (/(?:^|[^\p{L}\p{N}])_|_(?:$|[^\p{L}\p{N}])/u.test(shown)) return null;
   return shown
@@ -228,7 +237,8 @@ export function stepText(text: string): string | null {
 
 const HEADING = /^ {0,3}(#{1,6})[ \t]+(.*?)(?:[ \t]+#+)?[ \t]*$/;
 const NUMBERED = /^(\d{1,9})[.)](?:[ \t]+(.*))?$/;
-const ITEM = /^([ \t]*)(\d{1,9})[.)](?:[ \t]+(.*))?$/;
+/** A numbered item: its indent, number, marker, the spaces after the marker and its words. */
+const ITEM = /^([ \t]*)(\d{1,9})([.)])(?:([ \t]+)(.*))?$/;
 const BULLET = /^[ \t]{0,3}[-*+][ \t]/;
 const FENCE = /^[ \t]{0,3}(```|~~~)/;
 
@@ -255,7 +265,9 @@ export function guideSteps(body: string): GuideStep[] | null {
   const intro = { number: "—", lines: [] as string[] };
   let section: { number: string; lines: string[] } | null = intro;
   steps.push(intro);
-  let item: { number: string; indent: number; lines: string[] } | null = null;
+  // `content` is the column where the item's words start (indent, marker and the spaces after it). A line belongs to
+  // the item only when it is indented at least that far (Astra roll-25 Q01, J01-2, after CommonMark's list items).
+  let item: { number: string; content: number; lines: string[] } | null = null;
   let blank = false;
   let fence: string | null = null;
 
@@ -270,7 +282,7 @@ export function guideSteps(body: string): GuideStep[] | null {
     if (fenced) {
       fence = fenced[1];
       section?.lines.push(line);
-      if (item && (blank && !/^[ \t]/.test(line))) item = null;
+      if (item && (/^[ \t]*/.exec(line)![0].length < item.content)) item = null;
       item?.lines.push(line);
       blank = false;
       continue;
@@ -292,18 +304,22 @@ export function guideSteps(body: string): GuideStep[] | null {
       item?.lines.push(line);
       continue;
     }
-    const indented = /^[ \t]/.test(line);
+    const lead = /^[ \t]*/.exec(line)![0];
+    // A tab in the indent leaves the nesting uncertain, so the guide can't be matched (refuse rather than interpret).
+    if (lead.includes("\t")) return null;
     const numberedItem = ITEM.exec(line);
-    // A numbered item indented no deeper than the open one is the next step at its level, not part of it
-    // (Astra roll-20 Q02, J01-2). Tabs count as four spaces.
-    const indent = numberedItem ? numberedItem[1].replace(/\t/g, "    ").length : 0;
-    if (item && indented && !(numberedItem && indent <= item.indent)) {
-      item.lines.push(line); // Deeper indented lines, nested lists included, belong to the open step.
+    if (item && lead.length >= item.content) {
+      item.lines.push(line); // Indented to the item's words: nested lists included, it belongs to the open step.
     } else if (numberedItem) {
-      item = { number: numberedItem[2], indent, lines: [numberedItem[3] ?? ""] };
+      // Any numbered item not indented to the open item's words is a new step, at whatever indent (J01-1 roll-20 Q02,
+      // J01-2 roll-25 Q01). Five or more spaces after the marker would make code, not words: refuse.
+      const gap = numberedItem[4] ?? "";
+      if (gap.includes("\t") || gap.length > 4) return null;
+      const content = lead.length + numberedItem[2].length + 1 + (numberedItem[5] ? gap.length : 1);
+      item = { number: numberedItem[2], content, lines: [numberedItem[5] ?? ""] };
       steps.push(item);
     } else if (item && !blank && !BULLET.test(line)) {
-      item.lines.push(line); // A line straight after the item continues it.
+      item.lines.push(line); // A line straight after the item continues it (CommonMark's lazy continuation).
     } else {
       item = null;
     }
@@ -365,9 +381,11 @@ export function confirmedCheck(
     covered[at[0]]++;
   }
   if (!covered.every((n) => n === 1)) return undefined;
-  // Every source read is one of the guide's own source links, exactly as its frontmatter lists it.
-  const urls = new Set(links.map((l) => l.url).filter(Boolean));
-  if (!review.sources.every((url) => urls.has(url))) return undefined;
+  // Every source read is one of the guide's own source links, exactly as its frontmatter lists it, and one that carries
+  // the claimed day as its consultation date: an unrelated dated link can't vouch for another row (Astra roll-25 Q01,
+  // J01-4).
+  const consulted = new Set(links.filter((l) => l.url && l.consultedOn === claimed).map((l) => l.url));
+  if (!review.sources.every((url) => consulted.has(url))) return undefined;
   const dated = links.filter((l) => l.consultedOn);
   if (!dated.length || !dated.every((l) => l.consultedOn === claimed)) return undefined;
   return claimed;

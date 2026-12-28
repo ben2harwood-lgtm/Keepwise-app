@@ -106,12 +106,16 @@ export const PROVIDER_WORDS = {
 } as const;
 
 /** What Cloudflare publishes about its standard agreement, for the notice before we have checked our own account. */
-export const INTERIM_TRANSFER_WORDS = "Cloudflare may handle information in the EU, the United States and other countries. The UK recognises the EU’s data protection arrangements. Cloudflare’s standard agreement covers transfers from the UK. For the US it relies on the UK Extension to the EU-US Data Privacy Framework, and elsewhere on approved contract terms with the UK Addendum.";
+export const INTERIM_TRANSFER_WORDS = "Cloudflare may handle information in the EU, the United States and other countries. The UK recognises the EU’s data protection arrangements. Cloudflare’s standard agreement covers transfers from the UK. For US transfers it relies on the UK Extension to the EU-US Data Privacy Framework. Where UK adequacy rules don’t cover a transfer to Cloudflare, its agreement uses approved contract terms with the UK Addendum.";
 
 /** A check older than this counts as not done: companies change their terms, plans and regions. */
 export const RECHECK_DAYS = 365;
-/** A deletion run proves the job works only if it is this recent when the sign-in checks are dated. */
+/** A deletion run proves the job works only if it is this recent when the sign-in checks are dated, */
 export const RUN_DAYS = 7;
+/** and only until it is this old today. Then a new made-up account is needed (Astra Q15 J01-11). */
+export const RUN_RECHECK_DAYS = 90;
+/** The one sentence that proves it, word for word as in docs/launch/PROVIDER_RECORD.md, for the project that was checked. */
+export const runSentence = (project: string) => `On project ${project} the scheduled run removed the made-up account`;
 /** Which company a line of evidence must name. */
 const NAMES: Partial<Record<string, Provider>> = { cloudflareLogsOff: "cloudflare", cloudflareExtrasOff: "cloudflare", cloudflareRetentionTerms: "cloudflare",
   supportEmailRetention: "supportInbox", supportInboxWords: "supportInbox", signInEmailRoute: "emailSender", stripeWords: "stripe" };
@@ -136,10 +140,10 @@ function valid(record: PrivacyVerification, field: string): boolean {
   if (field.endsWith("Days")) return Number.isSafeInteger(value) && (value as number) > 0 && (FIXED_DAYS[field] ?? value) === value;
   if (/checkedOn$/i.test(field)) return typeof value === "string" && pastDay(value);
   if (typeof value !== "string" || blank(value) || UNFINISHED.test(value)) return false;
-  // A real run, on or shortly before the day the sign-in checks were dated.
+  // A real run, on or shortly before the day the sign-in checks were dated, and not long ago today.
   if (field === "accountRetentionRunOn") {
     const age = typeof value === "string" && pastDay(value) && record.accountsCheckedOn ? Date.parse(record.accountsCheckedOn) - Date.parse(value) : NaN;
-    return age >= 0 && age <= RUN_DAYS * 86_400_000;
+    return age >= 0 && age <= RUN_DAYS * 86_400_000 && Date.now() - Date.parse(value) <= RUN_RECHECK_DAYS * 86_400_000;
   }
   if (/checkedBy$/i.test(field)) return value.trim().length >= 3;
   if (field === "supportInboxAddress") return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
@@ -149,10 +153,9 @@ function valid(record: PrivacyVerification, field: string): boolean {
   // The notice says "in London", so the evidence has to. Automatic deletion that is switched off removes nobody.
   if (field === "transfers.databaseAndSignIn" && !/\bLondon\b/i.test(value)) return false;
   if (field === "accountRetention" && /\b(?:off|disabled|inactive|stopped|paused|dry[- ]?run|fail(?:s|ed|ing)?|no|not|never|absent|missing|without|n['’]t|(?:erased|removed|deleted|found) (?:no|none|nothing|zero|0))\b|n['’]t\b/i.test(value)) return false;
-  // It says the one thing that proves it, in these words (docs/launch/PROVIDER_RECORD.md).
-  if (field === "accountRetention" && !/\bscheduled run (?:removed|deleted|erased) the made-up account\b/i.test(value)) return false;
-  // It names the project that was checked, so a run on a test project never counts.
-  if (field === "accountRetention" && !(record.databaseProject && value.includes(record.databaseProject))) return false;
+  // It is the one sentence that proves it, naming the project that was checked, and nothing else: words before or after it,
+  // on the same line or another, could turn it into a hope or a test on a copy (Astra roll-44 Q05 J01-11).
+  if (field === "accountRetention" && !(record.databaseProject && value.trim().replace(/\.$/, "") === runSentence(record.databaseProject))) return false;
   return saysSomething(value) && (!company || value.toLowerCase().includes(COMPANY[company].toLowerCase()));
 }
 const partComplete = (record: PrivacyVerification, part: NoticeScope) => SCOPE_FIELDS[part].every(field => valid(record, field));

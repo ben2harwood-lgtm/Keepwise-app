@@ -12,7 +12,7 @@ export function amountPending(draft: string | null, saved: string): boolean {
   return draft !== null && (draft.trim() === "" || Number(draft) !== Number(saved));
 }
 function CurrencyChoice({ field, value, draft, onDraft, onChange }: { field: ToolField; value: string;
-  draft: string | null; onDraft: (draft: string | null) => void; onChange: (value: string) => Saving }) {
+  draft: string | null; onDraft: React.Dispatch<React.SetStateAction<string | null>>; onChange: (value: string) => Saving }) {
   const [error, setError] = useState("");
   const shown = draft ?? value;
   return <><input id={`tool-${field.key}`} style={memberInput} type="number" inputMode="decimal" min={field.min} max={field.max} step={field.step}
@@ -21,7 +21,8 @@ function CurrencyChoice({ field, value, draft, onDraft, onChange }: { field: Too
       if (!/^(0|[1-9]\d{0,4})(\.\d{1,2})?$/.test(shown) || !validField(field, Number(shown).toFixed(2))) {
         setError(`Choose an amount from ${field.min} to ${field.max}, with up to two decimal places.`); return;
       }
-      void afterSave(onChange(Number(shown).toFixed(2)), (saved) => { if (saved) onDraft(null); });
+      // An amount typed while this one was being saved stays in the box.
+      void afterSave(onChange(Number(shown).toFixed(2)), (saved) => { if (saved) onDraft((now) => now === draft ? null : now); });
       setError("");
     }}>Use this amount</button><p role="status">{error}</p></>;
 }

@@ -31,9 +31,11 @@ function Stop({ record, change }: SpendingPart) {
 }
 
 function Refund(part: SpendingPart) {
-  const { record, change, typing } = part;
+  const { record, change, typing, drafts } = part;
   const help = record.shop && SHOP_HELP[record.shop];
   const other = record.contacts.refund && record.askedShop && record.askedShop !== record.shop;
+  /** What is half-typed belongs to one company, and stays while the adult looks at someone else's plan. */
+  const draft = `refund-${record.shop}`;
   const [typed, setTyped] = useState(false);
   /** Chosen while a request to a different company is half-typed. */
   const [wanted, setWanted] = useState<SpendingRecord["shop"]>(null);
@@ -43,7 +45,7 @@ function Refund(part: SpendingPart) {
       onChange={(shop) => { if (typed && shop !== record.shop) setWanted(shop); else { setWanted(null); change({ shop }); } }} />
     {wanted && <div className={`${styles.warning} ${styles.ask}`} role="status">
       <P>{SPENDING.unfinished}</P>
-      <button type="button" className="button button-primary" onClick={() => { setWanted(null); change({ shop: wanted }); }}>{SPENDING.changeShop}</button>
+      <button type="button" className="button button-primary" onClick={() => { drafts.delete(draft); setWanted(null); change({ shop: wanted }); }}>{SPENDING.changeShop}</button>
       <button type="button" className="button button-secondary" onClick={() => setWanted(null)}>{SPENDING.keepShop}</button>
     </div>}
     {help && <>
@@ -59,7 +61,7 @@ function Refund(part: SpendingPart) {
         <P>{SPENDING.newClears}</P>
         <button type="button" className="button button-secondary" onClick={() => change(newRequest)}>{SPENDING.newRequest}</button>
       </>}
-      {!other && <ContactForm key={record.shop} id="refund" words={CONTACT_WORDS.refund} max={record.contacts.again?.on} part={{ ...part, typing: noted }} />}
+      {!other && <ContactForm key={record.shop} draft={draft} id="refund" words={CONTACT_WORDS.refund} max={record.contacts.again?.on} part={{ ...part, typing: noted }} />}
     </>}
   </>;
 }

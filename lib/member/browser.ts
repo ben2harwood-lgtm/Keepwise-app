@@ -6,7 +6,8 @@ import { HOUSEHOLD_LOCK, withHouseholdLock } from "../household/lock";
 import { belongsToAccount, sealBackup } from "../household/backup";
 import { answersToBackUp, restoreTemporaryAnswers, storedAnswers } from "../first-phone/browser";
 import { STORAGE_KEY } from "../first-phone/choices";
-import { PROGRESS_KEY, todayLocal } from "../first-phone/progress";
+import { KEEP_ANSWERS } from "../first-phone/keep-switch";
+import { PROGRESS_KEY, openRecord, sealRecord, todayLocal } from "../first-phone/progress";
 import type { Saving } from "./saving";
 import type { MemberSchema } from "./types";
 import { MEMBER_CHANGE_EVENT } from "./change-event";
@@ -44,7 +45,7 @@ function backupFor(member: MemberState, schema: MemberSchema): MemberBackup {
   if (storedProgress !== null && storedProgress.length > MAX_MEMBER_FILE_CHARS) throw new Error("Invalid saved choices");
   const backup = parseBackup({
     version: member.version, member, choices,
-    progress: storedProgress === null ? emptyBackup().progress : JSON.parse(storedProgress),
+    progress: storedProgress === null ? emptyBackup().progress : openRecord(storedProgress).saved,
   }, schema);
   if (!backup) throw new Error("Invalid saved choices");
   if (backup.version === 2) {
@@ -56,9 +57,23 @@ function backupFor(member: MemberState, schema: MemberSchema): MemberBackup {
 export function readBackup(schema: MemberSchema): MemberBackup {
   return backupFor(readMember(schema), schema);
 }
-/** What is saved in this browser right now, as one string to compare (Astra A08 J06-2). Unreadable is its own value. */
+const UNREADABLE = "unreadable";
+/**
+ * What is saved in this browser right now, as one string to compare (Astra A08 J06-2). It holds each record exactly as
+ * stored, so a change to one shows even while another is damaged (Q17 J01-1). A bare "unreadable" means the browser
+ * won't give up the records at all, so nothing can be compared.
+ */
 export function savedState(schema: MemberSchema): string {
-  try { return JSON.stringify(readBackup(schema)); } catch { return "unreadable"; }
+  let records: string;
+  try { records = JSON.stringify([MEMBER_KEY, MEMBER_SLICES_KEY, STORAGE_KEY, PROGRESS_KEY].map((key) => window.localStorage.getItem(key))); }
+  catch { return UNREADABLE; }
+  try { return JSON.stringify([readBackup(schema), records]); } catch { return `${UNREADABLE} ${records}`; }
+}
+/** Whether savedState found something it couldn't read. */
+export const isUnreadable = (state: string): boolean => state.startsWith(UNREADABLE);
+/** There are no choices here, so a restore replaces nothing. Records that can't be read count as choices. */
+export function nothingSaved(schema: MemberSchema): boolean {
+  try { return JSON.stringify(readBackup(schema)) === JSON.stringify(emptyBackup(schema)); } catch { return false; }
 }
 type StorageEntry = readonly [key: string, value: string | null];
 function memberEntries(member: MemberState): StorageEntry[] {
@@ -111,9 +126,13 @@ export function restoreBackup(backup: MemberBackup, schema: MemberSchema, { clea
     throw new Error("Invalid backup account");
   }
   // What the adult confirmed is checked in the same step that writes, with nothing awaited between the check and the
-  // write (Astra R40 J01-1). "unreadable" matches only "unreadable": the household page passes it only after its
-  // preview has said the saved choices could not be read, as an explicit recovery.
-  if (expected !== undefined && savedState(schema) !== expected) throw new SavedChoicesChanged();
+  // write (Astra R40 J01-1). An unreadable state matches only the same damaged records: the household page passes it
+  // only after its preview has said the saved choices could not be read, as an explicit recovery.
+  if (expected !== undefined) {
+    const now = savedState(schema);
+    if (now !== expected) throw new SavedChoicesChanged();
+    if (now === UNREADABLE) throw new Error("Could not read saved choices");
+  }
   // When the browser won't say what first-phone answers are kept, nothing changes (Astra roll-6 J01-2).
   const stored = storedAnswers();
   // Nor when a removal couldn't be confirmed: what is there may be another tab's healthy answers (Q18 J01-2).
@@ -121,10 +140,12 @@ export function restoreBackup(backup: MemberBackup, schema: MemberSchema, { clea
   const keep = !clear && stored.state === "kept";
   replaceEntries([
     ...memberEntries(parsed.member),
-    ...(keep ? [] : [[STORAGE_KEY, null] as const, [PROGRESS_KEY, clear ? null : JSON.stringify(parsed.progress)] as const]),
+    // While answers can't be kept, an earlier record is never shown, so only Clear everything removes it.
+    ...(clear || (KEEP_ANSWERS && !keep) ? [[STORAGE_KEY, null] as const] : []),
+    ...(keep ? [] : [[PROGRESS_KEY, clear ? null : sealRecord(parsed.progress)] as const]),
   ], clear || stored.state === "none" ? [] : [[STORAGE_KEY, stored.raw]]);
   // The saved record is already as it should be, so this only sets what this tab shows.
-  restoreTemporaryAnswers(keep ? null : parsed.choices, { keepStored: true });
+  restoreTemporaryAnswers(keep ? null : parsed.choices);
   announce();
 }
 export { HOUSEHOLD_LOCK, withHouseholdLock };
@@ -132,7 +153,10 @@ export { HOUSEHOLD_LOCK, withHouseholdLock };
 export class SavedChoicesChanged extends Error {
   constructor() { super("Saved choices changed"); }
 }
-/** What this page was showing has been cleared since, here or in another tab. A late save must not bring it back. */
+/**
+ * What this page was showing has been cleared since, here or in another tab, or its household map has been changed there.
+ * A late save must not bring the old one back.
+ */
 export class MemberCleared extends Error {
   constructor() { super("Saved choices were cleared"); }
 }
@@ -142,10 +166,13 @@ function clearedSince(seen: MemberState, now: MemberState): boolean {
   return (["lessons", "tools", "practice"] as const).some((part) => some(seen[part]) && !some(now[part])) ||
     (seen.version === 2 && now.version === 2 && Object.keys(seen.slices).some((slug) => !(slug in now.slices)));
 }
+/** The household map alone is saved whole, made from the one on show. Every other change is made to what is stored now. */
+const mapOf = (member: MemberState): string | undefined => member.version === 2 ? JSON.stringify(member.slices[SLICE]) : undefined;
 /**
  * Reads, changes and writes in one step, in the household lock, so a save never overlaps a clear or restore in another
  * tab (Astra Q18 J01-13). `seen` is what the page was showing when the adult chose: if part of it has been cleared since,
- * nothing is written, because `change` may carry the cleared part. A promise where the browser has locks.
+ * nothing is written, because `change` may carry the cleared part. Nor is a new household map made from an older one: it
+ * could bring back a child another tab removed (Astra roll-20 Q03 J01-6). A promise where the browser has locks.
  */
 export function updateMember(schema: MemberSchema, change: (current: MemberState) => MemberState, seen?: MemberState): MemberState | Promise<MemberState> {
   return withHouseholdLock(() => updateMemberHeld(schema, change, seen));
@@ -155,6 +182,7 @@ export function updateMemberHeld(schema: MemberSchema, change: (current: MemberS
   const current = readMember(schema);
   if (seen && clearedSince(seen, current)) throw new MemberCleared();
   const candidate = change(current);
+  if (seen && mapOf(candidate) !== mapOf(current) && mapOf(seen) !== mapOf(current)) throw new MemberCleared();
   const next = candidate.version === current.version ? parseMember(candidate, schema) : null;
   if (!next) throw new Error("Invalid choice");
   // An opted-in update must also leave a backup that fits the file import limit.
@@ -173,14 +201,18 @@ export function downloadBackup(backup: MemberBackup, schema: MemberSchema): Prom
   const parsed = parseBackup(backup, schema);
   if (!parsed) throw new Error("Invalid backup");
   const account = checkMember();
-  if (JSON.stringify(readBackup(schema)) !== JSON.stringify(parsed)) throw new Error("Saved choices changed");
+  // Asked again just before the hand-over, after the sealing and the app's waits: another adult may have signed in, or
+  // another tab may have cleared or changed the choices (Astra B34 J03-2, roll-20 Q03 J01-7).
+  const still = () => {
+    try { return checkMember() === account && JSON.stringify(readBackup(schema)) === JSON.stringify(parsed); } catch { return false; }
+  };
+  if (!still()) throw new Error("Saved choices changed");
   const file = datedFile(parsed, schema, todayLocal());
   // Existing standalone tools use the plain file contract. A signed-in page always seals its download.
-  if (!account) return saveBackupFile(JSON.stringify(file, null, 2));
+  if (!account) return saveBackupFile(JSON.stringify(file, null, 2), still);
   return sealBackup(file).then((file) => {
     if (currentAccount() !== account) throw new Error("Account changed");
-    // Checked again just before the hand-over, after the app's waits (Astra B34 J03-2).
-    return saveBackupFile(file, () => { try { return currentAccount() === account; } catch { return false; } });
+    return saveBackupFile(file, still);
   });
 }
 /** Resolves how the save went (lib/files/output); callers say "prepared" only when fileDone. */

@@ -83,7 +83,23 @@ describe("the membership timer", () => {
     expect(names("2027-01-10T03:00:00Z")).not.toContain("retention");
     const t = env((path) => (path === "/api/ops/retention" ? 409 : 200));
     expect(await tick({ ...t.env, RETENTION_JOB_SECRET: "r".repeat(32) } as never, new Date("2027-01-10T03:00:00Z"), {})).toEqual([]);
-    expect(t.calls.at(-1)).toMatchObject({ path: "/api/ops/retention", body: { mode: "erase" }, auth: `Bearer ${"r".repeat(32)}` });
+    expect(t.calls.at(-1)).toMatchObject({ path: "/api/ops/retention", body: { mode: "erase", scheduled: true }, auth: `Bearer ${"r".repeat(32)}` });
+  });
+
+  it("tells support about a deletion that missed its time limit, even when the second try finishes it (Astra Q15 J01-8)", async () => {
+    const wait = vi.fn(async () => {}); const at = new Date("2027-01-10T03:00:00Z");
+    const run = async (headers: Record<string, string>) => {
+      let first = true; const fetcher = vi.fn(async () => new Response("{}"));
+      const env = { RETENTION_JOB_SECRET: "r".repeat(32), NOTICES_JOB_SECRET: SECRET, APP_URL: "https://keepwise.uk", RESEND_API_KEY: "re_test", NOTICES_FROM: "hello@keepwise.uk",
+        APP: { fetch: async (request: Request) => {
+          if (!request.url.endsWith("/retention") || !first) return new Response("{}");
+          first = false; return new Response("{}", { status: 500, headers });
+        } } };
+      return { failures: await tick(env as never, at, { wait, fetcher }), told: fetcher.mock.calls.length };
+    };
+    expect(await run({ "x-overdue": "2" })).toEqual({ failures: [{ name: "retention", problem: "status 500, 2 overdue" }], told: 1 });
+    // A fault that clears, with nothing late, still isn't reported.
+    expect(await run({ "x-overdue": "0" })).toEqual({ failures: [], told: 0 });
   });
 
   it("has no public address, no logs, no secrets and one schedule", () => {

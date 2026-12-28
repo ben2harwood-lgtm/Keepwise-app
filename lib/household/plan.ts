@@ -174,8 +174,9 @@ function personActions(map: HouseholdMap, person: Person, viewer?: PersonId | nu
     key: `account:${person.id}`, v: 1, pillar: "setup", people, weight: 60, review: 365, minutes: 2,
     title: `Note which account ${their} devices sign in with`,
     why: ACCOUNT_WHY,
-    steps: [safer() ? `On an iPhone or iPad it’s an Apple Account. On Android it’s a Google Account. ${P.whichAccount}`
-      : "On an iPhone or iPad it’s an Apple Account. On Android it’s a Google Account. Windows uses a Microsoft account."],
+    // No provider assumed: Windows has local accounts, and Apple and Google sign-in can be skipped at set-up (Astra Q17
+    // J01-9). Open, the parent checks which account the device actually uses; closed, the title alone, nothing untrue.
+    steps: safer() ? [P.whichAccount] : [],
     answer: { person: person.id, field: "account" },
   });
 
@@ -385,8 +386,9 @@ function householdActions(map: HouseholdMap): Action[] {
   if (map.shared.includes("router")) actions.push({
     key: "router", v: corrected(), pillar: "setup", people: everyone, weight: 36, review: 365, minutes: 20,
     title: "Check the home broadband router",
-    // Home broadband filters don't cover mobile data (Astra R40 J01-14). Closed: as before.
-    why: safer() ? P.router : "Many providers offer filters that cover every device at home, and the router’s admin password is often left as it came.",
+    // Home broadband filters don't cover mobile data (Astra R40 J01-14). Closed, no promise about which devices a filter
+    // covers, only the existing line's second half, also the corrected line's last sentence (Astra Q17 J01-10).
+    why: safer() ? P.router : "The router’s admin password is often left as it came.",
     steps: ["Find the admin page address on the router’s label.", "Follow the guide for your provider."],
     link: { href: "/library/platforms/broadband-router", label: "Open the broadband router guide" },
   });

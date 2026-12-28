@@ -1,7 +1,4 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-
-// The full version, for when keeping answers is switched on.
-vi.mock("../../lib/first-phone/keep-switch", () => ({ KEEP_ANSWERS: true }));
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
@@ -22,6 +19,7 @@ vi.mock("../../lib/pwa/app-offline", () => ({ appOfflineEnabled: () => false }))
 // J06-5): tests/household/restore-recheck.test.tsx checks nothing is set or shown while the real switch is off.
 vi.mock("../../lib/household/reminders-switch", () => ({ PLAN_REMINDERS: true }));
 vi.mock("next/headers", () => ({ cookies: async () => ({
+  getAll: () => [...jar].map(([name, value]) => ({ name, value })), 
   has: (name: string) => jar.has(name), get: (name: string) => jar.has(name) ? { value: jar.get(name)! } : undefined, set,
 }) }));
 vi.mock("../../lib/household/browser-privacy", () => ({
@@ -40,7 +38,8 @@ import { STORAGE_KEY as FIRST_PHONE_KEY } from "../../lib/first-phone/choices";
 import { PROGRESS_KEY } from "../../lib/first-phone/progress";
 import { getMemberSchema } from "../../lib/member/content";
 import { emptyBackup } from "../../lib/member/state";
-import { SESSION_COOKIE } from "../../lib/auth/renewal";
+import { cookiesOf } from "../helpers/sign-in-cookies";
+const HERE = cookiesOf("adult-a");
 
 const IPHONE_SAFARI = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1";
 const MAC_SAFARI = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Safari/605.1.15";
@@ -137,7 +136,7 @@ describe("the plan-kept cookie", () => {
     expect(value).toBe(planKeptTag("adult-a"));
     expect(value).not.toContain("adult-a");
     expect(set.mock.calls[0][2]).toMatchObject({ httpOnly: true, sameSite: "lax", maxAge: 365 * 24 * 60 * 60 });
-    jar.set(SESSION_COOKIE, "h.e30.s");
+    jar.set(HERE.session, "h.e30.s");
     expect(await browserSession()).toMatchObject({ kept: true });
     jar.set(PLAN_KEPT_COOKIE, planKeptTag("adult-b"));
     expect(await browserSession()).toMatchObject({ kept: false });
@@ -155,7 +154,7 @@ describe("the plan-kept cookie", () => {
     await forgetPlanKept();
     expect(jar.has(PLAN_KEPT_COOKIE)).toBe(false);
     const cookies = new Map<string, number>();
-    clearSession({ cookies: { set: (name, _value, options) => cookies.set(name, options.maxAge) } });
+    clearSession({ cookies: { set: (name, _value, options) => cookies.set(name, options.maxAge) } }, { has: () => true, getAll: () => [] });
     expect(cookies.get(PLAN_KEPT_COOKIE)).toBe(0);
   });
 });

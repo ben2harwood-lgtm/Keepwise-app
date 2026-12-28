@@ -24,10 +24,17 @@ export function getTools(): Tool[] { return [...(tools as Tool[])]; }
 export function getConversations(): Conversation[] {
   return (conversations as (Conversation & { source: string })[]).map(({ source: _draft, ...item }) => item);
 }
-/** The prepared file stays exactly as delivered. Its two Amazon links used another address for the same help pages. */
+/**
+ * The prepared file stays exactly as delivered. These sources changed after it: Amazon's help pages can't be opened to
+ * check them, so Prime Video names the page without a link; Ubisoft's old page is about consoles, not its own accounts.
+ */
+const NEW_SOURCES: Record<string, Guide["source"]> = {
+  "amazon-kids": { title: "Amazon UK Parent Dashboard", url: "https://www.aboutamazon.co.uk/news/devices/set-parental-controls-using-amazon-parent-dashboard", consulted: "2026-12-26" },
+  "prime-video": { title: "Amazon UK Prime Video parental controls", consulted: "2026-11-12" },
+  "ubisoft-connect": { title: "Ubisoft parental controls", url: "https://www.ubisoft.com/en-us/company/social-impact/family-gaming/ubisoft-s-young-player-account", consulted: "2026-12-26" },
+};
 export function getAddedGuides(): Guide[] {
-  return (appGuides as Guide[]).map((guide) => ({ ...guide, source: { ...guide.source,
-    url: guide.source.url.replace("https://digprjsurvey.amazon.co.uk/csad/help/node/", "https://www.amazon.co.uk/gp/help/customer/display.html?nodeId=") } }));
+  return (appGuides as Guide[]).map((guide) => ({ ...guide, source: NEW_SOURCES[guide.id] ?? guide.source }));
 }
 
 export function getMemberSchema(): MemberSchema {

@@ -43,7 +43,7 @@ it("requires a complete register, Ben and a dated editor for every section", () 
   const signedOff = ["KW-352/dashboard","KW-352/times","KW-352/child"];
   // 22 Dec: Ben approved the 122 sensitive lines on his page (the relative's view and the tools' sensitive lines).
   // Each approved row outside the three signed-off sections is one he read, with him as editor that day.
-  const page = new Set(readFileSync("content/claims/approved-wording.json", "utf8").match(/CLM-\d+/g));
+  const page = new Set(readFileSync("content/claims/approved-wording.json", "utf8").match(/CLM-\d+(?:-\d+)?/g));
   expect(rows.every(c => c.status === (signedOff.includes(c.owner) ? "approved" : c.status))).toBe(true);
   expect(rows.filter(c => !signedOff.includes(c.owner) && c.status === "approved")
     .every(c => page.has(c.id) && c.approvedBy === "Ben" && c.editor === "Ben" && c.approvedOn === "2026-12-22")).toBe(true);
@@ -63,7 +63,7 @@ it("requires a complete register, Ben and a dated editor for every section", () 
   const W3 = "w3-birthday,w3-school,w3-carer,w3-two-homes,w3-due,w3-lesson,w3-look-closer";
   // 22 Dec: the household page's folds and labels, the times step, the problem line and the singular summary words,
   // then PR 417's short app guides page, then the 23 Dec groups.
-  const LATER = "household-page,problem-line,times-step,plurals,app-guides,practise-title,restore-answers,remove-confirm,holiday-times,restore-date,worries-help,restore-recheck,restore-kept,library-999,calendar-words,clear-words,restore-no-map,clear-scope,typing-privacy,carer-safety,two-homes-safety,lesson-words,plan-safety,overnight-place";
+  const LATER = "household-page,problem-line,times-step,plurals,app-guides,practise-title,restore-answers,remove-confirm,holiday-times,restore-date,worries-help,restore-recheck,restore-kept,library-999,calendar-words,clear-words,restore-no-map,clear-scope,typing-privacy,carer-safety,two-homes-safety,lesson-words,plan-safety,overnight-place,programme-landline,travel-ni,clear-kept,clear-changed,restore-old-browser";
   expect(dashboardApprovals(signed,"2026-12-11")).toBe(`dashboard,times,child,provider,directory,${W3},notice,sharing-details,storage,relative,yearly-check-in,menu,search,${LATER}`);
   // The wave 3 features open only with the privacy notice lines that describe them, never before.
   const noNotice = signed.map(c => c.owner === "KW-352/notice" && c.id === "CLM-7824" ? {...c,status:"pending-ben"} : c);

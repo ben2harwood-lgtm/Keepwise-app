@@ -21,6 +21,7 @@ import { createHmac } from "node:crypto";
 import * as database from "../../lib/db";
 import * as provider from "../../lib/notices/provider";
 import { POST as runScheduledNotices } from "../../app/api/ops/notices/route";
+import { POST as oneClick } from "../../app/api/notices/unsubscribe/route";
 import { POST as receiveEvent } from "../../app/api/notices/events/route";
 
 const SECRET = "s".repeat(40);
@@ -138,6 +139,33 @@ describe("unsubscribe links", () => {
     expect(readUnsubscribe({ u: USER.replace("0b", "0c"), k: "radar", t: q.get("t") }, env)).toBeNull();
     expect(readUnsubscribe({ u: USER, k: "renewal_late", t: q.get("t") }, env)).toBeNull();
     expect(unsubscribeToken(USER, "radar", { NOTICES_TOKEN_SECRET: "short" })).toBeNull();
+  });
+});
+
+describe("one-click unsubscribe", () => {
+  // RFC 8058 lets a mail app send the same field either way.
+  const link = () => `https://keepwise.uk/api/notices/unsubscribe?${unsubscribeQuery(USER, "radar", { NOTICES_TOKEN_SECRET: SECRET })}`;
+  const press = (body: BodyInit, url = link(), headers?: HeadersInit) => oneClick(new Request(url, { method: "POST", body, headers }));
+  const fields = (value = "One-Click") => { const form = new FormData(); form.set("List-Unsubscribe", value); return form; };
+  let calls: ReturnType<typeof vi.fn>;
+  beforeEach(() => {
+    vi.stubEnv("NOTICES_TOKEN_SECRET", SECRET);
+    calls = vi.fn(async () => ({ data: true, error: null }));
+    vi.spyOn(database, "getDb").mockReturnValue({ rpc: calls } as never);
+  });
+  afterEach(() => { vi.unstubAllEnvs(); vi.restoreAllMocks(); });
+  it("accepts the field as multipart and as a plain form", async () => {
+    expect((await press(fields())).status).toBe(200);
+    expect((await press(new URLSearchParams({ "List-Unsubscribe": "One-Click" }))).status).toBe(200);
+    expect(calls).toHaveBeenCalledTimes(2);
+  });
+  it("still needs the signed link and the right field, and refuses a large or broken body", async () => {
+    expect((await press(fields(), link().slice(0, -3) + "zzz")).status).toBe(400);
+    expect((await press(fields("Something else"))).status).toBe(400);
+    const large = fields(); large.set("padding", "x".repeat(200_000));
+    expect((await press(large)).status).toBe(400);
+    expect((await press("nonsense", link(), { "content-type": "multipart/form-data; boundary=x" })).status).toBe(400);
+    expect(calls).not.toHaveBeenCalled();
   });
 });
 
@@ -513,7 +541,7 @@ function fakeDb(due: { missed?: unknown[]; support?: unknown[]; acks?: unknown[]
     if (name === "kwn_note_missed") return { data: due.missed ?? [], error: null };
     if (name === "kwn_missed_alerted") return { data: 1, error: null };
     if (name === "kwn_late_receipts") return { data: [], error: null };
-    if (name === "kwn_finish") return { data: null, error: null };
+    if (name === "kwn_finish") return { data: true, error: null };
     return { data: null, error: { message: "unknown" } };
   } };
   return { db: db as never, calls };
@@ -841,6 +869,12 @@ describe("notices job", () => {
     try {
       // Not asked: nothing recorded or sent beyond the ordinary run.
       expect((await run({ mode: "send" })).status).toBe(200);
+      // Receipts that couldn't be cleared: an error answer, so the timer tries again and tells support (Astra Q11 J01-8).
+      const real = (db as unknown as { rpc: (n: string, a: Record<string, unknown>) => Promise<unknown> }).rpc;
+      (db as unknown as { rpc: typeof real }).rpc = async (name, args) => name === "kwn_late_receipts" ? { data: null, error: { message: "down" } } : real(name, args);
+      const kept = await run({ mode: "send" });
+      expect([kept.status, (await kept.json()).receiptsNotCleared]).toEqual([503, true]);
+      (db as unknown as { rpc: typeof real }).rpc = real;
       expect(calls.some((c) => c.name === "kwn_note_missed")).toBe(false);
       const failed = await run({ mode: "send", alert: true });
       expect([failed.status, (await failed.json()).alerted]).toEqual([502, "failed"]);
@@ -903,6 +937,38 @@ describe("notices job", () => {
       expect(report.sent.renewal_late + report.failed.renewal_late).toBe(1);
       expect(report.lateReceipts).toHaveLength(1);
     }
+  });
+  it("counts a send only when the database confirms it, and keeps the accepted receipt when recording fails (Astra Q11 J01-1, J01-6)", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const down = { data: null, error: { message: "down" } }, empty = { data: null, error: null }, yes = { data: true, error: null };
+    for (const [answers, sent] of [[[down, yes], 1], [[empty, yes], 1], [[down, down], 0], [[empty, empty], 0]] as const) {
+      const { db, calls } = fakeDb({ renewals: [renewalRow(1), renewalRow(2)] });
+      const real = (db as unknown as { rpc: (n: string, a: Record<string, unknown>) => Promise<{ data: unknown; error: unknown }> }).rpc;
+      let asked = 0;
+      (db as unknown as { rpc: typeof real }).rpc = async (name, args) => {
+        const result = await real(name, args);
+        return name === "kwn_finish" && args.send === "claim-1" ? answers[asked++] : result;
+      };
+      const send = vi.fn(async () => ({ id: "accepted" }));
+      const report = await runNotices(db, { name: "outbox", send } as EmailSender, options);
+      const finishes = calls.filter((c) => c.name === "kwn_finish" && c.args.send === "claim-1");
+      // Asked again with the same receipt, never finished without it, and the email itself went once.
+      expect(finishes.map((c) => [c.args.outcome, c.args.provider])).toEqual([["sent", "accepted"], ["sent", "accepted"]]);
+      expect(send).toHaveBeenCalledTimes(sent ? 2 : 1);
+      expect(report.sent.renewal_late).toBe(sent ? 2 : 0);
+      expect(report.failed.renewal_late).toBe(sent ? 0 : 1);
+    }
+  });
+  it("says so when late receipts couldn't be cleared, without undoing what was sent (Astra Q11 J01-8)", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    for (const answer of [{ data: null, error: { message: "down" } }, { data: null, error: null }]) {
+      const { db } = fakeDb({ renewals: [renewalRow(1)] });
+      const real = (db as unknown as { rpc: (n: string, a: Record<string, unknown>) => Promise<unknown> }).rpc;
+      (db as unknown as { rpc: typeof real }).rpc = async (name, args) => name === "kwn_late_receipts" ? answer : real(name, args);
+      const report = await runNotices(db, { name: "outbox", send: async () => ({ id: "m1" }) } as EmailSender, options);
+      expect(report).toMatchObject({ receiptsNotCleared: true, sent: { renewal_late: 1 } });
+    }
+    expect(await runNotices(fakeDb({}).db, null, options)).not.toHaveProperty("receiptsNotCleared");
   });
   it("only a provider refusal or our own pre-check counts as definitely not sent", () => {
     expect(definitelyNotSent(new SendFailed("status_422", false))).toBe(true);

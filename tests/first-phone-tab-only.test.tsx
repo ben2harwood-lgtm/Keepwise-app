@@ -5,10 +5,10 @@ import { FirstPhonePlanView } from "../components/FirstPhonePlan";
 import { assemblePlan } from "../lib/first-phone/assemble";
 import * as browser from "../lib/first-phone/browser";
 import { serialiseChoices, serialiseKeptChoices, STORAGE_KEY, type FirstPhoneChoices } from "../lib/first-phone/choices";
-import { KEEP_ANSWERS } from "../lib/first-phone/keep-switch";
 import { publicFacts } from "../lib/first-phone/plan";
 
-// The opening version (lib/first-phone/keep-switch.ts, off): answers last only as long as the tab. What a real browser
+vi.mock("../lib/first-phone/keep-switch", () => ({ KEEP_ANSWERS: false }));
+// With keeping switched off: answers last only as long as the tab. What a real browser
 // does with it is in first-phone-tab-only.browser.test.ts.
 const A: FirstPhoneChoices = { ageBand: "11-12", childPhone: "iphone", parentPhone: "iphone", apps: [] };
 const B: FirstPhoneChoices = { ageBand: "15-16", childPhone: "android", parentPhone: "android", apps: [] };
@@ -23,17 +23,15 @@ beforeEach(() => { vi.stubGlobal("window", { localStorage }); browser.setAnswers
 afterEach(() => { vi.unstubAllGlobals(); });
 
 describe("answers that last only for the tab", () => {
-  it("is the version that opens", () => { expect(KEEP_ANSWERS).toBe(false); });
-
   it.each([["kept", earlier], ["old auto-saved", serialiseChoices(B)], ["damaged", "{"]])(
     "never writes, reads or removes a %s record on its own", (_kind, raw) => {
       held.set(STORAGE_KEY, raw);
-      expect(browser.answersNow()).toEqual({ choices: null, started: null, problem: null });
+      expect(browser.answersNow()).toEqual({ choices: null, children: [], started: null, problem: null, record: null, beside: null });
       browser.changeAnswers(A, null);
       browser.setAnswers(A, true);
       expect(browser.keepAnswersFrom(A, true, null)).toBe("done");
       expect(browser.keepAnswersFrom(A, false, null)).toBe("done");
-      expect(browser.answersAreFor(1, A)).toBe(true);
+      expect(browser.answersAreFor(1, A)).toBe("saved");
       browser.setTabAnswers(A);
       expect(browser.readAnswers()).toEqual(A);
       expect([browser.answersKept(), browser.keptOnDevice(), browser.keptRecord(), browser.besideKept(), browser.keptChoices(), browser.savedUnreadable()])
@@ -42,12 +40,13 @@ describe("answers that last only for the tab", () => {
       expect(held.get(STORAGE_KEY)).toBe(raw);
     });
 
-  it("removes an earlier record only when an adult presses Clear", () => {
+  it("clears only this tab, and never a record the adult can't see (Astra roll-24 Q04 J01-11)", () => {
     held.set(STORAGE_KEY, earlier);
     browser.setTabAnswers(A);
     expect(browser.clearAnswersFrom(null)).toBe("done");
-    expect(held.has(STORAGE_KEY)).toBe(false);
     expect(browser.readAnswers()).toBeNull();
+    for (const touch of Object.values(localStorage)) expect(touch).not.toHaveBeenCalled();
+    expect(held.get(STORAGE_KEY)).toBe(earlier);
   });
 
   it("shows no Keep box, says what leaving does and opens makers' pages beside the plan", () => {

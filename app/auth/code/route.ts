@@ -63,7 +63,7 @@ export async function POST(request: NextRequest) {
       if (request.cookies.get(KEEP_COOKIE)?.value === "1") renewToken = data.session?.refresh_token;
     }
     providerAcceptedOtp = true;
-    const result = await completeSignIn(client, db, token, email, new URL(next, origin), renewToken);
+    const result = await completeSignIn(request, client, db, token, email, new URL(next, origin), renewToken);
     return typeof result === "string" ? back(result, true) : result;
   } catch { return back("unavailable", providerAcceptedOtp); }
 }

@@ -66,19 +66,16 @@ describe("off-launch content safety wording", () => {
     }
   });
 
-  // The held page adds the bullying card, which isn't in the apps yet.
+  // The held page is the rebuilt one (lib/safety/help-pages.ts), with one picture rule everywhere.
   it.each(["mobile/www/emergency.html", "mobile/held/emergency.html"])("keeps the offline emergency page free of any request to copy the image: %s", (file) => {
     const offline = read(file);
-    // The held page has the corrected warnings (lib/safety/help-page-lines.ts).
-    const next = file.includes("/held/");
-    const warning = next ? "Don't open, save, screenshot, copy, download or forward a nude or sexual image or video of an under-18, and don't ask a child to show or resend it."
+    const rebuilt = offline.includes("scripts/build-offline-emergency.mjs");
+    const warning = rebuilt ? "Don't ask to see pictures. Could it be a nude or sexual picture or video of someone under 18 when it was made, even a fake? Don't open, save, screenshot, record, copy, download, show or share it."
       : "Do not save, screenshot, copy, download, forward, or ask a child to resend a nude or sexual image or video of an under-18.";
     expect(offline).toContain(warning);
-    // The blackmail card repeats the ban for everyone, whatever the age of the person pictured.
+    // The page in the apps repeats the ban for everyone, whatever the age of the person pictured.
     const ban = "never screenshot a nude or sexual image or video.";
-    // The bullying card repeats it too, before it asks anyone to write down what happened.
-    const bullying = "Don't open, save, screenshot, copy, download or forward it, or ask your child to show or resend it.";
-    expect([warning, ban, bullying].reduce((page, line) => page.split(line).join(""), offline)).not.toMatch(/screenshot|save the image|forward the image/i);
+    expect([warning, ban].reduce((page, line) => page.split(line).join(""), offline)).not.toMatch(/screenshot|save the image|forward the image/i);
   });
 
   it.each(["guides/hi-mum-texts", "playbooks/crypto-finance", "playbooks/scams-money-muling", "playbooks/doxxing-swatting"])(

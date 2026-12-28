@@ -5,15 +5,62 @@ source it relies on, and what that source said on the day it was read.
 
 Rules:
 
-- A guide gets `sourcesCheckedOn` in its frontmatter only when every step that
-  states how a product works matched a readable official source on that day.
-  Steps that are family advice, not product facts, are marked "advice".
+- A guide gets `sourcesCheckedOn` in its frontmatter only when every part of
+  the guide matched one of its own sources, read on that day. Since 28 December
+  2026 there are no "advice" rows: family advice needs a source too (see "Every
+  block, once, in full" and "What a check date means" below).
 - If a source could not be read, or said something different, the guide was
   corrected or the step is listed as open, and the date is not set.
 - Each link that was read on the day carries `consultedOn` with that date.
 - Reviewer: these reviews were carried out by an AI model (Claude Opus 5.5),
   reading the official pages through a web reader. They are not a human
   editor's review. Ben, as editor, signs off the wording separately.
+
+## What a check date means: the one rule (added 28 December 2026, full launch)
+
+This is the only statement of the rule. The code holds the same words once, in
+lib/trust/check-rule.ts (`CHECK_RULE`), and every page that shows, explains or
+promises a guide check date takes its words and its decision from there: the
+guide page, the member what's-changed and what's-changing pages, the footer,
+/trust and /trust/freshness. tests/trust/check-rule.test.ts fails if the words
+here and in the code differ.
+
+**Meaning.** A check date means an AI model checked every part of that version of the guide against the sources it lists, on that day.
+
+In practice: lib/trust/source-review.ts confirms a guide's date only when its
+record in this folder passes every rule below. The record covers the intro,
+every section and every numbered step, each quoted in full; each row cites one
+of the guide's own source links that carries that day as its consultation
+date; and the reviewer is an AI model only.
+
+**When a check is overdue.** A check is overdue once it is more than 60 days old for an AI guide or more than 90 days old for any other guide, and then we stop showing its date.
+
+The windows are `FRESHNESS_DAYS` in lib/trust/freshness.ts: AI guides 60 days;
+setup, scam and family guides 90 days, counted from the check day. A guide of
+any other kind counts as 90 days.
+
+**What each page shows.** This fails closed and is the same everywhere:
+
+| Page | Current check | Overdue check | No confirmed check |
+|---|---|---|---|
+| Guide page | An AI model checked every part of this version of the guide against the sources it lists on [date]. Sources headed "Checked against". | This guide's source check is overdue, so we no longer show its date. Until it is rechecked, compare each step with the sources it lists. | No full source check confirmed for this version. |
+| Member what's-changed: recent checks | Listed, with the same line and date | Left out | Left out |
+| Member pages: check status | Next source review due on [date] for [guide]. | Our check was due on [date] for [guide]. (shown first) | No full source checks are confirmed for the current guides. |
+| Footer | Sources checked [date] for the newest current check, drawn in the reader's browser and only while it is current there | Left out | Nothing |
+| /trust/freshness | The check date | Check overdue (the due day stays in Recheck due) | No full source check confirmed for this version. |
+| /trust | The meaning and the overdue sentences, with the windows | | |
+
+Guide pages are rendered when asked for while dates are unlocked, so an overdue
+check never shows as current. The footer sits on pages built ahead of time, so
+its date is drawn in the reader's browser; without JavaScript it doesn't show.
+/trust/freshness says the day it was worked out ("As at [date]").
+
+**Locked until approved.** Every page above shows none of this until the named
+approval in lib/trust/guide-check-dates-approval.mjs is valid: the Astra run
+that passed this full version, its PASS verdict, the commit it passed, the day
+it passed and the day Ben agreed. The switch in lib/launch.ts is on; with the
+record empty, dates stay hidden and the build carries on. Filling in the record
+is its own commit.
 
 ## Removing a caution (added 21 December 2026, after review round 7)
 
@@ -117,50 +164,47 @@ the record confirms nothing, because a row can't say which one it covers. A
 guide with no steps can't earn a date.
 
 When comparing a Says cell with a step, only these differences are allowed
-(changed 28 December 2026 for Astra roll-20 Q02, J01-1): genuine `**bold**` and
-`*italics*`, a link written as `[words](https://address)` read as its words,
+(changed 28 December 2026 for Astra roll-20 Q02 and roll-25 Q01, J01-1): genuine
+`**bold**` and `*italics*` (the opening marker after the start, a space or an
+opening quote or bracket and before a character that isn't a space; the closing
+marker after such a character and before the end, a space or closing
+punctuation, so CommonMark certainly renders it), a link written as
+`[words](https://address)` read as its words,
 runs of spaces and line breaks, and one full stop at the end. Every other
 character must be there, in order, with the same capital letters. A step that
 holds anything else Markdown might read as formatting gives no date at all: a
 bracket that isn't such a link (so `Tap [Allow](only on your own device)` can't
 be quoted as "Tap Allow"), a backslash escape (`@school\_help`), a backtick or
-code block, a tilde, an angle bracket, an HTML entity, a stray `*`, or an
+code block, a tilde, an angle bracket, an HTML entity, any other `*` (such as
+the literal asterisks in `12*#*34`), or an
 underscore that isn't between two letters or digits. A Says cell can't hold a
 colon, semicolon or bracket, so a step whose text has one can't earn a date
 until it's reworded.
 
-Numbered items at the same indent are separate steps, wherever they start
-(Astra roll-20 Q02, J01-2); only an item indented deeper than the open one is
-part of it.
+A line belongs to an open numbered item only when it is indented at least as far
+as the item's words (its indent, marker and the spaces after it; three columns
+for `1. `). Any numbered item indented less is a new step, so `1. Open
+Settings.`, a blank line and `  2. Tap Family.` are two steps (Astra roll-20
+Q02 and roll-25 Q01, J01-2). A tab in the indent, or a tab or five or more
+spaces after a marker, leaves the nesting uncertain, so the guide can't earn a
+date.
+
+**Each citation carries the day.** Every row's Source is one of the guide's own
+source links that carries the claimed day as its `consultedOn`. An unrelated
+link dated that day can't vouch for another row (Astra roll-25 Q01, J01-4).
 
 **No Removed rows.** Every row stands for a step that is still in the guide, so
 a row whose result is Removed means the record confirms nothing (Astra roll-20
 Q02, J01-3). Leave a removed step out of the table instead.
 
-## Switched off for opening on 3 January (added 28 December 2026, Astra roll-20 Q02)
+## History of the switch
 
-`GUIDE_CHECK_DATES_OPEN` in lib/launch.ts is `false`. While it is, the build
-records no confirmed date for any guide whatever this folder holds, and no page
-shows a check date, a check gap, the guide check list or a line promising
-them. Turning it on is its own commit, after the records and this checker pass
-Astra again and Ben agrees.
-
-### Locked until Astra passes the checker (added 28 December 2026, Astra roll-25 Q01)
-
-`GUIDE_CHECK_DATES_OPEN` is `GUIDE_CHECK_DATES_SWITCH` and a valid named
-approval in lib/trust/guide-check-dates-approval.mjs (the Astra run that passed,
-its PASS verdict, the commit it passed, the day it passed and the day Ben
-agreed). Turning the switch on without that record stops the build, and
-tests/trust/guide-check-dates-lock.test.ts fails. The record stays empty while
-any of these Astra findings on this checker is open:
-
-- **J01-1 (open):** literal asterisks. `12*#*34` shows as typed, but the
-  bold and italics rule strips the pair, so "Type 12#34" matches. Strip only
-  emphasis CommonMark would really render, and refuse uncertain pairs.
-- **J01-2 (open):** uneven sibling indentation. `1. Open Settings.`, a blank
-  line, then `  2. Tap Family.` are two items in CommonMark, but they read as
-  one step. Work out nesting from the first item's content position (marker
-  and following space), and refuse uncertain indentation.
-- **J01-4 (open):** a review row's Source must be one of the guide's sources
-  that carries the claimed consultation date. Today any guide source counts, so
-  a copied wrong link can stand beside an unrelated dated one.
+- 28 December 2026 (Astra roll-20 Q02): dates were switched off for a separate
+  free opening on 3 January.
+- 28 December 2026 (Astra roll-25 Q01): the switch was locked to a named
+  approval, with J01-1 (literal asterisks), J01-2 (uneven sibling indentation)
+  and J01-4 (citations carrying the day) left open.
+- 28 December 2026 (full launch, FULL-LAUNCH.md): there is one launch. The code
+  is back on, J01-1, J01-2 and J01-4 are fixed above, and the rule is written
+  once. Dates stay locked until the approval record is filled in after Astra
+  passes this full version and Ben agrees.

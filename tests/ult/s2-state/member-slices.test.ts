@@ -1,7 +1,4 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-
-// The full version, for when keeping answers is switched on.
-vi.mock("../../../lib/first-phone/keep-switch", () => ({ KEEP_ANSWERS: true }));
 import { restoreTemporaryAnswers } from "../../../lib/first-phone/browser";
 import { PROGRESS_KEY } from "../../../lib/first-phone/progress";
 import { STORAGE_KEY } from "../../../lib/first-phone/choices";
@@ -114,13 +111,13 @@ describe("existing browser records and optional v2 slices", () => {
     vi.useRealTimers();
   });
 
-  it("keeps old member and progress records while removing unconsented answers", () => {
+  it("keeps old member and progress records while removing unconsented answers", async () => {
     store.set(MEMBER_KEY, JSON.stringify(fixture.member));
     store.set(STORAGE_KEY, JSON.stringify(fixture.choices));
     store.set(PROGRESS_KEY, JSON.stringify(fixture.progress));
     expect(readBackup(schema)).toEqual({ ...sliced({}), choices: null });
     expect(readBackup(legacySchema)).toEqual({ ...fixture, choices: null });
-    expect(store.has(STORAGE_KEY)).toBe(false);
+    await vi.waitFor(() => expect(store.has(STORAGE_KEY)).toBe(false));
     expect(setItem).not.toHaveBeenCalled();
   });
 

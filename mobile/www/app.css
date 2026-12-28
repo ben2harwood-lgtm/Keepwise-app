@@ -261,6 +261,7 @@ svg {
 ol { padding: 0; list-style-position: inside; }
 li { padding: 18px; margin: 12px 0; }
 li::marker { font-weight: 800; }
+.card li a { display: inline-flex; min-height: 48px; align-items: center; }
 .foot a, .card p a, .band a {
   display: inline-flex; align-items: center; justify-content: center; min-height: 48px; min-width: 48px;
   max-width: 100%; padding: 4px; vertical-align: middle;

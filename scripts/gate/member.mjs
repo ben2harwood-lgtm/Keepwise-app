@@ -33,7 +33,8 @@ import { fileURLToPath } from "node:url";
 
 /** A made-up address on a reserved test domain. */
 export const MEMBER_EMAIL = "gate-member@example.test";
-export const SESSION_COOKIE = "kw_adult_session";
+/** The app gives each sign-in its own cookie name (lib/auth/renewal.ts). This is a made-up one. */
+export const SESSION_COOKIE = "kw_adult_session-" + "0".repeat(36);
 
 const cookiePairs = (response) =>
   response.headers.getSetCookie().map((line) => line.split(";")[0]).filter((pair) => !/=$/.test(pair));
@@ -60,11 +61,11 @@ export async function memberCookie({ server, appUrl = server.replace(/^http:/, "
   const code = mail.find((m) => m.to === email && m.state === "ready")?.code;
   if (!code) throw new Error("test member: no sign-in code in the stand-in outbox");
   const signedIn = await post("/auth/code", form({ code, next: "/library" }), flow);
-  const session = cookiePairs(signedIn).find((pair) => pair.startsWith(`${SESSION_COOKIE}=`));
+  const session = cookiePairs(signedIn).find((pair) => pair.startsWith("kw_adult_session-"));
   if (signedIn.status !== 303 || !session) {
     throw new Error(`test member: /auth/code answered ${signedIn.status} ${signedIn.headers.get("location") ?? ""}`);
   }
-  return session.slice(SESSION_COOKIE.length + 1);
+  return session.slice(session.indexOf("=") + 1);
 }
 
 /** A certificate for 127.0.0.1 made for this run only, acting as its own authority. */

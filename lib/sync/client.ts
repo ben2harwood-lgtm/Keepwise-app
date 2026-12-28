@@ -14,6 +14,7 @@
 // Sharing's own writes follow checks they must not be parted from by a wait, so all but the last don't take the household
 // lock. Sharing is closed (lib/sync/held.ts): give each of them the lock, with its checks inside, before it opens.
 import { readMember, updateMemberHeld, withHouseholdLock } from "../member/browser";
+import { SHARING_HINT } from "./hint-key";
 import type { MemberSchema } from "../member/types";
 import { portableMap, MARKS_SLICE, OUTSIDE_VIEWER, SLICE, SYNC_SLICE, isPersonId, readHouseholdMap, readHouseholdMarks, readHouseholdSync, tagEveryone, type PersonId, type StoredMap } from "../household/state";
 import { EMPTY, PROGRAMMES_SLICE, readProgrammes } from "../programmes/state";
@@ -83,7 +84,7 @@ function announce(): void {
  * says "kept in this browser only" checks it before saving any change, so nothing made under that promise is sent
  * (lib/sync/viewer.ts, components/household/HouseholdApp.tsx). The sharing record itself stays in IndexedDB.
  */
-export const SHARING_HINT = "keepwise:sync-here:v1";
+export { SHARING_HINT };
 /**
  * A start that never finished (the tab closed mid-way) stops holding other windows after this long without a beat.
  * The starting window renews the note every START_BEAT_MS while it waits, so a slow start keeps holding them; a start

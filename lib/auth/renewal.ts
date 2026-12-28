@@ -6,6 +6,7 @@
  */
 import { supabaseUrl } from "../supabase-url";
 
+/** How the names of a sign-in's three cookies start. Its id follows (SignIn, below). */
 export const SESSION_COOKIE = "kw_adult_session";
 export const RENEW_COOKIE = "kw_adult_renew";
 /**
@@ -143,33 +144,57 @@ export async function renewSession(renew: string, env = process.env, now = Date.
   } catch { return { status: "unavailable" }; }
 }
 
-type RequestCookies = { get(name: string): { value: string } | undefined };
 const MARK = /^[a-f0-9]{32}$/;
-export const newKeptMark = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, "0")).join("");
+const random = (bytes: number) => hex(crypto.getRandomValues(new Uint8Array(bytes)));
+const hex = (bytes: Uint8Array) => Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
+export const newKeptMark = () => random(16);
 export const renewCookieValue = (mark: string, token: string) => `${mark}.${token}`;
+
+type RequestCookies = { getAll(): { name: string; value: string }[] };
+/**
+ * One sign-in in this browser. Its three cookies carry its own id in their names, so an answer that arrives late can
+ * remove or renew only the sign-in it was about, never one that began since (Astra Q12 J01-11).
+ */
+export interface SignIn { id: string; session?: string; renew?: string; kept?: string }
+const NAMED = /^kw_adult_(session|renew|kept)-([a-f0-9]{36})$/;
+/** The part of an id that says whose sign-in it is: the start of the adult's opaque name (lib/household/adult-tag.ts). */
+const whose = (tag: string) => { try { return hex(Uint8Array.from(atob(tag).slice(0, 8), c => c.charCodeAt(0))); } catch { return ""; } };
+/** When it began, then something random, then whose it is. Ids sort by time. */
+export const newSignInId = (tag: string, now = Date.now()) => now.toString(16).padStart(12, "0") + random(4) + whose(tag);
+/** Whether this sign-in is that adult's, read from its name. The server put it there once it had checked them. */
+export const belongsTo = (signIn: SignIn, tag: string) => tag.length === 44 && signIn.id.slice(20) === whose(tag);
+
+/** Every sign-in whose cookies are here, newest first. More than one only after answers crossed. */
+export function signIns(cookies: RequestCookies): SignIn[] {
+  const found = new Map<string, SignIn>();
+  for (const { name, value } of cookies.getAll()) {
+    const [, part, id] = NAMED.exec(name) ?? [];
+    if (id && value) found.set(id, { ...found.get(id), id, [part]: value });
+  }
+  return [...found.values()].sort((a, b) => (a.id < b.id ? 1 : -1));
+}
 /** The provider's renewal token and the sign-in it belongs to. */
-function readRenewCookie(cookies: RequestCookies): { mark: string; token: string } | null {
-  const value = cookies.get(RENEW_COOKIE)?.value;
+function readRenewCookie(value: string | undefined): { mark: string; token: string } | null {
   if (!value || !MARK.test(value.slice(0, 32)) || value[32] !== ".") return null;
   return { mark: value.slice(0, 32), token: value.slice(33) };
 }
-/** True when a renewal cookie is here without the sign-in it came from: this browser has signed out since. */
-export function signedOutSince(cookies: RequestCookies): boolean {
-  return !!cookies.get(RENEW_COOKIE)?.value && readRenewCookie(cookies)?.mark !== (cookies.get(KEPT_COOKIE)?.value ?? "");
-}
+/** True when a renewal cookie is here without the mark it came with: this browser has signed out since. */
+export const signedOutSince = (signIn: SignIn): boolean =>
+  !!signIn.renew && readRenewCookie(signIn.renew)?.mark !== (signIn.kept ?? "");
+/** The sign-in this browser uses now. Never one that a late renewal put back after a sign-out. */
+export const signInHere = (cookies: RequestCookies): SignIn | null =>
+  signIns(cookies).find(signIn => (signIn.session || signIn.renew) && !signedOutSince(signIn)) ?? null;
 /** What middleware.ts may renew. Null when the adult did not ask to stay signed in, or has signed out since. */
-export function keptSignIn(cookies: RequestCookies): { mark: string; token: string } | null {
-  return signedOutSince(cookies) ? null : readRenewCookie(cookies);
-}
+export const keptSignIn = (signIn: SignIn | null): { mark: string; token: string } | null =>
+  signIn && !signedOutSince(signIn) ? readRenewCookie(signIn.renew) : null;
 /**
  * A token the provider will accept for ending a sign-in. When the hour is over it renews once, only in memory: the
  * new cookies are never sent, because the browser is being signed out. Null when there is none to be had. It takes
  * cookies left by a late renewal too, so signing out again ends those as well.
  */
-export async function tokenToRevoke(cookies: RequestCookies): Promise<string | null> {
-  const token = cookies.get(SESSION_COOKIE)?.value;
-  const renew = readRenewCookie(cookies)?.token;
-  if (!renew || !needsRenewal(token, renew)) return token ?? null;
+export async function tokenToRevoke(signIn: SignIn): Promise<string | null> {
+  const renew = readRenewCookie(signIn.renew)?.token;
+  if (!renew || !needsRenewal(signIn.session, renew)) return signIn.session ?? null;
   const renewal = await renewSession(renew);
   return renewal.status === "renewed" ? renewal.session : null;
 }

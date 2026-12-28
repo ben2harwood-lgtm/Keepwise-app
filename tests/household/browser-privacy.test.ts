@@ -1,7 +1,7 @@
 import { createRequire } from "node:module";
 import { IDBFactory } from "fake-indexeddb";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { answersPress, beginLeaving, beginSignOut, beginSignOutEverywhere, CHECK_MS, inTime, LEAVING_KEY, openBrowser, OWNER_KEY, PENDING_KEY, signOutAnswered, signOutFailed } from "../../lib/household/browser-privacy";
+import { answersPress, beginLeaving, beginSignOut, beginSignOutEverywhere, CHECK_MS, inTime, LEAVING_KEY, openBrowser, OWNER_KEY, PENDING_KEY, pressRefused } from "../../lib/household/browser-privacy";
 import { openBackup, sealBackup } from "../../lib/household/backup";
 import { downloadBackup, readBackup, restoreBackup, updateMember } from "../../lib/member/browser";
 import { emptyBackup, MEMBER_KEY, MEMBER_SLICES_KEY } from "../../lib/member/state";
@@ -11,16 +11,19 @@ import { startMap, setFamilyTime, splitHousehold } from "../../lib/household/sta
 import { readAnswers, setAnswers } from "../../lib/first-phone/browser";
 import type { FirstPhoneChoices } from "../../lib/first-phone/choices";
 import { browserSession } from "../../lib/household/browser-session";
+/** The server sends this tab to an address that repeats its press but says no. */
+const refuse = (unsure = false) => pressRefused(JSON.parse(window.sessionStorage.getItem(LEAVING_KEY)!).press, unsure);
 
 const session = vi.hoisted(() => vi.fn());
 vi.mock("../../lib/auth/session", () => ({ getAdultSession: session }));
-vi.mock("next/headers", () => ({ cookies: async () => ({ has: () => true, get: () => undefined }) }));
+vi.mock("next/headers", () => ({ cookies: async () => ({ has: () => true, get: () => undefined, getAll: () => [["session", "made-up"], ["renew", `${"a".repeat(32)}.made-up`], ["kept", "a".repeat(32)]]
+  .map(([part, value]) => ({ name: `kw_adult_${part}-${"0".repeat(36)}`, value })) }) }));
 
 const schema = { lessonKeys: ["one"], practice: [], tools: [], phoneStepKeys: [], sliceReaders: {} };
 const adult = (owner: string) => ({ owner, backup: btoa(owner.repeat(32)), expires: Date.now() + 60_000 });
 const choose = vi.fn(async () => "attach" as const);
 const signIn = (id: string) => openBrowser(async () => adult(id), choose);
-const signOut = () => { beginSignOut(); return openBrowser(async () => null, choose); };
+const signOut = () => { beginSignOut(); return openBrowser(async () => null, choose, true); };
 const keys = [MEMBER_KEY, MEMBER_SLICES_KEY, "member:other", "first-phone:choices:v1", "keepwise:first-phone:v1", "keepwise:course:v1"];
 function saveLesson() {
   updateMember(schema, (member) => ({ ...member, lessons: { one: "2026-12-13" } }));
@@ -98,13 +101,16 @@ describe("shared browser", () => {
     expect(readBackup(schema)).toEqual(emptyBackup(schema));
   });
 
-  it("locks other tabs immediately and finishes an interrupted sign-out on restart", async () => {
+  it("locks other tabs immediately, and clears nothing for a sign-out whose answer never came (Q12 J01-6)", async () => {
     await signIn("a");
     saveLesson();
     beginSignOut();
     expect(() => readBackup(schema)).toThrow();
     expect(window.localStorage.getItem(MEMBER_KEY)).not.toBeNull();
-    await openBrowser(async () => null, choose);
+    expect(await openBrowser(async () => null, choose)).toBe("expired");
+    expect(window.localStorage.getItem(MEMBER_KEY)).not.toBeNull();
+    // The server's yes to this very press.
+    expect(await openBrowser(async () => null, choose, true)).toBeNull();
     expect(window.localStorage.getItem(MEMBER_KEY)).toBeNull();
   });
 
@@ -221,6 +227,22 @@ describe("shared browser", () => {
     expect(readBackup(schema)).toEqual(emptyBackup(schema));
   });
 
+  it("never hands over a household file once its choices were cleared or changed in another tab (roll-20 Q03 J01-7)", async () => {
+    await signIn("a");
+    const link = { click: vi.fn(), remove: vi.fn() };
+    vi.stubGlobal("document", { createElement: () => link, body: { append: vi.fn() } });
+    vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:x");
+    vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});
+    saveLesson();
+    const cleared = downloadBackup(readBackup(schema), schema);
+    window.localStorage.removeItem(MEMBER_KEY);
+    expect(await cleared).toBe("failed");
+    expect(link.click).not.toHaveBeenCalled();
+    saveLesson();
+    expect(await downloadBackup(readBackup(schema), schema)).toBe("started");
+    expect(link.click).toHaveBeenCalledOnce();
+  });
+
   it("refuses stale tabs and a session change during export", async () => {
     let id = "a";
     await openBrowser(async () => adult(id), choose);
@@ -268,7 +290,7 @@ describe("sign out everywhere", () => {
   });
   it("forgets the press when the server says it failed, so an old address can't clear anything (A05 J03-6)", async () => {
     await press();
-    signOutFailed();
+    refuse();
     expect(await visit(null)).toBe("expired");
     expect(await openBrowser(async () => null, choose, true)).toBe("expired");
     expect(window.localStorage.getItem(MEMBER_KEY)).not.toBeNull();
@@ -285,7 +307,7 @@ describe("sign out everywhere", () => {
   });
   it("keeps plans when the server said it failed", async () => {
     await press();
-    signOutFailed();
+    refuse();
     expect(await visit(null)).toBe("expired");
     expect(window.localStorage.getItem(MEMBER_KEY)).not.toBeNull();
   });
@@ -315,7 +337,7 @@ it("clears this browser when an account is deleted here, but not when a schedule
 it("forgets a deletion the server refused, and never clears another adult's plan for it", async () => {
   await signIn("a"); saveLesson();
   beginLeaving();
-  signOutAnswered();
+  refuse(true);
   await signIn("a"); // Refused: still signed in.
   expect(window.sessionStorage.getItem(LEAVING_KEY)).toBeNull();
   expect(await openBrowser(async () => null, choose, true)).toBe("expired");

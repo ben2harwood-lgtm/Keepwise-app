@@ -60,3 +60,14 @@ export function templateClaim(wording: string, source: string, surface: string) 
   return matches.length === 1 && signedOff(matches[0]) &&
     !!matches[0].sources?.includes(source) && !!matches[0].surfaces?.includes(surface);
 }
+
+/**
+ * A sentence of the guide check rule (lib/trust/check-rule.ts), shown on `surface` only once Ben has signed off its
+ * claim, with exactly these words, sourced to the rule file and listing that surface.
+ */
+export function checkRuleClaim(id: string, wording: string, surface: string) {
+  const matches = claims.filter(c => c.id === id);
+  const claim = matches[0];
+  return matches.length === 1 && signedOff(claim) && claim.wording === wording &&
+    !!claim.sources?.includes("lib/trust/check-rule.ts") && !!claim.surfaces?.includes(surface);
+}

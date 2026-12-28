@@ -56,7 +56,7 @@ describe("gate: privacy guard", () => {
     const has = (kind: string, value: string) => items.some((i: { kind: string; value: string }) => i.kind === kind && i.value === value);
     expect(has("localStorage", "first-phone:choices:v1")).toBe(true);
     expect(has("sessionStorage", "bsid")).toBe(true);
-    expect(has("cookie", "kw_adult_session")).toBe(true);
+    expect(has("cookie", "kw_adult_session-${…}")).toBe(true);
     expect(has("network", "/api/events")).toBe(true);
     expect(has("network", "https://api.stripe.com${…}")).toBe(true);
     expect(has("network", "https://plausible.io")).toBe(true);

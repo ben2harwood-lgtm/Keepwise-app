@@ -24,6 +24,12 @@ terms, trust, account, unsubscribe and invitation pages and urgent help stay ope
 the real site. Nobody can buy, upgrade or restart a cancelled renewal, and nothing is indexed. `KEEPWISE_HOLDING=1` shows
 the page on any address, for testing.
 
+**One full launch (Ben, 28 December 2026).** There is no separate free opening. Everything opens together once the iPhone app is
+through. A build for keepwise.uk stops unless `npm run release:ready` has passed on that exact commit, with the build's own settings
+(`KEEPWISE_RELEASE=r1`, `APP_URL` and `NEXT_PUBLIC_APP_URL` set to https://keepwise.uk). It runs every test, and checks that no
+correction or launch feature is still switched off, the privacy notice is finished and buying is ready. A build without that pass
+can't open keepwise.uk, whatever its settings say.
+
 1. Before adding the domain, check that `KEEPWISE_HOLDING` is not `off` on the deployed version. Keep the release at `r0` or
    `r0m`: pages built in advance (the home page, the site header) can't tell that the page is up, so in `r1` they show
    buying links that lead nowhere. The zone must have no "Cache Everything" rule for pages, which could keep a hidden page

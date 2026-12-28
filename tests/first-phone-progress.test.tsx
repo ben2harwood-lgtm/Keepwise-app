@@ -9,7 +9,7 @@ import {
   EMPTY_PROGRESS, PROGRESS_KEY, progressFor, setTick, withProgress, type PhonePlans, type Progress,
 } from "../lib/first-phone/progress";
 import { answersAreFor, answersFor, readAnswers, setAnswers } from "../lib/first-phone/browser";
-import { answersBelong, changeProgress, readSavedProgress as read } from "../lib/member/first-phone";
+import { ProgressCleared, answersBelong, changeProgress, readSavedProgress as read, type Known } from "../lib/member/first-phone";
 import { readBackup, restoreBackup } from "../lib/member/browser";
 import { getMemberSchema } from "../lib/member/content";
 import { parseBackupFile } from "../lib/member/state";
@@ -17,7 +17,7 @@ import { parseBackupFile } from "../lib/member/state";
 const facts = { apps, pairings, steps };
 const readSavedProgress = (_facts: typeof facts, phone: "iphone" | "android") => read(allKeys(facts), phone);
 /** Makes one change and gives the saved record back. */
-const change = (phone: "iphone" | "android", edit: (plans: PhonePlans) => PhonePlans) => changeProgress(allKeys(facts), phone, [edit]);
+const change = async (phone: "iphone" | "android", edit: (plans: PhonePlans) => PhonePlans) => (await changeProgress(allKeys(facts), phone, [edit])).plans;
 const day = "2026-12-12";
 const plan = buildFirstPhonePlan({ ageBand: "11-12", childPhone: "iphone", parentPhone: "android", apps: [] }, day);
 const keys = keysFor(plan);
@@ -80,6 +80,35 @@ describe("first-phone plans in this browser", () => {
     const { plans } = readSavedProgress(facts, "iphone");
     expect(progressFor(plans, "iphone")).toEqual(complete);
     expect(progressFor(plans, "android")).toEqual(tick);
+  });
+
+  it("never puts a late tick into ticks saved after a clear or a restore (Q16 J01-2, J01-4)", async () => {
+    const store = browser();
+    const tick = (plans: PhonePlans) => withProgress(plans, "iphone", complete);
+    const save = (known: Known) => changeProgress(allKeys(facts), "iphone", [tick], known);
+    const { known } = await save(false);
+    expect(known).toMatch(/^[0-9a-f]{16}$/);
+    expect(readSavedProgress(facts, "iphone").known).toBe(known);
+    // Another tab's ticks in the same record keep it the same record.
+    await change("android", (plans) => plans);
+    expect((await save(known)).known).toBe(known);
+    // Cleared, then started again, or a file restored: another record, even with the same ticks in it.
+    const schema = getMemberSchema();
+    const file = readBackup(schema);
+    expect(JSON.stringify(file)).not.toContain(known);
+    const replacements = [() => { store.removeItem(PROGRESS_KEY); return change("iphone", (plans) => plans); }, () => restoreBackup(file, schema)];
+    for (const replace of replacements) {
+      await replace();
+      const now = store.raw();
+      await expect(save(known)).rejects.toBeInstanceOf(ProgressCleared);
+      expect(store.raw()).toBe(now);
+    }
+    // Ticks from before the marks stay without one, so their successors differ too.
+    const old = browser(JSON.stringify(complete));
+    expect((await save(true)).known).toBe(true);
+    old.removeItem(PROGRESS_KEY);
+    await change("iphone", (plans) => plans);
+    await expect(save(true)).rejects.toBeInstanceOf(ProgressCleared);
   });
 
   it("migrates once, splits mixed setup ticks and retains the original through edits and backup restore", async () => {
@@ -159,7 +188,7 @@ describe("first-phone plans in this browser", () => {
       setAnswers(choices, keep);
       // Nothing to mix up yet: one child, no ticks.
       expect(answersBelong(readSavedProgress(facts, "iphone").plans, choices)).toBe(true);
-      expect(answersAreFor(1, choices)).toBe(true);
+      expect(answersAreFor(1, choices)).toBe("saved");
       const second = await change("iphone", (plans) => ({ ...withProgress(plans, "iphone", complete), child: 2 }));
       expect(answersBelong(second, choices)).toBe(false);
       answersAreFor(2, choices);

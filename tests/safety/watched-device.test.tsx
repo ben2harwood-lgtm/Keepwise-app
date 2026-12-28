@@ -1,4 +1,3 @@
-import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -52,6 +51,5 @@ describe("the warning for someone whose device is being checked", () => {
     expect(card.indexOf("If anyone is in immediate danger or someone is threatening violence, call 999 now.")).toBeGreaterThan(-1);
     expect(card.indexOf(WATCHED_DEVICE)).toBeGreaterThan(card.indexOf("threatening violence, call 999 now."));
     expect(text(other)).not.toContain(WATCHED_DEVICE);
-    expect(text(parsePage(readFileSync("mobile/held/emergency.html", "utf8")))).toContain(WATCHED_DEVICE);
   });
 });

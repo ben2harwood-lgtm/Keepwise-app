@@ -4,9 +4,9 @@ import { OFFLINE_KEY } from "../../lib/household/browser-privacy";
 import { ENDING_MS, RECHECK_MS, RENEW_MS, watchSession } from "../../lib/household/session-watch";
 
 // The bound account is covered with the real functions in offline-reconnect.test.ts.
-const [confirm, extend] = vi.hoisted(() => [vi.fn(), vi.fn()]);
+const [confirm, extend, carryOn, allowed] = vi.hoisted(() => [vi.fn(), vi.fn(), vi.fn(), vi.fn()]);
 vi.mock("../../lib/household/browser-privacy", async original => ({
-  ...await original<typeof import("../../lib/household/browser-privacy")>(), confirmOpened: confirm, extendOpened: extend,
+  ...await original<typeof import("../../lib/household/browser-privacy")>(), confirmOpened: confirm, extendOpened: extend, carryOnOffline: carryOn, offlineAllowed: allowed,
 }));
 
 const HOUR = 3_600_000;
@@ -30,6 +30,8 @@ beforeEach(() => {
   removed.mockReset();
   confirm.mockReset().mockReturnValue(true);
   extend.mockReset().mockReturnValue(true);
+  carryOn.mockReset().mockReturnValue(true);
+  allowed.mockReset().mockResolvedValue(null);
   phone.onLine = true;
   vi.stubGlobal("navigator", phone);
   vi.stubGlobal("window", Object.assign(new EventTarget(), { localStorage: { removeItem: removed } }));
@@ -299,4 +301,48 @@ it("closes a hidden page once the retry finds another adult or nobody (R73 J01-8
     await vi.advanceTimersByTimeAsync(3_000);
     expect(covered).toEqual([true]); expect(reload).toHaveBeenCalledTimes(1);
   }
+});
+
+const back = () => page.dispatchEvent(new Event("visibilitychange"));
+it("asks on return in the last minute too, and hides the page when that gets no answer (Q12 J01-4)", async () => {
+  const same = answer();
+  let up = true;
+  const check = vi.fn(async () => { if (!up) throw new Error("no answer"); return same; });
+  watch(check, "key", HOUR);
+  await vi.advanceTimersByTimeAsync(HOUR - 40_000);
+  const before = check.mock.calls.length;
+  back(); await settle();
+  expect(check).toHaveBeenCalledTimes(before + 1); expect(covered).toEqual([]);
+  up = false;
+  back(); await settle();
+  expect(covered).toEqual([true]); expect(reload).not.toHaveBeenCalled();
+});
+it("asks afresh when a question was already on its way as they came back, and believes only the new answer (Q12 J01-4)", async () => {
+  const answers: ((now: ReturnType<typeof answer> | null) => void)[] = [];
+  const check = vi.fn(() => new Promise<ReturnType<typeof answer> | null>((resolve) => answers.push(resolve)));
+  watch(check, "key", HOUR);
+  back(); await settle();
+  back(); back(); await settle();
+  expect(check).toHaveBeenCalledTimes(1);
+  answers[0](answer()); await settle();
+  expect(check).toHaveBeenCalledTimes(2); expect(reload).not.toHaveBeenCalled();
+  answers[1](answer("b")); await settle();
+  expect(reload).toHaveBeenCalledTimes(1); expect(check).toHaveBeenCalledTimes(2);
+});
+it("keeps the app's page, and what is typed in it, at the end of the hour once the device lock is passed (Q12 J01-8)", async () => {
+  const until = Date.now() + 5 * HOUR;
+  allowed.mockResolvedValue({ ...answer(), backup: "", expires: until });
+  watch(vi.fn(offline), "key", HOUR);
+  await vi.advanceTimersByTimeAsync(HOUR + 1000);
+  expect(reload).not.toHaveBeenCalled(); expect(covered.at(-1)).toBe(false);
+  await vi.advanceTimersByTimeAsync(5 * HOUR);
+  expect(reload).toHaveBeenCalled();
+});
+it("offers a way on, and keeps the page hidden, when the browser stops reading what is saved (Q12 J01-9)", async () => {
+  extend.mockImplementation(() => { throw new Error("SecurityError"); });
+  const offer = vi.fn();
+  const later = answer(); later.expires += HOUR;
+  stop = watchSession({ owner: "a", backup: "key", expires: Date.now() + HOUR }, async () => later, reload as () => void, { cover: (hidden) => covered.push(hidden), offer });
+  await vi.advanceTimersByTimeAsync(HOUR);
+  expect(covered.at(-1)).toBe(true); expect(offer).toHaveBeenLastCalledWith(reload, false);
 });

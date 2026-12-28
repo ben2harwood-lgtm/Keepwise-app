@@ -267,7 +267,7 @@ export function Glance({ map, viewer, today, childCard = false, academy = EMPTY_
             const owner = a.owner ? name(a.owner) : null;
             // Opens this step on the household page, not just the top of it.
             return <li key={a.key}>
-              <NextLink href={home + "#this-week"} onClick={(e) => { if (sameTabClick(e)) aimAtStep(a.key); }}><StepIcon pillar={a.pillar} />
+              <NextLink href={home + "#this-week"} onClick={(e) => { if (sameTabClick(e)) aimAtStep(a.key, map); }}><StepIcon pillar={a.pillar} />
                 <span><b>{a.title}</b><small>About {a.minutes} min{owner ? " · " + owner : ""}</small></span>
                 <span aria-hidden="true">→</span></NextLink>
             </li>;

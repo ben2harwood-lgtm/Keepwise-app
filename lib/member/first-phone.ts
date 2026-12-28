@@ -6,7 +6,7 @@ import { answersNow, childrenFor } from "../first-phone/browser";
 import type { AgeBand, ChildPhone, FirstPhoneChoices } from "../first-phone/choices";
 import { onlyWriter } from "../first-phone/lock";
 import type { Step } from "../first-phone/facts";
-import { CHILD_NUMBERS, PROGRESS_KEY, migrateProgress, planKey, type PhonePlans } from "../first-phone/progress";
+import { CHILD_NUMBERS, PROGRESS_KEY, migrateProgress, openRecord, planKey, sealRecord, type JulyProgress, type PhonePlans, type Progress } from "../first-phone/progress";
 
 /**
  * The saved plan and ticks in this browser: reading them, changing the ticks, and saying whose answers they are.
@@ -22,14 +22,19 @@ export function readSavedPlan(facts: FactSet<Step>, today: string): Plan<Step> |
 
 export const NO_PLANS: PhonePlans = { version: 3, child: 1, completed: {} };
 
+/** What a page has seen of the saved ticks: false for none, their mark (openRecord), or true for ticks without one. */
+export type Known = boolean | string;
+
 /** Reads only. `phoneStepKeys` is every tick a record may hold (allKeys in FirstPhoneWalkthrough). "older" is a record from before plans were numbered. Throws when the record can't be read. */
-export function readSavedProgress(phoneStepKeys: string[], phone: ChildPhone): { plans: PhonePlans; older: boolean; known: boolean } {
+export function readSavedProgress(phoneStepKeys: string[], phone: ChildPhone): { plans: PhonePlans; older: boolean; known: Known } {
   const raw = window.localStorage.getItem(PROGRESS_KEY);
   if (raw === null) return { plans: NO_PLANS, older: false, known: false };
-  const saved = parseStoredProgress(JSON.parse(raw), { phoneStepKeys });
+  const { made, saved: stored } = openRecord(raw);
+  const known = made ?? true;
+  const saved = parseStoredProgress(stored, { phoneStepKeys });
   if (!saved) throw new Error("Unreadable first-phone progress");
-  if (saved.version === 3) return { plans: saved, older: false, known: true };
-  return { plans: migrateProgress(JSON.parse(raw), phone), older: true, known: true };
+  if (saved.version === 3) return { plans: saved, older: false, known };
+  return { plans: migrateProgress(stored as JulyProgress | Progress, phone), older: true, known };
 }
 
 export type ProgressChange = (plans: PhonePlans) => PhonePlans;
@@ -39,20 +44,22 @@ export class ProgressCleared extends Error {}
 
 /**
  * Makes the changes to the record as it is now, so another tab's ticks stay. Throws, with the saved record as it was, when
- * it can't be read or written, when another adult has signed in, or when this browser has no locks. `known` says that
- * this page has seen a saved record: if there is none now, somebody cleared it, and a late save must not bring it back.
+ * it can't be read or written, when another adult has signed in, or when this browser has no locks. `known` is
+ * the record this page has seen: if it isn't there now, somebody cleared or replaced it, and a late save must not bring it
+ * back or change the new one. The answer says what to pass as `known` next.
  * `first` runs in the same turn, before the ticks: it may name the child on the answers, and throw ProgressCleared.
  */
-export function changeProgress(phoneStepKeys: string[], phone: ChildPhone, changes: readonly ProgressChange[], known = false, first?: () => void): Promise<PhonePlans> {
+export function changeProgress(phoneStepKeys: string[], phone: ChildPhone, changes: readonly ProgressChange[], known: Known = false, first?: () => void): Promise<{ plans: PhonePlans; known: Known }> {
   return onlyWriter(() => {
     checkMember();
-    if (known && window.localStorage.getItem(PROGRESS_KEY) === null) throw new ProgressCleared();
+    const before = window.localStorage.getItem(PROGRESS_KEY);
+    if (known !== false && (before === null || (openRecord(before).made ?? true) !== known)) throw new ProgressCleared();
     first?.();
     const plans = changes.reduce((current, change) => change(current), readSavedProgress(phoneStepKeys, phone).plans);
-    const raw = JSON.stringify(plans);
+    const raw = before === null ? sealRecord(plans) : sealRecord(plans, openRecord(before).made);
     window.localStorage.setItem(PROGRESS_KEY, raw);
     if (window.localStorage.getItem(PROGRESS_KEY) !== raw) throw new Error("Browser storage did not change");
-    return plans;
+    return { plans, known: openRecord(raw).made ?? true };
   });
 }
 

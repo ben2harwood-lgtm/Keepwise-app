@@ -6,9 +6,11 @@ stand-in reads the inbox or the site says replies will be slower. Keep every rec
 
 ## Every month: clear the inbox
 
-1. Search the inbox, sent messages and every folder for conversations whose last message is more than 12 months old.
-2. Keep only what an open complaint or legal claim needs. Write down why, and the date to look again.
-3. Delete the rest, then empty Trash. Zoho may keep recovery copies for 30 more days, backups for three months and delivery logs for six.
+1. Search the inbox, sent messages and every folder for conversations whose last message is more than 12 months old. **Leave out every
+   safeguarding record, however old.** They have their own review, under "Someone may be in danger", on the same day.
+2. Of the rest, keep only what an open complaint or legal claim needs. Write down why, and the date to look again. If a message turns out to be about
+   someone's safety, stop, move it to the safeguarding folder and review it there instead.
+3. Delete what is left of those ordinary messages, then empty Trash. Zoho may keep recovery copies for 30 more days, backups for three months and delivery logs for six.
 4. Delete Founding Family feedback that is more than 24 months past the end of that family's free year.
 5. Check that nobody has set a retention rule or legal hold on the account that would stop this.
 6. Record the date, who did it and what was kept.
@@ -49,8 +51,8 @@ that policy document, with the table below. If sensitive details are needed for 
 using them. If a message names someone who may have committed an offence, record only what the police or children's services need, pass it on, and don't use it for anything else.
 Paragraph 18 also has to apply to that information.
 
-How long we keep these records depends on any continuing risk, the need for follow-up, any investigation or legal claim and any legal duty. Look at each one at the monthly clear-out,
-and delete it when none of those applies. Review this section every year. Keep it, and every
+How long we keep these records depends on any continuing risk, the need for follow-up, any investigation or legal claim and any legal duty. Ordinary messages' 12-month limit never applies to them. Look at each one on the day of the monthly
+clear-out, in this separate review, and delete it only when none of those applies. Review this section every year. Keep it, and every
 older version, for six months after we stop handling this kind of information.
 
 **How we keep to each principle.** This applies to every safeguarding record.
@@ -61,7 +63,7 @@ older version, for six months after we stop handling this kind of information.
 | Used for one purpose | Protect the person, or answer the police, children's services or a court. Never for anything else |
 | Only what's needed | Note who told us, when, the worry in as few words as possible, what we shared, with whom and why. No pictures and no copies of a whole conversation. If someone sends a sexual picture of a child, don't open, copy or forward it. Call the police and do what they say |
 | Accurate | Write "they told us" for something a person said, and keep it apart from what we know ourselves. Never write that someone committed an offence unless a court has decided it. If a detail is wrong, correct it the same day, with the date and what changed, and tell anyone we shared it with. If someone disputes it, note that beside the record |
-| Kept no longer than needed | Look at each record at the monthly clear-out. We expect most to go within 12 months of the last contact. Keeping one longer needs a written reason and a date to look again |
+| Kept no longer than needed | Look at each record in the separate monthly review, never the ordinary clear-out. We expect most to go within 12 months of the last contact. Keeping one longer needs a written reason and a date to look again |
 | Kept secure | One folder that only Ben can open, or the stand-in while they stand in, on an account with a strong password and a second sign-in step. Record each time the stand-in opens it, and take the access away afterwards. Share by phone, or by the secure route the police, the council or the Trust give us. Check the number on their official website first. Nothing in chat apps, on paper or in a shared document |
 | Able to show it | Keep a dated list of decisions, corrections and deletions, with no detail about the worry itself. Ben checks it at each clear-out |
 
@@ -76,10 +78,14 @@ A parent may name a child or a relative in an email. The website's tools don't s
 
 ## If information is lost, seen or sent by mistake
 
-1. Tell Ben at once and write down what happened. Stop it spreading.
-2. Ben decides whether it could harm anyone. Unless a risk to people is unlikely, tell the ICO without undue delay, and within 72 hours of finding out.
-3. If the risk to people is high, tell them without undue delay too, but check first that it is safe to contact them.
-4. Keep a record of every case, including those we don't report.
+1. If anyone could be in danger because of it, act on that first: call 999, or follow "Someone may be in danger". Someone abusive may have seen what a
+   child told us. Don't wait for Ben, and don't let anything below hold it up.
+2. Tell Ben at once and write down what happened and when we found out. Stop it spreading.
+3. Ben decides whether it could harm anyone. **If Ben can't be reached within two hours, the briefed stand-in decides and acts**, including telling the ICO
+   and the people affected, and tells Ben afterwards. Unless a risk to people is unlikely, tell the ICO without undue delay, and within 72 hours of finding out.
+   The 72 hours don't stop for Ben, a weekend or a holiday. If we don't know everything yet, report what we know and send the rest later.
+4. If the risk to people is high, tell them without undue delay too, but check first that it is safe to contact them.
+5. Keep a record of every case, including those we don't report.
 
 ## If we learn that an account belongs to a child
 
@@ -97,9 +103,11 @@ say that the guides are free to read without an account, and don't ask for proof
 | Email delivery records | Legitimate interests | Shows whether an email arrived. Kept with the account and deleted with it |
 | Inviting Founding Families to give feedback, and using their replies | Legitimate interests, for improving KeepWise. It isn't marketing, so those emails never sell anything | We need to hear what doesn't work, and asking is the only way. At most three short emails, only to adults who joined. They can say no at the start or later, and keep the free year |
 | Resend's list of addresses it can't send to | Legitimate interests, for reliable email | It stops emails to an address that refused them. We remove the entry when the person asks us to start again, after checking who is asking, and whenever an account is deleted. Look the address up on the list as part of the deletion, before our own copy of it goes, and write down the id of its entry. Remove that one entry by its id, then or at the next monthly clear-out, and cross the id off. Never work out what to remove by comparing the list with our live accounts: someone may have joined again with the same address, and the list covers every site that shares the Resend team. KeepWise uses a Resend team of its own. The automatic deletion job must do the same before sign-in opens |
-| Safeguarding records | Legal duty, the recognised legitimate interest in safeguarding, or vital interests | See "Someone may be in danger". At each monthly clear-out, look at every safeguarding record. Keep it only while there is a continuing risk, follow-up still to do, an investigation or legal claim, or a legal duty. Otherwise delete it, and write down that you did and why |
+| Safeguarding records | Legal duty, the recognised legitimate interest in safeguarding, or vital interests | See "Someone may be in danger". These are never part of the ordinary 12-month clear-out. In their own monthly review, look at every one. Keep it only while there is a continuing risk, follow-up still to do, an investigation or legal claim, or a legal duty. Otherwise delete it, and write down that you did and why |
 | Quotes | Permission | Asked for each quote, with the words, the place and how long |
-| Reminder emails | Permission | Not offered yet |
+| Purchases, refunds and gifts | The agreement with the adult, then legal duty for tax records | Card details go only to Stripe. We keep payment records for six years after the financial year, and nothing about a child |
+| Renewal and end-of-term reminders | Legal duty | The law on subscriptions taken out from 1 January 2027 requires them. They say only what is renewing, when, for how much and how to stop it |
+| Other reminder emails | Permission | Not offered yet |
 
 Children read the guides, so each reason above was weighed for a child reader too: no account, no profile, nothing asked of them.
 

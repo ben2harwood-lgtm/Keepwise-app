@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { PICTURE_HELP } from "../../../lib/safety/picture-help";
 import {
-  assessed, callsPolice, changedPicture, CONTACTS, emptyPicture, keepablePicture, KINDS, nextPicture, parsePicture, pictureAnswered, pictureDone, PICTURE_STEPS, removalDate, SCHOOL, schoolDate, TALK,
+  assessed, callsPolice, changedPicture, CONTACTS, emptyPicture, keepablePicture, KINDS, nextPicture, parsePicture, pictureAnswered, pictureDone, PICTURE_STEPS, removalDate, sameSchool, SCHOOL, schoolDate, TALK,
   type PictureNextId, type PictureRecord, type PictureStep,
 } from "../logic/picture";
 import { CHECK_INS, checkInOn, FOUR_NATIONS, toggled, YES_NO } from "../logic/shared";
@@ -15,6 +15,7 @@ import {
   PICTURE_SCHOOL_WORDS, PICTURE_SOURCES, PICTURE_STEP_WORDS, PRESSURE_WORDS, PRESSURES, TALK_WORDS,
 } from "../words-picture";
 import { SHARED } from "../words-shared";
+import { longDay } from "../logic/days";
 import { CheckIns, Choice, ContactForm, DateField, DontPay, Due, Earlier, Harmful, Hurting, Outside, P, Police, SchoolHelp, Threats, Tick, type Part } from "./parts";
 import { checkInRow, contactRows, earlierRow, dated, type Plan, type Row } from "./plan";
 import styles from "./path.module.css";
@@ -41,8 +42,8 @@ function Child({ record, change }: PicturePart) {
   </>;
 }
 
-const police = <>
-  <Police><P className={styles.lead}>{SHARED.police101} {COPIED.neverSeen}</P></Police>
+const police = (ni = true) => <>
+  <Police ni={ni}><P className={styles.lead}>{SHARED.police101} {COPIED.neverSeen}</P></Police>
   <P>{SHARED.noEvidence}</P>
   <P>{SHARED.policeShort}</P>
 </>;
@@ -54,11 +55,12 @@ function What(part: PicturePart) {
   return <>
     {meeting}
     {warning}
+    <P>{SHARED.ni101}</P>
     <P><strong>Threats, pressure or an adult</strong></P>
     <ul className={styles.list}>{PRESSURES.map((item) => <li key={item}>{item}</li>)}</ul>
     <Choice legend="Is any of this happening?" options={YES_NO} words={PRESSURE_WORDS} value={pressure} onChange={(next) => change({ pressure: next })} />
     {pressure === "yes" && <>
-      {police}
+      {police(false)}
       <DontPay line={PICTURE_HELP.BLACKMAIL.ask} />
       <P>{SHARED.adult}</P>
     </>}
@@ -70,13 +72,13 @@ function What(part: PicturePart) {
       <Choice legend="Is any of this true?" options={YES_NO} words={PRESSURE_WORDS} value={record.advice} onChange={(advice) => change({ advice })} />
     </>}
     {callsPolice(record) && <>
-      {pressure !== "yes" && police}
+      {pressure !== "yes" && police(false)}
       <Earlier calls={record.earlierPolice} onSame={!record.contacts.police && (() => change({
         contacts: { ...record.contacts, police: record.earlierPolice.at(-1)! }, earlierPolice: record.earlierPolice.slice(0, -1),
       }))} />
       {record.contacts.police && <Choice legend="Does your last police call cover everything that’s happening now?" options={YES_NO} words={KNOWN_WORDS} value={record.covered}
         onChange={(covered) => change({ covered })} />}
-      <ContactForm key={`police-${record.earlierPolice.length}`} id="police" words={CONTACT_WORDS.police} part={part} />
+      <ContactForm key={`police-${record.earlierPolice.length}`} draft={`police-${record.earlierPolice.length}`} id="police" words={CONTACT_WORDS.police} part={part} />
     </>}
     {pressure === "yes" && <>
       <P>{COPIED.note}</P>
@@ -104,6 +106,8 @@ function Remove(part: PicturePart) {
     {kind === "sexual" && <>
       {warning}
       <P>{SHARED.alreadyHave}</P>
+      <P>{BULLYING.police}</P>
+      <P>{SHARED.ni101}</P>
       <P>{reportRemove} {SHARED.reportRemove} {COPIED.limits}</P>
       <P>{PICTURE.beside} {COPIED.sit}</P>
       <P><Outside href="https://takeitdown.ncmec.org/">Take It Down</Outside> {SHARED.takeItDown} {SHARED.ownCopy}</P>
@@ -112,7 +116,7 @@ function Remove(part: PicturePart) {
     </>}
     {/* Written down first, because asking or reporting can make it disappear. */}
     {kind === "other" && <P>{COPIED.note}</P>}
-    <P>{BULLYING.police}</P>
+    {kind === "other" && <P>{BULLYING.police}</P>}
     <P>{COPIED.button}</P>
     <P>{PICTURE.ask}</P>
     {kind === "other" && <Harmful first={SHARED.harmfulPicture} />}
@@ -146,7 +150,10 @@ function School(part: PicturePart) {
       <SchoolHelp sexual={record.kind !== "other"} />
       <h4>What to ask</h4>
       <P>{COPIED.schoolAsk}</P>
-      <ContactForm id="school" words={CONTACT_WORDS.school} reference={false} part={part} />
+      {record.earlierSchool.map((call, index) => <P key={index}>You also told the school on {longDay(call.on)}. Tell them about anything new.</P>)}
+      {record.earlierSchool.length > 0 && !contacts.school && <P><button type="button" className="button button-secondary"
+        onClick={() => change(sameSchool(record))}>{PICTURE.sameTalk}</button></P>}
+      <ContactForm key={`school-${record.earlierSchool.length}`} id="school" draft={`school-${record.earlierSchool.length}`} words={CONTACT_WORDS.school} reference={false} part={part} />
       {contacts.school && callsPolice(record) && <Choice legend="Does the school know about everything that’s happening now?" options={YES_NO} words={KNOWN_WORDS} value={record.schoolKnows}
         onChange={(schoolKnows) => change({ schoolKnows })} />}
       {contacts.school && !record.schoolDone && <>
@@ -157,6 +164,7 @@ function School(part: PicturePart) {
       </>}
       <details className={styles.more}>
         <summary>{PICTURE.bullying}</summary>
+        <P><strong>{BULLYING.involved}</strong></P>
         {FOUR_NATIONS.map((nation) => <P key={nation}><strong>{FOUR_NATION_WORDS[nation]}.</strong> {COMPLAIN[nation]}</P>)}
         <P>{BULLYING.private}</P>
       </details>
@@ -188,6 +196,7 @@ function rows(record: PictureRecord, today: string): Row[] {
   return [
     ...contactRows(CONTACTS, record.contacts, CONTACT_WORDS, ["removal", "school"]),
     ["Called the police before", earlierRow(record.earlierPolice)],
+    ["Told the school before", earlierRow(record.earlierSchool)],
     ["Check again on", dated(removalDate(record))],
     ["Is it down?", record.contacts.removal && record.down && DOWN_WORDS[record.down]],
     [review?.from === "school" ? "The day you agreed with the school" : "Go back to the school on", dated(review?.on)],
@@ -196,10 +205,10 @@ function rows(record: PictureRecord, today: string): Row[] {
 }
 
 export const picture: Plan<PictureRecord, PictureStep, PictureNextId> = {
-  problem: "picture", parse: parsePicture, keepable: keepablePicture, asking: (record) => !assessed(record) && !callsPolice(record), empty: emptyPicture, changed: changedPicture, first: <Hurting />, notThis: <Threats />, keepNote: PICTURE.keepNote,
+  problem: "picture", parse: parsePicture, keepable: keepablePicture, asking: (record) => !assessed(record) && !callsPolice(record), empty: emptyPicture, changed: changedPicture, first: <>{meeting}<Hurting /></>, notThis: <Threats />, keepNote: PICTURE.keepNote,
   begin: (startedOn) => ({ startedOn }),
   steps: PICTURE_STEPS, stepWords: PICTURE_STEP_WORDS, done: pictureDone, answered: pictureAnswered, next: nextPicture, nextWords: PICTURE_NEXT,
-  actions: { what: <>{meeting}{warning}</>, police: <>{meeting}{warning}{police}</>, "police-again": <>{meeting}{police}</>, child: warning },
+  actions: { what: <>{meeting}{warning}</>, police: <>{meeting}{warning}{police()}</>, "police-again": <>{meeting}{police()}</>, child: warning },
   bodies: { child: Child, what: What, remove: Remove, school: School, after: After },
   contactSteps: { police: "what", removal: "remove", school: "school" },
   rows, sources: PICTURE_SOURCES,

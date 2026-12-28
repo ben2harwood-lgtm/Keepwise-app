@@ -1,5 +1,11 @@
 /** The Web Lock that every change to the household record holds across this browser's tabs (Astra R40 J01-1, Q18 J01-13). */
 export const HOUSEHOLD_LOCK = "keepwise-household";
+function lockManager(): LockManager | null {
+  const locks = typeof navigator === "undefined" ? undefined : (navigator as { locks?: { request?: unknown } }).locks;
+  return locks && typeof locks.request === "function" ? locks as LockManager : null;
+}
+/** False in a browser without Web Locks: nothing there can hold back a save in another tab, so saved choices are never replaced (Astra Q17 J01-1). */
+export const canHoldHouseholdLock = (): boolean => lockManager() !== null;
 /**
  * Runs a check-and-write while holding HOUSEHOLD_LOCK, so a save, restore or clear in another tab of this browser waits
  * for it (Astra R40 J01-1). Where the browser has no Web Locks, it runs at once, as one step with nothing awaited inside.
@@ -8,7 +14,7 @@ export const HOUSEHOLD_LOCK = "keepwise-household";
  * lock again inside it: the second request would wait for the first for ever.
  */
 export function withHouseholdLock<T>(work: () => T): T | Promise<T> {
-  const locks = typeof navigator === "undefined" ? undefined : (navigator as { locks?: { request?: unknown } }).locks;
-  if (!locks || typeof locks.request !== "function") return work();
-  return (locks as LockManager).request(HOUSEHOLD_LOCK, { mode: "exclusive" }, () => work());
+  const locks = lockManager();
+  if (!locks) return work();
+  return locks.request(HOUSEHOLD_LOCK, { mode: "exclusive" }, () => work());
 }

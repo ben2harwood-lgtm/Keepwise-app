@@ -1,37 +1,39 @@
 "use client";
 import { nullable, readRecord, validDay } from "../../contracts/primitives";
-import { checkMember } from "../../lib/household/browser-privacy";
-import { trustedToday } from "../../lib/household/server-day";
+import { checkMember, currentAccount } from "../../lib/household/browser-privacy";
+import { INCIDENT_LOCK } from "../../lib/household/incident-lock";
+import { serverDay } from "../../lib/household/server-day";
 import { INCIDENT_KEYS, incidentKey, PROBLEMS, type Problem } from "./key";
+import { parsePlans, validId, type Entry } from "./logic/book";
 import { addDays, addMonths } from "./logic/days";
 
 /**
  * The only file in this feature that stores anything. One record for each kind of problem, on this device, for the
  * signed-in adult, written only after they press the button to keep it. Nothing here sends anything, and nothing else
  * reads a record.
+ *
+ * A record names the adult it belongs to, so no other adult can be shown it. It has two random marks: `made` stays the
+ * same until the record is deleted, and `version` is new with every change. Nothing is written or deleted unless the
+ * version is still the one this page last saw, so an old page never undoes a newer one (Astra roll-31 Q03 J01-9).
  */
 const FINISHED_DAYS = 30;
 const UNCHANGED_MONTHS = 12;
-/** How far ahead a kept date may be before the clock that wrote it must have been wrong. */
-const CLOCK_DAYS = 60;
-/** Room for a plan for each person one problem happened to. */
-const MAX_CHARS = 16_000;
+/** Room for every plan a problem can have. */
+const MAX_CHARS = 120_000;
 
-/** Checks a stored record against the path that made it. Null refuses it. */
+/** Checks a stored plan against the path that made it. Null refuses it. */
 export type Slot<R> = {
   problem: Problem; parse: (value: unknown) => R | null;
-  /** The record without the answers this path never keeps on the device. */
+  /** The plan without the answers this path never keeps on the device. */
   keepable?: (record: R) => R;
 };
-type Dates = { changedOn: string; finishedOn: string | null };
-/** `by` is the latest day a record can stay, set when its own dates are too far ahead to be right. */
-type Kept<R> = Dates & { version: 1; record: R; by?: string };
-/** `raw` is what this page last saw. A write is refused if another tab has changed or deleted the record since. */
-export type Opened<R> =
-  | { state: "none" | "unavailable" }
-  | { state: "unreadable"; raw: string }
-  | { state: "kept"; record: R; raw: string; endsOn: string; finished: boolean };
-export type Written = { state: "kept"; raw: string; endsOn: string } | { state: "conflict" | "failed" };
+/** Both days are the server's. Null means it couldn't be asked at the time: the next visit that can ask puts the day in. */
+type Dates = { changedOn: string | null; finishedOn: string | null };
+type Envelope = Dates & { format: 1; owner: string; made: string; version: string; plans: unknown };
+export type Mark = { made: string; version: string };
+export type Found<R> = { state: "kept"; plans: Entry<R>[]; mark: Mark; endsOn: string | null };
+export type Opened<R> = { state: "none" | "unavailable" } | { state: "unreadable" } | Found<R>;
+export type Written = { state: "kept"; mark: Mark; endsOn: string | null } | { state: "conflict" | "failed" };
 
 /** Sent within this page whenever a record changes or goes, because a browser only tells the other tabs. */
 export const SWEPT = "keepwise:incident-swept";
@@ -48,17 +50,17 @@ function telling(run: () => void): void {
 }
 
 /**
- * One tab at a time. Without this, two tabs could both check what is kept and then both write, or one could bring back
- * what the other has just deleted. After a change the turn is held a moment longer, because the other tabs see it slightly late.
- * Nothing is ever changed out of turn: if another tab is stuck, `busy` runs instead. A browser without locks never keeps a
- * record at all (`keepRecord`), so there is nothing two of its tabs could disagree about.
+ * One tab at a time, and never while a sign-out is clearing this browser, which takes the same lock. After a change the
+ * turn is held a moment longer, because the other tabs see it slightly late. Nothing is ever changed out of turn: if
+ * another tab is stuck, `busy` runs instead. A browser without locks never keeps a record at all (`keepRecord`), so there
+ * is nothing two of its tabs could disagree about.
  */
 export function exclusive(run: () => void, busy: () => void): void {
   if (!locking()) { telling(run); return; }
   let started = false;
   const waited = new AbortController();
   const timer = setTimeout(() => waited.abort(), WAIT_MS);
-  navigator.locks.request("keepwise:incidents", { signal: waited.signal }, async () => {
+  navigator.locks.request(INCIDENT_LOCK, { signal: waited.signal }, async () => {
     started = true;
     clearTimeout(timer);
     const before = stored();
@@ -67,131 +69,136 @@ export function exclusive(run: () => void, busy: () => void): void {
   }).catch((error: unknown) => { clearTimeout(timer); if (started) throw error; busy(); });
 }
 
-function parse<R>(raw: string, check: Slot<R>["parse"]): Kept<R> | null {
+const newMark = () => Array.from(crypto.getRandomValues(new Uint8Array(8)), (byte) => byte.toString(16).padStart(2, "0")).join("");
+/** Throws once another adult has signed in, the browser is being cleared or the sign-in has ended. */
+const adult = () => currentAccount().owner;
+
+type Loose = Dates & { owner: string; plans?: unknown };
+/** Whose it is and when it goes, even if a newer release wrote it and the rest can't be opened here. Null if it doesn't say. */
+function readOwner(raw: string): Loose | null {
+  try {
+    const all = JSON.parse(raw) as Partial<Loose> | null;
+    return all && typeof all.owner === "string" && all.owner && nullable(validDay)(all.changedOn) && nullable(validDay)(all.finishedOn) ? all as Loose : null;
+  } catch { return null; }
+}
+/** The whole record, or null if anything about it isn't right. The plans are checked by their own path. */
+function readEnvelope(raw: string): Envelope | null {
   if (raw.length > MAX_CHARS) return null;
   try {
-    const { by: _, ...all } = JSON.parse(raw) as Record<string, unknown>;
-    const kept = readRecord<Omit<Kept<unknown>, "by">>(all, {
-      version: (value) => value === 1, changedOn: validDay, finishedOn: nullable(validDay), record: () => true,
+    return readRecord<Envelope>(JSON.parse(raw), {
+      format: (value) => value === 1, owner: (value) => typeof value === "string" && value !== "", made: validId, version: validId,
+      changedOn: nullable(validDay), finishedOn: nullable(validDay), plans: () => true,
     });
-    const record = kept && check(kept.record);
-    return record ? { ...kept, record } : null;
   } catch { return null; }
 }
+const allDone = (plans: unknown) => Array.isArray(plans) && plans.length > 0 && plans.every((plan) => (plan as { done?: unknown } | null)?.done === true);
 
-function endsOn({ changedOn, finishedOn }: Dates): string {
-  const unchanged = addMonths(changedOn, UNCHANGED_MONTHS);
-  const finished = finishedOn && addDays(finishedOn, FINISHED_DAYS);
-  return finished && finished < unchanged ? finished : unchanged;
+/** The day a record goes, or null while its days are still to be put in. */
+function goesOn({ changedOn, finishedOn }: Dates): string | null {
+  const days = [changedOn && addMonths(changedOn, UNCHANGED_MONTHS), finishedOn && addDays(finishedOn, FINISHED_DAYS)].filter((day) => day !== null);
+  return days.sort()[0] ?? null;
 }
 
-/** Only the dates, so a record its own page could no longer open still goes on time. */
-function readDates(raw: string): { all: object; dates: Dates; by: string | null } | null {
-  try {
-    const all: unknown = JSON.parse(raw);
-    if (typeof all !== "object" || all === null) return null;
-    const { changedOn, finishedOn, by } = all as Record<string, unknown>;
-    return validDay(changedOn) && nullable(validDay)(finishedOn) ? { all, dates: { changedOn, finishedOn } as Dates, by: validDay(by) ? by as string : null } : null;
-  } catch { return null; }
-}
-
-/** Written by a clock that was far ahead of today's. One of the two is wrong, and nothing here can say which. */
-const farAhead = (dates: Dates, today: string) => [dates.changedOn, dates.finishedOn].some((day) => day !== null && day > addDays(today, CLOCK_DAYS));
-
-/** The day a record goes. */
-function goesOn(raw: string, today: string): string {
-  const read = readDates(raw)!;
-  return read.by && farAhead(read.dates, today) ? read.by : endsOn(read.dates);
-}
-
-/** Deletes records past their time. Runs whenever a signed-in part of the site opens, whoever is signed in. */
-export function sweepRecords(today = trustedToday()): void {
-  let changed = false;
+/**
+ * Deletes records past their time, and any that belong to somebody else. Runs whenever a signed-in part of the site opens.
+ * Without a day from the server nothing goes for its age: this device's clock may be wrong.
+ */
+export function sweepRecords(): void {
+  let owner: string;
+  try { owner = adult(); } catch { return; }
+  const today = serverDay();
   const storage = window.localStorage;
-  try {
-    for (const key of INCIDENT_KEYS) {
-      const raw = storage.getItem(key);
-      if (raw === null) continue;
-      const read = readDates(raw);
-      if (!read) {
-        // Nothing can open this, and nothing says how old it is. What it held goes now. A blank record stays for 30 days, so
-        // the adult is still told that something was lost.
-        try { storage.setItem(key, JSON.stringify({ version: 1, changedOn: today, finishedOn: today, record: null })); }
-        catch { storage.removeItem(key); }
-        changed = true;
-        continue;
+  let changed = false;
+  for (const key of INCIDENT_KEYS) {
+    const raw = storage.getItem(key);
+    if (raw === null) continue;
+    const kept = readOwner(raw);
+    if (!kept) {
+      if (!today) continue;
+      // Nothing can open this, and nothing says whose it is or how old. What it held goes now. A blank record stays for 30
+      // days, so the adult is still told that something was lost.
+      const blank: Envelope = { format: 1, owner, made: newMark(), version: newMark(), changedOn: today, finishedOn: today, plans: null };
+      try { storage.setItem(key, JSON.stringify(blank)); } catch { storage.removeItem(key); }
+      changed = true;
+    } else if (kept.owner !== owner) { storage.removeItem(key); changed = true; }
+    else if (today) {
+      const ends = goesOn(kept);
+      if (ends && ends <= today) { storage.removeItem(key); changed = true; continue; }
+      // Written while the server couldn't be asked, or dated by a mistake that would keep it too long.
+      const wrong = (day: string | null) => day === null || day > addDays(today, 2);
+      const dates = { changedOn: wrong(kept.changedOn) ? today : kept.changedOn, finishedOn: kept.finishedOn === null && !allDone(kept.plans) ? null : wrong(kept.finishedOn) ? today : kept.finishedOn };
+      if (dates.changedOn !== kept.changedOn || dates.finishedOn !== kept.finishedOn) {
+        // The same version: only the days were missing, so no open page has to choose between copies.
+        try { storage.setItem(key, JSON.stringify({ ...kept, ...dates })); changed = true; } catch { /* The next visit tries again. */ }
       }
-      if (farAhead(read.dates, today)) {
-        // Its own dates are never rewritten, because it may be today's clock that is wrong. A latest day is set beside them
-        // once, and counts only while they are still too far ahead to be right.
-        if (read.by === null) storage.setItem(key, JSON.stringify({ ...read.all, by: read.dates.finishedOn ? addDays(today, FINISHED_DAYS) : addMonths(today, UNCHANGED_MONTHS) }));
-        else if (read.by <= today) { storage.removeItem(key); changed = true; }
-      } else if (endsOn(read.dates) <= today) { storage.removeItem(key); changed = true; }
     }
-  } finally { if (changed) window.dispatchEvent(new Event(SWEPT)); }
+  }
+  if (changed) window.dispatchEvent(new Event(SWEPT));
 }
 
-/** What was kept is gone, and only the notice that something was lost is left. */
-const blank = (raw: string) => { try { return (JSON.parse(raw) as { record: unknown }).record === null; } catch { return false; } };
+/** The signed-in adult's own record, if it is there and its time isn't up. */
+function mine(problem: Problem): { raw: string; kept: Envelope | null } | null {
+  const owner = adult();
+  const raw = window.localStorage.getItem(incidentKey(problem));
+  if (raw === null) return null;
+  const whose = readOwner(raw), today = serverDay(), ends = whose && goesOn(whose);
+  return whose && (whose.owner !== owner || (today && ends && ends <= today)) ? null : { raw, kept: readEnvelope(raw) };
+}
 
 /** Which problems have something kept, for the signed-in adult. A notice that something was lost isn't a kept record. */
 export function keptProblems(): Problem[] {
   try {
-    checkMember();
     sweepRecords();
-    return PROBLEMS.filter((problem) => {
-      const raw = window.localStorage.getItem(incidentKey(problem));
-      return raw !== null && !blank(raw);
-    });
+    return PROBLEMS.filter((problem) => { const found = mine(problem); return found !== null && found.kept?.plans !== null; });
   } catch { return []; }
 }
 
-export function openRecord<R>(slot: Slot<R>, today: string): Opened<R> {
-  try {
-    checkMember();
-    sweepRecords(today);
-    return peekRecord(slot, today);
-  } catch { return { state: "unavailable" }; }
+export function openRecord<R>(slot: Slot<R>): Opened<R> {
+  try { sweepRecords(); return peekRecord(slot); } catch { return { state: "unavailable" }; }
 }
 
-/** Reads a record and changes nothing. One past its time counts as gone. */
-export function peekRecord<R>({ problem, parse: check }: Slot<R>, today: string): Opened<R> {
+/** Reads a record and changes nothing. */
+export function peekRecord<R>({ problem, parse }: Slot<R>): Opened<R> {
   try {
-    checkMember();
-    const raw = window.localStorage.getItem(incidentKey(problem));
-    if (raw === null) return { state: "none" };
-    const kept = parse(raw, check);
-    if (!kept) return { state: "unreadable", raw };
-    if (goesOn(raw, today) <= today) return { state: "none" };
-    return { state: "kept", record: kept.record, raw, endsOn: goesOn(raw, today), finished: kept.finishedOn !== null };
+    const found = mine(problem);
+    if (!found) return { state: "none" };
+    const plans = found.kept && parsePlans(found.kept.plans, parse);
+    if (!plans) return { state: "unreadable" };
+    const { made, version } = found.kept!;
+    return { state: "kept", plans, mark: { made, version }, endsOn: goesOn(found.kept!) };
   } catch { return { state: "unavailable" }; }
 }
 
 /**
- * Keeps the record, or leaves what is stored alone. Opening or re-reading a record never restarts its 12 months.
- * `finished` is null while the page can't tell, because it is asking again for answers that are never kept. A change made
- * then opens a finished record again.
+ * Keeps the plans, or leaves what is stored alone. `seen` is the version this page last saw, or null to keep something
+ * where nothing is. Writing the same plans back never restarts their 12 months.
  */
-export function keepRecord<R>({ problem, parse: check, keepable }: Slot<R>, full: R, seen: string | null, finished: boolean | null, today: string): Written {
+export function keepRecord<R>(slot: Slot<R>, all: readonly Entry<R>[], seen: string | null): Written {
   try {
-    checkMember();
     if (!locking()) return { state: "failed" };
-    const record = keepable ? keepable(full) : full;
-    const storage = window.localStorage;
-    const key = incidentKey(problem);
-    if (storage.getItem(key) !== seen) return { state: "conflict" };
-    const before = seen === null ? null : parse(seen, check);
-    // Its time ran out while this page was open. An old page never gives it another year. The adult can keep it again.
-    if (before && seen && goesOn(seen, today) <= today) { sweepRecords(today); return { state: "conflict" }; }
-    if (before && seen && JSON.stringify(before.record) === JSON.stringify(record)
-      && (finished === null || finished === (before.finishedOn !== null))) {
-      return { state: "kept", raw: seen, endsOn: goesOn(seen, today) };
+    const owner = adult();
+    // What is past its time, or somebody else's, goes first. An old page never gives a record another year.
+    sweepRecords();
+    const now = mine(slot.problem);
+    if (seen === null ? now !== null : now?.kept?.version !== seen) return { state: "conflict" };
+    const before = now?.kept ?? null;
+    const plans = all.map(({ id, done, record }) => ({ id, done, record: slot.keepable ? slot.keepable(record) : record }));
+    if (before && JSON.stringify(before.plans) === JSON.stringify(plans)) {
+      return { state: "kept", mark: { made: before.made, version: before.version }, endsOn: goesOn(before) };
     }
-    const kept: Kept<R> = { version: 1, changedOn: today, finishedOn: finished ? before?.finishedOn ?? today : null, record };
+    const today = serverDay();
+    // A plan that joins a finished record starts its 30 days again, so none goes sooner than the page said.
+    const known = (before?.plans ?? []) as { id: string }[];
+    const finishedOn = plans.every(({ id }) => known.some((plan) => plan.id === id)) ? before?.finishedOn ?? today : today;
+    const kept: Envelope = {
+      format: 1, owner, made: before?.made ?? newMark(), version: newMark(), changedOn: today,
+      finishedOn: allDone(plans) ? finishedOn : null, plans,
+    };
     const raw = JSON.stringify(kept);
-    if (!parse(raw, check)) return { state: "failed" };
-    storage.setItem(key, raw);
-    return storage.getItem(key) === raw ? { state: "kept", raw, endsOn: endsOn(kept) } : { state: "failed" };
+    if (!parsePlans(readEnvelope(raw)?.plans, slot.parse)) return { state: "failed" };
+    const key = incidentKey(slot.problem);
+    window.localStorage.setItem(key, raw);
+    return window.localStorage.getItem(key) === raw ? { state: "kept", mark: { made: kept.made, version: kept.version }, endsOn: goesOn(kept) } : { state: "failed" };
   } catch { return { state: "failed" }; }
 }
 
@@ -200,16 +207,16 @@ export const inIncidentTurn = <T>(work: () => T) => new Promise<T>((done, fail) 
   try { done(work()); } catch (error) { fail(error); }
 }, () => fail(new Error("Another tab is using the kept records"))));
 
-/** What is stored for a problem now, to compare before deleting it. */
-export function readRaw(problem: Problem): string | null {
-  try { checkMember(); return window.localStorage.getItem(incidentKey(problem)); } catch { return null; }
+/** Names what is stored for a problem now: its version, or the whole of it if it can't be opened. Compared before deleting it. */
+export function storedVersion(problem: Problem): string | null {
+  try { const found = mine(problem); return found && (found.kept?.version ?? found.raw); } catch { return null; }
 }
 
 /** Deletes the one record this page showed the adult, and nothing that has replaced it since. */
 export function deleteSeen(problem: Problem, seen: string | null): "deleted" | "changed" | "failed" {
   try {
-    checkMember();
-    const now = window.localStorage.getItem(incidentKey(problem));
+    adult();
+    const now = storedVersion(problem);
     if (now !== null && now !== seen) return "changed";
     return deleteRecords([problem]) ? "deleted" : "failed";
   } catch { return "failed"; }
@@ -217,12 +224,10 @@ export function deleteSeen(problem: Problem, seen: string | null): "deleted" | "
 
 /** True only once the record, or every record, is gone. */
 export function deleteRecords(problems: readonly Problem[] = PROBLEMS): boolean {
-  try {
-    checkMember();
-    // Every one is tried and then looked at again, so one that won't go never saves the rest.
-    return problems.map((problem) => {
-      const key = incidentKey(problem);
-      try { window.localStorage.removeItem(key); return window.localStorage.getItem(key) === null; } catch { return false; }
-    }).every(Boolean);
-  } catch { return false; }
+  try { checkMember(); } catch { return false; }
+  // Every one is tried and then looked at again, so one that won't go never saves the rest.
+  return problems.map((problem) => {
+    const key = incidentKey(problem);
+    try { window.localStorage.removeItem(key); return window.localStorage.getItem(key) === null; } catch { return false; }
+  }).every(Boolean);
 }

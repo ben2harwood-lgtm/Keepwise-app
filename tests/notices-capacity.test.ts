@@ -42,6 +42,7 @@ function ledger(holdDelivery?: string) {
     async rpc(name: string, args: Record<string, string>) {
       switch (name) {
         case "kwn_renewal_support": return { data: [] };
+        case "kwn_late_receipts": return { data: [] };
         case "kwn_due_acks": return { data: [] };
         case "kwn_due_gift_confirmations": return { data: [] };
         case "kwn_due_confirmations": return { data: due.bought.filter(r => !accepted.has("purchase_confirmation/" + r.key)) };
@@ -55,7 +56,7 @@ function ledger(holdDelivery?: string) {
         case "kwn_claim": return { data: [{ id: args.what + "/" + args.send_key, basis_at: args.at }] };
         case "kwn_finish":
           if (args.outcome === "sent") accepted.set(args.provider, offset);
-          return { data: null };
+          return { data: true };
         case "kwn_delivery_event":
           if (args.event === "delivered") deliver(args.provider);
           return { data: null };

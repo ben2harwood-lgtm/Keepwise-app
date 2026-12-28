@@ -83,7 +83,7 @@ describe("pay, resume and upgrade share one rule in every release", () => {
   const cases = ["r0", "r0m", "r1"].flatMap(release => [true, false].flatMap(holding => [true, false].flatMap(ready =>
     ["live", "test"].map(mode => [release, holding, ready, mode] as const))));
   it.each(cases)("%s, holding page %s, billing ready %s, %s keys", async (release, holding, ready, mode) => {
-    vi.stubEnv("KEEPWISE_RELEASE", release); vi.stubEnv("KEEPWISE_HOLDING", holding ? "1" : "off"); vi.stubEnv("BILLING_MODE", mode);
+    vi.stubEnv("KEEPWISE_RELEASE", release); vi.stubEnv("KEEPWISE_HOLDING", holding ? "1" : "off"); vi.stubEnv("KEEPWISE_READY", "1"); vi.stubEnv("BILLING_MODE", mode);
     if (mode === "live") for (const [key, value] of Object.entries({ APP_URL: "https://keepwise.uk", STRIPE_SECRET_KEY: "sk_live_fixture" })) vi.stubEnv(key, value);
     f.ready = ready; f.host = mode === "live" ? "keepwise.uk" : "keepwise.test";
     const open = release === "r1" && !holding && (mode === "test" || ready);

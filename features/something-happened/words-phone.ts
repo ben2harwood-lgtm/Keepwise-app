@@ -60,6 +60,7 @@ export const PHONE_NEXT: Record<PhoneNextId, { title: string; text: string }> = 
   open: { title: "Could someone use it?", text: "Answer the questions in step 2, so we know who to call." },
   card: { title: "Are there bank cards to protect?", text: "Answer the two questions in step 2 about cards and banking apps. If the answer to either is yes, or you're not sure, call each bank or card provider now, even if the phone was locked." },
   bank: { title: "Call the bank", text: "Make any 999 call first. Then call the bank straight away." },
+  "bank-again": { title: "Does the bank know about this too?", text: "You've told us something new since you called. Say in step 2 whether that call covered it. If it didn't, or you're not sure, call each bank or card provider again now." },
   accounts: { title: "Protect your accounts", text: "Start with email. If you're waiting for a code or a new SIM, say so in step 3 and carry on." },
   sim: { title: "Finish protecting your accounts", text: "Do the rest of step 3 when the code or the new SIM comes." },
   police: { title: "Tell the police", text: "You may need the crime reference number for insurance." },

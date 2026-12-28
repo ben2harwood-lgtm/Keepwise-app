@@ -4,28 +4,29 @@ import { GUIDE_CHECK_DATES_OPEN } from "../../lib/launch";
 import { GUIDE_CHECK_DATES_APPROVAL, guideCheckDatesApproved } from "../../lib/trust/guide-check-dates-approval.mjs";
 
 /**
- * Confirmed guide check dates stay locked off until a named Astra pass and Ben's agreement are recorded (Astra
- * roll-25 Q01). J01-1, J01-2 and J01-4 are still open, so today there is no approval and the switch is off.
+ * Confirmed guide check dates are coded on for the full launch, but stay locked until a named Astra pass on this full
+ * version and Ben's agreement are recorded (Astra roll-25 Q01, FULL-LAUNCH.md). With the switch on and no record, the
+ * build carries on and no date shows: that is the normal state, not an error.
  */
 
 const launch = readFileSync("lib/launch.ts", "utf8");
 const valid = { astraRun: "roll-31/Q01", verdict: "PASS", commit: "0123abcd", passedOn: "2027-01-10", benAgreedOn: "2027-01-11" };
 
-it("is locked off: no approval, the switch off, and nothing open", () => {
+it("is coded on and locked: the switch on, no approval, so nothing open", () => {
+  expect(launch).toMatch(/^const GUIDE_CHECK_DATES_SWITCH: boolean = true;$/m);
   expect(GUIDE_CHECK_DATES_APPROVAL).toBeNull();
-  expect(launch).toMatch(/^const GUIDE_CHECK_DATES_SWITCH: boolean = false;$/m);
   expect(GUIDE_CHECK_DATES_OPEN).toBe(false);
 });
 
-it("fails if the switch is on without a valid named approval", () => {
-  const on = /^const GUIDE_CHECK_DATES_SWITCH: boolean = true;$/m.test(launch);
-  if (on) expect(guideCheckDatesApproved(GUIDE_CHECK_DATES_APPROVAL)).toBe(true);
-  // The switch only counts with the approval, and the build stops otherwise.
+it("opens only with the switch on and a valid named approval, and never stops the build", () => {
+  // The only way the dates open: switch and approval together.
   expect(launch).toContain("export const GUIDE_CHECK_DATES_OPEN: boolean = GUIDE_CHECK_DATES_SWITCH && guideCheckDatesApproved(GUIDE_CHECK_DATES_APPROVAL);");
-  expect(launch).toMatch(/if \(GUIDE_CHECK_DATES_SWITCH && !guideCheckDatesApproved\(GUIDE_CHECK_DATES_APPROVAL\)\) \{\n\s+throw new Error/);
-  // Nothing else may set or export the switch another way.
   expect(launch.match(/GUIDE_CHECK_DATES_SWITCH: boolean =/g)).toHaveLength(1);
   expect(launch.match(/export const GUIDE_CHECK_DATES_OPEN/g)).toHaveLength(1);
+  // Locked is the normal state, so loading the launch list doesn't throw (this file imported it above).
+  expect(launch).not.toMatch(/throw new Error\("GUIDE_CHECK_DATES/);
+  // If anyone fills the record in, it must be a valid one: a half-filled record keeps dates locked but fails here.
+  if (GUIDE_CHECK_DATES_APPROVAL !== null) expect(guideCheckDatesApproved(GUIDE_CHECK_DATES_APPROVAL)).toBe(true);
 });
 
 it("accepts only a complete named approval", () => {

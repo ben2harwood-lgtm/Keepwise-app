@@ -622,8 +622,9 @@ describe("KW-A2 /plan", () => {
     const questions = headings(start);
     expect(questions).toHaveLength(1);
     expect(start).toContain('<main id="no-plan" class="group">');
-    expect(questions[0]).toContain('class="group-target:hidden">Start your first-phone plan</span>');
-    expect(questions[0]).toContain('class="hidden group-target:inline">No first-phone plan on this device yet</span>');
+    expect(text(questions[0]!).trim()).toBe("Start your first-phone plan");
+    // Another tab may have a plan open, so nothing is said about the whole device (Astra roll-24 Q04 J01-15).
+    expect(start).not.toContain("on this device yet");
     expect(headings(plan).map((heading) => text(heading).trim())).toEqual(["Before you hand it over"]);
   });
 
@@ -651,7 +652,7 @@ describe("KW-A2 /plan", () => {
     expect(html).not.toContain("data-pairing");
     expect(text(html)).toContain("Before you hand it over");
     const src = read("components/FirstPhonePlan.tsx");
-    expect(src).toMatch(/if \(!saved\) \{\s*showing\.current = null;\s*setPlan\(null\);\s*window\.location\.replace\("\/start#no-plan"\);/);
+    expect(src).toMatch(/if \(!saved\) \{\s*showing\.current = null;\s*setPlan\(null\);\s*if \(!problem \|\| !unreadable\) window\.location\.replace\("\/start#no-plan"\);/);
   });
 
   it("shows the pairing note first, in its own box, then steps with title, purpose and time", () => {

@@ -348,6 +348,6 @@ describe("answers that nobody gave", () => {
       .toEqual(["2027-01-01", "2027-01-08", "2027-01-31"]);
   });
   it("shows an email that is out of reach beside starting the service's recovery", () => {
-    expect(nextAccount({ ...emptyAccount, money: "no", email: "cant", access: "out" }, today)).toMatchObject({ id: "recover", then: [{ id: "email-again" }] });
+    expect(nextAccount({ ...emptyAccount, money: "no", email: "cant", access: "out" }, today)).toMatchObject({ id: "recover", then: [{ id: "report" }, { id: "email-again" }] });
   });
 });

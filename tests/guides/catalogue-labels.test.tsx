@@ -86,7 +86,7 @@ describe("catalogue evidence labels", () => {
     slimClaims.push(...claims.filter((c) => c.status === "pending-ben" && c.surfaces?.includes("/trust/freshness"))
       .map((c) => slimClaim({ ...c, status: "approved", approvedBy: "Ben", approvedOn: "2026-12-20" }) as typeof slimClaims[number]));
     try {
-      check("/trust/freshness", renderToStaticMarkup(<FreshnessPage />));
+      check("/trust/freshness", renderToStaticMarkup(await FreshnessPage()));
     } finally {
       slimClaims.splice(0, slimClaims.length, ...unsigned);
     }
