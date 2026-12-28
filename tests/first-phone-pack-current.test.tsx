@@ -383,6 +383,9 @@ describe("saves and answers that change while a page is open (fresh review, 27 D
     expect(page).toContain("1 of 21 marked complete");
     expect(page).toContain("they are not saved");
     expect(page).not.toContain("Try saving again");
+    locks(); steps().onToggle(second, true); await settle();
+    expect(html(walk())).toContain("2 of 21 marked complete");
+    expect(data.size).toBe(0);
   });
 
   it("says so when the kept answers can't take the child's number, and tries again (Q16 J01-6)", async () => {

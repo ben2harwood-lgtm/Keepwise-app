@@ -705,7 +705,8 @@ export function FirstPhoneWalkthrough({ facts }: { facts: FactSet<Step> }) {
     if (now.unsaved === "blank") return show({ ...now, plans, belong: plans.child === now.plans.child ? now.belong : confirmed.current.has(plans.child) });
     waiting.current.push(edit);
     show({ ...now, plans, belong: (plans.child === now.plans.child && now.belong) || answersBelong(plans, now.plan!.choices) });
-    void save();
+    // With no saved answers left, a save would only take these ticks off the page.
+    if (now.reloadFailed !== "answers") void save();
   };
   /** One child's own ticks, whichever child the saved record is open at. */
   const forChild = (edit: (progress: Progress) => Progress): ProgressChange => (saved) => ({
