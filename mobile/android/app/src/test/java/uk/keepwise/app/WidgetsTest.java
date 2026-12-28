@@ -68,4 +68,17 @@ public class WidgetsTest {
         LocalDateTime none = Widgets.lastReminder(context());
         assertNull(none);
     }
+
+    @Test
+    public void theCountShowsOnlyOnAHomeScreenHost() {
+        android.os.Bundle options = new android.os.Bundle();
+        assertFalse(Widgets.onHomeScreen(null));
+        assertFalse(Widgets.onHomeScreen(options));
+        options.putInt(android.appwidget.AppWidgetManager.OPTION_APPWIDGET_HOST_CATEGORY,
+            android.appwidget.AppWidgetProviderInfo.WIDGET_CATEGORY_KEYGUARD);
+        assertFalse(Widgets.onHomeScreen(options));
+        options.putInt(android.appwidget.AppWidgetManager.OPTION_APPWIDGET_HOST_CATEGORY,
+            android.appwidget.AppWidgetProviderInfo.WIDGET_CATEGORY_HOME_SCREEN);
+        org.junit.Assert.assertTrue(Widgets.onHomeScreen(options));
+    }
 }

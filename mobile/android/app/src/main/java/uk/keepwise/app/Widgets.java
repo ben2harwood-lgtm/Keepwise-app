@@ -2,10 +2,12 @@ package uk.keepwise.app;
 
 import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
+import android.appwidget.AppWidgetProviderInfo;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.os.Bundle;
 import android.os.SystemClock;
 import android.view.View;
 import android.widget.RemoteViews;
@@ -118,10 +120,10 @@ final class Widgets {
         return views;
     }
 
-    static RemoteViews checkInViews(Context context) {
+    static RemoteViews checkInViews(Context context, boolean showCount) {
         RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_check_in);
         String title = context.getString(R.string.widget_check_in);
-        int days = WidgetData.daysUntil(checkIn(context), LocalDateTime.now(), lastReminder(context));
+        int days = showCount ? WidgetData.daysUntil(checkIn(context), LocalDateTime.now(), lastReminder(context)) : -1;
         String spoken;
         if (days < 0) {
             // No reminder on this phone, or none left in the schedule (J09-8): like the home ring, no count. A tap
@@ -143,11 +145,27 @@ final class Widgets {
         return views;
     }
 
+    /**
+     * J01-11: the count shows only where the host says it is a Home Screen. A lock-screen host (keyguard, such as a
+     * tablet's hub before Android 16), or one that doesn't say, gets no count: the reminder timing stays private.
+     */
+    static boolean onHomeScreen(Bundle options) {
+        int category = options == null ? -1 : options.getInt(AppWidgetManager.OPTION_APPWIDGET_HOST_CATEGORY, -1);
+        return (category & AppWidgetProviderInfo.WIDGET_CATEGORY_KEYGUARD) == 0 &&
+            (category & AppWidgetProviderInfo.WIDGET_CATEGORY_HOME_SCREEN) != 0;
+    }
+
+    /** Draw these check-in widgets, each with a count only if it is on a Home Screen (J01-11). */
+    static void drawCheckIn(Context context, AppWidgetManager manager, int[] ids) {
+        if (ids == null) return;
+        for (int id : ids) manager.updateAppWidget(id, checkInViews(context, onHomeScreen(manager.getAppWidgetOptions(id))));
+    }
+
     /** Redraw the check-in widgets after the app changes the reminder. The other two never change. */
     static void refresh(Context context) {
         AppWidgetManager manager = AppWidgetManager.getInstance(context);
         if (manager == null) return;
         int[] ids = manager.getAppWidgetIds(new ComponentName(context, CheckInWidget.class));
-        if (ids != null && ids.length > 0) manager.updateAppWidget(ids, checkInViews(context));
+        drawCheckIn(context, manager, ids);
     }
 }

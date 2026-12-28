@@ -280,3 +280,13 @@ test("J01-3: a reminder tap opens check-in only if nothing newer has happened, l
   assert.match(taps, /static synchronized void superseded\(\) \{ turn\+\+; \}/);
   assert.match(taps, /boolean current = ticket != 0 && ticket == turn;\s*ticket = 0;\s*return current;/);
 });
+
+test("J01-11: the check-in count shows only on a Home Screen host, never on a lock screen or an unknown one", () => {
+  const widgets = java("Widgets");
+  assert.match(widgets, /OPTION_APPWIDGET_HOST_CATEGORY, -1\);\s*return \(category & AppWidgetProviderInfo\.WIDGET_CATEGORY_KEYGUARD\) == 0 &&\s*\(category & AppWidgetProviderInfo\.WIDGET_CATEGORY_HOME_SCREEN\) != 0;/);
+  assert.match(widgets, /int days = showCount \? WidgetData\.daysUntil\([^;]*\) : -1;/);
+  assert.match(widgets, /checkInViews\(context, onHomeScreen\(manager\.getAppWidgetOptions\(id\)\)\)/);
+  const provider = java("CheckInWidget");
+  assert.match(provider, /Widgets\.drawCheckIn\(context, manager, ids\);/);
+  assert.match(provider, /onAppWidgetOptionsChanged[\s\S]*Widgets\.checkInViews\(context, Widgets\.onHomeScreen\(options\)\)/);
+});
