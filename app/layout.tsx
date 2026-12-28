@@ -53,12 +53,13 @@ export default function RootLayout({
             phone's text size (17 at the default), so its size over 17 is the phone's scale; it goes in --kw-
             type-scale on <html>, which the app-only rules use (lib/postcss/app-text-size.cjs). It is read
             again when the page comes back, since the text size is changed in Settings, outside the app.
-            Android has no -apple-system-body: its WebView already scales text by the phone's font scale, so
-            nothing is set there. The web never runs this. */}
+            Android has no -apple-system-body: the app turns the WebView's own text zoom off and sets --kw-type-
+            scale from the phone's font scale before the page runs (mobile/android TextSize.java). A value the app
+            has set is kept: this never measures over it. The web never runs this. */}
         {/* Older Android WebViews inject the native guard only after load. Apply the buy CSS before first paint. */}
         <script dangerouslySetInnerHTML={{ __html:
           `if(navigator.userAgent.includes(${JSON.stringify(STORE_APP_MARKER)})){const root=document.documentElement;root.classList.add("kw-store-app");if(root.setAttribute)root.setAttribute("data-app","1");
-if(typeof CSS!=="undefined"&&CSS.supports&&CSS.supports("font","-apple-system-body")){const size=function(){const probe=document.createElement("span");probe.style.font="-apple-system-body";probe.style.position="absolute";probe.style.visibility="hidden";root.appendChild(probe);
+if(typeof CSS!=="undefined"&&CSS.supports&&CSS.supports("font","-apple-system-body")&&!root.style.getPropertyValue("--kw-type-scale")){const size=function(){const probe=document.createElement("span");probe.style.font="-apple-system-body";probe.style.position="absolute";probe.style.visibility="hidden";root.appendChild(probe);
 const scale=parseFloat(getComputedStyle(probe).fontSize)/17;probe.remove();if(scale>0)root.style.setProperty("--kw-type-scale",String(Math.round(scale*1000)/1000))};
 size();addEventListener("pageshow",size);document.addEventListener("visibilitychange",size)}}`
         }} />

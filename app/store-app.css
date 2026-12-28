@@ -161,6 +161,11 @@ html[data-app="1"] .app-tabs {
 html[data-app="1"] .app-tabs a {
   font-size: calc(.7rem / var(--kw-type-scale, 1));
 }
+/* Tab labels wrap only between words, centred (both apps; they keep 11.2px at every text size, above). */
+html[data-app="1"] .app-tabs a {
+  overflow-wrap: normal;
+  text-align: center;
+}
 .app-tabs [aria-current], .learn-switch [aria-pressed=true] {
   box-shadow: var(--kw-glass-highlight), var(--kw-shadow-1);
   background: var(--kw-app-selected);
@@ -226,4 +231,8 @@ html[data-app="1"] a[href^="tel:"] {
    messages stay on the screen. At the default size it keeps its tilt. */
 html[data-app="1"] .kw-b-hero .kw-home-phone__frame {
   transform: rotate(calc(-4deg * clamp(0, 2 - var(--kw-type-scale, 1), 1)));
+}
+/* The picture's clock never splits ("19:" over "42") when the picture is narrow at a large text size, as on iPad. */
+html[data-app="1"] .kw-home-phone__time {
+  white-space: nowrap;
 }

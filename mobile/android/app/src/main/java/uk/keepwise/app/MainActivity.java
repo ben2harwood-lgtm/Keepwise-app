@@ -60,6 +60,9 @@ public class MainActivity extends BridgeActivity {
     private final HandOverWatch handOverWatch = new HandOverWatch();
     private android.app.AlertDialog shareQuestion = null;
     private int smallestWidth = Configuration.SMALLEST_SCREEN_WIDTH_DP_UNDEFINED;
+    /** The phone's font size, handed to our pages with the WebView's own text zoom off (TextSize). */
+    private final TextSize textSize = new TextSize();
+    private final Set<String> textSizeOrigins = new HashSet<>();
     private final ScheduledExecutorService shareTimer = Executors.newSingleThreadScheduledExecutor();
     private final ShareReads reads = new ShareReads(shareTimer) {
         @Override void runOnUiThread(Runnable action) { MainActivity.this.runOnUiThread(action); }
@@ -89,6 +92,12 @@ public class MainActivity extends BridgeActivity {
         WebSettings settings = webView.getSettings();
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
+        // The pages follow the phone's font size as on iPhone: text zoom 100 and the font scale as --kw-type-scale,
+        // for the site and the bundled pages (TextSize).
+        for (String host : StoreRules.KEEPWISE_HOSTS) textSizeOrigins.add("https://" + host);
+        String local = bridge.getLocalUrl();
+        if (local != null) textSizeOrigins.add(local.replaceAll("/+$", ""));
+        textSize.apply(webView, textSizeOrigins);
 
         // No prices or buy buttons inside the app: www/store-guard.js, before the page draws.
         String guard = readAsset("public/store-guard.js");
@@ -158,6 +167,8 @@ public class MainActivity extends BridgeActivity {
                 if (lockNavigation != null) view.evaluateJavascript(lockNavigation, null);
                 view.evaluateJavascript(storeGuard, null);
                 if (reminderTap != null) view.evaluateJavascript(reminderTap, null);
+                // A WebView without document-start scripts gets the font size here (with one, this sets it again).
+                textSize.setOn(view, textSizeOrigins);
                 // Whatever page finished, the waiting picture is used once or dropped: only the checker on our own
                 // site, opened with #share-image, before the picture's deadline, gets it. A redirect, an error, a
                 // different page or a late load drops it.
@@ -189,6 +200,8 @@ public class MainActivity extends BridgeActivity {
             smallestWidth = config.smallestScreenWidthDp;
             Widgets.refresh(this);
         }
+        // The font size, should a configuration change ever reach here with a new one (it recreates the activity today).
+        if (bridge != null) textSize.refresh(bridge.getWebView(), textSizeOrigins, config);
     }
 
     /** Q02: the idle re-lock counts touches anywhere in the app, and key and D-pad presses (below). */
@@ -247,6 +260,8 @@ public class MainActivity extends BridgeActivity {
                 getString(R.string.keepwise_site))) {
             reportLostShare();
         }
+        // The font size changed in Settings while the app was away: later pages and the page showing now follow it.
+        if (bridge != null) textSize.refresh(bridge.getWebView(), textSizeOrigins, getResources().getConfiguration());
     }
 
     // A6: sign-in that stays. Write the site's sign-in cookie to disk when the app leaves the screen, so closing the

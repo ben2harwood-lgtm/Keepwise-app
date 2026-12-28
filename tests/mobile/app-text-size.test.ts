@@ -3,7 +3,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { runInNewContext } from "node:vm";
 import postcss from "postcss";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import RootLayout from "../../app/layout";
 import { STORE_APP_MARKER } from "../../lib/store-app";
@@ -91,21 +91,29 @@ describe("the app-only text size rules (lib/postcss/app-text-size.cjs)", () => {
     expect(store).toContain('html[data-app="1"] .app-tabs a {\n  font-size: calc(.7rem / var(--kw-type-scale, 1));');
     expect(store).toContain('html[data-app="1"] .page-lede[style*="font-size"] {\n  font-size: calc(19px * var(--kw-type-scale, 1)) !important;');
     expect(store).toContain('html[data-app="1"] {\n  overflow-x: clip;');
+    // Android sets --kw-type-scale natively (TextSize.java), so nothing measures the WebView's own zoom any more,
+    // and the home page's picture keeps the web's rem sizes (none set here, so iPad text isn't made smaller).
+    expect(store).not.toContain("--kw-text-zoom");
+    expect(store).not.toMatch(/kw-home-phone__frame[^{]*\{[^}]*font-size/);
+    expect(store).toContain('html[data-app="1"] .kw-home-phone__time {\n  white-space: nowrap;');
     expect(readFileSync("app/app/learn/learn.css", "utf8")).toContain(
       'html[data-app="1"] .learn-switch button {\n  font-size: calc(.875rem / var(--kw-type-scale, 1));');
   });
 });
 
-describe("the first paint script measures the phone's text size in the iPhone app only", () => {
+describe("the first paint script measures the phone's text size in the iPhone app only, and keeps a native value", () => {
   const html = renderToStaticMarkup(RootLayout({ children: "page content" }));
   const script = html.split("<body")[0].match(/<script[^>]*>([^<]*kw-store-app[^<]*)<\/script>/)?.[1];
 
-  function run(userAgent: string, body: string | null) {
-    const set: Record<string, string> = {};
+  function run(userAgent: string, body: string | null, native?: string) {
+    const set: Record<string, string> = native === undefined ? {} : { "--kw-type-scale": native };
     const listeners: string[] = [];
     const root = {
       classList: { add() {} }, setAttribute() {}, appendChild() {},
-      style: { setProperty: (name: string, value: string) => { set[name] = value; } },
+      style: {
+        setProperty: (name: string, value: string) => { set[name] = value; },
+        getPropertyValue: (name: string) => set[name] ?? "",
+      },
     };
     runInNewContext(script!, {
       navigator: { userAgent },
@@ -138,7 +146,21 @@ describe("the first paint script measures the phone's text size in the iPhone ap
     expect(run(`${STORE_APP_MARKER}1 (ios)`, "14px").set).toEqual({ "--kw-type-scale": "0.824" });
   });
 
-  it("sets nothing on Android, whose WebView scales text by the phone's font scale itself", () => {
-    expect(run(`${STORE_APP_MARKER}1 (android)`, null).set).toEqual({});
+  it("keeps the value the Android app sets natively, and never measures there", () => {
+    expect(run(`${STORE_APP_MARKER}1 (android)`, null, "2")).toEqual({ set: { "--kw-type-scale": "2" }, listeners: [] });
+    expect(run(`${STORE_APP_MARKER}1 (android)`, null)).toEqual({ set: {}, listeners: [] });
+  });
+
+  it("keeps a value set natively before it ran, even where it could measure", () => {
+    expect(run(`${STORE_APP_MARKER}1 (ios)`, "53px", "1.5")).toEqual({ set: { "--kw-type-scale": "1.5" }, listeners: [] });
+  });
+
+  it("on Android touches nothing but the app markers", () => {
+    const add = vi.fn();
+    expect(() => runInNewContext(script!, {
+      navigator: { userAgent: `${STORE_APP_MARKER}1 (android)` },
+      document: { documentElement: { classList: { add } } }, addEventListener() {},
+    })).not.toThrow();
+    expect(add).toHaveBeenCalledWith("kw-store-app");
   });
 });
