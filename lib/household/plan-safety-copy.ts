@@ -2,8 +2,9 @@
  * The household plan's scam, landline and account-recovery lines after Astra B37 and B38 (26 Dec). They show only once
  * Ben approves every row of KW-352/plan-safety; closed, the plan reads exactly as before (lib/household/plan.ts).
  * Words are Astra's own proposals, or the existing plan sentence with the unsafe part taken out. The landline line
- * (CLM-3635), the bank line (CLM-8309), the 999 line (CLM-421-001) and the callback rule come from their shared
- * sources, not copies: lib/free-tools/code-word-fixes.ts and components/free-tools/CallbackCard.tsx.
+ * and the bank line after it (both CLM-422-964, the shared words items 5 and 19 since 28 Dec), the 999 line (CLM-421-001)
+ * and the callback rule come from their shared sources, not copies: lib/free-tools/code-word-fixes.ts and
+ * components/free-tools/CallbackCard.tsx.
  */
 export const PLAN_SAFETY = {
   /** "Choose who you check with": Astra B38 J04-I7, then the plan's existing second sentence. */

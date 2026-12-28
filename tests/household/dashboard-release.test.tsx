@@ -54,7 +54,9 @@ it("requires a complete register, Ben and a dated editor for every section", () 
   const replaced26 = ["CLM-3987","CLM-3989","CLM-3993","CLM-7400","CLM-7403","CLM-7405","CLM-7406","CLM-7407","CLM-7408","CLM-7409","CLM-7410",
     "CLM-7411","CLM-7412","CLM-7414","CLM-7415","CLM-7416","CLM-7417","CLM-7418","CLM-7419","CLM-7426","CLM-7428","CLM-7433","CLM-7434","CLM-7435",
     "CLM-7604","CLM-7605","CLM-7606","CLM-7608"];
-  expect(rows.every(c => c.status === "approved" || c.status === "pending-ben" || (c.status === "withdrawn" && ["CLM-7601", "CLM-3887", "CLM-3994", "CLM-3995", "CLM-3996", ...replaced26].includes(c.id)))).toBe(true);
+  // 28 Dec: Astra failed the relative's view's landline and bank lines site-wide (SAME-FAULT-landline.md); CLM-422-960, 961 replace them.
+  const replaced28 = ["CLM-3635", "CLM-3648"];
+  expect(rows.every(c => c.status === "approved" || c.status === "pending-ben" || (c.status === "withdrawn" && ["CLM-7601", "CLM-3887", "CLM-3994", "CLM-3995", "CLM-3996", ...replaced26, ...replaced28].includes(c.id)))).toBe(true);
   expect(dashboardApprovals(undefined,"2026-12-21")).toBe("dashboard,times,child");
   const sign = (c: typeof rows[number]) => c.status === "withdrawn" ? c : ({...c,status:"approved",approvedBy:"Ben",approvedOn:"2026-12-11",editor:"fixture",editedOn:"2026-12-10"});
   // Search also shows library search's own rows (Astra B05 J05-9): signed here too.

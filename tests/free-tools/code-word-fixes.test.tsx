@@ -64,7 +64,10 @@ describe("family code word: Astra B35 and B36", () => {
     const lines: string[] = Object.values(rest).flatMap((line) => (typeof line === "string" ? [line] : Object.values(line)));
     if (!codeWordFixesHeld()) expect(unapproved(lines)).toEqual([]);
     // The shared lines reused here are already signed or approved word for word.
-    expect(unapproved([SIGNED_999, LANDLINE, BANK, HELD_BANK, SIGN_IN_CODE])).toEqual([]);
+    expect(unapproved([SIGNED_999, SIGN_IN_CODE])).toEqual([]);
+    // Except the landline and bank lines: Astra failed Ben's signed words site-wide on 28 Dec (SAME-FAULT-landline.md),
+    // so the shared words replace them and wait for Ben (CLM-422-488, 964, 965).
+    expect(unapproved([LANDLINE, BANK, HELD_BANK])).toEqual([LANDLINE, BANK, HELD_BANK]);
   });
 
   it("shows no line waiting for Ben while held", async () => {
@@ -72,8 +75,10 @@ describe("family code word: Astra B35 and B36", () => {
     const text = await page(true);
     const html = parsePage(await builder(false)).text.replace(/\s+/g, " ");
     // Held: the joined build's held lines (Astra's earlier findings), never the pending corrections.
-    expect(text).toContain("Hang up and ring his saved number, from another phone if you can.");
-    const { NOW_TITLE: _label, ...rest } = FIX;
+    expect(text).toContain("Hang up and ring his saved number, from a different phone line if you can.");
+    // The landline line is the one exception: the held version's old words failed Astra's check too (28 Dec,
+    // SAME-FAULT-landline.md), so both versions show the shared words, pending Ben (CLM-422-511, CLM-8948).
+    const { NOW_TITLE: _label, LINE_CHECK: _line, ...rest } = FIX;
     const pending: string[] = Object.values(rest).flatMap((line) => (typeof line === "string" ? [line] : Object.values(line)));
     for (const line of pending) {
       expect(text, line).not.toContain(line);
@@ -163,10 +168,12 @@ describe("family code word: Astra B35 and B36", () => {
     const { CODE_WORD_FIXES: FIX } = await import("../../lib/free-tools/code-word-fixes");
     // Astra roll-41 Q01 J01-1 (W1.7), her words, in place of Ben's signed landline line on the corrected page and cards only.
     const { CODE_WORD_LANDLINE, LANDLINE: SIGNED_LANDLINE } = await import("../../lib/free-tools/code-word-fixes");
-    expect(CODE_WORD_LANDLINE).toBe("Use a different phone line if you can. If you use the same landline, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes after hanging up. The scammer may still be connected.");
-    expect(SIGNED_LANDLINE).toBe("Use a different phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to the scammer.");
+    // 28 Dec: shared words items 5 and 19, word for word (SAME-FAULT-landline.md), on both versions and the household plan.
+    expect(CODE_WORD_LANDLINE).toBe("Use a different phone line if you can. If you call your bank on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.");
+    expect(SIGNED_LANDLINE).toBe(CODE_WORD_LANDLINE);
     const open = `${await page(false)} ${await answers(false)} ${parsePage(await builder(true)).text}`;
-    expect(open).not.toContain(SIGNED_LANDLINE);
+    const held = `${await page(true)} ${await answers(true)} ${parsePage(await builder(false)).text}`;
+    for (const text of [open, held]) expect(text).not.toMatch(/someone whose voice|different phone if you can|another phone|is your only phone/);
     expect(open.split(CODE_WORD_LANDLINE).length).toBeGreaterThan(5);
     // Astra roll-39 Q01 J01-1 and J01-2, her words; the cards keep shared words item 2 without its 101 sentence.
     expect(FIX.EMERGENCY.now).toBe("Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened.");
