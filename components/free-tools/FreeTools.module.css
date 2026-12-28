@@ -164,14 +164,9 @@
 .number {
   font-variant-numeric: tabular-nums;
   font-weight: 700;
-  white-space: nowrap;
-}
-
-/* With very large text, a long number may break at its spaces, inside its one link, so no digit runs off the screen. */
-@media (max-width: 22em) {
-  .number {
-    white-space: normal;
-  }
+  /* Kept in one piece while it fits on a line, and broken at its spaces when it doesn't, whatever made the text larger. */
+  display: inline-block;
+  max-width: 100%;
 }
 
 .tel:focus-visible {

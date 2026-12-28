@@ -209,7 +209,7 @@ export default function EmergencyPage() {
               <h4>{COPY.UNDER_18}</h4>
               <p>{COPY.IMG_WARNING} {COPY.ALREADY_HAVE}</p>
               <p>
-                {COPY.TELL_ADULT} <a href="https://www.childline.org.uk/">Childline</a> (under-19s): <Tel n="0800 1111" />.
+                {COPY.TELL_ADULT} <a href="https://www.childline.org.uk/">Childline</a> (under-19s): <Tel n="0800 1111" after="." />
               </p>
               <p>
                 For suspected online child sexual abuse or grooming, you can also
@@ -315,7 +315,7 @@ export default function EmergencyPage() {
                 <p>
                   <strong>If a child is in immediate danger, call <Tel n="999" /> now.</strong>{" "}
                   To report suspected abuse to the police when there is no immediate
-                  danger, call <Tel n="101" />.
+                  danger, call <Tel n="101" after="." />
                 </p>
               )}
               <p>
@@ -346,7 +346,7 @@ export default function EmergencyPage() {
                   Report Fraud (formerly Action Fraud)
                 </a>{" "}
                 · <Tel n="0300 123 2040" /> (England, Wales, Northern Ireland).{" "}
-                {fixed ? <Tappable line={NEW.SCOTLAND} /> : <>In Scotland, report to Police Scotland on <Tel n="101" />.</>}
+                {fixed ? <Tappable line={NEW.SCOTLAND} /> : <>In Scotland, report to Police Scotland on <Tel n="101" after="." /></>}
               </p>
               {fixed && <p><Tappable line={NEW.NI_POLICE} /></p>}
               <p>
@@ -383,7 +383,7 @@ export default function EmergencyPage() {
                 life and you can keep them from harm for now, stay with them and
                 seek urgent advice today from their GP, out-of-hours service or
                 mental health team. If you become unsure you can keep them from
-                harm, call <Tel n="999" />.
+                harm, call <Tel n="999" after="." />
               </p>
               <p><Tappable line={COPY.CRISIS} /></p>
               <p>
@@ -401,7 +401,7 @@ export default function EmergencyPage() {
               <p>{pictureHelpHeld() ? "Peer-on-peer abuse, image-sharing among classmates, bullying." : <Tappable line={BULLYING_HELP.SCHOOL_KINDS} />}</p>
               {fixed ? <p><Tappable line={NEW.SCHOOL_POLICE} /></p> : (
                 <p>
-                  If a child is in immediate danger, call <Tel n="999" />. Report blackmail,
+                  If a child is in immediate danger, call <Tel n="999" after="." /> Report blackmail,
                   sexual pressure or suspected abuse to the police (<Tel n="101" /> when
                   there&apos;s no immediate danger) without waiting for school.
                 </p>

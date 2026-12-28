@@ -57,16 +57,17 @@ export function Course({ sessions }: { sessions: Session[] }) {
   const completed = sessions.filter(s => done[s.id]).length;
   return (
     <>
-      <a className="learn-course" href={next?.href ?? "/course"}>
+      {/* One link, on the title, that covers the whole card: VoiceOver finds one full-size button, not a small one per line. */}
+      <div className="learn-course">
         <strong>{next ? `${completed ? "Continue" : "Start"} · session ${next.number} of ${COURSE_SESSIONS.length}` : "Completed"}</strong>
         <span>{COURSE_TITLE}</span>
-        <h2>{next?.title ?? "Course record"}</h2>
+        <h2><a href={next?.href ?? "/course"}>{next?.title ?? "Course record"}</a></h2>
         <progress aria-label="Sessions completed" value={completed} max={sessions.length} />
         <div>
           {next?.duration && <span>About {next.duration} left</span>}
-          <span className="app-brass">{!next ? "Review" : completed ? "Resume" : "Start"} →</span>
+          <span className="app-brass" aria-hidden="true">{!next ? "Review" : completed ? "Resume" : "Start"} →</span>
         </div>
-      </a>
+      </div>
       <ol className="app-glass learn-list" aria-label="Sessions">
         {sessions.map(s => (
           <li key={s.id}>

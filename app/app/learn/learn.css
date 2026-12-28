@@ -36,6 +36,7 @@
 }
 .learn-switch button:disabled { cursor: default; }
 .app-learn .learn-course {
+  position: relative;
   display: grid;
   gap: 10px;
   padding: 18px;
@@ -52,6 +53,18 @@
   color: var(--kw-app-label);
   letter-spacing: .09em;
   font-weight: 800;
+}
+.learn-course h2 a { color: inherit; }
+.learn-course h2 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 26px;
+}
+.app-learn .learn-course h2 a:focus-visible { outline: none; }
+.learn-course h2 a:focus-visible::after {
+  outline: 3px solid var(--kw-app-accent);
+  outline-offset: 2px;
 }
 .learn-course progress {
   appearance: none;

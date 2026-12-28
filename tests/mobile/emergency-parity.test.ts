@@ -5,6 +5,7 @@ import { pictureHelpHeld } from "../../lib/safety/picture-help";
 import { helpPageLinesHeld } from "../../lib/safety/help-page-lines";
 import { missingChildHelpHeld } from "../../lib/safety/missing-child-help";
 import { watchedDeviceHeld } from "../../lib/safety/watched-device";
+import { EMERGENCY_CARDS, EMERGENCY_PAGE, HELP, helpPagesHeld, REPORT } from "../../lib/safety/help-pages";
 import { parsePage } from "../../scripts/content/free-launch-link-audit.mjs";
 
 /** The website's page with the picture and bullying help, the missing child help, the corrections and the watched device warning, held or on. */
@@ -27,12 +28,14 @@ async function website(held: boolean, missingHeld: boolean, linesHeld: boolean, 
 }
 afterAll(() => { vi.doUnmock("../../lib/safety/watched-device"); vi.doUnmock("../../lib/safety/help-page-lines"); vi.doUnmock("../../lib/safety/picture-help"); vi.doUnmock("../../lib/safety/missing-child-help"); vi.resetModules(); });
 
+/** The website's real page, whichever that is: the hold isn't mocked here. */
+const rebuilt = !helpPagesHeld();
 const shipped = "mobile/www/emergency.html";
 const versions = [
-  { name: "the page in the apps", file: shipped, web: await website(pictureHelpHeld(), missingChildHelpHeld(), helpPageLinesHeld(), watchedDeviceHeld()), count: 8 + Number(!helpPageLinesHeld()) + Number(!pictureHelpHeld()) + Number(!missingChildHelpHeld()) },
+  { name: "the page in the apps", file: shipped, web: await website(pictureHelpHeld(), missingChildHelpHeld(), helpPageLinesHeld(), watchedDeviceHeld()), count: rebuilt ? EMERGENCY_CARDS().length : 8 + Number(!helpPageLinesHeld()) + Number(!pictureHelpHeld()) + Number(!missingChildHelpHeld()) },
 ];
 // The held page is built from the website's own words, and tests/safety/help-pages.test.tsx checks it. The change that takes
-// helpPagesHeld() off puts that page in the apps and deletes this file.
+// helpPagesHeld() off puts that page in the apps, and this file then checks it.
 
 type Element = (typeof versions)[number]["web"];
 const text = (node: Element): string => node.text.replace(/\s+/g, " ").trim();
@@ -55,7 +58,9 @@ for (const { name, file, web, count } of versions) describe(name, () => {
   it("leads each jump link to a card that is always open, because older phones can't open one from a link", () => {
     for (const link of offline.querySelectorAll('a[href^="#"]')) {
       const card = offline.querySelector(link.getAttribute("href"));
-      expect(card?.tagName).toBe("SECTION");
+      // A few links on the rebuilt page go to one paragraph inside a card.
+      if (rebuilt) expect(card?.closest("section.card"), link.toString()).toBeTruthy();
+      else expect(card?.tagName).toBe("SECTION");
       expect(card?.closest("details")).toBeNull();
     }
   });
@@ -79,7 +84,12 @@ for (const { name, file, web, count } of versions) describe(name, () => {
       } else {
         expect(hrefs(card, 'a[href^="tel:"]')).toEqual(hrefs(article, 'a[href^="tel:"]'));
       }
-      if (title === "A scam, fraud, or money lost") {
+      if (title === "A scam, fraud, or money lost" && rebuilt) {
+        const order = [HELP.COLLECTOR, HELP.PRIVATE, HELP.HANG_UP, HELP.SCREEN, HELP.LANDLINE, EMERGENCY_PAGE.BANK, HELP.MULE, REPORT.OTHERWISE].map((line) => instructions.indexOf(line));
+        expect(order).not.toContain(-1);
+        expect(order).toEqual([...order].sort((a, b) => a - b));
+        expect(order[0]).toBe(0);
+      } else if (title === "A scam, fraud, or money lost") {
         // With the corrections on, 999 and the question about a controlling partner come before anything on the device.
         // Disconnect, then the bank (money sent or received), then the fraud report.
         const corrected = instructions.some((p) => p.includes("Could someone who hurts or controls you"));
@@ -89,8 +99,8 @@ for (const { name, file, web, count } of versions) describe(name, () => {
         expect(order[0]).toBe(0);
       }
       expect(card.querySelectorAll("p").map(text)).toEqual(instructions);
-      // Offline, a link opens a whole card. The website can go straight to the domestic abuse numbers on that card.
-      const links = (selector: string) => hrefs(article, selector).map(([words, to]: string[]) => [words, to === "#support-options" ? "#scam" : to]);
+      // The older offline page opens a whole card. The website can go straight to the domestic abuse numbers on that card.
+      const links = (selector: string) => hrefs(article, selector).map(([words, to]: string[]) => [words, to === "#support-options" && !rebuilt ? "#scam" : to]);
       for (const selector of ['a[href^="https:"]', 'a[href^="#"]']) expect(hrefs(card, selector)).toEqual(links(selector));
     });
   }

@@ -5,8 +5,8 @@ import { HelpBlock } from "../../components/safety/HelpText";
 import { PrintButton } from "../../components/free-tools/PrintButton";
 import { WhatNext } from "../../components/free-tools/WhatNext";
 import { EasyRead, EasyReadLink } from "../../components/free-tools/LearningExtras";
-import { EMERGENCY_LINES, FIRST_HOUR_LINES as KEPT } from "../../lib/safety/help-page-lines";
-import { FIRST_HOUR_KEPT as K, FIRST_HOUR_PAGE as F, HELP, REPORT_LIST, SPECIALIST_LINES, type Block } from "../../lib/safety/help-pages";
+import { EMERGENCY_LINES } from "../../lib/safety/help-page-lines";
+import { FIRST_HOUR_KEPT as K, FIRST_HOUR_REUSED as KEPT, FIRST_HOUR_PAGE as F, HELP, REPORT_LIST, SPECIALIST_LINES, type Block } from "../../lib/safety/help-pages";
 import { urgentLine } from "../../lib/safety/line-fixes";
 import { CheckedAgainst, Step } from "./Step";
 import { Line } from "./numbers";
@@ -197,7 +197,7 @@ export function FirstHourHelp() {
               <PrintButton label={F.PRINT} quiet />
             </div>
             <h2 id="sources" className={styles.srOnly}>Sources</h2>
-            <CheckedAgainst />
+            <CheckedAgainst figure={false} />
           </section>
           <WhatNext page="/first-hour" />
         </div>

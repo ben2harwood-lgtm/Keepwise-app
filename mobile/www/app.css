@@ -279,11 +279,13 @@ svg {
 ol { padding: 0; list-style-position: inside; }
 li { padding: 18px; margin: 12px 0; }
 li::marker { font-weight: 800; }
-.card li a { display: inline-flex; min-height: 48px; align-items: center; }
+.card li a { display: inline-flex; min-height: 48px; align-items: center; max-width: 100%; }
 .foot a, .card p a, .band a {
   display: inline-flex; align-items: center; justify-content: center; min-height: 48px; min-width: 48px;
   max-width: 100%; padding: 4px; vertical-align: middle;
 }
+/* A grid column can be narrower than its longest word, so a web address breaks at the largest text sizes instead of running off. */
+.card :is(p, li) a { display: inline-grid; grid-template-columns: minmax(0, auto); }
 .band {
   margin-top: 14px; color: var(--white); background: var(--urgent); font-weight: 800;
   box-shadow: var(--shine), var(--band-glow);

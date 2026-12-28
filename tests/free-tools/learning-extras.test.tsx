@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import React from "react";
@@ -9,6 +9,10 @@ import { checkRenderedClaims } from "../../scripts/gate/rendered-claims.mjs";
 import styles from "../../components/free-tools/FreeTools.module.css";
 import { urgentLine } from "../../lib/safety/line-fixes";
 import { parsePage } from "../../scripts/content/free-launch-link-audit.mjs";
+
+/** These read the older pages, word for word. The rebuilt ones have the same rules in tests/safety/help-pages.test.tsx. */
+vi.mock("../../lib/safety/help-pages-held", () => ({ helpPagesHeld: () => true }));
+vi.mock("../../lib/safety/help-page-lines", async (original) => ({ ...(await original<object>()), helpPageLinesHeld: () => true }));
 
 const pages = {
   "/first-hour": renderToStaticMarkup(<FirstHourPage />),

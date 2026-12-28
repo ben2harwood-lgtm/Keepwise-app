@@ -7,6 +7,12 @@ import { HELP_ROWS, OFFICIAL_HELP_LINE } from "../../lib/household/help-rows";
 import { getGuide } from "../../lib/guides";
 import { parsePage } from "../../scripts/content/free-launch-link-audit.mjs";
 
+/** These tests describe the page before the rebuilt help. tests/safety/help-pages.test.tsx checks the page that replaces it, so this one stays pinned until the old page is deleted. */
+vi.mock("../../lib/safety/help-pages-held", () => ({ helpPagesHeld: () => true }));
+vi.mock("../../lib/safety/help-page-lines", async (original) => ({ ...(await original<object>()), helpPageLinesHeld: () => true }));
+/** The real switch. Once it is off, only the rebuilt pages show, and help-pages.test.tsx wants an approval for every line on them. */
+const rebuilt = async () => !(await vi.importActual<typeof import("../../lib/safety/help-pages-held")>("../../lib/safety/help-pages-held")).helpPagesHeld();
+
 type Help = typeof import("../../lib/safety/picture-help");
 const load = async (held: boolean) => {
   vi.resetModules();
@@ -23,7 +29,7 @@ afterEach(() => { vi.doUnmock("../../lib/safety/picture-help"); vi.resetModules(
 describe("help for a shared picture, and for bullying", () => {
   it("comes off hold only once Ben has approved every line", async () => {
     const { pictureHelpHeld, PICTURE_HELP_LINES, BULLYING_HELP_LINES } = await import("../../lib/safety/picture-help");
-    if (pictureHelpHeld()) return;
+    if (pictureHelpHeld() || await rebuilt()) return;
     expect(unapproved([...PICTURE_HELP_LINES, ...BULLYING_HELP_LINES])).toEqual([]);
   });
 

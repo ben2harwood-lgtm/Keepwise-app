@@ -5,6 +5,9 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { unapproved } from "./approved";
 import { parsePage } from "../../scripts/content/free-launch-link-audit.mjs";
 
+// The older page with its corrections off, whatever the real switch says. The rebuilt page doesn't read this one.
+vi.mock("../../lib/safety/help-page-lines", async (original) => ({ ...(await original<object>()), helpPageLinesHeld: () => true }));
+
 type Help = typeof import("../../lib/safety/home-abuse-help");
 type Link = { text: string; getAttribute(name: string): string };
 const load = async (held: boolean) => {
@@ -14,7 +17,7 @@ const load = async (held: boolean) => {
   return parsePage(renderToStaticMarkup(<EmergencyPage />));
 };
 const text = (node: { text: string }) => node.text.replace(/\s+/g, " ").trim();
-afterEach(() => { vi.doUnmock("../../lib/safety/home-abuse-help"); vi.resetModules(); });
+afterEach(() => { vi.doUnmock("../../lib/safety/help-pages-held"); vi.doUnmock("../../lib/safety/home-abuse-help"); vi.resetModules(); });
 
 describe("help for abuse at home", () => {
   it("comes off hold only once Ben has approved every line", async () => {
@@ -52,11 +55,15 @@ describe("help for abuse at home", () => {
     `);
   });
 
-  it("shows nothing while it is held", async () => {
+  it.each([true, false])("shows nothing while it is held (rebuilt page: %s)", async (rebuilt) => {
+    vi.doMock("../../lib/safety/help-pages-held", () => ({ helpPagesHeld: () => !rebuilt }));
     const { HOME_ABUSE_HELP_LINES } = await import("../../lib/safety/home-abuse-help");
     const held = await load(true);
     expect(held.querySelector("#more-help")).toBeFalsy();
-    for (const line of HOME_ABUSE_HELP_LINES) expect(text(held)).not.toContain(line);
+    expect(held.querySelector('a[href="#more-help"]')).toBeFalsy();
+    // The rebuilt page gives the same helplines on a card of its own.
+    const shared = rebuilt ? text(held.querySelector("#support-options")) : "";
+    for (const line of HOME_ABUSE_HELP_LINES) if (!shared.includes(line)) expect(text(held)).not.toContain(line);
   });
 
   it("puts the way out and 999 first, and dials each helpline's own number", async () => {

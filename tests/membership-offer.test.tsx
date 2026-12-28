@@ -1,3 +1,4 @@
+import { helpPagesHeld } from "../lib/safety/help-pages-held";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { stubSender } from "./helpers/sender-env";
 import { familyNote } from "../lib/billing/checkout-copy";
@@ -234,7 +235,13 @@ describe("KW-A1 membership offer", () => {
         "or guarantee anyone’s safety"].reduce((t, line) => t.split(line).join(""), text(html));
       // The emergency signpost legitimately names blackmail, sextortion and so on, so it gets the banned-word list only.
       const res = html === emergencyHtml ? banned : [...dead, ...banned];
-      for (const re of res) expect(t, String(re)).not.toMatch(re);
+      for (const re of res) {
+        if (html !== emergencyHtml || helpPagesHeld() || re.source !== String.raw`\bsafe\b`) expect(t, String(re)).not.toMatch(re);
+        // The rebuilt emergency page asks whether the reader is safe, or has someone safe to go to. It never says KeepWise makes anyone safe.
+        else for (const sentence of t.split(/(?<=[.?!]) /).filter((s) => re.test(s))) {
+          expect(sentence).not.toMatch(/keepwise|\b(?:we|our|us|this (?:site|page|app))\b|\b(?:keeps?|makes?|made) (?:you|them|your (?:child|family)|children|families) safe\b/i);
+        }
+      }
       expect(t).not.toMatch(/£79|£9\.99|founding|most popular|worth £|KeepWise Pro\b|was £|instead of £/i);
       // "guarantee" may only appear in the "isn't ... a guarantee" line
       const stripped = t.split(offer.isnt).join("")

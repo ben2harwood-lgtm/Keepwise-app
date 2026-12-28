@@ -7,6 +7,7 @@ import styles from "../../components/free-tools/FreeTools.module.css";
 import { claims } from "../../content/claims/register.json";
 import { urgentLine } from "../../lib/safety/line-fixes";
 import { pictureHelpHeld } from "../../lib/safety/picture-help";
+import { EMERGENCY_CARDS, EMERGENCY_PAGE, HELP, helpPagesHeld, plain, REPORT, FIRST_HOUR_REUSED } from "../../lib/safety/help-pages";
 import { getGuide } from "../../lib/guides";
 import { parsePage } from "../../scripts/content/free-launch-link-audit.mjs";
 import { checkRenderedClaims } from "../../scripts/gate/rendered-claims.mjs";
@@ -32,6 +33,8 @@ function instructions(page: typeof web, heading: string): string[] {
   return paragraphs.filter(p => urgent.test(p));
 }
 
+/** Whichever page ships: the older ones, or the rebuilt ones once helpPagesHeld() is off. Each check below has its words for both. */
+const rebuilt = !helpPagesHeld();
 const blackmail = "Sextortion or blackmail in progress";
 const concern = "Worried about a child in general";
 const scam = "A scam, fraud, or money lost";
@@ -67,7 +70,8 @@ function compareOffline(compare: Compare) {
 
 function compareGuides(compare: Compare) {
   const report = firstHour.querySelector("#report").querySelectorAll("li").map(text);
-  compare("/first-hour", scotland, report.filter((line: string) => line.includes("Scotland")).join(" "));
+  if (rebuilt) expect(report).toContain(plain(REPORT.SCOTLAND));
+  else compare("/first-hour", scotland, report.filter((line: string) => line.includes("Scotland")).join(" "));
   for (const slug of ["hi-mum-texts", "parcel-texts"]) {
     compare(slug, scotland, guide(slug).match(/[^.\n]*\bScotland\b[^.\n]*\./g)?.join(" ").trim() ?? "Absent");
   }
@@ -95,12 +99,15 @@ function compareGuides(compare: Compare) {
 describe("emergency signpost and offline help", () => {
   it("reports only the exact cross-format differences documented for Ben", () => {
     const path = "docs/launch/EMERGENCY-WORDING-MISMATCHES.md";
-    const documented = readFileSync(path, "utf8").split("\n").filter(line => line.startsWith("| ")).slice(2);
+    // The rebuilt pages and the page in the apps have no differences left to document, only the guides do.
+    const documented = readFileSync(path, "utf8").split("\n").filter(line => line.startsWith("| ")).slice(2)
+      .filter(line => !rebuilt || !/^\| (?:Offline •|\/first-hour \|)/.test(line));
     const differences: string[] = [];
     const compare: Compare = (location, reference, actual) => {
       if (reference !== actual) differences.push(`| ${location} | ${reference} | ${actual} |`);
     };
-    compareOffline(compare);
+    if (rebuilt) for (const { title } of EMERGENCY_CARDS()) expect(instructions(offline, title), title).toEqual(instructions(web, title));
+    else compareOffline(compare);
     compareGuides(compare);
     expect(differences, path).toEqual(documented);
   });
@@ -111,7 +118,8 @@ describe("emergency signpost and offline help", () => {
 
   it("leads with the same immediate action", () => {
     const banner = text(web.querySelector(".emergency-band"));
-    expect(banner).toBe("If anyone is in immediate danger or someone is threatening violence, call 999 now.");
+    expect(banner).toBe(rebuilt ? HELP.THRESHOLD : "If anyone is in immediate danger or someone is threatening violence, call 999 now.");
+    if (rebuilt) expect(text(offline.querySelector(".band"))).toBe(banner);
     // The page in the apps keeps its approved line (CLM-971) until the held one replaces it (tests/safety/help-pages.test.tsx).
     expect(["If a child is in immediate danger, call 999 now.", banner]).toContain(text(offline.querySelector(".band")));
   });
@@ -127,16 +135,19 @@ describe("emergency signpost and offline help", () => {
       const screen = instructions();
       expect(screen.length).toBeGreaterThan(0);
       for (const node of copy.querySelectorAll(`.no-print, .${styles.screenOnly}, [hidden]`)) node.remove();
-      expect(instructions()).toEqual(screen);
+      // On paper the rebuilt pages leave out repeats of a line, never the only copy of one.
+      if (rebuilt) for (const line of screen) expect(instructions()).toContain(line);
+      else expect(instructions()).toEqual(screen);
       expect(copy.querySelector(`.${styles.printOnly}`)).toBeNull();
     }
   });
 
   it("puts police first on the web and dials the displayed numbers offline", () => {
-    const card = text(web.querySelector("main article"));
-    expect(card).toContain("Stop replying.");
-    expect(card.indexOf("999")).toBeLessThan(card.indexOf("Stop replying."));
-    expect(card).toContain("If there is no immediate danger, report the blackmail to police on 101 now.");
+    const card = text(web.querySelector(rebuilt ? "#child-threatened" : "main article"));
+    const [stop, police] = rebuilt ? [EMERGENCY_PAGE.DONT_PAY, EMERGENCY_PAGE.REPORT_THREATS] : ["Stop replying.", "If there is no immediate danger, report the blackmail to police on 101 now."];
+    expect(card).toContain(stop);
+    expect(card.indexOf("999")).toBeLessThan(card.indexOf(stop));
+    expect(card).toContain(police);
     for (const link of offline.querySelectorAll('a[href^="tel:"]')) {
       expect(dialsDisplayedNumber(link), link.toString()).toBe(true);
     }
@@ -160,27 +171,28 @@ describe("shared instructions in first-hour help and free guides", () => {
   it("keeps the urgent first-hour banner and Scottish reporting reference", () => {
     expect(text(firstHour.querySelector('[aria-label="Urgent help"]')))
       .toBe(urgentLine());
-    expect(instructions(web, scam).join(" ")).toContain(scotland);
+    expect(instructions(web, scam).join(" ")).toContain(rebuilt ? plain(REPORT.SCOTLAND) : scotland);
   });
 
   it("keeps the NSPCC phone and email hours on the signpost", () => {
-    const [call, email] = instructions(web, concern);
+    const lines = instructions(web, concern);
+    const [call, email] = rebuilt ? lines.filter((line) => /^NSPCC Helpline|help@nspcc/.test(line)) : lines;
     expect(call).toBe(`NSPCC Helpline: ${phone}.`);
     expect(email).toContain("help@nspcc.org.uk from 11am to 4pm every day. Email sent outside those hours will not be received.");
   });
 
   it("keeps the incident-specific emergency instructions", () => {
-    expect(instructions(web, blackmail)[0].startsWith(danger)).toBe(true);
+    expect(instructions(web, rebuilt ? EMERGENCY_PAGE.BLACKMAIL : blackmail)[0].startsWith(rebuilt ? HELP.THRESHOLD : danger)).toBe(true);
     expect(guide("ai-photo-apps")).toContain("If someone is blackmailing, sexually pressuring or threatening a child, tell the police. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now.");
     expect(guide("ai-companions")).toContain("If someone may be sexually pressuring, threatening or grooming your child, tell the police. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now.");
     expect(guide("hacked-account-or-lost-phone")).toContain("If anyone is in immediate danger or someone is threatening violence, call 999 now.");
     expect(guide("hacked-account-or-lost-phone")).toContain("Call 999 now if the theft is happening or has just happened, the person who took the phone may still be nearby, someone has been hurt or threatened, or anyone feels unsafe.");
-    expect(text(firstHour.querySelector('[aria-labelledby="other"]'))).toContain("If it was stolen, report it to the police on 101.");
+    expect(text(firstHour.querySelector('[aria-labelledby="other"]'))).toContain(rebuilt ? FIRST_HOUR_REUSED.THEFT_REPORT : "If it was stolen, report it to the police on 101.");
     expect(guide("picture-help")).toContain("Call 999 now if there may have been an overdose or serious self-injury, or if you can't keep them from harm.");
     expect(guide("ai-companions")).toContain("Call 999 now if there may have been an overdose or serious self-injury, or if you can't keep them from harm.");
     expect(guide("ai-companions")).toContain("call 999 if their life may be at risk.");
     const followUp = "If you become unsure you can keep them from harm, call 999.";
-    expect(instructions(web, distress).join(" ")).toContain(followUp);
+    expect(instructions(web, rebuilt ? EMERGENCY_PAGE.DISTRESS : distress).join(" ")).toContain(rebuilt ? HELP.MEDICAL : followUp);
     expect(guide("ai-companions")).toContain(followUp);
   });
 });

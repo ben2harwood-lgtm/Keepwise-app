@@ -13,6 +13,9 @@ import { parsePage } from "../../scripts/content/free-launch-link-audit.mjs";
  * and removal links in the right order, and read the under-18 image condition before any screenshot advice.
  */
 
+/** These read the older pages, word for word. The rebuilt ones have the same rules in tests/safety/help-pages.test.tsx. */
+vi.mock("../../lib/safety/help-pages-held", () => ({ helpPagesHeld: () => true }));
+vi.mock("../../lib/safety/help-page-lines", async (original) => ({ ...(await original<object>()), helpPageLinesHeld: () => true }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }), usePathname: () => "/start" }));
 afterEach(() => vi.unstubAllEnvs());
 

@@ -41,7 +41,7 @@ export default function LibraryLayout({
           {LIBRARY_999.line} <Link href="/emergency">{LIBRARY_999.link}</Link>
         </div> : <div className="container">
           {urgentLine()} For other urgent problems, see the{" "}
-          <Link href="/emergency">emergency signpost</Link>.
+          <Link href="/emergency">emergency signpost</Link><span aria-hidden="true">.</span>
         </div>}
       </aside>
       {/* Closed, members see exactly what they saw before (the ten links above each page title stay). */}
