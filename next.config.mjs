@@ -1,9 +1,11 @@
+import { readFileSync } from "node:fs";
 import { supportedRelease } from "./lib/account-release.mjs";
 import { dashboardApprovals } from "./lib/household/approval.mjs";
 import { contentTrace } from "./scripts/content/legacy-trace.mjs";
 import { runContentCommand } from "./scripts/validate-content.mjs";
 import { generateCapabilityIndex } from "./features/_shell/generate-index.mjs";
 import { generateClaimsSlim } from "./scripts/generate-claims-slim.mjs";
+import { astraRowProblems } from "./scripts/claims-check.mjs";
 import { generateMdx } from "./scripts/generate-mdx.mjs";
 
 const launchAll = process.env.LAUNCH_ALL === "1";
@@ -100,6 +102,10 @@ export default async function nextConfig(phase) {
   // Leaving it out used to show buying pages, so a public build must always say what it opens.
   if (phase === "phase-production-build" && !release && !(preview.trim() === "1" || study.trim() === "1" || launchAll)) {
     throw new Error("Set KEEPWISE_RELEASE to r0, r0m or r1 for a production build.");
+  }
+  if (phase === "phase-production-build") {
+    const problems = astraRowProblems(JSON.parse(readFileSync(new URL("content/claims/register.json", import.meta.url), "utf8")));
+    if (problems.length) throw new Error(`Wording approved on Astra's check without its proof:\n${problems.join("\n")}`);
   }
   // Preview, study and all-routes QA can expose unpublished child-facing pages.
   if (["r0", "r0m", "r1"].includes(release.trim().toLowerCase()) && (preview.trim() === "1" || study.trim() === "1" || launchAll)) {

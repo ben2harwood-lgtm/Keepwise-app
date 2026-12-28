@@ -7,7 +7,7 @@ import { afterAll, beforeEach, describe, expect, it } from "vitest";
 import { canApprove } from "../../lib/trust/approver.mjs";
 import { astraJob, benParts, benReads, blockCode, changedHistory, claimBlock, hasName, strayMarks } from "../../scripts/astra-approval.mjs";
 import { approval, fingerprint } from "../../scripts/approved-wording.mjs";
-import { checkRegister } from "../../scripts/claims-check.mjs";
+import { astraRowProblems, checkRegister } from "../../scripts/claims-check.mjs";
 
 const wording = "Open Settings, then choose Family.";
 const urgent = "In an emergency, call 999.";
@@ -55,6 +55,8 @@ type Earlier = Record<string, { words: string; surfaces: string[]; scope: string
 let before: Earlier = {};
 const see = (one: Claim) => checkRegister({ claims: [one] }, { root, today: "2026-12-26", before }).join("\n");
 const check = (change: object = {}) => see(claim(change));
+/** What a production build checks (next.config.mjs). */
+const built = (claims: Claim[]) => astraRowProblems({ claims }, { root, today: "2026-12-26", before });
 /** The claim, sent, passed and read by two people. */
 const passes = (change: object, extra: Extra = {}, marks?: string[]) => {
   const one = claim(change);
@@ -76,6 +78,15 @@ beforeEach(() => {
 afterAll(() => roots.forEach((dir) => rmSync(dir, { recursive: true, force: true })));
 
 describe("wording Astra has checked", () => {
+  it("stops a production build on a row that names Astra without the proof, and leaves Ben's rows to the full check", async () => {
+    expect(built([claim()])).toEqual([]);
+    expect(built([claim({ approvedBy: "Ben" }), claim({ id: "CLM-5555", approvedBy: "Ben" })])).toEqual([]);
+    expect(built([claim({ id: "CLM-5555" })]).join()).toContain("CLM-5555");
+    rmSync(join(root, "docs/astra/readers/CLM-1234-1.json"));
+    expect(built([claim()]).join()).toContain("CLM-1234");
+    expect(readFileSync("next.config.mjs", "utf8")).toMatch(/phase === "phase-production-build"\) \{\s+const problems = astraRowProblems\(/);
+  });
+
   it("passes only as exactly what was sent: words, order, pages and scope", () => {
     expect(check()).toBe("");
     for (const change of [{ wording: "Open Settings, then choose Family" }, { wording: `${wording} ` }, { wording: "Open Settings, then choose\u00a0Family." }, { wording: "Open Settings, then choose **Family**." }, { lines: ["Then tap Done."] },
@@ -539,6 +550,14 @@ describe("a lesson that Ben reads in part", () => {
   it("counts a reader's newest mark, so a list can be taken back", () => {
     put("docs/astra/readers/later.json", JSON.stringify({ by: "Claude reviewer D", at: "2026-12-23T10:00:00Z", marks: { "CLM-1234": [blockCode(claim({ ...lesson, benRead })), "ordinary"] } }));
     expect(marked({ ...lesson, benRead })).toContain(story);
+  });
+
+  it("refuses a mark or an answer dated in the future, which would set aside a real one", () => {
+    put("docs/astra/readers/more.json", JSON.stringify({ by: "Claude reviewer D", at: "2027-01-05T08:00:00Z", marks: { "CLM-1234": [blockCode(claim({ ...lesson, benRead })), "ordinary"] } }));
+    expect(marked({ ...lesson, benRead })).toContain("more.json is dated in the future");
+    rmSync(join(root, "docs/astra/readers/more.json"));
+    record("later", { at: "2026-12-27T00:00:00Z" });
+    expect(marked({ ...lesson, benRead })).toContain("is dated in the future");
   });
 
   it("never lets a reader clear a number, or a claim that a reader sent to Ben", () => {

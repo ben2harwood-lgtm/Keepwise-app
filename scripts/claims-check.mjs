@@ -75,6 +75,17 @@ export function checkRegister(register, { root = ROOT, today = new Date().toISOS
   return problems;
 }
 
+/**
+ * Problems with the rows approved on Astra's check. next.config.mjs stops a production build on any of these, so a row
+ * can't open words by naming Astra alone, even where nobody ran this whole check first.
+ * @param {any} register
+ * @param {Parameters<typeof checkRegister>[1]} [options]
+ */
+export function astraRowProblems(register, options) {
+  const rows = register.claims.filter((c) => c.approvedBy === "Astra");
+  return rows.length ? checkRegister({ ...register, claims: rows }, options) : [];
+}
+
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const text = readFileSync(join(ROOT, "content/claims/register.json"), "utf8");
   const register = JSON.parse(text);

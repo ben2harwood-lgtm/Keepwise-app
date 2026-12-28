@@ -484,15 +484,18 @@ function suspect({ words, passed, failed }) {
   return [...out];
 }
 /** Everything in docs/astra/, read once and kept in `files`. */
-function saved(root, files) {
+function saved(root, files, today) {
   if (files.has(DIR)) return files.get(DIR);
   const problems = [];
+  // The newest answer or mark counts, so one dated in the future could set aside a real one.
+  const ahead = (at) => at >= Date.parse(today) + 24 * 60 * 60 * 1000;
   const list = (dir) => (existsSync(join(root, dir)) ? readdirSync(join(root, dir)) : []).filter((name) => !(dir === DIR && ["originals", "readers", "shared"].includes(name))).map((name) => `${dir}/${name}`);
   const all = list(DIR).map((path) => read(root, path));
   problems.push(...all.flatMap((one) => one.problems), ...gaps(root, all));
   const decided = (dir, shape) => list(`${DIR}/${dir}`).flatMap((path) => {
     const value = json(readFileSync(join(root, path), "utf8"), path, shape, problems);
     if (value && shape === READER && !Object.keys(value.marks ?? {}).length) problems.push(`${path} holds no marks`);
+    if (value && ahead(moment(value.at))) problems.push(`${path} is dated in the future`);
     if (value && hasName(value.by) && !Number.isNaN(moment(value.at))) return [{ ...value, path }];
     if (value) problems.push(`${path} must name who decided, such as "Claude reviewer B", and when`);
     return [];
@@ -508,6 +511,7 @@ function saved(root, files) {
   }
   const clear = new Set(decided("shared", SHARED).flatMap((one) => one.clear ?? []).map((one) => `${one.claim} ${one.block} ${one.failed}`));
   const items = all.flatMap((one) => one.items);
+  problems.push(...items.filter(({ at }) => ahead(at)).map(({ name }) => `${name} is dated in the future`));
   const faults = items.flatMap((item) => suspect(item).map((text) => ({ item, text, raw: clean(text), wordless: !gapped(text).some((one) => one !== GAP), squeezed: squeezed(text), forms: tokens(text) }))).map((one) => ({ ...one, runs: one.forms.flatMap(runs) }));
   files.set(DIR, { problems, marks, clear, items, faults });
   return files.get(DIR);
@@ -515,7 +519,7 @@ function saved(root, files) {
 
 /** Problems with an approved claim, whoever approved it. */
 export function astraProblems(claim, { root, today, files = new Map(), before = approvedBefore() }) {
-  const { problems: broken, marks, clear, items, faults } = saved(root, files);
+  const { problems: broken, marks, clear, items, faults } = saved(root, files, today);
   const problems = [...broken];
   const byAstra = claim.approvedBy === "Astra";
   const said = marks.get(claim.id) ?? [];
