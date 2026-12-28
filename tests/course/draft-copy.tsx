@@ -98,6 +98,7 @@ export function bundleCopy(base: Awaited<ReturnType<typeof courseCopy>>, full: t
       json:diff(r.json,session.byRoute[j].json),
       playerAndSpeech:diff(r.playerAndSpeech, session.byRoute[j].playerAndSpeech),
     }));
-    return {...session, coreFingerprint:core.fingerprint, coreOnly, corePlayer:diff(core.player,session.player),corePaper:diff(core.paper,session.paper)};
+    return {...session, coreFingerprint:core.fingerprint, coreOnly, corePlayer:diff(core.player,session.player),corePaper:diff(core.paper,session.paper),
+      coreOther:diff(core.other,session.other)};
   });
 }
