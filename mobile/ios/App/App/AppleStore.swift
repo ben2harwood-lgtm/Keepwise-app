@@ -269,7 +269,9 @@ struct AskToBuyMarks {
         return answer
     }
 
+    /// No account mark (an older website, or none sent): nothing is written, since the note couldn't be tied to an account.
     func mark(_ productId: String, token: UUID, account: String, at now: Date = Date()) {
+        guard !account.isEmpty else { return }
         change { marks in
             marks.removeAll { $0.productId == productId && $0.token == token.uuidString }
             marks.append(Mark(productId: productId, token: token.uuidString, account: account, at: now))

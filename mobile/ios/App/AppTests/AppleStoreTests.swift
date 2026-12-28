@@ -262,6 +262,14 @@ final class AppleStoreTests: XCTestCase {
         XCTAssertEqual(marks.list(now: now).count, 1, "and gone for good")
     }
 
+    /// With no account mark, no note is written at all.
+    func testAskToBuyNoteNeedsAnAccountMark() {
+        let marks = AskToBuyMarks(defaults: testDefaults())
+        marks.mark(Self.monthly, token: UUID(), account: "")
+        XCTAssertEqual(marks.list().count, 0)
+        XCTAssertNil(marks.defaults.object(forKey: AskToBuyMarks.key))
+    }
+
     /// Changed from many threads at once, no note is lost and none comes back.
     func testAskToBuyNotesSurviveManyThreads() {
         let marks = AskToBuyMarks(defaults: testDefaults())
