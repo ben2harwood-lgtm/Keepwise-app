@@ -1,5 +1,6 @@
 package uk.keepwise.app;
 
+import android.os.Looper;
 import androidx.webkit.WebViewFeature;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
@@ -8,7 +9,9 @@ import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 import java.util.HashSet;
 import java.util.Iterator;
+import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * A5: the app home hands the widgets its check-in reminder choice and when the last scheduled reminder is due:
@@ -23,6 +26,18 @@ public class WidgetsPlugin extends Plugin {
 
     static void pageStarted() { pages++; }
 
+    // J01-10: Widgets calls that arrived through Capacitor's WebMessageListener (main frame, allowed origins only), by
+    // callback id, with the page they came from. Capacitor falls back to a JavascriptInterface (any frame) if the
+    // listener can't be registered; those calls arrive on another thread and are never recorded here.
+    private static final Map<String, Integer> received = new ConcurrentHashMap<>();
+
+    /** MainActivity runs this on every plugin call message before Capacitor's own handling. */
+    static void received(JSObject message) {
+        if (Looper.myLooper() != Looper.getMainLooper() || !"Widgets".equals(message.getString("pluginId"))) return;
+        String id = message.getString("callbackId");
+        if (id != null) received.put(id, pages);
+    }
+
     /**
      * J09-6: Capacitor's WebMessageListener bridge accepts only main-frame messages from allowed origins. The older
      * JavascriptInterface bridge is reachable from every frame and says nothing about the sender: refuse there.
@@ -34,7 +49,12 @@ public class WidgetsPlugin extends Plugin {
 
     @PluginMethod
     public void update(PluginCall call) {
-        int page = pages;
+        // J01-10: only a call with the positive signal that it came through the listener, from the page now open.
+        Integer page = received.remove(call.getCallbackId());
+        if (page == null) {
+            call.reject("Not available here");
+            return;
+        }
         JSObject data = call.getData();
         Set<String> keys = new HashSet<>();
         if (data != null) {

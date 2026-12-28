@@ -213,7 +213,12 @@ test("the code word widget has no word to show, and Who to contact shows no name
   // J09-6: main frame only (no JavascriptInterface bridge), and never a call left over from a page that has gone.
   assert.match(plugin, /WebViewFeature\.WEB_MESSAGE_LISTENER/);
   assert.match(plugin, /isUsingLegacyBridge\(\)/);
-  assert.match(plugin, /int page = pages;[\s\S]*if \(!mainFrameOnlyBridge\(\) \|\| page != pages\)/);
+  // J01-10: the page is the one open when the call arrived through the main-frame listener (on the main thread);
+  // a call with no such record (the any-frame fallback bridge) is refused.
+  assert.match(plugin, /Integer page = received\.remove\(call\.getCallbackId\(\)\);\s*if \(page == null\) \{\s*call\.reject\("Not available here"\);\s*return;/);
+  assert.match(plugin, /if \(!mainFrameOnlyBridge\(\) \|\| page != pages\)/);
+  assert.match(plugin, /if \(Looper\.myLooper\(\) != Looper\.getMainLooper\(\) \|\| !"Widgets"\.equals\(message\.getString\("pluginId"\)\)\) return;\s*String id = message\.getString\("callbackId"\);\s*if \(id != null\) received\.put\(id, pages\);/);
+  assert.match(java("MainActivity"), /bridge\.registerInterceptor\("message", message -> \{\s*WidgetsPlugin\.received\(message\);\s*calls\.intercept\(message\);/);
   assert.match(java("MainActivity"), /super\.onPageStarted\(view, url, icon\);\s*WidgetsPlugin\.pageStarted\(\);/);
 });
 
