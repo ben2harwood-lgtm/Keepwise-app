@@ -1,7 +1,8 @@
+/** Rows copied from Google’s “Automatic updates until” table (source t12-chromeos-update-policy), model codes as Google lists them. */
 export const models = {
-  "cp514-1h": { label: "Acer Chromebook Spin 514 (CP514-1H)", updateMonth: "2031-06" },
-  "cp514-3h": { label: "Acer Chromebook Spin 514 (CP514-3H)", updateMonth: "2032-06" },
-  "cp311-1h": { label: "Acer Chromebook Spin 11 (CP311-1H)", updateMonth: "2027-06" },
+  "cp514-1h": { label: "Acer Chromebook Spin 514 (CP514-1H, CP514-1HH, CP514-1W, CP514-1WH)", updateMonth: "2031-06" },
+  "cp514-3h": { label: "Acer Chromebook Spin 514 (CP514-3H, CP514-3HH)", updateMonth: "2032-06" },
+  "cp311-1h": { label: "Acer Chromebook Spin 11 (CP311-1H, CP311-1HN)", updateMonth: "2027-06" },
   "d651n": { label: "Acer Chromebook Tab 10 (D651N)", updateMonth: "2023-08" },
   "other-chromebook": { label: "Another Chromebook or model code unknown", updateMonth: null },
   other: { label: "Another device type or type unknown", updateMonth: null },

@@ -1,0 +1,31 @@
+{
+  "id": "browser-check-cloudflare-router",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "router-dns-steps"
+  ],
+  "url": "https://developers.cloudflare.com/1.1.1.1/setup/router/",
+  "supportingSection": "Router set-up: note the DNS addresses currently set and store them for later use, find the DNS settings in the router's admin console (names vary by maker, such as WAN, IP or Internet), enter the IPv4 and IPv6 addresses for the chosen option, save the settings. The page doesn't mention restarting the router.",
+  "consulted": "2026-12-28",
+  "sourceUpdated": "2026-05-01",
+  "applicability": [
+    {
+      "platform": "router",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Menu names and whether DNS can be changed vary by router and broadband provider."
+      ]
+    }
+  ],
+  "reviewBy": "2027-03-28",
+  "review": null,
+  "contentHash": "9752b14e7c35fa76674dbc547dea705f867de453fb4d33f4e1c46e6177b8c051",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Provider documentation. Original paraphrase only."
+}

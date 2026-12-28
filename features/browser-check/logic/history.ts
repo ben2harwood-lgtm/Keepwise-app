@@ -20,7 +20,7 @@ export const ROUTER_KEY = "keepwise:set-up-check:router-steps:v1";
 export const MAX_RUNS = 10;
 
 const HEADLINES: readonly Headline[] = ["block-observed", "expected-block-absent", "no-block-observed", "could-not-verify"];
-const OUTCOMES: readonly SiteOutcome[] = ["blocked", "reached", "could-not-verify"];
+const OUTCOMES: readonly SiteOutcome[] = ["blocked", "reached", "could-not-verify", "not-checked"];
 const BROWSERS = ["Safari", "Chrome", "Firefox", "Edge", "Samsung Internet", "Opera", "another browser"] as const;
 export type BrowserName = (typeof BROWSERS)[number];
 

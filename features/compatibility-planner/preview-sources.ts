@@ -1,5 +1,5 @@
-const consulted = "2026-11-27";
-const reviewBy = "2027-02-27";
+const consulted = "2026-12-28";
+const reviewBy = "2027-03-28";
 
 /** Preview displays only the references and dates it needs. Authoring records stay outside runtime imports. */
 export const previewSources = [

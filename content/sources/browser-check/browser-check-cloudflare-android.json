@@ -1,0 +1,31 @@
+{
+  "id": "browser-check-cloudflare-android",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "android-private-dns"
+  ],
+  "url": "https://developers.cloudflare.com/1.1.1.1/setup/android/",
+  "supportingSection": "Android 9 or later: Settings, Network & internet, Advanced, Private DNS, Private DNS provider hostname, then family.cloudflare-dns.com (malware and adult content) or security.cloudflare-dns.com (malware). The 1.1.1.1 app is described as the recommended way and works on any network.",
+  "consulted": "2026-12-28",
+  "sourceUpdated": "2026-06-23",
+  "applicability": [
+    {
+      "platform": "android",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Menu names vary by phone maker and Android version."
+      ]
+    }
+  ],
+  "reviewBy": "2027-03-28",
+  "review": null,
+  "contentHash": "968f9a9669233286377e4d280084ff19131495fe470252dcaff8ce852ef43cbd",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Provider documentation. Original paraphrase only."
+}

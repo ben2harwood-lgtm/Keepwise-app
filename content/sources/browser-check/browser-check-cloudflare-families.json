@@ -1,0 +1,33 @@
+{
+  "id": "browser-check-cloudflare-families",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "families-addresses",
+    "families-test-sites",
+    "families-block-answer"
+  ],
+  "url": "https://developers.cloudflare.com/1.1.1.1/setup/",
+  "supportingSection": "1.1.1.1 for Families: malware-only resolvers 1.1.1.2 and 1.0.0.2 (IPv6 2606:4700:4700::1112 and ::1002), malware and adult content 1.1.1.3 and 1.0.0.3 (IPv6 ::1113 and ::1003); DoH/DoT hostnames security.cloudflare-dns.com and family.cloudflare-dns.com; test addresses malware.testcategory.com and nudity.testcategory.com; for a blocked domain Cloudflare returns 0.0.0.0 instead of the real address.",
+  "consulted": "2026-12-28",
+  "sourceUpdated": "2026-05-06",
+  "applicability": [
+    {
+      "platform": "router",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "The page documents Cloudflare's resolvers and test addresses. Other filters use their own lists."
+      ]
+    }
+  ],
+  "reviewBy": "2027-03-28",
+  "review": null,
+  "contentHash": "352508e5048aba69108547030ddfa176f80d31b439beeb9e94b516a1434fdbbd",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Provider documentation. Original paraphrase only."
+}

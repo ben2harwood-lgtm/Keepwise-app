@@ -1,0 +1,53 @@
+.pack {
+  display: grid;
+  gap: var(--kw-space-4);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.pack > p,
+.pack p {
+  margin: 0;
+}
+
+.field {
+  display: grid;
+  gap: var(--kw-space-2);
+  min-width: 0;
+}
+
+.field select {
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-block-size: 44px;
+  font: inherit;
+}
+
+.group {
+  display: grid;
+  gap: var(--kw-space-3);
+  min-width: 0;
+}
+
+.cards {
+  display: grid;
+  gap: var(--kw-space-3);
+  padding-inline-start: 1.2rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kw-space-2);
+}
+
+.pack a,
+.pack summary {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.pack summary {
+  cursor: pointer;
+  min-block-size: 44px;
+}

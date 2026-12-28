@@ -23,11 +23,13 @@ function latest(runs: readonly SavedRun[], network: SavedRun["network"]): SavedR
     .sort((a, b) => Date.parse(b.at) - Date.parse(a.at))[0];
 }
 
-const clear = (outcome: SiteOutcome): outcome is "blocked" | "reached" => outcome !== "could-not-verify";
+/** Read clearly: blocked or reached. A site that couldn't be read, or wasn't loaded at all, never counts. */
+const clear = (outcome: SiteOutcome): outcome is "blocked" | "reached" => outcome === "blocked" || outcome === "reached";
 
 /**
  * Compare the latest home Wi-Fi run with the latest mobile data run in this browser. Malware is compared first,
- * because both Cloudflare filters block it; the adult-content site is used when malware couldn't be read on both.
+ * because both Cloudflare filters block it; the adult-content site (only when that test is switched on) is used when
+ * malware couldn't be read on both.
  * The result is an inference about where filtering happens, never an observation of the router or phone settings.
  */
 export function compareNetworks(runs: readonly SavedRun[]): NetworkComparison {

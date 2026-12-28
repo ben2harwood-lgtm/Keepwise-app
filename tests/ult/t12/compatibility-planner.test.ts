@@ -1,3 +1,5 @@
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { parseCapabilityManifest } from "../../../contracts/capability";
 import { parseSourceRecord } from "../../../contracts/source";
@@ -13,8 +15,10 @@ import { accountFit, comparePlans, parsePounds, routerFit, updateSchedule } from
 import { manifest } from "../../../features/compatibility-planner/manifest";
 import { previewSources } from "../../../features/compatibility-planner/preview-sources";
 import { emptyPlanner, newDevice, readSlice, type Device } from "../../../features/compatibility-planner/state";
+import { Comparison } from "../../../features/compatibility-planner/ui/planner";
+import { models } from "../../../features/compatibility-planner/models";
 
-const day = "2026-11-27";
+const day = "2026-12-28";
 const device: Device = {
   slot: "first", model: "cp514-1h", version: "71-or-later", profile: "supervised", network: "home", router: "available",
 };
@@ -29,7 +33,7 @@ describe("compatibility and update schedule", () => {
     expect(updateSchedule("d651n", day)).toMatchObject({ month: "2023-08", state: "passed" });
     expect(updateSchedule("cp311-1h", "2027-01-01")).toMatchObject({ month: "2027-06", state: "approaching", requiresOptIn: true });
     expect(updateSchedule("other-chromebook", day)).toMatchObject({ month: null, state: "unknown" });
-    expect(updateSchedule("cp514-1h", "2027-02-28")).toMatchObject({ month: null, state: "unknown" });
+    expect(updateSchedule("cp514-1h", "2027-03-29")).toMatchObject({ month: null, state: "unknown" });
   });
 
   it("requires both supported ChromeOS and a supervised profile for a documented fit", () => {
@@ -39,7 +43,7 @@ describe("compatibility and update schedule", () => {
     expect(accountFit({ ...device, profile: "managed" }, day)).toBe("unknown");
     expect(accountFit({ ...device, version: "unknown" }, day)).toBe("unknown");
     expect(accountFit({ ...device, model: "other" }, day)).toBe("unknown");
-    expect(accountFit(device, "2027-02-28")).toBe("unknown");
+    expect(accountFit(device, "2027-03-29")).toBe("unknown");
   });
 
   it("distinguishes home-only, outside-scope and unknown network paths", () => {
@@ -48,7 +52,7 @@ describe("compatibility and update schedule", () => {
     expect(routerFit({ ...device, network: "away" }, day)).toBe("out-of-scope");
     expect(routerFit({ ...device, router: "unavailable" }, day)).toBe("out-of-scope");
     expect(routerFit({ ...device, router: "unknown" }, day)).toBe("unknown");
-    expect(routerFit(device, "2027-02-28")).toBe("unknown");
+    expect(routerFit(device, "2027-03-29")).toBe("unknown");
   });
 
   it("shows the built-in route, retains unknown costs, and flags only reported overlap", () => {
@@ -99,5 +103,26 @@ describe("planner draft and household storage boundary", () => {
       expect(sources.find(({ id }) => id === reference.id)).toMatchObject(reference);
     }
     expect(sources.every(({ status, review }) => status === "draft" && review === null)).toBe(true);
+  });
+});
+
+describe("planner page (21 Dec review fixes)", () => {
+  it("shows no costed options before a device is added", () => {
+    const empty = renderToStaticMarkup(createElement(Comparison, { planner: emptyPlanner, day }));
+    expect(empty).toContain("Add a device to see how these options apply.");
+    expect(empty).not.toContain("First-year estimate");
+    const one = renderToStaticMarkup(createElement(Comparison, { planner: { ...emptyPlanner, devices: [device] }, day }));
+    expect(one).toContain("First-year estimate");
+    expect(one).toContain("First device: Acer Chromebook Spin 514 (CP514-1H, CP514-1HH, CP514-1W, CP514-1WH)");
+  });
+
+  it("names every model code Google lists in each row, and says the title's real scope", () => {
+    expect(models["cp311-1h"].label).toContain("CP311-1HN");
+    expect(manifest.title).toBe("Chromebook updates and filter planner");
+    expect(manifest.limitations.join(" ")).toContain("four Acer Chromebook model families");
+  });
+
+  it("says extended updates need an administrator", () => {
+    expect(extendedSupport.supportingSection).toContain("Only an administrator can opt in");
   });
 });

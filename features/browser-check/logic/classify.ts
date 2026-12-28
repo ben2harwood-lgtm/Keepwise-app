@@ -1,4 +1,4 @@
-import { CATEGORIES, EXPECTATIONS, PROBE_BUDGET, type Category, type Expectation } from "./sites";
+import { ACTIVE_CATEGORIES, CATEGORIES, EXPECTATIONS, PROBE_BUDGET, type Category, type Expectation } from "./sites";
 
 /** One image load. `ms` is the time until it loaded or failed. */
 export type Attempt = { readonly result: "loaded" | "failed"; readonly ms: number } | { readonly result: "timed-out" };
@@ -17,7 +17,8 @@ export interface RunObservations {
   readonly reference: Readonly<Record<Category, Reference>>;
 }
 
-export type SiteOutcome = "blocked" | "reached" | "could-not-verify";
+/** "not-checked": the run didn't load this site at all (it is switched off), so nothing is said about it. */
+export type SiteOutcome = "blocked" | "reached" | "could-not-verify" | "not-checked";
 
 export type SiteReason =
   | "reached"
@@ -30,7 +31,8 @@ export type SiteReason =
   | "timed-out"
   | "reference-down"
   | "reference-unknown"
-  | "not-run";
+  | "not-run"
+  | "not-checked";
 
 export interface SiteResult {
   readonly outcome: SiteOutcome;
@@ -74,13 +76,17 @@ export function classifySite(observations: RunObservations, category: Category):
   return { outcome: "blocked", reason: "fast-failure-with-reference" };
 }
 
-export function classifyRun(observations: RunObservations, expectation: Expectation): CheckDecision {
-  const sites = Object.fromEntries(CATEGORIES.map((category) => [category, classifySite(observations, category)])) as Record<Category, SiteResult>;
-  return { headline: headlineFor(sites, expectation), expectation, sites };
+/** Reads the sites this run loaded; any other site is "not-checked" and never counts towards the headline. */
+export function classifyRun(observations: RunObservations, expectation: Expectation, active: readonly Category[] = ACTIVE_CATEGORIES): CheckDecision {
+  const sites = Object.fromEntries(CATEGORIES.map((category) => [category, active.includes(category)
+    ? classifySite(observations, category)
+    : { outcome: "not-checked", reason: "not-checked" }])) as Record<Category, SiteResult>;
+  return { headline: headlineFor(sites, expectation, active), expectation, sites };
 }
 
-function headlineFor(sites: Record<Category, SiteResult>, expectation: Expectation): Headline {
-  const expected: readonly Category[] | null = EXPECTATIONS[expectation].blocks;
+function headlineFor(sites: Record<Category, SiteResult>, expectation: Expectation, active: readonly Category[]): Headline {
+  const blocks: readonly Category[] | null = EXPECTATIONS[expectation].blocks;
+  const expected = blocks && blocks.filter((category) => active.includes(category));
   if (expected) {
     const relevant = expected.map((category) => sites[category].outcome);
     // A missing block is conclusive even if another site couldn't be read.
@@ -88,7 +94,7 @@ function headlineFor(sites: Record<Category, SiteResult>, expectation: Expectati
     if (relevant.includes("could-not-verify")) return "could-not-verify";
     return "block-observed";
   }
-  const outcomes = CATEGORIES.map((category) => sites[category].outcome);
+  const outcomes = active.map((category) => sites[category].outcome);
   if (outcomes.includes("blocked")) return "block-observed";
   if (outcomes.includes("could-not-verify")) return "could-not-verify";
   return "no-block-observed";
