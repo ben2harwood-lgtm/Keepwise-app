@@ -62,8 +62,22 @@ export function unusableNumber(number: string): boolean {
   const n = number.trim();
   if (!n) return false;
   if (!/^\+?[\d\s().-]+$/.test(n)) return true;
-  const digits = n.replace(/\D/g, "").length;
-  return digits < 7 || digits > 15;
+  const digits = n.replace(/\D/g, "");
+  if (digits.length < 7 || digits.length > 15) return true;
+  return incompleteUkMobile(n, digits);
+}
+
+/**
+ * A UK mobile with too few or too many digits (Astra Q18 J01-5: "07700 90" passed the seven-digit minimum). UK mobiles
+ * are 07 and 9 more digits: 11 digits from 07, 12 after + from +44 7 (a "(0)" after +44 is allowed), 14 from 0044 7
+ * (Ofcom's numbering notification). Other UK and international numbers keep the 7 to 15 digit check.
+ */
+function incompleteUkMobile(n: string, digits: string): boolean {
+  const national = n.startsWith("+") ? (digits.startsWith("44") ? digits.slice(2) : null)
+    : digits.startsWith("0044") ? digits.slice(4) : digits.startsWith("0") ? digits : null;
+  if (national === null) return false;
+  const local = national.startsWith("0") ? national.slice(1) : national;
+  return local.startsWith("7") && local.length !== 10;
 }
 
 /** A row to check before printing: half filled, or a number that can't be dialled. Blank rows are fine. */
@@ -250,8 +264,8 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
                 <div className={`${styles.printCard} ${styles.walletCard} ${styles.walletFixed} ${styles.walletFold}`} aria-label="Wallet card preview">
                   <div className={styles.walletFace}>
                     <p><strong>{SIGNED_999}</strong></p>
-                    <h3>Stop. Hang up. Call back.</h3>
-                    {/* Hang up, then the landline check, then call back, even if they know the word (Astra R41 J01-8, J01-9). */}
+                    {/* 999 first, then hang up, the landline check and only then call back, heading included (Astra R41 J01-8, J01-9, Q18 J01-1). */}
+                    <h3>{FIX.WALLET_HEAD}</h3>
                     <p>{FIX.WALLET_ASKED}</p>
                     <p>{LANDLINE}</p>
                     <p>{FIX.WALLET_CALL}</p>
@@ -279,8 +293,10 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
             </div>
             <div className={styles.fridgeSlot}>
               <div className={`${styles.printCard} ${styles.fridgeCard}`} aria-label="Fridge card preview">
+                {/* Corrected: Ben's 999 line before anything else, the heading too (Astra Q18 J01-1). */}
+                {fixed && <p><strong>{SIGNED_999}</strong></p>}
                 <h3>{heading}</h3>
-                <p><strong>{SIGNED_999}</strong></p>
+                {!fixed && <p><strong>{SIGNED_999}</strong></p>}
                 <ol>
                   <li><strong>Stop.</strong> Money, a code, a password or &ldquo;don&apos;t tell anyone&rdquo;? That&apos;s the signal.</li>
                   {fixed
@@ -298,12 +314,11 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
                 {fixed ? (
                   <>
                     <p>{FIX.CARD_BANK}</p>
-                    {/* Live fraud before ordinary reporting, then Northern Ireland (Astra R41 J01-11, R39 J01-5 and J01-2). */}
-                    <p>{FIX.LIVE}</p>
-                    {/* Shared words item 4: right after the first 101. */}
+                    {/* A scam still happening, anywhere in the UK, Scotland included, before any reporting: shared words item 2,
+                        then item 4 right after its 101, then item 3, Northern Ireland included (Astra Q18 J01-2). */}
+                    <p>{FIX.STILL_HAPPENING}</p>
                     <p>{FIX.NI_NETWORK}</p>
-                    <p>Report a scam: Report Fraud 0300 123 2040, or Police Scotland on 101 in Scotland.</p>
-                    <p>{FIX.NORTHERN_IRELAND}</p>
+                    <p>{FIX.REPORT}</p>
                   </>
                 ) : (
                   <>

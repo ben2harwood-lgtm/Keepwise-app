@@ -50669,10 +50669,10 @@
       "sources": ["lib/free-tools/code-word-fixes.ts"],
       "surfaces": ["/code-word"],
       "kind": "sources",
-      "evidence": "Astra R39 J01-5 (W6.14), her words exactly. They go further than shared-words.md part 3's separate Northern Ireland line (an emergency first, fraud happening now, recovering money already sent), so the shared line needs updating by the emergency thread. PSNI reporting fraud criteria. Followed by shared words part 4 (CLM-422-459). Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line. Read 28 Dec 2026.",
+      "evidence": "Astra R39 J01-5 (W6.14), her words exactly. They go further than shared-words.md part 3's separate Northern Ireland line (an emergency first, fraud happening now, recovering money already sent), so the shared line needs updating by the emergency thread. PSNI reporting fraud criteria. Followed by shared words part 4 (CLM-422-459). Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line. Read 28 Dec 2026. Withdrawn 28 Dec 2026 after Astra Q18 J01-2: the fridge card now carries shared words item 3 (CLM-422-473), whose Northern Ireland sentence is the one shared-words.md keeps where the 999 and still-happening lines come first, as they now do. The network line (CLM-422-459) stays.",
       "scope": "Fridge card. Held.",
       "owner": "KW-tools/code-word",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
     },
     {
@@ -50681,10 +50681,10 @@
       "sources": ["lib/free-tools/code-word-fixes.ts"],
       "surfaces": ["/code-word"],
       "kind": "boundary",
-      "evidence": "Astra B36 J02-B2: \"call straight back\" taken out of the practice answer. Words otherwise unchanged. Held: codeWordFixesHeld() keeps it off /code-word, which shows its earlier words until Ben signs every line. Read 26 Dec 2026.",
+      "evidence": "Astra B36 J02-B2: \"call straight back\" taken out of the practice answer. Words otherwise unchanged. Held: codeWordFixesHeld() keeps it off /code-word, which shows its earlier words until Ben signs every line. Read 26 Dec 2026. Withdrawn 28 Dec 2026 after Astra Q18 J01-1: the selectable answer said call back before hanging up and checking the line. Replaced by CLM-422-471.",
       "scope": "Practice call, right answer. Held.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
     },
     {
@@ -50888,10 +50888,10 @@
       "sources": ["lib/free-tools/code-word-fixes.ts"],
       "surfaces": ["/code-word"],
       "kind": "sources",
-      "evidence": "Shared words (27 Dec, 13:25) part 3, first sentence, word for word. Astra R41 J01-11: live fraud before ordinary reporting (Report Fraud, Police Scotland). Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line. Read 28 Dec 2026.",
+      "evidence": "Shared words (27 Dec, 13:25) part 3, first sentence, word for word. Astra R41 J01-11: live fraud before ordinary reporting (Report Fraud, Police Scotland). Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line. Read 28 Dec 2026. Withdrawn 28 Dec 2026 after Astra Q18 J01-2: replaced on the fridge card by shared words item 2 (CLM-422-472), so a scam still happening goes to 999 first everywhere, Scotland included.",
       "scope": "Fridge card, before Report Fraud. Held.",
       "owner": "KW-tools/code-word",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
     },
     {
@@ -51066,6 +51066,66 @@
       "owner": "KW-352/typing-privacy",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-470",
+      "wording": "Stop. Hang up. Check the line. Then call back.",
+      "sources": ["lib/free-tools/code-word-fixes.ts"],
+      "surfaces": ["/code-word"],
+      "kind": "boundary",
+      "evidence": "Astra Q18 J01-1 (blocker): the corrected wallet heading put the callback before the landline precaution. Her order: the emergency exception first (Ben's signed 999 line, CLM-421-001, above the heading), then hanging up, checking the line (Ben's landline line, CLM-3635, below it) and finally calling back. Replaces \"Stop. Hang up. Call back.\" on the corrected card only. Fits the two folded 85.6 x 54 mm faces (tests/free-tools/code-word-print-fit.mjs). Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line; the corrected version is the one that opens. Read 28 Dec 2026.",
+      "scope": "Wallet card heading. Held.",
+      "owner": "KW-tools/code-word",
+      "status": "pending-ben",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-422-471",
+      "wording": "Hang up, check the line, then ring his saved number.",
+      "sources": ["lib/free-tools/code-word-fixes.ts"],
+      "surfaces": ["/code-word"],
+      "kind": "boundary",
+      "evidence": "Astra Q18 J01-1 (blocker): the correct practice answer said call back before the precaution. Replaces CLM-422-163 (\"Say you'll call back, hang up, and ring his saved number.\"). Its explanation now starts with Ben's 999 line (CLM-421-001), then CLM-422-164 and Ben's landline line (CLM-3635). Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line; the corrected version is the one that opens. Read 28 Dec 2026.",
+      "scope": "Practice call, right answer. Held.",
+      "owner": "KW-tools/code-word",
+      "status": "pending-ben",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-422-472",
+      "wording": "If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don't hand anything over. If the scam is still happening and it isn't an emergency, call the police on 101.",
+      "sources": ["lib/free-tools/code-word-fixes.ts"],
+      "surfaces": ["/code-word"],
+      "kind": "sources",
+      "evidence": "Shared words item 2 (rolling shared-words.md, 28 Dec), word for word, as CLM-423-120 and CLM-366-965. Astra Q18 J01-2 (blocker): a scam happening now, anywhere in the UK and Scotland included, goes to 999 before any routine reporting. Followed by shared words item 4 (CLM-422-459) and item 3 (CLM-422-473). Police.uk, Police Scotland, PSNI and nidirect reporting routes. Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line; the corrected version is the one that opens. Read 28 Dec 2026.",
+      "scope": "Fridge card, before any reporting. Held.",
+      "owner": "KW-tools/code-word",
+      "status": "pending-ben",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-422-473",
+      "wording": "Call 999 in an emergency, including if a crime is happening now or a serious crime is about to happen. For other ongoing scams, call 101. If you live in Scotland or it happened there, call Police Scotland on 101 from Scotland or 0300 426 0101 from elsewhere in the UK. For non-emergencies in England and Wales, call 101 if the victim is vulnerable, the suspect is known or easily identified in the UK, or a crime is about to happen. In Northern Ireland, call the police on 101 if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the victim may be vulnerable, or if the police could preserve evidence or prevent a loss. For other scams in England, Wales or Northern Ireland, report to Report Fraud at reportfraud.police.uk or on 0300 123 2040.",
+      "sources": ["lib/free-tools/code-word-fixes.ts"],
+      "surfaces": ["/code-word"],
+      "kind": "sources",
+      "evidence": "Shared words item 3, the one paragraph (rolling shared-words.md, changed 28 Dec 15:05), word for word. Astra Q18 J01-2 (blocker): replaces \"Report a scam: Report Fraud 0300 123 2040, or Police Scotland on 101 in Scotland.\", CLM-422-458 and CLM-422-162 on the corrected fridge card, keeping the Northern Ireland evidence-preservation exception; the network line (CLM-422-459) stays. Report Fraud, Police Scotland, PSNI and nidirect. Plain text on paper. Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line; the corrected version is the one that opens. Read 28 Dec 2026.",
+      "scope": "Fridge card, after the still-happening line. Held.",
+      "owner": "KW-tools/code-word",
+      "status": "pending-ben",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-422-474",
+      "wording": "Gave away a password or a sign-in code? If you can still get in, change the password and sign out all other devices. If you can't, start the service's own account recovery now. Type its address yourself. If you used that password anywhere else, change it there too.",
+      "sources": ["lib/free-tools/code-word-fixes.ts"],
+      "surfaces": ["/code-word"],
+      "kind": "boundary",
+      "evidence": "Astra Q18 J01-3 (blocker): recovery must cover a disclosed password as well as a sign-in code, with the monitored-device precaution first. Ben's approved line (CLM-8313) with \"a password or\" added, and one new sentence for a reused password (NCSC hacked accounts guidance; Stop Think Fraud, what to do if you've shared personal information). After shared words item 1 (CLM-422-401, FIX.WATCHING) on the page. Marked emergency, scam and safeguarding wording: Ben reads it after Astra's recheck. Held: codeWordFixesHeld() keeps it off /code-word until Ben signs every line; the corrected version is the one that opens. Read 28 Dec 2026.",
+      "scope": "Box above step 1, after the watching question and the bank. Held.",
+      "owner": "KW-tools/code-word",
+      "status": "pending-ben",
+      "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
     },
     {
       "id": "CLM-413-005",

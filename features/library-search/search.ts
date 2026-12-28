@@ -181,6 +181,12 @@ const CATCH_ALL = new Set(["help", "photo", "photos", "picture", "pictures", "im
 const HELP_ONLY_THEMES = new Set(["stalking and following", "control at home", "eating", "being watched or located"]);
 /** The SOS button emoji (U+1F198), read on its own whatever words come with it (Astra R41, J01-2). */
 const SOS = /\u{1F198}/u;
+/**
+ * Danger symbols read the same way as SOS, whatever words come with them (Astra Q18, J01-8): the knife and dagger (the
+ * written "knife" is already a help word), drop of blood, pistol (the written "gun" is a violence theme) and pill (an
+ * overdose). "xbox settings 🔪🩸" is never an ordinary search.
+ */
+const DANGER = /[\u{1F52A}\u{1F5E1}\u{1FA78}\u{1F52B}\u{1F48A}]/u;
 /** The account guide: someone in a parent's phone or accounts is what it answers, so those themes still list it. */
 const ACCOUNT_GUIDE = "/guides/hacked-account-or-lost-phone";
 /** Help groups whose own guide or page comes before Find official help when nothing else worrying is typed (22 Dec). */
@@ -391,7 +397,7 @@ function rankedSearch(entries: readonly SearchEntry[], typedQuery: string, kind?
   // Worry words are read from everything typed, not only the first MAX_QUERY_CHARS.
   const whole = words(query.slice(0, MAX_WORRY_SCAN_CHARS)).map(spelt);
   // The SOS button emoji asks for help whatever else is typed ("xbox settings 🆘"): help first, never ordinary (Astra R41, J01-2).
-  const sos = SOS.test(typedQuery);
+  const sos = SOS.test(typedQuery) || DANGER.test(typedQuery);
   // No words at all: a picture of a feeling (an emoji) opens Find official help, never an empty list (Astra B02, J02-8).
   if (!whole.length) {
     if (/\p{Extended_Pictographic}/u.test(query)) return { results: [EMERGENCY], worry: true };
@@ -487,11 +493,9 @@ function rankedSearch(entries: readonly SearchEntry[], typedQuery: string, kind?
     && !signals.feeling && !signals.other && !signals.aimed && !sos;
   if (ordinary) {
     const own = help.filter(({ href }) => href !== EMERGENCY.href);
-    const list = [...own, ...pages(RESULT_LIMIT - own.length - 1)];
-    if (help.length > own.length) list.splice(Math.min(1, list.length), 0, EMERGENCY);
-    // Find official help is always on the list, beneath an ordinary search's own pages (Astra R41, J01-2; B02 J02-1).
-    else list.push(EMERGENCY);
-    return { results: list, worry };
+    // Find official help is always on the list, once and last, beneath an ordinary search's own pages, also when a
+    // catch-all help word was typed (Astra R41, J01-2; B02 J02-1; Q18 J01-6). shownResults keeps it in a shorter list.
+    return { results: [...own, ...pages(RESULT_LIMIT - own.length - 1), EMERGENCY], worry };
   }
   // Pure bullying, hacked and scam words keep their guide or the first hour first, Find official help next (22 Dec),
   // unless a worry theme, a feeling word, a partner or someone acting on the asker shows ("he hacked my phone").
@@ -511,6 +515,17 @@ function rankedSearch(entries: readonly SearchEntry[], typedQuery: string, kind?
     return near() ? { results: [EMERGENCY], worry: true } : { results: NOTHING, worry };
   }
   return { results: [EMERGENCY, ...rest, ...pages(RESULT_LIMIT - 1 - rest.length)], worry };
+}
+
+/**
+ * The first `room` results, with Find official help kept: when it falls past the end, as the last item of an ordinary
+ * search may, it takes the last place shown (Astra Q18, J01-6). A worrying search already has it first, or second after its
+ * own guide, so its order is never changed.
+ */
+export function shownResults<T extends { href: string }>(results: readonly T[], room: number): T[] {
+  const at = results.findIndex(({ href }) => href === EMERGENCY.href);
+  if (results.length <= room || at < 0 || at < room) return results.slice(0, room);
+  return [...results.slice(0, Math.max(0, room - 1)), results[at]];
 }
 
 /** For the dashboard: a parent's words in, the ranked results out. Pure: nothing is sent or kept. */
