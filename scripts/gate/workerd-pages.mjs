@@ -39,6 +39,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { isLaunchPath, LAUNCH_PATHS } from "../../lib/launch.ts";
 import { CONFIG } from "./routes.mjs";
 import { contentTrace } from "../content/legacy-trace.mjs";
+import { correctCourse } from "../../lib/member/course-fixes.ts";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const SITE = "https://keepwise.uk";
@@ -128,7 +129,8 @@ export async function memberPages() {
     // The age-band, playbook and conversations pages are off the launch list: only an all-routes build serves them.
     if (isMemberPage(path) || !/^\/library\/(?:age|playbooks|conversations)\b/.test(path)) pages.set(path, { title, marker });
   };
-  for (const course of availableCourses()) {
+  // With the corrections a parent sees (lib/member/course-fixes.ts), not the words as first prepared.
+  for (const course of availableCourses().map(correctCourse)) {
     add(`/library/courses/${course.id}`, course.title, course.lessons[0].understand[0]);
   }
   // A tool with fields shows its first question. The three without fields only held links, so their addresses now
@@ -274,7 +276,8 @@ export async function memberText() {
     if (!lines.length) throw new Error(`No member text to look for in ${doc.file}`);
     for (const line of lines) text.add(line);
   }
-  for (const course of availableCourses()) for (const line of courseLines(course)) text.add(line);
+  // Both the words as prepared and as a parent sees them (lib/member/course-fixes.ts).
+  for (const course of availableCourses().flatMap((course) => [course, correctCourse(course)])) for (const line of courseLines(course)) text.add(line);
   for (const tool of json("lib/member/data/tools.json")) {
     for (const field of tool.fields ?? []) {
       for (const label of [field.label, ...(field.choices ?? []).map(([, choice]) => choice)]) if (label.length >= 16) text.add(label);

@@ -9,13 +9,14 @@ import appGuides from "./data/app-guides.json";
 import conversations from "./data/conversations.json";
 import courses from "./data/courses.generated.json";
 import tools from "./data/tools.json";
+import { correctCourse } from "./course-fixes";
 import { publicCourse } from "./sources";
 import type { Conversation, Course, Guide, MemberSchema, PreparedCourse, Tool } from "./types";
 
 export const PREPARED_ON = "2026-11-12";
 /** This is the only course lookup, including direct route lookups. Fail closed on any visibility marker. */
 export function getCourses(): Course[] {
-  return (courses as PreparedCourse[]).filter((course) => course.visibility === undefined).map(publicCourse);
+  return (courses as PreparedCourse[]).filter((course) => course.visibility === undefined).map(correctCourse).map(publicCourse);
 }
 export function getCourse(id: string) { return getCourses().find((course) => course.id === id); }
 export function getTools(): Tool[] { return [...(tools as Tool[])]; }
