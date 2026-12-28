@@ -1,9 +1,12 @@
 /**
- * HELD (22 Dec 2026). The member tools in this build add child details to the household map (school rules,
- * spending, two homes). Sharing must not carry them before an adult has read what the other adults will see and
- * agreed, and the code that holds them back until then is not in this build. So sharing can't be live here, whatever
- * LAUNCH_ALL, the release or the launch list says (lib/sync/switch.ts reads this first). Only the sharing pull
- * request removes this, in the same change that adds the child-details hold. tests/sync-held.test.ts proves it.
+ * HELD (22 Dec 2026) until Astra and Ben have passed the sharing screens' words. While this is true sharing can't be
+ * live, whatever LAUNCH_ALL, the release or the launch list says (lib/sync/switch.ts reads this first).
+ * tests/sync-held.test.ts proves it.
+ *
+ * Nobody has shared a plan yet, so nothing about a child leaves a browser before its adult has seen the full list of
+ * what the others will see (WhatIsShared) and pressed Start sharing or Ask to join. Once families are sharing, a new
+ * kind of detail on the map needs its own yes from each of them first: tests/sync/what-is-shared.test.tsx fails
+ * until it is dealt with.
  *
  * Tests that describe the sharing screens and legal pages as they will be once sharing opens mock this module.
  */

@@ -6,6 +6,7 @@ import { LINE_FIXES } from "./safety/line-fixes";
 import { missingChildHelpHeld } from "./safety/missing-child-help";
 import { pictureHelpHeld } from "./safety/picture-help";
 import { watchedDeviceHeld } from "./safety/watched-device";
+import { sharingHeld } from "./sync/held";
 
 /**
  * A page never opens with old words while its correction is switched off. A hold keeps a page's old words on show until the
@@ -25,16 +26,7 @@ export const CORRECTION_HOLDS = {
 } as const;
 
 /** Holds that leave no old words on show: the new part is simply missing until it opens. It must be on at launch too. */
-export const NEW_PART_HOLDS = { "/emergency: help with abuse at home": homeAbuseHelpHeld } as const;
-
-/** Off at launch by decision. Sharing between adults opens later; its quick-exit lines (QUICK_EXIT_LINE) show only there. */
-export const AFTER_LAUNCH = ["sharingHeld"] as const;
-
-/**
- * Dashboard groups (lib/household/approval.mjs) that open later, from the feature list Ben settled on 22 December: growing up,
- * the school card and spending rules, spot the fake, shared rules for two homes, and sharing. Every other group opens at launch.
- */
-export const GROUPS_AFTER_LAUNCH = ["w3-birthday", "w3-school", "w3-look-closer", "w3-two-homes", "two-homes-safety", "sharing-details"] as const;
+export const NEW_PART_HOLDS = { "/emergency: help with abuse at home": homeAbuseHelpHeld, "sharing a household plan": sharingHeld } as const;
 
 /** Which corrections still wait. The site can't open until there are none. */
 export const correctionsHeld = (): string[] => Object.entries(CORRECTION_HOLDS).filter(([, held]) => held()).map(([what]) => what);

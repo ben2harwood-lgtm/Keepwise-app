@@ -17,7 +17,7 @@ import { PLAN_REMINDERS } from "../../lib/household/reminders-switch";
 import { COURSE_SESSIONS } from "../../lib/course/sessions";
 import { FRESHNESS_OPEN, GUIDE_CHECK_DATES_OPEN } from "../../lib/launch";
 import { legal, noticesReady } from "../../lib/legal";
-import { GROUPS_AFTER_LAUNCH, launchHolds } from "../../lib/opening-holds";
+import { launchHolds } from "../../lib/opening-holds";
 import { servedPath } from "../../lib/release";
 import { claimSignedOff } from "../../lib/trust/claims";
 
@@ -28,12 +28,12 @@ describe("the one full launch", () => {
     const open = dashboardApprovals().split(",");
     const groups = [...readFileSync("lib/household/approval.mjs", "utf8").split("export function dashboardApprovals")[0].matchAll(/"([a-z][\w-]*)": \[\[/g)].map(([, name]) => name);
     expect(groups.length).toBeGreaterThan(30);
-    const waiting = groups.filter(group => !open.includes(group) && !(GROUPS_AFTER_LAUNCH as readonly string[]).includes(group)).map(group => `dashboard: ${group}`);
+    const waiting = groups.filter(group => !open.includes(group)).map(group => `dashboard: ${group}`);
     const switches = { "family updates": screenApproved(), "offline pages in the apps (KEEPWISE_APP_OFFLINE=1)": process.env.KEEPWISE_APP_OFFLINE === "1",
       "Keep my answers on this device": KEEP_ANSWERS, "guide check dates": GUIDE_CHECK_DATES_OPEN,
       "the page of guide check dates": FRESHNESS_OPEN, "plan reminders": PLAN_REMINDERS, "buying (Ben's paid release decision)": SUBSCRIPTION_BILLING_READY,
       "the family course": !!servedPath("/course"), "all of the course's practice tools (NEXT_PUBLIC_COURSE_FULL=1)": process.env.NEXT_PUBLIC_COURSE_FULL === "1",
-      "the academy": !!servedPath("/library/academy") };
+      "the academy": !!servedPath("/library/academy"), "sharing a household plan": !!servedPath("/api/sync") };
     // On in its own file, and on the list of pages this release serves.
     for (const feature of [somethingHappened, aiApps, monitoringApps, cleanUp]) {
       if (!capabilityVisible(feature, false)) waiting.push(feature.title);

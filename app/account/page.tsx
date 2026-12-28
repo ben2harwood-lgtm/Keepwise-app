@@ -324,7 +324,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     {browsers > 0 && <>
       <h2>Shared household</h2>
       <p>This account has {browsers === 1 ? "a browser" : `${browsers} browsers`} in a shared household plan. You can leave from here at any time, even without the browser you joined with. Nobody is emailed, but the other adults will see that you left, and they keep their copy of the shared plan.</p>
-      <p>Any access the other adults have through your membership ends straight away, and so does any you have through theirs.</p>
+      <p>Any access the other adults have through your membership ends straight away, and they may notice. Any access you have through theirs ends too.</p>
       <AbuseFirst id="leave-watched" />
       <form action="/api/account/household" method="post"><input type="hidden" name="action" value="leave" />
         <button className="button button-secondary" type="submit">Leave shared households</button></form>

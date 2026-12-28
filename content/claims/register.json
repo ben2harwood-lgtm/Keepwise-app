@@ -160313,7 +160313,7 @@
     },
     {
       "id": "CLM-1227-063",
-      "wording": "Any access the other adults have through your membership ends straight away, and so does any you have through theirs.",
+      "wording": "Any access the other adults have through your membership ends straight away, and they may notice. Any access you have through theirs ends too.",
       "sources": [
         "app/account/page.tsx"
       ],
@@ -160326,6 +160326,22 @@
       "owner": "Project review",
       "status": "pending-ben",
       "withdrawWhen": "Leaving a household stops ending access at once."
+    },
+    {
+      "id": "CLM-1227-064",
+      "wording": "For each child: when you last confirmed their age band, where their phone charges, when it was last replaced, the school’s AI and device rules, spending rules, and whether they live across two homes.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/household/state.ts (Person, portableMap): bandOn, charge, swapped, schoolAi, schoolHome, spend and homes travel with the shared plan. tests/sync/what-is-shared.test.tsx fails if a field is added and not described.",
+      "scope": "WhatIsShared: the list shown before an adult starts, joins or approves. Household sharing is held (lib/sync/held.ts). Renumber to the real pull request.",
+      "owner": "Project review",
+      "status": "pending-ben",
+      "withdrawWhen": "What the household map holds about a child changes."
     },
     {
       "id": "CLM-422-960",
