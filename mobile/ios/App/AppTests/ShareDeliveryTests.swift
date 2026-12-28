@@ -203,8 +203,15 @@ final class CheckerPageTests: XCTestCase {
         XCTAssertFalse(StoreRules.isBlocked(URL(string: "https://keepwise.uk/account/delete")))
         XCTAssertFalse(StoreRules.isBlocked(URL(string: "https://keepwise.uk/auth/delete-account")))
         XCTAssertFalse(StoreRules.isBlocked(URL(string: "https://keepwise.uk/auth/%64elete-account/")))
-        XCTAssertTrue(StoreRules.isBlocked(URL(string: "https://keepwise.uk/account/delete/extra")))
-        XCTAssertTrue(StoreRules.isBlocked(URL(string: "https://keepwise.uk/auth/delete-account/extra")))
+        // J01-2: every step of the deletion journey opens (confirmation, cancel, done, the POST's children).
+        for path in ["/account/delete/confirm", "/account/delete/cancel", "/account/delete/done", "/Account/Delete/Done/",
+                     "/auth/delete-account/confirm", "/auth/delete-account/cancel", "/auth/%64elete-account/done"] {
+            XCTAssertFalse(StoreRules.isBlocked(URL(string: "https://keepwise.uk" + path)), path)
+        }
+        // A deletion address never becomes a way round the buying block.
+        for path in ["/account/delete/../../pricing", "/auth/delete-account/../../checkout/system", "/account/delete/%2e%2e/%2e%2e/gift"] {
+            XCTAssertTrue(StoreRules.isBlocked(URL(string: "https://keepwise.uk" + path)), path)
+        }
         XCTAssertTrue(StoreRules.isBlocked(URL(string: "https://keepwise.uk/gift")))
         XCTAssertTrue(StoreRules.isBlocked(URL(string: "https://keepwise.uk/api/billing/checkout")))
         XCTAssertFalse(StoreRules.isBlocked(URL(string: "https://keepwise.uk/account")))

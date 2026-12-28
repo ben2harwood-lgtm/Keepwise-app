@@ -842,7 +842,8 @@ enum StoreRules {
             segments.append(String(segment))
         }
         let path = "/" + segments.joined(separator: "/")
-        if path.hasPrefix("/account/delete/") || path.hasPrefix("/auth/delete-account/") { return true }
+        // The whole deletion journey stays open (Apple 5.1.1(v)): /account/delete, /auth/delete-account and any
+        // child route they use for confirmation, cancel or done. Only buying is refused.
         return blockedPaths.contains { path == $0 || path.hasPrefix($0 + "/") }
     }
 }

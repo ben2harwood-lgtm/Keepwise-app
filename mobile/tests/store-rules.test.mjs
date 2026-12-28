@@ -52,13 +52,23 @@ test("Android has no outbound file provider or broad path grants", () => {
   assert.equal(existsSync(new URL("../android/app/src/main/res/xml/file_paths.xml", import.meta.url)), false);
 });
 
-test("App and CheckThis declare their required reasons without tracking or native collection", () => {
+test("App and CheckThis declare their required reasons and the not-yet-attested collected data, without tracking", () => {
   const project = read("ios/App/App.xcodeproj/project.pbxproj");
   for (const target of ["App", "CheckThis"]) {
     const manifest = read(`ios/App/${target}/PrivacyInfo.xcprivacy`);
     assert.match(manifest, /<key>NSPrivacyTracking<\/key>\s*<false\/>/);
     assert.match(manifest, /<key>NSPrivacyTrackingDomains<\/key>\s*<array\/>/);
-    assert.match(manifest, /<key>NSPrivacyCollectedDataTypes<\/key>\s*<array\/>/);
+    // J01-3: the seven types from STORE-PACK-V1 section 4, each linked, never tracking, App Functionality only.
+    assert.match(manifest, /NOT YET ATTESTED[\s\S]*?<key>NSPrivacyCollectedDataTypes<\/key>/);
+    const collected = manifest.split("<key>NSPrivacyCollectedDataTypes</key>")[1].split("<key>NSPrivacyAccessedAPITypes</key>")[0];
+    const entries = collected.split("<dict>").slice(1);
+    assert.deepEqual(entries.map(e => e.match(/<string>NSPrivacyCollectedDataType(\w+)<\/string>/)[1]),
+      ["EmailAddress", "UserID", "DeviceID", "PurchaseHistory", "OtherUserContent", "OtherUsageData", "OtherDataTypes"]);
+    for (const entry of entries) {
+      assert.match(entry, /<key>NSPrivacyCollectedDataTypeLinked<\/key>\s*<true\/>/);
+      assert.match(entry, /<key>NSPrivacyCollectedDataTypeTracking<\/key>\s*<false\/>/);
+      assert.deepEqual([...entry.matchAll(/<string>(NSPrivacyCollectedDataTypePurpose\w+)<\/string>/g)].map(m => m[1]), ["NSPrivacyCollectedDataTypePurposeAppFunctionality"]);
+    }
     assert.match(manifest, /NSPrivacyAccessedAPICategoryFileTimestamp[\s\S]*?<string>C617\.1<\/string>/);
     if (target === "App") assert.match(manifest, /NSPrivacyAccessedAPICategoryUserDefaults[\s\S]*?<string>CA92\.1<\/string>/);
     else assert.doesNotMatch(manifest, /UserDefaults/);
@@ -81,7 +91,7 @@ test("CheckThis uses extension-only APIs and hands off on user launch or return"
   assert.match(read("ios/App/App/KeepWiseBridge.swift"), /switch SharedInbox\.isWakeURL\(url\) \{\s*case true where checkerLive: return \.wake\s*default: return \.ignore/);
   assert.match(read("ios/App/App/App.swift"), /bridge\.allowsWake\(url\) \{\s*bridge\.openPendingShare\(\)/);
   assert.match(read("ios/App/App/KeepWiseBridge.swift"), /func allowsWake\(_ url: URL\) -> Bool \{ KeepWiseLink\.route\(url, checkerLive: checkerLive\) == \.wake \}/);
-  assert.match(share, /if saved \{[\s\S]*?Open KeepWise/);
+  assert.match(share, /if saved \{[\s\S]*?Tap Done, then open KeepWise\./);
   assert.match(read("ios/App/App/App.swift"), /phase == \.active .*openPendingShare\(\)/);
   assert.match(read("ios/App/App/KeepWiseBridge.swift"), /func viewDidAppear[\s\S]*?openPendingShare\(\)/);
 });
@@ -106,13 +116,15 @@ test("neither app puts shared text in the address", () => {
   assert.match(swift, /forResource: "share-text-handover", withExtension: "js", subdirectory: "public"/);
 });
 
-test("native guards allow the two deletion endpoints and still block buying", () => {
+test("native guards allow the whole deletion journey and still block buying", () => {
   const swift = read("ios/App/App/KeepWiseBridge.swift");
   const java = read("android/app/src/main/java/uk/keepwise/app/StoreRules.java");
   for (const native of [swift, java]) {
     const blocked = native.match(/(?:blockedPaths|BLOCKED_PATHS) = (.+)/)[1];
     assert.deepEqual(blocked.match(/"[^"]+"/g), ['"/checkout"', '"/pricing"', '"/gift"', '"/api/billing"']);
-    for (const path of ["/account/delete/", "/auth/delete-account/"]) assert.ok(native.includes('"' + path + '"'));
+    // J01-2: deletion child routes (confirmation, cancel, done) are no longer refused natively.
+    for (const path of ["/account/delete/", "/auth/delete-account/"]) assert.ok(!native.includes('"' + path + '"'), path);
+    assert.match(native, /whole deletion journey stays open/);
   }
 });
 
@@ -387,7 +399,7 @@ test("the Android app explicitly targets the centrally configured SDK", () => {
   assert.match(read("android/app/build.gradle"), /defaultConfig\s*\{[^}]*\btargetSdk\s*=\s*rootProject\.ext\.targetSdkVersion\b/);
 });
 
-test("only the exact wake-up reaches the inbox, and the extension offers a persistent manual fallback", () => {
+test("only the exact wake-up reaches the inbox, and the extension never opens the app itself (J01-13)", () => {
   const app = read("ios/App/App/App.swift");
   const inbox = read("ios/App/CheckThis/SharedInbox.swift");
   const ext = read("ios/App/CheckThis/ShareViewController.swift");
@@ -396,7 +408,9 @@ test("only the exact wake-up reaches the inbox, and the extension offers a persi
   assert.match(app, /SharedInbox\.isWakeURL\(url\)[\s\S]{0,140}openPendingShare/);
   assert.match(app, /url\.scheme\?\.lowercased\(\) == "keepwise"[\s\S]{0,250}return\s*\}\s*SceneDelegateProxy/);
   assert.doesNotMatch(ext, /UIApplication|UIResponder/);
-  assert.match(ext, /extensionContext\?\.open\(SharedInbox\.wakeURL\)/);
+  // J01-13 (N4): a Share extension may not open its app, so it never tries.
+  assert.doesNotMatch(ext, /extensionContext\?\.open\(/);
+  assert.doesNotMatch(ext, /Open KeepWise to continue/);
   // Q02 J01-11: Done is always showing, from the start, so the manual fallback is always there.
   assert.match(ext, /showResult\("Tap Done, then open KeepWise\."\)\s*return/);
   assert.doesNotMatch(ext, /done\.isHidden = true/);

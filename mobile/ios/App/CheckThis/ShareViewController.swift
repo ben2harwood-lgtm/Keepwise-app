@@ -2,7 +2,8 @@ import UIKit
 import UniformTypeIdentifiers
 import ImageIO
 
-/// When enabled, save in the app group and ask the system to open KeepWise.
+/// When enabled, save in the app group; the person taps Done and opens KeepWise themselves. A Share extension
+/// may not open its app (Apple supports NSExtensionContext.open only from Today and iMessage extensions; J01-13).
 final class ShareViewController: UIViewController {
     private let label = UILabel()
     private let done = UIButton(type: .system)
@@ -140,19 +141,13 @@ final class ShareViewController: UIViewController {
     @MainActor
     private func finish(saved: Bool) async {
         if saved {
-            readDeadline?.invalidate()
-            label.text = "Open KeepWise to continue."
-            if await extensionContext?.open(SharedInbox.wakeURL) != true {
-                showResult("Tap Done, then open KeepWise.")
-                return
-            }
-            dismissShare()
+            // J01-13: saved; never opens the app (Share extensions may not). The person taps Done and opens it.
+            showResult("Tap Done, then open KeepWise.")
+            return
         } else {
             showResult("KeepWise couldn't save that for checking. Please try again.")
         }
     }
-
-    private func dismissShare() { dismissResult() }
 
     private func hasImage() -> Bool {
         let items = (extensionContext?.inputItems as? [NSExtensionItem]) ?? []

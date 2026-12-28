@@ -16,7 +16,7 @@ submission. Drop the section (and its keyword) if its dependency isn't met:
 | Face ID or fingerprint on the code word and plan | A3 merged (PR 370) |
 | Family course | The course released on keepwise.uk (it is held on ordinary releases today) |
 | Your household plan, offline plan | Sign-in live on keepwise.uk (R0m or R1) and A4 merged |
-| Home Screen widgets | A5 merged |
+| Home Screen widgets (Android) | A5 merged. iPhone widgets are not built yet (N5): keep this section out of the App Store listing until they ship |
 
 See [STORE-PACK-V1.md](STORE-PACK-V1.md) for privacy answers, review risks, reviewer notes and the release order.
 
@@ -58,7 +58,7 @@ See [STORE-PACK-V1.md](STORE-PACK-V1.md) for privacy answers, review risks, revi
 > QUIET CHECK-IN REMINDERS
 > Choose a reminder for a ten-minute family check-in every month or every three months. It's set on your phone.
 >
-> HOME SCREEN WIDGETS
+> HOME SCREEN WIDGETS (ANDROID)
 > Who to contact, your next check-in and your code word, one tap from your Home Screen.
 >
 > PRIVATE BY DESIGN

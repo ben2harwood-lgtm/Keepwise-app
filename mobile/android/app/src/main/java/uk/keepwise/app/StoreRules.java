@@ -96,7 +96,7 @@ final class StoreRules {
             return true;
         }
         while (path.length() > 1 && path.endsWith("/")) path = path.substring(0, path.length() - 1);
-        if (path.startsWith("/account/delete/") || path.startsWith("/auth/delete-account/")) return true;
+        // The whole deletion journey stays open: /account/delete, /auth/delete-account and their child routes.
         for (String blocked : BLOCKED_PATHS) {
             if (path.equals(blocked) || path.startsWith(blocked + "/")) return true;
         }
