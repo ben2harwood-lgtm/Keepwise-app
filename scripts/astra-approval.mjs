@@ -290,14 +290,12 @@ function sentJob(text) {
   if (!starts.length) {
     // A job about code has no lines, and passes no words. One that does hold numbered lines isn't in the layout, so none of
     // them passes, and each blocks its words until a job in the layout passes them.
-    // However and wherever the number stands: the words on either side of it count, and the next four lines too when it stands alone or
-    // with only a note such as "(heading)". That can block a little more than it must, never less.
+    // However and wherever the number stands: the words on either side of it count, and the next four lines too, because the
+    // number can stand alone above its words. That can block a little more than it must, never less.
     for (const [i, line] of all.entries()) {
-      const [number] = /\b[A-Z]\d+\.\d+(?![\d.])/i.exec(line) ?? [];
+      const [number] = /(?<![A-Za-z\d])[A-Z]\d+\.\d+(?!\d|\.\d)/i.exec(line) ?? [];
       if (!number) continue;
-      const wordy = (one) => one.replace(/\([^()]*\)|<[^<>]*>/g, " ").match(/[A-Za-z]{2,}/g)?.length > 1;
-      const sides = line.split(number).filter((one) => /[A-Za-z]/.test(one));
-      const texts = [...sides, ...(sides.some(wordy) ? [] : all.slice(i + 1).filter((one) => /[A-Za-z]/.test(one)).slice(0, 4))];
+      const texts = [...line.split(number), ...all.slice(i + 1).filter((one) => /[A-Za-z]/.test(one)).slice(0, 4)].filter((one) => /[A-Za-z]/.test(one));
       for (const text of texts) items.set(`${number}#${items.size}`, { text: text.replace(/^[\s*_|:\])]+|[\s|*_[(]+$/g, "").replace(/^\((?:heading|title)\) /, ""), pages: [], claims: [] });
     }
     return { ...job, code: true, ...(items.size && { unlaid: `the job has numbered lines but no "${LINES}"` }) };
