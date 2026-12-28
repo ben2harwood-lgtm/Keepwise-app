@@ -10,6 +10,7 @@ import type { Route } from "../../components/course/types";
 import { COURSE_SESSIONS } from "../../lib/course/sessions";
 import { isLaunchPath } from "../../lib/launch";
 import { claims } from "../../content/claims/register.json";
+import { COURSE_OPEN, waitingOrApproved } from "../helpers/switch-state";
 
 // These compare the worked example with the unsplit route; the two-sitting split has its own tests.
 beforeEach(() => vi.stubEnv("COURSE_TWO_PART", "0"));
@@ -30,8 +31,9 @@ for (const { id, number } of COURSE_SESSIONS) {
       const { routes, html, paper } = await pages();
       expect(routes[0].steps.find(step => step.kind !== "say")!.kind).toBe("choice");
       expect(html + paper).not.toMatch(/Adult, read this example|Finish the check|Adult, ask once/);
-      expect(isLaunchPath(`/course/${id}`)).toBe(false);
-      expect(isLaunchPath(`/course/${id}/paper`)).toBe(false);
+      // The session and its paper are served exactly when the course is open; the example stays out either way.
+      expect(isLaunchPath(`/course/${id}`)).toBe(COURSE_OPEN);
+      expect(isLaunchPath(`/course/${id}/paper`)).toBe(COURSE_OPEN);
       expect((await pages("true")).routes).toEqual(routes);
     });
 
@@ -95,7 +97,8 @@ for (const { id, number } of COURSE_SESSIONS) {
       for (const line of [model.body[0], finish.lead, ...finish.options.flatMap(o => [o.label, o.feedback]),
         ...routes.slice(1).map(r => r.steps.find(s => "followUp" in s && s.followUp)).map(s => s && "followUp" in s ? s.followUp : undefined)]) {
         expect(script).toContain(line);
-        expect(claims.some(c => c.wording === line && c.status === "pending-ben")).toBe(true);
+        // Pending for Ben while the course is closed; approved, by a named approver on a real date, once it opens.
+        expect(claims.some(c => c.wording === line && c.status === (COURSE_OPEN ? "approved" : "pending-ben") && waitingOrApproved(c))).toBe(true);
       }
     });
   });

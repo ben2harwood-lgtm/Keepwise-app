@@ -12,7 +12,12 @@ import WhatYouGetPage from "../app/what-you-get/page";
 import EmergencyPage from "../app/emergency/page";
 import CheckoutPage, { generateMetadata as checkoutMetadata } from "../app/checkout/[tier]/page";
 import { offer } from "../lib/offer";
-import { priceLine } from "../lib/notices/schedule";
+import { priceLine, REMINDER_WORDS } from "../lib/notices/schedule";
+import { claimSignedOff } from "../lib/trust/claims";
+import { SUBSCRIPTION_BILLING_READY } from "../lib/account-release.mjs";
+// The monthly reminder promise as approved: CLM-400-215 and 216 together change it (lib/notices/schedule.ts).
+const MONTHLY_REMINDER = REMINDER_WORDS.every(claimSignedOff)
+  ? "We email you a reminder before the last renewal in each six months of your membership" : "at least once every six months";
 import { claims } from "../content/claims/register.json";
 import { brand } from "../lib/brand";
 import { gbp, pricing } from "../lib/pricing";
@@ -158,12 +163,14 @@ describe("KW-A1 membership offer", () => {
       expect(cards).toHaveLength(3);
       expect(cards[0]).toContain("Free");
       expect(cards[1]).toContain("renews automatically on 28 February 2027 at £11 a month");
-      expect(cards[1]).toContain("at least once every six months");
+      expect(cards[1]).toContain(MONTHLY_REMINDER);
       expect(cards[2]).toContain("KeepWise Family Plus");
       expect(cards[2]).not.toContain("£11");
       for (const [card, price] of [[cards[1], "£99"], [cards[2], "£199"]]) {
         expect(card).toContain(`renews automatically on 31 January 2028 at ${price} a year unless you cancel`);
-        expect(card).toContain("between 30 and 8 days before each yearly renewal, and again in the 7 days before it");
+        expect(card).toContain(REMINDER_WORDS.every(claimSignedOff)
+          ? "between 30 and 8 days before each yearly renewal, and again between 7 and 3 days before it"
+          : "between 30 and 8 days before each yearly renewal, and again in the 7 days before it");
         expect(card).toContain("Cancel any time in one step from your account.");
         expect(card).toContain("full refund within 14 days of every payment, including renewals.");
       }
@@ -367,13 +374,19 @@ describe("KW-A8B checkout page", () => {
       const html = renderToStaticMarkup(await CheckoutPage(props));
       expect(text(html)).toContain(`${name} checkout`);
       expect(text(html)).toContain(familyNote(plan)); expect(text(html)).toContain(`${amount} for a ${interval}`);
-      if (mode === "live") {
+      if (mode === "live" && !SUBSCRIPTION_BILLING_READY) {
         expect(html).not.toContain("<form");
         expect(html).toContain("Checkout is closed. We plan to offer membership, but you cannot buy it here yet.");
       } else {
+        // Live, once subscription billing is ready: the same form, terms and tick as test mode, with no test note.
+        if (mode === "live") {
+          expect(html).not.toContain("Checkout is closed.");
+          expect(text(html)).not.toMatch(/Test mode\.|Test checkout\./);
+          expect(text(html)).toContain("Continue to payment for your household membership.");
+        }
         expect(html).toContain(`name="plan" value="${plan}"`);
         expect(html).toContain(`name="interval" value="${interval}"`);
-        expect(text(html)).toContain(`Continue to test checkout · ${amount} a ${interval}`);
+        expect(text(html)).toContain(mode === "test" ? `Continue to test checkout · ${amount} a ${interval}` : `${amount} a ${interval}`);
         const tick = startNowWording(new Date(), plan);
         const form = html.split('action="/api/billing/checkout"')[1].split("</form>")[0];
         expect(form).toContain(`value="${tick.version}"`);
@@ -387,7 +400,7 @@ describe("KW-A8B checkout page", () => {
         expect(key).not.toContain("Household:");
         expect(text(html)).toContain("Household: one membership covers your household. Each adult keeps their own sign-in private");
         if (interval === "month") {
-          expect(text(html)).toContain("at least once every six months");
+          expect(text(html)).toContain(MONTHLY_REMINDER);
           expect(text(html)).not.toContain("after each yearly renewal");
         }
       }
@@ -397,11 +410,19 @@ describe("KW-A8B checkout page", () => {
   it("live checkout stays closed until subscription billing lands, because the offer promises renewal and cancel", async () => {
     configure("live");
     const html = renderToStaticMarkup(await CheckoutPage({ params: Promise.resolve({ tier: "system" }) }));
-    expect(html).not.toContain("<form");
-    expect(text(html)).toContain("Checkout is closed. We plan to offer membership, but you cannot buy it here yet.");
     const { SUBSCRIPTION_BILLING_READY, liveCheckoutAllowed } = await import("../lib/checkout");
-    expect(SUBSCRIPTION_BILLING_READY).toBe(false);
-    expect(liveCheckoutAllowed("live")).toBe(false); expect(liveCheckoutAllowed("test")).toBe(true);
+    if (SUBSCRIPTION_BILLING_READY) {
+      // Open: the live form posts to the real checkout, with the required, unticked start-now box.
+      const form = html.split('action="/api/billing/checkout"')[1].split("</form>")[0];
+      expect(form).toMatch(/<input type="checkbox" name="start_now" required=""/);
+      expect(form).not.toContain("checked");
+      expect(text(html)).not.toContain("Checkout is closed.");
+    } else {
+      expect(html).not.toContain("<form");
+      expect(text(html)).toContain("Checkout is closed. We plan to offer membership, but you cannot buy it here yet.");
+    }
+    expect(liveCheckoutAllowed("live")).toBe(SUBSCRIPTION_BILLING_READY); expect(liveCheckoutAllowed("test")).toBe(true);
+    expect(liveCheckoutAllowed(undefined)).toBe(false);
     // Test keys left on the real site would open a real membership to anyone with Stripe's public test card.
     vi.stubEnv("APP_URL", "https://keepwise.uk");
     expect(liveCheckoutAllowed("test")).toBe(false);
@@ -418,7 +439,8 @@ describe("KW-A8B checkout page", () => {
       expect(html).toContain(`href="${href}"`);
     }
     expect(html).toContain('action="/api/billing/checkout"');
-    expect(t).toContain("Test mode. No real money is taken.");
+    // CLM-400-082 approved: "Test checkout. No real money has been taken."; until then the older note.
+    expect(t).toContain(claimSignedOff("CLM-400-082") ? "Test checkout. No real money has been taken." : "Test mode. No real money is taken.");
     // DMCC key information, together and before payment (s256, Sch 23).
     expect(html).toContain("data-key-info");
     for (const line of (await import("../lib/checkout")).keyInfo()) expect(t).toContain(line);
@@ -457,7 +479,9 @@ describe("membership key information (Ben, 11 Dec: charge on the day access star
     expect(december).toContain("First renewal: 18 December 2027 if you pay before midnight tonight (UK time), and a day later if you pay after it: always 365 days after the day you pay, at £99 (about £8.25 a month)");
     expect(december).toContain("renews automatically every year");
     expect(december).toContain(renewalReminderLine());
-    expect(renewalReminderLine()).toContain("between 30 and 8 days before each yearly renewal, and again in the 7 days before it");
+    expect(renewalReminderLine()).toContain(REMINDER_WORDS.every(claimSignedOff)
+      ? "between 30 and 8 days before each yearly renewal, and again between 7 and 3 days before it"
+      : "between 30 and 8 days before each yearly renewal, and again in the 7 days before it");
     expect(december).toContain("in one step, from your account page");
     expect(december).toContain("by the end of the 14th day after the day you pay (or of the next working day, if that day is a weekend or a bank holiday anywhere in the UK), and get the whole payment back");
     expect(december).toContain("We promise the same after every yearly renewal.");

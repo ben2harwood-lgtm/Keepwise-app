@@ -6,9 +6,14 @@ import { POST } from "../app/auth/delete-account/route";
 import { serve as middleware } from "../middleware";
 import { adultTag } from "../lib/household/adult-tag";
 import { freshForDeletion } from "../lib/account-erasure";
+import { claimSignedOff } from "../lib/trust/claims";
+import { GIFT_UNCHECKED } from "../lib/billing/gift";
+import { salesOpen } from "../lib/sales-open";
+import { offersAllowed } from "../lib/billing/offers";
 
-const mocks = vi.hoisted(() => ({ db: vi.fn(), cancel: vi.fn(), process: vi.fn(), send: vi.fn(), session: vi.fn(), approved: new Set<string>() }));
-vi.mock("../lib/trust/claims", async (original) => { const real = await original<typeof import("../lib/trust/claims")>(); return { ...real, claimSignedOff: (id: string) => mocks.approved.has(id) || real.claimSignedOff(id) }; });
+const mocks = vi.hoisted(() => ({ db: vi.fn(), cancel: vi.fn(), process: vi.fn(), send: vi.fn(), session: vi.fn(), approved: new Set<string>(), withheld: new Set<string>() }));
+// A test can approve a line (approved) or hold it back (withheld) whatever the register says, so it never depends on the register's present state.
+vi.mock("../lib/trust/claims", async (original) => { const real = await original<typeof import("../lib/trust/claims")>(); return { ...real, claimSignedOff: (id: string) => !mocks.withheld.has(id) && (mocks.approved.has(id) || real.claimSignedOff(id)) }; });
 vi.mock("../lib/notices/quick-send", () => ({ sendAcknowledgement: mocks.send }));
 vi.mock("../lib/auth/session", () => ({ authConfigured: () => true, getAdultSession: mocks.session }));
 vi.mock("../lib/db", () => ({ getDb: mocks.db }));
@@ -20,13 +25,17 @@ const user = { id: "adult", hasPaidPurchase: true };
 const rpc = vi.fn();
 let subs: Record<string, unknown>[];
 let payments: Record<string, unknown>[];
+/** What the gift list answers: a list (none bought, unless a test adds one) or a failed read. */
+let gifts: { data: unknown[] | null; error: unknown };
 beforeEach(() => {
   vi.stubEnv("KEEPWISE_RELEASE", "r1");
   vi.stubEnv("APP_URL", origin);
   vi.stubEnv("ERASURE_RECEIPT_SECRET", "r".repeat(32));
   mocks.session.mockResolvedValue({ status: "authenticated", signedInAt: Math.floor(Date.now()/1000), user });
-  mocks.cancel.mockResolvedValue(true); mocks.process.mockResolvedValue(true); mocks.approved.clear();
-  rpc.mockResolvedValue({ data: { due: null, pending: false } });
+  mocks.cancel.mockResolvedValue(true); mocks.process.mockResolvedValue(true); mocks.approved.clear(); mocks.withheld.clear();
+  gifts = { data: [], error: null };
+  // Deletion state by default, and a clear "no gifts" answer from the gift list (kws_gifts_for).
+  rpc.mockImplementation(async (name: string) => name === "kws_gifts_for" ? gifts : { data: { due: null, pending: false } });
   subs = [{ id: "own", user_id: user.id, plan: "family-year", status: "active", current_period_end: period }];
   payments = [];
   mocks.db.mockReturnValue({ rpc, from: (table: string) => ({ select: () => ({ eq: () => ({
@@ -77,13 +86,34 @@ for (const ua of ["Safari", "KeepWiseApp/1 (ios)", "KeepWiseApp/1 (android)"]) {
     });
 }
 
+it("says it couldn't check for an unused gift when the gift list can't be read, and never calls that no gift", async () => {
+  mocks.approved.add("CLM-400-174"); mocks.approved.add("CLM-400-212");
+  gifts = { data: null, error: { message: "gift_unavailable" } };
+  const html = await page();
+  expect(html).toContain(GIFT_UNCHECKED);
+  // The gift page link only where gifts can be bought on this request; never a price.
+  expect(html.includes('href="/gift"')).toBe(await salesOpen() && await offersAllowed());
+  expect(html).not.toMatch(/£|checkout\/system/);
+  // A clear "no gifts" answer says nothing about gifts.
+  gifts = { data: [], error: null };
+  const none = await page();
+  expect(none).not.toContain(GIFT_UNCHECKED);
+  expect(none).not.toContain('href="/gift"');
+  // Held back, the unclear line shows nowhere, even when the list can't be read.
+  mocks.approved.delete("CLM-400-212"); mocks.withheld.add("CLM-400-212");
+  gifts = { data: null, error: { message: "gift_unavailable" } };
+  expect(await page()).not.toContain(GIFT_UNCHECKED);
+});
+
 it("points to the existing fast refund and does not trust a stale date or an injected owner", async () => {
   payments = [{ subscription_id: "own", paid_at: new Date().toISOString(), cancel_info_at: new Date().toISOString() }];
   expect(await page()).toContain("14-day refund window");
   expect((await submit("queue", { period: "2031-01-01" })).headers.get("location")).toContain("state=membership");
   expect((await submit("queue", { period, adult: "other" })).headers.get("location")).toContain("state=confirm");
   expect(mocks.cancel).not.toHaveBeenCalled();
-  expect(rpc).toHaveBeenCalledTimes(1);
+  // Only the page's own deletion-state read reaches the database; neither refused submit queues or deletes anything.
+  // The page also reads the gift list once while its gift lines are approved (CLM-400-174), and never otherwise.
+  expect(rpc.mock.calls.map(([name]) => name)).toEqual(["kwe_deletion_state", ...(claimSignedOff("CLM-400-174") ? ["kws_gifts_for"] : [])]);
 });
 it("shows durable scheduled deletion, holds recovery and allows withdrawal", async () => {
   subs = [];
@@ -146,7 +176,9 @@ it("changes nothing for an adult the page was not made for (R73 J01-2)", async (
 describe("deleting now, beside deleting at the end (Astra roll-46 Q04 J01-1)", () => {
   const approve = () => ["CLM-400-120", "CLM-400-123"].forEach(id => mocks.approved.add(id));
   it("shows nothing new until both lines are approved", async () => {
-    for (const id of ["CLM-400-120", "CLM-400-123"]) { mocks.approved.clear(); mocks.approved.add(id); expect(await page()).not.toContain("delete-now"); }
+    for (const [id, other] of [["CLM-400-120", "CLM-400-123"], ["CLM-400-123", "CLM-400-120"]]) {
+      mocks.approved.clear(); mocks.withheld.clear(); mocks.approved.add(id); mocks.withheld.add(other); expect(await page()).not.toContain("delete-now");
+    }
   });
   it("offers both, says what is lost, and still offers it after a deletion was scheduled", async () => {
     approve(); const html = await page();
@@ -173,8 +205,9 @@ describe("deleting now, beside deleting at the end (Astra roll-46 Q04 J01-1)", (
     expect((await submit("delete-now", { period })).headers.get("location")).toContain("state=held"); expect(mocks.process).not.toHaveBeenCalled();
   });
   it("says Apple goes on charging only when we sell through Apple and the line is approved", async () => {
-    const link = "https://apps.apple.com/account/subscriptions"; mocks.approved.add("CLM-400-121"); expect(await page()).not.toContain(link);
-    vi.stubEnv("KEEPWISE_APPLE_IAP", "1"); expect(await page()).toContain(link); mocks.approved.clear(); expect(await page()).not.toContain(link);
+    const link = "https://apps.apple.com/account/subscriptions"; mocks.approved.add("CLM-400-121"); vi.stubEnv("KEEPWISE_APPLE_IAP", "0"); expect(await page()).not.toContain(link);
+    vi.stubEnv("KEEPWISE_APPLE_IAP", "1"); expect(await page()).toContain(link);
+    mocks.approved.clear(); mocks.withheld.add("CLM-400-121"); expect(await page()).not.toContain(link);
   });
 });
 it("says a cancellation is being finished only from a stored record, never from the address (Astra roll-46 Q04 J01-2)", async () => {

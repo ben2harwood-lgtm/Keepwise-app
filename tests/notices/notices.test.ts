@@ -5,7 +5,10 @@ import { senderSettings, resendSender, SendFailed, optInEmailsReady, type EmailM
 import { readUnsubscribe, unsubscribeQuery, unsubscribeToken } from "../../lib/notices/tokens";
 import { ukQuarter, ukWeek, startOfUkDay } from "../../lib/notices/periods";
 import { acknowledgement, coolingOffNotice, checkInReminder, giftPurchaseConfirmation, purchaseConfirmation, radarEmail, renewalReminder, followingRenewal, MEMBERSHIP_INCLUDES, START_NOW_WORDINGS } from "../../lib/notices/templates";
-import { GIFT_REFUNDS, GIFT_TERMS } from "../../lib/billing/gift";
+import { GIFT_REFUNDS, GIFT_TERMS, giftRefunds } from "../../lib/billing/gift";
+import { giftWordingReady } from "../../lib/notices/wording";
+import { giftContract } from "../../lib/legal";
+import { REMINDER_WORDS } from "../../lib/notices/schedule";
 import { START_NOW_DECEMBER, START_NOW_JANUARY, START_NOW_VERSIONS } from "../../lib/checkout";
 const START_NOW_LABEL = START_NOW_DECEMBER.label; const START_NOW_WORDING_VERSION = START_NOW_DECEMBER.version;
 import { readFileSync } from "node:fs";
@@ -334,7 +337,11 @@ describe("purchase confirmation and contracts made before 2027", () => {
     expect(r.text).toContain("not monitoring software, not emergency help");
     expect(r.text).toMatch(/Complaints: if something is wrong, email .+ and tell us what happened/);
     expect(r.text).toContain(`What you have bought: ${MEMBERSHIP_INCLUDES}`);
-    expect(r.text).toContain("between 30 and 8 days before each renewal, and again in the 7 days before it");
+    // The reminder window as approved: "between 7 and 3 days" once CLM-400-215 and 216 are, "in the 7 days" until then.
+    expect(r.text).toContain(REMINDER_WORDS.every(trust.claimSignedOff)
+      ? "between 30 and 8 days before each renewal, and again between 7 and 3 days before it"
+      : "between 30 and 8 days before each renewal, and again in the 7 days before it");
+    expect(r.text).not.toContain(REMINDER_WORDS.every(trust.claimSignedOff) ? "again in the 7 days before it" : "again between 7 and 3 days");
     expect(r.text).not.toContain("reached you after the day you paid");
     expect(r.text).not.toContain("the law also gives you a right to cancel each yearly renewal without giving a reason");
     expect(r.html).not.toMatch(/<img|utm_/);
@@ -394,7 +401,10 @@ describe("purchase confirmation and contracts made before 2027", () => {
       pence: 1100, renewsAt: new Date("2027-04-01T10:00:00Z"), renewalPence: 1100, startRequest: null });
     expect(monthly.text).toContain("If a month is shorter, we use its last day");
     expect(monthly.text).toContain("UK clocks change");
-    expect(monthly.text).toContain("in the 7 days before a renewal, at least once every six months");
+    if (REMINDER_WORDS.every(trust.claimSignedOff)) {
+      expect(monthly.text).toContain("We email you a reminder before the last renewal in each six months of your membership, which is usually every sixth one. It arrives between 7 and 3 days before that renewal");
+      expect(monthly.text).not.toContain("at least once every six months");
+    } else expect(monthly.text).toContain("in the 7 days before a renewal, at least once every six months");
     expect(monthly.text).not.toMatch(/30 days|about £|12 months/);
   });
   it("a confirmation that reaches the buyer late gives the later last day the account allows (cancelEnds)", () => {
@@ -532,7 +542,7 @@ describe("radar issues", () => {
 });
 
 /** A fake database answering the job's RPCs from lists. */
-function fakeDb(due: { missed?: unknown[]; support?: unknown[]; acks?: unknown[]; renewals?: unknown[]; cooling?: unknown[]; checkin?: unknown[]; radar?: unknown[]; bought?: unknown[]; gifts?: unknown[] },
+function fakeDb(due: { failed?: unknown[]; missed?: unknown[]; support?: unknown[]; acks?: unknown[]; renewals?: unknown[]; cooling?: unknown[]; checkin?: unknown[]; radar?: unknown[]; bought?: unknown[]; gifts?: unknown[] },
   onClaim?: () => void) {
   const calls: { name: string; args: Record<string, unknown> }[] = [];
   let ids = 0;
@@ -546,6 +556,8 @@ function fakeDb(due: { missed?: unknown[]; support?: unknown[]; acks?: unknown[]
     if (name === "kwn_due_renewals") return { data: due.renewals ?? [], error: null };
     if (name === "kwn_due_cooling_off") return { data: due.cooling ?? [], error: null };
     if (name === "kwn_due_optin") return { data: (args.what === "checkin" ? due.checkin : due.radar) ?? [], error: null };
+    // Declined-payment emails are read only once their wording is approved: a clear "none due" unless a test gives some.
+    if (name === "kwn_due_payment_failed") return { data: due.failed ?? [], error: null };
     if (name === "kwn_claim") {
       onClaim?.();
       return { data: [{ id: `claim-${++ids}`, claim: "try-1", basis_at: "2027-12-20T07:00:00Z", words: args.new_words }], error: null };
@@ -615,7 +627,10 @@ describe("the gift buyer's confirmation email", () => {
       { origin: "https://keepwise.test", now: NOW, dryRun: false, only: { acknowledgement: `gift:${reference}` } });
     expect(sent).toHaveLength(1);
     expect(sent[0].text).toContain(`On 13 January 2027 you asked us to cancel your KeepWise gift. Reference: ${reference}.`);
-    expect(sent[0].text).toContain("the full £99 to the card you paid with");
+    // The approved gift wording (lib/notices/wording.ts GIFT) confirms the request; until then, the older refund line.
+    expect(sent[0].text).toContain(giftWordingReady()
+      ? "We have accepted your request for a full refund of £99 to your original card. This email confirms your request."
+      : "We are refunding the full £99 to the card you paid with.");
     // Nothing about a membership of the buyer's own. The gift contract comes after, because no purchase email was sent.
     const [outcome, contract] = sent[0].text.split("The contract as it stood when you paid, for your records:");
     expect(outcome).not.toMatch(/membership/i);
@@ -624,7 +639,14 @@ describe("the gift buyer's confirmation email", () => {
 
   it("carries the whole contract, the least refund time and the next step, and never a code or a release date", () => {
     const { text, html } = giftPurchaseConfirmation(facts);
-    for (const part of [GIFT_TERMS, GIFT_REFUNDS, MEMBERSHIP_INCLUDES, "You paid £99 on 12 January 2027", "at least until the end of 26 January 2027 (UK time)",
+    // The refund terms name the downloaded file once the gift wording is approved (giftRefunds), the plain terms before.
+    expect(text).toContain(giftWordingReady() ? giftRefunds() : GIFT_REFUNDS);
+    if (giftWordingReady()) expect(giftRefunds()).toContain("The confirmation file you download from your gift page shows the cancellation and refund deadlines");
+    // What the recipient gets: told to the giver once the gift wording is approved, the member's own description before.
+    expect(text).toContain(giftContract().service.split("\n\n")[0]);
+    if (giftWordingReady()) expect(text).toContain("The recipient gets one membership for their household.");
+    else expect(text).toContain(`What the recipient gets: ${MEMBERSHIP_INCLUDES}`);
+    for (const part of [GIFT_TERMS, "You paid £99 on 12 January 2027", "at least until the end of 26 January 2027 (UK time)",
       "Save gift confirmation", "Refund this unused gift", "Model cancellation form", "https://keepwise.test/gift"]) expect(text).toContain(part);
     expect(text).toContain("does not contain the gift code");
     expect(html).not.toMatch(/<img|<script/);
@@ -764,7 +786,8 @@ describe("notices job", () => {
   it.each([
     ["cancel", false, "will not renew", "does not refund the period you have paid for"],
     ["cancel", true, "will not renew", "may still take the payment already due"],
-    ["end-now", false, "ended", "unpaid renewal has been cancelled"],
+    // CLM-400-123 approved: "If a renewal payment was unpaid, it has been cancelled." Before: "Your unpaid renewal has been cancelled."
+    ["end-now", false, "ended", trust.claimSignedOff("CLM-400-123") ? "if a renewal payment was unpaid, it has been cancelled" : "unpaid renewal has been cancelled"],
     ["refund", false, "ended", `refund of ${gbpPence(expectedPence("family-month"))}`],
   ] as const)("gives a durable %s record (past due: %s) in both formats, with UK dates", async (action, past_due, status, payment) => {
     const row = { user_id: USER, email: "member@example.test", key: "opaque", action, past_due,
@@ -1050,7 +1073,11 @@ describe("confirmation before the membership opens", () => {
     expect(html).toContain("I hereby give notice that I cancel my contract");
     expect(html).toContain("We are also emailing it to you");
     // The buyer's own tick replaces the hidden answer once its words are approved.
-    expect(html).toContain('<input type="hidden" name="saved" value="yes"/>');
+    // While CLM-400-194 waits, a hidden answer; once approved, the buyer's own required tick and no hidden answer.
+    if (trust.claimSignedOff("CLM-400-194")) {
+      expect(html.match(/name="saved"/g)).toHaveLength(1);
+      expect(html).toMatch(/<input(?=[^>]*type="checkbox")(?=[^>]*required)[^>]*name="saved"/);
+    } else expect(html).toContain('<input type="hidden" name="saved" value="yes"/>');
     const signed = vi.spyOn(trust, "claimSignedOff").mockReturnValue(true);
     const ticked = renderToStaticMarkup(ConfirmationGate({ waiting: w }));
     signed.mockRestore();

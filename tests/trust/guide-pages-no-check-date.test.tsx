@@ -7,6 +7,8 @@ import { SearchArticle } from "../../components/SearchArticle";
 import { SiteHeader } from "../../components/SiteHeader";
 import { getGuides } from "../../lib/guides";
 import { GUIDE_CHECK_DATES_OPEN } from "../../lib/launch";
+import { guideTemplateClaim } from "../../lib/trust/claims";
+import { recordedDay } from "../../components/guides/GuideLabels";
 
 /**
  * Astra roll-25 Q01: with guide check dates off, the real guide pages (the route module and its generateMetadata,
@@ -22,6 +24,13 @@ import { GUIDE_CHECK_DATES_OPEN } from "../../lib/launch";
  */
 
 vi.mock("next/server", () => ({ connection: vi.fn() }));
+// This file checks the locked state: pin the approval record to null whatever the build holds, so it is checked
+// the same way before and after the dates open. tests/trust/guide-check-dates-unlocked.test.tsx checks a valid record,
+// and tests/trust/guide-check-dates-lock.test.ts checks the record the build actually holds.
+vi.mock("../../lib/trust/guide-check-dates-approval.mjs", async (load) => ({
+  ...(await load<typeof import("../../lib/trust/guide-check-dates-approval.mjs")>()),
+  GUIDE_CHECK_DATES_APPROVAL: null,
+}));
 vi.mock("../../lib/brand", async (load) => {
   const { brand } = await load<typeof import("../../lib/brand")>();
   return { brand: { ...brand, url: "https://keepwise.uk" } };
@@ -71,8 +80,14 @@ it.each(getGuides().map((g) => [g.slug, g] as const))("%s: no check date in its 
   expect(JSON.stringify(meta)).not.toMatch(CHECK_WORDS);
 
   // Visible page, header and body included: only consulted dates, and no check wording.
+  // The one other date allowed is the edit date, labelled "Updated", once its line is approved for this guide.
+  // It must be exactly the guide's updatedAt; before approval it must not show at all.
   const times = html.match(/<time[^>]*>/g) ?? [];
-  expect(html.match(ALLOWED_TIME) ?? [], "every date is a consulted date").toHaveLength(times.length);
+  const updated = html.match(/<p class="[^"]*">Updated <time dateTime="([^"]+)">[^<]*<\/time><\/p>/g) ?? [];
+  const editDateShown = Boolean(recordedDay(guide.updatedAt)) && guideTemplateClaim("Updated [date]", slug);
+  expect(updated, "the edit date shows once, only when its line is approved").toEqual(editDateShown
+    ? [expect.stringContaining(`Updated <time dateTime="${guide.updatedAt}">`)] : []);
+  expect(html.match(ALLOWED_TIME) ?? [], "every other date is a consulted date").toHaveLength(times.length - updated.length);
   expect(visibleText(html)).not.toMatch(CHECK_WORDS);
   expect(html).not.toMatch(/itemprop="date|name="(?:date|last-modified|article:modified_time)"/i);
 });

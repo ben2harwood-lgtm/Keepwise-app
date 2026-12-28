@@ -7,11 +7,15 @@ vi.mock("../lib/sync/leave", () => ({ leaveAllHouseholds: vi.fn(async () => 1), 
 vi.mock("../lib/sync/server", async (original) => ({
   ...await original<typeof import("../lib/sync/server")>(), handleSync: vi.fn(async () => ({ status: 200, body: { ok: true } })),
 }));
+// These routes are checked with sharing held, whatever the build holds, so they are checked the same way before and after
+// it opens. tests/sync-held.test.ts checks the real hold against its launch line and what the API serves once it is off.
+vi.mock("../lib/sync/held", async (original) => ({ ...await original<typeof import("../lib/sync/held")>(), sharingHeld: () => true }));
 import { getAdultSession } from "../lib/auth/session";
 import { leaveAllHouseholds } from "../lib/sync/leave";
 import { handleSync } from "../lib/sync/server";
 import { POST as sync } from "../app/api/sync/route";
 import { POST as leave } from "../app/api/account/household/route";
+import { pendingOpen } from "./helpers/switch-state";
 
 const ORIGIN = "http://localhost:3000";
 const authenticated = { status: "authenticated", user: { id: "adult", email: "adult@example.test" } } as Awaited<ReturnType<typeof getAdultSession>>;
@@ -77,7 +81,9 @@ it("middleware lets /api/sync through while paused (leave only), and not when of
     const response = middleware(new NextRequest(`${ORIGIN}/api/sync`, { method: "POST" }));
     return response.status === 404 ? 404 : response.headers.get("x-middleware-next") === "1" ? "next" : response.status;
   };
-  expect(status({})).toBe(404);
+  // Once /api/sync is on the launch list (LAUNCH_PENDING), the middleware passes it on and the route's own hold decides
+  // (the 404s in the first test above); until then the middleware refuses it.
+  expect(status({})).toBe(pendingOpen("/api/sync") ? "next" : 404);
   expect(status({ SYNC_PAUSED: "1" })).toBe("next");
   expect(status({ SYNC_PAUSED: "1", KEEPWISE_RELEASE: "r0" })).toBe(404);
   expect(status({ LAUNCH_ALL: "1" })).toBe("next");

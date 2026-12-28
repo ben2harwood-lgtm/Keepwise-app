@@ -10,6 +10,7 @@ import CodeWordPage from "../../app/code-word/page";
 import FamilyPactPage from "../../app/family-pact/page";
 import FirstHourPage, { metadata } from "../../app/first-hour/page";
 import { suggestWord, CALLBACK_RULE } from "../../components/free-tools/CodeWordBuilder";
+import { CODE_WORD_FIXES as FIX, codeWordFixesHeld } from "../../lib/free-tools/code-word-fixes";
 import { PACT_SECTIONS, defaultsFor } from "../../components/free-tools/pact-content";
 
 const ROOT = join(__dirname, "../..");
@@ -68,7 +69,20 @@ describe("family code word and callback card", () => {
   it("teaches that the word never replaces the callback", () => {
     expect(CALLBACK_RULE).toMatch(/call back on a number we already have/i);
     expect(CALLBACK_RULE).toMatch(/even if they know our code word/i);
-    expect(render().codeWord).toMatch(/Hang up,<\/strong> even if they know our word/);
+    const html = render().codeWord;
+    if (codeWordFixesHeld()) expect(html).toMatch(/Hang up,<\/strong> even if they know our word/);
+    else {
+      // The corrected cards (lib/free-tools/code-word-fixes.ts): on the wallet card and the fridge card alike, "Hang up."
+      // comes first and the callback, "even if they know our word", follows it.
+      const cards = ["Wallet card preview", "Fridge card preview"].map(label => html.split(`aria-label="${label}"`)[1]);
+      for (const card of cards) {
+        expect(card).toContain(FIX.WALLET_ASKED);
+        expect(FIX.WALLET_ASKED).toMatch(/Hang up\.$/);
+        expect(FIX.ORIGINAL).toMatch(/^Call their original number, even if they know our word\./);
+        expect(card.indexOf(FIX.WALLET_ASKED)).toBeLessThan(card.indexOf(FIX.ORIGINAL.replace("'", "&#x27;")));
+        expect(card.indexOf(FIX.ORIGINAL.replace("'", "&#x27;"))).toBeGreaterThan(-1);
+      }
+    }
   });
   it("suggests two everyday words, picked on the device", () => {
     for (let i = 0; i < 20; i++) expect(suggestWord()).toMatch(/^[a-z]+ [a-z]+$/);

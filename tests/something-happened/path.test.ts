@@ -19,6 +19,8 @@ import { Path } from "../../features/something-happened/ui/frame";
 import { opened } from "../../features/something-happened/logic/book";
 import { makeContact, refProblem } from "../../features/something-happened/logic/shared";
 import { HELP_PAGE_LINES } from "../../lib/safety/help-page-lines";
+import { isLaunchPath } from "../../lib/launch";
+import { pendingOpen } from "../helpers/switch-state";
 import { BULLYING_HELP, PICTURE_HELP, pictureHelpHeld } from "../../lib/safety/picture-help";
 import { APPROVED } from "../../features/something-happened/words";
 import * as sharedWords from "../../features/something-happened/words-shared";
@@ -263,8 +265,10 @@ describe("closed, and sending nothing", () => {
   const folder = new URL("../../features/something-happened/", import.meta.url);
   const files = readdirSync(folder, { recursive: true }).map(String).filter((file) => /\.tsx?$/.test(file) && file !== "browser.ts");
 
-  it("is hidden from members", () => {
-    expect(capabilityVisible(manifest, false)).toBe(false);
+  it("is shown to members exactly when its launch line is on, and hidden otherwise", () => {
+    // Closed: hidden. Open: its manifest is published and enabled and /library/x/something-happened is on the launch list.
+    expect(capabilityVisible(manifest, false)).toBe(pendingOpen("/library/x/something-happened"));
+    if (pendingOpen("/library/x/something-happened")) expect(isLaunchPath("/library/x/something-happened")).toBe(true);
   });
   it("opens only once the emergency page's own picture and bullying cards are open, because the two must agree", () => {
     expect(capabilityVisible(manifest, false) && pictureHelpHeld()).toBe(false);
