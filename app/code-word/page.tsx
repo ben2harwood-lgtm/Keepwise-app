@@ -38,7 +38,7 @@ export default function CodeWordPage() {
               AI can copy a voice from a short clip. If someone who sounds like your child, parent or partner calls in a panic asking for money, you need a plan you made before that moment. Here&apos;s one you can make together now.
             </p>
             <ul className={styles.meta} aria-label="About this tool">
-              <li>{CODE_WORD_SHARE ? "KeepWise uses what you type only to make your printable callback cards." : fixed ? "Nothing saved or sent" : "We don’t save or receive what you type"}</li>
+              <li>{CODE_WORD_SHARE ? "KeepWise uses what you type only to make your printable callback cards." : fixed ? FIX.PRIVACY : "We don’t save or receive what you type"}</li>
               <li>Your word stays off the card</li>
             </ul>
           </div>
@@ -50,15 +50,19 @@ export default function CodeWordPage() {
             <h2 id="do-now" className={styles.panelTitle}>{FIX.NOW_TITLE}</h2>
             {fixed ? (
               <div className={styles.panelBody}>
-                {/* W6.1: 999 first, then hang up, then the landline check, then call back (Astra R39 J01-4, R41 J01-8). */}
-                <p className={styles.doFirst}><strong>{SIGNED_999}</strong>{FIX.ON_A_CALL.now.slice(SIGNED_999.length)}</p>
-                <p>{LANDLINE}</p>
-                <p>{FIX.ON_A_CALL.callBack}</p>
-                {/* The bank and a password or sign-in code given away, near the top, after the watching question (Astra R41 J01-10, Q18 J01-3). */}
-                <p>{FIX.ALREADY.ask} <Link href="/first-hour">{FIX.ALREADY.link}</Link>.</p>
+                {/* 999 first, a crime happening now and someone coming to collect included (Astra Q03 J01-2). Then hang up and
+                    Ben's landline line. Then, before ringing anyone, the bank for money sent or details shared (Q03 J01-3), after the
+                    watching question (shared words item 1). Then the callback. 101, Report Fraud and Northern Ireland come only
+                    after the line check, with the network line beside the 101s (Q03 J01-1, J01-2). */}
+                <p className={styles.doFirst}><strong>{FIX.EMERGENCY.now}</strong> {FIX.EMERGENCY.collect}</p>
+                <p>{FIX.ON_A_CALL.now} {LANDLINE}</p>
                 <p>{FIX.WATCHING}</p>
                 <p>{FIX.OTHERWISE} {BANK}</p>
                 <p>{FIX.PASSWORD_OR_CODE}</p>
+                <p>{FIX.ALREADY.ask} <Link href="/first-hour">{FIX.ALREADY.link}</Link>.</p>
+                <p>{FIX.ON_A_CALL.callBack}</p>
+                <p>{FIX.REPORT}</p>
+                <p>{FIX.NI_NETWORK}</p>
               </div>
             ) : (
               <div className={styles.panelBody}>
