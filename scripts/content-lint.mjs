@@ -47,9 +47,12 @@ function lintJson(text, filePath) {
   JSON.parse(text);
   return Array.from(text.matchAll(/"(?:[^"\\]|\\.)*"/g)).flatMap((token) => {
     if (/^\s*:/.test(text.slice(token.index + token[0].length))) return [];
-    const lineOffset = text.slice(0, token.index).split("\n").length - 1;
-    return lintText(JSON.parse(token[0]), { filePath, allow }).map((violation) =>
-      ({ ...violation, line: lineOffset + 1 }));
+    const violations = lintText(JSON.parse(token[0]), { filePath, allow });
+    if (!violations.length) return [];
+    // Work out the line only for a fault. Doing it for every value took over
+    // ten minutes once the claims register reached several megabytes.
+    const line = text.slice(0, token.index).split("\n").length;
+    return violations.map((violation) => ({ ...violation, line }));
   });
 }
 
