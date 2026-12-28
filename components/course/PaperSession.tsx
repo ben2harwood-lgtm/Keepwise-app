@@ -124,7 +124,7 @@ function PaperChoices({ title, steps }: { title: string; steps: Step[] }) {
 
 function PaperSample() {
   return (
-    <details id="sample" className={styles.block}>
+    <details id="sample" className={styles.block} open>
       <summary className={styles.summary}><h2 className={styles.h2}>{SAMPLE.name}</h2></summary>
       <p>{PRACTICE} {SAMPLE.how}</p>
       <PaperChoices title={SAMPLE.name} steps={SAMPLE.steps} />
@@ -141,8 +141,10 @@ ${p(`\u201cRewind\u201d is never a telling-off: say \u201c${RETRY}\u201d`)}`;
   const key = foldKey
     ? `<details class="${styles.answers}"><summary class="${styles.summary}">${title}</summary>${answers}</details>`
     : `<div class="${styles.answers}"><h3 class="${styles.h3}">${title}</h3>${answers}</div>`;
-  return `<details class="${styles.block}" id="route-${route.id}"><summary class="${styles.summary}"><h2 class="${styles.h2}">${esc(`${route.name}: ${route.ages.toLowerCase()}`)}</h2></summary>
-<p class="${styles.how} ${styles.noPrint}">${esc(route.how)}</p>
+  // The route stays closed until opened, so its clues don't show before the cases. Its how-to line sits under the heading
+  // in the summary, so the heading is never left with nothing after it (rehearsal 2).
+  return `<details class="${styles.block}" id="route-${route.id}"><summary class="${styles.summary}"><h2 class="${styles.h2}">${esc(`${route.name}: ${route.ages.toLowerCase()}`)}</h2>
+<span class="${styles.how} ${styles.noPrint}">${esc(route.how)}</span></summary>
 <ol class="${styles.steps}">${route.steps.map(stepHtml).join("")}</ol>
 ${key}
 </details>`;
@@ -207,7 +209,7 @@ export function PaperSession({
           <div dangerouslySetInnerHTML={{ __html: routes.map(routeHtml).join("") }} />
 
           {review && (
-            <details id="mixed-review" className={styles.block}>
+            <details id="mixed-review" className={styles.block} open>
               <summary className={styles.summary}><h2 className={styles.h2}>{review.title}</h2></summary>
               <PaperChoices title={review.title} steps={review.cases} />
             </details>

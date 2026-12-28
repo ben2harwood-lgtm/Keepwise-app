@@ -29023,7 +29023,7 @@
     },
     {
       "id": "CLM-177",
-      "wording": "Kept in this browser only: which sessions are finished, and the day.",
+      "wording": "Kept in this browser only: which sessions are finished, the day, and the step you reached in an unfinished session.",
       "sources": [
         "components/course/CoursePath.tsx"
       ],
@@ -29031,7 +29031,7 @@
         "/course"
       ],
       "kind": "privacy",
-      "evidence": "Astra advice review round 3 (20 Dec 2026). C12: the optional practice no longer saves a card number. CoursePath and lib/course/progress.ts keep only finished sessions and days.",
+      "evidence": "Astra advice review round 3 (20 Dec 2026). C12: the optional practice no longer saves a card number. CoursePath and lib/course/progress.ts keep only finished sessions and days. 28 Dec 2026 (rehearsal 2, item 10): once a family keeps track, lib/course/progress.ts also keeps the place in one unfinished session (session id, route and step number) and drops it when that session is finished or progress is forgotten.",
       "scope": "Optional family course practice for sessions 2–9, held pending KW152 and wording review.",
       "owner": "Team 8 Content",
       "status": "pending-ben",
@@ -29049,6 +29049,19 @@
           "reviewer": "Claude reviewer Q",
           "author": "Claude writer (course thread)",
           "on": "2026-12-22"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "8-11",
+            "12-14",
+            "15-18",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-28-s.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-28"
         }
       ]
     },
@@ -119460,7 +119473,7 @@
     },
     {
       "id": "CLM-6331",
-      "wording": "This keeps one thing in this browser: that session {session.number} is finished, and the day. No names or answers, and nothing is sent to us. Anyone who uses this browser could see it, and you can forget it on the course page.",
+      "wording": "This keeps in this browser that session {session.number} is finished, and the day. From then on, it also keeps the step you reached in an unfinished session, so you can carry on. No names or answers, and nothing is sent to us. Anyone who uses this browser could see it, and you can forget it on the course page.",
       "sources": [
         "components/course/TrackSession.tsx"
       ],
@@ -119489,6 +119502,19 @@
           "reviewer": "Claude reviewer Q",
           "author": "Claude writer (course thread)",
           "on": "2026-12-22"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "8-11",
+            "12-14",
+            "15-18",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-28-s.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-28"
         }
       ]
     },
@@ -128649,7 +128675,8 @@
         "The young person leads.",
         "The young person works it out first.",
         "don’t save, copy or share it. I ask a grown-up I trust for help without showing them the picture.",
-        "stop, and ask my grown-up what else could go in."
+        "stop, and ask my grown-up what else could go in.",
+        "Carry on where you left off"
       ],
       "audienceReviews": [
         {
@@ -128752,6 +128779,19 @@
             "adults"
           ],
           "review": "docs/reviews/course-fix-y-2026-12-28-q4.md",
+          "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
+          "author": "Claude writer (course thread)",
+          "on": "2026-12-28"
+        },
+        {
+          "area": "course",
+          "audience": [
+            "8-11",
+            "12-14",
+            "15-18",
+            "adults"
+          ],
+          "review": "docs/reviews/course-fix-y-2026-12-28-s.md",
           "reviewer": "Claude Opus 5.5 reviewer Y-A (fresh)",
           "author": "Claude writer (course thread)",
           "on": "2026-12-28"
@@ -152829,6 +152869,22 @@
       "owner": "KW-tools/code-word",
       "status": "pending-ben",
       "withdrawWhen": "Astra's recheck or Ben changes the line, or the print layout changes."
+    },
+    {
+      "id": "CLM-349-601",
+      "wording": "From then on, it also remembers the step you reached in a session you haven&apos;t finished, so you can carry on.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/course/progress.ts: keepCoursePlace writes the place (session id, route id, step number) only when course progress already exists in localStorage, that is after the family pressed \"Mark session finished on this device\"; markSessionDone and withPlace drop it when that session is finished; forgetCourseProgress removes the whole record. Rehearsal 2, item 10 (28 Dec 2026).",
+      "scope": "The privacy notice's family course line: what the course keeps on the device.",
+      "owner": "Team 8 Content",
+      "status": "pending-ben",
+      "withdrawWhen": "Course progress storage changes."
     },
     {
       "id": "CLM-349-501",

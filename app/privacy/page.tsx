@@ -132,7 +132,7 @@ export default async function PrivacyPage() {
               {course && <ul>
                   <li>We don&apos;t ask for your name, school, photos or messages to play a session.</li>
                   <li>When you play a session, your answers stay on the screen. They are gone when you close the page. We don&apos;t save them or send them anywhere.</li>
-                  <li>If you press &quot;Mark session finished on this device&quot;, this device remembers which sessions are done and on what day. Nothing else. &quot;Forget progress on this device&quot; wipes it.</li>
+                  <li>If you press &quot;Mark session finished on this device&quot;, this device remembers which sessions are done and on what day. From then on, it also remembers the step you reached in a session you haven&apos;t finished, so you can carry on. Nothing else. &quot;Forget progress on this device&quot; wipes it.</li>
                   <li>You can leave the certificate blank. If you type names, they stay on this page. We don&apos;t keep them or send them anywhere. Anyone with access to the PDF or printer may see them.</li>
                   <li>Read aloud only uses a voice that is built into your device. If your device doesn&apos;t have one, the button is hidden.</li>
               </ul>}

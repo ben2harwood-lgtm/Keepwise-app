@@ -55,6 +55,13 @@ main.page {
   margin: 0;
 }
 
+/* A route's how-to line, under its heading inside the summary. */
+.summary .how {
+  display: block;
+  margin: var(--kw-space-2) 0 0;
+  font-weight: normal;
+}
+
 details[open] > .summary {
   margin-bottom: var(--kw-space-4);
 }

@@ -5,6 +5,7 @@ import { COURSE_TITLE } from "../../lib/course/sessions";
 import { dayLabel } from "../../lib/course/progress";
 import styles from "./CoursePath.module.css";
 import { printPage } from "../../lib/files/output";
+import { brand } from "../../lib/brand";
 
 /**
  * Wording (Astra round 3): ticks on a device can only show that the family marked the sessions finished, so that is
@@ -22,7 +23,7 @@ export function Certificate({ day }: { day: string }) {
         Your family certificate
       </h2>
       <div className={styles.certificate}>
-        <p className={styles.certKicker}>Keepwise · {COURSE_TITLE}</p>
+        <p className={styles.certKicker}>{brand.name} · {COURSE_TITLE}</p>
         <p className={styles.certText}>{certificateText(day)}</p>
       </div>
       <div className={styles.screenOnly}>
