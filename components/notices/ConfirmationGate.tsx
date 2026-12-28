@@ -1,4 +1,5 @@
 import React from "react";
+import { claimSignedOff } from "../../lib/trust/claims";
 import type { WaitingConfirmation } from "../../lib/notices/waiting";
 
 /**
@@ -24,7 +25,10 @@ export function ConfirmationGate({ waiting }: { waiting: WaitingConfirmation }) 
           </form>
           {/* Pressed only once the file is there: a download can break off, and the membership must not open without the copy. */}
           <form method="post" action="/api/notices/confirmation" data-kw-web-only>
-            <input type="hidden" name="invoice" value={waiting.invoice} /><input type="hidden" name="saved" value="yes" />
+            <input type="hidden" name="invoice" value={waiting.invoice} />
+            {/* The buyer's own word that the file arrived. The server also needs a download it sent (lib/notices/waiting.ts). */}
+            {claimSignedOff("CLM-400-194") ? <p><label><input type="checkbox" name="saved" value="yes" required />{" "}The confirmation file has downloaded and I can open it.</label></p>
+              : <input type="hidden" name="saved" value="yes" />}
             <p>Once it has downloaded, <button className="button button-secondary" type="submit">open your library</button></p>
           </form>
           <article aria-label="Your purchase confirmation" style={{ whiteSpace: "pre-wrap" }}>

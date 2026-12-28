@@ -80,7 +80,7 @@ export async function POST(request: Request): Promise<Response> {
     if (completed === null && action === "cancel") return back("cancelled");
     if (completed !== true) return back("held");
     if (action === "refund" && form.get("invoice") === sub.upgradeInvoice) return back("plus-refund", sub.upgradeInvoice);
-    return back(action === "cancel" ? "cancelled" : action === "refund" ? "refunded" : "ended");
+    return action === "refund" ? back("refunded", form.get("invoice")) : back(action === "cancel" ? "cancelled" : "ended");
   } catch (error) {
     // The same button pressed twice at once: the first press holds the claim. The account page checks Stripe either way.
     if (action === "cancel" && error instanceof Error && error.message === "renewal_claim_unavailable") return back("cancelled");

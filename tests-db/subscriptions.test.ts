@@ -656,8 +656,68 @@ describe("requested erasure (migration 32)", () => {
     expect(await held()).toBe("re_full 9900");
   });
 
+  it("counts each failed refund of one payment, up to the whole of it, and settles them together", async () => {
+    const payment = id("pi"); const re = [id("re"), id("re"), id("re"), id("re")];
+    const hold = (refund: string | null, amount: number) => rows("select kws_hold_refund($1,$2,$3,false,9900)", [payment, refund, amount]);
+    const owed = async () => (await rows<{ owes: string }>("select concat_ws(' ', amount_pence, owed) as owes from kws_refund_holds where payment_id=$1 and closed_at is null", [payment]))[0]?.owes;
+    const failed = async () => (await rows("select amount_pence, settled_at is not null as settled from kws_failed_refunds where payment_id=$1 order by amount_pence", [payment])).map((r) => `${r.amount_pence} ${r.settled}`);
+    await hold(re[0], 1000); await hold(re[1], 1500); await hold(re[1], 1500);
+    expect(await owed()).toBe("2500 f"); // The second is no longer lost behind the first.
+    await rows("select kws_owe_refund($1,9900)", [payment]);
+    expect(await owed()).toBe("9900 t");
+    await hold(re[2], 9900); await hold(re[3], 9900);
+    expect(await owed()).toBe("9900 f"); // Two tries at the same money are never more than the payment.
+    await rows("select kws_close_refund($1,'case-1')", [payment]);
+    expect(await owed()).toBeUndefined();
+    expect(await failed()).toEqual(["1000 true", "1500 true", "9900 true", "9900 true"]);
+    await hold(re[0], 1000);
+    expect(await owed()).toBeUndefined(); // The first message again.
+    const later = id("pi"); await rows("select kws_owe_refund($1,1100)", [later]); await rows("select kws_release_refund($1)", [later]);
+    expect(await rows("select 1 from kws_refund_holds where payment_id=$1", [later])).toHaveLength(0);
+  });
+
+  it("records a payment and the refund Stripe had already made in one step, and never one without the other", async () => {
+    const m = await member("active");
+    const [{ provider }] = await rows<{ provider: string }>("select provider_subscription as provider from billing_subscriptions where id=$1", [m.sub]);
+    const invoice = id("in"); const paymentId = id("pi"); const event = id("evt");
+    const paid = { version: 1, id: event, kind: "invoice_paid", subscription: provider, invoice, paymentId, amountPence: 9900, currency: "GBP",
+      renewal: true, paidAt: ago(2), periodEnd: ago(-300), occurredAt: ago(1) };
+    const refund = { version: 1, id: `${event}_refunded`, kind: "invoice_refunded", subscription: provider, invoice, paymentId, occurredAt: ago(1) };
+    const both = (r: object) => rows("select kws_apply_refunded_payment($1,$2,$3)", [paid, r, "e".repeat(64)]);
+    const seen = () => rows("select refunded from billing_payments where invoice_id=$1", [invoice]);
+    await expect(both({ ...refund, paymentId: id("pi") })).rejects.toThrow(/payment_unknown/);
+    await expect(both({ ...refund, invoice: id("in") })).rejects.toThrow(/event_binding/);
+    expect(await seen()).toEqual([]);
+    await both(refund); await both(refund);
+    expect(await seen()).toEqual([{ refunded: true }]);
+  });
+
+  it("dates a letter's cancellation by the period it was written in, and asks support when that can't be told", async () => {
+    const letter = async (sent: number, paid: [number, number][], ends: number, renewals: number[] = []) => {
+      const m = await member("active");
+      await rows("delete from billing_payments where subscription_id=$1", [m.sub]);
+      await rows("update billing_subscriptions set access_starts=$2, current_period_end=$3 where id=$1", [m.sub, ago(1130), ago(ends)]);
+      for (const [i, [at, until]] of paid.entries()) await rows(`insert into billing_payments(invoice_id,subscription_id,payment_id,amount_pence,currency,renewal,paid_at,period_end)
+        values ($1,$2,$3,1100,'GBP',$4,$5,$6)`, [id("in"), m.sub, id("pi"), i > 0, ago(at), ago(until)]);
+      await rows("delete from notice_renewals where subscription_id=$1", [m.sub]);
+      for (const at of renewals) await rows("insert into notice_renewals(subscription_id,renewed_at) values ($1,$2)", [m.sub, ago(at)]);
+      await rows("select kwn_request_cancellation($1,$2,'cancel','post',$3,null,'case-1',true)", [m.user, m.sub, ago(sent)]);
+      const [row] = await rows<{ days: number; check_end: boolean }>("select round(extract(epoch from now()-ends_at)/86400)::int as days, check_end from notice_acknowledgements where subscription_id=$1", [m.sub]);
+      await rows("delete from notice_acknowledgements where subscription_id=$1", [m.sub]);
+      return `${row.days} ${row.check_end}`;
+    };
+    // Written 764 days ago, after the renewal of day 765 began and before it was paid on day 763. Read after the renewal of day 400.
+    expect(await letter(764, [[1130, 765], [763, 400], [399, 35]], 35)).toBe("400 true");
+    // The same with that payment never recorded: only the renewal itself says when the period ended.
+    expect(await letter(764, [[1130, 765], [399, 35]], 35, [765, 400])).toBe("400 true");
+    // No record of the renewal between, so the date is a guess and support is told.
+    expect(await letter(764, [[1130, 765]], 35)).toBe("35 true");
+    // Written in the current period: nothing to check.
+    expect(await letter(200, [[1130, 765], [763, 400], [399, 35]], 35)).toBe("35 false");
+  });
+
   it("keeps failed refunds to the service role alone", async () => {
-    for (const fn of ["kws_hold_refund(text,text,integer,boolean)", "kws_release_refund(text)", "kws_close_refund(text,text)"]) {
+    for (const fn of ["kws_hold_refund(text,text,integer,boolean,integer)", "kws_owe_refund(text,integer)", "kws_apply_refunded_payment(jsonb,jsonb,text)", "kws_release_refund(text)", "kws_close_refund(text,text)"]) {
       expect(await rows(`select has_function_privilege('anon',$1,'execute') as anon,
         has_function_privilege('authenticated',$1,'execute') as signed_in, has_function_privilege('service_role',$1,'execute') as service`, [fn]))
         .toEqual([{ anon: false, signed_in: false, service: true }]);
@@ -665,6 +725,9 @@ describe("requested erasure (migration 32)", () => {
     expect(await rows(`select has_table_privilege('anon','kws_refund_holds','select') as anon,
       has_table_privilege('authenticated','kws_refund_holds','select') as signed_in,
       has_table_privilege('service_role','kws_refund_holds','update') as edit`)).toEqual([{ anon: false, signed_in: false, edit: false }]);
+    expect(await rows(`select has_table_privilege('anon','kws_failed_refunds','select') as anon, has_table_privilege('authenticated','kws_failed_refunds','select') as signed_in,
+      has_table_privilege('service_role','kws_failed_refunds','insert') as edit`))
+      .toEqual([{ anon: false, signed_in: false, edit: false }]);
   });
 
   it("holds a queued erasure through a pending refund and removes only matching contact data", async () => {

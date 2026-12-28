@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { HOLDING_COPY, holdingHtml } from "../lib/holding";
+import { HOLDING_COPY, holdingHtml, holdingOn } from "../lib/holding";
 import { middleware } from "../middleware";
 import { cookiesOf } from "./helpers/sign-in-cookies";
 const HERE = cookiesOf("adult");
@@ -57,6 +57,14 @@ describe("the quiet opening", () => {
     expect(await kind(await bare())).toBe("site");
     vi.stubEnv("APP_URL", "https://keepwise.uk");
     expect(await kind(await bare())).toBe("holding");
+  });
+  it.each(["https://keepwise.uk", "https://www.keepwise.uk"])("treats %s as the real site when the holding setting is missing or sales are early", async address => {
+    expect(holdingOn(new URL(address).host)).toBe(true);
+    for (const value of ["", "off"]) {
+      vi.stubEnv("KEEPWISE_HOLDING", value); vi.stubEnv("KEEPWISE_RELEASE", "r1"); vi.stubEnv("APP_URL", address);
+      expect(holdingOn(new URL(address).host), value).toBe(true);
+      expect(holdingOn(null), value).toBe(true);
+    }
   });
   it("keeps the real address closed while the sales release can't sell yet", async () => {
     vi.stubEnv("KEEPWISE_HOLDING", "off"); vi.stubEnv("APP_URL", "https://keepwise.uk"); vi.stubEnv("KEEPWISE_RELEASE", "r1");

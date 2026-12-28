@@ -64,6 +64,9 @@ function previewUnlocked(): boolean {
 export function hasLibraryAccess(user: AccessUser | null | undefined): boolean {
   if (previewUnlocked()) return true;
   if (!user) return false;
+  // A gift, a subscription and household cover always run between two dates. Only an older one-off purchase may have none.
+  const dated = [user.accessStartsAt, user.accessEndsAt].every(at => typeof at === "string" && Number.isFinite(Date.parse(at)));
+  if ((user.viaGift || user.hasSubscriptionWindow || user.viaHousehold) && !dated) return false;
   return (user.hasPaidPurchase || user.viaHousehold === true || user.viaGift === true) && accessStarted(user) && accessOpen(user.accessEndsAt);
 }
 

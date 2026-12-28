@@ -212,7 +212,7 @@ it("checks R0 middleware and real signed-out, free and entitled hub and househol
     await expect(Household()).rejects.toThrow(/NEXT_REDIRECT/);
   }
   for (const access of ["hasPaidPurchase","viaGift","viaHousehold"]) {
-    session.mockResolvedValue({status:"authenticated",user:{[access]:true}});
+    session.mockResolvedValue({status:"authenticated",user:{[access]:true,accessStartsAt:new Date(Date.now()-86400000).toISOString(),accessEndsAt:new Date(Date.now()+90*86400000).toISOString()}});
     const result = await Hub({});
     const home = await result.type(result.props);
     const html = renderToStaticMarkup(home);

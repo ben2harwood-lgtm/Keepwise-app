@@ -2,7 +2,7 @@ import { sameOriginPost, readAuthForm, AUTH_HEADERS, appOrigin } from "../../../
 import { PAY_FRESH_SECONDS, recentlyProved } from "../../../../lib/auth/renewal";
 import { getAdultSession } from "../../../../lib/auth/session";
 import { isOfferedPlan, plans } from "../../../../lib/pricing";
-import { checkoutPath, isCheckoutTier, prepareCheckout, databaseCheckoutIo, START_NOW_FIELD, START_NOW_VERSIONS, startNowWording, checkoutOpenNow } from "../../../../lib/checkout";
+import { checkoutPath, isCheckoutTier, prepareCheckout, databaseCheckoutIo, BUYER_FIELD, buyerTag, START_NOW_FIELD, START_NOW_VERSIONS, startNowWording, checkoutOpenNow } from "../../../../lib/checkout";
 import { getDb } from "../../../../lib/db";
 import { canSell } from "../../../../lib/legal";
 import { paymentsAvailable, requestHost } from "../../../../lib/billing/available";
@@ -21,8 +21,8 @@ export async function POST(request: Request): Promise<Response> {
     const interval = form.get("interval");
     if (!isCheckoutTier(tier) || !isOfferedPlan(plan) || form.getAll("plan").length > 1 || (tier !== "system" && form.has("plan")) ||
         form.getAll("interval").length > 1 || (interval !== null && (!form.has("plan") || interval !== plans[plan].interval)) ||
-        [...form.keys()].some(k => k !== "tier" && k !== "plan" && k !== "interval" && k !== START_NOW_FIELD) || form.getAll("tier").length !== 1 ||
-        form.getAll(START_NOW_FIELD).length > 1) {
+        [...form.keys()].some(k => k !== "tier" && k !== "plan" && k !== "interval" && k !== START_NOW_FIELD && k !== BUYER_FIELD) || form.getAll("tier").length !== 1 ||
+        form.getAll(START_NOW_FIELD).length > 1 || form.getAll(BUYER_FIELD).length > 1) {
       return new Response("Invalid checkout", { status: 400, headers: AUTH_HEADERS });
     }
     const path = checkoutPath(tier, plan);
@@ -36,6 +36,8 @@ export async function POST(request: Request): Promise<Response> {
     const config = paymentsAvailable(requestHost(request)); const priceId = stripePriceId(tier, plan); const origin = appOrigin();
     const db = config && priceId && origin ? getDb() : null;
     if (!config || !priceId || !origin || !db) return refused(back);
+    // The page was made for one adult. If someone else has signed in since, they have to see their own page first.
+    if (form.get(BUYER_FIELD) !== buyerTag(tier, session.user)) return refused(back);
     // The buyer's express request to start inside the cancellation period (CCR 2013 reg 36): no tick, no checkout.
     // The box posts the version of the words it showed; words from before a change send the buyer back to read the new
     // ones, and the last minutes before the contract rules change refuse (lib/checkout.ts checkoutOpenNow).

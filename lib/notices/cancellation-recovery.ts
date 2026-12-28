@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { stripeConfig } from "../billing/fulfilment";
-import { refundPayment } from "../billing/subscription-events";
+import { refundPayment, settleOwedRefunds } from "../billing/subscription-events";
 import { memberSubscription } from "../billing/membership-account";
 import { addDays, endOfUkDay, ukDate } from "../billing/uk-days.mjs";
 import { ackDeadline } from "./ack-deadline";
@@ -89,11 +89,12 @@ async function recoverGifts(db: SupabaseClient, budget: RequestBudget, now: Date
   return { outstanding: data.length, alerts };
 }
 
-/** Refunds the card would not take back. Told on every run until someone closes each one (docs/launch/SUBSCRIPTIONS.md). */
-async function heldRefunds(db: SupabaseClient): Promise<string[]> {
-  const { data, error } = await db.from("kws_refund_holds").select("payment_id").is("closed_at", null);
-  if (error || !Array.isArray(data)) return ["failed refunds: the list could not be read, check kws_refund_holds"];
-  return data.length ? [`failed refunds: ${data.length} to return by hand, check kws_refund_holds and "A refund that failed" in docs/launch/SUBSCRIPTIONS.md`] : [];
+/** Finishes the refunds we owe, then says how many need a person. Told on every run until each is closed (docs/launch/SUBSCRIPTIONS.md). */
+async function heldRefunds(db: SupabaseClient, budget: RequestBudget, now: Date, dryRun: boolean): Promise<string[]> {
+  let left: number;
+  try { left = await settleOwedRefunds(db, stripeConfig(), now, budget.fetch(), dryRun, () => budget.room(GIFT_CALLS + 2)); }
+  catch { return ["failed refunds: the list could not be read, check kws_refund_holds"]; }
+  return left ? [`failed refunds: ${left} to return by hand, check kws_refund_holds and "A refund that failed" in docs/launch/SUBSCRIPTIONS.md`] : [];
 }
 
 /** Only opaque request keys go to support. Repeated identical alerts share a key for six hours. */
@@ -138,7 +139,7 @@ export async function recoverCancellations(client: SupabaseClient, sender: Email
     if (issue) alerts.push(issue);
   }
   const gifts = await recoverGifts(db, budget, now, dryRun);
-  alerts.push(...gifts.alerts, ...await heldRefunds(db));
+  alerts.push(...gifts.alerts, ...await heldRefunds(db, budget, now, dryRun));
   let alerted: boolean | undefined;
   if (!dryRun && alerts.length) {
     console.error("cancellation_needs_support", { count: alerts.length });

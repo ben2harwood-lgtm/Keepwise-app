@@ -18,6 +18,7 @@ import { gbpPence, expectedPence, offer } from "../../lib/pricing";
 import { paymentRefund } from "../../lib/billing/membership-account";
 import { deliveryEvent, verifyEvent } from "../../lib/notices/events";
 import { createHmac } from "node:crypto";
+import * as trust from "../../lib/trust/claims";
 import * as database from "../../lib/db";
 import * as provider from "../../lib/notices/provider";
 import { POST as runScheduledNotices } from "../../app/api/ops/notices/route";
@@ -1043,5 +1044,12 @@ describe("confirmation before the membership opens", () => {
     expect(html).toContain('value="in_madeupw"');
     expect(html).toContain("I hereby give notice that I cancel my contract");
     expect(html).toContain("We are also emailing it to you");
+    // The buyer's own tick replaces the hidden answer once its words are approved.
+    expect(html).toContain('<input type="hidden" name="saved" value="yes"/>');
+    const signed = vi.spyOn(trust, "claimSignedOff").mockReturnValue(true);
+    const ticked = renderToStaticMarkup(ConfirmationGate({ waiting: w }));
+    signed.mockRestore();
+    expect(ticked.match(/name="saved"/g)).toHaveLength(1);
+    expect(ticked).toMatch(/<input(?=[^>]*type="checkbox")(?=[^>]*required)[^>]*name="saved"/);
   });
 });

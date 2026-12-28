@@ -7,7 +7,7 @@ vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
 vi.mock("../lib/auth/session", () => ({
   getAdultSession: async () => ({ status: "authenticated", user: { id: "adult" } }),
 }));
-vi.mock("../lib/db", () => ({ getDb: () => null }));
+vi.mock("../lib/db", async () => { const { emptyDb } = await import("./helpers/empty-db"); return { getDb: () => emptyDb() }; });
 
 beforeEach(() => {
   configureTestSales();

@@ -37,12 +37,12 @@ const LIVE = ["active", "trialing", "past_due"];
 type SubscriptionDetails = Omit<MemberSubscription, "payments">;
 
 /** The adult's latest subscription. */
-async function subscriptionDetails(db: SupabaseClient, adult: Pick<AccessUser, "id">, subscriptionId?: string): Promise<SubscriptionDetails | null> {
+async function subscriptionDetails(db: SupabaseClient, adult: Pick<AccessUser, "id">, which?: string | { intent: string }): Promise<SubscriptionDetails | null> {
   const subs = await db.from("billing_subscriptions")
     .select("id,user_id,intent_id,provider_subscription,plan,checkout_plan,upgrade_invoice,upgrade_request_id,status,cancel_at_period_end,access_starts,current_period_end,ended_at,created_at")
     .eq("user_id", adult.id);
   if (subs.error || !Array.isArray(subs.data)) throw new Error("membership_unavailable");
-  const rows = subs.data.filter((row) => row.user_id === adult.id && (!subscriptionId || row.id === subscriptionId))
+  const rows = subs.data.filter((row) => row.user_id === adult.id && (!which || (typeof which === "string" ? row.id === which : row.intent_id === which.intent)))
     .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
   const row = rows[0];
   if (!row) return null;
@@ -61,9 +61,9 @@ export async function hasSubscription(db: SupabaseClient, adult: Pick<AccessUser
   return await subscriptionDetails(db, adult) !== null;
 }
 
-/** The adult's latest subscription with its payments, newest first; null when there is none. Read errors throw. */
-export async function memberSubscription(db: SupabaseClient, adult: Pick<AccessUser, "id">, subscriptionId?: string): Promise<MemberSubscription | null> {
-  const sub = await subscriptionDetails(db, adult, subscriptionId);
+/** The adult's latest subscription, or the one named (by its id or the purchase that began it), with its payments, newest first. Null when there is none. Read errors throw. */
+export async function memberSubscription(db: SupabaseClient, adult: Pick<AccessUser, "id">, which?: string | { intent: string }): Promise<MemberSubscription | null> {
+  const sub = await subscriptionDetails(db, adult, which);
   if (!sub) return null;
   const pays = await db.from("kwn_payment_dates")
     .select("subscription_id,invoice_id,payment_id,amount_pence,renewal,paid_at,period_end,refunded,cancel_info_at,payment_plan,contract_made,renewed_at,dispatched_at,info_duty_met,info_corrected_at").eq("subscription_id", sub.id);
@@ -232,9 +232,10 @@ export async function setRenewal(config: StripeConfig, sub: MemberSubscription, 
  * What Stripe already holds for the request the adult has just made. Our own record follows by webhook, usually a
  * few seconds behind the redirect, and an adult who has just cancelled must not be told nothing happened. The
  * redirect only says what to check: nothing changes unless Stripe's record agrees. For display only.
+ * A refund is checked for the one payment the redirect names, never for whichever was refunded.
  */
 export async function settledAtStripe(config: StripeConfig, sub: MemberSubscription, result: string | undefined,
-  fetcher: typeof fetch = fetch): Promise<MemberSubscription> {
+  fetcher: typeof fetch = fetch, invoice?: string): Promise<MemberSubscription> {
   if (sub.endedAt || !LIVE.includes(sub.status)) return sub;
   if (result === "cancelled" || result === "resumed") {
     // Always ask. A cancel and an undo pressed together can leave our record behind Stripe either way.
@@ -242,11 +243,11 @@ export async function settledAtStripe(config: StripeConfig, sub: MemberSubscript
     return LIVE.includes(String(provider.status)) && provider.ended_at === null && typeof provider.cancel_at_period_end === "boolean"
       ? { ...sub, cancelAtPeriodEnd: provider.cancel_at_period_end } : sub;
   }
-  if (result !== "refunded" || sub.payments.some((p) => p.refunded)) return sub;
-  const provider = await liveSubscription(config, sub, fetcher);
-  const payment = sub.payments.find((p) => endedFor(provider, `kws-refund:${p.paymentId}`));
+  const payment = sub.payments.find((p) => p.invoice === invoice);
   // A Plus refund can leave Family running, so only the verified webhook settles that one.
-  if (!payment || payment.invoice === sub.upgradeInvoice) return sub;
+  if (result !== "refunded" || !payment || payment.refunded || payment.invoice === sub.upgradeInvoice) return sub;
+  const provider = await liveSubscription(config, sub, fetcher);
+  if (!endedFor(provider, `kws-refund:${payment.paymentId}`)) return sub;
   const query = new URLSearchParams({ payment_intent: payment.paymentId, limit: "100" });
   const returned = list(await stripeRequest(config, `/v1/refunds?${query}`, undefined, undefined, fetcher))
     .filter((r) => r.object === "refund" && r.payment_intent === payment.paymentId && r.status === "succeeded" && r.currency === "gbp")

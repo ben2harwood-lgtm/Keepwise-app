@@ -18,6 +18,8 @@ import { lintText } from "../lib/content-lint.mjs";
 
 // These pages are imported before any company setting is stubbed, so the notice's own company name is still blank.
 const registration = vi.hoisted(() => ({ icoRef: undefined as string | undefined, legalName: "TO BE CONFIRMED", icoFrom: "2026-01-01", icoUntil: "2099-12-31" }));
+// Pages read an empty database here: no earlier checkout is open.
+vi.mock("../lib/db", async () => { const { emptyDb } = await import("./helpers/empty-db"); return { getDb: () => emptyDb() }; });
 vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
 vi.mock("../lib/company", () => ({ company: registration }));
 vi.mock("../lib/access", async original => ({
