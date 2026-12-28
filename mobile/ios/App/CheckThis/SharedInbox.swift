@@ -20,6 +20,84 @@ enum ShareStore {
     }
 }
 
+/// Q02 J01-12: elapsed time for share deadlines, so moving the phone's clock can't revive an old share. The clock
+/// runs from boot and keeps counting while the phone sleeps (CLOCK_MONOTONIC on iOS), and a stamp is only compared
+/// with one from the same boot (kern.bootsessionuuid). From another boot, or unreadable: no age, so not fresh.
+enum ShareClock {
+    static func now() -> Date { Date(timeIntervalSinceReferenceDate: seconds()) }
+
+    static func seconds() -> Double { Double(clock_gettime_nsec_np(CLOCK_MONOTONIC)) / 1_000_000_000 }
+
+    static let boot: String? = {
+        var size = 0
+        guard sysctlbyname("kern.bootsessionuuid", nil, &size, nil, 0) == 0, size > 1 else { return nil }
+        var bytes = [CChar](repeating: 0, count: size)
+        guard sysctlbyname("kern.bootsessionuuid", &bytes, &size, nil, 0) == 0 else { return nil }
+        let id = String(cString: bytes)
+        return id.isEmpty ? nil : id
+    }()
+
+    /// Seconds since a stamp taken by stamp(); nil if it is from another boot, unreadable or in the future.
+    static func elapsed(boot stampBoot: String?, at: Double?) -> TimeInterval? {
+        guard let boot, let stampBoot, stampBoot == boot, let at else { return nil }
+        let elapsed = seconds() - at
+        return elapsed >= 0 ? elapsed : nil
+    }
+}
+
+/// Q02 J01-9: one request at a time across the app and the extension. A file lock (flock) in the app group is held
+/// around starting a request (clearing what an earlier one left, then recording the new owner) and around checking
+/// ownership and saving a result, so a slower, older extension can never overwrite or discard a newer request's
+/// result. Held only for a few file operations, never across a wait. Re-entrant within one process. No lock (the
+/// folder or file can't be opened): nil, and the caller treats that as a failure.
+enum ShareLock {
+    private static let local = NSRecursiveLock()
+    private static var depth = 0
+    private static var fd: Int32 = -1
+
+    static func run<T>(_ body: () -> T) -> T? {
+        local.lock()
+        defer { local.unlock() }
+        if depth == 0 {
+            guard let url = ShareStore.directory?.appendingPathComponent("share.lock") else { return nil }
+            let opened = open(url.path, O_RDWR | O_CREAT | O_CLOEXEC, 0o600)
+            guard opened >= 0 else { return nil }
+            guard flock(opened, LOCK_EX) == 0 else { close(opened); return nil }
+            fd = opened
+        }
+        depth += 1
+        defer {
+            depth -= 1
+            if depth == 0 {
+                flock(fd, LOCK_UN)
+                close(fd)
+                fd = -1
+            }
+        }
+        return body()
+    }
+}
+
+/// Q02 J01-10: the words of a share. Message text and web links are collected separately from every item, so a
+/// message is never lost because its link came too (or the other way round). Exact repeats go, and so does a link
+/// already written in the message; then the usual length limit applies (SharedInbox.clean when it is saved).
+enum ShareText {
+    static func combine(texts: [String], links: [String]) -> String {
+        var seen = Set<String>()
+        var parts: [String] = []
+        for text in texts {
+            let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+            if !trimmed.isEmpty, seen.insert(trimmed).inserted { parts.append(trimmed) }
+        }
+        for link in links {
+            let trimmed = link.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !trimmed.isEmpty, !parts.contains(where: { $0.contains(trimmed) }), seen.insert(trimmed).inserted else { continue }
+            parts.append(trimmed)
+        }
+        return parts.joined(separator: "\n")
+    }
+}
+
 /// The hand-over point between the share extension and the app. Built into both targets.
 /// One small file in the app group's Caches folder: capped at 4,000 UTF-16 units before it is written,
 /// excluded from backups, readable only while the phone is unlocked, read once, and dropped after
@@ -57,7 +135,9 @@ enum SharedInbox {
     @discardableResult
     static func put(_ text: String, request: String) -> Bool {
         guard let clean = clean(text), var url = fileURL else { return false }
-        let record: [String: Any] = ["text": clean, "cut": isCut(text), "request": request, "at": Date().timeIntervalSince1970]
+        var record: [String: Any] = ["text": clean, "cut": isCut(text), "request": request, "at": Date().timeIntervalSince1970,
+                                     "elapsedAt": ShareClock.seconds()]
+        if let boot = ShareClock.boot { record["boot"] = boot }
         guard let data = try? JSONSerialization.data(withJSONObject: record) else { return false }
         SharedImageInbox.discard()
         do {
@@ -85,7 +165,10 @@ enum SharedInbox {
               let record = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               let text = record["text"] as? String,
               let at = record["at"] as? Double,
-              Date().timeIntervalSince1970 - at <= maxAge,
+              // J01-12: never dated in the future, and fresh by elapsed time, not by the phone's clock.
+              Date().timeIntervalSince1970 >= at,
+              let elapsed = ShareClock.elapsed(boot: record["boot"] as? String, at: record["elapsedAt"] as? Double),
+              elapsed <= maxAge,
               let request = record["request"] as? String,
               let clean = clean(text) else { return nil }
         return (clean, (record["cut"] as? Bool) ?? false, request)
@@ -112,7 +195,9 @@ enum SharedInbox {
     static func isFresh(_ url: URL) -> Bool {
         guard let attrs = try? FileManager.default.attributesOfItem(atPath: url.path),
               let modified = attrs[.modificationDate] as? Date else { return false }
-        return Date().timeIntervalSince(modified) <= maxAge
+        // J01-12: a file dated in the future (the clock was moved back) is never fresh.
+        let age = Date().timeIntervalSince(modified)
+        return age >= 0 && age <= maxAge
     }
 
     static func dropIfStale(_ url: URL) {
@@ -139,43 +224,61 @@ enum ShareRequest {
     /// Split View can leave the app polling throughout a failed share. Change the owner in place first:
     /// an existing file can still be truncated when the directory forbids both atomic replacement and
     /// removal of the request marker. An incomplete owner or a mismatch authorises neither request.
+    /// J01-9: under the share lock, so it clears what an earlier request left and takes ownership in one step.
     @discardableResult
     static func begin() -> String {
         let id = UUID().uuidString
-        guard var url = fileURL, let owner = ownerURL else { return id }
-        do {
-            try Data(id.utf8).write(to: owner)
-            guard let data = "\(id)\n\(Date().timeIntervalSince1970)".data(using: .utf8) else { throw CocoaError(.fileWriteUnknown) }
-            try data.write(to: url, options: [.atomic])
-            var values = URLResourceValues()
-            values.isExcludedFromBackup = true
-            try? url.setResourceValues(values)
-        } catch {
-            try? FileManager.default.removeItem(at: url)
+        ShareLock.run {
+            SharedImageInbox.discard()
+            SharedInbox.discard()
+            guard var url = fileURL, let owner = ownerURL else { return }
+            do {
+                try Data(id.utf8).write(to: owner)
+                // J01-12: when it started, by the phone's clock and by elapsed time since boot.
+                let record = "\(id)\n\(Date().timeIntervalSince1970)\n\(ShareClock.boot ?? "-")\n\(ShareClock.seconds())"
+                guard let data = record.data(using: .utf8) else { throw CocoaError(.fileWriteUnknown) }
+                try data.write(to: url, options: [.atomic])
+                var values = URLResourceValues()
+                values.isExcludedFromBackup = true
+                try? url.setResourceValues(values)
+            } catch {
+                try? FileManager.default.removeItem(at: url)
+            }
         }
         return id
     }
 
-    /// The newest request: its id and when it started (before the extension read anything).
-    static func current() -> (id: String, at: Date)? { read() }
+    /// The newest request: its id, when it started (before the extension read anything) by the phone's clock, and
+    /// how long ago that was by elapsed time (J01-12).
+    static func current() -> (id: String, at: Date, elapsed: TimeInterval)? { ShareLock.run { read() } ?? nil }
 
-    private static func read() -> (id: String, at: Date)? {
-        guard let url = fileURL, let owner = ownerURL else { return nil }
+    /// J01-9: an owner marker that can't be rewritten could never be replaced by a newer request, so it authorises
+    /// nothing: a failed replacement never leaves an older request (and its delivery) current. J01-12: a request
+    /// from another boot, or dated in the future, isn't current either.
+    private static func read() -> (id: String, at: Date, elapsed: TimeInterval)? {
+        guard let url = fileURL, let owner = ownerURL, FileManager.default.isWritableFile(atPath: owner.path) else { return nil }
         do {
             let text = try String(contentsOf: url, encoding: .utf8)
             let parts = text.split(separator: "\n")
-            guard parts.count == 2, let seconds = Double(parts[1]),
+            guard parts.count == 4, let seconds = Double(parts[1]), seconds <= Date().timeIntervalSince1970,
+                  let elapsed = ShareClock.elapsed(boot: String(parts[2]), at: Double(parts[3])),
                   try String(contentsOf: owner, encoding: .utf8) == String(parts[0]) else { return nil }
-            return (String(parts[0]), Date(timeIntervalSince1970: seconds))
+            return (String(parts[0]), Date(timeIntervalSince1970: seconds), elapsed)
         } catch {
             return nil
         }
     }
 
-    static func isCurrent(_ id: String) -> Bool { read()?.id == id }
+    static func isCurrent(_ id: String) -> Bool { current()?.id == id }
 
     /// When the newest request started, if any.
-    static func startedAt() -> Date? { read()?.at }
+    static func startedAt() -> Date? { current()?.at }
+
+    /// J01-9: saves a result only while its request is still the newest, checked and written under the share lock,
+    /// so a newer request can't start in between. False if it isn't the newest, or it couldn't be saved.
+    static func publish(_ request: String, _ save: () -> Bool) -> Bool {
+        ShareLock.run { read()?.id == request && save() } ?? false
+    }
 }
 
 /// A shared screenshot waiting for the app: one JPEG in the app group's Caches folder, shrunk on the phone to a
@@ -279,6 +382,8 @@ enum SharedImageInbox {
         defer { try? FileManager.default.removeItem(at: claimed) }
         guard let attrs = try? FileManager.default.attributesOfItem(atPath: claimed.path),
               let written = attrs[.modificationDate] as? Date,
+              // J01-12: never a picture dated in the future.
+              Date().timeIntervalSince(written) >= 0,
               Date().timeIntervalSince(written) <= maxAge,
               let data = try? Data(contentsOf: claimed),
               let newline = data.firstIndex(of: 0x0A), newline < 200,

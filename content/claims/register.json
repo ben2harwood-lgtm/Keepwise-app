@@ -44089,6 +44089,54 @@
       "owner": "Team 13 Store apps",
       "status": "pending-ben",
       "withdrawWhen": "The wording changes, or the note shows when the phone has a connection."
+    },
+    {
+      "id": "CLM-418-003",
+      "wording": "Check what was shared with KeepWise?",
+      "sources": ["mobile/ios/App/App/KeepWiseBridge.swift"],
+      "surfaces": ["iPhone app, question before a shared message or screenshot is shown"],
+      "kind": "privacy",
+      "evidence": "Store app Q02 J01-8 (checker-enabled release only). When a message or screenshot shared to KeepWise is waiting, the iPhone app keeps it in memory and asks this before showing it; Not now, leaving the app, an account change or a newer share drops it (KeepWiseBridge.swift askBeforeShowing, ShareConfirm). Shown only when ShareConfirm.approved is true and KWCheckerLive is true; until then a waiting share is never shown. See mobile/tests/share-confirm.test.mjs. Real-device checks outstanding.",
+      "scope": "iPhone store app only, when something shared to KeepWise is waiting. Not shown in any build until approved (ShareConfirm.approved in mobile/ios/App/App/KeepWiseBridge.swift) and the checker is switched on.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The checker no longer asks before showing a waiting share, or the question's buttons change."
+    },
+    {
+      "id": "CLM-418-004",
+      "wording": "Check it",
+      "sources": ["mobile/ios/App/App/KeepWiseBridge.swift"],
+      "surfaces": ["iPhone app, question before a shared message or screenshot is shown"],
+      "kind": "privacy",
+      "evidence": "Store app Q02 J01-8 (checker-enabled release only). When a message or screenshot shared to KeepWise is waiting, the iPhone app keeps it in memory and asks this before showing it; Not now, leaving the app, an account change or a newer share drops it (KeepWiseBridge.swift askBeforeShowing, ShareConfirm). Shown only when ShareConfirm.approved is true and KWCheckerLive is true; until then a waiting share is never shown. See mobile/tests/share-confirm.test.mjs. Real-device checks outstanding.",
+      "scope": "iPhone store app only, when something shared to KeepWise is waiting. Not shown in any build until approved (ShareConfirm.approved in mobile/ios/App/App/KeepWiseBridge.swift) and the checker is switched on.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The checker no longer asks before showing a waiting share, or the question's buttons change."
+    },
+    {
+      "id": "CLM-418-005",
+      "wording": "Not now",
+      "sources": ["mobile/ios/App/App/KeepWiseBridge.swift"],
+      "surfaces": ["iPhone app, question before a shared message or screenshot is shown"],
+      "kind": "privacy",
+      "evidence": "Store app Q02 J01-8 (checker-enabled release only). When a message or screenshot shared to KeepWise is waiting, the iPhone app keeps it in memory and asks this before showing it; Not now, leaving the app, an account change or a newer share drops it (KeepWiseBridge.swift askBeforeShowing, ShareConfirm). Shown only when ShareConfirm.approved is true and KWCheckerLive is true; until then a waiting share is never shown. See mobile/tests/share-confirm.test.mjs. Real-device checks outstanding.",
+      "scope": "iPhone store app only, when something shared to KeepWise is waiting. Not shown in any build until approved (ShareConfirm.approved in mobile/ios/App/App/KeepWiseBridge.swift) and the checker is switched on.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The checker no longer asks before showing a waiting share, or the question's buttons change."
+    },
+    {
+      "id": "CLM-418-006",
+      "wording": "KeepWise couldn't check the message you shared, and it wasn't kept. Please share it again.",
+      "sources": ["mobile/www/share-text-handover.js"],
+      "surfaces": ["KeepWise site /library/check, inside the iPhone app"],
+      "kind": "privacy",
+      "evidence": "Store app Q02 J01-8 (checker-enabled release only). Shared text reaches the checker in memory (share-text-handover.js), never in the address; if the checker page isn't ready within 10 seconds, or the app's deadline passes, this note shows and the text is dropped. The script runs only after the family answers the question in CLM-418-003, so only when ShareConfirm.approved is true and KWCheckerLive is true. See mobile/tests/share-confirm.test.mjs. Real-device checks outstanding.",
+      "scope": "iPhone store app only, on the checker page after a shared message couldn't be handed over. Not shown in any build until ShareConfirm.approved and the checker are switched on.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "Shared text is no longer handed over in memory, or a failed hand-over is no longer reported on the page."
     }
   ]
 }

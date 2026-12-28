@@ -199,6 +199,106 @@ extension SharedInboxTests {
     }
 }
 
+/// Q02 J01-9 to J01-12: the share lock, collecting text, and elapsed-time freshness.
+extension SharedInboxTests {
+    func writeText(at: Double, elapsedAt: Double, boot: String?) throws {
+        _ = try XCTUnwrap(ShareStore.directory)
+        var record: [String: Any] = ["text": "hello", "cut": false, "request": "r1", "at": at, "elapsedAt": elapsedAt]
+        if let boot { record["boot"] = boot }
+        try JSONSerialization.data(withJSONObject: record).write(to: dir.appendingPathComponent("share-inbox.json"))
+    }
+
+    func testTheElapsedClockHasABootId() {
+        XCTAssertNotNil(ShareClock.boot)
+        XCTAssertNil(ShareClock.elapsed(boot: "another-boot", at: ShareClock.seconds()))
+        XCTAssertNil(ShareClock.elapsed(boot: ShareClock.boot, at: ShareClock.seconds() + 60))
+        XCTAssertNotNil(ShareClock.elapsed(boot: ShareClock.boot, at: ShareClock.seconds() - 1))
+    }
+
+    /// J01-12: moving the clock back can't revive old text: future-dated, from another boot, or old by elapsed time.
+    func testTextIsFreshOnlyByElapsedTimeAndNeverFromTheFuture() throws {
+        let now = Date().timeIntervalSince1970
+        try writeText(at: now + 3600, elapsedAt: ShareClock.seconds(), boot: ShareClock.boot)
+        XCTAssertNil(SharedInbox.take(), "dated in the future")
+        try writeText(at: now, elapsedAt: ShareClock.seconds() - 11 * 60, boot: ShareClock.boot)
+        XCTAssertNil(SharedInbox.take(), "11 minutes old by elapsed time, though the clock says now")
+        try writeText(at: now, elapsedAt: ShareClock.seconds(), boot: "another-boot")
+        XCTAssertNil(SharedInbox.take(), "from another boot")
+        try writeText(at: now, elapsedAt: ShareClock.seconds(), boot: nil)
+        XCTAssertNil(SharedInbox.take(), "no boot recorded")
+        try writeText(at: now - 5, elapsedAt: ShareClock.seconds() - 5, boot: ShareClock.boot)
+        XCTAssertEqual(SharedInbox.take()?.text, "hello")
+        XCTAssertEqual(files(), [])
+    }
+
+    func testFutureDatedFilesAreNeverFresh() throws {
+        SharedInbox.put("hello", request: "r1")
+        try age("share-inbox.json", by: -3600)
+        SharedInbox.dropIfStale()
+        XCTAssertEqual(files(), [])
+        SharedImageInbox.put(Data([1, 2, 3]), request: "r1")
+        try age("share-image.jpg", by: -3600)
+        guard case .unusable? = SharedImageInbox.take() else { return XCTFail("a picture dated in the future is unusable") }
+    }
+
+    func testARequestFromAnotherBootOrTheFutureIsNotCurrent() throws {
+        let a = ShareRequest.begin()
+        XCTAssertLessThan(try XCTUnwrap(ShareRequest.current()).elapsed, 5)
+        let marker = dir.appendingPathComponent("share-request")
+        try Data("\(a)\n\(Date().timeIntervalSince1970)\nanother-boot\n\(ShareClock.seconds())".utf8).write(to: marker)
+        XCTAssertNil(ShareRequest.current())
+        try Data("\(a)\n\(Date().timeIntervalSince1970 + 3600)\n\(ShareClock.boot ?? "-")\n\(ShareClock.seconds())".utf8).write(to: marker)
+        XCTAssertNil(ShareRequest.current())
+    }
+
+    /// J01-9 (Astra): both changing the owner marker and removing the old request fail. The old pair must not stay
+    /// current, so nothing earlier can be delivered.
+    func testAFailedReplacementNeverLeavesTheOldRequestCurrent() throws {
+        let a = ShareRequest.begin()
+        XCTAssertTrue(ShareRequest.isCurrent(a))
+        let fm = FileManager.default
+        for name in ["share-request", "share-owner"] {
+            try fm.setAttributes([.posixPermissions: 0o444], ofItemAtPath: dir.appendingPathComponent(name).path)
+        }
+        try fm.setAttributes([.posixPermissions: 0o555], ofItemAtPath: dir.path)
+        defer { try? fm.setAttributes([.posixPermissions: 0o700], ofItemAtPath: dir.path) }
+        let b = ShareRequest.begin()
+        XCTAssertFalse(ShareRequest.isCurrent(a))
+        XCTAssertFalse(ShareRequest.isCurrent(b))
+        XCTAssertNil(ShareRequest.current())
+    }
+
+    /// J01-9: an older extension that finishes reading late can't save over a newer request's result, or drop it.
+    func testOnlyTheNewestRequestCanPublish() {
+        let a = ShareRequest.begin()
+        let b = ShareRequest.begin()
+        XCTAssertTrue(ShareRequest.publish(b) { SharedInbox.put("newest", request: b) })
+        XCTAssertFalse(ShareRequest.publish(a) { SharedImageInbox.put(Data([1]), request: a) })
+        XCTAssertNil(SharedImageInbox.take())
+        XCTAssertEqual(SharedInbox.take()?.text, "newest")
+        // Starting a request clears what an earlier one left.
+        XCTAssertTrue(ShareRequest.publish(b) { SharedInbox.put("left over", request: b) })
+        _ = ShareRequest.begin()
+        XCTAssertNil(SharedInbox.take())
+    }
+
+    func testTheLockIsReentrantAndReleased() {
+        XCTAssertEqual(ShareLock.run { ShareLock.run { 1 } ?? 0 }, 1)
+        XCTAssertEqual(ShareLock.run { 2 }, 2)
+    }
+
+    /// J01-10: a message and its link both arrive, once each.
+    func testTextAndLinksAreCollectedSeparatelyThenDeduplicated() {
+        XCTAssertEqual(ShareText.combine(texts: ["Pay £200 today or else"], links: ["https://pay.example/x"]),
+                       "Pay £200 today or else\nhttps://pay.example/x")
+        XCTAssertEqual(ShareText.combine(texts: ["Pay here https://pay.example/x", " Pay here https://pay.example/x "],
+                                         links: ["https://pay.example/x"]),
+                       "Pay here https://pay.example/x")
+        XCTAssertEqual(ShareText.combine(texts: [], links: ["https://a.example", "https://a.example"]), "https://a.example")
+        XCTAssertEqual(ShareText.combine(texts: ["  "], links: []), "")
+    }
+}
+
 /// Both targets compile SharedInbox. Check every shipped bundle for ITMS-91053.
 final class PrivacyManifestTests: XCTestCase {
     func testBothBundlesShipPrivacyManifests() throws {

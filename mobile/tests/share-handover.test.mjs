@@ -131,12 +131,15 @@ test("a new share of any kind stops a picture the page is still waiting for (bot
   assert.equal(swiftString("cancelScript"), CANCEL);
   // Android runs it on every new share; iOS whenever it takes a new share from the extension.
   assert.match(main, /shareGeneration\+\+;[\s\S]{0,450}evaluateJavascript\(ShareImage\.CANCEL_SCRIPT/);
-  // iOS: on a newer share request (even one that failed), and on taking a new picture (usable or not) or text.
-  assert.equal((swift.match(/cancelWaitingHandOver\(webView\)/g) || []).length, 7);
+  // iOS: on a newer share request (even one that failed), and on taking a new picture (usable or not) or text;
+  // Q02 J01-8 adds a share held for the question that is no longer the newest, leaving the app with one held, and
+  // an account change.
+  assert.equal((swift.match(/cancelWaitingHandOver\(webView\)/g) || []).length, 9);
   // Leaving the app (to share anything else) drops a waiting picture, whatever the request marker says.
   assert.match(readFileSync(new URL("../ios/App/App/App.swift", import.meta.url), "utf8"), /if phase == \.background \{ KeepWiseBridgeViewController\.current\?\.appLeft\(\) \}/);
-  assert.match(swift, /if delivery\.isWaiting, ShareRequest\.current\(\)\?\.id != delivery\.request \{ cancelWaitingHandOver\(webView\) \}/);
-  assert.match(swift, /if let started = ShareRequest\.startedAt\(\), started > lastShareRequest \{\s*lastShareRequest = started\s*cancelWaitingHandOver\(webView\)/);
+  assert.match(swift, /let newest = ShareRequest\.current\(\)[\s\S]{0,400}if delivery\.isWaiting, newest\?\.id != delivery\.request \{ cancelWaitingHandOver\(webView\) \}/);
+  // Q02 J01-12: a newer request is told apart by its id, not by the phone's clock.
+  assert.match(swift, /if let id = newest\?\.id, id != lastShareRequest \{\s*lastShareRequest = id\s*cancelWaitingHandOver\(webView\)/);
 
   const p = page({ ready: false });
   p.run(fill("OLD1"));

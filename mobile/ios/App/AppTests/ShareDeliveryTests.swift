@@ -174,14 +174,28 @@ final class CheckerPageTests: XCTestCase {
         XCTAssertNil(CheckerPage.handOverScript(Data([1]), site: "javascript:alert(1)", deadline: deadline))
     }
 
-    func testCheckURLMatchesEncodeURIComponentAndMarksCuts() {
-        XCTAssertEqual(ShareLink.checkURL(site: "https://keepwise.uk", text: " Pay £5 now! ")?.absoluteString,
-                       "https://keepwise.uk/library/check#share=Pay%20%C2%A35%20now!")
-        let long = String(repeating: "a", count: 4001)
-        let url = ShareLink.checkURL(site: "https://keepwise.uk", text: long)?.absoluteString ?? ""
-        XCTAssertTrue(url.hasSuffix("&cut=1"))
-        XCTAssertEqual(url.count, "https://keepwise.uk/library/check#share=".count + 4000 + "&cut=1".count)
-        XCTAssertNil(ShareLink.checkURL(site: "https://keepwise.uk", text: "  \n "))
+    /// The text is a JSON string literal in the script: quotes, line breaks, script tags and placeholder names stay
+    /// text. Cut to 4,000 and marked cut.
+    func testTextHandOverScriptKeepsTheTextInert() throws {
+        let deadline = Date(timeIntervalSince1970: 1_800_000_030)
+        let text = "He said \"pay\"\n</script><script>alert(1)</script> __KW_ID__ \\"
+        let script = try XCTUnwrap(CheckerPage.textHandOverScript(text, cut: false, site: "https://keepwise.uk", deadline: deadline))
+        let encoded = try XCTUnwrap(String(data: JSONSerialization.data(withJSONObject: [text], options: [.withoutEscapingSlashes]), encoding: .utf8))
+        XCTAssertTrue(script.contains("{ text: " + encoded.dropFirst().dropLast() + ", cut: false, id: \""))
+        XCTAssertTrue(script.contains("\"https://keepwise.uk\", 1800000030000,"))
+        XCTAssertTrue(script.contains("kw:share-text"))
+        XCTAssertFalse(script.contains("#share="))
+        let long = try XCTUnwrap(CheckerPage.textHandOverScript(String(repeating: "a", count: 4001), cut: false,
+                                                                site: "https://keepwise.uk", deadline: deadline))
+        XCTAssertTrue(long.contains("cut: true"))
+        XCTAssertFalse(long.contains(String(repeating: "a", count: 4001)))
+        XCTAssertNil(CheckerPage.textHandOverScript("  \n ", cut: false, site: "https://keepwise.uk", deadline: deadline))
+        XCTAssertNil(CheckerPage.textHandOverScript("x", cut: false, site: "javascript:alert(1)", deadline: deadline))
+    }
+
+    /// Q02 J01-8: until its words are approved, the question is never asked, so no waiting share is ever shown.
+    func testTheQuestionStaysOffUntilApproved() {
+        XCTAssertFalse(ShareConfirm.approved)
     }
 
     func testDeletionInApp() {
@@ -385,5 +399,33 @@ final class HouseholdLockTests: XCTestCase {
         XCTAssertEqual(StoreRules.hosts(site: "https://Preview.Example"), ["keepwise.uk", "www.keepwise.uk", "preview.example"])
         // The cookie pick reads the production host (apex keepwise.uk), as the committed Info.plist says.
         XCTAssertEqual(URL(string: Bundle.main.object(forInfoDictionaryKey: "KWSite") as? String ?? "")?.host, "keepwise.uk")
+    }
+}
+
+/// Q02 J01-8: shared text in ShareDelivery.
+extension ShareDeliveryTests {
+    /// Q02 J01-8: shared text goes the same way as a picture, to the checker opened with #share-text, never in the
+    /// address; a page opened for a picture never gets it.
+    func testTextIsDeliveredOnlyToTheCheckerOpenedForText() {
+        let textPage = URL(string: "https://keepwise.uk/library/check#share-text")
+        var d = ShareDelivery()
+        d.wait(.text("Pay now", cut: true), expires: at(30), request: "r1")
+        XCTAssertNil(d.jpeg)
+        XCTAssertEqual(d.pageFinished(url: textPage, site: site, newestRequest: "r1", now: at(1)), .poll)
+        XCTAssertEqual(d.tick(pageReady: true, url: checkerNoHash, site: site, newestRequest: "r1", now: at(2)),
+                       .deliverText("Pay now", cut: true, cutoff: at(11)))
+        XCTAssertFalse(d.isWaiting)
+
+        var other = ShareDelivery()
+        other.wait(.text("Pay now", cut: false), expires: at(30), request: "r1")
+        XCTAssertEqual(other.pageFinished(url: checker, site: site, newestRequest: "r1", now: at(1)), .dropped)
+        var picture = waiting()
+        XCTAssertEqual(picture.pageFinished(url: textPage, site: site, newestRequest: "r1", now: at(1)), .dropped)
+    }
+
+    func testTextWaitsUpToTenMinutesFromItsRequestAndAPictureTwo() {
+        XCTAssertEqual(ShareDelivery.deadline(requestStarted: at(0), now: at(590), maxAge: ShareDelivery.Payload.text("x", cut: false).maxAge), at(600))
+        XCTAssertEqual(ShareDelivery.deadline(requestStarted: at(0), now: at(110), maxAge: ShareDelivery.Payload.image(picture).maxAge), at(120))
+        XCTAssertEqual(ShareDelivery.deadline(requestStarted: at(0), now: at(110)), at(120))
     }
 }
