@@ -54,7 +54,7 @@ async function subscription(user: string, opts: { plan?: Plan; status?: string; 
   return sub.id;
 }
 const dueRenewals = (now = NOW.toISOString()) =>
-  rows<{ user_id: string; kind: string; key: string }>("select * from kwn_due_renewals($1, 30, 7)", [now]);
+  rows<{ user_id: string; kind: string; key: string }>("select * from kwn_due_renewals($1)", [now]);
 const mine = <T extends { user_id: string }>(list: T[], user: string) => list.filter((r) => r.user_id === user);
 /** The time of the claim that holds send $1 now, for steps that aren't about two workers. */
 const OWN_CLAIM = "(select claim from notice_sends where id = $1)";
@@ -76,17 +76,26 @@ async function optedIn() {
 }
 
 describe("kwn_notices", () => {
-  it("yearly renewals: early reminder from 30 days, second from 7 days, none further out, cancelled, ended or past due", async () => {
+  it("yearly renewals: early reminder from 30 days, second from 7 days, none further out, cancelled or ended, and a payment outstanding changes nothing", async () => {
     const early = await adult(); await subscription(early, { renewsInDays: 20 });
     const late = await adult(); await subscription(late, { renewsInDays: 5, status: "active", plan: "family-year" });
     const far = await adult(); await subscription(far, { renewsInDays: 40 });
     const cancelled = await adult(); await subscription(cancelled, { renewsInDays: 5, cancel: true });
     const ended = await adult(); await subscription(ended, { renewsInDays: 5, status: "canceled" });
     const pastDue = await adult(); await subscription(pastDue, { renewsInDays: 5, status: "past_due" });
+    // Neither Stripe's cancellation nor its end has reached us yet, but they have asked to cancel.
+    const asked = await adult(); const askedSub = await subscription(asked, { renewsInDays: 5, status: "active" });
+    const ask = (resumed: string | null) => rows(`insert into notice_acknowledgements(key, user_id, action, ends_at, past_due, subscription_id, channel, notified_at, recorded_at, resumed_at)
+      values ($1, $2, 'cancel', $3, false, $4, 'account', $5, $5, $6)`, [pid("ack"), asked, at(5), askedSub, at(-1), resumed]);
+    await ask(at(-0.5));
+    expect(mine(await dueRenewals(), asked).map((r) => r.kind)).toEqual(["renewal_late"]);
+    await ask(null);
+    const unpaid = await adult(); await subscription(unpaid, { renewsInDays: 5, status: "unpaid" });
     const due = await dueRenewals();
     expect(mine(due, early).map((r) => r.kind)).toEqual(["renewal_early"]);
+    for (const u of [pastDue, unpaid]) expect(mine(due, u).map((r) => r.kind)).toEqual(["renewal_late"]);
     expect(mine(due, late).map((r) => r.kind)).toEqual(["renewal_late"]);
-    for (const u of [far, cancelled, ended, pastDue]) expect(mine(due, u)).toHaveLength(0);
+    for (const u of [far, cancelled, ended, asked]) expect(mine(due, u)).toHaveLength(0);
   });
 
   const claimOf = async (send: string) => (await rows<{ claim: string }>("select claim from notice_sends where id = $1", [send]))[0].claim;
@@ -512,6 +521,19 @@ describe("kwn_notices", () => {
       upgrade_request_id = $4, upgrade_day = '2030-03-15', upgrade_price = 'price_plus', upgrade_due = 19350 where id = $1`,
       [up.sub, family.invoice_id, plus.invoice_id, request.id]);
     expect(await missed("2030-04-11T10:00:00Z", up.sub)).toEqual([]);
+    // One that came two days before was too late for the days we give members. It is recorded with the day it came and how
+    // long the member can cancel for, and a person settles it.
+    const slow = await adult(); const slowSub = await subscription(slow, { renewsInDays: 20 }); await paid(slowSub, at(-345), renews);
+    for (const [kind, when] of [["renewal_early", NOW.toISOString()], ["renewal_late", at(18)]]) await sendAndDeliver(await claim(slow, kind, `${slowSub}:${early.key.split(":")[1]}`, when), when);
+    await rows("update billing_subscriptions set current_period_end = $2 where id = $1", [slowSub, at(385)]);
+    expect(await missed(at(21), slowSub)).toEqual(["renewal_late"]);
+    const slowKey = `${slowSub}:${early.key.split(":")[1]}`;
+    const record = async () => (await rows("select arrived_at, cancel_until::text, asked_at, outcome, case_reference from notice_missed where subscription_id = $1", [slowSub]))[0];
+    expect(await record()).toEqual({ arrived_at: new Date(at(18)), cancel_until: "2032-03-30", asked_at: null, outcome: null, case_reference: null });
+    const settle = (result: string, asked: string | null) => rows("select kwn_settle_missed('renewal_late', $1, $2, 'case-1', $3, $4) as ok", [slowKey, result, asked, at(30)]);
+    await expect(settle("cancelled", null)).rejects.toThrow(/notice_missed_settled/);
+    expect(await settle("cancelled", at(25))).toEqual([{ ok: true }]);
+    expect(await record()).toMatchObject({ asked_at: new Date(at(25)), outcome: "cancelled", case_reference: "case-1" });
     // Monthly: only the sixth payment counts.
     const m = await monthlyFrom("2030-10-01T10:00:00Z"); await m.renewsAt("2031-03-01T10:00:00Z");
     await paid(m.sub, "2030-10-01T10:00:00Z", "2031-02-01T10:00:00Z");
@@ -622,6 +644,61 @@ describe("kwn_notices", () => {
     // Erasing the membership takes its renewals too. An upgrade moves the end while the old period is still running: not a renewal.
     await move("2032-03-20T09:00:00Z", "2031-03-20T09:00:00Z", "active");
     expect((await rows("select 1 from notice_renewals where subscription_id = $1", [sub]))).toHaveLength(2);
+  });
+
+  it("a reminder compares with the renewal before it, paid or not, and never with a first purchase", async () => {
+    type Row = { user_id: string; price_pence: number; previous_renewed_at: Date | null; previous_pence: number | null };
+    const u = await adult(); const sub = await subscription(u, { plan: "family-year", status: "active", renewsInDays: 5 });
+    const last = async () => { const [d] = mine(await rows<Row>("select * from kwn_due_renewals($1)", [NOW.toISOString()]), u); return [d.price_pence, d.previous_renewed_at?.toISOString() ?? null, d.previous_pence]; };
+    const pay = (renewal: boolean, pence: number, paidAt: string, periodEnd: string) => rows(`insert into billing_payments(invoice_id, subscription_id,
+      payment_id, amount_pence, currency, renewal, paid_at, period_end) values ($1,$2,$3,$4,'GBP',$5,$6,$7)`, [pid("in"), sub, pid("pi"), pence, renewal, paidAt, periodEnd]);
+    await pay(false, 7900, at(-1090), at(-725));
+    expect(await last()).toEqual([9900, null, null]);
+    await pay(true, 8900, at(-725), at(-360));
+    expect(await last()).toEqual([9900, at(-725), 8900]);
+    // The year after went unpaid. It was still owed, so it is the one before, with no payment to read the price from.
+    await rows("insert into notice_renewals(subscription_id, renewed_at) values ($1, $2)", [sub, at(-360)]);
+    expect(await last()).toEqual([9900, at(-360), null]);
+  });
+
+  it("puts back renewals nobody paid for where the billing day proves them, and names the gaps it can't", async () => {
+    const paid = (sub: string, renewal: boolean, paidAt: string, periodEnd: string) => rows(`insert into billing_payments(invoice_id, subscription_id,
+      payment_id, amount_pence, currency, renewal, paid_at, period_end) values ($1,$2,$3,1100,'GBP',$4,$5,$6)`, [pid("in"), sub, pid("pi"), renewal, paidAt, periodEnd]);
+    // Paid to 28 February and again from 30 April. March and April were never paid, or recorded.
+    const m = await monthlyFrom("2030-01-31T10:00:00Z"); await m.renewsAt("2030-05-31T10:00:00Z");
+    await paid(m.sub, false, "2030-01-31T10:00:00Z", "2030-02-28T10:00:00Z"); await paid(m.sub, true, "2030-04-30T11:00:00Z", "2030-05-31T10:00:00Z");
+    // A yearly one that fits, and one whose edges don't.
+    const year = await subscription(await adult(), { renewsInDays: 300 }); const odd = await subscription(await adult(), { renewsInDays: 300 });
+    for (const [sub, end] of [[year, "2032-01-04T10:00:00Z"], [odd, "2032-03-09T10:00:00Z"]]) {
+      await paid(sub, false, "2028-01-05T10:00:00Z", "2029-01-04T10:00:00Z");
+      await rows("update billing_subscriptions set current_period_end = $2 where id = $1", [sub, end]);
+    }
+    const ours = (list: { subscription_id: string }[]) => list.filter((g) => [m.sub, year, odd].includes(g.subscription_id));
+    const gap = [{ subscription_id: odd, gap_from: new Date("2029-01-04T10:00:00Z"), gap_to: new Date("2032-03-09T10:00:00Z") }];
+    for (let i = 0; i < 2; i++) expect(ours(await rows("select * from kwn_rebuild_renewals()"))).toEqual(gap);
+    const kept = async (sub: string) => (await rows<{ renewed_at: Date }>("select renewed_at from notice_renewals where subscription_id = $1 order by 1", [sub])).map((r) => r.renewed_at.toISOString().slice(0, 10));
+    expect([await kept(m.sub), await kept(year), await kept(odd)]).toEqual([["2030-03-31", "2030-04-30"], ["2030-01-04", "2031-01-04"], []]);
+    // The later payment now goes with April's renewal, not February's.
+    expect((await rows<{ renewed_at: Date }>("select renewed_at from kwn_payment_dates where subscription_id = $1 and renewal", [m.sub]))[0].renewed_at.toISOString()).toBe("2030-04-30T10:00:00.000Z");
+  });
+
+  it("keeps what a person found about the cancellation information apart from the day it was sent, and the day a membership ended", async () => {
+    const u = await adult(); const sub = await subscription(u, { status: "active", renewsInDays: 300 }); const invoice = pid("in");
+    await rows(`insert into billing_payments(invoice_id, subscription_id, payment_id, amount_pence, currency, renewal, paid_at, period_end)
+      values ($1, $2, $3, 9900, 'GBP', false, '2026-01-10T10:00:00Z', '2027-01-10T10:00:00Z')`, [invoice, sub, pid("pi")]);
+    await rows("update billing_subscriptions set access_starts = '2026-01-10T10:00:00Z', contract_made = '2026-01-10T10:00:00Z' where id = $1", [sub]);
+    const note = (met: boolean, corrected: string | null) => rows("select kwn_note_info_duty($1, $2, $3) as ok", [invoice, met, corrected]);
+    const copy = async () => (await rows("select * from kwn_purchase_copy($1, null)", [u]))[0];
+    expect(await copy()).toMatchObject({ info_duty_met: null, info_corrected_at: null });
+    expect(await note(false, "2026-01-12T10:00:00Z")).toEqual([{ ok: true }]);
+    expect(await copy()).toMatchObject({ info_duty_met: false, info_corrected_at: new Date("2026-01-12T10:00:00Z"), dispatched_at: null });
+    await expect(note(true, "2026-01-12T10:00:00Z")).rejects.toThrow(/invalid/);
+    expect(await note(false, "2026-01-09T10:00:00Z")).toEqual([{ ok: false }]);
+    // Refunded, and Stripe has not told us it ended: the day it was given back, never the end of the period.
+    await rows("update billing_payments set refunded = true, refunded_at = '2026-01-20T10:00:00Z' where invoice_id = $1", [invoice]);
+    expect((await copy()).membership_until).toEqual(new Date("2026-01-20T10:00:00Z"));
+    await rows("update billing_subscriptions set ended_at = '2026-01-18T10:00:00Z', status = 'canceled' where id = $1", [sub]);
+    expect((await copy()).membership_until).toEqual(new Date("2026-01-18T10:00:00Z"));
   });
 
   it("a membership Stripe calls unpaid has still renewed, so its notice is owed", async () => {
@@ -1060,7 +1137,7 @@ describe("kwn_notices", () => {
     await rows(`insert into billing_payments(invoice_id, subscription_id, payment_id, amount_pence, currency, renewal, paid_at, period_end)
       values ($1, $2, $3, 9900, 'GBP', false, '2026-12-11T15:30:00Z', '2027-12-11T15:30:00Z')`, [pid("in"), sub.id, pid("pi")]);
     const dueAt = async (when: string) => mine(await rows<{ user_id: string; kind: string; contract_made: Date }>(
-      "select * from kwn_due_renewals($1, 30, 7)", [when]), u);
+      "select * from kwn_due_renewals($1)", [when]), u);
     // The daily run at 08:00 UK: the reminder goes on the promised UK day, not the day after.
     expect(await dueAt("2027-11-10T23:59:00Z")).toHaveLength(0);
     const early = await dueAt("2027-11-11T08:00:00Z");
@@ -1106,8 +1183,8 @@ describe("kwn_notices", () => {
         const [grant] = await rows<{ ok: boolean }>("select has_table_privilege($1, $2, 'select') as ok", [role, table]);
         expect(grant.ok).toBe(false);
       }
-      for (const sig of ["kwn_dispatch(text,text)", "kws_bind_subscription(uuid,text,text,timestamptz,timestamptz,timestamptz,timestamptz)", "kwn_renewal_support(timestamptz,integer)", "kwn_due_renewals(timestamptz,integer,integer)", "kwn_note_missed(timestamptz,integer)", "kwn_missed_alerted(timestamptz,text[])", "kwn_renewal_number(timestamptz,timestamptz)",
-        "kwn_renewal_key(uuid,timestamptz)", "kwn_monthly_reminder_needed(uuid,timestamptz,integer)", "kwn_due_confirmations(timestamptz)", "kwn_contract_made(uuid)",
+      for (const sig of ["kwn_dispatch(text,text)", "kws_bind_subscription(uuid,text,text,timestamptz,timestamptz,timestamptz,timestamptz)", "kwn_renewal_support(timestamptz,integer)", "kwn_due_renewals(timestamptz)", "kwn_reminder_days(text,timestamptz)", "kwn_monthly_renewal(timestamptz,integer)", "kwn_missed_right_ends(timestamptz)", "kwn_rebuild_renewals()", "kwn_note_info_duty(text,boolean,timestamptz)", "kwn_settle_missed(text,text,text,text,timestamptz,timestamptz)", "kwn_membership_until(uuid,timestamptz)", "kwn_note_missed(timestamptz,integer)", "kwn_missed_alerted(timestamptz,text[])", "kwn_renewal_number(timestamptz,timestamptz)",
+        "kwn_renewal_key(uuid,timestamptz)", "kwn_monthly_reminder_needed(uuid,timestamptz)", "kwn_due_confirmations(timestamptz)", "kwn_contract_made(uuid)",
         "kwn_request_cancellation(uuid,uuid,text,text,timestamptz,text,text,boolean)", "kwn_cancellation_work(timestamptz)",
         "kwn_complete_cancellation(text,timestamptz,boolean)", "kwn_resume(uuid,uuid,uuid)",
         "kwn_claim_renewal(uuid,uuid,text)", "kwn_release_renewal(uuid,uuid)",

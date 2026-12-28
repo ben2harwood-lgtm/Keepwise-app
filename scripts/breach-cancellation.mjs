@@ -1,7 +1,7 @@
 // Ben's offline SCR assessment for one membership. See docs/launch/BREACH_CANCELLATION.md.
 // No provider credentials, network calls or self-service refund gate.
 import { readFileSync, writeFileSync } from "node:fs";
-import { cancelDeadlines, DMCC_SUBSCRIPTIONS_START } from "../lib/billing/subscription.ts";
+import { cancelDeadlines, DMCC_SUBSCRIPTIONS_START, missedReminderRightEnds } from "../lib/billing/subscription.ts";
 import { addDays, ukDate } from "../lib/billing/uk-days.mjs";
 
 class CaseError extends Error {}
@@ -97,14 +97,8 @@ function breachRemedy(breach, input) {
   const { anchor, listed } = breachBasis(breach, input.invoices.slice(1), input);
   const end = instant(input.notifiedAt);
   const relevantDate = anchor ? ukDate(new Date(anchor.liableAt)) : null;
-  // SCR 24: twelve months starting the following UK day. UTC calendar overflow
-  // takes a 29 February start to 1 March in the following non-leap year.
-  let lastDay = null;
-  if (relevantDate) {
-    const start = new Date(addDays(relevantDate, 1));
-    start.setUTCFullYear(start.getUTCFullYear() + 1);
-    lastDay = addDays(start.toISOString().slice(0, 10), -1);
-  }
+  // SCR 24: twelve months starting the following UK day.
+  const lastDay = anchor ? missedReminderRightEnds(new Date(anchor.liableAt)) : null;
   const details = { id, listed, relevantDate, lastDay };
   if (lastDay && ukDate(new Date(end)) > lastDay) return remedy({ ...details, status: "expired" }, []);
   // Cancellation itself does not depend on qualifying for a repayment (SCR 25).
@@ -130,7 +124,8 @@ function coolingRemedies(input) {
     // A correction is a verified compliant notice, not a payment or delivery event.
     const trigger = new Date(renewal ? row.liableAt : input.formedAt);
     const info = row.cooling === "on-time" ? trigger : row.cooling === "missing" ? null : new Date(row.cooling);
-    const { statutory } = cancelDeadlines({ paidAt: trigger, renewal, cancelInfoAt: info });
+    const { statutory } = cancelDeadlines({ paidAt: trigger, renewal, cancelInfoAt: info,
+      infoDutyMet: row.cooling === "on-time", correctedAt: info });
     const open = end < statutory.getTime();
     const rows = input.invoices.filter(item => instant(item.liableAt) >= instant(row.liableAt) && instant(item.liableAt) <= end);
     remedies.push(remedy({ id: "cooling:" + row.invoice, status: open ? "available" : "expired",

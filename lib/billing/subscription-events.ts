@@ -341,7 +341,7 @@ export async function subscriptionRefundProjection(event: Record<string, unknown
     const bound = await boundSubscription(db, subscription);
     if (bound.upgrade_invoice !== invoiceId || !bound.family_invoice || amount !== bound.upgrade_due) throw new Error("upgrade_binding");
     const { data: p, error } = await db.from("kwn_payment_dates")
-      .select("invoice_id,paid_at,period_end,cancel_info_at,renewal,refunded,contract_made,renewed_at,dispatched_at,info_duty_met")
+      .select("invoice_id,paid_at,period_end,cancel_info_at,renewal,refunded,contract_made,renewed_at,dispatched_at,info_duty_met,info_corrected_at")
       .eq("invoice_id", bound.family_invoice).single();
     if (error || !p || p.invoice_id !== bound.family_invoice) throw new Error("upgrade_payment");
     // Use the time the refund succeeded, even if delivery is late. The database rechecks the row under lock.
@@ -349,6 +349,7 @@ export async function subscriptionRefundProjection(event: Record<string, unknown
     const right = refundRight({ paidAt: new Date(p.paid_at), renewal: p.renewal, refunded: p.refunded,
       plan: bound.checkout_plan, contractMade: p.contract_made ? new Date(p.contract_made) : undefined,
       renewedAt: p.renewed_at ? new Date(p.renewed_at) : undefined, infoDutyMet: p.info_duty_met,
+      correctedAt: p.info_corrected_at ? new Date(p.info_corrected_at) : null,
       dispatchedAt: p.dispatched_at == null ? p.dispatched_at : new Date(p.dispatched_at),
       cancelInfoAt: p.cancel_info_at ? new Date(p.cancel_info_at) : null }, at);
     result.family = { invoice: p.invoice_id, cancelInfoAt: p.cancel_info_at, restore: !!right && +at < Date.parse(p.period_end) };

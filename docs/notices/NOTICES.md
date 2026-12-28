@@ -13,7 +13,7 @@ What KeepWise emails, why, and how to switch it on. Code: `lib/notices/**`, rout
 | Gift confirmation | Every gift buyer, straight after payment (`kwn_due_gift_confirmations`; the same retries; only gifts paid for in the mode this site uses, and real ones if billing is off), unless they have said on the gift page that they have the file, or the gift is refunded or used | No | CCR 2013 reg 16. It never carries the code, and changes no lock, refund or release date |
 | Renewal reminder, early | Yearly members, on the first reminder day below (or the next eligible run) | No, while the membership renews | DMCC Act 2024 s259 (extra notice for 12-month contracts) |
 | Renewal reminder, second | Yearly members, on the second reminder day below (or the next eligible run) | No, while the membership renews | DMCC Act 2024 s259 |
-| Renewal reminder, monthly | Monthly members, in the 7 days before a renewal, before the last renewal in each six months | No, while the membership renews | DMCC Act 2024 s258 (the last payment in each six months from the contract) |
+| Renewal reminder, monthly | Monthly members, between 7 and 3 days before the last renewal in each six months | No, while the membership renews | DMCC Act 2024 s258 (the last payment in each six months from the contract) |
 | Renewal cooling-off notice | Anyone whose membership has just renewed, from the renewal date (paid yet or not) until the notice is sent; never once the renewal is refunded or the membership has ended | No | DMCC Act 2024 s266 for yearly contracts made from 1 Jan 2027 (a separate notice on the first day of the cooling-off period); our own promise for earlier contracts and monthly renewals, and the email says so |
 | Declined renewal payment | Anyone whose renewal payment Stripe says is past due, once, within 14 days of the renewal. Not sent until its wording is approved (`lib/notices/wording.ts`) | No | Not required. Kept apart from the cooling-off notice, which must be given separately from other information (s266) |
 | Family check-in reminder | Members who ticked it, once a quarter | Yes: `/library/emails` or the link in each email (RFC 8058 one-click) | Opt-in |
@@ -32,13 +32,19 @@ are our own promise (terms s6), and their emails say so instead of "the law requ
 (`underDmcc` in `lib/billing/subscription.ts`, contract date from `kwn_contract_made`).
 
 Use `kwn_payment_dates` to check the original order, renewal liability, capture, dispatch and delivery.
-A recorded determination in `info_duty_met` takes precedence over timing. With no determination, the
-calculation protects the extended period unless there is evidence of timely provision. Investigate missing
+`info_duty_met` is what a person found when they checked the information given for a payment, and `info_corrected_at` when the first
+compliant correction went. Record both with `select kwn_note_info_duty(:invoice, false, :corrected_at)`, or `true` and null if the duty was met.
+They take precedence over timing. While they are empty the calculation gives the longest period the law could allow, and the emails say
+only that we count it that way, never that we broke or met a duty. Investigate missing
 dispatch events, bounces and corrections sent on a different UK date from the dated notice. An on-screen
 copy counts once it has been downloaded and the buyer says so. A later delivery can extend the commercial promise within the correction window.
 
+Yearly members are emailed between 30 and 8 days before each yearly renewal, and again between 7 and 3 days before it, with the date, the price and how to cancel.
+Both emails come from KeepWise. The days are UK calendar days, set in `REMINDER_DAYS` in `lib/billing/subscription.ts` and `kwn_reminder_days` in
+`kwn_sending_fixes.sql`. Every reminder, renewal, cancellation and refund date is worked out in those two files, and both are tested against
+`tests/fixtures/renewal-dates.json`. Change all three together. The public words are in `lib/notices/schedule.ts`.
+Until Ben approves CLM-400-215 and 216 the site keeps the earlier line, which is still true:
 We email you between 30 and 8 days before each yearly renewal, and again in the 7 days before it, with the date, the price and how to cancel.
-Both emails come from KeepWise. The job uses UK calendar days and `DEFAULT_WINDOWS` in `lib/notices/schedule.ts`.
 See the [December and January payment examples](../launch/SUBSCRIPTIONS.md#renewal-reminder-emails) for first renewal and reminder dates.
 
 Before sales, check both founding cohorts against those examples. Compare the checkout summary,
@@ -48,14 +54,21 @@ upcoming-renewal and trial-ending emails are off in the target account. A paymen
 If a reminder fails, use the recovery steps below. Do not switch on a second sender.
 
 Standard yearly memberships use the same two windows. Monthly memberships use only the final window, and only
-before the last renewal in each six months. The first six months start the day after the contract, and each later six
+before the last renewal in each six months. Because the reminder keeps to the last renewal in each, two reminders can be a little over six months apart.
+The first six months start the day after the contract, and each later six
 months the day after the renewal the last reminder was for (s258; `kwn_last_reminder_renewal` in `kwn_sending_fixes.sql`).
 Days are UK days, so it is usually every sixth renewal, but a contract made late on a winter evening can have five.
 The government's example: a contract made on 1 June needs a reminder before 1 December and before 1 June
 ([final guidance, December 2026, section 4.4](https://www.gov.uk/government/publications/subscription-contracts)).
 If that reminder never arrives, the next payment gets one instead.
 
-Members whose renewal is cancelled, ended, past due or incomplete get no reminders. Both annual plans follow the yearly schedule. Monthly Family uses the monthly schedule. The job reads the renewal amount from the stored plan and the last payment from the verified invoice.
+Everyone whose membership will renew gets reminders, even with a payment outstanding, because they will owe the next one too. Members who have
+asked to cancel, or whose membership has ended or never started, get none. Both annual plans follow the yearly schedule. Monthly Family uses the
+monthly schedule. The price is the one agreed at checkout. The comparison is with the previous renewal, whether or not it was paid. A first
+purchase and an upgrade are not renewals.
+
+`kwn_sending_fixes.sql` puts back renewals nobody paid for from before it was applied (`kwn_rebuild_renewals`). It warns of any gap it can’t work
+out. Settle those from the invoices in Stripe before the job runs.
 
 ## How a run works
 
@@ -70,7 +83,7 @@ The route then answers 503, so the timer tells support.
 | --- | --- | --- |
 | Purchase confirmation | At payment | Immediately, flag any unsent on the payment day |
 | Yearly early reminder | 30 days before renewal | 8 days before renewal, because the query switches to the final reminder the next day |
-| Yearly final or eligible monthly reminder | 7 days before renewal | Day before renewal, even if the charge is late in the day |
+| Yearly final or eligible monthly reminder | 7 days before renewal | 3 days before renewal. A later one still goes, up to the day before, and is reported as late and recorded as missed |
 | Cooling-off notice | At renewal | Renewal day. The 400-day lookback lets the job recover late notices and does not extend this deadline |
 
 The day's places are kept in `notice_places`, 90 for each UTC day. The [free plan](https://resend.com/pricing) allows
@@ -183,9 +196,20 @@ as a failed run. If email itself is down only the failed run shows, so look at t
 
 ## When a reminder fails
 
-- A renewal that went ahead with no delivered reminder is kept in `notice_missed` and included in the 5pm support
-  email until that email is accepted. The member can cancel for 12 months after it (guidance section 5), so check
-  each one with the [breach cancellation procedure](../launch/BREACH_CANCELLATION.md).
+- A renewal that went ahead without its reminder delivered on one of its own days is kept in `notice_missed` and included in the
+  5pm support email until that email is accepted. The member may be able to cancel until the end of `cancel_until`, the day in that
+  email: 12 months beginning the day after the renewal (SI 2026/1275 reg 24). It is empty for a contract made before 2027. `arrived_at` shows a late one.
+  The account page can’t offer this right, so it is done by hand:
+  1. Work through the [breach cancellation procedure](../launch/BREACH_CANCELLATION.md) for each one.
+  2. When the member asks to cancel, use the day they first asked, even if we read it later.
+  3. Record the outcome. Use `kept` if they were told and stayed, `cancelled` if the membership ended and they were paid back, or `no_breach`
+     if the check found none. Give the time they asked for `cancelled`. The case reference is opaque, with no name or address.
+
+  ```sql
+  select kwn_settle_missed(:kind, :key, 'cancelled', :case_reference, :asked_at, now());
+  -- Still to settle, soonest to run out first:
+  select * from notice_missed where outcome is null order by cancel_until;
+  ```
 
 - Route the daily job’s `renewal_delivery_needs_support` error to support and alert on missing runs or non-2xx
   responses. Check `renewalSupport` in the authenticated send or dry-run response for unresolved counts by kind.
@@ -238,7 +262,7 @@ with Ben alone. Keep paid sales within what one person can support.
 **300 renewals on one UK day.** Even with no competing email, at least 210 cooling-off notices need
 intervention at the 90 cap. Arrange capacity before that date. In `tests/notices-capacity.test.ts` three
 purchases a day compete with 300 renewals. Both yearly reminder waves clear inside their windows despite
-a refusal and a 429. A separate cohort of 300 eligible monthly reminders also clears by the day before
+a refusal and a 429. A separate cohort of 300 eligible monthly reminders also clears by three days before
 renewal. On renewal day the dry run predicts 213 outstanding. One refused email gives its place back, so 87 cooling-off
 notices are sent, with 213 named exceptions. The test matches each exception to a simulated late delivery over
 the following three days. All 213 missed the renewal-day deadline. The default capacity fails this case.

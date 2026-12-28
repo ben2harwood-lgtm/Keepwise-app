@@ -20,7 +20,7 @@ import { brand } from "../../lib/brand";
 import { isStoreApp } from "../../lib/store-app";
 import { membershipState, refundDeadline, refundMessage, renewalMarker, unpaidMessage, type MembershipState } from "../../lib/billing/membership-state";
 import { MONTHLY_BILLING } from "../../lib/offer";
-import { MONTHLY_REMINDERS, YEARLY_REMINDERS } from "../../lib/notices/schedule";
+import { monthlyReminders, yearlyReminders } from "../../lib/notices/schedule";
 import { gbp, gbpPence, plans } from "../../lib/pricing";
 import { followingRenewal } from "../../lib/billing/subscription";
 import { upgradeAvailable, upgradeQuote } from "../../lib/billing/upgrade";
@@ -51,7 +51,7 @@ function Upgrade({ sub, now }: { sub: MemberSubscription; now: Date }) {
   return <form data-kw-buy action="/api/account/membership" method="post">
     <h3>Upgrade to KeepWise Family Plus</h3>
     <p>Your Plus year starts on the date shown on your paid upgrade invoice. We deduct the value of the unused days on your current Family payment, counting from the day of this quote.</p>
-    <p>{price} less {gbpPence(quote.credit)} credit. Pay {gbpPence(quote.due)} today. It renews automatically on {ukDay(followingRenewal(now, false))} at {price} a year unless you cancel from your account. {YEARLY_REMINDERS}</p>
+    <p>{price} less {gbpPence(quote.credit)} credit. Pay {gbpPence(quote.due)} today. It renews automatically on {ukDay(followingRenewal(now, false))} at {price} a year unless you cancel from your account. {yearlyReminders()}</p>
     <p>{PLUS_REFUND}</p>
     <input type="hidden" name="action" value="upgrade" />
     <input type="hidden" name="quote" value={quote.token} />
@@ -86,7 +86,7 @@ function Membership({ sub, state, progress, canUpgrade, queued, storeApp, paymen
         <button className="button button-secondary" type="submit">End now</button></form>
       {state.kind === "past_due" && state.control && <p>{state.control.value === "resume" ? "You have stopped future renewals." : "“Cancel renewal” only stops future renewals."} We may still take the payment already due.</p>}
     </>}
-    {renews && <p data-kw-commitment>{state.message} {plans[sub.plan].interval === "month" ? MONTHLY_REMINDERS : YEARLY_REMINDERS}</p>}
+    {renews && <p data-kw-commitment>{state.message} {plans[sub.plan].interval === "month" ? monthlyReminders() : yearlyReminders()}</p>}
     {renews && sub.plan === "family-month" && <p>{MONTHLY_BILLING}</p>}
     {renews && canUpgrade && !storeApp && payments && <Upgrade sub={sub} now={now} />}
     {!queued && state.control && ((!storeApp && payments) || state.control.value === "cancel") && <form action="/api/account/membership" method="post">

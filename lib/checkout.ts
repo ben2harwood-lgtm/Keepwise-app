@@ -1,12 +1,13 @@
 import { GIFT_SALES_READY, SUBSCRIPTION_BILLING_READY } from "./account-release.mjs";
 import { appOrigin } from "./auth/policy";
 import { configuredHost, LIVE_HOST, siteHost } from "./holding";
-import { MONTHLY_REMINDERS, yearlyReminderTiming } from "./notices/schedule";
+import { monthlyReminders, yearlyReminderTiming } from "./notices/schedule";
 import { gbpPence, isOfferedPlan, isPlan, offer, plans, type Plan } from "./pricing";
 import { MONTHLY_BILLING } from "./offer";
 import { DMCC_SUBSCRIPTIONS_START, firstRenewal, startOfUkDay, ukDate } from "./billing/subscription";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { ownEndsAt, type AccessUser } from "./access";
+import { claimSignedOff } from "./trust/claims";
 import { accessOpen, membershipAccessDays, renewalOpen } from "./membership";
 
 export const CHECKOUT_TIERS = ["system", "stay-current"] as const;
@@ -168,7 +169,7 @@ export function liveCheckoutAllowed(mode: "test" | "live" | undefined, host?: st
   return mode === "live" && SUBSCRIPTION_BILLING_READY;
 }
 
-export const RENEWAL_REMINDER_LINE = `Reminder: we email you ${yearlyReminderTiming("each yearly renewal")}, with the date, the price and how to cancel.`;
+export const renewalReminderLine = () => `Reminder: we email you ${yearlyReminderTiming("each yearly renewal")}, with the date, the price and how to cancel.`;
 
 /** The UK date for checkout and the examples in section 5 of the terms. */
 export function firstRenewalDate(paidAt: Date, interval: "year" | "month" = "year"): string {
@@ -196,9 +197,10 @@ export function keyInfo(now = new Date(), plan: Plan = "family-year"): string[] 
     `Starts: today. Your membership opens when your confirmation email arrives, or as soon as you save the copy on screen. Your first ${interval} lasts ${yearly ? "365 days" : "one calendar month from the start of your subscription"}. ${MINIMUM_COMMITMENT}`,
     `First renewal: ${timing}, at ${gbpPence(pence)}${equivalent}. It then renews automatically every ${interval} unless you cancel.`,
     `If we ever change the renewal price, we tell you before your next renewal. ${PRICE_CHANGES}`,
-    ...(yearly ? [RENEWAL_REMINDER_LINE] : [MONTHLY_BILLING, MONTHLY_REMINDERS]),
+    ...(yearly ? [renewalReminderLine()] : [MONTHLY_BILLING, monthlyReminders()]),
     `Cancel: any time, in one step, from your account page. ${CANCEL_NOTICE} Your membership then runs to the end of the ${interval} you have paid for and is not renewed.`,
     `Refunds: you can cancel within 14 days of paying, by the end of the 14th day after the day you pay (or of the next working day, if that day is a weekend or a bank holiday anywhere in the UK), and get the whole payment back, whether or not you have used it. We promise the same after every ${interval}ly renewal. This is on top of your rights under UK consumer law.`,
+    ...(claimSignedOff("CLM-400-217") && ukDate(now) >= DMCC_SUBSCRIPTIONS_START ? [INITIAL_CANCELLATION_LINE] : []),
     // Contracts made from 1 January 2027 have the statutory renewal cooling-off period (DMCC Act 2024 s265; the
     // 2026 Regulations): stated for them (Schedule 23), and never claimed for a December contract.
     ...(yearly && ukDate(now) >= DMCC_SUBSCRIPTIONS_START ? [RENEWAL_COOLING_OFF_LINE] : []),
@@ -208,6 +210,8 @@ export function keyInfo(now = new Date(), plan: Plan = "family-year"): string[] 
 
 /** The day the DMCC subscription contract rules start for new contracts (UK calendar). */
 export { DMCC_SUBSCRIPTIONS_START };
+/** The initial right to cancel, for contracts from 1 January 2027 (Schedule 23 para 11). A December contract may lose it for digital content. */
+export const INITIAL_CANCELLATION_LINE = "Your legal right to cancel starts on the day you enter into the contract and normally ends at the end of the 14th day afterwards. Our refund promise may give you longer. The full pre-contract information explains your cancellation rights and how to use them.";
 export const RENEWAL_COOLING_OFF_LINE = "Your legal right after each renewal: you can also cancel within 14 days after each yearly renewal (to the end of the 14th day after the renewal day) without giving a reason. Under that right a refund can be reduced for the days you have used, but our promise above means you get the whole renewal payment back.";
 
 /** The express request to start during the cancellation period (CCR 2013 reg 36), ticked before every checkout. */
@@ -247,6 +251,18 @@ const ticks = {
   "family-month": planTicks("I choose KeepWise Family for a month.", "2026-12-22.2", "2027-01-01.7"),
   "plus-year": planTicks("I choose KeepWise Family Plus for a year.", "2026-12-22.3", "2027-01-01.8"),
 };
+/** From when CLM-400-218 is approved. The confirmation can arrive late, so these no longer promise that the membership opens
+ * inside the 14 days. The database knows these versions too (kwn_start_wording_fits in kwn_sending_fixes.sql). */
+const startNow = "Please start my membership straight away, without waiting for my 14 days to cancel to end. I understand that it opens when you record delivery of my confirmation email or I confirm that I have saved my copy.";
+const newTicks = (choice: string, december: string, january: string) => ({
+  december: { version: december, label: `${choice} ${startNow} I also understand that once the library and downloads open, the law’s right to cancel does not apply to that digital content. KeepWise’s own promise still applies: if I cancel within the 14 days, I get the whole payment back.` },
+  january: { version: january, label: `${choice} ${startNow} I keep my legal right to cancel within those 14 days, and KeepWise’s own promise means I get the whole payment back if I do.` },
+});
+const openingTicks = {
+  "family-year": newTicks("I choose KeepWise Family for a year.", "2026-12-28.1", "2027-01-01.9"),
+  "family-month": newTicks("I choose KeepWise Family for a month.", "2026-12-28.2", "2027-01-01.10"),
+  "plus-year": newTicks("I choose KeepWise Family Plus for a year.", "2026-12-28.3", "2027-01-01.11"),
+};
 export const START_NOW_DECEMBER = ticks["family-year"].december;
 export const START_NOW_JANUARY = ticks["family-year"].january;
 
@@ -257,7 +273,8 @@ export function upgradeStartWording(now: Date) {
 
 /** The tick in force for this plan at a moment (UK calendar). */
 export function startNowWording(now = new Date(), plan: Plan = "family-year") {
-  return ukDate(now) >= DMCC_SUBSCRIPTIONS_START ? ticks[plan].january : ticks[plan].december;
+  const pair = (claimSignedOff("CLM-400-218") ? openingTicks : ticks)[plan];
+  return ukDate(now) >= DMCC_SUBSCRIPTIONS_START ? pair.january : pair.december;
 }
 /** The plan ticks used before 22 December 2026, never on a live sale. */
 const earlierTicks = [
@@ -269,7 +286,7 @@ const earlierTicks = [
 ]);
 /** Purchase confirmations must still quote the original, pre-plan wording. */
 export const START_NOW_VERSIONS: Readonly<Record<string, string>> = Object.fromEntries(
-  [originalDecember, originalJanuary, ...earlierTicks, ...Object.values(ticks).flatMap(pair => [pair.december, pair.january])]
+  [originalDecember, originalJanuary, ...earlierTicks, ...[...Object.values(ticks), ...Object.values(openingTicks)].flatMap(pair => [pair.december, pair.january])]
     .map(({ version, label }) => [version, label]),
 );
 /** Minutes a Stripe Checkout Session must stay open at the least (Stripe: expires_at at least 30 minutes ahead). */

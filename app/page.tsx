@@ -7,6 +7,7 @@ import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 import { BuyBox } from "../components/BuyBox";
 import { brand } from "../lib/brand";
+import { priceLine } from "../lib/notices/schedule";
 import { offer } from "../lib/offer";
 import { firstPhoneQuestion, showHomeEntries } from "../lib/home-entries";
 import { salesShown } from "../lib/release";
@@ -258,7 +259,7 @@ export default function HomePage() {
             <div className="container narrow">
               <div className="kw-glass kw-home-price">
                 <h2 id="kw-price-title" className="kw-home-h2">The price</h2>
-                <p className="kw-home-price__line">{offer.priceLine}</p>
+                <p className="kw-home-price__line">{priceLine()}</p>
                 <p className="kw-home-fine">{offer.refund}</p>
                 <BuyBox sales={sales}><PurchaseNotes surface="/" /></BuyBox>
               </div>
