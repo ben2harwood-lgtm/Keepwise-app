@@ -7,7 +7,8 @@ const carryOn = async (p) => { await p.getByRole('button', { name: 'Open a saved
 const landed = p => p.evaluate(() => { const at = document.activeElement; return at.tagName === 'H2' && at.closest('div').nextElementSibling?.textContent.includes('999') ? at.textContent : `${at.tagName} ${at.id}`; });
 const raw = p => p.evaluate(k => localStorage.getItem(k), KEY), txt = p => p.locator('#keep-money').innerText(), next = p => p.locator('#next-money').innerText();
 const bank = async (p, r = 'AB 123') => { await p.locator('#money-bank input[type=text]').fill(r); await p.getByRole('button', { name: /I've called the bank/ }).click(); };
-const keep = p => p.getByRole('button', { name: 'Keep this on this device' }).click();
+/** From the panel at the end. The open step has the same button (see 'refresh'). */
+const keep = p => p.locator('[id^=keep-]').getByRole('button', { name: 'Keep this on this device' }).and(p.locator(':visible')).click();
 const run = (n, f) => f().catch(e => ok(n + ' threw', false, e.message.slice(0, 300)));
 await Promise.all([
   run('basic', async () => {
@@ -52,6 +53,58 @@ await Promise.all([
     ok('after delete nothing kept again', await raw(p) === null);
     ok('nothing sent', w.sent.length === 0, w.sent.join());
     ok('no page errors', !w.errs.length, w.errs.join('|').slice(0, 400));
+    await w.c.close();
+  }),
+  run('leave', async () => {
+    const w = await world();
+    for (const [problem, id] of [[null, ''], ['Money was sent', 'money'], ['A phone is lost', 'phone'], ['Someone got into', 'account'], ['bullied online', 'bullying'], ["picture is being shared", 'picture'], ['spent money', 'spending']]) {
+      const p = await w.c.newPage();
+      await p.goto('http://localhost/library');
+      await p.goto(P); await p.waitForSelector('#root h2');
+      if (problem) await p.getByRole('button', { name: problem }).click();
+      await p.waitForTimeout(100);
+      const exit = p.getByRole('link', { name: 'Leave this page now' });
+      ok(`one way out, in view at the top (${id})`, await exit.count() === 1 && await exit.evaluate((e) => e.getBoundingClientRect().bottom < innerHeight));
+      await p.evaluate(() => scrollTo(0, document.body.scrollHeight)); await p.waitForTimeout(50);
+      ok(`and still in view at the end (${id})`, await exit.evaluate((e) => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom < innerHeight && document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === e; }));
+      if (id === 'money') await p.locator('#money-bank input[type=text]').fill('AB 123');
+      // As Next does when it refreshes the page: the tab's state is written afresh.
+      if (id === 'spending') { await p.reload(); await p.waitForSelector('#root h2'); await p.waitForTimeout(100); await p.evaluate(() => history.replaceState({ router: 'new' }, '')); }
+      if (id === 'phone') await p.evaluate(() => history.replaceState({ router: 'new' }, ''));
+      await exit.click();
+      await p.waitForURL('https://www.bbc.co.uk/weather');
+      ok(`nothing to go forward to (${id})`, await p.goForward() === null);
+      await p.goBack();
+      if (id) { ok(`back finds the first page of the site (${id})`, new URL(p.url()).pathname === '/', p.url()); await p.goBack(); }
+      ok(`then the page before (${id})`, new URL(p.url()).pathname === '/library', p.url());
+      await p.close();
+    }
+    await w.c.close();
+  }),
+  run('refresh', async () => {
+    const w = await world({ deviceScaleFactor: 2 });
+    const p = await w.open();
+    const step = p.locator('#money-bank'), button = step.getByRole('button', { name: 'Keep this on this device' });
+    ok('says a refresh loses it before anything is typed', (await step.innerText()).includes("If you refresh or close this page, you'll lose") && await button.count() === 0);
+    await bank(p);
+    ok('then offers to keep it in the same step, with who could see it', await button.isVisible() && (await step.innerText()).includes('Anyone using this browser may see'));
+    if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/keep-in-step.png`, fullPage: true });
+    ok('still nothing kept without asking', await raw(p) === null);
+    await button.click(); await p.waitForTimeout(200);
+    ok('kept from there', (await raw(p)).includes('AB 123') && await button.count() === 0 && !(await step.innerText()).includes('you\'ll lose'));
+    ok('and says so there, with the focus', await p.evaluate(() => document.activeElement.textContent) === 'Kept on this device.');
+    ok('the next press lands, wherever the page is', await (async () => {
+      const header = p.locator('button[aria-controls=money-secure]'), box = await header.boundingBox();
+      await p.mouse.click(box.x + box.width / 2, box.y + box.height * 0.7); await p.waitForTimeout(100);
+      return await header.getAttribute('aria-expanded') === 'true' && await step.isHidden();
+    })());
+    ok('the link to the panel moves there and leaves the address alone', await (async () => {
+      await p.getByRole('link', { name: 'Keep, print or clear this' }).first().click(); await p.waitForTimeout(50);
+      const at = await p.evaluate(() => [document.activeElement.id, location.hash].join());
+      return at === 'keep-heading-money,';
+    })());
+    await p.reload(); await carryOn(p);
+    ok('a refresh then loses nothing', (await step.innerText()).includes('AB 123'));
     await w.c.close();
   }),
   run('signout', async () => {
@@ -199,7 +252,7 @@ await Promise.all([
     ok('nothing typed is lost by looking elsewhere', await p.locator('#account-money input[type=text]').inputValue() === 'HALF 1');
     await p.getByRole('button', { name: "I've called the bank" }).and(p.locator(':visible')).click();
     await step(/Take the account back/);
-    ok('the warning about someone at home is in view', (await p.locator('body').innerText()).includes('someone who hurts or controls you'));
+    ok('the warning about someone at home is in view', (await p.locator('body').innerText()).includes('alert someone you fear'));
     await p.getByText('Who to call').first().click();
     await p.getByLabel('Yes, and nobody else can use it').check();
     await p.getByLabel("No, I'm locked out").check();

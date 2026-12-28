@@ -205,7 +205,7 @@ function rows(record: PictureRecord, today: string): Row[] {
 }
 
 export const picture: Plan<PictureRecord, PictureStep, PictureNextId> = {
-  problem: "picture", parse: parsePicture, keepable: keepablePicture, asking: (record) => !assessed(record) && !callsPolice(record), empty: emptyPicture, changed: changedPicture, first: <>{meeting}<Hurting /></>, notThis: <Threats />, keepNote: PICTURE.keepNote,
+  problem: "picture", parse: parsePicture, keepable: keepablePicture, asking: (record) => !assessed(record) && !callsPolice(record), empty: emptyPicture, changed: changedPicture, first: <>{meeting}<Hurting /></>, notThis: <Threats />, keepNote: PICTURE.keepNote, neverKept: PICTURE.askAgain,
   begin: (startedOn) => ({ startedOn }),
   steps: PICTURE_STEPS, stepWords: PICTURE_STEP_WORDS, done: pictureDone, answered: pictureAnswered, next: nextPicture, nextWords: PICTURE_NEXT,
   actions: { what: <>{meeting}{warning}</>, police: <>{meeting}{warning}{police()}</>, "police-again": <>{meeting}{police()}</>, child: warning },

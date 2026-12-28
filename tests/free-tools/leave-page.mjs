@@ -12,6 +12,7 @@ const { outputFiles } = await build({
     import { LeavePage } from "./components/free-tools/LeavePage";
     createRoot(document.getElementById("root")).render(<>
       <a href="#other">Other help</a> <a href="#card">This help</a>
+      <a href="#other" onClick={(event) => event.preventDefault()}>Handled here</a>
       <p id="other" style={{ marginTop: 3000 }}>Other card</p>
       <div id="card" style={{ marginTop: 3000 }}><LeavePage>Leave</LeavePage></div>
       <LeavePage to="https://www.bbc.co.uk/weather">Weather exit</LeavePage>
@@ -46,6 +47,8 @@ try {
     if (app) await page.evaluate(() => document.documentElement.setAttribute("data-app", "1"));
 
     await page.evaluate(() => history.replaceState({ router: "kept" }, ""));
+    await page.getByText("Handled here").click();
+    assert.equal(new URL(page.url()).hash, "", "a link the page deals with itself is left alone");
     await page.getByText("Other help").click();
     assert.equal(new URL(page.url()).hash, "#other");
     await page.getByText("This help").click();
@@ -73,12 +76,63 @@ try {
     await page.route("**/*", (route) => route.fulfill({ contentType: "text/html", body: route.request().url() === `${site}/help` ? waiting : "<p>Another page</p>" }));
     await page.goto(`${site}/before`);
     await page.goto(`${site}/help`);
+    await page.evaluate(() => history.replaceState({ kept: "yes" }, ""));
     await page.getByText("This help").click();
     assert.equal(new URL(page.url()).hash, "#card");
+    assert.deepEqual(await page.evaluate(() => history.state), { kept: "yes" }, "an early jump keeps the page's own state");
     await page.getByText("Leave", { exact: true }).click();
     await page.waitForURL(exit);
     await page.goBack();
     assert.equal(page.url(), `${site}/before`, "Back skips the help page after an early tap");
+    await page.close();
+  }
+
+  // A page that adds steps to the tab for its own screens (features/something-happened/ui/path.tsx). Neither Back nor Forward
+  // may return to any of them, wherever on the page someone was, and with or without the page's scripts.
+  for (const early of [false, true]) for (const app of [false, true]) for (const back of [0, 1, 2]) {
+    const page = await browser.newPage({ viewport: { width: 390, height: 700 } });
+    const exit = app ? `${site}/` : "https://www.bbc.co.uk/weather";
+    const waiting = `<!doctype html><html lang="en-GB"><head><script>${earlyScript}</script></head><body><a href="https://www.bbc.co.uk/weather" data-leave="">Leave</a></body></html>`;
+    await page.route("**/*", (route) => route.fulfill({ contentType: "text/html", body: route.request().url() === `${site}/help` ? (early ? waiting : help) : "<p>Another page</p>" }));
+    await page.goto(`${site}/before`);
+    await page.goto(`${site}/help`);
+    if (app) await page.evaluate(() => document.documentElement.setAttribute("data-app", "1"));
+    await page.evaluate(() => { history.replaceState({ kwSteps: 0 }, ""); history.pushState({ kwSteps: 1 }, ""); history.pushState({ kwSteps: 2 }, ""); });
+    for (let step = 0; step < back; step += 1) await page.evaluate(() => new Promise((done) => { addEventListener("popstate", done, { once: true }); history.back(); }));
+    const at = `early ${early}, app ${app}, ${back} back`;
+    await page.getByText("Leave", { exact: true }).click();
+    await page.waitForURL(exit);
+    {
+      assert.equal(await page.goForward(), null, `nothing ahead (${at})`);
+      assert.equal(page.url(), exit, at);
+      await page.goBack();
+      assert.equal(page.url(), app ? `${site}/?` : `${site}/`, `Back finds KeepWise's first page (${at})`);
+      assert.equal(await page.evaluate(() => document.body.innerText.trim()), "Another page", `loaded afresh (${at})`);
+    }
+    await page.goBack();
+    assert.equal(page.url(), `${site}/before`, at);
+    await page.close();
+  }
+
+  // On a member page nothing can be pressed while the sign-in is checked, though the words show. A tap still leaves.
+  {
+    const page = await browser.newPage({ viewport: { width: 390, height: 700 } });
+    const held = `<!doctype html><html lang="en-GB"><head><script>${earlyScript}</script></head><body><main><div inert><p>Help words</p><a href="https://www.bbc.co.uk/weather" data-leave="">Leave</a></div></main><nav hidden style="position:fixed;inset:0;background:white">Menu</nav></body></html>`;
+    await page.route("**/*", (route) => route.fulfill({ contentType: "text/html", body: route.request().url() === `${site}/help` ? held : "<p>Another page</p>" }));
+    await page.goto(`${site}/before`);
+    await page.goto(`${site}/help`);
+    const box = await page.getByText("Leave", { exact: true }).boundingBox(), words = await page.getByText("Help words").boundingBox();
+    await page.mouse.click(words.x + 5, words.y + 5);
+    assert.equal(page.url(), `${site}/help`, "a tap anywhere else stays");
+    await page.evaluate(() => { document.querySelector("nav").hidden = false; });
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    await page.waitForTimeout(100);
+    assert.equal(page.url(), `${site}/help`, "a tap on a menu open over the button stays");
+    await page.evaluate(() => { document.querySelector("nav").hidden = true; });
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    await page.waitForURL("https://www.bbc.co.uk/weather");
+    await page.goBack();
+    assert.equal(page.url(), `${site}/before`);
     await page.close();
   }
 

@@ -281,7 +281,7 @@ export function Threats() {
 /** Could someone close be watching? Always before the first thing they'd change, and again beside the bank. */
 export function Watched() {
   return <>
-    <P><strong>{SHARED.watched}</strong></P>
+    <P><strong>{SHARED.watched}</strong> {NEW.theirDevice}</P>
     <details className={styles.more}>
       <summary>Who to call</summary>
       <P>{NEW.homeLines} {SHARED.hours}</P>

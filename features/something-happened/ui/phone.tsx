@@ -44,7 +44,7 @@ function Lock(part: PhonePart) {
 }
 
 const callBank = <>
-  <P><strong>{SHARED.watched}</strong></P>
+  <Watched />
   <P className={styles.lead}>{SHARED.phoneBank}</P>
   <P>{SHARED.otherBanks}</P>
   <P>{PHONE.bank}</P>

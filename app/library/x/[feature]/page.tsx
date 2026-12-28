@@ -1,20 +1,28 @@
 import React from "react";
 import { notFound } from "next/navigation";
 import { getCapability } from "../../../../features/_shell";
+import { LeaveNow } from "../../../../features/something-happened/ui/leave";
 import { requireLibraryAccess } from "../../../../lib/guard";
+import { tabTitle } from "../../../../lib/member/tab-titles";
 import { MemberFrame } from "../../../../lib/member/ui";
 import styles from "./capability.module.css";
 
-export const metadata = { title: "Household capability" };
+type Props = { params: Promise<{ feature: string }> };
 
-export default async function CapabilityPage({ params }: { params: Promise<{ feature: string }> }) {
+export async function generateMetadata({ params }: Props) {
+  const { feature } = await params;
+  const title = getCapability(feature, process.env.LAUNCH_ALL === "1")?.manifest.title;
+  return title ? { title: tabTitle(feature, title) } : {};
+}
+
+export default async function CapabilityPage({ params }: Props) {
   await requireLibraryAccess();
   const { feature } = await params;
   const capability = getCapability(feature, process.env.LAUNCH_ALL === "1");
   if (!capability) notFound();
 
   const { manifest, Screen } = capability;
-  return <MemberFrame title={manifest.title}>
+  return <MemberFrame title={manifest.title} first={feature === "something-happened" && <LeaveNow />}>
     {manifest.release === "dark" && !manifest.realInformation && <p>Preview · use fictional examples.</p>}
     <p>{manifest.jobToBeDone}</p>
     {Screen && <div className={`kw-glass ${styles.panel}`}><Screen /></div>}

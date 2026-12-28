@@ -8,7 +8,8 @@ export const BULLYING_COPIED = {
   glad: "Tell your child you're glad they told you, that it isn't their fault, and that you'll sort it out together. Ask what they'd like to happen before you act, so they keep telling you things.",
   phone: "Taking their phone or games away is unlikely to solve it, and it can stop children telling adults next time.",
   dontReply: "Don't reply to the bully or share the screenshots around.",
-  suicidal: "If your child is thinking about hurting themselves or ending their life and you can keep them from harm for now, stay with them and seek urgent advice today from their GP, out-of-hours service or mental health team. If you become unsure you can keep them from harm, call 999.",
+  messages: "For ordinary bullying messages, you can screenshot text if the whole screen is free of nude or sexual pictures, videos, thumbnails and previews. If you're unsure, write down the details instead.",
+  suicidal: "If safe, stay with the child until help takes over. Alone? Ask someone safe to stay. If you're worried about self-harm but safe for now, get urgent help now from a GP, out-of-hours team or the services below. Calls and visits may show on this device.",
 } as const;
 
 /** New wording, not yet read by Ben. */
@@ -52,7 +53,7 @@ export const APP_WORDS: Record<BullyingRecord["app"][number], string> = {
 };
 export const KEEP_WORDS: Record<BullyingRecord["keep"][number], string> = {
   written: "Write down what happened, when, on which app or game, and the usernames involved.",
-  messages: APPROVED.keepMessages,
+  messages: BULLYING_COPIED.messages,
 };
 export const CRIME_WORDS = {
   yes: "Yes, or I'm not sure",

@@ -73,8 +73,20 @@
   font-size: var(--kw-text-small);
 }
 
-.start { display: grid; gap: var(--kw-space-3); scroll-margin-top: var(--kw-space-8); }
+.start { display: grid; gap: var(--kw-space-3); scroll-margin-top: calc(var(--kw-space-8) * 2 + var(--kw-space-4)); }
 .start h2 { margin: 0 0 var(--kw-space-2); font-size: var(--kw-text-title-1); line-height: var(--kw-leading-title); }
+
+/* Stays in view, below the site's header, so there is always a way out. The store apps hide that header. */
+.leave {
+  position: sticky;
+  /* The header grows with the reader's text size. */
+  top: calc(max(80px, 3rem) + env(safe-area-inset-top, 0px));
+  z-index: 1;
+  width: fit-content;
+  /* On the right, because the page's own buttons start on the left. */
+  margin: 0 0 0 auto;
+}
+:global(html[data-app="1"]) .leave { top: calc(8px + env(safe-area-inset-top, 0px)); }
 
 .problem {
   display: grid;
@@ -108,7 +120,7 @@
 }
 
 .step {
-  scroll-margin-top: var(--kw-space-8);
+  scroll-margin-top: calc(var(--kw-space-8) * 2 + var(--kw-space-4));
   border: 1px solid var(--kw-color-border);
   border-radius: var(--kw-radius-md);
   background: var(--kw-color-surface);
@@ -294,7 +306,7 @@
   display: grid;
   gap: var(--kw-space-4);
   justify-items: start;
-  scroll-margin-top: var(--kw-space-8);
+  scroll-margin-top: calc(var(--kw-space-8) * 2 + var(--kw-space-4));
   padding: clamp(var(--kw-space-4), 5vw, var(--kw-space-6));
 }
 
@@ -310,7 +322,7 @@
 .copy { display: none; }
 
 @media print {
-  .back { display: none; }
+  .back, .leave { display: none; }
   .path > :not(.copy) { display: none; }
   .copy { display: block; }
   .copy div { padding-block: 2mm; border-block-end: 1px solid; break-inside: avoid; }

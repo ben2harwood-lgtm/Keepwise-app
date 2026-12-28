@@ -25,10 +25,10 @@ const today = "2027-01-11", call = { on: "2027-01-05", ref: "" };
 const ids = (step: Next<string, string>) => [step.id, ...(step.then ?? []).map(({ id }) => id)];
 const shown = (plan: unknown, record: object = {}) => renderToStaticMarkup(createElement(Path as never, { plan, day: today, initial: { ...(plan as { empty: object }).empty, ...record } } as never));
 const text = (html: string) => html.replace(/<[^>]*>/g, "").replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
-const step = (html: string, id: string) => { const from = html.indexOf(`<div id="${id}"`); return html.slice(from, html.indexOf("</li><li", from)); };
+const step = (html: string, id: string) => { const from = html.indexOf(`<div id="${id}"`); return html.slice(from, html.indexOf("<h3>", from)); };
 const inOrder = (page: string, ...lines: string[]) => { const at = lines.map((line) => page.indexOf(line)); expect(at).not.toContain(-1); expect(at).toEqual([...at].sort((a, b) => a - b)); };
 
-const paid: PathRecord = { ...emptyRecord, startedOn: call.on, who: "me", payment: "transfer", contacts: { bank: call, report: call }, secure: ["password", "code", "card", "device"], keep: ["messages", "numbers", "payment"] };
+const paid: PathRecord = { ...emptyRecord, startedOn: call.on, who: "me", payment: "transfer", contacts: { bank: call, report: call }, secure: ["password", "code", "card", "device"], keep: ["details", "papers"] };
 const hacked: AccountRecord = { ...emptyAccount, startedOn: call.on, who: "me", money: "yes", email: "done", access: "out", others: ["details", "same", "twostep", "devices"], warned: true, contacts: { bank: call, recovery: call } };
 const lost: PhoneRecord = { ...emptyPhone, startedOn: call.on, who: "me" };
 const shared: PictureRecord = { ...emptyPicture, startedOn: call.on, talk: ["listened", "told"], kind: "sexual", pressure: "no", advice: "yes", covered: "yes", school: "yes", schoolKnows: "yes", contacts: { police: { on: call.on, ref: "CAD 1" }, school: call } };

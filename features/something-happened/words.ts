@@ -5,30 +5,29 @@ import type { RefProblem } from "./logic/shared";
 import type { Problem } from "./key";
 
 /**
- * Wording that is already on /first-hour or /emergency, copied word for word. The tests compare every line with
- * those pages, and with their corrections in lib/safety/help-page-lines.ts, so a change there fails here until this copy
- * is brought into line. Never reword one here.
+ * The words of the rebuilt /first-hour and /emergency (lib/safety/help-pages.ts), copied word for word, so this feature and
+ * those pages open together and say the same. The tests compare every line with them, so a change there fails here until
+ * this copy is brought into line. Never reword one here. It is a copy because importing that file would send every line
+ * of both pages to the reader's browser.
  */
 export const APPROVED = {
-  screen: "Can someone see or control your screen, or did you install an app they told you to? Disconnect that device from the internet now. Turn off Wi-Fi and mobile data and unplug any network cable. Then use a different phone if you can.",
-  stop: "Hang up, stop replying, and don't send any more money.",
-  callBank: "Use a different phone if you can. Call your bank on the number on your card or statement, or dial 159 yourself.",
-  about159: "159 connects you to your own bank and covers most UK current accounts. If it doesn't work for your bank or phone, use the number on your card or statement. Your phone provider sets the call charge. 159 will never call you. Don't use a number a caller gives you. The sooner the bank knows, the more it may be able to do.",
+  screen: "Can the scammer see or control your screen, or did you install an app they suggested? Keep a way to get help. If safe, disconnect that device now. Turn off its Wi-Fi and mobile data. Unplug any network cable from that device. Don't bank on it.",
+  stop: "If safe, hang up and stop replying. Don't send money or codes.",
+  callBank: "From a trusted phone call the number on your card or statement. Ignore numbers callers give you. Or dial 159 yourself. It covers most UK current accounts. Charges vary by provider. If unsuccessful, use your card or statement. 159 never calls you.",
+  evenIf: "Call even if nothing's missing. Mention unfamiliar payments, shared details or codes.",
   askBank: "Ask the bank to try to stop or recall the payment, block your cards, and check for any other payments or new payees.",
-  password: "If you gave away a password, change it now, starting with your email. Use a different device from the one the scammer reached.",
-  code: "Gave away a sign-in code? If you can still get in, change the password if there is one, then sign out all other devices. If you can't, start the service's own account recovery now. Type its address yourself.",
-  card: "If you gave card details, call the bank or card provider and ask them to block the card. Don't use a banking app on a device the scammer may have reached.",
-  keepFirst: "Don't delete other evidence yet. Write down what happened while it's fresh.",
-  keepMessages: "Only if no image or video is visible, and never an image or video of anyone under 18: screenshot the messages, the profile and any website address.",
-  keepNumbers: "Note the number that called you, the time, and the account details you paid.",
-  keepPayment: "Keep emails, receipts and bank statements together.",
-  reportWhy: "Reporting helps police link cases, and your bank may ask for the reference.",
+  password: "On a trusted device, change exposed passwords, email first. Could they have a sign-in code?",
+  code: "If you can still get in, change the password if there is one, then sign out all other devices. If you can't, start the service's own account recovery now. Type its address yourself.",
+  otherPasswords: "Then change banking passwords, then anything that uses the same password. Turn on 2-step verification wherever you can.",
+  card: "If you gave card details, call the bank or card provider and ask them to block the card.",
+  noBanking: "Don't use online banking on a device the scammer may have reached until it has been checked.",
+  details: "If private, note what happened, when, who called and where the money went. No screenshot needed.",
   refund: "We can't tell you whether you'll get money back. Your bank has to look at your claim, and you can challenge its answer.",
   cardPayment: "Ask your card provider about a chargeback straight away, because there are time limits. If you paid at least part of it on a credit card and the item's cash price was more than £100 and no more than £30,000, Section 75 of the Consumer Credit Act may also help if what you bought never came or wasn't as described.",
-  second: "Watch for a second scam. Anyone who contacts you offering to get your money back for a fee is very likely another scammer.",
-  tell: "Tell one person you trust today. No blame: these scams are built to fool careful people.",
+  second: "Watch for a second scam. Don't trust anyone who contacts you offering a refund or to get your money back, by any route, even if they don't ask for a fee. It's very likely another scam.",
+  tell: "If safe, tell someone you trust and warn people at risk. Skip anyone you fear. A code word and callback rule are optional.",
   low: "If this has left you very low, talk to someone now: Samaritans, any time, on 116 123.",
-  lifeAtRisk: "Call 999 if their life is at risk: a possible overdose, serious self-injury, or you feel unable to keep them from harm.",
+  lifeAtRisk: "Call 999 now for a serious injury or possible overdose, even if the person seems well. Call 999 if you can't keep yourself or someone else safe.",
   crisis: "For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000.",
 } as const;
 
@@ -41,10 +40,13 @@ export const NEW = {
   keepLater: "Once you've put something in, you can keep it on this device or clear it here.",
   keepShort: `Keep your dates, ticks, choices and reference numbers on this device, ready for when you come back. They aren't sent to ${brand.name}.`,
   keepWhat: `They aren't shared with your household or put in your ${brand.name} download. Your device's own backup may include them. Your dashboard may show a link to carry on, with a date, but it won't say what it's about.`,
+  gone: "If you refresh or close this page, you'll lose what you've put in.",
   keepSoon: "Coming back to this later?",
   remote: "If a scammer had you install an app or software, or controlled your device, keep that device offline. Get trusted technical help to remove the software and check the device before you use it again.",
   holidays: "We don't count weekends or bank holidays anywhere in the UK. Your bank's deadline may be earlier, so ask which date applies.",
-  homeLines: "These lines are free, and open day and night unless they say otherwise.",
+  theirDevice: "Use a device they can't check.",
+  homeLines: "These domestic abuse helplines are free, and open day and night unless they say otherwise.",
+  papers: "Keep emails, receipts and bank statements together.",
   calendar: "Calendar reminders may appear on other devices or shared calendars. Only add one to a calendar you know is private.",
   noBank: "I paid another way, such as cash or a gift card.",
   noBankChase: "If you withdrew cash or used a card to buy gift cards for the scammer, contact your bank or card provider straight away. For gift cards, contact the company that issued them too. If no bank or card company was involved, there’s no bank claim to follow up here.",
