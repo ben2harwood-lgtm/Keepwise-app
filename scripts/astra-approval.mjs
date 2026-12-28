@@ -11,7 +11,8 @@
  * character is the same. So it needs no idea of what bold, a link, a phone number or a gap is: Astra saw exactly what the register
  * holds, and any change at all needs a new answer. A character that people can't see, or that looks like another, is sent as its code.
  *
- * THE JOB (docs/astra/originals/<name>.sent.md). Instructions, sources and code may stand above "## The claims" in any form:
+ * THE JOB (docs/astra/originals/<name>.sent.md). Instructions, sources and code stand above "## The claims". No line there
+ * may look like a claim's: a heading with an id, "## The claims" or "Words 1:". Line endings are plain ones, never Windows ones:
  *     # Run F01: What it is                     "(safety)" or "(teaching)" at the end, for a course or Academy job
  *     Code: 1a2b3c4d5e6f                        the start of the SHA-256 of everything below "## The claims"
  *     ...
@@ -32,8 +33,8 @@
  *     CLM-1235 FAILED 1, 3
  *     CLM-1236 NOT CHECKED
  * If an answer breaks this in any way, every claim in its job counts as failed. A claim isn't passed, whatever RECORD says, when a
- * paragraph in FINDINGS holds the last number of its id anywhere, however it is written, or when it stands between two claims that
- * the paragraph names, in the job or by number. Doubt put any other way ("and those after it") is for the reviewer's "doubts", below.
+ * paragraph in FINDINGS holds the last number of its id anywhere, with its zeros, or when it stands between two claims that
+ * the paragraph names, in the job or by number, also when the second is shortened ("CLM-384-001 to 003"). Doubt put any other way ("and those after it") is for the reviewer's "doubts", below.
  *
  * THE RECORD (docs/astra/<name>.json) ties the two together:
  *     { "checker": "Astra", "model": "gpt-6.3-astra", "answeredAt": "2026-12-28T22:10:00Z",
@@ -110,14 +111,14 @@ export function astraJob(run, title, above, claims) {
   if (problem) throw new Error(`The job ${problem}`);
   return text;
 }
-/** Reads a job back. Its claims part may hold only numbered blocks. */
+/** Reads a job back. Its claims part may hold only blocks as claimBlock writes them. */
 function sentJob(text) {
   const [, run, title, code] = /^# Run ([A-Z]+\d+): (.+)\nCode: ([\da-f]{12})\n/.exec(text) ?? [];
   if (!run) return { problem: 'must start "# Run F01: what it is", then its code', items: [] };
   if (text.includes("\r")) return { problem: "has Windows line endings", items: [] };
   const [above, part, more] = text.split(START);
   if (part === undefined || more !== undefined) return { problem: 'must have "## The claims" once', items: [] };
-  if (/^\s*(?:#+\s*CLM-|#+\s*The claims|(?:Words \d+|Pages|Scope):)/im.test(above)) return { problem: 'has something that looks like a claim above "## The claims"', items: [] };
+  if (/^\s*#+\s*(?:CLM-|The claims\s*$)|^Words \d+:/im.test(above)) return { problem: 'has something that looks like a claim above "## The claims"', items: [] };
   if (sha256(part).slice(0, 12) !== code) return { problem: "has claims that don't fit its code", items: [] };
   const items = [];
   let rest = part;
@@ -134,6 +135,20 @@ function sentJob(text) {
   return { run, code, items, role: /\(safety\)$/.test(title) ? "safety" : /\(teaching\)$/.test(title) ? "teaching" : null };
 }
 const lastNumber = (id) => /\d+$/.exec(id)[0];
+/** Every claim a paragraph names, as its group and number: "CLM-384-001", "CLM-384-001 to 003", "CLM-1230, 1234 and 1240", "CLM-1230-40". */
+function claimNumbers(text, items) {
+  const out = [];
+  // "CLM-1230-1240" is two claims when no claim in the job is in a group 1230.
+  const known = (group) => items.some(({ id }) => id.startsWith(`CLM-${group}-`));
+  for (const [, group, n, more] of text.matchAll(/CLM\W?(?:(\d+)\W)?(\d+)((?:\s*(?:[-,/&]|to|and|or|through|until)\s*)+(?:\d+(?:(?:\s*(?:[-,/&]|to|and|or|through|until)\s*)+\d+)*))?/gi)) {
+    out.push([group ?? "", +n], ...(group && !known(group) ? [["", +group], ["", +n]] : []));
+    for (const [, gap, one] of (more ?? "").matchAll(/(\D+)(\d+)/g)) {
+      const full = one.length === n.length ? one : one.length < n.length && !/\s/.test(gap) ? n.slice(0, -one.length) + one : null;
+      if (full) out.push([group ?? "", +full], ...(group && !known(group) ? [["", +full]] : []));
+    }
+  }
+  return out;
+}
 /** What the answer says about each claim, in order: { passed, failed: [the words that are wrong] }. Null when it isn't in the layout. */
 function verdicts(answer, { run, code, items }) {
   const text = answer.replace(/\r/g, "").replace(/\*\*/g, "").replace(/^#+ +/gm, "").replace(/[ \t]+$/gm, "").trim();
@@ -152,14 +167,16 @@ function verdicts(answer, { run, code, items }) {
   for (const one of paragraphs) {
     if (!/^\s*CLM-\d/.test(one)) return null;
     // By number alone, so that no way of writing an id, a list or a range hides one. It can take back a pass it needn't, never less.
-    const plain = one.normalize("NFKC").replace(/\p{Cf}/gu, "");
+    const plain = one.normalize("NFKC").replace(/\p{Cf}/gu, "").replace(/[\p{Pd}\u2212]/gu, "-");
     const numbers = new Set(plain.match(/\d+/g));
-    const [first, last] = [Math.min, Math.max].map((end) => end(...items.flatMap(({ id }, i) => (numbers.has(lastNumber(id)) && plain.includes(id) ? [i] : []))));
-    const ids = [...plain.matchAll(/CLM\W?(?:(\d+)\W)?(\d+)/gi)].map(([, group = "", n]) => [group, +n]);
+    const ends = claimNumbers(plain, items);
+    const mine = (id) => { const [, group = "", n] = /^CLM-(?:(\d+)-)?(\d+)$/.exec(id); return [group, +n]; };
+    const at = items.flatMap(({ id }, i) => { const [group, n] = mine(id); return ends.some((one) => one[0] === group && one[1] === n) ? [i] : []; });
+    const spans = [...plain.matchAll(/(?<!\d)(\d{3,})\s*(?:-|to|through|until)\s*(\d{3,})/gi)].map(([, from, to]) => [+from, +to]);
     for (const [i, { id }] of items.entries()) {
-      const [group, n] = [/^CLM-(\d+)-/.exec(id)?.[1] ?? "", +lastNumber(id)];
-      const near = ids.filter((other) => other[0] === group).map((other) => other[1]);
-      if (numbers.has(lastNumber(id)) || (i >= first && i <= last) || (n >= Math.min(...near) && n <= Math.max(...near))) named.add(i);
+      const [group, n] = mine(id);
+      const near = ends.filter((one) => one[0] === group).map((one) => one[1]);
+      if (numbers.has(lastNumber(id)) || (i >= Math.min(...at) && i <= Math.max(...at)) || (n >= Math.min(...near) && n <= Math.max(...near)) || spans.some(([from, to]) => n >= from && n <= to)) named.add(i);
     }
   }
   // Every claim that failed has its finding, so a reader can tell what is wrong.
@@ -171,7 +188,7 @@ function verdicts(answer, { run, code, items }) {
 
 /** To change what Ben reads, change this list. It errs towards Ben. It can't judge meaning, so people must too. */
 export const BEN_READS = [
-  { why: "emergency wording", words: /\b(?:999|112|(?<!lesson |unit |part )101|111|159|116\W{0,3}\d{3}|080[08][\d ]*|nine nine nine|9\W9\W9|emergenc\w*|ambulance|police|childline|samaritans|shout|nspcc|ceop|stop it now|report remove|report fraud|report harmful content|help\W?lines?|crisis|in danger|immediate (?:danger|harm)|happening now|first hour|not breathing|(?:stop(?:s|ped)?|isn.?t|can.?t|cannot) breath\w*|chok(?:es|ed|ing)|seizures?|collaps(?:es|ed|ing)|difficulty breathing|(?:struggling|trouble) (?:to )?breath\w*|unconscious|poison\w*|a ?& ?e|(?:go|get|take \w+) (?:straight |back )?to (?:the |a )?hospital|silent solution|(?:5|five) twice|(?:press|dial|tap)\b[^.\n]{0,20}\b55|missing (?:child(?:ren)?|person|people|teen\w*)|(?:run|ran|running) away|runaway\w*|(?:child|son|daughter|teen\w*)\b[^.\n]{0,20}\bmissing|report\w*\b[^.\n]{0,40}\bmissing)\b/i },
+  { why: "emergency wording", words: /\b(?:999|112|101|111|159|116\W{0,3}\d{3}|080[08][\d ]*|nine nine nine|9\W9\W9|emergenc\w*|ambulance|police|childline|samaritans|shout|nspcc|ceop|stop it now|report remove|report fraud|report harmful content|help\W?lines?|crisis|in danger|immediate (?:danger|harm)|happening now|first hour|not breathing|(?:stop(?:s|ped)?|isn.?t|can.?t|can ?not) breath\w*|chok(?:es|ed|ing)|seizures?|collaps(?:es|ed|ing)|difficulty breathing|(?:struggling|trouble) (?:to )?breath\w*|unconscious|poison\w*|a ?[&/]? ?& ?e|a ?[&/] ?e|(?:go|get|take \w+) (?:straight |back )?to (?:the |a )?hospital|silent solution|(?:5|five) twice|(?:press|dial|tap)\b[^.\n]{0,20}\b55|missing (?:child(?:ren)?|person|people|teen\w*)|(?:run|ran|running) away|runaway\w*|(?:child|son|daughter|teen\w*)\b[^.\n]{0,20}\bmissing|report\w*\b[^.\n]{0,40}\bmissing)\b/i },
   { why: "child-safety wording", words: /\b(?:abus\w*|groom\w*|sextort\w*|blackmail\w*|nudes?|naked|sexual\w*|sext\w*|intimate|porn\w*|nudif\w*|suicid\w*|self\W*harm\w*|hurt(?:ing)? (?:yourself|themselves|himself|herself)|harm (?:young people|children|a child|your child)|end (?:your|their|my) life|undress\w*|indecent\w*|(?:not|isn.?t) (?:your|their|the child.?s) fault|(?:not|won.?t be) in trouble|done nothing wrong|meet(?:ing)? (?:them|up)|(?:private|sexy|fake) (?:pictures?|photos?|videos?|images?)|more (?:pictures?|photos?|images?)|adult you trust|trusted adult|overdos\w*|kill\w*|violen\w*|threat\w*|exploit\w*|radicali\w*|safeguard\w*|(?:cyber)?bull(?:y|ies|ied|ying)|predator\w*|traffick\w*|weapons?|eating disorder\w*|strangers?|(?:partner|ex)\b[^.\n]{0,30}\blive with|(?:afraid|scared|frightened) of (?:them|him|her|someone|a person|your|their)|unsafe|harass\w*|stalk\w*|knife|knives|stab(?:bed|bing)?|drinks? spiked|spiked drinks?|hurt(?:ing)? (?:you|them|someone)|hurt at home|coerc\w*|private from|secret (?:chats?|friend\w*|messages?|conversations?)|(?:keep|kept|keeping)\b[^.\n]{0,60}\b(?:secret|between (?:us|you)))\b/i,
     // Guides and scripts on these subjects, whatever words a line uses. A test holds every guide on a safety topic to this list.
     places: /(?:^|\/)[\w-]*(?:nudif|deepfake|sextort|sexting|groom|self-harm|suicid|bullying|disclosure|pornograph|radicali|doxx|livestream|abuse|running-away|runaway|missing|stalk|exploit|coerci|violence)[\w-]*(?:\.\w+|\/|$|[?#])/i },
@@ -225,9 +242,11 @@ export function benReads(claim) {
   const words = [...own, own.map(plainly).join(" "), own.join(" ").replace(/<[^>]*>/g, "")];
   // As written, as people read it, and once more as letters and digits alone, so that no mark can part a phrase.
   const text = words.flatMap((one) => [shown(one), plainly(one)]).map((one) => one.replace(/[\p{Pd}\u2212]/gu, "-"))
+    // "99 9", "(0) 800" and "9-9-9", but never 9.99, 11.2 or 1-12.
+    .flatMap((one) => [one, one.replace(/(?<=\d)[\s()]+(?=\d)/g, "").replace(/(?<=(?<!\d)\d)-(?=\d(?!\d))/g, "")])
     .flatMap((one) => [one, one.replace(/(?<=\p{L})-(?=\p{L})/gu, " "), one.replace(/[^\p{L}\p{N}]+/gu, " ")])
-    // Digits parted by marks, digits against a letter, and a word parted by a hyphen: "99 9", "Call999", "black-mail".
-    .flatMap((one) => [one, one.replace(/(?<=\d)[^\p{L}\d]+(?=\d)/gu, "").replace(/(?<=\p{L})(?=\d)|(?<=\d)(?=\p{L})/gu, " "), one.replace(/(?<=\p{L})-(?=\p{L})/gu, "")]).join("\n");
+    // Digits against a letter, and a word parted by a hyphen: "Call999", "black-mail".
+    .flatMap((one) => [one, one.replace(/(?<=\p{L})(?=\d)|(?<=\d)(?=\p{L})/gu, " "), one.replace(/(?<=\p{L})-(?=\p{L})/gu, "")]).join("\n");
   const places = [...claim.surfaces, ...(claim.sources ?? [])];
   const rule = BEN_READS.find((one) => one.words?.test(one.raw ? `${text}\n${decoded(own.join("\n"))}` : text) || one.ids?.has(claim.id)
     || (one.pages && (places.some(unlisted) || claim.surfaces.some((place) => /^(?!\/|https?:).*\b(?:guide|playbook|platform)s?\b/i.test(place))))
@@ -249,8 +268,10 @@ function readerProblem(claim, marks) {
 
 const GAP = "\u0000";
 /** Words, numbers and money signs. A gap that a page fills in is kept as a gap. */
-const tokens = remember((text) => plainly(text).replace(/\u2026|\.{3}|\[[^[\]]*\]|\$?\{[^{}]*\}/g, ` ${GAP} `).toLowerCase().replace(/(?<=\d),(?=\d{3}(?!\d))/g, "").replace(/(?<=\p{L})['\u2018\u2019](?=\p{L})/gu, "")
+const gapped = remember((text) => plainly(text).replace(/\u2026|\.{3}|\[[^[\]]*\]|\$?\{[^{}]*\}/g, ` ${GAP} `).toLowerCase().replace(/(?<=\d),(?=\d{3}(?!\d))/g, "").replace(/(?<=\p{L})['\u2018\u2019](?=\p{L})/gu, "")
   .match(/\d+(?:\.\d+)*|\p{L}+|[\u00a3$\u20ac%]|\u0000/gu) ?? []);
+/** The same text twice when it has brackets: once with a gap there, and once with the words inside them. */
+const tokens = remember((text) => (/\[/.test(plainly(text)) ? [gapped(text), gapped(plainly(text).replace(/[[\]]/g, " "))] : [gapped(text)]));
 const FILLS = 6;
 /**
  * Whether `short` stands in `long` from `at`, or is the whole of it. A gap on either side stands for up to six words, and at least
@@ -386,7 +407,7 @@ function saved(root, files) {
   }
   const clear = new Set(decided("shared", SHARED).flatMap((one) => one.clear ?? []).map((one) => `${one.claim} ${one.block} ${one.failed}`));
   const items = all.flatMap((one) => one.items);
-  const faults = items.flatMap((item) => item.failed.map((text) => ({ item, text, words: tokens(typeof text === "string" ? text : JSON.stringify(text)) }))).filter(({ words }) => words.length).map((one) => ({ ...one, runs: runs(one.words) }));
+  const faults = items.flatMap((item) => item.failed.map((text) => ({ item, text, forms: tokens(typeof text === "string" ? text : JSON.stringify(text)) }))).map((one) => ({ ...one, runs: one.forms.flatMap(runs) }));
   files.set(DIR, { problems, marks, clear, items, faults });
   return files.get(DIR);
 }
@@ -411,23 +432,26 @@ export function astraProblems(claim, { root, today, files = new Map(), before = 
   const about = items.filter(({ id }) => id === claim.id);
   const newest = (list) => list.reduce((last, one) => (!last || one.at > last.at || (one.at === last.at && !one.passed) ? one : last), null);
   let passedAt = Infinity;
+  const passedFor = {};
   for (const role of both ? ["safety", "teaching"] : [null]) {
     const last = newest(about.filter((one) => !both || one.role === role || (one.role === null && !one.passed)));
     const forRole = role ? ` for ${role}` : "";
     const good = Boolean(last?.passed) && last.block === block && (!role || last.role === role) && !claim.courseCopyFile;
-    passedAt = Math.min(passedAt, good ? last.at : -Infinity);
+    passedFor[role] = good ? last.at : -Infinity;
+    passedAt = Math.min(passedAt, passedFor[role]);
     if (good) {
       if (byAstra && !Number.isNaN(last.at) && claim.approvedOn < new Date(last.at).toISOString().slice(0, 10)) problems.push(`the approval is dated before Astra's answer in ${last.name}`);
     } else if (last && !last.passed) problems.push(`Astra ${last.unread ? "gave an answer that can't be read about" : last.failed.length ? "failed" : "didn't pass"} ${last.name}${forRole}, and no later answer passes it`);
     else if (byAstra || (!old && (both || why))) problems.push(last?.passed ? `Astra passed other words, pages or scope in ${last.name}${forRole}` : `Astra hasn't checked it${forRole}`);
   }
-  const texts = says(claim).map(tokens);
-  const all = texts.flat();
-  const whole = [...texts, ...says(claim).flatMap((one) => plainly(one).split(/(?<=[.!?])\s+/)).map(tokens)];
-  const mine = new Set(texts.flatMap(runs).concat(runs(all)));
-  for (const { item, text, words, runs: theirs } of faults) {
-    if (passedAt > item.at) continue;
-    if (holds(whole, all, words)) problems.push(`it holds words that Astra failed in ${item.name}, and no later answer passes it: "${text}"`);
+  const parts = says(claim).flatMap((one) => one.split(/<\/?(?:br|div|h\d|li|ol|p|td|tr|ul)\b[^>]*>/i)).flatMap((one) => plainly(one).split(/(?<=[.!?]["'\u2019\u201d)]?)\s+/));
+  const whole = [...says(claim), ...parts].flatMap(tokens);
+  const all = [0, 1].map((n) => says(claim).flatMap((one) => tokens(one)[n] ?? tokens(one)[0]));
+  const mine = new Set([...whole, ...all].flatMap(runs));
+  for (const { item, text, forms, runs: theirs } of faults) {
+    // Its own failure in a safety job is cleared by its own later pass for safety.
+    if (passedAt > item.at || (item.id === claim.id && passedFor[item.role] > item.at)) continue;
+    if (forms.some((words) => all.some((one) => holds(whole, one, words)))) problems.push(`it holds words that Astra failed in ${item.name}, and no later answer passes it: "${text}"`);
     else if (theirs.some((run) => mine.has(run)) && !clear.has(`${claim.id} ${blockCode(claim)} ${item.name}`)) problems.push(`it shares six words with a text that Astra failed in ${item.name}. It needs a later pass, or a named reviewer in ${DIR}/shared/: "${text}"`);
   }
   return [...new Set(problems)];

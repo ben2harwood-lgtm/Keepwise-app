@@ -126,7 +126,7 @@ describe("wording Astra has checked", () => {
 describe("the job", () => {
   it("is refused when its claims part was touched, or it holds a claim twice", () => {
     const sent = astraJob("F01", "Guides", "Read CLM-1234.", [claim(), other("Tap Done.")]);
-    for (const [from, to] of [["Tap Done.", "Tap done."], ["### CLM-2222", "### CLM-2223"], ["### CLM-2222", "### CLM-1234"], ["Scope: ", "Scope : "], ["## The claims", "## The lines"], ["Read CLM-1234.", "## CLM-1234"], ["Read CLM-1234.", "Words 1: x"], ["Read CLM-1234.", " ## The claims"], ["Read CLM-1234.", "Read.\r"], ["Read CLM-1234.", "\n## The claims\n"], ["Code: ", "Code "]]) {
+    for (const [from, to] of [["Tap Done.", "Tap done."], ["### CLM-2222", "### CLM-2223"], ["### CLM-2222", "### CLM-1234"], ["Scope: ", "Scope : "], ["## The claims", "## The lines"], ["Read CLM-1234.", "## CLM-1234"], ["Read CLM-1234.", "Words 1: x"], ["Read CLM-1234.", " ## The claims"], ["Read CLM-1234.", "Read.\r"], ["Read CLM-1234.", "### the claims"], ["Read CLM-1234.", "\n## The claims\n"], ["Code: ", "Code "]]) {
       const changed = sent.replace(from, to);
       expect(changed).not.toBe(sent);
       record("one", { sent: changed, answer: reply("F01", sent, ["PASSED", "PASSED"]), run: "F01" });
@@ -134,6 +134,7 @@ describe("the job", () => {
     }
     expect(() => astraJob("F01", "Guides", "", [claim(), claim()])).toThrow("once");
     expect(() => astraJob("F01", "Guides", "### CLM-1", [claim()])).toThrow("above");
+    expect(() => astraJob("F01", "Guides", 'Scope: read only these.\n  pages: ["home"],', [claim()])).not.toThrow();
     expect(() => astraJob("F01", "Course (Safety)", "", [claim({ audienceReviews: [] })])).toThrow("(safety)");
   });
 });
@@ -170,10 +171,17 @@ describe("the answer", () => {
   it("takes back a pass that a finding names, however it writes the number, and one inside a range", () => {
     const many = [other("Tap Done."), claim(), other("Tap Back.", { id: "CLM-3333" }), other("Tap Next.", { id: "CLM-1300" })];
     const after = (words: string) => { record("one", { claims: many, said: ["FAILED 1", "PASSED", "PASSED", "PASSED"], findings: `CLM-2222 - blocker - ${words}` }); return check(); };
-    for (const words of ["So is CLM-1234.", "So are 1300, 1234 and others.", "_CLM-1234_ too.", "clm 1234.", "CLM\u20111234", "CLM-12\u200b34", "CLM-1234a", "CLM-1234-CLM-1240", "CLM-3331/3332/1234", "CLM-1230 to CLM-1240 too.", "CLM-2222 to CLM-3333.", "Wrong.\nCLM-1234 has it too.", "Wrong.\n\n1234 has it."]) {
+    for (const words of ["So is CLM-1234.", "So are 1300, 1234 and others.", "_CLM-1234_ too.", "clm 1234.", "CLM\u20111234", "CLM-12\u200b34", "CLM-1234a", "CLM-1234-CLM-1240", "CLM-3331/3332/1234", "CLM-1230 to CLM-1240 too.", "CLM-1230 to 1240 are wrong.", "CLM-1230\u20131240", "CLM-1230\u201340", "CLM-1230, 1236 and 1240", "So are 1231 to 1239.", "CLM-2222 to 3333.", "CLM-2222 to CLM-3333.", "Wrong.\nCLM-1234 has it too.", "Wrong.\n\n1234 has it."]) {
       expect(after(words), words).toContain("Astra didn't pass");
     }
-    for (const words of ["So does CLM-12345.", "The page gives 14 days, or £1,234.50."]) expect(after(words), words).toBe("");
+    const small = ["CLM-384-001", "CLM-384-002", "CLM-384-003"].map((id) => other(`Tap ${id}.`, { id }));
+    for (const words of ["CLM-384-001 to 003 - blocker - x", "CLM-384-001-003 - x", "CLM-384-001 - x\nCLM-384-2 too"]) {
+      record("one", { claims: small, said: ["FAILED 1", "PASSED", "PASSED"], findings: words });
+      put("guide.mdx", small[1].wording);
+      expect(see(small[1]), words).toContain("Astra didn't pass");
+    }
+    put("guide.mdx", wording);
+    for (const words of ["So does CLM-12345.", "1230 - 14 days isn't in the source.", "The page gives 14 days, or £1,234.50."]) expect(after(words), words).toBe("");
   });
 
   it("takes back a pass that the reviewer's doubts name, and needs that list", () => {
@@ -234,6 +242,8 @@ describe("the same words in another claim", () => {
     expect(against("We never share your data.", "We never\u2026 share your data.")).toContain(HOLDS);
     expect(against("Buy now\u2026", "Buy now")).toContain(HOLDS);
     expect(against("Used by 1,000 UK families.", "Used by 1000 UK families.")).toContain(HOLDS);
+    for (const own of ["<h2>Free forever</h2><p>We charge nothing.</p>", "Free forever<br>Join today", "\u201cFree forever.\u201d Join us."]) expect(against(own, "Free forever"), own).toContain(HOLDS);
+    for (const own of ["[We never share your data with anyone at all]", "See [we never share your data with anyone at all][1] today"]) expect(against(own, "We never share your data with anyone at all"), own).toContain(HOLDS);
     expect(against("If you are < 13 we never share your data with anyone > ask us", "We never share your data with anyone")).toContain(HOLDS);
     // In the same answer too, because both were read in it.
     expect(against("Join today and we will charge £[price] each month.", "We will charge £[price] each month.", "2026-12-23T09:10:00Z")).toContain(HOLDS);
@@ -404,8 +414,9 @@ describe("who reads a line", () => {
   });
 
   it("reads words and numbers however they are parted", () => {
-    for (const text of ["Call999 now.", "Call<b>999</b> now.", "Ring 99 9.", "Ring 9<br>99.", "11 2", "1-1-1", "08 00 11 11", "(0) 800 11 11", "Black-mail", "Safe-guarding", "Child-line", "help-line", "suici<wbr>de", "sui<mark>cide</mark>"]) expect(benReads({ ...base, wording: text }), text).toBeTruthy();
+    for (const text of ["Call999 now.", "Call<b>999</b> now.", "Ring 99 9.", "Ring 9<br>99.", "11 2", "1-1-1", "08 00 11 11", "(0) 800 11 11", "Black-mail", "Safe-guarding", "Child-line", "help-line", "suici<wbr>de", "sui<mark>cide</mark>", "A/E", "can not breathe", "Take part 101 can help"]) expect(benReads({ ...base, wording: text }), text).toBeTruthy();
     expect(benReads({ ...base, wording: "Ring 99", lines: ["9 now."] })).toBeTruthy();
+    for (const text of ["We charge £9.99 each month.", "Pay £1.01.", "Update to iOS 11.2 first.", "Version 15.9", "It takes 1\u201312 weeks.", "Ages 1 to 11, 2 groups", "It costs £180.00 a year.", "Message limit: 10, 15, 2"]) expect(benReads({ ...base, wording: text }), text).toBeNull();
     for (const page of ["apps/new-app", "keepwise.uk/apps/new-app", "/Guides/New"]) expect(benReads({ ...base, surfaces: [page] }), page).toBeTruthy();
   });
 
@@ -502,6 +513,13 @@ it("needs the age-group review, and Astra's pass for safety and for teaching, fo
   loose({ said: ["FAILED 1"], at: "2026-12-23T10:00:00Z" });
   send("one", "safety", { at: "2026-12-23T11:00:00Z" });
   expect(check(course)).toContain("for teaching, and no later answer passes it");
+  // Its own failure for safety is cleared by its own later pass for safety, however old the pass for teaching is.
+  loose({ at: "2026-12-23T07:00:00Z" });
+  send("later", "teaching", { at: "2026-12-23T08:00:00Z" });
+  record("fourth", { run: "F8", claims, title: "Course (safety)", said: ["FAILED 1"], at: "2026-12-23T09:00:00Z" });
+  send("one", "safety", { at: "2026-12-23T10:00:00Z" });
+  expect(check(course)).toBe("");
+  record("fourth", { run: "F8", claims, title: "Course (safety)", at: "2026-12-23T09:00:00Z" });
   // A pass from a job of neither kind doesn't stand for either.
   loose({ at: "2026-12-23T12:00:00Z" });
   expect(check(course)).toBe("");
