@@ -86,17 +86,17 @@ const approvedBefore = () => (earlier ??= JSON.parse(readFileSync(join(HERE, "..
 
 /** To change what Ben reads, change this list. It errs towards Ben. It can't judge meaning, so people must too. */
 export const BEN_READS = [
-  { why: "emergency wording", words: /\b(?:999|112|(?<!lesson |unit |part )101|111|159|116\W?\d{3}|080[08][\d ]*|nine nine nine|9\W9\W9|emergenc\w*|ambulance|police|childline|samaritans|shout|nspcc|ceop|stop it now|report remove|report fraud|report harmful content|helplines?|crisis|in danger|immediate (?:danger|harm)|happening now|first hour|not breathing|(?:stop(?:s|ped)?|isn.?t|can.?t|cannot) breath\w*|chok(?:es|ed|ing)|seizures?|collaps(?:es|ed|ing)|difficulty breathing|(?:struggling|trouble) (?:to )?breath\w*|unconscious|poison\w*|a ?& ?e|(?:go|get|take \w+) (?:straight |back )?to (?:the |a )?hospital|silent solution|(?:5|five) twice|(?:press|dial|tap)\b[^.\n]{0,20}\b55|missing (?:child(?:ren)?|person|people|teen\w*)|(?:run|ran|running) away|runaway\w*|(?:child|son|daughter|teen\w*)\b[^.\n]{0,20}\bmissing|report\w*\b[^.\n]{0,40}\bmissing)\b/i },
+  { why: "emergency wording", words: /\b(?:999|112|(?<!lesson |unit |part )101|111|159|116\W{0,3}\d{3}|080[08][\d ]*|nine nine nine|9\W9\W9|emergenc\w*|ambulance|police|childline|samaritans|shout|nspcc|ceop|stop it now|report remove|report fraud|report harmful content|helplines?|crisis|in danger|immediate (?:danger|harm)|happening now|first hour|not breathing|(?:stop(?:s|ped)?|isn.?t|can.?t|cannot) breath\w*|chok(?:es|ed|ing)|seizures?|collaps(?:es|ed|ing)|difficulty breathing|(?:struggling|trouble) (?:to )?breath\w*|unconscious|poison\w*|a ?& ?e|(?:go|get|take \w+) (?:straight |back )?to (?:the |a )?hospital|silent solution|(?:5|five) twice|(?:press|dial|tap)\b[^.\n]{0,20}\b55|missing (?:child(?:ren)?|person|people|teen\w*)|(?:run|ran|running) away|runaway\w*|(?:child|son|daughter|teen\w*)\b[^.\n]{0,20}\bmissing|report\w*\b[^.\n]{0,40}\bmissing)\b/i },
   { why: "child-safety wording", words: /\b(?:abus\w*|groom\w*|sextort\w*|blackmail\w*|nudes?|naked|sexual\w*|sext\w*|intimate|porn\w*|nudif\w*|suicid\w*|self\W*harm\w*|hurt(?:ing)? (?:yourself|themselves|himself|herself)|harm (?:young people|children|a child|your child)|end (?:your|their|my) life|undress\w*|indecent\w*|(?:not|isn.?t) (?:your|their|the child.?s) fault|(?:not|won.?t be) in trouble|done nothing wrong|meet(?:ing)? (?:them|up)|(?:private|sexy|fake) (?:pictures?|photos?|videos?|images?)|more (?:pictures?|photos?|images?)|adult you trust|trusted adult|overdos\w*|kill\w*|violen\w*|threat\w*|exploit\w*|radicali\w*|safeguard\w*|(?:cyber)?bull(?:y|ies|ied|ying)|predator\w*|traffick\w*|weapons?|eating disorder\w*|strangers?|(?:partner|ex)\b[^.\n]{0,30}\blive with|(?:afraid|scared|frightened) of (?:them|him|her|someone|a person|your|their)|unsafe|harass\w*|stalk\w*|knife|knives|stab(?:bed|bing)?|drinks? spiked|spiked drinks?|hurt(?:ing)? (?:you|them|someone)|hurt at home|coerc\w*|private from|secret (?:chats?|friend\w*|messages?|conversations?)|(?:keep|kept|keeping)\b[^.\n]{0,60}\b(?:secret|between (?:us|you)))\b/i,
     // Guides and scripts on these subjects, whatever words a line uses. A test holds every guide on a safety topic to this list.
     places: /(?:^|\/)[\w-]*(?:nudif|deepfake|sextort|sexting|groom|self-harm|suicid|bullying|disclosure|pornograph|radicali|doxx|livestream|abuse|running-away|runaway|missing|stalk|exploit|coerci|violence)[\w-]*(?:\.\w+|\/|$|[?#])/i },
   // Every guide, playbook and platform page is listed in docs/astra-ordinary-pages.json once a person has judged that it isn't a
   // safety page. One that isn't listed goes to Ben, whatever its name.
   { why: "on a guide that nobody has listed as ordinary", pages: true },
-  { why: "wording with a phone number, or a link that rings or sends a text", words: /\b1800[01]\b|(?:\+44|\b0)[ \d()]{8,}\d|\b(?:text|sms|message)\b[^.\n]{0,40}\b\d{5}\b|\b7726\b|<Tel\b|(?:tel|sms):/i, raw: true },
+  { why: "wording with a phone number, or a link that rings or sends a text", words: /\b1800[01]\b|(?:\+44|\b0)(?:[ ().-]*\d){8,}|\b(?:text|sms|message)\b[^.\n]{0,40}\b\d{5}\b|\b7726\b|<Tel\b|(?:tel|sms):/i, raw: true },
   { why: "wording about where a child is or lives", words: /\b(?:live location|location (?:history|data)|(?:child|teen\w*|son|daughter)(?:.?s)? (?:\w+ )?location|(?:exact|precise) location|whereabouts|home address|where (?:your|the|a|their) (?:child|teen\w*|son|daughter) (?:is|lives)|who can see\b[^.\n]{0,60}\b(?:location|address))\b/i },
   { why: "wording about Ben", words: /\b(?:ben|founder|director)\b/i, places: /(?:^|\/)(?:about|trust\/people)\b/i },
-  { why: "a final legal, emergency or privacy page", places: /(?:^|\/)(?:privacy|terms|emergency|first-hour|offline)(?:-(?:policy|notice|statement|page|for-\w+|and-conditions|of-\w+|help|card))?(?![\w-])|offline emergency page|^lib\/signpost\.ts$/i },
+  { why: "a final legal, emergency or privacy page", places: /(?:^|\/)(?:privacy|terms|emergency|first-hour|offline)(?:[-_](?:policy|notice|statement|page|for-\w+|and-conditions|of-\w+|help|card|\d+))*(?![\w-])|(?:^|\/)[\w-]*(?:privacy|cookies?|terms)[\w-]*[-_](?:policy|notice|statement|conditions|for)(?![a-z])|offline emergency page|^lib\/signpost\.ts$/i },
   // Ben held the first five by name. CLM-2023 answers a request for a child's picture in words too ordinary to match. The
   // last two are the notices of what the app keeps offline (lib/household/offline-copy.ts).
   { why: "a line held for Ben by name", ids: new Set(["CLM-853", "CLM-854", "CLM-863", "CLM-864", "CLM-869", "CLM-2023", "CLM-399-001", "CLM-399-002"]) },
@@ -115,6 +115,8 @@ const decoded = (text) => text.replace(/&(?:#(\d+)|#x([\da-f]+)|([a-z]+));/gi, (
 /** What a tag says only to a screen reader or in a pop-up. Null for one that isn't written out in full. */
 const labels = (tag) => [...tag.matchAll(/\s(?:aria-label|aria-description|title|alt)\s*=\s*(?:"([^"]*)"|'([^']*)'|\{\s*(["'`])([^"'`{}]*)\3\s*\})?/gi)].map(([, a, b, , c]) => a ?? b ?? c ?? null);
 const ANCHOR = /<a((?:\s+[\w:-]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|\{[^{}]*\}))?)*)\s*>(.*?)<\/a>/gis;
+/** What a link's tag may hold: its address, how it looks, and a label, which is compared with its words. */
+const LINK_PARTS = new Set(["href", "class", "classname", "target", "rel", "id", "key", "hreflang", "aria-label", "title"]);
 /** Where the one address in a link's tag leads, or null when it isn't written out in full. */
 function address(tag) {
   const all = [...tag.matchAll(/\s([\w:-]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|\{\s*(["'`])([^"'`{}]*)\4\s*\}|(\{[^{}]*\})))?/g)].filter(([, name]) => name.toLowerCase() === "href");
@@ -131,6 +133,8 @@ function sentForm(text) {
   const link = (words, to, tag = "") => {
     const plain = shown(words);
     // Astra sees only the words shown, and a label takes their place for a screen reader. So it must be the same words.
+    // Any other aria attribute could change what is heard, and an unknown one what the link does.
+    if ([...tag.replace(/=\s*(?:"[^"]*"|'[^']*'|\{[^{}]*\})/g, " ").matchAll(/[\w:-]+/g)].some(([name]) => !LINK_PARTS.has(name.toLowerCase()))) unread = true;
     if (labels(tag).some((label) => label === null || shown(label) !== plain)) unread = true;
     if (to === null || !to.trim() || !plain) unread = true;
     else if (/^\s*tel:/i.test(to)) unread ||= !/^[\d ()+*#-]+$/.test(plain) || !/^\s*tel:\+?\d[\d ]*$/i.test(to) || digits(plain) !== digits(to.replace(/^\s*tel:/i, ""));
@@ -138,7 +142,7 @@ function sentForm(text) {
     return words;
   };
   const raw = String(text ?? "").replace(ANCHOR, (_all, tag, words) => link(words, address(tag), tag)).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_all, words, to) => link(words, to));
-  if (unread || /<a\b/i.test(raw) || [...raw.matchAll(/<[a-z][^>]*>/gi)].some(([tag]) => labels(tag).length)) return null;
+  if (unread || /<a\b/i.test(raw) || [...raw.matchAll(/<[a-z][^>]*>/gi)].some(([tag]) => labels(tag).length || /\saria/i.test(tag))) return null;
   return spaced(rendered(raw));
 }
 /** A numbered line, with its links in the same form as a claim's. One sent as "Words <address>" doesn't say where its link starts, so it matches no link. */
@@ -154,6 +158,9 @@ const letters = remember((text) => text.toLowerCase().replace(/(\d),(?=\d{3}(?!\
 
 /** The words people see, with no link addresses, however a job or a claim writes its links. Failures are matched on these. */
 const plainly = remember((text) => shown(text.replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1").replace(/ <(?:[/#]|https?:|sms:|tel:|mailto:)[^<> ]*>/g, "")));
+
+/** Whether a decision says who made it. */
+export const hasName = (by) => typeof by === "string" && /\p{L}{3}/u.test(by) && !/^\W*(?:n\/?a|none|nobody|no one|unknown|tbc|tbd|pending|todo)\W*$/i.test(by);
 
 let ordinary;
 /** Whether a page is a guide, playbook or platform page that isn't listed as ordinary. A pattern such as /guides/[slug] or /guides/*, or a description such as "Every guide", covers them all. */
@@ -184,16 +191,19 @@ function within(line, text, same = (value) => value) {
 /** Where a page puts a value in: "\u2026", "...", "[date]" or "${name}". */
 const GAP = /\u2026|\.{3}|\[[\w ]{1,30}\]|\$\{[^}]*\}/;
 const pieces = remember((text) => text.split(GAP).map(letters));
-const bare = remember((value) => value.replace(/\s+/g, "").replace(/[.?!]$/, "").toLowerCase());
+/** Without spaces, or marks around it: "(\u00a399/yr)," is \u00a399/yr. */
+const bare = remember((value) => value.replace(/\s+/g, "").replace(/^[([{*_"'\u2018\u201c]+|[)\]}*_"'\u2019\u201d.,:;?!]+$/g, "").toLowerCase());
 /** How to tell whether a text with values left out, such as "Pay £\u2026 now.", could be another text once a page puts them in. Null when it leaves none out. */
 const template = remember((text) => {
   const bits = GAP.test(text) ? pieces(text) : [];
   if (bits.length < 2) return null;
   // With almost no letters, as in "£\u2026/yr" or "\u2026%", the signs decide, and only a number can fill the gap.
   if (bits.join("").length < 3) {
-    const signs = text.split(GAP).map((bit, i, all) => bit.replace(/\s+/g, "").replace(i === all.length - 1 ? /[.?!]$/ : /$^/, "").toLowerCase());
+    const signs = text.replace(/\s+/g, "").toLowerCase().split(GAP);
+    signs[0] = signs[0].replace(/^[([{*_"'\u2018\u201c]+/, "");
+    signs[signs.length - 1] = signs.at(-1).replace(/[)\]}*_"'\u2019\u201d.,:;?!]+$/, "");
     if (!signs.join("")) return null;
-    const whole = new RegExp(`^${signs.map((bit) => bit.replace(/[\\^$.*+?()[\]{}|/]/g, "\\$&")).join("[\\d.,]*\\d")}$`);
+    const whole = new RegExp(`^${signs.map((bit) => bit.replace(/[\\^$.*+?()[\]{}|/]/g, "\\$&")).join("[\u00a3$\u20ac]?[\\d.,]*\\d")}$`);
     return (one) => whole.test(bare(one));
   }
   const [first, end, middle] = [bits[0], bits.at(-1), bits.slice(1, -1)];
@@ -303,8 +313,10 @@ function verdict(answer, job) {
     const joined = String.raw`(?:[,;/+&~]|AND|OR|UP TO|DOWN TO|ALL THE WAY TO|UNTIL|TILL|TO|THROUGH TO|THROUGH|THRU|\.{2,3}|[\u2026\u2192]|-?>|[-\u2010-\u2015]>?)`;
     // A range with one end or no numbers, or a line number with a space in it: nobody can place it.
     if (/\bBETWEEN W\d|\bW\s+\d+\.\d|\b(?:LINES?|PAGES?)\s+\.\d|\bW\d+(?:\.\d+)?\s+(?:ONWARDS?|UPWARDS?|DOWNWARDS?|AND (?:ON|UP|AFTER|BELOW|ABOVE|DOWN)\s*(?:[.,;:]|$)|AND (?:THE|EVERYTHING|ALL)\b[^.\n]{0,20}\b(?:NEXT|AFTER|BELOW|ABOVE|FOLLOWING|REST)\b|(?:UP )?TO THE (?:END|LAST|BOTTOM|FINAL|REST)\b)/m.test(plain)) return null;
-    // "W1.3 and those before it", "W1.3, plus the two above": lines given only by where they stand.
-    if (/\bW\d/.test(plain) && /\b(?:THOSE|THESE|THEM|THE (?:ONES?|TWO|THREE|FOUR|FIVE|SIX|\d+|FEW|LINES?|OTHERS?|REST|SAME)|ONES?|LINES?|OTHERS?|EVERYTHING|ANYTHING|EACH|ALL|BOTH|ITS|NEIGHBOU?RS?|PREDECESSORS?)\b[^.\n]{0,30}\b(?:BEFORE|AFTER|ABOVE|BELOW|EARLIER|PREVIOUS|PRECEDING|PRIOR|FOLLOWING|AROUND|EITHER SIDE|BESIDE|ON THE PAGE|ON THAT PAGE)\b|\bNEIGHBOU?R(?:S|ING)?\b|\bPREDECESSORS?\b|\b(?:PRECEDING|PREVIOUS|PRIOR|FOLLOWING|EARLIER|ADJOINING|ADJACENT) (?:ONES?|LINES?|TWO|THREE|\d+)\b/.test(plain)) return null;
+    // "W1.3 and those before it", "W1.3, plus the two above": lines given only by where they stand, straight after a number.
+    // Further away, such words are mostly about the page ("a step above the price"). The reviewer's "doubts" hold the rest.
+    const placed = String.raw`(?:(?:(?:THOSE|THESE|THEM|THE|ANY|ONES?|LINES?|OTHERS?|EVERYTHING|ANYTHING|EACH|EVERY|ALL|BOTH|ITS)\b[^.\n]{0,30}\b)?(?:BEFORE|AFTER|ABOVE|BELOW|EARLIER|LATER|PREVIOUS|PRECEDING|PRIOR|FOLLOWING|NEXT|AROUND|EITHER SIDE|BESIDE|ADJOINING|ADJACENT|NEIGHBOU?R(?:S|ING)?|PREDECESSORS?|SUCCESSORS?|UPWARDS?|DOWNWARDS?|ONWARDS?)\b)`;
+    if (new RegExp(String.raw`\bW\d+(?:\.\d+)?\s*(?:[,;&+]\s*)?(?:AND|OR|PLUS|WITH|AS WELL AS|ALONG WITH|TOGETHER WITH|[,;&+])\s*${placed}`).test(plain) || /\b(?:EVERYTHING|ANYTHING|ALL|LINES?|THOSE|ONES?)\b[^.\n]{0,20}\b(?:UP TO|UNTIL|BEFORE|AFTER|ABOVE|BELOW|PRECEDING|FOLLOWING)\s+W\d/.test(plain)) return null;
     // "W1.1, 2 and 3", "line 1 is wrong" or "page 2 is unsafe", with a number this job has. Page 26 of a source, line 300 of a
     // file, 999 and 14 days are something else.
     const unit = String.raw`(?!\d|\s*(?:%|(?:MINUTE|HOUR|DAY|WEEK|MONTH|YEAR)S?\b|[AP]M\b))`;
@@ -459,23 +471,35 @@ function* unpassed(items) {
       const lines = all.slice(i, j + 1).map(([item, line]) => ({ item, words: plainly(line.text), passed: line.passed, failed: line.failed }));
       const bad = lines.find((line) => !line.passed);
       if (!bad) continue;
-      const text = lines.map((line) => line.words).join(" ").trim();
-      yield { text, item: bad.item, failed: lines.some((line) => line.failed), alone: i === j, across: i === j ? [] : across(lines, text) };
+      const text = lines.map((line) => line.words).join(" ");
+      yield { text, item: bad.item, failed: lines.some((line) => line.failed), alone: i === j, ...(i === j ? { over: [], good: [] } : { over: across(lines, text), good: lines.filter((line) => line.passed).map(({ words }) => ({ one: words, whole: letters(words) })) }) };
     }
   }
 }
-/** The sentences of joined lines, and runs of them, that go over a line break and take in words that didn't pass. One inside a single line is compared with that line. */
+/**
+ * The sentences of joined lines, and runs of them, that start in the first line, end in the last and take in words that didn't pass.
+ * Fewer lines give the others, and one inside a single line is compared with that line.
+ */
 function across(lines, text) {
   let at = 0;
-  const ends = lines.map((line) => ({ from: at, to: (at += letters(line.words).length), passed: line.passed }));
+  const ends = lines.map((line) => { const from = at; at += line.words.length + 1; return { from, to: at - 1, passed: line.passed }; });
+  let count = 0;
   at = 0;
-  const all = sentences(text).map((one) => ({ one, from: at, to: (at += letters(one).length) }));
-  return all.flatMap((first, i) => all.slice(i).flatMap((last, j) => {
-    const [from, to] = [first.from, last.to];
-    // Only runs that reach the first and the last line here: fewer lines give the others.
-    const over = from < ends[0].to && to > ends.at(-1).from;
-    return over && ends.some((line) => !line.passed && line.from < to && line.to > from) ? [all.slice(i, i + j + 1).map(({ one }) => one).join(" ")] : [];
-  })).map((run) => ({ run, whole: letters(run), fits: template(run) }));
+  const all = sentences(text).map((one) => { const from = text.indexOf(one, at); at = from + one.length; const start = count; count += letters(one).length; return { from, to: at, start, end: count }; });
+  const joined = all.map(({ from, to }) => letters(text.slice(from, to))).join("");
+  const gaps = GAP.test(text);
+  const out = [];
+  for (const first of all) {
+    if (first.from >= ends[0].to) break;
+    const open = letters(text.slice(first.from).split(GAP)[0]).slice(0, 4);
+    for (const last of all) {
+      if (last.to <= ends.at(-1).from || last.to < first.to) continue;
+      if (!ends.some((line) => !line.passed && line.from < last.to && line.to > first.from)) continue;
+      const run = text.slice(first.from, last.to);
+      out.push({ one: run, whole: joined.slice(first.start, last.end), open: gaps ? open : null });
+    }
+  }
+  return out;
 }
 
 /** Problems with an approved claim, whoever approved it. */
@@ -485,7 +509,7 @@ export function astraProblems(claim, { root, today, files: cache = new Map(), be
   const reason = benReads(claim);
   const byAstra = claim.approvedBy === "Astra";
   if (byAstra && reason) problems.push(`Ben must read this one: ${reason}`);
-  if (byAstra && !reason && (claim.reader !== "ordinary" || typeof claim.readerBy !== "string" || claim.readerBy.trim().length < 3)) problems.push('nobody has decided that Ben needn\'t read it: it needs "reader": "ordinary" and "readerBy", the name of who read it and decided');
+  if (byAstra && !reason && (claim.reader !== "ordinary" || !hasName(claim.readerBy))) problems.push('nobody has decided that Ben needn\'t read it: it needs "reader": "ordinary" and "readerBy", the name of who read it and decided');
   if (byAstra && (!realDay(claim.approvedOn) || claim.approvedOn > today || claim.approvedOn < RULE_DAY)) problems.push(`approvedOn must be a real day from ${RULE_DAY} to today`);
 
   if (claim.approvedAt !== undefined && (Number.isNaN(moment(claim.approvedAt)) || !claim.approvedAt.startsWith(claim.approvedOn))) problems.push("approvedAt must be a time on the day in approvedOn");
@@ -519,17 +543,20 @@ export function astraProblems(claim, { root, today, files: cache = new Map(), be
   const inside = (text) => (known.has(letters(text)) || known.has(letters(sentences(text)[0]))) && texts.some((one) => within(one, text, letters));
   const around = (text) => each(text).some(({ whole }) => firsts.has(whole)) && texts.some((one) => within(text, one, letters));
   const fills = (all, some) => some.length > 0 && all.some(({ one, whole }) => some.some((fits) => fits(one, whole)));
-  const filled = (fits) => (fits.start?.length === 4 ? starts.get(fits.start) ?? [] : every).some(({ one, whole }) => fits(one, whole));
-  const same = (text, alone, over) => inside(text) || (alone
-    ? around(text) || fills(each(text), gapped) || templates(text).some(filled)
-    : over.some(({ run, whole, fits }) => wholes.has(whole) || fills([{ one: run, whole }], gapped) || (fits && filled(fits))));
+  const near = (fits) => (fits.start?.length === 4 ? starts.get(fits.start) ?? [] : every).filter(({ one, whole }) => fits(one, whole));
+  // A gap at either end of a text would swallow the line next to it. So joined lines don't count when a line among them that passed has this text by itself.
+  const joins = ({ one, whole, open }, good) => wholes.has(whole) || gapped.some((mine) => mine(one, whole) && !fills(good, [mine]))
+    || (open !== null && (open.length < 4 || starts.has(open)) && template(one) && near(template(one)).some((mine) => !good.some((line) => line.whole === mine.whole || template(mine.one)?.(line.one, line.whole))));
+  const same = ({ text, alone, over, good }) => inside(text) || (alone
+    ? around(text) || fills(each(text), gapped) || templates(text).some((fits) => near(fits).length > 0)
+    : over.some((run) => joins(run, good)));
   for (const [file, { role, items, at, unread }] of all) {
     // Only a later pass clears it, and for a course line, one that read it for the same thing.
     // A course line's failure in a job of neither kind takes a later pass from both.
     const later = own.filter((one) => one.at > at);
     if (!both ? later.length : role ? later.some((one) => one.role === role) : own.length && later.length === own.length) continue;
     if (!cache.has(items)) cache.set(items, [...unpassed(items)]);
-    for (const { text, item, failed, alone, across: over } of cache.get(items)) if (same(text, alone, over)) problems.push(`Astra ${failed ? "failed" : "didn't check"} ${item} in ${file}, and no later pass is named: "${text}"${unread ? `. The answer can't be read: ${unread}` : ""}`);
+    for (const { text, item, failed, ...rest } of cache.get(items)) if (same({ text, ...rest })) problems.push(`Astra ${failed ? "failed" : "didn't check"} ${item} in ${file}, and no later pass is named: "${text}"${unread ? `. The answer can't be read: ${unread}` : ""}`);
   }
   return [...new Set(problems)];
 }

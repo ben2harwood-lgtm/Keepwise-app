@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 import { heldClaims } from "../lib/held-claims.ts";
 import { canApprove } from "../lib/trust/approver.mjs";
 import { audienceReviewProblems, realDay } from "./age-group-review.mjs";
-import { astraProblems } from "./astra-approval.mjs";
+import { astraProblems, hasName } from "./astra-approval.mjs";
 import { approvedWording, approvedWordingProblems, claimText } from "./approved-wording.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -75,7 +75,7 @@ export function checkRegister(register, { root = ROOT, today = new Date().toISOS
     if (c.status !== "approved" && ["astraReview", "approvedAt"].some((field) => c[field] !== undefined)) problems.push(`${at}: only an approved claim names astraReview or approvedAt`);
     if (["benOverrules", "overruledOn", "overruledAt"].some((field) => c[field] !== undefined)) problems.push(`${at}: a line Astra failed can't be overruled here. Change the words, or send them again`);
     if (c.reader !== undefined && !["Ben", "ordinary"].includes(c.reader)) problems.push(`${at}: reader can only be "Ben" or "ordinary"`);
-    if (c.reader === "ordinary" ? typeof c.readerBy !== "string" || c.readerBy.trim().length < 3 : c.readerBy !== undefined) problems.push(`${at}: "reader": "ordinary" needs "readerBy", the name of who read the line and decided, and nothing else has it`);
+    if (c.reader === "ordinary" ? !hasName(c.readerBy) : c.readerBy !== undefined) problems.push(`${at}: "reader": "ordinary" needs "readerBy", the name of who read the line and decided, and nothing else has it`);
     if (c.endsOn !== undefined && !realDay(c.endsOn)) problems.push(`${at}: endsOn must be a real day`);
     if (c.status !== "approved" && (c.approvedBy || c.approvedOn)) problems.push(`${at}: only an approved claim records an approval`);
     if (c.kind === "testing" && !(c.testing && ["build", "participants", "task", "result"].every((k) => c.testing[k]))) {

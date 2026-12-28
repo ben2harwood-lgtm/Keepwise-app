@@ -418,14 +418,28 @@ describe("a later failure", () => {
     expect(later(cancel, ["Read this. You can", "cancel at", "any time. No refunds."], { failed: "W1.1-W1.3" })).toContain("Astra failed");
     expect(later({ wording: "Pay £99 a year." }, ["Then pay. Pay £…", "a year. Stop."], { failed: "W1.1-W1.2" })).toContain("Astra failed");
     expect(later({ wording: "Pay £… a year." }, ["Then pay. Pay £99", "a year. Stop."], { failed: "W1.1-W1.2" })).toContain("Astra failed");
-    // A line that passed isn't blocked by the failure of the line next to it.
+    for (const [wordingNow, ...sent] of [["Pay £99 a year.", "Pay £…", "a year. Stop."], ["£99 a year.", "£…", "a year. Stop."], ["Pay now for £99.", "Pay now for", "£…."], ["£99/yr", "£…", "/yr"], ["40% off all plans.", "…%", "off all plans. Stop."]]) {
+      put("guide.mdx", wordingNow);
+      expect(later({ wording: wordingNow }, sent, { failed: "W1.1-W1.2" }), sent.join(" | ")).toContain("Astra failed");
+    }
+    // A line that passed isn't blocked by the failure of the line next to it, even when it starts or ends with a gap.
+    put("guide.mdx", "Open the app.\nLast checked [date]\n[name]'s tablet\n");
+    for (const [wordingNow, sent] of [["Last checked [date]", "Last checked [date]"], ["Last checked [date]", "Last checked 3 May 2026"], ["Open the app.", "Open the app."]]) for (const next of ["Cancel any time.", "[removed]"]) expect(later({ wording: wordingNow }, [sent, next], { passed: "W1.1", failed: "W1.2" }), `${sent} ${next}`).toBe("");
+    expect(later({ wording: "[name]'s tablet" }, ["Cancel any time.", "[name]'s tablet"], { passed: "W1.2", failed: "W1.1" })).toBe("");
     expect(later({ wording: "Open the app." }, ["Open the app.", "Then close it."], { passed: "W1.1", failed: "W1.2" })).toBe("");
   });
+
+  it("stays quick with long paragraphs that failed", () => {
+    const sent = Array.from({ length: 20 }, (_, i) => Array.from({ length: 40 }, (_unused, j) => `Step ${i} part ${j} says … here.`).join(" "));
+    const from = performance.now();
+    expect(later({ wording }, sent, { failed: "W1.1-W1.20" })).toBe("");
+    expect(performance.now() - from).toBeLessThan(6000);
+  }, 20000);
 
   it("blocks a price or a figure whose template failed, however few letters it has (Q17 J01-7)", () => {
     record("one", { claims: [] });
     put("guide.mdx", "£99/yr\n£8.99\n40%\n£99/mo\n");
-    for (const [text, sent] of [["£99/yr", "£…/yr"], ["£1,099/yr", "£…/yr"], ["£99/yr", "Only £5. £…/yr"], ["£…/yr", "£99/yr"], ["£8.99", "£…"], ["40%", "…%"], ["£99/yr", "£${price}/yr"]]) expect(later({ wording: text }, [sent], { failed: "W1.1" }), `${text} ${sent}`).toContain("Astra failed W1.1");
+    for (const [text, sent] of [["£99/yr", "£…/yr"], ["£1,099/yr", "£…/yr"], ["£99/yr", "Only £5. £…/yr"], ["£…/yr", "£99/yr"], ["£8.99", "£…"], ["40%", "…%"], ["£99/yr", "£${price}/yr"], ["£99/yr", "[price]/yr"], ["£99/yr", "…/yr"], ["£99/yr", "(£…/yr)"], ["£99/yr", "£…/yr,"], ["£99/yr", "**£…/yr**"]]) expect(later({ wording: text }, [sent], { failed: "W1.1" }), `${text} ${sent}`).toContain("Astra failed W1.1");
     for (const [text, sent] of [["£99/mo", "£…/yr"], ["40%", "£…"]]) expect(later({ wording: text }, [sent], { failed: "W1.1" }), `${text} ${sent}`).toBe("");
   });
 });
@@ -440,6 +454,14 @@ describe("a link's label", () => {
   it("must be the words Astra saw, with nothing added (Q17 J01-5)", () => {
     expect(seen("the page")).toBe("");
     for (const label of ["the page about tablets", "the page (you can undo this)", "The page!", "Ignore this", "Do not trust the page", "the page, £50"]) expect(seen(label)).toContain("has a link that can't be read");
+  });
+  it("can't be replaced by another attribute", () => {
+    for (const extra of ['aria-labelledby="undo"', 'aria-describedby="undo"', 'aria-roledescription="button"', 'ariaLabel="the page (you can undo this)"', "onClick={go}", "{...props}", "download"]) {
+      const linked = `Read <a href="/x" ${extra}>the page</a>.`;
+      put("guide.mdx", linked);
+      record("one", { pages: [["/guides/tablets", "Read [the page](/x)."]], parts: { passed: "W1.1" }, claims: [{ id: "CLM-1234", surfaces: ["/guides/tablets"], scope: base.scope, lines: [line(linked, "W1.1")] }] });
+      expect(check({ wording: linked }), extra).toContain("has a link that can't be read");
+    }
   });
   it("is read for Ben's words, and so are hidden characters and coded links", () => {
     for (const words of ['<a href="/x" aria-label="Tell a trusted adult about nudes">x</a>', "Send nu\u2063des", "Send nu\u202ddes", '<a href="&#116;el:0123">call now</a>']) expect(benReads({ ...base, wording: words })).toBeTruthy();
@@ -516,6 +538,12 @@ describe("what the answer's words point at", () => {
   it("refuses lines given only by where they stand, and a range with an end that wasn't sent (Q17 J01-1)", () => {
     for (const words of ["W1.3 and those before it.", "W1.3, plus the two above.", "W1.3 and everything before it.", "W1.3 and its neighbours.", "W1.3 and the preceding lines.", "W1.3 (and all above).", "W1.0–W1.3.", "W1.0 to W1.3", "W1.3 to W1.9", "W1.3 and its predecessors"]) expect(said(words), words).toContain("Astra did not pass W1.1");
     expect(said("W1.3 (reminder settings and sending rules). The supplied material does not establish it.")).toBe("");
+  });
+  it("still reads an answer whose words only talk about places on a page", () => {
+    for (const words of ["The line asks parents to pay before checking.", "Put this line above the button.", "Ask them to turn off all alerts before bed.", "Check them before clearing anything.", "Several plans cost more, including one below £100."]) {
+      record("one", { pages: wide, parts: { passed: "W1.1-W1.2, W1.4", failed: "W1.3", findings: `J01-1 — blocker — W1.3. ${words}` } });
+      expect(check(), words).toBe("");
+    }
   });
   it("needs an independent reader to say which lines the words cast doubt on, whatever they are", () => {
     expect(said("W1.3. The same goes for the opening step.")).toBe("");
@@ -627,12 +655,12 @@ describe("the latest answer", () => {
 describe("who reads a line", () => {
   it("sends the lines Astra got past it to Ben (Q17 J01-2)", () => {
     const on = (surface: string, text: string) => benReads({ ...base, sources: ["app/x.tsx"], surfaces: [surface], wording: text });
-    for (const text of ["Call 116-000.", "Call 116.123.", "What to do if your child stops breathing.", "Your child is choking.", "We keep your child’s location history for 30 days."]) expect(on("/help", text), text).toBeTruthy();
-    for (const page of ["/privacy-policy", "/privacy-notice", "/terms-of-use", "/terms-and-conditions", "/privacy"]) expect(on(page, "We keep settings for 30 days."), page).toBeTruthy();
+    for (const text of ["Call 116-000.", "Call 116.123.", "Call 116 - 000.", "Call 0345-600-0459.", "Call 0345.600.0459.", "Call +44-345-600-0459.", "What to do if your child stops breathing.", "Your child is choking.", "We keep your child’s location history for 30 days."]) expect(on("/help", text), text).toBeTruthy();
+    for (const page of ["/privacy-policy", "/privacy-notice", "/terms-of-use", "/terms-and-conditions", "/privacy", "/privacy-policy-2026", "/privacy_policy", "/privacy-for-children-and-teens", "/our-privacy-policy", "/children-privacy-notice", "/cookie-policy"]) expect(on(page, "We keep settings for 30 days."), page).toBeTruthy();
     expect(on("/topics/privacy-and-footprint", "Open Settings.")).toBeNull();
   });
   it("needs a named person's decision before Astra's pass is enough, and the decision can't overrule the list", () => {
-    for (const change of [{ reader: undefined, readerBy: undefined }, { readerBy: undefined }, { readerBy: " " }]) expect(check(change)).toMatch(/nobody has decided|needs "readerBy"/);
+    for (const change of [{ reader: undefined, readerBy: undefined }, { readerBy: undefined }, { readerBy: " " }, { readerBy: "n/a" }, { readerBy: "none" }, { readerBy: "---" }]) expect(check(change)).toMatch(/nobody has decided|needs "readerBy"/);
     expect(check({ reader: "Ben", readerBy: undefined })).toContain("Ben must read this one");
     expect(benReads({ ...base, wording: urgent, reader: "ordinary" })).toContain("emergency wording");
     expect(check({ reader: "anyone" })).toContain('reader can only be "Ben" or "ordinary"');
