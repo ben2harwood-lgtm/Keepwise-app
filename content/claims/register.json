@@ -4283,6 +4283,38 @@
       "withdrawWhen": "The wording or the corresponding app behaviour changes."
     },
     {
+      "id": "CLM-8816",
+      "wording": "KeepWise uses the camera only when you choose Take Photo to add a picture to a KeepWise tool.",
+      "sources": [
+        "mobile/ios/App/App/Info.plist"
+      ],
+      "surfaces": [
+        "mobile/ios/App/App/Info.plist"
+      ],
+      "kind": "boundary",
+      "evidence": "Website tools inside the app have picture inputs (accept image/png or image/jpeg); iOS offers Take Photo for them and needs this string. The app has no camera code of its own.",
+      "scope": "iPhone and iPad app only (system permission prompt). New wording, held for approval before release.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-8817",
+      "wording": "KeepWise saves a picture to Photos only when you choose to save it.",
+      "sources": [
+        "mobile/ios/App/App/Info.plist"
+      ],
+      "surfaces": [
+        "mobile/ios/App/App/Info.plist"
+      ],
+      "kind": "boundary",
+      "evidence": "The iOS web view offers Save to Photos on a long press of a picture; iOS needs this string. The app has no Photos code of its own.",
+      "scope": "iPhone and iPad app only (system permission prompt). New wording, held for approval before release.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
       "id": "CLM-971",
       "wording": "If a child is in immediate danger, call 999 now. Emergency services",
       "sources": [
