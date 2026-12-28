@@ -530,7 +530,7 @@ describe("KW-A8B synthetic provider through the app routes and local API", () =>
     const priceObject = (id: string) => ({ object: "price", id, livemode: false, active: true, currency: "gbp",
       unit_amount: prices.get(id), recurring: { interval: "year", interval_count: 1, usage_type: "licensed" }, type: "recurring", billing_scheme: "per_unit", transform_quantity: null });
     const invoicePayment = { object: "invoice_payment", invoice: "in_first", amount_paid: PRICE, currency: "gbp",
-      status: "paid", payment: { type: "payment_intent", payment_intent: "pi_first" } };
+      status: "paid", get status_transitions() { return { paid_at: now, canceled_at: null }; }, payment: { type: "payment_intent", payment_intent: "pi_first" } };
     const invoice = { id: "in_first", object: "invoice", livemode: false, status: "paid", currency: "gbp",
       billing_reason: "subscription_create", amount_due: PRICE, amount_paid: PRICE, amount_remaining: 0,
       parent: { type: "subscription_details", subscription_details: { subscription: "sub_first" } },
@@ -606,7 +606,7 @@ describe("KW-A8B synthetic provider through the app routes and local API", () =>
         return Response.json({ object: "charge", id, livemode: false, payment_intent: "pi_first",
           currency: "gbp", amount: session.amount_total, amount_captured: session.amount_total,
           amount_refunded: refunded.has(String(session.id)) ? session.amount_total : 0, refunded: refunded.has(String(session.id)),
-          paid: true, captured: true, status: "succeeded", disputed: false, balance_transaction: {
+          paid: true, captured: true, status: "succeeded", disputed: false, created: now, balance_transaction: {
             object: "balance_transaction", source: id, type: "charge", currency: "gbp", amount: session.amount_total, created: now,
           } });
       }

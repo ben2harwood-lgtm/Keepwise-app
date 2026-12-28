@@ -82,7 +82,7 @@ function fixture(opts: { paidAt?: string; renewal?: boolean; otherAdult?: boolea
       if (query.get("status") === "paid" && query.get("expand[]") === "data.payments") {
         return Response.json({ object: "list", has_more: false, data: invoices.filter((i) => i.status === "paid").map((i) => ({
           ...i, amount_paid: 9900, payments: { object: "list", has_more: false, data: [
-            { status: "paid", payment: { type: "payment_intent", payment_intent: i.id === "in_older" ? "pi_older" : "pi_renew" } },
+            { status: "paid", status_transitions: { paid_at: capture?.at }, payment: { type: "payment_intent", payment_intent: i.id === "in_older" ? "pi_older" : "pi_renew" } },
           ] },
         })) });
       }
@@ -696,7 +696,7 @@ describe("KW-S2 account membership actions", () => {
       ? Response.json({ object: "list", has_more: false, data: [{ id: "re_part", object: "refund", payment_intent: "pi_later", currency: "gbp", amount: 1000, status: "succeeded" }] }) : real(input, init));
     expect((await post("action=refund&invoice=in_first")).headers.get("location")).toBe("/account?result=held");
     // The whole payment is owed, so the hold is for all of it. Support takes off what has gone back already.
-    expect(f.rpc).toHaveBeenCalledWith("kws_hold_refund", { payment: "pi_later", refund: null, amount: 9900, gave_up: true });
+    expect(f.rpc).toHaveBeenCalledWith("kws_hold_refund", { payment: "pi_later", refund: null, amount: 9900, gave_up: true, whole: 9900 });
     expect(f.calls.filter(c => c.path === "/v1/refunds").map(c => c.body.get("payment_intent"))).toEqual(["pi_first"]);
   });
   it.each(["unpaid", "paused", "incomplete"])("ends %s with the same cutoff and invoice reconciliation", async status => {
@@ -1140,7 +1140,7 @@ describe("scheduled cancellation recovery", () => {
     expect(posts).toEqual(["kws-gift-refund-pi_gift-1"]);
     shown = 3; await scheduled();
     expect(posts).toHaveLength(1);
-    expect(f.rpc).toHaveBeenCalledWith("kws_hold_refund", { payment: "pi_gift", refund: "re_1", amount: 9900, gave_up: true });
+    expect(f.rpc).toHaveBeenCalledWith("kws_hold_refund", { payment: "pi_gift", refund: "re_1", amount: 9900, gave_up: true, whole: 9900 });
   });
   it("finishes a refund request support has returned another way, without asking Stripe again", async () => {
     const f = fixture({ paidAt: "2027-01-15T00:00:00Z" });

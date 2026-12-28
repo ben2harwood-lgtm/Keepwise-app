@@ -5,11 +5,10 @@ import { checkoutPath, isBillingTier, checkoutOpenNow, checkoutSessionExpiry, ty
 import { MONTHLY_REMINDERS, yearlyReminderTiming } from "../notices/schedule";
 import { commercialRefundEnds } from "./subscription";
 import { GIFT_TERMS } from "./gift";
-import { membershipAccessDays } from "../membership";
 import { isPreviewSite } from "../preview";
 import { expectedPence, gbpPence, isPlan, plans, type Plan } from "../pricing";
 import { STRIPE_API_VERSION } from "./stripe-api-version.mjs";
-import { isSubscriptionEventType, subscriptionProjection, subscriptionRefundProjection, subscriptionEventDigest, endRefundedSubscription, settleRenewalAfterRefund, voidOpenInvoices, returnLateRenewal, lateRenewalRefunded, retryFailedRefund,
+import { isSubscriptionEventType, subscriptionProjection, subscriptionRefundProjection, subscriptionEventDigest, endRefundedSubscription, settleRenewalAfterRefund, voidOpenInvoices, returnLateRenewal, lateRenewalRefunded, retryFailedRefund, keepOverduePayment, refundAlreadyMade, settleEnded,
   persistSubscriptionEvent, completeSubscriptionCheckout } from "./subscription-events";
 export const BILLING_KINDS = ["paid", "refunded", "failed", "abandoned", "canceled", "reactivated"] as const;
 export interface BillingEvent {
@@ -79,7 +78,10 @@ export async function persistBillingEvent(db: SupabaseClient, event: BillingEven
 }
 
 export interface StripeConfig { key: string; webhookSecret: string; mode: "test" | "live" }
-/** The only reader of BILLING_MODE. Incomplete or mixed settings switch billing off. */
+/**
+ * The only reader of BILLING_MODE. Incomplete or mixed settings switch billing off. No price is needed here: a member must be
+ * able to cancel and be refunded even when nothing is on sale. Each sale checks its own price (stripePriceId).
+ */
 export function stripeConfig(): StripeConfig | null {
   if (isPreviewSite()) return null; // a preview build never takes payments
   const mode = process.env.BILLING_MODE;
@@ -87,7 +89,7 @@ export function stripeConfig(): StripeConfig | null {
   const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET ?? "";
   if (mode !== "test" && mode !== "live") return null;
   if (!(mode === "test" ? /^sk_test_[A-Za-z0-9]+$/ : /^(sk|rk)_live_[A-Za-z0-9]+$/).test(key) ||
-      !/^whsec_[A-Za-z0-9]{32,}$/.test(webhookSecret) || !stripePriceId("system")) return null;
+      !/^whsec_[A-Za-z0-9]{32,}$/.test(webhookSecret)) return null;
   return { key, webhookSecret, mode };
 }
 function validAmount(amount: unknown): amount is number {
@@ -96,12 +98,11 @@ function validAmount(amount: unknown): amount is number {
 function sessionPrefix(config: StripeConfig): string { return `cs_${config.mode}`; }
 export function stripePriceId(tier: BillingTier, plan: Plan = "family-year"): string | null {
   if (!isPlan(plan)) return null;
-  // KW-A8D: a renewal is the same membership, so with an access period set it uses the membership price
-  // unless the dormant July renewal price is set.
+  // A one-off renewal needs a one-time price of its own: the membership price repeats, and Stripe can't use one price for both.
   const price = (tier === "gift" ? process.env.STRIPE_PRICE_GIFT : tier === "system"
     ? plan === "plus-year" ? process.env.STRIPE_PRICE_PLUS_YEAR
       : plan === "family-month" ? process.env.STRIPE_PRICE_MONTH : process.env.STRIPE_PRICE_SYSTEM
-    : process.env.STRIPE_PRICE_MEMBERSHIP || (membershipAccessDays() !== null ? process.env.STRIPE_PRICE_SYSTEM : undefined)) ?? "";
+    : process.env.STRIPE_PRICE_MEMBERSHIP) ?? "";
   return /^price_[A-Za-z0-9]+$/.test(price) ? price : null;
 }
 export function object(value: unknown): Record<string, unknown> {
@@ -152,13 +153,29 @@ export function list(value: unknown): Record<string, unknown>[] {
   if (result.object !== "list" || result.has_more !== false || !Array.isArray(result.data)) throw new Error("stripe_list");
   return result.data.map(object);
 }
+/** Every page of a Stripe list (at most 5,000 entries). A gap, a repeat or a list that never ends is held, never read as complete. */
+export async function listAll(config: StripeConfig, path: string, query: URLSearchParams, fetcher: typeof fetch): Promise<Record<string, unknown>[]> {
+  const all: Record<string, unknown>[] = []; const seen = new Set<string>();
+  for (let page = 0; page < 50; page++) {
+    const part = object(await stripeRequest(config, `${path}?${query}`, undefined, undefined, fetcher));
+    const more = part.has_more;
+    for (const entry of list({ ...part, has_more: typeof more === "boolean" ? false : more })) {
+      if (typeof entry.id !== "string" || !entry.id || seen.has(entry.id)) throw new Error("stripe_list");
+      seen.add(entry.id); all.push(entry);
+    }
+    if (!more) return all;
+    if (!(part.data as unknown[]).length) break;
+    query = new URLSearchParams(query); query.set("starting_after", String(all[all.length - 1].id));
+  }
+  throw new Error("stripe_list");
+}
 /**
  * Every refund asked for on one charge or payment. Failed and cancelled ones returned nothing. Anything else that has
  * not succeeded may still go through, so the caller waits.
  */
 export async function refundsFor(on: "charge" | "payment_intent", id: string, config: StripeConfig, fetcher: typeof fetch, expand = "") {
-  const refunds = list(await stripeRequest(config, `/v1/refunds?${on}=${id}&limit=100${expand}`, undefined, undefined, fetcher));
-  if (new Set(refunds.map(r => providerId(r.id, "re"))).size !== refunds.length || refunds.some(r => r.object !== "refund" ||
+  const refunds = await listAll(config, "/v1/refunds", new URLSearchParams({ [on]: id, limit: "100", ...(expand && { "expand[]": expand }) }), fetcher);
+  if (refunds.some(r => !providerId(r.id, "re") || r.object !== "refund" ||
       !refundModeMatches(r, config) || r[on] !== id || r.currency !== "gbp" || typeof r.amount !== "number" ||
       !Number.isSafeInteger(r.amount) || r.amount <= 0)) throw new Error("stripe_refund");
   const succeeded = refunds.filter(r => r.status === "succeeded");
@@ -427,13 +444,17 @@ export async function receiveStripeEvent(request: Request, config: StripeConfig,
     // KW-S2: auto-renewing memberships. Subscription events, and refunds of subscription invoices,
     // go to the subscription projection; everything else stays on the one-off path below.
     if (isSubscriptionEventType(event.type)) {
-      if (await returnLateRenewal(event, config, db, fetcher)) return new Response(null, { status: 204, headers });
+      if (await returnLateRenewal(event, config, db, fetcher) || await keepOverduePayment(event, config, db, fetcher)) return new Response(null, { status: 204, headers });
       const projection = await subscriptionProjection(event, config, db, fetcher);
       // Once the ending is on record the adult can buy again, so any bill they could still pay is cleared first.
       if (projection?.kind === "subscription_state" && projection.status === "canceled") await voidOpenInvoices(config, projection.subscription, fetcher);
-      if (projection) await persistSubscriptionEvent(db, projection, subscriptionEventDigest(event));
+      const refunded = projection?.kind === "invoice_paid" ? await refundAlreadyMade(projection, config, db, fetcher) : null;
+      if (projection) await persistSubscriptionEvent(db, projection, subscriptionEventDigest(event), refunded);
+      if (refunded) await endRefundedSubscription(refunded, config, db, fetcher);
+      // "End now" ends the subscription first and refunds second. If it stopped in between, the refund is made here.
+      if (projection?.kind === "subscription_state" && projection.status === "canceled") await settleEnded(projection.subscription, config, db, fetcher);
       // A renewal collected across a refund made outside the account: recorded first, then refunded (Astra round 6).
-      if (projection?.kind === "invoice_paid") await settleRenewalAfterRefund(projection, config, db, fetcher);
+      if (projection?.kind === "invoice_paid" && !refunded) await settleRenewalAfterRefund(projection, config, db, fetcher);
       return new Response(null, { status: 204, headers });
     }
     if (await retryFailedRefund(event, config, db, fetcher)) return new Response(null, { status: 204, headers });
