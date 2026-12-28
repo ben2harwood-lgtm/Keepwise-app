@@ -1,11 +1,20 @@
 # Store listing drafts (App Store and Google Play), version 1
 
-Status: draft v2, 21 Dec 2026, for the redesigned app (full offering, checker off). Not submitted. Every line below is
-pending Ben's approval (CLM-5402 to CLM-5413; the subtitle is the home page's own line, "Family safety for the AI age" in app/page.tsx, so it needs no separate claim). The earlier approved minimal text (CLM-167 to CLM-169) stays as
-the fallback if a feature below isn't live at submission. The copy follows the content rules: no "safe",
-"protected" or "guarantee", no claim to detect fakes or scams. It leaves out prices, memberships and buying,
-because Apple doesn't allow app metadata to point to purchases made outside the app (rule 3.1.3). Checked by
-`tests/mobile/listing.test.ts` against the gate's never-claims.
+Status: draft v3, 28 Dec 2026, after the outside review Q06 (Astra, findings J01-1 to J01-21). Not submitted.
+The store text to use is the **version 3** section below. Every new or changed public line in it is marked
+**pending Ben + Astra** with a proposed claim id (CLM-5414 to CLM-5432); no register entries are made for them yet.
+Lines kept word for word from version 2 keep their CLM-5402 to CLM-5413 ids and are still pending Ben. The version 2
+text is kept further down only as a record and must not be pasted. The old minimal fallback (CLM-167 to CLM-169) is
+retired: there is one January release with the full feature set (STORE-PACK-V1.md section 1), not a smaller one.
+
+What changed from version 2 and why: the iPhone and iPad app sells the membership as an Apple auto-renewing
+subscription (Apple 3.1.1; feature flag `KEEPWISE_APPLE_IAP`, sales open only when `appleSalesOpen` says so), so the
+App Store text must say which parts need a membership and how it renews (Apple 2.3.2), and must carry Terms of Use and
+privacy links. The Android app sells nothing (Google Play consumption-only), so its text says memberships can't be
+bought in the app. Emergency wording is not changed here: the lines that touch Who to contact are held for Ben (see
+"Emergency wording held for Ben" below). The content rules still apply: no "safe", "protected" or "guarantee", no
+claim to detect fakes or scams, no prices in the listing text, and nothing on Android that leads to buying elsewhere.
+Checked by `tests/mobile/listing.test.ts`, which reads only the version 3 text.
 
 **Only describe what the submitted build does.** Each description section depends on something being live at
 submission. Drop the section (and its keyword) if its dependency isn't met:
@@ -20,18 +29,144 @@ submission. Drop the section (and its keyword) if its dependency isn't met:
 
 See [STORE-PACK-V1.md](STORE-PACK-V1.md) for privacy answers, review risks, reviewer notes and the release order.
 
+Version 3 rule (Q06 J01-5): the table above says what must be merged; that is not enough. Each version 3 section
+also names the real-device step in STORE-PACK-V1.md section 6 that proves it on the **same signed release build**.
+A section, and any keyword or caption for it, stays out of the listing until that step has passed and is recorded.
+Widgets: iPhone Home Screen widgets are built (N5, WidgetKit extension `uk.keepwise.app.Widgets`, in commit
+2351a56b8). The "(Android)" limits that commit c7ef4389 adds to this file and to the reviewer note can be dropped
+once the iPhone widget step in section 6 passes on a device; until then the iPhone listing leaves widgets out.
+
 ## Both stores
 
-- **Name:** KeepWise
-- **Developer name:** Use the company's full name from `NEXT_PUBLIC_LEGAL_NAME` for the company account.
-- **Category:** Lifestyle (primary), Education (secondary). Play: Lifestyle. Never the Kids category.
-- **Support URL:** https://keepwise.uk/trust · **Privacy policy:** https://keepwise.uk/privacy
-- **Age rating:** Answer the questionnaire from the build. The offline emergency page and the guides name
-  sextortion, grooming and self-harm services, so answer "mature or suggestive themes" and "medical or treatment
-  information" honestly as infrequent. Expect 13+ (Apple) and PEGI 12 or Teen (Play). No user-generated
-  content, messaging, social media, advertising or unrestricted web access.
+- **Name:** KeepWise. Ben confirms the name is free to use in both stores before the app records are made: an
+  unrelated "Keepwise" reminder app is already on Google Play (Q06 answer 1).
+- **Developer name:** The company's full registered name from `NEXT_PUBLIC_LEGAL_NAME` (Ben checks it matches the
+  verified developer account; a trading name only through Apple's developer-name process).
+- **Category:** Lifestyle (primary), Education (secondary). Play: Lifestyle. Never the Kids category, never "Made for
+  Kids". Play target audience: 18 and over only.
+- **Support URL:** https://keepwise.uk/trust · **Privacy policy:** https://keepwise.uk/privacy · **Terms of Use:**
+  https://keepwise.uk/terms (open each signed out on a phone before submission; none may show the holding page)
+- **Age rating:** No rating is predicted here. Ben (or the person he names) answers Apple's and Google's
+  questionnaires from the full January build, with every page and the household sharing switched on, and uses the
+  rating they give (STORE-PACK-V1.md section 2, "Age rating"). RELEASE.md no longer fixes 4+ once commit c7ef4389
+  is merged.
 
-## App Store
+## Version 3 store text (28 Dec 2026, pending Ben + Astra)
+
+<!-- store-text v3 start -->
+
+### App Store (iPhone and iPad)
+
+- **Subtitle (30 max):** Family safety for the AI age
+- **Promotional text (170 max):** A family code word, check-in reminders, step-by-step guides and a family course in one calm place. Member lessons need a membership.
+- **Keywords (100 max):** family,parents,scam,deepfake,code word,online,guides,course,phone,fraud,grandparent,check-in
+- **Description:**
+
+> Voices, faces and texts can now be faked with AI. KeepWise gives your family one plan for it: what to check, who to call and what to agree together, from a child's first phone to a grandparent's landline.
+>
+> A FAMILY CODE WORD
+> Agree a private family code word. If someone asks for money, pause and check using a number you already trust. On iPhone and iPad you can keep your code word and saved plan behind Face ID, Touch ID or your device passcode.
+>
+> THE FIRST HOUR AFTER A SCAM
+> What to do, in order, if money has moved or an account has been taken over.
+>
+> GUIDES AND A FAMILY COURSE
+> Step-by-step guides for phones, apps, games and AI, and a family course to work through together. Some guides are free. The full guide library and member course lessons need a membership.
+>
+> YOUR HOUSEHOLD PLAN
+> Sign in to see your family's plan and check-ins. Once your plan has been opened on this device, you can read it without a connection.
+>
+> QUIET CHECK-IN REMINDERS
+> Choose a reminder for a ten-minute family check-in every month or every three months. It's set on your phone.
+>
+> HOME SCREEN WIDGETS
+> Add a widget to open Who to contact, see your next check-in or go to your family code word. The widget never shows the word itself.
+>
+> MEMBERSHIP
+> KeepWise is free to download. The family code word, check-in reminders and some guides work without a membership. The full guide library and member course lessons need an active membership. You can subscribe in the app through Apple. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period, and you can manage or cancel them in your Apple Account settings. If you already have a membership, sign in to use it.
+>
+> PRIVATE BY DESIGN
+> No ads, and no tracking across other companies' apps or websites.
+>
+> Terms of Use: https://keepwise.uk/terms. Privacy notice: https://keepwise.uk/privacy.
+>
+> KeepWise doesn't handle emergencies. If someone is in immediate danger, call 999.
+
+The Who to contact section of the description is **held for Ben** (emergency wording; see below). Until he decides,
+the description goes without it; nothing above adds or changes an emergency claim.
+
+No "What's New" text: App Store Connect doesn't offer that field for a first version (Q06 J01-6).
+
+App Store Connect **License Agreement**: Ben and the legal check decide between Apple's standard EULA plus the
+KeepWise terms at /terms, or a custom EULA. Whatever is chosen, /terms must contain the subscription terms before the
+purchase journey is tested (Q06 J01-2; STORE-PACK-V1.md section 5, steps 5 and 8).
+
+### Google Play (Android)
+
+- **Short description (80 max):** A family code word, check-in reminders, step-by-step guides and a family course.
+- **Full description:** the App Store description above, with these two changes:
+  1. In A FAMILY CODE WORD, the last sentence reads: "You can keep your code word and saved plan behind your fingerprint, face or screen lock, where your phone supports it."
+  2. The MEMBERSHIP section reads: "KeepWise is free to download. The family code word, check-in reminders and some guides work without a membership. If you already have a KeepWise membership, sign in to use it. Memberships can't be bought in this app."
+- **Data safety:** STORE-PACK-V1.md section 4, the full-launch inventory. There is no short answer: the website
+  inside the app is part of the app for both stores, so sign-in, payment records, household sharing and security records
+  all count (Q06 J01-10).
+
+<!-- store-text v3 end -->
+
+### Claim ids for the version 3 lines (all pending Ben + Astra; not in the register yet)
+
+| Proposed id | Line |
+| --- | --- |
+| CLM-5414 | App Store promotional text (replaces CLM-5402) |
+| CLM-5415 | A FAMILY CODE WORD, first two sentences (replaces the first sentence of CLM-5406) |
+| CLM-5416 | A FAMILY CODE WORD, iPhone and iPad lock sentence (Face ID, Touch ID or passcode; the lock uses `deviceOwnerAuthentication`, so it falls back to the passcode) |
+| CLM-5417 | A FAMILY CODE WORD, Android lock sentence (`BIOMETRIC_STRONG` or `DEVICE_CREDENTIAL`) |
+| CLM-5418 | GUIDES AND A FAMILY COURSE (replaces CLM-5408; drops "ten-session" and "lessons you can read offline" until section 6 proves them) |
+| CLM-5419 | YOUR HOUSEHOLD PLAN (replaces CLM-5409). Ben confirms whether the plan needs a membership; if it does, the line says so |
+| CLM-5420 | HOME SCREEN WIDGETS (replaces CLM-5411) |
+| CLM-5421 | MEMBERSHIP, App Store version (new; Apple 2.3.2) |
+| CLM-5422 | MEMBERSHIP, Google Play version (new) |
+| CLM-5423 | PRIVATE BY DESIGN (replaces CLM-5412; drops "no third-party analytics" until the archive and network check in STORE-PACK-V1.md section 4 shows it) |
+| CLM-5424 | Terms of Use and privacy links line (new; Apple subscription metadata) |
+| CLM-5425 | Google Play short description (replaces CLM-5403) |
+| CLM-5426 to CLM-5430 | Screenshot captions (see Screenshots) |
+| CLM-5431, CLM-5432 | Apple and Google reviewer notes (STORE-PACK-V1.md section 3; replace CLM-5413) |
+
+Kept word for word, ids unchanged: subtitle (the home page's own line), the opening paragraph (CLM-5404), THE FIRST
+HOUR AFTER A SCAM (CLM-5407), QUIET CHECK-IN REMINDERS (CLM-5410), and the 999 line (existing emergency wording,
+unchanged). Before Ben approves: confirm the opening paragraph's first-phone and landline references are both
+covered by the build; check THE FIRST HOUR steps against current police and Action Fraud guidance; and test both the
+monthly and the three-monthly reminder, including switching it off (STORE-PACK-V1.md section 6, step 4).
+
+Which parts are free: the MEMBERSHIP lines say the code word, reminders and some guides work without a membership.
+Before approval, check this list against the January build's own access rules (`lib/launch.ts` and the member
+routes), and add any other free feature only if it is really free.
+
+### Emergency wording held for Ben (not changed here)
+
+The outside review wants these lines changed. They touch emergency help, so nothing here rewrites them; Ben decides
+each, with Astra's proposed wording beside it.
+
+1. **Who to contact section (CLM-5405).** Review J01-4: reading an offline list doesn't mean a call can be made
+   without signal; an iPad may need an iPhone or another calling service to call; "never sits behind a lock" can't
+   cover the device lock or Apple's own app lock. Astra's proposal: "Read UK help contacts without an internet
+   connection or KeepWise sign-in. Calls, messages and websites need a suitable connection and device." The
+   already-approved CLM-168 ("Read UK contact numbers offline. Calls, texts and websites need service.") is another
+   option for Ben.
+2. **Promotional text opening "Who to call works with no signal" (CLM-5402).** Version 3's promotional text leaves
+   the directory out. Astra's proposal puts it back as "Read UK help contacts offline." Ben decides whether to.
+3. **Play short description "Who to call offline" (CLM-5403).** Version 3 leaves it out. Astra's proposal: "UK help
+   contacts offline, a family code word and check-in reminders."
+4. **Screenshot 2 caption.** It uses the approved CLM-168 unchanged. Astra's wording would change it; Ben decides.
+5. **The widget line (CLM-5420) names Who to contact** as somewhere the widget opens. That is navigation, not a
+   promise about calls; Ben confirms he is content with it.
+6. **The 999 line** is unchanged; Astra passes it.
+
+## Superseded version 2 text (21 Dec 2026): a record only, do not paste
+
+Replaced by version 3 above. Kept so the claim history (CLM-5402 to CLM-5413) stays readable.
+
+### App Store (version 2)
 
 - **Subtitle (30 max):** Family safety for the AI age
 - **Promotional text (170 max):** Who to call works with no signal. A family code word, check-in reminders, step-by-step guides and a family course, together in one calm place.
@@ -68,21 +203,21 @@ See [STORE-PACK-V1.md](STORE-PACK-V1.md) for privacy answers, review risks, revi
 
 - **What's New (1.0):** First release.
 
-## Google Play
+### Google Play (version 2)
 
 - **Short description (80 max):** Who to call offline, a family code word, reminders, guides and a family course.
 - **Full description:** same as the App Store description above.
-- **Data safety:** see STORE-PACK-V1.md section 4. In short: the app's own screens collect nothing. Signing in
-  sends the adult's email address to KeepWise's sign-in service. Data is encrypted in transit. Users can ask for
+- **Data safety:** see STORE-PACK-V1.md section 4. (The version 2 short answer here was wrong and is
+  removed: see Q06 J01-10.) Data is encrypted in transit. Users can ask for
   their account to be deleted in the app, at https://keepwise.uk/account/delete, or by emailing support
   (deleted by emailing support at hello@keepwise.uk). Confirm the address works before submission.
 
-## Screenshots
+## Screenshots (the one specification; SUBMISSION.md follows it)
 
-Draft captures of the restyled app are in the project files (store-apps/screenshots-draft), for layout and
-caption planning only. Final store images must come from the signed builds on real devices: follow the
-[signed-build retake procedure](SUBMISSION.md#retake-and-check-the-screenshots) and frame them with
-`mobile/store/shots.cjs`.
+This is the only screenshot specification (Q06 J01-7). The older nine-image list in SUBMISSION.md is retired.
+Draft captures of the restyled app in the project files (store-apps/screenshots-draft) are for layout and caption
+planning only. Final store images come from the signed release builds on real devices, by the
+[signed-build retake procedure](SUBMISSION.md#retake-and-check-the-screenshots).
 
 | File | Store | Size |
 | --- | --- | --- |
@@ -91,4 +226,26 @@ caption planning only. Final store images must come from the signed builds on re
 | `android-phone-1..6.png` | Google Play phone | 1080 × 2340 |
 | `play-feature-graphic.png` | Google Play feature graphic | 1024 × 500 |
 
-Order: 1 Home, 2 Who to contact, 3 Learn, 4 Course session, 5 Guides, 6 Family code word.
+| # | Screen | Caption (pending Ben + Astra unless marked) |
+| --- | --- | --- |
+| 1 | Home | CLM-5426: "Your family's plan, in one place" |
+| 2 | Who to contact, top of the page, with no call or text started | CLM-168 (approved, unchanged): "Read UK contact numbers offline. Calls, texts and websites need service." Held for Ben with the emergency wording above |
+| 3 | Family code word, locked or with the word hidden | CLM-5427: "A family code word, hidden until you unlock it" |
+| 4 | Guides | CLM-5428: "Step-by-step guides for phones, apps, games and AI" |
+| 5 | A course session | CLM-5429: "A family course to work through together". If the session shown needs a membership, add the line "Member lesson: needs a membership." |
+| 6 | iPhone and iPad: the Apple purchase screen (`/app/membership`), showing Apple's price, period, renewal terms and the Terms and privacy links. Android: the reminder screen with a reminder really scheduled on that phone | iPhone and iPad: CLM-5430: "Membership through Apple" with "Renews automatically unless cancelled. Manage it in your Apple Account settings." Android: CLM-167 (approved, unchanged): "Family check-in reminders" |
+
+Rules for every image (Apple 2.3.3, 2.3.8, 2.3.9):
+
+- Fictional data only (the reviewer or a test account with made-up household details). No real names, emails,
+  children's details or code words. Never show a code word.
+- Mark paid content: any screen of member-only content carries the "Member lesson" line or equivalent.
+- No simulated states: a reminder shows only if it was really scheduled on that device; never edit screen text.
+- No share-to-check (checker) screens unless the checker ships in the release (STORE-PACK-V1.md section 1).
+- Android: no prices, no buy buttons, nothing that leads to buying elsewhere.
+- Suitable for a general audience: crop out any guide or emergency text that describes abuse in detail.
+- App Store Connect also needs one **review screenshot of the purchase screen for each subscription** (this goes with
+  the subscription, not in the public listing).
+
+`mobile/store/shots.cjs` still frames the old three-image set with version 2 captions. Engineering updates it to
+this six-image set once Ben and Astra approve the captions; until then it must not be used for the final images.

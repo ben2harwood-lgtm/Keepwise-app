@@ -4,14 +4,17 @@ import { NEVER } from "../../scripts/gate/claims-lint.mjs";
 
 /** The App Store and Google Play listing drafts (docs/mobile/LISTING.md) must follow the claims rules and store limits. */
 const listing = readFileSync("docs/mobile/LISTING.md", "utf8");
-// Only the text that goes into the stores: the quoted description and the bolded fields, not the notes about rules.
-// A bolded field runs on over indented continuation lines.
-const storeText = [...listing.matchAll(/^> ?(.*)$/gm), ...listing.matchAll(/^- \*\*[^*]+:\*\* (.*(?:\n {2,}\S.*)*)/gm)]
-  .map((m) => m[1].replace(/\n\s+/g, " "))
-  .join("\n");
-const field = (name: string) => listing.match(new RegExp(`\\*\\*${name}[^:]*:\\*\\* (.*)`))![1];
+// Only the version 3 text goes into the stores. The superseded version 2 text below it is a record and is not checked.
+const v3 = listing.split("<!-- store-text v3 start -->")[1].split("<!-- store-text v3 end -->")[0];
+const apple = v3.split("### Google Play")[0];
+const play = v3.split("### Google Play")[1];
+// The quoted description and the bolded fields, not the notes about rules. A bolded field runs on over indented lines.
+const fields = (text: string) => [...text.matchAll(/^- \*\*[^*]+:\*\* (.*(?:\n {2,}\S.*)*)/gm)].map((m) => m[1].replace(/\n\s+/g, " "));
+const quoted = (text: string) => [...text.matchAll(/^> ?(.*)$/gm)].map((m) => m[1]);
+const storeText = [...quoted(v3), ...fields(v3)].join("\n");
+const field = (name: string) => v3.match(new RegExp(`\\*\\*${name}[^:]*:\\*\\* (.*)`))![1];
 
-describe("store listing drafts", () => {
+describe("store listing drafts (version 3)", () => {
   it("make none of the never-claims", () => {
     for (const rule of NEVER as { re: RegExp; label: string }[]) {
       rule.re.lastIndex = 0;
@@ -19,20 +22,36 @@ describe("store listing drafts", () => {
     }
   });
 
-  it("include the whole of fields that run over several lines", () => {
-    expect(storeText).toContain("deleted by emailing support");
-    expect(storeText).toContain("mature or suggestive themes");
+  it("name no price, trial or web checkout in either store", () => {
+    expect(storeText).not.toMatch(/£|\$|€|\bprice|pricing|free trial|checkout|keepwise\.uk\/(plan|join|gift|founding|checkout)/i);
   });
 
-  it("name no price, membership or purchase (App Store rule 3.1.3)", () => {
-    expect(storeText).not.toMatch(/£|\bprice|member|subscri|buy|purchase|pricing|free trial/i);
+  it("say on the App Store that the membership is an auto-renewing Apple subscription (Apple 2.3.2)", () => {
+    const text = quoted(apple).join("\n");
+    expect(text).toMatch(/need an active membership/);
+    expect(text).toMatch(/subscribe in the app through Apple/);
+    expect(text).toMatch(/renew automatically/);
+    expect(text).toMatch(/https:\/\/keepwise\.uk\/terms/);
+    expect(text).toMatch(/https:\/\/keepwise\.uk\/privacy/);
   });
 
-  it("fit the store field limits", () => {
+  it("offer no buying on Google Play (consumption-only)", () => {
+    const text = fields(play).join("\n");
+    expect(text).toContain("Memberships can't be bought in this app.");
+    expect(text.replace("Memberships can't be bought in this app.", "")).not.toMatch(/\bbuy|bought|subscri|purchase|upgrade/i);
+  });
+
+  it("fit the store field limits, with every keyword longer than two characters and no What's New for 1.0", () => {
     expect(field("Subtitle").length).toBeLessThanOrEqual(30);
     expect(field("Promotional text").length).toBeLessThanOrEqual(170);
-    expect(field("Keywords").length).toBeLessThanOrEqual(100);
+    expect(Buffer.byteLength(field("Keywords"))).toBeLessThanOrEqual(100);
+    for (const keyword of field("Keywords").split(",")) expect(keyword.trim().length, keyword).toBeGreaterThan(2);
     expect(field("Short description").length).toBeLessThanOrEqual(80);
-    expect([...listing.matchAll(/^> ?(.*)$/gm)].map((m) => m[1]).join("\n").length).toBeLessThanOrEqual(4000);
+    expect(quoted(apple).join("\n").length).toBeLessThanOrEqual(4000);
+    expect(v3).not.toMatch(/\*\*What's New/);
+  });
+
+  it("keep the held emergency lines out until Ben decides", () => {
+    expect(storeText).not.toMatch(/works with no signal|never sits behind a lock|Who to call offline/);
   });
 });

@@ -109,10 +109,9 @@ Keep the checker off. Use no real account data, calls or messages.
 
 ## Notes for Apple's reviewer (paste in App Review Information)
 
-> Family check-in reminders. Read UK contact numbers offline. Calls, texts and websites need service.
-> The scam checker is off in version 1.
-> The app has no sales offers or purchase links. Signed-in members can see their existing renewal terms and paid receipts.
-> Demo member sign-in: [created before submission].
+Withdrawn 28 Dec (outside review Q06, J01-17): the iPhone and iPad app sells the membership as an Apple
+subscription, so "no sales offers" is no longer true there. Use the Apple and Google reviewer notes in
+[STORE-PACK-V1.md section 3](STORE-PACK-V1.md#3-notes-for-the-reviewers) (pending Ben + Astra, CLM-5431 and CLM-5432).
 
 ## Checks before each submission
 
