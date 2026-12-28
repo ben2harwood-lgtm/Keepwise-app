@@ -247,7 +247,31 @@ public class SignInWatchTest {
         assertNull(SignInWatch.choose(cookies(a, null) + "; kw_adult_kept-" + OLDER + "=" + KEPT)[0]);
         assertNull(SignInWatch.choose(cookies(a, null) + signIn(OLDER, token("adult-b", 2), null, null, null))[0]);
         assertEquals(token("adult-b", 2), SignInWatch.choose(cookies(a, null) + signIn(OLDER, token("adult-b", 2), null, null, null) + current(OLDER))[0]);
-        // kw_adult_current alone isn't a named sign-in cookie: the old names still count beside it.
-        assertEquals(a, SignInWatch.choose(cookies(a, null) + current(OLDER))[0]);
+        // The joined site never clears the old names: once kw_adult_current is here they never count.
+        assertNull(SignInWatch.choose(cookies(a, null) + current(OLDER))[0]);
+        assertNull(SignInWatch.choose(cookies(null, "r") + current(OLDER))[1]);
+    }
+
+    @Test
+    public void aLeftoverOldRenewalCookieNeverHidesASignOut() {
+        SignInWatch watch = new SignInWatch();
+        String leftover = "; kw_adult_renew=old-renewal";
+        assertFalse(watch.changed(header(current(OLDER))));
+        assertTrue("signed in by name", watch.changed(header(signIn(OLDER, token("adult-a", 1), "r1", KEPT, KEPT), current(OLDER), leftover)));
+        assertTrue("signed out: only the old renewal and kw_adult_current are left", watch.changed(header(leftover, current(OLDER))));
+    }
+
+    @Test
+    public void repeatedNamesEmptyValuesAndANewerSignInThatSignedOut() {
+        String a = token("adult-a", 1), b = token("adult-b", 2);
+        // A repeated name: the last one counts, as on the site.
+        assertEquals(a, SignInWatch.choose(header(signIn(OLDER, a, null, null, null), "; kw_adult_current=x", current(OLDER)))[0]);
+        assertNull(SignInWatch.choose(header(signIn(OLDER, a, null, null, null), current(OLDER), "; kw_adult_current=x"))[0]);
+        assertEquals(b, SignInWatch.choose(header("; kw_adult_session-" + OLDER + "=" + a, "; kw_adult_session-" + OLDER + "=" + b, current(OLDER)))[0]);
+        // An empty value is no cookie.
+        assertNull(SignInWatch.choose(header("; kw_adult_session-" + OLDER + "=", current(OLDER)))[0]);
+        assertEquals(KEPT + ".r1", SignInWatch.choose(header("; kw_adult_session-" + OLDER + "=", signIn(OLDER, null, "r1", KEPT, KEPT), current(OLDER)))[1]);
+        // The newer id signed out since, though kw_adult_current names it: no sign-in, not the older one.
+        assertNull(SignInWatch.choose(header(signIn(OLDER, a, null, null, null), signIn(NEWER, b, "r2", KEPT, null), current(NEWER)))[0]);
     }
 }
