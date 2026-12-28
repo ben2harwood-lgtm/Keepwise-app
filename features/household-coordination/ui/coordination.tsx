@@ -244,7 +244,7 @@ export default function HouseholdCoordination({ schema, twoHomeLines }: {
   return (
     <>
       <div className="no-print">
-        <p>An adult runs this with a young person. Choose from the shared wording below. Your choices stay in this browser.</p>
+        <p>An adult runs this with a young person. Choose from the shared wording below.</p>
         <p>{STORED}</p>
         <fieldset disabled={!ready} className={`kw-glass ${styles.workspace}`}>
           <legend>Household choices</legend>

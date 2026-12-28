@@ -1,5 +1,6 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { FIRST_HOUR_LINES } from "../../../lib/safety/help-page-lines";
 import { describe, expect, it } from "vitest";
 import { parseCapabilityManifest } from "../../../contracts/capability";
 import { emptyBackup, parseBackupFile } from "../../../lib/member/state";
@@ -109,6 +110,18 @@ describe("fictional device handover", () => {
     expect(withClear).toContain(">Clear this rehearsal</button>");
     const preview = renderToStaticMarkup(<HandoverView state={emptyHandover()} ready message="" {...actions} />);
     expect(preview).not.toContain("Clear this rehearsal</button>");
+  });
+
+  it("puts the shared abuse question before the erase guidance, and not on a loan", () => {
+    const actions = { onScenario: () => {}, onRole: () => {}, onToggle: () => {}, onBoundary: () => {} };
+    const sell = renderToStaticMarkup(<HandoverView state={{ ...emptyHandover(), kind: "sell" }} ready message="" {...actions} />).replace(/&#x27;/g, "'");
+    const details = sell.slice(sell.indexOf("<details>"));
+    const watched = details.indexOf(FIRST_HOUR_LINES.WATCHED);
+    expect(watched).toBeGreaterThan(-1);
+    expect(details.indexOf(FIRST_HOUR_LINES.ABUSE_LINES)).toBeGreaterThan(watched);
+    expect(details.indexOf("Read the instructions for your exact model")).toBeGreaterThan(details.indexOf(FIRST_HOUR_LINES.ABUSE_LINES));
+    const lend = renderToStaticMarkup(<HandoverView state={emptyHandover()} ready message="" {...actions} />).replace(/&#x27;/g, "'");
+    expect(lend).not.toContain(FIRST_HOUR_LINES.WATCHED);
   });
 
   it("cites a source record for every maker link it shows", () => {

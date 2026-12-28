@@ -49805,12 +49805,10 @@
         "/library/x/household-coordination"
       ],
       "kind": "privacy",
-      "evidence": "features/household-coordination; tests/ult/h2/household-coordination.test.ts and tests/ult/g4/focused-release.test.tsx",
+      "evidence": "features/household-coordination; tests/ult/h2/household-coordination.test.ts and tests/ult/g4/focused-release.test.tsx Withdrawn 28 Dec 2026 (tools group 1b): its last sentence contradicted CLM-422-530; replaced by CLM-422-904. It had been approved by Ben on 2026-12-22.",
       "scope": "Member tool household-coordination. Adult-held.",
       "owner": "KW-tools/household-coordination",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "editor": "Ben",
       "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
@@ -158060,6 +158058,111 @@
       "evidence": "features/continuity-pack/ui/index.tsx:38 (? <label className={styles.field}>Fictional situation). Labels and short phrases from this file, each shown where its code puts it. Source read 28 Dec 2026: content/sources/continuity-pack/continuity-govuk-lasting-power-of-attorney.json (GOV.UK). The cards and drill are fictional. Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/ult/h13/continuity.test.tsx.",
       "scope": "Member tool continuity-pack. Adult-held.",
       "owner": "KW-tools/continuity-pack",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-900",
+      "wording": "Could someone who hurts or controls you be watching this device or your accounts? If you're afraid of them, don't change anything yet. Use a device they can't check and get domestic abuse advice first.",
+      "sources": [
+        "lib/safety/help-page-lines.ts"
+      ],
+      "surfaces": [
+        "/library/x/account-guidance"
+      ],
+      "kind": "boundary",
+      "evidence": "The shared abuse question, word for word from astra-batches/rolling/shared-words.md item 1 (same words as CLM-1227-001). features/account-guidance/ui/account-guidance.tsx AccountGuidance: always shown, after the opening line and before the breach practice, sign-in set-up, recovery checklist and connected-app review. Full launch, tools group 1b (28 Dec 2026), after a fresh reader of the joined build. Tool stays draft and dark until Astra and Ben pass it. Emergency and domestic abuse wording: flagged for Ben's page.",
+      "scope": "Member tool account-guidance. Adult-held. Fixed words only, imported from lib/safety/help-page-lines.ts (FIRST_HOUR_LINES).",
+      "owner": "KW-tools/account-guidance",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the shared words change."
+    },
+    {
+      "id": "CLM-422-901",
+      "wording": "England, for women: 0808 2000 247. England, for anyone, including men: Victim Support, 0808 168 9111. Scotland, for anyone: 0800 027 1234. Wales, for anyone: 0808 80 10 800. Northern Ireland, for anyone aged 18 or over: 0808 802 1414. If you're under 19: Childline, 0800 1111.",
+      "sources": [
+        "lib/safety/help-page-lines.ts"
+      ],
+      "surfaces": [
+        "/library/x/account-guidance"
+      ],
+      "kind": "boundary",
+      "evidence": "Shared-words.md item 1, its helplines (\"Then, where there is room\"), word for word (same words as CLM-423-157). Shown straight after CLM-422-900 in AccountGuidance. Full launch, tools group 1b (28 Dec 2026), after a fresh reader of the joined build. Tool stays draft and dark until Astra and Ben pass it. Emergency and domestic abuse wording: flagged for Ben's page.",
+      "scope": "Member tool account-guidance. Adult-held. Fixed words only, imported from lib/safety/help-page-lines.ts (FIRST_HOUR_LINES).",
+      "owner": "KW-tools/account-guidance",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the shared words change."
+    },
+    {
+      "id": "CLM-422-902",
+      "wording": "Could someone who hurts or controls you be watching this device or your accounts? If you're afraid of them, don't change anything yet. Use a device they can't check and get domestic abuse advice first.",
+      "sources": [
+        "lib/safety/help-page-lines.ts"
+      ],
+      "surfaces": [
+        "/library/x/device-handover"
+      ],
+      "kind": "boundary",
+      "evidence": "The shared abuse question, word for word from astra-batches/rolling/shared-words.md item 1 (same words as CLM-1227-001). features/device-handover/ui/studio.tsx MakerHelp: first inside the Owner only erase and account-removal details (makerGuidance ownerOnly: transfer, sell or recycle), before the guidance sentence and the maker links. Full launch, tools group 1b (28 Dec 2026), after a fresh reader of the joined build. Tool stays draft and dark until Astra and Ben pass it. Emergency and domestic abuse wording: flagged for Ben's page.",
+      "scope": "Member tool device-handover. Adult-held. Fixed words only, imported from lib/safety/help-page-lines.ts (FIRST_HOUR_LINES).",
+      "owner": "KW-tools/device-handover",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the shared words change."
+    },
+    {
+      "id": "CLM-422-903",
+      "wording": "England, for women: 0808 2000 247. England, for anyone, including men: Victim Support, 0808 168 9111. Scotland, for anyone: 0800 027 1234. Wales, for anyone: 0808 80 10 800. Northern Ireland, for anyone aged 18 or over: 0808 802 1414. If you're under 19: Childline, 0800 1111.",
+      "sources": [
+        "lib/safety/help-page-lines.ts"
+      ],
+      "surfaces": [
+        "/library/x/device-handover"
+      ],
+      "kind": "boundary",
+      "evidence": "Shared-words.md item 1, its helplines, word for word (same words as CLM-423-157). Shown straight after CLM-422-902 in MakerHelp, same condition. Full launch, tools group 1b (28 Dec 2026), after a fresh reader of the joined build. Tool stays draft and dark until Astra and Ben pass it. Emergency and domestic abuse wording: flagged for Ben's page.",
+      "scope": "Member tool device-handover. Adult-held. Fixed words only, imported from lib/safety/help-page-lines.ts (FIRST_HOUR_LINES).",
+      "owner": "KW-tools/device-handover",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the shared words change."
+    },
+    {
+      "id": "CLM-422-904",
+      "wording": "An adult runs this with a young person. Choose from the shared wording below.",
+      "sources": [
+        "features/household-coordination/ui/coordination.tsx"
+      ],
+      "surfaces": [
+        "/library/x/household-coordination"
+      ],
+      "kind": "boundary",
+      "evidence": "Opening line of HouseholdCoordination. Replaces CLM-6754 without its last sentence, \"Your choices stay in this browser.\", which contradicted CLM-422-530 (the choices also go into the household backup file when the adult downloads it). Full launch, tools group 1b (28 Dec 2026), after a fresh reader of the joined build. Tool stays draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool household-coordination. Adult-held.",
+      "owner": "KW-tools/household-coordination",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-905",
+      "wording": "Choices stay in this browser.",
+      "sources": [
+        "components/MemberTool.tsx"
+      ],
+      "surfaces": [
+        "/library/tools/ai-homework-agreement",
+        "/library/tools/caregiver-sheet",
+        "/library/tools/family-agreement",
+        "/library/tools/first-device-decision",
+        "/library/tools/gaming-spending",
+        "/library/tools/household-plan",
+        "/library/tools/independence-review",
+        "/library/tools/new-app-decision",
+        "/library/tools/screen-routine",
+        "/library/tools/setup-navigator"
+      ],
+      "kind": "privacy",
+      "evidence": "components/MemberTool.tsx MemberTool, under each library tool's summary. Registered on 28 Dec 2026 (tools group 1b) because it had been covered only by CLM-6754's matching sentence, withdrawn here. Words unchanged; not edited by this group. Note for its owner: the choices are saved through useMember in this browser's local storage and are also included in the household backup file when the adult downloads it on /library/household.",
+      "scope": "Library household wording tools (/library/tools/<id>). Fixed words only.",
+      "owner": "KW-MEMBER-LINES",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     }
