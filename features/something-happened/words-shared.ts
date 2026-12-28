@@ -7,6 +7,9 @@ import { urgentLine } from "../../lib/safety/line-fixes";
  */
 export const SHARED = {
   urgent: urgentLine(),
+  police999: "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened.",
+  police101: "If it isn't an emergency, call the police on 101 now.",
+  lockAlert: "Looking for or locking the phone could alert them too.",
   watched: "Could someone who hurts or controls you be watching this device or your accounts? If you're afraid of them, don't change anything yet. Use a device they can't check and get domestic abuse advice first.",
   thenBank: "Otherwise, if money or bank details may be at risk, call your bank now.",
   device: "Use a phone or computer you trust, that the person you're worried about can't see or control.",
@@ -20,7 +23,9 @@ export const SHARED = {
   adult: "If an adult is doing this, it may be abuse. Don't speak to that person about it. Call the police now: 999 in an emergency, or 101 if it isn't one.",
   notCrime: "Report upsetting messages in the app, and talk to your child about telling the school. If they keep coming, call 101 for advice.",
   worse: "If there are threats, violence or anything that makes you suspect abuse, don't wait for the school or for a reply.",
-  policeFirst: "If you suspect abuse, blackmail or sexual pressure, call the police on 101 now. Don't wait for the school.",
+  /** The short form, only where the two sentences above are on the same screen. */
+  policeShort: "If you suspect abuse, blackmail or sexual pressure, call the police now: 999 in an emergency, or 101 if it isn't one. Don't wait for the school.",
+  policeFirst: "If you suspect abuse, blackmail or sexual pressure, call the police. Don't wait for the school. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now.",
   otherWorry: "If a child may be unsafe for another reason and it can't wait, contact the police or your local children's social services. In Northern Ireland, that's the Gateway team at your Health and Social Care Trust.",
   tellLead: "If any child may be unsafe, tell the school's safeguarding or child-protection lead today as well, even if your child says no. Explain who you're telling and why.",
   askChild: "If nobody is at risk, talk to your child first about telling the school.",
@@ -85,7 +90,5 @@ export const HOME_LINES = [
   ["Men’s Advice Line", "0808 801 0327", "Monday to Friday, 10am to 5pm"],
 ] as const;
 
-/** When something gets worse: the 999 line and 101 on the same screen, and only then a step to go back to. */
-export const WORSE = `${SHARED.worse} ${SHARED.urgent} For the rest, call 101 now.`;
-/** After the 999 line, for everything else that belongs with the police. */
-export const OTHERWISE = "Otherwise call the police on 101 now.";
+/** When something gets worse: when to ring 999 and when 101, and only then a step to go back to. */
+export const WORSE = `${SHARED.worse} ${SHARED.police999} ${SHARED.police101}`;

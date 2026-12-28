@@ -204,7 +204,7 @@ function Call({ number }: { number: "999" | "101" }) {
 }
 
 /** The one place that offers a police call: when to ring 999, then everything else, each beside its own button. */
-export function Police({ first = SHARED.urgent, children }: { first?: string; children: ReactNode }) {
+export function Police({ first = SHARED.police999, children }: { first?: string; children: ReactNode }) {
   return <>
     <P className={styles.lead}>{first}</P>
     <Call number="999" />

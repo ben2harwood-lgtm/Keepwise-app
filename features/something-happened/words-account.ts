@@ -13,7 +13,7 @@ export const ACCOUNT = {
   moneyAsk: "You don't need to check payments first. If you're not sure, choose Yes.",
   try: "Open the service's app, or type its address yourself, then try to sign in. Don't use links from unexpected messages.",
   passkey: "Only add a passkey on a device only you can unlock.",
-  close: "If it could be a partner, an ex or someone close to you, call 999 if you're in danger. You can also call the police on 101 about it.",
+  close: "If it could be a partner, an ex or someone close to you, you can tell the police from a device they can't check. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now.",
   moved: "I've changed the email address on every account that used it.",
   tricked: "Were you tricked into sending money? Go back and choose “Money was sent to a scammer” instead.",
   helpers: "Anyone who messages offering to get an account back for you is very likely a scammer, even if other people say it worked.",
@@ -57,7 +57,7 @@ export const ACCOUNT_STEP_WORDS: Record<AccountStep, { title: string; done: stri
 
 export const ACCOUNT_NEXT: Record<AccountNextId, { title: string; text: string }> = {
   money: { title: "Check for money first", text: "One quick question, because a bank can sometimes stop a payment if it knows soon." },
-  bank: { title: "Call the bank", text: "If anyone is in immediate danger, call 999 first. If someone close to you could be watching the account, read the warning here before you call. Otherwise, call the bank straight away." },
+  bank: { title: "Call the bank", text: "If anyone is in immediate danger or someone is threatening violence, call 999 now. If someone close to you could be watching the account, read the warning here before you call. Otherwise, contact your bank or payment provider straight away." },
   email: { title: "Check your email first", text: "Someone who controls your email may be able to reset your other accounts." },
   "email-again": { title: "Get your email back", text: "Use your email service's own recovery page. When you're back in, make the check in step 2 and change your answer there." },
   "email-moved": { title: "Move your accounts to a new email address", text: "Someone else may still have the old one. Step 2 shows where to start, and what to tick when it's done." },

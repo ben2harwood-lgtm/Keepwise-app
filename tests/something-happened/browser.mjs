@@ -89,7 +89,7 @@ await Promise.all([
     ok('cancel keeps it', await raw(p) === before);
     await p.getByRole('button', { name: 'Delete this record' }).click();
     await p.getByRole('button', { name: 'Delete it now' }).click(); await p.waitForTimeout(300);
-    ok('deleted', await raw(p) === null && await next(p) === 'Call the bank' && (await txt(p)).includes('Deleted from this device'));
+    ok('deleted', await raw(p) === null && await next(p) === 'Contact the bank or payment provider' && (await txt(p)).includes('Deleted from this device'));
     ok('form blank', await p.locator('#money-bank input[type=text]').inputValue() === '');
     await p.waitForTimeout(200);
     ok('not written back', await raw(p) === null);
@@ -110,11 +110,11 @@ await Promise.all([
     ok('sign-out clears it', await raw(p) === null);
     await w.c.addCookies([{ name: 'who', value: 'a', domain: 'localhost', path: '/' }]);
     const q = await w.open();
-    ok('same adult back: gone', await next(q) === 'Call the bank');
+    ok('same adult back: gone', await next(q) === 'Contact the bank or payment provider');
     ok('sign-out sent no record', !w.sent.join().includes('AB'));
     await w.c.close();
   }),
-  run('other adult', async () => { const w = await world(); const p = await w.open(); await bank(p); await keep(p); await p.waitForTimeout(150); await w.c.addCookies([{ name: 'who', value: 'b', domain: 'localhost', path: '/' }]); const q = await w.open(); ok('another adult sees nothing', await raw(q) === null && await next(q) === 'Call the bank'); await p.waitForTimeout(600); ok('old tab dropped it too', !(await p.locator('body').innerText()).includes('AB 123') && await raw(p) === null); await w.c.close(); }),
+  run('other adult', async () => { const w = await world(); const p = await w.open(); await bank(p); await keep(p); await p.waitForTimeout(150); await w.c.addCookies([{ name: 'who', value: 'b', domain: 'localhost', path: '/' }]); const q = await w.open(); ok('another adult sees nothing', await raw(q) === null && await next(q) === 'Contact the bank or payment provider'); await p.waitForTimeout(600); ok('old tab dropped it too', !(await p.locator('body').innerText()).includes('AB 123') && await raw(p) === null); await w.c.close(); }),
   run('expired session', async () => { const w = await world(); const p = await w.open(); await bank(p); await keep(p); await p.waitForTimeout(150); await w.c.clearCookies(); await p.goto(P); await p.waitForTimeout(500); ok('ended session hides it', !(await p.locator('body').innerText()).includes('AB 123')); await w.c.addCookies([{ name: 'who', value: 'a', domain: 'localhost', path: '/' }]); const q = await w.open(); ok('back after signing in', (await p.evaluate(k => localStorage.getItem(k), KEY)).includes('AB 123') && await next(q) === 'Secure your accounts'); await w.c.close(); }),
   run('two tabs', async () => {
     const w = await world();
@@ -136,7 +136,7 @@ await Promise.all([
     await p.getByRole('button', { name: 'Delete this record' }).click();
     await p.getByRole('button', { name: 'Delete it now' }).click(); await p.waitForTimeout(300);
     await q.waitForTimeout(200);
-    ok('deleted in both', await next(q) === 'Call the bank' && (await txt(q)).includes("isn't on this device any more"));
+    ok('deleted in both', await next(q) === 'Contact the bank or payment provider' && (await txt(q)).includes("isn't on this device any more"));
     await q.locator('#money-secure input').nth(1).check({ force: true }).catch(() => { });
     ok('never comes back', await raw(q) === null);
     ok('tabs no errors', !w.errs.length, w.errs.join('|'));
@@ -430,7 +430,7 @@ await Promise.all([
     ok('focus goes to the question', await p.evaluate(() => document.activeElement.textContent) === 'What happened?');
     ok('it is gone from the page', !(await p.locator('#root').evaluate((root) => root.innerHTML)).includes('AB 123'));
     await choose(p, 'Money was sent');
-    ok('and the problem starts again', await next(p) === 'Call the bank');
+    ok('and the problem starts again', await next(p) === 'Contact the bank or payment provider');
     await w.c.close();
   }),
   run('opening another copy', async () => {

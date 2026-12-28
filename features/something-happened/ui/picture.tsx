@@ -14,7 +14,7 @@ import {
   ADVICE, DOWN_WORDS, KIND_WORDS, PICTURE, PICTURE_CHECK_INS, PICTURE_CONTACT_WORDS as CONTACT_WORDS, PICTURE_COPIED as COPIED, PICTURE_NEXT,
   PICTURE_SCHOOL_WORDS, PICTURE_SOURCES, PICTURE_STEP_WORDS, PRESSURE_WORDS, PRESSURES, TALK_WORDS,
 } from "../words-picture";
-import { OTHERWISE, SHARED } from "../words-shared";
+import { SHARED } from "../words-shared";
 import { CheckIns, Choice, ContactForm, DateField, DontPay, Due, Earlier, Harmful, Outside, P, Police, SchoolHelp, Threats, Tick, type Part } from "./parts";
 import { checkInRow, contactRows, earlierRow, dated, type Plan, type Row } from "./plan";
 import styles from "./path.module.css";
@@ -43,9 +43,9 @@ function Child({ record, change }: PicturePart) {
 
 const callPolice = <>
   <P className={styles.lead}>{SHARED.meeting}</P>
-  <Police><P className={styles.lead}>{OTHERWISE} {COPIED.neverSeen}</P></Police>
+  <Police><P className={styles.lead}>{SHARED.police101} {COPIED.neverSeen}</P></Police>
   <P>{SHARED.noEvidence}</P>
-  <P>{SHARED.policeFirst}</P>
+  <P>{SHARED.policeShort}</P>
 </>;
 
 function What(part: PicturePart) {

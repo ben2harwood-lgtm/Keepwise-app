@@ -150,7 +150,7 @@ export function KeepPanel<Step extends string>({ problem, keepNote, kept, starte
     </>}
     {state === "on" && <>
       {behind ? <button type="button" className="button button-primary" onClick={kept.retry}>Try again</button> : <p>{NEW.keptNow}</p>}
-      <p>{finished ? "We’ll try to delete this record" : "If you don’t change anything, we’ll try to delete this record"} on or after <strong><time dateTime={kept.endsOn}>{longDay(kept.endsOn)}</time></strong>, when you next open your library or account in this browser.</p>
+      <p>{finished ? NEW.keepUntilDone : NEW.keepUntil} on or after <strong><time dateTime={kept.endsOn}>{longDay(kept.endsOn)}</time></strong>, {NEW.keepNext}</p>
     </>}
     {((state === "off" && started) || state === "on") && <details className={styles.more}>
       <summary>How it’s kept, and when it’s deleted</summary>

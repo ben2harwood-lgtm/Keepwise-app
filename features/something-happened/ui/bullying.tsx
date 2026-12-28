@@ -14,7 +14,7 @@ import {
   BULLYING_STEP_WORDS, COMPLAIN, CRIME_WORDS, FOUR_NATION_WORDS, FURTHER, KEEP_WORDS, PARENT_LINE, SCHOOL_DUTY, SCHOOL_WORDS,
   STOPPED_WORDS, TALK_WORDS,
 } from "../words-bullying";
-import { CRIMES, OTHERWISE, SHARED } from "../words-shared";
+import { CRIMES, SHARED } from "../words-shared";
 import { CheckIns, Choice, ContactForm, DateField, DontPay, Due, Earlier, Harmful, Outside, P, Police, SchoolHelp, Threats, Tick, type Part } from "./parts";
 import { checkInRow, contactRows, earlierRow, dated, type Plan, type Row } from "./plan";
 import styles from "./path.module.css";
@@ -41,8 +41,8 @@ function Listen({ record, change }: BullyingPart) {
 
 const callPolice = <>
   <P className={styles.lead}>{SHARED.meeting}</P>
-  <Police><P className={styles.lead}>{OTHERWISE} {SHARED.noEvidence}</P></Police>
-  <P>{SHARED.policeFirst}</P>
+  <Police><P className={styles.lead}>{SHARED.police101} {SHARED.noEvidence}</P></Police>
+  <P>{SHARED.policeShort}</P>
 </>;
 
 function Crime(part: BullyingPart) {
@@ -61,7 +61,7 @@ function Crime(part: BullyingPart) {
       <ContactForm key={`police-${record.earlierPolice.length}`} id="police" words={CONTACT_WORDS.police} part={part} />
     </>}
     {record.crime === "no" && <P>{SHARED.notCrime} {BULLYING.writeFirst}</P>}
-    <P className={styles.warning}>{SHARED.adult}</P>
+    <P className={styles.warning}>{SHARED.adult} {SHARED.police999} {SHARED.police101}</P>
     <P>{SHARED.otherWorry}</P>
     <P>{BULLYING.nspcc}</P>
   </>;

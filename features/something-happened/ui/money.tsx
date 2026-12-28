@@ -85,6 +85,7 @@ function Chase(part: MoneyPart) {
   const claim = contacts.bank;
   const due = bankDate(record);
   const complaintDue = complaintDate(record);
+  const warned = !outcome && due?.from === "rules";
   if (record.noBank) return <>
     <P>{NEW.noBankChase}</P>
     <P className={styles.warning}>{APPROVED.second}</P>
@@ -110,7 +111,7 @@ function Chase(part: MoneyPart) {
       {payment === "transfer" && !outcome && record.promisedOn && due?.from === "rules" && <P>{NEW.lateDay}</P>}
       {payment === "transfer" && !outcome && <Tick checked={record.paused} onChange={() => change({ paused: !record.paused })}>{NEW.paused}</Tick>}
       <Due label={due?.from === "bank" ? "The bank said you’d hear by" : "You should hear by"} on={outcome ? null : due?.on ?? null} context="Bank’s answer" />
-      {!outcome && due?.from === "rules" && <P>{NEW.holidays}</P>}
+      {warned && <P>{NEW.holidays}</P>}
       {payment === "transfer" && !outcome && <Due label="A decision is due no later than" on={lastBankDate(record)} context="Bank’s last date" />}
       <Choice legend="Has the bank decided whether to refund you?" options={["none", ...OUTCOMES] as const} words={OUTCOME_WORDS} value={outcome ?? "none"}
         onChange={(next) => change({ outcome: next === "none" ? null : next })} />
@@ -126,7 +127,8 @@ function Chase(part: MoneyPart) {
       <ContactForm id="complaint" words={CONTACT_WORDS.complaint} min={claim?.on} max={[contacts.ombudsman?.on, record.finalOn].filter((day) => day != null).sort()[0]} part={part} />
       {contacts.complaint && <>
         <Due label="The bank should reply by" on={complaintDue} context="Answer to your complaint" />
-        {!record.finalOn && <Due label="If the bank says why it needs longer, it must reply by" on={lastComplaintDate(record)} context="Last day for your complaint" />}
+        {!record.finalOn && <Due label="The bank can take longer only in exceptional circumstances outside its control. Within 15 working days of receiving your complaint, it must tell you why and when it will send its final answer. The latest it can send that answer is" on={lastComplaintDate(record)} context="Last day for your complaint" />}
+        {!warned && payment !== "card" && complaintDue && <P>{NEW.holidays}</P>}
         <DateField key={`final-${copy}`} label="Date on the bank’s final response to your complaint" value={record.finalOn} min={contacts.complaint.on} max={today}
           onChange={(finalOn) => change({ finalOn })} />
         <P>{NEW.ombudsman} <a href="https://www.financial-ombudsman.org.uk/" target="_blank" rel="noopener noreferrer">Financial Ombudsman Service</a></P>

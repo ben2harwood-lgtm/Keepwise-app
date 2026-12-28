@@ -43,7 +43,7 @@ export const NEW = {
   keepWhat: `They aren't shared with your household or put in your ${brand.name} download. Your device's own backup may include them. Your dashboard may show a link to carry on, with a date, but it won't say what it's about.`,
   keepSoon: "Coming back to this later?",
   remote: "If a scammer had you install an app or software, or controlled your device, keep that device offline. Get trusted technical help to remove the software and check the device before you use it again.",
-  holidays: "We don't count a bank holiday anywhere in the UK, so your bank's own deadline may be a day or two sooner.",
+  holidays: "We don't count weekends or bank holidays anywhere in the UK. For a payment you didn't agree to or a payment complaint, your bank may count some of those days. Its deadline could be several days sooner. Ask the bank which date applies.",
   homeLines: "These lines are free, and open day and night unless they say otherwise.",
   calendar: "Calendar reminders may appear on other devices or shared calendars. Only add one to a calendar you know is private.",
   noBank: "It was cash, a gift card or something else, so there's no bank or card company to call.",
@@ -53,7 +53,10 @@ export const NEW = {
   agreed: "Check your account for the money. If it hasn't arrived by the day the bank gave you, call the bank again. If it came from a chargeback, ask whether it could still be taken back.",
   keepWho: "Anyone using this browser may see this record. Don't save it on a shared or monitored device, or if a scammer may have been able to see or control this device.",
   keepLose: "You'd lose them if this device is lost or its browser data is cleared. Some browsers clear it on their own if you don't visit for a while. So write dates and reference numbers down too.",
-  keepEnds: "We try to delete them when you press delete, when you sign out on this device, or when someone else signs in here. When your sign-in expires, they're hidden but not deleted. If you choose \"Sign out everywhere\" on another device, this browser may still show them until its sign-in expires, normally within an hour. An open page may still be visible. We also try to delete them 30 days after you finish every step, or 12 months after your last change. That happens when you next open your library or account in this browser.",
+  keepUntil: "If you don’t change anything, we’ll try to delete this record",
+  keepUntilDone: "We’ll try to delete this record",
+  keepNext: "the next time anyone opens the sign-in page, library or account in the same browser and profile.",
+  keepEnds: "We try to delete them when you press delete, when you sign out on this device, or when someone else signs in here. When your sign-in expires, they're hidden but not deleted. If you choose \"Sign out everywhere\" on another device, this browser may still show them until its sign-in expires, normally within an hour. An open page may still be visible. We also try to delete them 30 days after you finish every step, or 12 months after your last change. After that date, we try to delete them the next time anyone opens the sign-in page, library or account in the same browser and profile. They may stay there longer if nobody comes back.",
   unreadable: "Something is kept on this device but it can't be opened. You can delete it and start again. If you don't, we'll try to delete it after 30 days.",
   elsewhere: "A record is already kept on this device. Opening it replaces what's on this page now, including anything half-typed. Write down anything you need first.",
   askDelete: "Delete everything kept here? You can't get it back.",
@@ -94,10 +97,10 @@ export const NEW = {
 export const START = {
   saved: "Open a saved record",
   question: "What happened?",
-  money: { title: "Money was sent to a scammer", text: "Or a payment was made that the account holder didn't agree to. Your bank needs a call first." },
+  money: { title: "Money was sent to a scammer", text: "Or a payment was made that the account holder didn't agree to. Contact your bank or payment provider straight away. For gift cards, contact the company that issued them." },
   bullying: { title: "A child is being bullied online", text: "What to do today, what to ask the school, and when to go back to them." },
   picture: { title: "A child's picture is being shared or threatened", text: "Nude, sexual, fake, embarrassing or shared without permission." },
-  phone: { title: "A phone is lost or stolen", text: "Lock it, protect your money, call the network, then report it." },
+  phone: { title: "A phone is lost or stolen", text: "Call 999 now if the theft is happening or has just happened, the person who took the phone may still be nearby, someone has been hurt or threatened, or anyone feels unsafe. Once safe, try to lock it, protect your money, call the network and report any theft." },
   spending: { title: "A child has spent money without asking", text: "In a game or app. How to stop more, and ask for it back." },
   account: { title: "Someone got into an account", text: "Email, games, social media or shopping. How to take it back and lock them out." },
   intimate: "An intimate picture or video of an adult?",
@@ -122,7 +125,7 @@ export const KEEP_NOTES = {
 } as const;
 
 export const STEP_WORDS: Record<StepId, { title: string; done: string }> = {
-  bank: { title: "Stop contact and call the bank", done: "You called the bank" },
+  bank: { title: "Stop contact and tell the bank or payment provider", done: "You called the bank" },
   secure: { title: "Secure your accounts", done: "Marked complete by you" },
   keep: { title: "Keep what you'll need", done: "Marked complete by you" },
   report: { title: "Report it", done: "You reported it" },
@@ -131,7 +134,7 @@ export const STEP_WORDS: Record<StepId, { title: string; done: string }> = {
 };
 
 export const NEXT_WORDS: Record<NextId, { title: string; text: string }> = {
-  bank: { title: "Call the bank", text: "If anyone is in immediate danger, call 999 first. As soon as it's safe, call the bank straight away." },
+  bank: { title: "Contact the bank or payment provider", text: "If anyone is in immediate danger or someone is threatening violence, call 999 now. As soon as it's safe, contact your bank or payment provider straight away." },
   secure: { title: "Secure your accounts", text: "Four quick checks. Tick one if it's done or doesn't apply." },
   keep: { title: "Keep what you'll need", text: "The bank and the police may ask for it." },
   report: { title: "Report it", text: "Choose where you live to see who to tell. In Northern Ireland, some scams need a call to the police now." },

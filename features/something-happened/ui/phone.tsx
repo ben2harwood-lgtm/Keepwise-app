@@ -42,6 +42,7 @@ function Lock(part: PhonePart) {
 }
 
 const callBank = <>
+  <P><strong>{SHARED.watched}</strong></P>
   <P className={styles.lead}>{SHARED.phoneBank}</P>
   <P>{SHARED.otherBanks}</P>
   <P>{PHONE.bank}</P>
@@ -119,7 +120,7 @@ export const phone: Plan<PhoneRecord, PhoneStep, PhoneNextId> = {
   problem: "phone", parse: parsePhone, empty: emptyPhone, changed: changedPhone, 
   first: <>
     <P className={styles.urgent}>{SHARED.theft} {PHONE.missing} {SHARED.missing}</P>
-    <div className={`${styles.warning} ${styles.stack}`}><Watched /></div>
+    <div className={`${styles.warning} ${styles.stack}`}><Watched /><P>{SHARED.lockAlert}</P></div>
   </>,
   notThis: <><Threats /> {PHONE.unsafe} <a href="/emergency">See emergency help.</a></>,
   begin: (startedOn) => ({ startedOn }),

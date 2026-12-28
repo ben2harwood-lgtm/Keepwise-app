@@ -19,7 +19,7 @@ export const PICTURE_COPIED = {
 
 /** New wording, not yet read by Ben. */
 export const PICTURE = {
-  assess: "Answer every question in step 2 first. Don't open the picture to check. If anyone is in immediate danger, call 999 now.",
+  assess: "Answer every question in step 2 first. Don't open the picture to check. If anyone is in immediate danger or someone is threatening violence, call 999 now.",
   noSend: "Don't send anyone the picture or video.",
   sayNo: "You can still call 101 for advice.",
   paused: "This only pauses asking for it to be taken down. It doesn't change anything about keeping your child from harm.",

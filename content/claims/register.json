@@ -15634,10 +15634,10 @@
       "id": "CLM-9800",
       "wording": "Money was sent to a scammer",
       "lines": [
-        "Or a payment was made that the account holder didn't agree to. Your bank needs a call first.",
+        "Or a payment was made that the account holder didn't agree to. Contact your bank or payment provider straight away. For gift cards, contact the company that issued them.",
         "A child is being bullied online",
         "What to do today, what to ask the school, and when to go back to them.",
-        "Lock it, protect your money, call the network, then report it.",
+        "Call 999 now if the theft is happening or has just happened, the person who took the phone may still be nearby, someone has been hurt or threatened, or anyone feels unsafe. Once safe, try to lock it, protect your money, call the network and report any theft.",
         "Answered by you",
         "Nude, sexual, fake, embarrassing or shared without permission.",
         "What you typed for another problem is still open on this page. Clear it before you hand this device to someone else. This doesn't delete a record you've kept.",
@@ -15729,7 +15729,7 @@
         "Check in once more, and look through recent bank payments together if they'd like that.",
         "Tell one person you trust, if you haven't yet.",
         "Notice how you're feeling now. It's normal for this to stay with you for a while.",
-        "Victim Support is free, day or night, on 0808 168 9111.",
+        "In England and Wales, Victim Support is free, day or night, on 0808 168 9111.",
         "Victim Support Scotland is free on 0800 160 1985, Monday to Friday, 8am to 8pm, and weekends, 10am to 4pm. Its hours can change over holidays.",
         "Victim Support NI is on 028 9024 3133 (Belfast) or 028 7137 0086 (Foyle)."
       ],
@@ -15769,7 +15769,7 @@
         "They're still looking into it, or I'm not sure",
         "They agreed to refund it, but it hasn't arrived",
         "A complaint about a chargeback or Section 75 can take the bank up to 8 weeks. A complaint about a scam should normally get a reply within 15 working days. Ask the bank which applies to yours.",
-        "We don't count a bank holiday anywhere in the UK, so your bank's own deadline may be a day or two sooner.",
+        "We don't count weekends or bank holidays anywhere in the UK. For a payment you didn't agree to or a payment complaint, your bank may count some of those days. Its deadline could be several days sooner. Ask the bank which date applies.",
         "Check your account for the money. If it hasn't arrived by the day the bank gave you, call the bank again. If it came from a chargeback, ask whether it could still be taken back.",
         "All of it is back in the account for good",
         "They agreed to refund it, but it hasn't arrived, or it could be taken back"
@@ -15785,12 +15785,13 @@
     },
     {
       "id": "CLM-9807",
-      "wording": "If anyone is in immediate danger, call 999 first. As soon as it's safe, call the bank straight away.",
+      "wording": "If anyone is in immediate danger or someone is threatening violence, call 999 now. As soon as it's safe, contact your bank or payment provider straight away.",
       "lines": [
+        "Contact the bank or payment provider",
         "Call the bank",
         "The bank and the police may ask for it.",
         "Call the bank again",
-        "Stop contact and call the bank"
+        "Stop contact and tell the bank or payment provider"
       ],
       "sources": ["features/something-happened/words.ts"],
       "surfaces": ["/library/x/something-happened"],
@@ -15913,7 +15914,7 @@
         "Date on the bank’s final response",
         "Last checked 22 December 2026. The steps come from our",
         "first hour guide",
-        "If the bank says why it needs longer, it must reply by"
+        "The bank can take longer only in exceptional circumstances outside its control. Within 15 working days of receiving your complaint, it must tell you why and when it will send its final answer. The latest it can send that answer is"
       ],
       "sources": ["features/something-happened/ui/money.tsx"],
       "surfaces": ["/library/x/something-happened"],
@@ -15932,7 +15933,7 @@
         "On an iPhone, don't remove it from Find My. That turns off the lock that stops someone else using it.",
         "Ask the network to block the phone itself too, and to tell you its IMEI number. The police may ask for it.",
         "Is it a child's phone? Tell them it isn't their fault. If someone took it, ask whether they were hurt or threatened, and tell the police that too.",
-        "Step 2 shows who to call, and the network can block the SIM. After those calls, change the password for the phone's Apple or Google account straight away, from another device you trust.",
+        "Step 2 shows who to call, and the network can block the SIM. After those calls, if it's safe to do so, change the password for the phone's Apple or Google account straight away, from another device you trust.",
         "Some monthly contracts cap the cost of calls someone else makes at £100 if you report the loss quickly, usually within 24 hours. Ask your provider what it needs from you. On pay as you go, you may not get back credit that has been used."
       ],
       "sources": ["features/something-happened/words-phone.ts"],
@@ -16039,7 +16040,7 @@
     },
     {
       "id": "CLM-9817",
-      "wording": "Do it from another device. If it doesn't work after a few minutes, say so in step 1 and carry on.",
+      "wording": "Do it from another device. Don't wait for the lock to work. If it hasn't worked or you're not sure, say so in step 1 and carry on straight away.",
       "lines": [
         "Call the mobile network",
         "Find the number on its website or a bill.",
@@ -16194,7 +16195,7 @@
         "Change the email address on every account that used it, starting with your bank.",
         "Check your email account for forwarding rules or filters you didn't set up. They can send your messages to someone else. Write down what you find, then delete them.",
         "Sign out all other devices. Look in the account's settings, under security or privacy.",
-        "If anyone is in immediate danger, call 999 first. If someone close to you could be watching the account, read the warning here before you call. Otherwise, call the bank straight away."
+        "If anyone is in immediate danger or someone is threatening violence, call 999 now. If someone close to you could be watching the account, read the warning here before you call. Otherwise, contact your bank or payment provider straight away."
       ],
       "sources": ["features/something-happened/words-account.ts"],
       "surfaces": ["/library/x/something-happened"],
@@ -16224,7 +16225,7 @@
       "id": "CLM-9826",
       "wording": "You can report a hacked account even if no money has gone. If you know about a serious offence or someone may be unsafe, contact the police for advice.",
       "lines": [
-        "If it could be a partner, an ex or someone close to you, call 999 if you're in danger. You can also call the police on 101 about it.",
+        "If it could be a partner, an ex or someone close to you, you can tell the police from a device they can't check. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now.",
         "Tell people who know the account not to trust messages from it for now, especially ones asking for money or a code."
       ],
       "sources": ["features/something-happened/words-account.ts"],
@@ -16736,7 +16737,7 @@
         "If it appears in a new post, report that post in the app. Your child can tell Report Remove about the new place. Don't search for it yourself. When you've reported it, change the date above and choose “We don't know yet”.",
         "We suggest three days. That isn't a promise that it will be down.",
         "This only pauses asking for it to be taken down. It doesn't change anything about keeping your child from harm.",
-        "Answer every question in step 2 first. Don't open the picture to check. If anyone is in immediate danger, call 999 now."
+        "Answer every question in step 2 first. Don't open the picture to check. If anyone is in immediate danger or someone is threatening violence, call 999 now."
       ],
       "sources": ["features/something-happened/words-picture.ts"],
       "surfaces": ["/library/x/something-happened"],
@@ -17121,6 +17122,9 @@
       "id": "CLM-9863",
       "wording": "This was changed in another tab, so the page now shows that copy.",
       "lines": [
+        "the next time anyone opens the sign-in page, library or account in the same browser and profile.",
+        "If you don’t change anything, we’ll try to delete this record",
+        "We’ll try to delete this record",
         "Kept on this device.",
         "Deleted from this device.",
         "This record isn't on this device any more, so the page is clear.",
@@ -17147,7 +17151,7 @@
         "The bank has told me it needs longer, and why.",
         "That's later than the rules normally allow. The bank can only take longer if it tells you why. If it has, tick the box below.",
         "Check your account for the money. If it hasn't arrived by the day the bank gave you, call the bank again.",
-        "We try to delete them when you press delete, when you sign out on this device, or when someone else signs in here. When your sign-in expires, they're hidden but not deleted. If you choose \"Sign out everywhere\" on another device, this browser may still show them until its sign-in expires, normally within an hour. An open page may still be visible. We also try to delete them 30 days after you finish every step, or 12 months after your last change. That happens when you next open your library or account in this browser.",
+        "We try to delete them when you press delete, when you sign out on this device, or when someone else signs in here. When your sign-in expires, they're hidden but not deleted. If you choose \"Sign out everywhere\" on another device, this browser may still show them until its sign-in expires, normally within an hour. An open page may still be visible. We also try to delete them 30 days after you finish every step, or 12 months after your last change. After that date, we try to delete them the next time anyone opens the sign-in page, library or account in the same browser and profile. They may stay there longer if nobody comes back.",
         "A printout or saved file is a separate copy. Check who could see it before you make one. It stays until you get rid of it.",
         "This doesn't remove printouts, saved files, calendar reminders or your device's own backups."
       ],
@@ -17257,7 +17261,7 @@
     },
     {
       "id": "CLM-9869",
-      "wording": "If you choose to keep a record in Something’s happened, this browser stores which kind of problem it is, with your dates, ticks, choices and reference numbers. Later changes are saved automatically. We don’t receive them. For a picture of a child, we never keep what the picture shows or your answers about threats. Anyone using this browser may be able to see a record, and your dashboard may show a link to carry on, with a date but not the subject. You can delete a record at any time. We also try to delete it when you sign out here or another account signs in here. When your sign-in expires, the record is hidden but not deleted. If you choose ‘Sign out everywhere’ on another device, this browser may still show the record until its current sign-in expires, normally within an hour. An open page may still be visible. It is due to be deleted 30 days after you finish or 12 months after your last change, whichever comes first. That happens the next time you open your library or account on this device, so it stays if you don’t come back. Deleting it doesn’t remove printouts, calendar reminders or your device’s own backups. Avoid saving a record on a device that isn’t safe, and check that deleting it worked.",
+      "wording": "If you choose to keep a record in Something’s happened, this browser stores which kind of problem it is, with your dates, ticks, choices and reference numbers. Later changes are saved automatically. We don’t receive them. For a picture of a child, we never keep what the picture shows or your answers about threats. Anyone using this browser may be able to see a record, and your dashboard may show a link to carry on, with a date but not the subject. You can delete a record at any time. We also try to delete it when you sign out here or another account signs in here. When your sign-in expires, the record is hidden but not deleted. If you choose ‘Sign out everywhere’ on another device, this browser may still show the record until its current sign-in expires, normally within an hour. An open page may still be visible. It is due to be deleted 30 days after you finish or 12 months after your last change, whichever comes first. After that date, we try to delete it the next time anyone opens the sign-in page, library or account in the same browser and profile. It may stay there longer if nobody comes back. Deleting it doesn’t remove printouts, calendar reminders or your device’s own backups. Avoid saving a record on a device that isn’t safe, and check that deleting it worked.",
       "sources": ["app/privacy/page.tsx"],
       "surfaces": ["/privacy"],
       "kind": "privacy",
@@ -17340,8 +17344,12 @@
     },
     {
       "id": "CLM-9874",
-      "wording": "If you suspect abuse, blackmail or sexual pressure, call the police on 101 now. Don't wait for the school.",
+      "wording": "If you suspect abuse, blackmail or sexual pressure, call the police. Don't wait for the school. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now.",
       "lines": [
+        "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened.",
+        "If it isn't an emergency, call the police on 101 now.",
+        "If you suspect abuse, blackmail or sexual pressure, call the police now: 999 in an emergency, or 101 if it isn't one. Don't wait for the school.",
+        "Looking for or locking the phone could alert them too.",
         "If a child may be unsafe for another reason and it can't wait, contact the police or your local children's social services. In Northern Ireland, that's the Gateway team at your Health and Social Care Trust.",
         "If a child may be unsafe, don't wait for a helpline to open. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now, or contact children's social services where the child lives. In Northern Ireland, that's the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times.",
         "If an adult is doing this, it may be abuse. Don't speak to that person about it. Call the police now: 999 in an emergency, or 101 if it isn't one.",
