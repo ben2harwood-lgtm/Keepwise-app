@@ -22,7 +22,7 @@ public class WidgetTapActivity extends Activity {
         if (WidgetData.CONTACT_PAGE.equals(page)) {
             // J01-1: Who to contact opens its own offline screen at once, with no hand-off and no wait for the main
             // web view or the household lock.
-            startActivity(new Intent(this, EmergencyActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            startActivity(EmergencyActivity.intent(this));
         } else if (page != null) {
             Widgets.handOff(page);
             startActivity(new Intent(this, MainActivity.class)

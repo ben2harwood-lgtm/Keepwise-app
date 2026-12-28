@@ -166,9 +166,22 @@
   }
 
   // Reminders that have fired and may still be showing. The plugin dismisses one if its id is scheduled again.
+  // S1: the plugin keeps a fired reminder's record until it is tapped or swiped, through reboots and cancels, so a
+  // record alone doesn't mean it is showing. Showing is what the phone reports as delivered, plus a record that
+  // fired under 30 days ago (in case the phone's list misses it). An older record's id is free to use again.
+  const RECENT_MS = 30 * 24 * 60 * 60 * 1000;
   async function delivered() {
-    const { notifications } = await notes.getAll({ state: "TRIGGERED" });
-    return new Set(notifications.map(n => Number(n.id)).filter(id => ids.includes(id)));
+    const shown = new Set();
+    const ours = n => ids.includes(Number(n.id));
+    const { notifications: showing } = await notes.getDeliveredNotifications();
+    showing.filter(ours).forEach(n => shown.add(Number(n.id)));
+    const { notifications: fired } = await notes.getAll({ state: "TRIGGERED" });
+    const now = Date.now();
+    fired.filter(ours).forEach(n => {
+      const at = Number(n.extra?.at);
+      if (Number.isFinite(at) && now - at < RECENT_MS) shown.add(Number(n.id));
+    });
+    return shown;
   }
 
   // J01-9: this install's reminder token (Android), carried by each reminder so a tap on it can be told from a
@@ -228,9 +241,11 @@
     }
   }
 
-  function describe(value) {
-    if (value === "monthly") return "12 monthly reminders scheduled. Timing can vary.";
-    if (value === "quarterly") return "8 quarterly reminders scheduled. Timing can vary.";
+  // The approved lines name the full count. If a date had to be skipped (its id is still showing, S1), fewer are
+  // scheduled and the line would not be true, so the status line is left empty until wording for that is approved.
+  function describe(value, count) {
+    if (value === "monthly") return count === 12 ? "12 monthly reminders scheduled. Timing can vary." : "";
+    if (value === "quarterly") return count === 8 ? "8 quarterly reminders scheduled. Timing can vary." : "";
     return "Off.";
   }
 
@@ -274,7 +289,7 @@
       // J01-8: the channel is switched off: the reminders stay scheduled but aren't reported as set (no count). The
       // line saying how to turn them back on waits for approved wording; until then the status line is left empty.
       if (await channelBlocked()) return [value, "", false];
-      return [value, message || describe(value), true];
+      return [value, message || describe(value, list.length), true];
     } catch {
       // A rejection can happen after a partial native write. Only show a verified state.
       const remaining = await scheduled();

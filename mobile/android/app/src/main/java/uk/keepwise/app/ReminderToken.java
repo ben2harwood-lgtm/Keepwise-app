@@ -1,9 +1,12 @@
 package uk.keepwise.app;
 
+import android.content.Intent;
 import android.content.SharedPreferences;
+import android.os.Bundle;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.SecureRandom;
+import org.json.JSONObject;
 
 /**
  * J01-9: a random token made once per install and kept in the app's private storage. The bundled home puts it in each
@@ -12,6 +15,10 @@ import java.security.SecureRandom;
  */
 final class ReminderToken {
     static final String KEY = "kw.reminderToken";
+    /** The notification plugin's launcher extras (LocalNotificationManager). "Notfication" is the plugin's spelling. */
+    static final String ID_EXTRA = "LocalNotificationId";
+    static final String OBJECT_EXTRA = "LocalNotficationObject";
+    static final String ACTION_EXTRA = "LocalNotificationUserAction";
 
     private ReminderToken() {}
 
@@ -36,5 +43,43 @@ final class ReminderToken {
 
     private static boolean valid(String token) {
         return token != null && token.matches("[0-9a-f]{32}");
+    }
+
+    /**
+     * S2: run on every launcher intent before Capacitor passes it to the plugins. True only for a reminder tap whose
+     * notification carries this install's token. Anything else that claims to be a notification action has the
+     * plugin's extras removed first, so the plugin can't dismiss a real reminder or forget its record for it.
+     */
+    static boolean screen(SharedPreferences prefs, Intent intent) {
+        if (intent == null) return false;
+        boolean claims;
+        String notification = null;
+        try {
+            claims = intent.hasExtra(ID_EXTRA) || intent.hasExtra(OBJECT_EXTRA) || intent.hasExtra(ACTION_EXTRA);
+            if (claims) notification = intent.getStringExtra(OBJECT_EXTRA);
+        } catch (RuntimeException unreadable) {
+            claims = true;
+        }
+        if (!claims) return false;
+        if (matches(prefs, tokenIn(notification))) return Intent.ACTION_MAIN.equals(intent.getAction());
+        try {
+            intent.removeExtra(ID_EXTRA);
+            intent.removeExtra(OBJECT_EXTRA);
+            intent.removeExtra(ACTION_EXTRA);
+        } catch (RuntimeException unreadable) {
+            intent.replaceExtras((Bundle) null);
+        }
+        return false;
+    }
+
+    /** The token in the notification's own extra ({"extra": {"token": ...}}), or null. */
+    static String tokenIn(String notification) {
+        if (notification == null) return null;
+        try {
+            JSONObject extra = new JSONObject(notification).optJSONObject("extra");
+            return extra == null || !extra.has("token") ? null : extra.optString("token", null);
+        } catch (Exception unreadable) {
+            return null;
+        }
     }
 }

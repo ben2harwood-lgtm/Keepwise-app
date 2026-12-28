@@ -87,4 +87,38 @@ public class WidgetsTest {
         assertFalse(ReminderToken.matches(prefs, null));
         assertFalse(ReminderToken.matches(prefs, "0123456789abcdef0123456789abcdef"));
     }
+
+    @Test
+    public void aForgedReminderIntentLosesThePluginsExtrasBeforeThePluginSeesIt() {
+        android.content.SharedPreferences prefs = context().getSharedPreferences("screen_test", Context.MODE_PRIVATE);
+        String token = ReminderToken.get(prefs);
+
+        // S2: another app sends the exported launcher a notification action: no token, a wrong one, or none at all.
+        for (String forged : new String[] {
+            "{\"id\":1001,\"extra\":{\"at\":1}}",
+            "{\"id\":1001,\"extra\":{\"token\":\"0123456789abcdef0123456789abcdef\"}}",
+            "not json",
+            null }) {
+            Intent intent = new Intent(Intent.ACTION_MAIN)
+                .putExtra(ReminderToken.ID_EXTRA, 1001)
+                .putExtra(ReminderToken.ACTION_EXTRA, "tap");
+            if (forged != null) intent.putExtra(ReminderToken.OBJECT_EXTRA, forged);
+            assertFalse(ReminderToken.screen(prefs, intent));
+            assertFalse(intent.hasExtra(ReminderToken.ID_EXTRA));
+            assertFalse(intent.hasExtra(ReminderToken.OBJECT_EXTRA));
+            assertFalse(intent.hasExtra(ReminderToken.ACTION_EXTRA));
+        }
+
+        // A real reminder tap carries this install's token and keeps its extras for the plugin.
+        Intent real = new Intent(Intent.ACTION_MAIN)
+            .putExtra(ReminderToken.ID_EXTRA, 1001)
+            .putExtra(ReminderToken.OBJECT_EXTRA, "{\"id\":1001,\"extra\":{\"at\":1,\"token\":\"" + token + "\"}}");
+        org.junit.Assert.assertTrue(ReminderToken.screen(prefs, real));
+        org.junit.Assert.assertTrue(real.hasExtra(ReminderToken.ID_EXTRA));
+
+        // An ordinary launch is left alone.
+        Intent launch = new Intent(Intent.ACTION_MAIN).putExtra("other", 1);
+        assertFalse(ReminderToken.screen(prefs, launch));
+        org.junit.Assert.assertTrue(launch.hasExtra("other"));
+    }
 }

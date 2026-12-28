@@ -63,8 +63,11 @@ public class StoreRulesPlugin extends Plugin {
     // The website sets it when its Home tab opens the bundled home, and clears it when progress is forgotten.
     private static final String COURSE = "kw.course";
 
+    /** The app's private settings file (also read by MainActivity for the reminder token). */
+    static final String PREFS = "keepwise_app";
+
     private SharedPreferences prefs() {
-        return getContext().getSharedPreferences("keepwise_app", Context.MODE_PRIVATE);
+        return getContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE);
     }
 
     private void saveCourse(int course) {
@@ -261,7 +264,7 @@ public class StoreRulesPlugin extends Plugin {
                 openSafeHome(1);
             })
             .button(activity.getString(R.string.widget_contact), () ->
-                activity.startActivity(new Intent(activity, EmergencyActivity.class)))
+                activity.startActivity(EmergencyActivity.intent(activity)))
             .view();
         activity.addContentView(safeScreen, new ViewGroup.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));

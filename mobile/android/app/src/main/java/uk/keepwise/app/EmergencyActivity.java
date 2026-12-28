@@ -5,6 +5,7 @@ import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.view.View;
 import android.webkit.WebResourceRequest;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebResourceResponse;
@@ -16,6 +17,7 @@ import androidx.webkit.WebViewAssetLoader;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.List;
 
 /**
  * J01-1: the Who to contact widget opens this screen straight away. It shows the bundled offline help page
@@ -26,6 +28,15 @@ import java.nio.charset.StandardCharsets;
 public class EmergencyActivity extends Activity {
     static final String HOST = "appassets.androidplatform.net";
     static final String PAGE = "https://" + HOST + "/assets/public/emergency.html";
+
+    /**
+     * S4: the screen runs in its own task (its taskAffinity in the manifest), so the app icon, a reminder tap or any
+     * other launcher intent brings MainActivity's singleTask task forward without closing it. It stays in Recents so
+     * the family can go back to it.
+     */
+    static Intent intent(android.content.Context from) {
+        return new Intent(from, EmergencyActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -74,32 +85,46 @@ public class EmergencyActivity extends Activity {
             }
         });
         // J01-1: the call buttons are native and always on top, so they work whatever the web view does. The page's
-        // top line goes above them; the page itself, for the detail, below.
-        NativeScreen calls = callButtons(readPage(), false);
-        calls.root.setFitsSystemWindows(false);
-        LinearLayout root = new LinearLayout(this);
-        root.setOrientation(LinearLayout.VERTICAL);
-        root.setFitsSystemWindows(true);
-        root.addView(calls.view(), new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1));
-        root.addView(view, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1));
-        setContentView(root);
+        // top line and 999 sit in a fixed header that never scrolls away (S3); the other numbers and the page itself,
+        // for the detail, share the rest.
+        setContentView(callScreen(readPage(), false, view));
         view.loadUrl(PAGE);
     }
 
     /** J01-1: no WebView. The bundled page's title, its 999 line and a button for each of its numbers (EmergencyCalls). */
     private void showCalls() {
-        setContentView(callButtons(readPage(), true).view());
+        setContentView(callScreen(readPage(), true, null));
     }
 
-    /** The page's top line, then a button for each of its numbers, 999 first (EmergencyCalls). Its title if alone. */
-    private NativeScreen callButtons(String html, boolean alone) {
-        NativeScreen screen = new NativeScreen(this);
-        if (alone) screen.text(EmergencyCalls.title(html), 24);
-        screen.text(EmergencyCalls.band(html), 18);
-        for (EmergencyCalls.Call call : EmergencyCalls.calls(html)) {
-            screen.button(call.label, () -> open(Uri.parse(call.uri)));
+    /**
+     * A fixed header with the page's top line and its 999 button, sized to its content so 999 stays in sight in
+     * landscape or with large text. Below it, the other numbers (with the page's title first if there is no page) and
+     * then the page, sharing what is left.
+     */
+    private View callScreen(String html, boolean alone, View page) {
+        List<EmergencyCalls.Call> calls = EmergencyCalls.calls(html);
+        EmergencyCalls.Call first = EmergencyCalls.EMERGENCY;
+        for (EmergencyCalls.Call call : calls) {
+            if (EmergencyCalls.EMERGENCY.uri.equals(call.uri)) { first = call; break; }
         }
-        return screen;
+        NativeScreen header = new NativeScreen(this, false).text(EmergencyCalls.band(html), 18);
+        EmergencyCalls.Call call999 = first;
+        header.button(call999.label, () -> open(Uri.parse(call999.uri)));
+        NativeScreen rest = new NativeScreen(this);
+        if (alone) rest.text(EmergencyCalls.title(html), 24);
+        for (EmergencyCalls.Call call : calls) {
+            if (call != first) rest.button(call.label, () -> open(Uri.parse(call.uri)));
+        }
+        header.root.setFitsSystemWindows(false);
+        rest.root.setFitsSystemWindows(false);
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setFitsSystemWindows(true);
+        root.addView(header.view(), new LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        root.addView(rest.view(), new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1));
+        if (page != null) root.addView(page, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1));
+        return root;
     }
 
     private String readPage() {

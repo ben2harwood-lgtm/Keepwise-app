@@ -16,23 +16,33 @@ import android.widget.TextView;
 final class NativeScreen {
     private final Activity activity;
     private final LinearLayout list;
-    final ScrollView root;
+    final View root;
 
     NativeScreen(Activity activity) {
+        this(activity, true);
+    }
+
+    /** scrolls false: a fixed block sized to its content (J01-1 S3: the 999 header that never scrolls away). */
+    NativeScreen(Activity activity, boolean scrolls) {
         this.activity = activity;
         list = new LinearLayout(activity);
         list.setOrientation(LinearLayout.VERTICAL);
         list.setGravity(Gravity.CENTER_HORIZONTAL);
         int pad = dp(24);
         list.setPadding(pad, pad, pad, pad);
-        root = new ScrollView(activity);
+        if (scrolls) {
+            ScrollView scroll = new ScrollView(activity);
+            scroll.setFillViewport(true);
+            scroll.addView(list);
+            root = scroll;
+        } else {
+            root = list;
+        }
         root.setFitsSystemWindows(true);
-        root.setFillViewport(true);
         TypedValue background = new TypedValue();
         if (activity.getTheme().resolveAttribute(android.R.attr.colorBackground, background, true)) {
             root.setBackgroundColor(background.data);
         }
-        root.addView(list);
     }
 
     private int dp(int value) {

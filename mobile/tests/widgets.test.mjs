@@ -21,6 +21,7 @@ function home(saved, Widgets, extra = {}) {
     checkPermissions: async () => ({ display: "granted" }),
     getPending: async () => ({ notifications: [...pending.values()] }),
     getAll: async ({ state } = {}) => ({ notifications: state === "TRIGGERED" ? [] : [...pending.values()] }),
+    getDeliveredNotifications: async () => ({ notifications: [] }),
     async cancel({ notifications }) { notifications.forEach(n => pending.delete(n.id)); },
     async schedule({ notifications }) { notifications.forEach(n => pending.set(n.id, n)); },
   };
@@ -108,7 +109,7 @@ test("taps are explicit, immutable and go to fixed bundled pages", () => {
   assert.match(tap, /WidgetData\.page\(getIntent\(\)\.getStringExtra\(WidgetData\.EXTRA\)\)/);
   assert.match(tap, /Widgets\.handOff\(page\);/);
   // J01-1: Who to contact opens its own offline screen straight away, never through the hand-off or the main web view.
-  assert.match(tap, /if \(WidgetData\.CONTACT_PAGE\.equals\(page\)\) \{[\s\S]*?new Intent\(this, EmergencyActivity\.class\)[\s\S]*?\} else if \(page != null\) \{\s*Widgets\.handOff\(page\);/);
+  assert.match(tap, /if \(WidgetData\.CONTACT_PAGE\.equals\(page\)\) \{[\s\S]*?startActivity\(EmergencyActivity\.intent\(this\)\)[\s\S]*?\} else if \(page != null\) \{\s*Widgets\.handOff\(page\);/);
   const manifest = read("android/app/src/main/AndroidManifest.xml");
   assert.match(manifest, /android:name="\.WidgetTapActivity"[^>]*android:exported="false"/);
   // MainActivity is exported (the launcher): there the action alone opens nothing and no extra chooses a page.
@@ -265,7 +266,7 @@ test("J01-3: any link to the bundled emergency page opens its own screen and dro
   const main = java("MainActivity");
   const plugin = java("StoreRulesPlugin");
   const screen = main.split("void openEmergencyScreen() {")[1].split("\n    }")[0];
-  assert.match(screen, /pending\.cancel\(\);\s*reads\.replace\([^;]*\);\s*startActivity\(new Intent\(this, EmergencyActivity\.class\)\);/);
+  assert.match(screen, /pending\.cancel\(\);\s*reads\.replace\([^;]*\);\s*startActivity\(EmergencyActivity\.intent\(this\)\);/);
   const override = plugin.split("public Boolean shouldOverrideLoad(Uri url) {")[1].split("\n    }")[0];
   assert.match(override, /if \(HouseholdLock\.sameDocument\(local\("emergency\.html"\), stripQuery\(target\)\)\) \{\s*\(\(MainActivity\) getActivity\(\)\)\.openEmergencyScreen\(\);\s*return Boolean\.TRUE;/);
   // Home's own Who to contact button is such a link.
@@ -275,15 +276,24 @@ test("J01-3: any link to the bundled emergency page opens its own screen and dro
 test("J01-9: a reminder action opens check-in only with this install's token; a forged launcher intent does nothing", async () => {
   const main = java("MainActivity");
   const plugin = java("StoreRulesPlugin");
-  // MainActivity cancels nothing for an intent that only claims to be a notification action: it just takes a turn.
-  const reminder = main.split("private static void openReminder(Intent intent) {")[1].split("\n    }")[0];
-  assert.match(reminder, /if \(reminder\) ReminderTaps\.tapped\(\);/);
+  // MainActivity cancels nothing for an intent that only claims to be a notification action. S2: only a reminder with
+  // this install's token takes a turn; any other loses the plugin's extras before Capacitor passes the intent on.
+  const reminder = main.split("private void openReminder(Intent intent) {")[1].split("\n    }")[0];
+  assert.match(reminder, /if \(ReminderToken\.screen\(getSharedPreferences\(StoreRulesPlugin\.PREFS, MODE_PRIVATE\), intent\)\) \{\s*ReminderTaps\.tapped\(\);/);
   assert.doesNotMatch(reminder, /cancel|replace|loadUrl/);
+  const newIntent = main.split("protected void onNewIntent(Intent intent) {")[1].split("\n    }")[0];
+  assert.match(newIntent, /openReminder\(intent\);\s*super\.onNewIntent\(intent\);/);
+  assert.match(java("StoreRulesPlugin"), /static final String PREFS = "keepwise_app";/);
   // Only after the token is verified is a waiting picture dropped and check-in opened.
   const open = plugin.split("public void openCheckIn(PluginCall call) {")[1].split("\n    }")[0];
   assert.match(open, /call\.resolve\(\);[\s\S]*if \(!ReminderToken\.matches\(prefs\(\), token\) \|\| !ReminderTaps\.take\(\)\) return;\s*\(\(MainActivity\) getActivity\(\)\)\.dropWaitingPicture\(\);/);
   const token = java("ReminderToken");
   assert.match(token, /new SecureRandom\(\)\.nextBytes\(bytes\)/);
+  // The plugin's own extras ("Notfication" is its spelling); a forged one has all three removed.
+  assert.match(token, /ID_EXTRA = "LocalNotificationId";\s*static final String OBJECT_EXTRA = "LocalNotficationObject";\s*static final String ACTION_EXTRA = "LocalNotificationUserAction";/);
+  const screen = token.split("static boolean screen(SharedPreferences prefs, Intent intent) {")[1].split("\n    }")[0];
+  assert.match(screen, /if \(matches\(prefs, tokenIn\(notification\)\)\) return Intent\.ACTION_MAIN\.equals\(intent\.getAction\(\)\);\s*try \{\s*intent\.removeExtra\(ID_EXTRA\);\s*intent\.removeExtra\(OBJECT_EXTRA\);\s*intent\.removeExtra\(ACTION_EXTRA\);/);
+  assert.match(read("android/app/src/test/java/uk/keepwise/app/WidgetsTest.java"), /aForgedReminderIntentLosesThePluginsExtrasBeforeThePluginSeesIt/);
   assert.match(token, /MessageDigest\.isEqual/);
   assert.match(plugin.split("public void reminderToken(PluginCall call) {")[1].split("\n    }")[0],
     /if \(page == null \|\| !page\.startsWith\(getBridge\(\)\.getLocalUrl\(\) \+ "\/"\)\) \{\s*call\.reject/);
@@ -353,9 +363,36 @@ test("J01-1: with no working WebView, Who to contact shows the bundled page's ow
 test("J01-1: the emergency screen always has the page's 999 line and native call buttons on top, the page below", () => {
   const screen = java("EmergencyActivity");
   const create = screen.split("protected void onCreate(Bundle savedInstanceState) {")[1].split("\n    }\n")[0];
-  assert.match(create, /NativeScreen calls = callButtons\(readPage\(\), false\);/);
-  assert.match(create, /root\.addView\(calls\.view\(\)[^;]*\);\s*root\.addView\(view,/);
-  const buttons = screen.split("private NativeScreen callButtons(String html, boolean alone) {")[1].split("\n    }")[0];
-  assert.match(buttons, /if \(alone\) screen\.text\(EmergencyCalls\.title\(html\), 24\);\s*screen\.text\(EmergencyCalls\.band\(html\), 18\);\s*for \(EmergencyCalls\.Call call : EmergencyCalls\.calls\(html\)\)/);
-  assert.doesNotMatch(buttons, /\.text\("|\.button\("/);
+  assert.match(create, /setContentView\(callScreen\(readPage\(\), false, view\)\);/);
+  assert.match(screen, /setContentView\(callScreen\(readPage\(\), true, null\)\);/);
+  const layout = screen.split("private View callScreen(String html, boolean alone, View page) {")[1].split("\n    }")[0];
+  // S3: the 999 line and the 999 button sit in a fixed header sized to its content; the other numbers and the page
+  // share the rest, so 999 never scrolls out of sight.
+  assert.match(layout, /if \(EmergencyCalls\.EMERGENCY\.uri\.equals\(call\.uri\)\) \{ first = call; break; \}/);
+  assert.match(layout, /NativeScreen header = new NativeScreen\(this, false\)\.text\(EmergencyCalls\.band\(html\), 18\);/);
+  assert.match(layout, /header\.button\(call999\.label,/);
+  assert.match(layout, /if \(alone\) rest\.text\(EmergencyCalls\.title\(html\), 24\);/);
+  assert.match(layout, /if \(call != first\) rest\.button\(call\.label,/);
+  assert.match(layout, /root\.addView\(header\.view\(\), new LinearLayout\.LayoutParams\(\s*LinearLayout\.LayoutParams\.MATCH_PARENT, LinearLayout\.LayoutParams\.WRAP_CONTENT\)\);\s*root\.addView\(rest\.view\(\), new LinearLayout\.LayoutParams\(LinearLayout\.LayoutParams\.MATCH_PARENT, 0, 1\)\);\s*if \(page != null\) root\.addView\(page, new LinearLayout\.LayoutParams\(LinearLayout\.LayoutParams\.MATCH_PARENT, 0, 1\)\);/);
+  assert.doesNotMatch(layout, /\.text\("|\.button\("/);
+  // The header doesn't scroll.
+  assert.match(java("NativeScreen"), /if \(scrolls\) \{[\s\S]*root = scroll;\s*\} else \{\s*root = list;/);
+});
+
+test("S4: the emergency screen runs in its own task, so a launcher intent never closes it", () => {
+  const manifest = read("android/app/src/main/AndroidManifest.xml");
+  const activity = /<activity\s+android:name="\.EmergencyActivity"[^>]*\/>/.exec(manifest)[0];
+  assert.match(activity, /android:taskAffinity="\$\{applicationId\}\.emergency"/);
+  assert.match(activity, /android:excludeFromRecents="false"/);
+  assert.match(java("EmergencyActivity"), /static Intent intent\(android\.content\.Context from\) \{\s*return new Intent\(from, EmergencyActivity\.class\)\.addFlags\(Intent\.FLAG_ACTIVITY_NEW_TASK\);/);
+  // Every way in uses it (a new task is what applies the affinity).
+  const sources = ["MainActivity", "StoreRulesPlugin", "WidgetTapActivity", "EmergencyActivity"].map(name => java(name)).join("\n");
+  assert.equal((sources.match(/EmergencyActivity\.class/g) || []).length, 1);
+  assert.equal((sources.match(/EmergencyActivity\.intent\(/g) || []).length, 3);
+  assert.match(manifest, /<activity\s+android:configChanges="[^"]*"\s+android:name="\.MainActivity"[^>]*android:launchMode="singleTask"/);
+});
+
+test("J01-11: a foldable opening or closing redraws the check-in count", () => {
+  const main = java("MainActivity");
+  assert.match(main, /public void onConfigurationChanged\(Configuration config\) \{\s*super\.onConfigurationChanged\(config\);\s*if \(config\.smallestScreenWidthDp != smallestWidth\) \{\s*smallestWidth = config\.smallestScreenWidthDp;\s*Widgets\.refresh\(this\);/);
 });

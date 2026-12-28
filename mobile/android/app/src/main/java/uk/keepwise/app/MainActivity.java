@@ -2,6 +2,7 @@ package uk.keepwise.app;
 
 import android.content.Intent;
 import android.content.pm.ProviderInfo;
+import android.content.res.Configuration;
 import android.net.Uri;
 import android.net.ConnectivityManager;
 import android.net.NetworkCapabilities;
@@ -40,6 +41,7 @@ public class MainActivity extends BridgeActivity {
     /** A shared screenshot waiting for the checker page, in memory only (PendingShare.java). */
     private final PendingShare pending = new PendingShare();
     private String handOverTemplate = null;
+    private int smallestWidth = Configuration.SMALLEST_SCREEN_WIDTH_DP_UNDEFINED;
     private final ScheduledExecutorService shareTimer = Executors.newSingleThreadScheduledExecutor();
     private final ShareReads reads = new ShareReads(shareTimer) {
         @Override void runOnUiThread(Runnable action) { MainActivity.this.runOnUiThread(action); }
@@ -52,6 +54,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(StoreRulesPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
+        smallestWidth = getResources().getConfiguration().smallestScreenWidthDp;
 
         // J01-10: note which Widgets calls came through the main-frame listener (WidgetsPlugin.received).
         MessageHandler.Interceptor calls = bridge.getCallInterceptor("message");
@@ -126,6 +129,19 @@ public class MainActivity extends BridgeActivity {
         openWidget(getIntent());
     }
 
+    /**
+     * J01-11: a foldable opened or closed changes the screen's smallest width, which decides whether the check-in
+     * widget may show its count. Redraw it now (the host also redraws it when it resizes the widget).
+     */
+    @Override
+    public void onConfigurationChanged(Configuration config) {
+        super.onConfigurationChanged(config);
+        if (config.smallestScreenWidthDp != smallestWidth) {
+            smallestWidth = config.smallestScreenWidthDp;
+            Widgets.refresh(this);
+        }
+    }
+
     @Override
     public void onResume() {
         super.onResume();
@@ -161,7 +177,8 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     protected void onNewIntent(Intent intent) {
-        // Before Capacitor passes the intent to the plugins (BridgeActivity also calls this at launch).
+        // Before Capacitor passes the intent to the plugins (BridgeActivity.load also calls this with the launch
+        // intent, so a forged launch is screened too).
         openReminder(intent);
         super.onNewIntent(intent);
         setIntent(intent);
@@ -170,19 +187,16 @@ public class MainActivity extends BridgeActivity {
     }
 
     /**
-     * J01-3: what looks like a reminder tap gets its turn (ReminderTaps): a share, widget tap or emergency help after
-     * it stops it opening check-in later. Nothing is cancelled here: the launcher is exported, so this intent may be
-     * forged. Only StoreRules.openCheckIn, once the reminder's token is verified (J01-9), drops a waiting picture.
+     * J01-3: a reminder tap gets its turn (ReminderTaps): a share, widget tap or emergency help after it stops it
+     * opening check-in later. S2: the launcher is exported, so this intent may be forged. Only a reminder carrying
+     * this install's token (ReminderToken) counts; any other intent that claims to be one loses the plugin's extras
+     * here, before Capacitor passes it on. Nothing is cancelled here: StoreRules.openCheckIn, once the token is
+     * verified again (J01-9), drops a waiting picture.
      */
-    private static void openReminder(Intent intent) {
-        boolean reminder;
-        try {
-            reminder = intent != null && Intent.ACTION_MAIN.equals(intent.getAction()) &&
-                intent.hasExtra("LocalNotificationId");
-        } catch (RuntimeException unreadable) {
-            reminder = false;
+    private void openReminder(Intent intent) {
+        if (ReminderToken.screen(getSharedPreferences(StoreRulesPlugin.PREFS, MODE_PRIVATE), intent)) {
+            ReminderTaps.tapped();
         }
-        if (reminder) ReminderTaps.tapped();
     }
 
     /** J01-9: a verified reminder tap replaces the page: a picture still waiting or being read is dropped. */
@@ -200,7 +214,7 @@ public class MainActivity extends BridgeActivity {
         ReminderTaps.superseded();
         pending.cancel();
         reads.replace(bridge == null ? null : bridge.getWebView());
-        startActivity(new Intent(this, EmergencyActivity.class));
+        startActivity(EmergencyActivity.intent(this));
     }
 
     /**

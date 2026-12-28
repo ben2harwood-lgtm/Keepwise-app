@@ -16,14 +16,18 @@ function home(saved = "off", overrides = {}, App) {
   const pending = new Map([[22, { id: 22 }]]);
   // Like the Android plugin: a reminder that has fired keeps its record, so getPending() still lists it and
   // cancel() can't remove it. getAll({ state: "SCHEDULED" }) lists only the ones still to come, "TRIGGERED" the
-  // fired ones. Scheduling an id that is still showing dismisses it (recorded in dismissed).
+  // fired ones. S1: a fired record stays until it is tapped or swiped, through reboots and cancels, so it isn't
+  // always showing: getDeliveredNotifications() lists only those in the shade (showing). Scheduling an id replaces
+  // its record and dismisses it if it is showing (recorded in dismissed).
   const delivered = new Map();
+  const showing = new Set();
   const dismissed = [];
   const plugin = {
     addListener: listen,
     requestPermissions: async () => ({ display: "granted" }),
     checkPermissions: async () => ({ display: "granted" }),
     getPending: async () => ({ notifications: [...pending.values(), ...delivered.values()] }),
+    getDeliveredNotifications: async () => ({ notifications: [...showing].map(id => ({ id })) }),
     getAll: async ({ state } = {}) => ({
       notifications: state === "SCHEDULED" ? [...pending.values()] : state === "TRIGGERED" ? [...delivered.values()]
         : [...pending.values(), ...delivered.values()],
@@ -31,7 +35,8 @@ function home(saved = "off", overrides = {}, App) {
     async cancel({ notifications }) { notifications.forEach(n => pending.delete(n.id)); },
     async schedule({ notifications }) {
       notifications.forEach(n => {
-        if (delivered.delete(n.id)) dismissed.push(n.id);
+        delivered.delete(n.id);
+        if (showing.delete(n.id)) dismissed.push(n.id);
         pending.set(n.id, n);
       });
     },
@@ -53,7 +58,7 @@ function home(saved = "off", overrides = {}, App) {
     vm.runInContext(read("www/" + file), context);
   }
   return {
-    context, plugin, pending, delivered, dismissed, events, elements,
+    context, plugin, pending, delivered, showing, dismissed, events, elements,
     // Our reminders still to come, soonest first.
     ours: () => [...pending.values()].filter(n => n.id !== 22).sort((a, b) => a.schedule.at - b.schedule.at),
     saved: () => saved,
@@ -323,6 +328,7 @@ test("J01-4: a reminder that has fired and is still in the shade is never dismis
   // The first reminder fires and stays unread: Android keeps its record, outside the scheduled ones.
   const fired = app.ours()[0];
   app.delivered.set(fired.id, fired);
+  app.showing.add(fired.id);
   app.pending.delete(fired.id);
   const scheduled = [];
   const schedule = app.plugin.schedule;
@@ -343,6 +349,36 @@ test("J01-4: a reminder that has fired and is still in the shade is never dismis
   assert.notEqual(scheduled[0], fired.id);
   assert.deepEqual(app.dismissed, []);
   assert.ok(app.delivered.has(fired.id), "the unread reminder stays where it is");
+});
+
+test("S1: an old fired record that is no longer showing doesn't stop its id being used again", async () => {
+  const logic = home("off").context.KWLogic;
+  const at = logic.reminderDates("monthly", new Date())[0];
+  const id = logic.reminderId(at);
+  // The plugin still keeps the record of a reminder 36 months earlier under the same id, long since gone from view.
+  const old = new Date(at); old.setMonth(old.getMonth() - 36);
+  const app = home("monthly");
+  app.delivered.set(id, { id, extra: { at: old.getTime() } });
+  await settle();
+  app.check("monthly", 12);
+  assert.equal(app.pending.get(id).extra.at, at.getTime(), "this month's reminder is scheduled under the reused id");
+  assert.match(app.status(), /12 monthly reminders scheduled/);
+  assert.deepEqual(app.dismissed, []);
+});
+
+test("S1: a reminder still showing under that id is left alone, and the full count isn't claimed", async () => {
+  const logic = home("off").context.KWLogic;
+  const at = logic.reminderDates("monthly", new Date())[0];
+  const id = logic.reminderId(at);
+  const old = new Date(at); old.setMonth(old.getMonth() - 36);
+  const app = home("monthly");
+  app.delivered.set(id, { id, extra: { at: old.getTime() } });
+  app.showing.add(id);
+  await settle();
+  app.check("monthly", 11);
+  assert.ok(!app.pending.has(id));
+  assert.deepEqual(app.dismissed, []);
+  assert.doesNotMatch(app.status(), /12 monthly/);
 });
 
 test("J01-4: only missing reminders are scheduled; the old ones go only after the new schedule is checked", async () => {

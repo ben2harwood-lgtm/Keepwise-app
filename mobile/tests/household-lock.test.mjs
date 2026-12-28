@@ -212,7 +212,7 @@ test("Android (J09-4): a page replacing a locked one shows only once drawn, neve
   assert.deepEqual([...screen.matchAll(/R\.string\.(\w+)/g)].map(m => m[1]), ["app_name", "try_again", "widget_contact"]);
   assert.doesNotMatch(screen, /\.text\("|\.button\("/);
   assert.match(screen, /hideSafeScreen\(\);\s*openSafeHome\(1\);/);
-  assert.match(screen, /new Intent\(activity, EmergencyActivity\.class\)/);
+  assert.match(screen, /startActivity\(EmergencyActivity\.intent\(activity\)\)/);
   const strings = source("android/app/src/main/res/values/strings.xml");
   assert.match(strings, /<string name="try_again">Try again<\/string>/);
   assert.ok(source("www/lock.js").includes("Still locked. Try again."));
