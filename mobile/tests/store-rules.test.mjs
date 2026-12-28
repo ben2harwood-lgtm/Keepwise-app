@@ -381,6 +381,9 @@ test("A8 (J08-12): the native save and print guards stay in place", () => {
   // J08-5: each print's adapter answers only its own call.
   assert.match(android, /new FinishingAdapter\(view\(\)\.createPrintDocumentAdapter\(jobName\), call\)/);
   assert.match(android, /if \(call == null \|\| printing != call\) return;/);
+  // J01-10: a print job still only "created" when the sheet finishes is checked again, not called cancelled at once.
+  assert.match(android, /inner\.onFinish\(\);\s*getActivity\(\)\.runOnUiThread\(\(\) -> printSheetClosed\(call\)\);/);
+  assert.match(android, /if \(!stillCreated\) printFinished\(call\);\s*else if \(!away\) checkPrintLater\(call, 1\);/);
   // J08-9: one write at a time across activity rebuilds; the worker is never shut down with the activity.
   assert.match(android, /static final AtomicBoolean WRITING/);
   assert.doesNotMatch(android, /\.shutdown\(\)/);

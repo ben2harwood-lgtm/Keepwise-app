@@ -697,6 +697,19 @@ public class StoreRulesPlugin extends Plugin {
         call.resolve(response);
     }
 
+    /**
+     * J01-10: the adapter has finished, but the print spooler can publish the job's queued or completed state just
+     * after. A job still only "created" gets the same bounded checks as a return to the app (if the app is away,
+     * handleOnResume starts them); any other state is answered now.
+     */
+    private void printSheetClosed(PluginCall call) {
+        if (call == null || printing != call) return;
+        PrintJobInfo info = printJob == null ? null : printJob.getInfo();
+        boolean stillCreated = info != null && info.getState() == PrintJobInfo.STATE_CREATED;
+        if (!stillCreated) printFinished(call);
+        else if (!away) checkPrintLater(call, 1);
+    }
+
     @Override protected void handleOnResume() {
         super.handleOnResume();
         // Fallback only: if the print sheet has closed but the adapter never finished, don't stay "busy" for good.
@@ -753,7 +766,7 @@ public class StoreRulesPlugin extends Plugin {
 
         @Override public void onFinish() {
             inner.onFinish();
-            getActivity().runOnUiThread(() -> printFinished(call));
+            getActivity().runOnUiThread(() -> printSheetClosed(call));
         }
     }
 }
