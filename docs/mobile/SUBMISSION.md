@@ -50,9 +50,9 @@ Each item below names who does it. Nothing here is claimed as done until its evi
    cooling-off and refunds, and the annual price shown more prominently than any monthly equivalent. Apple is the
    seller of the in-app subscription (docs/launch/APPLE-SUBSCRIPTIONS.md on the Apple subscriptions branch (commit 0ccfd42ee)), but Apple taking the
    payment does not by itself show every duty is met. Ben decided on 22 Dec to send no renewal reminders to people
-   who pay Apple; whether any duty stays with KeepWise needs the legal answer. The purchase screen slots for the UK
-   pre-purchase information and renewal line (CLM-393-021, CLM-393-022) stay empty, and no buy button shows, until
-   that wording is approved. Stripe (web) purchases are KeepWise's own contracts. Then test both channels
+   who pay Apple; whether any duty stays with KeepWise needs the legal answer. The UK pre-purchase information on the purchase screen
+   is drafted (CLM-393-021, CLM-393-022, CLM-400-243 to 249). None of it shows, and there is no buy button, until all of it
+   is approved. Stripe (web) purchases are KeepWise's own contracts. Then test both channels
    (STORE-PACK-V1.md section 6 step 13). **Who:** Ben with a legal view; engineering for the tests. Not done.
 8. **Export compliance.** `mobile/ios/App/App/Info.plist` sets `ITSAppUsesNonExemptEncryption` to false
    (pinned by `mobile/tests/export-compliance.test.mjs`). Engineering's evidence (Q06 J01-20, 28 Dec), for the app,

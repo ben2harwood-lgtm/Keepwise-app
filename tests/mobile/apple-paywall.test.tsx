@@ -41,7 +41,7 @@ const copy = Object.fromEntries(Object.entries(APPLE_PAYWALL_COPY).map(([k, v]) 
 const GATED_OFF = Object.fromEntries(Object.keys(APPLE_PAYWALL_GATED_COPY).map(k => [k, null])) as Record<keyof typeof APPLE_PAYWALL_GATED_COPY, string | null>;
 const GATED_ON = Object.fromEntries(Object.entries(APPLE_PAYWALL_GATED_COPY).map(([k, v]) => [k, v.wording])) as Record<keyof typeof APPLE_PAYWALL_GATED_COPY, string>;
 const PRODUCTS = [
-  { id: "uk.keepwise.family.yearly", displayName: "Family yearly", displayPrice: "£12.34 test", periodUnit: "year", periodValue: 1 },
+  { id: "uk.keepwise.family.yearly", displayName: "Family yearly", displayPrice: "£12.34 test", monthlyPrice: "£1.03 test", periodUnit: "year", periodValue: 1 },
   { id: "uk.keepwise.family.monthly", displayName: "Family monthly", displayPrice: "£5.67 test", periodUnit: "month", periodValue: 1 },
   { id: "uk.keepwise.familyplus.yearly", displayName: "Weekly", displayPrice: "£1.00", periodUnit: "week", periodValue: 1 },
 ];
@@ -760,8 +760,9 @@ it("J01-1, J01-2, J01-3 and the outcome lines: registered pending Ben, slots mar
     expect(entry, id).toHaveLength(1);
     expect(entry[0]).toMatchObject({ wording, status: "pending-ben", sources: ["lib/apple-iap/copy.ts"] });
   }
-  for (const key of ["tierFamily", "tierPlus", "prePurchase", "renewal"] as const) {
-    expect(APPLE_PAYWALL_GATED_COPY[key].wording).toMatch(/^PLACEHOLDER, NOT FOR RELEASE: /);
+  // Only Family Plus, which isn't on sale, still waits for its words.
+  for (const [key, { wording }] of Object.entries(APPLE_PAYWALL_GATED_COPY)) {
+    expect(wording.startsWith("PLACEHOLDER, NOT FOR RELEASE: "), key).toBe(key === "tierPlus");
   }
   for (const preview of ["", "1"]) {
     vi.stubEnv("KEEPWISE_PREVIEW", preview);
@@ -773,10 +774,18 @@ it("J01-1, J01-2, J01-3 and the outcome lines: registered pending Ben, slots mar
   expect((await screen(store))().html).not.toMatch(/PLACEHOLDER/);
   page.states = [];
   const { html } = (await screen(store, { gated: GATED_ON }))();
-  expect(html.indexOf(GATED_ON.prePurchase)).toBeLessThan(html.indexOf("Family monthly"));
-  expect(html.indexOf("Family monthly")).toBeLessThan(html.indexOf(GATED_ON.tierFamily));
-  expect(html).toContain(GATED_ON.renewal);
-  expect(html.indexOf(GATED_ON.renewal)).toBeLessThan(html.indexOf(copy.terms));
+  expect(html.indexOf('<h2 id="kw-plan-uk-keepwise-family-monthly-name">')).toBeLessThan(html.indexOf(GATED_ON.tierFamily));
+  // The UK information is one block of its own, all of it, straight before the plans, with the plans' own prices.
+  const [, block] = html.match(/<section[^>]*>(.*?)<\/section>(?=<ul><li><h2 id="kw-plan-)/)!;
+  const facts = [...block.matchAll(/<li>([^<]+)<\/li>/g)].map(([, text]) => text);
+  expect(facts).toEqual([
+    "Family monthly costs £5.67 test, paid once a month. The least you’ll pay in total is £5.67 test.",
+    "Family yearly costs £12.34 test, paid once a year. That works out at £1.03 test a month. The least you’ll pay in total is £12.34 test.",
+    GATED_ON.renewal, GATED_ON.howToCancel, GATED_ON.priceChanges, GATED_ON.reminders, GATED_ON.prePurchase,
+  ]);
+  expect(block).toContain(`>${GATED_ON.factsHeading}</h2>`);
+  expect(block).toContain(`<a href="https://www.apple.com/uk/legal/internet-services/itunes/uk/terms.html">${GATED_ON.appleTermsLink}</a>`);
+  expect(html).not.toMatch(/\{(name|price|monthly)\}/);
 });
 
 it("labels: each Subscribe names its own plan and price, standing words aren't live, and the dot isn't read", async () => {
@@ -805,9 +814,9 @@ it("labels: each Subscribe names its own plan and price, standing words aren't l
   // No new words: the button's own text is unchanged.
   // role=status only on a result line; the standing words (before the plans, under each, by the buttons) are plain.
   const escaped = (words: string) => words.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;");
-  for (const words of [GATED_ON.prePurchase, GATED_ON.tierFamily, GATED_ON.renewal]) {
+  for (const [words, tag] of [[GATED_ON.prePurchase, "li"], [GATED_ON.tierFamily, "p"], [GATED_ON.renewal, "li"]]) {
     const standing = escaped(words);
-    expect(html).toContain(`<p>${standing}</p>`);
+    expect(html).toContain(`<${tag}>${standing}</${tag}>`);
     expect(html).not.toContain(`<p role="status">${standing}</p>`);
   }
   expect(html).toMatch(/<\/a> <span aria-hidden="true">·<\/span> <a href="\/privacy">/);
@@ -954,8 +963,11 @@ it("J01-10: listener cleanup works whether addListener returns a Promise or the 
 
 it("J01-2, J01-3: live builds show no buy button until the UK information and renewal slots are approved; the preview does", async () => {
   const filled = (keys: (keyof typeof GATED_ON)[]) => ({ ...GATED_OFF, ...Object.fromEntries(keys.map(k => [k, GATED_ON[k]])) });
-  for (const [gated, preview, shown] of [[GATED_OFF, false, false], [filled(["prePurchase"]), false, false],
-    [filled(["renewal"]), false, false], [filled(["prePurchase", "renewal"]), false, true], [GATED_ON, false, true],
+  const key = ["factsHeading", "factsYear", "factsMonth", "renewal", "howToCancel", "priceChanges", "reminders", "prePurchase",
+    "appleTermsLink"] as const;
+  for (const [gated, preview, shown] of [[GATED_OFF, false, false], [filled([...key]), false, true], [GATED_ON, false, true],
+    // One line missing: none of it shows, and nobody can buy.
+    ...key.map(missing => [{ ...GATED_ON, [missing]: null }, false, false] as const),
     [GATED_OFF, true, true]] as const) {
     page.states = [];
     const store = plugin();
@@ -967,7 +979,41 @@ it("J01-2, J01-3: live builds show no buy button until the UK information and re
     expect(view().html.includes("Family monthly"), label).toBe(true); // Prices still show.
     expect(view().button(copy.restore), label).toBeDefined(); // Restore and Manage never depend on the slots.
     expect(view().button(copy.manage), label).toBeDefined();
+    expect(view().html.includes("kw-plan-facts"), label).toBe(shown && !preview);
     if (!shown) expect(fetch, label).not.toHaveBeenCalled();
+  }
+});
+
+it("J01-2: a yearly plan without its monthly figure can't be bought, and the monthly one still can", async () => {
+  const store = plugin();
+  store.products.mockResolvedValue({ products: PRODUCTS.map(({ monthlyPrice: _, ...product }) => product) as typeof PRODUCTS });
+  stubDevice(IOS, store);
+  page.states = [];
+  const { html } = (await screen(store, { gated: GATED_ON, preview: false }))();
+  expect(html.match(/aria-describedby="kw-plan-[^"]*"/g)).toEqual([expect.stringContaining("family-monthly")]);
+  expect(html).not.toContain("That works out at"); // No half-filled line.
+  expect(html).not.toContain("undefined");
+});
+
+it("J01-2: the UK information waits for the Apple parts of /terms and /privacy, which the screen links to", async () => {
+  vi.stubEnv("KEEPWISE_PREVIEW", "");
+  const ids = Object.values(APPLE_PAYWALL_GATED_COPY).map(({ id }) => id as string);
+  for (const pages of [[], ["CLM-1227-059"], ["CLM-400-238"], ["CLM-1227-059", "CLM-400-238"]]) {
+    vi.resetModules();
+    vi.doMock("@/lib/trust/claims-slim.generated.json", () => ({ claims: claims.map(c =>
+      ids.includes(c.id) || pages.includes(c.id)
+        ? { ...c, status: "approved", approvedBy: "Ben", approvedOn: "2026-12-28", recordedBy: "test", complete: true } : c) }));
+    const { applePaywallGatedCopy: gatedNow } = await import("@/lib/apple-iap/copy");
+    const { keyFactsReady } = await import("@/lib/apple-iap/facts");
+    expect(gatedNow().renewal).not.toBeNull();
+    expect(keyFactsReady(gatedNow()), pages.join()).toBe(pages.length === 2);
+  }
+  vi.doUnmock("@/lib/trust/claims-slim.generated.json");
+});
+
+it("the claims list never reaches the phone: the screen takes only types from the copy", () => {
+  for (const file of ["components/apple/ApplePaywall.tsx", "lib/apple-iap/facts.ts"]) {
+    expect(readFileSync(file, "utf8"), file).not.toMatch(/^import \{[^}]*\} from "[^"]*\/copy"/m);
   }
 });
 

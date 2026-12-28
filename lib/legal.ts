@@ -1,3 +1,4 @@
+import { headers } from "next/headers";
 import { isPreviewSite } from "./preview";
 import { servedPath } from "./release";
 import { brand } from "./brand";
@@ -75,21 +76,39 @@ export const paymentMethod = "We accept card payments only, in pounds sterling."
 export const supplyLimits = "Online only, for one household. The buyer must be a parent or carer aged 18 or over.";
 export const libraryRequirements = "You need an up-to-date web browser and an internet connection to use the library. You need access to your email for sign-in codes.";
 
+/** Has any record of paying Apple, refunded ones too, which viaApple leaves out. */
+async function paidApple(db: NonNullable<ReturnType<typeof getDb>>, adult: string) {
+  const { appleStanding } = await import("./billing/apple/standing");
+  return await appleStanding(db, adult) !== null;
+}
+
 /** A closed checkout doesn't end existing memberships or erase past purchases, including refunds. */
 async function hasMembershipOrPurchase() {
   const user = await getCurrentUser();
   if (!user) return false;
   // Under r0m (members, no checkout) and in the quiet opening a Founding Families grant is not a purchase: it shows the free terms.
-  if (user.hasPaidPurchase || user.viaHousehold || (user.viaGift && await salesOpen())) return true;
+  if (user.hasPaidPurchase || user.viaApple || user.viaHousehold || (user.viaGift && await salesOpen())) return true;
   const db = getDb();
   if (!db) return false;
   try {
     // An unfinished checkout has neither a paid or refunded purchase nor a verified subscription.
     return (await accountPurchases(db, user)).some(purchase => purchase.paid_at || purchase.refunded)
-      || await hasSubscription(db, user);
+      || await hasSubscription(db, user) || await paidApple(db, user.id);
   } catch {
     return false;
   }
+}
+
+/**
+ * Whether this visitor may be buying through Apple, on a site where our own payments may be closed. The purchase screen links
+ * to /terms, so they need the membership terms. Apple's reviewer counts while sales are closed (lib/apple-iap/review.ts).
+ */
+async function buyingFromApple() {
+  const { appleSalesOpen, reviewPurchaseOn } = await import("./apple-iap/review");
+  if (appleSalesOpen((await headers()).get("host"))) return true;
+  if (!reviewPurchaseOn()) return false;
+  const { isReviewPurchaser } = await import("./auth/reviewer");
+  return isReviewPurchaser((await getCurrentUser())?.email);
 }
 
 /** Follow the same release and launch lists as navigation. Preview has no sign-in or payments. */
@@ -108,7 +127,7 @@ export async function noticeDetails() {
     email,
     accounts,
     membershipProposed,
-    membership: selling || (accounts && await hasMembershipOrPurchase()),
+    membership: selling || (accounts && (await hasMembershipOrPurchase() || await buyingFromApple())),
     course: !!servedPath("/course"),
   };
 }

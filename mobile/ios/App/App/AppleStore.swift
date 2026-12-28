@@ -76,8 +76,14 @@ final class AppleStorePlugin: CAPPlugin, CAPBridgedPlugin {
         case .year: unit = "year"
         default: return nil
         }
-        return ["id": product.id, "displayName": product.displayName, "displayPrice": product.displayPrice,
-                "periodUnit": unit, "periodValue": period.value]
+        var described: [String: Any] = ["id": product.id, "displayName": product.displayName,
+                                        "displayPrice": product.displayPrice, "periodUnit": unit, "periodValue": period.value]
+        // UK law wants a yearly price's monthly equivalent before somebody buys. Worked out from Apple's own price and shown
+        // in Apple's own format for this storefront.
+        if unit == "year", period.value == 1 {
+            described["monthlyPrice"] = (product.price / 12).formatted(product.priceFormatStyle)
+        }
+        return described
     }
 
     /// Never buys without the signed-in KeepWise account id as appAccountToken.

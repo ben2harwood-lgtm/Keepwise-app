@@ -76,10 +76,10 @@ export const NOTICE_ADDITIONS = {
     id: "CLM-1227-057",
     lines: ["Each record in Something’s happened also holds random codes: one for the record, one for its latest change and one for each plan in it. They say nothing about who it is about."],
   },
-  /** On /terms, which promises reminder emails before a renewal. */
+  /** First on /terms: it says which parts of the page are only for memberships bought on our website. */
   termsApple: {
     id: "CLM-1227-059",
-    lines: ["If you pay through Apple, Apple takes your payments, renews your membership and sends its own messages about it. We don’t send renewal reminders for those payments. Cancel in your Apple subscriptions settings, and ask Apple for any refund. The rest of this section, section 6 (including our own 14-day refund promise) and the purchase and renewal emails in section 7 are for memberships bought on keepwise.uk. The rest of these terms still apply to you, including our promises in sections 11 and 12. Nothing here takes away your legal rights, whether against us or Apple."],
+    lines: ["If you pay through Apple, Apple takes your payments, renews your membership, tells you about price rises and sends the renewal reminders. We don’t send renewal reminders for those payments. Cancel in your Apple subscriptions settings, and ask Apple for any refund. These parts of the terms are only for memberships bought on keepwise.uk: “Payment and commitment” and “Renewal” just below, sections 4, 5 and 6 (including our own 14-day refund promise), the purchase and renewal emails in section 7, and the billing dates at the end. The rest of these terms still apply to you, including our promises in sections 11 and 12. Nothing here takes away your legal rights, whether against us or Apple."],
   },
   sharingRecovery: {
     id: "CLM-1227-060",

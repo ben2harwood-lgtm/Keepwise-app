@@ -12,9 +12,9 @@ vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
 vi.mock("../lib/sync/held", () => ({ sharingHeld: () => false }));
 
 const verified = vi.hoisted(() => ({ value: true }));
-const account = vi.hoisted(() => ({ session: vi.fn(), purchases: vi.fn(), subscriptions: vi.fn() }));
+const account = vi.hoisted(() => ({ session: vi.fn(), purchases: vi.fn(), subscriptions: vi.fn(), apple: vi.fn() }));
 vi.mock("../lib/auth/session", () => ({ getAdultSession: account.session }));
-vi.mock("../lib/db", () => ({ getDb: () => ({ from: (table: string) => ({ select: () => ({ eq: (column: string, id: string) =>
+vi.mock("../lib/db", () => ({ getDb: () => ({ rpc: async (name: string, { adult }: { adult: string }) => ({ data: name === "kwa_standing" ? account.apple(adult) : null, error: null }), from: (table: string) => ({ select: () => ({ eq: (column: string, id: string) =>
   Object.assign((async () => table === "billing_subscriptions" ? account.subscriptions(column, id) : { data: null, error: { message: "unavailable" } })(),
     { eq: async () => ({ data: [], error: null }) }) }) }) }) }));
 // These tests are about the words. tests/retention.test.ts covers how recent a run must be.
@@ -48,6 +48,7 @@ beforeEach(() => {
   account.session.mockReset().mockResolvedValue({ status: "absent", user: null });
   account.purchases.mockReset().mockResolvedValue([]);
   account.subscriptions.mockReset().mockReturnValue({ data: [], error: null });
+  account.apple.mockReset().mockReturnValue(null);
 });
 const fixture = () => {
   for (const key of ["KEEPWISE_RELEASE", "KEEPWISE_PREVIEW", "KEEPWISE_STUDY", "LAUNCH_ALL", "SYNC_PAUSED",
@@ -166,6 +167,7 @@ describe("legal notices by release", () => {
   it.each([
     ["paying member", { hasPaidPurchase: true }, []],
     ["household member", { viaHousehold: true, isCurrent: true }, []],
+    ["member who paid Apple, now or before", { viaApple: true }, []],
     ["buyer awaiting access", { hasPaidPurchase: false }, [{ paid_at: "2026-11-01", refunded: false }]],
     ["former buyer", { hasPaidPurchase: false }, [{ paid_at: "2026-11-01", refunded: true }]],
   ] as const)("keeps the terms and payment disclosures for a %s with checkout closed", async (_, access, purchases) => {
@@ -223,6 +225,32 @@ describe("legal notices by release", () => {
     expect(terms).toContain("Checkout is closed");
     expect(terms + privacy).not.toMatch(/renews automatically|cancellation-form|Your purchase and membership|Stripe/);
   });
+
+  it("keeps the terms for somebody whose only payment was to Apple and was refunded", async () => {
+    fixture();
+    vi.stubEnv("BILLING_MODE", "off");
+    account.session.mockResolvedValue({ status: "authenticated", user: { id: "adult", hasPaidPurchase: false } });
+    account.apple.mockImplementation(adult => adult === "adult" ? { plan: "family-year", status: "revoked", auto_renew: false, until: null, open: false, twice: false } : null);
+    const { terms } = await notices();
+    expect(terms).toContain('id="cancellation-form"');
+    expect(terms).not.toContain("Checkout is closed");
+  });
+
+  it.each([["on sale through Apple", true, false, null, true], ["nothing on sale", false, false, null, false],
+    ["Apple's reviewer before sales open", false, true, "review-abcd2345@keepwise.uk", true],
+    ["anyone else before sales open", false, true, "adult@example.test", false]] as const)(
+    "gives somebody who may buy through Apple the membership terms, with our own payments closed: %s", async (_, open, review, email, shown) => {
+      fixture();
+      vi.stubEnv("BILLING_MODE", "off");
+      vi.doMock("../lib/apple-iap/review", async original => ({ ...await original<object>(), appleSalesOpen: () => open, reviewPurchaseOn: () => review }));
+      vi.doMock("../lib/auth/reviewer", async original => ({ ...await original<object>(), isReviewPurchaser: (who?: string) => who?.startsWith("review-") === true }));
+      account.session.mockResolvedValue(email ? { status: "authenticated", user: { id: "adult", email, hasPaidPurchase: false } } : { status: "absent", user: null });
+      try {
+        const { terms } = await notices();
+        expect(terms.includes('id="cancellation-form"')).toBe(shown);
+        expect(terms.includes("Checkout is closed")).toBe(!shown);
+      } finally { vi.doUnmock("../lib/apple-iap/review"); vi.doUnmock("../lib/auth/reviewer"); }
+    });
 
   it("keeps closed sales wording for an account without a purchase record", async () => {
     fixture();
