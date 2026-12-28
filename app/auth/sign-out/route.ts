@@ -18,8 +18,9 @@ export async function POST(request: NextRequest) {
   // Whose sign-in this is comes from the cookie's own name, so it is known even while the provider is down.
   if (here && here.id !== owner && !belongsTo(here, owner)) {
     // Someone else has signed in here since the page was made. Show them who that is, and sign nobody out (R73 J01-2).
-    if (owner) return go(`/sign-in${press ? `?press=${press}` : ""}`);
-    // The page could not say whose it was, such as when the browser check never finished. Ask once more, for the
+    if (owner && !form.has("guess")) return go(`/sign-in${press ? `?press=${press}` : ""}`);
+    // The page could not say whose it was, such as when the browser check never finished, or could only guess from the
+    // choices saved there. Ask once more, for the
     // sign-in that is here now, so this can't end one that begins later (Astra Q12 J01-2).
     return new NextResponse(`<!doctype html><html lang="en"><meta name="viewport" content="width=device-width"><title>Sign out</title><main><form action="/auth/sign-out" method="post"><input type="hidden" name="owner" value="${here.id}"><button type="submit">Sign out</button></form></main></html>`,
       { status: 200, headers: { ...AUTH_HEADERS, "Content-Type": "text/html; charset=utf-8" } });

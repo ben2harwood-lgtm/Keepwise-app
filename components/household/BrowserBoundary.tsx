@@ -127,8 +127,11 @@ export function BrowserGate({ children, checkAction, words }: Props) {
         Object.assign(field, { type: "hidden", name, value });
         form.append(field);
       };
-      const { press, adult } = begin(form.querySelector<HTMLInputElement>("input[name=owner]")?.value || opened?.owner || page);
+      const known = form.querySelector<HTMLInputElement>("input[name=owner]")?.value || opened?.owner || page;
+      const { press, adult } = begin(known);
       send("press", press);
+      // Nobody has been named yet, so this is only whose choices are saved here. The adult signed in may be another one.
+      if (adult && !known) send("guess", "1");
       if (adult) send("owner", adult);
       leaving = true;
       unwatch?.();

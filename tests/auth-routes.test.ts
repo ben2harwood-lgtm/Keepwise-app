@@ -340,6 +340,15 @@ describe("sign out", () => {
     // Clearing this browser never waits for a provider that is down.
     expect((await signOut(post("/auth/sign-out", `${OWNER}&press=${"c".repeat(32)}`))).headers.get("location")).toBe(`${ORIGIN}/sign-in?signed_out=1&press=${"c".repeat(32)}&adult=${encodeURIComponent(adultTag("app-adult"))}`);
   });
+  it("asks again, without the provider, when the page could only guess the adult from choices saved by another", async () => {
+    mocks.tokenAdult.mockRejectedValue(new Error("auth_unavailable"));
+    const asked = await signOut(post("/auth/sign-out", `owner=${encodeURIComponent(adultTag("app-other"))}&guess=1`));
+    expect(asked.status).toBe(200); expect(asked.headers.get("set-cookie")).toBeNull();
+    const id = /name="owner" value="([^"]+)"/.exec(await asked.text())![1];
+    const done = await signOut(post("/auth/sign-out", `owner=${id}`));
+    expect(done.headers.get("location")).toBe(`${ORIGIN}/sign-in?signed_out=1`);
+    expect(setBy(done, "session")?.value).toBe("");
+  });
   describe("after the hour is over, with only the renewal cookie left", () => {
     const FRESH = `header.${Buffer.from(JSON.stringify({ exp: NOW / 1000 + 3600, amr: [{ method: "otp", timestamp: NOW / 1000 - 7200 }] })).toString("base64url")}.signature`;
     const kept = (path: string) => new NextRequest(`${ORIGIN}${path}`, { method: "POST", body: OWNER, headers: { origin: ORIGIN, "content-type": "application/x-www-form-urlencoded", cookie: `${HERE.renew}=${"0123456789abcdef".repeat(2)}.renew-token; ${HERE.kept}=${"0123456789abcdef".repeat(2)}` } });

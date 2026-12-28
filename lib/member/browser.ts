@@ -6,6 +6,7 @@ import { HOUSEHOLD_LOCK, withHouseholdLock } from "../household/lock";
 import { belongsToAccount, sealBackup } from "../household/backup";
 import { answersToBackUp, restoreTemporaryAnswers, storedAnswers } from "../first-phone/browser";
 import { STORAGE_KEY } from "../first-phone/choices";
+import { KEEP_ANSWERS } from "../first-phone/keep-switch";
 import { PROGRESS_KEY, todayLocal } from "../first-phone/progress";
 import type { Saving } from "./saving";
 import type { MemberSchema } from "./types";
@@ -139,7 +140,9 @@ export function restoreBackup(backup: MemberBackup, schema: MemberSchema, { clea
   const keep = !clear && stored.state === "kept";
   replaceEntries([
     ...memberEntries(parsed.member),
-    ...(keep ? [] : [[STORAGE_KEY, null] as const, [PROGRESS_KEY, clear ? null : JSON.stringify(parsed.progress)] as const]),
+    // While answers can't be kept, an earlier record is never shown, so only Clear everything removes it.
+    ...(clear || (KEEP_ANSWERS && !keep) ? [[STORAGE_KEY, null] as const] : []),
+    ...(keep ? [] : [[PROGRESS_KEY, clear ? null : JSON.stringify(parsed.progress)] as const]),
   ], clear || stored.state === "none" ? [] : [[STORAGE_KEY, stored.raw]]);
   // The saved record is already as it should be, so this only sets what this tab shows.
   restoreTemporaryAnswers(keep ? null : parsed.choices, { keepStored: true });

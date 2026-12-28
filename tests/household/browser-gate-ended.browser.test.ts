@@ -233,6 +233,16 @@ describe.skipIf(!existsSync(chrome))("a saved plan when the sign-in is over", ()
     expect(await page.evaluate(() => document.querySelector<HTMLElement>("[data-kw-adult]")?.dataset.kwAdult)).toBe("b");
   });
 
+  it("says when whose sign-out it is was only guessed from the choices saved here", async () => {
+    const page = await saved();
+    failing = true;
+    await page.reload();
+    await page.getByRole("heading", { name: "Saved choices are unavailable" }).waitFor();
+    const [sent] = await Promise.all([page.waitForRequest((request) => request.method() === "POST"),
+      page.getByRole("button", { name: "Sign out and clear saved choices" }).click()]);
+    expect(Object.fromEntries(new URLSearchParams(sent.postData()!))).toMatchObject({ owner: "a", guess: "1" });
+  });
+
   it("holds back a refreshed page, and keeps what is typed, until the server names the same adult again (Q12 J01-1)", async () => {
     made = "a";
     const page = await saved();
