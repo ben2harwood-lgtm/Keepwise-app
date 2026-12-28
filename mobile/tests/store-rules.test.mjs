@@ -312,11 +312,16 @@ test("iOS CI runs AppTests signed to run locally with the StoreKit testing entit
   assert.doesNotMatch(read("ios/App/App.xcodeproj/project.pbxproj"), /StoreKitTesting\.entitlements/);
 });
 
-test("Q02: hardware keyboard typing in the page counts for the idle re-lock, throttled, main frame only", async () => {
+test("Q02: hardware keyboard typing counts for the idle re-lock: own content world, trusted events only, throttled", async () => {
   const bridge = read("ios/App/App/KeepWiseBridge.swift");
   assert.match(bridge, /KeyActivity\.install\(on: webView\?\.configuration\.userContentController\) \{ \[weak self\] in self\?\.rules\.touched\(\) \}/);
-  assert.match(bridge, /guard message\.name == Self\.name, message\.frameInfo\.isMainFrame else \{ return \}\s*onKey\(\)/);
-  assert.match(bridge, /WKUserScript\(source: script, injectionTime: \.atDocumentStart, forMainFrameOnly: true\)/);
+  assert.match(bridge, /guard message\.name == Self\.name, message\.world == Self\.world, message\.frameInfo\.isMainFrame else \{ return \}\s*onKey\(\)/);
+  // The script and its handler exist only in KeyActivity's own world, never in the page's.
+  assert.match(bridge, /static let world = WKContentWorld\.world\(name: "kwKeyActivity"\)/);
+  assert.match(bridge, /controller\.add\(KeyActivity\(onKey: onKey\), contentWorld: world, name: name\)/);
+  assert.match(bridge, /WKUserScript\(source: script, injectionTime: \.atDocumentStart, forMainFrameOnly: true, in: world\)/);
+  const keyActivity = bridge.slice(bridge.indexOf("final class KeyActivity"), bridge.indexOf("/// A shared picture waiting"));
+  assert.doesNotMatch(keyActivity, /controller\.add\(KeyActivity\(onKey: onKey\), name:/);
   assert.match(bridge, /override func pressesBegan\(_ presses: Set<UIPress>, with event: UIPressesEvent\) \{\s*onTouch\(\)/);
   // The injected script itself: a capturing keydown listener, once per page, at most one message every 5 seconds.
   const script = bridge.match(/static let script = """\n([\s\S]*?)\n    """/)[1];
@@ -333,15 +338,18 @@ test("Q02: hardware keyboard typing in the page counts for the idle re-lock, thr
   runInNewContext(script, context);
   runInNewContext(script, context); // A second injection adds nothing.
   assert.equal(capture, true);
-  listener(); listener();
+  const typed = { isTrusted: true };
+  for (const fake of [undefined, {}, { isTrusted: false }, { isTrusted: "true" }]) listener(fake);
+  assert.equal(posted.length, 0, "events the page makes up never count");
+  listener(typed); listener(typed);
   assert.equal(posted.length, 1);
-  now += 4_999; listener();
+  now += 4_999; listener(typed);
   assert.equal(posted.length, 1);
-  now += 1; listener();
+  now += 1; listener(typed);
   assert.equal(posted.length, 2);
-  delete context.window.webkit; // A page without the handler: never throws.
+  delete context.window.webkit; // No handler: never throws.
   now += 10_000;
-  assert.doesNotThrow(() => listener());
+  assert.doesNotThrow(() => listener(typed));
 });
 
 test("Android wipes every share payload from the Activity's Intent, checker on or off", () => {

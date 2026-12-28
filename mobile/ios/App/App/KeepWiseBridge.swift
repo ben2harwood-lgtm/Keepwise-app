@@ -436,17 +436,21 @@ final class TouchWatcher: UIGestureRecognizer, UIGestureRecognizerDelegate {
 }
 
 /// Q02: typing on an iPhone or iPad hardware keyboard counts as activity for the idle re-lock, like a touch. Keys
-/// typed into the page go to WebKit, not to UIKit, so a capturing keydown listener in the main frame tells the app,
-/// at most once every five seconds. Only main-frame messages count, and all a message can do is restart the
-/// five-minute idle count; it never unlocks anything.
+/// typed into the page go to WebKit, never to UIKit (TouchWatcher's pressesBegan does not fire while the page has
+/// focus, checked on the simulator), so a capturing keydown listener tells the app, at most once every five seconds.
+/// The listener and its message handler live only in their own content world: the page and anything it injects
+/// cannot see or call the handler, and only events the browser itself made (isTrusted) count. All a message can do
+/// is restart the five-minute idle count; it never unlocks anything. Main frame only.
 final class KeyActivity: NSObject, WKScriptMessageHandler {
     static let name = "kwKeyActivity"
+    static let world = WKContentWorld.world(name: "kwKeyActivity")
     static let script = """
     (function () {
       if (window.__kwKeyActivity) return;
       window.__kwKeyActivity = true;
       var last = 0;
-      document.addEventListener("keydown", function () {
+      document.addEventListener("keydown", function (event) {
+        if (!event || event.isTrusted !== true) return;
         var now = Date.now();
         if (now - last < 5000) return;
         last = now;
@@ -462,13 +466,13 @@ final class KeyActivity: NSObject, WKScriptMessageHandler {
 
     static func install(on controller: WKUserContentController?, onKey: @escaping () -> Void) {
         guard let controller else { return }
-        controller.removeScriptMessageHandler(forName: name)
-        controller.add(KeyActivity(onKey: onKey), name: name)
-        controller.addUserScript(WKUserScript(source: script, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        controller.removeScriptMessageHandler(forName: name, contentWorld: world)
+        controller.add(KeyActivity(onKey: onKey), contentWorld: world, name: name)
+        controller.addUserScript(WKUserScript(source: script, injectionTime: .atDocumentStart, forMainFrameOnly: true, in: world))
     }
 
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
-        guard message.name == Self.name, message.frameInfo.isMainFrame else { return }
+        guard message.name == Self.name, message.world == Self.world, message.frameInfo.isMainFrame else { return }
         onKey()
     }
 }

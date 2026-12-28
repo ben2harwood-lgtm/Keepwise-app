@@ -282,26 +282,54 @@ final class HouseholdLockTests: XCTestCase {
         XCTAssertTrue(away.idle(now.advanced(by: .seconds(700))))
     }
 
-    /// Q02: typing on a hardware keyboard in the page counts as activity, at most once every five seconds.
+    /// Q02: hardware keyboard typing counts for the idle re-lock through KeyActivity, which lives in its own content
+    /// world. The page cannot reach its handler, and keydown events the page makes up (isTrusted false) never count,
+    /// so a page cannot keep the household unlocked. Typed keys (trusted) were checked on the simulator.
     @MainActor
-    func testHardwareKeyboardTypingInThePageCountsAsActivity() async throws {
+    func testThePageCannotFakeKeyboardActivity() async throws {
+        var lock = HouseholdLock()
+        let start = ContinuousClock.now
+        lock.unlock()
+        lock.touched(start)
         var keys = 0
         let webView = WKWebView(frame: CGRect(x: 0, y: 0, width: 320, height: 480))
-        KeyActivity.install(on: webView.configuration.userContentController) { keys += 1 }
+        KeyActivity.install(on: webView.configuration.userContentController) {
+            keys += 1
+            lock.touched(start.advanced(by: .seconds(200)))
+        }
         let loaded = expectation(description: "page loaded")
         let waiter = LoadWaiter { loaded.fulfill() }
         webView.navigationDelegate = waiter
         webView.loadHTMLString("<!doctype html><input id=f>", baseURL: URL(string: "https://keepwise.uk/"))
         await fulfillment(of: [loaded], timeout: 10)
-        let press = "document.getElementById('f').dispatchEvent(new KeyboardEvent('keydown', {key: 'a', bubbles: true})); 1"
-        _ = try await webView.evaluateJavaScript(press)
+
+        // From the page world: the handler isn't there, posting to it does nothing, made-up key events are ignored.
+        let seen = try await webView.evaluateJavaScript(
+            "typeof (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.kwKeyActivity)")
+        XCTAssertEqual(seen as? String, "undefined")
+        _ = try await webView.evaluateJavaScript("""
+            try { window.webkit.messageHandlers.kwKeyActivity.postMessage(1); } catch (e) {}
+            document.getElementById('f').dispatchEvent(new KeyboardEvent('keydown', {key: 'a', bubbles: true}));
+            document.dispatchEvent(new KeyboardEvent('keydown', {key: 'b'}));
+            1
+            """)
+        // Made up in KeyActivity's own world too: still not trusted, still ignored.
+        _ = try await webView.evaluateJavaScript("document.dispatchEvent(new KeyboardEvent('keydown', {key: 'c'})); 1",
+                                                 in: nil, contentWorld: KeyActivity.world)
+        try await Task.sleep(nanoseconds: 700_000_000)
+        XCTAssertEqual(keys, 0, "nothing the page does counts as activity")
+        XCTAssertTrue(lock.idle(start.advanced(by: .seconds(300))), "the idle re-lock still happens on time")
+
+        // The handler is wired, but only in KeyActivity's world.
+        var relock = HouseholdLock()
+        relock.unlock()
+        relock.touched(start)
+        lock = relock
+        _ = try await webView.evaluateJavaScript("window.webkit.messageHandlers.kwKeyActivity.postMessage(1); 1",
+                                                 in: nil, contentWorld: KeyActivity.world)
         for _ in 0..<50 where keys == 0 { try await Task.sleep(nanoseconds: 100_000_000) }
-        XCTAssertEqual(keys, 1, "a key typed in the page restarts the idle count")
-        _ = try await webView.evaluateJavaScript(press)
-        try await Task.sleep(nanoseconds: 500_000_000)
-        XCTAssertEqual(keys, 1, "at most one message every five seconds")
-        // The page cannot pretend to be a touch any other way: only this one handler, only from the main frame.
-        XCTAssertTrue(KeyActivity.script.contains("addEventListener(\"keydown\""))
+        XCTAssertEqual(keys, 1)
+        XCTAssertFalse(lock.idle(start.advanced(by: .seconds(300))), "a counted key restarts the five minutes")
         withExtendedLifetime(waiter) {}
     }
 
