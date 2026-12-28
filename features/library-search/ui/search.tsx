@@ -12,6 +12,8 @@ const labels: Record<SearchKind, string> = { guide: "Guide", lesson: "Lesson", t
 export const SEARCH_WORDS = {
   none: "No results. Try an app name or a shorter phrase.",
   local: "Search stays in this browser tab.",
+  /** With typing-privacy open (Astra R59 J01-4, CLM-422-469), in place of local: the browser or keyboard may process what is typed. */
+  private: "Search the library without entering names or private details. Your browser or keyboard may process what you type. Clear your search when you finish.",
   shown: " shown",
   results: "Search results",
   /**
@@ -27,7 +29,7 @@ export const SEARCH_WORDS = {
  * words keep the count: a short search may be a misspelt worry (eighth review recheck, 25 Dec).
  */
 export function searchStatus(typed: boolean, shown: number, matched: boolean, query = ""): string {
-  if (!typed) return SEARCH_WORDS.local;
+  if (!typed) return approved("typing-privacy") ? SEARCH_WORDS.private : SEARCH_WORDS.local;
   if (!matched && approved("search") && (query.match(/[\p{L}\p{N}]+/gu)?.length ?? 0) > 2) return SEARCH_WORDS.nothing;
   return shown ? `${shown}${SEARCH_WORDS.shown}` : SEARCH_WORDS.none;
 }

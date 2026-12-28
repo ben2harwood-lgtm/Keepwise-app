@@ -5,6 +5,10 @@ import { validDay } from "../../../contracts/primitives";
 import { downloadCalendarReminder } from "../download";
 import type { CalendarReminderKind } from "../logic";
 import { fileMessage } from "../../../lib/files/output";
+import { approved } from "../../../lib/household/copy";
+
+/** With calendar-words open, the shared result line says downloads may sync and calendars may be shared (Astra R59 J01-6, CLM-422-307). */
+export const CALENDAR_DONE = "Calendar file prepared. Your downloads may sync to other devices. Check who can see your calendar before opening or importing the file to add the date.";
 
 /**
  * KW134: any saved review or recheck date can become a calendar file. Shown only for a saved, valid date.
@@ -27,7 +31,7 @@ export function CalendarReminderButton({ date, kind = "review", context, classNa
       const failed = words ? words.failed(date) : "Could not prepare the calendar file in this browser.";
       try {
         setMessage(fileMessage(await downloadCalendarReminder(date, kind),
-          words ? words.done : "Calendar file prepared. Open it in your calendar app to add the date. Nothing was sent anywhere.", failed));
+          words ? words.done : approved("calendar-words") ? CALENDAR_DONE : "Calendar file prepared. Open it in your calendar app to add the date. Nothing was sent anywhere.", failed));
       } catch {
         setMessage(failed);
       }

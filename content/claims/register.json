@@ -30030,7 +30030,7 @@
     },
     {
       "id": "CLM-422-306",
-      "wording": "The event is called ‘Household recheck’ or ‘Household review’. Anyone who can see your calendar may see the event and date.",
+      "wording": "The event title is ‘Household recheck’ or ‘Household review’. The calendar file also contains the date and technical calendar details.",
       "sources": [
         "components/household/LearnRow.tsx"
       ],
@@ -30038,7 +30038,7 @@
         "/library"
       ],
       "kind": "privacy",
-      "evidence": "components/household/LearnRow.tsx (CALENDAR_WORDS.note), before any calendar download in What's due this week. features/calendar-reminders/logic.ts writes only SUMMARY (Household recheck or Household review) and the date. Astra B01 J01-12 (26 Dec), Astra's words. Group calendar-words, which w3-due needs; closed, as before. tests/household/astra-26-dec.test.tsx.",
+      "evidence": "components/household/LearnRow.tsx (CALENDAR_WORDS.note), before any calendar download in What's due this week. features/calendar-reminders/logic.ts writes only SUMMARY (Household recheck or Household review) and the date. Astra B01 J01-12 (26 Dec); reworded to Astra R59 J01-5's words (28 Dec). Group calendar-words, which w3-due needs; closed, as before. tests/household/astra-26-dec.test.tsx.",
       "scope": "Member dashboard calendar buttons (/library). Adult-held; local plan dates only.",
       "owner": "KW-352/calendar-words",
       "status": "pending-ben",
@@ -30046,15 +30046,17 @@
     },
     {
       "id": "CLM-422-307",
-      "wording": "Your calendar file is ready. Open it in your calendar app and choose where to save the date.",
+      "wording": "Calendar file prepared. Your downloads may sync to other devices. Check who can see your calendar before opening or importing the file to add the date.",
       "sources": [
-        "components/household/LearnRow.tsx"
+        "components/household/LearnRow.tsx",
+        "features/calendar-reminders/ui/button.tsx"
       ],
       "surfaces": [
-        "/library"
+        "/library",
+        "/library/household"
       ],
       "kind": "boundary",
-      "evidence": "components/household/LearnRow.tsx (CALENDAR_WORDS.done), passed to features/calendar-reminders/ui/button.tsx, shown only when lib/files/output fileDone. Astra B01 J01-12 (26 Dec), Astra's words, in place of \"Nothing was sent anywhere\". Group calendar-words; closed, as before. tests/household/astra-26-dec.test.tsx.",
+      "evidence": "components/household/LearnRow.tsx (CALENDAR_WORDS.done), passed to features/calendar-reminders/ui/button.tsx, shown only when lib/files/output fileDone. Astra B01 J01-12 (26 Dec); reworded to Astra R59 J01-6's words (28 Dec), also as the shared default CALENDAR_DONE in button.tsx and household-home when the group is open. Group calendar-words; closed, as before. tests/household/astra-26-dec.test.tsx.",
       "scope": "Member dashboard calendar buttons (/library). Adult-held; local plan dates only.",
       "owner": "KW-352/calendar-words",
       "status": "pending-ben",
@@ -51015,6 +51017,55 @@
       "owner": "Team 6 Free tools",
       "status": "pending-ben",
       "withdrawWhen": "codeWordFixesHeld() is set to false, or Ben or Astra's recheck changes the line."
+    },
+    {
+      "id": "CLM-422-467",
+      "wording": "Clear the KeepWise choices saved in this browser",
+      "sources": [
+        "components/MemberHousehold.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "components/MemberHousehold.tsx CLEAR_SCOPE.title: the Clear fold title and button, and the dialog heading with a question mark. Astra R58 J01-2 (28 Dec, blocker), Astra's words. Group clear-scope; closed, the old title shows.",
+      "scope": "Member pages. Adult-held; local only.",
+      "owner": "KW-352/clear-scope",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-468",
+      "wording": "This does not clear your browsing history or delete downloaded copies of your plan.",
+      "sources": [
+        "components/MemberHousehold.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "components/MemberHousehold.tsx CLEAR_SCOPE.not: in the Clear fold and the Clear dialog. Astra R58 J01-2 (28 Dec, blocker), Astra's words. Group clear-scope.",
+      "scope": "Member pages. Adult-held; local only.",
+      "owner": "KW-352/clear-scope",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-469",
+      "wording": "Search the library without entering names or private details. Your browser or keyboard may process what you type. Clear your search when you finish.",
+      "sources": [
+        "features/library-search/ui/search.tsx"
+      ],
+      "surfaces": [
+        "/library/x/library-search",
+        "/library"
+      ],
+      "kind": "privacy",
+      "evidence": "features/library-search/ui/search.tsx SEARCH_WORDS.private: the search status line before anything is typed, also in the dashboard Find row. Astra R59 J01-4 (28 Dec), Astra's words. Group typing-privacy; closed, CLM-6052 shows.",
+      "scope": "Member pages. Adult-held; local only.",
+      "owner": "KW-352/typing-privacy",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
       "id": "CLM-413-005",

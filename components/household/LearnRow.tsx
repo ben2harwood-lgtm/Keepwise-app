@@ -21,8 +21,8 @@ const longDay = (day: string) => new Date(day + "T12:00:00Z").toLocaleDateString
  * calendar-words, which w3-due needs). The file holds the event's name and date only (features/calendar-reminders/logic.ts).
  */
 export const CALENDAR_WORDS = {
-  note: "The event is called ‘Household recheck’ or ‘Household review’. Anyone who can see your calendar may see the event and date.",
-  done: "Your calendar file is ready. Open it in your calendar app and choose where to save the date.",
+  note: "The event title is ‘Household recheck’ or ‘Household review’. The calendar file also contains the date and technical calendar details.",
+  done: "Calendar file prepared. Your downloads may sync to other devices. Check who can see your calendar before opening or importing the file to add the date.",
   failed: (date: string) => `We couldn’t make the calendar file. You can add ${longDay(date)} to your calendar yourself.`,
 } as const;
 import styles from "./learn.module.css";
