@@ -1,6 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { AccessUser } from "../../access";
-import { isReviewerAddress, isReviewerEmail, reviewerAddress } from "../../auth/reviewer";
+import { anyReviewerAddress, isReviewerAddress, isReviewPurchaser } from "../../auth/reviewer";
 import { currentSubscription, nameAccount, readNotice, readPayment, type AppleStore, type AppleWorld } from "./store";
 
 /**
@@ -23,17 +23,18 @@ export async function recordSubscription(db: SupabaseClient, store: AppleStore, 
   // Apple signed the message but its own list doesn't have it yet, so ask again later.
   if (!now) throw new UnknownToApple();
   const { payment } = now;
-  // Test purchases cost nothing. On the live site they count for the app reviewer's account and nobody else.
+  // Test purchases cost nothing. On the live site they count only for the reviewer accounts that may buy ("never had" and
+  // "expired", lib/auth/reviewer.ts), and nobody else.
   const test = where === "Sandbox" && store.world === "Production";
-  // And a real payment never counts for that account, so a review can't become a sale.
-  if ((test || (where === "Production" && reviewerAddress())) && !known) {
+  // And a real payment never counts for any reviewer address, so a review can't become a sale.
+  if ((test || (where === "Production" && anyReviewerAddress())) && !known) {
     let email = claim && (payment.token ?? claim.adult.id) === claim.adult.id ? claim.adult.email : null;
     if (!email && payment.token) {
       const { data, error } = await db.from("users").select("id,email").eq("id", payment.token).maybeSingle();
       if (error) throw fault();
       email = (data?.id === payment.token ? data.email as string | null : null) ?? null;
     }
-    if (test ? !isReviewerEmail(email) : isReviewerAddress(email)) return { outcome: "not_allowed" };
+    if (test ? !isReviewPurchaser(email) : isReviewerAddress(email)) return { outcome: "not_allowed" };
   }
   const { data, error } = await db.rpc("kwa_apply", { e: { original, environment: where, own_only: test, plan: payment.plan, status: now.status,
     auto_renew: now.auto_renew, grace_until: now.grace_until, signed_at: now.signed_at, token: payment.token, transactions: [payment],

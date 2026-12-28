@@ -4,7 +4,7 @@ import { accountMark } from "../../../../../lib/billing/apple/account-mark";
 import { appleStore, fromTestShop } from "../../../../../lib/billing/apple/store";
 import { APPLE_PRODUCT_IDS, accountToken, isIosStoreApp } from "../../../../../lib/apple-iap/config";
 import { appleSalesOpen, reviewPurchaseOn } from "../../../../../lib/apple-iap/review";
-import { isReviewerAddress, isReviewerEmail } from "../../../../../lib/auth/reviewer";
+import { isReviewerAddress, isReviewPurchaser } from "../../../../../lib/auth/reviewer";
 import { getDb } from "../../../../../lib/db";
 import { syncLive } from "../../../../../lib/sync/switch";
 import { readAppPost } from "../../../../../lib/billing/apple/app-post";
@@ -18,13 +18,14 @@ const answer = (body: object, status = 200) => Response.json(body, { status, hea
 /** Word for word what middleware.ts answers while sales are closed. */
 const closed = () => new Response("Not found", { status: 404, headers: { "content-type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
 
-/** While sales are closed: only Apple's reviewer, signed in, in Apple's own test shop (lib/apple-iap/review.ts). */
+/** While sales are closed: only Apple's reviewer on the "never had" or "expired" account, signed in, in Apple's own test shop
+ * (lib/apple-iap/review.ts). */
 async function reviewing(request: Request): Promise<boolean> {
   const store = appleStore();
   if (!reviewPurchaseOn() || !store || !sameOriginPost(request)) return false;
   try {
     const session = await getAdultSession();
-    if (session.status !== "authenticated" || !isReviewerEmail(session.user.email)) return false;
+    if (session.status !== "authenticated" || !isReviewPurchaser(session.user.email)) return false;
     return await fromTestShop(store, (await readAppPost(request.clone()))?.appTransaction);
   } catch { return false; }
 }
@@ -46,7 +47,7 @@ export async function POST(request: Request): Promise<Response> {
     if (session.status === "unavailable") return answer({ reason: "unavailable" }, 503);
     const token = session.status === "authenticated" ? accountToken(session.user.id) : null;
     if (session.status !== "authenticated" || !token) return answer({ reason: "sign_in" }, 401);
-    // The reviewer's account never starts a real purchase, whether or not sales are open.
+    // No reviewer account ever starts a real purchase, whether or not sales are open or review sign-in is on.
     if (isReviewerAddress(session.user.email) && !(await fromTestShop(store!, body.appTransaction))) return closed();
     const { data, error } = await db.rpc("kwa_start", { adult: session.user.id, product: body.productId, sharing: syncLive() });
     if (error || (data !== null && !REASONS.has(data))) return answer({ reason: "unavailable" }, 503);
