@@ -1,4 +1,4 @@
-import { help } from "./hints";
+import { because, help } from "./hints";
 import { ACCOUNT_STEPS, ACCOUNT_YOUNG, DATA_SENT, LOGIN_REPAIR } from "./recovery";
 import { hmm, no, ok, type Route, type Step } from "./types";
 
@@ -117,7 +117,7 @@ export const EXEMPLAR_STEPS: Readonly<Record<number, Partial<Record<Route["id"],
     }],
     "hard-cases": [{
       kind: "choice", ...help.rules, title: "Spelling and grammar",
-      lead: "On a fictional practice course your teacher and adult agreed a tool for your age and this task. You used it for spelling and grammar on a made-up paragraph. The course requires a declaration. What goes on the cover sheet?",
+      lead: "On a fictional practice course your teacher and adult agreed a tool for your age and this task. You used it for spelling and grammar on a made-up paragraph. You checked each suggestion and chose which corrections to make. The course requires a declaration. What goes on the cover sheet?",
       options: [
         ok("I used [tool] on [date] to check spelling and grammar. I checked each suggestion and chose which corrections to make.", "Both permitted uses are recorded.", ["The reader sees the help you used.", "Your own decisions are clear."]),
         hmm("I checked my own draft before handing it in.", "Which tool helped?", ["The reader sees only your part.", "Name both checks."]),
@@ -162,12 +162,12 @@ export const EXEMPLAR_STEPS: Readonly<Record<number, Partial<Record<Route["id"],
   },
   7: {
     together: [{
-      kind: "choice", ...help.trace, title: "Sports day",
+      kind: "choice", ...because(help.trace, "Tuesday’s notice is the latest one for Class 4."), title: "Sports day",
       lead: "Which notice will you use for your class, Class 4?",
       cards: [{from:"Class 4 calendar · Monday",text:"Sports day on Wednesday."},{from:"Class 4 update · Tuesday",text:"Sports day moved to Friday. Bring kit."},{from:"Class 5 update · Thursday",text:"School trip Friday."}],
       options: [
         ok("Use Tuesday’s Class 4 update", "This is the school’s latest update for our sports day. Pack the kit for Friday.", ["You spot the change.", "Your kit is ready."]),
-        hmm("Use Class 5’s Friday notice", "Which class has the trip?", ["You pack for a trip.", "Look for your own class."]),
+        hmm("Use Thursday’s Class 5 notice", "Which class has the trip?", ["You pack for a trip.", "Look for your own class."]),
         hmm("Stick with Monday’s calendar", "What changed on Tuesday?", ["You pack on Wednesday.", "Compare the two Class 4 notices."]),
       ],
       followUp: "Which two details helped? What if Tuesday’s notice was for Class 5?",

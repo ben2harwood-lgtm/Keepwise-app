@@ -18,19 +18,19 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-6054 approved for course 8-11, 12-14, 15-18, adults: It’s Uncle Sam, new phone. I’m stuck at the station and need £15 for a ticket. Don’t call, my battery’s nearly gone.
 - CLM-6055 approved for course 8-11, 12-14, 15-18, adults: Send £15 because it’s only a ticket
 - CLM-6059 approved for course 8-11, 12-14, 15-18, adults: Reply to ask which station he’s at
-- CLM-349-098 approved for course 8-11, 12-14, 15-18, adults: The tallest waterfall in our county is 90 metres. It’s in the county walking guide. Put it in the quiz?
+- CLM-349-508 approved for course 8-11, 12-14, 15-18, adults: The tallest waterfall in our county is 90 metres. It’s in the county walking guide. Put it in the quiz?
 - CLM-6064 approved for course 8-11, 12-14, 15-18, adults: Find the walking guide’s page first
 - CLM-6066 approved for course 8-11, 12-14, 15-18, adults: Ask the bot whether it’s sure
 - CLM-6068 approved for course 8-11, 12-14, 15-18, adults: Use 90 metres because it names a guide
 - CLM-6070 approved for course adults: New case: a quiz question, not a project. The bot names a guide. Good answer: find the page and use its words.
-- CLM-349-099 approved for course 8-11, 12-14, 15-18, adults: Everyone gets a free plant at Saturday’s swap! Proof: link to the swap rules.
+- CLM-349-509 approved for course 8-11, 12-14, 15-18, adults: Everyone gets a free plant at Saturday’s swap! Proof: link to the swap rules.
 - CLM-6073 approved for course 8-11, 12-14, 15-18, adults: Share it and add ‘check the link’
 - CLM-6075 approved for course 8-11, 12-14, 15-18, adults: Share it because there’s a link
 - CLM-6079 approved for course adults: New case: a plant swap post with a link as proof. Good answer: leave the link, find the rules yourself and look for the words.
-- CLM-349-129 approved for course adults: Answers for the adult · Seven days later
-- CLM-349-133 approved for course 8-11, 12-14, 15-18, adults: Your phone has had Uncle Sam’s number saved for years.
-- CLM-349-134 approved for course 8-11, 12-14, 15-18, adults: Check on Uncle Sam’s saved number
-- CLM-349-136 approved for course 8-11, 12-14, 15-18, adults: Find the swap rules yourself
+- CLM-349-539 approved for course adults: Answers for the adult · Seven days later
+- CLM-349-543 approved for course 8-11, 12-14, 15-18, adults: Your phone has had Uncle Sam’s number saved for years.
+- CLM-349-544 approved for course 8-11, 12-14, 15-18, adults: Check on Uncle Sam’s saved number
+- CLM-349-546 approved for course 8-11, 12-14, 15-18, adults: Find the swap rules yourself
 - CLM-6286 approved for course 8-11, 12-14, 15-18, adults: Print the seven-day question
 - CLM-2923 approved for course 8-11, 12-14, 15-18, adults: Listen for what changed, why it matters and what they would do next.
 - CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Session 1 of 10 · paper version
@@ -155,32 +155,29 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-004 approved for course 8-11, 12-14, 15-18, adults: A surprise
 - CLM-349-004 approved for course 8-11, 12-14, 15-18, adults: Grandma on a new phone (made up)
 - CLM-349-004 approved for course 8-11, 12-14, 15-18, adults: Session 3 · Seven days later · Plant swap post (made up)
-- CLM-349-031 approved for course adults: · Pat answers. “I’ve already paid for the shirts. I didn’t send that message.” A number you already had lets you check outside the new message. If that phone could be in someone else’s hands, check face to face or with another trusted person. Continue.
-- CLM-349-031 approved for course adults: Answers for the adult · Short practice round
-- CLM-349-031 approved for course adults: · You still have the code. How could you reach Pat? Someone who sees the code could spend the money on the card. Continue.
-- CLM-349-031 approved for course adults: · A voice might sound like Pat’s. What else would help? Try again.
-- CLM-349-031 approved for course adults: · You can’t tell who would answer that number. Which number did you have before today? Try again.
-- CLM-349-031 approved for course adults: · Asking can help. A teammate may know who else got the message, but not whether Pat sent it. Which number did you have before today? Try again.
-- CLM-349-031 approved for course adults: · This time Pat only asks which shirt you like. This time nobody is asking for money or private details. Continue.
-- CLM-349-031 approved for course adults: Answers for the adult: Together
-- CLM-349-031 approved for course adults: “Rewind” is never a telling-off: say “Let’s try that choice again.”
-- CLM-349-031 approved for course adults: Answers for the adult: Alongside
-- CLM-349-031 approved for course adults: Answers for the adult: Hard cases
-- CLM-349-031 approved for course adults: · Try the saved number. No answer, or someone else may have the phone? Ask another trusted person. Don’t pay while checking.
-- CLM-349-031 approved for course adults: · A reply goes back to the same sender. Which number do you already have for him?
-- CLM-349-031 approved for course adults: · You still have the code. How could you reach Pat? Continue.
-- CLM-349-031 approved for course adults: · Pat answers. “I’ve already paid for the shirts. I didn’t send that message.” Continue.
-- CLM-349-031 approved for course adults: · This time Pat only asks which shirt you like. Continue.
-- CLM-349-038 approved for course adults: · It may just say yes. Where could you see the guide’s own page?
-- CLM-349-038 approved for course adults: · Naming a guide isn’t the guide’s words. Can you find the page?
-- CLM-349-042 approved for course adults: · Mum can check on the number she already had before sending anything. If nobody answers, or someone else may have the phone, she can ask school or another trusted person. Don’t pay while you check. Continue.
-- CLM-349-042 approved for course adults: 1. Check first. Read the hall plan with an adult. Which stalls have sinks?
-- CLM-349-042 approved for course adults: 2. Go ahead. You planned this together. You can pick a shape.
-- CLM-349-042 approved for course adults: Answers for the adult · Try five mixed cases
-- CLM-349-042 approved for course adults: · The photo cuts off the other rows. We can say that every bean in the blue pot grew. Continue.
-- CLM-349-042 approved for course adults: · Look at the edge of the photo. Which pot can you read about? Try again.
-- CLM-349-042 approved for course adults: · The same person could say yes. Which number did Mum have yesterday? Try again.
-- CLM-349-042 approved for course adults: · Is Gran asking for a password or a time to meet? Try again.
-- CLM-349-042 approved for course adults: · Others would still hear a promise. Can you find the rules yourself first?
-- CLM-349-042 approved for course adults: · A link isn’t the words. What do the swap’s own rules say?
-- CLM-349-042 approved for course adults: · The rules say ‘one free plant for each plant you bring’. Tell people that, or nothing.
+- CLM-349-034 approved for course adults: · Pat answers. “I’ve already paid for the shirts. I didn’t send that message.” A number you already had lets you check outside the new message. If that phone could be in someone else’s hands, check face to face or with another trusted person. Continue.
+- CLM-349-034 approved for course adults: Answers for the adult · Short practice round
+- CLM-349-034 approved for course adults: · You still have the code. How could you reach Pat? Someone who sees the code could spend the money on the card. Continue.
+- CLM-349-034 approved for course adults: · A voice might sound like Pat’s. What else would help? Try again.
+- CLM-349-034 approved for course adults: · You can’t tell who would answer that number. Which number did you have before today? Try again.
+- CLM-349-034 approved for course adults: · Asking can help. A teammate may know who else got the message, but not whether Pat sent it. Which number did you have before today? Try again.
+- CLM-349-034 approved for course adults: · This time Pat only asks which shirt you like. This time nobody is asking for money or private details. Continue.
+- CLM-349-034 approved for course adults: Answers for the adult: Together
+- CLM-349-034 approved for course adults: “Rewind” is never a telling-off: say “Let’s try that choice again.”
+- CLM-349-034 approved for course adults: Answers for the adult: Alongside
+- CLM-349-034 approved for course adults: Answers for the adult: Hard cases
+- CLM-349-034 approved for course adults: · Try the saved number. No answer, or someone else may have the phone? Ask another trusted person. Don’t pay while checking.
+- CLM-349-034 approved for course adults: · A reply goes back to the same sender. Which number do you already have for him?
+- CLM-349-034 approved for course adults: · You still have the code. How could you reach Pat? Continue.
+- CLM-349-034 approved for course adults: · Pat answers. “I’ve already paid for the shirts. I didn’t send that message.” Continue.
+- CLM-349-034 approved for course adults: · This time Pat only asks which shirt you like. Continue.
+- CLM-349-041 approved for course adults: · It may just say yes. Where could you see the guide’s own page?
+- CLM-349-041 approved for course adults: · Naming a guide isn’t the guide’s words. Can you find the page?
+- CLM-349-045 approved for course adults: · Mum can check on the number she already had before sending anything. If nobody answers, or someone else may have the phone, she can ask school or another trusted person. Don’t pay while you check. Continue.
+- CLM-349-045 approved for course adults: Answers for the adult · Try five mixed cases
+- CLM-349-045 approved for course adults: · The photo cuts off the other rows. We can say that every bean in the blue pot grew. Continue.
+- CLM-349-045 approved for course adults: · Look at the edge of the photo. Which pot can you read about? Try again.
+- CLM-349-045 approved for course adults: · The same person could say yes. Which number did Mum have yesterday? Try again.
+- CLM-349-045 approved for course adults: · Others would still hear a promise. Can you find the rules yourself first?
+- CLM-349-045 approved for course adults: · A link isn’t the words. What do the swap’s own rules say?
+- CLM-349-045 approved for course adults: · The rules say ‘one free plant for each plant you bring’. Tell people that, or nothing.

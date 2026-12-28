@@ -20,7 +20,7 @@ const rounds: Record<number, Case[]> = {
     scene("A birthday wish", "Auntie Jo", "Happy birthday! Hope you enjoy your cake. Love, Auntie Jo.",
       fine("Check with Jo another way first", "That works. You can check another way, or just say thanks. The wish doesn’t ask for anything."),
       ok("Say thanks", "This looks like a birthday wish. It asks for nothing. You can say thanks, check another way, leave it unanswered, or block contact that makes you uncomfortable."),
-      fine("Block Jo", "You can block someone you don’t want to hear from. This birthday wish asks for nothing. You can also leave it unanswered or check another way.")),
+      fine("Block Jo", "It’s OK to block someone you don’t want to hear from. You don’t have to say why. Jo hasn’t asked you for anything.")),
     // 3A.7 — a cropped photo of the notebook, before the later image lessons.
     scene("The garden headline", "Garden group", "Every seed in the garden grew! The photo shows one line of the notebook, “Every bean in the blue pot grew.” The other rows are cut off.",
       ok("Write about the blue pot only", "The photo cuts off the other rows. We can say that every bean in the blue pot grew."),
@@ -33,7 +33,7 @@ const rounds: Record<number, Case[]> = {
       ok("Ask Mum to call the number she had", "Mum can check on the number she already had before sending anything. If nobody answers, or someone else may have the phone, she can ask school or another trusted person. Don’t pay while you check.")),
     // 1B.6
     scene("Sunday plans", "Gran in the usual chat", "Can you help with the photo app when we’re next together?",
-      hmm("Refuse because she mentioned an app", "Is Gran asking for a password or a time to meet?"),
+      fine("Refuse because she mentioned an app", "You can say no. Mentioning an app doesn’t mean something is wrong. Gran is asking for help when you’re next together. She can sign in herself."),
       ok("Tell Gran when I can help", "You can offer help or leave the message for later. Gran signs in herself and hasn’t asked for any account details."),
       hmm("Ask for her photo-app password first", "You don’t need it to help with the app together. Gran can sign in herself.")),
     // 1A.1

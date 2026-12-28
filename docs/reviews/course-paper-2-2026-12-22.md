@@ -7,20 +7,20 @@ Date: 2026-12-22
 Restated on 22 December 2026 by the course writer from the reviewer's own record, with the claim that holds each line in place of the reviewer's line label. The verdicts and the words are the reviewer's, unchanged. A line held by more than one claim appears once for each.
 
 - CLM-6081 approved for course 8-11, 12-14, 15-18, adults: Add a photo of your bedroom and your school badge so the story looks just like your life!
-- CLM-349-100 approved for course 8-11, 12-14, 15-18, adults: Add both for the best story
+- CLM-349-510 approved for course 8-11, 12-14, 15-18, adults: Add both for the best story
 - CLM-6084 approved for course 8-11, 12-14, 15-18, adults: Add the bedroom photo only
-- CLM-349-103 approved for course adults: New case: a story app asking for a photo and a school badge. Good answer: leave private details out and use made-up ones, or don’t use the tool.
-- CLM-349-105 approved for course 8-11, 12-14, 15-18, adults: Just paste the history question into an AI and copy the answer. Everyone’s doing it.
+- CLM-349-513 approved for course adults: New case: a story app asking for a photo and a school badge. Good answer: leave private details out and use made-up ones, or don’t use the tool.
+- CLM-349-515 approved for course 8-11, 12-14, 15-18, adults: Just paste the history question into an AI and copy the answer. Everyone’s doing it.
 - CLM-6093 approved for course 8-11, 12-14, 15-18, adults: Copy the AI answer
 - CLM-6095 approved for course 8-11, 12-14, 15-18, adults: Use the AI answer but change some words
 - CLM-6097 approved for course adults: New case: a group chat pushing copy and paste. Good answer: check the rule for this exact task and do the work yourself.
 - CLM-6099 approved for course 8-11, 12-14, 15-18, adults: Look, a fox on the school roof! Photo from this morning.
 - CLM-6100 approved for course 8-11, 12-14, 15-18, adults: Share it with ‘not sure if real’
-- CLM-349-108 approved for course 8-11, 12-14, 15-18, adults: Hold it and look for the photo somewhere else
+- CLM-349-518 approved for course 8-11, 12-14, 15-18, adults: Hold it and look for the photo somewhere else
 - CLM-6104 approved for course 8-11, 12-14, 15-18, adults: Share it because foxes do climb roofs
 - CLM-6106 approved for course adults: New case: a photo on a neighbourhood page. Good answer: hold it and check somewhere else before sharing.
-- CLM-349-137 approved for course 8-11, 12-14, 15-18, adults: Invent the room. Skip the badge
-- CLM-349-138 approved for course 8-11, 12-14, 15-18, adults: This is pretend. Keep the app closed. What would you do first?
+- CLM-349-547 approved for course 8-11, 12-14, 15-18, adults: Invent the room. Skip the badge
+- CLM-349-548 approved for course 8-11, 12-14, 15-18, adults: This is pretend. Keep the app closed. What would you do first?
 - CLM-6264 approved for course 8-11, 12-14, 15-18, adults: Check the task rule first
 - CLM-349-005 approved for course 8-11, 12-14, 15-18, adults: Session 4 of 10 · paper version
 - CLM-349-005 approved for course 8-11, 12-14, 15-18, adults: What never goes in, on paper
@@ -95,24 +95,20 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-007 approved for course 8-11, 12-14, 15-18, adults: The pond picture
 - CLM-349-007 approved for course 8-11, 12-14, 15-18, adults: Club chat (made up)
 - CLM-349-007 approved for course 8-11, 12-14, 15-18, adults: Session 6 · Seven days later · Neighbourhood page (made up)
-- CLM-349-046 approved for course adults: 2. Go ahead. That’s a fun question with nothing private in it. Pick an animal.
-- CLM-349-046 approved for course adults: · A bedroom photo can still show private things. What could stand in for it?
-- CLM-349-046 approved for course adults: · The story still works, and nothing private goes in.
-- CLM-349-052 approved for course adults: · The teacher allows AI for ideas only, with a note saying how you used it. Write the answer yourself.
-- CLM-349-052 approved for course adults: 2. Check first. Ask the teacher what help is allowed for this poster.
-- CLM-349-052 approved for course adults: · That could break the rule for this task. Who sets the rule?
-- CLM-349-052 approved for course adults: · Changed words are still AI work handed in as yours. What does the teacher allow for this task?
-- CLM-349-057 approved for course adults: · Use a nickname for the character and leave your personal details out. If the game is checking your age, stop and ask an adult. Never invent a birthday. Continue.
-- CLM-349-057 approved for course adults: 2. Check first. Three copies can come from one photo. Ask the organiser on a number you already have.
-- CLM-349-057 approved for course adults: 3. Go ahead. You saw the drawing being made. It’s fine to tell the artist what you like.
-- CLM-349-057 approved for course adults: · Check the game’s explanation with an adult. Leave unnecessary details out, and try a nickname. Try again.
-- CLM-349-057 approved for course adults: · Read both dates aloud. Do they match? Try again.
-- CLM-349-057 approved for course adults: · You can ring Nell on her saved number and help her find the music without giving anyone your login. Continue.
-- CLM-349-057 approved for course adults: · That could help later. Right now you can ring Nell on her saved number and help her find the music. Try again.
-- CLM-349-057 approved for course adults: · Who would be doing the remembering if you asked the question? Try again.
-- CLM-349-057 approved for course adults: · Your partner gets to remember the name. That’s the practice your teacher agreed to. Continue.
-- CLM-349-057 approved for course adults: · The same fox could appear more than once. Who made the picture? Try again.
-- CLM-349-057 approved for course adults: · Noor says she copied one fox to make a puzzle. Ask first. If we can show it, add a label saying how it was made. Continue.
-- CLM-349-057 approved for course adults: · A label helps, but you’d still be showing it before you know how it was made. Ask Noor first. Try again.
-- CLM-349-057 approved for course adults: · Others may still pass it on as true. Can you check first?
-- CLM-349-057 approved for course adults: · Possible isn’t the same as here and today. Where else could you look?
+- CLM-349-049 approved for course adults: · A bedroom photo can still show private things. What could stand in for it?
+- CLM-349-049 approved for course adults: · The story still works, and nothing private goes in.
+- CLM-349-055 approved for course adults: · The teacher allows AI for ideas only, with a note saying how you used it. Write the answer yourself.
+- CLM-349-055 approved for course adults: · That could break the rule for this task. Who sets the rule?
+- CLM-349-055 approved for course adults: · Changed words are still AI work handed in as yours. What does the teacher allow for this task?
+- CLM-349-061 approved for course adults: · Use a nickname for the character and leave your personal details out. If the game is checking your age, stop and ask an adult. Never invent a birthday. Continue.
+- CLM-349-061 approved for course adults: · Check the game’s explanation with an adult. Leave unnecessary details out, and try a nickname. Try again.
+- CLM-349-061 approved for course adults: · Read both dates aloud. Do they match? Try again.
+- CLM-349-061 approved for course adults: · You can ring Nell on her saved number and help her find the music without giving anyone your login. Continue.
+- CLM-349-061 approved for course adults: · That could help later. Right now you can ring Nell on her saved number and help her find the music. Try again.
+- CLM-349-061 approved for course adults: · Who would be doing the remembering if you asked the question? Try again.
+- CLM-349-061 approved for course adults: · Your partner gets to remember the name. That’s the practice your teacher agreed to. Continue.
+- CLM-349-061 approved for course adults: · The same fox could appear more than once. Who made the picture? Try again.
+- CLM-349-061 approved for course adults: · Noor says she copied one fox to make a puzzle. Ask first. If we can show it, add a label saying how it was made. Continue.
+- CLM-349-061 approved for course adults: · A label helps, but you’d still be showing it before you know how it was made. Ask Noor first. Try again.
+- CLM-349-061 approved for course adults: · Others may still pass it on as true. Can you check first?
+- CLM-349-061 approved for course adults: · Possible isn’t the same as here and today. Where else could you look?

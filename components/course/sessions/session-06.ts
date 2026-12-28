@@ -162,8 +162,8 @@ export const ROUTES: readonly Route[] = [
         options: [
           hmm("Put it up with the other photos", "People looking at the wall wouldn't know it's a made picture. How could they find out?",
             ["Someone might think the class met a dragon.", "Add a note about how you made it."]),
-          hmm("Keep it off the wall for good", "Made pictures can be fun and honest if we say what they are.",
-            ["The class's work stays hidden.", "Try it again with a sticker."]),
+          fine("Keep it off the wall for good", "Made pictures can be fun and honest if we say what they are.",
+            ["The class's work stays hidden.", "It’s fine to leave it off the wall. If we have permission and choose to show it, we can add a sticker saying ‘Made with AI’."]),
           ok(STICKER, "Yes. It's made, and we say so. Ask first. If we can show it, add a label saying how we made it.",
             ["Visitors notice the sticker.", "You can tell them how the class made the dragon."]),
         ],

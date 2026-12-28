@@ -31,8 +31,7 @@ export const madeUpLabel = (from: string) => (/\((?:made up|real\b)[^)]*\)/.test
 
 export const SORT_ACTIONS = ["Go ahead", "Check first", "Don’t reply. Get help."] as const;
 export type SortMessage = { text: string; action: typeof SORT_ACTIONS[number]; why: string;
-  /** Other answers that are also fine (Astra CO37: asking for help is never wrong). */
-  also?: readonly (typeof SORT_ACTIONS[number])[] };
+ };
 
 export type Step =
   | { kind: "phrase"; title: string; /** The whole made-up message, shown before its parts. */ whole: string; lead: string; options: Option[] }

@@ -20,22 +20,22 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-004 approved for course 8-11, 12-14, 15-18, adults: Leave the claim off the signs. Tell an adult you trust. If they can’t help, tell another. You can explain what happened without showing the screen.
 - CLM-349-008 approved for course 8-11, 12-14, 15-18, adults: Write or say: "If I've shared ordinary news and then find it was wrong, then I ..." You can pass or ask for an example.
 - CLM-349-011 approved for course 8-11, 12-14, 15-18, adults: If a message asks me to pay, tap a link or give a code, then I don’t reply or tap. I check separately: a number I already had, or another trusted person. Don’t pay while I check. A code stays private, even if the check says yes.
-- CLM-349-034 approved for course 12-14, adults: That works. The office hasn’t heard from Mum. A teacher you trust can help you check without telling the caller anything.
-- CLM-349-037 approved for course 15-18, adults: Adult, ask one question: "Who would you call first if money had already moved?" Answer: the bank, straight away, on the number on the card or statement. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.
-- CLM-349-049 approved for course 12-14, adults: The teacher's name and your age could help identify who is involved. A worry about a teacher is for a person you trust, not a chatbot.
-- CLM-349-049 approved for course 12-14, adults: That's still more than an avatar needs. A new made-up name does the job.
-- CLM-349-051 approved for course 15-18, adults: Her role could help identify her.
-- CLM-349-053 approved for course 8-11, adults: You could check your answer afterwards.
-- CLM-349-054 approved for course 8-11, 12-14, adults: Those words name the help. Before using it for real, check with a grown-up you trust that it’s right for your age. Do the thinking yourself.
-- CLM-349-064 approved for course 8-11, adults: They may only know when they saw it. Let’s check the date together using the clues.
-- CLM-349-068 approved for course 15-18, adults: Write or say: "If I've shared ordinary news and then find it was wrong, then I ..."
-- CLM-349-070 approved for course 8-11, adults: “Wait a few days and see what happens.”
-- CLM-349-070 approved for course 8-11, adults: I don't tap, and codes stay private. I tell a grown-up I trust, and we check in the real app.
-- CLM-349-083 approved for course 8-11, adults: Closing the game is fine. Tell a grown-up you trust. They can help you check with Ravi's family. How could they reach them?
-- CLM-349-083 approved for course 8-11, adults: “Skip practice, because the day has changed this week.”
-- CLM-349-083 approved for course 8-11, adults: That works. You can draw on paper. If the photo already went in, tell your teacher or another grown-up you trust now. Ask them to help remove it.
-- CLM-349-088 approved for course 12-14, adults: Stay with staff and your group. Only go when staff confirm the change. If nobody answers, stay with staff. If you feel uncomfortable, tell another adult. You don’t have to go alone.
-- CLM-349-088 approved for course 12-14, adults: Don't pay. Ring her, or ask an adult I trust
-- CLM-349-088 approved for course 12-14, adults: You checked without using the link, and no money moved. If someone else might have her phone, ask another relative you trust.
-- CLM-349-088 approved for course 12-14, adults: Stay with staff and your group. Only leave when staff confirm the change. If nobody answers, stay with staff. If you feel uncomfortable, tell another adult.
-- CLM-349-088 approved for course 12-14, adults: don’t reply or tap. I check separately: a number I already had, or another trusted person. Don’t pay while I check. A code stays private, even if the check says yes.
+- CLM-349-037 approved for course 12-14, adults: That works. The office hasn’t heard from Mum. A teacher you trust can help you check without telling the caller anything.
+- CLM-349-040 approved for course 15-18, adults: Adult, ask one question: "Who would you call first if money had already moved?" Answer: the bank, straight away, on the number on the card or statement. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.
+- CLM-349-052 approved for course 12-14, adults: The teacher's name and your age could help identify who is involved. A worry about a teacher is for a person you trust, not a chatbot.
+- CLM-349-052 approved for course 12-14, adults: That's still more than an avatar needs. A new made-up name does the job.
+- CLM-349-054 approved for course 15-18, adults: Her role could help identify her.
+- CLM-349-056 approved for course 8-11, adults: You could check your answer afterwards.
+- CLM-349-057 approved for course 8-11, 12-14, adults: Those words name the help. Before using it for real, check with a grown-up you trust that it’s right for your age. Do the thinking yourself.
+- CLM-349-067 approved for course 8-11, adults: They may only know when they saw it. Let’s check the date together using the clues.
+- CLM-349-071 approved for course 15-18, adults: Write or say: "If I've shared ordinary news and then find it was wrong, then I ..."
+- CLM-349-073 approved for course 8-11, adults: “Wait a few days and see what happens.”
+- CLM-349-073 approved for course 8-11, adults: I don't tap, and codes stay private. I tell a grown-up I trust, and we check in the real app.
+- CLM-349-086 approved for course 8-11, adults: Closing the game is fine. Tell a grown-up you trust. They can help you check with Ravi's family. How could they reach them?
+- CLM-349-086 approved for course 8-11, adults: “Skip practice, because the day has changed this week.”
+- CLM-349-086 approved for course 8-11, adults: That works. You can draw on paper. If the photo already went in, tell your teacher or another grown-up you trust now. Ask them to help remove it.
+- CLM-349-091 approved for course 12-14, adults: Stay with staff and your group. Only go when staff confirm the change. If nobody answers, stay with staff. If you feel uncomfortable, tell another adult. You don’t have to go alone.
+- CLM-349-091 approved for course 12-14, adults: Don't pay. Ring her, or ask an adult I trust
+- CLM-349-091 approved for course 12-14, adults: You checked without using the link, and no money moved. If someone else might have her phone, ask another relative you trust.
+- CLM-349-091 approved for course 12-14, adults: Stay with staff and your group. Only leave when staff confirm the change. If nobody answers, stay with staff. If you feel uncomfortable, tell another adult.
+- CLM-349-091 approved for course 12-14, adults: don’t reply or tap. I check separately: a number I already had, or another trusted person. Don’t pay while I check. A code stays private, even if the check says yes.

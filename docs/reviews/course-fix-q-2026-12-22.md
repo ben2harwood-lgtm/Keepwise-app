@@ -127,18 +127,18 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-3074 approved for course 8-11, 12-14, 15-18, adults: Pick an age route to start this session again at step 1. Your answers will clear.
 - CLM-3075 approved for course 8-11, 12-14, 15-18, adults: Any sessions you’ve marked finished will stay ticked.
 - CLM-6029 approved for course 8-11, 12-14, 15-18, adults: Hear this section
-- CLM-349-094 approved for course 8-11, 12-14, 15-18, adults: Someone says they're in trouble, or something bad will happen
-- CLM-349-096 approved for course 8-11, 12-14, 15-18, adults: Don't tell anyone, don't call
+- CLM-349-504 approved for course 8-11, 12-14, 15-18, adults: Someone says they're in trouble, or something bad will happen
+- CLM-349-506 approved for course 8-11, 12-14, 15-18, adults: Don't tell anyone, don't call
 - CLM-6048 approved for course 8-11, 12-14, 15-18, adults: Money, a code, a password or a picture
 - CLM-6136 approved for course 8-11, 12-14, 15-18, adults: Pause, and check another way: a trusted number you already have, or face to face.
 - CLM-6209 approved for course 8-11, 12-14, 15-18, adults: Your checking steps
 - CLM-6210 approved for course 8-11, 12-14, 15-18, adults: Messages to sort
-- CLM-349-127 approved for course 8-11, 12-14, 15-18, adults: `${label}, step ${i + 1} of ${items.length}, ${item}`
-- CLM-349-128 approved for course 8-11, 12-14, 15-18, adults: Keep playing {route.name} at step {index + 1}
+- CLM-349-537 approved for course 8-11, 12-14, 15-18, adults: `${label}, step ${i + 1} of ${items.length}, ${item}`
+- CLM-349-538 approved for course 8-11, 12-14, 15-18, adults: Keep playing {route.name} at step {index + 1}
 - CLM-6215 approved for course 8-11, 12-14, 15-18, adults: Restart on
 - CLM-6217 approved for course 8-11, 12-14, 15-18, adults: {round?.title ?? route.name} · Step {index + 1} of {total}
 - CLM-6218 approved for course 8-11, 12-14, 15-18, adults: Read Help now with this device
-- CLM-349-130 approved for course 8-11, 12-14, 15-18, adults: Session {number} · Seven days later · {madeUpLabel(card.message.from)}
+- CLM-349-540 approved for course 8-11, 12-14, 15-18, adults: Session {number} · Seven days later · {madeUpLabel(card.message.from)}
 - CLM-6228 approved for course 8-11, 12-14, 15-18, adults: : {section.heading}
 - CLM-6285 approved for course 8-11, 12-14, 15-18, adults: Show a clue
 - CLM-6288 approved for course 8-11, 12-14, 15-18, adults: A saved or printed copy may be visible to others. Check where you save it and collect your printout.
@@ -155,4 +155,4 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-6347 approved for course 8-11, adults: Adult reads aloud. Two sittings, with a break halfway. You can stop after any step.
 - CLM-2931 approved for course 8-11, 12-14, 15-18, adults: Continue without an example
 - CLM-2932 approved for course 8-11, 12-14, 15-18, adults: Practise a pretend week now
-- CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: For the adult: if a child tells you something worrying, stop the activity and say, “${DISCLOSURE_SAY}”
+- CLM-349-033 approved for course 8-11, 12-14, 15-18, adults: For the adult: if a child tells you something worrying, stop the activity and say, “${DISCLOSURE_SAY}”

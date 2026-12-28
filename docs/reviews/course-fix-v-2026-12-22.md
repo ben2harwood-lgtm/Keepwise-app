@@ -7,5 +7,5 @@ Date: 2026-12-22
 Restated on 22 December 2026 by the course writer from the reviewer's own record, with the claim that holds each line in place of the reviewer's line label. The verdicts and the words are the reviewer's, unchanged. A line held by more than one claim appears once for each.
 
 - CLM-3012 approved for course 8-11: Shared a key photo or gate code? Tell a grown-up you trust straight away so they can check who can get in.
-- CLM-349-079 approved for course 8-11: Show a grown-up you trust what you saw.
-- CLM-349-079 approved for course 8-11: Step away and tell a grown-up you trust.
+- CLM-349-082 approved for course 8-11: Show a grown-up you trust what you saw.
+- CLM-349-082 approved for course 8-11: Step away and tell a grown-up you trust.

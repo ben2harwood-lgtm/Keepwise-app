@@ -47,7 +47,7 @@ On paper, keep later steps covered. All calls and messages are pretend.
 Letting genuine ones through counts as much as stopping the others. Nothing is scored, and nothing is stored: the player
 keeps no record of which option anyone chose. Talk about it afterwards from memory.
 
-After case 1 (and its contact check on route A) the page says “What you just did”, naming the rule: pause, keep private things private, check another way.
+After case 1 (and its contact check on route A) the page says “What to remember”, naming the rule: pause, keep private things private, check another way.
 
 **What to say if they choose a rewind option:** “Let's rewind and look again. What could someone do with that?” Never
 say they got it wrong. Calling or asking can help; where the case says it isn't needed, say so kindly. Stop whenever
