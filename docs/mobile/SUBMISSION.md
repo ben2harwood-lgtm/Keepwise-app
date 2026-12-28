@@ -14,8 +14,9 @@ the website, Android, and iPhone and iPad with the Apple in-app subscription, op
 
 - App Store Connect subscriptions: create only the Family yearly and monthly products (no Family Plus). Never switch
   on promoted in-app purchases, offer codes or win-back offers: each lets someone subscribe without seeing the UK
-  information on our purchase screen (CLM-393-021, CLM-393-022). Send Apple a build that includes membership commit
-  22d61c4b2 or later, because an earlier build can't show the yearly plan's monthly figure and so can't sell it.
+  information on our purchase screen (CLM-393-021, CLM-393-022). Send Apple a build that includes membership commits
+  22d61c4b2 (the yearly plan's monthly figure; earlier builds can't sell the yearly plan) and bfc82f2ca (each plan's
+  button waits for its own "what it includes" line).
 
 Each item below names who does it. Nothing here is claimed as done until its evidence is recorded.
 
