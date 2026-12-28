@@ -12,7 +12,7 @@ import { claimSignedOff } from "../trust/claims";
 import { stripeConfig, stripeRequest, unpaidCheckout } from "./fulfilment";
 import { accountPurchases } from "./account";
 import { memberSubscription, type MemberPayment } from "./membership-account";
-import { membershipMessages, membershipState, type MembershipState } from "./membership-state";
+import { membershipMessages, membershipState, subscriptionThatCounts, type MembershipState } from "./membership-state";
 
 /**
  * member: paid. ended: paid, but the access period (MEMBERSHIP_ACCESS_DAYS, KW-A8D) has passed; renewal is offered.
@@ -63,7 +63,8 @@ export async function readOwnMembership(db: SupabaseClient, adult: AccessUser) {
   const purchase = sub && !sub.payments.length
     ? (await accountPurchases(db, adult).catch(() => [])).find(p => p.tier === "system" && p.id === sub.intentId)
     : undefined;
-  return { sub, state: membershipState(adult, sub, { own: true, purchase }) };
+  const counts = subscriptionThatCounts(adult, sub, { purchase });
+  return { sub: counts, state: membershipState(adult, counts, { own: true, purchase }) };
 }
 
 export async function purchaseDetails(adult: AccessUser | null, db: SupabaseClient | null = getDb(), fetcher: typeof fetch = fetch): Promise<StandingDetails> {

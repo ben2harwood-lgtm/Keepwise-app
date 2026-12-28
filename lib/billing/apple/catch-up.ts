@@ -3,11 +3,11 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { supportPlace } from "../../notices/job";
 import type { EmailSender } from "../../notices/provider";
 import type { RequestBudget } from "../../notices/request-budget";
-import { recordNotice, recordSubscription } from "./record";
+import { recordNotice, recordSubscription, UnknownToApple } from "./record";
 import { NotSigned } from "./signed";
 import { missedNotices, readNotice, type AppleStore, type AppleWorld } from "./store";
 
-const HOUR = 3_600_000, DAY = 24 * HOUR;
+const MINUTE = 60_000, HOUR = 60 * MINUTE, DAY = 24 * HOUR;
 /** Apple keeps its list this long. A test one is kept 30 days. */
 const KEPT: Record<AppleWorld, number> = { Production: 179 * DAY, Sandbox: 29 * DAY };
 const SUPPORT = "hello@keepwise.uk";
@@ -27,6 +27,7 @@ export interface CatchUp { read: number; checked: number; failed: number; unfini
  */
 export async function catchUp(db: SupabaseClient, store: AppleStore, sender: EmailSender | null, now: Date, budget: RequestBudget, fetcher: typeof fetch = fetch): Promise<CatchUp> {
   const result: CatchUp = { read: 0, checked: 0, failed: 0, unfinished: false, told: 0 };
+  const tried = new Set<string>();
   const call = async (name: string, args: Record<string, unknown> = {}) => {
     const { data, error } = await db.rpc(name, args);
     if (error) throw new Error(`apple_${name}`);
@@ -34,28 +35,44 @@ export async function catchUp(db: SupabaseClient, store: AppleStore, sender: Ema
   };
   // One subscription needs up to three calls: Apple, whose it is, and the record. The last eight are for the end of the run.
   const room = () => budget.room(3 + 8);
+  // Messages also leave enough for three subscriptions, so a long list after an outage never stops the daily check.
+  const messageRoom = () => budget.room(3 + 8 + 9);
 
-  const from = Date.parse(String(await call("kwa_read_to", { env: store.world }) ?? "")) || now.getTime() - 7 * DAY;
-  let page: string | null = null; let allRead = true;
-  do {
-    if (!room()) { allRead = false; break; }
-    const found = await missedNotices(store, Math.max(from, now.getTime() - KEPT[store.world]), now.getTime(), page, fetcher);
-    page = found.next;
+  const from = Math.max(Date.parse(String(await call("kwa_read_to", { env: store.world }) ?? "")) || now.getTime() - 7 * DAY, now.getTime() - KEPT[store.world]);
+  // Read in stretches of time, and the place moves on after each one. A stretch with more than a page in it is made shorter first,
+  // so even a very long list is worked through over several runs instead of each run starting again at the same page.
+  let start = from, span = now.getTime() - from, readTo = from, page: string | null = null, allRead = true, certain = true;
+  while (allRead && start < now.getTime()) {
+    if (!messageRoom()) { allRead = false; break; }
+    const end = Math.min(start + span, now.getTime());
+    const found = await missedNotices(store, start, end, page, fetcher);
     const messages = await Promise.all(found.signed.map(async signed => ({ signed, id: await readNotice(store, signed).then(n => n.id, () => null) })));
     const ids = messages.flatMap(m => m.id ? [m.id] : []);
     const fresh = new Set(ids.length ? await call("kwa_unseen", { notes: ids }) as string[] : []);
+    // A stretch about to be read again counts its unreadable ones then.
+    const shorter = found.next !== null && span > MINUTE;
     for (const { signed, id } of messages) {
-      if (!id) { result.failed += 1; continue; }
-      if (!fresh.has(id)) continue;
-      if (!room()) { allRead = false; break; }
+      if (!id) { if (!shorter) result.failed += 1; continue; }
+      if (!fresh.has(id) || tried.has(id)) continue;
+      if (!messageRoom()) { allRead = false; break; }
+      tried.add(id);
       await recordNotice(db, store, signed, fetcher).then(() => { result.read += 1; }, error => {
-        // One that will never be readable is reported now and not waited for. Anything else is tried again next time.
-        result.failed += 1; if (!(error instanceof NotSigned)) allRead = false;
+        // One that will never be readable, or about a purchase Apple itself doesn't know, is reported now and not waited for.
+        // Anything else is tried again next time, and the place stays before it.
+        result.failed += 1; if (!(error instanceof NotSigned || error instanceof UnknownToApple)) certain = false;
       });
     }
-  } while (page && allRead);
+    if (!allRead) break;
+    if (shorter) { span = Math.max(MINUTE, Math.min(span / 2, DAY)); continue; }
+    page = found.next;
+    if (page) continue;
+    start = end; span *= 2;
+    if (certain) readTo = end;
+  }
   // An hour of overlap, for a message still on its way while this ran.
-  if (allRead) await call("kwa_note_read", { env: store.world, done: new Date(now.getTime() - HOUR).toISOString() });
+  const done = Math.min(readTo, now.getTime() - HOUR);
+  if (done > from) await call("kwa_note_read", { env: store.world, done: new Date(done).toISOString() });
+  allRead &&= certain;
 
   const due = await call("kwa_to_check", { at: now.toISOString(), most: 30 }) as { original: string; environment: AppleWorld }[];
   for (const { original, environment } of due) {

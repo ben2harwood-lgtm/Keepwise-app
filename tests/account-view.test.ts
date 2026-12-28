@@ -30,7 +30,7 @@ import { accountPurchases } from "../lib/billing/account";
 import { foundingEnds } from "../lib/billing/founding";
 import { localBillingRequest, localBillingUrl } from "../lib/billing/local";
 import { memberSubscription, pastMemberships, type MemberSubscription } from "../lib/billing/membership-account";
-import { membershipState } from "../lib/billing/membership-state";
+import { membershipState, subscriptionThatCounts } from "../lib/billing/membership-state";
 import { lockedStanding } from "../lib/billing/standing";
 import { planNotice } from "../components/StandingNote";
 import { gbpPence, offer } from "../lib/pricing";
@@ -522,6 +522,18 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
     expect(open.message).toContain("1 July 2027");
     expect(open.message).not.toMatch(/renew/i); // Only Apple knows. The Apple card under it says how it stands.
     expect(at("2027-07-02T00:00:00Z")).toMatchObject({ kind: "ended", source: "apple", control: null });
+    // A web membership that ended or was refunded before says nothing about this one. One still running does.
+    const now = Date.parse("2027-06-01T00:00:00Z"); const paying = { ...adult, accessEndsAt: "2027-06-30T23:30:00Z" };
+    const old = { ...sub(), status: "canceled", endedAt: "2026-10-19T12:00:00Z" };
+    const refunded = { ...old, payments: old.payments.map(p => ({ ...p, refunded: true })) };
+    for (const was of [old, refunded]) {
+      expect(["ended", "refunded"]).toContain(membershipState(paying, was, { own: true, now }).kind);
+      expect(subscriptionThatCounts(paying, was, { now })).toBeNull();
+      expect(subscriptionThatCounts({ ...paying, viaApple: undefined }, was, { now })).toBe(was);
+      expect(subscriptionThatCounts(paying, was, { now: Date.parse("2027-07-02T00:00:00Z") })).toBe(was);
+    }
+    expect(subscriptionThatCounts(paying, sub(), { now })).not.toBeNull();
+    expect(membershipState(paying, null, { own: true, now, purchase: { ...purchase, refunded: true } })).toMatchObject({ kind: "active", source: "apple" });
   });
 
   it("shows London dates for manual and household access around midnight in summer", () => {

@@ -97,7 +97,7 @@ describe("putting it on record", () => {
   it("records nothing it can't check, so the app and Apple try again", async () => {
     const db = database();
     await expect(recordSubscription(db.client, store, ORIGINAL, "Production", { fetcher: says({}, 500) })).rejects.toThrow("apple_unavailable");
-    await expect(recordSubscription(db.client, store, ORIGINAL, "Production", { fetcher: says({ errorCode: 4040010 }, 404) })).rejects.toThrow("apple_record_unavailable");
+    await expect(recordSubscription(db.client, store, ORIGINAL, "Production", { fetcher: says({ errorCode: 4040010 }, 404) })).rejects.toThrow("apple_purchase_unknown");
     expect(db.rpc).not.toHaveBeenCalled();
   });
   it("counts a test purchase on the live site for the reviewer alone", async () => {
@@ -153,6 +153,37 @@ describe("the daily check", () => {
     // One nobody will ever be able to read is reported, and doesn't hold up everything after it.
     const other = database({ kwa_unseen: [], kwa_to_check: [], kwa_alerts_due: [] });
     expect(await run(other, site(["not.signed.properly"]) as never)).toMatchObject({ failed: 1, unfinished: false }); expect(names(other)).toContain("kwa_note_read");
+  });
+  it("works through a list far longer than one run, a run at a time, and still checks those that are running each time", async () => {
+    // 400 messages over three days, twenty to a page, as Apple answers for any stretch of time. The database remembers.
+    const start = NOW - 3 * DAY; const left = new Set<string>(); let readTo: string | null = new Date(start - DAY).toISOString(); let place = 0, runs = 0, checks = 0;
+    const all = Array.from({ length: 400 }, (_, i) => { const id = randomUUID(); left.add(id); return { id, at: start + i * (3 * DAY / 400), signed: notice({ notificationUUID: id }) }; });
+    const site = vi.fn(async (url: unknown, init?: RequestInit) => {
+      if (!String(url).includes("/history")) return Response.json(standing());
+      const { startDate, endDate } = JSON.parse(String(init?.body)); const page = Number(new URL(String(url)).searchParams.get("paginationToken") ?? 0);
+      const found = all.filter(m => m.at >= startDate && m.at <= endDate); const more = found.length > (page + 1) * 20;
+      return Response.json({ notificationHistory: found.slice(page * 20, (page + 1) * 20).map(m => ({ signedPayload: m.signed })), hasMore: more, paginationToken: String(page + 1) });
+    });
+    while (left.size && runs < 80) {
+      const db = database(); db.rpc.mockImplementation(async (name: string, args?: Record<string, unknown>) => {
+        const e = args?.e as { notification: { id: string } | null } | undefined;
+        if (name === "kwa_apply") { if (e?.notification) left.delete(e.notification.id); return { data: { outcome: "recorded" }, error: null }; }
+        if (name === "kwa_note_read") { const done = String(args?.done); expect(done > readTo!).toBe(true); readTo = done; }
+        return { error: null, data: name === "kwa_read_to" ? readTo : name === "kwa_unseen" ? (args?.notes as string[]).filter(id => left.has(id)) : name === "kwa_alerts_due" ? []
+          : name === "kwa_to_check" ? Array.from({ length: 30 }, () => ({ original: ORIGINAL, environment: "Production" })) : null };
+      });
+      const budget = new RequestBudget(); const result = await run(db, site as never, null, budget);
+      expect(budget.used).toBeLessThanOrEqual(45); expect(result.checked).toBeGreaterThanOrEqual(3); expect(result.failed).toBe(0);
+      checks += result.checked; runs += 1; place = Date.parse(readTo!);
+    }
+    expect(left.size).toBe(0); expect(runs).toBeLessThan(50); expect(checks).toBeGreaterThanOrEqual(runs * 3); expect(place).toBeGreaterThan(start);
+  }, 60_000);
+  it("reports a message about a purchase Apple doesn't know, and isn't held up by it", async () => {
+    const db = database({ kwa_unseen: [randomUUID()], kwa_to_check: [], kwa_alerts_due: [] }); const id = randomUUID(); db.rpc.mockImplementation(async (name: string) =>
+      ({ data: name === "kwa_unseen" ? [id] : ["kwa_to_check", "kwa_alerts_due"].includes(name) ? [] : null, error: null }));
+    const nothing = vi.fn(async (url: unknown) => String(url).includes("/history") ? Response.json({ notificationHistory: [{ signedPayload: notice({ notificationUUID: id }) }], hasMore: false })
+      : Response.json({ errorCode: 4040010 }, { status: 404 }));
+    expect(await run(db, nothing as never)).toMatchObject({ failed: 1, unfinished: false }); expect(names(db)).toContain("kwa_note_read");
   });
   it("stops before the host's limit on calls", async () => {
     const budget = new RequestBudget(); const due = Array.from({ length: 30 }, () => ({ original: ORIGINAL, environment: "Production" }));

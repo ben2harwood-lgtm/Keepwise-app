@@ -91,6 +91,17 @@ function renewalAmount(sub: MemberSubscription): string | null {
   return consistent ? gbpPence(full) : null;
 }
 
+const paidThroughAppleNow = (adult: AccessUser, now: number) => {
+  const end = ownEndsAt(adult);
+  return adult.viaApple === true && end !== null && accessOpen(end, now);
+};
+
+/** The subscription that says where this adult's own membership stands. A web one that is over says nothing once they pay through
+ * Apple: their membership has not ended. The account page still shows the old one, as history. */
+export function subscriptionThatCounts(adult: AccessUser, sub: MemberSubscription | null, facts: Facts = {}): MemberSubscription | null {
+  return sub && paidThroughAppleNow(adult, facts.now ?? Date.now()) && ["ended", "refunded"].includes(membershipState(adult, sub, { ...facts, own: true }).kind) ? null : sub;
+}
+
 /** The session window opens only after confirmation (email or saved copy) and the required start request.
  * A paid invoice without that window must never be treated as either unpaid or already open. */
 export function membershipState(adult: AccessUser, sub: MemberSubscription | null, facts: Facts = {}): MembershipState {
@@ -109,14 +120,13 @@ export function membershipState(adult: AccessUser, sub: MemberSubscription | nul
   const purchase = facts.purchase;
   const end = ownEndsAt(adult);
   if (!sub) {
+    if (paidThroughAppleNow(adult, now)) return { kind: "active", source: "apple", control: null, message: `Your library access runs until ${endDateWords(end!)}.` };
     if (purchase?.refunded) return { kind: "refunded", source: "manual", control: null, message: ended };
     if (!adult.hasPaidPurchase) return purchase?.paid_at
       ? { kind: "waiting", source: "manual", control: null, message: waiting }
       : { kind: "unpaid", source: "none", control: null, message: "" };
     const open = accessOpen(end, now);
-    if (adult.viaApple && end) return open
-      ? { kind: "active", source: "apple", control: null, message: `Your library access runs until ${endDateWords(end)}.` }
-      : { kind: "ended", source: "apple", control: null, endedAt: end, message: `Your membership has ended (${ukDay(end)}).` };
+    if (adult.viaApple && end) return { kind: "ended", source: "apple", control: null, endedAt: end, message: `Your membership has ended (${ukDay(end)}).` };
     const message = end == null ? "Your library access has no set end date."
       : !(Date.parse(end) > 0) ? "We could not confirm the end date for your library access."
       : open ? `Your library access runs until ${endDateWords(end)}.` : `Your library access ended on ${endDateWords(end)}.`;

@@ -48,7 +48,9 @@ The email names our own record, never a person or an Apple number. Find it in Su
 - **No account** (`claim:`). Someone bought with no KeepWise account attached and couldn't claim it themselves. When they write, ask for the order
   number on Apple's receipt and check it with Apple's Look Up Order ID before changing anything. Never tell them about another account.
 - **Account no longer exists** (`unknown:`). Usually somebody deleted their account and is still paying Apple. If they write, tell them how to
-  cancel with Apple. If they want KeepWise again, buying again in the app with a new account works.
+  cancel with Apple. If they want KeepWise again, they make a new account. Once Apple's subscription has run out, they can buy again in the app with it.
+  While it is still running Apple won't sell them another, so after checking the order number a developer names the new account to Apple
+  (Apple's Set App Account Token, `nameAccount` in `lib/billing/apple/store.ts`). The next check then records it for the new account.
 
 ## Deleting an account
 It never waits for Apple. The page tells them to cancel with Apple as well (CLM-400-121). The purchases go with the account, and a fingerprint of Apple's

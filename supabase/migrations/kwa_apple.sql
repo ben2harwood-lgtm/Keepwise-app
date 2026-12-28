@@ -53,7 +53,8 @@ create table kwa_reservations (
   user_id uuid primary key references users(id) on delete cascade,
   product text not null, until timestamptz not null
 );
--- A purchase whose account was deleted, as a fingerprint that can't be turned back into Apple's number. It stops a later
+-- A purchase whose account was deleted, as a fingerprint in place of Apple's number. Someone with the
+-- database and a lot of computing could still work a number out, so treat it as personal data. It stops a later
 -- message from Apple rebuilding the record, and stops the purchase being claimed by someone else.
 create table kwa_forgotten (
   fingerprint text primary key, last_seen timestamptz not null

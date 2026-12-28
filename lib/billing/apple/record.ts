@@ -13,13 +13,15 @@ export type Recorded =
   | { outcome: "repeat" | "forgotten" | "other_account" | "needs_support" | "sign_in_again" | "not_allowed" };
 
 const fault = () => new Error("apple_record_unavailable");
+/** Apple signed something about a purchase that its own list doesn't have, or doesn't have yet. */
+export class UnknownToApple extends Error { constructor() { super("apple_purchase_unknown"); this.name = "UnknownToApple"; } }
 
 export async function recordSubscription(db: SupabaseClient, store: AppleStore, original: string, where: AppleWorld,
   { claim, notice, known = false, fetcher = fetch }: { claim?: Claim; notice?: { id: string; kind: string; subtype: string | null }; known?: boolean; fetcher?: typeof fetch } = {}): Promise<Recorded> {
   if (where === "Production" && store.world !== "Production") return { outcome: "not_allowed" };
   const now = await currentSubscription(store, original, where, fetcher);
   // Apple signed the message but its own list doesn't have it yet, so ask again later.
-  if (!now) throw fault();
+  if (!now) throw new UnknownToApple();
   const { payment } = now;
   // Test purchases cost nothing. On the live site they count for the app reviewer's account and nobody else.
   const test = where === "Sandbox" && store.world === "Production";

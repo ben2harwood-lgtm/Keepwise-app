@@ -8,7 +8,7 @@ import { getAdultSession } from "../../../lib/auth/session";
 import { getDb } from "../../../lib/db";
 import { ERASURE_COOKIE, deletionState, freshForDeletion, readReceipt, receiptHash } from "../../../lib/account-erasure";
 import { canEndNow, memberSubscription, paymentRefund, ukDay } from "../../../lib/billing/membership-account";
-import { membershipState } from "../../../lib/billing/membership-state";
+import { membershipState, subscriptionThatCounts } from "../../../lib/billing/membership-state";
 import { deletionRollback } from "../../../lib/release";
 import { salesOpen } from "../../../lib/sales-open";
 import { offersAllowed } from "../../../lib/billing/offers";
@@ -62,7 +62,7 @@ async function membershipOptions(session: Awaited<ReturnType<typeof getAdultSess
     // Only a warning, so a list that can't be read never stops anyone deleting their account.
     claimSignedOff("CLM-400-174") ? unusedGift(db, session.user.id, stripeConfig()?.mode ?? "live") : "no"]);
   const giftPage = gift !== "no" && await salesOpen() && await offersAllowed();
-  const membership = membershipState(session.user, sub, { own: true });
+  const membership = membershipState(session.user, subscriptionThatCounts(session.user, sub), { own: true });
   const immediate = sub && !sub.endedAt && canEndNow(sub.status);
   const running = sub && !sub.endedAt && ["active", "trialing"].includes(sub.status);
   // Its email about the ending names an unpaid renewal until CLM-400-123 is approved, so the two go together.
