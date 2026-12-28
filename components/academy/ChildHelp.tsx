@@ -27,7 +27,7 @@ export function ChildHelp({ younger = false, script = true }: { younger?: boolea
       <summary>Already paid, sent a code or lost a phone?</summary>
       <p>Don’t wait until the end of this page. Tell an adult you trust now. It’s always right to ask for help.</p>
       <p>If you’re afraid of someone who might be watching the account or phone, don’t change anything yet. Tell a different adult you trust when it’s safe, or call Childline free on 0800 1111 from a phone that person can’t check.</p>
-      <p>Otherwise, if money or bank details may be at risk, whoever the account belongs to should call the bank now. If a scammer rang, hang up first. Use another phone if you can. If the landline they rang is your only phone, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes. Then use the number on the card. <a href="/first-hour">See the first steps after a scam</a></p>
+      <p>Otherwise, if money or bank details may be at risk, whoever the account belongs to should call the bank now. If a scammer rang, hang up first, and don’t ring the scammer back. To call the bank, use a mobile or a different phone line if you can. The scammer may still be connected to the landline they rang. If that landline is all you have, first ring someone else whose voice you know, to check the scammer has gone, or wait at least 10 to 15 minutes. Then call the bank on the phone number on the bank card. <a href="/first-hour">See the first steps after a scam</a></p>
       <p>If someone may be in your account, or a phone is missing, <a href="/guides/hacked-account-or-lost-phone">see what to do about a hacked account or lost phone</a>.</p>
     </details>
     <details className={styles.help} data-print-open>
