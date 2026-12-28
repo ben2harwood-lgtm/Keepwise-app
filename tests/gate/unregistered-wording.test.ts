@@ -174,7 +174,7 @@ describe("gate: comparing with the main branch", () => {
     };
     const index = join(root, "features/_shell/generated-index.ts");
     mkdirSync(join(root, "features/_shell"), { recursive: true });
-    writeFileSync(join(root, "features/_shell/.gitignore"), "/generated-index.ts\n/generated-state.ts\n");
+    writeFileSync(join(root, "features/_shell/.gitignore"), "/generated-index.ts\n/generated-state.ts\n/generated-screens.ts\n");
     manifest("draft", "dark");
     writeFileSync(join(root, "features/lost-phone/ui/index.tsx"), `import { FIRST } from "../words";\nexport default function S() { return <p>{FIRST}</p>; }`);
     writeFileSync(join(root, "features/lost-phone/words.ts"), `export const FIRST = "Lock the phone from another one first.";`);
