@@ -37,6 +37,7 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash = 
   const [status, setStatus] = useState<Status>("idle");
   const [busy, setBusy] = useState(false);
   const [hasStore, setHasStore] = useState(false);
+  const [looked, setLooked] = useState(false); // Whether StoreKit has said if an earlier purchase is still waiting.
   const [gone] = useState({ current: false }); // Set once the screen has gone, to stop retries.
   const stopped = () => gone.current;
   // J01-2, J01-3: no buy button until the UK pre-purchase information and the renewal line are approved and shown.
@@ -69,6 +70,15 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash = 
     }
     setHasStore(true);
     let stop = false;
+    // Bought before and not yet confirmed, then the screen was closed: never show a buy button over it.
+    if (signedIn) store.unfinished().then(({ signedTransactions, unverified }) => {
+      if (stop) return;
+      if (signedTransactions.length) {
+        setStatus("confirming");
+        deliver(signedTransactions, false);
+      } else if (unverified > 0) setStatus("awaiting");
+      setLooked(true);
+    }, () => { if (!stop) setStatus("unavailable"); });
     store.products({ ids: productIds }).then(({ products: found }) => {
       if (stop) return;
       // Only one-month and one-year plans, in the order of lib/apple-iap/config.ts. Prices come from StoreKit only.
@@ -145,7 +155,7 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash = 
   }
 
   const signIn = `/sign-in?next=${encodeURIComponent(APPLE_PAYWALL_PATH)}`;
-  const canBuy = signedIn && slotsFilled && !NO_BUYING.includes(status);
+  const canBuy = signedIn && looked && slotsFilled && !NO_BUYING.includes(status);
   const line = (text: string | null) => text ? <p role="status">{text}</p> : null;
   return (
     <main className="app-membership" data-kw-apple-paywall="">

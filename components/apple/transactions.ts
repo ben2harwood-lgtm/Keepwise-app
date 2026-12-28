@@ -154,11 +154,14 @@ export function deliverTransaction(store: AppleStore, signedTransaction: string,
   const delivery: Delivery = { promise: Promise.resolve({ kind: "retry" }), restore, expected };
   delivery.promise = (async (): Promise<Sent> => {
     for (let wait = RETRY_FIRST_MS; ; wait = Math.min(wait * 2, RETRY_MAX_MS)) {
-      const sent = await sendTransaction(signedTransaction, delivery.restore, delivery.expected);
+      const restoring = delivery.restore;
+      const sent = await sendTransaction(signedTransaction, restoring, delivery.expected);
       if (sent.kind === "recorded") {
         try { await store.finish({ signedTransaction }); } catch { /* Left unfinished: redelivered and recorded again. */ }
         return sent;
       }
+      // Restore was pressed while this was on its way, and may be answered differently. Sent once more, as a restore.
+      if (sent.kind !== "retry" && delivery.restore && !restoring) continue;
       if (sent.kind !== "retry" || stopped()) return sent;
       await new Promise(resolve => setTimeout(resolve, wait));
       if (stopped()) return sent;

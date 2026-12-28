@@ -458,6 +458,36 @@ it("J01-5: asks the server before Apple's sheet, buys with its token, finishes o
   expect(window.location.assign).toHaveBeenCalledWith("/account");
 });
 
+it("opened again while an earlier purchase is still waiting, it shows that and never a buy button", async () => {
+  const store = plugin(); stubDevice(IOS, store);
+  const { sent } = server(STARTED, OUTSTANDING);
+  store.unfinished.mockResolvedValue({ signedTransactions: ["jws.waiting"], unverified: 0 });
+  let view = (await screen(store))();
+  expect(view.html).toContain(copy.confirming); expect(view.button(copy.subscribe)).toBeUndefined();
+  expect(sent()).toEqual([{ signedTransaction: "jws.waiting", restore: false }]);
+  // The phone couldn't verify it, or can't say.
+  for (const answer of [async () => ({ signedTransactions: [], unverified: 1 }), async () => { throw new Error("Unavailable"); }, () => new Promise<never>(() => undefined)]) {
+    page.states = []; store.unfinished.mockImplementation(answer);
+    view = (await screen(store))();
+    expect(view.button(copy.subscribe)).toBeUndefined();
+  }
+  page.states = []; store.unfinished.mockResolvedValue({ signedTransactions: [], unverified: 0 });
+  expect((await screen(store))().button(copy.subscribe)).toBeDefined();
+});
+
+it("Restore pressed while the same purchase is on its way is still sent as a restore", async () => {
+  const { deliverTransaction } = await import("@/components/apple/transactions");
+  const store = plugin(); stubDevice(IOS, store);
+  const bodies: { restore: boolean }[] = [];
+  vi.stubGlobal("fetch", vi.fn(async (_path: string, init?: RequestInit) => {
+    const body = JSON.parse(String(init?.body)); bodies.push(body); await settle();
+    return reply(body.restore ? RECORDED : { status: 409, body: { recorded: false, reason: "needs_support" } });
+  }));
+  const quiet = deliverTransaction(store as never, "jws.settings", false); const pressed = deliverTransaction(store as never, "jws.settings", true);
+  expect(await quiet).toEqual({ kind: "recorded" }); expect(await pressed).toEqual({ kind: "recorded" });
+  expect(bodies.map(b => b.restore)).toEqual([false, true]); expect(store.finish).toHaveBeenCalledTimes(1);
+});
+
 it("J01-5: start's refusals open no sheet: 409 shows the gated line only, 401 asks to sign in", async () => {
   for (const [answer, gated] of [[{ status: 409, body: { reason: "stripe" } }, GATED_OFF], [{ status: 409, body: { reason: "pending" } }, GATED_ON],
     [{ status: 401 }, GATED_OFF], [{ status: 200, body: { accountToken: TOKEN, account: "NOT-A-HASH" } }, GATED_OFF],

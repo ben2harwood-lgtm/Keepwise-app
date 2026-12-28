@@ -201,6 +201,20 @@ describe("the daily check", () => {
   it("isn't held up for good by one that always fails", async () => {
     expect((await hourly(Array.from({ length: 120 }, (_, i) => LATER - 6 * DAY + i * 3_600_000), LATER - 7 * DAY - 1, 60, 0)).left).toBe(1);
   }, 60_000);
+  it("waits for an old one while nothing at all goes through", async () => {
+    // One message, eight days old when we first get to it, and trouble at Apple's end. Passed over only once something else works.
+    const id = randomUUID(); const old = notice({ notificationUUID: id, signedDate: NOW });
+    vi.spyOn(Date, "now").mockImplementation(() => NOW + 8 * DAY);
+    const go = async (due: object[]) => {
+      const db = database({ kwa_unseen: [id], kwa_to_check: due, kwa_apply: { outcome: "recorded" }, kwa_alerts_due: [], kwa_read_to: new Date(NOW - DAY).toISOString() });
+      let asked = 0; const budget = new RequestBudget();
+      const apple = vi.fn(async (url: unknown) => String(url).includes("/history") ? Response.json({ notificationHistory: [{ signedPayload: old }], hasMore: false })
+        : ++asked === 1 ? new Response(null, { status: 503 }) : Response.json(standing()));
+      expect(await catchUp(budget.db(db.client), store, null, new Date(NOW + 8 * DAY), budget, budget.fetch(apple as never))).toMatchObject({ failed: 1, unfinished: true });
+      return names(db).includes("kwa_note_read");
+    };
+    expect(await go([])).toBe(false); expect(await go([{ original: ORIGINAL, environment: "Production" }])).toBe(true);
+  });
   it("still checks those that are running when Apple's list can't be read", async () => {
     const db = database({ kwa_to_check: [{ original: ORIGINAL, environment: "Production" }], kwa_apply: { outcome: "recorded" }, kwa_alerts_due: [] });
     expect(await run(db, vi.fn(async (url: unknown) => String(url).includes("/history") ? new Response(null, { status: 500 }) : Response.json(standing())) as never)).toMatchObject({ checked: 1, failed: 1, unfinished: true });

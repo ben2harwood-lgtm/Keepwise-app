@@ -43,7 +43,7 @@ export async function catchUp(db: SupabaseClient, store: AppleStore, sender: Ema
   const from = Math.max(Date.parse(String(await call("kwa_read_to", { env: store.world }) ?? "")) || now.getTime() - 7 * DAY, now.getTime() - KEPT[store.world]);
   // Read in stretches of time, and the place moves on after each one. A stretch with more than a page in it is made shorter first,
   // so even a very long list is worked through over several runs instead of each run starting again at the same page.
-  let start = from, span = now.getTime() - from, readTo = from, page: string | null = null, allRead = true, certain = true;
+  let start = from, span = now.getTime() - from, readTo = from, readPast = from, page: string | null = null, allRead = true, certain = true, held = false;
   while (allRead && start < now.getTime()) {
     if (!messageRoom()) { allRead = false; break; }
     const end = Math.min(start + span, now.getTime());
@@ -64,7 +64,8 @@ export async function catchUp(db: SupabaseClient, store: AppleStore, sender: Ema
         // One that will never be readable, or about a purchase Apple itself doesn't know, is reported now and not waited for.
         // Anything else is tried again next time, and the place stays before it.
         result.failed += 1; const old = at !== null && Date.parse(at) < now.getTime() - GIVE_UP;
-        if (!(old || error instanceof NotSigned || error instanceof UnknownToApple)) certain = false;
+        if (error instanceof NotSigned || error instanceof UnknownToApple) return;
+        certain = false; if (!old) held = true;
       });
     }
     if (!allRead) break;
@@ -73,10 +74,8 @@ export async function catchUp(db: SupabaseClient, store: AppleStore, sender: Ema
     if (page) continue;
     start = end; span *= 2;
     if (certain) readTo = end;
+    if (!held) readPast = end;
   }
-  // An hour of overlap, for a message still on its way while this ran.
-  const done = Math.min(readTo, now.getTime() - HOUR);
-  if (done > from) await call("kwa_note_read", { env: store.world, done: new Date(done).toISOString() });
   allRead &&= certain;
 
   const due = await call("kwa_to_check", { at: now.toISOString(), most: 30 }) as { original: string; environment: AppleWorld }[];
@@ -86,6 +85,10 @@ export async function catchUp(db: SupabaseClient, store: AppleStore, sender: Ema
     catch { result.failed += 1; await call("kwa_checked", { original }); }
   }
   result.unfinished ||= !allRead;
+  // An old message that still fails is passed over only when something else went through, so the trouble is its own and not Apple's
+  // or ours. An hour of overlap, for a message still on its way while this ran.
+  const done = Math.min(result.read + result.checked > 0 ? readPast : readTo, now.getTime() - HOUR);
+  if (done > from) await call("kwa_note_read", { env: store.world, done: new Date(done).toISOString() });
 
   await call("kwa_tidy", { at: new Date(now.getTime() - 60_000).toISOString() });
   const alerts = await call("kwa_alerts_due") as { key: string; kind: string }[];
