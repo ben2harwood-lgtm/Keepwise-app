@@ -41,6 +41,9 @@ test("bundled text scales and reflows, with roomy footer and emergency targets",
   assert.match(css, /container-type: inline-size/);
   assert.match(css, /@container \(max-width: [\d.]+em\)\s*\{[^}]*\.tabs \{ position: static;/);
   assert.match(css, /content: "999";[^}]*white-space: nowrap/);
+  // The emergency routes' titles shrink only when the window is too narrow for their longest word (320 points at
+  // the largest sizes), inside the largest-sizes rule, never below what fits.
+  assert.match(css, /@container \(max-width: 14em\) \{[\s\S]*summary \{ font-size: min\(1em, calc\(\(100cqi - 77px\) \/ 5\)\); \}\s*\}/);
   assert.match(css, /grid-template-columns: repeat\(auto-fit, minmax\(min\(100%, [\d.]+rem\)/);
   assert.match(css, /\.foot a, \.card p a, \.band a\s*\{[^}]*min-height: 48px;[^}]*min-width: 48px/);
 });
