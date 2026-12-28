@@ -72,6 +72,12 @@ it("requires a complete register, Ben and a dated editor for every section", () 
   // The wave 3 features open only with the privacy notice lines that describe them, never before.
   const noNotice = signed.map(c => c.owner === "KW-352/notice" && c.id === "CLM-7824" ? {...c,status:"pending-ben"} : c);
   expect(dashboardApprovals(noNotice,"2026-12-11")).toBe(`dashboard,times,child,provider,directory,sharing-details,storage,relative,yearly-check-in,menu,search,${LATER}`);
+  // Words that only hold a place keep their group closed, however the row is marked: its own rows, and another owner's it shows.
+  const place = (id: string) => signed.map(c => c.id === id ? {...c,fixedParts:["PLACEHOLDER, NOT FOR RELEASE: x"]} : c);
+  // The source file is read from disk, so only this guard sees the difference between a real word and one that holds a place.
+  const real = signed.map(c => c.id === "CLM-3770" ? {...c,fixedParts:["words"]} : c);
+  expect(dashboardApprovals(real,"2026-12-11").split(",")).toContain("search");
+  expect(dashboardApprovals(place("CLM-3770"),"2026-12-11").split(",")).not.toContain("search");
   // Each wave 3 group opens on its own (22 Dec split): one pending row closes only its own group.
   const pend = (...ids: string[]) => signed.map(c => ids.includes(c.id) ? {...c,status:"pending-ben"} : c);
   expect(dashboardApprovals(pend("CLM-7200"),"2026-12-11")).toBe(`dashboard,times,child,provider,directory,${W3.replace("w3-school,","")},notice,sharing-details,storage,relative,yearly-check-in,menu,search,${LATER}`);

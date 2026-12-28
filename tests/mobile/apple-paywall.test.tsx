@@ -1028,6 +1028,28 @@ it("J01-2: the UK information waits for the Apple parts of /terms and /privacy, 
   vi.doUnmock("@/lib/trust/claims-slim.generated.json");
 });
 
+it("a placeholder never shows, even with every line approved, so a plan still waiting for its words can't be bought", async () => {
+  vi.resetModules();
+  vi.doMock("@/lib/trust/claims-slim.generated.json", () => ({ claims: claims.map(c =>
+    ({ ...c, status: "approved", approvedBy: "Ben", approvedOn: "2026-12-28", complete: true })) }));
+  try {
+    const { applePaywallGatedCopy: gatedNow } = await import("@/lib/apple-iap/copy");
+    const { claimSignedOff } = await import("@/lib/trust/claims");
+    const { planIncludes } = await import("@/lib/apple-iap/facts");
+    const { holdsPlace } = await import("@/lib/trust/approver.mjs");
+    for (const preview of ["", "1"]) {
+      vi.stubEnv("KEEPWISE_PREVIEW", preview);
+      for (const [key, { id, wording }] of Object.entries(APPLE_PAYWALL_GATED_COPY)) {
+        const placeholder = holdsPlace(wording);
+        expect(gatedNow()[key as keyof typeof APPLE_PAYWALL_GATED_COPY], key).toBe(placeholder ? null : wording);
+        expect(claimSignedOff(id), id).toBe(!placeholder);
+      }
+    }
+    expect(planIncludes(gatedNow(), { id: "uk.keepwise.family.yearly" })).not.toBeNull();
+    if (holdsPlace(APPLE_PAYWALL_GATED_COPY.tierPlus.wording)) expect(planIncludes(gatedNow(), { id: "uk.keepwise.familyplus.yearly" })).toBeNull();
+  } finally { vi.doUnmock("@/lib/trust/claims-slim.generated.json"); }
+});
+
 it("the claims list never reaches the phone: the screen takes only types from the copy", () => {
   for (const file of ["components/apple/ApplePaywall.tsx", "lib/apple-iap/facts.ts"]) {
     expect(readFileSync(file, "utf8"), file).not.toMatch(/^import \{[^}]*\} from "[^"]*\/copy"/m);

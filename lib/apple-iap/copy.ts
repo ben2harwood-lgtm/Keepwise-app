@@ -3,6 +3,7 @@ import { validDay } from "../../contracts/primitives";
 import { NOTICE_ADDITIONS } from "../privacy-app-words";
 import { isPreviewSite } from "../preview";
 import { claimSignedOff } from "../trust/claims";
+import { holdsPlace } from "../trust/approver.mjs";
 
 /** iPhone purchase screen wording (A7-1). Each line is a claim in content/claims/register.json, pending Ben. */
 export const APPLE_PAYWALL_COPY = {
@@ -72,7 +73,7 @@ function signedOff(id: string, wording: string) {
   const matches = claims.filter(c => c.id === id);
   const claim = matches[0] as (typeof claims)[number] & { approvedBy?: string; approvedOn?: string };
   return matches.length === 1 && claim.status === "approved" && claim.approvedBy === "Ben" &&
-    validDay(claim.approvedOn) && claim.approvedOn <= today && claim.wording === wording;
+    validDay(claim.approvedOn) && claim.approvedOn <= today && claim.wording === wording && !holdsPlace(wording);
 }
 
 /**

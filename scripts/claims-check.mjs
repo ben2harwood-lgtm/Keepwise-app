@@ -10,7 +10,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { heldClaims } from "../lib/held-claims.ts";
-import { canApprove } from "../lib/trust/approver.mjs";
+import { canApprove, claimHoldsPlace } from "../lib/trust/approver.mjs";
 import { audienceReviewProblems, realDay } from "./age-group-review.mjs";
 import { astraProblems } from "./astra-approval.mjs";
 import { approvedWording, approvedWordingProblems, claimText } from "./approved-wording.mjs";
@@ -67,6 +67,7 @@ export function checkRegister(register, { root = ROOT, today = new Date().toISOS
     if (c.status === "approved" && (!canApprove(c.approvedBy) || !realDay(c.approvedOn) || c.approvedOn > today)) {
       problems.push(`${at}: an approved claim needs approvedBy "Ben" or "Astra", and approvedOn YYYY-MM-DD`);
     }
+    if (c.status === "approved" && claimHoldsPlace(c)) problems.push(`${at}: a placeholder can't be approved; write the real words first`);
     if (c.status !== "approved" && (c.astraReview !== undefined || c.benOverrules !== undefined || c.overruledOn !== undefined)) problems.push(`${at}: only an approved claim names astraReview, benOverrules or overruledOn`);
     if (c.reader !== undefined && c.reader !== "Ben") problems.push(`${at}: reader can only be "Ben"`);
     if (c.endsOn !== undefined && !realDay(c.endsOn)) problems.push(`${at}: endsOn must be a real day`);
