@@ -209,4 +209,25 @@ final class FileRulesTests: XCTestCase {
         XCTAssertNil(sheets.openSheetCheck)
         XCTAssertFalse(FileManager.default.fileExists(atPath: root.path))
     }
+
+    func testReLockClosesAnOpenSheetOnceAndReleaseForgetsIt() {
+        // J01-4: re-locked with the sheet open: answered as cancelled, once.
+        var open = FileRules.ShareOutcome()
+        XCTAssertNil(open.callback(completed: false, activityChosen: true, failed: false))
+        XCTAssertEqual(open.abandon(), .cancelled)
+        XCTAssertNil(open.abandon())
+        XCTAssertNil(open.callback(completed: true, activityChosen: true, failed: false))
+        XCTAssertEqual(open.answer, .cancelled)
+        // Already answered (the write was accepted): the re-lock changes nothing.
+        var done = FileRules.ShareOutcome()
+        XCTAssertEqual(done.callback(completed: true, activityChosen: true, failed: false), .shared)
+        XCTAssertNil(done.abandon())
+        XCTAssertEqual(done.answer, .shared)
+        // The close-for-lock hook belongs to the open sheet only.
+        let sheets = FileSheets(root: FileManager.default.temporaryDirectory.appendingPathComponent("FileRulesTests-" + UUID().uuidString))
+        XCTAssertTrue(sheets.claim())
+        sheets.closeForLock = {}
+        sheets.release()
+        XCTAssertNil(sheets.closeForLock)
+    }
 }

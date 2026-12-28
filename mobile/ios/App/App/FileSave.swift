@@ -48,6 +48,12 @@ enum FileRules {
             return goneChecks >= 2 ? settle(recorded ?? .cancelled) : nil
         }
 
+            /// J01-4: the household re-locked with the sheet still open: it is closed and the save counts as cancelled.
+        mutating func abandon() -> SheetStep? {
+            guard answer == nil else { return nil }
+            return settle(.cancelled)
+        }
+
         private mutating func settle(_ step: SheetStep) -> SheetStep {
             answer = step
             return step
@@ -145,7 +151,12 @@ final class FileSheets {
     func release() {
         isOpen = false
         openSheetCheck = nil
+        closeForLock = nil
     }
+
+    /// J01-4: set while a share sheet or print preview is open. Closes it at once (no animation) and answers its call;
+    /// called when the household re-locks. A file already handed to a destination, or a job already sent, is kept.
+    var closeForLock: (() -> Void)?
 
     /// Set while a share sheet is open: finishes it if it has gone without a final callback.
     var openSheetCheck: (() -> Void)?
@@ -257,6 +268,9 @@ extension StoreRulesPlugin {
             let name = call.getString("name")
             let type = call.getString("type")
             let base64 = call.getString("base64")
+            // J01-4: the save belongs to this page and this unlocked session.
+            let page = webView.url
+            let epoch = self.lockEpoch
             guard let base64, base64.utf8.count <= FileRules.maxBase64Chars else { return call.reject("failed") }
             guard presenter.presentedViewController == nil, FileSheets.shared.claim() else { return call.reject("busy") }
             let sheets = FileSheets.shared
@@ -275,7 +289,8 @@ extension StoreRulesPlugin {
                     }
                     // Still allowed now the work is done (the page may have changed or been covered meanwhile).
                     guard presenter.viewIfLoaded?.window != nil, presenter.presentedViewController == nil,
-                          FileRules.isSite(webView.url, site: self.keepWiseSite), !self.filesBlocked else {
+                          FileRules.isSite(webView.url, site: self.keepWiseSite), !self.filesBlocked,
+                          webView.url == page, self.lockEpoch == epoch else {
                         sheets.release()
                         sheets.sweep()
                         return call.reject("unavailable")
@@ -312,16 +327,24 @@ extension StoreRulesPlugin {
             sheets.sweep()
         }
         func check() {
-            finish(outcome.check(presented: sheet.presentingViewController != nil && !sheet.isBeingDismissed))
+            // J01-11: a sheet still being dismissed is still there (an interactive dismissal can be called off).
+            // It counts as gone only once the dismissal has finished.
+            finish(outcome.check(presented: sheet.presentingViewController != nil))
         }
         // J08-6: every result is recorded the moment it arrives; the sheet's closing is watched, not guessed.
+        // J01-11: on the main thread already, recorded at once, not queued behind the watcher.
         sheet.completionWithItemsHandler = { activity, completed, _, error in
-            DispatchQueue.main.async {
+            let record = {
                 finish(outcome.callback(completed: completed, activityChosen: activity != nil, failed: error != nil))
             }
+            if Thread.isMainThread { record() } else { DispatchQueue.main.async(execute: record) }
         }
         // Back in the app: look at once, in case the sheet went while the app was away.
         sheets.openSheetCheck = { check() }
+        sheets.closeForLock = {
+            if sheet.presentingViewController != nil { sheet.dismiss(animated: false) }
+            finish(outcome.abandon())
+        }
         presenter.present(sheet, animated: true) {
             guard outcome.answer == nil else { return }
             watcher = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { _ in check() }
@@ -353,6 +376,11 @@ extension StoreRulesPlugin {
                 FileSheets.shared.release()
                 if error != nil { return call.reject("failed") }
                 call.resolve(["outcome": completed ? "opened" : "cancelled"])
+            }
+            // J01-4: re-locked with the print preview open: close it. A job already sent is not affected.
+            FileSheets.shared.closeForLock = {
+                controller.dismiss(animated: false)
+                done(controller, false, nil)
             }
             let shown: Bool
             if UIDevice.current.userInterfaceIdiom == .pad {

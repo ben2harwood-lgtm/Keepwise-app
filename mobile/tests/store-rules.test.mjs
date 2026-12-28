@@ -369,6 +369,13 @@ test("A8 (J08-12): the native save and print guards stay in place", () => {
   assert.match(android, /savingEpoch != lockEpoch \|\| savingPage == null \|\| !savingPage\.equals\(view\(\)\.getUrl\(\)\)/);
   // J01-6: the write grant must come with this picker result.
   assert.match(result, /data\.getFlags\(\) & Intent\.FLAG_GRANT_WRITE_URI_PERMISSION\) == 0/);
+  // J01-4 (iPhone): a re-lock closes an open share sheet or print preview and a save started before it is not shown.
+  const bridge = read("ios/App/App/KeepWiseBridge.swift");
+  assert.match(bridge, /if wasUnlocked && !session\.unlocked \{[^}]*lockEpoch \+= 1\s*FileSheets\.shared\.closeForLock\?\(\)/);
+  assert.match(ios, /webView\.url == page, self\.lockEpoch == epoch else/);
+  assert.equal((ios.match(/FileSheets\.shared\.closeForLock = \{|sheets\.closeForLock = \{/g) ?? []).length, 2);
+  // J01-11: a sheet still being dismissed is not yet gone.
+  assert.doesNotMatch(ios, /isBeingDismissed\)\)/);
   // J08-4: a print that never opens is answered at once.
   assert.match(android, /if \(job == null\) \{\s*printing = null;/);
   // J08-5: each print's adapter answers only its own call.

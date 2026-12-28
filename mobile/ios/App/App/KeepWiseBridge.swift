@@ -535,6 +535,10 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
     private var lockLoad = 0
     // The page shown when the last load finished: tells Back from Forward when arriving on a spent lock screen.
     private weak var lastPage: WKBackForwardListItem?
+    /// J01-4: moves on each time the session re-locks. A save started before then is not presented.
+    private(set) var lockEpoch = 0
+    /// J01-4: covers an open share sheet or print preview (they sit above the hidden web view) while the app is away.
+    private var sheetCover: UIView?
 
     private var available: Bool {
         var error: NSError?
@@ -573,6 +577,13 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
     func cover() {
         covered = true
         bridge?.webView?.isHidden = true
+        if FileSheets.shared.isOpen, sheetCover == nil, let window = bridge?.viewController?.view.window {
+            let shield = UIView(frame: window.bounds)
+            shield.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+            shield.backgroundColor = .systemBackground
+            window.addSubview(shield)
+            sheetCover = shield
+        }
     }
 
     func leave() {
@@ -583,7 +594,15 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     func resume() {
+        let wasUnlocked = session.unlocked
         session.resume(.now)
+        if wasUnlocked && !session.unlocked {
+            // J01-4: re-locked. Close any open share sheet or print preview before the cover comes off.
+            lockEpoch += 1
+            FileSheets.shared.closeForLock?()
+        }
+        sheetCover?.removeFromSuperview()
+        sheetCover = nil
         covered = false
         guard let view = bridge?.webView else { return }
         checkVisiblePage(view)
