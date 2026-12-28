@@ -14,7 +14,7 @@ import type { CapabilityManifest } from "../contracts/capability";
 import { capabilityVisible } from "../features/_shell/catalogue";
 import { academyOpens } from "../lib/academy/open.mjs";
 import { dashboardApprovals } from "../lib/household/approval.mjs";
-import { COURSE_OPEN } from "./helpers/switch-state";
+import { COURSE_OPEN, pendingOpen } from "./helpers/switch-state";
 import { brand } from "../lib/brand";
 import { byType } from "../lib/content";
 import { getPlatformCatalogue } from "../lib/catalogue";
@@ -156,15 +156,20 @@ describe("child-facing and closed pages", () => {
     const html = render();
     expect(html).toContain("Closed");
     expect(html).not.toContain("/library/playbooks/");
-    // The academy link comes back exactly when /library/academy is served.
-    if (academyOpens("/library/academy")) expect(html).toContain('href="/library/academy"');
+    // The old link row shows only while the menu group is closed (the side menu replaces it); in it the academy link comes
+    // back exactly when /library/academy is served. With the menu open there is no row, and so no academy link here.
+    const menuOpen = dashboardApprovals().split(",").includes("menu");
+    expect(html.includes('aria-label="Member library"')).toBe(!menuOpen);
+    if (!menuOpen && academyOpens("/library/academy")) expect(html).toContain('href="/library/academy"');
     else expect(html).not.toContain("/library/academy");
     expect(html).toContain('href="/library?agreement=shorts#plan"');
     expect(html).toContain('href="https://example.org/"');
     for (const mode of ["LAUNCH_ALL", "KEEPWISE_PREVIEW"]) {
       vi.stubEnv(mode, "1");
       expect(render()).toContain('href="/library/playbooks/grooming?from=guide#help"');
-      expect(render()).toContain('href="/library/academy"');
+      // Preview serves the academy: it is in the old link row, which shows only while the menu group is closed.
+      if (!menuOpen) expect(render()).toContain('href="/library/academy"');
+      else expect(render()).not.toContain('aria-label="Member library"');
       vi.stubEnv(mode, "");
     }
   });
@@ -182,6 +187,16 @@ const slugs: Record<string, string[]> = {
   "/library/practice": getConversations().map((c) => c.id),
   "/library/tools": getTools().filter((t) => t.fields).map((t) => t.id),
 };
+
+/** Awaits every async server component in a tree (React's static renderer can't), leaving everything else as it is. */
+async function resolveServer(node: React.ReactNode): Promise<React.ReactNode> {
+  if (Array.isArray(node)) return Promise.all(node.map(resolveServer));
+  if (!React.isValidElement(node)) return node;
+  const { type, props } = node as React.ReactElement<{ children?: React.ReactNode }>;
+  if (typeof type === "function" && type.constructor.name === "AsyncFunction") return resolveServer(await (type as (p: unknown) => Promise<React.ReactNode>)(props));
+  if (props.children === undefined) return node;
+  return React.cloneElement(node, undefined, await resolveServer(props.children));
+}
 
 async function renderScreen(screen: string, release: string, guest = false) {
   const { pathname: path, searchParams } = new URL(screen, origin);
@@ -204,7 +219,8 @@ async function renderScreen(screen: string, release: string, guest = false) {
     return renderScreen("/sign-in", release, guest);
   }
   if (screen === "/library") page = await (page.type as () => Promise<ReactElement>)();
-  let html = renderToStaticMarkup(path.startsWith("/library") ? <LibraryLayout>{page}</LibraryLayout> : page);
+  // With the menu group open the layout wraps pages in MenuShell, an async server component: resolve it as the server would.
+  let html = renderToStaticMarkup(path.startsWith("/library") ? await resolveServer(LibraryLayout({ children: page })) : page);
   // The server sends the waiting state. Also check the plan assembled in the browser after /start.
   if (path === "/plan" && (release === "r0" || guest)) {
     const plan = assemblePlan(publicFacts, { ageBand: "11-12", childPhone: "android", parentPhone: "iphone", apps: [] });
@@ -320,7 +336,12 @@ it.each(["r0", "r0m", "r1"])("%s renders no internal anchor to a closed or held 
   if (release === "r1") screens.push("/library?agreement=shorts", "/library?agreement=bedtime");
   for (const screen of screens) {
     const document = await renderScreen(screen, release);
-    const served = (target: string) => paths.has(target) || (target.startsWith("/api/") && status(target) === 200);
+    // A dynamic page opened by its own switch (an ACADEMY_OPEN address, a LAUNCH_PENDING line, a course session) isn't in
+    // the crawled list; it counts as served only while its switch is on and the middleware answers 200. Closed, nothing changes.
+    const switchedOn = (target: string) => { const at = new URL(target, origin).pathname;
+      return academyOpens(at) || pendingOpen(at) || (COURSE_OPEN && at.startsWith("/course/")); };
+    const served = (target: string) => paths.has(target) || (target.startsWith("/api/") && status(target) === 200)
+      || (switchedOn(target) && status(target) === 200);
     failures.push(...auditPage(screen, document, origin, served, release === "r0"));
     // The browser gate runs the ordinary launch build. Check R0-specific copy here too.
     if (release === "r0") failures.push(...checkRenderedClaims(screen, document.structuredText, claims));
