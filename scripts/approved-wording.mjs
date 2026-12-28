@@ -3,8 +3,7 @@
  * Ties each approval to the exact words that Ben or Astra approved. content/claims/approved-wording.json holds a fingerprint of
  * every approved claim: its words, pages and scope, who approved it and when, and whether Ben must read it. If any of
  * them changes and the approval stays, or two branches merge one's new wording with the other's approval, the
- * fingerprint no longer fits and claims-check.mjs fails. Approvals recorded before 28 December 2026 cover the words
- * alone. They stand only as Ben's.
+ * fingerprint no longer fits and claims-check.mjs fails.
  *
  * After the exact words now in the register are approved, record them by id:
  *     node scripts/approved-wording.mjs CLM-1234 CLM-1235
@@ -50,10 +49,8 @@ export const fingerprint = ({ wording, lines = [], fixedParts = [], scenes = [],
 export const approval = (claim) => createHash("sha256").update(JSON.stringify([fingerprint(claim), claim.approvedBy ?? null, claim.approvedOn ?? null, claim.reader ?? null,
   claim.surfaces ?? null, claim.scope ?? null])).digest("hex").slice(0, 32);
 
-const stands = (claim, recorded) => recorded === approval(claim) || (claim.approvedBy === "Ben" && claim.reader === undefined && recorded === fingerprint(claim));
-
 export function approvedWordingProblems({ claims }, recorded) {
-  return claims.filter((claim) => claim.status === "approved" && !stands(claim, recorded[claim.id])).map(({ id }) =>
+  return claims.filter((claim) => claim.status === "approved" && recorded[claim.id] !== approval(claim)).map(({ id }) =>
     `${id}: ${recorded[id] ? "the wording, its pages, its scope or who approved it changed after it was approved. Set it back to pending-ben" : "no record of the exact words that were approved"}. ` +
     `Once these exact words are approved, run: node scripts/approved-wording.mjs ${id}`);
 }

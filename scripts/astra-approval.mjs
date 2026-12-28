@@ -63,8 +63,8 @@
  * WHO READS IT. Two named reviewers each mark every claim, in docs/astra/readers/<name>.json: { "by": "Claude reviewer D", "at": "...",
  * "marks": { "CLM-1234": ["<blockCode>", "ordinary"] } }. The other marks are "Ben" and "ordinary number", which means ordinary, and
  * the digits in it aren't a number to ring or message. A claim needs that one when three digits stand in it with no letter between
- * them. Astra may approve a line only when both have marked these exact words ordinary, and the writer of the job that passed it is neither
- * of them. One "Ben" is enough to send it to Ben, and it still needs Astra's pass. A "Ben" stands, whatever happens to the words, until the
+ * them. Astra may approve a line only when both have marked these exact words ordinary, and neither of them wrote a job that
+ * held them. One "Ben" is enough to send it to Ben, and it still needs Astra's pass. A "Ben" stands, whatever happens to the words, until the
  * same reader later marks the exact words now in the register ordinary. BEN_READS is a net under them. It can only add to Ben's lines, never clear one, and "reader": "Ben" in
  * the register does the same.
  *
@@ -140,20 +140,30 @@ function sentJob(text) {
   return { run, code, items, role: /\(safety\)$/.test(title) ? "safety" : /\(teaching\)$/.test(title) ? "teaching" : null };
 }
 const lastNumber = (id) => /\d+$/.exec(id)[0];
-/** Ways to write "to" between two ids. */
-const TO = /\s+(?:up\s*to|(?:right\s+)?through\s+to|thru|till|as\s+far\s+as)\s+/gi;
 /** "CLM-1235 - blocker - ...": one id, a dash, and words. */
 const OPENS = /^\s*(CLM-\d+(?:-\d+)?):? [-\u2013\u2014] ?[A-Za-z]/;
-/** Every claim a paragraph names, as its group and number: "CLM-384-001", "CLM-384-001 to 003", "CLM-1230, 1234 and 1240", "CLM-1230-40". */
+/** Numbers to ring aren't ends of a range, unless a claim of the job is named by one. */
+const RING = new Set(["999", "112", "101", "111", "159", "105"]);
+/**
+ * Every claim a paragraph names, as its group and number: "CLM-384-001", "CLM-384-001 all the way to 004", "CLM-1230, 31 and 1240".
+ * No list of joining words is kept. A number that soon follows an id belongs to its group, until a dash and a word start to say
+ * what is wrong. A shortened one takes its first digits from the id: 31 after 1230 is 1231.
+ */
 function claimNumbers(text, items) {
   const out = [];
   // "CLM-1230-1240" is two claims when no claim in the job is in a group 1230.
   const known = (group) => items.some(({ id }) => id.startsWith(`CLM-${group}-`));
-  for (const [, group, n, more] of text.matchAll(/CLM\W?(?:(\d+)\W)?(\d+)(\s*(?:(?:[-,/&]|to|and|or|through|until)\s*)+(?:\d+(?:\s*(?:(?:[-,/&]|to|and|or|through|until)\s*)+\d+)*))?/gi)) {
-    out.push([group ?? "", +n], ...(group && !known(group) ? [["", +group], ["", +n], ["", +(group.slice(0, -n.length) + n)]] : []));
-    for (const [, gap, one] of (more ?? "").matchAll(/(\D+)(\d+)/g)) {
-      const full = one.length === n.length ? one : one.length < n.length && (!/\s/.test(gap) || /to|through|until/i.test(gap)) ? n.slice(0, -one.length) + one : null;
-      if (full) out.push([group ?? "", +full], ...(group && !known(group) ? [["", +full]] : []));
+  for (const { 0: all, 1: group, 2: n, index } of text.matchAll(/CLM\W?(?:(\d+)\W)?(\d+)/gi)) {
+    const full = (whole, one) => +(one.length < whole.length ? whole.slice(0, -one.length) + one : one);
+    const add = (one) => out.push([group ?? "", full(n, one)], ...(group && !known(group) ? [["", full(n, one)], ["", full(group, one)]] : []));
+    if (group && !known(group)) out.push(["", +group]);
+    add(n);
+    let rest = text.slice(index + all.length);
+    for (let next; (next = /^(\D{1,30}?)(\d+)/.exec(rest)); rest = rest.slice(next[0].length)) {
+      const [, gap, one] = next;
+      if (/CLM|- ?(?!(?:to|and|or|through|until|up)\b)[a-z]/i.test(gap)) break;
+      if (/[\u00a3$\u20ac]\s*$/.test(gap) || (RING.has(one) && !items.some(({ id }) => lastNumber(id) === one))) continue;
+      add(one);
     }
   }
   return out;
@@ -178,7 +188,7 @@ function verdicts(answer, { run, code, items }) {
     const opener = OPENS.exec(one)?.[1];
     if (!items.some(({ id }) => id === opener)) return null;
     // By number alone, so that no way of writing an id, a list or a range hides one. It can take back a pass it needn't, never less.
-    const plain = one.normalize("NFKC").replace(/\p{Cf}/gu, "").replace(/[\p{Pd}\u2212]/gu, "-").replace(/[`"'*_\u2018\u2019\u201c\u201d]/g, "").replace(TO, " to ");
+    const plain = one.normalize("NFKC").replace(/\p{Cf}/gu, "").replace(/[\p{Pd}\u2212]/gu, "-").replace(/[`"'*_\u2018\u2019\u201c\u201d]/g, "");
     const numbers = new Set(plain.match(/\d+/g));
     const ends = claimNumbers(plain, items);
     const mine = (id) => { const [, group = "", n] = /^CLM-(?:(\d+)-)?(\d+)$/.exec(id); return [group, +n]; };
@@ -229,7 +239,7 @@ const rendered = (text) => String(text ?? "").replace(/<Tel n="([\d ]+)" ?\/>/g,
 const remember = (make) => { const kept = new Map(); return (text) => { if (!kept.has(text)) kept.set(text, make(text)); return kept.get(text); }; };
 const shown = remember((text) => clean(rendered(text)));
 /** The words people see, however they are written: no tags, link addresses, codes or marks for bold. Failures and Ben's rules are matched on these. */
-const plainly = remember((text) => shown(String(text ?? "").replace(/\{\s*(["'`])\s*\1\s*\}/g, " ").replace(/\[([^[\]]+)\]\([^)]*\)/g, "$1").replace(/ <(?:[/#]|https?:|sms:|tel:|mailto:)[^<> ]*>/g, "")).replace(/<[a-z/!][^>]*>/gi, " ").replace(/&#?\w+;/g, " ").replace(/[*_`~\\]+/g, "").replace(/\s+/g, " ").trim());
+const plainly = remember((text) => shown(String(text ?? "").replace(/\{\s*(["'`])\s*\1\s*\}/g, " ").replace(/\[([^[\]]+)\]\([^)]*\)/g, "$1").replace(/<(?:https?|sms|tel|mailto):([^<> ]*)>/gi, "$1").replace(/ <[/#][^<> ]*>/g, "")).replace(/<[a-z/!][^>]*>/gi, " ").replace(/&#?\w+;/g, " ").replace(/[*_`~\\]+/g, "").replace(/\s+/g, " ").trim());
 
 
 /** The letter that names a person, so "Claude writer A" and "Claude reviewer A" are one. */
@@ -309,6 +319,9 @@ function fits(short, long, at, { whole, least }) {
   }
   return false;
 }
+/** Letters and digits alone, so that "116 000" is 116000 and "e-mail" is email. Null when a text is too short to tell, or has a gap. */
+const squeeze = (text) => plainly(text).toLowerCase().replace(/(?<=\d)\.(?=\d{1,2}(?!\d))|[^\p{L}\p{N}]+/gu, (one) => (one === "." ? one : ""));
+const squeezed = (text) => { const words = gapped(text); return !words.includes(GAP) && (words.length > 2 || /\d{3}/.test(squeeze(text))) ? squeeze(text) : null; };
 /** A list's different words and how many gaps it has, worked out once for each list. */
 const lists = new WeakMap();
 const counted = (all) => { if (!lists.has(all)) lists.set(all, { words: new Set(all), gaps: all.filter((one) => one === GAP).length }); return lists.get(all); };
@@ -429,6 +442,7 @@ function saved(root, files) {
   problems.push(...all.flatMap((one) => one.problems), ...gaps(root, all));
   const decided = (dir, shape) => list(`${DIR}/${dir}`).flatMap((path) => {
     const value = json(readFileSync(join(root, path), "utf8"), path, shape, problems);
+    if (value && shape === READER && !Object.keys(value.marks ?? {}).length) problems.push(`${path} holds no marks`);
     if (value && hasName(value.by) && !Number.isNaN(moment(value.at))) return [{ ...value, path }];
     if (value) problems.push(`${path} must name who decided, such as "Claude reviewer B", and when`);
     return [];
@@ -443,7 +457,7 @@ function saved(root, files) {
   }
   const clear = new Set(decided("shared", SHARED).flatMap((one) => one.clear ?? []).map((one) => `${one.claim} ${one.block} ${one.failed}`));
   const items = all.flatMap((one) => one.items);
-  const faults = items.flatMap((item) => suspect(item).map((text) => ({ item, text, raw: clean(text), wordless: !gapped(text).some((one) => one !== GAP), forms: tokens(text) }))).map((one) => ({ ...one, runs: one.forms.flatMap(runs) }));
+  const faults = items.flatMap((item) => suspect(item).map((text) => ({ item, text, raw: clean(text), wordless: !gapped(text).some((one) => one !== GAP), squeezed: squeezed(text), forms: tokens(text) }))).map((one) => ({ ...one, runs: one.forms.flatMap(runs) }));
   files.set(DIR, { problems, marks, clear, items, faults });
   return files.get(DIR);
 }
@@ -457,7 +471,7 @@ export function astraProblems(claim, { root, today, files = new Map(), before = 
   const sentToBen = said.find((one) => one.mark === "Ben" && !said.some((later) => later.by === one.by && later.at > one.at && later.mark !== "Ben" && later.block === blockCode(claim)));
   const block = claimBlock(claim);
   const about = items.filter(({ id }) => id === claim.id);
-  const writers = new Set(about.filter((one) => one.passed && one.block === block).map(({ writer }) => writer));
+  const writers = new Set(about.filter((one) => one.block === block).map(({ writer }) => writer));
   const why = benReads(claim) ?? (sentToBen ? `${sentToBen.by} marked it for Ben` : null);
   if (byAstra) {
     const reader = why ? `Ben must read this one: ${why}` : readerProblem(claim, marks, writers);
@@ -489,10 +503,11 @@ export function astraProblems(claim, { root, today, files = new Map(), before = 
   // With nothing taken out. A failed text that has no words, such as <tel:1111>, is looked for anywhere (roll-64 J01-3).
   const own = new Set(says(claim).map(clean));
   const written = [...own].join(" ");
-  for (const { item, text, raw, wordless, forms, runs: theirs } of faults) {
+  const run = says(claim).map(squeeze).join("");
+  for (const { item, text, raw, wordless, squeezed: tight, forms, runs: theirs } of faults) {
     // Its own failure in a safety job is cleared by its own later pass for safety.
     if (passedAt > item.at || (item.id === claim.id && passedFor[item.role] > item.at)) continue;
-    if (own.has(raw) || (wordless && raw && written.includes(raw)) || forms.some((words) => all.some((one) => holds(whole, one, words)))) problems.push(`it holds words that Astra failed in ${item.name}, and no later answer passes it: "${text}"`);
+    if (own.has(raw) || (wordless && raw && written.includes(raw)) || (tight && run.includes(tight)) || forms.some((words) => all.some((one) => holds(whole, one, words)))) problems.push(`it holds words that Astra failed in ${item.name}, and no later answer passes it: "${text}"`);
     else if (theirs.some((run) => mine.has(run)) && !clear.has(`${claim.id} ${blockCode(claim)} ${item.name}`)) problems.push(`it shares six words with a text that Astra failed in ${item.name}. It needs a later pass, or a named reviewer in ${DIR}/shared/: "${text}"`);
   }
   return [...new Set(problems)];
@@ -500,6 +515,17 @@ export function astraProblems(claim, { root, today, files = new Map(), before = 
 
 /** Files in docs/astra/ that this branch changed or removed, and the list of earlier approvals. New files are fine. */
 export const changedHistory = (root, base) => execFileSync("git", ["diff", "--no-renames", "--diff-filter=a", "--name-only", base, "HEAD", "--", DIR, "docs/astra-before.json"], { cwd: root, encoding: "utf8" }).split("\n").filter(Boolean);
+
+/**
+ * Marks that this branch adds, and that don't fit a claim as it stands in the register now. Later the words may change, and the
+ * mark stays as history, so this is asked only when a file is new.
+ */
+export function strayMarks(root, base) {
+  const claims = new Map(JSON.parse(readFileSync(join(root, "content/claims/register.json"), "utf8")).claims.map((claim) => [claim.id, claim]));
+  const added = execFileSync("git", ["diff", "--no-renames", "--diff-filter=A", "--name-only", base, "HEAD", "--", `${DIR}/readers`], { cwd: root, encoding: "utf8" }).split("\n").filter(Boolean);
+  return added.flatMap((path) => Object.entries(JSON.parse(readFileSync(join(root, path), "utf8")).marks ?? {})
+    .filter(([id, mark]) => !claims.has(id) || mark?.[0] !== blockCode(claims.get(id))).map(([id]) => `${path}: ${id}`));
+}
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const base = process.argv[process.argv.indexOf("--base") + 1];
@@ -509,4 +535,9 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     console.error(`Astra's records can't be edited or removed. Add a new one instead:\n${changed.map((file) => `  ✖ ${file}`).join("\n")}`);
     process.exitCode = 1;
   } else console.log("✓ No Astra record was edited or removed.");
+  const stray = strayMarks(join(dirname(fileURLToPath(import.meta.url)), ".."), base);
+  if (stray.length) {
+    console.error(`These new marks name a claim that isn't in the register, or carry a code that isn't its own now:\n${stray.map((one) => `  ✖ ${one}`).join("\n")}`);
+    process.exitCode = 1;
+  }
 }

@@ -50,11 +50,12 @@ describe("FIN-CLAIMS register (KW148)", () => {
     expect(approvedWordingProblems(register, approvedWording())).toEqual([]);
   });
 
-  it("keeps an approval recorded before 28 December only as Ben's, for the same words", () => {
+  it("takes no record that covers the words alone, so an old approval can't move to a new page", () => {
     const approved = { ...base, id: "CLM-1234", status: "approved", approvedBy: "Ben", approvedOn: "2026-12-21" };
-    const old = { "CLM-1234": fingerprint(approved as unknown as Parameters<typeof fingerprint>[0]) };
-    expect(approvedWordingProblems({ claims: [approved] }, old)).toEqual([]);
-    for (const change of [{ wording: "New words." }, { approvedBy: "Astra" }, { reader: "Ben" }]) expect(approvedWordingProblems({ claims: [{ ...approved, ...change }] }, old)).toHaveLength(1);
+    expect(approvedWordingProblems({ claims: [approved] }, { "CLM-1234": fingerprint(approved as unknown as Parameters<typeof fingerprint>[0]) })).toHaveLength(1);
+    const recorded = approvedWording();
+    const live = register.claims.filter((one: { status: string }) => one.status === "approved");
+    expect(approvedWordingProblems({ claims: live.map((one: { surfaces: string[] }) => ({ ...one, surfaces: [...one.surfaces, "/new-page"] })) }, recorded)).toHaveLength(live.length);
   });
 
   it("never lets one side of a merge lend its approval to the other's words (Astra roll-64 J01-4)", () => {

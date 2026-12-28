@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
 import { canApprove } from "../../lib/trust/approver.mjs";
-import { astraJob, benReads, blockCode, changedHistory, claimBlock, hasName } from "../../scripts/astra-approval.mjs";
+import { astraJob, benReads, blockCode, changedHistory, claimBlock, hasName, strayMarks } from "../../scripts/astra-approval.mjs";
 import { fingerprint } from "../../scripts/approved-wording.mjs";
 import { checkRegister } from "../../scripts/claims-check.mjs";
 
@@ -555,6 +555,23 @@ it("spots a record that was edited or removed, but not a new one", () => {
   expect(changedHistory(root, "HEAD^1")).toEqual(["docs/astra-before.json", "docs/astra/one.json", "docs/astra/originals/two.answer.md"]);
 });
 
+it("refuses a new file of marks that names no claim, or carries a code that isn't the claim's own now", () => {
+  const git = (...args: string[]) => execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.com", ...args], { cwd: root, encoding: "utf8" });
+  mkdirSync(join(root, "content/claims"), { recursive: true });
+  put("content/claims/register.json", JSON.stringify({ claims: [claim()] }));
+  git("init", "-q"); git("add", "."); git("commit", "-qm", "one");
+  const old = claim({ wording: "Earlier words." });
+  for (const [id, block] of [["CLM-1234", blockCode(old)], ["CLM-9999", blockCode(claim())], ["CLM-1234", blockCode(claim())]]) put(`docs/astra/readers/new-${id}-${block}.json`, JSON.stringify({ by: "Claude reviewer F", at: "2026-12-23T09:00:00Z", marks: { [id]: [block, "Ben"] } }));
+  git("add", "."); git("commit", "-qm", "two");
+  expect(strayMarks(root, "HEAD^1")).toHaveLength(2);
+  put("docs/astra/readers/empty.json", JSON.stringify({ by: "Claude reviewer F", at: "2026-12-23T09:00:00Z" }));
+  expect(check()).toContain("holds no marks");
+  // Words that change later leave the old marks alone.
+  put("content/claims/register.json", JSON.stringify({ claims: [old] }));
+  git("add", "."); git("commit", "-qm", "three");
+  expect(strayMarks(root, "HEAD^1").filter((one) => !one.includes("empty"))).toEqual([]);
+});
+
 describe("Astra's roll-64 cases", () => {
   const later = (one: Claim, said: string, extra: Extra = {}) => record("later", { claims: [one], said: [said], at: "2026-12-23T12:00:00Z", ...extra });
 
@@ -587,9 +604,29 @@ describe("Astra's roll-64 cases", () => {
     }
   });
 
+  it("finds a failed text whose number or words are only spaced or linked differently", () => {
+    for (const [kept, failed] of [["Ring Childline <tel:1111> for help today.", "Ring Childline <tel:1111>"], ["Ring 116000 at any time.", "Ring 116 000 at any time."], ["Ring 116 000 at any time.", "Ring 116000 at any time."],
+      ["Call Childline on 08001111 today.", "Call Childline on 0800 1111 today."], ["We'll e-mail you every single week.", "We'll email you every single week."], ["Call 08001111.", "Call 0800 1111"]]) {
+      const one = { wording: kept, approvedBy: "Ben" };
+      later(other("Tap Done."), "PASSED");
+      expect(passes(one)).toBe("");
+      later(other(failed), "FAILED 1");
+      expect(see(claim(one)), kept).toContain("words that Astra failed");
+    }
+    later(other("Set up 116 phones now."), "FAILED 1");
+    expect(passes({ wording: "Set up 11 phones now.", approvedBy: "Ben" })).toBe("");
+  });
+
   it("never counts the job's writer as a reader, and needs two people on each answer (J01-5)", () => {
     record("one", { writer: "Claude reviewer D" });
     expect(check()).toContain("neither the writer of the job");
+    // Sent again by somebody else after it failed: the first writer still wrote it.
+    record("one", { writer: "Claude reviewer D", said: ["FAILED 1"], at: "2026-12-23T08:10:00Z" });
+    record("two", { at: "2026-12-23T10:10:00Z" });
+    expect(check()).toContain("neither the writer of the job");
+    for (const file of readdirSync(join(root, "docs/astra/originals")).filter((name) => name.startsWith("two."))) rmSync(join(root, "docs/astra/originals", file));
+    rmSync(join(root, "docs/astra/two.json"));
+    record("one", { writer: "Claude reviewer D" });
     read(claim(), ["ordinary", "ordinary"], ["Claude reviewer F", "Claude reviewer E"]);
     expect(check()).toBe("");
     const path = join(root, "docs/astra/one.json");
@@ -620,10 +657,22 @@ describe("Astra's roll-64 cases", () => {
   it("takes back the claim in the middle however the range is written (J01-7)", () => {
     const three = ["001", "002", "003"].map((n, i) => claim({ id: `CLM-384-${n}`, wording: ["Tap Done.", "Choose Family.", "Close the app."][i], approvedBy: "Ben" }));
     put("guide.mdx", three.map((one) => one.wording).join("\n"));
-    for (const range of ["CLM-384-001 to 003", "CLM-384-001 up to 003", "`CLM-384-001` to `003`", "CLM-384-001 through to 003", "**CLM-384-001** \u2013 **003**", "CLM-384-001 thru 003", "CLM-384-001, and on as far as 003"]) {
+    for (const range of ["CLM-384-001 to 003", "CLM-384-001 up to 003", "`CLM-384-001` to `003`", "CLM-384-001 through to 003", "**CLM-384-001** \u2013 **003**", "CLM-384-001 thru 003", "CLM-384-001, and on as far as 003", "CLM-384-001 \u2026 003", "CLM-384-001 \u2192 003", "CLM-384-001 (to 003)", "CLM-384-001 all the way to 003", "CLM-384-001 to and including 003", "CLM-384-001, 2 and 3", "CLM-384-001 'til 003", "CLM-384-001..003"]) {
       record("one", { claims: three, said: ["FAILED 1", "PASSED", "FAILED 1"], findings: `CLM-384-001 - blocker - Wrong in ${range}.\nCLM-384-003 - blocker - Wrong.` });
       expect(see(three[1]), range).toContain("didn't pass");
     }
+    // The last claim of the range is in another job.
+    for (const range of ["001 \u2026 004", "001 \u2192 004", "001 (to 004)", "001 all the way to 004", "001 to claim 004", "001, 2 and 3"]) {
+      record("one", { claims: three, said: ["FAILED 1", "PASSED", "PASSED"], findings: `CLM-384-001 - blocker - Wrong. So is CLM-384-${range}.` });
+      for (const one of three.slice(1)) expect(see(one), range).toContain("didn't pass");
+    }
+    const plain = [1230, 1231, 1232].map((n, i) => claim({ id: `CLM-${n}`, wording: ["Tap Done.", "Choose Family.", "Close the app."][i], approvedBy: "Ben" }));
+    for (const list of ["CLM-1230, 31, 32", "CLM-1230/31/32", "CLM-1230 \u2026 32", "CLM-1230 \u2192 1240"]) {
+      record("one", { claims: plain, said: ["FAILED 1", "PASSED", "PASSED"], findings: `CLM-1230 - blocker - Wrong. See ${list}.` });
+      for (const one of plain.slice(1)) expect(see(one), list).toContain("didn't pass");
+    }
+    record("one", { claims: three, said: ["FAILED 1", "PASSED", "PASSED"], findings: "CLM-384-001 - blocker - Unlike CLM-384-001, 999 is right, and it costs \u00a34." });
+    expect(see(three[1])).toBe("");
     record("one", { claims: three, said: ["FAILED 1", "PASSED", "PASSED"], findings: "CLM-384-001 - blocker - It should say 999 within 30 seconds." });
     expect(see(three[1])).toBe("");
   });
