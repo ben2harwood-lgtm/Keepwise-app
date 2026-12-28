@@ -65,6 +65,11 @@ final class ShareImage {
      * #share-image the app opened it with (so a redirect elsewhere, or a different page, never gets the image).
      */
     static boolean isCheckerPage(String url, String site, boolean needFragment) {
+        return isCheckerPage(url, site, needFragment ? FRAGMENT : null);
+    }
+
+    /** Q02 J01-8: the same, opened with this marker (#share-image or #share-text); a null marker accepts any. */
+    static boolean isCheckerPage(String url, String site, String fragment) {
         String expected = origin(site);
         if (url == null || expected == null) return false;
         try {
@@ -73,7 +78,7 @@ final class ShareImage {
                 || uri.getRawUserInfo() != null) return false;
             if (!expected.equals("https://" + uri.getHost().toLowerCase(Locale.ROOT))) return false;
             if (!CHECK_PATH.equals(uri.getRawPath())) return false;
-            return !needFragment || FRAGMENT.equals(uri.getRawFragment());
+            return fragment == null || fragment.equals(uri.getRawFragment());
         } catch (Exception e) {
             return false;
         }

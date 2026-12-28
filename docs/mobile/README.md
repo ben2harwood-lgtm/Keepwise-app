@@ -126,15 +126,19 @@ it never reaches the server or its logs. Cut at 4,000 UTF-16 units; a cut share 
 check, then clears the address. iOS hands the text from the extension to the app through the app group
 `group.uk.keepwise.app` (one item, read once, dropped after 10 minutes).
 
-iPhone, for the checker-enabled release (Q02 J01-8 to J01-12; the checker stays off until approved):
+For the checker-enabled release (Q02 J01-8 to J01-12; the checker stays off until approved). All of this is on
+iPhone; Android has the J01-8 parts, as noted:
 
 - Shared text no longer goes in the address. The app opens `/library/check#share-text` (a marker only) and hands the
   text over in memory with `www/share-text-handover.js`: a `kw:share-text` event with `{ text, cut, id }`, a one-use
   id, only on the checker on the app's own site, before a deadline. It uses the same ready flag and cancel script as
-  screenshots. Android still uses `#share=`.
+  screenshots. Android does the same (`ShareLink.handOverScript`) and no longer builds a `#share=` link; the Home
+  screen's own check box (`www/logic.js`) still does, for text typed there.
 - A waiting share is shown only after the family answers "Check it" in the app (CLM-418-003 to 005, pending). "Not
   now", leaving the app, a newer share or an account change drops it. An account change or sign-out also clears the
-  extension's folder and leaves a checker page that is on screen.
+  extension's folder and leaves a checker page that is on screen. Android asks the same question with the same
+  approval switch (`ShareHold.APPROVED`), for text and pictures, and drops the held share on leaving the app, a newer
+  share, emergency help, a widget or reminder tap, and an account change (which also leaves a checker page on screen).
 - The extension and the app take a file lock (`share.lock`, flock) in the app group around starting a request and
   around checking and saving a result. An owner marker that can't be rewritten authorises nothing.
 - The extension collects message text and links separately from every attachment, then removes repeats, then cuts

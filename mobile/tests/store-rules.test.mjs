@@ -93,11 +93,13 @@ test("Android keeps sign-in cookies out of backups and doesn't ask for exact ala
   assert.doesNotMatch(manifest, /activity-alias|android\.intent\.action\.SEND/);
 });
 
-test("Android builds the same checker link as the home screen; iOS never puts shared text in the address", () => {
+test("neither app puts shared text in the address", () => {
   const swift = read("ios/App/App/KeepWiseBridge.swift") + read("ios/App/CheckThis/SharedInbox.swift");
-  const java = read("android/app/src/main/java/uk/keepwise/app/ShareLink.java");
-  assert.match(java, /\/library\/check#share=/);
-  assert.match(java, /4000/);
+  const java = read("android/app/src/main/java/uk/keepwise/app/ShareLink.java") + read("android/app/src/main/java/uk/keepwise/app/MainActivity.java");
+  // Q02 J01-8: Android hands shared text over in memory too (share-text-handover.js), cut at 4000.
+  assert.doesNotMatch(java, /#share=|encodeURIComponent/);
+  assert.match(java, /static final int MAX_SHARE = 4000/);
+  assert.match(java, /readAsset\("public\/share-text-handover\.js"\)/);
   // Q02 J01-8: iOS hands shared text over in memory (share-text-handover.js), capped at 4000 before it is saved.
   assert.doesNotMatch(swift, /#share=/);
   assert.match(swift, /static let maxShare = 4000/);
@@ -187,7 +189,9 @@ test("screenshot sharing: images go to the checker in memory, never in the URL",
   // The picture is only ever handed to the checker page on our own site, and dropped after any other page load.
   // (The rules themselves are unit-tested: PendingShareTest.java and AppTests/ShareDeliveryTests.swift.)
   const pendingJava = read("android/app/src/main/java/uk/keepwise/app/PendingShare.java");
-  assert.match(pendingJava, /ShareImage\.isCheckerPage\(url, site, true\)/);
+  // Opened with this share's own marker (#share-image, or #share-text for text, Q02 J01-8).
+  assert.match(pendingJava, /ShareImage\.isCheckerPage\(url, site, marker\)/);
+  assert.match(read("android/app/src/main/java/uk/keepwise/app/ShareImage.java"), /return isCheckerPage\(url, site, needFragment \? FRAGMENT : null\);/);
   assert.match(main, /switch \(pending\.pageFinished\(view\.getUrl\(\), getString\(R\.string\.keepwise_site\), SystemClock\.elapsedRealtime\(\)\)\) \{\s*case DELIVER: view\.evaluateJavascript\(pending\.takeDeliveredScript\(\), null\)/);
   assert.match(bridge, /self\.act\(on: self\.delivery\.pageFinished\(url: webView\.url, site: site, newestRequest: ShareRequest\.current\(\)\?\.id, now: ShareClock\.now\(\)\), webView\)/);
   // Q02 J01-8: and opened with this share's own marker (#share-image or #share-text).
@@ -283,7 +287,8 @@ test("OFF keeps the form hidden and still handles stale shares without opening a
   assert.match(read("www/site.js"), /window\.KW_CHECKER_LIVE = false;/);
   assert.match(read("android/app/src/main/res/values/strings.xml"), /name="keepwise_checker_live"[^>]*>false</);
   assert.match(read("ios/App/App/Info.plist"), /<key>KWCheckerLive<\/key>\s*<false\/>/);
-  assert.match(read("android/app/src/main/java/uk/keepwise/app/MainActivity.java"), /if \(!Boolean\.parseBoolean\(getString\(R\.string\.keepwise_checker_live\)\)\)[\s\S]{0,300}showHomeNote\("checker-soon"\)/);
+  // Q02 J01-8: on Android too, a share needs the approved question as well as the checker.
+  assert.match(read("android/app/src/main/java/uk/keepwise/app/MainActivity.java"), /if \(!Boolean\.parseBoolean\(getString\(R\.string\.keepwise_checker_live\)\) \|\| !ShareHold\.APPROVED\) \{\s*if \(bridge != null\) showHomeNote\("checker-soon"\);\s*return;/);
   // Q02 J01-8: a waiting share also needs the approved question before it can be shown.
   assert.equal((read("ios/App/App/KeepWiseBridge.swift").match(/guard sharesOpen else \{ loadHomeNote\(webView, "checker-soon"\); return \}/g) || []).length, 2);
   assert.match(read("ios/App/App/KeepWiseBridge.swift"), /private var sharesOpen: Bool \{ checkerLive && ShareConfirm\.approved \}/);
@@ -602,7 +607,7 @@ test("Q02 J01-1: an account change locks everything, natively, and an idle app r
     assert.match(changed, step);
   }
   assert.match(android, /if \(freshHome && home\(web\.getUrl\(\)\)\) \{\s*freshHome = false;\s*web\.clearHistory\(\);/);
-  assert.match(main, /void dropWaitingShare\(\) \{\s*pending\.cancel\(\);\s*reads\.replace\(/);
+  assert.match(main, /void dropWaitingShare\(\) \{\s*dropHeldShare\(\);\s*pending\.cancel\(\);\s*reads\.replace\(/);
   const ios = bridge.slice(bridge.indexOf("func accountChanged()"), bridge.indexOf("func touched()"));
   for (const step of [/session\.unlocked = false/, /prompt\?\.invalidate\(\)/, /moved\(\)/, /FileSheets\.shared\.closeForLock\?\(\)/,
     /dropWaitingShare\(\)/, /removeObject\(forKey: "kw\.planSaved"\)/, /CourseResume\.save\(0\)/, /removeObject\(forKey: preference\)/,

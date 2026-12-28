@@ -323,8 +323,8 @@ test("N6: a failed or stalled main-frame load of the site opens Home with #site-
   // PR 418 review: the wait starts when the load is asked for (links, redirects, the app's own loads), ends at the
   // server's answer or any history change, never stops a page, and never fires in the background.
   assert.match(main, /boolean handled = super\.shouldOverrideUrlLoading\(view, request\);[\s\S]{0,160}if \(!handled && rules != null\) rules\.siteLoadRequested\(request\.getUrl\(\)\.toString\(\)\);\s*return handled;/);
-  assert.match(main, /rules\.siteLoadRequested\(target\);\s*bridge\.getWebView\(\)\.loadUrl\(target\);/);
-  assert.match(main, /rules\.siteLoadRequested\(ShareImage\.checkUrl\(site\)\);\s*\}\s*webView\.loadUrl\(ShareImage\.checkUrl\(site\)\);/);
+  // Shared text and pictures both load the checker through deliverShare (Q02 J01-8).
+  assert.match(main, /rules\.siteLoadRequested\(checker\);\s*\}\s*webView\.loadUrl\(checker\);/);
   assert.match(main, /super\.doUpdateVisitedHistory\(view, url, reload\);[\s\S]{0,140}rules\.siteCommitted\(\);/);
   assert.match(plugin, /void siteCommitted\(\) \{\s*siteWait\+\+;\s*\}/);
   assert.match(plugin, /if \(wait != siteWait \|\| away\) return;\s*siteWait\+\+;\s*\(\(MainActivity\) getActivity\(\)\)\.showHomeNote\("site-unreachable"\);\s*\}, StoreRules\.FIRST_PAINT_TIMEOUT_MS\);/);
@@ -342,7 +342,8 @@ test("PR 418 review: Back from Home never returns to the page that failed (site-
   const main = src("android/app/src/main/java/uk/keepwise/app/MainActivity.java");
   const plugin = src("android/app/src/main/java/uk/keepwise/app/StoreRulesPlugin.java");
   assert.match(main, /void showHomeNote\(String note\) \{[\s\S]{0,200}rules\.homeNoteRequested\(note\);/);
-  assert.match(main, /if \(!target\.equals\(url\)\) rules\.homeNoteRequested\("offline-share"\);/);
+  // The offline note for a share goes through showHomeNote (Q02 J01-8), which marks it above.
+  assert.match(main, /if \(!isOnline\(\)\) \{\s*showHomeNote\("offline-share"\);/);
   assert.match(plugin, /forgetHistoryAtHome = "site-unreachable"\.equals\(note\) \|\| "offline-share"\.equals\(note\);/);
   // Only once Home itself is drawn, so the current entry is Home and only what was behind it goes.
   const drawn = plugin.split("void pageCommitVisible(String url) {")[1].split("\n    }\n")[0];

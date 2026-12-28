@@ -45,22 +45,14 @@ public class StoreRulesTest {
     }
 
     @Test
-    public void shareLinkMatchesEncodeURIComponent() {
-        assertEquals("https://keepwise.uk/library/check#share=Hi%20Mum%2C%20send%20%C2%A3200%3F%20(now)",
-            ShareLink.checkUrl("https://keepwise.uk", "  Hi Mum, send £200? (now) "));
-        assertNull(ShareLink.checkUrl("https://keepwise.uk", "  "));
-        assertNull(ShareLink.checkUrl("https://keepwise.uk", null));
-    }
-
-    @Test
-    public void cutSharesSaySo() {
+    public void sharedTextIsCutToTheAgreedLengthAndSaysSo() {
         StringBuilder s = new StringBuilder();
         for (int i = 0; i < 4000; i++) s.append('a');
-        assertFalse(ShareLink.checkUrl("https://keepwise.uk", "  " + s + "  ").contains("&cut"));
-        String cut = ShareLink.checkUrl("https://keepwise.uk", s + "b");
-        assertTrue(cut.endsWith("&cut=1"));
-        assertEquals(4000, cut.length() - "https://keepwise.uk/library/check#share=".length() - "&cut=1".length());
-        assertEquals("https://keepwise.uk/library/check#share=a%26cut%3D1", ShareLink.checkUrl("https://keepwise.uk", "a&cut=1"));
+        assertFalse(ShareLink.isCut("  " + s + "  "));
+        assertTrue(ShareLink.isCut(s + "b"));
+        assertEquals(4000, ShareLink.clean(s + "b").length());
+        assertNull(ShareLink.clean("  "));
+        assertNull(ShareLink.clean(null));
     }
 
     @Test

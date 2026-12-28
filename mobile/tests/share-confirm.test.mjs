@@ -155,3 +155,53 @@ test("J01-12: future-dated records are refused and deadlines use elapsed time", 
   assert.match(inbox, /Date\(\)\.timeIntervalSince\(written\) >= 0,/);
   assert.doesNotMatch(bridge, /now: Date\(\)/);
 });
+
+// Android's half of J01-8 (Android can't compile on this Mac; the Java unit tests are ShareHoldTest and
+// PendingShareTest).
+const javaFile = (name) => read(`android/app/src/main/java/uk/keepwise/app/${name}.java`);
+
+test("Android J01-8: the same question, words and approval switch as iOS", () => {
+  const hold = javaFile("ShareHold");
+  const javaConst = (name) => hold.match(new RegExp(`static final String ${name} = "([^"]*)"`))[1];
+  assert.equal(javaConst("TITLE"), claim("CLM-418-003").wording);
+  assert.equal(javaConst("CHECK"), claim("CLM-418-004").wording);
+  assert.equal(javaConst("NOT_NOW"), claim("CLM-418-005").wording);
+  assert.match(hold, /static final boolean APPROVED = false;/);
+  for (const id of ["CLM-418-003", "CLM-418-004", "CLM-418-005"]) {
+    assert.ok(claim(id).sources.includes("mobile/android/app/src/main/java/uk/keepwise/app/ShareHold.java"), id);
+  }
+  assert.match(read("android/app/src/main/res/values/strings.xml"), /name="keepwise_checker_live"[^>]*>false</);
+});
+
+test("Android J01-8: text and pictures are held, asked about, then handed over in memory to the marked checker", () => {
+  const main = javaFile("MainActivity");
+  const open = main.slice(main.indexOf("private void openShared(Intent intent)"), main.indexOf("private void askBeforeShowing"));
+  assert.match(open, /askBeforeShowing\(text\);/);
+  assert.doesNotMatch(open, /loadUrl/);
+  const image = main.slice(main.indexOf("private void openSharedImage"), main.indexOf("abstract static class ShareReads"));
+  assert.match(image, /else askBeforeShowing\(picture\);/);
+  assert.doesNotMatch(image, /deliverShare|loadUrl/);
+  const ask = main.slice(main.indexOf("private void askBeforeShowing"), main.indexOf("private void showHeldShare"));
+  assert.match(ask, /\.setNegativeButton\(ShareHold\.NOT_NOW, \(dialog, which\) -> held = null\)/);
+  assert.match(ask, /\.setPositiveButton\(ShareHold\.CHECK, \(dialog, which\) -> showHeldShare\(\)\)/);
+  assert.match(ask, /\.setOnCancelListener\(dialog -> held = null\)/);
+  const show = main.slice(main.indexOf("private void showHeldShare"), main.indexOf("/** A screenshot or photo"));
+  assert.match(show, /if \(!share\.inTime\(SystemClock\.elapsedRealtime\(\)\)\) \{\s*showHomeNote\("share-failed"\);/);
+  assert.match(show, /ShareLink\.handOverScript\(textHandOverTemplate, site, share\.content, share\.cut, deadline\)/);
+  assert.match(show, /deliverShare\(site, script, SystemClock\.elapsedRealtime\(\) \+ ShareImage\.DELIVERY_WINDOW_MS, share\.fragment\(\)\)/);
+  assert.match(main, /pending\.await\(script, expires, fragment\);\s*String checker = site \+ ShareImage\.CHECK_PATH \+ "#" \+ fragment;/);
+  assert.match(javaFile("PendingShare"), /if \(!ShareImage\.isCheckerPage\(url, site, marker\)\) return Outcome\.DROPPED;/);
+  assert.match(javaFile("ShareLink"), /static final String FRAGMENT = "share-text";/);
+});
+
+test("Android J01-8: the held share goes on leaving, a newer share, emergency help, a widget, a reminder or an account change", () => {
+  const main = javaFile("MainActivity");
+  assert.match(main, /public void onStop\(\) \{[\s\S]{0,200}dropHeldShare\(\);/);
+  for (const at of ["void dropWaitingPicture()", "void openEmergencyScreen()", "private void openWidget(Intent intent)", "private void openShared(Intent intent)", "void dropWaitingShare()"]) {
+    const body = main.slice(main.indexOf(at), main.indexOf("\n    }\n", main.indexOf(at)));
+    assert.match(body, /dropHeldShare\(\);/, at);
+  }
+  const drop = main.slice(main.indexOf("void dropWaitingShare()"), main.indexOf("private void dropHeldShare()"));
+  assert.match(drop, /ShareImage\.isCheckerPage\(webView\.getUrl\(\), site, \(String\) null\)\) \{\s*webView\.loadUrl\(bridge\.getLocalUrl\(\) \+ "\/index\.html"\);/);
+  assert.match(javaFile("StoreRulesPlugin"), /dropWaitingShare\(\)/);
+});

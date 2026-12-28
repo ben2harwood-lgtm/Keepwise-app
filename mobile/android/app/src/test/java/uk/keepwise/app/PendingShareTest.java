@@ -90,4 +90,17 @@ public class PendingShareTest {
         assertEquals(PendingShare.Outcome.FAILED, p.resumed(1_001));
         assertNull(p.takeDeliveredScript());
     }
+
+    /** Q02 J01-8: shared text waits for the checker opened with #share-text; a page opened for a picture never gets it. */
+    @Test
+    public void textGoesOnlyToTheCheckerOpenedForText() {
+        PendingShare p = new PendingShare();
+        p.await("T", 1_000, ShareLink.FRAGMENT);
+        assertEquals(PendingShare.Outcome.DELIVER, p.pageFinished("https://keepwise.uk/library/check#share-text", SITE, 500));
+        assertEquals("T", p.takeDeliveredScript());
+        p.await("T", 1_000, ShareLink.FRAGMENT);
+        assertEquals(PendingShare.Outcome.DROPPED, p.pageFinished(CHECKER, SITE, 500));
+        p.await("A", 1_000);
+        assertEquals(PendingShare.Outcome.DROPPED, p.pageFinished("https://keepwise.uk/library/check#share-text", SITE, 500));
+    }
 }

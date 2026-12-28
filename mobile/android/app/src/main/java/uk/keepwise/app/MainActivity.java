@@ -43,6 +43,11 @@ public class MainActivity extends BridgeActivity {
     /** A shared screenshot waiting for the checker page, in memory only (PendingShare.java). */
     private final PendingShare pending = new PendingShare();
     private String handOverTemplate = null;
+    /** Q02 J01-8: www/share-text-handover.js, for shared text. */
+    private String textHandOverTemplate = null;
+    /** Q02 J01-8: a share held in memory while the family is asked whether to show it (ShareHold), and the question. */
+    private ShareHold held = null;
+    private android.app.AlertDialog shareQuestion = null;
     private int smallestWidth = Configuration.SMALLEST_SCREEN_WIDTH_DP_UNDEFINED;
     private final ScheduledExecutorService shareTimer = Executors.newSingleThreadScheduledExecutor();
     private final ShareReads reads = new ShareReads(shareTimer) {
@@ -80,6 +85,7 @@ public class MainActivity extends BridgeActivity {
         String lockNavigation = readAsset("public/lock-navigation.js");
         String reminderTap = readAsset("public/reminder-tap.js");
         handOverTemplate = readAsset("public/share-handover.js");
+        textHandOverTemplate = readAsset("public/share-text-handover.js");
         if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
             Set<String> origins = new HashSet<>();
             for (String host : StoreRules.KEEPWISE_HOSTS) origins.add("https://" + host);
@@ -181,10 +187,33 @@ public class MainActivity extends BridgeActivity {
         return super.dispatchKeyEvent(event);
     }
 
-    /** Q02 J01-1: the account changed, so a shared picture waiting for the checker (here or in the page) is dropped. */
+    /**
+     * Q02 J01-1 and J01-8: the account changed (or someone signed out). Every share goes: one held for the question
+     * (and the question), one being read, one waiting for the checker (here or in the page), and a checker page on
+     * screen that may be showing one (Home instead).
+     */
     void dropWaitingShare() {
+        dropHeldShare();
         pending.cancel();
         reads.replace(bridge == null ? null : bridge.getWebView());
+        if (bridge == null) return;
+        WebView webView = bridge.getWebView();
+        String site = getString(R.string.keepwise_site);
+        webView.post(() -> {
+            if (bridge != null && !isFinishing() && ShareImage.isCheckerPage(webView.getUrl(), site, (String) null)) {
+                webView.loadUrl(bridge.getLocalUrl() + "/index.html");
+            }
+        });
+    }
+
+    /** Q02 J01-8: the held share and its question go, unanswered. */
+    private void dropHeldShare() {
+        held = null;
+        if (shareQuestion != null) {
+            android.app.AlertDialog question = shareQuestion;
+            shareQuestion = null;
+            question.dismiss();
+        }
     }
 
     @Override
@@ -210,6 +239,8 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onStop() {
         if (rules != null) rules.leave();
+        // Q02 J01-8: leaving the app drops a share still waiting for "Check it"; it is never asked about again.
+        dropHeldShare();
         super.onStop();
     }
 
@@ -246,6 +277,7 @@ public class MainActivity extends BridgeActivity {
 
     /** J01-9: a verified reminder tap replaces the page: a picture still waiting or being read is dropped. */
     void dropWaitingPicture() {
+        dropHeldShare();
         pending.cancel();
         reads.replace(bridge == null ? null : bridge.getWebView());
     }
@@ -257,6 +289,7 @@ public class MainActivity extends BridgeActivity {
      */
     void openEmergencyScreen() {
         ReminderTaps.superseded();
+        dropHeldShare();
         pending.cancel();
         reads.replace(bridge == null ? null : bridge.getWebView());
         startActivity(EmergencyActivity.intent(this));
@@ -272,14 +305,16 @@ public class MainActivity extends BridgeActivity {
         ReminderTaps.superseded();
         // J09-9: a picture still waiting or being read, or its failure note, must not replace the widget's page
         // (emergency help) afterwards. Drop it, as a newer share would.
+        dropHeldShare();
         pending.cancel();
         reads.replace(bridge == null ? null : bridge.getWebView());
         rules.openFromWidget(page);
     }
 
     /**
-     * "Check with KeepWise" from another app's share sheet: open the scam checker with the shared text.
-     * The text goes in the URL fragment, which the browser never sends to the server.
+     * "Check with KeepWise" from another app's share sheet. Q02 J01-8: what was shared is held in memory and shown
+     * only after the family answers "Check it" (askBeforeShowing); then it goes to the checker in memory, never in
+     * the address.
      */
     private void openShared(Intent intent) {
         // Take what was shared and wipe the whole payload from the Intent the Activity keeps (text, HTML, ClipData,
@@ -289,10 +324,12 @@ public class MainActivity extends BridgeActivity {
         // A new share replaces anything still waiting: in the app, in a read still running, and in the page, and
         // a reminder tap that hasn't opened check-in yet (J01-3).
         ReminderTaps.superseded();
+        dropHeldShare();
         pending.cancel();
         reads.replace(bridge == null ? null : bridge.getWebView());
-        // Until the checker is live on the release site, say so instead of opening a page that isn't there.
-        if (!Boolean.parseBoolean(getString(R.string.keepwise_checker_live))) {
+        // Until the checker is live on the release site, and the question's words are approved (ShareHold.APPROVED),
+        // say checking opens soon: nothing shared is ever shown.
+        if (!Boolean.parseBoolean(getString(R.string.keepwise_checker_live)) || !ShareHold.APPROVED) {
             if (bridge != null) showHomeNote("checker-soon");
             return;
         }
@@ -301,19 +338,56 @@ public class MainActivity extends BridgeActivity {
             return;
         }
         if (!ShareLink.isPlainText(shared.type)) return;
-        String url = ShareLink.checkUrl(getString(R.string.keepwise_site), shared.text == null ? null : shared.text.toString());
-        if (url == null || bridge == null) return;
-        // Offline: don't load the checker (its error page would show the text in the address). Show the home
-        // screen's offline note instead; the shared text is dropped.
-        final String target = isOnline() ? url : bridge.getLocalUrl() + "/index.html#offline-share";
-        if (rules != null) {
-            rules.openingShare();
-            if (!target.equals(url)) rules.homeNoteRequested("offline-share");
+        ShareHold text = ShareHold.text(shared.text == null ? null : shared.text.toString(), SystemClock.elapsedRealtime());
+        if (text == null || bridge == null) return;
+        askBeforeShowing(text);
+    }
+
+    /** Q02 J01-8: holds the share in memory and asks. "Not now" (or Back) drops it; "Check it" shows it. */
+    private void askBeforeShowing(ShareHold share) {
+        dropHeldShare();
+        if (share == null || bridge == null || isFinishing()) return;
+        held = share;
+        android.app.AlertDialog question = new android.app.AlertDialog.Builder(this)
+            .setTitle(ShareHold.TITLE)
+            .setNegativeButton(ShareHold.NOT_NOW, (dialog, which) -> held = null)
+            .setPositiveButton(ShareHold.CHECK, (dialog, which) -> showHeldShare())
+            .setOnCancelListener(dialog -> held = null)
+            .create();
+        question.setOnDismissListener(dialog -> { if (shareQuestion == dialog) shareQuestion = null; });
+        shareQuestion = question;
+        question.show();
+    }
+
+    /** "Check it": the held share goes to the checker in memory, if it is still in time and the phone is online. */
+    private void showHeldShare() {
+        ShareHold share = held;
+        held = null;
+        if (share == null || bridge == null || isFinishing()) return;
+        if (!share.inTime(SystemClock.elapsedRealtime())) {
+            showHomeNote("share-failed");
+            return;
         }
-        bridge.getWebView().post(() -> {
-            if (rules != null) rules.siteLoadRequested(target);
-            bridge.getWebView().loadUrl(target);
-        });
+        // Offline: don't load the checker; show the home screen's offline note. The share is dropped.
+        if (!isOnline()) {
+            showHomeNote("offline-share");
+            return;
+        }
+        String site = getString(R.string.keepwise_site);
+        long deadline = System.currentTimeMillis() + ShareImage.DELIVERY_WINDOW_MS;
+        String script;
+        if (share.kind == ShareHold.Kind.TEXT) {
+            script = ShareLink.handOverScript(textHandOverTemplate, site, share.content, share.cut, deadline);
+        } else {
+            byte[] jpeg;
+            try {
+                jpeg = java.util.Base64.getDecoder().decode(share.content);
+            } catch (IllegalArgumentException e) {
+                jpeg = null;
+            }
+            script = jpeg == null ? null : ShareImage.handOverScript(handOverTemplate, site, jpeg, deadline);
+        }
+        deliverShare(site, script, SystemClock.elapsedRealtime() + ShareImage.DELIVERY_WINDOW_MS, share.fragment());
     }
 
     /** A screenshot or photo: shrink it on the phone (off the main thread), keep it in memory, hand it to the checker. */
@@ -328,13 +402,18 @@ public class MainActivity extends BridgeActivity {
             showHomeNote("offline-share");
             return;
         }
-        final String site = getString(R.string.keepwise_site);
-        final String template = handOverTemplate;
-        // The clock starts when the picture is shared, not when the page loads.
+        // The clock starts when the picture is shared, not when the page loads. Q02 J01-8: once read, it is held
+        // (as base64, in memory) and only shown after "Check it".
         final long sharedAt = SystemClock.elapsedRealtime();
-        final long deadline = System.currentTimeMillis() + ShareImage.DELIVERY_WINDOW_MS;
-        reads.submit(signal -> ShareImage.handOverScript(template, site, shrink(stream, signal), deadline),
-            script -> deliverImage(site, script, sharedAt + ShareImage.DELIVERY_WINDOW_MS));
+        reads.submit(signal -> {
+            byte[] jpeg = shrink(stream, signal);
+            return jpeg == null || jpeg.length == 0 || jpeg.length > ShareImage.MAX_BYTES ? null
+                : java.util.Base64.getEncoder().encodeToString(jpeg);
+        }, base64 -> {
+            ShareHold picture = ShareHold.image(base64, sharedAt);
+            if (picture == null) showHomeNote("share-failed");
+            else askBeforeShowing(picture);
+        });
     }
 
     /** Main-thread ownership of the current read. A finished worker can still have a result queued on the UI
@@ -427,7 +506,8 @@ public class MainActivity extends BridgeActivity {
         }
     }
 
-    private void deliverImage(String site, String script, long expires) {
+    /** A picture's or text's filled-in hand-over script: to the checker opened with its marker, before expires. */
+    private void deliverShare(String site, String script, long expires, String fragment) {
         if (bridge == null || isFinishing()) return;
         if (script == null || SystemClock.elapsedRealtime() > expires) {
             showHomeNote("share-failed");
@@ -439,12 +519,13 @@ public class MainActivity extends BridgeActivity {
             webView.evaluateJavascript(script, null);
             return;
         }
-        pending.await(script, expires);
+        pending.await(script, expires, fragment);
+        String checker = site + ShareImage.CHECK_PATH + "#" + fragment;
         if (rules != null) {
             rules.openingShare();
-            rules.siteLoadRequested(ShareImage.checkUrl(site));
+            rules.siteLoadRequested(checker);
         }
-        webView.loadUrl(ShareImage.checkUrl(site));
+        webView.loadUrl(checker);
     }
 
     /** The bundled home screen with one of its notes showing (#offline-share, #share-failed, #checker-soon, and
