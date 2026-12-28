@@ -237,6 +237,12 @@ export function keepAnswersFrom(choices: FirstPhoneChoices, keep: boolean, seen:
  * browser won't say what is kept, only this tab's answers go, and it throws.
  */
 export function clearAnswersFrom(seen: string | null): "done" | "changed" {
+  // While answers can't be kept, an earlier record is never shown, so Clear must not remove it unseen: it may be for
+  // another child (Astra roll-24 Q04 J01-11). Only this tab's answers go.
+  if (!KEEP_ANSWERS) {
+    dropTemporary();
+    return "done";
+  }
   const stored = storedAnswers();
   if (stored.state === "kept" && stored.raw !== seen) {
     dropTemporary(); // The adult asked for these to go, and the saved ones can only be shown without them.

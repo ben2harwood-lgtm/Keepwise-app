@@ -52340,6 +52340,42 @@
       "withdrawWhen": "KEEP_ANSWERS is switched on."
     },
     {
+      "id": "CLM-400-104",
+      "wording": "Clear my answers from this tab",
+      "sources": ["app/plan/page.tsx"],
+      "surfaces": ["/plan"],
+      "kind": "privacy",
+      "evidence": "While lib/first-phone/keep-switch.ts is off, lib/first-phone/browser.ts clearAnswersFrom drops only this tab's answers and never touches what the browser stores. tests/first-phone-tab-only.test.tsx.",
+      "scope": "The Clear button under the plan, only while answers can't be kept. Until approved the button says: Clear my answers. Asked for by Astra roll-24 Q04 J01-11. Renumber to the real pull request.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "KEEP_ANSWERS is switched on."
+    },
+    {
+      "id": "CLM-400-105",
+      "wording": "We couldn’t read that file. Try again.",
+      "sources": ["app/plan/page.tsx", "app/start/page.tsx"],
+      "surfaces": ["/plan", "/start"],
+      "kind": "boundary",
+      "evidence": "components/FirstPhoneQuestions.tsx answersInFile tells a file the browser could not read apart from one that isn't an answers file. tests/first-phone-tab-only.browser.test.ts.",
+      "scope": "Beside the answers buttons, only after the browser failed to read a chosen file. Until approved it says: Nothing was loaded. Asked for by Astra roll-24 Q04 J01-16. Renumber to the real pull request.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "How an answers file is loaded changes."
+    },
+    {
+      "id": "CLM-400-106",
+      "wording": "No first-phone plan is open in this tab. Load your answers file or answer the four questions.",
+      "sources": ["app/start/page.tsx"],
+      "surfaces": ["/start"],
+      "kind": "boundary",
+      "evidence": "components/FirstPhonePlan.tsx sends a tab with no answers to /start#no-plan. “Load my answers” is on the first question. Another tab may hold a plan, so nothing is said about the device.",
+      "scope": "Only at /start#no-plan. Hidden until approved. Astra's words, roll-24 Q04 J01-15. Renumber to the real pull request.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "How /plan sends a tab without answers to the questions changes."
+    },
+    {
       "id": "CLM-415-002",
       "wording": "Does the data protection law stop me taking photographs of my children at school?",
       "sources": [

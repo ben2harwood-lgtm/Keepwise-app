@@ -246,6 +246,13 @@ export function FirstPhoneQuestionsView({
 }
 
 export const BAD_FILE_MESSAGE = "That file is not a first-phone answers file. Nothing was loaded.";
+/** The browser couldn't read the file, so nothing is known about what is in it. The page gives its own words once approved. */
+export const UNREAD_FILE_MESSAGE = "Nothing was loaded.";
+/** The answers in a file the parent chose, or why there are none. */
+export async function answersInFile(file: File): Promise<FirstPhoneChoices | "not-answers" | "unread"> {
+  if (file.size > MAX_ANSWERS_FILE_CHARS) return "not-answers";
+  try { return parseAnswersFile(await file.text()) ?? "not-answers"; } catch { return "unread"; }
+}
 export const STORAGE_PROBLEM =
   "This browser could not change saved answers. Check the site data in your browser settings.";
 
@@ -256,7 +263,7 @@ export const STORAGE_PROBLEM =
 export const SETTLE_MS = 500;
 const MOVES: ReadonlySet<QuestionsAction["type"]> = new Set(["age", "child", "parent", "back"]);
 
-export function FirstPhoneQuestions({ tabNote }: { tabNote?: React.ReactNode } = {}) {
+export function FirstPhoneQuestions({ tabNote, unreadFile }: { tabNote?: React.ReactNode; unreadFile?: string | null } = {}) {
   const [state, dispatch] = useReducer(questionsReducer, initialQuestionsState);
   const router = useRouter();
   const [problem, setProblem] = useState<string | null>(null);
@@ -277,6 +284,9 @@ export function FirstPhoneQuestions({ tabNote }: { tabNote?: React.ReactNode } =
   const started = useRef<string | null>(null);
   // Whether these questions were filled in from answers this browser held.
   const filled = useRef(false);
+  // The newest file chosen. An older one, or one still being read when the parent goes on without it, is dropped.
+  const loading = useRef(0);
+  useEffect(() => () => { loading.current++; }, []);
 
   // Start from the answers already kept on this device, if there are any.
   useEffect(() => {
@@ -304,6 +314,7 @@ export function FirstPhoneQuestions({ tabNote }: { tabNote?: React.ReactNode } =
   }, [state.step]);
 
   async function finish(choices: FirstPhoneChoices) {
+    loading.current++;
     try {
       await inTurn((alone) => changeAnswers(choices, started.current, alone));
       // Pressed again, after being offline or going back, these are the answers it began from.
@@ -326,10 +337,15 @@ export function FirstPhoneQuestions({ tabNote }: { tabNote?: React.ReactNode } =
   }
 
   async function load(file: File) {
-    const text = file.size > MAX_ANSWERS_FILE_CHARS ? "" : await file.text().catch(() => "");
-    const loaded = parseAnswersFile(text);
-    if (!loaded) return setProblem(BAD_FILE_MESSAGE);
+    const mine = ++loading.current;
+    const loaded = await answersInFile(file);
+    if (mine !== loading.current) return;
+    if (loaded === "unread") return setProblem(unreadFile || UNREAD_FILE_MESSAGE);
+    if (loaded === "not-answers") return setProblem(BAD_FILE_MESSAGE);
     setTabAnswers(loaded);
+    // The questions show the same answers, in case the plan can't open yet.
+    filled.current = true;
+    dispatch({ type: "restore", choices: loaded });
     openPlan();
   }
 
