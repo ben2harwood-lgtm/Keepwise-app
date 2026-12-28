@@ -396,3 +396,49 @@ test("J01-11: a foldable opening or closing redraws the check-in count", () => {
   const main = java("MainActivity");
   assert.match(main, /public void onConfigurationChanged\(Configuration config\) \{\s*super\.onConfigurationChanged\(config\);\s*if \(config\.smallestScreenWidthDp != smallestWidth\) \{\s*smallestWidth = config\.smallestScreenWidthDp;\s*Widgets\.refresh\(this\);/);
 });
+
+test("N5: iPhone widgets match Android's: three fixed pages, the approved words, the App Group, Home Screen only", () => {
+  const wording = name => res("values/strings.xml").match(new RegExp(`name="${name}">([^<]+)<`))[1];
+  const swift = path => read(`ios/App/${path}`);
+  const data = swift("Widgets/WidgetData.swift");
+  const widgets = swift("Widgets/KeepWiseWidgets.swift");
+  // The Android widgets' approved words, exactly.
+  for (const [name, constant] of [["widget_contact", "contactTitle"], ["widget_check_in", "checkInTitle"],
+    ["widget_code_word", "codeWordTitle"], ["widget_day", "day"], ["widget_days", "days"]]) {
+    assert.match(data, new RegExp(`static let ${constant} = "${wording(name)}"`), name);
+  }
+  // No other words of their own in the widgets.
+  const quoted = [...widgets.replace(/\/\/[^\n]*/g, "").matchAll(/"((?:[^"\\\n]|\\.)*)"/g)].map(m => m[1]);
+  assert.deepEqual(quoted.filter(w => !/^(uk\.keepwise\.app\.widget\.\w+|phone|calendar|lock)$/.test(w)),
+    ["\\(WidgetData.checkInTitle), \\(entry.days) \\(WidgetData.unit(entry.days))"]);
+  // Three fixed pages; Who to contact opens the app's emergency screen and never dials (no tel: link, no Link).
+  assert.match(data, /case contact: return "emergency\.html"\s*case checkIn: return "check-in\.html"\s*case codeWord: return "lock\.html#card"/);
+  assert.doesNotMatch(widgets + data, /tel:|Link\(|openURL/);
+  assert.match(data, /static let appGroup = "group\.uk\.keepwise\.app"/);
+  assert.match(swift("Widgets/Widgets.entitlements"), /<string>group\.uk\.keepwise\.app<\/string>/);
+  // Home Screen only: small Home Screen widgets, not offered for StandBy; the code word card shows nothing when
+  // the phone is locked, and the check-in count hides then too.
+  assert.equal((widgets.match(/\.supportedFamilies\(\[\.systemSmall\]\)/g) || []).length, 3);
+  assert.equal((widgets.match(/\.disfavoredLocations\(\[\.standBy, \.iPhoneWidgetsOnMac\], for: \[\.systemSmall\]\)/g) || []).length, 3);
+  assert.doesNotMatch(widgets, /accessory/);
+  assert.match(widgets, /if redaction\.contains\(\.privacy\) \{\s*Color\.clear\s*\} else \{\s*LabelView\(title: WidgetData\.codeWordTitle, symbol: "lock", widget: WidgetData\.codeWord\)\.privacySensitive\(\)/);
+  assert.match(widgets, /let showCount = entry\.days >= 0 && !redaction\.contains\(\.privacy\)/);
+  // The app: taps open only the fixed page; the home's Widgets.update is checked and from the bundled pages only.
+  assert.match(swift("App/App.swift"), /if KeepWiseBridgeViewController\.openWidget\(url\) \{ return \}/);
+  const bridge = swift("App/KeepWiseBridge.swift");
+  assert.match(bridge, /guard let widget = WidgetData\.widget\(from: url\), let page = WidgetData\.page\(widget\) else \{ return false \}/);
+  assert.match(bridge, /bridge\?\.registerPluginInstance\(WidgetsPlugin\(\)\)/);
+  assert.match(bridge, /guard let checked = WidgetData\.checkIn\(\(call\.options as\? \[String: Any\]\) \?\? \[:\]\) else \{\s*call\.reject\("Invalid widget data"\)/);
+  assert.match(bridge, /url\.scheme == home\.scheme, url\.host == home\.host, url\.port == home\.port else \{\s*call\.reject\("Not available here"\)/);
+  // In the project: its own target, always embedded (not the checker's switchable phase), and unit-tested.
+  const pbx = read("ios/App/App.xcodeproj/project.pbxproj");
+  assert.match(pbx, /PRODUCT_BUNDLE_IDENTIFIER = uk\.keepwise\.app\.Widgets;/);
+  const app = pbx.match(/\/\* App \*\/ = \{\s*isa = PBXNativeTarget;[\s\S]*?name = App;/)[0];
+  assert.match(app, /^\s*\w{24} \/\* Embed Widget Extension \*\/,$/m);
+  assert.match(pbx, /Widgets\.appex in Embed Widget Extension/);
+  assert.match(pbx, /WidgetDataTests\.swift in Sources/);
+  assert.match(pbx, /WidgetData\.swift in Sources/);
+  assert.match(swift("Widgets/Info.plist"), /<string>com\.apple\.widgetkit-extension<\/string>/);
+  assert.match(swift("Widgets/PrivacyInfo.xcprivacy"), /NSPrivacyAccessedAPICategoryUserDefaults[\s\S]*?<string>1C8F\.1<\/string>/);
+  assert.match(swift("App/PrivacyInfo.xcprivacy"), /<string>1C8F\.1<\/string>/);
+});

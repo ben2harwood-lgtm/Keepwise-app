@@ -11,6 +11,9 @@ struct CapacitorApp: App {
             CapacitorView()
                 .ignoresSafeArea()
                 .onOpenURL { url in
+                    // N5: a Home Screen widget tap opens one of three fixed bundled pages, nothing else. WidgetKit
+                    // hands the tap to this app only, so the scheme needn't be registered.
+                    if KeepWiseBridgeViewController.openWidget(url) { return }
                     // Never forward malformed wake-ups or their payloads to the web view.
                     if url.scheme?.lowercased() == "keepwise" {
                         if SharedInbox.isWakeURL(url), let bridge = KeepWiseBridgeViewController.current, bridge.checkerLive {

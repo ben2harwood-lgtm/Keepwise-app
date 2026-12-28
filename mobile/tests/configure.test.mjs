@@ -48,8 +48,8 @@ test("only the isolated ON fixture advertises shares, OFF restores every committ
     const plist = read("ios/App/App/Info.plist");
     assert.match(plist, /<key>WKAppBoundDomains<\/key>\s*<array>\s*<string>keepwise\.uk<\/string>\s*<\/array>/);
     assert.doesNotMatch(manifest, /fileprovider|FILE_PROVIDER_PATHS|@xml\/file_paths/i);
-    assert.equal((read(projectPath).match(/APPLICATION_EXTENSION_API_ONLY = YES;/g) || []).length, 2);
-    assert.equal((read(projectPath).match(/PrivacyInfo\.xcprivacy in Resources \*\//g) || []).length, 4);
+    assert.equal((read(projectPath).match(/APPLICATION_EXTENSION_API_ONLY = YES;/g) || []).length, 4); // CheckThis and Widgets (N5)
+    assert.equal((read(projectPath).match(/PrivacyInfo\.xcprivacy in Resources \*\//g) || []).length, 6); // App, CheckThis and Widgets (N5)
     const target = read(projectPath).match(/\/\* App \*\/ = \{\s*isa = PBXNativeTarget;[\s\S]*?name = App;/)[0];
     assert.equal((target.match(/^\s*95C0BDA17FCACFEFE638BDFF .*,$/gm) || []).length, Number(checkerLive));
     assert.equal((target.match(/^\s*7B8B6A47D7900FA29A85F946 .*,$/gm) || []).length, Number(checkerLive));

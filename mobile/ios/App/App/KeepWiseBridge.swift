@@ -3,6 +3,7 @@ import LocalAuthentication
 import WebKit
 import Network
 import Capacitor
+import WidgetKit
 
 /// The app's web view controller. Adds swipe-back between pages, keeps buying out of the app,
 /// and opens text shared from other apps in the scam checker.
@@ -31,6 +32,25 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     override func capacitorDidLoad() {
         super.capacitorDidLoad()
         bridge?.registerPluginInstance(rules)
+        bridge?.registerPluginInstance(WidgetsPlugin())
+    }
+
+    /// N5: the page a Home Screen widget tap asked for (WidgetData.page), until the web view is ready to open it.
+    private static var pendingWidgetPage: String?
+
+    /// N5: a widget tap (keepwise://widget/<name>). True if it was one. Opens its fixed bundled page now, or as soon
+    /// as the web view is ready (a tap can launch the app).
+    static func openWidget(_ url: URL) -> Bool {
+        guard let widget = WidgetData.widget(from: url), let page = WidgetData.page(widget) else { return false }
+        pendingWidgetPage = page
+        current?.openPendingWidget()
+        return true
+    }
+
+    private func openPendingWidget() {
+        guard ready, let page = Self.pendingWidgetPage else { return }
+        Self.pendingWidgetPage = nil
+        rules.openBundledPage(page)
     }
 
     /// A6: sign-in that stays. The site's sign-in cookie lives in the persistent default store, so it survives the
@@ -98,6 +118,7 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         super.viewDidAppear(animated)
         ready = webView != nil
         openPendingShare()
+        openPendingWidget()
     }
 
     /// A picture or text waiting from the "Check with KeepWise" share extension, if any. Read once, then removed.
@@ -591,6 +612,18 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
         }
     }
 
+    /// N5: a widget's fixed bundled page (WidgetData.page): emergency help, the check-in, or the lock page's code word
+    /// card (shown only after the device unlock). Like Help, it replaces the page and drops a queued lock screen.
+    func openBundledPage(_ page: String) {
+        guard let bridge, let webView = bridge.webView else { return }
+        let parts = page.split(separator: "#", maxSplits: 1).map(String.init)
+        var target = URLComponents(url: bridge.config.appStartServerURL.appendingPathComponent(parts[0]), resolvingAgainstBaseURL: false)
+        target?.fragment = parts.count > 1 ? parts[1] : nil
+        guard let url = target?.url else { return }
+        supersedeQueuedLock()
+        webView.load(URLRequest(url: url))
+    }
+
     /// A4: whether the website has a saved household plan for offline use. Only a yes or no, never a URL or data.
     @objc func setPlanSaved(_ call: CAPPluginCall) {
         UserDefaults.standard.set(call.getBool("saved") == true, forKey: "kw.planSaved")
@@ -802,6 +835,36 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
                 }
                 call.resolve(["success": true])
             }
+        }
+    }
+}
+
+/// N5: the app home hands the iPhone widgets its check-in reminder choice and when the last scheduled reminder is due:
+/// Widgets.update({ checkIn: "monthly", until }) or ({ checkIn: "off" }), as on Android. Only from the bundled pages
+/// (Capacitor takes messages from the main frame only), and only those checked values (WidgetData.checkIn).
+@objc(WidgetsPlugin)
+final class WidgetsPlugin: CAPPlugin, CAPBridgedPlugin {
+    let identifier = "WidgetsPlugin"
+    let jsName = "Widgets"
+    let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(name: "update", returnType: CAPPluginReturnPromise)
+    ]
+
+    @objc func update(_ call: CAPPluginCall) {
+        guard let checked = WidgetData.checkIn((call.options as? [String: Any]) ?? [:]) else {
+            call.reject("Invalid widget data")
+            return
+        }
+        DispatchQueue.main.async { [weak self] in
+            let home = self?.bridge?.config.appStartServerURL
+            guard let url = self?.bridge?.webView?.url, let home,
+                  url.scheme == home.scheme, url.host == home.host, url.port == home.port else {
+                call.reject("Not available here")
+                return
+            }
+            WidgetData.save(checked.choice, until: checked.until, to: WidgetData.shared)
+            WidgetCenter.shared.reloadTimelines(ofKind: WidgetData.checkInKind)
+            call.resolve()
         }
     }
 }

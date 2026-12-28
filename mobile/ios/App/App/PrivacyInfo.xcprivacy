@@ -20,11 +20,13 @@
 		</dict>
 		<dict>
 			<key>NSPrivacyAccessedAPIType</key>
-			<!-- Household lock preference only. LocalAuthentication returns a decision, no biometric data. -->
+			<!-- Household lock preference, and the widgets' reminder choice (N5). LocalAuthentication returns a decision, no biometric data. -->
 			<string>NSPrivacyAccessedAPICategoryUserDefaults</string>
 			<key>NSPrivacyAccessedAPITypeReasons</key>
 			<array>
 				<string>CA92.1</string>
+				<!-- N5: the check-in reminder choice shared with the app's widgets, in the App Group. -->
+				<string>1C8F.1</string>
 			</array>
 		</dict>
 	</array>
