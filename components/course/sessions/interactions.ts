@@ -127,7 +127,7 @@ const practice: Partial<Record<number, Step[]>> = {
       messages: [
         { text: "Your teacher has asked you to practise in the usual class app. You and your adult have already checked its age rule and permission.", action: "Go ahead", why: "Go ahead with the practice your teacher set. If you haven’t checked the age rule or permission, check first." },
         { text: "A group member asks if you can get AI to write the poster title.", action: "Check first", why: "Ask the teacher what help is allowed for this poster." },
-        { text: "Someone you don’t know offers to make the whole poster for you, for money.", action: "Don’t reply. Get help.", why: "Don’t reply or pay. Tell an adult you trust now, even if you haven’t paid. If you paid or gave payment details, contact the bank or payment provider straight away using the number on the card or its official app. If you’re 12 or over, don’t wait for an adult. If that adult can’t help, find another one. Report the offer. If you used the work, tell your teacher." },
+        { text: "Someone you don’t know offers to make the whole poster for you, for money.", action: "Don’t reply. Get help.", why: "Don’t reply or pay. Tell an adult you trust now, even if you haven’t paid. If you paid or gave payment details, ask them to help you contact the bank or payment provider straight away using the number on the card or its official app. If an adult manages the account, they may need to make the report. If the first adult can’t help, find another one straight away. Report the offer together. If you used the work, tell your teacher." },
       ],
     },
   ],

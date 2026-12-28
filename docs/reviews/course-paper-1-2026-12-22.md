@@ -179,7 +179,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-042 approved for course adults: 1. Check first. Read the hall plan with an adult. Which stalls have sinks?
 - CLM-349-042 approved for course adults: 2. Go ahead. You planned this together. You can pick a shape.
 - CLM-349-042 approved for course adults: Answers for the adult · Try five mixed cases
-- CLM-349-042 approved for course adults: · Read the wish again. What does Jo ask you to give her? Try again.
 - CLM-349-042 approved for course adults: · The photo cuts off the other rows. We can say that every bean in the blue pot grew. Continue.
 - CLM-349-042 approved for course adults: · Look at the edge of the photo. Which pot can you read about? Try again.
 - CLM-349-042 approved for course adults: · The same person could say yes. Which number did Mum have yesterday? Try again.

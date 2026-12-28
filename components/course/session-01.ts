@@ -24,7 +24,7 @@ const VOUCHER_REPAIR = "Sent a photo of a voucher or gift card? Tell a grown-up 
 const MUM_CODE_YOUNG = "Tell a grown-up you trust now. If the grown-up with you is part of the worry, tell another, such as a teacher. Show them which service sent the code. Don’t read the code out. The account owner needs to act.";
 
 /** Cash already handed over at the till (Astra E05 J04-B12, E06 J05-B5). */
-const TILL_REPAIR = "If anyone is in danger, or the fraud is happening now and the person is still there, call 999 first. Otherwise, tell your manager straight away on the usual number, even if you have no receipt. Keep any receipt you have.";
+const TILL_REPAIR = "If anyone is in danger, the fraud is happening at the shop now, or you think the suspect is still there or nearby, call 999 first. Otherwise, tell your manager straight away on the usual number, even if you have no receipt. Keep any receipt you have.";
 
 /** The 999 line comes first on every card (Astra E05 J04-B1). */
 const EMERGENCY_FIRST = "If anyone is in immediate danger or someone is threatening violence, call 999 now.";
@@ -463,7 +463,7 @@ export const ROUTES: readonly Route[] = [
         title: "Your turn to decide first: case 1",
         message: { from: "A friend", text: "There's a second account using your name and photos, messaging people we know." },
         options: [
-          ok("Note the name, report the profile, tell an adult", "Yes. Don’t reply. Tell an adult you trust. Is it your own account that someone has taken? Recover it now on a different device you trust: change the password if you can still sign in, or start account recovery if you can’t. Is it a separate profile? If you can do it without opening any pictures or videos, note the link and username. Report impersonation, then block it. Warn friends another way. A reply from the app may take time.",
+          ok("Note the name, report the profile, tell an adult", "Yes. Don’t reply. Tell an adult you trust. Is it your own account that someone has taken? Could someone who hurts or controls you be watching this device or your accounts? If you’re afraid of them, don’t change anything yet. Use a device they can’t check and get domestic abuse advice first. Otherwise, recover it now on a different device you trust: change the password if you can still sign in, or start account recovery if you can’t. Is it a separate profile? If you can do it without opening any pictures or videos, note the link and username. Report impersonation, then block it. Warn friends another way. A reply from the app may take time.",
             ["An adult listens while you describe the profile.", "You can report it and let your friends know."]),
           no("Message the fake account and tell them to take it down", "That tells whoever runs it that you've noticed, and starts a chat with them. Note the account name and report the profile instead.",
             ["A reply could draw more attention to the profile.", "Leave the chat and report the account by name."]),
@@ -522,7 +522,7 @@ export const ROUTES: readonly Route[] = [
           ok("Leave the cash in the till until I’ve checked", "You still have the cash. Now find out how this order should be paid for.",
             ["The till stays closed.", "You can check the delivery records before paying."]),
         ],
-        followUp: "What if you’d already paid? If anyone is in danger, or the fraud is happening now and the person is still there, call 999 first. Otherwise, tell your manager straight away on the usual number, even if you have no receipt. Keep any receipt you have. If you live in Scotland or it happened there, call Police Scotland on 101. Otherwise use Report Fraud.",
+        followUp: "What if you’d already paid? If anyone is in danger, the fraud is happening at the shop now, or you think the suspect is still there or nearby, call 999 first. Otherwise, tell your manager straight away on the usual number, even if you have no receipt. Keep any receipt you have. If you live in Scotland or it happened there, call Police Scotland on 101. Elsewhere, follow ‘Report it’ in Help now. In Northern Ireland, if it happened in the last 24 hours, call 101 now (028 9065 0222 on Tesco Mobile or giffgaff). In England or Wales, call 101 if the suspect is known or easy to identify, or the victim may be vulnerable. For other cases, use Report Fraud unless Help now directs you to the police.",
       },
       {
         kind: "contacts",

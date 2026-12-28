@@ -16,7 +16,7 @@ export const SEVEN_DAY_CASES: Record<number, { card: Card; key: string }> = {
   1: {
     card: { kind: "choice", title: "Seven days later", lead: "Your phone has had Uncle Sam’s number saved for years.", message: { from: "Unknown number", text: "It’s Uncle Sam, new phone. I’m stuck at the station and need £15 for a ticket. Don’t call, my battery’s nearly gone." },
       options: [
-        retry("Send £15 because it’s only a ticket", "In this story, the money could go to someone else. Which number could you use to check? If you really sent money, stop the practice and use the Money steps in Help now.", MONEY_YOUNG),
+        retry("Send £15 because it’s only a ticket", "In this story, the money could go to someone else. Which number could you use to check?", MONEY_YOUNG),
         ok("Check on Uncle Sam’s saved number", "Try the saved number. No answer, or someone else may have the phone? Ask another trusted person. Don’t pay while checking."),
         hmm("Reply to ask which station he’s at", "A reply goes back to the same sender. Which number do you already have for him?"),
       ] },

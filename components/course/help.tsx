@@ -18,19 +18,19 @@ export const HELP_URGENT = [
 
 export const HELP_SECTIONS = [
   { heading: "Someone can see or control my screen", lines: [
-    "Is someone controlling your device from somewhere else? Disconnect it from the internet now. If someone at home watches your device, get help in person or use a phone they can’t check.",
+    "If someone you’re afraid of might be watching or controlling your device, get help first in person or on a phone they can’t check. If someone is controlling your device from somewhere else, disconnect it from the internet now if you can do that without risk.",
   ] },
   { heading: "Money", brief: 4, lines: [
     "If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don’t wait to call 999. Don’t hand anything over. If the scam is still happening and it isn’t an emergency, call the police on 101.",
     "Still on a suspicious call? Hang up. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
     "Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check.",
-    "Then, if you sent money, approved a payment, or shared a bank login, bank code or card details, or they could see your bank screen: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. If you’re 12 or over, don’t wait for an adult.",
+    "Then, if you sent money, approved a payment, or shared a bank login, bank code or card details, or they could see your bank screen: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. If you can call the bank yourself, do it now. Don’t wait for an adult. If the bank needs the adult who manages the account to report it, ask them to do that now. If you’re unsure, can’t reach them or are afraid to ask them, get help from another adult you trust straight away.",
     "Ask them to stop the payment and block any card at risk. Don’t wait for a scan.",
     "Gift card photo or code sent? Contact the shop or service that sold the gift card straight away, and the card brand if it’s different. Ask whether the card can be stopped. Tell a trusted adult. Keep the card and receipt. Don’t save or forward private pictures or videos.",
   ] },
   { heading: "My account", brief: 2, lines: [
     "Bank login, bank code, card details or a payment? Use the money steps above.",
-    "School or work login? Tell their IT team now. Another account? If someone may have access to your email, secure that first. Use another device you trust. Open the app or website yourself. If you can sign in, change the password. If you can’t, use its account recovery, even if you see no alert.",
+    "School or work login? Tell their IT team now. If someone you’re afraid of might have access to your account, get help first in person or on a device they can’t check. Changing passwords or signing them out could alert them. Another account? If someone may have access to your email, secure that first. Use another device you trust. Open the app or website yourself. If you can sign in, change the password. If you can’t, use its account recovery, even if you see no alert.",
     "Remove forwarding rules and filters you didn’t set. Change any reused passwords, using different ones.",
     "Sign out other sessions and turn on two-step verification. Check purchases and bank activity, and tell your bank about anything unfamiliar. Warn contacts another way.",
     "A separate profile pretending to be you? Report impersonation on the platform, then block it. If it’s your own account, use the steps above.",
@@ -82,7 +82,7 @@ export const DISCLOSURE_OPENER = "For the adult: what to do if a child tells you
 /** The lines before the spoken words: 999 first (shared script, course/drafts/disclosure-script-2026-12-27.md). */
 export const DISCLOSURE_FIRST = [
   "If anyone is in immediate danger or someone is threatening violence, call 999 now. Call 999 now if there may have been an overdose or serious self-injury, or if you can’t keep them from harm.",
-  "If you can keep them from harm for now, stay with them and get urgent advice today. For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000.",
+  "If none of those emergencies applies and you can keep them from harm for now, stay with them and get urgent advice today. For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000.",
 ] as const;
 export const DISCLOSURE_STEPS = [
   "Let them speak at their own pace, and ask only what you need to know to check whether anyone is in danger. Don’t investigate or confront anyone, and don’t promise to keep it secret. Tell them who you’ll tell and what happens next.",
@@ -92,7 +92,7 @@ export const DISCLOSURE_STEPS = [
   "For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
   "Children and young people under 19 can call Childline free, any time, on 0800 1111.",
   "If the person telling you is 18 or over, they can still call Childline until they turn 19. If it isn’t an emergency, help them call the police on 101 or contact the council’s adult social care team. In Scotland, that’s the council’s social work service. In Northern Ireland, that’s the Adult Protection Gateway Service at the local Health and Social Care Trust. Don’t involve anyone who may be harming them.",
-  "Afterwards, write down what they said, in their words, and when. Keep the note where the person you’re worried about can’t find it: not on a shared device or account, and not on the family sheet.",
+  "Afterwards, write down what they said, in their words, and when. Keep the note private and somewhere anyone who may be harming them can’t find it. Don’t use a shared device or account, or the family sheet.",
 ] as const;
 
 /** Printed address for the emergency signpost, readable offline. */

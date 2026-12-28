@@ -80,7 +80,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-004 approved for course 8-11, 12-14, 15-18, adults: Say thanks
 - CLM-349-004 approved for course 8-11, 12-14, 15-18, adults: Block Jo
 - CLM-349-004 approved for course 8-11, 12-14, 15-18, adults: That works. You can check another way, or just say thanks. The wish doesn’t ask for anything.
-- CLM-349-004 approved for course 8-11, 12-14, 15-18, adults: Read the wish again. What does Jo ask you to give her?
 - CLM-349-004 approved for course 8-11, 12-14, 15-18, adults: The garden headline Made up. Garden group: Every seed in the garden grew! The photo shows one line of the notebook, “Every bean in the blue pot grew.” The other rows are cut off. What do you do? Write about the blue pot only. Use the headline for the whole garden. Say most of the garden grew.
 - CLM-349-004 approved for course 8-11, 12-14, 15-18, adults: Made up · Garden group
 - CLM-349-004 approved for course 8-11, 12-14, 15-18, adults: Every seed in the garden grew! The photo shows one line of the notebook, “Every bean in the blue pot grew.” The other rows are cut off.
@@ -104,6 +103,8 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-004 approved for course 8-11, 12-14, 15-18, adults: Quick, read me the sign-in code on Mum’s phone before it goes. Keep it a secret!
 - CLM-349-004 approved for course 8-11, 12-14, 15-18, adults: Read out the code before it goes
 - CLM-349-004 approved for course 8-11, 12-14, 15-18, adults: Read out only the first three digits, then stop
+- CLM-349-005 approved for course 8-11, 12-14, 15-18, adults: · session 4 of 10
+- CLM-349-006 approved for course 8-11, 12-14, 15-18, adults: · session 5 of 10
 - CLM-349-007 approved for course 8-11, 12-14, 15-18, adults: · session 6 of 10
 - CLM-349-007 approved for course 8-11, 12-14, 15-18, adults: A new character Made up. A game you’ve just opened: Tell us your full name, birthday and school to make your character. What do you do? Fill in every box so the character saves. Ask the game why it wants those details. Skip those boxes and try a nickname.
 - CLM-349-007 approved for course 8-11, 12-14, 15-18, adults: Made up · A game you’ve just opened
@@ -145,15 +146,13 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-007 approved for course 8-11, 12-14, 15-18, adults: Noor says she copied one fox to make a puzzle. Ask first. If we can show it, add a label saying how it was made.
 - CLM-349-007 approved for course 8-11, 12-14, 15-18, adults: A label helps, but you’d still be showing it before you know how it was made. Ask Noor first.
 - CLM-349-008 approved for course 8-11, 12-14, 15-18, adults: · session 7 of 10
+- CLM-349-009 approved for course 8-11, 12-14, 15-18, adults: · session 8 of 10
 - CLM-349-011 approved for course 8-11, 12-14, 15-18, adults: · session 10 of 10
 - CLM-349-016 rejected: Someone could use that code to sign in. How could Mum reach Grandma another way? Reason: Check 5 fails. Reading out a sign-in code puts Mum's account at risk, but the line and its option carry no repair: tell Mum or a trusted adult now and secure the account on a device you trust. Other risky rewinds in the same round carry a repair line.
 - CLM-349-017 rejected: Keep every digit private. How can Mum check another way? Reason: Check 5 fails. Part of a sign-in code has been given away, but the line and its option say nothing about telling Mum or a trusted adult now. Other risky rewinds in the same round carry a repair line.
 - CLM-349-028 rejected: That would give away where you go to school. What could you leave out? Reason: Check 5 fails. Full name, birthday and school given to an unknown game are personal details at risk, but the line and its option give no next step (stop, tell a trusted adult now). The address rewind in session 9 carries a repair line; this one has none.
 - CLM-349-029 rejected: The message would choose where you sign in. How do you usually open the game? Reason: Check 5 fails. Signing in through the message's link puts the game account at risk, but the line and its option give no next step (close it, tell a grown-up now, get the account back on another device you trust). Other risky rewinds in these rounds carry a repair line.
 - CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: A surprise Made up. Grandma on a new phone: Quick, read me the sign-in code on Mum’s phone before it goes. Keep it a secret! What do you do? Leave the code alone, ask Mum to call. Read out the code before it goes. Read out only the first three digits, then stop.
-- CLM-349-046 approved for course 8-11, 12-14, 15-18, adults: · session 4 of 10
-- CLM-349-052 approved for course 8-11, 12-14, 15-18, adults: · session 5 of 10
-- CLM-349-069 approved for course 8-11, 12-14, 15-18, adults: · session 8 of 10
 - CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: · session 9 of 10
 - CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: A game message Made up. Account warning: Your account will close in an hour. Sign in through this link to appeal. What do you do? Follow the link before the hour is up. Ask a friend whether they got the same message. Leave the link and open the game as usual.
 - CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: Made up · Account warning

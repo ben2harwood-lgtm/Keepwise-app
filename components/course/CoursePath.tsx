@@ -72,7 +72,7 @@ export function CoursePath() {
     <>
       <section className={`kw-glass no-print ${styles.panel}`} aria-labelledby="start-title">
         <p className={styles.summary}>
-          If anyone is in immediate danger or someone is threatening violence, call 999 now. For other urgent help, <a href="/emergency">get help now</a>. You don’t need to share details.
+          If anyone is in immediate danger or someone is threatening violence, call 999 now. For other urgent help, <a href="/emergency">get help now</a>. You don’t need to tell KeepWise what happened. If you call for help, tell the person who answers where help is needed and what’s happening if you can.
         </p>
         <nav className={styles.invitations} aria-label="Ways to start">
           <a href="#suggestion">Play a round together</a>

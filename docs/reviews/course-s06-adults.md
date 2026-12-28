@@ -46,6 +46,9 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-003 approved for course adults: Check first
 - CLM-349-003 approved for course adults: Go ahead
 - CLM-349-004 approved for course adults: A post
+- CLM-349-005 approved for course adults: Last time
+- CLM-349-005 approved for course adults: You hear a second opinion.
+- CLM-349-005 approved for course adults: Check with the person responsible.
 - CLM-349-007 approved for course adults: From session 4: An AI app asks for something private. What do you do? Try first, or pass.
 - CLM-349-007 approved for course adults: Need a clue? What could go in its place?
 - CLM-349-007 approved for course adults: Clue card
@@ -74,9 +77,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-035 approved for course adults: Fresh case
 - CLM-349-035 approved for course adults: Example: "For this task, may I use AI to do this one thing?"
 - CLM-349-036 approved for course adults: Hold it
-- CLM-349-046 approved for course adults: Last time
-- CLM-349-046 approved for course adults: You hear a second opinion.
-- CLM-349-046 approved for course adults: Check with the person responsible.
 - CLM-349-058 approved for course adults: The manager points to the team’s own film from yesterday. A spectator’s recording from the other side shows the same star. The two films show the spin happened. Ask the rink manager to check permission for this use and how to credit whoever filmed it.
 - CLM-349-058 approved for course adults: Last time we had homework. What did we need to know before using AI? Why?
 - CLM-349-058 approved for course adults: An entry for the photo wall

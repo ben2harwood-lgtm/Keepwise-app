@@ -40,6 +40,7 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-002 approved for course 12-14: A week later
 - CLM-349-002 approved for course 12-14: Teach it back
 - CLM-349-003 approved for course 12-14: Last time, what did we do when the message arrived? Why?
+- CLM-349-006 approved for course 12-14: Group project chat
 - CLM-349-008 approved for course 12-14: Warning signs
 - CLM-349-008 approved for course 12-14: What you just did
 - CLM-349-011 approved for course 12-14: Look back
@@ -53,9 +54,8 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-011 approved for course 12-14: Leave private details out. You can pass.
 - CLM-349-011 approved for course 12-14: See your course path
 - CLM-349-035 approved for course 12-14: Chatbot
-- CLM-349-052 approved for course 12-14: Group project chat
 - CLM-349-066 approved for course 12-14: Group chat
-- CLM-349-073 approved for course 12-14: New number
+- CLM-349-072 approved for course 12-14: New number
 - CLM-349-088 approved for course 12-14: Read the routines you said, one after another. The young person goes first. Change any of them.
 - CLM-349-088 approved for course 12-14: Nine mixed cases
 - CLM-349-088 approved for course 12-14: After two misses you can get a clue. A further miss shows an example.

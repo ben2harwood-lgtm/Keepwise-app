@@ -20,10 +20,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-002 approved for course adults: Explain what made the difference.
 - CLM-349-002 approved for course adults: Example: name a message or post from the first half, what it said, and how you checked it.
 - CLM-349-002 approved for course adults: Teach it back
-- CLM-349-006 approved for course adults: Design technician
-- CLM-349-006 approved for course adults: Business class rep
-- CLM-349-009 approved for course adults: Let’s try that choice again. The ask is the problem, not the amount. Leave it and check the courier’s own app. The parcel can wait.
-- CLM-349-009 approved for course adults: Sender of the message
 - CLM-349-032 approved for course adults: The walker can check the request.
 - CLM-349-040 approved for course adults: NASA (real dates, in summary)
 - CLM-349-044 approved for course adults: What's left to narrow? Source B does not report on grades.
@@ -33,12 +29,12 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-045 approved for course adults: Linked accounts list the lamp seller’s grant.
 - CLM-349-045 approved for course adults: The grant says nothing about results.
 - CLM-349-045 approved for course adults: What does the grant change about how you’d use the institute’s claim? What would you still need to know?
-- CLM-349-048 approved for course adults: Parade musician
-- CLM-349-048 approved for course adults: Your address goes to the drawing tool.
-- CLM-349-048 approved for course adults: Puppet ticket desk
-- CLM-349-050 approved for course adults: Team scorekeeper
-- CLM-349-050 approved for course adults: Let’s try that choice again. A full name, birthday and school are far more than an avatar needs.
-- CLM-349-050 approved for course adults: Treasure hunt guest
+- CLM-349-047 approved for course adults: Parade musician
+- CLM-349-047 approved for course adults: Your address goes to the drawing tool.
+- CLM-349-047 approved for course adults: Puppet ticket desk
+- CLM-349-049 approved for course adults: Team scorekeeper
+- CLM-349-049 approved for course adults: Let’s try that choice again. A full name, birthday and school are far more than an avatar needs.
+- CLM-349-049 approved for course adults: Treasure hunt guest
 - CLM-349-051 approved for course adults: Café supplier
 - CLM-349-051 approved for course adults: Say you'd rather leave that out, and keep the statement out of the tool.
 - CLM-349-051 approved for course adults: I’ve spent two summers helping at a busy café.
@@ -46,12 +42,14 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-051 approved for course adults: The draft stays general.
 - CLM-349-051 approved for course adults: You can compare the edit with your experience.
 - CLM-349-051 approved for course adults: Placement receptionist
-- CLM-349-054 approved for course adults: School librarian
-- CLM-349-054 approved for course adults: Choir organiser
-- CLM-349-054 approved for course adults: Example: "At home, with my grown-up's OK, AI can help me understand words when my teacher allows it. It doesn't write my work for me."
-- CLM-349-054 approved for course adults: Plan: "If I'm not sure AI is allowed, then I ask my teacher before I use it."
-- CLM-349-056 approved for course adults: School editor
-- CLM-349-056 approved for course adults: Language club helper
+- CLM-349-053 approved for course adults: School librarian
+- CLM-349-053 approved for course adults: Choir organiser
+- CLM-349-053 approved for course adults: Example: "At home, with my grown-up's OK, AI can help me understand words when my teacher allows it. It doesn't write my work for me."
+- CLM-349-053 approved for course adults: Plan: "If I'm not sure AI is allowed, then I ask my teacher before I use it."
+- CLM-349-055 approved for course adults: School editor
+- CLM-349-055 approved for course adults: Language club helper
+- CLM-349-056 approved for course adults: Design technician
+- CLM-349-056 approved for course adults: Business class rep
 - CLM-349-058 approved for course adults: Club treasurer
 - CLM-349-058 approved for course adults: That works. Who does the park name? Ask your teacher to check permission before putting it up. We still don’t know whether it was changed.
 - CLM-349-058 approved for course adults: Yes. It looked too perfect, but the park's own site names who took it. Ask your teacher to check who owns it, whether we can show it here and how to credit the photographer. We still don’t know whether it was changed.
@@ -61,9 +59,11 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-062 approved for course adults: Video competition desk
 - CLM-349-066 approved for course adults: You can show where the news came from.
 - CLM-349-066 approved for course adults: You believe the outlet’s report for now.
-- CLM-349-073 approved for course adults: Next: four messages, some that look official. Ignore the look. Read the ask and the deadline, then decide what you'd do.
-- CLM-349-073 approved for course adults: Let’s try that choice again. The ask is pay, within 12 hours, through its own link. Leave it and check the courier’s own app.
-- CLM-349-073 approved for course adults: It's a scam: look at the typo
-- CLM-349-073 approved for course adults: Spelling can’t tell us who sent it. Check the usual club page before changing plans.
+- CLM-349-072 approved for course adults: Next: four messages, some that look official. Ignore the look. Read the ask and the deadline, then decide what you'd do.
+- CLM-349-072 approved for course adults: Let’s try that choice again. The ask is pay, within 12 hours, through its own link. Leave it and check the courier’s own app.
+- CLM-349-072 approved for course adults: It's a scam: look at the typo
+- CLM-349-072 approved for course adults: Spelling can’t tell us who sent it. Check the usual club page before changing plans.
+- CLM-349-074 approved for course adults: Let’s try that choice again. The ask is the problem, not the amount. Leave it and check the courier’s own app. The parcel can wait.
+- CLM-349-074 approved for course adults: Sender of the message
 - CLM-349-089 approved for course adults: The council's page (made up)
 - CLM-349-089 approved for course adults: If a message asks me to pay, tap a link or give a code

@@ -73,11 +73,11 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-036 approved for course adults: Reply normally
 - CLM-349-036 approved for course adults: Unknown
 - CLM-349-043 approved for course adults: Another club member
-- CLM-349-055 approved for course adults: Do it
+- CLM-349-054 approved for course adults: Do it
 - CLM-349-058 approved for course adults: “Tell everyone it’s a trick.”
 - CLM-349-061 approved for course adults: Your friend isn't sure either.
 - CLM-349-065 approved for course adults: Ignore it
-- CLM-349-073 approved for course adults: The sender knows your number is active.
+- CLM-349-072 approved for course adults: The sender knows your number is active.
 - CLM-349-076 approved for course adults: From session 7: A clip looks new. What do you check first? Try first, or pass.
 - CLM-349-076 approved for course adults: Need a clue? Think about time and place.
 - CLM-349-076 approved for course adults: You can say ‘Looking forward to it’ or leave it for later.

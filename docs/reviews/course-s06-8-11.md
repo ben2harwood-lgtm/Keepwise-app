@@ -35,6 +35,9 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-002 approved for course 8-11: A week later
 - CLM-349-003 approved for course 8-11: Check first
 - CLM-349-003 approved for course 8-11: Go ahead
+- CLM-349-005 approved for course 8-11: Last time
+- CLM-349-005 approved for course 8-11: You hear a second opinion.
+- CLM-349-005 approved for course 8-11: Check with the person responsible.
 - CLM-349-007 approved for course 8-11: From session 4: An AI app asks for something private. What do you do? Try first, or pass.
 - CLM-349-007 approved for course 8-11: Need a clue? What could go in its place?
 - CLM-349-007 approved for course 8-11: Clue card
@@ -59,9 +62,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-007 approved for course 8-11: The artist sitting with you sends the drawing you just watched them finish. Do you like the new colours?
 - CLM-349-007 approved for course 8-11: You saw the drawing being made. It’s fine to tell the artist what you like.
 - CLM-349-035 approved for course 8-11: Example: "For this task, may I use AI to do this one thing?"
-- CLM-349-046 approved for course 8-11: Last time
-- CLM-349-046 approved for course 8-11: You hear a second opinion.
-- CLM-349-046 approved for course 8-11: Check with the person responsible.
 - CLM-349-058 approved for course 8-11: The manager points to the team’s own film from yesterday. A spectator’s recording from the other side shows the same star. The two films show the spin happened. Ask the rink manager to check permission for this use and how to credit whoever filmed it.
 - CLM-349-058 approved for course 8-11: Last time we had homework. What did we need to know before using AI? Why?
 - CLM-349-058 approved for course 8-11: An entry for the photo wall

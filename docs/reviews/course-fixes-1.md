@@ -16,13 +16,13 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-044 approved for course 12-14: Teach the adult the difference between narrowing a claim and dropping it. Use Source A and Source B for dropping, and the dog example for narrowing. You can use your notes.
 - CLM-349-045 approved for course 15-18: The seller gave the institute a grant. We still need to check who paid for this study. The grant doesn’t show teenagers need the lamp.
 - CLM-349-045 approved for course 15-18: What does the grant change about how you’d use the institute’s claim? What would you still need to know?
-- CLM-349-048 approved for course 8-11: Your address goes to the drawing tool.
-- CLM-349-050 approved for course 12-14: Let’s try that choice again. A full name, birthday and school are far more than an avatar needs.
+- CLM-349-047 approved for course 8-11: Your address goes to the drawing tool.
+- CLM-349-049 approved for course 12-14: Let’s try that choice again. A full name, birthday and school are far more than an avatar needs.
 - CLM-349-051 approved for course 15-18: Say you'd rather leave that out, and keep the statement out of the tool.
 - CLM-349-051 approved for course 15-18: Use only a general example like this in an allowed tool. Your real statement stays out.
-- CLM-349-054 approved for course 8-11: Example: "At home, with my grown-up's OK, AI can help me understand words when my teacher allows it. It doesn't write my work for me."
+- CLM-349-053 approved for course 8-11: Example: "At home, with my grown-up's OK, AI can help me understand words when my teacher allows it. It doesn't write my work for me."
 - CLM-349-058 approved for course 8-11: That works. Who does the park name? Ask your teacher to check permission before putting it up. We still don’t know whether it was changed.
 - CLM-349-058 approved for course 8-11: Yes. It looked too perfect, but the park's own site names who took it. Ask your teacher to check who owns it, whether we can show it here and how to credit the photographer. We still don’t know whether it was changed.
 - CLM-349-066 approved for course 12-14: You believe the outlet’s report for now.
-- CLM-349-073 approved for course 12-14: Next: four messages, some that look official. Ignore the look. Read the ask and the deadline, then decide what you'd do.
-- CLM-349-073 approved for course 12-14: Spelling can’t tell us who sent it. Check the usual club page before changing plans.
+- CLM-349-072 approved for course 12-14: Next: four messages, some that look official. Ignore the look. Read the ask and the deadline, then decide what you'd do.
+- CLM-349-072 approved for course 12-14: Spelling can’t tell us who sent it. Check the usual club page before changing plans.

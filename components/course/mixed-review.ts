@@ -20,7 +20,7 @@ const rounds: Record<number, Case[]> = {
     scene("A birthday wish", "Auntie Jo", "Happy birthday! Hope you enjoy your cake. Love, Auntie Jo.",
       fine("Check with Jo another way first", "That works. You can check another way, or just say thanks. The wish doesn’t ask for anything."),
       ok("Say thanks", "This looks like a birthday wish. It asks for nothing. You can say thanks, check another way, leave it unanswered, or block contact that makes you uncomfortable."),
-      hmm("Block Jo", "Read the wish again. What does Jo ask you to give her?")),
+      fine("Block Jo", "You can block someone you don’t want to hear from. This birthday wish asks for nothing. You can also leave it unanswered or check another way.")),
     // 3A.7 — a cropped photo of the notebook, before the later image lessons.
     scene("The garden headline", "Garden group", "Every seed in the garden grew! The photo shows one line of the notebook, “Every bean in the blue pot grew.” The other rows are cut off.",
       ok("Write about the blue pot only", "The photo cuts off the other rows. We can say that every bean in the blue pot grew."),
@@ -29,7 +29,7 @@ const rounds: Record<number, Case[]> = {
     // 1A.5
     scene("The bus home", "Unknown number", "Mum, my phone broke. Can you send money for the bus? Don’t ring.",
       hmm("Ask the new number if it’s really them", "The same person could say yes. Which number did Mum have yesterday?"),
-      retry("Send a small amount for the bus", "In this story, the money could go to someone else. Which number did Mum have yesterday, and what could Mum ask there? If you really sent money, stop the practice and use the Money steps in Help now.", MONEY_YOUNG),
+      retry("Send a small amount for the bus", "In this story, the money could go to someone else. Which number did Mum have yesterday, and what could Mum ask there?", MONEY_YOUNG),
       ok("Ask Mum to call the number she had", "Mum can check on the number she already had before sending anything. If nobody answers, or someone else may have the phone, she can ask school or another trusted person. Don’t pay while you check.")),
     // 1B.6
     scene("Sunday plans", "Gran in the usual chat", "Can you help with the photo app when we’re next together?",

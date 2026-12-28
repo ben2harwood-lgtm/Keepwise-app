@@ -26,6 +26,9 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-003 approved for course 15-18: Check first
 - CLM-349-003 approved for course 15-18: Go ahead
 - CLM-349-004 approved for course 15-18: A post
+- CLM-349-005 approved for course 15-18: Last time
+- CLM-349-005 approved for course 15-18: You hear a second opinion.
+- CLM-349-005 approved for course 15-18: Check with the person responsible.
 - CLM-349-007 approved for course 15-18: From session 4: An AI app asks for something private. What do you do? Try first, or pass.
 - CLM-349-007 approved for course 15-18: Need a clue? What could go in its place?
 - CLM-349-007 approved for course 15-18: A picture for the show
@@ -49,9 +52,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-007 approved for course 15-18: The artist sitting with you sends the drawing you just watched them finish. Do you like the new colours?
 - CLM-349-007 approved for course 15-18: You saw the drawing being made. It’s fine to tell the artist what you like.
 - CLM-349-007 approved for course 15-18: Trail
-- CLM-349-046 approved for course 15-18: Last time
-- CLM-349-046 approved for course 15-18: You hear a second opinion.
-- CLM-349-046 approved for course 15-18: Check with the person responsible.
 - CLM-349-059 approved for course 15-18: Hold it, then check somewhere else
 - CLM-349-061 approved for course 15-18: If a surprising post arrives, then I hold it and check somewhere else.
 - CLM-349-061 approved for course 15-18: Elsewhere

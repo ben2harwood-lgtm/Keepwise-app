@@ -75,6 +75,7 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-002 approved for course adults: Teach it back
 - CLM-349-003 approved for course adults: Last time, what did we do when the message arrived? Why?
 - CLM-349-004 approved for course adults: A post
+- CLM-349-006 approved for course adults: Group project chat
 - CLM-349-008 approved for course adults: Warning signs
 - CLM-349-008 approved for course adults: What you just did
 - CLM-349-011 approved for course adults: Keep real details off this sheet: names, contact details, codes and your check word. You can tell someone you trust about a worry at any time. You can say your plan or point. Anyone who gets a printout or saved file may see it. If collection changes, stay with staff. They use the contacts they hold. Leave only when they confirm who may collect you. No answer? Stay with staff while they follow the plan. If you feel uneasy, tell another adult. You don’t have to go alone. When ___ happens, I’ll ___. Choose a person and day privately. Who else could help if they’re busy? Leave names off this sheet.
@@ -93,9 +94,8 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-033 approved for course adults: Unknown number
 - CLM-349-035 approved for course adults: Chatbot
 - CLM-349-036 approved for course adults: AI summary
-- CLM-349-052 approved for course adults: Group project chat
 - CLM-349-066 approved for course adults: Group chat
-- CLM-349-073 approved for course adults: New number
+- CLM-349-072 approved for course adults: New number
 - CLM-349-084 approved for course adults: Case 1: A team invite
 - CLM-349-084 approved for course adults: Your grown-up holds the tablet and starts to reply. What do you say?
 - CLM-349-084 approved for course adults: Ravi_Lego22 (a new name)

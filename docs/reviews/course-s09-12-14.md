@@ -40,7 +40,7 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-036 approved for course 12-14: It's a scam
 - CLM-349-036 approved for course 12-14: Reply normally
 - CLM-349-036 approved for course 12-14: Unknown
-- CLM-349-073 approved for course 12-14: The sender knows your number is active.
+- CLM-349-072 approved for course 12-14: The sender knows your number is active.
 - CLM-349-076 approved for course 12-14: From session 7: A clip looks new. What do you check first? Try first, or pass.
 - CLM-349-076 approved for course 12-14: Need a clue? Think about time and place.
 - CLM-349-076 approved for course 12-14: You can say ‘Looking forward to it’ or leave it for later.

@@ -59,6 +59,37 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-008 approved for course 8-11, 12-14, 15-18, adults: Festival organiser’s own site · updated 2pm today (made up)
 - CLM-349-008 approved for course 8-11, 12-14, 15-18, adults: Vinyl sellers’ thread (made up)
 - CLM-349-008 approved for course 8-11, 12-14, 15-18, adults: Session 7 · Seven days later · Shared clip (made up)
+- CLM-349-009 approved for course 8-11, 12-14, 15-18, adults: Session 8 of 10 · paper version
+- CLM-349-009 approved for course 8-11, 12-14, 15-18, adults: The code on your phone, on paper
+- CLM-349-009 approved for course 8-11, 12-14, 15-18, adults: Last time we saw a surprising post. What did we do next? Why? You can pass or ask for an example.
+- CLM-349-009 approved for course 8-11, 12-14, 15-18, adults: From session 6: A picture might have been changed. What do you do before you share it? Try first, or pass. You can pass or ask for an example.
+- CLM-349-009 approved for course 8-11, 12-14, 15-18, adults: Clay Shed bookings (made up)
+- CLM-349-009 approved for course 8-11, 12-14, 15-18, adults: Parcel company? (with logo) (made up)
+- CLM-349-009 approved for course 8-11, 12-14, 15-18, adults: Football club (made up)
+- CLM-349-009 approved for course 8-11, 12-14, 15-18, adults: Practice library app (made up)
+- CLM-349-009 approved for course 8-11, 12-14, 15-18, adults: Made up: To keep the room, send your sign-in code. The booking closes in a minute!
+- CLM-349-009 approved for course 8-11, 12-14, 15-18, adults: Crown hire notice (made up)
+- CLM-349-009 approved for course 8-11, 12-14, 15-18, adults: Tell your grown-up what we do with a sign-in code, and why. Say it in your own words. You can pass or ask for an example.
+- CLM-349-009 approved for course 8-11, 12-14, 15-18, adults: How does your answer change if a person asks for the code? You can pass or ask for an example.
+- CLM-349-009 approved for course 8-11, 12-14, 15-18, adults: What did you do before passing on last time’s news? Why? You can pass or ask for an example.
+- CLM-349-009 approved for course 8-11, 12-14, 15-18, adults: Broadcast crew message (made up)
+- CLM-349-009 approved for course 8-11, 12-14, 15-18, adults: Courier? (made up)
+- CLM-349-009 approved for course 8-11, 12-14, 15-18, adults: New number (made up)
+- CLM-349-009 approved for course 8-11, 12-14, 15-18, adults: Security alert? (made up)
+- CLM-349-009 approved for course 8-11, 12-14, 15-18, adults: Club (made up)
+- CLM-349-009 approved for course 8-11, 12-14, 15-18, adults: Game (made up)
+- CLM-349-009 approved for course 8-11, 12-14, 15-18, adults: Practice email (made up)
+- CLM-349-009 approved for course 8-11, 12-14, 15-18, adults: Reading trail alert (made up)
+- CLM-349-009 approved for course 8-11, 12-14, 15-18, adults: Explain to your adult how you read a message: what do you look at first, and what do you ignore? Say it before you see ours. You can pass or ask for an example.
+- CLM-349-009 approved for course 8-11, 12-14, 15-18, adults: Which details mattered in last time’s post? Why? You can pass or ask for an example.
+- CLM-349-009 approved for course 8-11, 12-14, 15-18, adults: Marketplace payout desk (made up)
+- CLM-349-009 approved for course 8-11, 12-14, 15-18, adults: Job offer (text from an unknown number) (made up)
+- CLM-349-009 approved for course 8-11, 12-14, 15-18, adults: Practice shop order (made up)
+- CLM-349-009 approved for course 8-11, 12-14, 15-18, adults: Your bank's own app (made up)
+- CLM-349-009 approved for course 8-11, 12-14, 15-18, adults: Café payroll update (made up)
+- CLM-349-009 approved for course 8-11, 12-14, 15-18, adults: Explain to your adult how you would tell a job scam from a real job, and what to do if money has already moved. Use your own words. You can pass or ask for an example.
+- CLM-349-009 approved for course 8-11, 12-14, 15-18, adults: Write or say: "If a message wants my login, a code, or my bank account, then I ..." You can pass or ask for an example.
+- CLM-349-009 approved for course 8-11, 12-14, 15-18, adults: Session 8 · Seven days later · Climbing wall bookings (made up)
 - CLM-349-011 approved for course 8-11, 12-14, 15-18, adults: Session 10 of 10 · paper version
 - CLM-349-011 approved for course 8-11, 12-14, 15-18, adults: Our family plan, on paper
 - CLM-349-011 approved for course 8-11, 12-14, 15-18, adults: From session 8: What would you do if someone asked you to read out a sign-in code? Try first, or pass. You can pass or ask for an example.
@@ -118,42 +149,11 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-063 approved for course adults: 2. Check first. Check the council or the park’s own page before believing it.
 - CLM-349-063 approved for course adults: · The clip might be old. When did it first appear?
 - CLM-349-063 approved for course adults: · Someone may know, but who posted it first?
-- CLM-349-069 approved for course 8-11, 12-14, 15-18, adults: Session 8 of 10 · paper version
-- CLM-349-069 approved for course 8-11, 12-14, 15-18, adults: The code on your phone, on paper
-- CLM-349-069 approved for course 8-11, 12-14, 15-18, adults: Last time we saw a surprising post. What did we do next? Why? You can pass or ask for an example.
-- CLM-349-069 approved for course 8-11, 12-14, 15-18, adults: From session 6: A picture might have been changed. What do you do before you share it? Try first, or pass. You can pass or ask for an example.
-- CLM-349-069 approved for course 8-11, 12-14, 15-18, adults: Clay Shed bookings (made up)
-- CLM-349-069 approved for course 8-11, 12-14, 15-18, adults: Parcel company? (with logo) (made up)
-- CLM-349-069 approved for course 8-11, 12-14, 15-18, adults: Football club (made up)
-- CLM-349-069 approved for course 8-11, 12-14, 15-18, adults: Practice library app (made up)
-- CLM-349-069 approved for course 8-11, 12-14, 15-18, adults: Made up: To keep the room, send your sign-in code. The booking closes in a minute!
-- CLM-349-069 approved for course 8-11, 12-14, 15-18, adults: Crown hire notice (made up)
-- CLM-349-069 approved for course 8-11, 12-14, 15-18, adults: Tell your grown-up what we do with a sign-in code, and why. Say it in your own words. You can pass or ask for an example.
-- CLM-349-069 approved for course 8-11, 12-14, 15-18, adults: How does your answer change if a person asks for the code? You can pass or ask for an example.
-- CLM-349-069 approved for course 8-11, 12-14, 15-18, adults: What did you do before passing on last time’s news? Why? You can pass or ask for an example.
-- CLM-349-069 approved for course 8-11, 12-14, 15-18, adults: Broadcast crew message (made up)
-- CLM-349-069 approved for course 8-11, 12-14, 15-18, adults: Courier? (made up)
-- CLM-349-069 approved for course 8-11, 12-14, 15-18, adults: New number (made up)
-- CLM-349-069 approved for course 8-11, 12-14, 15-18, adults: Security alert? (made up)
-- CLM-349-069 approved for course 8-11, 12-14, 15-18, adults: Club (made up)
-- CLM-349-069 approved for course 8-11, 12-14, 15-18, adults: Game (made up)
-- CLM-349-069 approved for course 8-11, 12-14, 15-18, adults: Practice email (made up)
-- CLM-349-069 approved for course 8-11, 12-14, 15-18, adults: Reading trail alert (made up)
-- CLM-349-069 approved for course 8-11, 12-14, 15-18, adults: Explain to your adult how you read a message: what do you look at first, and what do you ignore? Say it before you see ours. You can pass or ask for an example.
-- CLM-349-069 approved for course 8-11, 12-14, 15-18, adults: Which details mattered in last time’s post? Why? You can pass or ask for an example.
-- CLM-349-069 approved for course 8-11, 12-14, 15-18, adults: Marketplace payout desk (made up)
-- CLM-349-069 approved for course 8-11, 12-14, 15-18, adults: Job offer (text from an unknown number) (made up)
-- CLM-349-069 approved for course 8-11, 12-14, 15-18, adults: Practice shop order (made up)
-- CLM-349-069 approved for course 8-11, 12-14, 15-18, adults: Your bank's own app (made up)
-- CLM-349-069 approved for course 8-11, 12-14, 15-18, adults: Café payroll update (made up)
-- CLM-349-069 approved for course 8-11, 12-14, 15-18, adults: Explain to your adult how you would tell a job scam from a real job, and what to do if money has already moved. Use your own words. You can pass or ask for an example.
-- CLM-349-069 approved for course 8-11, 12-14, 15-18, adults: Write or say: "If a message wants my login, a code, or my bank account, then I ..." You can pass or ask for an example.
-- CLM-349-069 approved for course 8-11, 12-14, 15-18, adults: Session 8 · Seven days later · Climbing wall bookings (made up)
-- CLM-349-070 approved for course adults: · Already shared it? Tell a trusted adult now. Show which service sent the code. Use Help now to get the account back. Someone could use it to sign in. How could you reach the centre another way?
-- CLM-349-070 approved for course adults: 1. Go ahead. This is the question you expected. You can choose a song.
-- CLM-349-070 approved for course adults: 3. Check first. Ask the band leader using their saved number before passing on the change.
-- CLM-349-070 approved for course adults: · A reply goes to the same sender, and the code is still at risk. Which number do you already have for the centre?
-- CLM-349-070 approved for course adults: · You call the centre. Staff confirm your original slot. Never read out or send a sign-in code.
+- CLM-349-069 approved for course adults: · Already shared it? Tell a trusted adult now. Show which service sent the code. Use Help now to get the account back. Someone could use it to sign in. How could you reach the centre another way?
+- CLM-349-069 approved for course adults: 1. Go ahead. This is the question you expected. You can choose a song.
+- CLM-349-069 approved for course adults: 3. Check first. Ask the band leader using their saved number before passing on the change.
+- CLM-349-069 approved for course adults: · A reply goes to the same sender, and the code is still at risk. Which number do you already have for the centre?
+- CLM-349-069 approved for course adults: · You call the centre. Staff confirm your original slot. Never read out or send a sign-in code.
 - CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: Session 9 of 10 · paper version
 - CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: When you can't tell, on paper
 - CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: From session 7: A clip looks new. What do you check first? Try first, or pass. You can pass or ask for an example.

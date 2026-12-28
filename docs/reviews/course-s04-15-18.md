@@ -25,29 +25,29 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-002 approved for course 15-18: Teach it back
 - CLM-349-003 approved for course 15-18: Check first
 - CLM-349-003 approved for course 15-18: Go ahead
+- CLM-349-005 approved for course 15-18: Last time
+- CLM-349-005 approved for course 15-18: From session 2: A chatbot gives you a fact and names a book. What do you do before you use the fact? Try first, or pass.
+- CLM-349-005 approved for course 15-18: Need a clue? Who wrote the book?
+- CLM-349-005 approved for course 15-18: You hear a second opinion.
+- CLM-349-005 approved for course 15-18: Check with the person responsible.
+- CLM-349-005 approved for course 15-18: The quiz app
+- CLM-349-005 approved for course 15-18: Make your own quiz! Choose a colour for your quiz. Type your home address to start.
+- CLM-349-005 approved for course 15-18: Make your own quiz!
+- CLM-349-005 approved for course 15-18: That tells you what the app does. Which words ask for something about you?
+- CLM-349-005 approved for course 15-18: Choose a colour for your quiz.
+- CLM-349-005 approved for course 15-18: Type your home address to start.
+- CLM-349-005 approved for course 15-18: A story app wants your photo
+- CLM-349-005 approved for course 15-18: Use a drawing or a made-up character instead.
+- CLM-349-005 approved for course 15-18: Stop before you upload anything.
+- CLM-349-005 approved for course 15-18: What does the character really need?
+- CLM-349-005 approved for course 15-18: A drawing can make a great character and keeps your face off the app. Check it doesn’t show your name, school badge or street.
+- CLM-349-005 approved for course 15-18: Before you type
+- CLM-349-005 approved for course 15-18: The chatbot asks for your full name and school “so it can help you better”.
+- CLM-349-005 approved for course 15-18: It doesn’t need them. Leave them out, or stop and tell an adult. You can always skip the tool and ask a person instead.
+- CLM-349-005 approved for course 15-18: An avatar app asks to use your camera.
 - CLM-349-019 rejected: Your address is on the never-goes-in list. Close the box and show your grown-up. Reason: Check 3 fails: this is wording for a young child ("grown-up"), shown to ages 15-18 on the Hard cases route.
 - CLM-349-020 rejected: Your cousin beside you asks which animal should star in your story. Reason: Check 3 fails: a cousin asking which animal should star in your story is a young child's situation, not one that suits ages 15-18.
 - CLM-349-021 rejected: That’s a fun question with nothing private in it. Pick an animal. Reason: Check 3 fails: a cousin asking which animal should star in your story is a young child's situation, not one that suits ages 15-18.
-- CLM-349-046 approved for course 15-18: Last time
-- CLM-349-046 approved for course 15-18: From session 2: A chatbot gives you a fact and names a book. What do you do before you use the fact? Try first, or pass.
-- CLM-349-046 approved for course 15-18: Need a clue? Who wrote the book?
-- CLM-349-046 approved for course 15-18: You hear a second opinion.
-- CLM-349-046 approved for course 15-18: Check with the person responsible.
-- CLM-349-046 approved for course 15-18: The quiz app
-- CLM-349-046 approved for course 15-18: Make your own quiz! Choose a colour for your quiz. Type your home address to start.
-- CLM-349-046 approved for course 15-18: Make your own quiz!
-- CLM-349-046 approved for course 15-18: That tells you what the app does. Which words ask for something about you?
-- CLM-349-046 approved for course 15-18: Choose a colour for your quiz.
-- CLM-349-046 approved for course 15-18: Type your home address to start.
-- CLM-349-046 approved for course 15-18: A story app wants your photo
-- CLM-349-046 approved for course 15-18: Use a drawing or a made-up character instead.
-- CLM-349-046 approved for course 15-18: Stop before you upload anything.
-- CLM-349-046 approved for course 15-18: What does the character really need?
-- CLM-349-046 approved for course 15-18: A drawing can make a great character and keeps your face off the app. Check it doesn’t show your name, school badge or street.
-- CLM-349-046 approved for course 15-18: Before you type
-- CLM-349-046 approved for course 15-18: The chatbot asks for your full name and school “so it can help you better”.
-- CLM-349-046 approved for course 15-18: It doesn’t need them. Leave them out, or stop and tell an adult. You can always skip the tool and ask a person instead.
-- CLM-349-046 approved for course 15-18: An avatar app asks to use your camera.
 - CLM-349-051 approved for course 15-18: Yes. Check the whole draft first. Leave out personal experiences, contact details and anything that could identify you or someone else. If the tool and task are allowed, try a made-up example or ask “How can I make an opening sentence clearer?” Write your own true example privately.
 - CLM-349-051 approved for course 15-18: Last time a claim came with a reference. What changed your judgement? Why?
 - CLM-349-051 approved for course 15-18: Example: "A link or a reference isn't proof until I've read the part that matters. I checked that the source said what the answer said."

@@ -44,7 +44,7 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-008 approved for course 8-11: Warning signs
 - CLM-349-008 approved for course 8-11: What you just did
 - CLM-349-043 approved for course 8-11: Another club member
-- CLM-349-055 approved for course 8-11: Do it
+- CLM-349-054 approved for course 8-11: Do it
 - CLM-349-058 approved for course 8-11: “Tell everyone it’s a trick.”
 - CLM-349-065 approved for course 8-11: Ignore it
 - CLM-349-076 approved for course 8-11: From session 7: A clip looks new. What do you check first? Try first, or pass.

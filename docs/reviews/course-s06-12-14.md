@@ -25,6 +25,9 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-002 approved for course 12-14: A week later
 - CLM-349-003 approved for course 12-14: Check first
 - CLM-349-003 approved for course 12-14: Go ahead
+- CLM-349-005 approved for course 12-14: Last time
+- CLM-349-005 approved for course 12-14: You hear a second opinion.
+- CLM-349-005 approved for course 12-14: Check with the person responsible.
 - CLM-349-007 approved for course 12-14: From session 4: An AI app asks for something private. What do you do? Try first, or pass.
 - CLM-349-007 approved for course 12-14: Need a clue? What could go in its place?
 - CLM-349-007 approved for course 12-14: A picture for the show
@@ -51,9 +54,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-035 approved for course 12-14: Fresh case
 - CLM-349-035 approved for course 12-14: Example: "For this task, may I use AI to do this one thing?"
 - CLM-349-036 approved for course 12-14: Hold it
-- CLM-349-046 approved for course 12-14: Last time
-- CLM-349-046 approved for course 12-14: You hear a second opinion.
-- CLM-349-046 approved for course 12-14: Check with the person responsible.
 - CLM-349-060 approved for course 12-14: Zali says, “I drew the octopus over a photo to show my idea. We haven’t painted anything.” Call it a design sketch. Keep it in drafts until the teacher or organiser checks we can use the original and the edit here. Ask how to credit the makers. Check everyone shown agrees.
 - CLM-349-060 approved for course 12-14: Last time you had a school task. What decided how you could use AI? Why?
 - CLM-349-060 approved for course 12-14: The school mural

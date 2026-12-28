@@ -13,6 +13,7 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-075 approved for course 15-18: That works, using the number on your card or in your banking app. Which detail matches the payment you made? Point to it, say it or pass.
 - CLM-349-075 approved for course 15-18: End the call and use the number on your card or in your banking app.
 - CLM-349-075 approved for course 15-18: Use the number on your card or in your banking app now.
+- CLM-349-080 approved for course 8-11: Already sent it? Tell a grown-up you trust now. They contact the bank on the number on the card or in the banking app.
 - CLM-349-086 approved for course 8-11: Leave the link. If you’re worried, tell an adult you trust now. You don’t need to look at the picture.
 - CLM-349-086 approved for course 8-11: Let’s try that choice again. Sharing passes the link on. Tell an adult you trust now if you’re worried.
 - CLM-349-090 approved for course 12-14: Leave the link. If you’re worried, tell an adult you trust now. You don’t need to watch the video.
