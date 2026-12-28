@@ -5,6 +5,7 @@ import { ROUTES as S1 } from "../../components/course/session-01";
 import { stepSpeech } from "../../components/course/SessionPlayer";
 import { COURSE_SESSIONS } from "../../lib/course/sessions";
 import { claims } from "../../content/claims/register.json";
+import { COURSE_OPEN, courseLineState } from "../helpers/switch-state";
 
 const ALL = { "the-voice-and-the-ask": S1, ...Object.fromEntries(Object.entries(SESSION_ROUTES).map(([k, v]) => [k, v.routes])) };
 
@@ -27,7 +28,11 @@ describe("every course session", () => {
     for (const scene of scenes) {
       const held = claims.filter(claim => holds(claim, scene));
       expect(held.length, scene).toBeGreaterThan(0);
-      for (const claim of held) expect(claim.status, scene).toBe("pending-ben");
+      // Waiting while the course is closed; approved, named and dated once it is open (courseLineState).
+      for (const claim of held) {
+        expect(claim.status, scene).toBe(COURSE_OPEN ? "approved" : "pending-ben");
+        expect(courseLineState(claim as never), scene).toBe(true);
+      }
     }
   });
 

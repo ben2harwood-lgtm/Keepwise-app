@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import FoundingPage from "../app/founding/page";
 import { foundingTerms } from "../lib/billing/founding";
 import { getAdultSession } from "../lib/auth/session";
+import { sharingOn } from "../lib/legal";
 
 const fixture = vi.hoisted(() => ({ ends: null as string | null }));
 vi.mock("../lib/auth/session", () => ({ getAdultSession: vi.fn(async () => ({ status: "authenticated", user: { id: "adult" } })) }));
@@ -33,9 +34,11 @@ describe("Founding Families page", () => {
     const html = renderToStaticMarkup(await page());
     expect(html).toContain('action="/api/billing/founding"');
     expect(html).toContain("data-kw-buy");
-    // Household sharing is held, so the page can't promise the free year to other adults.
-    for (const line of foundingTerms(false)) expect(html).toContain(line);
-    expect(html).not.toContain("adults you link");
+    // While household sharing is held the page can't promise the free year to other adults; once sharing is on (sharingOn)
+    // it says the household is covered, and never both.
+    for (const line of foundingTerms(sharingOn())) expect(html).toContain(line);
+    if (!sharingOn()) expect(html).not.toContain("adults you link");
+    else expect(html).not.toContain("Household sharing isn’t open yet");
     expect(html).not.toMatch(/card number|£|checkout|subscribe/i);
   });
 

@@ -24,6 +24,26 @@ export function waitingOrApproved(claim: Claim | undefined): boolean {
     typeof claim.approvedOn === "string" && /^\d{4}-\d{2}-\d{2}$/.test(claim.approvedOn);
 }
 
+/**
+ * Stricter than waitingOrApproved for a waiting line: it carries no approver and no approval date at all. An approved line
+ * names its approver and a real date, and was edited no later than it was approved.
+ */
+export function waitingUntouchedOrApproved(claim: Claim | undefined): boolean {
+  if (!waitingOrApproved(claim)) return false;
+  if (claim!.status === "pending-ben") return !("approvedBy" in claim!) && !("approvedOn" in claim!);
+  const edited = (claim as { editedOn?: string }).editedOn;
+  return typeof edited !== "string" || edited <= claim!.approvedOn!;
+}
+
+/**
+ * A course line (/course and what it shows) waits for Ben while the course is closed, and is approved by a named approver
+ * on a real date once COURSE_OPEN.
+ */
+export function courseLineState(claim: Claim | undefined): boolean {
+  if (!claim) return false;
+  return COURSE_OPEN ? claim.status === "approved" && waitingUntouchedOrApproved(claim) : claim.status === "pending-ben";
+}
+
 /** True once the register line with these exact words is approved (as above); false while it waits. */
 export function wordingApproved(wording: string): boolean {
   return claims.some((c) => c.wording === wording && c.status === "approved" && waitingOrApproved(c as Claim));

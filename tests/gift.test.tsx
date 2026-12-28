@@ -4,7 +4,9 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import GiftPage from "../app/gift/page";
 import { POST } from "../app/api/billing/gift/route";
-import { GIFT_TERMS, giftDeadlines } from "../lib/billing/gift";
+import { GIFT_CANCEL_LAW, GIFT_CANCEL_SENT, GIFT_TERMS, giftDeadlines, giftRefunds } from "../lib/billing/gift";
+import { giftContract } from "../lib/legal";
+import { giftWordingReady } from "../lib/notices/wording";
 import { offer } from "../lib/pricing";
 import { startNowWording } from "../lib/checkout";
 import { safeReturnPath } from "../lib/auth/policy";
@@ -154,9 +156,27 @@ describe("gift page and server actions", () => {
     expect(response.headers.get("cache-control")).toContain("no-store");
     const copy = await response.text();
     for (const phrase of ["Fixture Seller Ltd", intent, "£99", "365 days", "The gift doesn’t renew. Any existing subscription continues separately.",
-      "6 February 2027", "8 February 2027", "9 February 2027", "Refund this unused gift", "I hereby give notice",
-      "What the recipient gets: One membership for your household", "You need an up-to-date web browser", "Complaints: if something is wrong"]) {
+      "8 February 2027", "9 February 2027", "Refund this unused gift", "I hereby give notice", "Complaints: if something is wrong"]) {
       expect(copy).toContain(phrase);
+    }
+    if (!giftWordingReady()) {
+      for (const phrase of ["6 February 2027", "What the recipient gets: One membership for your household", "You need an up-to-date web browser"]) {
+        expect(copy).toContain(phrase);
+      }
+    } else {
+      // Approved gift wording (lib/notices/wording.ts GIFT): the file gives our own deadline, counted from the save, and says
+      // when the law can give longer, never a statutory date it can't know. Each approved block appears whole, once, in order.
+      expect(copy).not.toContain("6 February 2027");
+      expect(copy).not.toContain("What the recipient gets:");
+      const blocks = [giftContract().service, GIFT_TERMS, giftRefunds(), "Confirmation saved on 23 January 2027. All dates are UK dates.",
+        "You can cancel and get all your money back until the end of 8 February 2027 (UK time). We count that from the day you saved this file, so it gives you at least the normal 14 days.",
+        GIFT_CANCEL_LAW, GIFT_CANCEL_SENT, "The code stays locked until you tell us on your gift page that this file has arrived.", "Unless cancelled or refunded, the code is available from the start of 9 February 2027 at "];
+      let at = -1;
+      for (const block of blocks) {
+        expect(copy.split(block), block.slice(0, 60)).toHaveLength(2);
+        expect(copy.indexOf(block), block.slice(0, 60)).toBeGreaterThan(at);
+        at = copy.indexOf(block);
+      }
     }
     expect(fixture.rpc).toHaveBeenLastCalledWith("kws_gift_confirmation_downloaded", expect.objectContaining({
       buyer: "adult", mode: "test", intent, saved_at: "2027-01-23T14:00:00.000Z",

@@ -10,6 +10,7 @@ import { COURSE_SESSIONS } from "../../lib/course/sessions";
 import { claims } from "../../content/claims/register.json";
 import { checkRenderedClaims } from "../../scripts/gate/rendered-claims.mjs";
 import { claimEntries, courseClaims, heldTexts, holder } from "./live-copy";
+import { COURSE_OPEN, courseLineState } from "../helpers/switch-state";
 
 const heading = "What happens next in this story?";
 const sessions = COURSE_SESSIONS.map(({ number, title, id }) => ({
@@ -25,7 +26,12 @@ it("keeps the registered scene wording behind an explicit opt-in", () => {
   const page = text(renderToStaticMarkup(<PaperSession {...sessions[0]} />));
   const claim = claims.find(c => c.wording === heading)!;
   expect(checkRenderedClaims("/course/the-voice-and-the-ask/paper", page, [claim])).toEqual([]);
-  expect(checkRenderedClaims("/course/the-voice-and-the-ask/paper", heading, claims).join()).toContain("pending-ben");
+  // Closed, the gate stops the heading because its claim waits; once the course is open and it is approved, it passes.
+  if (!COURSE_OPEN) expect(checkRenderedClaims("/course/the-voice-and-the-ask/paper", heading, claims).join()).toContain("pending-ben");
+  else {
+    expect(courseLineState(claim)).toBe(true);
+    expect(checkRenderedClaims("/course/the-voice-and-the-ask/paper", heading, claims)).toEqual([]);
+  }
   expect(renderToStaticMarkup(<SessionData id="data" routes={ROUTES} />)).not.toContain('"consequence"');
 });
 
@@ -74,5 +80,6 @@ it("covers every choice and contact in sessions 1–9 in the adult key and speec
   // Every scene is held by the course's own claims, and the heading's claim waits for approval.
   const find = holder(heldTexts(claimEntries(courseClaims(claims))));
   expect(scenes.filter(scene => !find(scene))).toEqual([]);
-  expect(claims.find(c => c.wording === heading)).toMatchObject({ id: "CLM-232", status: "pending-ben" });
+  expect(claims.find(c => c.wording === heading)).toMatchObject({ id: "CLM-232", status: COURSE_OPEN ? "approved" : "pending-ben" });
+  expect(courseLineState(claims.find(c => c.wording === heading))).toBe(true);
 });

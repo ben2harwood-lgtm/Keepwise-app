@@ -7,6 +7,7 @@ import { sitemapPaths } from "../app/sitemap";
 import { getAdultSession } from "../lib/auth/session";
 import { getDb } from "../lib/db";
 import { serve as middleware } from "../middleware";
+import { COURSE_OPEN } from "./helpers/switch-state";
 
 vi.mock("../lib/auth/session", () => ({ getAdultSession: vi.fn() }));
 vi.mock("../lib/db", () => ({ getDb: vi.fn() }));
@@ -31,7 +32,8 @@ it("keeps Circle closed in production unless the exact wider preview switch is s
 
 it("serves Circle in wider preview without changing how other off-list paths are handled", () => {
   const paths = ["/circle/other", "/circle-other", "/api/circle", "/course", "/admin"];
-  for (const path of paths) expect(status(path), path).toBe(404);
+  // /course is off the list until its LAUNCH_PENDING line opens it; then it is served like any launch page.
+  for (const path of paths) expect(status(path), path).toBe(path === "/course" && COURSE_OPEN ? 200 : 404);
   vi.stubEnv("LAUNCH_ALL", "1");
   for (const path of paths) expect(status(path), path).toBe(200);
   expect(status("/circle")).toBe(200);

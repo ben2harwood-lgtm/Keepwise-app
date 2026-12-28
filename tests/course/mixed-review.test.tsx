@@ -7,6 +7,7 @@ import { mixedReview } from "../../components/course/mixed-review";
 import { claims } from "../../content/claims/register.json";
 import { isLaunchPath } from "../../lib/launch";
 import { COURSE_SESSIONS } from "../../lib/course/sessions";
+import { COURSE_OPEN, courseLineState } from "../helpers/switch-state";
 
 const title = "Try five mixed cases";
 const pages = async (number: number) => {
@@ -25,11 +26,14 @@ describe("mixed review", () => {
 
   it("offers the extra paper round only after sessions 3, 6 and 9", async () => {
     vi.stubEnv("COURSE_MIXED_REVIEW", "1");
-    expect(claims.find((claim) => claim.wording === title)?.status).toBe("pending-ben");
+    // Waiting while the course is closed; approved, named and dated once it is open (courseLineState).
+    expect(claims.find((claim) => claim.wording === title)?.status).toBe(COURSE_OPEN ? "approved" : "pending-ben");
+    expect(courseLineState(claims.find((claim) => claim.wording === title))).toBe(true);
     for (let number = 2; number <= 10; number++) {
       const href = COURSE_SESSIONS[number - 1].href!;
-      expect(isLaunchPath(href)).toBe(false);
-      expect(isLaunchPath(href + "/paper")).toBe(false);
+      // The session pages open only with the course (COURSE_OPEN).
+      expect(isLaunchPath(href)).toBe(COURSE_OPEN);
+      expect(isLaunchPath(href + "/paper")).toBe(COURSE_OPEN);
       const [intro, paper] = await pages(number);
       expect(intro).not.toContain(title);
       expect(paper.includes(title), `session ${number}`).toBe([3, 6, 9].includes(number));

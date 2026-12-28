@@ -8,6 +8,9 @@ import AiTopicPage from "../../app/topics/ai/page";
 import { TRACKS } from "../../lib/academy/tracks";
 import { ACADEMY_SLICE } from "../../lib/academy/progress";
 import { requireLibraryAccess } from "../../lib/guard";
+import { COURSE_SESSIONS } from "../../lib/course/sessions";
+import { isLaunchPath } from "../../lib/launch";
+import { COURSE_OPEN } from "../helpers/switch-state";
 
 vi.mock("../../lib/guard", () => ({ requireLibraryAccess: vi.fn() }));
 // Every lesson is open here; tests/academy/open.test.tsx covers opening a few at a time.
@@ -38,10 +41,26 @@ const activityPage = (track: string, activity: string) => ActivityPage({ params:
 it.each(["r0", "r1", ""])("keeps closed course links out of the front doors (%s)", async release => {
   vi.stubEnv("KEEPWISE_RELEASE", release);
   if (release === "r0") vi.stubEnv("KEEPWISE_STUDY", "1");
-  expect(() => CoursePage()).toThrow(/404/);
-  expect(renderToStaticMarkup(AiTopicPage())).not.toContain('href="/course');
+  // r0 never serves the course. In r1 and the ordinary build it opens with its LAUNCH_PENDING line (COURSE_OPEN).
+  if (release === "r0" || !COURSE_OPEN) {
+    expect(() => CoursePage()).toThrow(/404/);
+    expect(renderToStaticMarkup(AiTopicPage())).not.toContain('href="/course');
+    for (const page of [await AcademyPage(), await trackPage("8-10")]) {
+      expect(renderToStaticMarkup(page)).not.toMatch(/href="\/course|AI, Fakes/);
+    }
+    return;
+  }
+  // Open: the course page links every session and the record, each on the launch list; the AI topic and both Academy
+  // front doors link the course once, at its front page only.
+  const course = renderToStaticMarkup(CoursePage());
+  const sessionLinks = [...new Set([...course.matchAll(/href="(\/course[^"]*)"/g)].map(([, href]) => href))];
+  expect(sessionLinks.sort()).toEqual([...COURSE_SESSIONS.flatMap(({ href }) => href ? [href] : []), "/course/record"].sort());
+  for (const href of sessionLinks) expect(isLaunchPath(href), href).toBe(true);
+  expect(renderToStaticMarkup(AiTopicPage()).match(/href="\/course[^"]*"/g)).toEqual(['href="/course"']);
   for (const page of [await AcademyPage(), await trackPage("8-10")]) {
-    expect(renderToStaticMarkup(page)).not.toMatch(/href="\/course|AI, Fakes/);
+    const html = renderToStaticMarkup(page);
+    expect(html.match(/href="\/course[^"]*"/g)).toEqual(['href="/course"']);
+    expect(html.match(/AI, Fakes/g)).toHaveLength(1);
   }
 });
 

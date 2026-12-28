@@ -2,6 +2,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { unapproved } from "../safety/approved";
+import { claims } from "../../content/claims/register.json";
+import { waitingOrApproved } from "../helpers/switch-state";
 import { parsePage } from "../../scripts/content/free-launch-link-audit.mjs";
 
 type Fixes = typeof import("../../lib/free-tools/code-word-fixes");
@@ -67,7 +69,12 @@ describe("family code word: Astra B35 and B36", () => {
     expect(unapproved([SIGNED_999, SIGN_IN_CODE])).toEqual([]);
     // Except the landline and bank lines: Astra failed Ben's signed words site-wide on 28 Dec (SAME-FAULT-landline.md),
     // so the shared words replace them and wait for Ben (CLM-422-488, 964, 965).
-    expect(unapproved([LANDLINE, BANK, HELD_BANK])).toEqual([LANDLINE, BANK, HELD_BANK]);
+    // Once Ben approves them (CLM-422-488, 964, 965 approved by name and date), none is left waiting; until then all three wait.
+    const shared = ["CLM-422-488", "CLM-422-964", "CLM-422-965"].map((id) => claims.find((c) => c.id === id));
+    if (shared.every((c) => c?.status === "approved")) {
+      for (const c of shared) expect(waitingOrApproved(c as never), c!.id).toBe(true);
+      expect(unapproved([LANDLINE, BANK, HELD_BANK])).toEqual([]);
+    } else expect(unapproved([LANDLINE, BANK, HELD_BANK])).toEqual([LANDLINE, BANK, HELD_BANK]);
   });
 
   it("shows no line waiting for Ben while held", async () => {

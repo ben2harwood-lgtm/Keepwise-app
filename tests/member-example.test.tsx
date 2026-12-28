@@ -13,6 +13,7 @@ import { planPrices } from "../lib/offer";
 import { isFreeSitePath } from "../lib/release";
 import { serve as middleware } from "../middleware";
 import { registerClaims } from "./setup/pending-claims";
+import { waitingUntouchedOrApproved } from "./helpers/switch-state";
 
 const path = "/member-example";
 afterEach(() => vi.unstubAllEnvs());
@@ -56,10 +57,12 @@ it("pairs the free checklist task with a visibly fictional completed household a
   expect(html).not.toMatch(/<(a|button|form|input)\b/);
   const pending = registerClaims().filter(c => c.surfaces.includes(path));
   expect(pending.length).toBeGreaterThan(0);
+  // The page stays closed (approvedForRelease = false); its lines wait for Ben, or are approved by name and date.
   for (const claim of pending) {
-    expect(claim.status).toBe("pending-ben");
+    expect(waitingUntouchedOrApproved(claim as never), claim.id).toBe(true);
     expect(html).toContain(claim.wording);
   }
+  expect(new Set(pending.map((c) => c.status)).size).toBe(1);
 });
 
 it.each([["", "CLM-063"], ["1", "CLM-062"]])("uses only approved price and renewal copy with PLUS_ON_SALE=%s", (plus, priceId) => {

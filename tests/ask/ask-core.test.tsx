@@ -12,6 +12,7 @@ import { MAX_QUESTION, screen } from "../../lib/ask/rules";
 import { lintText } from "../../lib/content-lint.mjs";
 import { SIGNPOST } from "../../lib/signpost";
 import { claims } from "../../content/claims/register.json";
+import { waitingUntouchedOrApproved } from "../helpers/switch-state";
 
 describe("library", () => {
   it("is built deterministically from the repo's own sourced pages", () => {
@@ -161,11 +162,14 @@ describe("copy", () => {
     for (const wording of Object.values(askCopy)) {
       const matches = mine.filter(c => c.wording === wording);
       expect(matches, wording).toHaveLength(1);
-      expect(matches[0].status).toBe("pending-ben");
+      expect(waitingUntouchedOrApproved(matches[0] as never), matches[0].id).toBe(true);
       expect(Number(matches[0].id.slice(4))).toBeGreaterThanOrEqual(1400);
       expect(matches[0].sources).toEqual(["lib/ask/copy.ts"]);
     }
-    expect(mine.every(c => c.status === "pending-ben" && !("approvedBy" in c))).toBe(true);
+    // Every KW-ASK1 line is waiting with no approval recorded, or approved by a named approver on a real date, and they
+    // move together: /ask shows them side by side.
+    for (const c of mine) expect(waitingUntouchedOrApproved(c as never), c.id).toBe(true);
+    expect(new Set(mine.map(c => c.status)).size).toBe(1);
   });
 
   it("reused wording is unchanged from the page it comes from", () => {

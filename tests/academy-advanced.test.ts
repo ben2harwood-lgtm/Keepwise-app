@@ -8,6 +8,7 @@ import register from "../content/claims/register.json";
 import { lintText } from "../lib/content-lint.mjs";
 import { isLaunchPath } from "../lib/launch";
 import { TRACKS } from "../lib/academy/tracks";
+import { waitingUntouchedOrApproved } from "./helpers/switch-state";
 import { COURSE_SESSIONS } from "../lib/course/sessions";
 import { sitemapPaths } from "../app/sitemap";
 import {
@@ -19,6 +20,12 @@ const ROOT = join(__dirname, "..");
 const read = (p: string) => readFileSync(join(ROOT, p), "utf8");
 const ON = { NODE_ENV: "test", ADVANCED_LIBRARY_PREVIEW: "1" };
 const claimNumber = (id: string) => Number(id.slice(4));
+/**
+ * The advanced library opens address by address in the real ACADEMY_OPEN (lib/academy/open.mjs). The pages below are
+ * rendered with it pinned closed; the register is read against the real list.
+ */
+const realOpen = await vi.importActual<{ academyOpens: (path: string) => boolean }>("../lib/academy/open.mjs");
+const ADVANCED_OPEN = ["/library/advanced", "/library/advanced/teens", "/library/advanced/adults"].some((path) => realOpen.academyOpens(path));
 const ours = register.claims.filter((c) => /^CLM-\d{4}$/.test(c.id) && claimNumber(c.id) >= 1600 && claimNumber(c.id) < 1700);
 const byId = new Map(register.claims.map((c) => [c.id, c]));
 const PAGES = ["app/library/advanced/page.tsx", "app/library/advanced/[track]/page.tsx", "app/library/advanced/[track]/[session]/page.tsx"];
@@ -178,9 +185,15 @@ describe("advanced library content", () => {
       expect(claim, id).toBeDefined();
       expect(claimNumber(id)).toBeGreaterThanOrEqual(1600);
       expect(claimNumber(id)).toBeLessThan(1700);
-      expect(claim!.status).toBe("pending-ben");
-      expect(claim).not.toHaveProperty("approvedBy");
-      expect(claim).not.toHaveProperty("approvedOn");
+      if (!ADVANCED_OPEN) {
+        expect(claim!.status).toBe("pending-ben");
+        expect(claim).not.toHaveProperty("approvedBy");
+        expect(claim).not.toHaveProperty("approvedOn");
+      } else {
+        // Open (an advanced address in ACADEMY_OPEN): every line it shows is approved, by a named approver on a real date.
+        expect(claim!.status, id).toBe("approved");
+        expect(waitingUntouchedOrApproved(claim as never), id).toBe(true);
+      }
     }
     // Nothing in our range is left unreferenced.
     expect(ours.map((c) => c.id).sort()).toEqual([...referenced].sort());

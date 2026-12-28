@@ -10,6 +10,7 @@ import { GET as exportAccount } from "../app/api/account/export/route";
 import { POST } from "../app/api/account/membership/route";
 import { POST as webhook } from "../app/api/billing/webhook/route";
 import { gbpPence, offer } from "../lib/pricing";
+import { claimSignedOff } from "../lib/trust/claims";
 import { checkoutOpenNow, checkoutSessionExpiry, startNowWording, START_NOW_DECEMBER, START_NOW_JANUARY } from "../lib/checkout";
 import { hasLibraryAccess } from "../lib/access";
 import { firstRenewal } from "../lib/billing/subscription";
@@ -680,10 +681,25 @@ describe("hosted subscription test clocks", () => {
     const midnight = new Date(starts.midnight);
     const before = new Date(midnight.getTime() - 1000);
     expect(checkoutSessionExpiry(new Date("2026-12-31T22:00:00Z"))).toBe(midnight.getTime() / 1000);
-    expect(startNowWording(before)).toEqual(START_NOW_DECEMBER);
     expect(checkoutOpenNow(before)).toBe(false);
     expect(checkoutOpenNow(midnight)).toBe(true);
-    expect(startNowWording(midnight)).toEqual(START_NOW_JANUARY);
+    if (!claimSignedOff("CLM-400-218")) {
+      expect(startNowWording(before)).toEqual(START_NOW_DECEMBER);
+      expect(startNowWording(midnight)).toEqual(START_NOW_JANUARY);
+    } else {
+      // CLM-400-218 approved: the ticks of 28 December are in force, December's before midnight and January's from it. Neither
+      // promises any more that the membership opens inside the 14 days (the confirmation can arrive late).
+      const [december, january] = [startNowWording(before), startNowWording(midnight)];
+      expect(december.version).toBe("2026-12-28.1");
+      expect(january.version).toBe("2027-01-01.9");
+      for (const tick of [december, january]) {
+        expect(tick.label.startsWith("I choose KeepWise Family for a year. Please start my membership straight away, without waiting for my 14 days to cancel to end.")).toBe(true);
+        expect(tick.label).not.toContain("inside my 14 days to cancel");
+      }
+      expect(december.label).toContain("the law’s right to cancel does not apply to that digital content");
+      expect(january.label).toContain("I keep my legal right to cancel within those 14 days");
+      expect(january.label).not.toContain("does not apply");
+    }
     expect(checkoutSessionExpiry(midnight)).toBeNull();
   });
 
