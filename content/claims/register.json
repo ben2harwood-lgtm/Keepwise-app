@@ -71133,10 +71133,10 @@
         "/library/whats-changed"
       ],
       "kind": "sources",
-      "evidence": "Guide frontmatter sourcesCheckedOn, set only after a recorded review of every step the guide relies on against its sources. Reworded 27 Dec 2026 after Astra B61 J01-2, J01-6 (shown only when the review record confirms this version: lib/trust/source-review.ts). Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/docs/content/source-reviews/README.md. Ben has not read this wording.",
+      "evidence": "Guide frontmatter sourcesCheckedOn, set only after a recorded review of every step the guide relies on against its sources. Reworded 27 Dec 2026 after Astra B61 J01-2, J01-6 (shown only when the review record confirms this version: lib/trust/source-review.ts). Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/docs/content/source-reviews/README.md. Ben has not read this wording. Withdrawn 28 Dec 2026: replaced by CLM-433-015, the one guide check rule (lib/trust/check-rule.ts).",
       "scope": "Shown only when a full source review is recorded for this guide.",
       "owner": "KW-TRUST-A",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, permission or relevant source changes."
     },
     {
@@ -71183,10 +71183,10 @@
         "/trust"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review (B4): the trust page describes what a dated link and a full source check mean, and the recheck windows in lib/trust/freshness.ts (FRESHNESS_DAYS). Ben has not checked it yet. Reworded 27 Dec 2026 after Astra B61 J01-4. Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/docs/content/source-reviews/README.md. Ben has not read this wording.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review (B4): the trust page describes what a dated link and a full source check mean, and the recheck windows in lib/trust/freshness.ts (FRESHNESS_DAYS). Ben has not checked it yet. Reworded 27 Dec 2026 after Astra B61 J01-4. Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/docs/content/source-reviews/README.md. Ben has not read this wording. Withdrawn 28 Dec 2026: replaced by CLM-433-016, the one guide check rule (lib/trust/check-rule.ts).",
       "scope": "How KeepWise records guide source checks, as of the trust page edition date.",
       "owner": "Team 10 Trust and sources",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The way source checks are recorded or the recheck windows change."
     },
     {
@@ -71441,10 +71441,10 @@
         "/library/whats-changing"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026. Member page explanation: only sourcesCheckedOn counts (Astra round 5, B7; round 6, B4). Ben has not checked it yet. Reworded 27 Dec 2026 after Astra B61 J01-4. Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/docs/content/source-reviews/README.md. Ben has not read this wording.",
+      "evidence": "Added 20 Dec 2026. Member page explanation: only sourcesCheckedOn counts (Astra round 5, B7; round 6, B4). Ben has not checked it yet. Reworded 27 Dec 2026 after Astra B61 J01-4. Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/docs/content/source-reviews/README.md. Ben has not read this wording. Withdrawn 28 Dec 2026: replaced by CLM-433-016, the one guide check rule (lib/trust/check-rule.ts).",
       "scope": "Page template copy, as of 20 December 2026.",
       "owner": "KW-TRUST-A",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The template changes or the line no longer describes what the page does."
     },
     {
@@ -71490,10 +71490,10 @@
         "/trust"
       ],
       "kind": "sources",
-      "evidence": "Added 27 Dec 2026 after Astra B61 J01-4, using Astra's words. Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/docs/content/source-reviews/README.md. Ben has not read this wording.",
+      "evidence": "Added 27 Dec 2026 after Astra B61 J01-4, using Astra's words. Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/docs/content/source-reviews/README.md. Ben has not read this wording. Withdrawn 28 Dec 2026: replaced by CLM-433-016, the one guide check rule (lib/trust/check-rule.ts).",
       "scope": "How KeepWise records guide source checks, as of the trust page edition date.",
       "owner": "Team 10 Trust and sources",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The way source checks are recorded or the recheck windows change."
     },
     {
@@ -71538,10 +71538,10 @@
         "/trust"
       ],
       "kind": "sources",
-      "evidence": "Added 27 Dec 2026 after Astra B61 J01-8, using Astra's words. Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/app/trust/freshness/page.tsx. Ben has not read this wording.",
+      "evidence": "Added 27 Dec 2026 after Astra B61 J01-8, using Astra's words. Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/app/trust/freshness/page.tsx. Ben has not read this wording. Withdrawn 28 Dec 2026: replaced by CLM-433-017, the one guide check rule (lib/trust/check-rule.ts).",
       "scope": "How KeepWise records guide source checks, as of the trust page edition date.",
       "owner": "Team 10 Trust and sources",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The way source checks are recorded or the recheck windows change."
     },
     {
@@ -71570,10 +71570,10 @@
         "/trust/freshness"
       ],
       "kind": "sources",
-      "evidence": "Added 27 Dec 2026 after Astra B61 J01-6 (beside the dates), using Astra's words. Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/docs/content/source-reviews/README.md. Ben has not read this wording.",
+      "evidence": "Added 27 Dec 2026 after Astra B61 J01-6 (beside the dates), using Astra's words. Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/docs/content/source-reviews/README.md. Ben has not read this wording. Withdrawn 28 Dec 2026: replaced by CLM-433-016, the one guide check rule (lib/trust/check-rule.ts).",
       "scope": "Page template copy, as of 27 December 2026.",
       "owner": "KW-TRUST-A",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The template changes or the line no longer describes what the page does."
     },
     {
@@ -71706,6 +71706,89 @@
       "owner": "Team 10 Trust and sources",
       "status": "pending-ben",
       "withdrawWhen": "A free guide has no source links, or the public correction log is withdrawn."
+    },
+    {
+      "id": "CLM-433-015",
+      "wording": "An AI model checked every part of this version of the guide against the sources it lists on [date].",
+      "sources": [
+        "lib/trust/check-rule.ts"
+      ],
+      "surfaces": [
+        "/guides/[slug]",
+        "/library/whats-changed"
+      ],
+      "kind": "sources",
+      "evidence": "Added 28 Dec 2026 for the one guide check rule (lib/trust/check-rule.ts, docs/content/source-reviews/README.md), full launch. Replaces CLM-366-626. Shown for a guide whose confirmed check is current by the rule (within 60 days for AI guides, 90 for others), in place of its date line, on the guide page and in recent checks. Ben has not read this wording.",
+      "scope": "Shown only while the guide's check is current and dates are unlocked.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The review checker stops requiring every part of the guide, or reviews stop being AI-only."
+    },
+    {
+      "id": "CLM-433-016",
+      "wording": "A check date means an AI model checked every part of that version of the guide against the sources it lists, on that day.",
+      "sources": [
+        "lib/trust/check-rule.ts"
+      ],
+      "surfaces": [
+        "/trust",
+        "/trust/freshness",
+        "/library/whats-changed"
+      ],
+      "kind": "sources",
+      "evidence": "Added 28 Dec 2026 for the one guide check rule (lib/trust/check-rule.ts, docs/content/source-reviews/README.md), full launch. Replaces CLM-7487 and CLM-433-001 on /trust, CLM-433-006 on /trust/freshness and CLM-8183 on /library/whats-changed. lib/trust/source-review.ts confirms a date only when the record covers the intro, every section and every numbered step in full, each against a guide source consulted that day, with an AI-only reviewer; Advice rows confirm nothing, so family advice is no longer recorded separately. Ben has not read this wording.",
+      "scope": "What any guide check date means, wherever dates show.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The review checker changes what a confirmed check covers."
+    },
+    {
+      "id": "CLM-433-017",
+      "wording": "A check is overdue once it is more than 60 days old for an AI guide or more than 90 days old for any other guide, and then we stop showing its date.",
+      "sources": [
+        "lib/trust/check-rule.ts"
+      ],
+      "surfaces": [
+        "/trust"
+      ],
+      "kind": "sources",
+      "evidence": "Added 28 Dec 2026 for the one guide check rule (lib/trust/check-rule.ts, docs/content/source-reviews/README.md), full launch. Replaces CLM-433-004. Windows from FRESHNESS_DAYS in lib/trust/freshness.ts (AI guide 60, setup, scam and family guides 90), checked by tests/trust/check-rule.test.ts. Overdue dates are hidden on the guide page, recent checks, the footer and the guide list. Ben has not read this wording.",
+      "scope": "The overdue rule for every guide check date.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The windows in lib/trust/freshness.ts change."
+    },
+    {
+      "id": "CLM-433-018",
+      "wording": "This guide's source check is overdue, so we no longer show its date. Until it is rechecked, compare each step with the sources it lists.",
+      "sources": [
+        "lib/trust/check-rule.ts"
+      ],
+      "surfaces": [
+        "/guides/[slug]"
+      ],
+      "kind": "sources",
+      "evidence": "Added 28 Dec 2026 for the one guide check rule (lib/trust/check-rule.ts, docs/content/source-reviews/README.md), full launch. New. Shown on a guide page in place of the check date once its check is overdue by the rule. Ben has not read this wording.",
+      "scope": "Shown only on a guide whose confirmed check is overdue.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The overdue rule changes."
+    },
+    {
+      "id": "CLM-433-019",
+      "wording": "Check overdue",
+      "sources": [
+        "lib/trust/check-rule.ts"
+      ],
+      "surfaces": [
+        "/trust/freshness"
+      ],
+      "kind": "sources",
+      "evidence": "Added 28 Dec 2026 for the one guide check rule (lib/trust/check-rule.ts, docs/content/source-reviews/README.md), full launch. New. Shown in the guide list's Sources checked column in place of an overdue check's date; the Recheck due column still shows the day it was due. Ben has not read this wording.",
+      "scope": "Shown only for a guide whose confirmed check is overdue.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The overdue rule changes."
     },
     {
       "id": "CLM-4714",
@@ -84584,7 +84667,7 @@
     },
     {
       "id": "CLM-366-949",
-      "wording": "Hang up. Use a different phone line if you can. If you call your bank on the landline they rang, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes after hanging up, because the scammer may still be connected.",
+      "wording": "Hang up. Use a different phone line if you can. If you call your bank on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes after hanging up, because the scammer may still be connected.",
       "sources": [
         "content/guides/hi-mum-texts.mdx",
         "content/guides/parcel-texts.mdx"
@@ -84594,7 +84677,7 @@
         "/guides/parcel-texts"
       ],
       "kind": "boundary",
-      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Ben's approved landline words (CLM-3635), used in place of Astra A22 J02-13's five-minute wait (sorted overview GROUP-A: keep Ben's words) (https://www.reportfraud.police.uk/courier-fraud/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Changed 28 Dec 2026 after Astra roll-12 (Q04, Q09, Q11, Q12, Q16) and the emergency thread's shared item 0 (999 or 101, 28 December): new words are pending Ben's sign-off.",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Ben's approved landline words (CLM-3635), used in place of Astra A22 J02-13's five-minute wait (sorted overview GROUP-A: keep Ben's words) (https://www.reportfraud.police.uk/courier-fraud/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Changed 28 Dec 2026 after Astra roll-12 (Q04, Q09, Q11, Q12, Q16) and the emergency thread's shared item 0 (999 or 101, 28 December): new words are pending Ben's sign-off. Reworded 28 Dec 2026: one word, \"someone else whose voice you know\", from rolling shared-words.md item 19 (emergency thread, 28 Dec 11:35), so the check call isn't to the person being impersonated. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off.",
       "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
       "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
@@ -84602,7 +84685,7 @@
     },
     {
       "id": "CLM-366-951",
-      "wording": "Call 999 in an emergency, including if a crime is happening now or a serious crime is about to happen. For other ongoing scams, call 101. If you live in Scotland or it happened there, call Police Scotland on 101 from Scotland or 0300 426 0101 from elsewhere in the UK. For non-emergencies in England and Wales, call 101 if the victim is vulnerable, the suspect is known or easily identified in the UK, or a crime is about to happen. In Northern Ireland, call the police on 101 if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the victim may be vulnerable, or if the police could preserve evidence or prevent a loss. For other scams in England, Wales or Northern Ireland, report to Report Fraud at reportfraud.police.uk or on 0300 123 2040.",
+      "wording": "Call 999 in an emergency, including if a crime is happening now or a serious crime is about to happen. In Scotland, also call 999 if the scam is happening right now. Elsewhere, for other ongoing scams, call 101. If you live in Scotland or it happened there, and it isn't happening now, call Police Scotland on 101 from Scotland or 0300 426 0101 from elsewhere in the UK. For non-emergencies in England and Wales, call 101 if the victim is vulnerable, the suspect is known or easily identified in the UK, or a crime is about to happen. In Northern Ireland, call the police on 101 if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the victim may be vulnerable, or if the police could preserve evidence or prevent a loss. For other scams in England, Wales or Northern Ireland, report to Report Fraud at reportfraud.police.uk or on 0300 123 2040.",
       "sources": [
         "content/guides/hi-mum-texts.mdx",
         "content/guides/parcel-texts.mdx"
@@ -84612,7 +84695,7 @@
         "/guides/parcel-texts"
       ],
       "kind": "boundary",
-      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-16 replacement, keeping the service name Report Fraud before its address (https://www.reportfraud.police.uk/reporting-a-fraud/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded again 26 Dec 2026 to the final shared words: Astra A22 J02-16 (Scotland rule, Report Fraud) with Final shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md, final set for the recheck) part 11 Northern Ireland scam and 101 lines; the live-crime sentence is replaced by part 11 \"A scam that's still happening\" at the top of the page. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026 after Astra rolling recheck: rolling shared-words.md (27 Dec) item 3, in one paragraph; Astra R16 W14.5. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026: Rolling shared-words.md item 3, newest version (27 Dec). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026: Rolling shared-words.md item 3 (one paragraph), final 27 Dec 13:25. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026: Astra roll-10 Q04 W10.4/W11.4 J01-1 (blocker), Astra's words (https://www.police.uk/advice/advice-and-information/fa/fraud/personal-fraud/dtdc/reporting-door-to-door-or-courier-fraud/). Shared item 3: the emergency thread needs the same change. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Astra A22 J02-16 replacement, keeping the service name Report Fraud before its address (https://www.reportfraud.police.uk/reporting-a-fraud/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded again 26 Dec 2026 to the final shared words: Astra A22 J02-16 (Scotland rule, Report Fraud) with Final shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md, final set for the recheck) part 11 Northern Ireland scam and 101 lines; the live-crime sentence is replaced by part 11 \"A scam that's still happening\" at the top of the page. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026 after Astra rolling recheck: rolling shared-words.md (27 Dec) item 3, in one paragraph; Astra R16 W14.5. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026: Rolling shared-words.md item 3, newest version (27 Dec). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026: Rolling shared-words.md item 3 (one paragraph), final 27 Dec 13:25. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026: Astra roll-10 Q04 W10.4/W11.4 J01-1 (blocker), Astra's words (https://www.police.uk/advice/advice-and-information/fa/fraud/personal-fraud/dtdc/reporting-door-to-door-or-courier-fraud/). Shared item 3: the emergency thread needs the same change. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Changed 28 Dec 2026 to the emergency thread's new shared item 2 and 3 words (11:30: in Scotland a scam happening now is 999, even if the scammer isn't there, from Police Scotland's scams page, per shared-words.md): new words are pending Ben's sign-off.",
       "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
       "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
@@ -84856,7 +84939,7 @@
     },
     {
       "id": "CLM-366-965",
-      "wording": "If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don't hand anything over. If the scam is still happening and it isn't an emergency, call the police on 101.",
+      "wording": "If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don't hand anything over. In Scotland, call 999 if the scam is happening right now, even if the scammer isn't there with you. In England, Wales or Northern Ireland, if the scam is still happening and it isn't an emergency, call the police on 101.",
       "sources": [
         "content/guides/hi-mum-texts.mdx",
         "content/guides/parcel-texts.mdx"
@@ -84866,7 +84949,7 @@
         "/guides/parcel-texts"
       ],
       "kind": "boundary",
-      "evidence": "Added 26 Dec 2026 (urgent guides, final shared words): Final shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md, final set for the recheck) part 11, a scam that's still happening; replaces Astra A22 J02-16's live-crime sentence. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026 after Astra rolling recheck: rolling shared-words.md (27 Dec) item 2, first thing on the page; Astra R16 W14.6 (blocker). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026: Rolling shared-words.md item 2, final 27 Dec 13:25. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording.",
+      "evidence": "Added 26 Dec 2026 (urgent guides, final shared words): Final shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md, final set for the recheck) part 11, a scam that's still happening; replaces Astra A22 J02-16's live-crime sentence. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026 after Astra rolling recheck: rolling shared-words.md (27 Dec) item 2, first thing on the page; Astra R16 W14.6 (blocker). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Reworded 27 Dec 2026: Rolling shared-words.md item 2, final 27 Dec 13:25. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Changed 28 Dec 2026 to the emergency thread's new shared item 2 and 3 words (11:30: in Scotland a scam happening now is 999, even if the scammer isn't there, from Police Scotland's scams page, per shared-words.md): new words are pending Ben's sign-off.",
       "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
       "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
@@ -84874,7 +84957,7 @@
     },
     {
       "id": "CLM-366-966",
-      "wording": "On a call with them? Hang up. Use a different phone line if you can. If you call your bank on the landline they rang, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes after hanging up, because the scammer may still be connected.",
+      "wording": "On a call with them? Hang up. Use a different phone line if you can. If you call your bank on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes after hanging up, because the scammer may still be connected.",
       "sources": [
         "content/guides/hi-mum-texts.mdx",
         "content/guides/parcel-texts.mdx"
@@ -84884,7 +84967,7 @@
         "/guides/parcel-texts"
       ],
       "kind": "boundary",
-      "evidence": "Added 26 Dec 2026 (urgent guides, final shared words): Final shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md, final set for the recheck) part 11: Ben's signed 10 to 15 minutes, above the bank's number and 159. Same words as approved CLM-8321 on /emergency. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Changed 28 Dec 2026 after Astra roll-12 (Q04, Q09, Q11, Q12, Q16) and the emergency thread's shared item 0 (999 or 101, 28 December): new words are pending Ben's sign-off.",
+      "evidence": "Added 26 Dec 2026 (urgent guides, final shared words): Final shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md, final set for the recheck) part 11: Ben's signed 10 to 15 minutes, above the bank's number and 159. Same words as approved CLM-8321 on /emergency. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Changed 28 Dec 2026 after Astra roll-12 (Q04, Q09, Q11, Q12, Q16) and the emergency thread's shared item 0 (999 or 101, 28 December): new words are pending Ben's sign-off. Reworded 28 Dec 2026: one word, \"someone else whose voice you know\", from rolling shared-words.md item 19 (emergency thread, 28 Dec 11:35), so the check call isn't to the person being impersonated. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off.",
       "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
       "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",

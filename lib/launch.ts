@@ -40,21 +40,15 @@ export const FRESHNESS_OPEN = false;
 export const FRESHNESS_PATH = "/trust/freshness";
 
 /**
- * Confirmed guide check dates (lib/trust/source-review.ts) are off for opening on 3 January (Astra roll-20 Q02): while
- * this is false the build records no confirmed date for any guide (scripts/generate-mdx.mjs), lib/content.ts returns
- * none even from an older generated file, and nothing that shows a check date, a check gap or the check list, or
- * promises them, renders (guide page, member what's-changed pages, trust page and footer). Flip to true in its own
- * commit once the review records and their checker have passed Astra again and Ben agrees, with the approval record.
+ * Confirmed guide check dates (lib/trust/source-review.ts, the rule in lib/trust/check-rule.ts). The code is on for
+ * the full launch (FULL-LAUNCH.md, 28 Dec 2026), but dates are locked until the named approval in
+ * lib/trust/guide-check-dates-approval.mjs is valid: an Astra pass on this full version and the day Ben agreed
+ * (Astra roll-25 Q01). Until then GUIDE_CHECK_DATES_OPEN is false: the build records no confirmed date for any guide
+ * (scripts/generate-mdx.mjs), lib/content.ts returns none even from an older generated file, and nothing that shows a
+ * check date, a check gap or the check list, or promises them, renders. That is the normal state, not an error, so
+ * the build doesn't stop. Filling in the record, in its own commit, is what turns dates on.
  */
-const GUIDE_CHECK_DATES_SWITCH: boolean = false;
-/**
- * Locked (Astra roll-25 Q01): the switch counts only with a valid named approval in
- * lib/trust/guide-check-dates-approval.mjs. Turning the switch on without one stops the build here, so dates can't
- * open by a one-word edit.
- */
-if (GUIDE_CHECK_DATES_SWITCH && !guideCheckDatesApproved(GUIDE_CHECK_DATES_APPROVAL)) {
-  throw new Error("GUIDE_CHECK_DATES_SWITCH is on without a valid approval in lib/trust/guide-check-dates-approval.mjs");
-}
+const GUIDE_CHECK_DATES_SWITCH: boolean = true;
 export const GUIDE_CHECK_DATES_OPEN: boolean = GUIDE_CHECK_DATES_SWITCH && guideCheckDatesApproved(GUIDE_CHECK_DATES_APPROVAL);
 
 /** The on-device screenshot reader's own files, served from public/ocr. Listed by name, nothing else under /ocr. */
