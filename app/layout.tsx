@@ -16,6 +16,8 @@ import { OfflineReading } from "@/components/OfflineReading";
 import FileSupport from "@/components/FileSupport";
 import { appOfflineEnabled } from "@/lib/pwa/app-offline";
 import { APP_OFFLINE_PAGES, manifestPath, pwaEnabled } from "@/lib/pwa/config";
+import { AppleTransactionSync } from "@/components/apple/AppleTransactionSync";
+import { appleIapEnabled } from "@/lib/apple-iap/config";
 
 export const metadata: Metadata = {
   ...(pwaEnabled() ? { manifest: manifestPath } : {}),
@@ -61,6 +63,8 @@ export default function RootLayout({
         <FileSupport />
         {/* Always present, so a build with either flag off retires an earlier worker (KW161, A4). */}
         <OfflineReading web={pwaEnabled()} app={appOffline()} />
+        {/* A7-1 (J01-7): unfinished Apple transactions go to the server from every page, only with the flag on. */}
+        {appleIapEnabled() ? <AppleTransactionSync /> : null}
       </body>
     </html>
   );

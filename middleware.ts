@@ -14,6 +14,7 @@ import { workerPath } from "./lib/pwa/config";
 import { renamedGuide } from "./lib/guide-renames";
 import { KEPT_COOKIE, keptSignIn, needsRenewal, RENEW_COOKIE, renewCookieValue, renewSession, SESSION_COOKIE, overHere, signInHere, signIns } from "./lib/auth/renewal";
 import { APPLE_PAYWALL_PATH, appleIapEnabled, isIosStoreApp } from "./lib/apple-iap/config";
+import { APPLE_APP_POSTS } from "./lib/apple-iap/paths";
 
 /** Switches off every page that is not on the launch list (lib/launch.ts). LAUNCH_ALL=1 turns them all back on.
  * The renewal checkout is served only while MEMBERSHIP_ACCESS_DAYS is set (KW-A8D). */
@@ -54,9 +55,14 @@ export function serve(request: NextRequest) {
   // The quiet opening (lib/holding.ts). A sign-in cookie or the app's name is enough to be shown the real site.
   const holding = holdingAnswer(request.nextUrl.pathname,
     storeApp || signInHere(request.cookies) !== null, request.headers.get("host"));
+  // A7 (J01-5): the one exception to the app's billing refusal. The iPhone app may POST to exactly the two Apple
+  // routes (lib/apple-iap/paths.ts), only with appleIapEnabled(). Every other method, path, app and billing route
+  // stays refused.
+  const appleApp = request.method === "POST" && APPLE_APP_POSTS.includes(request.nextUrl.pathname) &&
+    appleIapEnabled() && isIosStoreApp(request.headers.get("user-agent"));
   let response: NextResponse;
   if (holding === "page") response = holdingPage();
-  else if (holding === "closed" || (storeAppPath && storeApp)) response = notFound();
+  else if (holding === "closed" || (storeAppPath && storeApp && !appleApp)) response = notFound();
   // With it on, the screen still goes through every release gate (R0, the launch list, preview) like any other page.
   else if (applePaywall) response = appleIapEnabled() && isIosStoreApp(request.headers.get("user-agent")) ? releaseResponse(request) : notFound();
   else if (learn && !isPreviewSite()) response = storeApp ? NextResponse.next() : notFound();

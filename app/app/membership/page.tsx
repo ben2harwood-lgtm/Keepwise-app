@@ -2,7 +2,7 @@ import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { ApplePaywall } from "@/components/apple/ApplePaywall";
 import { APPLE_PRODUCT_IDS, accountToken, appleIapEnabled, isIosStoreApp } from "@/lib/apple-iap/config";
-import { applePaywallCopy } from "@/lib/apple-iap/copy";
+import { applePaywallCopy, applePaywallGatedCopy } from "@/lib/apple-iap/copy";
 import { getAdultSession } from "@/lib/auth/session";
 
 export const dynamic = "force-dynamic";
@@ -15,7 +15,8 @@ export default async function AppleMembershipPage() {
   const copy = applePaywallCopy();
   if (!copy) notFound();
   const session = await getAdultSession();
-  // Never buys without the signed-in account: no token means the screen asks the person to sign in first.
-  const token = session.status === "authenticated" ? accountToken(session.user.id) : null;
-  return <ApplePaywall copy={copy} productIds={APPLE_PRODUCT_IDS} accountToken={token} />;
+  // Never buys without a signed-in account: signed out, the screen asks the person to sign in first. The token Apple
+  // links a purchase to comes from POST /api/billing/apple/start, asked just before Apple's sheet.
+  const signedIn = session.status === "authenticated" && accountToken(session.user.id) !== null;
+  return <ApplePaywall copy={copy} gated={applePaywallGatedCopy()} productIds={APPLE_PRODUCT_IDS} signedIn={signedIn} />;
 }

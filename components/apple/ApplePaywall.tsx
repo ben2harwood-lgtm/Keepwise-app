@@ -1,58 +1,66 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { APPLE_PAYWALL_PATH, APPLE_TRANSACTION_PATH, isIosStoreApp } from "../../lib/apple-iap/config";
-import type { ApplePaywallCopy } from "../../lib/apple-iap/copy";
+import { APPLE_PAYWALL_PATH } from "../../lib/apple-iap/config";
+import { APPLE_SUBSCRIPTIONS_URL } from "../../lib/apple-iap/paths";
+import type { ApplePaywallCopy, ApplePaywallGatedCopy } from "../../lib/apple-iap/copy";
+import { appleStore, deliverTransaction, forgetHash, rememberHash, removeListener, startPurchase, type Sent, type StoreProduct } from "./transactions";
 
-/** What the iPhone app's StoreKit plugin returns (mobile/ios/App/App/AppleStore.swift). */
-export type StoreProduct = { id: string; displayName: string; displayPrice: string; periodUnit: string; periodValue: number };
-type Purchase = { status: "verified" | "unverified" | "pending" | "cancelled" | "unknown"; signedTransaction?: string };
-export type AppleStore = {
-  products(options: { ids: readonly string[] }): Promise<{ products: StoreProduct[] }>;
-  purchase(options: { productId: string; appAccountToken: string }): Promise<Purchase>;
-  restore(): Promise<{ signedTransactions: string[] }>;
-  manageSubscriptions(): Promise<void>;
-  addListener(event: "transaction", listener: (event: { signedTransaction: string }) => void): Promise<{ remove(): Promise<void> }>;
-};
-
-/** The plugin only inside the iPhone app. Android and browsers get nothing, so nothing can be bought there. */
-export function appleStore(): AppleStore | null {
-  if (typeof window === "undefined" || !isIosStoreApp(navigator.userAgent)) return null;
-  const plugins = (window as Window & { Capacitor?: { Plugins?: { AppleStore?: AppleStore } } }).Capacitor?.Plugins;
-  return plugins?.AppleStore ?? null;
-}
+export { appleStore, sendTransaction, type AppleStore, type StoreProduct } from "./transactions";
 
 /**
- * Sends a verified signed transaction to the server. The app never finishes a transaction itself until the server
- * has accepted it (A7-3); until then StoreKit keeps it and redelivers it.
+ * What the screen shows (roll-46 J01-5, J01-6, J01-7):
+ *  - confirming: bought or restored, and the server has not yet recorded it (5xx, offline): retried with backoff;
+ *  - awaiting: pending (Ask to Buy), or Apple took the payment but the phone could not verify it;
+ *  - otherAccount, needsSupport: the server kept the purchase (409); notNow: start refused (409), so no sheet;
+ *  - signIn: the server asked for sign-in (401, or "sign in again" for an unlinked purchase): the purchase is kept;
+ *  - nothing: Restore found nothing; failed: StoreKit failed, nothing was bought; unavailable: no products.
+ * Every state after a purchase or restore hides the buy buttons, so nothing ever invites a second purchase.
  */
-export async function sendTransaction(signedTransaction: string): Promise<boolean> {
-  try {
-    const response = await fetch(APPLE_TRANSACTION_PATH, {
-      method: "POST", credentials: "same-origin",
-      headers: { "content-type": "application/json" }, body: JSON.stringify({ signedTransaction }),
-    });
-    return response.ok;
-  } catch {
-    return false;
-  }
-}
+type Status = "idle" | "confirming" | "awaiting" | "otherAccount" | "needsSupport" | "notNow" | "signIn" | "nothing" |
+  "failed" | "unavailable";
+const NO_BUYING: readonly Status[] = ["confirming", "awaiting", "otherAccount", "needsSupport", "notNow", "signIn"];
 
-type Status = "idle" | "confirming" | "failed" | "unavailable";
+/** J01-5: once the server has recorded the purchase, the account page shows the membership as it now stands. */
+export const COMPLETED_PATH = "/account";
 
-export function ApplePaywall({ copy, productIds, accountToken }: {
-  copy: ApplePaywallCopy; productIds: readonly string[]; accountToken: string | null;
+export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash = null }: {
+  copy: ApplePaywallCopy; gated: ApplePaywallGatedCopy; productIds: readonly string[]; signedIn: boolean;
+  accountHash?: string | null;
 }) {
   const [products, setProducts] = useState<StoreProduct[] | null>(null);
   const [status, setStatus] = useState<Status>("idle");
   const [busy, setBusy] = useState(false);
+  const [hasStore, setHasStore] = useState(false);
+  const [gone] = useState({ current: false }); // Set once the screen has gone, to stop retries.
+  const stopped = () => gone.current;
+
+  /** J01-5: what the server's answers come to. Recorded (and so finished) anywhere: the account page. */
+  function settle(results: Sent[]) {
+    if (gone.current) return;
+    if (results.some(r => r.kind === "recorded")) window.location.assign(COMPLETED_PATH);
+    else if (results.some(r => r.kind === "sign-in")) setStatus("signIn");
+    else if (results.some(r => r.kind === "kept" && r.reason === "other_account")) setStatus("otherAccount");
+    else if (results.some(r => r.kind === "kept")) setStatus("needsSupport");
+    // Retry or unconfirmed: still confirming. The transaction stays unfinished for StoreKit to redeliver.
+  }
+
+  function deliver(signedTransactions: string[], restore: boolean) {
+    const store = appleStore();
+    if (!store) return;
+    void Promise.all(signedTransactions.map(jws => deliverTransaction(store, jws, restore, stopped))).then(settle);
+  }
 
   useEffect(() => {
+    gone.current = false;
+    if (!signedIn) forgetHash(); // Never compare against an account that is no longer signed in.
+    else if (accountHash) rememberHash(accountHash);
     const store = appleStore();
     if (!store) {
       setStatus("unavailable");
       return;
     }
+    setHasStore(true);
     let stop = false;
     store.products({ ids: productIds }).then(({ products: found }) => {
       if (stop) return;
@@ -62,25 +70,35 @@ export function ApplePaywall({ copy, productIds, accountToken }: {
       setProducts(known);
       if (!known.length) setStatus("unavailable");
     }, () => { if (!stop) setStatus("unavailable"); });
-    // Renewals and redelivered transactions go to the server too. Nothing is finished here.
-    const listening = store.addListener("transaction", ({ signedTransaction }) => { void sendTransaction(signedTransaction); });
+    // Renewals, Ask to Buy approvals and redelivered transactions go to the server too, while signed in.
+    const listening = store.addListener("transaction", ({ signedTransaction }) => {
+      if (signedIn) deliver([signedTransaction], false);
+    });
     return () => {
       stop = true;
-      void listening.then(handle => handle.remove(), () => {});
+      gone.current = true;
+      removeListener(listening);
     };
-  }, [productIds]);
+  }, [productIds, signedIn, accountHash]); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function buy(productId: string) {
     const store = appleStore();
-    if (!store || !accountToken || busy) return;
+    if (!store || !signedIn || busy) return;
     setBusy(true);
     try {
-      const result = await store.purchase({ productId, appAccountToken: accountToken });
-      if (result.status === "verified" && result.signedTransaction) {
-        await sendTransaction(result.signedTransaction);
+      // J01-5: the server first says whether this account may buy, and gives the token Apple links the purchase to.
+      const start = await startPurchase(productId);
+      if (start.kind === "sign-in") return setStatus("signIn");
+      if (start.kind === "refused") return setStatus("notNow");
+      if (start.kind === "unavailable") return setStatus("failed"); // No sheet opened: nothing was bought.
+      const result = await store.purchase({ productId, appAccountToken: start.accountToken });
+      if (result.status === "purchased-verified" && result.signedTransaction) {
         setStatus("confirming");
-      } else if (result.status === "pending") setStatus("confirming");
-      else if (result.status !== "cancelled") setStatus("failed");
+        deliver([result.signedTransaction], false);
+      } else if (result.status === "purchased-verified" || result.status === "purchased-unverified" || result.status === "pending") {
+        setStatus("awaiting"); // Payment may already have happened: never a failure, never another purchase.
+      } else if (result.status === "failed") setStatus("failed");
+      // Cancelled: nothing changes.
     } catch {
       setStatus("failed");
     } finally {
@@ -88,29 +106,51 @@ export function ApplePaywall({ copy, productIds, accountToken }: {
     }
   }
 
+  /** J01-7: available whether or not products loaded, only while signed in, and every outcome shows. */
   async function restore() {
     const store = appleStore();
-    if (!store || busy) return;
+    if (!store || !signedIn || busy) return;
     setBusy(true);
     try {
       const { signedTransactions } = await store.restore();
-      await Promise.all(signedTransactions.map(sendTransaction));
-      if (signedTransactions.length) setStatus("confirming");
+      if (signedTransactions.length) {
+        setStatus("confirming");
+        deliver(signedTransactions, true);
+      } else setStatus("nothing");
     } catch {
       setStatus("failed");
     } finally {
       setBusy(false);
+    }
+  }
+
+  /** J01-9: if Apple's sheet cannot show, Apple's subscriptions page instead, so a parent can always cancel. */
+  async function manage() {
+    try {
+      const store = appleStore();
+      if (!store) throw new Error("Unavailable");
+      await store.manageSubscriptions();
+    } catch {
+      window.location.assign(APPLE_SUBSCRIPTIONS_URL);
     }
   }
 
   const signIn = `/sign-in?next=${encodeURIComponent(APPLE_PAYWALL_PATH)}`;
+  const canBuy = signedIn && !NO_BUYING.includes(status);
+  const line = (text: string | null) => text ? <p role="status">{text}</p> : null;
   return (
     <main className="app-membership" data-kw-apple-paywall="">
       <h1>{copy.heading}</h1>
       {status === "unavailable" ? <p role="status">{copy.unavailable}</p> : null}
       {status === "confirming" ? <p role="status">{copy.confirming}</p> : null}
+      {status === "awaiting" ? line(gated.awaiting) : null}
+      {status === "otherAccount" ? line(gated.otherAccount) : null}
+      {status === "needsSupport" ? line(gated.needsSupport) : null}
+      {status === "notNow" ? line(gated.notNow) : null}
+      {status === "nothing" ? line(gated.nothingToRestore) : null}
       {status === "failed" ? <p role="alert">{copy.failed}</p> : null}
-      {!accountToken ? <p><a href={signIn}>{copy.signIn}</a></p> : null}
+      {!signedIn || status === "signIn" ? <p><a href={signIn}>{copy.signIn}</a></p> : null}
+      {line(gated.prePurchase)}
       {products?.length ? (
         <ul>
           {products.map(product => (
@@ -118,18 +158,20 @@ export function ApplePaywall({ copy, productIds, accountToken }: {
               <h2>{product.displayName}</h2>
               <p>{product.displayPrice}</p>
               <p>{product.periodUnit === "month" ? copy.monthly : copy.yearly}</p>
-              {accountToken ? (
+              {line(product.id.includes(".familyplus.") ? gated.tierPlus : gated.tierFamily)}
+              {canBuy ? (
                 <button type="button" disabled={busy} onClick={() => void buy(product.id)}>{copy.subscribe}</button>
               ) : null}
             </li>
           ))}
         </ul>
       ) : null}
+      {line(gated.renewal)}
       <p>{copy.terms}</p>
       <p><a href="/terms">{copy.termsLink}</a> · <a href="/privacy">{copy.privacyLink}</a></p>
       <p>
-        <button type="button" disabled={busy || status === "unavailable"} onClick={() => void restore()}>{copy.restore}</button>{" "}
-        <button type="button" onClick={() => void appleStore()?.manageSubscriptions().catch(() => {})}>{copy.manage}</button>
+        <button type="button" disabled={busy || !hasStore || !signedIn} onClick={() => void restore()}>{copy.restore}</button>{" "}
+        <button type="button" onClick={() => void manage()}>{copy.manage}</button>
       </p>
     </main>
   );
