@@ -25,7 +25,7 @@ submission. Drop the section (and its keyword) if its dependency isn't met:
 | --- | --- |
 | Who to contact, code word, first hour, reminders, guides | Ships today (bundled pages and free site) |
 | Face ID or fingerprint on the code word and plan | A3 merged (PR 370) |
-| Family course | The course released on keepwise.uk (held today; it may open early). Without it, use the no-course version below: guides heading "GUIDES", its text ending after "AI.", no `course` keyword, no Course session screenshot |
+| Family course | The course released on keepwise.uk (held today; it may open early). If it ever does not ship (it ships in January), drop the course (the v2 no-course block below is not used): guides heading "GUIDES", its text ending after "AI.", no `course` keyword, no Course session screenshot |
 | Your household plan, offline plan | Sign-in live on keepwise.uk (R0m or R1) and A4 merged |
 | Home Screen widgets | A5 merged (Android) and N5 built (iPhone, in 2351a56b8). Each listing keeps it out until STORE-PACK-V1.md section 6 step 9 passes on that store's signed build |
 | Members' features in "Your household plan" | Each one actually switched on in the release at submission (on 3 Jan planned: this week's steps, family check-in, family updates, keep a copy of your plan). If Ben chooses a free-first iPhone app (not decided), drop the section there |
@@ -215,7 +215,8 @@ Replaced by version 3 above. Kept so the claim history (CLM-5402 to CLM-5413) st
 
 - **What's New (1.0):** First release.
 
-**No-course version (pending Ben, with CLM-5402 to 5413):**
+**No-course version: NOT USED, never paste.** The course ships in January, and this version-2 block uses held
+emergency wording (pending Ben, with CLM-5402 to 5413). A record only:
 - Promotional text: Who to call works with no signal. A family code word, check-in reminders and step-by-step guides, together in one calm place.
 - Play short description: Who to call offline, a family code word, check-in reminders and guides.
 

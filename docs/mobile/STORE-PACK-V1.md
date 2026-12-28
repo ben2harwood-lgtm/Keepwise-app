@@ -165,12 +165,14 @@ Google Play (App access, "All or some functionality is restricted"). Proposed CL
 not the base for Apple's note any more; Apple's is below.
 
 > KeepWise is a free companion to the KeepWise household plan. Families set up and pay for their plan on keepwise.uk; the app has no purchase offers or purchase links.
-> Native features: Face ID, fingerprint or passcode lock on the household plan and family code word; Home Screen widgets (Google Play note only; never in Apple's note); offline "Who to contact" page with tap-to-call; local check-in reminders; offline reading of the plan and course lessons. (Include each only if it is in the submitted build: widgets are Android only for now.)
+> Native features: Face ID, fingerprint or passcode lock on the household plan and family code word; Home Screen widgets; offline "Who to contact" page with tap-to-call; local check-in reminders; offline reading of the plan and course lessons.
 > "Who to contact" never needs unlocking and works without a connection. Calls, texts and websites need service.
 > Demo sign-in: [reviewer email] and code [ten digits], entered in Play Console App access. It stays valid at all times while the app is published. The account holds only made-up details. It can be deleted in the app under Account, Delete my account; it is recreated on the next sign-in.
 
-The Play note's "offline reading of the plan and course lessons" and "Home Screen widgets" (the line commit
-c7ef4389 also edits) stay only once section 6 steps 5a, 8 and 9 pass on the signed Android build; otherwise cut them.
+Not part of the note (never paste this): this Play wording is for Google Play only, never Apple's note; include
+each native feature only if it is in the submitted build. The Play note's "offline reading of the plan and course
+lessons" and "Home Screen widgets" (the line commit c7ef4389 also edits) stay only once section 6 steps 5a, 8 and 9
+pass on the signed Android build; otherwise cut them.
 
 Apple (App Review Information, Notes; at most 4,000 bytes). Proposed CLM-q06-018, pending Ben + Astra; replaces
 CLM-5413 for Apple. Fill every bracket with real, tested details before submission; never put the code or
@@ -190,7 +192,7 @@ contact details in the repo.
 > Who to contact opens from the home screen without signing in and is bundled in the app. Please don't place real calls or texts.
 > Plan tab: open the household plan, then turn on airplane mode and reopen the app; the saved plan still reads.
 > The plan and code word ask for Face ID, Touch ID or the device passcode.
-> Widgets: add KeepWise from the widget gallery. The code word widget opens the app's locked code word screen and never shows the word.
+> [Only if section 6 step 9 passed on the signed iPhone and iPad build:] Widgets: add KeepWise from the widget gallery. The code word widget opens the app's locked code word screen and never shows the word.
 > Reminders: [exact route], choose Every month or Every three months.
 > Course: Learn, Courses, open a session, leave, and reopen to resume.
 > [Only if household sharing ships in this build. Household sharing: the steps between the two adult accounts.]
@@ -199,6 +201,10 @@ contact details in the repo.
 > [While the holding page is up: keepwise.uk shows a short holding page to visitors until our public opening. The app, the reviewer sign-in, and the support, privacy, terms and account-deletion pages are the full, live service.]
 >
 > Tested on [devices, iOS and iPadOS versions, build number]. Available in [storefronts].
+
+Not part of the note (never paste this): the Widgets line stays only once section 6 step 9 passes on the signed
+iPhone and iPad build, as in LISTING.md; otherwise cut it. "It offers deletion now" stays only once CLM-400-120,
+CLM-400-121 and CLM-400-123 are approved (the HOLD in RELEASE.md).
 
 Apple's contact fields (name, a monitored email, a phone number in international format) are filled in App Store
 Connect by Ben, not here.

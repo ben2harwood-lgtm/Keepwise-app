@@ -9,36 +9,58 @@
     android:orientation="vertical"
     android:padding="12dp">
 
+    <!-- Large text: the title and the count row each have half the height (count and unit half the width each); each wraps (title only) and then shrinks
+         to fit, down to its minimum (autosize needs a fixed height). mobile/tests/widgets.test.mjs checks the fit
+         at text sizes 1.0 to 2.0. -->
     <TextView
         android:id="@+id/widget_title"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:maxLines="2"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center_vertical"
+        android:maxLines="3"
         android:ellipsize="end"
+        android:autoSizeTextType="uniform"
+        android:autoSizeMinTextSize="6sp"
+        android:autoSizeMaxTextSize="14sp"
+        android:autoSizeStepGranularity="1sp"
         android:textColor="@color/widget_muted"
         android:textSize="14sp" />
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:gravity="bottom"
         android:orientation="horizontal">
 
         <TextView
             android:id="@+id/widget_count"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
             android:layout_marginEnd="6dp"
+            android:gravity="bottom|end"
             android:maxLines="1"
+            android:autoSizeTextType="uniform"
+            android:autoSizeMinTextSize="12sp"
+            android:autoSizeMaxTextSize="28sp"
+            android:autoSizeStepGranularity="1sp"
             android:textColor="@color/widget_text"
             android:textSize="28sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/widget_unit"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="bottom|start"
             android:maxLines="1"
+            android:autoSizeTextType="uniform"
+            android:autoSizeMinTextSize="8sp"
+            android:autoSizeMaxTextSize="16sp"
+            android:autoSizeStepGranularity="1sp"
             android:textColor="@color/widget_text"
             android:textSize="16sp" />
     </LinearLayout>

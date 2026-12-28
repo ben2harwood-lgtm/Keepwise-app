@@ -455,3 +455,66 @@ test("PR 418 review: the iOS widget words are registered to the widget source, a
   assert.match(read("ios/App/Widgets/KeepWiseWidgets.swift"), /policy: \.after\(WidgetData\.nextRefresh\(now: now\)\)/);
   assert.match(read("ios/App/Widgets/WidgetData.swift"), /return min\(midnight, due\)/);
 });
+
+// Item 2 (28 Dec): at large text sizes the titles wrap, then shrink, and nothing is cut off. There is no emulator on
+// the build Mac, so this checks the layout by arithmetic on the smallest widget sizes: text sizes in sp grow with the
+// phone's font scale (1.0 to 2.0); a character is at most 0.6 em wide (bold) and a line 1.2 em high; words wrap
+// whole. A size fits if every line fits the width and the lines fit the height and maxLines. Autosize picks the
+// largest step that fits, so it is enough that the smallest allowed size fits.
+test("widget titles wrap, then shrink, and fit at font scales 1.0 to 2.0 (layout arithmetic, no emulator)", () => {
+  const info = (name) => res(`xml/${name}.xml`);
+  const size = (xml, name, unit = "dp") => Number(xml.match(new RegExp(`android:${name}="(\\d+)${unit}"`))[1]);
+  const strings = res("values/strings.xml");
+  const string = (name) => strings.match(new RegExp(`<string name="${name}">([^<]+)</string>`))[1];
+  const view = (layout, id) => layout.split(`android:id="@+id/${id}"`)[1].split("/>")[0];
+  const lines = (text, width, em) => {
+    let count = 0, line = "";
+    for (const word of text.split(" ")) {
+      if (word.length * 0.6 * em > width) return Infinity;
+      const next = line ? `${line} ${word}` : word;
+      if (next.length * 0.6 * em <= width) line = next; else { count += 1; line = word; }
+    }
+    return count + (line ? 1 : 0);
+  };
+  const fits = (text, width, height, minSp, scale, maxLines) => {
+    const em = minSp * scale;
+    const n = lines(text, width, em);
+    return n <= maxLines && n * 1.2 * em <= height;
+  };
+  const autosized = (attrs) => {
+    assert.match(attrs, /android:autoSizeTextType="uniform"/);
+    assert.doesNotMatch(attrs, /android:layout_height="wrap_content"/, "autosize needs a fixed height");
+    assert.doesNotMatch(attrs, /android:layout_width="wrap_content"/, "autosize needs a fixed width");
+    return { min: size(attrs, "autoSizeMinTextSize", "sp"), max: size(attrs, "autoSizeMaxTextSize", "sp"),
+      maxLines: Number(attrs.match(/android:maxLines="(\d+)"/)[1]) };
+  };
+  const scales = [1.0, 1.15, 1.3, 1.5, 1.8, 2.0];
+
+  // Label widgets (Who to contact, code word card): 12dp padding, 28dp icon and 10dp gap beside the title.
+  const label = res("layout/widget_label.xml");
+  const title = autosized(view(label, "widget_title"));
+  assert.equal(title.max, 16);
+  for (const [name, text] of [["widget_contact", string("widget_contact")], ["widget_code_word", string("widget_code_word")]]) {
+    const width = size(info(name), "minWidth") - 12 * 2 - 28 - 10;
+    const height = size(info(name), "minHeight") - 12 * 2;
+    for (const scale of scales) assert.ok(fits(text, width, height, title.min, scale, title.maxLines), `${name} at ${scale}`);
+  }
+
+  // Check-in: the title and the count row share the height; the count and its unit share the row's width.
+  const checkIn = res("layout/widget_check_in.xml");
+  const heading = autosized(view(checkIn, "widget_title"));
+  const count = autosized(view(checkIn, "widget_count"));
+  const unit = autosized(view(checkIn, "widget_unit"));
+  assert.equal(heading.max, 14);
+  assert.equal(count.max, 28);
+  const width = size(info("widget_check_in"), "minWidth") - 12 * 2;
+  const half = (size(info("widget_check_in"), "minHeight") - 12 * 2) / 2;
+  for (const scale of scales) {
+    assert.ok(fits(string("widget_check_in"), width, half, heading.min, scale, heading.maxLines), `check-in title at ${scale}`);
+    // A quarterly reminder is at most 92 days away (WidgetData.nextDue), so two digits.
+    assert.ok(fits("92", width / 2 - 6, half, count.min, scale, count.maxLines), `count at ${scale}`);
+    for (const word of [string("widget_day"), string("widget_days")]) {
+      assert.ok(fits(word, width / 2, half, unit.min, scale, unit.maxLines), `${word} at ${scale}`);
+    }
+  }
+});
