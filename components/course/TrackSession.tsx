@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import { COURSE_SESSIONS } from "../../lib/course/sessions";
 import { dayLabel, localDay, markSessionDone, readCourseProgress, writeCourseProgress } from "../../lib/course/progress";
@@ -37,7 +38,7 @@ export function TrackSession({ sessionId }: { sessionId: string }) {
         {state.kind === "saved" ? (
           <p className={styles.text}>
             Saved in this browser: session {session.number} finished on {dayLabel(state.day)}.{" "}
-            <a href="/course">See your progress</a>
+            <Link href="/course">See your progress</Link>
           </p>
         ) : state.kind === "failed" ? (
           <p className={styles.text}>
