@@ -66,7 +66,7 @@ which our server can't stop. Its description must say what it really includes on
   so the purchase screen and the every-page check never both send it. One check of unfinished purchases runs at a time.
 - A purchase Apple took but the phone couldn't verify is never sent. The screen keeps saying it is waiting, and the server learns of it from
   Apple's notifications and the catch-up timer instead.
-- No buy button shows until every line of the UK information is approved (CLM-393-021, CLM-393-022, CLM-400-243 to 249), except on the preview.
+- No buy button shows until the line saying what the plan includes is approved (CLM-393-019 for Family), and every line of the UK information (CLM-393-021, CLM-393-022, CLM-400-243 to 249), except on the preview.
   They also wait for the Apple paragraph on /terms (CLM-1227-059) and the Apple section of /privacy (CLM-400-238), which the screen links to. They show together, straight before the plans. The prices in them come from Apple. A yearly plan also needs its monthly figure, which the app
   works out from Apple's price (`monthlyPrice`), so an app built before that can't sell the yearly plan.
 - /terms shows the membership terms to anyone who may buy through Apple, or has, even while our own payments are closed (`noticeDetails` in `lib/legal.ts`).

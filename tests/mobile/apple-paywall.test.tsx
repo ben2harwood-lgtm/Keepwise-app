@@ -965,7 +965,7 @@ it("J01-2, J01-3: live builds show no buy button until the UK information and re
   const filled = (keys: (keyof typeof GATED_ON)[]) => ({ ...GATED_OFF, ...Object.fromEntries(keys.map(k => [k, GATED_ON[k]])) });
   const key = ["factsHeading", "factsYear", "factsMonth", "renewal", "howToCancel", "priceChanges", "reminders", "prePurchase",
     "appleTermsLink"] as const;
-  for (const [gated, preview, shown] of [[GATED_OFF, false, false], [filled([...key]), false, true], [GATED_ON, false, true],
+  for (const [gated, preview, shown] of [[GATED_OFF, false, false], [filled([...key]), false, false], [filled([...key, "tierFamily"]), false, true], [GATED_ON, false, true],
     // One line missing: none of it shows, and nobody can buy.
     ...key.map(missing => [{ ...GATED_ON, [missing]: null }, false, false] as const),
     [GATED_OFF, true, true]] as const) {
@@ -979,7 +979,8 @@ it("J01-2, J01-3: live builds show no buy button until the UK information and re
     expect(view().html.includes("Family monthly"), label).toBe(true); // Prices still show.
     expect(view().button(copy.restore), label).toBeDefined(); // Restore and Manage never depend on the slots.
     expect(view().button(copy.manage), label).toBeDefined();
-    expect(view().html.includes("kw-plan-facts"), label).toBe(shown && !preview);
+    // The UK block needs only its own lines. What Family includes (J01-1) locks the buttons, not the block.
+    expect(view().html.includes("kw-plan-facts"), label).toBe(!preview && key.every(k => gated[k] !== null));
     if (!shown) expect(fetch, label).not.toHaveBeenCalled();
   }
 });

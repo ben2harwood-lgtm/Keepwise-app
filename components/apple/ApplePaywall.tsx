@@ -5,7 +5,7 @@ import { APPLE_PAYWALL_PATH } from "../../lib/apple-iap/config";
 import { APPLE_SUBSCRIPTIONS_URL, APPLE_UK_TERMS_URL } from "../../lib/apple-iap/paths";
 import { isPreviewSite } from "../../lib/preview";
 import type { ApplePaywallCopy, ApplePaywallGatedCopy } from "../../lib/apple-iap/copy";
-import { KEY_FACTS, keyFactsReady, planFacts } from "../../lib/apple-iap/facts";
+import { KEY_FACTS, keyFactsReady, planFacts, planIncludes } from "../../lib/apple-iap/facts";
 import { appleStore, deliverTransaction, removeListener, startPurchase, type Sent, type StoreProduct } from "./transactions";
 
 export { appleStore, sendTransaction, type AppleStore, type StoreProduct } from "./transactions";
@@ -55,10 +55,10 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash }:
   // retries and keeps its late answers off the screen.
   const [life] = useState({ current: { gone: false } });
   const [shownFor] = useState({ key: null as string | null }); // Whose screen the state below belongs to.
-  // J01-2, J01-3: no buy button until all the UK information is approved, and shown with the plan's own prices.
+  // J01-1 to J01-3: no buy button until what the plan includes and all the UK information are approved, and shown with its own prices.
   // The preview site (no payments) still shows the buttons, so the screen can be tried there.
   const factsReady = keyFactsReady(gated);
-  const informed = (product: StoreProduct) => isPreviewSite() || (factsReady && planFacts(gated, product) !== null);
+  const informed = (product: StoreProduct) => isPreviewSite() || (factsReady && planFacts(gated, product) !== null && planIncludes(gated, product) !== null);
 
   /**
    * J01-5: what the server's answers come to. Recorded (and so finished) anywhere: the account page.
@@ -224,7 +224,7 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash }:
               <h2 id={planId(product.id, "name")}>{product.displayName}</h2>
               <p id={planId(product.id, "price")}>{product.displayPrice}</p>
               <p>{product.periodUnit === "month" ? copy.monthly : copy.yearly}</p>
-              {plain(product.id.includes(".familyplus.") ? gated.tierPlus : gated.tierFamily)}
+              {plain(planIncludes(gated, product))}
               {canBuy && informed(product) ? (
                 <button type="button" disabled={busy} onClick={() => void buy(product)}
                   aria-describedby={`${planId(product.id, "name")} ${planId(product.id, "price")}`}>{copy.subscribe}</button>
