@@ -31,10 +31,10 @@ export function watchMainTarget(onTarget: (id: string | null) => void): () => vo
     if (!retry) tries = 0;
     const main = document.getElementById(TARGET) ?? document.querySelector("main");
     // A page held back from hydrating (BrowserBoundary) still has the server's <main>: an id or tabindex added now
-    // doesn't match the server HTML, and React warns. Hydrating changes nothing in the page, so look again shortly,
-    // a few times only (a page change looks again anyway).
+    // doesn't match the server HTML, and React warns. Hydrating changes nothing in the page, so look again until
+    // React has it: every 100ms at first, then once a second for a page that hydrates slowly.
     if (main && heldByReact(main)) {
-      if (tries++ < HELD_TRIES) wait = setTimeout(() => mark(true), 100);
+      wait = setTimeout(() => mark(true), tries++ < QUICK_TRIES ? 100 : 1000);
       return;
     }
     onTarget(markMainTarget()?.id ?? null);
@@ -45,15 +45,17 @@ export function watchMainTarget(onTarget: (id: string | null) => void): () => vo
   return () => { clearTimeout(wait); observer.disconnect(); };
 }
 
-/** Where the skip link goes when pressed. A <main> React still holds is only focused, not marked: marking it now
- * would make React warn. */
+/** Where the skip link goes when pressed. A <main> React still holds gets only tabindex="-1", so it can take focus
+ * (a dev warning at that moment is fine); its id waits for React. */
 export function skipTarget(): HTMLElement | null {
   const main = document.getElementById(TARGET) ?? document.querySelector("main");
-  return main && heldByReact(main) ? (main as HTMLElement) : markMainTarget();
+  if (!main || !heldByReact(main)) return markMainTarget();
+  if (!main.hasAttribute("tabindex")) main.setAttribute("tabindex", "-1");
+  return main as HTMLElement;
 }
 
-/** How many times a <main> React still holds is looked at again, 100ms apart. */
-const HELD_TRIES = 30;
+/** How many quick looks (100ms apart) a <main> React still holds gets before the once-a-second ones. */
+const QUICK_TRIES = 30;
 
 /** React runs this page (its <body> is React's) but hasn't reached this element yet. */
 function heldByReact(element: Element): boolean {

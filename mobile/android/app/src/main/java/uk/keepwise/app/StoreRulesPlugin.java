@@ -684,6 +684,11 @@ public class StoreRulesPlugin extends Plugin {
         acceptPickedSave();
     }
 
+    /** A widget tap's page is still on its way (openFromWidget until it has arrived). */
+    boolean widgetPageOnItsWay() {
+        return widgetPage != null;
+    }
+
     /** Whether checkAccount has really looked at the sign-in cookies this run (it can stop early). */
     boolean signInLooked() {
         return signIn != null && signIn.looked();

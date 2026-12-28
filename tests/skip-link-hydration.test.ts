@@ -43,27 +43,33 @@ it("stops waiting when the skip link goes", () => {
   expect(main.id).toBe("");
 });
 
-// Review of 84b978eef: the look-again stops after a few tries on a page React never hydrates.
-it("stops looking again after a few tries", () => {
+// Review of 469140756: a page that hydrates slowly is still marked once React has it, and only one look waits at a time.
+it("keeps looking until React hydrates a slow page", () => {
   vi.useFakeTimers();
   const main = element(false);
-  let looks = 0;
-  vi.stubGlobal("document", { body: element(true), getElementById: () => null, querySelector: () => { looks++; return main; } });
+  vi.stubGlobal("document", { body: element(true), getElementById: () => null, querySelector: () => main });
   vi.stubGlobal("MutationObserver", class { observe() {} disconnect() {} });
-  const stop = watchMainTarget(() => {});
+  const seen: (string | null)[] = [];
+  const stop = watchMainTarget((id) => seen.push(id));
   vi.advanceTimersByTime(60_000);
-  expect(looks).toBeLessThanOrEqual(31);
+  expect(main.id).toBe("");
+  expect(vi.getTimerCount()).toBe(1);
+  main["__reactFiber$test"] = {};
+  vi.advanceTimersByTime(1000);
+  expect(main.id).toBe("main-content");
+  expect(seen.at(-1)).toBe("main-content");
   expect(vi.getTimerCount()).toBe(0);
   stop();
 });
 
-it("pressed while React still holds <main>, it goes there without marking it", () => {
+it("pressed before React hydrates <main>, the skip still lands there: it can take focus, and its id waits for React", () => {
   const main = element(false);
   vi.stubGlobal("document", { body: element(true), getElementById: () => null, querySelector: () => main });
   expect(skipTarget()).toBe(main);
+  expect(main.attrs.get("tabindex")).toBe("-1");
   expect(main.id).toBe("");
-  expect(main.attrs.has("tabindex")).toBe(false);
   main["__reactFiber$test"] = {};
   expect(skipTarget()).toBe(main);
   expect(main.id).toBe("main-content");
+  expect(main.attrs.get("tabindex")).toBe("-1");
 });

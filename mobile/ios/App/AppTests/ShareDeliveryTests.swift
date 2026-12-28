@@ -1019,7 +1019,7 @@ final class LostAfterRestartTests: XCTestCase {
     /// dropWaitingShare during the first look at the sign-in cookies, before the note may show).
     func testAnAccountChangeDropsItSoItNeverReachesTheNextAccount() {
         let bridge = KeepWiseBridgeViewController()
-        bridge.leftOver = ("A", true)
+        bridge.leftOver = ("A", true, 0)
         bridge.dropWaitingShare()
         XCTAssertNil(bridge.leftOver)
     }
@@ -1028,9 +1028,30 @@ final class LostAfterRestartTests: XCTestCase {
     /// the next plain Home.
     func testItWaitsForThePlainHome() {
         let bridge = KeepWiseBridgeViewController()
-        bridge.leftOver = ("A", false)
+        bridge.rules.signIn = SignInWatch()
+        _ = bridge.rules.signIn.changed(session: nil, renew: nil)
+        XCTAssertTrue(bridge.rules.signIn.looked, "past the sign-in look, so only the page decides")
+        bridge.leftOver = ("A", false, ShareClock.seconds())
         bridge.reportLeftOver(WKWebView())
         XCTAssertEqual(bridge.leftOver?.request, "A", "not on the plain Home: kept for later")
+    }
+
+    /// Review of 469140756: every case of what happens to a left-over now, the hour included when it waited.
+    func testWhatHappensToALeftOverNow() {
+        func now(looked: Bool = true, plainHome: Bool = true, newest: String? = nil, busy: Bool = false,
+                 at: Double = 100) -> LeftOverNow {
+            LeftOverNow.decide(looked: looked, plainHome: plainHome, request: "A", newest: newest, busy: busy,
+                               started: 0, now: at)
+        }
+        XCTAssertEqual(now(), .report)
+        XCTAssertEqual(now(newest: "A"), .report)
+        XCTAssertEqual(now(looked: false), .wait)
+        XCTAssertEqual(now(plainHome: false), .wait, "a page just opened: wait for the next plain Home")
+        XCTAssertEqual(now(busy: true), .wait)
+        XCTAssertEqual(now(newest: "B"), .drop, "a newer share")
+        XCTAssertEqual(now(at: LostAfterRestart.maxAge), .report)
+        XCTAssertEqual(now(at: LostAfterRestart.maxAge + 1), .drop, "waited past the hour")
+        XCTAssertEqual(now(busy: true, at: LostAfterRestart.maxAge + 1), .drop)
     }
 
     func testItWaitsForTheFirstLookAtTheSignInCookies() {

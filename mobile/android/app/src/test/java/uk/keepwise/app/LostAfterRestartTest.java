@@ -20,10 +20,18 @@ public class LostAfterRestartTest {
     @Test
     public void aHandOverStillUnderWayAtTheNextStartIsReportedOnce() {
         restart.started(true, 7, 1_000L);
-        assertTrue(restart.takeLeftOver(7, 61_000L));
+        assertTrue(restart.takeLeftOver(7, 61_000L).text);
         assertNull("once", restart.takeLeftOver(7, 62_000L));
         restart.started(false, 7, 1_000L);
-        assertFalse(restart.takeLeftOver(7, 61_000L));
+        assertFalse(restart.takeLeftOver(7, 61_000L).text);
+    }
+
+    @Test
+    public void aLeftOverKeptWaitingIsCheckedForAgeAgain() {
+        restart.started(true, 7, 1_000L);
+        LostAfterRestart.Left left = restart.takeLeftOver(7, 61_000L);
+        assertTrue(left.fresh(1_000L + LostAfterRestart.MAX_AGE_MS));
+        assertFalse(left.fresh(1_000L + LostAfterRestart.MAX_AGE_MS + 1));
     }
 
     @Test

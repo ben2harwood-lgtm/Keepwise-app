@@ -45,8 +45,25 @@ final class LostAfterRestart {
         store.remove(KEY);
     }
 
-    /** What the last run left: whether it was text, or null (nothing, damaged, another boot or too old). Once. */
-    Boolean takeLeftOver(int boot, long elapsed) {
+    /** What the last run left: whether it was text, and when it started (elapsed time, this boot). */
+    static final class Left {
+        final boolean text;
+        final long started;
+
+        Left(boolean text, long started) {
+            this.text = text;
+            this.started = started;
+        }
+
+        /** Still within the hour at this elapsed time (checked again when it is finally reported). */
+        boolean fresh(long elapsed) {
+            long age = elapsed - started;
+            return age >= 0 && age <= MAX_AGE_MS;
+        }
+    }
+
+    /** What the last run left, or null (nothing, damaged, another boot or too old). Once. */
+    Left takeLeftOver(int boot, long elapsed) {
         String value = store.get(KEY);
         if (value == null) return null;
         ended();
@@ -59,8 +76,7 @@ final class LostAfterRestart {
         } catch (NumberFormatException e) {
             return null;
         }
-        long age = elapsed - stamped;
-        if (age < 0 || age > MAX_AGE_MS) return null;
-        return "1".equals(parts[0]);
+        Left left = new Left("1".equals(parts[0]), stamped);
+        return left.fresh(elapsed) ? left : null;
     }
 }

@@ -61,7 +61,7 @@ public class MainActivity extends BridgeActivity {
      * Dry run 28 Dec: a hand-over the last run didn't finish (LostAfterRestart): whether it was text (null for none),
      * reported once after the account check on the first return, unless a new share or an account change drops it.
      */
-    private Boolean leftOver = null;
+    private LostAfterRestart.Left leftOver = null;
     private LostAfterRestart leftOvers;
     /** Q03 J01-7 (second reading): a hand-over the checker page still has (HandOverWatch). */
     private final HandOverWatch handOverWatch = new HandOverWatch();
@@ -275,8 +275,8 @@ public class MainActivity extends BridgeActivity {
                 getString(R.string.keepwise_site))) {
             reportLostShare();
         }
-        // After the account check above (rules.resume): a hand-over the last run didn't finish. Same rule: only on Home
-        // or the checker, else kept for the next plain Home.
+        // After the account check above (rules.resume): a hand-over the last run didn't finish. Only on the plain Home,
+        // with no widget page or reminder tap on its way; else kept for the next plain Home.
         reportLeftOver();
         // The font size changed in Settings while the app was away: later pages and the page showing now follow it.
         if (bridge != null) textSize.refresh(bridge.getWebView(), textSizeOrigins, getResources().getConfiguration());
@@ -672,12 +672,16 @@ public class MainActivity extends BridgeActivity {
     private void reportLeftOver() {
         if (leftOver == null || bridge == null || isFinishing()) return;
         if (rules == null || !rules.signInLooked()) return;
-        if (!ShareImage.reportsLostShareOn(bridge.getWebView().getUrl(), bridge.getLocalUrl(),
-                getString(R.string.keepwise_site))) return;
-        boolean text = leftOver;
+        // Only the plain Home, and not while a widget's page or a reminder's check-in is still on its way to replace it
+        // (a cold start from either still shows Home first).
+        if (!ShareImage.isPlainHome(bridge.getWebView().getUrl(), bridge.getLocalUrl())) return;
+        if (rules.widgetPageOnItsWay() || ReminderTaps.pending()) return;
+        LostAfterRestart.Left left = leftOver;
         leftOver = null;
+        // Kept waiting past the hour: too old to say now.
+        if (!left.fresh(SystemClock.elapsedRealtime())) return;
         if (!LostAfterRestart.APPROVED || !sharesOpen()) return;
-        shareIsText = text;
+        shareIsText = left.text;
         showHomeNote(LostAfterRestart.NOTE);
     }
 

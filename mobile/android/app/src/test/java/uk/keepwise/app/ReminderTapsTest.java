@@ -28,6 +28,19 @@ public class ReminderTapsTest {
     }
 
     @Test
+    public void aTapIsPendingUntilTakenOrSuperseded() {
+        ReminderTaps.take();
+        assertFalse(ReminderTaps.pending());
+        ReminderTaps.tapped();
+        assertTrue(ReminderTaps.pending());
+        ReminderTaps.take();
+        assertFalse(ReminderTaps.pending());
+        ReminderTaps.tapped();
+        ReminderTaps.superseded();
+        assertFalse(ReminderTaps.pending());
+    }
+
+    @Test
     public void aNewerTapAfterEmergencyHelpStillOpens() {
         ReminderTaps.tapped();
         ReminderTaps.superseded();

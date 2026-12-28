@@ -34,7 +34,7 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     var lostShare = LostShare()
     /// A hand-over still under way when the last run ended (LostAfterRestart): its request and whether it was text,
     /// until reported. Not private so AppTests can see an account change, or a newer share, forget it.
-    var leftOver: (request: String, text: Bool)?
+    var leftOver: (request: String, text: Bool, at: Double)?
     private let restart = LostAfterRestart(defaults: .standard)
     let rules = StoreRulesPlugin()
     /// A7-1: StoreKit 2 subscriptions (AppleStore.swift). Unused until the website's KEEPWISE_APPLE_IAP flag is on.
@@ -510,14 +510,21 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     /// waits for the next plain Home, as reportLostShare does. Only while nothing newer is under way: a newer share
     /// request drops it, and one being asked about or handed over keeps it waiting.
     func reportLeftOver(_ webView: WKWebView) {
-        guard rules.signIn.looked, let left = leftOver,
-              let home = bridge?.config.appStartServerURL, CheckerPage.isPlainHome(webView.url, start: home) else { return }
-        if let current = ShareRequest.current()?.id, current != left.request { leftOver = nil; return }
-        guard heldShare == nil, !delivery.isWaiting, handOverWatch.request == nil else { return }
-        leftOver = nil
-        guard ShareLostNote.approved, sharesOpen else { return }
-        shareIsText = left.text
-        loadHomeNote(webView, ShareLostNote.note)
+        guard let left = leftOver else { return }
+        let plainHome = (bridge?.config.appStartServerURL).map { CheckerPage.isPlainHome(webView.url, start: $0) } ?? false
+        let busy = heldShare != nil || delivery.isWaiting || handOverWatch.request != nil
+        switch LeftOverNow.decide(looked: rules.signIn.looked, plainHome: plainHome, request: left.request,
+                                  newest: ShareRequest.current()?.id, busy: busy, started: left.at, now: ShareClock.seconds()) {
+        case .wait:
+            return
+        case .drop:
+            leftOver = nil
+        case .report:
+            leftOver = nil
+            guard ShareLostNote.approved, sharesOpen else { return }
+            shareIsText = left.text
+            loadHomeNote(webView, ShareLostNote.note)
+        }
     }
 
     /// The app is going into the background (App.swift). A waiting picture is dropped; the note shows on return.
@@ -748,18 +755,39 @@ struct LostAfterRestart {
         defaults.removeObject(forKey: Self.key)
     }
 
-    /// What the last run left: its request and whether it was text, or nil (nothing, damaged, from another boot, too
-    /// old, or a newer share started since). Once.
-    func takeLeftOver(newestRequest: String?, boot: String? = ShareClock.boot, at: Double = ShareClock.seconds()) -> (request: String, text: Bool)? {
+    /// Within the hour (monotonic seconds, this boot): checked when taken, and again when finally reported.
+    static func fresh(_ started: Double, at: Double) -> Bool {
+        let age = at - started
+        return age >= 0 && age <= maxAge
+    }
+
+    /// What the last run left: its request, whether it was text and when it started, or nil (nothing, damaged, from
+    /// another boot, too old, or a newer share started since). Once.
+    func takeLeftOver(newestRequest: String?, boot: String? = ShareClock.boot, at: Double = ShareClock.seconds()) -> (request: String, text: Bool, at: Double)? {
         guard let value = defaults.string(forKey: Self.key) else { return nil }
         ended()
         let parts = value.split(separator: "|", omittingEmptySubsequences: false).map(String.init)
         guard parts.count == 4, !parts[0].isEmpty, parts[1] == "0" || parts[1] == "1", let boot, parts[2] == boot,
               let stamped = Double(parts[3]) else { return nil }
-        let age = at - stamped
-        guard age >= 0, age <= Self.maxAge else { return nil }
+        guard Self.fresh(stamped, at: at) else { return nil }
         if let newestRequest, newestRequest != parts[0] { return nil }
-        return (parts[0], parts[1] == "1")
+        return (parts[0], parts[1] == "1", stamped)
+    }
+}
+
+/// What to do with a left-over hand-over now (KeepWiseBridgeViewController.reportLeftOver). Unit-tested.
+enum LeftOverNow: Equatable {
+    case wait, drop, report
+
+    /// Waits until this run's first look at the sign-in cookies and the plain Home (never over a page just opened: a
+    /// widget's, a reminder's, emergency help). A newer share request, or the hour running out while it waited, drops
+    /// it; a share being asked about or handed over keeps it waiting.
+    static func decide(looked: Bool, plainHome: Bool, request: String, newest: String?, busy: Bool, started: Double,
+                       now: Double) -> LeftOverNow {
+        guard looked, plainHome else { return .wait }
+        if let newest, newest != request { return .drop }
+        guard LostAfterRestart.fresh(started, at: now) else { return .drop }
+        return busy ? .wait : .report
     }
 }
 
