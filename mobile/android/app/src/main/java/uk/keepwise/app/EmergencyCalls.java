@@ -44,14 +44,18 @@ final class EmergencyCalls {
         return m != null && m.find() ? m.group(1).trim() : null;
     }
 
-    /** Each number on the page once, in page order, without the top line's own link. Never empty. */
+    /** Each number on the page once, in page order, without the top line's own link. Always starts with or includes 999. */
     static List<Call> calls(String html) {
         Map<String, Call> found = new LinkedHashMap<>();
         if (html != null) {
             Matcher m = LINK.matcher(BAND.matcher(html).replaceAll(""));
             while (m.find()) found.putIfAbsent(m.group(2), new Call(m.group(2), m.group(1)));
         }
-        if (found.isEmpty()) found.put(EMERGENCY.label, EMERGENCY);
-        return new ArrayList<>(found.values());
+        List<Call> calls = new ArrayList<>(found.values());
+        // 999 is always there and always first, even if a later edit to the page stops its links matching.
+        boolean has999 = false;
+        for (Call call : calls) has999 |= EMERGENCY.uri.equals(call.uri);
+        if (!has999) calls.add(0, EMERGENCY);
+        return calls;
     }
 }

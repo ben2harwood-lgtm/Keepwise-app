@@ -27,6 +27,16 @@ public class EmergencyCallsTest {
     }
 
     @Test
+    public void ifThe999LinksStopMatchingItIsStillFirst() {
+        String html = "<a class=\"x\" href=\"tel:999\" aria-label=\"999 emergency services\">999</a>"
+            + "<a href=\"tel:101\" aria-label=\"101 police\">101</a>";
+        List<EmergencyCalls.Call> calls = EmergencyCalls.calls(html);
+        assertEquals(2, calls.size());
+        assertEquals("tel:999", calls.get(0).uri);
+        assertEquals("tel:101", calls.get(1).uri);
+    }
+
+    @Test
     public void withNoPageThereIsStill999() {
         assertNull(EmergencyCalls.title(null));
         List<EmergencyCalls.Call> calls = EmergencyCalls.calls(null);
