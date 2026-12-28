@@ -54149,7 +54149,29 @@
         "for a child on a household map in this browser."
       ],
       "sources": ["features/_kit/map-choice.tsx"],
-      "surfaces": ["/library/x/ai-apps-compared", "/library/x/monitoring-apps"],
+      "surfaces": ["/library/x/ai-apps-compared"],
+      "kind": "privacy",
+      "evidence": "Our own feature: features/_kit/map-choice.tsx and features/_kit/family-map.ts. Nothing from the map shows until the parent asks, leaving the page hides it, and it is never printed. See tests/fact-guides/fact-guides.test.tsx.",
+      "scope": "The first message and button always show, whatever the map holds. The rest shows once the button is pressed. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "withdrawWhen": "The page starts to save or send what a parent enters or what the map holds."
+    },
+    {
+      "id": "CLM-9987",
+      "wording": "We’ve put guides and tools that match your children’s devices first.",
+      "lines": [
+        "We can put guides and tools that match your children’s devices first.",
+        "Anyone who can see this screen may be able to tell which devices your children use.",
+        "We read the map saved in this browser.",
+        "This page doesn’t send it anywhere.",
+        "Hide my household details",
+        "Use my household map",
+        "We didn’t find any matching",
+        "for a child on a household map in this browser."
+      ],
+      "sources": ["features/_kit/map-choice.tsx"],
+      "surfaces": ["/library/x/monitoring-apps"],
       "kind": "privacy",
       "evidence": "Our own feature: features/_kit/map-choice.tsx and features/_kit/family-map.ts. Nothing from the map shows until the parent asks, leaving the page hides it, and it is never printed. See tests/fact-guides/fact-guides.test.tsx.",
       "scope": "The first message and button always show, whatever the map holds. The rest shows once the button is pressed. Members only, and switched off until launch.",
