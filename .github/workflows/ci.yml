@@ -87,9 +87,9 @@ jobs:
             export APP_URL=https://localhost:3101
           fi
           if [ "$KEEPWISE_RELEASE" = r0m ]; then
-            # Made-up store-review sign-in, for this run only.
-            export FOUNDING_FAMILIES=1 REVIEWER_EMAIL=gate-reviewer@keepwise.uk REVIEWER_CODE=2468013579
-            export REVIEWER_UNTIL="$(date -u -d '+1 day' +%Y-%m-%dT%H:%M:%SZ)"
+            # Made-up store-review sign-in, for this run only. The code is new each time, so none is ever public.
+            export FOUNDING_FAMILIES=1 REVIEWER_NONE_EMAIL=review-gaterunonly@keepwise.uk REVIEWER_SIGN_IN=1
+            export REVIEWER_NONE_CODE="$(od -An -N4 -tu4 /dev/urandom | awk '{ printf "%010d", $1 }')"
           fi
           npx next start -H 127.0.0.1 -p 3101 &
           curl --fail --retry 30 --retry-connrefused --retry-delay 1 -sS http://localhost:3101/ >/dev/null

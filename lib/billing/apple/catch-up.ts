@@ -3,6 +3,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { supportPlace } from "../../notices/job";
 import type { EmailSender } from "../../notices/provider";
 import type { RequestBudget } from "../../notices/request-budget";
+import { isReviewRecord } from "../../auth/reviewer";
 import { recordNotice, recordSubscription, UnknownToApple } from "./record";
 import { NotSigned } from "./signed";
 import { missedNotices, readNotice, type AppleStore, type AppleWorld } from "./store";
@@ -81,6 +82,8 @@ export async function catchUp(db: SupabaseClient, store: AppleStore, sender: Ema
   const due = await call("kwa_to_check", { at: now.toISOString(), most: 30 }) as { original: string; environment: AppleWorld }[];
   for (const { original, environment } of due) {
     if (!room()) { result.unfinished = true; break; }
+    // A reviewer account's made-up record (scripts/reviewer-accounts.mjs): Apple has never heard of it, so it isn't asked.
+    if (isReviewRecord(original)) { await call("kwa_checked", { original }); continue; }
     try { await recordSubscription(db, store, original, environment, { known: true, fetcher }); result.checked += 1; }
     catch { result.failed += 1; await call("kwa_checked", { original }); }
   }

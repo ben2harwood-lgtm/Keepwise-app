@@ -89,27 +89,53 @@ Each item below names who does it. Nothing here is claimed as done until its evi
 15. Play: App content declarations in the Console; internal testing; follow what the console asks for testing
     (the 12-tester rule applies to new personal accounts). Apple: App Privacy and age answers. **Who:** Ben.
 
-## Reviewer sign-in (store review account)
+## Reviewer sign-in (store review accounts, Q06 J01-16)
 
-Reviewers cannot read an inbox, so a synthetic adult account signs in with a fixed code (`lib/auth/reviewer.ts`).
-Set three server settings: `REVIEWER_EMAIL` (an address on keepwise.uk, for example app-review@keepwise.uk),
-`REVIEWER_CODE` (ten random digits, never written in the repo or chat) and `REVIEWER_UNTIL` (an ISO date; the code
-allows at most 45 days ahead and then switches itself off).
+Reviewers cannot read an inbox, and Apple and Google want demo accounts that work at all times, including (for Apple)
+one whose subscription has ended. So up to three synthetic adult accounts sign in with fixed codes
+(`lib/auth/reviewer.ts`), each holding one fixed state:
 
-- Apple says the demo account must not expire, and Google needs access at all times. So set `REVIEWER_UNTIL` to
-  cover the whole Apple review and any resubmission, renew it before it lapses, and keep it on while the Android
-  app is published (Ben, each time). Whether to lift the 45-day limit for this account is open (blocker 5).
-- No email is sent for it. It starts with no membership. If a reviewer deletes it (the deletion test) it is created
-  again on the next sign-in, without any subscription state it had.
-- During the Apple review only, and with Ben's yes, `KEEPWISE_REVIEW_PURCHASE=1` lets this account, and nobody else,
-  start a sandbox purchase while sales are closed (docs/launch/APPLE-SUBSCRIPTIONS.md, "While Apple reviews the
-  app"). This route is on the Apple subscriptions branch (commit 0ccfd42ee), which joins the launch build before submission. Take it off when the review ends; keep `REVIEWER_EMAIL` set so a real payment never counts for that account.
-- Put the address and code in App Review Information (Apple) and App access (Play), with the notes from
-  STORE-PACK-V1.md section 3.
+| Account | State | Who uses it | Settings (Worker secrets) |
+| --- | --- | --- | --- |
+| never had | No membership, ever | Apple (can try a purchase in Apple's test shop) | `REVIEWER_NONE_EMAIL`, `REVIEWER_NONE_CODE` |
+| expired | An Apple membership that has ended | Apple (can try a purchase in Apple's test shop) | `REVIEWER_EXPIRED_EMAIL`, `REVIEWER_EXPIRED_CODE` |
+| active | A membership that is running | Google Play, and Apple if it asks for one | `REVIEWER_ACTIVE_EMAIL`, `REVIEWER_ACTIVE_CODE` |
+
+A fourth account, a second adult in a shared household, is left out while household sharing is held.
+
+- **Addresses and codes:** each address is `review-` and eight or more random letters and digits, on keepwise.uk, different for
+  each account. Anything else is refused. Don't make them guessable: anyone who knows one can keep it locked with wrong codes.
+  Two accounts can't share a code either. Each code is its own ten random digits. They live only in Worker secrets (`wrangler secret put`),
+  never in the repo, a file or chat. Setting them is Ben's job.
+- **The switch:** `REVIEWER_SIGN_IN=1` turns review sign-in on. It is off unless set, and turning it on needs Ben's
+  yes. There is no end date: leave it on while an app is in review or published, so the accounts work at all times.
+  When it is off, the fixed codes do nothing and the addresses get ordinary emailed codes.
+- **Leave the addresses set for good**, even with the switch off: every reviewer address is barred from real payments
+  (Stripe checkout and gifts, and real Apple purchases), and that bar reads the addresses. The older single
+  `REVIEWER_EMAIL`, if still set, stays barred too; `REVIEWER_CODE` and `REVIEWER_UNTIL` are no longer read.
+- **Guesses:** five wrong codes lock that account (and only that one) for six hours
+  (`supabase/migrations/kws_reviewer_lock_per_account.sql`). Locked, wrong and unknown look the same from outside.
+- **Setting the states:** run `node scripts/reviewer-accounts.mjs` in Ben's terminal with `SUPABASE_URL`,
+  `SUPABASE_SERVICE_ROLE_KEY` and the three `REVIEWER_*_EMAIL` settings in that shell. Without `--write` it only says
+  what it would do. With `--write` it makes each account, and for "expired" and "active" writes a made-up Apple
+  record marked Sandbox, for that account alone, numbered `kwreview-…` (never a real purchase; the daily Apple check
+  skips it). It refuses any other address. Run it again before each review, and after a reviewer deletes an account
+  (the deletion test): it brings the account back in its state. If it reports that "never had" has a membership record,
+  delete that account in the app and run it again. Before giving a slot a new address, delete its old account in the app:
+  the script only touches the addresses set now, so an old "active" account would stay a member. No website code grants a membership because of who is asking.
+- **Test purchases:** with `KEEPWISE_REVIEW_PURCHASE=1` (docs/launch/APPLE-SUBSCRIPTIONS.md) only the "never had" and
+  "expired" accounts can open the purchase screen and start a purchase in Apple's test shop. "active" never can.
+- No email is sent to these addresses while the switch is on.
+
+Put each address and code in App Review Information (Apple: "never had" and "expired", plus "active" if asked) and App
+access (Play: "active"). Proposed reviewer lines, **pending Ben** (new wording, not yet in the register):
+"Sign in with this address; type the 10-digit code shown here instead of an emailed code." and, for Apple, "Account 1
+has never had a membership. Account 2's membership has ended. Purchases use Apple's test environment; nothing is
+charged."
 
 **The reviewer's path to the iPhone purchase screen** (`/app/membership`, for the App Review notes; iPhone only):
-sign in with the review account, then **Account** (the account page) and the link under the membership section.
-While Apple sales are closed that link exists for the review account alone and reads as the purchase screen's heading
+sign in with the "never had" or "expired" review account, then **Account** (the account page) and the link under the membership section.
+While Apple sales are closed that link exists for those two review accounts alone and reads as the purchase screen's heading
 (`app/account/page.tsx`, `reviewScreen`). Once sales are open in the app it reads **See the membership**, for anyone
 signed in with no membership or an ended one (`lib/apple-iap/link.ts`); the locked library (**Library** while signed
 in without a membership) shows the same link as a button. Android never links there. The wording of the note itself

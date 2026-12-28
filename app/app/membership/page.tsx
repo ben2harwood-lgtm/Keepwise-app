@@ -7,7 +7,7 @@ import { AdultPage } from "@/components/household/AdultPage";
 import { adultTag } from "@/lib/household/adult-tag";
 import { accountMark } from "@/lib/billing/apple/account-mark";
 import { appleSalesOpen, reviewPurchaseOn } from "@/lib/apple-iap/review";
-import { isReviewerEmail } from "@/lib/auth/reviewer";
+import { isReviewPurchaser } from "@/lib/auth/reviewer";
 import { getAdultSession } from "@/lib/auth/session";
 
 export const dynamic = "force-dynamic";
@@ -21,8 +21,8 @@ export default async function AppleMembershipPage() {
   const copy = applePaywallCopy();
   if (!copy) notFound();
   const session = await getAdultSession();
-  // While sales are closed only Apple's reviewer sees it (lib/apple-iap/review.ts).
-  if (!open && !(session.status === "authenticated" && isReviewerEmail(session.user.email))) notFound();
+  // While sales are closed only Apple's reviewer sees it, on the "never had" or "expired" account (lib/apple-iap/review.ts).
+  if (!open && !(session.status === "authenticated" && isReviewPurchaser(session.user.email))) notFound();
   // Never buys without a signed-in account: signed out, the screen asks the person to sign in first. The token Apple
   // links a purchase to comes from POST /api/billing/apple/start, asked just before Apple's sheet.
   const user = session.status === "authenticated" && accountToken(session.user.id) !== null ? session.user : null;

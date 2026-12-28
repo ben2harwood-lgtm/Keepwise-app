@@ -30,7 +30,7 @@ export async function POST(request: Request) {
     const callback = new URL("/auth/callback", origin);
     callback.searchParams.set("state", nonce);
     callback.searchParams.set("next", next);
-    // The store-review address gets no email: its reviewers type the fixed code (lib/auth/reviewer.ts).
+    // A store-review address gets no email while review sign-in is on: its reviewers type the fixed code (lib/auth/reviewer.ts).
     if (!isReviewerEmail(email)) {
       const { error } = await client.auth.signInWithOtp({
         email, options: { shouldCreateUser: true, emailRedirectTo: callback.toString() },

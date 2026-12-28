@@ -76,11 +76,12 @@ no app open, Restore on a second phone, two adults buying at the same moment, no
 
 ## While Apple reviews the app
 Apple tries a purchase before the app is let into the App Store, when our sales are still closed. `KEEPWISE_REVIEW_PURCHASE=1` lets the
-reviewer's account, and nobody else, start one in Apple's test shop. **Setting it needs Ben's yes.** It needs the reviewer sign-in
-(docs/mobile/SUBMISSION.md, which switches itself off), the Apple keys above and the purchase screen's lines approved.
+"never had" and "expired" reviewer accounts, and nobody else (not the "active" one), start one in Apple's test shop. **Setting it needs
+Ben's yes.** It needs the reviewer sign-in (docs/mobile/SUBMISSION.md, `REVIEWER_SIGN_IN=1`), the Apple keys above and the purchase
+screen's lines approved.
 - The server decides: the account from its sign-in, and the shop from the app record Apple signs. Everyone else gets the same closed answer as before.
-- The purchase opens the reviewer's own pages and covers nobody else. A real payment never counts for that account,
-  as long as `REVIEWER_EMAIL` stays set. So when a review ends, remove `REVIEWER_CODE` and `REVIEWER_UNTIL` and leave the address.
+- The purchase opens the reviewer's own pages and covers nobody else. A real payment never counts for any reviewer account, as
+  long as its `REVIEWER_*_EMAIL` stays set. So never remove the addresses; to end review sign-in, unset `REVIEWER_SIGN_IN`.
 - During the review, point both notification addresses in App Store Connect at the live site. The test shop renews every few minutes, and the live
   site has to hear about it. Test purchases by anyone else are ignored there. Afterwards, point Sandbox back at the test site.
 - Tell Apple in the review notes: sign in, open Your account, then “Membership in the KeepWise app”. If a purchase won't start, go back to

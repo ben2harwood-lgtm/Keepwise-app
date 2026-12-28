@@ -40,7 +40,7 @@ import { APPLE_PAYWALL_PATH, isIosStoreApp } from "../../lib/apple-iap/config";
 import { applePaywallCopy } from "../../lib/apple-iap/copy";
 import { reviewPurchaseOn } from "../../lib/apple-iap/review";
 import { APPLE_MEMBERSHIP_LINK, appleOfferTo } from "../../lib/apple-iap/link";
-import { isReviewerEmail } from "../../lib/auth/reviewer";
+import { isReviewPurchaser } from "../../lib/auth/reviewer";
 import { adultTag } from "../../lib/household/adult-tag";
 import { APPLE_ACCOUNT, APPLE_MANAGE, APPLE_REFUND, appleLine, appleLinesReady, appleStanding, appleTwiceReady, type AppleStanding } from "../../lib/billing/apple/standing";
 import { appleStore } from "../../lib/billing/apple/store";
@@ -230,8 +230,9 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   const unconfirmed = result && Object.prototype.hasOwnProperty.call(messages, result) && !confirmed;
   const earlier = past.map(sub => ({ sub, state: membershipState(session.user, sub, { purchase: purchases.find(p => p.id === sub.intentId), own: true }) }));
   if (membership) purchases = purchases.filter(p => p.id !== membership.intentId && !past.some(sub => sub.intentId === p.id));
-  // Apple's reviewer has no other way to the purchase screen while sales are closed (lib/apple-iap/review.ts).
-  const reviewScreen = reviewPurchaseOn() && isReviewerEmail(session.user.email) && isIosStoreApp((await headers()).get("user-agent")) ? applePaywallCopy()?.heading : null;
+  // Apple's reviewer has no other way to the purchase screen while sales are closed (lib/apple-iap/review.ts), on the
+  // "never had" and "expired" accounts only.
+  const reviewScreen = reviewPurchaseOn() && isReviewPurchaser(session.user.email) && isIosStoreApp((await headers()).get("user-agent")) ? applePaywallCopy()?.heading : null;
   const showApple = apple && appleLinesReady() ? apple : null;
   // In the iPhone app while Apple sales are open, the membership offer below goes to the purchase screen instead of the
   // website's checkout (which the app never shows), for an adult the start route would let buy. Not beside the reviewer's own link.

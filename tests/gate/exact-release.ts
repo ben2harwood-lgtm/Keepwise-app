@@ -143,12 +143,12 @@ if (release === "r0m") it("signs in, redeems an invitation and opens the library
     // Leaving stays open. This adult has nothing to cancel, so the page says it could not finish.
     expect((await post("/api/account/membership", { action: "cancel" }, session)).headers.get("location")).toBe("/account?result=held");
 
-    // The store-review address: no email, the fixed code from server settings, and no membership of its own.
-    const flow = await post("/auth/request", { email: process.env.REVIEWER_EMAIL!, adult: "yes", next: "/library" }, "");
+    // The "never had" store-review account: no email, the fixed code from server settings, and no membership of its own.
+    const flow = await post("/auth/request", { email: process.env.REVIEWER_NONE_EMAIL!, adult: "yes", next: "/library" }, "");
     const jar = flow.headers.getSetCookie().map(line => line.split(";")[0]).join("; ");
     const wrong = await post("/auth/code", { code: "0000000000", next: "/library" }, jar);
     expect(wrong.headers.get("location")).toContain("reason=code-invalid");
-    const right = await post("/auth/code", { code: process.env.REVIEWER_CODE!, next: "/library" }, jar);
+    const right = await post("/auth/code", { code: process.env.REVIEWER_NONE_CODE!, next: "/library" }, jar);
     const reviewer = right.headers.getSetCookie().map(line => line.split(";")[0]).filter(pair => /^kw_adult_(session-|current=)./.test(pair) && !pair.endsWith("="));
     expect(reviewer).toHaveLength(2);
     await page.context().clearCookies();
