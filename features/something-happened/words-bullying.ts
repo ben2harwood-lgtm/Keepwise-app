@@ -27,16 +27,17 @@ export const BULLYING = {
   help: "See emergency help.",
   writeFirst: "If you need to call the police, do that first. If it's safe, write down what happened before you report it in the app. Step 3 shows how.",
   police: "If the police are looking into it, ask them before you ask for anything to be removed.",
-  comingBack: "If frightening or harassing messages keep coming, you don't need to finish this first. If it isn't an emergency, call 101 now. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
+  comingBack: "If frightening or harassing messages keep coming, you don't need to finish this first. If it isn't an emergency, call 101 now.",
   teacher: "For everyday bullying, that's usually the class teacher, form tutor or head of year.",
   further: "Keep your reference. Ask when to expect an answer, and follow up if you haven't heard.",
   ask: "Ask what the school will do, who your child can go to during the day, and which day you'll look at it again together.",
   family: "Leave talking to the other child or their family to the school.",
   childSaysNo: "If they say no and nobody is at risk, ask what worries them, remind them about Childline and ask again soon.",
   ourDate: "The school hasn't given a day, so we've suggested a week after you told them. Ask the school for its own day.",
+  involved: "If the head teacher, the principal or anyone else you'd complain to may be involved, don't contact them about it. Follow the school's own procedure for a complaint about that person. If a child may be unsafe, ask the police or children's social services who to tell.",
   answer: "Ask when you'll get an answer. If the school answers but wants to see how things go, put the next day you agree here instead.",
   private: "Is it a private school? Follow its own complaints procedure, and ask for a copy. The council, government and ombudsman steps on this page may not apply.",
-  notSchool: "Keep reporting new messages in the app, and write each one down. If they keep coming and it isn't an emergency, call 101 for advice. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101. You can still tell your child's school, so an adult there can look out for them.",
+  notSchool: "Keep reporting new messages in the app, and write each one down. If they keep coming and it isn't an emergency, call 101 for advice. You can still tell your child's school, so an adult there can look out for them.",
   parent: "It's hard to watch your child go through this. You can talk to someone too.",
 } as const;
 
@@ -113,7 +114,7 @@ export const BULLYING_STEP_WORDS: Record<BullyingStep, { title: string; done: st
 };
 
 export const BULLYING_NEXT: Record<BullyingNextId, { title: string; text: string }> = {
-  listen: { title: "Listen first", text: "If anyone is in immediate danger or someone is threatening violence, call 999 now. Call 999 now too if a crime is happening or a serious crime is about to happen or has just happened. Stay with your child. If it isn't an emergency, take a few minutes to listen." },
+  listen: { title: "Listen first", text: "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. Stay with your child. If it isn't an emergency, take a few minutes to listen." },
   keep: { title: "Keep what you'll need", text: "Do this before blocking anyone, if you can do it without risk." },
   crime: { title: "Check whether to tell the police", text: "One question. Most bullying doesn't need the police, but some does." },
   police: { title: "Tell the police", text: "Do this now. Don't wait for the school." },
@@ -121,6 +122,7 @@ export const BULLYING_NEXT: Record<BullyingNextId, { title: string; text: string
   app: { title: "Stop it reaching them", text: "Report it in the app, then block." },
   "school-who": { title: "Is anyone from school involved?", text: "Your answer sets the next steps." },
   school: { title: "Talk to your child about telling the school", text: "Step 5 shows who to tell, and what to do if your child says no or may be unsafe." },
+  "ask-school": { title: "Agree a day with the school", text: `${WORSE} Otherwise, ask the school which day it will look at this again, and put it in step 5. If it doesn't give one, go back to it after a week.` },
   "wait-school": { title: "Give the school until this day", text: `${WORSE} If anything else new happens before then, write it down and tell the school straight away.` },
   "review-school": { title: "Go back to the school", text: "It's time to ask what's been done. Then say in step 5 whether it's stopped, or put in the next day you agree." },
   complain: { title: "Ask the school to look again", text: `${WORSE} If it's none of those, you can ask for another meeting or make a formal complaint.` },

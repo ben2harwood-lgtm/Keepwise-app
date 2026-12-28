@@ -418,11 +418,11 @@ export default function EmergencyPage() {
                 {pictureHelpHeld()
                   ? "If pupils are involved, tell the school's safeguarding or child-protection lead today."
                   : <>{PICTURE_HELP.SCHOOL_CARD.ask} <a href="#image-shared">{PICTURE_HELP.SCHOOL_CARD.link}</a>. <Tappable line={PICTURE_HELP.SCHOOL_CARD.rest} /></>}{" "}
-                If you need to report a
+                {fixed ? <Tappable line={NEW.SCHOOL_SERVICES} /> : <>If you need to report a
                 child-protection concern, contact local children&apos;s social
                 services. In Northern Ireland, contact the Gateway team at your
                 local Health and Social Care Trust. Use CEOP for online sexual
-                abuse or grooming.
+                abuse or grooming.</>}
               </p>
             </article>
 

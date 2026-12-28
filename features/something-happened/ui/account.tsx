@@ -6,7 +6,7 @@ import {
   type AccountNextId, type AccountRecord, type AccountStep,
 } from "../logic/account";
 import { longDay } from "../logic/days";
-import { checkInOn, NATIONS, PEOPLE, planOf, toggled, YES_NO } from "../logic/shared";
+import { checkInOn, NATIONS, PEOPLE, toggled, YES_NO } from "../logic/shared";
 import { APPROVED, NATION_WORDS, NEW } from "../words";
 import {
   ACCESS_WORDS, ACCOUNT, ACCOUNT_CHECK_INS, ACCOUNT_CONTACT_WORDS as CONTACT_WORDS, ACCOUNT_COPIED as COPIED, ACCOUNT_MONEY_WORDS, ACCOUNT_NEXT,
@@ -27,8 +27,8 @@ const first = <div className={`${styles.warning} ${styles.stack}`}>
 
 const callBank = <>
   <P><strong>{SHARED.watched}</strong></P>
-  <P className={styles.lead}>{SHARED.thenBank}</P>
   <P>{SHARED.landline}</P>
+  <P className={styles.lead}>{ACCOUNT.bankNow}</P>
   <P>{APPROVED.callBank}</P>
 </>;
 
@@ -36,7 +36,7 @@ function Money(part: AccountPart) {
   const { record, change } = part;
   return <>
     <Choice legend="Whose account is it?" options={PEOPLE} words={ACCOUNT_PEOPLE} value={record.who} onChange={(who) => change({ who })} />
-    <OtherPerson record={record} empty={emptyAccount} change={change} />
+    <OtherPerson asking={part.asking} />
     {(record.who === "child" || record.who === "shared") && <><P>{ACCOUNT.child}</P><P>{NEW.childTalk}</P></>}
     <P>{ACCOUNT.moneyAsk}</P>
     <Choice legend="Could the person who got into the account have taken money, or seen bank or card details?" options={YES_NO} words={ACCOUNT_MONEY_WORDS} value={record.money}
@@ -44,7 +44,7 @@ function Money(part: AccountPart) {
     {record.money === "yes" && <>
       {callBank}
       <P>{APPROVED.about159}</P>
-      <ContactForm key={planOf(record)} id="bank" words={CONTACT_WORDS.bank} part={part} />
+      <ContactForm id="bank" words={CONTACT_WORDS.bank} part={part} />
       <P>{ACCOUNT.tricked}</P>
     </>}
     {record.money && <P>{ACCOUNT.money}</P>}
@@ -98,13 +98,14 @@ function Report(part: AccountPart) {
   const { record, change } = part;
   return <>
     <Tick checked={record.warned} onChange={() => change({ warned: !record.warned })}>{WARN}</Tick>
+    <P>{SHARED.ni101}</P>
     <P>{ACCOUNT.report}</P>
     <P>{ACCOUNT.close}</P>
     <P>{SHARED.ongoing}</P>
     <Choice legend="Where do you live?" options={NATIONS} words={NATION_WORDS} value={record.nation} onChange={(nation) => change({ nation })} />
     {record.nation === "scotland" && <P className={styles.lead}>{SHARED.scotland}</P>}
     {record.nation === "england-wales" && <P>{SHARED.englandScam}</P>}
-    {record.nation === "ni" && <P>{SHARED.niScam} {SHARED.ni101}</P>}
+    {record.nation === "ni" && <P>{SHARED.niScam}</P>}
     {record.nation && record.nation !== "scotland" && <P>{SHARED.scotland}</P>}
     {record.nation && record.nation !== "scotland" && <P className={styles.lead}>
       Otherwise, use <Outside href="https://www.reportfraud.police.uk/">Report Fraud</Outside> online, or call 0300 123 2040.
@@ -138,7 +139,7 @@ export const account: Plan<AccountRecord, AccountStep, AccountNextId> = {
   begin: (startedOn) => ({ startedOn }),
   steps: ACCOUNT_STEPS, stepWords: ACCOUNT_STEP_WORDS, done: accountDone, answered: accountAnswered, next: nextAccount, nextWords: ACCOUNT_NEXT,
   actions: { bank: callBank },
-  person: { step: "money", words: ACCOUNT_PEOPLE }, bodies: { money: Money, access: Access, others: Others, report: Report, after: After },
+  person: { words: ACCOUNT_PEOPLE }, bodies: { money: Money, access: Access, others: Others, report: Report, after: After },
   contactSteps: { bank: "money", recovery: "access", report: "report" },
   rows, sources: ACCOUNT_SOURCES,
   sourceNote: <>Last checked 22 December 2026. Some lines come from our <a href="/first-hour">first hour guide</a>. The rest comes from:</>,

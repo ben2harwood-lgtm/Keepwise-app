@@ -40,8 +40,6 @@ export function changedSpending(record: SpendingRecord, next: Partial<SpendingRe
   const { refund, again } = merged.contacts, before = record.contacts;
   // The page asks whether it's the same request or a new one before a changed shop can be used (`newRequest`).
   if (refund && !before.refund) merged.askedShop = merged.shop;
-  // Another shop never promised the last one's day.
-  if (record.askedShop && next.askedShop && next.askedShop !== record.askedShop) merged.answerOn = null;
   // Asking again starts a new wait.
   if (!before.again && again) Object.assign(merged, { outcome: null, answerOn: null, arrivesOn: null });
   // A new request means the money part isn't over.
@@ -89,8 +87,8 @@ function moneyNext(record: SpendingRecord, today: string): SpendingNext | null {
   if (!contacts.refund) return at(record.shop ? "refund" : "shop", "refund");
   if (outcome === "agreed") return arrivesOn ? at(today > arrivesOn ? "chase-refund" : "wait-refund", "answer", arrivesOn) : at("ask-refund", "answer");
   if (outcome) return at(contacts.again ? "decide" : "again", "answer");
-  const answer = answerDate(record);
-  return answer && at(today > answer.on ? "chase-answer" : "wait-answer", "answer", answer.on);
+  const answer = answerDate(record)!;
+  return at(today > answer.on ? "chase-answer" : "wait-answer", "answer", answer.on);
 }
 
 export function nextSpending(record: SpendingRecord, today: string): SpendingNext {

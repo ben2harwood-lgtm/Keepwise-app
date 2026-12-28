@@ -2,14 +2,18 @@ import { readFileSync } from "node:fs";
 import { IDBFactory } from "fake-indexeddb";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { sliceReaders } from "../../features/_shell/generated-state";
-import { deleteRecords, deleteSeen, exclusive, inIncidentTurn, keepRecord, keptProblems, openRecord, sweepRecords } from "../../features/something-happened/browser";
-import { INCIDENT_KEYS, incidentKey, PROBLEMS } from "../../features/something-happened/key";
+import { deleteRecords, deleteSeen, exclusive, inIncidentTurn, keepRecord, keptProblems, openRecord, storedVersion, sweepRecords, SWEPT, type Slot } from "../../features/something-happened/browser";
+import { INCIDENT_KEYS, incidentKey, PROBLEMS, type Problem } from "../../features/something-happened/key";
+import { answered, newBook, type Book, type Entry } from "../../features/something-happened/logic/book";
 import { emptyAccount, parseAccount } from "../../features/something-happened/logic/account";
 import { emptyBullying, parseBullying } from "../../features/something-happened/logic/bullying";
-import { changedPicture, emptyPicture, keepablePicture, parsePicture } from "../../features/something-happened/logic/picture";
+import { changedPicture, emptyPicture, keepablePicture, parsePicture, type PictureRecord } from "../../features/something-happened/logic/picture";
 import { emptyRecord, parseRecord, type PathRecord } from "../../features/something-happened/logic/record";
 import { openProblem } from "../../features/something-happened/open";
+import { picture as picturePlan } from "../../features/something-happened/ui/picture";
 import { beginSignOut, openBrowser } from "../../lib/household/browser-privacy";
+import { INCIDENT_LOCK } from "../../lib/household/incident-lock";
+import { trustServerTime } from "../../lib/household/server-day";
 import { readBackup, restoreBackup } from "../../lib/member/browser";
 import { emptyBackup } from "../../lib/member/state";
 
@@ -18,17 +22,28 @@ const attach = async () => "attach" as const;
 const signIn = (id: string) => openBrowser(async () => ({ owner: id, backup: btoa(id.repeat(32)), expires: Date.now() + 60_000 }), attach);
 const signOut = () => { beginSignOut(); return openBrowser(async () => null, attach, true); };
 const slot = { problem: "money", parse: parseRecord } as const;
-const stored = () => window.localStorage.getItem(incidentKey("money"));
+const stored = (problem: Problem = "money") => window.localStorage.getItem(incidentKey(problem));
+const kept = (problem?: Problem) => JSON.parse(stored(problem)!) as Record<string, unknown> & { plans: { done: boolean; record: Record<string, unknown> }[] };
+/** What the server says the day is. Null: it couldn't be asked. */
+const serverSays = (day: string | null) => trustServerTime(day === null ? undefined : Date.parse(`${day}T12:00:00Z`), performance.now());
 
 const record: PathRecord = {
   startedOn: null, who: "child", nation: "scotland", payment: "transfer", contacts: { bank: { on: "2027-01-11", ref: "AB 123" } }, noBank: false,
-  promisedOn: "2027-01-15", arrivesOn: null, paused: false, outcome: null, replyOn: null, finalOn: null, settled: false, secure: ["password"], keep: [], checkIns: ["today"], noReport: false, before: [],
+  promisedOn: "2027-01-15", arrivesOn: null, paused: false, outcome: null, replyOn: null, finalOn: null, settled: false, secure: ["password"], keep: [], checkIns: ["today"], noReport: false,
 };
-function keep(value = record, today = "2027-01-11", finished = false) {
-  const written = keepRecord(slot, value, stored(), finished, today);
+const FIRST = "00000000000000a1", SECOND = "00000000000000a2";
+const plan = <R>(value: R, done = false, id = FIRST): Entry<R> => ({ id, done, record: value });
+/** Keeps it over whatever this page last saw, which is what is there now. */
+function keep(value = record, day = "2027-01-11", done = false) { return keepIn(slot, [plan(value, done)], day); }
+function keepIn<R>(where: Slot<R>, plans: Entry<R>[], day = "2027-01-11") {
+  serverSays(day);
+  sweepRecords();
+  const written = keepRecord(where, plans, storedVersion(where.problem));
   if (written.state !== "kept") throw new Error(written.state);
-  return written;
+  return { ...written, raw: stored(where.problem)! };
 }
+const on = (day: string) => { serverSays(day); return openRecord(slot); };
+const sweep = (day: string | null) => { serverSays(day); sweepRecords(); };
 
 beforeEach(async () => {
   const storage = () => { const map = new Map<string, string>(); return {
@@ -40,51 +55,98 @@ beforeEach(async () => {
   vi.stubGlobal("window", { dispatchEvent: () => true, localStorage: storage(), sessionStorage: storage() });
   vi.stubGlobal("indexedDB", new IDBFactory());
   vi.stubGlobal("navigator", { locks: { request: async (_name: string, ...rest: unknown[]) => (rest.at(-1) as () => unknown)() } });
+  serverSays("2027-01-11");
   await signIn("a");
 });
 afterEach(() => vi.unstubAllGlobals());
 
 describe("keeping a record on the device", () => {
-  it("keeps nothing until asked, then gives the same record back", () => {
-    expect(openRecord(slot, "2027-01-11")).toEqual({ state: "none" });
+  it("keeps nothing until asked, then gives the same plans back", () => {
+    expect(on("2027-01-11")).toEqual({ state: "none" });
     expect(stored()).toBeNull();
     keep();
-    expect(openRecord(slot, "2027-01-12")).toMatchObject({ state: "kept", record, endsOn: "2028-01-11" });
+    expect(on("2027-01-12")).toMatchObject({ state: "kept", plans: [plan(record)], endsOn: "2028-01-11" });
   });
   it("doesn't restart the 12 months by opening it or writing it back unchanged", () => {
-    const raw = keep().raw;
+    const { raw } = keep();
     expect(keep(record, "2027-06-01").raw).toBe(raw);
-    openRecord(slot, "2027-06-02");
+    on("2027-06-02");
     expect(stored()).toBe(raw);
     expect(keep({ ...record, nation: "ni" }, "2027-06-01").endsOn).toBe("2028-06-01");
   });
   it("never brings back a record another tab deleted, or writes over one it hasn't seen", () => {
-    const { raw } = keep();
+    const { mark } = keep();
     window.localStorage.removeItem(incidentKey("money"));
-    expect(keepRecord(slot, { ...record, nation: "ni" }, raw, false, "2027-01-12")).toEqual({ state: "conflict" });
+    expect(keepRecord(slot, [plan({ ...record, nation: "ni" })], mark.version)).toEqual({ state: "conflict" });
     expect(stored()).toBeNull();
-    const other = keep({ ...record, who: "me" }).raw;
-    expect(keepRecord(slot, record, null, false, "2027-01-12")).toEqual({ state: "conflict" });
-    expect(keepRecord(slot, record, raw, false, "2027-01-12")).toEqual({ state: "conflict" });
-    expect(stored()).toBe(other);
+    // The same words kept again are still a different record: an old page can't take it over.
+    const again = keep();
+    expect(again.mark.made).not.toBe(mark.made);
+    expect(keepRecord(slot, [plan({ ...record, nation: "ni" })], mark.version)).toEqual({ state: "conflict" });
+    expect(keepRecord(slot, [plan(record)], null)).toEqual({ state: "conflict" });
+    expect(stored()).toBe(again.raw);
+  });
+  it("gives every change a new version, and one mark for as long as the record lasts", () => {
+    const first = keep(), second = keep({ ...record, nation: "ni" }), back = keep();
+    expect(new Set([first.mark.version, second.mark.version, back.mark.version]).size).toBe(3);
+    expect(back.mark.made).toBe(first.mark.made);
   });
   it("never gives a record that ran out while its page was open another year", () => {
-    const { raw } = keep();
-    expect(keepRecord(slot, { ...record, nation: "ni" }, raw, false, "2028-01-11")).toEqual({ state: "conflict" });
+    const { mark } = keep();
+    serverSays("2028-01-11");
+    expect(keepRecord(slot, [plan({ ...record, nation: "ni" })], mark.version)).toEqual({ state: "conflict" });
     expect(stored()).toBeNull();
   });
   it("keeps nothing in a browser that can't make its tabs take turns", () => {
     vi.stubGlobal("navigator", {});
-    expect(keepRecord(slot, record, null, false, "2027-01-11")).toEqual({ state: "failed" });
+    expect(keepRecord(slot, [plan(record)], null)).toEqual({ state: "failed" });
     expect(stored()).toBeNull();
   });
   it("says so when the browser won't keep or delete it", () => {
     window.localStorage.setItem = () => { throw new Error("full"); };
-    expect(keepRecord(slot, record, null, false, "2027-01-11")).toEqual({ state: "failed" });
+    expect(keepRecord(slot, [plan(record)], null)).toEqual({ state: "failed" });
     window.localStorage.setItem = () => undefined;
-    expect(keepRecord(slot, record, null, false, "2027-01-11")).toEqual({ state: "failed" });
+    expect(keepRecord(slot, [plan(record)], null)).toEqual({ state: "failed" });
     window.localStorage.getItem = () => "still here";
     expect(deleteRecords()).toBe(false);
+  });
+});
+
+describe("whose record it is", () => {
+  it("is never shown, changed or counted for another adult, and goes when they open the browser (roll-31 Q03 J01-9)", () => {
+    keep();
+    const theirs = JSON.stringify({ ...kept(), owner: "b" });
+    window.localStorage.setItem(incidentKey("money"), theirs);
+    expect(openProblem("2027-01-11")).toBeNull();
+    expect(stored()).toBe(theirs);
+    expect(on("2027-01-11")).toEqual({ state: "none" });
+    expect(stored()).toBeNull();
+    window.localStorage.setItem(incidentKey("money"), theirs);
+    expect(keptProblems()).toEqual([]);
+  });
+  it("can't be written by a page that checked before another tab signed out (roll-31 Q03 J01-9)", async () => {
+    // A real queue for each lock, as a browser has.
+    const queues = new Map<string, Promise<unknown>>(), order: string[] = [];
+    const request = (name: string, ...rest: unknown[]) => {
+      const work = rest.at(-1) as () => unknown;
+      const turn = (queues.get(name) ?? Promise.resolve()).then(() => { order.push(name); return work(); });
+      queues.set(name, turn.catch(() => undefined));
+      return turn;
+    };
+    vi.stubGlobal("navigator", { locks: { request } });
+    keep();
+    // Another tab holds the turn, part way through saving, when this one clears the browser.
+    let letGo = () => undefined as void;
+    const held = request(INCIDENT_LOCK, () => new Promise<void>((done) => { letGo = done; }));
+    const cleared = signIn("b");
+    for (let i = 0; i < 50; i++) await new Promise((done) => setTimeout(done, 0));
+    expect(stored()).not.toBeNull();
+    window.localStorage.setItem(incidentKey("money"), JSON.stringify({ ...kept(), version: SECOND }));
+    letGo();
+    await held;
+    await cleared;
+    expect(stored()).toBeNull();
+    expect(order.at(-1)).toBe(INCIDENT_LOCK);
   });
 });
 
@@ -95,41 +157,47 @@ describe("deleting it", () => {
     expect(stored()).toBeNull();
   });
   it("never deletes a newer copy than the one the adult was asked about", () => {
-    const { raw } = keep();
-    const newer = keep({ ...record, nation: "ni" }).raw;
-    expect(deleteSeen("money", raw)).toBe("changed");
-    expect(stored()).toBe(newer);
-    expect(deleteSeen("money", newer)).toBe("deleted");
+    const { mark } = keep();
+    const newer = keep({ ...record, nation: "ni" });
+    expect(deleteSeen("money", mark.version)).toBe("changed");
+    expect(stored()).toBe(newer.raw);
+    expect(deleteSeen("money", newer.mark.version)).toBe("deleted");
     expect(stored()).toBeNull();
-    expect(deleteSeen("money", newer)).toBe("deleted");
+    expect(deleteSeen("money", newer.mark.version)).toBe("deleted");
   });
   it("goes at sign-out, and can't be written while signed out", async () => {
     keep();
     beginSignOut();
-    expect(openRecord(slot, "2027-01-11").state).toBe("unavailable");
+    expect(openRecord(slot).state).toBe("unavailable");
     await signOut();
     expect(stored()).toBeNull();
-    expect(keepRecord(slot, record, null, false, "2027-01-11")).toEqual({ state: "failed" });
+    expect(keepRecord(slot, [plan(record)], null)).toEqual({ state: "failed" });
     expect(stored()).toBeNull();
   });
   it("goes when another adult signs in", async () => {
     keep();
     await signIn("b");
     expect(stored()).toBeNull();
-    expect(openRecord(slot, "2027-01-11")).toEqual({ state: "none" });
+    expect(openRecord(slot)).toEqual({ state: "none" });
+  });
+  it("goes at sign-out in a browser that can't take turns too", async () => {
+    keep();
+    vi.stubGlobal("navigator", {});
+    await signIn("b");
+    expect(stored()).toBeNull();
   });
   it("stays for the same adult whose session only ended, but can't be opened until they sign in", async () => {
     keep();
     expect(await openBrowser(async () => null, attach)).toBe("expired");
-    expect(openRecord(slot, "2027-01-11").state).toBe("unavailable");
+    expect(openRecord(slot).state).toBe("unavailable");
     await signIn("a");
-    expect(openRecord(slot, "2027-01-11").state).toBe("kept");
+    expect(openRecord(slot).state).toBe("kept");
   });
   it("goes 12 months after the last change", () => {
     keep();
-    sweepRecords("2028-01-10");
+    sweep("2028-01-10");
     expect(stored()).not.toBeNull();
-    sweepRecords("2028-01-11");
+    sweep("2028-01-11");
     expect(stored()).toBeNull();
   });
   it("goes 30 days after the last step, counted from the day it was finished", () => {
@@ -137,24 +205,30 @@ describe("deleting it", () => {
     expect(keep({ ...record, nation: "ni" }, "2027-03-10", true).endsOn).toBe("2027-03-31");
     expect(keep({ ...record, checkIns: [] }, "2027-03-11").endsOn).toBe("2028-03-11");
     keep(record, "2027-03-12", true);
-    expect(openRecord(slot, "2027-04-11")).toEqual({ state: "none" });
+    expect(on("2027-04-11")).toEqual({ state: "none" });
     expect(stored()).toBeNull();
   });
-  it("isn't put off by a clock that was once wrong", () => {
-    keep(record, "2031-01-01");
-    expect(openRecord(slot, "2027-01-11")).toMatchObject({ state: "kept", endsOn: "2028-01-11" });
-    // The wrong clock may be today's instead, so the record's own dates are left as they were.
-    expect(JSON.parse(stored()!).changedOn).toBe("2031-01-01");
-    expect(openRecord(slot, "2031-01-02")).toMatchObject({ state: "kept", endsOn: "2032-01-01" });
-    sweepRecords("2028-01-10");
-    expect(stored()).not.toBeNull();
-    sweepRecords("2028-01-11");
-    expect(stored()).toBeNull();
-    keep();
-    // A clock that is briefly slow must not bring the deletion forward either.
-    const { raw } = keep({ ...record, nation: "ni" }, "2027-03-01", true);
-    expect(openRecord(slot, "2027-01-20")).toMatchObject({ endsOn: "2027-03-31" });
+  it("never goes for its age on this device's word (roll-31 Q03 J01-8)", () => {
+    const { raw } = keep(record, "2027-01-11", true);
+    sweep(null);
+    expect(openRecord(slot)).toMatchObject({ state: "kept", endsOn: "2027-02-10" });
+    // The clock is moved on by two years after the server was asked.
+    serverSays("2027-01-12");
+    const real = Date.now;
+    vi.spyOn(Date, "now").mockImplementation(() => real() + 2 * 365 * 86_400_000);
+    sweepRecords();
+    vi.restoreAllMocks();
     expect(stored()).toBe(raw);
+  });
+  it("waits for the server's day when it was kept without one, and counts from that", () => {
+    serverSays(null);
+    expect(keepRecord(slot, [plan(record, true)], null)).toMatchObject({ state: "kept", endsOn: null });
+    expect(kept()).toMatchObject({ changedOn: null, finishedOn: null });
+    const { version } = kept();
+    expect(on("2027-03-01")).toMatchObject({ endsOn: "2027-03-31", mark: { version } });
+    // A day far in the future can only be a mistake, and never keeps it longer.
+    window.localStorage.setItem(incidentKey("money"), JSON.stringify({ ...kept(), changedOn: "2031-01-01", finishedOn: null, plans: [plan(record)] }));
+    expect(on("2027-03-02")).toMatchObject({ endsOn: "2028-03-02" });
   });
   it("is swept when any signed-in part of the site opens, and by Household's clear everything", () => {
     const read = (path: string) => readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
@@ -162,8 +236,7 @@ describe("deleting it", () => {
     // Loading it only when a record exists would show the server that one does.
     expect(gate).not.toMatch(/INCIDENT_KEYS|member:incident/);
     expect(gate).toContain("void dropOldRecord();");
-    // Signed out, only this device's clock could say what day it is, and a wrong one would delete a good record.
-    expect(gate).toContain("if (serverTimeKnown()) exclusive(() => sweepRecords(), () => undefined)");
+    expect(gate).toContain("exclusive(() => sweepRecords(), () => undefined)");
     // It waits for the account check, which brings the server's date.
     expect(gate).toMatch(/trustServerTime\(account\?\.now, asked\);[\s\S]*\}\)\.finally\(\(\) => \{ if \(!gone\) void dropOldRecord\(\); \}\);/);
     // Clear everything tries the records whatever happened to course progress, and when the check can't read them
@@ -190,136 +263,151 @@ describe("one record for each problem", () => {
     keep();
     expect(keptProblems()).toEqual(["money"]);
     const child = { ...emptyBullying, startedOn: "2027-01-12", crime: "no" as const };
-    expect(keepRecord(bullying, child, null, false, "2027-01-12").state).toBe("kept");
-    expect(openRecord(bullying, "2027-01-12")).toMatchObject({ record: child });
-    expect(openRecord(slot, "2027-01-12")).toMatchObject({ record });
-    expect(openRecord(account, "2027-01-12")).toEqual({ state: "none" });
+    keepIn(bullying, [plan(child)]);
+    expect(openRecord(bullying)).toMatchObject({ plans: [{ record: child }] });
+    expect(openRecord(slot)).toMatchObject({ plans: [{ record }] });
+    expect(openRecord(account)).toEqual({ state: "none" });
     expect(deleteRecords(["money"])).toBe(true);
     expect(keptProblems()).toEqual(["bullying"]);
   });
   it("tells the dashboard only that something is open, and the soonest day", () => {
     expect(openProblem("2027-01-12")).toBeNull();
-    keepRecord(account, { ...emptyAccount, startedOn: "2027-01-11", money: "no", email: "done", access: "in", lock: ["password", "signout"],
-      others: ["details", "same", "twostep", "devices"], warned: true, noReport: true }, null, false, "2027-01-11");
+    keepIn(account, [plan({ ...emptyAccount, startedOn: "2027-01-11", money: "no", email: "done", access: "in", lock: ["password", "signout"],
+      others: ["details", "same", "twostep", "devices"], warned: true, noReport: true })]);
     expect(openProblem("2027-01-12")).toEqual({ on: "2027-01-18" });
     expect(openProblem("2027-01-19")).toEqual({ on: null });
-    keepRecord(bullying, emptyBullying, null, false, "2027-01-12");
+    keepIn(bullying, [plan(emptyBullying)]);
     expect(openProblem("2027-01-12")).toEqual({ on: null });
   });
   it("sweeps each on its own date, and clears them all at sign-out or from Household", async () => {
     const keepAll = () => {
       keep(record, "2027-01-11");
-      keepRecord(bullying, emptyBullying, null, false, "2027-02-11");
-      keepRecord(account, emptyAccount, null, false, "2027-03-11");
+      keepIn(bullying, [plan(emptyBullying)], "2027-02-11");
+      keepIn(account, [plan(emptyAccount)], "2027-03-11");
     };
     keepAll();
-    sweepRecords("2028-01-11");
+    sweep("2028-01-11");
     expect(keptProblems()).toEqual(["account", "bullying"]);
+    expect(deleteRecords()).toBe(true);
     keepAll();
     expect(deleteRecords()).toBe(true);
     expect(keptProblems()).toEqual([]);
     keepAll();
     await signOut();
-    for (const problem of PROBLEMS) expect(window.localStorage.getItem(incidentKey(problem))).toBeNull();
+    for (const problem of PROBLEMS) expect(stored(problem)).toBeNull();
+  });
+});
+
+describe("a plan each", () => {
+  const theirs: PathRecord = { ...record, contacts: { bank: { on: "2027-01-12", ref: "CD 456" } } };
+  it("keeps two children apart, and finishes only once both are (roll-31 Q03 J01-2)", () => {
+    keepIn(slot, [plan(record, true), plan(theirs, false, SECOND)]);
+    expect(openRecord(slot)).toMatchObject({ plans: [{ id: FIRST, record }, { id: SECOND, record: theirs }], endsOn: "2028-01-11" });
+    expect(keepIn(slot, [plan(record, true), plan(theirs, true, SECOND)], "2027-02-01").endsOn).toBe("2027-03-03");
+  });
+  it("gives a finished plan its own 30 days when it joins a finished record", () => {
+    keepIn(slot, [plan(record, true)], "2027-01-01");
+    expect(keepIn(slot, [plan(record, true), plan(theirs, true, SECOND)], "2027-01-29").endsOn).toBe("2027-02-28");
+  });
+  it("tells the dashboard about the soonest step in anyone's plan that is still open", () => {
+    const over: PathRecord = { ...record, who: "me", contacts: { ...record.contacts, report: record.contacts.bank }, outcome: "refunded", secure: ["password", "code", "card", "device"], keep: ["messages", "numbers", "payment"], checkIns: ["today", "week", "month"] };
+    keep(over, "2027-01-11", true);
+    expect(openProblem("2027-01-12")).toBeNull();
+    keepIn(slot, [plan(over, true), plan(record, false, SECOND)]);
+    expect(openProblem("2027-01-12")).toEqual({ on: null });
+  });
+  it("keeps the corrected copy of every plan, and refuses two with one id (roll-31 Q03 J01-11)", () => {
+    keepIn(slot, [plan(record), plan(theirs, false, SECOND)]);
+    const all = kept();
+    all.plans[1].record = { ...theirs, contacts: {}, noBank: true };
+    window.localStorage.setItem(incidentKey("money"), JSON.stringify(all));
+    // A bank transfer always has a bank to call.
+    expect(openRecord(slot)).toMatchObject({ plans: [{}, { record: { noBank: false } }] });
+    window.localStorage.setItem(incidentKey("money"), JSON.stringify({ ...all, plans: [all.plans[0], all.plans[0]] }));
+    expect(openRecord(slot)).toEqual({ state: "unreadable" });
   });
 });
 
 describe("a damaged or altered record", () => {
-  const good = { version: 1, changedOn: "2027-01-11", finishedOn: null, record };
+  const good = { format: 1, owner: "a", made: FIRST, version: SECOND, changedOn: "2027-01-11", finishedOn: null, plans: [plan(record)] };
+  const having = (more: object) => ({ ...good, plans: [plan({ ...record, ...more })] });
   it.each<[string, unknown]>([
-    ["another version", { ...good, version: 2 }],
-    ["an extra field", { ...good, record: { ...record, name: "Sam" } }],
-    ["an unknown choice", { ...good, record: { ...record, payment: "cheque" } }],
-    ["a card number", { ...good, record: { ...record, contacts: { bank: { on: "2027-01-11", ref: "4111 1111 1111 1111" } } } }],
-    ["a message as a reference", { ...good, record: { ...record, contacts: { bank: { on: "2027-01-11", ref: "he said: <b>pay</b>" } } } }],
-    ["a repeated tick", { ...good, record: { ...record, secure: ["code", "code"] } }],
-    ["far too long", `${JSON.stringify(good)}${" ".repeat(17_000)}`],
+    ["a newer release's", { ...good, format: 2 }],
+    ["an extra field", having({ name: "Sam" })],
+    ["an extra field beside a plan", { ...good, plans: [{ ...plan(record), name: "Sam" }] }],
+    ["an unknown choice", having({ payment: "cheque" })],
+    ["a card number", having({ contacts: { bank: { on: "2027-01-11", ref: "4111 1111 1111 1111" } } })],
+    ["a message as a reference", having({ contacts: { bank: { on: "2027-01-11", ref: "he said: <b>pay</b>" } } })],
+    ["a repeated tick", having({ secure: ["code", "code"] })],
+    ["no plans", { ...good, plans: [] }],
+    ["far too long", `${JSON.stringify(good)}${" ".repeat(130_000)}`],
   ])("isn't opened, overwritten or quietly deleted: %s", (_, value) => {
     const raw = typeof value === "string" ? value : JSON.stringify(value);
     window.localStorage.setItem(incidentKey("money"), raw);
-    expect(openRecord(slot, "2027-01-11")).toEqual({ state: "unreadable", raw });
-    expect(keepRecord(slot, record, null, false, "2027-01-11")).toEqual({ state: "conflict" });
+    expect(openRecord(slot)).toEqual({ state: "unreadable" });
+    expect(keepRecord(slot, [plan(record)], null)).toEqual({ state: "conflict" });
     expect(stored()).toBe(raw);
-    expect(deleteRecords()).toBe(true);
+    expect(deleteSeen("money", storedVersion("money"))).toBe("deleted");
+    expect(stored()).toBeNull();
   });
   it.each<[string, string]>([
     ["not JSON", "{AB 123"], ["no date", JSON.stringify({ ...good, changedOn: "soon" })], ["not a record", "7"],
-    ["a damaged finish date", JSON.stringify({ ...good, finishedOn: 5 })],
+    ["a damaged finish date", JSON.stringify({ ...good, finishedOn: 5 })], ["nobody's", JSON.stringify({ ...good, owner: undefined })],
   ])("empties one that nothing can open or date, says so, and lets it go after 30 days: %s", (_, raw) => {
     window.localStorage.setItem(incidentKey("money"), raw);
-    expect(openRecord(slot, "2027-01-11")).toMatchObject({ state: "unreadable" });
+    expect(openRecord(slot)).toMatchObject({ state: "unreadable" });
     expect(stored()).not.toMatch(/AB 123|scotland/);
     // The notice that something was lost isn't a record to carry on with.
     expect(keptProblems()).toEqual([]);
-    sweepRecords("2027-02-09");
+    sweep("2027-02-09");
     expect(stored()).not.toBeNull();
-    sweepRecords("2027-02-10");
+    sweep("2027-02-10");
     expect(stored()).toBeNull();
   });
-  it("goes on time in every slot, even if it's another version or far too long", () => {
-    for (const key of INCIDENT_KEYS) window.localStorage.setItem(key, JSON.stringify({ ...good, version: 9, more: "x".repeat(9_000) }));
-    sweepRecords("2028-01-10");
+  it("goes on time in every slot, even if a newer release wrote it or it is far too long", () => {
+    for (const key of INCIDENT_KEYS) window.localStorage.setItem(key, JSON.stringify({ ...good, format: 9, more: "x".repeat(9_000) }));
+    sweep("2028-01-10");
     expect(INCIDENT_KEYS.every((key) => window.localStorage.getItem(key))).toBe(true);
-    sweepRecords("2028-01-11");
+    sweep("2028-01-11");
     expect(INCIDENT_KEYS.some((key) => window.localStorage.getItem(key))).toBe(false);
-  });
-  it("still goes on time, because the clean-up reads only its dates", () => {
-    window.localStorage.setItem(incidentKey("money"), JSON.stringify({ ...good, record: { ...record, payment: "cheque" } }));
-    sweepRecords("2028-01-10");
-    expect(stored()).not.toBeNull();
-    sweepRecords("2028-01-11");
-    expect(stored()).toBeNull();
   });
   it("reads every record the page can make", () => {
     expect(parseAccount(emptyAccount)).toEqual(emptyAccount);
     expect(parseBullying(emptyBullying)).toEqual(emptyBullying);
+    expect(parsePicture(emptyPicture)).toEqual(emptyPicture);
     expect(parseRecord(emptyRecord)).toEqual(emptyRecord);
     expect(parseRecord(record)).toEqual(record);
   });
 });
 
-it("tells the dashboard about the soonest step in anyone's plan", () => {
-  const over: PathRecord = { ...record, who: "me", contacts: { ...record.contacts, report: record.contacts.bank }, outcome: "refunded", secure: ["password", "code", "card", "device"], keep: ["messages", "numbers", "payment"], checkIns: ["today", "week", "month"] };
-  keep(over, "2027-01-11", true);
-  expect(openProblem("2027-01-12")).toBeNull();
-  keep({ ...over, before: [record] }, "2027-01-11", false);
-  expect(openProblem("2027-01-12")).toEqual({ on: null });
-});
-
 describe("a picture of a child", () => {
   const picture = { problem: "picture", parse: parsePicture, keepable: keepablePicture } as const;
-  const answered = { ...emptyPicture, startedOn: "2027-01-11", kind: "sexual" as const, pressure: "yes" as const, advice: "yes" as const, contacts: { police: { on: "2027-01-11", ref: "P 1" } }, covered: "yes" as const };
+  const asked: PictureRecord = { ...emptyPicture, startedOn: "2027-01-11", kind: "sexual", pressure: "yes", advice: "yes", contacts: { police: { on: "2027-01-11", ref: "P 1" } }, covered: "yes" };
   it("never stores what it shows or whether there were threats, and asks again", () => {
-    keepRecord(picture, answered, null, false, "2027-01-11");
-    expect(window.localStorage.getItem(incidentKey("picture"))).not.toMatch(/sexual|"(pressure|advice|kind)":"/);
-    const found = openRecord(picture, "2027-01-12");
-    expect(found).toMatchObject({ state: "kept", record: { kind: null, pressure: null, advice: null, contacts: answered.contacts } });
+    keepIn(picture, [plan(asked)]);
+    expect(stored("picture")).not.toMatch(/sexual|"(pressure|advice|kind)":"/);
+    const found = openRecord(picture);
+    expect(found).toMatchObject({ state: "kept", plans: [{ record: { kind: null, pressure: null, advice: null, contacts: asked.contacts } }] });
     // Answering again never loses the call already made, or decides for the adult whether it covers this.
-    if (found.state === "kept") expect(changedPicture(found.record, { pressure: "yes" })).toMatchObject({ contacts: answered.contacts, covered: null, earlierPolice: [] });
+    if (found.state === "kept") expect(changedPicture(found.plans[0].record, { pressure: "yes" })).toMatchObject({ contacts: asked.contacts, covered: null, earlierPolice: [] });
   });
-  it("follows whether it's finished, even though the answers that decide it aren't kept", () => {
-    const raw = () => window.localStorage.getItem(incidentKey("picture"));
-    const dates = () => JSON.parse(raw()!).finishedOn;
-    const write = (finished: boolean | null, day: string) => keepRecord(picture, answered, raw(), finished, day);
-    write(false, "2027-01-11");
-    // Finished by an answer that isn't stored: due in 30 days, not 12 months.
-    expect(write(true, "2027-02-11")).toMatchObject({ endsOn: "2027-03-13" });
-    // Opening it again, before the questions are answered, changes nothing.
-    const before = raw();
-    write(null, "2027-02-12");
-    expect(raw()).toBe(before);
-    // A change opens it again, even while the page is still asking.
-    keepRecord(picture, { ...answered, school: "no" }, before, null, "2027-02-12");
-    expect(dates()).toBeNull();
-    window.localStorage.setItem(incidentKey("picture"), before!);
-    // So does a new threat.
-    write(false, "2027-02-13");
-    expect(dates()).toBeNull();
-    expect(openProblem("2027-02-13")).not.toBeNull();
-  });
-  it("doesn't tell the dashboard that a finished one is open", () => {
-    keepRecord(picture, answered, null, true, "2027-01-11");
-    expect(openProblem("2027-01-12")).toBeNull();
+  it("opens again when a new threat is reported, though the answer itself is never stored (roll-31 Q03 J01-10)", () => {
+    const over: PictureRecord = { ...emptyPicture, startedOn: "2027-01-11", talk: ["listened", "told"], contacts: { removal: { on: "2027-01-11", ref: "" } }, down: "yes", school: "no", checkIns: ["today", "week", "month"] };
+    const answer = (book: Book<PictureRecord>, next: Partial<PictureRecord>) => answered(picturePlan, book, next, "2027-02-11");
+    const all = answer(newBook(over), { kind: "other", pressure: "no" });
+    expect(all.plans[0].done).toBe(true);
+    const { mark } = keepIn(picture, [...all.plans], "2027-02-11");
+    expect(openProblem("2027-02-12")).toBeNull();
+    const again = openRecord(picture);
+    if (again.state !== "kept") throw new Error(again.state);
+    // Opening it changes nothing, though the questions are asked again.
+    expect(keepRecord(picture, again.plans, mark.version)).toMatchObject({ mark, endsOn: "2027-03-13" });
+    const worse = answer({ plans: again.plans, current: again.plans[0].id }, { pressure: "yes" });
+    expect(JSON.stringify(keepablePicture(worse.plans[0].record))).toBe(JSON.stringify(again.plans[0].record));
+    expect(keepRecord(picture, worse.plans, mark.version)).toMatchObject({ state: "kept", endsOn: "2028-02-11" });
+    expect(kept("picture")).toMatchObject({ finishedOn: null });
+    expect(stored("picture")).not.toContain('"pressure":"yes"');
+    expect(openProblem("2027-02-12")).not.toBeNull();
   });
 });
 
@@ -345,9 +433,10 @@ describe("taking turns", () => {
     const told = vi.fn();
     window.dispatchEvent = told;
     keep();
+    told.mockClear();
     vi.stubGlobal("navigator", {});
     expect(() => exclusive(() => { window.localStorage.removeItem(incidentKey("money")); throw new Error("stuck"); }, () => undefined)).toThrow("stuck");
-    expect(told).toHaveBeenCalled();
+    expect(told).toHaveBeenCalledWith(expect.objectContaining({ type: SWEPT }));
   });
 });
 
