@@ -1,6 +1,9 @@
 {
   "$comment": "Privacy guard approved list (scripts/gate/privacy-guard.mjs). Every network call, browser storage key, cookie and analytics event the app code makes must be listed with a reason. Adding or changing an entry is Tier 2 (security and privacy): a second model reviews it before merge. Entries present on 6 Dec 2026 were recorded as the starting list in the gate PR.",
   "network": {
+    "supabase <supabaseUrl()> (server) in lib/db.ts": "Server only: our own Supabase project. The address comes only from SUPABASE_URL (lib/supabase-url.ts), and redirects are never followed.",
+    "<dynamic url.href> in lib/files/output.ts": "Store apps' save button: re-reads the page's own data: or blob: file, or a path on our own site, and refuses any other address before the call.",
+    "<dynamic ...args> in lib/notices/request-budget.ts": "Server only: passes the notice run's own calls to Stripe and the email provider through unchanged, and counts them.",
     "<dynamic new URL(\"/auth/v1/logout?scope=local\", url)> in lib/auth/renewal.ts": "Server only: the same Supabase sign-in service, to end a sign-in whose 30 days are over.",
     "<dynamic target> in lib/auth/renewal.ts": "Server only: our own Supabase sign-in service (SUPABASE_URL, https), to renew a kept sign-in. Sends the renewal token and nothing else.",
     "${…}/local-billing/pay": "Local test billing stub (scripts/local-stack); never a live payment.",
@@ -39,7 +42,6 @@
     "https://nudity.testcategory.com/static/gateway-logo.svg": "Browser set-up check server reference: as the malware test image, for Cloudflare's adult-content test image. The browser's own loads are the https://nudity.testcategory.com entry.",
     "https://plausible.io": "Plausible script; loads only when NEXT_PUBLIC_PLAUSIBLE_DOMAIN is set and /api/events is launched. No cookies.",
     "https://upload.wikimedia.org": "Browser set-up check image loader: a neutral other-site control image (Wikimedia Commons Example.svg), loaded only after the adult presses Start, so a blocker for all other-site images reads as Couldn't verify. To move to a KeepWise domain (check.keepwise.online) once Ben deploys it.",
-    "supabase <process.env.SUPABASE_URL> (server)": "Supabase auth and database clients, server side only, pointed at our own project URL from the environment.",
     "supabase <url> (server) in lib/auth/session.ts": "createAuthClient: url comes only from authConfig(), i.e. process.env.SUPABASE_URL checked to be https (or localhost outside production)."
   },
   "cookie": {
@@ -55,6 +57,9 @@
     "kw_plan_kept": "Safari storage notes (lib/household/plan-kept-cookie.ts): set by our server, HttpOnly, SameSite=Lax, up to 365 days. A one-way SHA-256 digest of the adult's account id meaning only \"this browser held a saved plan for this adult\", so the page can say when Safari has deleted it. No plan data. Set only once the \"storage\" group (including its /privacy line) is approved; cleared by sign-out and by Clear everything."
   },
   "localStorage": {
+    "<dynamic key> in components/MemberHousehold.tsx (could be: keepwise:course:v1, keepwise:sync-here:v1)": "Reads only: the course progress and Something's happened records, to say what Clear everything will delete and to stop if they changed since the adult was asked.",
+    "<dynamic incidentKey(problem)> in features/something-happened/browser.ts (could be: keepwise:incident-swept, keepwise:incidents)": "Reads one of those same records.",
+    "<dynamic key> in features/something-happened/browser.ts (could be: keepwise:incident-swept, keepwise:incidents)": "Something's happened (features/something-happened/browser.ts): one record for each of six problems, kept in this browser only, for the signed-in adult, and only after they press the button to keep it. Holds the account reference, two random marks, two days and the plan's own answers. Never sent. Removed 30 days after it's finished, after 12 months unchanged, when another adult signs in, or by Clear everything.",
     "keepwise:member-owner:v1": "One account digest or a pending-clear marker. Used to block reads across account changes and warn other tabs. Removed after sign-out clearing.",
     "<dynamic PENDING_KEY + press> in lib/household/browser-privacy.ts (could be: first-phone:choices:v1, keepwise:backup-at:v1, keepwise:course:v1, keepwise:first-phone:v1, keepwise:leaving:v1, keepwise:member-offline:v1, keepwise:member-owner:v1)": "keepwise:sign-out-pending:v1:<press>. One record for each press of sign out, sign out everywhere, clear saved choices or delete my account, so other tabs hide until the server answers. The name ends with the press's own random value. It holds that value, which of them was pressed, a one-way digest of the account id and when the record lapses (30 seconds). Removed once that press is answered or has lapsed. It never clears a plan by itself.",
     "keepwise:member-offline:v1": "Store app only (A4): the same account digest, the end of the offline window the server measured (an hour at most, or 7 days with the \"Keep me signed in\" tick), the time it was checked and the latest time the app has seen, so the household plan reopens offline for the same member after the device lock, and never on a wound-back clock. No download key, email or account id. Written only for a member; removed at sign-out, when \"Sign out everywhere\" is pressed, at clearing, or any check that says signed out, expired or no membership.",
@@ -73,7 +78,11 @@
     "keepwise:backup-at:v1": "Safari storage notes (lib/household/storage-keep.ts): the day this adult last downloaded a backup in this browser, with the browser owner digest so another adult never sees it. Stays in the browser; removed when saved choices are cleared for another adult. Written only once the \"storage\" wording group is approved.",
     "keepwise:plan-here:v1": "Safari storage notes (lib/household/storage-keep.ts): the value \"1\", set beside a saved plan so a Safari wipe (which removes it) can be told apart from a deliberate clear (which leaves it). Holds no plan data. Written only once the \"storage\" wording group is approved."
   },
+  "webStorage": {
+    "<dynamic key> in lib/household/browser-privacy.ts (could be: first-phone:choices:v1, keepwise:backup-at:v1, keepwise:course:v1, keepwise:first-phone:v1, keepwise:leaving:v1, keepwise:member-offline:v1, keepwise:member-owner:v1)": "Reads a pending sign-out or account deletion of this browser or tab: the account reference and when it lapses. No other data."
+  },
   "sessionStorage": {
+    "keepwise:fetched-again:v1": "The time this tab last fetched a page again because it was made for another adult, so it doesn't loop. No personal data. Gone when the tab closes.",
     "keepwise:leaving:v1": "The account reference, for this tab only, from pressing sign out, \"Sign out everywhere\" or clear saved choices, or confirming account deletion, with which of them it was, that press's random value and when it lapses, until the next page has checked the answer (lib/household/browser-privacy.ts), so the right adult's choices are cleared. Described in the privacy notice under Cookies.",
     "academy-preview:lesson:v1": "Lesson bookmark for the current tab only.",
     "bsid": "Random per-tab id so a visit is counted once; no personal data."

@@ -31,6 +31,7 @@ export const UNSEEN = [
   { file: /^features\/library-search\/index-source\.ts$/, declared: /^(EVERYDAY|TWO_HOMES)$/ }, // Words search matches.
   { file: /^features\/library-search\/search\.ts$/, property: /^words$/ },
   { file: /^lib\/changes\/check\.ts$/, declared: /^entryProblems$/ }, // Read by tests. The page only counts them.
+  { file: /^lib\/privacy-verification\.ts$/, declared: /^runSentence$/ }, // What our own record of the provider checks must say.
   { file: /^content\/changes\/log\.json$/, property: /^(hold|reviewedBy)$/ },
 ];
 const unseenName = (file, kind, name) => UNSEEN.some((u) => u.file.test(file) && u[kind]?.test(name));

@@ -133,7 +133,7 @@ async function toBase64(blob: Blob): Promise<string> {
  */
 export type SaveOrigin = { page: string; ticket?: Promise<string | undefined> };
 export function saveOrigin(): SaveOrigin {
-  const page = typeof window === "undefined" ? "" : window.location.href;
+  const page = typeof window === "undefined" ? "" : window.location?.href ?? "";
   if (!inStoreApp()) return { page };
   const native = bridge();
   if (typeof native?.fileTicket !== "function") return { page, ticket: Promise.resolve(undefined) };

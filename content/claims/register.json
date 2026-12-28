@@ -154903,6 +154903,90 @@
       "owner": "Team 6 Free tools",
       "status": "pending-ben",
       "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-1227-038",
+      "wording": "Whether loot boxes lead to gambling problems or attract people who already have them.",
+      "sources": [
+        "content/evidence/limit-in-game-spending.json"
+      ],
+      "surfaces": [
+        "/trust/evidence/limit-in-game-spending"
+      ],
+      "kind": "sources",
+      "evidence": "Zendle, Meyer and Over (2019), Royal Society Open Science, https://pmc.ncbi.nlm.nih.gov/articles/PMC6599795: the authors say the study is correlational, so it can't show which comes first. Listed on the page under what isn't known.",
+      "scope": "An open question on the evidence page, not a finding.",
+      "owner": "KW-JOINED",
+      "status": "pending-ben",
+      "withdrawWhen": "Research shows which comes first."
+    },
+    {
+      "id": "CLM-1227-039",
+      "wording": "OpenAI may also tell you in a few serious situations, such as signs of serious self-harm.",
+      "lines": [
+        "It says this isn't live monitoring and may not catch everything, so don't rely on it to know how your teen is."
+      ],
+      "sources": [
+        "content/guides/ai-chatbots.mdx"
+      ],
+      "surfaces": [
+        "/guides/ai-chatbots"
+      ],
+      "kind": "sources",
+      "evidence": "OpenAI's help page on parental controls, https://help.openai.com/en/articles/12315553, read 28 Dec 2026: parents are told after trained reviewers find a serious self-harm concern, and in some other serious cases. It says these notices are not real-time monitoring and may not identify every concern. They are still rolling out. Names self-harm, so Ben reads it after the outside check.",
+      "scope": "Linked teen accounts in ChatGPT.",
+      "owner": "KW-JOINED",
+      "status": "pending-ben",
+      "withdrawWhen": "OpenAI changes when it tells parents, or the page moves."
+    },
+    {
+      "id": "CLM-1227-040",
+      "wording": "Find the steps under “Mission” on this page.",
+      "sources": [
+        "lib/academy/steps.ts"
+      ],
+      "surfaces": [
+        "/library/academy/[track]/[activity]"
+      ],
+      "kind": "boundary",
+      "evidence": "The closing line of every lesson's practice round (lib/academy/steps.ts). Each lesson's full mission line is held in its own row. Every lesson page has a part headed Mission.",
+      "scope": "Academy lessons.",
+      "owner": "KW-JOINED",
+      "status": "pending-ben",
+      "withdrawWhen": "A lesson's page no longer has a part headed Mission."
+    },
+    {
+      "id": "CLM-1227-041",
+      "wording": "Kit’s school, and Kit’s door number",
+      "sources": [
+        "lib/academy/tracks-8-10.ts"
+      ],
+      "surfaces": [
+        "/library/academy/8-10/what-a-picture-shows"
+      ],
+      "kind": "boundary",
+      "evidence": "The right answer in the made-up photo story held in CLM-9102: the photo shows a school badge and the number on the door.",
+      "scope": "One answer in a made-up story for ages 8 to 10.",
+      "owner": "KW-JOINED",
+      "status": "pending-ben",
+      "withdrawWhen": "The story changes."
+    },
+    {
+      "id": "CLM-1227-042",
+      "wording": "Use Screen Time to manage your child’s iPhone or iPad",
+      "sources": [
+        "lib/member/sources.ts"
+      ],
+      "surfaces": [
+        "/library/courses/their-first-tablet",
+        "/library/courses/their-first-phone"
+      ],
+      "kind": "boundary",
+      "evidence": "Title of Apple's page at https://support.apple.com/en-gb/108806, dated 28 October 2026 in lib/member/sources.ts.",
+      "scope": "Source link under a member course. It names the page and claims nothing more.",
+      "owner": "KW-JOINED",
+      "status": "pending-ben",
+      "withdrawWhen": "The page changes its title, moves or is withdrawn."
     }
   ]
 }
