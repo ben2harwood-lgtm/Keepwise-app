@@ -38,7 +38,7 @@ export interface ChangeEntry {
 }
 
 /** What the browser gets. The same for every member, so it says nothing about a household. */
-export type FamilyChange = Pick<ChangeEntry, "id" | "kind" | "state" | "date" | "title" | "changed" | "means" | "todo" | "link" | "affects" | "sources"> & {
+export type FamilyChange = Pick<ChangeEntry, "id" | "kind" | "state" | "date" | "title" | "changed" | "means" | "todo" | "link" | "affects" | "sources" | "reviewBy"> & {
   /** One of its official pages has changed since we checked. */
   rechecking: boolean;
 };

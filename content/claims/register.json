@@ -49583,13 +49583,13 @@
       "id": "CLM-450-001",
       "wording": "What’s changed for your family",
       "lines": [
-        "We match these changes to your household map in this browser. Nothing about your family is sent to us to do it.",
+        "We match these changes to your household map in this browser. Nothing about your family is sent to us to do it. Anyone using this browser while you’re signed in can see which updates match your family and what you’ve marked.",
         "None of the changes below match the ages, apps and devices on your map.",
         "There are no current changes to show.",
         "Add your family’s ages, apps and devices to see which changes matter to you.",
         "Open your household",
         "We can’t match these to your household just now, so this is the full list.",
-        "Checking your household map…",
+        "Checking access to your household…",
         "Changes that don’t match your map",
         "Why you’re seeing this",
         "What changed",
@@ -49598,10 +49598,11 @@
         "What to do",
         "Official pages we checked",
         "checked",
-        "One of the official pages has changed since we checked it. We’re looking at this again.",
+        "One of the official pages has changed since we checked it. We’re checking this advice again. Please wait before you follow it, and use the official pages below meanwhile.",
         "Done",
         "Not for us",
-        "See all",
+        "1 update to check",
+        "updates to check",
         "How we keep guides current",
         "Changed on",
         "Announced on",
@@ -49623,6 +49624,7 @@
       "scope": "Every fixed line on the family updates screens. The privacy line is sensitive wording. Changing any line closes the screens until Ben approves again.",
       "owner": "KW-CHANGES/screen",
       "status": "pending-ben",
+      "reader": "Ben",
       "withdrawWhen": "Matching ever happens on a server, or a line changes."
     },
     {
@@ -49632,8 +49634,8 @@
         "Law",
         "Planned for 26 May 2027",
         "The government wants to raise the minimum age for social media accounts to 16. It sent the rules to Parliament on 8 December 2026. When we checked on 22 December 2026, Parliament hadn’t approved them. The government expects them to cover YouTube, Instagram, TikTok, Snapchat, Facebook, X, Reddit, Discord, Twitch, Pinterest and Threads. Services that are mainly for messaging or gaming are exempt.",
-        "If the rules are approved, the services they cover will have to use age checks to stop children under 16 from using an account, including one they already have. A service could delete the account, pause it until your child is 16 or limit what it does. We don’t know yet what each one will do. The government says children and parents won’t be penalised. By 7 May 2027, Ofcom plans to list the large services covered. Smaller ones can be covered too.",
-        "You don’t need to change anything today. Talk about which accounts matter to your child, and help them save any photos and messages they’d want to keep.",
+        "This may apply if your child is still under 16. If the rules are approved, the services they cover will have to use age checks to stop children under 16 from using an account, including one they already have. A service could delete the account, pause it until your child is 16 or limit what it does. We don’t know yet what each one will do. The government says children and parents won’t be penalised. By 7 May 2027, Ofcom plans to list the large services covered. Smaller ones can be covered too.",
+        "You don’t need to change anything today. Talk about which accounts matter to your child and which photos, messages and contacts they’d miss if an account closed.",
         "Shown first to homes with a child aged 10 or under or 11 to 12 or 13 to 14 or 15 to 16",
         "GOV.UK: government raises social media age to 16",
         "https://www.gov.uk/government/news/childhood-first-government-raises-social-media-age-to-16-from-may-2027",
@@ -49658,6 +49660,7 @@
       "scope": "Family update CHG-001, shown to signed-in members until 2027-01-31, then hidden unless it has been checked again. Legal wording. Held: Launch rule 4 (docs/launch/LAUNCH_RULES.md) and FIN-C19 say not to mention these rules. Only Ben can lift that.",
       "owner": "KW-CHANGES/CHG-001",
       "status": "pending-ben",
+      "reader": "Ben",
       "withdrawWhen": "An official page changes, or the entry passes its review day."
     },
     {
@@ -49667,13 +49670,15 @@
         "App",
         "Announced on 9 November 2026",
         "Meta says it now uses AI around the world to find people it thinks are teenagers, even if they gave an adult’s date of birth. It puts them in a Teen Account, which has stricter settings.",
-        "If your child’s account has the wrong date of birth, its settings could change. Meta’s announcement doesn’t mention the UK by name. An estimate can also miss someone, so it’s still worth checking yourself.",
-        "Check the date of birth on the account together, then check the Teen Account settings.",
+        "If your child’s account has the wrong date of birth, its settings could change. Meta says Instagram already does this in the UK. An estimate can also miss someone, so it’s still worth checking yourself.",
+        "Instagram requires users to be at least 13. If your child is younger, help them stop using their own account. For teenagers, check their birthday and Teen Account settings together.",
         "Open the Instagram guide",
         "/guides/instagram-teen-accounts",
         "Shown first to homes with a child who uses Instagram",
         "Meta: expanding Teen Account protections to teens around the world",
-        "https://about.fb.com/news/2026/11/expanding-teen-account-protections-to-teens-around-the-world/"
+        "https://about.fb.com/news/2026/11/expanding-teen-account-protections-to-teens-around-the-world/",
+        "Meta: AI age checks and the minimum age of 13",
+        "https://about.fb.com/news/2026/05/ai-age-assurance-teens/"
       ],
       "sources": [
         "content/changes/log.json"
@@ -49683,10 +49688,11 @@
         "/library"
       ],
       "kind": "sources",
-      "evidence": "Official pages: https://about.fb.com/news/2026/11/expanding-teen-account-protections-to-teens-around-the-world/",
+      "evidence": "Official pages: https://about.fb.com/news/2026/11/expanding-teen-account-protections-to-teens-around-the-world/ https://about.fb.com/news/2026/05/ai-age-assurance-teens/",
       "scope": "Family update CHG-002, shown to signed-in members until 2027-03-15, then hidden unless it has been checked again.",
       "owner": "KW-CHANGES/CHG-002",
       "status": "pending-ben",
+      "reader": "Ben",
       "withdrawWhen": "An official page changes, or the entry passes its review day."
     },
     {
@@ -49695,9 +49701,9 @@
       "lines": [
         "Device",
         "Changed on 14 September 2026",
-        "Apple’s version 27 software adds new controls for children’s accounts. You can choose to approve each new website before your child opens it in Safari or another supported browser. Communication Safety, which already looked for nudity, now looks for gore and violence too. Apple’s support page says that works in FaceTime video messages, not live calls, so don’t rely on it to catch everything.",
+        "Apple’s version 27 adds Ask to Browse, which lets you approve new websites in Safari and supported browsers. Communication Safety also adds checks for gore and violence. Apple’s pages disagree about live FaceTime coverage, so don’t rely on it to catch everything.",
         "You’ll only get these once your devices are updated. For the new Screen Time, Apple says to update every eligible device in your Family Sharing group, then upgrade Screen Time as a separate step. After that, website approval is on by default for children under 13, so your child may start sending you requests. Some features may not be available in every region or on every model.",
-        "Update your devices and your child’s. On yours, open Settings (System Settings on a Mac), choose Family, then Get Started and Upgrade Now. After that, use Apple’s steps to choose which websites need your approval, and check that Communication Safety is on.",
+        "Check who manages your child’s Apple family settings, and update only the devices you manage. If that’s you, open Settings (System Settings on a Mac), choose Family, then Get Started and Upgrade Now. After that, use Apple’s steps to choose which websites need your approval, and check that Communication Safety is on. If you can’t see these options, check Apple’s guidance before you change anything.",
         "Open Apple’s steps",
         "https://support.apple.com/en-gb/105121",
         "Shown first to homes with a child who uses iPhone or iPad or Mac",
@@ -49726,6 +49732,7 @@
       "scope": "Family update CHG-003, shown to signed-in members until 2027-03-15, then hidden unless it has been checked again.",
       "owner": "KW-CHANGES/CHG-003",
       "status": "pending-ben",
+      "reader": "Ben",
       "withdrawWhen": "An official page changes, or the entry passes its review day."
     },
     {
@@ -49734,14 +49741,16 @@
       "lines": [
         "App",
         "Changed on 16 June 2026",
-        "Roblox Kids is for ages 5 to 8, and Roblox Select is for ages 9 to 15. Each has its own range of games and chat settings. Nobody can chat until they’ve done an age check.",
-        "Chat starts switched off in Roblox Kids. In Roblox Select, it depends on your child’s age and where you live. If the age check gets their age wrong, a parent with a linked account can correct it once.",
-        "Link your account to your child’s, then check which account type they have.",
+        "Roblox Kids is for ages 5 to 8, and Roblox Select is for ages 9 to 15. Each has its own range of games and chat settings. Roblox requires an age check before anyone can type their own chat messages. Younger children can still send preset phrases, called Quick Words.",
+        "This may apply if your child is still under 16. Chat starts switched off in Roblox Kids. In Roblox Select, it depends on your child’s age and where you live. If Roblox gets your child’s age wrong, a parent with a linked account may be able to correct it once.",
+        "Check which adult account is already linked. If you manage your child’s Roblox settings, open the guide before linking another account. Then check which account type your child has.",
         "Open the Roblox guide",
         "/guides/roblox-chat-and-spending",
         "Shown first to homes with a child aged 10 or under or 11 to 12 or 13 to 14 or 15 to 16 who uses Roblox",
-        "Roblox: Kids and Select accounts now available worldwide",
-        "https://ir.roblox.com/news/news-details/2026/Roblox-Kids-and-Roblox-Select-Accounts-Now-Available-Worldwide/default.aspx",
+        "Roblox: Kids and Select accounts available worldwide",
+        "https://about.roblox.com/newsroom/2026/06/age-based-roblox-kids-and-select-accounts-now-globally-available",
+        "Roblox: holiday guide for parents",
+        "https://about.roblox.com/newsroom/2026/12/holiday-parent-guide-setting-kids-up-for-safe-play-this-season",
         "Roblox: what families should know about Kids and Select",
         "https://about.roblox.com/newsroom/2026/05/what-families-should-know-roblox-kids-select"
       ],
@@ -49753,11 +49762,28 @@
         "/library"
       ],
       "kind": "sources",
-      "evidence": "Official pages: https://ir.roblox.com/news/news-details/2026/Roblox-Kids-and-Roblox-Select-Accounts-Now-Available-Worldwide/default.aspx https://about.roblox.com/newsroom/2026/05/what-families-should-know-roblox-kids-select",
+      "evidence": "Official pages: https://about.roblox.com/newsroom/2026/06/age-based-roblox-kids-and-select-accounts-now-globally-available https://about.roblox.com/newsroom/2026/12/holiday-parent-guide-setting-kids-up-for-safe-play-this-season https://about.roblox.com/newsroom/2026/05/what-families-should-know-roblox-kids-select",
       "scope": "Family update CHG-004, shown to signed-in members until 2027-03-15, then hidden unless it has been checked again.",
       "owner": "KW-CHANGES/CHG-004",
       "status": "pending-ben",
+      "reader": "Ben",
       "withdrawWhen": "An official page changes, or the entry passes its review day."
+    },
+    {
+      "id": "CLM-450-006",
+      "wording": "Calendar file prepared. Your downloads may sync to other devices. Check who can see your calendar before opening or importing the file to add the date.",
+      "sources": [
+        "components/notices/RecheckReminder.tsx"
+      ],
+      "surfaces": [
+        "/guides/[slug]"
+      ],
+      "kind": "privacy",
+      "evidence": "Astra's words for the dashboard's calendar line (R59, W41.10; the same words as CLM-422-307 in rolling/run-28-dec/R59-fixes.md). The file is made in the browser (lib/files/output.ts), and lib/notices/ics.ts puts the guide title and link in it.",
+      "scope": "The line after someone saves a guide reminder to their calendar. Until it is approved, the page shows the shorter line without it.",
+      "owner": "KW-450/guide-reminder",
+      "status": "pending-ben",
+      "withdrawWhen": "Calendar file content or the wording changes."
     },
     {
       "id": "CLM-416-001",

@@ -88,6 +88,8 @@ describe("a claim missing from the slim register", () => {
 
     const reminder = render(<RecheckReminder title="A guide" path="/guides/a-guide" />);
     expect(reminder).not.toContain("shared calendar");
+    // A saved file can sync to other devices, so no version of this line may say otherwise.
+    expect(readFileSync("components/notices/RecheckReminderForm.tsx", "utf8")).not.toMatch(/sent anywhere\./);
 
     const privacy = render(await Privacy());
     expect(privacy).not.toMatch(/Privacy at a glance|receipt cookie stays|Plus interest requests/);

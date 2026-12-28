@@ -15,11 +15,12 @@ export function readFamilyUpdates(value: unknown): StoredUpdates | null {
   return readRecord<StoredUpdates>(value, { version: oneOf([1]), done: ids, notForUs: ids });
 }
 
-/** The same answer twice takes it back. Ids no longer in the list are dropped, so the record can't grow. */
-export function toggleAnswer(stored: StoredUpdates | null, id: string, answer: Answer, current: readonly string[]): StoredUpdates {
+/** The same answer twice takes it back. Answers to notices that are hidden for now are kept, so one that comes back stays
+ *  answered. Only the newest MAX are, so the record can't grow. */
+export function toggleAnswer(stored: StoredUpdates | null, id: string, answer: Answer): StoredUpdates {
   const next = answerTo(stored, id) === answer ? null : answer;
   const list = (which: Answer) => [
-    ...(stored?.[which] ?? []).filter((entry) => entry !== id && current.includes(entry)), ...(next === which ? [id] : []),
+    ...(stored?.[which] ?? []).filter((entry) => entry !== id), ...(next === which ? [id] : []),
   ].slice(-MAX);
   return { version: 1, done: list("done"), notForUs: list("notForUs") };
 }

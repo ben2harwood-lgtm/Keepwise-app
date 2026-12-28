@@ -29,24 +29,30 @@ export function usesFor(platforms) {
   return [...new Set(platforms.flatMap((p) => PLATFORM_USES[p] ?? (APP_IDS.has(p) ? [`app:${p}`] : [])))];
 }
 
-/** Where one entry stands today, and what it needs. */
-export function status(entry, { claims, rechecks, today, watched = () => true }) {
+/** Where one entry stands today, and what it needs. `published` and `screens` are the page's own answers (lib/changes/published.ts). */
+export function status(entry, options) {
+  const { state, needs } = standing(entry, options);
+  // No open recheck means nothing for a page the watcher couldn't read, or hasn't read yet.
+  const unseen = state === "withdrawn" ? [] : entry.sources.filter((s) => !(options.watched ?? (() => true))(s.url)).map((s) => s.url);
+  return { state, needs: [needs, unseen.length && `a check by hand, because the watcher hasn't read ${unseen.join(" ")}`].filter(Boolean).join("; ") };
+}
+
+function standing(entry, { claims, rechecks, today, published, screens }) {
   const claim = claims.find((c) => c.owner === `KW-CHANGES/${entry.id}`);
   const days = Math.round((Date.parse(entry.reviewBy) - Date.parse(today)) / 86_400_000);
   if (entry.withdrawnOn) return { state: "withdrawn", needs: "" };
   if (entry.hold) return { state: "held", needs: `its hold lifted: ${entry.hold}` };
   if (days < 0) return { state: "hidden", needs: `its review day was ${entry.reviewBy}: check the sources again` };
   if (!entry.reviewedBy || entry.reviewedBy === entry.checkedBy) return { state: "waiting", needs: "a second reader of the sources" };
-  const covers = claim?.wording === entry.title && [entry.changed, entry.means, entry.todo].every((line) => claim.lines?.includes(line));
-  if (!covers) return { state: "waiting", needs: "its claim updated to match its words" };
-  if (claim.status !== "approved") return { state: "waiting", needs: "Ben's approval of the wording" };
-  if (claims.find((c) => c.owner === "KW-CHANGES/screen")?.status !== "approved") return { state: "waiting", needs: "Ben's approval of the screens (KW-CHANGES/screen)" };
+  if (claim?.status !== "approved") return { state: "waiting", needs: "Ben's approval of the wording" };
+  if (!screens) return { state: "waiting", needs: "Ben's approval of the screens (KW-CHANGES/screen)" };
   if (entry.publishedOn > today) return { state: "waiting", needs: `nothing until ${entry.publishedOn}` };
-  if (entry.sources.some((s) => rechecks.some((r) => r.url === s.url))) return { state: "live", needs: "an official page has changed: check it now" };
-  if (days <= SOON) return { state: "live", needs: `a check by ${entry.reviewBy}` };
-  // No open recheck means nothing for a page the watcher couldn't read, or hasn't read yet.
-  const unseen = entry.sources.filter((s) => !watched(s.url)).map((s) => s.url);
-  return { state: "live", needs: unseen.length ? `a check by hand, because the watcher hasn't read ${unseen.join(" ")}` : "" };
+  // The page has the last word: the exact claim, who approved it, its end date, the link and every check in lib/changes.
+  if (!published(entry)) return { state: "waiting", needs: "its claim or entry fixed: the page won't show it (words, dates, audience, link, sources or approval)" };
+  const needs = [];
+  if (entry.sources.some((s) => rechecks.some((r) => r.url === s.url))) needs.push("an official page has changed: check it now");
+  if (days <= SOON) needs.push(`a check by ${entry.reviewBy}`);
+  return { state: "live", needs: needs.join("; ") };
 }
 
 function guidePlatforms(url) {
@@ -82,10 +88,16 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const { sources, lastRun } = json("content/watch/state.json");
     const failed = new Set((lastRun?.failures ?? []).map(({ url }) => url));
     const watched = (url) => Boolean(sources[url]) && !failed.has(url);
+    // The page's own rules, loaded from its TypeScript.
+    const { createServer } = await import("vite");
+    const vite = await createServer({ root: fileURLToPath(root), configFile: false, logLevel: "error", server: { middlewareMode: true, hmr: false, watch: null }, appType: "custom" });
+    const { publishedChanges, screenApproved } = await vite.ssrLoadModule("/lib/changes/published.ts");
+    const published = (entry) => publishedChanges(today, { entries: [entry] }).length === 1;
     for (const entry of entries) {
-      const { state, needs } = status(entry, { claims, rechecks, today, watched });
+      const { state, needs } = status(entry, { claims, rechecks, today, watched, published, screens: screenApproved() });
       console.log(`${entry.id}  ${state.padEnd(9)}  ${entry.title}${needs ? `\n         needs ${needs}` : ""}`);
     }
+    await vite.close();
     const covered = new Set(entries.flatMap((e) => e.sources.map((s) => s.url)));
     const open = rechecks.filter((r) => !covered.has(r.url));
     if (open.length) console.log(`\nOfficial pages that changed and have no notice (decide whether families need one):\n${open.map((r) => `- ${r.url}`).join("\n")}`);

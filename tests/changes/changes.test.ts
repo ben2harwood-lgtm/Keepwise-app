@@ -61,6 +61,7 @@ describe("the change log", () => {
     ["a plan still showing on its own day", { state: "planned", date: "2027-01-10", reviewBy: "2027-01-10" }],
     ["no place for a second reader's name", { reviewedBy: undefined }],
     ["a hold with no reason", { hold: "" }],
+    ["an outside link written like a page of ours", { link: { href: "//example-org", label: "Go" } }],
     ["an outside link that isn't one of its sources", { link: { href: "https://example.org", label: "Go" } }],
   ])("refuses %s", (_, change) => {
     expect(entryProblems({ ...entry, ...change })).not.toEqual([]);
@@ -87,8 +88,12 @@ describe("what members are shown", () => {
     expect(show({ withdrawnOn: day })).toEqual([]);
   });
 
+  it("doesn't count a source check that hasn't happened yet", () => {
+    expect(show({ sources: [...entry.sources, { title: "Another", url: "https://example.org/b", checkedOn: "2026-12-23" }] })).toEqual([]);
+  });
+
   it("keeps the under-16 rules hidden while launch rule 4 stands, even with every wording approved", () => {
-    const ids = publishedChanges(day, { rechecks: [], approved: yes }).map(({ id }) => id);
+    const ids = publishedChanges("2026-12-27", { rechecks: [], approved: yes }).map(({ id }) => id);
     expect(ids).toEqual(["CHG-002", "CHG-003", "CHG-004"]);
     expect(show({ hold: "A rule says so." })).toEqual([]);
     // Any other entry about the same rules needs the same hold.
@@ -146,13 +151,19 @@ describe("matching a change to a household", () => {
 });
 
 describe("answers", () => {
-  const ids = ["CHG-001", "CHG-002"];
-  it("switch, undo, and forget changes that have gone", () => {
-    const done = toggleAnswer(null, "CHG-001", "done", ids);
+  it("switch, undo, and keep the answers to changes that are hidden for now", () => {
+    const done = toggleAnswer(null, "CHG-001", "done");
     expect(done).toEqual({ version: 1, done: ["CHG-001"], notForUs: [] });
-    expect(toggleAnswer(done, "CHG-001", "notForUs", ids)).toEqual({ version: 1, done: [], notForUs: ["CHG-001"] });
-    expect(answerTo(toggleAnswer(done, "CHG-001", "done", ids), "CHG-001")).toBeNull();
-    expect(toggleAnswer(done, "CHG-002", "done", ["CHG-002"]).done).toEqual(["CHG-002"]);
+    expect(toggleAnswer(done, "CHG-001", "notForUs")).toEqual({ version: 1, done: [], notForUs: ["CHG-001"] });
+    expect(answerTo(toggleAnswer(done, "CHG-001", "done"), "CHG-001")).toBeNull();
+    expect(toggleAnswer(done, "CHG-002", "done").done).toEqual(["CHG-001", "CHG-002"]);
+  });
+  it("keep the newest hundred", () => {
+    let stored = toggleAnswer(null, "CHG-001", "done");
+    for (let n = 2; n <= 101; n++) stored = toggleAnswer(stored, `CHG-${String(n).padStart(3, "0")}`, "done");
+    expect(stored.done).toHaveLength(100);
+    expect(answerTo(stored, "CHG-101")).toBe("done");
+    expect(readFamilyUpdates(stored)).toEqual(stored);
   });
   it("accept change ids only", () => {
     const good = { version: 1, done: ["CHG-001"], notForUs: [] };
@@ -162,18 +173,23 @@ describe("answers", () => {
 });
 
 describe("the notices report", () => {
-  const claims = [{ owner: "KW-CHANGES/screen", status: "approved" }, { owner: "KW-CHANGES/CHG-900", status: "approved", wording: entry.title, lines: changeLines(entry) }];
+  const claims = [{ owner: "KW-CHANGES/CHG-900", status: "approved", wording: entry.title, lines: changeLines(entry) }];
   it("says where each change stands", async () => {
     const { status } = await import("../../scripts/changes/notices.mjs");
-    const at = (change: Partial<ChangeEntry>, today = day, more = {}) => status({ ...entry, ...change }, { claims, rechecks: [], today, ...more }).state;
+    const at = (change: Partial<ChangeEntry>, today = day, more = {}) => status({ ...entry, ...change }, { claims, rechecks: [], today, published: yes, screens: true, ...more }).state;
     expect(at({})).toBe("live");
     expect(at({}, "2027-02-02")).toBe("hidden");
     expect(at({ reviewedBy: "" })).toBe("waiting");
     expect(at({}, day, { claims: [] })).toBe("waiting");
-    expect(at({}, day, { claims: claims.slice(1) })).toBe("waiting");
-    expect(at({ means: "Something new." })).toBe("waiting");
+    expect(at({}, day, { screens: false })).toBe("waiting");
+    // The page's own rules have the last word, whatever this report thinks.
+    expect(at({}, day, { published: () => false })).toBe("waiting");
     expect(at({ withdrawnOn: day })).toBe("withdrawn");
     expect(at({ hold: "A rule says so." })).toBe("held");
+    // A page nobody has read is named even when something else is due too.
+    const { needs } = status(entry, { claims, rechecks: [], today: "2027-01-30", published: yes, screens: true, watched: () => false });
+    expect(needs).toMatch(/a check by 2027-02-01; .*example\.org\/a/);
+    expect(status(entry, { claims: [], rechecks: [], today: day, published: yes, screens: true, watched: () => false }).needs).toContain("https://example.org/a");
   });
   it("only guesses things that are on the household map", async () => {
     const { usesFor } = await import("../../scripts/changes/notices.mjs");

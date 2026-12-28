@@ -8,8 +8,8 @@
       "date": "2027-05-26",
       "title": "Social media accounts for under-16s: the planned rules",
       "changed": "The government wants to raise the minimum age for social media accounts to 16. It sent the rules to Parliament on 8 December 2026. When we checked on 22 December 2026, Parliament hadn’t approved them. The government expects them to cover YouTube, Instagram, TikTok, Snapchat, Facebook, X, Reddit, Discord, Twitch, Pinterest and Threads. Services that are mainly for messaging or gaming are exempt.",
-      "means": "If the rules are approved, the services they cover will have to use age checks to stop children under 16 from using an account, including one they already have. A service could delete the account, pause it until your child is 16 or limit what it does. We don’t know yet what each one will do. The government says children and parents won’t be penalised. By 7 May 2027, Ofcom plans to list the large services covered. Smaller ones can be covered too.",
-      "todo": "You don’t need to change anything today. Talk about which accounts matter to your child, and help them save any photos and messages they’d want to keep.",
+      "means": "This may apply if your child is still under 16. If the rules are approved, the services they cover will have to use age checks to stop children under 16 from using an account, including one they already have. A service could delete the account, pause it until your child is 16 or limit what it does. We don’t know yet what each one will do. The government says children and parents won’t be penalised. By 7 May 2027, Ofcom plans to list the large services covered. Smaller ones can be covered too.",
+      "todo": "You don’t need to change anything today. Talk about which accounts matter to your child and which photos, messages and contacts they’d miss if an account closed.",
       "affects": { "who": "children", "ages": ["5-10", "11-12", "13-14", "15-16"] },
       "sources": [
         { "title": "GOV.UK: government raises social media age to 16", "url": "https://www.gov.uk/government/news/childhood-first-government-raises-social-media-age-to-16-from-may-2027", "checkedOn": "2026-12-22" },
@@ -22,7 +22,7 @@
       "publishedOn": "2026-12-22",
       "reviewBy": "2027-01-31",
       "checkedBy": "Claude, family updates thread",
-      "reviewedBy": "Claude Opus 5.6, second reader (22 December 2026)"
+      "reviewedBy": ""
     },
     {
       "id": "CHG-002",
@@ -31,17 +31,18 @@
       "date": "2026-11-09",
       "title": "Instagram is looking for teenagers who signed up with an adult birthday",
       "changed": "Meta says it now uses AI around the world to find people it thinks are teenagers, even if they gave an adult’s date of birth. It puts them in a Teen Account, which has stricter settings.",
-      "means": "If your child’s account has the wrong date of birth, its settings could change. Meta’s announcement doesn’t mention the UK by name. An estimate can also miss someone, so it’s still worth checking yourself.",
-      "todo": "Check the date of birth on the account together, then check the Teen Account settings.",
+      "means": "If your child’s account has the wrong date of birth, its settings could change. Meta says Instagram already does this in the UK. An estimate can also miss someone, so it’s still worth checking yourself.",
+      "todo": "Instagram requires users to be at least 13. If your child is younger, help them stop using their own account. For teenagers, check their birthday and Teen Account settings together.",
       "link": { "href": "/guides/instagram-teen-accounts", "label": "Open the Instagram guide" },
       "affects": { "who": "children", "uses": ["app:instagram"] },
       "sources": [
-        { "title": "Meta: expanding Teen Account protections to teens around the world", "url": "https://about.fb.com/news/2026/11/expanding-teen-account-protections-to-teens-around-the-world/", "checkedOn": "2026-12-22" }
+        { "title": "Meta: expanding Teen Account protections to teens around the world", "url": "https://about.fb.com/news/2026/11/expanding-teen-account-protections-to-teens-around-the-world/", "checkedOn": "2026-12-22" },
+        { "title": "Meta: AI age checks and the minimum age of 13", "url": "https://about.fb.com/news/2026/05/ai-age-assurance-teens/", "checkedOn": "2026-12-26" }
       ],
       "publishedOn": "2026-12-22",
       "reviewBy": "2027-03-15",
       "checkedBy": "Claude, family updates thread",
-      "reviewedBy": "Claude Opus 5.6, second reader (22 December 2026)"
+      "reviewedBy": "Claude Opus 5.6, second reader (27 December 2026)"
     },
     {
       "id": "CHG-003",
@@ -49,9 +50,9 @@
       "state": "changed",
       "date": "2026-09-14",
       "title": "New parental controls for iPhone, iPad and Mac",
-      "changed": "Apple’s version 27 software adds new controls for children’s accounts. You can choose to approve each new website before your child opens it in Safari or another supported browser. Communication Safety, which already looked for nudity, now looks for gore and violence too. Apple’s support page says that works in FaceTime video messages, not live calls, so don’t rely on it to catch everything.",
+      "changed": "Apple’s version 27 adds Ask to Browse, which lets you approve new websites in Safari and supported browsers. Communication Safety also adds checks for gore and violence. Apple’s pages disagree about live FaceTime coverage, so don’t rely on it to catch everything.",
       "means": "You’ll only get these once your devices are updated. For the new Screen Time, Apple says to update every eligible device in your Family Sharing group, then upgrade Screen Time as a separate step. After that, website approval is on by default for children under 13, so your child may start sending you requests. Some features may not be available in every region or on every model.",
-      "todo": "Update your devices and your child’s. On yours, open Settings (System Settings on a Mac), choose Family, then Get Started and Upgrade Now. After that, use Apple’s steps to choose which websites need your approval, and check that Communication Safety is on.",
+      "todo": "Check who manages your child’s Apple family settings, and update only the devices you manage. If that’s you, open Settings (System Settings on a Mac), choose Family, then Get Started and Upgrade Now. After that, use Apple’s steps to choose which websites need your approval, and check that Communication Safety is on. If you can’t see these options, check Apple’s guidance before you change anything.",
       "link": { "href": "https://support.apple.com/en-gb/105121", "label": "Open Apple’s steps" },
       "affects": { "who": "children", "uses": ["device:iphone", "device:ipad", "device:mac"] },
       "sources": [
@@ -65,7 +66,7 @@
       "publishedOn": "2026-12-22",
       "reviewBy": "2027-03-15",
       "checkedBy": "Claude, family updates thread",
-      "reviewedBy": "Claude Opus 5.6, second reader (25 December 2026)"
+      "reviewedBy": "Claude Opus 5.6, second reader (27 December 2026)"
     },
     {
       "id": "CHG-004",
@@ -73,19 +74,20 @@
       "state": "changed",
       "date": "2026-06-16",
       "title": "Roblox has new account types for under-16s",
-      "changed": "Roblox Kids is for ages 5 to 8, and Roblox Select is for ages 9 to 15. Each has its own range of games and chat settings. Nobody can chat until they’ve done an age check.",
-      "means": "Chat starts switched off in Roblox Kids. In Roblox Select, it depends on your child’s age and where you live. If the age check gets their age wrong, a parent with a linked account can correct it once.",
-      "todo": "Link your account to your child’s, then check which account type they have.",
+      "changed": "Roblox Kids is for ages 5 to 8, and Roblox Select is for ages 9 to 15. Each has its own range of games and chat settings. Roblox requires an age check before anyone can type their own chat messages. Younger children can still send preset phrases, called Quick Words.",
+      "means": "This may apply if your child is still under 16. Chat starts switched off in Roblox Kids. In Roblox Select, it depends on your child’s age and where you live. If Roblox gets your child’s age wrong, a parent with a linked account may be able to correct it once.",
+      "todo": "Check which adult account is already linked. If you manage your child’s Roblox settings, open the guide before linking another account. Then check which account type your child has.",
       "link": { "href": "/guides/roblox-chat-and-spending", "label": "Open the Roblox guide" },
       "affects": { "who": "children", "ages": ["5-10", "11-12", "13-14", "15-16"], "uses": ["app:roblox"] },
       "sources": [
-        { "title": "Roblox: Kids and Select accounts now available worldwide", "url": "https://ir.roblox.com/news/news-details/2026/Roblox-Kids-and-Roblox-Select-Accounts-Now-Available-Worldwide/default.aspx", "checkedOn": "2026-12-22" },
+        { "title": "Roblox: Kids and Select accounts available worldwide", "url": "https://about.roblox.com/newsroom/2026/06/age-based-roblox-kids-and-select-accounts-now-globally-available", "checkedOn": "2026-12-26" },
+        { "title": "Roblox: holiday guide for parents", "url": "https://about.roblox.com/newsroom/2026/12/holiday-parent-guide-setting-kids-up-for-safe-play-this-season", "checkedOn": "2026-12-26" },
         { "title": "Roblox: what families should know about Kids and Select", "url": "https://about.roblox.com/newsroom/2026/05/what-families-should-know-roblox-kids-select", "checkedOn": "2026-12-22" }
       ],
       "publishedOn": "2026-12-22",
       "reviewBy": "2027-03-15",
       "checkedBy": "Claude, family updates thread",
-      "reviewedBy": "Claude Opus 5.6, second reader (22 December 2026)"
+      "reviewedBy": "Claude Opus 5.6, second reader (27 December 2026)"
     }
   ]
 }
