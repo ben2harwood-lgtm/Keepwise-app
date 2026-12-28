@@ -2,6 +2,7 @@ package uk.keepwise.app;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
 
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -23,7 +24,10 @@ public class EmergencyCallsTest {
         List<EmergencyCalls.Call> calls = EmergencyCalls.calls(html);
         assertEquals("999 emergency services", calls.get(0).label);
         assertEquals("tel:999", calls.get(0).uri);
-        assertEquals(10, calls.size());
+        assertEquals(11, calls.size());
+        boolean helpline = false;
+        for (EmergencyCalls.Call call : calls) helpline |= "tel:03456000459".equals(call.uri);
+        assertTrue("03456000459 is one of the calls", helpline);
     }
 
     @Test
