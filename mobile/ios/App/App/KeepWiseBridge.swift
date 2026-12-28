@@ -129,6 +129,8 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
             webView?.navigationDelegate = signInResponses
             signInResponses.check = { [weak self] view, url, answer in
                 guard let self else { return answer(true) }
+                // The site has answered: the saved cookies are loaded, so an empty read now is a real sign-out.
+                self.rules.signIn.siteResponded()
                 self.rules.readSignIn(cookies) { answer(self.rules.mayShow(url)) }
             }
         }
@@ -1171,7 +1173,9 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
     /// Q02 J01-1: who is signed in (a SHA-256 in memory). Between runs only a salted SHA-256 of the account's `sub` is
     /// kept (SignInMarkFile, excluded from backup), so an account that changed while the app was closed is noticed.
     /// A mark file that can't be read before the phone's first unlock is left and looked at again on the next look.
-    var signIn = SignInWatch(memory: SignInMarkFile.standard(), deviceUnlocked: { UIApplication.shared.isProtectedDataAvailable })
+    /// A signed-out first look waits for the site's first answer (cold start: WebKit's cookies may not be loaded yet).
+    var signIn = SignInWatch(memory: SignInMarkFile.standard(), deviceUnlocked: { UIApplication.shared.isProtectedDataAvailable },
+                             waitsForSite: true)
     /// Q02 J01-1: Back and Forward pages from before the last account change.
     private var lastAccountPages = LastAccountPages<WKBackForwardListItem> { [$0.url, $0.initialURL] }
     /// Q02: checks every 30 seconds, while unlocked, for five minutes in front with no touch.

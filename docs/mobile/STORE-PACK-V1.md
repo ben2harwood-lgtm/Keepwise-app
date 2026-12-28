@@ -421,7 +421,9 @@ it proves (LISTING.md version 3); a line whose step fails or isn't run comes out
    section 4's sharing gate.
 7. Face ID, Touch ID or fingerprint: the plan and code word ask to unlock; cancel keeps them locked; failed
    biometrics falls back to the passcode or screen lock; Who to contact still opens; background the app for 5
-   minutes, it locks again.
+   minutes, it locks again. Cold start with the lock off: signed in, turn the household lock off, force-quit the app
+   (and on iPhone also restart the phone and unlock it), open it again: the lock is still off and the plan opens
+   without asking (an empty first cookie read must not count as a sign-out).
 8. Offline plan (A4): open the plan, go offline, reopen the app: the plan reads with the "Saved on this phone" note.
 9. Widgets, on iPhone (N5) and Android (A5): add all three; Who to contact opens the app at Who to contact; the
    code word widget opens the locked code word screen and never shows the word (also on the iPhone Lock Screen

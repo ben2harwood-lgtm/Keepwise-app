@@ -81,6 +81,9 @@ struct HouseholdLock {
 ///  - the file is there but can't be read: before the phone's first unlock (file protection), nothing is looked at or
 ///    written, and the next look (a return to the app, a cookie change) tries again; still unreadable with the phone
 ///    unlocked (a damaged file), a change, and the file starts again.
+/// With waitsForSite, a first look that finds nobody signed in counts only once the site has answered (siteResponded):
+/// at a cold start WebKit may not have loaded its saved cookies yet, and that empty read isn't a sign-out. Every site
+/// page's response reads the cookies again before it is shown, so a sign-out while closed is still acted on first.
 /// A change is acted on first, and the mark updated after (commit()), so a stop in between means clearing again.
 struct SignInWatch {
     /// The older site's fixed names, read only while no named sign-in cookie is present (pick).
@@ -97,11 +100,18 @@ struct SignInWatch {
     private let deviceUnlocked: () -> Bool
     /// What commit() writes: a new mark, "" to remove it, or nil for nothing.
     private var pending: String?
+    /// Whether a signed-out first look waits for the site's first answer.
+    private let waitsForSite: Bool
+    private var siteAnswered = false
 
-    init(memory: SignInMemory? = nil, deviceUnlocked: @escaping () -> Bool = { true }) {
+    init(memory: SignInMemory? = nil, deviceUnlocked: @escaping () -> Bool = { true }, waitsForSite: Bool = false) {
         self.memory = memory
         self.deviceUnlocked = deviceUnlocked
+        self.waitsForSite = waitsForSite
     }
+
+    /// A main-frame response from the site has come in: WebKit's saved cookies are loaded by now.
+    mutating func siteResponded() { siteAnswered = true }
 
     /// True when the account in these cookie values differs from the one seen last time (or, on the first look of a
     /// run, from the stored mark). After acting on a change, call commit().
@@ -110,6 +120,8 @@ struct SignInWatch {
         let signedOut = session?.isEmpty ?? true
         let sub = signedOut ? nil : session.flatMap(Self.subject)
         guard let last else {
+            // Cold start: an empty cookie store may only mean WebKit hasn't loaded its cookies yet. Looked at again later.
+            if signedOut, waitsForSite, !siteAnswered { return false }
             if let memory, !memory.readable {
                 memory.reload()
                 if !memory.readable {

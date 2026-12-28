@@ -466,6 +466,38 @@ final class HouseholdLockTests: XCTestCase {
         XCTAssertNil(SignInMarkFile(url: url).get(SignInWatch.markKey))
     }
 
+    /// Review of 1ff5cc40f: at a cold start WebKit may answer with no cookies before it has loaded its saved ones. That
+    /// empty read is not a sign-out: the lock-off choice and the mark stay. A delayed store, then the cookies arrive.
+    func testAColdStartsEmptyCookieReadIsNotASignOut() {
+        let marks = Marks()
+        _ = start(marks, token("adult-a", 1))
+        let stored = marks.values[SignInWatch.markKey]
+        var watch = SignInWatch(memory: marks, waitsForSite: true)
+        XCTAssertFalse(watch.changed(session: nil, renew: nil), "nothing loaded yet: not a sign-out")
+        XCTAssertEqual(marks.values[SignInWatch.markKey], stored)
+        XCTAssertFalse(watch.changed(session: token("adult-a", 2), renew: nil), "the saved cookies arrive: the same adult")
+        XCTAssertTrue(watch.changed(session: nil, renew: nil), "a real sign-out later is still a change")
+        // Another adult's saved cookies arriving late is still a change against the stored mark.
+        let again = Marks()
+        _ = start(again, token("adult-a", 3))
+        var late = SignInWatch(memory: again, waitsForSite: true)
+        XCTAssertFalse(late.changed(session: nil, renew: nil))
+        XCTAssertTrue(late.changed(session: token("adult-b", 4), renew: nil))
+    }
+
+    /// Signed out while the app was closed: acted on once the site has answered (every site page's response reads
+    /// the cookies again before it is shown, SignInResponseWatch).
+    func testASignOutWhileClosedIsActedOnOnceTheSiteHasAnswered() {
+        let marks = Marks()
+        _ = start(marks, token("adult-a", 1))
+        var watch = SignInWatch(memory: marks, waitsForSite: true)
+        XCTAssertFalse(watch.changed(session: nil, renew: nil))
+        watch.siteResponded()
+        XCTAssertTrue(watch.changed(session: nil, renew: nil), "the site has answered: signed out is real")
+        watch.commit()
+        XCTAssertNil(marks.values[SignInWatch.markKey])
+    }
+
     /// Review of 1ff5cc40f: a mark file that is there but can't be decoded (damaged), with the phone unlocked, is a
     /// change of account, never a first start that records the account and clears nothing.
     func testADamagedMarkFileIsAChangeNotAFirstStart() throws {
