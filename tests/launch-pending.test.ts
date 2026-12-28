@@ -6,6 +6,8 @@ import { manifest as monitoringApps } from "../features/monitoring-apps/manifest
 import { manifest as somethingHappened } from "../features/something-happened/manifest";
 import { COURSE_SESSIONS } from "../lib/course/sessions";
 import { isLaunchPath, LAUNCH_PENDING } from "../lib/launch";
+import { APPLE_SALES_READY, GIFT_SALES_READY, SUBSCRIPTION_BILLING_READY } from "../lib/account-release.mjs";
+import { launchHolds } from "../lib/opening-holds";
 import { sharingHeld } from "../lib/sync/held";
 
 /** A session answers "not found" until its page shows the draft. */
@@ -30,5 +32,13 @@ describe("the launch list and the features open together", () => {
 
   it("the course: its address and every session agree", async () => {
     for (const { id } of COURSE_SESSIONS) expect(await sessionOpen(id), id).toBe(LAUNCH_PENDING["/course"]);
+  });
+
+  // One launch (Ben, 28 Dec 2026), and buying only on Ben's yes. The other tests follow these switches, so this is what
+  // stops one being turned on early or by accident.
+  it("opens buying only with everything else, never ahead of it", () => {
+    if (!SUBSCRIPTION_BILLING_READY && !APPLE_SALES_READY && !GIFT_SALES_READY) return;
+    expect(Object.entries(LAUNCH_PENDING).filter(([, on]) => !on)).toEqual([]);
+    expect(launchHolds()).toEqual([]);
   });
 });

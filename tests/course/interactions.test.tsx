@@ -14,8 +14,11 @@ import { COURSE_SESSIONS } from "../../lib/course/sessions";
 import { claims } from "../../content/claims/register.json";
 import { checkRenderedClaims } from "../../scripts/gate/rendered-claims.mjs";
 import { isLaunchPath } from "../../lib/launch";
-import ServedPaper from "../../app/course/[session]/paper/page";
+import * as paperRoute from "../../app/course/[session]/paper/page";
 import { COURSE_OPEN, waitingOrApproved } from "../helpers/switch-state";
+
+// While the course is closed this route takes nothing and only says "not found", so its type has no props yet.
+const ServedPaper = paperRoute.default as unknown as (props: { params: Promise<{ session: string }> }) => React.ReactNode | Promise<React.ReactNode>;
 
 // The three practice steps sit just before "A week later", whatever follows it (contacts, teach-back, if-then plan, ending).
 const extras = (steps: readonly Step[]) => {
