@@ -501,8 +501,9 @@ function UnsavedNote({ unsaved, reloadFailed, onRetry, onReload }: {
   );
   if (unsaved === "failed") return (
     <div role="alert" data-unsaved>
-      <p>Changes on this page have not been saved. Leaving this page will lose them. Try saving again, or go back to the saved ticks before you open the printable pack.</p>
-      <button type="button" className="button button-primary" onClick={onRetry}>Try saving again</button>{" "}
+      <p>Changes on this page have not been saved. Leaving this page will lose them.{reloadFailed !== "answers" && " Try saving again, or go back to the saved ticks before you open the printable pack."}</p>
+      {/* Without the saved answers there is nothing to save these ticks for. */}
+      {reloadFailed !== "answers" && <><button type="button" className="button button-primary" onClick={onRetry}>Try saving again</button>{" "}</>}
       <button type="button" className="button button-secondary" onClick={onReload}>Go back to the saved ticks</button>
       {reloadFailed && <p>We couldn’t read your saved ticks. The ones on this page are still here, but they are not saved.</p>}
       {reloadFailed === "answers" && <NoAnswersYet />}
@@ -559,9 +560,10 @@ interface Shown {
   saved?: PhonePlans;
 }
 
-/** Whether the open child's ticks are the saved ones. The open stage doesn't count: it isn't progress. */
-const isSaved = ({ plans, saved }: Shown, phone: Plan<Step>["choices"]["childPhone"]) => !!saved && saved.child === plans.child &&
-  JSON.stringify(progressFor(saved, phone).completed) === JSON.stringify(progressFor(plans, phone).completed);
+/** Every child's ticks, as one string. The open stages don't count: they aren't progress. */
+const allTicks = ({ completed }: PhonePlans) => JSON.stringify(Object.entries(completed)
+  .map(([key, progress]) => [key, Object.entries(progress?.completed ?? {}).sort()] as const).filter(([, ticks]) => ticks.length).sort(([a], [b]) => (a < b ? -1 : 1)));
+const isSaved = ({ plans, saved }: Shown) => !!saved && saved.child === plans.child && allTicks(saved) === allTicks(plans);
 
 export function FirstPhoneWalkthrough({ facts }: { facts: FactSet<Step> }) {
   const [shown, setShown] = useState<Shown | null>(null);
@@ -734,7 +736,7 @@ export function FirstPhoneWalkthrough({ facts }: { facts: FactSet<Step> }) {
       onChild={onChild}
       unsaved={unsaved}
       reloadFailed={reloadFailed}
-      pending={!unsaved && !isSaved(shown, phone)}
+      pending={!unsaved && (naming.current.size > 0 || !isSaved(shown))}
       onRetry={onRetry}
       onReload={onReload}
       onToggle={(key, checked) => {

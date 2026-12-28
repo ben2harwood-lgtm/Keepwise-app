@@ -66,6 +66,12 @@ export function ProgrammesApp({ baseSchema, syncOn = false }: { baseSchema: Memb
     else if (/^#person=/.test(window.location.hash)) setAim({ person: "older", on });
     setAimTaken(true);
   }, [memberReady, loaded, aimTaken]); // eslint-disable-line react-hooks/exhaustive-deps
+  // An older address opened while this page is already open changes only the fragment.
+  useEffect(() => {
+    const older = () => { if (/^#person=/.test(window.location.hash)) setAim({ person: "older", on }); };
+    window.addEventListener("hashchange", older);
+    return () => window.removeEventListener("hashchange", older);
+  }, [on]);
   const person = aim === null ? null : aim.on === on ? aim.person : "unknown";
   const started = startedOn?.on === on ? startedOn.run : null;
   const programmes = (slices[PROGRAMMES_SLICE] === undefined ? null : readProgrammes(slices[PROGRAMMES_SLICE])) ?? EMPTY;

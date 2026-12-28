@@ -122,7 +122,8 @@ describe("J01-6, J01-7: household selections stay in this tab, for this adult an
     expect(read("components/household/MapHome.tsx")).not.toContain("#person=");
     const programmes = read("components/programmes/ProgrammesApp.tsx");
     // An older address counts only as "somebody was chosen", never as who (roll-14 Q16 J01-10).
-    expect(programmes.match(/location\.hash/g)).toHaveLength(1);
+    expect(programmes.match(/location\.hash/g)).toHaveLength(2);
+    expect(programmes).toContain('window.addEventListener("hashchange", older)');
     expect(programmes).toContain('/^#person=/.test(window.location.hash)) setAim({ person: "older", on })');
     expect(programmes).toContain("takePersonTarget(map ?? undefined)");
   });

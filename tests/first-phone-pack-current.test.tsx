@@ -359,6 +359,30 @@ describe("saves and answers that change while a page is open (fresh review, 27 D
     open = hold(); (walk().props as unknown as { onStage: (stage: string) => void }).onStage("today"); await settle();
     expect(seen().record).toBe(true);
     open(); await settle();
+    // Another child's tick on its way counts too, whichever child is open.
+    open = hold(); child().onChild(2); child().onConfirm(); steps().onToggle(first, true); child().onChild(1); await settle();
+    expect(seen()).toEqual({ record: false, notes: false, saving: true });
+    open(); await settle();
+    expect(seen()).toEqual({ record: true, notes: true, saving: false });
+  });
+
+  it("waits for the child's number to be saved before it says anything is", async () => {
+    answers("11-12", []); ticks(1, { 1: { [first]: tick } }); walk();
+    const open = hold(); child().onConfirm(); await settle();
+    expect(renderToStaticMarkup(walk())).toContain("data-saving");
+    open(); await settle();
+    expect(renderToStaticMarkup(walk())).not.toContain("data-saving");
+    expect(kept().children).toEqual([1]);
+  });
+
+  it("offers no save for ticks whose answers have gone, and keeps them on the page", async () => {
+    answers("11-12", [1]); ticks(1, { 1: {} }); walk();
+    noLocks(); steps().onToggle(first, true); await settle();
+    data.clear(); steps().onReload();
+    const page = html(walk());
+    expect(page).toContain("1 of 21 marked complete");
+    expect(page).toContain("they are not saved");
+    expect(page).not.toContain("Try saving again");
   });
 
   it("says so when the kept answers can't take the child's number, and tries again (Q16 J01-6)", async () => {
