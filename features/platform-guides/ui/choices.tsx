@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import type { Pairing } from "../../../lib/first-phone/facts";
 import { factLabels, gaming, guideProfile, householdRules, mismatchRoutes, preparation, type Fact } from "../guidance";
 
@@ -105,7 +106,7 @@ export function DeviceHelp({ pairings }: { pairings: readonly Pairing[] }) {
     <p>Device, software version and account eligibility have not been checked on your phone. Source dates record the earlier source consultation, not a real-device test. If help is unavailable offline, leave the setting unconfirmed and return when connected.</p>
     <aside aria-label="Separate saved household plan">
       <h3>Separate saved household plan</h3>
-      <p><a href="/library/first-phone">Open the saved household first-phone walkthrough</a></p>
+      <p><Link prefetch={false} href="/library/first-phone">Open the saved household first-phone walkthrough</Link></p>
       <p>This uses the family answers already saved in this browser, which may describe a different phone. Your selection above is not carried into that plan. If no answers are saved, the walkthrough asks you to answer the four questions first.</p>
     </aside>
     <label>What differs on your screen?

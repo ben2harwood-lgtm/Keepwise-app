@@ -4,9 +4,10 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { BuyBox } from "./BuyBox";
 import { answersKept, besideKept, clearAnswersFrom, keepAnswersFrom, keptOnDevice, keptRecord, markShown, readAnswers, sameChoices, savedUnreadable, setTabAnswers, shownRecord } from "../lib/first-phone/browser";
+import { KEEP_ANSWERS } from "../lib/first-phone/keep-switch";
 import { inTurn } from "../lib/first-phone/lock";
 import { onStoredChange } from "../lib/first-phone/stored-change";
-import { DEVICE_ONLY_LINE, STORAGE_PROBLEM } from "./FirstPhoneQuestions";
+import { BAD_FILE_MESSAGE, DEVICE_ONLY_LINE, STORAGE_PROBLEM } from "./FirstPhoneQuestions";
 import {
   assemblePlan,
   formatDay,
@@ -35,8 +36,11 @@ import { saveFile } from "../lib/files/output";
 export const MEMBER_LINE =
   "Membership shows you how to do each step and run the checks where available. It also includes your family agreement and printable pack.";
 export const ANSWERS_FILE_NAME = "first-phone-answers.json";
-export const BAD_FILE_MESSAGE = "That file is not a first-phone answers file. Nothing was loaded.";
+export { BAD_FILE_MESSAGE };
 export const LOADED_MESSAGE = "Answers loaded from your file.";
+
+/** A maker's page opens beside the plan while answers can't be kept: leaving this tab would lose them. */
+const away = { rel: "noopener noreferrer", ...(!KEEP_ANSWERS && { target: "_blank" }) };
 
 function host(url: string): string {
   return new URL(url).hostname.replace(/^www\./, "");
@@ -48,7 +52,7 @@ function NotSaidList({ items }: { items: NotSaid[] }) {
       {items.map((item) => (
         <li key={item.text}>
           {item.text}{" "}
-          <a href={item.link.url} rel="noopener noreferrer">
+          <a href={item.link.url} {...away}>
             {item.link.label}
           </a>
         </li>
@@ -83,7 +87,7 @@ export function PairingNote({ pairing, maker }: { pairing: Pairing; maker: "Appl
       )}
       <p className="fine">
         From {maker}&apos;s own pages, last checked {formatDay(pairing.lastChecked)}.{" "}
-        <a href={pairing.source} rel="noopener noreferrer">
+        <a href={pairing.source} {...away}>
           Open {maker}&apos;s page
         </a>
       </p>
@@ -119,7 +123,7 @@ export function FirstPhonePlanView({
   onClear?: () => void;
   kept?: boolean;
   onKeep?: (keep: boolean) => void;
-  /** Server-made: what leaving does to answers that aren't kept. */
+  /** Server-made: what leaving does to answers that aren't kept. The page picks the words that fit keep-switch.ts. */
   keepNote?: React.ReactNode;
   /** Shown while other answers than this tab's are saved on this device. */
   storedNote?: React.ReactNode;
@@ -141,7 +145,7 @@ export function FirstPhonePlanView({
       </label>}
       {onKeep && storedNote && <>{storedNote}
         <button className="button button-secondary" type="button" onClick={() => onKeep(true)}>Save these answers instead</button></>}
-      {onKeep && !kept && !isMember && keepNote}
+      {!KEEP_ANSWERS ? keepNote : onKeep && !kept && !isMember && keepNote}
 
       <PairingNote pairing={pairing} maker={maker} />
 
@@ -191,14 +195,14 @@ export function FirstPhonePlanView({
                     {app.parentPages.map((page, i) => (
                       <span key={page.url}>
                         {i > 0 && ", "}
-                        <a href={page.url} rel="noopener noreferrer">{page.label}</a>
+                        <a href={page.url} {...away}>{page.label}</a>
                       </span>
                     ))}
                   </li>
                   {app.notSaid && (
                     <li>
                       {app.notSaid.text}{" "}
-                      <a href={app.notSaid.link.url} rel="noopener noreferrer">{app.notSaid.link.label}</a>
+                      <a href={app.notSaid.link.url} {...away}>{app.notSaid.link.label}</a>
                     </li>
                   )}
                 </ul>
@@ -227,7 +231,7 @@ export function FirstPhonePlanView({
         <ul className="fp-list fp-sources">
           {plan.sources.map((group) => (
             <li key={group.label}>
-              <a href={group.urls[0]} rel="noopener noreferrer">{group.label}</a> ({host(group.urls[0])})
+              <a href={group.urls[0]} {...away}>{group.label}</a> ({host(group.urls[0])})
             </li>
           ))}
         </ul>
@@ -241,7 +245,7 @@ export function FirstPhonePlanView({
                   {group.urls.slice(1).map((url, i) => (
                     <span key={url}>
                       {i > 0 && ", "}
-                      <a href={url} rel="noopener noreferrer" aria-label={`${host(url)} (${i + 2}), ${group.label}`}>{host(url)} ({i + 2})</a>
+                      <a href={url} {...away} aria-label={`${host(url)} (${i + 2}), ${group.label}`}>{host(url)} ({i + 2})</a>
                     </span>
                   ))}
                 </li>
@@ -348,7 +352,7 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote
 
   async function load(file: File | undefined) {
     if (!file) return;
-    const loaded = file.size > MAX_ANSWERS_FILE_CHARS ? null : parseAnswersFile(await file.text());
+    const loaded = file.size > MAX_ANSWERS_FILE_CHARS ? null : parseAnswersFile(await file.text().catch(() => ""));
     if (!loaded) {
       setMessage(BAD_FILE_MESSAGE);
       return;
@@ -438,7 +442,7 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote
         onLoad={() => fileInput.current?.click()}
         onClear={() => { void clear(); }}
         kept={kept}
-        onKeep={(keep) => { void keepAnswers(keep); }}
+        onKeep={KEEP_ANSWERS ? (keep) => { void keepAnswers(keep); } : undefined}
         keepNote={keepNote}
         storedNote={stored && storedNote}
       >

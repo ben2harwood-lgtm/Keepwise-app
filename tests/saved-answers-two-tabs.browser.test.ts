@@ -20,6 +20,8 @@ const nextReact: Plugin = { name: "next-react", setup(b) {
   b.onResolve({ filter: /^react(-dom)?(\/.*)?$/ }, (args) => ({ path: createRequire(root + "package.json").resolve("next/dist/compiled/" + args.path) }));
   b.onResolve({ filter: /^next\/navigation$/ }, () => ({ path: "navigation", namespace: "stub" }));
   b.onResolve({ filter: /^next\/link$/ }, () => ({ path: "link", namespace: "stub" }));
+  // The full version, for when keeping answers is switched on.
+  b.onLoad({ filter: /first-phone\/keep-switch\.ts$/ }, () => ({ contents: "export const KEEP_ANSWERS = true;" }));
   b.onLoad({ filter: /.*/, namespace: "stub" }, ({ path }) => ({ loader: "js", resolveDir: root, contents: path === "link"
     ? "import React from 'react'; export default ({ prefetch, ...props }) => React.createElement('a', props);"
     : "export const usePathname = () => location.pathname; export const useRouter = () => ({ push: (to) => window.go(to) });" }));

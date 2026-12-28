@@ -530,7 +530,8 @@ describe("KW-A2 /start: four questions, one screen each", () => {
     for (const label of ["5 to 10", "11 to 12", "13 to 14", "15 to 16", "17 to 18"]) expect(t).toContain(label);
     expect(t).toContain("Your answers stay on this device. We never receive them.");
     expect(t).not.toMatch(/safety check|Household System|What we ask, and what we never ask/i);
-    expect(html).not.toMatch(/<form|<input|<textarea|<select/);
+    // Only the hidden picker for an answers file they downloaded (components/FirstPhoneQuestions.tsx).
+    expect(html.replace(/<input type="file"[^>]*hidden=""[^>]*>/, "")).not.toMatch(/<form|<input|<textarea|<select/);
     // The shared site footer (KW-D2P) carries the approved "not ... a guarantee" disclaimer, which content-lint allows;
     // the banned-word scan covers the page's own words, outside that footer.
     const own = text(html.replace(/<footer[\s\S]*<\/footer>/, ""));

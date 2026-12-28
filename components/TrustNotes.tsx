@@ -7,6 +7,7 @@ import { liveCheckoutAllowed } from "../lib/checkout";
 import { company } from "../lib/company";
 import { purchaseCopy } from "../lib/offer";
 import { isPreviewSite } from "../lib/preview";
+import { claimSignedOff } from "../lib/trust/claims";
 import { canApprove } from "../lib/trust/approver.mjs";
 import { salesShown, servedPath } from "../lib/release";
 
@@ -25,6 +26,12 @@ function approved(wording: string, surface = "/privacy", source = surface === "/
 }
 
 const answers = "Leaving this page can clear answers you have not kept. To keep them, tick “Keep my answers on this device” first.";
+/** While answers can't be kept (lib/first-phone/keep-switch.ts), said before the first question and beside the plan. */
+export function TabOnlyNote() {
+  if (!claimSignedOff("CLM-400-098")) return null;
+  return <p className="fine" data-tab-only>Your answers are only in this tab. Reloading, leaving or closing it can clear them. To use them again, choose “Download my answers” on your plan and load that file next time.</p>;
+}
+
 /** The free plan's answers live in the open page, so leaving it to sign in or pay loses them unless they are kept. */
 export function KeepAnswersNote() {
   if (!approved(answers, "/plan", "components/TrustNotes.tsx")) return null;

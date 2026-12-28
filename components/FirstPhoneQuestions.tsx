@@ -1,7 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { answersNow, changeAnswers, markShown } from "../lib/first-phone/browser";
+import { answersNow, changeAnswers, markShown, setTabAnswers } from "../lib/first-phone/browser";
+import { KEEP_ANSWERS } from "../lib/first-phone/keep-switch";
 import { inTurn } from "../lib/first-phone/lock";
 import { onStoredChange } from "../lib/first-phone/stored-change";
 import React, { useEffect, useReducer, useRef, useState } from "react";
@@ -15,9 +16,11 @@ import {
   CHILD_PHONES,
   CHILD_PHONE_LABELS,
   NO_APPS_LABEL,
+  MAX_ANSWERS_FILE_CHARS,
   PARENT_PHONES,
   PARENT_PHONE_LABELS,
   STORAGE_KEY,
+  parseAnswersFile,
   parseChoices,
   type AgeBand,
   type AppId,
@@ -121,16 +124,34 @@ function Option({ label, selected, onClick }: { label: string; selected: boolean
   );
 }
 
+function LoadAnswers({ onLoad }: { onLoad: (file: File) => void }) {
+  const input = useRef<HTMLInputElement>(null);
+  return <div className="fp-small-actions">
+    <button type="button" className="button button-secondary" onClick={() => input.current?.click()}>Load my answers</button>
+    <input ref={input} type="file" accept="application/json,.json" hidden aria-hidden="true" tabIndex={-1} onChange={(event) => {
+      const file = event.target.files?.[0];
+      event.target.value = "";
+      if (file) onLoad(file);
+    }} />
+  </div>;
+}
+
 export function FirstPhoneQuestionsView({
   state,
   onAction,
   onFinish,
   problem,
+  tabNote,
+  onLoad,
 }: {
   state: QuestionsState;
   onAction: (action: QuestionsAction) => void;
   onFinish: (choices: FirstPhoneChoices, press?: { detail: number }) => void;
   problem?: string | null;
+  /** Server-made: said before the first answer, while answers last only as long as this tab (keep-switch.ts). */
+  tabNote?: React.ReactNode;
+  /** Opens the plan from a downloaded answers file. */
+  onLoad?: (file: File) => void;
 }) {
   const { step } = state;
   const choices = choicesFrom(state);
@@ -218,10 +239,13 @@ export function FirstPhoneQuestionsView({
       </div>
       {problem && <p className="fp-problem" role="alert">{problem}</p>}
       <p className="fine">{DEVICE_ONLY_LINE}</p>
+      {tabNote}
+      {step === 0 && onLoad && <LoadAnswers onLoad={onLoad} />}
     </div>
   );
 }
 
+export const BAD_FILE_MESSAGE = "That file is not a first-phone answers file. Nothing was loaded.";
 export const STORAGE_PROBLEM =
   "This browser could not change saved answers. Check the site data in your browser settings.";
 
@@ -232,9 +256,10 @@ export const STORAGE_PROBLEM =
 export const SETTLE_MS = 500;
 const MOVES: ReadonlySet<QuestionsAction["type"]> = new Set(["age", "child", "parent", "back"]);
 
-export function FirstPhoneQuestions() {
+export function FirstPhoneQuestions({ tabNote }: { tabNote?: React.ReactNode } = {}) {
   const [state, dispatch] = useReducer(questionsReducer, initialQuestionsState);
   const router = useRouter();
+  const [problem, setProblem] = useState<string | null>(null);
   const lastStep = useRef(0);
   // A timer, not the clock: a page clock held still (or set back) must never block answering.
   const settling = useRef(false);
@@ -245,6 +270,7 @@ export function FirstPhoneQuestions() {
       window.setTimeout(() => { settling.current = false; }, SETTLE_MS);
     }
     dispatch(action);
+    setProblem(null);
   }
 
   // The kept answers this parent began from. Only those may be replaced at the end.
@@ -277,8 +303,6 @@ export function FirstPhoneQuestions() {
     document.getElementById("fp-question")?.focus();
   }, [state.step]);
 
-  const [problem, setProblem] = useState<string | null>(null);
-
   async function finish(choices: FirstPhoneChoices) {
     try {
       await inTurn((alone) => changeAnswers(choices, started.current, alone));
@@ -288,6 +312,10 @@ export function FirstPhoneQuestions() {
     } catch {
       // The answers are still available in memory when storage is blocked.
     }
+    openPlan();
+  }
+
+  function openPlan() {
     // /plan needs a connection to open; offline, stay here rather than land on the browser's error page.
     if (typeof navigator !== "undefined" && navigator.onLine === false) {
       setProblem(OFFLINE_QUESTIONS);
@@ -297,8 +325,17 @@ export function FirstPhoneQuestions() {
     router.push("/plan");
   }
 
+  async function load(file: File) {
+    const text = file.size > MAX_ANSWERS_FILE_CHARS ? "" : await file.text().catch(() => "");
+    const loaded = parseAnswersFile(text);
+    if (!loaded) return setProblem(BAD_FILE_MESSAGE);
+    setTabAnswers(loaded);
+    openPlan();
+  }
+
   // Only the second press of a double press on the last answer is dropped (it lands on See my plan as the screen
   // changes). A separate press, however soon, opens the plan.
   return <FirstPhoneQuestionsView state={state} onAction={act}
-    onFinish={(choices, press) => { if (!(settling.current && (press?.detail ?? 1) > 1)) void finish(choices); }} problem={problem} />;
+    onFinish={(choices, press) => { if (!(settling.current && (press?.detail ?? 1) > 1)) void finish(choices); }} problem={problem}
+    tabNote={tabNote} onLoad={KEEP_ANSWERS ? undefined : (file) => { void load(file); }} />;
 }

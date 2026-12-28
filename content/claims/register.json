@@ -52316,6 +52316,30 @@
       "withdrawWhen": "How saved answers are cleared changes."
     },
     {
+      "id": "CLM-400-098",
+      "wording": "Your answers are only in this tab. Reloading, leaving or closing it can clear them. To use them again, choose “Download my answers” on your plan and load that file next time.",
+      "sources": ["components/TrustNotes.tsx"],
+      "surfaces": ["/start", "/plan"],
+      "kind": "privacy",
+      "evidence": "lib/first-phone/keep-switch.ts is off, so lib/first-phone/browser.ts holds the answers in memory only and writes nothing. “Load my answers” is on /start and /plan (components/FirstPhoneQuestions.tsx, components/FirstPhonePlan.tsx). tests/first-phone-tab-only.test.tsx.",
+      "scope": "Before the first question and at the top of the plan, only while answers can't be kept. Hidden until approved. Renumber to the real pull request.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "KEEP_ANSWERS is switched on."
+    },
+    {
+      "id": "CLM-400-099",
+      "wording": "Your first-phone answers, including those loaded from a file, stay in the open tab and disappear when you reload or close it.",
+      "sources": ["app/privacy/page.tsx", "app/terms/page.tsx"],
+      "surfaces": ["/privacy", "/terms"],
+      "kind": "privacy",
+      "evidence": "lib/first-phone/keep-switch.ts is off, so lib/first-phone/browser.ts holds the answers in memory only and writes nothing. tests/first-phone-tab-only.test.tsx.",
+      "scope": "In both privacy notices, in place of CLM-018’s sentence about “Keep my answers on this device”, and in the terms, only while that box is off. Until approved nothing is said in its place. Renumber to the real pull request.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "KEEP_ANSWERS is switched on."
+    },
+    {
       "id": "CLM-415-002",
       "wording": "Does the data protection law stop me taking photographs of my children at school?",
       "sources": [

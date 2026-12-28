@@ -107,7 +107,7 @@ You sign in with a code we email to you, so keep access to that email address. T
 
 **8. Your answers and progress.**
 
-You can choose to keep your first-phone answers for later. Your answers, plan and progress are held in your browser on the device you used, not on our servers. [Confirm at build: while household sharing is served (or paused), the page adds after "servers": ", unless you choose to share your household plan with other adults in your household: then it is locked on your device and shared through our servers, as our privacy notice explains, and later changes to the household map are sent automatically while sharing is on", and the next sentence starts "Otherwise they".] They do not move to your other devices and we cannot recover them. If you clear your browser's data they are gone. For your first-phone plan, choose “Download my answers” on its page. That file makes the plan again, but not your ticks. Print the plan if you want to keep a copy of it. Signing out here, or signing in with a different account, normally clears the plans and progress linked to your account in this browser. Answers saved before signing in may still be here. Answers you load from a file stay in this tab and do not replace the answers saved here. To save them instead, choose “Save these answers instead” on your plan.
+Your answers, plan and progress are held in your browser on the device you used, not on our servers. [Confirm at build: while household sharing is served (or paused), the page adds after "servers": ", unless you choose to share your household plan with other adults in your household: then it is locked on your device and shared through our servers, as our privacy notice explains, and later changes to the household map are sent automatically while sharing is on", and the next sentence starts "Otherwise they".] They do not move to your other devices and we cannot recover them. If you clear your browser's data they are gone. For your first-phone plan, choose “Download my answers” on its page. That file makes the plan again, but not your ticks. Print the plan if you want to keep a copy of it. Signing out here, or signing in with a different account, normally clears the plans and progress linked to your account in this browser. Answers saved before signing in may still be here.
 
 **9. What [NAME] is not.**
 
@@ -186,9 +186,7 @@ When a payment is made or refunded, Stripe tells us the amount, the date and its
 
 **What stays on your device.**
 
-Your browser makes your first-phone plan from your answers. We do not receive your answers or plan. New answers, including those loaded from a file, disappear when you reload or close this tab unless you tick “Keep my answers on this device”. This is optional and off by default. Anyone using this browser can see saved answers. They stay until you replace them, untick the box, choose “Clear my answers from this device” on the plan or clear this site’s data. Downloads are separate. Saved answers can also be removed when you sign out here, another account signs in here, or your browser clears stored data.
-
-If you have already chosen to keep answers, changes are saved too. Answers you load from a file stay in this tab and do not replace the answers saved here. To save them instead, choose “Save these answers instead” on your plan. An answers file holds only your four answers, not your plan or progress.
+Your browser makes your first-phone plan from your answers. We do not receive your answers or plan. Downloads are separate. An answers file holds only your four answers, not your plan or progress.
 
 Names and numbers you type on the callback card stay on the page. We do not save or receive them. Keep any downloads and printouts private. Clearing the browser does not remove those copies.
 

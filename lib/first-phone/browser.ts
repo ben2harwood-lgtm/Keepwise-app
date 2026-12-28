@@ -1,5 +1,6 @@
 "use client";
 
+import { KEEP_ANSWERS } from "./keep-switch";
 import { MAX_ANSWERS_FILE_CHARS, STORAGE_KEY, parseChoices, parseKeptChoices, serialiseKeptChoices, type FirstPhoneChoices } from "./choices";
 
 // Client navigation keeps this tab's answers in memory. Reloading drops them.
@@ -73,7 +74,7 @@ type Stored = { state: "none" | "damaged" | "blocked"; raw: string | null }
  * certainly the record the adult asked to remove.
  */
 export function storedAnswers(): Stored {
-  if (typeof window === "undefined") return { state: "none", raw: null };
+  if (typeof window === "undefined" || !KEEP_ANSWERS) return { state: "none", raw: null };
   let raw: string | null;
   try { raw = window.localStorage.getItem(STORAGE_KEY); } catch { return { state: "blocked", raw: null }; }
   if (raw === null) {
@@ -284,6 +285,7 @@ export function restoreTemporaryAnswers(choices: FirstPhoneChoices | null, { kee
  * tab's own answers, even when the saved ones won't go (roll-6 J01-5).
  */
 export function setAnswers(choices: FirstPhoneChoices | null, keep = false) {
+  if (choices && !KEEP_ANSWERS) return setTabAnswers(choices, null);
   if (choices && keep) {
     // Ticking Keep on the answers already on show doesn't change whose they are.
     // Nor does it undo another tab's word on whose the same answers are.

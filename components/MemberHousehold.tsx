@@ -17,6 +17,7 @@ import { fileDone } from "../lib/files/output";
 import { copyIsOlder } from "../lib/member/copy-date";
 import { formatDay } from "../lib/first-phone/assemble";
 import { keptOnDevice } from "../lib/first-phone/browser";
+import { KEEP_ANSWERS } from "../lib/first-phone/keep-switch";
 import { MEMBER_CHANGE_EVENT, NotPutBack, SavedChoicesChanged, downloadBackup, readBackup, restoreBackup, savedState, updateMemberHeld, withHouseholdLock } from "../lib/member/browser";
 import { inTurn } from "../lib/first-phone/lock";
 import { answersBelong } from "../lib/member/first-phone";
@@ -149,7 +150,7 @@ export function restoredAnswersLine(included: boolean, keptHere = false): string
   if (!included) return "No first-phone answers in this download.";
   // This device keeps answers, so a restore leaves them as stored (lib/member/browser.ts): no claim the file's are included.
   if (keptHere) return null;
-  return approved("restore-answers")
+  return KEEP_ANSWERS && approved("restore-answers")
     ? "First-phone answers included. Restored answers disappear when you reload or close this tab unless you tick “Keep my answers on this device” on your plan."
     : "First-phone answers included.";
 }

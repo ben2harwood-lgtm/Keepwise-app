@@ -1,4 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+
+// The full version, for when keeping answers is switched on.
+vi.mock("../lib/first-phone/keep-switch", () => ({ KEEP_ANSWERS: true }));
 import { getCourses, getTools, getConversations, getMemberSchema, getMemberValidationSchema } from "../lib/member/content";
 import { MEMBER_KEY, emptyBackup, parseMember, parseBackupFile, parseBackup, parsePhoneProgress, toolDefaults, validField } from "../lib/member/state";
 import { answersKept, readAnswers, setAnswers } from "../lib/first-phone/browser";
