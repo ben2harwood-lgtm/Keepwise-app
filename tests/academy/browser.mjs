@@ -88,11 +88,9 @@ try {
     await shot("1-start");
 
     // Play the round: a wrong answer rewinds, the right one moves on.
-    await page.getByRole("button", { name: /Ages 11 to 12/ }).click();
-    await page.getByRole("heading", { name: "Free stuff that isn’t" }).waitFor();
-    await page.getByRole("button", { name: "Continue" }).click();
+    await page.getByRole("button", { name: /^Start/ }).click();
     await page.getByRole("heading", { name: "A trading site" }).waitFor();
-    await page.getByRole("button", { name: "Close it, and trade only inside the game itself" }).click();
+    await page.getByRole("button", { name: "Close it, and look for swaps in the game itself" }).click();
     await page.waitForTimeout(300);
     await axe("choice");
     await shot("2-choice");
