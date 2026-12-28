@@ -10,14 +10,13 @@ import { childrenUse } from "../../features/_kit/family-map";
 import { capabilityVisible } from "../../features/_shell/catalogue";
 import * as ai from "../../features/ai-apps-compared/apps";
 import { manifest as aiManifest } from "../../features/ai-apps-compared/manifest";
-import { AiAppsCompared, ageFromMap, ageSummary } from "../../features/ai-apps-compared/ui/compare";
+import { AiAppsCompared, ageSummary } from "../../features/ai-apps-compared/ui/compare";
 import { manifest as cleanManifest } from "../../features/clean-up-whats-public/manifest";
 import * as clean from "../../features/clean-up-whats-public/routes";
 import CleanUp from "../../features/clean-up-whats-public/ui/steps";
 import { manifest as monitorManifest } from "../../features/monitoring-apps/manifest";
 import * as monitor from "../../features/monitoring-apps/tools";
 import { MonitoringApps } from "../../features/monitoring-apps/ui/guide";
-import type { AgeBand } from "../../lib/household/catalogue";
 import { getMemberSchema } from "../../lib/member/content";
 import { emptyMember, type MemberState } from "../../lib/member/state";
 import { collectSources } from "../../scripts/sources/watch.mjs";
@@ -45,7 +44,7 @@ describe.each(guides)("$manifest.slug", ({ manifest, sources, checkedOn, html })
     for (const [id, source] of Object.entries(sources)) {
       const record = parseSourceRecord(JSON.parse(readFileSync(`${folder}/${id}.json`, "utf8")));
       expect(record, id).toMatchObject({
-        id, url: source.href, supportingSection: source.supports, consulted: checkedOn, status: "draft",
+        id, url: source.href, supportingSection: source.supports, consulted: source.checkedOn ?? checkedOn, status: "draft",
         contentHash: createHash("sha256").update(`${source.href}\n${source.supports}`).digest("hex"),
       });
       expect(watched.get(source.href), id).toContain(`source:${id}`);
@@ -82,23 +81,23 @@ describe("AI apps", () => {
   it("follows each company's age rule", () => {
     expect(ai.allowedAt("under-13")).toEqual([]);
     expect(ai.allowedAt("13-15").map(({ id }) => id)).toEqual(["chatgpt", "gemini", "copilot", "meta-ai", "my-ai", "grok"]);
-    expect(ageSummary("16-17")).toBe("The companies’ rules allow ChatGPT, Gemini, Copilot, Meta AI, My AI, Character.AI and Grok at this age, but not Claude. Being allowed doesn’t mean it’s right for your child.");
+    expect(ageSummary("16-17")).toBe("Your child is old enough for ChatGPT, Gemini, Copilot, Meta AI, My AI, Character.AI and Grok, but not for Claude. ChatGPT and Grok also need a parent’s permission. For Copilot and Grok, a parent has to agree to the company’s terms too. In the UK, Gemini Apps don’t work on an account you supervise with Family Link. Being allowed doesn’t mean it’s right for your child. Character.AI says it’s ending access for under-18s, so don’t set it up now.");
   });
   it("gives a parent of an under-13 one answer, with the apps behind a choice", () => {
     const html = renderToStaticMarkup(<AiAppsCompared today={today} initialAge="under-13" />);
-    expect(html).toContain("At this age, none of these apps allow your child to have an account.");
+    expect(html).toContain("At this age, none of these apps allow your child to use a personal account in the UK.");
     expect(html.indexOf("What to do instead")).toBeLessThan(html.indexOf("Show the eight apps anyway"));
     expect(html.indexOf("Show the eight apps anyway")).toBeLessThan(html.indexOf("<h3>ChatGPT</h3>"));
     expect(html).not.toContain("Link a parent:");
   });
   it("never leaves a bare Yes beside ChatGPT's alerts", () => {
     const card = guides[0].html.slice(guides[0].html.indexOf("<h3>ChatGPT</h3>"));
-    expect(card.slice(0, card.indexOf("</summary>"))).toContain("Yes, but don’t rely on it");
+    expect(card.slice(0, card.indexOf("</summary>"))).toContain("Sometimes, but don’t rely on it");
   });
   it("marks apps that aren't allowed at the chosen age", () => {
     const html = renderToStaticMarkup(<AiAppsCompared today={today} initialAge="13-15" />);
-    expect(html).toContain("Character.AI isn’t allowed at the age you chose.");
-    expect(html).not.toContain("ChatGPT isn’t allowed at the age you chose.");
+    expect(html).toContain("Character.AI isn’t allowed at this age.");
+    expect(html).not.toContain("ChatGPT isn’t allowed at this age.");
   });
   it("credits every rating to Common Sense Media with its date", () => {
     for (const { rating } of ai.apps) if (rating) {
@@ -119,43 +118,50 @@ describe("the family map", () => {
   const state = (slice: unknown) => ({ ...emptyMember(getMemberSchema()), version: 2, slices: { "household-map": slice } }) as MemberState;
   it("uses only what the children have, and ignores a record it can't read", () => {
     expect(childrenUse(state(map))).toEqual({
-      ai: ["my-ai", "grok"], devices: ["android-phone"], bands: [{ band: "13-14", checkOn: "2027-12-01" }],
+      ai: ["my-ai", "grok"], devices: ["android-phone"],
     });
     expect(childrenUse(state({ ...map, people: map.people.slice(0, 1) }))).toBeNull();
     expect(childrenUse(state({ broken: true }))).toBeNull();
   });
-  it("starts from the children's age only when the map gives one clear, current answer", () => {
-    const age = (...bands: [AgeBand, string?][]) =>
-      ageFromMap({ bands: bands.map(([band, checkOn = "2027-06-01"]) => ({ band, checkOn })) }, "2026-12-22");
-    expect(age(["5-10"])).toBe("under-13");
-    expect(age(["5-10"], ["11-12"])).toBe("under-13");
-    expect(age(["13-14"])).toBe("13-15");
-    expect(age(["15-16"])).toBeNull();
-    expect(age(["17-18"])).toBeNull();
-    expect(age(["11-12"], ["13-14"])).toBeNull();
-    expect(age(["11-12"], ["15-16"])).toBeNull();
-    expect(age(["11-12", "2026-12-22"])).toBeNull();
+  it("shows nothing from the map until a parent asks for it, and can hide it again", () => {
+    for (const [closed, open] of [
+      [<AiAppsCompared key="a" today={today} onMap={["grok"]} />, <AiAppsCompared key="b" today={today} onMap={["grok"]} initialShowMap />],
+      [<MonitoringApps key="c" today={today} mapDevices={["iphone"]} />, <MonitoringApps key="d" today={today} mapDevices={["iphone"]} initialShowMap />],
+    ].map((pair) => pair.map((guide) => renderToStaticMarkup(guide)))) {
+      expect(closed).toContain("Use my household map");
+      expect(closed).not.toMatch(/On your household map|on your household map come first|for a device on your household map|This age comes from/);
+      expect(open).toContain("Hide my household details");
+      expect(open.match(/We read the map saved in this browser/g)).toHaveLength(1);
+    }
+    expect(renderToStaticMarkup(<AiAppsCompared today={today} />)).not.toContain("household map");
+    const order = (html: string) => [...html.matchAll(/<h3>([^<]+)<\/h3>/g)].map(([, name]) => name);
+    expect(order(renderToStaticMarkup(<AiAppsCompared today={today} onMap={["grok"]} />))).toEqual(order(renderToStaticMarkup(<AiAppsCompared today={today} />)));
   });
-  it("says once that the map was read", () => {
-    const note = /We read the map saved in this browser/g;
-    const count = (initialAge: "13-15" | null, used: string[]) =>
-      renderToStaticMarkup(<AiAppsCompared today={today} initialAge={initialAge} used={used} />).match(note)?.length ?? 0;
-    expect([count("13-15", ["grok"]), count("13-15", []), count(null, ["grok"]), count(null, [])]).toEqual([1, 1, 1, 0]);
-  });
-  it("names the age and the apps on paper", () => {
-    const html = renderToStaticMarkup(<AiAppsCompared today={today} initialAge="under-13" />);
-    expect(html).toContain("How old is your child? <strong>Under 13</strong>");
-    expect(html).toContain("The apps: ChatGPT, Gemini, Copilot, Meta AI, My AI, Character.AI, Grok and Claude.");
+  it("prints the age only when a parent chose one, and offers a copy without it", () => {
+    const chosen = renderToStaticMarkup(<AiAppsCompared today={today} initialAge="under-13" />);
+    expect(chosen).toContain("How old is your child? <strong>Under 13</strong>");
+    expect(chosen).toContain("Print without an age</button>");
+    const none = renderToStaticMarkup(<AiAppsCompared today={today} />);
+    expect(none).not.toContain("How old is your child? <strong>");
+    expect(none).not.toContain("Print without an age");
+    expect(none).toContain("The apps: ChatGPT, Gemini, Copilot, Meta AI, My AI, Character.AI, Grok and Claude.");
   });
   it("puts the family's AI apps first", () => {
-    const html = renderToStaticMarkup(<AiAppsCompared today={today} used={["my-ai", "grok"]} />);
+    const html = renderToStaticMarkup(<AiAppsCompared today={today} onMap={["my-ai", "grok"]} initialShowMap />);
     const at = (name: string) => html.indexOf(`<h3>${name}</h3>`);
     expect(at("My AI")).toBeLessThan(at("Grok"));
     expect(at("Grok")).toBeLessThan(at("ChatGPT"));
     expect(html.split("On your household map").length).toBe(3);
   });
+  it("prints the apps and tools in the usual order, so paper doesn't show what the family has", () => {
+    const css = readFileSync("features/_kit/fact-guide.module.css", "utf8");
+    expect(css.slice(css.indexOf("@media print"))).toContain(".ordered > * { order: var(--usual); }");
+    const order = (html: string) => [...html.matchAll(/<details[^>]*style="--usual:(\d+)"/g)].map(([, n]) => Number(n));
+    expect(order(renderToStaticMarkup(<AiAppsCompared today={today} onMap={["grok"]} initialShowMap />))).toEqual([6, 0, 1, 2, 3, 4, 5, 7]);
+    expect(order(renderToStaticMarkup(<MonitoringApps today={today} mapDevices={["android-phone"]} initialShowMap />))).toEqual([1, 2, 0, 3, 4, 5]);
+  });
   it("puts the family's devices first in the monitoring guide", () => {
-    const html = renderToStaticMarkup(<MonitoringApps today={today} devices={["android-phone"]} />);
+    const html = renderToStaticMarkup(<MonitoringApps today={today} mapDevices={["android-phone"]} initialShowMap />);
     expect(html.indexOf('href="/guides/first-android')).toBeLessThan(html.indexOf('href="/guides/first-iphone'));
     expect(html.indexOf("<h3>Google Family Link")).toBeLessThan(html.indexOf("<h3>Apple Screen Time"));
   });
@@ -165,13 +171,13 @@ describe("the family map", () => {
       expect(source.match(/<Link /g)?.length, file).toBe(source.match(/prefetch=\{false\}/g)?.length);
     }
     for (const html of [
-      renderToStaticMarkup(<AiAppsCompared today={today} used={["grok"]} />),
-      renderToStaticMarkup(<MonitoringApps today={today} devices={["android-phone"]} />),
+      renderToStaticMarkup(<AiAppsCompared today={today} onMap={["grok"]} initialShowMap />),
+      renderToStaticMarkup(<MonitoringApps today={today} mapDevices={["android-phone"]} initialShowMap />),
     ]) {
       // Each mention sits inside an element that is left out of print.
-      for (const part of html.split("household map").slice(0, -1)) {
-        expect(part.slice(-400)).toContain('class="no-print"');
-      }
+      expect(html).toContain("household map");
+      const drop = (text: string) => text.replace(/<(div|p|span)(?: id="[^"]*")? class="no-print">(?:(?!<\1[ >]).)*?<\/\1>/gs, "");
+      expect(drop(drop(html))).not.toContain("household map");
     }
   });
   it("links only to set-up guides that exist", () => {
@@ -188,6 +194,17 @@ describe("monitoring apps", () => {
   });
   it("never suggests hiding it from a child", () => {
     expect(guides[1].html).toContain("We suggest you never hide it.");
+    expect(guides[1].html).not.toMatch(/hidden on|Hiding |mSpy/i);
+  });
+  it("puts 999 before everything else, and each warning before the results it's about", () => {
+    const html = guides[1].html;
+    expect(html.indexOf("call 999 now")).toBeLessThan(html.indexOf("The controls already on the phone"));
+    for (const [need, note] of [["location", "Before you share a location:"], ["messages", "Before you read their messages:"]] as const) {
+      expect(html.split(note)).toHaveLength(2);
+      const chosen = renderToStaticMarkup(<MonitoringApps today={today} initialNeed={need} />);
+      expect(chosen.split(note)).toHaveLength(2);
+      expect(chosen.indexOf(note)).toBeLessThan(chosen.indexOf("<strong>Apple Screen Time</strong>"));
+    }
   });
 });
 
@@ -225,8 +242,17 @@ describe("cleaning up", () => {
     expect(html).toContain("In Scotland, a child aged 12 or over");
     expect(html).toContain("In England, Wales and Northern Ireland, there’s no set age.");
   });
-  it("repeats that ticks clear, and ends on the reminder", () => {
-    expect(html.match(/clear when you leave this page/g)).toHaveLength(2);
+  it("asks about risk before any steps for contacting someone", () => {
+    expect(html.indexOf("Before you contact anyone:")).toBeLessThan(html.indexOf("Send the message below to the school office"));
+    expect(renderToStaticMarkup(<CleanUp today={today} />)).not.toContain("Before you contact anyone:");
+  });
+  it("offers no calendar reminder for a date that has already come", () => {
+    const late = renderToStaticMarkup(<CleanUp today="2027-01-01" initialSent="2026-12-01" />);
+    expect(late).not.toContain("Add recheck date to calendar");
+  });
+  it("says that nothing is saved, and ends on the reminder", () => {
+    expect(html).toContain("Your ticks and date aren’t sent or saved.");
+    expect(html).toContain("These ticks aren’t saved.");
     const dated = renderToStaticMarkup(<CleanUp today={today} initialSent="2026-12-01" />);
     expect(dated.lastIndexOf("<button")).toBe(dated.lastIndexOf("<button", dated.indexOf("Add recheck date to calendar")));
   });
@@ -235,4 +261,30 @@ describe("cleaning up", () => {
       expect(readFileSync(`features/clean-up-whats-public/${file}`, "utf8")).not.toMatch(/fetch\(|localStorage|sessionStorage|indexedDB|useMember|mailto:/);
     }
   });
+});
+
+describe("calling the police", () => {
+  for (const [name, html] of [["AI apps", guides[0].html], ["monitoring", guides[1].html]] as const) {
+    it(`uses the shared 999 or 101 words, and gives the Northern Ireland number (${name})`, () => {
+      expect(html).toContain("Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn’t an emergency, call the police on 101 now.");
+      expect(html).toContain('customers should call <a href="tel:02890650222">028 9065 0222</a> instead of 101.');
+    });
+  }
+});
+
+it("warns before an account is linked, whatever age is chosen", () => {
+  for (const age of [null, ...ai.AGES.map(({ id }) => id)]) {
+    const html = renderToStaticMarkup(<AiAppsCompared today={today} initialAge={age} />);
+    expect(html.split("Before you link or unlink an account")).toHaveLength(2);
+    expect(html.indexOf("Before you link or unlink an account")).toBeLessThan(html.indexOf("<h3>ChatGPT</h3>"));
+  }
+});
+
+it("asks whose choice it is before any step or message, and never says to chase on the check date", () => {
+  const html = renderToStaticMarkup(<CleanUp today="2027-01-03" initialFound={["search"]} initialSent="2026-12-03" />);
+  expect(html.indexOf("Whose choice is it?")).toBeLessThan(html.indexOf("Before you contact anyone:"));
+  expect(html.indexOf("Whose choice is it?")).toBeLessThan(html.indexOf(clean.LETTERS.listing.title));
+  expect(html).toContain("3 January 2027");
+  expect(html).toContain("Only send the reminder above once the right date has passed.");
+  expect(html).not.toContain("That date has come");
 });

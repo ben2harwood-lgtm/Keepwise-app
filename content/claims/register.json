@@ -52531,8 +52531,8 @@
       "id": "CLM-9900",
       "wording": "We last checked these facts on",
       "lines": [
-        "That’s a while ago, so check the company’s own page before you rely on them.",
-        "Apps change often, so the company’s own page always comes first."
+        "Apps change often, so the company’s own page always comes first.",
+        "That’s a while ago, so check the latest official page before you rely on them."
       ],
       "sources": ["features/_kit/checked.tsx"],
       "surfaces": ["/library/x/ai-apps-compared", "/library/x/clean-up-whats-public", "/library/x/monitoring-apps"],
@@ -52577,16 +52577,21 @@
     },
     {
       "id": "CLM-9903",
-      "wording": "At this age, none of these apps allow your child to have an account.",
+      "wording": "At this age, none of these apps allow your child to use a personal account in the UK.",
       "lines": [
-        "The companies’ rules allow",
+        "Their school may give them access to Gemini through a school account.",
         "at this age",
-        "Will it alert you?"
+        "Will it alert you?",
+        "Your child is old enough for",
+        "but not for",
+        "ChatGPT and Grok also need a parent’s permission.",
+        "In the UK, Gemini Apps don’t work on an account you supervise with Family Link.",
+        "For Copilot and Grok, a parent has to agree to the company’s terms too."
       ],
       "sources": ["features/ai-apps-compared/ui/compare.tsx"],
       "surfaces": ["/library/x/ai-apps-compared"],
       "kind": "sources",
-      "evidence": "Worked out from each app's youngest age in features/ai-apps-compared/apps.ts, which comes from the company's own terms or help pages. See tests/fact-guides/fact-guides.test.tsx.",
+      "evidence": "Worked out from each app's youngest age in features/ai-apps-compared/apps.ts, which comes from the company's own terms or help pages. See tests/fact-guides/fact-guides.test.tsx. School accounts: Google, “Gemini for schools” (https://edu.google.com/intl/ALL_uk/ai/gemini-for-education/), read on 27 December 2026. Parents agreeing to terms: Microsoft Services Agreement (https://www.microsoft.com/en-gb/servicesagreement) and Grok’s terms (https://spacexsi.com/legal/terms-of-service), read on 28 December 2026.",
       "scope": "The answer after an age is chosen, and the label above each app’s answer about alerts. Members only, and switched off until launch.",
       "owner": "Household programme",
       "status": "pending-ben",
@@ -52596,17 +52601,17 @@
       "id": "CLM-9904",
       "wording": "Please don’t set up an account with an older birthday, because that can switch off the settings made for children.",
       "lines": [
-        "If they’re curious, sign in to your own account and do the typing yourself, with your child beside you.",
+        "If they’re curious, ask the question yourself, out of their sight.",
         "Leave out their name, school and photos.",
         "Your account is set up for an adult, so it can show things that aren’t right for a child.",
-        "Try the question yourself first, and sign out afterwards.",
-        "If anything worries you, don’t delete it yet.",
-        "See who can help now."
+        "Show them only an answer you’ve already read and checked.",
+        "Sign out afterwards.",
+        "For other worries, see Emergency help."
       ],
       "sources": ["features/ai-apps-compared/ui/compare.tsx"],
       "surfaces": ["/library/x/ai-apps-compared"],
       "kind": "boundary",
-      "evidence": "Emergency, child safety. Our advice. “See who can help now” links to /emergency.",
+      "evidence": "Emergency, child safety. Our advice, in the words all our pages share. “See Emergency help” links to /emergency. Before that link the step says “If anyone is in immediate danger or someone is threatening violence, call 999 now.”, which Ben signed on 22 December 2026 (CLM-421-001). The step also says “If you already have it, in a message or on your device, ask the police straight away what to do with it, and don’t keep it longer than they tell you to.” Ben signed those words (CLM-390-017), so they are not pending here. Read on 26 December 2026 against the Met Police (https://www.met.police.uk/advice/advice-and-information/online-safety/online-safety/sextortion/sextortion-reporting-it-to-us/) and PSNI (https://www.psni.police.uk/safety-and-support/online-safety/sexting-and-law). Sentences this page shares word for word with open pages are left out here, because one waiting here would hold those pages back. The picture and evidence sentences are in CLM-366-845, CLM-9874 and CLM-9876, and must be approved there before this guide opens.",
       "scope": "The under-13 answer, “What to do instead”. Members only, and switched off until launch.",
       "owner": "Household programme",
       "status": "pending-ben",
@@ -52617,21 +52622,25 @@
       "id": "CLM-9905",
       "wording": "We read the map saved in this browser.",
       "lines": [
-        "The apps on your household map come first.",
-        "This page doesn’t send it anywhere."
+        "This page doesn’t send it anywhere.",
+        "on your household map come first.",
+        "on your household map first.",
+        "Anyone who can see this screen will see which ones they are.",
+        "Hide my household details",
+        "Use my household map"
       ],
-      "sources": ["features/ai-apps-compared/ui/compare.tsx", "features/monitoring-apps/ui/guide.tsx"],
+      "sources": ["features/_kit/map-choice.tsx"],
       "surfaces": ["/library/x/ai-apps-compared", "/library/x/monitoring-apps"],
       "kind": "privacy",
-      "evidence": "features/_kit/family-map.ts reads the household map kept in this browser and never writes to it or sends it. Links that depend on it don't load early.",
-      "scope": "Shown only when the household map changes the order, the age or the set-up guides. Members only, and switched off until launch.",
+      "evidence": "Our own feature: features/_kit/map-choice.tsx and features/_kit/family-map.ts. Nothing from the map shows until the parent asks, leaving the page hides it, and it is never printed. See tests/fact-guides/fact-guides.test.tsx.",
+      "scope": "The button shows only when a child on the household map has a matching app or device. The rest shows once it’s pressed. Members only, and switched off until launch.",
       "owner": "Household programme",
       "status": "pending-ben",
       "withdrawWhen": "The page starts to save or send what a parent enters or what the map holds."
     },
     {
       "id": "CLM-9906",
-      "wording": "isn’t allowed at the age you chose.",
+      "wording": "No app here shows a parent everything.",
       "lines": [
         "… For ages … and over.",
         "For ages",
@@ -52639,8 +52648,10 @@
         "Can you link to it?",
         "Can you limit it?",
         "How old is your child?",
-        "No app here shows a parent everything.",
-        "Asking your child to show you how they use it will usually tell you more."
+        "Asking your child to show you how they use it will usually tell you more.",
+        "isn’t allowed at this age.",
+        "“Print this comparison” shows the answer for",
+        "on paper. “Print without an age” clears your choice first."
       ],
       "sources": ["features/ai-apps-compared/ui/compare.tsx"],
       "surfaces": ["/library/x/ai-apps-compared"],
@@ -52692,8 +52703,10 @@
       "wording": "Ask your child which AI apps they use, and what for.",
       "lines": [
         "Many apps have AI built in, so ask about Snapchat, Instagram and school tools too.",
-        "Pick the one they use most and set up its controls together, using the link in its details.",
-        "Next: agree your family’s rules for AI."
+        "Next: agree your family’s rules for AI.",
+        "Pick the one they use most.",
+        "If they’re too young for it, help them stop using it, without blaming them.",
+        "If they’re old enough, look for its controls together in its details."
       ],
       "sources": ["features/ai-apps-compared/ui/compare.tsx"],
       "surfaces": ["/library/x/ai-apps-compared"],
@@ -52702,6 +52715,7 @@
       "scope": "“Three things to do this week”. Members only, and switched off until launch.",
       "owner": "Household programme",
       "status": "pending-ben",
+      "reader": "Ben",
       "withdrawWhen": "The page or this advice changes."
     },
     {
@@ -52720,12 +52734,15 @@
       "id": "CLM-9911",
       "wording": "If a chat has worried you or your child,",
       "lines": [
-        "If a chat has worried you or your child, see who can help now."
+        "If a chat has worried you or your child, see who can help now.",
+        "Do you suspect online child sexual abuse or grooming?",
+        "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened.",
+        "If it isn’t an emergency, call the police on 101 now."
       ],
       "sources": ["features/ai-apps-compared/ui/compare.tsx"],
       "surfaces": ["/library/x/ai-apps-compared"],
       "kind": "boundary",
-      "evidence": "Emergency, child safety. Links to /emergency.",
+      "evidence": "Emergency, child safety. Links to /emergency. Crimes in progress: Police Scotland, “Online grooming” (https://www.scotland.police.uk/advice/cybercrime/online-grooming/), read on 27 December 2026. The 999 and 101 sentences are the shared words, item 0, of 28 December 2026. Sentences this page shares word for word with open pages are left out here, because one waiting here would hold those pages back. The Northern Ireland number is in CLM-423-109, and must be approved there before this guide opens.",
       "scope": "End of the guide. Members only, and switched off until launch.",
       "owner": "Household programme",
       "status": "pending-ben",
@@ -52744,12 +52761,12 @@
         "You can’t read your teen’s chats or see what they’re doing in the app.",
         "OpenAI says it gives under-18s a teen version.",
         "It goes by the age they gave, an age check, or its own estimate of their age.",
-        "Is ChatGPT safe for all ages?"
+        "This covers the linked account only, so check whether your child also uses ChatGPT without it."
       ],
       "sources": ["features/ai-apps-compared/apps.ts"],
       "surfaces": ["/library/x/ai-apps-compared"],
       "kind": "sources",
-      "evidence": "Read on 22 December 2026: OpenAI, “Is ChatGPT safe for all ages?” (https://help.openai.com/en/articles/8313401-is-chatgpt-safe-for-all-ages); OpenAI, “Managing parental controls in ChatGPT” (https://help.openai.com/en/articles/12315553-managing-parental-controls-in-chatgpt); OpenAI, “ChatGPT for Teens” (https://help.openai.com/en/articles/20001421-chatgpt-for-teens).",
+      "evidence": "Read on 22 December 2026: OpenAI, “Is ChatGPT safe for all ages?” (https://help.openai.com/en/articles/8313401-is-chatgpt-safe-for-all-ages); OpenAI, “Managing parental controls in ChatGPT” (https://help.openai.com/en/articles/12315553-managing-parental-controls-in-chatgpt); OpenAI, “ChatGPT for Teens” (https://help.openai.com/en/articles/20001421-chatgpt-for-teens). “Is ChatGPT safe for all ages?” is the title of OpenAI’s own page, used as its link.",
       "scope": "ChatGPT card. Members only, and switched off until launch.",
       "owner": "Household programme",
       "status": "pending-ben",
@@ -52757,17 +52774,19 @@
     },
     {
       "id": "CLM-9913",
-      "wording": "Yes, but don’t rely on it",
+      "wording": "Sometimes, but don’t rely on it",
       "lines": [
-        "OpenAI may tell you in a few serious situations, such as signs of serious self-harm.",
-        "It says this isn’t live monitoring and may not catch everything.",
-        "In tests published in October 2026, Common Sense Media got no alerts on newly linked accounts, even when testers talked openly about suicide.",
-        "Don’t rely on alerts alone."
+        "Your accounts need to be linked.",
+        "OpenAI may notify you about serious safety concerns.",
+        "Notifications can take a few hours to start and may miss concerns.",
+        "In a separate test published in October 2026, Common Sense Media received no alerts from newly linked accounts, even when testers described suicidal thoughts.",
+        "Don’t rely on alerts to know how your teen is.",
+        "A few alerts did arrive on accounts used for weeks."
       ],
       "sources": ["features/ai-apps-compared/apps.ts"],
       "surfaces": ["/library/x/ai-apps-compared"],
       "kind": "sources",
-      "evidence": "Child safety. Read on 22 December 2026: OpenAI, “Managing parental controls in ChatGPT” (https://help.openai.com/en/articles/12315553-managing-parental-controls-in-chatgpt); Common Sense Media, “ChatGPT for Teens risk assessment” (https://institute.commonsensemedia.org/risk-assessments/chatgpt-teens).",
+      "evidence": "Child safety. Read on 26 December 2026: OpenAI, “Managing parental controls in ChatGPT” (https://help.openai.com/en/articles/12315553-managing-parental-controls-in-chatgpt); Common Sense Media, “Why we stand behind our ChatGPT findings” (https://institute.commonsensemedia.org/why-we-stand-behind-our-chatgpt-findings). Its risk assessment (https://institute.commonsensemedia.org/risk-assessments/chatgpt-teens) reports four alerts across weeks of other testing.",
       "scope": "ChatGPT card, alerts. Members only, and switched off until launch.",
       "owner": "Household programme",
       "status": "pending-ben",
@@ -52815,14 +52834,17 @@
       "wording": "This works through a Microsoft family group, using Microsoft Family Safety.",
       "lines": [
         "Microsoft says you may be able to block Copilot, set time limits and choose features such as images, voice and AI companions, using Family Safety or the device’s own settings.",
-        "To block it fully, Microsoft says to block the Copilot app, block other browsers, and add copilot.microsoft.com to the blocked sites.",
         "You repeat app blocks for each app, device and child.",
-        "For young people, Microsoft says Copilot doesn’t personalise answers from past chats or show personalised ads."
+        "For young people, Microsoft says Copilot doesn’t personalise answers from past chats or show personalised ads.",
+        "Depends on the device",
+        "To block it, Microsoft says to block the Copilot app, block other browsers, and add copilot.microsoft.com to the blocked sites.",
+        "Then check on their device that it’s blocked.",
+        "For anyone under 18, a parent or guardian has to agree to Microsoft’s terms."
       ],
       "sources": ["features/ai-apps-compared/apps.ts"],
       "surfaces": ["/library/x/ai-apps-compared"],
       "kind": "sources",
-      "evidence": "Read on 22 December 2026: Microsoft, “Copilot for young people” (https://support.microsoft.com/en-gb/privacy/microsoft-copilot/young-people); Microsoft, “Block or unblock apps with Family Safety” (https://support.microsoft.com/en-gb/family-safety/block-or-unblock-apps-with-microsoft-family-safety).",
+      "evidence": "Read on 22 December 2026: Microsoft, “Copilot for young people” (https://support.microsoft.com/en-gb/privacy/microsoft-copilot/young-people); Microsoft, “Block or unblock apps with Family Safety” (https://support.microsoft.com/en-gb/family-safety/block-or-unblock-apps-with-microsoft-family-safety). Microsoft Services Agreement (https://www.microsoft.com/en-gb/servicesagreement), read on 28 December 2026.",
       "scope": "Copilot card. Members only, and switched off until launch.",
       "owner": "Household programme",
       "status": "pending-ben",
@@ -52844,19 +52866,18 @@
       "id": "CLM-9918",
       "wording": "This works through supervision on Instagram, Facebook, Messenger or the Meta AI app.",
       "lines": [
-        "You can see the topics your teen asked Meta AI about in the past seven days, not the conversations.",
-        "Supervision lets you set time limits and breaks.",
+        "On Instagram, Facebook and Messenger, supervision lets you set time limits and breaks.",
         "On Instagram and in the Meta AI app, there’s also a stricter content setting that limits what Meta AI will talk about.",
         "You need to have supervision set up with your teen first.",
         "In January 2026, Meta said it was pausing teens’ access to its AI characters.",
         "Meta’s guide to what parents can see",
-        "This came before the parent tools described here.",
-        "Yes, on Instagram"
+        "This came before Meta introduced topic summaries and alerts about chats with Meta AI.",
+        "For the app you supervise, you can see the topics your teen asked Meta AI about in the past seven days, not the conversations."
       ],
       "sources": ["features/ai-apps-compared/apps.ts"],
       "surfaces": ["/library/x/ai-apps-compared"],
       "kind": "sources",
-      "evidence": "Read on 22 December 2026: Meta, “Meta AI terms” (https://www.facebook.com/legal/ai-terms); Meta, “What parents can see about Meta AI” (https://about.fb.com/news/2026/04/helping-parents-understand-conversations-their-teens-are-having-with-ai/); Meta, “Meta’s approach to teens and AI” (https://about.fb.com/news/2025/10/teen-ai-safety-approach/); Meta, “Alerts to parents about distress” (https://about.fb.com/news/2026/07/keeping-parents-informed-teens-distress-conversations-meta-ai/).",
+      "evidence": "Read on 22 December 2026: Meta, “Meta AI terms” (https://www.facebook.com/legal/ai-terms); Meta, “What parents can see about Meta AI” (https://about.fb.com/news/2026/04/helping-parents-understand-conversations-their-teens-are-having-with-ai/); Meta, “Meta’s approach to teens and AI” (https://about.fb.com/news/2025/10/teen-ai-safety-approach/). Meta says the topics are shown for the specific app supervised. The rating is dated 15 August 2025; Meta announced topic summaries in April 2026 and alerts in July 2026.",
       "scope": "Meta AI card. Members only, and switched off until launch.",
       "owner": "Household programme",
       "status": "pending-ben",
@@ -52864,17 +52885,21 @@
     },
     {
       "id": "CLM-9919",
-      "wording": "You’re told if a chat on Instagram suggests a risk of suicide or self-harm.",
+      "wording": "With Instagram supervision set up, Meta may alert you if it detects signs of suicide or self-harm in your teen’s conversation with Meta AI.",
       "lines": [
-        "In October 2026, Meta said it was rolling this out on Facebook and Messenger too, so you may not have it yet.",
-        "Meta says a person checks each one first.",
-        "The page doesn’t mention alerts for chats in the Meta AI app.",
-        "These pages don’t mention Meta AI inside WhatsApp, so don’t assume the tools work there."
+        "Sometimes, but don’t rely on it",
+        "Meta says a person reviews flagged chats before an alert is sent.",
+        "In October 2026 it announced a rollout to Facebook and Messenger too.",
+        "Don’t assume these alerts cover ordinary private messages, WhatsApp or the separate Meta AI app.",
+        "Don’t wait for an alert.",
+        "WhatsApp is separate.",
+        "In September 2026 it announced its own controls for parents, including a stricter setting for Meta AI.",
+        "Check whether they’ve reached your teen’s phone."
       ],
       "sources": ["features/ai-apps-compared/apps.ts"],
       "surfaces": ["/library/x/ai-apps-compared"],
       "kind": "sources",
-      "evidence": "Child safety. Read on 22 December 2026: Meta, “Alerts to parents about distress” (https://about.fb.com/news/2026/07/keeping-parents-informed-teens-distress-conversations-meta-ai/); Meta, “What parents can see about Meta AI” (https://about.fb.com/news/2026/04/helping-parents-understand-conversations-their-teens-are-having-with-ai/).",
+      "evidence": "Child safety. Read on 22 and 26 December 2026: Meta, “Alerts to parents about distress” (https://about.fb.com/news/2026/07/keeping-parents-informed-teens-distress-conversations-meta-ai/); Meta, “What parents can see about Meta AI” (https://about.fb.com/news/2026/04/helping-parents-understand-conversations-their-teens-are-having-with-ai/). WhatsApp's announcement of 30 September 2026 was read on 26 December 2026 (https://blog.whatsapp.com/new-controls-to-help-parents-guide-their-teens-on-whatsapp).",
       "scope": "Meta AI card, alerts and WhatsApp. Members only, and switched off until launch.",
       "owner": "Household programme",
       "status": "pending-ben",
@@ -52888,16 +52913,15 @@
         "This works through Family Centre in Snapchat.",
         "You can switch My AI off in Family Centre.",
         "It then won’t reply to your teen.",
-        "It’s all or nothing.",
         "We found no time limit or topic setting for My AI.",
         "Snapchat’s steps for turning off My AI",
         "This is more than two years old.",
-        "Limit my teen’s access to My AI"
+        "The control we found switches its replies on or off."
       ],
       "sources": ["features/ai-apps-compared/apps.ts"],
       "surfaces": ["/library/x/ai-apps-compared"],
       "kind": "sources",
-      "evidence": "Read on 22 December 2026: Snap, “Snap terms of service” (https://www.snap.com/terms?lang=en-GB); Snap, “Limit my teen’s access to My AI” (https://help.snapchat.com/hc/en-gb/articles/22628526282772-How-do-I-limit-my-teen-s-access-to-My-AI).",
+      "evidence": "Read on 22 December 2026: Snap, “Snap terms of service” (https://www.snap.com/terms?lang=en-GB); Snap, “Limit my teen’s access to My AI” (https://help.snapchat.com/hc/en-gb/articles/22628526282772-How-do-I-limit-my-teen-s-access-to-My-AI). “Limit my teen’s access to My AI” is the title of Snapchat’s own page, used as its link.",
       "scope": "My AI card. Members only, and switched off until launch.",
       "owner": "Household programme",
       "status": "pending-ben",
@@ -52938,24 +52962,25 @@
     },
     {
       "id": "CLM-9923",
-      "wording": "The company has been removing open-ended chat for under-18s.",
+      "wording": "The company says it’s ending access for under-18s.",
       "lines": [
-        "It began in the US and said other countries would follow.",
-        "We couldn’t confirm where the UK has got to."
+        "Until then, it says accounts verified as belonging to under-18s use Reading Mode.",
+        "They can browse content but can’t chat.",
+        "Don’t assume the service has correctly identified your child’s age."
       ],
       "sources": ["features/ai-apps-compared/apps.ts"],
       "surfaces": ["/library/x/ai-apps-compared"],
       "kind": "sources",
-      "evidence": "Child safety. Read on 22 December 2026: Character.AI, “Parental Insights questions” (https://support.character.ai/hc/en-us/articles/53815551510939-Parental-Insights-FAQ); Character.AI, “Changes for under-18s” (https://blog.character.ai/an-update-on-changes-to-our-under-18-experience/).",
-      "scope": "Character.AI card, alerts and open-ended chat. Members only, and switched off until launch.",
+      "evidence": "Child safety. Read on 26 December 2026: Character.AI, “What is Reading Mode?” (https://support.character.ai/hc/en-us/articles/51795669396763-What-is-Reading-Mode); Character.AI, “Questions about the new owner” (https://blog.character.ai/answers-to-frequently-asked-questions-from-smirks-and-pangs/). Neither page names countries. Sentences this page shares word for word with open pages are left out here, because one waiting here would hold those pages back. “On 22 December 2026, Character.AI said confirmed under-18s would lose access to the app in the coming weeks.” is in CLM-8219, and must be approved there before this guide opens.",
+      "scope": "Character.AI card, “Youngest age” and “Worth knowing”. Members only, and switched off until launch.",
       "owner": "Household programme",
       "status": "pending-ben",
       "reader": "Ben",
-      "withdrawWhen": "A named page changes or is taken down, or a recheck finds a line no longer matches it."
+      "withdrawWhen": "Under-18s have lost access, a named page changes or is taken down, or a recheck finds a line no longer matches it."
     },
     {
       "id": "CLM-9924",
-      "wording": "Ages 13 to 17 need a parent’s permission.",
+      "wording": "Ages 13 to 17 need a parent’s permission, and the parent has to agree to the terms.",
       "lines": [
         "13 and over.",
         "The terms and questions we read don’t describe a linked parent account.",
@@ -52976,7 +53001,8 @@
       "lines": [
         "The company pages we read don’t mention it, so check it’s there.",
         "When Common Sense Media tested it for its January 2026 review, harmful answers still got through with it on.",
-        "The company’s terms say that if someone picks certain features or types suggestive or coarse language, Grok’s replies may include coarse language, crude humour, sexual situations or violence."
+        "The company’s terms say that if someone picks certain features or types suggestive or coarse language, Grok’s replies may include coarse language, crude humour, sexual situations or violence.",
+        "The guide doesn’t say whether it covers Grok inside X."
       ],
       "sources": ["features/ai-apps-compared/apps.ts"],
       "surfaces": ["/library/x/ai-apps-compared"],
@@ -52996,12 +53022,12 @@
         "We found no setting for parents.",
         "You could use your device’s own app limits.",
         "If your child has an account, they’re under the age the company allows.",
-        "It was assessed as an assistant for adults."
+        "Its testers used accounts for ages 13 to 17."
       ],
       "sources": ["features/ai-apps-compared/apps.ts"],
       "surfaces": ["/library/x/ai-apps-compared"],
       "kind": "sources",
-      "evidence": "Read on 22 December 2026: Anthropic, “Minimum age for Claude” (https://support.claude.com/en/articles/13117299-minimum-age-requirement-access-restriction).",
+      "evidence": "Read on 22 December 2026: Anthropic, “Minimum age for Claude” (https://support.claude.com/en/articles/13117299-minimum-age-requirement-access-restriction). Common Sense Media, Claude risk assessment, read on 26 December 2026 (https://institute.commonsensemedia.org/risk-assessments/claude).",
       "scope": "Claude card. Members only, and switched off until launch.",
       "owner": "Household programme",
       "status": "pending-ben",
@@ -53054,7 +53080,8 @@
       "id": "CLM-9930",
       "wording": "There’s nowhere here to type a name or anything you find.",
       "lines": [
-        "Your ticks and date aren’t sent or saved, and they clear when you leave this page."
+        "Your ticks and date aren’t sent or saved.",
+        "Close this tab when you’ve finished, because going back to it can bring them up again."
       ],
       "sources": ["features/clean-up-whats-public/ui/steps.tsx"],
       "surfaces": ["/library/x/clean-up-whats-public"],
@@ -53067,15 +53094,14 @@
     },
     {
       "id": "CLM-9931",
-      "wording": "Is it a nude or sexual picture or video, or is someone threatening you or your child?",
+      "wording": "If there’s a threat, or a nude or sexual picture or video, don’t search for it.",
       "lines": [
-        "Don’t search for it.",
-        "See who can help now."
+        "See Emergency help."
       ],
       "sources": ["features/clean-up-whats-public/ui/steps.tsx"],
       "surfaces": ["/library/x/clean-up-whats-public"],
       "kind": "boundary",
-      "evidence": "Emergency, child safety. Links to /emergency. The box ends “Never screenshot, save or forward a nude or sexual image or video of anyone under 18, even as evidence.” That sentence also shows on /first-hour, which is already open, so it can't be pending here.",
+      "evidence": "Emergency, child safety. Links to /emergency. The box ends “Never screenshot, save or forward a nude or sexual image or video of anyone under 18, even as evidence.” That sentence also shows on /first-hour, which is already open, so it can't be pending here. The line “If anyone is in immediate danger or someone is threatening violence, call 999 now.” comes first. Ben signed those words on 22 December 2026 (CLM-421-001), so they are not pending here.",
       "scope": "First red box. Members only, and switched off until launch.",
       "owner": "Household programme",
       "status": "pending-ben",
@@ -53086,16 +53112,16 @@
       "id": "CLM-9932",
       "wording": "Are you keeping your address or whereabouts from someone who has hurt or frightened you?",
       "lines": [
-        "Otherwise, get advice before you ask anyone to remove anything.",
-        "A request can show them you’ve been looking, and a reply could give away your details.",
-        "If they may be able to see this device or your accounts, use a different one.",
         "Domestic abuse: how to get help lists helplines for England, Scotland and Northern Ireland.",
-        "In Wales, use the Live Fear Free helpline’s own page instead."
+        "In Wales, use the Live Fear Free helpline’s own page instead.",
+        "Otherwise, get advice before you search, sign in, change a setting or contact anyone.",
+        "Any of these can show them what you’re doing, and a reply could give away your details.",
+        "Use a device and accounts they can’t check."
       ],
       "sources": ["features/clean-up-whats-public/ui/steps.tsx"],
       "surfaces": ["/library/x/clean-up-whats-public"],
       "kind": "boundary",
-      "evidence": "Emergency, child safety. Read on 22 December 2026: GOV.UK, “Domestic abuse: how to get help” (https://www.gov.uk/guidance/domestic-abuse-how-to-get-help); Welsh Government, “Live Fear Free helpline” (https://www.gov.wales/live-fear-free/contact-live-fear-free). Wales has its own link because the GOV.UK page showed the wrong Wales number that day. The box also says “In immediate danger, call 999.” That sentence is already on open pages such as /terms, so it can't be pending here.",
+      "evidence": "Emergency, child safety. Read on 22 December 2026: GOV.UK, “Domestic abuse: how to get help” (https://www.gov.uk/guidance/domestic-abuse-how-to-get-help); Welsh Government, “Live Fear Free helpline” (https://www.gov.wales/live-fear-free/contact-live-fear-free). Wales has its own link because the GOV.UK page showed the wrong Wales number that day. The box also says “In immediate danger, call 999.” It isn’t listed here, because open pages such as /terms say “If a child is in immediate danger, call 999”, and the check would hold them back for the matching words. Please read it with these lines.",
       "scope": "Second red box, for a parent hiding from someone. Members only, and switched off until launch.",
       "owner": "Household programme",
       "status": "pending-ben",
@@ -53104,15 +53130,17 @@
     },
     {
       "id": "CLM-9933",
-      "wording": "Use a private window, so the searches aren’t kept in this device’s history.",
+      "wording": "Use a private window if you can.",
       "lines": [
-        "The search engine still gets what you type, so don’t put your child’s full name, school and address in the same search.",
-        "If someone you’re worried about could find it, don’t print it."
+        "It can keep searches out of this browser’s usual history once you close every private window.",
+        "It won’t hide them from monitoring software, the search provider or someone watching the device.",
+        "Don’t put your child’s full name, school and address in the same search.",
+        "If someone you’re worried about could find a printed copy, don’t print this page or leave written notes where they could see them."
       ],
       "sources": ["features/clean-up-whats-public/ui/steps.tsx"],
       "surfaces": ["/library/x/clean-up-whats-public"],
       "kind": "boundary",
-      "evidence": "Child safety. Our advice on private searching and keeping notes away from someone who might look.",
+      "evidence": "Child safety. Read on 26 December 2026: Google, “How private browsing works in Chrome” (https://support.google.com/chrome/answer/9845881?hl=en-GB). The rest is our advice on private searching and keeping notes away from someone who might look.",
       "scope": "Step 1. Members only, and switched off until launch.",
       "owner": "Household programme",
       "status": "pending-ben",
@@ -53192,12 +53220,12 @@
     },
     {
       "id": "CLM-9938",
-      "wording": "There's a photo or video of my child, [first name, class or group], at [web address, or where you saw it].",
+      "wording": "My child's [name, photo, video or other details] can be seen at [web address, or where you saw it].",
       "lines": [
         "Hello,",
-        "Please take it down and tell me when that's done.",
-        "I'd also like to change our photo choices, so that you don't use pictures of [first name] on [your website / social media / printed material] from now on.",
-        "If you need to keep using any picture, please tell me which one and why."
+        "Please take this down and tell me when that's done.",
+        "If you need to keep any of it, please tell me what and why.",
+        "[For photos and videos: I'd also like to change our photo choices, so that you don't use pictures of (first name) on (your website / social media / printed material) from now on.]"
       ],
       "sources": ["features/clean-up-whats-public/routes.ts"],
       "surfaces": ["/library/x/clean-up-whats-public"],
@@ -53210,14 +53238,14 @@
     },
     {
       "id": "CLM-9939",
-      "wording": "It’s usually the quickest way, and most people don’t mind.",
+      "wording": "Ask them privately.",
       "lines": [
-        "Ask them first.",
         "Ask them to check who can see their other posts too.",
         "If the account is private and it’s a personal post, data protection law probably doesn’t apply.",
         "You’re relying on a friendly yes.",
         "If the post is public, the law may apply.",
-        "The ICO suggests asking the person, allowing a month, then complaining to it, though it may do no more than contact them."
+        "It’s usually the quickest way.",
+        "The ICO, the UK’s data protection regulator, suggests asking the person, allowing a month, then complaining to it, though it may do no more than contact them."
       ],
       "sources": ["features/clean-up-whats-public/routes.ts"],
       "surfaces": ["/library/x/clean-up-whats-public"],
@@ -53230,12 +53258,10 @@
     },
     {
       "id": "CLM-9940",
-      "wording": "We're trying to keep pictures of [child's first name] off public pages, so would you mind taking it down?",
+      "wording": "Hi [name], could you please take down the picture of [child's first name]?",
       "lines": [
-        "Hi [name], lovely photo!",
-        "I'd love a copy for us to keep.",
         "Next time, could you check with us first?",
-        "Thanks so much x"
+        "We're trying to keep pictures of them off public pages."
       ],
       "sources": ["features/clean-up-whats-public/routes.ts"],
       "surfaces": ["/library/x/clean-up-whats-public"],
@@ -53251,12 +53277,13 @@
       "wording": "A post by someone you can’t ask, or who said no",
       "lines": [
         "Facebook has a page for photos of your child.",
-        "If they’re 13 or over, they may need to report it themselves.",
         "Instagram’s tips for parents explain how to report an image of your child.",
         "YouTube takes privacy complaints about videos.",
         "TikTok has a privacy report form.",
-        "Each app decides by its own rules, and your child usually has to be recognisable in the picture.",
-        "Ask Facebook to remove a photo of your child"
+        "Ask Facebook to remove a photo of your child",
+        "Depending on their age, your child may need to report it themselves.",
+        "Each app decides by its own rules.",
+        "Say how someone could tell it’s your child, including from their name or voice."
       ],
       "sources": ["features/clean-up-whats-public/routes.ts"],
       "surfaces": ["/library/x/clean-up-whats-public"],
@@ -53275,10 +53302,10 @@
         "Opt out of the open register, which anyone can buy.",
         "You’ll stay on the full register, and it won’t affect your right to vote.",
         "For any other site, look for its own removal page.",
-        "If there isn’t one, send the request below.",
         "Ask Google to remove results that show your address, phone number or email.",
         "Opting out doesn’t remove copies that companies already have.",
-        "In Northern Ireland, the open register is called the edited register, and the Electoral Office for Northern Ireland runs it."
+        "In Northern Ireland, the open register is called the edited register, and the Electoral Office for Northern Ireland runs it.",
+        "If there isn’t one, check you’re on the real site, find its contact details there and send the request below."
       ],
       "sources": ["features/clean-up-whats-public/routes.ts"],
       "surfaces": ["/library/x/clean-up-whats-public"],
@@ -53291,15 +53318,15 @@
     },
     {
       "id": "CLM-9943",
-      "wording": "If being on the register could put you at risk, you may be able to register anonymously instead.",
+      "wording": "If someone finding your address could put you at risk, look at registering to vote anonymously first.",
       "lines": [
-        "Your name and address then stay off both versions.",
-        "You’ll need to send evidence, and Northern Ireland has its own process."
+        "Your name and address then stay off both the full register and the open one.",
+        "You’ll need to send evidence and renew it, and Northern Ireland has its own process."
       ],
       "sources": ["features/clean-up-whats-public/routes.ts"],
       "surfaces": ["/library/x/clean-up-whats-public"],
       "kind": "sources",
-      "evidence": "Child safety. Read on 22 December 2026: GOV.UK, “Register to vote anonymously” (https://www.gov.uk/government/publications/register-to-vote-anonymously-paper-form).",
+      "evidence": "Child safety. Read on 22 December 2026: GOV.UK, “Register to vote anonymously” (https://www.gov.uk/government/publications/register-to-vote-anonymously-paper-form). Electoral Commission, read on 26 December 2026: anonymous registration lasts one year in Great Britain (https://www.electoralcommission.org.uk/i-am-a/voter/register-vote-and-update-your-details/register-vote-anonymously).",
       "scope": "Steps for an address, when being listed is a risk. Members only, and switched off until launch.",
       "owner": "Household programme",
       "status": "pending-ben",
@@ -53308,13 +53335,14 @@
     },
     {
       "id": "CLM-9944",
-      "wording": "If you can still sign in, delete the account from its own settings.",
+      "wording": "If the account is yours, or you have permission to close it, delete it from its own settings.",
       "lines": [
-        "Save anything you want to keep first.",
-        "If you can’t get in, send the company the request below.",
+        "If the account is yours, or you have permission to ask, but you can’t get in, send the company the request below.",
         "Leave out passwords.",
-        "The company may ask for proof of who you are, so send only what it needs.",
-        "A company can refuse in some cases, but it has to tell you why."
+        "A company can refuse in some cases, but it has to tell you why.",
+        "First check what you’d lose, such as things you’ve bought, or other accounts that use it to sign in.",
+        "Check the email address is the company’s own.",
+        "It may ask for proof of who you are, so send only what it needs."
       ],
       "sources": ["features/clean-up-whats-public/routes.ts"],
       "surfaces": ["/library/x/clean-up-whats-public"],
@@ -53327,14 +53355,21 @@
     },
     {
       "id": "CLM-9945",
-      "wording": "Please delete the personal information you hold about [me / my child, first name].",
+      "wording": "Please delete [my whole account / only this information: say what].",
       "lines": [
         "Hello,",
         "You can find it at [web address or account username].",
         "I'm asking under the right to erasure in UK data protection law.",
-        "[For a child: I'm their parent, and I'm asking on their behalf because (they've asked me to / they're too young to do this themselves).]",
         "Please reply within one calendar month to say what you've deleted.",
-        "If you're refusing any part of this, please tell me why."
+        "If you're refusing any part of this, please tell me why.",
+        "It's about [me / my child, first name].",
+        "[For a child: I'm their parent or guardian, and I'm asking on their behalf because (they've asked me to / they're too young to do this themselves).]",
+        "Request to take one detail off a page",
+        "Please remove [my address / my phone number / my child's name or school / another detail] from public view at [web address].",
+        "[For a child: I'm their parent or guardian, and I'm asking on their behalf.]",
+        "Please leave my account and the rest of my information as they are.",
+        "Please tell me when that's done.",
+        "If you can't do it, please tell me why."
       ],
       "sources": ["features/clean-up-whats-public/routes.ts"],
       "surfaces": ["/library/x/clean-up-whats-public"],
@@ -53347,12 +53382,11 @@
     },
     {
       "id": "CLM-9946",
-      "wording": "Ask the website to remove it first.",
+      "wording": "For an ordinary picture of someone under 18 on a page or account you don’t manage, use Google’s form.",
       "lines": [
         "Search engines only hide a result.",
         "The page itself stays up.",
-        "For a picture of someone under 18, use Google’s form.",
-        "A child, parent or relative can ask.",
+        "The child in the picture can ask, or a parent or relative authorised to act for them.",
         "It needs the address of the picture itself, not the page it’s on.",
         "Adults can use Google’s “Results about you” to look for their own contact details, where it’s available.",
         "Bing has its own form.",
@@ -53361,23 +53395,27 @@
         "If the page has already gone, ask Google to refresh the result.",
         "Old copies can stay on the Internet Archive, which takes requests by email.",
         "Search engines can say no, for example if a page is news or of public interest.",
-        "Ask the Internet Archive to remove a page"
+        "Ask the Internet Archive to remove a page",
+        "If it doesn’t put anyone at risk, ask the website to remove it first.",
+        "You can use the message below."
       ],
       "sources": ["features/clean-up-whats-public/routes.ts"],
       "surfaces": ["/library/x/clean-up-whats-public"],
       "kind": "sources",
-      "evidence": "Read on 22 December 2026: Google, “Remove pictures of under-18s from Google” (https://support.google.com/websearch/answer/10949130?hl=en-GB); Google, “Results about you” (https://support.google.com/websearch/answer/12719076?hl=en-GB); Microsoft, “Ask Bing to block results in Europe” (https://www.bing.com/webmaster/tools/eu-privacy-request); Google, “Refresh old Google results” (https://support.google.com/websearch/answer/6349986?hl=en-GB); Internet Archive, “Ask the Internet Archive to remove a page” (https://help.archive.org/help/how-do-i-request-to-remove-something-from-archive-org/).",
+      "evidence": "Read on 22 December 2026: Google, “Remove pictures of under-18s from Google” (https://support.google.com/websearch/answer/10949130?hl=en-GB); Google, “Results about you” (https://support.google.com/websearch/answer/12719076?hl=en-GB); Microsoft, “Ask Bing to block results in Europe” (https://www.bing.com/webmaster/tools/eu-privacy-request); Google, “Refresh old Google results” (https://support.google.com/websearch/answer/6349986?hl=en-GB); Internet Archive, “Ask the Internet Archive to remove a page” (https://help.archive.org/help/how-do-i-request-to-remove-something-from-archive-org/). Google’s picture removal form (https://support.google.com/websearch/contact/content_removal_form), read on 27 December 2026: someone asking for another person must have the authority to do so.",
       "scope": "Steps for search results. Members only, and switched off until launch.",
       "owner": "Household programme",
       "status": "pending-ben",
+      "reader": "Ben",
       "withdrawWhen": "A named page changes or is taken down, or a recheck finds a line no longer matches it."
     },
     {
       "id": "CLM-9947",
-      "wording": "Fill in the parts in square brackets before you send it.",
+      "wording": "Fill in the parts in square brackets that apply to you, and delete the rest, before you send it.",
       "lines": [
         "Copied.",
-        "Your browser didn’t allow copying, so we’ve selected the text for you to copy."
+        "We couldn’t copy the message.",
+        "Select and copy the text yourself, then check it before you send it."
       ],
       "sources": ["features/clean-up-whats-public/ui/steps.tsx"],
       "surfaces": ["/library/x/clean-up-whats-public"],
@@ -53390,14 +53428,16 @@
     },
     {
       "id": "CLM-9948",
-      "wording": "These rights belong to your child, even when you’re the one asking.",
+      "wording": "If it’s about you, these rights are yours.",
       "lines": [
         "Whose choice is it?",
-        "You can ask for them if they’re too young to understand, if they want you to, or if it’s clearly best for them.",
         "In Scotland, a child aged 12 or over is usually thought old enough to decide for themselves.",
         "In England, Wales and Northern Ireland, there’s no set age.",
         "It depends on how much your child understands.",
-        "Whatever their age, talk to them first."
+        "If it’s about your child, they belong to your child, even when you’re the one asking.",
+        "If you have parental responsibility, you can usually ask for them if they’re too young to understand, if they want you to, or if it’s clearly best for them.",
+        "Whatever their age, talk to them first if you can.",
+        "Don’t ask for anyone else’s account or information to be removed without their permission."
       ],
       "sources": ["features/clean-up-whats-public/ui/steps.tsx"],
       "surfaces": ["/library/x/clean-up-whats-public"],
@@ -53406,15 +53446,16 @@
       "scope": "“Whose choice is it?”. Members only, and switched off until launch.",
       "owner": "Household programme",
       "status": "pending-ben",
+      "reader": "Ben",
       "withdrawWhen": "A named page changes or is taken down, or a recheck finds a line no longer matches it."
     },
     {
       "id": "CLM-9949",
-      "wording": "Set your own accounts to friends only, and check old profile and cover photos.",
+      "wording": "Choose the most private setting that suits you on your own accounts.",
       "lines": [
-        "Those are often public.",
         "Tell the school and clubs your photo choices at the start of each year.",
-        "Ask your child before you post about them."
+        "Ask your child before you post about them.",
+        "Check who already follows you, and which old profile and cover photos anyone can see."
       ],
       "sources": ["features/clean-up-whats-public/ui/steps.tsx"],
       "surfaces": ["/library/x/clean-up-whats-public"],
@@ -53427,17 +53468,18 @@
     },
     {
       "id": "CLM-9950",
-      "wording": "If you asked a company to delete information, it normally has one calendar month to answer.",
+      "wording": "It can take up to two more months if the request is complicated, but it has to tell you.",
       "lines": [
-        "It can take up to two more months if the request is complicated, but it has to tell you.",
         "If it asks for proof of who you are, the month starts once it has that.",
         "If a company still doesn’t answer, or you disagree with its reason, you can complain to it.",
-        "After that, you can complain to the Information Commissioner’s Office for free."
+        "Only send the reminder above once the right date has passed.",
+        "If you asked a company to delete information, it normally has one calendar month to answer, from the day it gets your request.",
+        "After that, you can complain to the ICO, the UK’s data protection regulator, for free."
       ],
       "sources": ["features/clean-up-whats-public/ui/steps.tsx"],
       "surfaces": ["/library/x/clean-up-whats-public"],
       "kind": "sources",
-      "evidence": "Read on 22 December 2026: Information Commissioner’s Office, “Your right to get your data deleted” (https://ico.org.uk/for-the-public/your-right-to-get-your-data-deleted/).",
+      "evidence": "Read on 22 December 2026: Information Commissioner’s Office, “Your right to get your data deleted” (https://ico.org.uk/for-the-public/your-right-to-get-your-data-deleted/). The Information Commissioner's Office became the Information Commission on 30 September 2026 and still uses the name ICO, so our pages say ICO. We couldn't open ico.org.uk to confirm this.",
       "scope": "Step 4, how long an answer takes. Members only, and switched off until launch.",
       "owner": "Household programme",
       "status": "pending-ben",
@@ -53445,13 +53487,13 @@
     },
     {
       "id": "CLM-9951",
-      "wording": "I wrote to you on [date] asking you to delete personal information about [me / my child, first name].",
+      "wording": "I wrote to you on [date] asking you to [delete / take down] information about [me / my child, first name].",
       "lines": [
         "Hello,",
         "You can find it at [web address or account username].",
         "I haven't had an answer.",
         "Please reply within 14 days.",
-        "If I don't hear from you, I may complain to the Information Commissioner's Office."
+        "If I don't hear from you, I may complain to the ICO, the UK's data protection regulator."
       ],
       "sources": ["features/clean-up-whats-public/routes.ts"],
       "surfaces": ["/library/x/clean-up-whats-public"],
@@ -53465,6 +53507,9 @@
     {
       "id": "CLM-9952",
       "wording": "If someone you’re worried about can see your calendar, keep the date somewhere private instead.",
+      "lines": [
+        "Only print this if nobody you’re worried about could find it, or see what the printer has printed."
+      ],
       "sources": ["features/clean-up-whats-public/ui/steps.tsx"],
       "surfaces": ["/library/x/clean-up-whats-public"],
       "kind": "boundary",
@@ -53477,12 +53522,15 @@
     },
     {
       "id": "CLM-9953",
-      "wording": "If you asked a company to delete something, put in the date you sent it and add the reminder to your calendar before you leave.",
+      "wording": "If you asked a company to delete something, put in the date it got your request, and add the reminder to your calendar before you leave.",
       "lines": [
-        "This page won’t remember it.",
         "Set an alert on it if you want one.",
-        "When did you send your request?",
-        "They should answer by about"
+        "Check for an answer on",
+        "If it asked for proof of who you are, use the date it got that.",
+        "This page doesn’t save the date.",
+        "When did they get your request?",
+        "If that’s a weekend or a bank holiday, they have until the next working day.",
+        "If they’ve told you they need longer, use their date instead."
       ],
       "sources": ["features/clean-up-whats-public/ui/steps.tsx"],
       "surfaces": ["/library/x/clean-up-whats-public"],
@@ -53495,14 +53543,15 @@
     },
     {
       "id": "CLM-9954",
-      "wording": "Find out what each app can show you, what it misses, and whether it works in the UK, before you pay for one.",
+      "wording": "See what six monitoring tools can show you, what they miss, and what we could confirm about using them in the UK, before you pay for one.",
       "lines": [
-        "We don’t earn anything from these companies, and the order isn’t a ranking."
+        "No app company pays us to appear here or to be recommended, and we don’t use affiliate links.",
+        "The order isn’t a ranking."
       ],
       "sources": ["features/monitoring-apps/manifest.ts"],
       "surfaces": ["/library/x/monitoring-apps"],
       "kind": "boundary",
-      "evidence": "No money or free product was received from any company named. Tools are listed in a fixed order, except that ones matching the household map come first.",
+      "evidence": "No money or free product was received from any company named. Tools are listed in a fixed order, except that ones matching the household map come first. The line about payment follows CLM-009 on /trust, which Ben approved on 12 December 2026.",
       "scope": "Opening line and Limits panel. Members only, and switched off until launch.",
       "owner": "Household programme",
       "status": "pending-ben",
@@ -53513,9 +53562,9 @@
       "wording": "No app shows you everything, and none replaces your child being able to come to you.",
       "lines": [
         "The controls already on the phone are free, so start there.",
-        "These set-up guides match your household map:",
         "Our guides show you how to set them up:",
-        "Next: set up the free controls on your child’s device."
+        "Next: set up the free controls on your child’s device.",
+        "These guides may help with the devices on your household map:"
       ],
       "sources": ["features/monitoring-apps/ui/guide.tsx"],
       "surfaces": ["/library/x/monitoring-apps"],
@@ -53546,10 +53595,13 @@
     {
       "id": "CLM-9957",
       "wording": "If you’re thinking about it, talk to your child first and say why you’re worried.",
+      "lines": [
+        "Ask about the part that worries you, instead of reading everything."
+      ],
       "sources": ["features/monitoring-apps/ui/guide.tsx"],
       "surfaces": ["/library/x/monitoring-apps"],
       "kind": "boundary",
-      "evidence": "Child safety. Our advice, shown when a parent chooses “Read messages, or be warned about them”.",
+      "evidence": "Child safety. Our advice, shown when a parent chooses “Read messages, or be warned about them”. The lines about pictures are in the words all our pages share. The note ends with “If you already have it, in a message or on your device, ask the police straight away what to do with it, and don’t keep it longer than they tell you to.” Ben signed those words (CLM-390-017), so they are not pending here. Sentences this page shares word for word with open pages are left out here, because one waiting here would hold those pages back. The picture sentences are in CLM-366-845 and CLM-9876, and must be approved there before this guide opens.",
       "scope": "Under the answers about messages. Members only, and switched off until launch.",
       "owner": "Household programme",
       "status": "pending-ben",
@@ -53562,12 +53614,15 @@
       "lines": [
         "Children who find out they’ve been watched in secret may stop telling you things.",
         "Action for Children suggests telling your child what you check and why.",
-        "It says to look without their agreement only if you think they’re at risk of harm."
+        "It says to look without their agreement only if you think they’re at risk of harm, and that risk outweighs their reaction.",
+        "If you think they’re at risk, get advice about that first.",
+        "Never use your child’s device to check on another adult.",
+        "If a court order covers your child, follow it."
       ],
       "sources": ["features/monitoring-apps/ui/guide.tsx"],
       "surfaces": ["/library/x/monitoring-apps"],
       "kind": "sources",
-      "evidence": "Child safety. Read on 22 December 2026: Action for Children, “Checking or tracking your child’s phone” (https://parents.actionforchildren.org.uk/home-family-life/technology/checking-tracking-your-childs-phone/). “We suggest you never hide it” and the sentence after it are our advice.",
+      "evidence": "Child safety. Read on 22 and 26 December 2026: Action for Children, “Checking or tracking your child’s phone” (https://parents.actionforchildren.org.uk/home-family-life/technology/checking-tracking-your-childs-phone/). “We suggest you never hide it” and the sentence after it are our advice.",
       "scope": "“Tell your child first”. Members only, and switched off until launch.",
       "owner": "Household programme",
       "status": "pending-ben",
@@ -53598,22 +53653,29 @@
       "wording": "Built in to iPhones, iPads and Macs",
       "lines": [
         "Set limits for apps and for time on the device.",
-        "Approve apps before they’re used.",
         "Choose which websites they can open.",
         "Through Find My.",
-        "Each person chooses whether to share, and can stop at any time.",
-        "It needs a Child Account in Family Sharing, and an Apple device for your child.",
+        "When the family organiser turns on location sharing, their location is shared automatically with the family group.",
+        "Other family members can usually choose whether to share.",
+        "Screen Time can stop a child or teenager changing that choice.",
         "Yes.",
         "Apple’s UK support pages cover it.",
         "Parental controls on your child’s iPhone and iPad",
         "You choose who they can communicate with in Phone, FaceTime and Messages.",
         "Communication Safety talks to your child directly, on their device.",
-        "Apple says it isn’t told what was found, but your child can choose to report nudity to Apple."
+        "Apple says detection happens on your child’s device.",
+        "On supported software, if nudity is detected in an iMessage or FaceTime video call, your child can report the sender.",
+        "Doing so sends the sensitive content to Apple for review.",
+        "Ask for your approval before eligible App Store downloads.",
+        "You may also be asked when your child downloads a shared app again.",
+        "You won’t be asked when they download their own purchase again, install an update or use a redemption code.",
+        "To manage it from your own device, you need Family Sharing, and your child needs a Child Account and an Apple device.",
+        "Approve what your child buys and downloads"
       ],
       "sources": ["features/monitoring-apps/tools.ts"],
       "surfaces": ["/library/x/monitoring-apps"],
       "kind": "sources",
-      "evidence": "Read on 22 December 2026: Apple, “Communication Safety” (https://support.apple.com/en-gb/105069); Apple, “Parental controls on your child’s iPhone and iPad” (https://support.apple.com/en-gb/105121); Apple, “Share your location with your family group” (https://support.apple.com/en-gb/105107).",
+      "evidence": "Read on 22 December 2026: Apple, “Communication Safety” (https://support.apple.com/en-gb/105069); Apple, “Parental controls on your child’s iPhone and iPad” (https://support.apple.com/en-gb/105121); Apple, “Share your location with your family group” (https://support.apple.com/en-gb/105107). Apple, “Approve what your child buys and downloads”, read on 26 December 2026 (https://support.apple.com/en-gb/105055). Apple, “Share locations with family on iPhone”, read on 27 December 2026 (https://support.apple.com/en-gb/guide/iphone/iph6231f621a/ios).",
       "scope": "Apple Screen Time card. Members only, and switched off until launch.",
       "owner": "Household programme",
       "status": "pending-ben",
@@ -53621,17 +53683,21 @@
     },
     {
       "id": "CLM-9961",
-      "wording": "Communication Safety blurs nude pictures and videos and warns your child.",
+      "wording": "Communication Safety can blur pictures and videos it identifies as containing nudity, and warn your child before viewing or sending them.",
       "lines": [
-        "From version 27 of Apple’s software it also looks for gore and violence, but only in FaceTime video messages, not live calls.",
-        "Your child can still choose to look, but if you set a Screen Time passcode, a child under 13 needs it first.",
-        "The pages we read don’t say you can read messages.",
-        "Communication Safety works in Messages, AirDrop, FaceTime and some other apps, not everywhere."
+        "On supported devices, version 27 adds checks for gore and violence.",
+        "Apple’s pages disagree about coverage during live FaceTime calls, so don’t rely on it there.",
+        "On current software, a child under 13 needs a parent or guardian to enter the Screen Time passcode to view flagged content, if one is set.",
+        "Older children can generally choose to continue after warnings.",
+        "This feature doesn’t give you access to your child’s messages.",
+        "What Communication Safety covers varies by device and app.",
+        "The warnings go to your child.",
+        "The pages we read don’t say you get one."
       ],
       "sources": ["features/monitoring-apps/tools.ts"],
       "surfaces": ["/library/x/monitoring-apps"],
       "kind": "sources",
-      "evidence": "Child safety. Read on 22 December 2026: Apple, “Communication Safety” (https://support.apple.com/en-gb/105069); Apple, “Parental controls on your child’s iPhone and iPad” (https://support.apple.com/en-gb/105121).",
+      "evidence": "Child safety. Read on 26 December 2026: Apple, “Communication Safety” (https://support.apple.com/en-gb/105069), which limits gore and violence to FaceTime video messages; Apple, “Parental controls on your child’s iPhone and iPad” (https://support.apple.com/en-gb/105121) and Apple’s announcement (https://www.apple.com/uk/newsroom/2026/09/apples-new-child-safety-features-now-available/), which include FaceTime calls.",
       "scope": "Apple Screen Time card, messages and Communication Safety. Members only, and switched off until launch.",
       "owner": "Household programme",
       "status": "pending-ben",
@@ -53647,8 +53713,9 @@
         "Time limits don’t apply on an iPhone.",
         "App controls don’t apply on an iPhone.",
         "Filters for Chrome, Google Search and Google Play.",
-        "Chrome limits don’t apply on an iPhone.",
-        "For their Android device only.",
+        "On an iPhone or iPad, the Chrome filters only work while your child is signed in to Chrome.",
+        "Signing out or using another browser gets round them.",
+        "For their Android device or a compatible Fitbit only.",
         "Google says you can’t read emails or messages, or listen to calls.",
         "You can manage who they call and text in some apps.",
         "If you add it to an account your child already has, you can’t see their screen, past searches, Chrome history or YouTube watch history.",
@@ -53662,7 +53729,7 @@
       "sources": ["features/monitoring-apps/tools.ts"],
       "surfaces": ["/library/x/monitoring-apps"],
       "kind": "sources",
-      "evidence": "Read on 22 December 2026: Google, “Add and manage supervision” (https://support.google.com/families/answer/9055704?hl=en-GB); Google, “Family Link questions” (https://families.google/intl/en_uk/familylink/faq/).",
+      "evidence": "Read on 22 December 2026: Google, “Add and manage supervision” (https://support.google.com/families/answer/9055704?hl=en-GB); Google, “Family Link questions” (https://families.google/intl/en_uk/familylink/faq/). Google, “Manage your child’s Chrome account” (https://support.google.com/families/answer/7087030?hl=en-GB) and “Find your child’s devices” (https://support.google.com/families/answer/7103413?hl=en-GB), read on 28 December 2026.",
       "scope": "Google Family Link card. Members only, and switched off until launch.",
       "owner": "Household programme",
       "status": "pending-ben",
@@ -53672,23 +53739,24 @@
       "id": "CLM-9963",
       "wording": "From Microsoft, for Windows, Xbox and Android",
       "lines": [
-        "For connected Windows, Xbox and Android devices.",
-        "Phone limits only work on Android.",
+        "You can limit time on a whole Windows or Xbox device.",
+        "On Android, you can only limit time in apps and games.",
         "You repeat the steps for each app, each device and each child.",
         "Works in Microsoft Edge.",
-        "Other browsers need blocking separately.",
+        "Microsoft says turning on its web and search filter also blocks unsupported browsers.",
+        "Check whether your child can still use another browser.",
         "The UK set-up page we read doesn’t mention location.",
         "The pages we read cover apps, websites, searches and time, not messages.",
-        "Website and search reports only come from Microsoft Edge, and only while your child is signed in.",
-        "Activity in other browsers isn’t reported.",
         "Your child joins your family group with their own Microsoft account.",
         "Yes.",
-        "Microsoft’s UK support pages cover it."
+        "Microsoft’s UK support pages cover it.",
+        "Website and Bing search reports only come from Microsoft Edge, and only while your child is signed in.",
+        "Websites opened in other browsers aren’t reported."
       ],
       "sources": ["features/monitoring-apps/tools.ts"],
       "surfaces": ["/library/x/monitoring-apps"],
       "kind": "sources",
-      "evidence": "Read on 22 December 2026: Microsoft, “Set up Family Safety” (https://support.microsoft.com/en-gb/family-safety/set-up-microsoft-family-safety); Microsoft, “Set screen time limits” (https://support.microsoft.com/en-gb/family-safety/set-screen-time-limits-across-devices); Microsoft, “Block or unblock apps” (https://support.microsoft.com/en-gb/family-safety/block-or-unblock-apps-with-microsoft-family-safety); Microsoft, “Activity reporting” (https://support.microsoft.com/en-gb/family-safety/view-device-and-app-use-with-family-safety-activity-reporting).",
+      "evidence": "Read on 22 December 2026: Microsoft, “Set up Family Safety” (https://support.microsoft.com/en-gb/family-safety/set-up-microsoft-family-safety); Microsoft, “Set screen time limits” (https://support.microsoft.com/en-gb/family-safety/set-screen-time-limits-across-devices); Microsoft, “Block or unblock apps” (https://support.microsoft.com/en-gb/family-safety/block-or-unblock-apps-with-microsoft-family-safety); Microsoft, “Activity reporting” (https://support.microsoft.com/en-gb/family-safety/view-device-and-app-use-with-family-safety-activity-reporting). Microsoft, “Filter websites and searches”, read on 27 December 2026 (https://support.microsoft.com/en-gb/family-safety/filter-websites-and-searches-using-microsoft-family-safety). Microsoft Family Safety UK (https://www.microsoft.com/en-gb/microsoft-365/family-safety), read on 28 December 2026.",
       "scope": "Microsoft Family Safety card. Members only, and switched off until launch.",
       "owner": "Household programme",
       "status": "pending-ben",
@@ -53699,24 +53767,26 @@
       "wording": "A separate app, with free and paid plans",
       "lines": [
         "Daily limits and set times without screens.",
-        "Block apps or limit time in them.",
+        "The Basic and Complete plans can block apps.",
+        "Setting a time limit for a single app needs the Complete plan.",
         "Filter and block websites.",
         "See where your child’s phone is.",
-        "Seeing texts on an iPhone needs a Windows or Mac computer as well.",
         "On an iPhone, internet traffic goes through Qustodio’s servers.",
         "Some networks won’t allow that, and the timeline can show activity your child didn’t start.",
         "Your child can see their time left.",
         "They usually see a message if something is blocked.",
-        "It can be hidden on a computer but not on a phone or tablet, and Qustodio suggests sitting down together to agree the rules.",
-        "We didn’t find a page that says so outright.",
+        "Apple lists Qustodio in its UK App Store.",
         "Check with Qustodio before you pay.",
         "Can I read my child’s messages?",
-        "The paid plan can show text messages, and send alerts about worrying messages in some apps."
+        "The Complete plan can show text messages and send alerts about worrying messages in some apps.",
+        "The Basic plan doesn’t include these features.",
+        "The UK App Store lists both Basic and Complete subscriptions.",
+        "Make sure they know what’s being checked on every device they use."
       ],
       "sources": ["features/monitoring-apps/tools.ts"],
       "surfaces": ["/library/x/monitoring-apps"],
       "kind": "sources",
-      "evidence": "Read on 22 December 2026: Qustodio, “Features” (https://www.qustodio.com/en/features/); Qustodio, “Questions about iPhone and iPad” (https://help.qustodio.com/hc/en-us/articles/360005220738); Qustodio, “What your child can see” (https://help.qustodio.com/hc/en-us/articles/27037395098642-What-can-my-child-see-and-do-with-Qustodio); Qustodio, “Hiding Qustodio” (https://help.qustodio.com/hc/en-us/articles/360005216477-How-can-I-hide-Qustodio-on-my-devices); Qustodio, “Can I read my child’s messages?” (https://help.qustodio.com/hc/en-us/articles/360005217117); Qustodio, “Smart alerts on iPhone” (https://www.qustodio.com/en/blog/smart-alerts-ios/).",
+      "evidence": "Read on 22 December 2026: Qustodio, “Features” (https://www.qustodio.com/en/features/); Qustodio, “Questions about iPhone and iPad” (https://help.qustodio.com/hc/en-us/articles/360005220738); Qustodio, “What your child can see” (https://help.qustodio.com/hc/en-us/articles/27037395098642-What-can-my-child-see-and-do-with-Qustodio); Qustodio, “Can I read my child’s messages?” (https://help.qustodio.com/hc/en-us/articles/360005217117); Qustodio, “Smart alerts on iPhone” (https://www.qustodio.com/en/blog/smart-alerts-ios/). Qustodio’s plan comparison (https://www.qustodio.com/en/difference-between-qustodio-free-and-qustodio-premium/) and Apple’s UK App Store (https://apps.apple.com/gb/app/qustodio-parental-control-app/id1501720596), read on 27 December 2026.",
       "scope": "Qustodio card. Members only, and switched off until launch.",
       "owner": "Household programme",
       "status": "pending-ben",
@@ -53726,12 +53796,18 @@
       "id": "CLM-9965",
       "wording": "It doesn’t show you every message.",
       "lines": [
-        "On an iPhone, alerts work through Qustodio’s own keyboard and pick up what your child types, not what others send them."
+        "On an iPhone, Qustodio’s keyboard-based Smart Alerts check what your child types using that keyboard.",
+        "Its separate Calls & Messages monitoring can show incoming and outgoing texts and iMessages, and send alerts with snippets of WhatsApp or LINE chats.",
+        "Neither gives you every conversation in every app.",
+        "On an iPhone, keyboard alerts cover what your child types.",
+        "With a Windows or Mac computer as well, it can show texts, and send alerts about WhatsApp or LINE chats with a snippet of the chat.",
+        "For this, Qustodio’s app has to stay running on the computer, and your child’s device has to be on the same Wi-Fi network.",
+        "It updates every hour, so don’t count on it while your child is out."
       ],
       "sources": ["features/monitoring-apps/tools.ts"],
       "surfaces": ["/library/x/monitoring-apps"],
       "kind": "sources",
-      "evidence": "Child safety. Read on 22 December 2026: Qustodio, “Can I read my child’s messages?” (https://help.qustodio.com/hc/en-us/articles/360005217117); Qustodio, “Smart alerts on iPhone” (https://www.qustodio.com/en/blog/smart-alerts-ios/).",
+      "evidence": "Child safety. Read on 22 and 26 December 2026: Qustodio, “Can I read my child’s messages?” (https://help.qustodio.com/hc/en-us/articles/360005217117); Qustodio, “Smart alerts on iPhone” (https://www.qustodio.com/en/blog/smart-alerts-ios/); Qustodio, “Calls and messages on iPhone and iPad” (https://help.qustodio.com/hc/en-us/articles/4986837688465-How-do-I-set-up-calls-messages-monitoring-for-iOS-devices). Qustodio’s iPhone set-up page gives the Wi-Fi, hourly and running-app limits.",
       "scope": "Qustodio card, messages and alerts. Members only, and switched off until launch.",
       "owner": "Household programme",
       "status": "pending-ben",
@@ -53795,13 +53871,13 @@
       "wording": "Its own help page says it’s only available in the United States, Australia and South Africa, so it isn’t an option in the UK for now.",
       "lines": [
         "You may see Bark recommended.",
-        "We haven’t looked into",
-        "That isn’t a judgement on them."
+        "We haven’t looked into every monitoring app.",
+        "Avoid any that promises to watch someone in secret."
       ],
       "sources": ["features/monitoring-apps/ui/guide.tsx"],
       "surfaces": ["/library/x/monitoring-apps"],
       "kind": "sources",
-      "evidence": "Read on 22 December 2026: Bark, “International availability” (https://support.bark.us/en/articles/13461020-international-availability). The apps named as not looked into are in NOT_CHECKED in tools.ts.",
+      "evidence": "Read on 22 December 2026: Bark, “International availability” (https://support.bark.us/en/articles/13461020-international-availability).",
       "scope": "“Others you may see”. Members only, and switched off until launch.",
       "owner": "Household programme",
       "status": "pending-ben",
@@ -53829,12 +53905,16 @@
       "id": "CLM-9970",
       "wording": "An app won’t be quick enough.",
       "lines": [
-        "If you’re here because something has already happened, or your child may be in danger, see who can help now."
+        "For other concerns about something that’s happened, see Emergency help.",
+        "Is your child missing?",
+        "Do you suspect online child sexual abuse or grooming?",
+        "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened.",
+        "If it isn’t an emergency, call the police on 101 now."
       ],
       "sources": ["features/monitoring-apps/ui/guide.tsx"],
       "surfaces": ["/library/x/monitoring-apps"],
       "kind": "boundary",
-      "evidence": "Emergency, child safety. Links to /emergency.",
+      "evidence": "Emergency, child safety. Links to /emergency. The line “If anyone is in immediate danger or someone is threatening violence, call 999 now.” comes first. Ben signed those words on 22 December 2026 (CLM-421-001), so they are not pending here. The missing-child and grooming lines are in the words all our pages share. Crimes in progress: Police Scotland, “Online grooming” (https://www.scotland.police.uk/advice/cybercrime/online-grooming/), read on 27 December 2026. The 999 and 101 sentences are the shared words, item 0, of 28 December 2026. Sentences this page shares word for word with open pages are left out here, because one waiting here would hold those pages back. The missing child sentences are in CLM-9873, and the Northern Ireland number is in CLM-423-109. Both must be approved there before this guide opens.",
       "scope": "Red box at the end. Members only, and switched off until launch.",
       "owner": "Household programme",
       "status": "pending-ben",
@@ -53858,22 +53938,25 @@
       "id": "CLM-9972",
       "wording": "These are the companies’ own rules.",
       "lines": [
-        "Use it together.",
+        "Ask it for them.",
         "Check what they already have.",
         "Some apps have AI built in, such as Snapchat, Instagram and WhatsApp.",
-        "Snapchat and Instagram are for 13 and over, and so is WhatsApp unless you manage the account.",
-        "Ask your child to show you what they use.",
+        "Ask your child which ones they use.",
         "Make new apps need your OK.",
         "Follow our guide for an iPhone, an Android phone or an iPad or Fire tablet.",
         "This won’t block AI websites, so check the web settings too.",
         "In Google Family Link, choose your child, then Controls, then Google Chrome and Web.",
         "Ask their school.",
-        "It may use an AI tool made for schools, with its own rules."
+        "It may use an AI tool made for schools, with its own rules.",
+        "Snapchat, Instagram and WhatsApp are for 13 and over.",
+        "The exception is a special parent-managed WhatsApp account, where WhatsApp offers it.",
+        "Under Manage sites, add the website to Blocked sites.",
+        "Then check it’s blocked on their device, and look for other browsers too."
       ],
       "sources": ["features/ai-apps-compared/ui/compare.tsx"],
       "surfaces": ["/library/x/ai-apps-compared"],
       "kind": "boundary",
-      "evidence": "Read on 22 December 2026: OpenAI, “Is ChatGPT safe for all ages?” (https://help.openai.com/en/articles/8313401-is-chatgpt-safe-for-all-ages); Google, “Chrome and your child’s Google Account” (https://support.google.com/families/answer/7087030?hl=en). The rest is our advice. Snapchat, Instagram and WhatsApp ages match our own guides to each app.",
+      "evidence": "Read on 22 December 2026: OpenAI, “Is ChatGPT safe for all ages?” (https://help.openai.com/en/articles/8313401-is-chatgpt-safe-for-all-ages); Google, “Chrome and your child’s Google Account” (https://support.google.com/families/answer/7087030?hl=en). The rest is our advice. Snapchat, Instagram and WhatsApp ages match our own guides to each app. WhatsApp, parent-managed accounts, read on 26 December 2026 (https://blog.whatsapp.com/introducing-parent-managed-accounts-on-whatsapp). The post doesn't list countries.",
       "scope": "The under-13 answer, “What to do instead”. Members only, and switched off until launch.",
       "owner": "Household programme",
       "status": "pending-ben",
@@ -53881,15 +53964,16 @@
     },
     {
       "id": "CLM-9973",
-      "wording": "These ticks clear when you leave this page.",
+      "wording": "These ticks aren’t saved.",
       "lines": [
-        "If you’ll be coming back to it, print it or write down where you got to.",
         "Keep that somewhere private.",
         "Look at the pictures tab as well as the main results.",
-        "If your child is old enough, do this with them.",
-        "It’s their information, and they’ll know which usernames to try.",
         "Write down the web address, who you asked and the date.",
-        "Keep it somewhere private."
+        "Keep it somewhere private.",
+        "Otherwise, if you’ll be coming back to this page, print it or write down where you got to.",
+        "If your child is old enough, choose the names and usernames to search for together.",
+        "It’s their information.",
+        "Look at the results yourself before you show them any."
       ],
       "sources": ["features/clean-up-whats-public/ui/steps.tsx"],
       "surfaces": ["/library/x/clean-up-whats-public"],
@@ -53902,13 +53986,13 @@
     },
     {
       "id": "CLM-9974",
-      "wording": "Reading a child’s messages also means reading their friends’ messages.",
+      "wording": "reading a child’s messages also means reading their friends’ messages.",
       "lines": [
         "The UK’s data protection regulator says apps should make it obvious to a child when a parent is monitoring them.",
         "“I’d like to put this on your phone.",
         "Here’s what I’ll be able to see, and what I won’t.",
         "Is there anything you’d want to stay private?",
-        "We’ll look at it again in three months.”"
+        "We’ll look at it again in three months, or sooner if it worries you."
       ],
       "sources": ["features/monitoring-apps/ui/guide.tsx"],
       "surfaces": ["/library/x/monitoring-apps"],
@@ -53921,12 +54005,142 @@
     },
     {
       "id": "CLM-9975",
-      "wording": "Search for what strangers can find about your family, then ask for it to be taken down using ready-made messages.",
+      "wording": "Check what strangers can find about your family and how to ask for removal.",
+      "lines": [
+        "Read the safety warnings first.",
+        "Don’t search for nude or sexual pictures or videos, and don’t contact anyone if that could put you at risk."
+      ],
       "sources": ["features/clean-up-whats-public/manifest.ts"],
       "surfaces": ["/library/x/clean-up-whats-public"],
       "kind": "boundary",
-      "evidence": "Our own description of the page. The word “strangers” is on the list of words that Ben reads (scripts/astra-approval.mjs).",
+      "evidence": "Child safety. Our own description of the page and our advice. The warnings are the two red boxes at the top.",
       "scope": "Opening line. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The page or this advice changes."
+    },
+    {
+      "id": "CLM-9976",
+      "wording": "Character.AI says it’s ending access for under-18s, so don’t set it up now.",
+      "sources": ["features/ai-apps-compared/ui/compare.tsx"],
+      "surfaces": ["/library/x/ai-apps-compared"],
+      "kind": "sources",
+      "evidence": "Child safety. Read on 26 December 2026: Character.AI, “Questions about the new owner” (https://blog.character.ai/answers-to-frequently-asked-questions-from-smirks-and-pangs/). “Don’t set it up now” is our advice.",
+      "scope": "The answer for ages 16 and 17. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "Under-18s have lost access, a named page changes or is taken down, or a recheck finds a line no longer matches it."
+    },
+    {
+      "id": "CLM-9979",
+      "wording": "If you come across a nude or sexual picture or video, stop searching.",
+      "lines": [
+        "Don’t open it or copy its address.",
+        "Follow the first red box on this page."
+      ],
+      "sources": ["features/clean-up-whats-public/ui/steps.tsx"],
+      "surfaces": ["/library/x/clean-up-whats-public"],
+      "kind": "boundary",
+      "evidence": "Child safety. Our advice, repeating the warning in the first red box where pictures are searched for.",
+      "scope": "Step 1, beside the pictures tab. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The page or this advice changes."
+    },
+    {
+      "id": "CLM-9980",
+      "wording": "could the person who posted it, or runs the page, put you or your child at risk?",
+      "lines": [
+        "Before you contact anyone:",
+        "Asking them, or reporting the post, can show them that someone has complained.",
+        "If you’re not sure, get advice first, from a device they can’t check."
+      ],
+      "sources": ["features/clean-up-whats-public/ui/steps.tsx"],
+      "surfaces": ["/library/x/clean-up-whats-public"],
+      "kind": "boundary",
+      "evidence": "Child safety. Our advice. Refuge warns that some privacy steps can alert an abuser, and suggests using a safer device (https://refugetechsafety.org/guide-online-accounts/, read on 26 December 2026).",
+      "scope": "Above every set of removal steps. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The page or this advice changes."
+    },
+    {
+      "id": "CLM-9981",
+      "wording": "If anyone has threatened or abused you or your child, get advice before you delete anything.",
+      "lines": [
+        "These steps are only for ordinary pictures.",
+        "For nude or sexual pictures, stop and follow the first red box on this page."
+      ],
+      "sources": ["features/clean-up-whats-public/routes.ts"],
+      "surfaces": ["/library/x/clean-up-whats-public"],
+      "kind": "boundary",
+      "evidence": "Child safety. Our advice. Google says its form covers non-explicit pictures only (https://support.google.com/websearch/answer/10949130?hl=en-GB, read on 26 December 2026).",
+      "scope": "The old account steps, and the step about Google’s form for pictures of under-18s. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The page or this advice changes."
+    },
+    {
+      "id": "CLM-9982",
+      "wording": "a phone’s location can be wrong or out of date.",
+      "lines": [
+        "Before you share a location:",
+        "It can also show where another home is, and other people may see when someone stops sharing.",
+        "If changing it could put anyone at risk, get advice first, from a device they can’t check."
+      ],
+      "sources": ["features/monitoring-apps/ui/guide.tsx"],
+      "surfaces": ["/library/x/monitoring-apps"],
+      "kind": "boundary",
+      "evidence": "Child safety. Our advice. Life360 says others in the group see that sharing is paused (https://support.life360.com/hc/en-us/articles/23053695148823-Share-My-Location, read on 26 December 2026).",
+      "scope": "The note about location. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The page or this advice changes."
+    },
+    {
+      "id": "CLM-9983",
+      "wording": "If something’s wrong and you can’t tell me, you can tell a teacher or another adult you trust.”",
+      "sources": ["features/monitoring-apps/ui/guide.tsx"],
+      "surfaces": ["/library/x/monitoring-apps"],
+      "kind": "boundary",
+      "evidence": "Child safety. Our advice, for a child who is worried about the adult who monitors them.",
+      "scope": "The end of the suggested words for a child. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The page or this advice changes."
+    },
+    {
+      "id": "CLM-9984",
+      "wording": "Before you link or unlink an account, check who’s already linked.",
+      "lines": [
+        "A change can show another adult what you’re doing.",
+        "If that could put anyone at risk, get advice first, from a device they can’t check."
+      ],
+      "sources": ["features/ai-apps-compared/ui/compare.tsx"],
+      "surfaces": ["/library/x/ai-apps-compared"],
+      "kind": "boundary",
+      "evidence": "Child safety. Our advice. OpenAI tells a linked parent when a teen unlinks.",
+      "scope": "Four things to do this week. Members only, and switched off until launch.",
+      "owner": "Household programme",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The page or this advice changes."
+    },
+    {
+      "id": "CLM-9985",
+      "wording": "It says teens shouldn’t use Claude for mental health or emotional support.",
+      "sources": ["features/ai-apps-compared/apps.ts"],
+      "surfaces": ["/library/x/ai-apps-compared"],
+      "kind": "boundary",
+      "evidence": "Child safety. Common Sense Media, Claude risk assessment, read on 26 December 2026 (https://institute.commonsensemedia.org/risk-assessments/claude).",
+      "scope": "Claude card, beside the rating. Members only, and switched off until launch.",
       "owner": "Household programme",
       "status": "pending-ben",
       "reader": "Ben",
