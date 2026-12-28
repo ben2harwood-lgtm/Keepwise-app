@@ -85,13 +85,16 @@ export function applePaywallCopy(): ApplePaywallCopy | null {
   return Object.fromEntries(entries.map(([key, { wording }]) => [key, wording])) as ApplePaywallCopy;
 }
 
+/** The Apple paragraph on /terms, and the Apple section of the privacy notice (app/privacy/page.tsx). */
+const LINKED_PAGES = [NOTICE_ADDITIONS.termsApple.id, "CLM-400-238"];
+
 /**
  * Each gated line only once Ben has approved its exact wording; otherwise null, so the screen shows nothing.
- * The UK information also waits for the Apple paragraph on /terms. The screen links there, and without that paragraph the
- * terms would tell somebody buying from Apple that we take the payment, send the reminders and give the refund.
+ * The UK information also waits for what the terms and the privacy notice say about Apple. The screen links to both, and
+ * without those parts they would tell somebody buying from Apple that we take the payment, send the reminders and refund it.
  */
 export function applePaywallGatedCopy(): ApplePaywallGatedCopy {
   const entries = Object.entries(APPLE_PAYWALL_GATED_COPY) as [keyof typeof APPLE_PAYWALL_GATED_COPY, { id: string; wording: string }][];
   const gated = Object.fromEntries(entries.map(([key, { id, wording }]) => [key, signedOff(id, wording) ? wording : null])) as ApplePaywallGatedCopy;
-  return claimSignedOff(NOTICE_ADDITIONS.termsApple.id) ? gated : { ...gated, factsHeading: null };
+  return LINKED_PAGES.every(claimSignedOff) ? gated : { ...gated, factsHeading: null };
 }

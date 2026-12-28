@@ -76,6 +76,12 @@ export const paymentMethod = "We accept card payments only, in pounds sterling."
 export const supplyLimits = "Online only, for one household. The buyer must be a parent or carer aged 18 or over.";
 export const libraryRequirements = "You need an up-to-date web browser and an internet connection to use the library. You need access to your email for sign-in codes.";
 
+/** Has any record of paying Apple, refunded ones too, which viaApple leaves out. */
+async function paidApple(db: NonNullable<ReturnType<typeof getDb>>, adult: string) {
+  const { appleStanding } = await import("./billing/apple/standing");
+  return await appleStanding(db, adult) !== null;
+}
+
 /** A closed checkout doesn't end existing memberships or erase past purchases, including refunds. */
 async function hasMembershipOrPurchase() {
   const user = await getCurrentUser();
@@ -87,7 +93,7 @@ async function hasMembershipOrPurchase() {
   try {
     // An unfinished checkout has neither a paid or refunded purchase nor a verified subscription.
     return (await accountPurchases(db, user)).some(purchase => purchase.paid_at || purchase.refunded)
-      || await hasSubscription(db, user);
+      || await hasSubscription(db, user) || await paidApple(db, user.id);
   } catch {
     return false;
   }
