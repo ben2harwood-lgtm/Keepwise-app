@@ -68,7 +68,7 @@ Each item below names who does it. Nothing here is claimed as done until its evi
      on the device (`lib/household/backup.ts`) and SHA-256 in `lib/sync/client.ts`. The evidence workspace uses
      `@contentauth/c2pa-web` to read and verify content credentials on pictures (signature checks for
      authenticity, not secrecy); confirm it at the assessment.
-   - **No crypto library** of our own in either package.json (the test checks the names), and none in the
+   - **No crypto library** of our own in either package.json (confirm c2pa-web's bundled signature checks at the assessment), and none in the
      Android sources beyond the system `MessageDigest` (SHA-256 and constant-time compares).
    - **Why this points to "exempt":** everything above is encryption built into Apple's operating system or the
      browser, used for HTTPS, local data protection, hashing or authentication, with nothing proprietary or
