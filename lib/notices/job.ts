@@ -111,7 +111,9 @@ interface Due { kind: NoticeKind; userId: string; email: string; key: string; la
   /** The moment the law gives, where it is not the end of a day. */
   deadline?: Date; render: (basis: Date) => Rendered | null; optIn?: OptInKind;
   /** What the ledger must know before this one is claimed. */
-  note?: () => Promise<unknown> }
+  note?: () => Promise<unknown>;
+  /** What the ledger can forget once this one is recorded as sent. */
+  settled?: () => Promise<unknown> }
 
 const zero = (): Record<NoticeKind, number> =>
   ({ purchase_confirmation: 0, gift_confirmation: 0, acknowledgement: 0, renewal_early: 0, renewal_late: 0, renewal_monthly: 0, cooling_off: 0, payment_failed: 0, checkin: 0, radar: 0, recheck: 0 });
@@ -201,13 +203,19 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
     notified_at?: string | null; channel?: string | null };
   const ackArgs = { at, only_key: options.only?.acknowledgement ?? null, mode: giftMode() };
   const acks = options.only ? await rpc<Ack>(db, "kwn_due_acks", ackArgs) : await listOf<Ack>("acknowledgement", "kwn_due_acks", ackArgs);
+  // Owed is written before the first goes, and only taken back once one that says how it settled has gone. A run that sends
+  // nothing never takes it back, so at worst the member gets the settled record twice.
+  const outcomeNote = (r: Ack): Pick<Due, "note" | "settled"> => {
+    const open = (r.family_kept ?? null) === null && !!r.family_end && Date.parse(r.family_end) > Date.parse(r.ends_at);
+    const tell = () => rpcValue(db, "kwn_note_outcome", { request_key: r.key, owed: open });
+    return open ? { note: tell } : { settled: tell };
+  };
   for (const r of acks) {
     const deadline = r.notified_at && Number.isFinite(Date.parse(r.notified_at)) ? ackDeadline(r.channel, new Date(r.notified_at)) : undefined;
     due.push({ kind: "acknowledgement", userId: r.user_id, email: r.email, key: r.key,
       ...(deadline ? { deadline, lastSafeDay: ukDate(deadline) } : {}),
       // Written before a Plus refund settled, it can only say "if" about Family. Then a second one follows (kwn_due_acks).
-      ...(r.upgrade === true && !r.key.endsWith(":outcome") ? { note: () => rpcValue(db, "kwn_note_outcome", { request_key: r.key, 
-        owed: (r.family_kept ?? null) === null && !!r.family_end && Date.parse(r.family_end) > Date.parse(r.ends_at) }) } : {}),
+      ...(r.upgrade === true && !r.key.endsWith(":outcome") ? outcomeNote(r) : {}),
     render: () => r.key.startsWith(GIFT_ACK) ? giftCancelled({ reference: r.key.slice(GIFT_ACK.length), askedAt: new Date(r.ends_at), pence: r.amount_pence })
       : acknowledgement({ action: r.action, endsAt: new Date(r.ends_at), pastDue: r.past_due, amountPence: r.amount_pence,
         ...(r.ended_on ? { endedOn: new Date(r.ended_on) } : {}), laterPayments: r.later_payments === true,
@@ -430,7 +438,7 @@ async function send(db: SupabaseClient, sender: EmailSender | null, due: Due[], 
   let nextSend = 0;
   // The most calls one email can take: claim, new words, send, and its result, told twice and delivered (outbox only).
   const EACH = 5; const keep = options.keep ?? 0;
-  const full = (d: Due) => options.budget !== undefined && !options.budget.room(EACH + (d.note ? 1 : 0) + keep);
+  const full = (d: Due) => options.budget !== undefined && !options.budget.room(EACH + (d.note || d.settled ? 1 : 0) + keep);
   // Sends that already hold one of today's places may still be tried again once the day is full: an outage at the provider
   // must not stop everything until midnight. kwn_claim keeps the limit.
   const onlyRetries = async (): Promise<Set<string>> => {
@@ -598,6 +606,7 @@ async function send(db: SupabaseClient, sender: EmailSender | null, due: Due[], 
     // Too late: another run has taken this send over, and its outcome stands. That isn't a failed email. The database has
     // kept the receipt (kwn_late_receipts.sql).
     if (!ours) { report.skipped.claimed += 1; pending(d, "claimed"); continue; }
+    try { await d.settled?.(); } catch { /* One more copy than needed, and nothing missed. */ }
     // Delivery normally arrives later as the provider's event (POST /api/notices/events).
     if (result.delivered) {
       const at = new Date().toISOString();

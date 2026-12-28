@@ -110,7 +110,7 @@ describe("the record of a Family Plus refund", () => {
       const w = world({ kwn_due_acks: [row] }, (name) => name === "kwn_note_outcome" ? { data: true, error: null } : undefined);
       await runNotices(w.db, w.sender, options);
       const names = w.calls.map((c) => c.name); const note = w.calls.find((c) => c.name === "kwn_note_outcome");
-      if (note) expect(names.indexOf("kwn_note_outcome")).toBeLessThan(names.indexOf("kwn_claim"));
+      if (note) expect(names.indexOf("kwn_note_outcome") < names.indexOf(note.args.owed ? "kwn_claim" : "kwn_finish")).toBe(note.args.owed);
       expect(w.sent).toHaveLength(1);
       return note?.args;
     };
@@ -119,6 +119,11 @@ describe("the record of a Family Plus refund", () => {
     expect(await notes({ ...ack, family_end: "2027-12-01T09:00:00Z" })).toEqual({ request_key: "sub:req", owed: false });
     expect(await notes({ ...ack, key: "sub:req:outcome", family_kept: true })).toBeUndefined();
     expect(await notes({ ...ack, upgrade: false })).toBeUndefined();
+  });
+  it("keeps the second one owed when a run that knows how it settled sends nothing", async () => {
+    const w = world({ kwn_due_acks: [{ ...ack, family_kept: true }] }, (name) => name === "kwn_claim" ? { data: [], error: null } : undefined);
+    await runNotices(w.db, w.sender, options);
+    expect(w.sent).toHaveLength(0); expect(w.calls.some((c) => c.name === "kwn_note_outcome")).toBe(false);
   });
   it("is not sent while that can't be written down", async () => {
     const w = world({ kwn_due_acks: [ack] }, (name) => name === "kwn_note_outcome" ? { data: null, error: { message: "down" } } : undefined);
