@@ -22,9 +22,11 @@ export function MapChoice({ what, shown, found, onChange }: { what: "apps" | "de
   useEffect(() => shown ? whenLeft(() => onChange(false)) : undefined, [shown, onChange]);
   return <div className="no-print">
     <p role="status">{!shown
-      ? <>We can put the {what} on your household map first. Anyone who can see this screen will see which ones they are.</>
+      ? what === "apps"
+        ? <>We can put the apps on your household map first. Anyone who can see this screen will see which ones they are.</>
+        : <>We can put guides and tools that match your children’s devices first. Anyone who can see this screen may be able to tell which devices your children use.</>
       : found
-        ? <>The {what} on your household map come first. We read the map saved in this browser. This page doesn’t send it anywhere.</>
+        ? <>{what === "apps" ? "The apps on your household map come first." : "We’ve put guides and tools that match your children’s devices first."} We read the map saved in this browser. This page doesn’t send it anywhere.</>
         : <>We didn’t find any matching {what} for a child on a household map in this browser.</>}</p>
     <button type="button" className="button button-secondary" style={memberButton} onClick={() => onChange(!shown)}>{shown ? "Hide my household details" : "Use my household map"}</button>
   </div>;

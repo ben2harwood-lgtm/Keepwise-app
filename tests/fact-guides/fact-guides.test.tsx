@@ -130,7 +130,7 @@ describe("the family map", () => {
       [<MonitoringApps key="c" today={today} mapDevices={["iphone"]} />, <MonitoringApps key="d" today={today} mapDevices={["iphone"]} initialShowMap />],
     ].map((pair) => pair.map((guide) => renderToStaticMarkup(guide)))) {
       expect(closed).toContain("Use my household map");
-      expect(closed).not.toMatch(/On your household map|on your household map come first|for a device on your household map|This age comes from/);
+      expect(closed).not.toMatch(/On your household map|on your household map come first|We’ve put guides and tools|for a device on your household map|This age comes from/);
       expect(open).toContain("Hide my household details");
       expect(open.match(/We read the map saved in this browser/g)).toHaveLength(1);
     }
