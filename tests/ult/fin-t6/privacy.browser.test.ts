@@ -8,7 +8,7 @@ const origin = "https://fin-t6-fixture.test";
 
 // Private synthetic fixture dated 2026-12-04. Reuses t7's in-memory Vite/Playwright
 // fixture pattern: no server, external fetch, account, real secret or saved input.
-it.skipIf(!chrome)("checks only chosen fictional text, edits and recovers locally with denied network/storage", async () => {
+it.skipIf(!chrome)("checks only chosen text, edits and recovers locally with denied network/storage", async () => {
   const built = await build({
     configFile: false, root: fileURLToPath(new URL("./browser", import.meta.url)), logLevel: "error",
     build: { write: false, minify: false },
@@ -54,16 +54,26 @@ it.skipIf(!chrome)("checks only chosen fictional text, edits and recovers locall
     await page.keyboard.press("Tab");
     expect(await run.evaluate((el) => el === document.activeElement)).toBe(true);
     await page.keyboard.press("Enter");
-    await page.getByText("2 details to review.", { exact: true }).waitFor();
+    await page.getByText(/^2 details to review\. This is not a full list/).waitFor();
+    expect(await page.getByRole("heading", { name: "What this check can’t spot" }).count()).toBe(1);
+    expect(await page.getByRole("heading", { name: "What to do next" }).count()).toBe(1);
     await page.getByRole("button", { name: "Edit detail 1 in text", exact: true }).click();
     expect(await input.evaluate((el: HTMLTextAreaElement) => el.value.slice(el.selectionStart, el.selectionEnd))).toBe("organiser@example.test");
     await page.keyboard.insertText("the fictional club");
     expect(await page.locator("mark").count()).toBe(0); // stale findings removed on edit
     await run.click();
-    await page.getByText("1 detail to review.", { exact: true }).waitFor();
-    await page.getByRole("button", { name: "Replace detail 1 with [removed]", exact: true }).click();
+    await page.getByText(/^1 detail to review\./).waitFor();
+    await page.getByRole("button", { name: "Replace detail 1 with “[removed]”", exact: true }).click();
     await run.click();
     expect(await status.innerText()).toContain("No supported pattern was found");
+    expect(await status.innerText()).toContain("That does not mean it is fine to share.");
+    expect(await page.getByRole("heading", { name: "What this check can’t spot" }).count()).toBe(1);
+
+    await input.fill("Robin Example is 11 and goes to Pretend Primary School. He has ADHD. We live at 14 Pretend Road, ZZ99 9ZZ.");
+    await run.click();
+    await page.getByText(/^6 details to review\./).waitFor();
+    await page.getByRole("button", { name: "Replace detail 3 with “a school in our town”", exact: true }).click();
+    expect(await input.inputValue()).toContain("goes to a school in our town.");
 
     const previous = await input.inputValue();
     await input.fill("x".repeat(4001));
@@ -77,7 +87,7 @@ it.skipIf(!chrome)("checks only chosen fictional text, edits and recovers locall
     await context.setOffline(true);
     await input.fill("Full name: Fictional Organiser");
     await run.click();
-    await page.getByText("1 detail to review.", { exact: true }).waitFor();
+    await page.getByText(/^1 detail to review\./).waitFor();
     expect(await page.locator("mark").innerText()).toBe("Fictional Organiser");
     // CSS zoom exercises this isolated component at doubled layout scale;
     // actual application/browser 200% zoom and shared focus styles stay a gate.
@@ -87,7 +97,7 @@ it.skipIf(!chrome)("checks only chosen fictional text, edits and recovers locall
     expect(await input.inputValue()).toBe("");
     expect(await input.evaluate((el) => el === document.activeElement)).toBe(true);
     await run.click();
-    expect(await status.innerText()).toContain("Add a fictional extract");
+    expect(await status.innerText()).toContain("Add some text before checking.");
     await input.fill("Full name: Fictional Temporary Organiser");
     await run.click();
     await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pagehide")));

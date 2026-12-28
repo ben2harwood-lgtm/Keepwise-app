@@ -2,6 +2,8 @@ import { cleanPngEncode, PhotoError } from "./image-file";
 
 export type Rect = { x: number; y: number; width: number; height: number };
 export const MAX_REDACTIONS = 20;
+/** Pixel colour under any transparent parts of a picture. A canvas fill value, not a page colour. */
+export const PAPER = "#fff";
 
 export function contains(outer: Rect, inner: Rect): boolean {
   return Object.values(inner).every(Number.isSafeInteger)
@@ -15,7 +17,7 @@ export function drawRaster(canvas: HTMLCanvasElement, image: ImageBitmap, crop: 
   canvas.height = crop.height;
   const ctx = canvas.getContext("2d", { alpha: false });
   if (!ctx) throw new PhotoError("This browser could not create the edited image.");
-  ctx.fillStyle = "#fff";
+  ctx.fillStyle = PAPER;
   ctx.fillRect(0, 0, crop.width, crop.height);
   ctx.drawImage(image, crop.x, crop.y, crop.width, crop.height, 0, 0, crop.width, crop.height);
   ctx.fillStyle = "#000";

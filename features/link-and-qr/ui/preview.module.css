@@ -35,6 +35,31 @@
   unicode-bidi: isolate;
 }
 
-.result li p {
-  white-space: pre-line;
+.result h3 {
+  margin-block: 0.75rem 0.5rem;
+}
+
+.result p {
+  margin-block: 0.4rem;
+}
+
+/* Where the link goes, then what to do. */
+.result h3 + p {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.result h3 + p + p {
+  font-weight: 700;
+}
+
+.result summary {
+  min-height: 44px;
+  padding-block: 0.6rem;
+  cursor: pointer;
+}
+
+.preview :is(input, textarea, summary):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
 }

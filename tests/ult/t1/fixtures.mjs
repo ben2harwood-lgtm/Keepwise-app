@@ -32,7 +32,7 @@ export function seededPng(png) {
   ]);
 }
 
-function orientationExif(orientation) {
+export function orientationExif(orientation) {
   return Buffer.from([
     0x49, 0x49, 42, 0, 8, 0, 0, 0, 1, 0,
     0x12, 1, 3, 0, 1, 0, 0, 0, orientation, 0, 0, 0,

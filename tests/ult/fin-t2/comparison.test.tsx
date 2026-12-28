@@ -63,10 +63,10 @@ describe("QR comparison lifecycle", () => {
     vi.mocked(decodeQrFile).mockResolvedValueOnce(address);
     await screen().choose();
     for (const [expected, observation] of [
-      ["club.example", "The parsed host matches the expected host."],
-      ["other.example", "The parsed host differs from the expected host."],
-      ["https://club.example", "Enter just the expected host, for example club.example."],
-      ["", "Parsed host: club.example"],
+      ["club.example", "This matches the web address you gave."],
+      ["other.example", "This link does not go to the web address you gave."],
+      ["???", "Enter a name, such as Royal Mail, or a web address."],
+      ["", "This link starts at club.example."],
     ]) {
       screen().expected(expected);
       expect(screen().observations).toContain(observation);
@@ -86,10 +86,10 @@ describe("QR comparison lifecycle", () => {
     expect(screen().statuses).toContain("Reading image…");
     resolve(address);
     await reading;
-    expect(screen().observations).toContain("The parsed host matches the expected host.");
+    expect(screen().observations).toContain("This matches the web address you gave.");
     // The UI's follow-on line (CLM-3888), straight after the match, so it is never read as the site being genuine.
     const seen = screen().observations!;
-    expect(seen[seen.indexOf("The parsed host matches the expected host.") + 1]).toBe("That doesn't show who runs the site.");
+    expect(seen[seen.indexOf("This matches the web address you gave.") + 1]).toBe("That doesn't show who runs the site.");
   });
 
   it("does not resurrect a pending result after Clear and another host edit", async () => {
@@ -113,7 +113,10 @@ describe("QR comparison lifecycle", () => {
     newResolve(wifi);
     await newRead;
     if (!oldFirst) { oldResolve(address); await oldRead; }
-    expect(screen().observations).toEqual(["Represented action: Wi-Fi configuration. The preview leaves the action untouched."]);
+    expect(screen().observations).toEqual([
+      "Represented action: Wi-Fi configuration. The preview leaves the action untouched.",
+      "If it was unexpected, check with the sender using contact details you already know.",
+    ]);
     expect(JSON.stringify(screen().observations)).not.toContain("fictional-password");
   });
 

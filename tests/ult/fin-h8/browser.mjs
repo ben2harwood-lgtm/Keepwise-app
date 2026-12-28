@@ -20,55 +20,38 @@ try {
     const page = await context.newPage();
     const url = new URL("/library/x/privacy-review", base).href;
     await page.goto(url);
-    const review = page.getByRole("combobox", { name: "Choose a review", exact: true });
-    await review.waitFor(); // fail closed if preview, entitlement or registration missing
-    assert.ok(await page.getByText(/Draft adult practice/).isVisible());
-    // Deny local persistence after hydration; this feature requires none.
+    await page.getByText("Which apps and devices does your family use?").waitFor(); // fail closed if preview or registration missing
+    assert.ok(await page.getByText(/Your family’s privacy checklist/).isVisible());
+    // Deny local persistence after hydration; the checklist keeps marks in page memory only.
     await page.evaluate(() => {
       for (const key of ["localStorage", "sessionStorage"]) Object.defineProperty(window, key, { configurable: true, get() { throw new Error("synthetic storage denied"); } });
     });
-    const choices = await review.locator("option").evaluateAll(nodes => nodes.map(n => n.value).filter(Boolean));
-    assert.equal(choices.length, 10);
     const geometry = [];
-    for (const id of choices) {
-      await review.selectOption(id);
-      const guide = page.locator('section[aria-labelledby$="-guide"]');
-      assert.ok((await guide.innerText()).includes("Applies to"));
-      assert.ok((await guide.innerText()).includes("not a provider update date"));
-      const tasks = guide.getByRole("combobox");
-      assert.equal(await tasks.count(), 2);
-      await tasks.nth(0).selectOption("unknown");
-      await tasks.nth(1).selectOption("complete");
-      assert.equal(await tasks.nth(0).inputValue(), "unknown");
-      assert.ok(await page.getByText(/The underlying settings, provider access and outcomes are unknown/).isVisible());
-      await review.selectOption("");
-      await review.selectOption(id);
-      assert.equal(await tasks.nth(0).inputValue(), "unknown");
-      assert.equal(await tasks.nth(1).inputValue(), "complete");
-    }
-    // Keyboard focus and native selection, never a provider click.
-    await review.focus();
-    await page.keyboard.press("Tab");
-    assert.ok(await page.locator('section[aria-labelledby$="-guide"] select').first().evaluate(el => el === document.activeElement));
-    await page.keyboard.press("ArrowDown");
-    await page.keyboard.press("Tab");
+    for (const name of ["Snapchat", "WhatsApp", "iPhone", "Smart TV"]) await page.getByRole("checkbox", { name, exact: true }).check();
+    // Social apps first, then messaging, then location sharing, then devices.
+    const titles = await page.locator("article h3").allInnerTexts();
+    assert.deepEqual(titles, ["Snapchat", "WhatsApp", "Snap Map", "Location on iPhone", "Smart TV", "Another smart device"]);
+    const done = page.getByRole("radio", { name: "Done", exact: true });
+    const later = page.getByRole("radio", { name: "Not now", exact: true });
+    await done.nth(0).check();
+    await later.nth(1).check();
+    assert.ok(await page.getByText(/Next step:/).isVisible());
+    assert.ok(await page.getByText(/The underlying settings, provider access and outcomes are unknown/).isVisible());
+    // Keyboard: arrow keys move between Done and Not now.
+    await done.nth(2).focus();
+    await page.keyboard.press("Space");
+    await page.keyboard.press("ArrowRight");
+    assert.ok(await later.nth(2).isChecked());
     for (const zoom of [1, 2]) {
       await page.evaluate(value => { document.documentElement.style.zoom = String(value); }, zoom);
       const measured = await page.evaluate(() => ({ viewport: innerWidth, document: document.documentElement.scrollWidth }));
       geometry.push({ width, zoom, ...measured });
     }
     await page.evaluate(() => { document.documentElement.style.zoom = "1"; });
-    await context.setOffline(true);
-    await review.selectOption("google-ads");
-    await page.getByRole("combobox", { name: "Review the personalised ads choice", exact: true }).selectOption("unknown");
-    assert.ok(await page.getByText(/a permission is denied, or you are offline/).isVisible());
     await page.emulateMedia({ media: "print" });
-    assert.ok(await page.getByText(/Draft adult practice/).isVisible());
-    assert.ok(await page.getByText(/Removal is not guaranteed/).first().isVisible());
+    assert.ok(await page.getByText(/Nothing new is saved or sent/).isVisible());
     await page.emulateMedia({ media: "screen" });
     await page.getByRole("button", { name: "Clear this review", exact: true }).click();
-    assert.equal(await review.inputValue(), "");
-    assert.ok(await review.evaluate(el => el === document.activeElement));
     assert.equal(await page.getByText("Your review plan", { exact: true }).count(), 0);
     assert.deepEqual(external, [], "no outbound provider requests");
     console.log(JSON.stringify({ width, geometry, interactions: "passed", zoomScope: "CSS zoom2 plus 640px equivalent reflow; native browser zoom remains separate" }));
