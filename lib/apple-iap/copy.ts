@@ -1,6 +1,8 @@
 import { claims } from "../trust/claims-slim.generated.json";
 import { validDay } from "../../contracts/primitives";
+import { NOTICE_ADDITIONS } from "../privacy-app-words";
 import { isPreviewSite } from "../preview";
+import { claimSignedOff } from "../trust/claims";
 
 /** iPhone purchase screen wording (A7-1). Each line is a claim in content/claims/register.json, pending Ben. */
 export const APPLE_PAYWALL_COPY = {
@@ -46,8 +48,8 @@ export const APPLE_PAYWALL_GATED_COPY = {
   // J01-3: how it renews and ends, with Apple's early payment.
   renewal: { id: "CLM-393-022", wording: "Your subscription renews automatically, and you keep paying, until you cancel. You can cancel at any time, with no notice period. To avoid the next payment, it’s best to cancel at least 24 hours before the renewal date, because Apple may take the payment up to 24 hours early. If you cancel later than that, it doesn’t take away your legal rights. Your membership stays open until the end of the time you’ve paid for." },
   howToCancel: { id: "CLM-400-246", wording: "To cancel, open Settings on your iPhone or iPad, tap your name, then Subscriptions. Choose KeepWise and tap Cancel Subscription. You can also use the “Manage subscription” button on this screen." },
-  priceChanges: { id: "CLM-400-247", wording: "We can change the price when your subscription renews, but not how often you pay. Apple will tell you at least 30 days before a price goes up, so you can cancel first." },
-  reminders: { id: "CLM-400-248", wording: "Apple sends the renewal reminders. If you pay yearly, you get two before each renewal: one 30 to 40 days before your last day to stop it, and one 5 to 10 days before that day. If you pay monthly, you get one every six months." },
+  priceChanges: { id: "CLM-400-247", wording: "We can change the price when your subscription renews, but not how often you pay. Apple will tell you at least 30 days before a price goes up, so you can cancel first. For some rises Apple asks you to agree, and your subscription ends if you don’t." },
+  reminders: { id: "CLM-400-248", wording: "Apple sends the renewal reminders. If you pay yearly, you get two before each renewal: one 30 to 40 days before your last day to stop it, and one 5 to 10 days before that day. If you pay monthly, you get one every six months, 14 to 30 days before your last day to stop the next payment." },
   // J01-2: the summary of the cooling-off rights, and where the full details are.
   prePurchase: { id: "CLM-393-021", wording: "You have 14 days from the date on your receipt to change your mind and get all your money back. If you pay yearly, you also have 14 days after each renewal, and Apple can then keep part of the money for the days you’ve had. To do this, open Purchase History in your Apple Account, choose the subscription and choose Withdraw Transaction." },
   appleTermsLink: { id: "CLM-400-249", wording: "Full details of these rights are in Apple’s terms" },
@@ -83,8 +85,13 @@ export function applePaywallCopy(): ApplePaywallCopy | null {
   return Object.fromEntries(entries.map(([key, { wording }]) => [key, wording])) as ApplePaywallCopy;
 }
 
-/** Each gated line only once Ben has approved its exact wording; otherwise null, so the screen shows nothing. */
+/**
+ * Each gated line only once Ben has approved its exact wording; otherwise null, so the screen shows nothing.
+ * The UK information also waits for the Apple paragraph on /terms. The screen links there, and without that paragraph the
+ * terms would tell somebody buying from Apple that we take the payment, send the reminders and give the refund.
+ */
 export function applePaywallGatedCopy(): ApplePaywallGatedCopy {
   const entries = Object.entries(APPLE_PAYWALL_GATED_COPY) as [keyof typeof APPLE_PAYWALL_GATED_COPY, { id: string; wording: string }][];
-  return Object.fromEntries(entries.map(([key, { id, wording }]) => [key, signedOff(id, wording) ? wording : null])) as ApplePaywallGatedCopy;
+  const gated = Object.fromEntries(entries.map(([key, { id, wording }]) => [key, signedOff(id, wording) ? wording : null])) as ApplePaywallGatedCopy;
+  return claimSignedOff(NOTICE_ADDITIONS.termsApple.id) ? gated : { ...gated, factsHeading: null };
 }

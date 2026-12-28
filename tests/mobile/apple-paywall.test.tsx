@@ -991,8 +991,24 @@ it("J01-2: a yearly plan without its monthly figure can't be bought, and the mon
   page.states = [];
   const { html } = (await screen(store, { gated: GATED_ON, preview: false }))();
   expect(html.match(/aria-describedby="kw-plan-[^"]*"/g)).toEqual([expect.stringContaining("family-monthly")]);
-  expect(html).not.toContain("a month. The least"); // No half-filled line.
+  expect(html).not.toContain("That works out at"); // No half-filled line.
   expect(html).not.toContain("undefined");
+});
+
+it("J01-2: the UK information waits for the Apple paragraph on /terms, which the screen links to", async () => {
+  vi.stubEnv("KEEPWISE_PREVIEW", "");
+  const ids = Object.values(APPLE_PAYWALL_GATED_COPY).map(({ id }) => id as string);
+  for (const terms of [false, true]) {
+    vi.resetModules();
+    vi.doMock("@/lib/trust/claims-slim.generated.json", () => ({ claims: claims.map(c =>
+      ids.includes(c.id) || (terms && c.id === "CLM-1227-059")
+        ? { ...c, status: "approved", approvedBy: "Ben", approvedOn: "2026-12-28", recordedBy: "test", complete: true } : c) }));
+    const { applePaywallGatedCopy: gatedNow } = await import("@/lib/apple-iap/copy");
+    const { keyFactsReady } = await import("@/lib/apple-iap/facts");
+    expect(gatedNow().renewal).not.toBeNull();
+    expect(keyFactsReady(gatedNow()), `terms ${terms}`).toBe(terms);
+  }
+  vi.doUnmock("@/lib/trust/claims-slim.generated.json");
 });
 
 it("the claims list never reaches the phone: the screen takes only types from the copy", () => {

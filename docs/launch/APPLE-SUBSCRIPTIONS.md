@@ -67,8 +67,9 @@ which our server can't stop. Its description must say what it really includes on
 - A purchase Apple took but the phone couldn't verify is never sent. The screen keeps saying it is waiting, and the server learns of it from
   Apple's notifications and the catch-up timer instead.
 - No buy button shows until every line of the UK information is approved (CLM-393-021, CLM-393-022, CLM-400-243 to 249), except on the preview.
-  They show together, straight before the plans. The prices in them come from Apple. A yearly plan also needs its monthly figure, which the app
+  They also wait for the Apple paragraph on /terms (CLM-1227-059), which the screen links to. They show together, straight before the plans. The prices in them come from Apple. A yearly plan also needs its monthly figure, which the app
   works out from Apple's price (`monthlyPrice`), so an app built before that can't sell the yearly plan.
+- Don't switch on promoted purchases, offer codes or win-back offers in App Store Connect without a legal view: people could then buy without seeing our screen.
 - Apple's UK terms (9 December 2026) say Apple sends the renewal reminders and handles the 14-day right to withdraw. Check them again before
   selling opens: if they change, these lines are wrong.
 - While their wording waits for Ben, "waiting to be confirmed" (CLM-393-014) shows the approved "We're confirming your purchase" line instead.
