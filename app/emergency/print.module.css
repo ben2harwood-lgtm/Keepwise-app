@@ -14,6 +14,13 @@
   white-space: nowrap;
 }
 
+/* With very large text, a long number may break at its spaces, inside its one link, so no digit runs off the screen. */
+@media (max-width: 22em) {
+  .tel {
+    white-space: normal;
+  }
+}
+
 /* The way out of the abuse at home card. Below the page's own sticky header, and the notch in the store apps. */
 .leave {
   position: sticky;

@@ -66034,7 +66034,7 @@
     },
     {
       "id": "CLM-8565",
-      "wording": "Only text 999 if you have no other option and your mobile is already registered. Say which service you need, what's happening and exactly where help is needed. A delivery report isn't a reply, so don't assume help is coming until they confirm it. Can't get the 999 BSL app or website to work? Or no reply to your emergency text to 999 after a couple of minutes? If you've set up Relay UK or have a textphone, dial 18000. Otherwise, ask someone you trust to call 999 if you can.",
+      "wording": "Only text 999 if you have no other option and your mobile number is already registered for emergencySMS. Say which service you need, what's happening and exactly where help is needed. A delivery report isn't a reply, so don't assume help is coming until they confirm it. Can't get the 999 BSL app or website to work? Or no reply to your emergency text to 999 after a couple of minutes? If you've set up Relay UK or have a textphone, dial 18000. Otherwise, ask someone you trust to call 999 if you can.",
       "sources": ["lib/safety/home-abuse-help.ts"],
       "surfaces": ["/emergency"],
       "kind": "boundary",
@@ -79800,7 +79800,7 @@
     },
     {
       "id": "CLM-1227-009",
-      "wording": "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. Can’t speak? Call 999 and listen. On a mobile, press 55 when asked. This connects you to police. Pressing 55 doesn’t tell them where you are. On a landline, stay on the line. Make a sound or give your location only if safe. British Sign Language? Use 999bsl.co.uk or the 999 BSL app with internet access. Textphone? Dial 18000. If it isn’t an emergency, call the police on 101 now. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 wherever this sheet says 101.",
+      "wording": "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. Can’t speak? Call 999 and listen. On a mobile, press 55 when asked. This connects you to police. Pressing 55 doesn’t tell them where you are. On a landline, stay on the line. Make a sound or give your location only if safe. British Sign Language? Use 999bsl.co.uk or the 999 BSL app with internet access. Textphone? Dial 18000. If it isn’t an emergency, call the police on 101 now. Textphone or Relay UK for 101? Call 18001 101. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 wherever this sheet says 101.",
       "sources": ["lib/safety/printed-pack-lines.ts"],
       "surfaces": ["/library/first-phone/pack"],
       "kind": "boundary",
@@ -79896,7 +79896,7 @@
     },
     {
       "id": "CLM-1227-017",
-      "wording": "Lost money or shared bank details in a scam? Danger, threats of violence or can’t stay safe? Scammer there or someone coming for cash, cards or valuables? If so, hang up on the scammer. Call 999 now, on another line if possible. Give nothing. Can’t get through or still connected? If safe, ask someone nearby to call 999. Could a call or change alert someone you fear? Stop here. Use a device they can’t check and get domestic abuse advice before non-emergency calls, blocking or changes. If safe, hang up and stop replying. Don’t send money or codes. Can the scammer see or control your screen, or did you install an app they suggested? Keep a way to get help. If safe, disconnect now. Turn off Wi-Fi and mobile data. Unplug any network cable. Don’t bank on that device. Hang up. Try another line. Calling your bank on the landline the scammer rang? They may still be connected. Call someone else whose voice you know first to check, or wait at least 10 to 15 minutes after hanging up. Never wait to call 999. Payment you don’t recognise, money sent, bank details or codes shared, or account at risk? Call your bank or card provider now, even if nothing’s missing. Use the number on your card or statement. Asked to lend your account or pass on money? Even if you agreed, don’t move or spend it. Tell your bank and police now. Children, tell a trusted adult too.",
+      "wording": "Lost money or shared bank details in a scam? Danger, threats of violence or can’t stay safe? Scammer there or someone coming for cash, cards or valuables? Get away if you can and call 999 now. Don’t risk injury to protect valuables. Live in Scotland or did it happen there? Call 999 now if the scam is happening right now. Use another line if possible. Hang up on the scammer if safe. Can’t get through or still connected? If safe, ask someone nearby to call 999. Your bank or the police will never come to your home to collect money or your card. If safe, don’t hand anything over. Could a call or change alert someone you fear? Stop here. Use a device they can’t check and get domestic abuse advice before non-emergency calls, blocking or changes. England, for women: 0808 2000 247. England, for anyone, including men: Victim Support, 0808 168 9111. Scotland, for anyone: 0800 027 1234. Wales, for anyone: 0808 80 10 800. Northern Ireland, for anyone aged 18 or over: 0808 802 1414. If you’re under 19: Childline, 0800 1111. If safe, hang up and stop replying. Don’t send money or codes. Can the scammer see or control your screen, or did you install an app they suggested? Keep a way to get help. If safe, disconnect that device now. Turn off its Wi-Fi and mobile data. Unplug any network cable from that device. Don’t bank on it. Hang up. Try another line. Calling your bank on the landline the scammer rang? They may still be connected. Call someone else whose voice you know first to check, or wait at least 10 to 15 minutes after hanging up. Never wait to call 999. Payment you don’t recognise, money sent, bank details or codes shared, or account at risk? Call your bank or card provider now, even if nothing’s missing. Use the number on your card or statement. Asked to lend your account or pass on money? Even if you agreed, don’t move or spend it. Tell your bank and police now. Children, tell a trusted adult too.",
       "sources": ["lib/safety/printed-pack-lines.ts"],
       "surfaces": ["/library/first-phone/pack"],
       "kind": "boundary",
@@ -102015,7 +102015,7 @@
     },
     {
       "id": "CLM-423-196",
-      "wording": "If any child may be unsafe, tell the safeguarding lead today if safe, even without agreement. Explain why. If it can't wait, call police now.",
+      "wording": "If any child may be unsafe and school staff aren't involved, tell the safeguarding lead today if safe, even without agreement. Explain why. If it can't wait, call police now.",
       "sources": [
         "lib/safety/help-pages.ts"
       ],
@@ -102031,7 +102031,7 @@
     },
     {
       "id": "CLM-423-197",
-      "wording": "Danger, threats of violence or can't stay safe? Scammer there or someone coming for cash, cards or valuables? If so, hang up on the scammer. Call 999 now, on another line if possible. Give nothing. Can't get through or still connected? If safe, ask someone nearby to call 999.",
+      "wording": "Danger, threats of violence or can't stay safe? Scammer there or someone coming for cash, cards or valuables? Get away if you can and call 999 now. Don't risk injury to protect valuables. Live in Scotland or did it happen there? Call 999 now if the scam is happening right now. Use another line if possible. Hang up on the scammer if safe. Can't get through or still connected? If safe, ask someone nearby to call 999.",
       "sources": [
         "lib/safety/help-pages.ts"
       ],
@@ -102065,7 +102065,7 @@
     },
     {
       "id": "CLM-423-199",
-      "wording": "Can the scammer see or control your screen, or did you install an app they suggested? Keep a way to get help. If safe, disconnect now. Turn off Wi-Fi and mobile data. Unplug any network cable. Don't bank on that device.",
+      "wording": "Can the scammer see or control your screen, or did you install an app they suggested? Keep a way to get help. If safe, disconnect that device now. Turn off its Wi-Fi and mobile data. Unplug any network cable from that device. Don't bank on it.",
       "sources": [
         "lib/safety/help-pages.ts"
       ],
@@ -102350,7 +102350,7 @@
     },
     {
       "id": "CLM-423-216",
-      "wording": "Only if your mobile is already registered and nothing else works, text 999 with the service, emergency and location. A delivery report isn't confirmation. No reply after a couple of minutes? Try another route now.",
+      "wording": "Only if your mobile number is already registered for emergencySMS and nothing else works, text 999 with the service, emergency and location. A delivery report isn't confirmation. No reply after a couple of minutes? Try another route now.",
       "sources": [
         "lib/safety/help-pages.ts"
       ],
@@ -103038,7 +103038,7 @@
     },
     {
       "id": "CLM-423-258",
-      "wording": "Otherwise, discuss telling a teacher about pupils involved. If any child may be unsafe, tell the safeguarding lead today if safe, even without agreement. Explain why. If it can't wait, call police now.",
+      "wording": "Otherwise, discuss telling a teacher about pupils involved. If any child may be unsafe and school staff aren't involved, tell the safeguarding lead today if safe, even without agreement. Explain why. If it can't wait, call police now.",
       "sources": [
         "lib/safety/help-pages.ts"
       ],
@@ -154806,6 +154806,103 @@
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
       "withdrawWhen": "What opens a membership changes."
+    },
+    {
+      "id": "CLM-423-324",
+      "wording": "Could a call or report alert someone you fear? Use a device they can't check or ask someone safe in person before making non-emergency calls or reports.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.PLATFORM_FEAR. Astra's words, roll-55 Q01 J01-3.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-325",
+      "wording": "Could blocking or changes alert someone you fear? Get help privately first.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.PLATFORM_CHANGES. Astra's words, roll-55 Q01 J01-3.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-326",
+      "wording": "Your bank or the police will never come to your home to collect money or your card. If safe, don't hand anything over.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency",
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line HELP.COURIER. Added 28 Dec 2026 after a fresh reader. Source: Report Fraud's courier fraud page.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-327",
+      "wording": "Not an emergency? With a textphone or Relay UK, call 18001 101, or report on your police force's website.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line NO_VOICE_HELP.NOT_EMERGENCY. Added 28 Dec 2026 after a fresh reader. Source: police.uk contact page.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-328",
+      "wording": "Is a carer or someone else controlling your money or care? You can ask adult safeguarding services for help for yourself.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.CONTROLLED. Added 28 Dec 2026 after a fresh reader. Source: the nations' adult safeguarding pages.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-329",
+      "wording": "Then change banking passwords, then anything that uses the same password. Turn on 2-step verification wherever you can.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line FIRST_HOUR_PAGE.OTHER_PASSWORDS. Added 28 Dec 2026 after a fresh reader: the end of the page's older line about email first, which said the same start twice.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
     }
   ]
 }

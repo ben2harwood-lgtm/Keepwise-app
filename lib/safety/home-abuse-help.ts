@@ -17,7 +17,7 @@ export const HOME_ABUSE_HELP = {
   BSL: "Deaf, hard of hearing or have a speech impairment? If you're Deaf and use British Sign Language, make a video call with the 999 BSL app or at 999bsl.co.uk. You don't need to register. If the app doesn't work, try 999bsl.co.uk. If neither works, use the next steps straight away.",
   RELAY: "If you've set up Relay UK, tap 999 in the app and confirm, or dial 18000 on your phone. Tap Join when you're asked.",
   TEXTPHONE: "Using a textphone? Dial 18000.",
-  TEXT_999: "Only text 999 if you have no other option and your mobile is already registered. Say which service you need, what's happening and exactly where help is needed. A delivery report isn't a reply, so don't assume help is coming until they confirm it. Can't get the 999 BSL app or website to work? Or no reply to your emergency text to 999 after a couple of minutes? If you've set up Relay UK or have a textphone, dial 18000. Otherwise, ask someone you trust to call 999 if you can.",
+  TEXT_999: "Only text 999 if you have no other option and your mobile number is already registered for emergencySMS. Say which service you need, what's happening and exactly where help is needed. A delivery report isn't a reply, so don't assume help is coming until they confirm it. Can't get the 999 BSL app or website to work? Or no reply to your emergency text to 999 after a couple of minutes? If you've set up Relay UK or have a textphone, dial 18000. Otherwise, ask someone you trust to call 999 if you can.",
   ANY_TIME: "For free help at any time of day:",
   ENGLAND: "England, for women: 0808 2000 247",
   ENGLAND_ANYONE: "England, for anyone, including men: Victim Support, 0808 168 9111",

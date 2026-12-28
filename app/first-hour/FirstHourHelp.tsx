@@ -6,7 +6,7 @@ import { PrintButton } from "../../components/free-tools/PrintButton";
 import { WhatNext } from "../../components/free-tools/WhatNext";
 import { EasyRead, EasyReadLink } from "../../components/free-tools/LearningExtras";
 import { EMERGENCY_LINES, FIRST_HOUR_LINES as KEPT } from "../../lib/safety/help-page-lines";
-import { FIRST_HOUR_PAGE as F, HELP, REPORT_LIST, SPECIALIST_LINES, type Block } from "../../lib/safety/help-pages";
+import { FIRST_HOUR_KEPT as K, FIRST_HOUR_PAGE as F, HELP, REPORT_LIST, SPECIALIST_LINES, type Block } from "../../lib/safety/help-pages";
 import { urgentLine } from "../../lib/safety/line-fixes";
 import { CheckedAgainst, Step } from "./Step";
 import { Line } from "./numbers";
@@ -31,7 +31,6 @@ const STEPS = [
   { id: "family", title: KEPT.TELL_TITLE },
 ] as const;
 const NI_101 = EMERGENCY_LINES.NI_101;
-const CARD_LINE = "If you gave card details, call the bank or card provider and ask them to block the card. Don't use a banking app on a device the scammer may have reached.";
 
 const transfer = KEPT.TRANSFER.replace("Tell your bank if your circumstances made you vulnerable.", SPECIALIST_LINES.REFUND_CLAIM);
 
@@ -68,6 +67,7 @@ export function FirstHourHelp() {
             <h1 className={styles.title}>The first hour after a scam</h1>
             <P b={{ strong: HELP.COLLECTOR }} />
             <P b={HELP.NO_VOICE} />
+            <P b={HELP.COURIER} />
             <P b={HELP.LOW} />
             <P b={{ strong: HELP.THREATS }} />
             <P b={HELP.CHECKED} />
@@ -96,7 +96,7 @@ export function FirstHourHelp() {
             <P first b={HELP.PRIVATE} />
             <P first b={HELP.HANG_UP} />
             <P first b={HELP.SCREEN} />
-            <List of={["Don't argue or tell them you know. Just stop.", F.CALLERS]} />
+            <List of={[K.STOP, F.CALLERS]} />
           </Step>
 
           <Step n={2} id="bank" title={STEPS[1].title}>
@@ -110,7 +110,7 @@ export function FirstHourHelp() {
           <Step n={3} id="secure" title={STEPS[2].title}>
             <P first b={HELP.PRIVATE} />
             <P first b={F.PASSWORDS} />
-            <List of={[F.SIGN_IN, KEPT.EMAIL_FIRST, HELP.REMOVE_APP, F.NO_BANKING, CARD_LINE]} />
+            <List of={[F.SIGN_IN, F.OTHER_PASSWORDS, HELP.REMOVE_APP, F.NO_BANKING, K.CARD]} />
           </Step>
 
           <Step n={4} id="evidence" title={STEPS[3].title}>
@@ -143,7 +143,7 @@ export function FirstHourHelp() {
             <List of={[
               F.ROMANCE,
               KEPT.LOW,
-              "If this has left you very low, talk to someone now: Samaritans, any time, on 116 123.",
+              K.VERY_LOW,
             ]} />
           </Step>
 
@@ -175,21 +175,21 @@ export function FirstHourHelp() {
           </section>
 
           <EasyRead printable intro={F.SHORT}>
-            <List of={[{ strong: urgentLine() }, { strong: HELP.COLLECTOR }, HELP.NO_VOICE, HELP.LOW, HELP.THREATS, HELP.PRIVATE]} />
+            <List of={[{ strong: urgentLine() }, { strong: HELP.COLLECTOR }, HELP.NO_VOICE, HELP.COURIER, HELP.LOW, HELP.THREATS, HELP.PRIVATE]} />
             <h3>1. {STEPS[0].title}</h3>
-            <List of={[HELP.HANG_UP, HELP.SCREEN, "Do not argue."]} />
+            <List of={[HELP.HANG_UP, HELP.SCREEN, K.SHORT_STOP]} />
             <h3>2. {STEPS[1].title}</h3>
             <List of={[HELP.LANDLINE, F.CALL, F.CALL_EVEN_IF, HELP.MULE, HELP.TELL_BANK, F.PROTECT, F.VULNERABLE, F.NOTE, F.SHORT_NO_PHONE, F.ANOTHER_ADULT]} />
             <h3>3. {STEPS[2].title}</h3>
             <List of={[F.CHANGES, HELP.REMOVE_APP, F.SHORT_PASSWORDS]} />
             <h3>4. {F.NOTES_TITLE}</h3>
-            <List of={[{ strong: HELP.PICTURE_RULE }, HELP.PICTURE, "Write down the time and the phone number."]} />
+            <List of={[{ strong: HELP.PICTURE_RULE }, HELP.PICTURE, K.SHORT_NOTE]} />
             <h3>5. {STEPS[4].title}</h3>
             <List of={[...REPORT_LIST, HELP.TEXT_7726]} />
             <h3>6. {STEPS[5].title}</h3>
-            <List of={["We can't tell you whether you'll get money back.", SPECIALIST_LINES.REFUND, "You can ask them to look again."]} />
+            <List of={[K.SHORT_MONEY, SPECIALIST_LINES.REFUND, K.SHORT_AGAIN]} />
             <h3>7. {STEPS[6].title}</h3>
-            <List of={[F.SHORT_TELL, KEPT.EASY_LOW, "Feeling very low? Samaritans, any time: 116 123."]} />
+            <List of={[F.SHORT_TELL, KEPT.EASY_LOW, K.SHORT_VERY_LOW]} />
           </EasyRead>
 
           <section aria-labelledby="sources">

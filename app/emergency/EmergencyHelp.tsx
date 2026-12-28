@@ -3,7 +3,7 @@ import Link from "next/link";
 import { brand } from "../../lib/brand";
 import { HelpBlock, HelpText } from "../../components/safety/HelpText";
 import { WhatNext } from "../../components/free-tools/WhatNext";
-import { EMERGENCY_CARDS, EMERGENCY_PAGE, HELP, type Block, type Card } from "../../lib/safety/help-pages";
+import { EMERGENCY_CARDS, EMERGENCY_PAGE, HELP, SPECIALIST_LINES, plain, type Block, type Card } from "../../lib/safety/help-pages";
 import { EMERGENCY_LINES } from "../../lib/safety/help-page-lines";
 import { HOME_ABUSE_HELP, homeAbuseHelpHeld } from "../../lib/safety/home-abuse-help";
 import { HomeAbuseCard } from "./HomeAbuseCard";
@@ -15,10 +15,17 @@ const SCREEN_ONLY: readonly Block[] = [HELP.NO_VOICE, HELP.LOW, HELP.CHECKED, HE
 const block = (line: Block, key: string | number) =>
   <HelpBlock key={key} block={line} page={PAGE} tel={styles.tel} className={SCREEN_ONLY.includes(line) ? "no-print" : undefined} />;
 
+/** Screen-only in one card: the four long safeguarding addresses print once, in the last card, and that card follows the school card, which has just printed the 999 line. */
+const SCREEN_ONLY_IN: Record<string, readonly string[]> = { scam: [SPECIALIST_LINES.ADULT_SERVICES], "support-options": [HELP.THRESHOLD] };
+
 const article = (card: Card) => (
   <article key={card.id} id={card.id} className={card.whole ? `emergency-card ${styles.whole}` : "emergency-card"}>
     <h3>{card.title}</h3>
-    {card.blocks.map(block)}
+    {card.blocks.map((line, i) => (
+      SCREEN_ONLY_IN[card.id]?.includes(plain(line))
+        ? <HelpBlock key={i} block={line} page={PAGE} tel={styles.tel} className="no-print" />
+        : block(line, i)
+    ))}
   </article>
 );
 
