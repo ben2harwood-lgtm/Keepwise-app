@@ -93,11 +93,14 @@ function RecentChecks({ checkedGuides, ok, route }: { checkedGuides: Guide[]; ok
   const rule = (key: keyof typeof CHECK_RULE) => checkRuleClaim(CHECK_RULE_CLAIMS[key], CHECK_RULE[key], route);
   const explained = rule("meaning") && ok(EDITS) && rule("guideChecked");
   const [before, after] = CHECK_RULE.guideChecked.split("[date]");
+  const list = explained && guides.length > 0;
+  const more = ok(SEE) && freshnessListAvailable();
+  if (!list && !more) return null; // Never a heading with nothing under it, such as when every check is overdue.
 
   return (
     <>
       <h2>Recent guide checks</h2>
-      {explained && guides.length > 0 && (
+      {list && (
         <>
           <p>{CHECK_RULE.meaning} {EDITS}</p>
           <ol>
@@ -110,7 +113,7 @@ function RecentChecks({ checkedGuides, ok, route }: { checkedGuides: Guide[]; ok
           </ol>
         </>
       )}
-      {ok(SEE) && freshnessListAvailable() && <p><a href="/trust/freshness">{SEE}</a></p>}
+      {more && <p><a href="/trust/freshness">{SEE}</a></p>}
     </>
   );
 }

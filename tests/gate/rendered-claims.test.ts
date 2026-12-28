@@ -1,3 +1,4 @@
+import { helpPagesHeld } from "../../lib/safety/help-pages-held";
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -47,6 +48,13 @@ describe("rendered claims gate", () => {
 
   it("checks the actual first-hour figure, even when the number stays the same but the claim changes", () => {
     const copy = renderToStaticMarkup(FirstHour()).replace(/<[^>]+>/g, " ");
+    // The rebuilt page (lib/safety/help-pages-held.ts) leaves the figure out on purpose, so there it must not come back unnoticed.
+    if (!helpPagesHeld()) {
+      expect(copy).not.toMatch(/£576\.4|million/);
+      expect(checkRenderedClaims("/first-hour", copy + " Families lost £576.4 million more.", claims).join()).toContain("£576.4 million");
+      expect(checkRenderedClaims("/first-hour", copy, claims)).toEqual([]);
+      return;
+    }
     expect(copy).toContain("£576.4 million");
     expect(checkRenderedClaims("/first-hour", copy, claims)).toEqual([]);
     expect(checkRenderedClaims("/first-hour", copy.replace("lost £", "saved £"), claims).join()).toContain("£576.4 million");

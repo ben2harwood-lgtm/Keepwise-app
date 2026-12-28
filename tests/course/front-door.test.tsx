@@ -1,3 +1,4 @@
+import { COURSE_OPEN } from "../helpers/switch-state";
 import React, { Children, isValidElement, type ReactElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -128,7 +129,7 @@ describe("optional course phone", () => {
       expect(page.html()).not.toContain("phone-practice");
       expect(page.html()).toContain("Grandma (new phone)");
     }
-    expect(isLaunchPath("/course/the-voice-and-the-ask")).toBe(false);
+    expect(isLaunchPath("/course/the-voice-and-the-ask")).toBe(COURSE_OPEN);
   });
 
   it("keeps the same made-up message beside the contacts, without revealing a destination", () => {
@@ -515,7 +516,7 @@ describe("course front door", () => {
     expect(start.match(/href="\/course\/[^"]+"/g)).toEqual(['href="/course/ai-writes-it-doesnt-know"']);
     expect(start).not.toContain("/guides/");
     expect(checkRenderedClaims("/course", start.replace(/<[^>]+>/g, " "), claims)).toEqual([]);
-    expect(isLaunchPath("/course")).toBe(false);
+    expect(isLaunchPath("/course")).toBe(COURSE_OPEN);
   });
 
   it("offers a replay without clearing the certificate", () => {

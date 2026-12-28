@@ -4,6 +4,7 @@ import { expect, it, vi } from "vitest";
 import register from "../../content/claims/register.json";
 import { CHECK_RULE, CHECK_RULE_CLAIMS, overdueAgrees, shownCheck } from "../../lib/trust/check-rule";
 import { FRESHNESS_DAYS } from "../../lib/trust/freshness";
+import { waitingUntouchedOrApproved } from "../helpers/switch-state";
 import { GUIDE_CHECK_DATES_OPEN } from "../../lib/launch";
 
 /** The one guide check rule (lib/trust/check-rule.ts, docs/content/source-reviews/README.md). Unlocked here. */
@@ -30,7 +31,7 @@ it("has its windows and its overdue sentence agree", () => {
   expect(overdueAgrees({ "AI guide": 60, "Setup guide": 120 })).toBe(false);
 });
 
-it("is written once: each sentence lives only in the rule file and the README, and is registered pending Ben", () => {
+it("is written once: each sentence lives only in the rule file and the README, and is registered, waiting for Ben or approved", () => {
   const readme = readFileSync("docs/content/source-reviews/README.md", "utf8").replace(/\s+/g, " ");
   const files = readFileSync("lib/trust/check-rule.ts", "utf8");
   for (const key of Object.keys(CHECK_RULE) as (keyof typeof CHECK_RULE)[]) {
@@ -39,7 +40,8 @@ it("is written once: each sentence lives only in the rule file and the README, a
     expect(files.split(JSON.stringify(words)).length - 1, key).toBe(1);
     const claim = claims.filter((c) => c.id === CHECK_RULE_CLAIMS[key]);
     expect(claim, key).toHaveLength(1);
-    expect(claim[0]).toMatchObject({ wording: words, status: "pending-ben", sources: ["lib/trust/check-rule.ts"], surfaces: SURFACES[key] });
+    expect(claim[0]).toMatchObject({ wording: words, sources: ["lib/trust/check-rule.ts"], surfaces: SURFACES[key] });
+    expect(waitingUntouchedOrApproved(claim[0] as never), key).toBe(true);
   }
   // No other page, component or library file carries the rule's words: they all take them from the rule file.
   for (const key of Object.keys(CHECK_RULE) as (keyof typeof CHECK_RULE)[]) {

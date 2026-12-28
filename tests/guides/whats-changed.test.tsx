@@ -18,6 +18,12 @@ import * as trustClaims from "../../lib/trust/claims";
 import * as freshnessPage from "../../lib/trust/freshness-page";
 import { checkRenderedClaims } from "../../scripts/gate/rendered-claims.mjs";
 
+// These tests describe the page with guide check dates on, whatever the build holds (lib/launch.ts). Locked, no check shows at all:
+// tests/trust/guide-check-dates-off.test.tsx.
+vi.mock("../../lib/trust/guide-check-dates-approval.mjs", async (load) => ({
+  ...(await load<typeof import("../../lib/trust/guide-check-dates-approval.mjs")>()),
+  GUIDE_CHECK_DATES_APPROVAL: { astraRun: "roll-31/Q01", verdict: "PASS", commit: "0123abcd", passedOn: "2027-01-10", benAgreedOn: "2027-01-11" },
+}));
 vi.mock("../../lib/guard", () => ({ requireLibraryAccess: vi.fn() }));
 const entries = vi.hoisted(() => [] as corrections.Correction[]);
 vi.mock("../../content/corrections/log.json", () => ({ default: { entries } }));
@@ -37,13 +43,15 @@ async function renderChanges(register: typeof claims = claims) {
 }
 
 // The guide-check lines on the member pages (Astra B61). Until Ben signs them none of them shows.
-const MEMBER_LINES = ["CLM-366-626", "CLM-8182", "CLM-8183", "CLM-8184", "CLM-433-009", "CLM-433-010", "CLM-433-011"];
+const MEMBER_LINES = ["CLM-8182", "CLM-8184", "CLM-433-009", "CLM-433-010", "CLM-433-011", "CLM-433-015", "CLM-433-016"];
 /** As if Ben had signed these lines: each still shows only from its own source file and on the routes it lists. */
 function signOff(ids = MEMBER_LINES) {
   const signed = claims.map((c) => ids.includes(c.id) ? { ...c, status: "approved", approvedBy: "Ben", approvedOn: "2026-12-01" } : c);
   const lines = signed.filter((c) => ids.includes(c.id));
   vi.spyOn(trustClaims, "templateClaim").mockImplementation((wording, source, surface) =>
     lines.some((c) => c.wording === wording && c.sources.includes(source) && c.surfaces.includes(surface)));
+  vi.spyOn(trustClaims, "checkRuleClaim").mockImplementation((id, wording, surface) =>
+    lines.some((c) => c.id === id && c.wording === wording && c.surfaces.includes(surface)));
   return signed as typeof claims;
 }
 
@@ -175,9 +183,10 @@ describe("member guide changes", () => {
     vi.spyOn(guides, "getGuides").mockReturnValue(catalogue);
 
     // Pending: no date, no check line and no link that promises checks.
+    signOff([]);
     const pending = await renderChanges();
     expect(pending).toContain("haven’t corrected or withdrawn");
-    expect(pending).not.toMatch(/Our check was due on|AI checked|href="\/guides\/|href="\/trust\/freshness"/);
+    expect(pending).not.toMatch(/Our check was due on|Recent guide checks|An AI model checked|href="\/guides\/|href="\/trust\/freshness"/);
 
     const register = signOff();
     const html = await renderChanges(register);
@@ -190,14 +199,19 @@ describe("member guide changes", () => {
     expect(html).not.toContain('href="/trust/freshness"');
     vi.spyOn(freshnessPage, "freshnessListAvailable").mockReturnValue(true);
     expect(await renderChanges(register)).toContain('<a href="/trust/freshness">See confirmed guide checks and gaps.</a>');
-    expect(html).toContain("These dates show when the product instructions were checked against their sources. Editing a guide doesn&#x27;t count.");
-    expect(html).toContain('AI checked the product instructions against official sources on <time dateTime="2025-02-11">11 February 2025</time>.');
-    expect(html.match(/href="\/guides\/[^"]+"/g)).toEqual(
+    // The ten most recent are overdue here, so none is listed as a check, and there is no heading over nothing.
+    expect(html).not.toMatch(/Recent guide checks|An AI model checked/);
+    // On a day when they are current, they are listed newest first, after the line that says what a date means.
+    vi.setSystemTime(new Date("2025-02-20T12:00:00Z"));
+    const current = await renderChanges(register);
+    expect(current).toContain("A check date means an AI model checked every part of that version of the guide against the sources it lists, on that day. Editing a guide doesn&#x27;t count.");
+    expect(current).toContain('An AI model checked every part of this version of the guide against the sources it lists on <time dateTime="2025-02-11">11 February 2025</time>.');
+    expect(current.match(/href="\/guides\/[^"]+"/g)).toEqual(
       catalogue.slice(1, 11).reverse().map((g) => `href="/guides/${g.slug}"`),
     );
     expect(catalogue[0].slug).toBe("guide-0");
     expect(html).not.toContain(guide.body);
-    expect(html).not.toContain("2999");
+    expect(html + current).not.toContain("2999");
   });
 
   it.each(["2027-02-09", "2027-02-10"])("shows an overdue check before the next one, outside the ten most recent, on %s", async (today) => {
@@ -257,6 +271,7 @@ describe("member guide changes", () => {
     vi.spyOn(guides, "getGuides").mockReturnValue([
       { ...guide, sourcesCheckedOn: undefined, updatedAt: "2026-12-01" }, { ...guide, sourcesCheckedOn: "2999-01-01" },
     ]);
+    signOff([]);
     const pending = await renderChanges();
     expect(pending).not.toMatch(/No full source checks|<time/);
     const html = await renderChanges(signOff());

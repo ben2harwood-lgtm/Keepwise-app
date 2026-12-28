@@ -1,3 +1,4 @@
+import { helpPagesHeld } from "../lib/safety/help-pages-held";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -87,6 +88,12 @@ describe("/first-hour 159", () => {
   it("no longer says scammers can't fake 159, and uses the approved 21 Dec wording", () => {
     const page = text(renderToStaticMarkup(FirstHourPage()));
     expect(page).not.toMatch(/can't fake/i);
+    if (!helpPagesHeld()) {
+      // The rebuilt page: the same advice in the words that replace Ben's of 21 December (lib/safety/help-pages.ts).
+      expect(page).toContain("From a trusted phone call the number on your card or statement. Ignore numbers callers give you. Or dial 159 yourself.");
+      expect(page).toContain("159 never calls you.");
+      return;
+    }
     expect(page).toContain("Use a different phone if you can. Call your bank on the number on your card or statement, or dial 159 yourself.");
     expect(page).toContain("159 will never call you. Don't use a number a caller gives you.");
   });

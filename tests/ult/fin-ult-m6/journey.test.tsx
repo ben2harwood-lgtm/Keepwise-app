@@ -1,3 +1,4 @@
+import { academyOpens } from "../../../lib/academy/open.mjs";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, expect, it, vi } from "vitest";
@@ -19,7 +20,8 @@ it.each(["r0", "r1"])("matches the %s sample and catalogue to the routes actuall
   const html = renderToStaticMarkup(<MemberFrame title="Example"><Availability entries={entries} /></MemberFrame>);
   expect(html).toContain('href="/sample"');
   expect(html.includes('href="/library/household"')).toBe(release === "r1");
-  expect(html).not.toContain('href="/library/academy"');
+  // The old link row, closed once the side menu opens, has the academy only while it is served (lib/academy/open.mjs), and never on r0.
+  expect(html.includes('href="/library/academy"')).toBe(release === "r1" && academyOpens("/library/academy") && html.includes('aria-label="Member library"'));
   expect(html.includes("Member route")).toBe(release === "r1");
   for (const [, href] of html.matchAll(/href="([^"]+)"/g)) expect(servedPath(href)).toBe(href);
   expect(html).not.toContain("/library/x/ultimate-demo");
