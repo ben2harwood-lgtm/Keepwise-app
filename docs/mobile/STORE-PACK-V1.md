@@ -126,7 +126,7 @@ temporary content", so:
 Google Play (App access, "All or some functionality is restricted"), and the base for Apple's notes:
 
 > KeepWise is a free companion to the KeepWise household plan. Families set up and pay for their plan on keepwise.uk; the app has no purchase offers or purchase links.
-> Native features: Face ID, fingerprint or passcode lock on the household plan and family code word; Home Screen widgets; offline "Who to contact" page with tap-to-call; local check-in reminders; offline reading of the plan and course lessons.
+> Native features: Face ID, fingerprint or passcode lock on the household plan and family code word; Home Screen widgets (Android); offline "Who to contact" page with tap-to-call; local check-in reminders; offline reading of the plan and course lessons.
 > "Who to contact" never needs unlocking and works without a connection. Calls, texts and websites need service.
 > Demo sign-in: [reviewer email] and code [ten digits], valid until [date]. The account can be deleted in the app under Account, Delete my account; it is recreated on the next sign-in.
 
@@ -212,9 +212,10 @@ Apple App Privacy, "Data linked to you", none used for tracking:
 | Usage: product interaction, advertising; diagnostics and location (both unless the provider record says otherwise); contacts; health; browsing; search; sensitive info; financial info other than purchases | No | | No analytics, no crash SDK, no ads |
 | Tracking | No | | No third-party SDKs, no ads, no data brokers |
 
-**Before archiving the iOS build:** fill `NSPrivacyCollectedDataTypes` in
-`mobile/ios/App/App/PrivacyInfo.xcprivacy` with the same seven types (linked, not tracking, App functionality).
-It is an empty list today, which contradicts these answers. Do it once Ben approves the table.
+**iOS privacy manifests:** `NSPrivacyCollectedDataTypes` in `mobile/ios/App/App/PrivacyInfo.xcprivacy` and
+`CheckThis/PrivacyInfo.xcprivacy` now list the same seven types (linked, not tracking, App functionality), marked
+NOT YET ATTESTED (28 Dec, review finding J01-3). If Ben attests different answers, change both manifests to match
+before the store archive.
 
 Google Play Data safety:
 

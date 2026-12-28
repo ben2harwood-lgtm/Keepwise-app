@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>NSFaceIDUsageDescription</key>
-	<string>Use Face ID to unlock your household plan and family code word card.</string>
+	<string>Use Face ID to unlock your household plan and family code word card, and to change your household lock setting.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>KeepWise uses the camera only when you choose Take Photo to add a picture to a KeepWise tool.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>

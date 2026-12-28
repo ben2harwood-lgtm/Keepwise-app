@@ -4030,10 +4030,10 @@
         "mobile/ios/App/App/Info.plist"
       ],
       "kind": "boundary",
-      "evidence": "Bundled household lock and device authentication. See docs/mobile/README.md and mobile/tests/household-lock.test.mjs.",
+      "evidence": "Bundled household lock and device authentication. See docs/mobile/README.md and mobile/tests/household-lock.test.mjs. Withdrawn 28 Dec 2026 before approval: the outside review (J01-4) found it left out changing the lock setting; replaced in Info.plist by CLM-414-003.",
       "scope": "Store apps only. Held for approval and device checks before release.",
       "owner": "Team 13 Store apps",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording or the corresponding app behaviour changes."
     },
     {
@@ -44065,6 +44065,18 @@
       "owner": "Team 13 Store apps",
       "status": "pending-ben",
       "withdrawWhen": "The course no longer has 10 sessions, or the resume card is removed."
+    },
+    {
+      "id": "CLM-414-003",
+      "wording": "Use Face ID to unlock your household plan and family code word card, and to change your household lock setting.",
+      "sources": ["mobile/ios/App/App/Info.plist"],
+      "surfaces": ["mobile/ios/App/App/Info.plist"],
+      "kind": "boundary",
+      "evidence": "iOS NSFaceIDUsageDescription (system Face ID prompt). Face ID unlocks the household plan and the family code word card, and authorises turning the household lock off or on (KeepWiseBridge.swift, HouseholdLock). Wording from the outside review (Apple 5.1.1(ii): purpose strings must be complete). Replaces CLM-8800 in Info.plist.",
+      "scope": "iPhone and iPad app only. Info.plist strings cannot be switched off by a flag, so this ships in every iOS build from this change. Held for approval before release.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
     }
   ]
 }

@@ -14,8 +14,17 @@ public class StoreRulesTest {
         assertFalse(StoreRules.isBlocked("https://keepwise.uk/account/delete"));
         assertFalse(StoreRules.isBlocked("https://keepwise.uk/auth/delete-account"));
         assertFalse(StoreRules.isBlocked("https://keepwise.uk/auth/%64elete-account/"));
-        assertTrue(StoreRules.isBlocked("https://keepwise.uk/account/delete/extra"));
-        assertTrue(StoreRules.isBlocked("https://keepwise.uk/auth/delete-account/extra"));
+        // J01-2: every step of the deletion journey opens (confirmation, cancel, done, the POST's children).
+        String[] journey = {
+            "/account/delete/confirm", "/account/delete/cancel", "/account/delete/done", "/Account/Delete/Done/",
+            "/auth/delete-account/confirm", "/auth/delete-account/cancel", "/auth/%64elete-account/done",
+        };
+        for (String path : journey) assertFalse(path, StoreRules.isBlocked("https://keepwise.uk" + path));
+        // A deletion address never becomes a way round the buying block.
+        String[] escapes = {
+            "/account/delete/../../pricing", "/auth/delete-account/../../checkout/system", "/account/delete/%2e%2e/%2e%2e/gift",
+        };
+        for (String path : escapes) assertTrue(path, StoreRules.isBlocked("https://keepwise.uk" + path));
         assertTrue(StoreRules.isBlocked("https://keepwise.uk/gift"));
         assertFalse(StoreRules.isBlocked("https://keepwise.uk/account"));
         assertFalse(StoreRules.isBlocked("https://localhost/account-deletion.html"));
