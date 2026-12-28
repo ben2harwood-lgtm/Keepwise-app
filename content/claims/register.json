@@ -40416,10 +40416,10 @@
         "/library/x/household-coordination"
       ],
       "kind": "boundary",
-      "evidence": "features/household-coordination; tests/ult/h2/household-coordination.test.ts and tests/ult/g4/focused-release.test.tsx",
+      "evidence": "features/household-coordination; tests/ult/h2/household-coordination.test.ts and tests/ult/g4/focused-release.test.tsx Withdrawn 28 Dec 2026 (full launch, tools group 1): the tool no longer takes its own lock, because useMember takes the household save lock for each save.",
       "scope": "Member tool household-coordination. Adult-held.",
       "owner": "KW-tools/household-coordination",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -58029,7 +58029,7 @@
       "id": "CLM-499-026",
       "wording": "If something worries or upsets me, I can tell an adult I trust, at home or somewhere else, or call Childline free on 0800 1111.",
       "sources": ["components/FirstPhonePack.tsx"],
-      "surfaces": ["/library/first-phone/pack"],
+      "surfaces": ["/library/first-phone/pack", "/library/x/household-coordination"],
       "kind": "boundary",
       "evidence": "Words from the outside check B16, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
       "scope": "Members' pages and the steps they share, before sign-in opens.",
@@ -58053,7 +58053,7 @@
       "id": "CLM-499-028",
       "wording": "We agree where my phone stays overnight, charged earlier and unplugged.",
       "sources": ["components/FirstPhonePack.tsx"],
-      "surfaces": ["/library/first-phone/pack"],
+      "surfaces": ["/library/first-phone/pack", "/library/x/household-coordination"],
       "kind": "boundary",
       "evidence": "Words from the outside check B16, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
       "scope": "Members' pages and the steps they share, before sign-in opens.",
@@ -58065,7 +58065,7 @@
       "id": "CLM-499-029",
       "wording": "I can still reach a phone if I need help.",
       "sources": ["components/FirstPhonePack.tsx"],
-      "surfaces": ["/library/first-phone/pack"],
+      "surfaces": ["/library/first-phone/pack", "/library/x/household-coordination"],
       "kind": "boundary",
       "evidence": "Words from the outside check B16, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
       "scope": "Members' pages and the steps they share, before sign-in opens.",
@@ -90152,6 +90152,259 @@
       "owner": "Project review: home page words",
       "status": "pending-ben",
       "withdrawWhen": "The page, the service named or the behaviour described changes."
+    },
+    {
+      "id": "CLM-422-523",
+      "wording": "What this browser keeps: your scenario, example device, role, checklist ticks with their dates and the fictional boundary example you checked. They are included in the household backup file when you download it from Household. Anyone who uses this browser profile can see them. To remove them, choose “Clear this rehearsal”.",
+      "sources": [
+        "features/device-handover/ui/studio.tsx"
+      ],
+      "surfaces": [
+        "/library/x/device-handover"
+      ],
+      "kind": "privacy",
+      "evidence": "useMember (lib/member/browser.ts) saves the device-handover slice (features/device-handover/state.ts HandoverState: kind, device, role, marks with days, boundary example with day) in this browser's local storage; readBackup/backupFor put it in the household backup file the adult downloads on /library/household. Household sharing (lib/sync) does not carry this slice. The sample comparison and the hand-back practice are not saved. Clear this rehearsal removes the slice under the household save lock. Follows CLM-6664. Full launch, tools group 1 (28 Dec 2026): whole feature brought back on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/ult/h14/device-handover.test.tsx.",
+      "scope": "Member tool device-handover. Adult-held.",
+      "owner": "KW-tools/device-handover",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-524",
+      "wording": "Clear this rehearsal",
+      "sources": [
+        "features/device-handover/ui/studio.tsx"
+      ],
+      "surfaces": [
+        "/library/x/device-handover"
+      ],
+      "kind": "privacy",
+      "evidence": "DeviceHandover clear() removes the device-handover slice through useMember update, which takes the household save lock (updateMember). Full launch, tools group 1 (28 Dec 2026): whole feature brought back on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/ult/h14/device-handover.test.tsx.",
+      "scope": "Member tool device-handover. Adult-held.",
+      "owner": "KW-tools/device-handover",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-525",
+      "wording": "the generated sample comparison",
+      "sources": [
+        "features/device-handover/ui/studio.tsx"
+      ],
+      "surfaces": [
+        "/library/x/device-handover"
+      ],
+      "kind": "boundary",
+      "evidence": "Names the observed-test row in the Owner rehearsal record (DonorRehearsal) after Compare a matching or changed example; the row ends with Compared on, the UTC day, then (UTC). Full launch, tools group 1 (28 Dec 2026): whole feature brought back on e8e6f96af, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool device-handover. Adult-held.",
+      "owner": "KW-tools/device-handover",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes.",
+      "fixedParts": [
+        "(UTC).",
+        "Compared on … (UTC)."
+      ]
+    },
+    {
+      "id": "CLM-422-526",
+      "wording": "the fictional boundary check",
+      "sources": [
+        "features/device-handover/ui/studio.tsx"
+      ],
+      "surfaces": [
+        "/library/x/device-handover"
+      ],
+      "kind": "boundary",
+      "evidence": "Names the observed-test rows in the Recipient rehearsal record (RecipientRehearsal) once a fictional example has been checked. Full launch, tools group 1 (28 Dec 2026): whole feature brought back on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/ult/h14/device-handover.test.tsx.",
+      "scope": "Member tool device-handover. Adult-held.",
+      "owner": "KW-tools/device-handover",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-527",
+      "wording": "in this rehearsal.",
+      "sources": [
+        "features/device-handover/model.ts"
+      ],
+      "surfaces": [
+        "/library/x/device-handover"
+      ],
+      "kind": "boundary",
+      "evidence": "markObservations: each ticked checklist step shows its step text, Recorded, the day, then these words. Full launch, tools group 1 (28 Dec 2026): whole feature brought back on e8e6f96af, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool device-handover. Adult-held.",
+      "owner": "KW-tools/device-handover",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes.",
+      "fixedParts": [
+        "Recorded",
+        "Recorded … in this rehearsal."
+      ]
+    },
+    {
+      "id": "CLM-422-528",
+      "wording": "the sample comparison",
+      "sources": [
+        "features/backup-restore-drill/ui/index.tsx"
+      ],
+      "surfaces": [
+        "/library/x/backup-restore-drill"
+      ],
+      "kind": "boundary",
+      "evidence": "Names the observed-test row in the result card when the selected copy matched (outcome match). Full launch, tools group 1 (28 Dec 2026): whole feature brought back on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/ult/t4/backup-restore-drill.test.ts.",
+      "scope": "Member tool backup-restore-drill. Adult-held.",
+      "owner": "KW-tools/backup-restore-drill",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-529",
+      "wording": "The backup provider and restoration route were not observed. This result applies only to this sample at this time; it does not establish that a real backup is recoverable.",
+      "sources": [
+        "features/backup-restore-drill/ui/index.tsx"
+      ],
+      "surfaces": [
+        "/library/x/backup-restore-drill"
+      ],
+      "kind": "boundary",
+      "evidence": "Result card, What remains unknown, after any comparison, after Location you reported. The drill reads only the selected file in the tab (checkRestoreSample, features/backup-restore-drill/logic.ts). Full launch, tools group 1 (28 Dec 2026): whole feature brought back on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/ult/t4/backup-restore-drill.test.ts.",
+      "scope": "Member tool backup-restore-drill. Adult-held.",
+      "owner": "KW-tools/backup-restore-drill",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-530",
+      "wording": "What this browser keeps: your agreement versions, task owners, dates and review steps. They are included in the household backup file when you download it from Household. Anyone who uses this browser profile can see them. Calendar files and printed sheets go only where you save or print them.",
+      "sources": [
+        "features/household-coordination/ui/coordination.tsx"
+      ],
+      "surfaces": [
+        "/library/x/household-coordination"
+      ],
+      "kind": "privacy",
+      "evidence": "useMember (lib/member/browser.ts) saves the household-coordination slice (features/household-coordination/state.ts Coordination: agreement versions with days and reasons, task owner roles, revisit dates, statuses, review date and step) in this browser's local storage; readBackup/backupFor put it in the household backup file the adult downloads on /library/household. Household sharing (lib/sync) does not carry this slice. Calendar files (CalendarReminderButton) and printing (printPage) happen only when the adult chooses them. Every save takes the household save lock (updateMember). Follows CLM-6754. Full launch, tools group 1 (28 Dec 2026): whole feature brought back on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/ult/h2/household-coordination.test.ts.",
+      "scope": "Member tool household-coordination. Adult-held.",
+      "owner": "KW-tools/household-coordination",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-531",
+      "wording": "Household agreement version",
+      "sources": [
+        "features/household-coordination/ui/coordination.tsx"
+      ],
+      "surfaces": [
+        "/library/x/household-coordination"
+      ],
+      "kind": "boundary",
+      "evidence": "Short family review, step 1 (ReviewPanel), shown when an agreement has been saved: the version number and day come from the latest saved decision. Full launch, tools group 1 (28 Dec 2026): whole feature brought back on e8e6f96af, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool household-coordination. Adult-held.",
+      "owner": "KW-tools/household-coordination",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes.",
+      "fixedParts": [
+        "was saved on",
+        "Household agreement version … was saved on … ."
+      ]
+    },
+    {
+      "id": "CLM-422-532",
+      "wording": "Saved in this browser only.",
+      "sources": [
+        "lib/member/browser.ts"
+      ],
+      "surfaces": [
+        "/library/x/account-guidance",
+        "/library/x/device-handover",
+        "/library/x/household-coordination"
+      ],
+      "kind": "privacy",
+      "evidence": "useMember update(): the status line once a change is stored by updateMember in this browser's local storage (household save lock). Nothing is sent: the member record lives in localStorage; household sharing (lib/sync) does not carry these tools' slices. Full launch, tools group 1 (28 Dec 2026): shared line shown inside these member tools, which stay draft and dark until Astra and Ben pass them.",
+      "scope": "Member tools account-guidance, device-handover, household-coordination and backup-restore-drill (shared code). Adult-held.",
+      "owner": "KW-tools/group-1-shared",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-533",
+      "wording": "Could not save this choice. Your saved choices were not replaced.",
+      "sources": [
+        "lib/member/browser.ts"
+      ],
+      "surfaces": [
+        "/library/x/account-guidance",
+        "/library/x/device-handover",
+        "/library/x/household-coordination"
+      ],
+      "kind": "boundary",
+      "evidence": "useMember update() failed(): the write was refused or threw; replaceEntries puts back what was there. Full launch, tools group 1 (28 Dec 2026): shared line shown inside these member tools, which stay draft and dark until Astra and Ben pass them.",
+      "scope": "Member tools account-guidance, device-handover, household-coordination and backup-restore-drill (shared code). Adult-held.",
+      "owner": "KW-tools/group-1-shared",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-534",
+      "wording": "Could not save this choice. We couldn’t verify your previous data. Reload to check your saved choices.",
+      "sources": [
+        "lib/member/browser.ts"
+      ],
+      "surfaces": [
+        "/library/x/account-guidance",
+        "/library/x/device-handover",
+        "/library/x/household-coordination"
+      ],
+      "kind": "boundary",
+      "evidence": "useMember NOT_VERIFIED: shown when the write failed and putting the earlier records back also failed (NotPutBack). Full launch, tools group 1 (28 Dec 2026): shared line shown inside these member tools, which stay draft and dark until Astra and Ben pass them.",
+      "scope": "Member tools account-guidance, device-handover, household-coordination and backup-restore-drill (shared code). Adult-held.",
+      "owner": "KW-tools/group-1-shared",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-535",
+      "wording": "Saved choices could not be read. Nothing was changed. Use Household to clear them or restore a valid download.",
+      "sources": [
+        "lib/member/browser.ts"
+      ],
+      "surfaces": [
+        "/library/x/account-guidance",
+        "/library/x/device-handover",
+        "/library/x/household-coordination"
+      ],
+      "kind": "boundary",
+      "evidence": "useMember load(): readMember threw (damaged or oversize records); the page shows empty choices and writes nothing. Full launch, tools group 1 (28 Dec 2026): shared line shown inside these member tools, which stay draft and dark until Astra and Ben pass them.",
+      "scope": "Member tools account-guidance, device-handover, household-coordination and backup-restore-drill (shared code). Adult-held.",
+      "owner": "KW-tools/group-1-shared",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-536",
+      "wording": "What was examined",
+      "sources": [
+        "features/_kit/result.tsx"
+      ],
+      "surfaces": [
+        "/library/x/backup-restore-drill",
+        "/library/x/device-handover"
+      ],
+      "kind": "boundary",
+      "evidence": "ResultCard (features/_kit/result.tsx) headings and fixed words, used by the drill's result and the handover rehearsal records. Full launch, tools group 1 (28 Dec 2026): shared line shown inside these member tools, which stay draft and dark until Astra and Ben pass them.",
+      "scope": "Member tools account-guidance, device-handover, household-coordination and backup-restore-drill (shared code). Adult-held.",
+      "owner": "KW-tools/group-1-shared",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes.",
+      "fixedParts": [
+        "What was observed",
+        "What remains unknown",
+        "No observation was recorded.",
+        "What to do next",
+        "How to repeat",
+        "Observed by"
+      ]
     }
   ]
 }

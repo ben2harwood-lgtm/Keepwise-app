@@ -1,0 +1,31 @@
+{
+  "id": "handover-android-users",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "android-separate-users"
+  ],
+  "url": "https://support.google.com/android/answer/2865483?hl=en-GB",
+  "supportingSection": "Delete, switch or add users → Types of user profiles (a guest profile is for someone using the device for a short time; each user has separate storage) and Understand what is and isn't shared on a device.",
+  "consulted": "2026-12-28",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "android",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Separate users and guest profiles on Android devices that support them. Not every phone offers multiple users."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-28",
+  "review": null,
+  "contentHash": "1aede635df193a674ae2516f7d02a38d9f1752215eecb33921944ed975cde071",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Provider documentation. Original paraphrase only."
+}
