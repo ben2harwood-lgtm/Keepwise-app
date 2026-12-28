@@ -14,7 +14,7 @@ import { CONSEQUENCE_HEADING, TOGETHER, type Message, type Option, type Route, t
 import { PhoneSurface } from "./PhoneSurface";
 import { ArrangeStep, arrangementSpeech } from "./ArrangeStep";
 import { TrackSession } from "./TrackSession";
-import { readCourseProgress } from "../../lib/course/progress";
+import { coursePlace, keepCoursePlace, readCourseProgress, type CoursePlace } from "../../lib/course/progress";
 import styles from "./SessionPlayer.module.css";
 
 /**
@@ -258,6 +258,8 @@ export function SessionPlayer({
   const [helpSection, setHelpSection] = useState<number | undefined>(undefined);
   const heading = useRef<HTMLHeadingElement>(null);
   const started = useRef(false);
+  // The step reached last time in this session, kept only for a family that keeps track in this browser.
+  const [place, setPlace] = useState<CoursePlace>();
 
   useEffect(() => {
     if (!returnCards) return;
@@ -266,6 +268,25 @@ export function SessionPlayer({
     window.addEventListener("storage", sync);
     return () => window.removeEventListener("storage", sync);
   }, [sessionId, returnCards]);
+
+  useEffect(() => {
+    if (!course) return;
+    const kept = coursePlace(sessionId);
+    if (kept && routes.some(option => option.id === kept.route)) setPlace(kept);
+  }, [course, sessionId, routes]);
+
+  // Keep the place as the family moves on: only the session, the route and the step number (rehearsal 2, item 10).
+  const placeRoute = route && "id" in route && !route.practice ? route.id : undefined;
+  const atEnd = step?.kind === "end";
+  useEffect(() => {
+    if (!course || !placeRoute || reviewing || changing) return;
+    if (atEnd) {
+      keepCoursePlace(sessionId, null);
+      setPlace(undefined);
+    } else if (index > 0 && keepCoursePlace(sessionId, { route: placeRoute, step: index })) {
+      setPlace({ session: sessionId, route: placeRoute, step: index });
+    }
+  }, [course, sessionId, placeRoute, index, reviewing, changing, atEnd]);
 
   // Keep the introduction and adult guidance before the first decision, even for a preselected route.
   useEffect(() => {
@@ -291,6 +312,11 @@ export function SessionPlayer({
     setRoute(next);
     setReviewing(false);
     setIndex(startIndex);
+    // A fresh start drops an older place for this session, so "Carry on" never goes back to it.
+    if (course && startIndex === 0 && place) {
+      keepCoursePlace(sessionId, null);
+      setPlace(undefined);
+    }
     setMisses(0);
     setPicked(null);
     setRevealed(false);
@@ -370,6 +396,20 @@ export function SessionPlayer({
     </div>
   );
 
+  const keptRoute = place && !changing && routes.find(option => option.id === place.route);
+  const resume = keptRoute && (
+    <div className={styles.track}>
+      <button type="button" className="button button-primary"
+        onClick={() => {
+          const next = loadRoute(dataId, keptRoute.id);
+          chooseRoute(next, next && place.step < next.steps.length ? place.step : 0);
+        }}>
+        Carry on where you left off
+      </button>
+      <span className={styles.routeAges}>{keptRoute.name}</span>
+    </div>
+  );
+
   if (!route || !steps || !step) {
     const question = offersSample ? "Youngest player’s age?" : "Who’s doing this together?";
     const showAgesFirst = offersSample && !changing && !preferred;
@@ -418,6 +458,7 @@ export function SessionPlayer({
         )}
         {!showAgesFirst && guidance}
         {practiceOffer}
+        {resume}
         <ul className={styles.routes}>
           {(preferred ? [preferred] : routes).map((option) => (
             <li key={option.id}>

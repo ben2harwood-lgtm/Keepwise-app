@@ -43,7 +43,7 @@ const COURSE_ONLY = [
   "A deadline", "A secret", "Four things to look out for",
   // From the full course: its route picker, age cues, help panel, routines, clues and pretend week. None shows for an academy lesson.
   "What if", "You can point, speak, think or pass. Adult, listen for what changed, why it matters and what they would do next.",
-  "While this page is open, you can try a different message. We don’t save which card you tried or how you answered.", "Practise a pretend week now", "Start part two",
+  "While this page is open, you can try a different message. We don’t save which card you tried or how you answered.", "Practise a pretend week now", "Start part two", "Carry on where you left off",
   "Pick the route that fits the youngest person taking part. You can switch routes. Switching starts this session again and clears this round’s answers. Finished sessions stay marked.",
   "Let the youngest player choose first, then talk it through together. You can switch routes, but switching starts this session again.",
   "If they get stuck, ask what changed. Offer to show one example, take a break or stop.", "Read Help now with this device", "Read Help now",

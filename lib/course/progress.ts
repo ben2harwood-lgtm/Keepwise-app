@@ -1,7 +1,8 @@
 /**
  * Course progress (Team 8, Tier 2: browser storage). Records only which sessions are finished and the day each
- * was finished. No card numbers, names, answers or scores. Kept in localStorage,
- * only after the family chooses to keep track. Pure helpers: no network and no clock other than a passed-in day.
+ * was finished, and the place reached in one unfinished session: its id, the route and the step number. No card
+ * numbers, names, answers or scores. Kept in localStorage, only after the family chooses to keep track by marking a
+ * session finished. Pure helpers: no network and no clock other than a passed-in day.
  */
 
 import { COURSE_SESSIONS } from "./sessions";
@@ -14,6 +15,15 @@ export interface CourseProgress {
   done: Record<string, string>;
   /** Added on first return practice, without changing the key or the original completion day. */
   cases?: Record<string, number>;
+  /** Where the family stopped in an unfinished session, so the player can offer to carry on (rehearsal 2, item 10). */
+  place?: CoursePlace;
+}
+
+/** Only the session, the route and the step number. Never an answer. */
+export interface CoursePlace {
+  session: string;
+  route: string;
+  step: number;
 }
 
 export const EMPTY_COURSE_PROGRESS: CourseProgress = { version: 1, done: {} };
@@ -34,16 +44,34 @@ export function parseCourseProgress(raw: string | null): CourseProgress {
       if (IDS.has(id) && typeof day === "string" && DAY.test(day)) done[id] = day;
     }
     // Older saves held the last practice card number. It is dropped on read and never written again (C12).
-    return { version: 1, done };
+    const place = parsePlace((saved as { place?: unknown }).place);
+    return place && !done[place.session] ? { version: 1, done, place } : { version: 1, done };
   } catch {
     return EMPTY_COURSE_PROGRESS;
   }
 }
 
-/** Marks a session finished on `day`. Keeps the first day if it was already finished. */
+function parsePlace(value: unknown): CoursePlace | undefined {
+  if (!value || typeof value !== "object") return undefined;
+  const { session, route, step } = value as Record<string, unknown>;
+  if (typeof session !== "string" || !IDS.has(session) || typeof route !== "string" || !/^[a-z-]{1,40}$/.test(route)) return undefined;
+  if (typeof step !== "number" || !Number.isInteger(step) || step < 1 || step > 200) return undefined;
+  return { session, route, step };
+}
+
+/** Marks a session finished on `day`. Keeps the first day if it was already finished. A place kept in it is dropped. */
 export function markSessionDone(progress: CourseProgress, id: string, day: string): CourseProgress {
-  if (!IDS.has(id) || !DAY.test(day) || progress.done[id]) return progress;
-  return { ...progress, done: { ...progress.done, [id]: day } };
+  if (!IDS.has(id) || !DAY.test(day)) return progress;
+  const place = progress.place?.session === id ? undefined : progress.place;
+  if (progress.done[id]) return place === progress.place ? progress : withPlace(progress, place);
+  return withPlace({ ...progress, done: { ...progress.done, [id]: day } }, place);
+}
+
+/** The progress with this place, or with none. Only one place is kept, for the session played last. */
+export function withPlace(progress: CourseProgress, place: CoursePlace | undefined): CourseProgress {
+  const { place: _old, ...rest } = progress;
+  const next = place && parsePlace(place);
+  return next && !progress.done[next.session] ? { ...rest, place: next } : rest;
 }
 
 export function isCourseComplete(progress: CourseProgress): boolean {
@@ -99,6 +127,28 @@ export function writeCourseProgress(progress: CourseProgress): boolean {
   } catch {
     return false;
   }
+}
+
+/**
+ * Keeps the step reached in an unfinished session, only for a family that already keeps track in this browser.
+ * Returns true when the place is now saved. Step 0, a finished session or null clears it.
+ */
+export function keepCoursePlace(session: string, place: Omit<CoursePlace, "session"> | null): boolean {
+  const current = readCourseProgress();
+  // Keeping track starts when the family marks a session finished, so nothing is written before that.
+  if (!current || !Object.keys(current.done).length) return false;
+  // Replaying a finished session keeps no place and leaves another session's place alone.
+  if (current.done[session]) return false;
+  const next = withPlace(current, place && place.step > 0 ? { session, ...place } : undefined);
+  if (!place && current.place?.session !== session) return false;
+  if (JSON.stringify(next) === JSON.stringify(current)) return Boolean(next.place);
+  return writeCourseProgress(next) && Boolean(next.place);
+}
+
+/** The place kept for this session, if any. */
+export function coursePlace(session: string): CoursePlace | undefined {
+  const place = readCourseProgress()?.place;
+  return place?.session === session ? place : undefined;
 }
 
 /** Store app A6: the app keeps the number of the session to resume for its own home. Forget that at once too. */

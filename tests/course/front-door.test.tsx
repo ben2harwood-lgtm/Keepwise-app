@@ -1036,7 +1036,7 @@ describe("Try another message", () => {
     const browser = { localStorage: storage };
     const page = mount(CoursePath, "", {}, browser);
     expect(page.html()).not.toContain("case number");
-    expect(page.html()).toContain("Kept in this browser only: which sessions are finished, and the day.");
+    expect(page.html()).toContain("Kept in this browser only: which sessions are finished, the day, and the step you reached in an unfinished session.");
     page.click("Forget progress on this device");
     expect(storage.getItem("keepwise:course:v1")).toBeNull();
     expect(visit(storage).html()).not.toContain("Try another message");
