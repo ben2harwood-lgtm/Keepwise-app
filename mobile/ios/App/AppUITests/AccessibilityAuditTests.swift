@@ -30,11 +30,6 @@ final class AccessibilityAuditTests: XCTestCase {
         // title line inside it, by that line's own box.
         ("home|hitRegion|YOUR FAMILY CODE WORD CARD", "code word card title inside the card link"),
         ("offline|hitRegion|YOUR FAMILY CODE WORD CARD", "code word card title inside the card link"),
-        // iPad, largest size only, with no element named: a drawn mark the audit reads as text. Removing the K logo
-        // (aria-hidden, beside the word KeepWise) cleared it on the offline screen but not every time on Home; the
-        // other drawn marks there are the urgent card's chevron and the code word dots, all aria-hidden on purpose.
-        ("home|elementDetection|", "decorative mark read as text (iPad, largest size)"),
-        ("offline|elementDetection|", "decorative mark read as text (iPad, largest size)"),
         // The 999 badge is drawn by CSS beside the band's words, and VoiceOver reads the band as "If a child is in
         // immediate danger, call 999 now. Emergency services". The emergency page and its 999-first order stay as
         // they are; listed for Ben.
@@ -42,12 +37,46 @@ final class AccessibilityAuditTests: XCTestCase {
     ]
     static let listAll = ProcessInfo.processInfo.environment["KW_AUDIT_LIST_ALL"] != nil
 
+    /// One narrow allowance, not in the list above: on iPad at the largest size only, Home and Home offline may each
+    /// have ONE text finding with no element named. The audit reads a drawn mark as text there. The drawn marks on
+    /// those screens are the K logo beside the word KeepWise (an SVG path, aria-hidden), the chevron on the
+    /// "Something happening now?" card (.urgent::after, two CSS borders) and the code word card's dots (aria-hidden).
+    /// Removing the K cleared it on offline but not every run on Home. A second such finding on the same screen, one
+    /// on iPhone, one at the default size, or one on any other screen fails the test.
+    static func allowsUnnamedMark(screen: String, auditType: String, label: String, pad: Bool, largest: Bool,
+                                  alreadyAllowed: Int) -> Bool {
+        auditType == "elementDetection" && label.isEmpty && (screen == "home" || screen == "offline")
+            && pad && largest && alreadyAllowed == 0
+    }
+    static let isPad = UIDevice.current.userInterfaceIdiom == .pad
+
     override func setUp() {
         continueAfterFailure = true
     }
 
     override func tearDown() {
         XCUIDevice.shared.appearance = .light
+    }
+
+    /// The unnamed-mark allowance stays narrow (no app launch). The earlier allowance, a listed key for every
+    /// unnamed text finding on Home and offline, would let each case below marked false through.
+    func testUnnamedMarkAllowanceIsNarrow() {
+        func allows(_ screen: String, pad: Bool, largest: Bool, already: Int = 0, type: String = "elementDetection",
+                    label: String = "") -> Bool {
+            Self.allowsUnnamedMark(screen: screen, auditType: type, label: label, pad: pad, largest: largest,
+                                   alreadyAllowed: already)
+        }
+        XCTAssertTrue(allows("home", pad: true, largest: true))
+        XCTAssertTrue(allows("offline", pad: true, largest: true))
+        XCTAssertFalse(allows("home", pad: true, largest: true, already: 1), "a second one on the same screen")
+        XCTAssertFalse(allows("home", pad: false, largest: true), "iPhone")
+        XCTAssertFalse(allows("home", pad: true, largest: false), "default size")
+        XCTAssertFalse(allows("offline", pad: false, largest: false), "iPhone, default size")
+        XCTAssertFalse(allows("lock", pad: true, largest: true), "another screen")
+        XCTAssertFalse(allows("emergency", pad: true, largest: true), "another screen")
+        XCTAssertFalse(allows("home", pad: true, largest: true, label: "KeepWise"), "a named element")
+        XCTAssertFalse(allows("home", pad: true, largest: true, type: "contrast"), "another audit")
+        XCTAssertFalse(Self.listed.contains { $0.key == "home|elementDetection|" || $0.key == "offline|elementDetection|" })
     }
 
     func testDefaultTextSize() throws {
@@ -102,6 +131,7 @@ final class AccessibilityAuditTests: XCTestCase {
         Thread.sleep(forTimeInterval: 1)
         // The audit looks at what is on screen, so the page is audited a screenful at a time, top to bottom.
         var seen = Set<String>()
+        var unnamedAllowed = 0
         var last = Data()
         var unchanged = 0
         for part in 1...20 {
@@ -116,11 +146,17 @@ final class AccessibilityAuditTests: XCTestCase {
                 add(shot)
                 var issues: [String] = []
                 try app.performAccessibilityAudit { issue in
-                    let key = "\(screen)|\(Self.name(issue.auditType))|\(issue.element?.label ?? "")"
+                    let type = Self.name(issue.auditType), label = issue.element?.label ?? ""
+                    let key = "\(screen)|\(type)|\(label)"
+                    if !Self.listAll, Self.allowsUnnamedMark(screen: screen, auditType: type, label: label, pad: Self.isPad,
+                                                             largest: variant.hasPrefix("AX5"), alreadyAllowed: unnamedAllowed) {
+                        unnamedAllowed += 1
+                        return true
+                    }
                     if !Self.listAll, Self.listed.contains(where: { Self.matches(key, $0.key) }) { return true }
-                    if seen.insert(key).inserted {
+                    if seen.insert(key).inserted || (type == "elementDetection" && label.isEmpty) {
                         let frame = issue.element.map { "\($0.frame)" } ?? "-"
-                        issues.append("\(variant) \(key) | \(issue.compactDescription) | \(frame)")
+                        issues.append("\(variant) \(key) | \(issue.compactDescription) | \(frame) | screenful \(part)")
                     }
                     return true
                 }
