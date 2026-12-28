@@ -25,7 +25,7 @@ export default function CourseRecordPage() {
               Print this, tick each session when you finish it, and fill in the last line when all ten are done. No names needed.
             </p>
             <p className={`${styles.lede} ${styles.noPrint}`}>
-              If you save it as a PDF or your printer keeps a queue, that copy stays on the device until you delete it.
+              A saved or printed copy may be visible to others. Check where you save it and collect your printout.
             </p>
             <div className={styles.noPrint}>
               <PrintButton label="Print the record" />

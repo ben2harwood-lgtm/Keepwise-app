@@ -75,6 +75,7 @@
 /* Fictional sharing practice (folded in from KW131, who-can-see-this). */
 .choices {
   margin-block: 1rem;
+  min-width: 0;
 }
 
 .choices legend {
@@ -103,6 +104,64 @@
 }
 
 .option input:focus-visible {
+  outline: 3px solid var(--kw-color-focus);
+  outline-offset: 2px;
+}
+
+/* The family checklist: one section per person, then the home's devices. */
+.person {
+  margin-block: 2rem;
+}
+
+.person > h2 {
+  margin-bottom: 0.5rem;
+}
+
+.person > h2:focus-visible {
+  outline: 3px solid var(--kw-color-focus);
+  outline-offset: 2px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(11rem, 100%), 1fr));
+  column-gap: 1rem;
+}
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps .step {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.step legend {
+  font-weight: 650;
+  padding: 0;
+}
+
+.marks {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.25rem;
+}
+
+.guide h3 {
+  margin-top: 0;
+}
+
+.grid input:focus-visible,
+.marks input:focus-visible,
+.guide a:focus-visible,
+.selection a:focus-visible {
   outline: 3px solid var(--kw-color-focus);
   outline-offset: 2px;
 }

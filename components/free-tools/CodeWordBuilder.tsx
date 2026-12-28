@@ -8,13 +8,14 @@ import styles from "./FreeTools.module.css";
 import { PrintButton } from "./PrintButton";
 import { printPage } from "../../lib/files/output";
 import { forgetOnLeave } from "../../features/library-search/ui/forget";
-import { CODE_WORD_FIXES as FIX, HELD_BANK, LANDLINE, SIGNED_999 } from "../../lib/free-tools/code-word-fixes";
+import { CODE_WORD_FIXES as FIX, HELD_BANK, CODE_WORD_LANDLINE as LANDLINE, SIGNED_999 } from "../../lib/free-tools/code-word-fixes";
 
 /**
  * Family code word and callback card (signature moment 1, free, no account).
  *
  * PRIVACY: everything typed here stays in this component's memory and is gone when the tab closes.
- * Nothing is saved to the browser, sent to a server, or logged. The code word itself is never typed
+ * KeepWise saves nothing to the browser, sends nothing to a server and logs nothing. A keyboard, spellchecker or screen
+ * reader can still keep what it sees, so the corrected version says so and turns off spellcheck and autocorrect (Astra Q03 J01-4). The code word itself is never typed
  * into this page at all, and never printed: the cards carry trusted numbers and the callback rule only.
  * (Plan of record: any option to print the word waits for domestic-abuse and older-adult testing.)
  */
@@ -36,9 +37,16 @@ function pick<T>(list: readonly T[]): T {
   return list[n[0] % list.length];
 }
 
-/** Two unrelated everyday words, picked on this device. */
+/** The page's own example, "kettle zebra": families are told never to use it, so it is never suggested (Astra Q03 J01-7). */
+export const isExamplePair = (a: string, b: string) => a === "kettle" && b === "zebra";
+
+/** Two unrelated everyday words, picked on this device. Never the page's example pair. */
 export function suggestWord(): string {
-  return `${pick(WORDS_A)} ${pick(WORDS_B)}`;
+  for (;;) {
+    const a = pick(WORDS_A);
+    const b = pick(WORDS_B);
+    if (!isExamplePair(a, b)) return `${a} ${b}`;
+  }
 }
 
 type Person = { name: string; number: string };
@@ -55,29 +63,53 @@ export { CALLBACK_RULE };
 export const halfFilled = (p: Person) => !p.name.trim() !== !p.number.trim();
 
 /**
- * A number nobody could dial: letters, or too few or too many digits ("abc", "1"). Spaces, dashes, dots, brackets and
- * one leading + are allowed, so UK and international formats pass (Astra R41 J01-13). type="tel" checks none of this.
+ * A complete UK number's national digits, without the domestic zero ("7700900123"), or null (Astra R41 J01-13, Q18
+ * J01-5, Q03 J01-5, roll-39 Q02 J01-2 to J01-4). Spaces, dashes, dots and brackets are allowed. Accepted: 0 then 10
+ * digits starting 2, 3 or 7, or 9 or 10 digits starting 1 (some 01 areas, such as 016977, have 10 digits in all;
+ * Ofcom's numbering), or the same after +44 or 0044, with or without the domestic zero ("+44 (0)", "+44 (020)").
+ * Other countries aren't accepted: their lengths need numbering data this page doesn't carry (FIX.UK_ONLY says so).
  */
+export function ukNational(number: string): string | null {
+  const n = number.trim();
+  if (!/^\+?[\d\s().-]+$/.test(n)) return null;
+  const digits = n.replace(/\D/g, "");
+  const international = n.startsWith("+") ? digits : digits.startsWith("00") ? digits.slice(2) : null;
+  let national: string;
+  if (international === null) {
+    if (!digits.startsWith("0")) return null;
+    national = digits.slice(1);
+  } else {
+    if (!international.startsWith("44")) return null;
+    national = international.slice(2).replace(/^0/, "");
+  }
+  return /^(?:[237]\d{9}|1\d{8,9})$/.test(national) ? national : null;
+}
+
+/** A number nobody could dial, or one that isn't a complete UK number. Blank is fine. type="tel" checks none of this. */
 export function unusableNumber(number: string): boolean {
   const n = number.trim();
-  if (!n) return false;
-  if (!/^\+?[\d\s().-]+$/.test(n)) return true;
-  const digits = n.replace(/\D/g, "");
-  if (digits.length < 7 || digits.length > 15) return true;
-  return incompleteUkMobile(n, digits);
+  return n !== "" && ukNational(n) === null;
 }
 
 /**
- * A UK mobile with too few or too many digits (Astra Q18 J01-5: "07700 90" passed the seven-digit minimum). UK mobiles
- * are 07 and 9 more digits: 11 digits from 07, 12 after + from +44 7 (a "(0)" after +44 is allowed), 14 from 0044 7
- * (Ofcom's numbering notification). Other UK and international numbers keep the 7 to 15 digit check.
+ * UK grouping of the national digits (no leading zero), the same digits in every case: 020 xxxx xxxx, 03xx xxx xxxx,
+ * 07xxx xxxxxx, 011x and 01x1 as 0121 xxx xxxx, other 01 as 01xxx xxxxxx, and 10-digit 01 as 016977 xxxx.
  */
-function incompleteUkMobile(n: string, digits: string): boolean {
-  const national = n.startsWith("+") ? (digits.startsWith("44") ? digits.slice(2) : null)
-    : digits.startsWith("0044") ? digits.slice(4) : digits.startsWith("0") ? digits : null;
-  if (national === null) return false;
-  const local = national.startsWith("0") ? national.slice(1) : national;
-  return local.startsWith("7") && local.length !== 10;
+const grouped = (d: string) => d.startsWith("7") ? `${d.slice(0, 4)} ${d.slice(4)}`
+  : d.startsWith("2") ? `${d.slice(0, 2)} ${d.slice(2, 6)} ${d.slice(6)}`
+  : d.startsWith("3") ? `${d.slice(0, 3)} ${d.slice(3, 6)} ${d.slice(6)}`
+  : d.length === 9 ? `${d.slice(0, 5)} ${d.slice(5)}`
+  : /^1(?:1\d|\d1)/.test(d) ? `${d.slice(0, 3)} ${d.slice(3, 6)} ${d.slice(6)}` : `${d.slice(0, 4)} ${d.slice(4)}`;
+
+/**
+ * A number as the cards print it, from the same digits the check reads (Astra roll-39 Q02 J01-3): "+44 (0)7700 900123"
+ * and "+44 (07700) 900123" print as "+44 7700 900123", "020.7946.0000" as "020 7946 0000". Anything else as typed.
+ */
+export function cardNumber(number: string): string {
+  const n = number.trim();
+  const national = ukNational(n);
+  if (!national) return n;
+  return n.startsWith("+") || n.replace(/\D/g, "").startsWith("00") ? `+44 ${grouped(national)}` : `0${grouped(national)}`;
 }
 
 /** A row to check before printing: half filled, or a number that can't be dialled. Blank rows are fine. */
@@ -115,6 +147,8 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
     window.addEventListener("afterprint", () => setOnly(null), { once: true });
     void printPage();
   }
+  // Corrected: no spellcheck, autocorrect or capitals for names, numbers and titles (Astra Q03 J01-4).
+  const quiet = fixed ? { spellCheck: false, autoCorrect: "off", autoCapitalize: "off" } : {};
   const heading = family.trim() ? `${family.trim()}: our callback rule` : "Our family callback rule";
 
   function update(index: number, key: keyof Person, value: string) {
@@ -134,7 +168,7 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
             <ul>
               <li><strong>Good:</strong> two everyday words that don&apos;t go together, like &ldquo;kettle zebra&rdquo;. {FIX.REMEMBER} Don&apos;t use the examples on this page as your own word.</li>
               <li><strong>Avoid:</strong> pet names, birthdays, street names, football teams, or anything that has ever been posted online or in a group chat.</li>
-              <li><strong>Keep it spoken:</strong> don&apos;t text it, email it or type it into an app, including this one. Tell new people face to face.</li>
+              <li><strong>Keep it spoken:</strong> don&apos;t text it, email it or type it into an app, including this one. Tell only family or close friends you trust, face to face.</li>
               {/* Hang up, the landline check, then call back (Astra R41 J01-8). */}
               <li><strong>{FIX.HANG_UP_FIRST.lead}</strong> {LANDLINE} {FIX.HANG_UP_FIRST.rest}</li>
               <li>{FIX.PRIVATELY}</li>
@@ -148,7 +182,8 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
             <li><strong>Change it</strong> if you think someone outside the family has heard it.</li>
           </ul>
           )}
-          {fixed && <p className={styles.privacyNote}>{FIX.LISTENERS}</p>}
+          {/* Before any suggestion or box: KeepWise keeps nothing, but a keyboard or screen reader might (Astra Q03 J01-4). */}
+          {fixed && <p className={styles.privacyNote}>{FIX.PRIVACY} {FIX.LISTENERS}</p>}
           <div className={styles.actions}>
             <button type="button" className={`button button-secondary ${styles.toolButton}`} onClick={() => setSuggestion(suggestWord())}>
               {suggestion ? "Suggest another" : "Suggest a word pair"}
@@ -163,9 +198,11 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
             {suggestion && (
               <>
                 <output className={styles.suggestion}>{suggestion}</output>
+                {fixed ? <p className={styles.privacyNote}>{FIX.SUGGESTED}</p> : (
                 <p className={styles.privacyNote}>
                   Picked at random on this device. It isn&apos;t saved or sent anywhere, and it won&apos;t appear on your card. Use it, change it, or pick your own.
                 </p>
+                )}
               </>
             )}
           </div>
@@ -202,7 +239,7 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
           {fixed && <p className={styles.privacyNote}>{FIX.CARDS_SEEN}</p>}
           <label className={styles.field} style={{ marginTop: "var(--kw-space-4)" }}>
             <span>Who do you call if you can&apos;t reach them? (optional)</span>
-            <input className={styles.input} value={backup} onChange={(e) => setBackup(e.target.value)} placeholder={fixed ? "For example: Auntie Sam" : "For example: Auntie Sam, or their school office"} autoComplete="off" maxLength={60} />
+            <input className={styles.input} value={backup} onChange={(e) => setBackup(e.target.value)} placeholder={fixed ? "For example: Auntie Sam" : "For example: Auntie Sam, or their school office"} autoComplete="off" {...quiet} maxLength={60} />
           </label>
         </div>
       </section>
@@ -213,12 +250,14 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
           <h2 id="step-numbers" className={styles.panelTitle}>Add the numbers you&apos;d call back</h2>
         </div>
         <div className={styles.panelBody}>
+          {fixed && <p className={styles.privacyNote}>{FIX.PRIVACY}</p>}
           <p>
             Copy them from your own contacts, not from a message. Up to four people. These go on the cards only, so leave out anyone who shouldn&apos;t be on a card that might be seen by others.
           </p>
+          {fixed && <p className={styles.privacyNote}>{FIX.UK_ONLY}</p>}
           <label className={styles.field}>
             <span>Card title (optional)</span>
-            <input className={styles.input} value={family} onChange={(e) => setFamily(e.target.value)} placeholder="For example: The Okafor family" autoComplete="off" maxLength={40} />
+            <input className={styles.input} value={family} onChange={(e) => setFamily(e.target.value)} placeholder="For example: The Okafor family" autoComplete="off" {...quiet} maxLength={40} />
           </label>
           {people.map((person, index) => {
             const half = fixed && needsCheck(person);
@@ -226,11 +265,11 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
             <div className={styles.personRow} key={index} role="group" aria-label={`Person ${index + 1}`}>
               <label className={styles.field}>
                 <span>Name {index + 1}</span>
-                <input className={styles.input} value={person.name} onChange={(e) => update(index, "name", e.target.value)} aria-describedby={half ? `check-${index}` : undefined} placeholder={index === 0 ? "Mum" : index === 1 ? "Grandad" : ""} autoComplete="off" maxLength={30} />
+                <input className={styles.input} value={person.name} onChange={(e) => update(index, "name", e.target.value)} aria-describedby={half ? `check-${index}` : undefined} placeholder={index === 0 ? "Mum" : index === 1 ? "Grandad" : ""} autoComplete="off" {...quiet} maxLength={30} />
               </label>
               <label className={styles.field}>
                 <span>Number {index + 1}</span>
-                <input className={styles.input} type="tel" inputMode="tel" value={person.number} onChange={(e) => update(index, "number", e.target.value)} aria-describedby={half ? `check-${index}` : undefined} autoComplete="off" maxLength={20} />
+                <input className={styles.input} type="tel" inputMode="tel" value={person.number} onChange={(e) => update(index, "number", e.target.value)} aria-describedby={half ? `check-${index}` : undefined} autoComplete="off" {...quiet} maxLength={20} />
               </label>
               {half && <p id={`check-${index}`} className={styles.privacyNote}>{FIX.CHECK_ROW}</p>}
             </div>
@@ -238,7 +277,7 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
           })}
           {fixed ? (
             <>
-              <p className={styles.privacyNote}>Nothing you type here is saved or sent. {FIX.COPIES}</p>
+              <p className={styles.privacyNote}>{FIX.COPIES}</p>
               <div className={styles.actions}>
                 <button type="button" className={`button button-secondary ${styles.toolButton}`} onClick={clear}>{FIX.PRINT.clear}</button>
               </div>
@@ -263,25 +302,26 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
             <div className={styles.walletSlot}>
               {/* Both versions: Ben's signed 999 line comes before anything else (Astra R41 J01-7, B36 J02-B1). */}
               {fixed ? (
-                // Corrected: two faces, each 85.6 x 54 mm, folded on the dotted line. Every line a relative needs fits at a
-                // readable size only that way (Astra R41 J01-9, J01-16; tests/free-tools/code-word-print-fit.mjs).
+                // Corrected: three faces, each 85.6 x 54 mm, folded on the dotted lines. Every line a relative needs fits at a
+                // readable 8pt only that way (Astra R41 J01-9, J01-16; fresh reader on e264201c8; tests/free-tools/code-word-print-fit.mjs).
                 <div className={`${styles.printCard} ${styles.walletCard} ${styles.walletFixed} ${styles.walletFold}`} aria-label="Wallet card preview">
+                  {/* Both cards, short, in this order and nothing else about reporting (Astra Q03 J01-1 to J01-3): 999, crimes
+                      happening now and someone coming to collect included; hang up and check the line; the bank if money or
+                      details have gone; the callback; never a password, PIN or code. No 101 before the line check, so none at all. */}
                   <div className={styles.walletFace}>
-                    <p><strong>{SIGNED_999}</strong></p>
-                    {/* Someone coming to collect goes to 999 before any landline wait: shared words item 2 (Astra Q18 J01-2). */}
-                    <p>{FIX.STILL_HAPPENING}</p>
-                    {/* 999 first, then hang up, the landline check and only then call back, heading included (Astra R41 J01-8, J01-9, Q18 J01-1). */}
-                    <h3>{FIX.WALLET_HEAD}</h3>
+                    <p><strong>{FIX.EMERGENCY.now}</strong> {FIX.EMERGENCY.collect}</p>
                     <p>{FIX.WALLET_ASKED}</p>
                     <p>{LANDLINE}</p>
-                    <p>{FIX.WALLET_CALL}</p>
                   </div>
                   <div className={styles.walletFace}>
-                    <p>{FIX.NEVER_TELL}</p>
-                    <Numbers people={filled} />
+                    <p>{FIX.PAID}</p>
+                    <p>{FIX.ORIGINAL}</p>
+                  </div>
+                  <div className={styles.walletFace}>
+                    <Numbers people={filled} fixed />
                     {backup.trim() && <p>Can&apos;t reach them? Call {backup.trim()}.</p>}
                     <p>{FIX.NO_ANSWER}</p>
-                    <p>{FIX.CARD_BANK}</p>
+                    <p>{FIX.NEVER_TELL}</p>
                   </div>
                 </div>
               ) : (
@@ -299,36 +339,31 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
             </div>
             <div className={styles.fridgeSlot}>
               <div className={`${styles.printCard} ${styles.fridgeCard}${fixed ? ` ${styles.fridgeFixed}` : ""}`} aria-label="Fridge card preview">
-                {/* Corrected: Ben's 999 line before anything else, the heading too (Astra Q18 J01-1). Then a scam still
-                    happening (shared words item 2), before the landline wait and the bank (shared words item 5: the wait never
-                    comes before a 999 call), and the network line right after its 101 (item 4). */}
-                {fixed && <p><strong>{SIGNED_999}</strong></p>}
-                {fixed && <p>{FIX.STILL_HAPPENING}</p>}
-                {fixed && <p>{FIX.NI_NETWORK}</p>}
-                <h3>{heading}</h3>
-                {!fixed && <p><strong>{SIGNED_999}</strong></p>}
-                <ol>
-                  <li><strong>Stop.</strong> Money, a code, a password or &ldquo;don&apos;t tell anyone&rdquo;? That&apos;s the signal.</li>
-                  {fixed
-                    ? <li><strong>{FIX.HANG_UP_FIRST.lead}</strong> {LANDLINE}</li>
-                    : <li><strong>Hang up,</strong> even if they know our word. Never say it for them, and never share a code.</li>}
-                  {fixed
-                    ? <li><strong>Call back</strong> on a number we already have. Even if they knew the word.</li>
-                    : <li><strong>Call back</strong> on a number we already have. On the same landline, wait at least 10 to 15 minutes first.</li>}
-                </ol>
-                <Numbers people={filled} />
-                {backup.trim() && <p>If we can&apos;t reach them, we call {backup.trim()}.</p>}
-                {fixed && <p>{FIX.NO_ANSWER}</p>}
-                {fixed && <p>{FIX.NEVER_TELL}</p>}
-                {/* No promise that nobody gets told off: not every home is safe (Astra R41 J01-12). */}
                 {fixed ? (
+                  // The wallet card's lines in the same order, under the family's heading (Astra Q03 J01-1 to J01-3).
                   <>
-                    <p>{FIX.CARD_BANK}</p>
-                    {/* Where to report, Scotland and Northern Ireland included: shared words item 3 (Astra Q18 J01-2). */}
-                    <p>{FIX.REPORT}</p>
+                    <p><strong>{FIX.EMERGENCY.now}</strong> {FIX.EMERGENCY.collect}</p>
+                    <h3>{heading}</h3>
+                    <p>{FIX.WALLET_ASKED}</p>
+                    <p>{LANDLINE}</p>
+                    <p>{FIX.PAID}</p>
+                    <p>{FIX.ORIGINAL}</p>
+                    <Numbers people={filled} fixed />
+                    {backup.trim() && <p>If we can&apos;t reach them, we call {backup.trim()}.</p>}
+                    <p>{FIX.NO_ANSWER}</p>
+                    <p>{FIX.NEVER_TELL}</p>
                   </>
                 ) : (
                   <>
+                    <h3>{heading}</h3>
+                    <p><strong>{SIGNED_999}</strong></p>
+                    <ol>
+                      <li><strong>Stop.</strong> Money, a code, a password or &ldquo;don&apos;t tell anyone&rdquo;? That&apos;s the signal.</li>
+                      <li><strong>Hang up,</strong> even if they know our word. Never say it for them, and never share a code.</li>
+                      <li><strong>Call back</strong> on a number we already have. On the same landline, wait at least 10 to 15 minutes first.</li>
+                    </ol>
+                    <Numbers people={filled} />
+                    {backup.trim() && <p>If we can&apos;t reach them, we call {backup.trim()}.</p>}
                     <p>{HELD_BANK}</p>
                     <p>Report a scam: Report Fraud 0300 123 2040, or Police Scotland on 101 in Scotland.</p>
                   </>
@@ -359,14 +394,15 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
   );
 }
 
-function Numbers({ people }: { people: Person[] }) {
+/** `fixed`: a UK number in international format prints without its domestic zero (Astra Q03 J01-5). */
+function Numbers({ people, fixed = false }: { people: Person[]; fixed?: boolean }) {
   if (people.length === 0) return <BlankNumbers />;
   return (
     <dl className={styles.numbers}>
       {people.map((p, i) => (
         <div key={i}>
           <dt>{p.name.trim() || " "}</dt>
-          <dd>{p.number.trim() || " "}</dd>
+          <dd>{(fixed ? cardNumber(p.number) : p.number.trim()) || " "}</dd>
         </div>
       ))}
     </dl>

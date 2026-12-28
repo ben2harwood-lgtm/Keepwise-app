@@ -9,14 +9,16 @@ export const manifest = {
   applicability: [{ platform: "web", versions: [], locales: ["en-GB"] }],
   mode: "guide",
   requiredPermissions: [],
-  evidenceMethod: "Matches a small set of patterns in the text you choose to check.",
+  evidenceMethod: "Matches patterns for contact details, addresses, schools, ages, health words and full names in the text you choose to check, in this browser.",
   limitations: [
     "Names and sensitive details without a recognisable pattern can be missed.",
-    "This preview is for fictional text. It cannot predict what an AI provider will keep or do with a prompt.",
+    "A person's story, first names on their own and photos are not checked.",
+    "KeepWise cannot predict what an AI provider will keep or do with a prompt.",
   ],
   sourceIds: ["household-prompt-privacy-ncsc"],
   reviewStatus: "draft",
   release: "dark",
+  realInformation: true,
   dependencies: [],
   supportOwner: "KeepWise",
 } satisfies CapabilityManifest;

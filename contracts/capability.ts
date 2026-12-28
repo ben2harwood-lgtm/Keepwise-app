@@ -58,6 +58,8 @@ export interface CapabilityManifest {
   nextActions?: ManifestAnnouncement[];
   changeNotices?: ManifestAnnouncement[];
   searchTerms?: string[];
+  /** True for a tool built to take a household's real information, kept in the browser. Hides the "fictional examples" preview note. */
+  realInformation?: true;
 }
 
 export function parseCapabilityManifest(value: unknown): CapabilityManifest | null {
@@ -80,7 +82,8 @@ export function parseCapabilityManifest(value: unknown): CapabilityManifest | nu
     nextActions: announcements,
     changeNotices: announcements,
     searchTerms: uniqueTextList(text(80), 30),
-  }, ["nextActions", "changeNotices", "searchTerms"]);
+    realInformation: (value) => value === true,
+  }, ["nextActions", "changeNotices", "searchTerms", "realInformation"]);
   if (!manifest || manifest.dependencies.includes(manifest.id)) return null;
   if (manifest.release === "enabled" && (manifest.reviewStatus !== "published" || !manifest.sourceIds.length)) return null;
   return manifest;

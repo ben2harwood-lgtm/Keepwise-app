@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState, type PointerEvent } from "react";
 import { ResultCard } from "../../_kit/result";
 import { PhotoError, type PhotoInfo } from "../logic/image-file";
+import type { Size } from "../logic/scale";
 import { contains, drawRaster, MAX_REDACTIONS, type Rect } from "../logic/raster";
 import { clipCovers, compilePhoto } from "../logic/verify";
 import styles from "./photo.module.css";
@@ -25,7 +26,11 @@ function pointerPosition(event: PointerEvent<HTMLDivElement>, crop: Rect): Point
   };
 }
 
-export function PhotoEditor({ image, info }: { image: ImageBitmap; info: PhotoInfo }) {
+const pixels = ({ width, height }: Size) => `${width.toLocaleString("en-GB")} × ${height.toLocaleString("en-GB")}`;
+
+export function PhotoEditor({ image, info, original = image, scaled = false }: {
+  image: ImageBitmap; info: PhotoInfo; original?: Size; scaled?: boolean;
+}) {
   const fullImage = { x: 0, y: 0, width: image.width, height: image.height };
   const [crop, setCrop] = useState<Rect>(fullImage);
   const [redactions, setRedactions] = useState<Rect[]>([]);
@@ -141,10 +146,14 @@ export function PhotoEditor({ image, info }: { image: ImageBitmap; info: PhotoIn
   return <>
     <section className={styles.section} aria-label="Hidden information">
       <h2>Hidden information</h2>
-      <p>{info.format} {info.format === "JPEG" ? "header" : "file"} · {image.width} × {image.height} pixels as displayed</p>
-      {info.metadata.length > 0
-        ? <ul>{info.metadata.map((label) => <li key={label}>{label}</li>)}</ul>
-        : <p>None of the supported metadata groups were found in the parts examined.</p>}
+      <p>{info.format} photo · {pixels(original)} pixels</p>
+      {scaled && <p>This photo is larger than this tool works with. The copy will be smaller, at {pixels(image)} pixels.
+        {" "}It keeps the same shape.</p>}
+      {info.metadataListed === false
+        ? <p>This tool can’t list the hidden information in HEIC photos. Photos from a phone often include a location.</p>
+        : info.metadata.length > 0
+          ? <ul>{info.metadata.map((label) => <li key={label}>{label}</li>)}</ul>
+          : <p>None of the supported metadata groups were found in the parts examined.</p>}
       <p>The PNG copy keeps the edited picture. Exif, embedded text, colour profiles and other original file metadata are left out.</p>
     </section>
     <section className={styles.section} aria-label="Edit the picture">
@@ -264,6 +273,22 @@ export function PhotoEditor({ image, info }: { image: ImageBitmap; info: PhotoIn
           actions={<a className="button button-primary" href={output} download="photo-copy.png" data-kw-save
             onClick={(event) => void appSaveClick(event, "photo-copy.png", "image/png")}>Download PNG copy</a>}
         />
+        <section className={styles.outcome} aria-labelledby="photo-removed">
+          <h3 id="photo-removed">Removed from this copy</h3>
+          <p>Any location, date, camera details and other hidden information saved with the original photo.
+            {" "}The copy is a new drawing of the picture’s pixels, so none of that information is carried across.</p>
+          {scaled && <p>The copy is smaller than the original, at {pixels(crop)} pixels.</p>}
+        </section>
+        <section className={styles.outcome} aria-labelledby="photo-kept">
+          <h3 id="photo-kept">Not removed: anything you can see</h3>
+          <p>This tool can’t find or hide things in the picture. Anything you didn’t cover is still there, such as:</p>
+          <ul>
+            <li>faces</li>
+            <li>school badges, uniforms and name labels</li>
+            <li>house numbers, street signs and car number plates</li>
+            <li>reflections in windows, mirrors and glasses</li>
+          </ul>
+        </section>
       </>}
     </section>
   </>;

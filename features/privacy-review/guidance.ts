@@ -1,193 +1,233 @@
+/**
+ * The privacy checklist's steps. Every app or menu name here is copied from a guide already in the repo:
+ * - content/platforms/<app>.mdx (each check's `guide` names the page it comes from, shown at /library/platforms/<app>);
+ * - lib/first-phone/facts.ts for iPhone and Android location (B7-iPhone, B7-Android; Apple's iOS 27 names);
+ * - content/platforms/broadband-router.mdx, game-consoles.mdx and steam.mdx for connected devices.
+ * Where no guide names a setting (smart speakers, smart TVs, Facebook, any other app), the step is worded
+ * generally ("open the app's privacy settings") and names no menu.
+ */
 export const sourcesConsulted = "2026-11-27";
 
-export const reviewSources = {
-  "h8-whatsapp": {
-    title: "WhatsApp privacy settings",
-    href: "https://faq.whatsapp.com/3307102709559968/",
-  },
-  "h8-apple-location": {
-    title: "Apple’s iPhone guide for iOS 26",
-    href: "https://support.apple.com/en-gb/guide/iphone/iph3dd5f9be/26/ios/26",
-  },
-  "h8-google-ads": {
-    title: "Google’s My Ad Centre help",
-    href: "https://support.google.com/My-Ad-Center-Help/answer/12155656?hl=en-GB",
-  },
-  "h8-ico-erasure": {
-    title: "The ICO’s guidance on asking for data deletion",
-    href: "https://ico.org.uk/for-the-public/your-right-to-get-your-data-deleted/",
-  },
-  "h8-google-removal": {
-    title: "Google’s help for removing personal information from Search",
-    href: "https://support.google.com/websearch/answer/12719076?hl=en-GB",
-  },
-  "h8-nest-camera": {
-    title: "Google’s Nest camera and doorbell audio settings",
-    href: "https://support.google.com/googlehome/answer/9218407?hl=en-GB",
-  },
-  "h8-nest-members": {
-    title: "Google’s sharing guidance for Nest camera video",
-    href: "https://support.google.com/googlehome/answer/9227530?hl=en-GB",
-  },
-  "h8-nest-speaker": {
-    title: "Google’s Nest Mini microphone instructions",
-    href: "https://support.google.com/googlehome/answer/7212130?hl=en-GB",
-  },
-  "h8-samsung-tv": {
-    title: "Samsung UK’s Smart TV information",
-    href: "https://www.samsung.com/uk/tvs/smart-tv/smart-hub-and-apps/",
-  },
-  "h8-ncsc-devices": {
-    title: "The NCSC’s guidance for smart devices in the home",
-    href: "https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home",
-  },
-} as const;
+/** Order of importance for a family: a child's social and gaming apps, then messaging, then location, then devices. */
+export const areaOrder = ["social", "gaming", "messaging", "location", "device", "footprint"] as const;
+export type Area = (typeof areaOrder)[number];
 
-type SourceId = keyof typeof reviewSources;
-
-export const reviewGroups = {
-  settings: "Account and phone settings",
-  footprint: "Your public footprint",
-  connected: "Connected home",
-} as const;
-
-export interface ReviewTask {
+export interface CheckStep {
   id: string;
   title: string;
   instruction: string;
+  /** A step that only makes sense for a child's account, such as family location sharing. */
+  childOnly?: boolean;
 }
 
-interface ReviewGuide {
+export interface Check {
   id: string;
-  group: keyof typeof reviewGroups;
+  area: Area;
   title: string;
-  applies: string;
-  limits: string;
-  sources: readonly SourceId[];
-  tasks: readonly ReviewTask[];
+  /** The repo guide (internal path) or, where the repo's source is the maker, the maker's page. */
+  guide: string;
+  /** Written for a child's or teen's account. An adult's account gets the general app check instead. */
+  forChild?: boolean;
+  steps: readonly CheckStep[];
 }
 
-export const reviews = [
-  {
-    id: "whatsapp",
-    group: "settings",
-    title: "WhatsApp profile and group invitations",
-    applies: "Your own adult WhatsApp account on Android or iPhone when Settings has a Privacy menu. The app version is unknown here; menu names and availability may differ.",
-    limits: "Profile visibility and group invitations are separate controls. Changing them leaves other contact routes and previously shared copies outside this review.",
-    sources: ["h8-whatsapp"],
-    tasks: [
-      { id: "profile", title: "Review who can see your profile", instruction: "Open Settings, then Privacy. Look at the audiences shown for Profile Photo, About and Last Seen. Decide whether each audience matches what you intend to share." },
-      { id: "invitations", title: "Review who can add you to groups", instruction: "In Privacy, check the Groups setting and its current audience. If you do not see the same options, use the provider’s guidance for your account." },
-    ],
-  },
-  {
-    id: "iphone-location",
-    group: "settings",
-    title: "App location on iPhone",
-    applies: "An iPhone you manage running iOS 26. Use the guide for your own iOS version if it differs.",
-    limits: "This reviews one app’s phone permission. It leaves previously shared location, an app’s own sharing options and other devices outside the review.",
-    sources: ["h8-apple-location"],
-    tasks: [
-      { id: "access", title: "Review one app’s access to location", instruction: "In Settings, open Privacy & Security, then Location Services. Select an app and compare the permission shown with when you actually need it to use your location." },
-      { id: "precision", title: "Review location precision where shown", instruction: "If the app offers Precise Location, decide whether it needs your exact location or whether approximate location would be enough." },
-    ],
-  },
-  {
-    id: "google-ads",
-    group: "settings",
-    title: "Google ad personalisation",
-    applies: "Your own signed-in adult Google Account on the web, where My Ad Centre shows a personalised ads control. The current web version and account availability are unknown here.",
-    limits: "Other ad providers have separate settings. Ads can still appear with personalisation off. Signed-out settings follow a separate route.",
-    sources: ["h8-google-ads"],
-    tasks: [
-      { id: "scope", title: "Check which account you are reviewing", instruction: "Open My Ad Centre from Google’s help page. Establish which account you are signed into without entering it here." },
-      { id: "preference", title: "Review the personalised ads choice", instruction: "Read the current choice and Google’s explanation of what changing it would affect. If the control is unavailable for your account, record that as unknown." },
-    ],
-  },
-  {
-    id: "own-page",
-    group: "footprint",
-    title: "A page or profile you control",
-    applies: "Public material about you on your own page, post or adult account that you manage. Review only your own exposure, never another person’s private information.",
-    limits: "A change to the original leaves copies, shared screenshots and search snippets to be checked separately.",
-    sources: ["h8-google-removal"],
-    tasks: [
-      { id: "audience", title: "Compare the public audience with your intended audience", instruction: "Use the platform’s public view if it offers one. Review the visibility of one item you control and decide whether to leave it, limit its audience or remove it through that service." },
-      { id: "source", title: "Recheck what the original page shows", instruction: "If you changed it, review the original public page separately. If a search result still shows old material, check the search provider’s refresh route." },
-    ],
-  },
-  {
-    id: "publisher",
-    group: "footprint",
-    title: "Your information on another organisation’s site",
-    applies: "Personal information about you that you already know is published by a UK organisation. This checklist is for your own exposure.",
-    limits: "The organisation decides whether to remove it under the rules that apply to it. Copies elsewhere can remain.",
-    sources: ["h8-ico-erasure"],
-    tasks: [
-      { id: "publisher-route", title: "Find the organisation’s own request route", instruction: "Find its official privacy or contact page yourself. Note which item you are asking it to review outside this checklist." },
-      { id: "follow-up", title: "Keep the reply and plan a follow-up", instruction: "If you choose to make a request, send it through that organisation’s route. Make a separate note to check the original page again after the organisation responds." },
-    ],
-  },
-  {
-    id: "search-result",
-    group: "footprint",
-    title: "Your personal information in a Google Search result",
-    applies: "An existing Google Search result about you. Check Google’s eligibility and account requirements before using its routes.",
-    limits: "Removing a Search result leaves the source page in place. Google decides what qualifies, and other search services may still list it.",
-    sources: ["h8-google-removal", "h8-ico-erasure"],
-    tasks: [
-      { id: "source-page", title: "Separate the search result from the original page", instruction: "Check whether the original page still shows the information. If it does, decide separately whether to contact the publisher through its official route." },
-      { id: "search-route", title: "Choose a Google request route", instruction: "Use Google’s guidance for information still showing in Search. If the source changed already, check the route to refresh an outdated result. Confirm what changed yourself if Google responds." },
-    ],
-  },
-  {
-    id: "nest-camera",
-    group: "connected",
-    title: "Nest Cam (indoor, wired)",
-    applies: "Your own Nest Cam (indoor, wired) in Google Home on Android or iPhone, where you manage the selected Home and the camera tile shows Audio. The app version and account availability are unknown here.",
-    limits: "The microphone, recording and access to stored history are separate. History depends on the device and plan. Any unlisted access stays unknown in this checklist.",
-    sources: ["h8-nest-camera", "h8-nest-members"],
-    tasks: [
-      { id: "audio", title: "Review the camera microphone and recording separately", instruction: "Find the camera in Google Home, then its settings and Audio. Compare the microphone and audio recording choices. Google says turning off audio recording can still leave audio available in a live stream if the microphone remains on." },
-      { id: "members", title: "Review who can use the Home", instruction: "Check who has access in the provider’s Home settings and what that access includes. Discuss intended access with authorised household members before changing a shared setting." },
-    ],
-  },
-  {
-    id: "nest-mini",
-    group: "connected",
-    title: "Nest Mini speaker (2nd generation)",
-    applies: "The second-generation Google Nest Mini you manage, with a microphone switch on the side. Use your manual if the speaker differs.",
-    limits: "The switch controls this speaker’s microphone. Provider account history, other household speakers and retained recordings need separate checks.",
-    sources: ["h8-nest-speaker"],
-    tasks: [
-      { id: "switch", title: "Identify the speaker’s microphone switch", instruction: "Locate the side switch shown in Google’s guide and agree when the household expects voice features to be available." },
-      { id: "history", title: "Separate the device switch from account history", instruction: "Use the provider’s settings for the account linked to the speaker to review any available history controls separately. Record unknown here if you cannot access them." },
-    ],
-  },
-  {
-    id: "samsung-tv",
-    group: "connected",
-    title: "Samsung Smart TV advertising choices",
-    applies: "A UK Samsung Smart TV you manage that displays Privacy Choices or an advertising choice in device settings. Availability varies by model, year and region.",
-    limits: "The described choice concerns interest-based ads on the TV. Generic ads can still appear, and streaming apps have separate privacy choices.",
-    sources: ["h8-samsung-tv"],
-    tasks: [
-      { id: "tv-choice", title: "Look for the TV’s advertising choice", instruction: "Check whether the TV offers Privacy Choices or a relevant device setting. Check Samsung’s model-specific help if what you see differs." },
-      { id: "app-choice", title: "Review streaming app choices separately", instruction: "Choose one streaming service you use. Check its own privacy information and controls separately from the TV’s setting." },
-    ],
-  },
-  {
-    id: "other-device",
-    group: "connected",
-    title: "Another smart device",
-    applies: "A connected device you are authorised to manage whose model or settings are outside the guides above.",
-    limits: "No model-specific setting is assumed. The manufacturer and any linked service may each have access or separate settings.",
-    sources: ["h8-ncsc-devices"],
-    tasks: [
-      { id: "manual", title: "Find the exact model’s support page", instruction: "Use the model and version shown on the device or its packaging to find the manufacturer’s instructions yourself. Keep those details outside this checklist." },
-      { id: "provider", title: "Identify the device and account controls", instruction: "Check which app or account manages the device, what it says about remote access, and which controls it documents. Mark missing or unclear settings as unknown." },
-    ],
-  },
-] as const satisfies readonly ReviewGuide[];
+const SEE = "Who can see the account";
+const CONTACT = "Who can contact the account";
+const CONTENT = "What it shows";
+const LOCATION = "Location sharing";
 
-export type Review = (typeof reviews)[number];
+/** For apps the repo has no guide for, and for an adult's own apps. Worded generally on purpose. */
+export const generalAppSteps: readonly CheckStep[] = [
+  { id: "see", title: SEE, instruction: "Open the app’s privacy settings and check who can see the profile, posts and friends list." },
+  { id: "contact", title: CONTACT, instruction: "Then check who can send messages and requests. Choose the narrowest option that still works for this person." },
+];
+
+export const checks = [
+  // Social apps
+  {
+    id: "tiktok", area: "social", title: "TikTok", guide: "/library/platforms/tiktok", forChild: true,
+    steps: [
+      { id: "see", title: SEE, instruction: "Under Settings, then Privacy, check Private account is on. It is the default for under-16s." },
+      { id: "contact", title: CONTACT, instruction: "Check Direct Messages, which TikTok only offers from age 16. Then review who can comment, Duet, Stitch and mention the account." },
+    ],
+  },
+  {
+    id: "instagram", area: "social", title: "Instagram", guide: "/library/platforms/instagram", forChild: true,
+    steps: [
+      { id: "see", title: SEE, instruction: "Check the account is private. This is one of the Teen Account defaults." },
+      { id: "contact", title: CONTACT, instruction: "Check messaging is at its strictest, so only people they follow can message them." },
+    ],
+  },
+  {
+    id: "snapchat", area: "social", title: "Snapchat", guide: "/library/platforms/snapchat", forChild: true,
+    steps: [
+      { id: "see", title: SEE, instruction: "Set View My Story to My Friends or a custom list." },
+      { id: "contact", title: CONTACT, instruction: "Set Contact Me to Friends, not Friends and Contacts, so people who aren’t friends can’t message them." },
+    ],
+  },
+  {
+    id: "youtube", area: "social", title: "YouTube", guide: "/library/platforms/youtube", forChild: true,
+    steps: [
+      { id: "content", title: CONTENT, instruction: "On a supervised account, choose the content level: Explore, Explore More or Most of YouTube." },
+      { id: "history", title: "What it keeps", instruction: "Pause or clear watch and search history, and decide whether autoplay stays on." },
+    ],
+  },
+  {
+    id: "discord", area: "social", title: "Discord", guide: "/library/platforms/discord", forChild: true,
+    steps: [
+      { id: "contact", title: CONTACT, instruction: "Limit friend requests to friends of friends or server members. Decide whether server members can send direct messages." },
+      { id: "data", title: "What it uses", instruction: "In Data and privacy, turn off personalised data and sponsored content." },
+    ],
+  },
+  {
+    id: "reddit", area: "social", title: "Reddit", guide: "/library/platforms/reddit", forChild: true,
+    steps: [
+      { id: "see", title: SEE, instruction: "Check the username and bio hold no real name, school or location, and whether post history is public." },
+      { id: "contact", title: CONTACT, instruction: "Set who can send chat requests and private messages to the most restrictive option available." },
+    ],
+  },
+  {
+    id: "twitch", area: "social", title: "Twitch", guide: "/library/platforms/twitch", forChild: true,
+    steps: [
+      { id: "contact", title: CONTACT, instruction: "Under Security and Privacy, turn on Block Whispers from Strangers." },
+      { id: "see", title: SEE, instruction: "If they stream, check that nothing on camera or in the username shows their name, school, location or routine." },
+    ],
+  },
+  // Gaming apps and consoles
+  {
+    id: "roblox", area: "gaming", title: "Roblox", guide: "/library/platforms/roblox", forChild: true,
+    steps: [
+      { id: "contact", title: CONTACT, instruction: "In Settings, then Parental Controls, turn text or voice chat off or limit it, and review connections." },
+      { id: "content", title: CONTENT, instruction: "In the same place, set the content maturity level." },
+    ],
+  },
+  {
+    id: "minecraft", area: "gaming", title: "Minecraft", guide: "/library/platforms/minecraft", forChild: true,
+    steps: [
+      { id: "contact", title: CONTACT, instruction: "At family.microsoft.com, on the child’s profile, set Communication to Friends, or Block for the youngest." },
+      { id: "see", title: SEE, instruction: "On the same profile, set Multiplayer and clubs deliberately, and restrict who can add them and see what they play." },
+    ],
+  },
+  {
+    id: "fortnite", area: "gaming", title: "Fortnite", guide: "/library/platforms/fortnite", forChild: true,
+    steps: [
+      { id: "contact", title: CONTACT, instruction: "In Parental Controls, set who they can voice and text chat with." },
+      { id: "pin", title: "Stop changes", instruction: "Check Parental Controls are locked with a 6-digit PIN." },
+    ],
+  },
+  {
+    id: "steam", area: "gaming", title: "Steam", guide: "/library/platforms/steam", forChild: true,
+    steps: [
+      { id: "see", title: SEE, instruction: "Set the profile, game details and friends list to Friends Only or Private." },
+      { id: "contact", title: CONTACT, instruction: "Limit friend requests and messages to friends, and review requests together." },
+    ],
+  },
+  {
+    id: "playstation", area: "gaming", title: "PlayStation", guide: "/library/platforms/game-consoles", forChild: true,
+    steps: [
+      { id: "contact", title: CONTACT, instruction: "In Settings, Family and Parental Controls, Family Management, choose the child and review Communication and user-generated content." },
+    ],
+  },
+  {
+    id: "xbox", area: "gaming", title: "Xbox", guide: "/library/platforms/game-consoles", forChild: true,
+    steps: [
+      { id: "contact", title: CONTACT, instruction: "In the Xbox Family Settings app, require a parent to approve new friends, and choose friends only or everyone for chat." },
+    ],
+  },
+  {
+    id: "switch", area: "gaming", title: "Nintendo Switch", guide: "/library/platforms/game-consoles", forChild: true,
+    steps: [
+      { id: "contact", title: CONTACT, instruction: "In the Nintendo Switch Parental Controls app, choose a restriction level. Lower presets restrict communication." },
+    ],
+  },
+  {
+    id: "launchers", area: "gaming", title: "Games on a computer", guide: "/library/platforms/steam", forChild: true,
+    steps: [
+      { id: "contact", title: CONTACT, instruction: "Check the privacy and chat settings in each game launcher they use, not only Steam." },
+    ],
+  },
+  // Messaging
+  {
+    id: "whatsapp", area: "messaging", title: "WhatsApp", guide: "/library/platforms/whatsapp",
+    steps: [
+      { id: "see", title: SEE, instruction: "In Settings, then Privacy, set Last seen and online, Profile photo and About to My Contacts or Nobody." },
+      { id: "contact", title: CONTACT, instruction: "In Privacy, set Groups to My Contacts, so people who aren’t saved contacts can’t add the account to groups." },
+      { id: "live", title: LOCATION, instruction: "Turn off live location, and review disappearing messages in each chat." },
+    ],
+  },
+  // Location sharing
+  {
+    id: "snap-map", area: "location", title: "Snap Map", guide: "/library/platforms/snapchat", forChild: true,
+    steps: [
+      { id: "ghost", title: LOCATION, instruction: "Open the Map, then the settings cog, and check Ghost Mode is on. This stops friends seeing their location on the Map." },
+    ],
+  },
+  {
+    id: "iphone-location", area: "location", title: "Location on iPhone", guide: "https://support.apple.com/en-gb/105107",
+    steps: [
+      { id: "family", title: LOCATION, childOnly: true, instruction: "On your own iPhone, open Settings, then Family, then Location Sharing, and choose who to share with." },
+      { id: "apps", title: "Each app’s location access", instruction: "On this person’s iPhone, open Settings, then Privacy & Security, then Location Services. Choose Never, Ask Next Time Or When I Share, While Using the App, or Always for each app." },
+      { id: "lock", title: "Stop changes", childOnly: true, instruction: "Then, in Settings, Family, the child’s name, Content & Privacy Restrictions, use Allow Changes to Settings." },
+    ],
+  },
+  {
+    id: "android-location", area: "location", title: "Location on Android", guide: "https://support.google.com/families/answer/7103413?hl=en-GB",
+    steps: [
+      { id: "family", title: LOCATION, childOnly: true, instruction: "In Family Link, open Location, then Set up location, choose the child and turn it on." },
+      { id: "apps", title: "Each app’s location access", instruction: "On this person’s phone, open Settings, then Location, then App location permissions, and switch off apps that don’t need it." },
+    ],
+  },
+  // Connected devices
+  {
+    id: "smart-speaker", area: "device", title: "Smart speaker", guide: "/library/playbooks/room-by-room",
+    steps: [
+      { id: "mic", title: "Microphone", instruction: "Find the speaker’s microphone switch or mute button, and agree when it stays on." },
+      { id: "access", title: "Who has access", instruction: "In the app that manages it, check who in the household has access and what voice history is kept." },
+    ],
+  },
+  {
+    id: "smart-tv", area: "device", title: "Smart TV", guide: "/library/playbooks/room-by-room",
+    steps: [
+      { id: "tv", title: "Advertising choices", instruction: "Open the TV’s own privacy or advertising choices. Names vary by make and model." },
+      { id: "apps", title: "Streaming apps", instruction: "Check each streaming app’s own privacy settings separately from the TV’s." },
+    ],
+  },
+  {
+    id: "router", area: "device", title: "Home broadband router", guide: "/library/platforms/broadband-router",
+    steps: [
+      { id: "filter", title: "Home filter", instruction: "Sign in to your broadband provider’s account and check its family filter is on, with a PIN your child doesn’t know." },
+    ],
+  },
+  {
+    id: "family-computer", area: "device", title: "Family computer", guide: "/guides/windows-pc",
+    steps: [
+      { id: "accounts", title: "Separate accounts", instruction: "Give each child their own standard user account, not an administrator account." },
+    ],
+  },
+  {
+    id: "other-device", area: "device", title: "Another smart device", guide: "/library/playbooks/room-by-room",
+    steps: [
+      { id: "manual", title: "Find the exact model’s support page", instruction: "Use the model and version shown on the device or its packaging to find the manufacturer’s instructions yourself." },
+      { id: "provider", title: "Identify the device and account controls", instruction: "Check which app or account manages the device, what it says about remote access, and which controls it documents." },
+    ],
+  },
+  // An adult's own public footprint
+  {
+    id: "own-page", area: "footprint", title: "A page or profile you control", guide: "/library/playbooks/privacy-footprint",
+    steps: [
+      { id: "audience", title: "Compare the public audience with your intended audience", instruction: "Use the platform’s public view if it offers one. Decide whether to leave each item, limit its audience or remove it." },
+    ],
+  },
+  {
+    id: "search-result", area: "footprint", title: "Your personal information in a Google Search result", guide: "/library/playbooks/privacy-footprint",
+    steps: [
+      { id: "source-page", title: "Separate the search result from the original page", instruction: "Check whether the original page still shows the information. Removing a search result leaves the source page in place." },
+    ],
+  },
+] as const satisfies readonly Check[];
+
+export type CheckId = (typeof checks)[number]["id"];
+
+export function findCheck(id: string): Check | undefined {
+  return (checks as readonly Check[]).find((check) => check.id === id);
+}

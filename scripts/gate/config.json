@@ -25,6 +25,8 @@
     "/course/[session]": ["/course/ai-writes-it-doesnt-know", "/course/a-source-can-exist", "/course/what-never-goes-in", "/course/ai-and-schoolwork", "/course/real-changed-or-cant-tell-yet", "/course/who-posted-it-first", "/course/the-code-on-your-phone", "/course/when-you-cant-tell", "/course/our-family-plan"],
     "/course/[session]/paper": ["/course/ai-writes-it-doesnt-know/paper", "/course/a-source-can-exist/paper", "/course/what-never-goes-in/paper", "/course/ai-and-schoolwork/paper", "/course/real-changed-or-cant-tell-yet/paper", "/course/who-posted-it-first/paper", "/course/the-code-on-your-phone/paper", "/course/when-you-cant-tell/paper", "/course/our-family-plan/paper"],
     "/library/academy/[track]": ["/library/academy/8-10", "/library/academy/adults"],
+    "/library/academy/[track]/practice/[sim]": ["/library/academy/8-10/practice/sim-09-a", "/library/academy/adults/practice/sim-04-c"],
+    "/library/academy/[track]/missions/[mission]": ["/library/academy/8-10/missions/mis-09-a", "/library/academy/adults/missions/mis-04-a"],
     "/library/academy/[track]/[activity]": ["/library/academy/8-10/ask-before-you-tap", "/library/academy/15-16/easy-money"],
     "/library/advanced/[track]": ["/library/advanced/teens"],
     "/library/advanced/[track]/[session]": ["/library/advanced/teens/group-chat-screenshots"],
@@ -46,7 +48,9 @@
     "/admin": "Internal admin screen, not public.",
     "/skins": "Design prototypes, not public.",
     "/first-phone": "Home first-phone entry page: built closed behind the home-entries flag (it returns 404 until Ben releases it), so there is nothing to check yet.",
-    "/for-schools/kit": "Bulletin kit for editors: built dark (not on the launch list, so it returns 404) until Ben releases it, so there is nothing to check yet."
+    "/for-schools/kit": "Bulletin kit for editors: built dark (not on the launch list, so it returns 404) until Ben releases it, so there is nothing to check yet.",
+    "/course/[session]": "Course session and paper pages: held closed (they return 404 on every build, including preview and study) while PR 349 is reviewed (Astra round 1, B7). Remove when the hold is lifted. Exclusion pending Ben's OK.",
+    "/course/the-voice-and-the-ask": "Course session 1 and its paper page: held closed (they return 404 on every build, including preview and study) while PR 349 is reviewed (Astra round 1, B7). Remove when the hold is lifted. Exclusion pending Ben's OK."
   },
   "darkRoutes": {
     "$comment": "Pages built dark behind a default-off flag: they answer 404 even in the gate's LAUNCH_ALL=1 build. The gate checks only that each answers 404 in every view. Each needs a reason naming the flag, and must not be on the launch list (lib/launch.ts). A listed route that serves a page, or is on the launch list, fails: take it off when it is released. A key ending in / covers only the pages below it. Tier 1, unlike notYetGated.",

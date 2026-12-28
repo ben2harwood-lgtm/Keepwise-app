@@ -1,0 +1,31 @@
+{
+  "id": "handover-android-reset",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "android-reset-preparation"
+  ],
+  "url": "https://support.google.com/android/answer/6088915?hl=en-GB",
+  "supportingSection": "Reset your Android device to factory settings → Get ready to factory reset (a factory reset erases all data from the phone; back up first; check the manufacturer's support site for device-specific instructions).",
+  "consulted": "2026-12-28",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "android",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB",
+      "limits": [
+        "Factory reset preparation on Android. Device makers publish their own steps."
+      ]
+    }
+  ],
+  "reviewBy": "2027-02-28",
+  "review": null,
+  "contentHash": "a26e5cbccb20faa76c64e2bf273ba10a5c9c156be3e7ac638992d5d0a3a05964",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Provider documentation. Original paraphrase only."
+}

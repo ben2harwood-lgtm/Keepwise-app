@@ -1,0 +1,127 @@
+Reviewer: Claude Sonnet 5.6 reviewer W
+Author: Codex and Claude writers, Academy thread
+Date: 2026-12-22
+
+- CLM-9170 approved for Academy 8-10: After this, you can choose a practical way to pause or plan a gaming session when a new round is offered.
+- CLM-9170 approved for Academy 8-10: If a choice goes wrong, say ‘Many people pick that first. What would you look at next?’ Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.
+- CLM-9170 approved for Academy 8-10: When do you usually decide to stop a game?
+- CLM-9170 approved for Academy 8-10: The group finished a round. The fictional game shows ‘Next match ready’ and a friend wants another. The character plans to help with dinner soon. What could they do?
+- CLM-9170 approved for Academy 8-10: Start the new round without looking at the timing.
+- CLM-9170 approved for Academy 8-10: It is easy to join while everyone is ready. A round may run into dinner. Take a moment to choose again.
+- CLM-9170 approved for Academy 8-10: Say the player has no self-control.
+- CLM-9170 approved for Academy 8-10: That describes the person and leaves the next choice unclear. Try a specific stopping cue instead.
+- CLM-9170 approved for Academy 8-10: Say this was the last match, and agree the last-start time next session.
+- CLM-9170 approved for Academy 8-10: That gives teammates a clear stopping point and keeps the next plan predictable.
+- CLM-9170 approved for Academy 8-10: Turn off the next-match prompt in this fictional settings menu.
+- CLM-9170 approved for Academy 8-10: That can remove one prompt. The player can still choose a clear end point for the session.
+- CLM-9170 approved for Academy 8-10: The next start is still optional. Pick a next step.
+- CLM-9170 approved for Academy 8-10: Pause to ask how long dinner preparation will take before deciding.
+- CLM-9170 approved for Academy 8-10: You can keep the next round unstarted while you check.
+- CLM-9170 approved for Academy 8-10: Say yes and join without checking the time.
+- CLM-9170 approved for Academy 8-10: Dinner and the timing are still open. Say out loud what you will do, or ask how long you have.
+- CLM-9170 approved for Academy 8-10: Skip the new match and agree a finishing point next time.
+- CLM-9170 approved for Academy 8-10: You kept the plan and gave the group a clear answer.
+- CLM-9170 approved for Academy 8-10: Stopping cue chosen
+- CLM-9170 approved for Academy 8-10: You found a way to keep the valued activity and make the stopping point clearer.
+- CLM-9170 approved for Academy 8-10: If a game offers another round near dinner, then I say this is my last one and agree when I stop next time.
+- CLM-9170 approved for Academy 8-10: Tell one person your plan this week, and try it again on a new example next time.
+- CLM-9170 approved for Academy 8-10: Timing still open
+- CLM-9170 approved for Academy 8-10: What made it hard to stop?
+- CLM-9170 approved for Academy 8-10: What line could you say to your team?
+- CLM-9170 approved for Academy 8-10: Say your plan aloud to someone.
+- CLM-9196 approved for Academy 8-10: Choose one available Epic voice setting and reopen the same account control to confirm the displayed choice.
+- CLM-9196 approved for Academy 8-10: If someone gets stuck, say ‘Many people find this step hard. What would you look at next?’ Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.
+- CLM-9196 approved for Academy 8-10: Adult only. Use the official Epic Account Portal in a browser for an account you are authorised to manage and whose Epic Parental Controls PIN is already configured. Start with a voice goal: no Epic voice, or voice with eligible friends.
+- CLM-9196 approved for Academy 8-10: If no eligible account or PIN is available, say aloud which you would choose: no Epic voice, or voice with eligible friends.
+- CLM-9196 approved for Academy 8-10: Open Parental Controls, enter the PIN only into Epic’s own account screen, then locate the Epic voice options in Social Permissions. Read the dated Epic source before changing anything.
+- CLM-9196 approved for Academy 8-10: If screens differ, return to Epic’s current guide and leave the step open.
+- CLM-9196 approved for Academy 8-10: Select the option offered for the account that fits the agreed goal. Use the screen’s own save control if shown. Leave text, friend requests and other settings alone.
+- CLM-9196 approved for Academy 8-10: If the goal is already selected, keep it and mark the step as checked by you rather than changed.
+- CLM-9196 approved for Academy 8-10: Leave and reopen the same page for the same account. Compare the displayed voice option with your choice. If it differs or is unavailable, leave the step open.
+- CLM-9196 approved for Academy 8-10: Make a real plan. Pick one person: another adult who shares care of the account, such as a partner or co-parent. Say their name aloud; do not write it down. Pick one time: within the next week. Tell them your plan: “If a setting or the account changes, then we check this voice setting again and tell each other what we see.” Then ask them to say it back to you.
+- CLM-9196 approved for Academy 8-10: Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked.
+- CLM-9196 approved for Academy 8-10: Stop if account authority, PIN, relevant menu or intended choice is unclear. No chat test with strangers, no test purchase and no change to age or account permissions to make the guide fit.
+- CLM-9196 approved for Academy 8-10: Keep the category, date and status only. Keep passwords, PINs, identifiers, screenshots and conversation content out of the Academy.
+- CLM-9196 approved for Academy 8-10: What was the goal for voice on the account?
+- CLM-9196 approved for Academy 8-10: Who will check it again, and when?
+- CLM-9196 approved for Academy 8-10: Official scope and controls for an adult-managed Epic account.
+- CLM-9197 approved for Academy 8-10: Compare two supported ways to watch selected videos and agree to trial or defer with a review date.
+- CLM-9197 approved for Academy 8-10: If someone gets stuck, say ‘Many people find this step hard. What would you look at next?’ Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.
+- CLM-9197 approved for Academy 8-10: Use the same three choices on paper.
+- CLM-9197 approved for Academy 8-10: Read Google’s current eligibility and location notes. YouTube Kids offers a separate experience with search and content-level controls. Supervised YouTube uses eligible managed accounts and offers YouTube content-level choices. Keep the two modes distinct.
+- CLM-9197 approved for Academy 8-10: Choose a supported mode for a short, reversible, adult-accompanied trial, or decline both for now. In a trial choose a known video or a chosen search setting. Avoid purchases, new permissions and unsupervised changes.
+- CLM-9197 approved for Academy 8-10: If eligibility or controls are unclear, choose defer and return after checking the provider’s help.
+- CLM-9197 approved for Academy 8-10: Set a date to ask whether the mode met the purpose and what was awkward. Stop the trial by returning to the previous routine if the activity or available controls are a poor fit.
+- CLM-9197 approved for Academy 8-10: Keep the purpose category, compared modes, trial or decline choice and review date only. An adult confirms the decision when the family has agreed it.
+- CLM-9197 approved for Academy 8-10: Make a real plan. Pick one person: the other adult or older child who will use the app. Say their name aloud; do not write it down. Pick one time: on the review date you set, at the next family meal or weekend. Tell them your plan: “If the trial does not meet our purpose, then we go back to our old routine and talk about why.” Then ask them to say it back to you.
+- CLM-9197 approved for Academy 8-10: Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked.
+- CLM-9197 approved for Academy 8-10: A family app decision with two compared options, one trial or decline choice and a review date. One if-then plan told to a named person at a set time.
+- CLM-9197 approved for Academy 8-10: Stop at the paper comparison if eligibility, authority or deployment on the intended device is unclear. Use the existing way to meet the purpose where it works.
+- CLM-9197 approved for Academy 8-10: Keep only structured purpose, mode, decision and review date. Do not share names, ages, profiles, watch history or account screenshots.
+- CLM-9197 approved for Academy 8-10: What was the purpose of the app?
+- CLM-9197 approved for Academy 8-10: What would make you stop the trial early?
+- CLM-9197 approved for Academy 8-10: Current YouTube Kids and Supervised YouTube eligibility and controls.
+- CLM-9198 approved for Academy 8-10: Redact the fictional sample on paper or in a plain-text copy and compare the final copy with the stated sharing purpose.
+- CLM-9198 approved for Academy 8-10: If someone gets stuck, say ‘Many people find this step hard. What would you look at next?’ Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.
+- CLM-9198 approved for Academy 8-10: Use this supplied fictional sample on paper or in an offline plain-text editor. Keep its original separate. Caption: We finished the toy boat. Sign in frame: Fictional Workshop C. File panel: Camera location field present.
+- CLM-9198 approved for Academy 8-10: Read the three labelled lines aloud and write only the selected words onto a clean sheet.
+- CLM-9198 approved for Academy 8-10: The goal is to show the project. Prepare a new sample copy containing only the caption. Leave out the sign and the file-panel line. Save as a new plain-text file or use a new sheet, with an empty title or a neutral title. Do not cover text with colour or a shape.
+- CLM-9198 approved for Academy 8-10: Reopen the actual copy or read the new sheet. Compare it with the sample. Confirm the boat line remains and the sign and file-panel text are absent. For a digital copy, search for ‘Workshop’ and ‘Camera’ to check both strings are absent.
+- CLM-9198 approved for Academy 8-10: For a screen-reader version, read from start to finish and confirm which text remains.
+- CLM-9198 approved for Academy 8-10: State the narrow result out loud: ‘I removed those two lines from this copy and checked the remaining line.’ The file-panel text represents metadata in an exercise. This step cannot check real photo metadata or all information in a real file.
+- CLM-9198 approved for Academy 8-10: Keep the optional fictional copy offline or discard it. Practice stops before any sharing.
+- CLM-9198 rejected: Make a real plan. Pick one person: a friend or someone at home who shares pictures. Say their name aloud; do not write it down. Pick one time: before the next time either of you posts a picture. Tell them your plan: "If I share a picture, then I check what the picture and the file details show before I send it." Then ask them to say it back to you. Reason: For ages 8 to 10 the plan has the child check a picture alone and then send it, with no grown-up asked. It allows a friend as the only person told, and talks of posting. The 8 to 10 activity linked to this mission teaches asking a grown-up to help choose who sees a photo.
+- CLM-9198 approved for Academy 8-10: Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked.
+- CLM-9198 approved for Academy 8-10: A separate redacted fictional copy and a spoken or written check of the two details removed. One if-then plan told to a named person at a set time.
+- CLM-9198 approved for Academy 8-10: If the copy still includes a line you meant to remove, make a new copy and check again. If an editor might sync elsewhere, use paper. Keep real photos and files out of this activity.
+- CLM-9198 approved for Academy 8-10: Only the supplied invented sample is used. No upload, account access, real coordinates, real images or metadata collected.
+- CLM-9198 approved for Academy 8-10: What did you remove from the copy?
+- CLM-9198 approved for Academy 8-10: What could still be in a real photo that this check cannot see?
+- CLM-9199 approved for Academy 8-10: Review one supported Android album setting and agree an ask-first rule with an adult commitment.
+- CLM-9199 approved for Academy 8-10: If someone gets stuck, say ‘Many people find this step hard. What would you look at next?’ Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.
+- CLM-9199 approved for Academy 8-10: Start with the household agreement’s sharing rule. Agree the purpose and intended audience for a fictional craft photo. Choose an adult promise, such as ‘I ask before posting and check who can open the album.’
+- CLM-9199 approved for Academy 8-10: Read the choice aloud or mark it on paper without writing anybody’s information.
+- CLM-9199 approved for Academy 8-10: Adult owner only. Use Google Photos on Android and an existing adult-controlled shared album with harmless adult-owned material. The mission never creates an album, adds people, uploads a sample or opens a child photo.
+- CLM-9199 approved for Academy 8-10: If there is no suitable adult-owned album, rehearse the setting on paper and leave the actual review open.
+- CLM-9199 approved for Academy 8-10: Open the album, then More, then Sharing. Read whether Link sharing is on and check that the intended member scope makes sense. This is a read-only review. A current link may reach people outside the member list.
+- CLM-9199 approved for Academy 8-10: If the menu differs, stop with ‘open’ and consult the current source.
+- CLM-9199 approved for Academy 8-10: Agree an ask-first rule that covers the exact audience, choosing to keep the image private, and what an adult will do if someone asks for a change. Add a review date or a trigger such as a new app or change in audience.
+- CLM-9199 approved for Academy 8-10: Keep only the review category, adult-confirmed or open, and the agreed rule category and review date. Before marking, say why turning off an album link leaves earlier copies outside that change.
+- CLM-9199 approved for Academy 8-10: Make a real plan. Pick one person: the person who owns the album or the other adult at home. Say their name aloud; do not write it down. Pick one time: at the next family meal or on the review date. Tell them your plan: “If someone wants a photo posted or an album shared, then I ask first and check who can open it.” Then ask them to say it back to you.
+- CLM-9199 approved for Academy 8-10: Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked.
+- CLM-9199 approved for Academy 8-10: One adult-confirmed or open album-setting review and an ask-first rule with an adult promise and a review date. One if-then plan told to a named person at a set time.
+- CLM-9199 approved for Academy 8-10: Stop if album ownership, app scope or the audience is uncertain. Use the paper example and preserve the open mark. This mission does not need a live share.
+- CLM-9199 approved for Academy 8-10: Keep categories and a date locally or on paper. Keep member names, links, account identifiers and photos out of the Academy.
+- CLM-9199 approved for Academy 8-10: Who could open the album?
+- CLM-9199 approved for Academy 8-10: What will the adult do when someone asks for a change?
+- CLM-9199 approved for Academy 8-10: Official Google Photos album sharing options for the adult owner on Android.
+- CLM-9200 approved for Academy 8-10: Try one agreed, reversible routine over seven days and use the planned review to choose whether to keep, adjust or stop it.
+- CLM-9200 approved for Academy 8-10: If someone gets stuck, say ‘Many people find this step hard. What would you look at next?’ Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.
+- CLM-9200 approved for Academy 8-10: Use a seven-day paper reminder if a device or account change is unnecessary.
+- CLM-9200 approved for Academy 8-10: Choose an exception that preserves necessary contact, work, accessibility or other household needs. If the plan changes notifications, test the ordinary contact route with a willing adult before the quiet period.
+- CLM-9200 approved for Academy 8-10: If that route cannot be confirmed, use a routine that leaves it unchanged.
+- CLM-9200 approved for Academy 8-10: Agree a start and seven-day review date, and say out loud how to undo the change. Try it on suitable days. Revert early if it gets in the way of an important activity.
+- CLM-9200 approved for Academy 8-10: At the agreed review, ask aloud what helped and what got in the way. Choose to keep, adjust or stop. If there were too few chances to try it, leave the outcome open.
+- CLM-9200 approved for Academy 8-10: Keep only the broad chosen change and review date. The adult can confirm having tried the routine in the household conversation. Keep examples and explanations out of the activity record.
+- CLM-9200 approved for Academy 8-10: Make a real plan. Pick one person: the person you share the routine with, such as a parent, a partner or your family group. Say their name aloud; do not write it down. Pick one time: on the review day seven days from the start. Tell them your plan: “If the routine gets in the way of something important, then I undo it and tell you what happened.” Then ask them to say it back to you.
+- CLM-9200 approved for Academy 8-10: Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked.
+- CLM-9200 approved for Academy 8-10: One broad routine choice and its review date, plus a spoken keep, adjust or stop decision after the trial. One if-then plan told to a named person at a set time.
+- CLM-9200 approved for Academy 8-10: Restore the previous routine if contact or an accessibility function stops working. If the choice is no longer agreed, end the trial without assigning fault.
+- CLM-9200 approved for Academy 8-10: Keep only the broad chosen change and review date. Leave device logs, usage totals, exceptions tied to individuals, notes and child responses out of the record.
+- CLM-9200 approved for Academy 8-10: What broad change did you pick?
+- CLM-9200 approved for Academy 8-10: What helped and what got in the way?
+- CLM-9201 approved for Academy 8-10: Review one adult action and agree a revised adult commitment in the existing family agreement.
+- CLM-9201 approved for Academy 8-10: If someone gets stuck, say ‘Many people find this step hard. What would you look at next?’ Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.
+- CLM-9201 approved for Academy 8-10: Open the existing printable family agreement or use a blank sheet. Choose one adult commitment category: quiet alerts, shared charging, or model a stopping point. Ask if this is still useful and give everyone a choice to pass.
+- CLM-9201 approved for Academy 8-10: Try it with the sample commitment ‘Adult uses the shared charging spot during dinner.’
+- CLM-9201 approved for Academy 8-10: The adult says what they did and which exception they needed. Ask aloud what made the agreement easier to follow. Avoid naming or recording any child’s statements.
+- CLM-9201 approved for Academy 8-10: Choose one realistic adult action and one ordinary exception if needed. For example, the adult keeps an expected work call available and puts the phone back after the call.
+- CLM-9201 approved for Academy 8-10: Use the family agreement’s adult commitment line. Keep only the broad commitment and a review date. Share the agreed rule at home only if everyone is comfortable.
+- CLM-9201 approved for Academy 8-10: The adult confirms their own choice in the agreement. If it is still hard to choose, keep the decision open and offer another time to talk.
+- CLM-9201 approved for Academy 8-10: Make a real plan. Pick one person: the other adult or an older child in the family. Say their name aloud; do not write it down. Pick one time: at the next family meal this week. Tell them your plan: “If I break our agreement, then I say so and we talk about one change we could make.” Then ask them to say it back to you.
+- CLM-9201 approved for Academy 8-10: Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked.
+- CLM-9201 approved for Academy 8-10: One adult modelling commitment in the existing agreement and a date to review it. One if-then plan told to a named person at a set time.
+- CLM-9201 approved for Academy 8-10: Pause if anyone wants to stop, or when a necessary work, care or accessibility exception is unresolved. Leave the current agreement in place until a workable update is agreed.
+- CLM-9201 approved for Academy 8-10: Store the broad adult commitment and review date only in the chosen local or paper agreement. Leave child statements, names and incident details out.
+- CLM-9201 approved for Academy 8-10: Which adult commitment did you pick?
+- CLM-9201 approved for Academy 8-10: What exception makes sense?

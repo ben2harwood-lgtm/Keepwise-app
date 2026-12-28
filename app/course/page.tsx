@@ -8,7 +8,6 @@ import { servedPath } from "../../lib/release";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { CoursePath } from "../../components/course/CoursePath";
-import { returnPracticeEnabled } from "../../components/course/return-cards";
 import { COURSE_TITLE } from "../../lib/course/sessions";
 import styles from "../../components/free-tools/FreeTools.module.css";
 
@@ -33,15 +32,15 @@ export default function CoursePage() {
               Practise deciding what to trust with made-up cases and no scores.
             </p>
             <ul className={styles.meta} aria-label="About this course">
-              <li>10 sessions · 15 to 30 minutes each</li>
+              <li>10 sessions · no timer, and you can stop after any step</li>
               <li>Progress stays here only if you choose</li>
-              <li>Family certificate after all ten</li>
+              <li>For your family certificate, mark all ten sessions finished in this browser.</li>
               <li><Link href="/privacy#children">For children · what we keep</Link></li>
             </ul>
           </div>
         </section>
         <div className={`narrow ${styles.stack}`}>
-          <CoursePath returnPractice={returnPracticeEnabled()} clearing={CLEARING_WARNING} />
+          <CoursePath clearing={CLEARING_WARNING} />
         </div>
       </main>
       <SiteFooter />

@@ -28,13 +28,51 @@ export const CODE_WORD_FIXES = {
   /** The box above step 1 (B35 J01-B1, B36 J02-B1 and B7). Its title is a label already used on other pages, so it has no row of its own. */
   NOW_TITLE: "What to do now",
   /**
-   * Astra R39 J01-4 (W6.1), her words, split in two so Ben's landline line (LANDLINE) goes between hanging up and calling
-   * back (R41 J01-8). `now` starts with SIGNED_999 word for word.
+   * The first thing on the page and on both cards (Astra Q03 J01-1, J01-2): shared words item 0's 999 sentence, word for
+   * word, so a crime happening now goes to 999 at the point of action. Then someone coming to collect: shared words item 2's
+   * first four sentences, word for word, so the scam call is ended and another line used before dialling 999. Its 101
+   * sentence is left out: 101 comes only after the line check.
+   */
+  EMERGENCY: {
+    /** Astra roll-39 Q01 J01-1 (W1.1), her words: a suspect still at the scene too. The emergency thread is settling it site-wide. */
+    now: "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened.",
+    /**
+     * The page and both cards: shared words item 2's first four sentences, word for word (Astra roll-39 Q01 J01-2). Its
+     * 101 sentence is STILL_101, on the page only, after the line check (Astra Q03 J01-1).
+     */
+    collect: "If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don't hand anything over.",
+  },
+  /**
+   * Astra R39 J01-4 (W6.1), her words, the part after the 999 lines: hang up, then Ben's landline line (LANDLINE), then
+   * the bank, and only then the callback (Astra R41 J01-8, Q03 J01-3).
    */
   ON_A_CALL: {
-    now: "If anyone is in immediate danger or someone is threatening violence, call 999 now. If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don't hand anything over. Otherwise, if a call worries you, hang up.",
-    callBack: "Call the person on a number you already know.",
+    now: "Otherwise, if a call worries you, hang up.",
+    /** Astra roll-39 Q01 J01-3 (W1.4), her words: the callback only once the line is clear. */
+    callBack: "Use a different phone line if you can. On the same landline, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes after hanging up. Call the person on their usual number.",
   },
+  /**
+   * Everywhere the corrected page and cards used Ben's signed landline line (LANDLINE, CLM-3635): Astra roll-41 Q01 J01-1
+   * (W1.7), her words, so the line is checked by ringing someone else, not the person whose voice may have been copied.
+   * LANDLINE itself is unchanged for the other pages that use it.
+   */
+  LINE_CHECK: "Use a different phone line if you can. If you use the same landline, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes after hanging up. The scammer may still be connected.",
+  /**
+   * Both cards, after the line check and before the callback (Astra Q03 J01-3). Astra roll-39 Q01 J01-4 (W1.5), her words,
+   * except "as soon as you can do so safely", which is shared words item 9's "as soon as you can do that without risk".
+   */
+  PAID: "Sent money or shared bank details? If you're afraid of someone who watches your accounts or phone, get domestic abuse advice first from a device they can't check. Call your bank on the number on your card or statement as soon as you can do that without risk. Use another line or check the landline is clear first.",
+  /** Both cards, after the bank: Astra roll-39 Q01 J01-5 (W1.9), her words. The number they had before, not a new one. */
+  ORIGINAL: "Call their original number, even if they know our word. If they rang your landline, use another line or check it's clear first.",
+  /** Step 3, before the boxes: the cards take complete UK numbers only (Astra roll-39 Q02 J01-4: no numbering data for other countries here). */
+  UK_ONLY: "Use UK numbers only, starting 01, 02, 03 or 07, or +44. A number from another country can't be checked here, so leave it off the card.",
+  /**
+   * Before the suggestion and before the boxes (Astra Q03 J01-4): scoped to KeepWise, because a keyboard or screen reader
+   * can keep what it reads or learns. Replaces every "nothing saved or sent" in the corrected version.
+   */
+  PRIVACY: "KeepWise doesn't save or send what you type here. Your keyboard or screen reader might keep it.",
+  /** Under a suggested word, without "It isn't saved or sent anywhere" (Astra Q03 J01-4). */
+  SUGGESTED: "Picked at random on this device. It won't appear on your card. Use it, change it, or pick your own.",
   ALREADY: { ask: "Already sent money or shared details?", link: "Get help now" },
   /** Step 1. Replaces "Ask, never offer: if a call worries you, ask them for the word" (B35 J01-B2, B36 J02-B3). */
   HANG_UP_FIRST: { lead: "Hang up first.", rest: "Call the number you already know. You can ask for the word on that call. Never give it away." },
@@ -57,32 +95,26 @@ export const CODE_WORD_FIXES = {
   /** Step 3, replacing "Close the page and it's gone, so print before you leave." (Astra R41 J01-14). */
   COPIES: "Press Clear everything when you're done. Printed cards and any saved copy keep these details.",
   /** Step 4 (Astra R41 J01-16): no size promise, a check instead. */
-  PREVIEW: "Check the print preview before you print, and choose actual size or 100%. Cut out the wallet card and fold it on the dotted line.",
+  /** Three folded faces on the wallet card now, so two dotted lines (fresh reader on e264201c8: no type below 7.5pt). */
+  PREVIEW: "Check the print preview before you print, and choose actual size or 100%. Cut out the wallet card and fold it on the dotted lines.",
   /** Step 4 buttons and the clear control (Astra R41 J01-12, J01-14). Labels. */
   PRINT: { wallet: "Print the wallet card", fridge: "Print the fridge card", clear: "Clear everything" },
-  /** The wallet card's heading, under Ben's 999 line: hang up, check the line, and only then call back (Astra Q18 J01-1). */
-  WALLET_HEAD: "Stop. Hang up. Check the line. Then call back.",
-  /** The wallet card (B35 J01-B10). */
+  /** Both cards, straight after the 999 lines and before Ben's landline line: hang up, then check the line (B35 J01-B10, Astra Q03 J01-1). */
   WALLET_ASKED: "Asked for money, a password, a code or to keep something secret? Stop. Hang up.",
-  /** The wallet card, after Ben's landline line: the check even when they know the word (Astra R41 J01-9, J01-8). */
-  WALLET_CALL: "Then call a number you already know, even if they sound right or know our word.",
-  /** Both cards, after Ben's landline line: the bank's own number as well as 159 (Astra R41 J01-10). */
-  CARD_BANK: "Worried about your bank? Call the number on your bank card or statement, or dial 159 yourself.",
   /**
-   * The fridge card, before any reporting: shared words item 2 (28 Dec), word for word. A live incident anywhere, Scotland
-   * included, goes to 999 first (Astra Q18 J01-2).
+   * The page only, after the line check, the bank and the callback: where to report, shared words item 3, the one paragraph
+   * (28 Dec, 15:05), word for word. Never on the cards (Astra Q03 J01-1: no 101 before the line check).
    */
-  STILL_HAPPENING: "If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don't hand anything over. If the scam is still happening and it isn't an emergency, call the police on 101.",
-  /** The fridge card, where to report: shared words item 3, the one paragraph (28 Dec, 15:05), word for word (Astra Q18 J01-2). */
   REPORT: "Call 999 in an emergency, including if a crime is happening now or a serious crime is about to happen. For other ongoing scams, call 101. If you live in Scotland or it happened there, call Police Scotland on 101 from Scotland or 0300 426 0101 from elsewhere in the UK. For non-emergencies in England and Wales, call 101 if the victim is vulnerable, the suspect is known or easily identified in the UK, or a crime is about to happen. In Northern Ireland, call the police on 101 if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the victim may be vulnerable, or if the police could preserve evidence or prevent a loss. For other scams in England, Wales or Northern Ireland, report to Report Fraud at reportfraud.police.uk or on 0300 123 2040.",
-  /** The fridge card (B36 J02-B4). */
+  /** Both cards, last (B36 J02-B4). */
   NEVER_TELL: "Never tell anyone a password, PIN or one-time login code, even if you recognise them.",
   /**
-   * The fridge card, right after the first 101 (in STILL_HAPPENING). Shared words part 4, the paper version, word for word
-   * (Astra R39 J01-2). The card's Northern Ireland reporting line is the one in REPORT: shared words item 3 keeps the
-   * shorter line where the 999 and "still happening" lines come first, as they do here (Astra Q18 J01-2).
+   * The page only, straight after the line check: shared words item 2's 101 sentence, word for word (Astra roll-39 Q01
+   * J01-2), followed by NI_NETWORK. Never before the line check (Astra Q03 J01-1), never on the cards.
    */
-  NI_NETWORK: "In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 wherever this sheet says 101.",
+  STILL_101: "If the scam is still happening and it isn't an emergency, call the police on 101.",
+  /** The page, right after each 101: shared words item 4, the page version, word for word (Astra Q03 J01-2). */
+  NI_NETWORK: "In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
   /** The practice call (B35 J01-B3, B36 J02-B1 and J02-B2: no "two-minute delay", no "call straight back"). */
   /** The right answer in the hang-up, check-the-line, call-back order, with no callback first (Astra Q18 J01-1). */
   RIGHT_LABEL: "Hang up, check the line, then ring his saved number.",
@@ -123,5 +155,8 @@ export const CODE_WORD_FIXES = {
    * After the watching question: a password or a sign-in code given away (Astra Q18 J01-3). Ben's approved sign-in code
    * line (CLM-8313, SIGN_IN_CODE), widened to a password, and the NCSC's step for a password used anywhere else.
    */
-  PASSWORD_OR_CODE: "Gave away a password or a sign-in code? If you can still get in, change the password and sign out all other devices. If you can't, start the service's own account recovery now. Type its address yourself. If you used that password anywhere else, change it there too.",
+  PASSWORD_OR_CODE: "Gave away a password or a sign-in code? If you can still get in, change the password if there is one, then sign out all other devices. If you can't, start the service's own account recovery now. Type its address yourself. If you used that password anywhere else, change it there too.",
 } as const;
+
+/** The corrected /code-word's landline line (CLM-422-488), in place of LANDLINE there (Astra roll-41 Q01 J01-1). */
+export const CODE_WORD_LANDLINE = CODE_WORD_FIXES.LINE_CHECK;

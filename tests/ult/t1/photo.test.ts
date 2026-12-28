@@ -33,10 +33,10 @@ describe("ULT-T1 photo file boundaries", () => {
 
   it("reports only supported metadata groups by inspecting actual container bytes", () => {
     expect(inspectImage(bytes(seededPng(syntheticPng(30, 18))))).toEqual({
-      format: "PNG", width: 30, height: 18, metadata: ["Embedded text", "Exif camera data"],
+      format: "PNG", width: 30, height: 18, metadata: ["Embedded text", "Exif camera data"], orientation: 1,
     });
     expect(inspectImage(bytes(seededJpeg(jpegHeader(30, 18))))).toEqual({
-      format: "JPEG", width: 30, height: 18, metadata: ["Exif camera data", "XMP data", "Embedded text"],
+      format: "JPEG", width: 30, height: 18, metadata: ["Exif camera data", "XMP data", "Embedded text"], orientation: 6,
     });
     expect(inspectImage(bytes(syntheticPng(30, 18))).metadata).toEqual([]);
   });
@@ -45,10 +45,10 @@ describe("ULT-T1 photo file boundaries", () => {
     const read = vi.fn();
     const decode = vi.fn();
     vi.stubGlobal("createImageBitmap", decode);
-    await expect(openPhoto({ size: 12 * 1024 * 1024 + 1, arrayBuffer: read } as unknown as File)).rejects.toThrow("12 MiB");
+    await expect(openPhoto({ size: 40 * 1024 * 1024 + 1, arrayBuffer: read } as unknown as File)).rejects.toThrow("40 MiB");
     expect(read).not.toHaveBeenCalled();
-    await expect(openPhoto(new File([bytes(syntheticPng(4097, 2))], "made-up.png"))).rejects.toThrow("too large");
-    await expect(openPhoto(new File([bytes(jpegHeader(4096, 4096))], "made-up.jpg"))).rejects.toThrow("too large");
+    await expect(openPhoto(new File([bytes(syntheticPng(16_385, 2))], "made-up.png"))).rejects.toThrow("too large");
+    await expect(openPhoto(new File([bytes(jpegHeader(8000, 8000))], "made-up.jpg"))).rejects.toThrow("too large");
     expect(decode).not.toHaveBeenCalled();
   });
 

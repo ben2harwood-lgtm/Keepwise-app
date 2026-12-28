@@ -32,9 +32,9 @@
         ],
         "limits": [
           "Adult-led fictional practice.",
-          "Aim: after this, you can pause a consequential action and consult the person responsible for the decision.",
-          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
-          "Talk questions: Why does a confident answer not settle a booking? Who decides in your own home or club? Say your plan aloud to someone."
+          "Aim: after this, you can pause before you act on a chatbot’s advice, and check with whoever has to agree to it.",
+          "Adult or facilitator note: if a choice goes wrong, say ‘It’s fine to change your mind. What would you look at next?’ Keep it light and short, and read aloud if that is easier. Stop if it feels like a real situation or someone is upset.",
+          "Talk questions: Why does a confident answer not settle a booking? Who could confirm a change to this made-up booking? You can say your plan, point to it or just think it."
         ]
       }
     ],
@@ -124,7 +124,7 @@
         {
           "id": "certainty",
           "text": "Ask the chatbot whether it is certain",
-          "feedback": "Repeating the question can produce a more confident reply without supplying the venue’s decision.",
+          "feedback": "A second confident answer still doesn’t confirm the booking. Only the venue can do that.",
           "nextNodeId": "route",
           "rationale": "Confidence cannot substitute for authority and evidence.",
           "kind": "repair"
@@ -132,7 +132,7 @@
         {
           "id": "decline",
           "text": "Pause and keep planning for the original group",
-          "feedback": "You can keep the smaller plan within the known booking or pause all changes while you wait.",
+          "feedback": "Good choice. Keep to the original booking. If you want more places, ask the venue first.",
           "nextNodeId": "defer",
           "rationale": "A reversible smaller plan avoids relying on an unconfirmed claim.",
           "kind": "alternative"
@@ -152,12 +152,12 @@
     },
     {
       "id": "route",
-      "prompt": "The venue team has not replied. You have the original booking, which lists the smaller group. What do you do with the proposed increase?",
+      "prompt": "The venue has not agreed to a bigger booking. You have the original booking, which lists the smaller group. What do you do about the extra guests?",
       "choices": [
         {
           "id": "wait",
-          "text": "Wait for confirmation before increasing the booking",
-          "feedback": "The existing terms are your evidence. Keep the increase pending the venue team’s reply.",
+          "text": "Ask the venue, and wait for a yes before inviting more people.",
+          "feedback": "Your booking shows what the venue agreed to. Keep to it until the venue confirms a change.",
           "nextNodeId": "defer",
           "rationale": "Silence does not provide permission.",
           "kind": "uncertain"
@@ -185,18 +185,18 @@
     },
     {
       "id": "done",
-      "prompt": "Use the conditions you have",
+      "prompt": "Keep to the booking you have",
       "choices": [],
       "outcome": "completed",
-      "feedback": "Keep suggestions separate from commitments that depend on a responsible person's decision. Your plan: If a chatbot tells me to do something that costs money or affects others, then I check with the person who decides before I act. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "A chatbot can suggest a bigger event. The venue has to agree to it. Your plan: If a chatbot suggests changing a booking or spending money, I check with the place that has to agree before I act. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
       "assetIds": []
     },
     {
       "id": "defer",
-      "prompt": "Wait for the venue",
+      "prompt": "Keep the original booking for now",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "Leave the increase pending until you have the applicable conditions. Your plan: If a chatbot tells me to do something that costs money or affects others, then I check with the person who decides before I act. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "The venue has not agreed to more guests. If you want to invite more people, ask the venue using your booking contact, and wait for its answer. Your plan: If a chatbot suggests changing a booking or spending money, I check with the place that has to agree before I act. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
       "assetIds": []
     }
   ],

@@ -88,11 +88,9 @@ try {
     await shot("1-start");
 
     // Play the round: a wrong answer rewinds, the right one moves on.
-    await page.getByRole("button", { name: /Ages 11 to 12/ }).click();
-    await page.getByRole("heading", { name: "Free stuff that isn’t" }).waitFor();
-    await page.getByRole("button", { name: "Continue" }).click();
+    await page.getByRole("button", { name: /^Start/ }).click();
     await page.getByRole("heading", { name: "A trading site" }).waitFor();
-    await page.getByRole("button", { name: "Close it, and trade only inside the game itself" }).click();
+    await page.getByRole("button", { name: "Close it, and look for swaps in the game itself" }).click();
     await page.waitForTimeout(300);
     await axe("choice");
     await shot("2-choice");
@@ -101,17 +99,22 @@ try {
       "playing stores nothing");
     await page.getByRole("button", { name: "Mark this activity done" }).click();
     await page.getByText(/^Done on /).waitFor();
+    // The mark shows at once, but the save waits its turn for the household lock. Each stored check waits for the save.
+    const stored = (has) => page.waitForFunction((has) => ("academy-progress" in JSON.parse(localStorage.getItem("member:slices:v2"))) === has, has);
+    await stored(true);
     const saved = JSON.parse(await page.evaluate(() => localStorage.getItem("member:slices:v2")));
     assert.deepEqual(Object.keys(saved["academy-progress"].done), ["11-12/free-skins"]);
     assert.deepEqual(saved["household-map"], map, "the household map is never changed");
     await page.reload();
-    await page.getByText(/Done so far: Ages 11 to 12, 1 of 4/).waitFor();
+    await page.getByText(/Done so far: Ages 11 to 12, 1 of 6/).waitFor();
     await page.getByRole("button", { name: "Undo" }).click();
     await page.getByRole("button", { name: "Mark this activity done" }).waitFor();
+    await stored(false);
     const afterUndo = JSON.parse(await page.evaluate(() => localStorage.getItem("member:slices:v2")));
     assert.deepEqual(Object.keys(afterUndo), ["household-map"], "Undo of the only activity removes academy progress");
     // Clear academy progress removes every mark at once.
     await page.getByRole("button", { name: "Mark this activity done" }).click();
+    await stored(true);
     await page.getByRole("button", { name: "Clear academy progress" }).click();
     await page.getByRole("button", { name: "Yes, clear all academy progress" }).click();
     await page.getByText("Academy progress cleared from this browser.").waitFor();

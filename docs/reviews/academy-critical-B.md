@@ -1,0 +1,94 @@
+Reviewer: Claude Opus 5.6 reviewer H
+Author: Claude writers, Academy thread
+Date: 2026-12-21
+
+- CLM-9123 approved for Academy 15-16: Earn from home packing orders! Flexible hours. Just £30 for your starter kit, refunded after your first week.
+- CLM-9123 approved for Academy 15-16: Not quite. A promise to refund it doesn’t mean you’ll get it. Look at who is paying who before any work starts. If you’ve already paid, tell an adult and your bank straight away.
+- CLM-9123 approved for Academy 15-16: Send nothing. Tell your bank who asked and why
+- CLM-9123 approved for Academy 15-16: Not quite. Cleared means the money has arrived. It doesn’t tell you whose money it is. If it came from a crime, passing it on can get your account closed, and may be against the law. Don’t send it. Tell your bank and an adult you trust.
+- CLM-9123 approved for Academy 15-16: Good start. Add one step: tell your bank about the payment so they can sort it out.
+- CLM-9123 approved for Academy 15-16: Yes. You met her, saw the place, and nobody asked you for money. Those details let her pay you. She’d never need your PIN, password or a code. If you’re still school age, she may need a permit from the council before you start, so ask her first.
+- CLM-9123 approved for Academy 15-16: Yes. Letting money pass through your account for someone else can get it closed, and may be against the law. Tell an adult you trust, as your friend may need help. If you’ve already shared your details or had money come in, tell your bank too.
+- CLM-9123 approved for Academy 15-16: Pick a day this week and an adult you trust. Open your bank app’s security settings together.
+- CLM-9123 approved for Academy 15-16: Save the number on the back of your bank card in your contacts. You can also dial 159 yourself, if your bank takes part. 159 will never call you.
+- CLM-9125 approved for Academy 15-16: Send nothing. Warn your friend another way, and tell an adult
+- CLM-9125 approved for Academy 15-16: Yes. A code sent to your phone is for you only, even if you trust who’s asking. Their account may have been taken over, so ring them on a number you already have. Tell an adult too.
+- CLM-9126 approved for Academy 15-16: Not quite. A deposit is still money sent outside the app, and it can be hard to get back. Look at what the app’s checkout would offer. If you’ve already sent money this way, tell an adult and your bank straight away.
+- CLM-9126 approved for Academy 15-16: Pick a day this week and an adult you trust. Open the help pages of the marketplace you use, and find what help you get if you pay in the app.
+- CLM-9126 approved for Academy 15-16: Adult: if your teen says a deal went wrong, say “thank you for telling me, it isn’t your fault.” If they sent money or shared bank details, help them call the bank straight away, on the number on their card. Then report it in the app and to Report Fraud on 0300 123 2040, or call 101 in Scotland. Stop if it turns into a lecture.
+- CLM-9127 approved for Academy 15-16: Show an adult you trust, and screenshot the post
+- CLM-9127 approved for Academy 15-16: Sharing someone’s private details online without their consent is called doxxing. It’s often done to scare or punish someone. It isn’t your fault, whatever the row was about.
+- CLM-9127 approved for Academy 15-16: If you’re in danger now, call 999 first. Don’t work through a list. Then tell an adult, and use the KeepWise emergency page at /emergency.
+- CLM-9127 approved for Academy 15-16: First steps: tell an adult you trust. Screenshot the post, and note where and when. Report it in the app. Block the account once you’ve saved what you need.
+- CLM-9127 approved for Academy 15-16: Call another adult you trust, and plan tomorrow’s journey
+- CLM-9127 approved for Academy 15-16: Yes. You’re on your friend’s side without doing the same thing to someone else. An address can also lead people to his family, who did nothing. Help your friend tell an adult they trust today.
+- CLM-9127 approved for Academy 15-16: Tell an adult with her. Save the comment, report it, then block the account
+- CLM-9127 approved for Academy 15-16: Example: “If someone posts my details, then I tell an adult, save the post, report it and block. If someone asks me to post another person’s, then I say no.”
+- CLM-9127 approved for Academy 15-16: Pick a day this week and an adult you trust to do this with.
+- CLM-9127 approved for Academy 15-16: Agree one if-then: “If someone posts my details, then I tell an adult, save the post, report it and block, and I don’t hit back.”
+- CLM-9128 approved for Academy 15-16: Leave the code. Open your bank’s own app, or call the number on your card
+- CLM-9128 approved for Academy 15-16: Yes. Your own app or the number on your card is a route the message didn’t pick for you.
+- CLM-9128 approved for Academy 15-16: Adult: if your teen says they’ve scanned one already, say “thanks for telling me.” If they paid or typed in card or bank details, help them call the bank straight away, on the number on their card. If they typed in a password, change it together. Stop if it turns into a lecture.
+- CLM-9129 approved for Academy 15-16: Ask an adult you trust to help you ask the two people to delete it
+- CLM-9129 approved for Academy 15-16: Show an adult you trust, and ask about reporting it in the app
+- CLM-9129 approved for Academy 15-16: Pick a friend or an adult you trust and pick a day this week. Say you want to practise putting a sharing mistake right.
+- CLM-9131 approved for Academy 17-18: Good first move. Add one thing: if the payment is there or you tapped the link, ring the number on your card straight away.
+- CLM-9131 approved for Academy 17-18: Save the number on your bank card in your contacts. You can also dial 159 yourself, if your bank takes part. 159 will never call you.
+- CLM-9132 approved for Academy 17-18: Adult: if your young person says they’ve been caught out, say “thanks for telling me, let’s sort the next step”. If any money has gone, or they shared card or bank details, they should call their bank straight away on the number on their card, or 159 if their bank takes part. Don’t press for details. Stop if it gets heated.
+- CLM-9134 approved for Academy 17-18: Gran rings you on her mobile. A caller on her landline says he is from her bank, and wants a code from one of her texts. You are at work. What do you tell her?
+- CLM-9134 approved for Academy 17-18: Hang up, then ring the bank back from the landline straight away
+- CLM-9134 approved for Academy 17-18: Hanging up is right. With some calls the line can stay open, so the next call could reach the same person. Use another phone. If the landline is her only phone, she should first ring someone whose voice she knows, or wait at least 10 to 15 minutes.
+- CLM-9134 approved for Academy 17-18: A code can let someone into her account, and he rang her. Tell her to keep it to herself, hang up, and ring the bank from her mobile on the number on her card.
+- CLM-9134 approved for Academy 17-18: Hanging up is right, and so is sharing nothing. But if she has already told him something, her bank needs to know now. She can ring the number on her card from her mobile while you’re at work.
+- CLM-9134 approved for Academy 17-18: Hang up, use her mobile, and ring the number on her card
+- CLM-9134 approved for Academy 17-18: Yes. Her mobile is a separate line. “Call back” on its own isn’t enough if the landline is still open.
+- CLM-9134 approved for Academy 17-18: The callback rule: “If anyone asks for money or a code, hang up. Call back from a different phone, on a number you already have. If the landline is your only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes.”
+- CLM-9135 approved for Academy 17-18: Find the agency another way, tell your housemates, and ask anyone who has paid to call their bank
+- CLM-9135 approved for Academy 17-18: Yes. Use your tenancy agreement, or its own website typed in yourself. Anyone who has paid, or shared card or bank details, should call their bank straight away on the number on their card. The sooner your bank knows, the more it may be able to do. In the UK, 159 connects you to your own bank, if your bank takes part. Dial it yourself: 159 will never call you.
+- CLM-9135 approved for Academy 17-18: Save the number on the back of your bank card in your phone. In the UK, 159 connects you to your own bank, if your bank takes part. Dial it yourself: 159 will never call you.
+- CLM-9136 approved for Academy 17-18: Blocking is a good step. You still need to tell your bank about the original £90, if you haven’t.
+- CLM-9136 approved for Academy 17-18: Stop replying and don’t pay. Tell someone you trust, and call your bank
+- CLM-9136 approved for Academy 17-18: Yes. Use the number on your card. Someone who contacts you out of the blue and offers to get your money back for a fee is often running another scam.
+- CLM-9136 approved for Academy 17-18: Replies to a post like this can include more recovery offers. Tell your bank and someone you trust first.
+- CLM-9136 approved for Academy 17-18: Your bank first, on the number on your card, or 159 if your bank takes part. Then report it
+- CLM-9136 approved for Academy 17-18: Yes. Dial 159 yourself: 159 will never call you. Then report it to the right place for where you are. The sooner your bank knows, the more it may be able to do. In England, Wales and Northern Ireland, report fraud to Report Fraud online or on 0300 123 2040. In Scotland, call Police Scotland on 101. Your bank decides whether any money comes back, and you can complain if you disagree.
+- CLM-9136 approved for Academy 17-18: Report it to the police first, because it’s a crime
+- CLM-9136 approved for Academy 17-18: To release your refund we’ve just texted you a 6-digit code. Read it out so we can prove you can receive the money.
+- CLM-9136 approved for Academy 17-18: Hang up, then call your bank yourself
+- CLM-9136 approved for Academy 17-18: Yes. Hanging up is allowed. Use a different phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes. Call your bank on the number on your card, or dial 159 yourself if your bank takes part. Tell them someone called about your loss.
+- CLM-9136 approved for Academy 17-18: Call the number on your card to ask if the message is real
+- CLM-9136 approved for Academy 17-18: They are strangers, and your order has your details on it. Only share it with someone you contact yourself, such as your bank, the real ticket site, Report Fraud or the police.
+- CLM-9136 approved for Academy 17-18: If this has left you very low, Samaritans are there any time on 116 123. Nothing here is stored.
+- CLM-9137 approved for Academy 17-18: About £8 a month, so not much
+- CLM-9137 approved for Academy 17-18: £8 a month feels small. The year is the number to look at. What is 12 times £7.99?
+- CLM-9137 approved for Academy 17-18: Yes. The list may show which app it is. If neither of you knows it, call your bank.
+- CLM-9137 approved for Academy 17-18: Call your bank about it straight away
+- CLM-9140 approved for Academy adults: Three things help most. Talk little and often, not one big talk. Ask open questions, like “what happened?”, rather than “why did you do that?”. And say the line that matters most: “You won’t be in trouble for telling me.”
+- CLM-9140 approved for Academy adults: That line is a promise about trouble, not about action. If a child is at risk, you still act. If they’re in danger now, call 999.
+- CLM-9140 approved for Academy adults: Recall, without looking back: what were the three things that help? (Little and often. Open questions. “You won’t be in trouble for telling me.”)
+- CLM-9140 approved for Academy adults: Tell your child, in your own words, “If anything online feels odd, you won’t be in trouble for telling me.”
+- CLM-9140 approved for Academy adults: Who could I talk to? A friend, your child’s school safeguarding lead, or the NSPCC helpline on 0808 800 5000 (Monday to Friday, 10am to 4pm).
+- CLM-9142 approved for Academy adults: It may be hurtful, and she meant it kindly. Try again: thank her first, then explain.
+- CLM-9143 approved for Academy adults: After this, you can help an older relative with a login or a worrying call, and still leave them in charge.
+- CLM-9143 approved for Academy adults: Helping can drift into doing everything for them. They stay more confident when they can do things themselves, and when they know the callback rule: if anyone asks for money or a code, hang up. Call back from a different phone, on a number you found yourself, such as the one on your card. If a landline is the only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes.
+- CLM-9143 approved for Academy adults: Your grandad rings you on his mobile. He has left a caller waiting on his landline. The caller says he’s from the bank and wants him to move his money to a “safe account”. What do you say?
+- CLM-9143 approved for Academy adults: “Hang up on him. Use your mobile to ring the number on your card.”
+- CLM-9144 approved for Academy adults: Yes. Use a different phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes. A number from its own website, typed in yourself, also works. Asking is never wrong, and this is a large amount, so a few minutes costs little. If you have already paid, call your bank straight away on the number on your card, or dial 159 yourself if your bank takes part. 159 will never call you.
+- CLM-9144 approved for Academy adults: That adds another message from the same source. Hang up and call the firm on a number you already had. Use a different phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes.
+- CLM-9145 approved for Academy adults: Don’t reply or pay. Call your bank on the number on your card, or 159 if your bank takes part
+- CLM-9145 approved for Academy adults: The sooner your bank knows, the more it may be able to do. 159 connects you to your own bank, if your bank takes part. Dial it yourself: 159 will never call you. Real help doesn’t start with a fee to a stranger.
+- CLM-9145 approved for Academy adults: You paid the bike seller by bank transfer. You live in Wales. After you call the bank, who do you report it to?
+- CLM-9145 approved for Academy adults: Report Fraud, online or on 0300 123 2040
+- CLM-9145 approved for Academy adults: Yes. In England, Wales and Northern Ireland, report fraud to Report Fraud online or on 0300 123 2040. In Scotland, call Police Scotland on 101. Your bank decides whether any money comes back, and you can complain if you disagree.
+- CLM-9145 approved for Academy adults: Reporting helps police link cases, and your bank may ask for the reference. A few minutes is enough.
+- CLM-9145 approved for Academy adults: You may not find out, and you don’t need to. Call your bank first, then report to Report Fraud.
+- CLM-9145 approved for Academy adults: Call your bank, then report it to Report Fraud
+- CLM-9145 approved for Academy adults: Yes. Your bank doesn’t need to wait. You live in Wales, so start with Report Fraud, online or on 0300 123 2040. What the seller says about where they are doesn’t prove where the crime happened. If you live in Scotland, or know the crime happened there, call Police Scotland on 101.
+- CLM-9145 approved for Academy adults: A scammer’s answer won’t help, and you don’t need it to start. Call your bank, then report it to Report Fraud, because you live in Wales.
+- CLM-9145 approved for Academy adults: You complained because your bank wouldn’t refund the £120. Its final letter says no again. It also says you can take your complaint to the Financial Ombudsman Service, for free. What do you do?
+- CLM-9145 approved for Academy adults: Ring the number on your card to ask if the letter is real
+- CLM-9145 approved for Academy adults: You don’t need to pay anyone to use the ombudsman. You can do it yourself, or ask a friend to help.
+- CLM-9145 approved for Academy adults: Find the ombudsman’s own website and send your complaint there
+- CLM-9145 approved for Academy adults: Yes. The Financial Ombudsman Service is free to use. You have 6 months from the date on your bank’s final letter. It may or may not agree with you.
+- CLM-9145 approved for Academy adults: If this has left you very low, Samaritans are there any time on 116 123. Nothing is stored.
+- CLM-9145 approved for Academy adults: Save the number on the back of your bank card in your phone. You can also dial 159 yourself, if your bank takes part. 159 will never call you.

@@ -12,8 +12,8 @@
       "record-ai-surface-states-and-limits"
     ],
     "behaviours": [
-      "Create a checklist naming separate AI data surfaces, the evidence for each selected row and a bounded next step.",
-      "Tell a named person an if-then plan at a set time."
+      "Look at what a made-up AI account keeps. Choose one thing to look into, and notice what you still don’t know.",
+      "Make an if-then plan, which can stay private."
     ],
     "prerequisites": [
       {
@@ -35,8 +35,8 @@
         "limits": [
           "AI companions and delegated actions. For UK adults aged 18 or over.",
           "Read or have the fictional material read aloud. Pause, skip or leave without entering personal details.",
-          "Adult or facilitator note: if someone gets stuck, say 'Many people find this step hard. What would you look at next?' Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.",
-          "Talk questions: Which surface was hardest to read from the example? What is left open?"
+          "Adult or facilitator note: Take your time. Ask “What would I look at next?” You can use paper, talk it through or stop. Stop if it feels like a real situation, or if anyone is upset.",
+          "Talk questions: Which item was hardest to work out? What still needs checking?"
         ]
       },
       {
@@ -151,7 +151,7 @@
         "url": "https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt",
         "locale": "en-GB",
         "checkedDate": "2026-11-27",
-        "conditions": "Adults only for live account review. Use the official page for this one surface, with your own account type and region.",
+        "conditions": "Data controls in ChatGPT: chat history, and whether chats are used for training. These six pages are for adults looking at their own ChatGPT account.",
         "free": true
       },
       {
@@ -159,7 +159,7 @@
         "url": "https://help.openai.com/en/articles/8590148-memory-in-chatgpt",
         "locale": "en-GB",
         "checkedDate": "2026-11-27",
-        "conditions": "Adults only for live account review. Use the official page for this one surface, with your own account type and region.",
+        "conditions": "Memory in ChatGPT: what it has saved about you.",
         "free": true
       },
       {
@@ -167,7 +167,7 @@
         "url": "https://help.openai.com/en/articles/8983778-chat-and-file-retention-in-chatgpt",
         "locale": "en-GB",
         "checkedDate": "2026-11-27",
-        "conditions": "Adults only for live account review. Use the official page for this one surface, with your own account type and region.",
+        "conditions": "How long ChatGPT keeps chats and files.",
         "free": true
       },
       {
@@ -175,7 +175,7 @@
         "url": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions",
         "locale": "en-GB",
         "checkedDate": "2026-11-27",
-        "conditions": "Adults only for live account review. Use the official page for this one surface, with your own account type and region.",
+        "conditions": "Custom instructions in ChatGPT.",
         "free": true
       },
       {
@@ -183,7 +183,7 @@
         "url": "https://help.openai.com/en/articles/7925741-sharing-conversations-and-scheduled-tasks-in-chatgpt",
         "locale": "en-GB",
         "checkedDate": "2026-11-27",
-        "conditions": "Adults only for live account review. Use the official page for this one surface, with your own account type and region.",
+        "conditions": "Shared links in ChatGPT: links you’ve made to a conversation.",
         "free": true
       },
       {
@@ -191,7 +191,7 @@
         "url": "https://help.openai.com/en/articles/20001494-connecting-and-managing-app-accounts-in-chatgpt",
         "locale": "en-GB",
         "checkedDate": "2026-11-27",
-        "conditions": "Adults only for live account review. Use the official page for this one surface, with your own account type and region.",
+        "conditions": "Connected apps in ChatGPT: how to check or disconnect them.",
         "free": true
       }
     ]
@@ -201,31 +201,31 @@
     {
       "id": "step-1",
       "instruction": "Use this fictional personal ChatGPT example: a chat is archived, a preference is saved, a custom instruction is set, one file is saved, an app is connected and a conversation link was shared. The training choice is unknown.",
-      "alternative": "Read the list aloud and choose just two rows to practise with."
+      "alternative": "Choose two things to practise with, such as the archived chat and the connected app. You can do the others later."
     },
     {
       "id": "step-2",
-      "instruction": "Make one row for each surface: history, saved memory, custom instructions, saved files, connected apps, shared links and model improvement. Mark each as present in the example, absent in the example, unavailable or unknown.",
-      "alternative": "Say the surface and its status one at a time. You can leave any uncertain row open."
+      "instruction": "Choose two things from the example. For each one, what does the example tell you, and what doesn’t it tell you? You could look at past chats, saved memories, custom instructions, saved files, connected apps, shared links, and whether chats are used for training. The example doesn’t give the training choice, so that one is ‘unknown’.",
+      "alternative": "Take one at a time. You can leave any of them as ‘unknown’."
     },
     {
       "id": "step-3",
-      "instruction": "Choose a goal such as stopping future access through the app. Identify the current official Help Center page for that surface and record “plan only”. List one separate surface it leaves open.",
-      "alternative": "Use the fictional connection and old conversation. Choose the app guidance first and leave the conversation open for separate inspection."
+      "instruction": "Choose one thing you might want to change, such as stopping the connected app from getting anything new. Find the help link for it at the end of this page. Then name one thing that change might not touch, such as old chats. This is only a plan, so don’t change anything.",
+      "alternative": "Use the connected app. Its help link starts with ‘Connected apps’. The old conversation needs its own check."
     },
     {
       "id": "step-4",
-      "instruction": "If an adult chooses to consult the directions for their own account later, check account type and exact controls first. Keep only surface labels and statuses. Distinguish an intended action, a request, an adult-observed change and anything still unknown.",
+      "instruction": "You can stop here. If you ever look at your own account, do it in private, on a device only you control. Work and school accounts can be different, so check which kind you have first. Keep what you plan to change separate from what you’ve seen change. Stop if a change could put you at risk or let someone know.",
       "alternative": "Stay with the fictional example and read back the single next step and one limit."
     },
     {
       "id": "if-then-plan",
-      "instruction": "Make a real plan. Pick one person: another adult in your household who uses the same AI service. Say their name aloud; do not write it down. Pick one time: within a week, on a day you pick. Tell them your plan: “If I want to change what an AI service keeps, then I check the official help page for the exact setting first.” Then ask them to say it back to you.",
-      "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
+      "instruction": "Make a plan for yourself: “If I want to change what an AI service keeps, then I check its official help page for that setting first”. Say it, write it or keep it in your head. You don’t have to tell anyone.",
+      "alternative": null
     }
   ],
-  "expectedOutput": "A per-surface checklist for the selected service, showing the scope of a planned next step, its source and one uncertainty. One if-then plan told to a named person at a set time.",
-  "safeStop": "Stop when the account is managed, the instructions differ or the next step would destroy something you may need. Keep the checklist at “plan only” and use current official guidance for the exact account.",
+  "expectedOutput": "A short list of what the made-up account keeps, one thing to look into and one thing you still don’t know. And a plan you can keep to yourself.",
+  "safeStop": "Stop if work, school or someone else manages the account, if the instructions don’t match what you see, or if a change could delete something you need. This is only a plan. Nothing has to change today.",
   "evidence": "read-reflect",
   "checkId": null,
   "privacyBoundary": "Use only example material in the exercise. An adult later reviewing their own account retains control. Never import or open a child’s chats here. Omit contents, names, URLs, files, credentials and screenshots."

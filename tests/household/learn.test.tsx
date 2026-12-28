@@ -1,5 +1,6 @@
 import React from "react";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
+import { build } from "esbuild";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Glance, shownTiles } from "../../components/household/HouseholdGlance";
@@ -8,10 +9,11 @@ import { LESSON_REASONS, NextLessonCard } from "../../components/household/NextL
 import { LookCloser } from "../../components/academy/LookCloser";
 import { nextLesson } from "../../lib/academy/next-lesson";
 import { COURSE_RULES, courseFallback } from "../../lib/academy/course-fallback";
-import { fallbackTitles } from "../../lib/academy/course-titles";
-import { CARDS, CARD_TRACKS, ROUND_SIZE, cardsFor, roundFrom, shuffle } from "../../lib/academy/look-closer";
+import { fallbackTitles, openLessonTitles } from "../../lib/academy/course-titles";
+import { CARDS, CARD_TRACKS, cardTracks, cardsFor } from "../../lib/academy/look-closer";
+import { ROUND_SIZE, roundFrom, shuffle } from "../../lib/academy/look-closer-deal";
 import { EMPTY_ACADEMY, markActivity } from "../../lib/academy/progress";
-import { TRACKS } from "../../lib/academy/tracks";
+import { TRACKS, trackSummary } from "../../lib/academy/tracks";
 import { DUE_SHOWN, dueThisWeek } from "../../lib/household/due";
 import { allActions, buildPlan, CHECK_IN_DAYS } from "../../lib/household/plan";
 import { addDays, markDone, setLater, startMap, updatePerson } from "../../lib/household/state";
@@ -22,10 +24,12 @@ const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&#x27;|’
 const family = () => updatePerson(startMap({ adults: ["partner"], children: ["11-12"], older: ["grandparent"] }, day), "p3", { devices: ["iphone"] });
 const banned = /\b(safe|safer|protected|guarantee\w*|detect\w*|expert reviewed|accredited|number one)\b/i;
 
+const LESSONS = TRACKS.map(trackSummary);
+
 describe("suggested next lesson", () => {
   it("picks one lesson for a child's band, led by an open plan step's programme", () => {
     const map = family();
-    const pick = nextLesson(map, buildPlan(map, day).actions, EMPTY_ACADEMY);
+    const pick = nextLesson(map, buildPlan(map, day).actions, EMPTY_ACADEMY, LESSONS);
     expect(pick?.track.id).toBe("11-12");
     expect(pick?.activity.id).toBe("who-sees-where");
     expect(pick?.reason).toBe("programme");
@@ -36,26 +40,26 @@ describe("suggested next lesson", () => {
     let map = family();
     for (const a of allActions(map)) map = markDone(map, a.key, a.v, day);
     const actions = buildPlan(map, day).actions;
-    expect(nextLesson(map, actions, EMPTY_ACADEMY)?.reason).toBe("device");
+    expect(nextLesson(map, actions, EMPTY_ACADEMY, LESSONS)?.reason).toBe("device");
     let progress = EMPTY_ACADEMY;
     for (const a of TRACKS[1].activities) progress = markActivity(progress, `11-12/${a.id}`, true, day);
-    const adults = nextLesson(map, actions, progress);
+    const adults = nextLesson(map, actions, progress, LESSONS);
     expect(adults?.track.id).toBe("adults");
     const plain = updatePerson(family(), "p3", { devices: [] });
-    const band = nextLesson(plain, buildPlan(plain, day).actions, markActivity(EMPTY_ACADEMY, "11-12/first-group-chat", true, day));
+    const band = nextLesson(plain, buildPlan(plain, day).actions, markActivity(EMPTY_ACADEMY, "11-12/first-group-chat", true, day), LESSONS);
     expect(band?.track.id).toBe("11-12");
     expect(band?.reason).toBe("started");
   });
 
   it("offers the adults' track to a household without children, and nothing when the academy is off", () => {
     const map = startMap({ adults: [], children: [], older: ["grandparent"] }, day);
-    const pick = nextLesson(map, buildPlan(map, day).actions, EMPTY_ACADEMY);
+    const pick = nextLesson(map, buildPlan(map, day).actions, EMPTY_ACADEMY, LESSONS);
     expect(pick?.track.id).toBe("adults");
     expect(pick?.activity.id).toBe("help-without-taking-over");
-    expect(nextLesson(map, buildPlan(map, day).actions, EMPTY_ACADEMY, () => false)).toBeNull();
+    expect(nextLesson(map, buildPlan(map, day).actions, EMPTY_ACADEMY, LESSONS, () => false)).toBeNull();
     let all = EMPTY_ACADEMY;
     for (const t of TRACKS) for (const a of t.activities) all = markActivity(all, `${t.id}/${a.id}`, true, day);
-    expect(nextLesson(family(), buildPlan(family(), day).actions, all)).toBeNull();
+    expect(nextLesson(family(), buildPlan(family(), day).actions, all, LESSONS)).toBeNull();
   });
 
   it("gives fixed reasons that name nobody", () => {
@@ -129,7 +133,7 @@ describe("dashboard row (w3-due and w3-lesson)", () => {
   it("puts the lesson card at the top of Learn: a parent course while the academy is closed, opening at that lesson", () => {
     vi.stubEnv("KEEPWISE_DASHBOARD_COPY", W3_LEARN);
     const map = family();
-    const card = (done: Record<string, string> = {}) => renderToStaticMarkup(<NextLessonCard map={map} today={day} academy={EMPTY_ACADEMY} done={done} titles={fallbackTitles()} />);
+    const card = (done: Record<string, string> = {}) => renderToStaticMarkup(<NextLessonCard map={map} today={day} academy={EMPTY_ACADEMY} done={done} titles={fallbackTitles()} lessons={openLessonTitles()} />);
     expect(text(card())).toContain("Suggested next lesson Make the first-week plan Their First Phone");
     expect(text(card())).toContain(LESSON_REASONS.device);
     expect(card()).toContain('href="/library/courses/their-first-phone#lesson-1"');
@@ -142,7 +146,7 @@ describe("dashboard row (w3-due and w3-lesson)", () => {
     expect(text(later)).toContain(text(LESSON_REASONS.started));
     vi.stubEnv("LAUNCH_ALL", "1");
     const open = text(card());
-    expect(open).toContain("Suggested next lesson Who sees where you are Ages 11 to 12 · about 10 min");
+    expect(open).toContain("Suggested next lesson Who sees where you are Ages 11 to 12 · about 9 min");
     expect(open).toContain(LESSON_REASONS.programme);
     vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "dashboard,times,w3-due,w3-look-closer");
     expect(card()).toBe("");
@@ -180,6 +184,7 @@ describe("look closer rounds", () => {
       expect(activity.pillar).toBe("spot");
       expect(activity.practice).toContain(card.step);
       expect(card.step.options.some(o => o.outcome === "next")).toBe(true);
+      expect(card.step.lead ?? "").not.toMatch(/last activity/);
     }
     expect(CARD_TRACKS.map(t => t.id)).not.toContain("adults");
     expect(cardsFor("17-18").every(c => c.track === "17-18")).toBe(true);
@@ -194,9 +199,14 @@ describe("look closer rounds", () => {
   });
 
   it("frames the practice as slowing down and checking the source, and stores nothing", () => {
-    const html = text(renderToStaticMarkup(<LookCloser />));
-    expect(html).toContain("Card 1 of 3");
-    expect(html).toContain("All ages");
+    const html = text(renderToStaticMarkup(<LookCloser tracks={cardTracks()} />));
+    // Cards belong to one age group, so none is dealt until an age is picked.
+    expect(html).not.toContain("Card 1 of");
+    expect(html).not.toContain("All ages");
+    for (const track of CARD_TRACKS) {
+      expect(html).toContain(track.name);
+      expect(cardsFor(track.id).every(card => card.track === track.id)).toBe(true);
+    }
     const page = readFileSync("app/library/academy/look-closer/page.tsx", "utf8");
     expect(page).toContain("approved(\"w3-look-closer\")");
     expect(page).toContain("check where it came from");
@@ -249,7 +259,17 @@ describe("parent course fallback", () => {
     }
     // The courses page passes them only while the card can show.
     const page = readFileSync("app/library/courses/page.tsx", "utf8");
-    expect(page).toMatch(/approved\("w3-lesson"\) && approved\("lesson-words"\) \? fallbackTitles\(\) : undefined/);
+    expect(page).toMatch(/const card = approved\("w3-lesson"\) && approved\("lesson-words"\);/);
+    expect(page).toContain("titles={card ? fallbackTitles() : undefined} lessons={card ? openLessonTitles() : undefined}");
+  });
+
+  it("keeps the academy's lessons out of every client script, so they aren't downloadable or packed into the server twice", async () => {
+    const files = (dir: string) => readdirSync(dir, { recursive: true, encoding: "utf8" }).filter((f) => f.endsWith(".tsx")).map((f) => `${dir}/${f}`);
+    const clients = ["app", "components", "features"].flatMap(files).filter((f) => /^"use client"/m.test(readFileSync(f, "utf8")));
+    expect(clients).toContain("components/academy/LookCloser.tsx");
+    const { metafile } = await build({ entryPoints: clients, bundle: true, write: false, metafile: true, outdir: "out", format: "esm", platform: "node",
+      packages: "external", jsx: "automatic", logLevel: "silent", loader: { ".module.css": "empty", ".css": "empty", ".mjs": "js" } });
+    expect(Object.keys(metafile.inputs).filter((f) => /^lib\/academy\/(tracks|advanced|look-closer)[\w-]*\.ts$|^content\/academy/.test(f) && !f.endsWith("look-closer-deal.ts"))).toEqual([]);
   });
 
   it("drops a started course once nothing on the map or in the plan calls for it (Astra B04 J04-15)", () => {

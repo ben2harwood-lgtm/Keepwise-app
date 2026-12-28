@@ -33,9 +33,9 @@
         "region": "GB",
         "limits": [
           "UK English offline exercise. No service or account required.",
-          "Aim: after this, you can preserve a needed route to a fictional family member while reducing nonessential interruptions.",
-          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
-          "Talk questions: Which contact must stay on? What could you test first before you rely on a new setting? Say your plan aloud to someone."
+          "Aim: after this, you can quiet a noisy chat and still get a call you need.",
+          "Adult or facilitator note: if a choice goes wrong, say ‘Thanks for giving it a go. What would you look at next?’ Keep it light and short, and read aloud if that is easier. Stop if it feels like a real situation or someone is upset. They don’t have to say why.",
+          "Talk questions: Which call did the person in the story need to get? What could you test first before you rely on a new setting? You can say your plan, point to it or just think it."
         ]
       },
       {
@@ -104,36 +104,36 @@
   "nodes": [
     {
       "id": "alerts",
-      "prompt": "Recall first: who do you most need to be able to reach you in the evening? On an illustrated iPhone settings card, a club chat keeps interrupting an evening quiet period. A relative may need to call about pick-up. No live controls appear here. What would you try?",
+      "prompt": "Recall first: what could you miss if you turned every sound off? Imagine a phone that keeps buzzing with messages from a club chat. A relative may need to call about pick-up. You won’t change a real phone here. What would you try?",
       "choices": [
         {
           "id": "everything-off",
           "text": "Silence every person and app straight away.",
-          "feedback": "That may also silence the pick-up call. Keep a way for the relative to reach the household that you have tried together.",
+          "feedback": "That may also silence the pick-up call. Keep a way for that call to get through.",
           "nextNodeId": "test",
           "rationale": "Broad silence can conflict with the stated contact need.",
           "kind": "repair"
         },
         {
           "id": "focus",
-          "text": "Use a Focus with the needed person or app allowed.",
-          "feedback": "That could fit if the phone supports it and the expected call works in a low-stakes rehearsal.",
+          "text": "Use the phone’s Focus setting and allow the person who needs to call.",
+          "feedback": "That could work. Other people or linked devices might notice the change. If that could cause trouble, leave it alone and talk to someone you trust. If not, try a practice call first.",
           "nextNodeId": "test",
           "rationale": "A configured exception is useful once its relevant route has been checked.",
           "kind": "alternative"
         },
         {
           "id": "chat-off",
-          "text": "Quiet only the club chat and keep the usual call route.",
-          "feedback": "This is a narrow change and keeps the expected route in the plan.",
+          "text": "Quiet just the club chat and leave calls as they are.",
+          "feedback": "That’s a small change. Check that the call still gets through.",
           "nextNodeId": "test",
           "rationale": "A targeted change can fit the goal with fewer side effects.",
           "kind": "preferred"
         },
         {
           "id": "leave",
-          "text": "Keep the current setup because the needed route is uncertain.",
-          "feedback": "Maintaining essential contact is a reasonable reason to defer.",
+          "text": "Leave things as they are until I know the call will get through.",
+          "feedback": "Good choice. It makes sense to wait when you need that call.",
           "nextNodeId": "pending",
           "rationale": "The needed route takes priority over quieting alerts.",
           "kind": "uncertain"
@@ -145,30 +145,30 @@
     },
     {
       "id": "test",
-      "prompt": "The adult can arrange an ordinary practice call before the trial. What should happen if the call is missed?",
+      "prompt": "A trusted adult helps to test the new setting with a practice call. The phone doesn’t ring. What now?",
       "choices": [
         {
           "id": "restore",
-          "text": "Restore the earlier setup, then review a smaller change.",
-          "feedback": "Keep the known route while you decide what else to try.",
+          "text": "Put the old settings back, then test the call again.",
+          "feedback": "Yes. Put the old settings back now. Then make another practice call to check it gets through.",
           "nextNodeId": "planned",
           "rationale": "Rollback preserves the priority requirement.",
           "kind": "preferred"
         },
         {
           "id": "pending",
-          "text": "Leave the setting unchanged and ask the adult to check it later.",
-          "feedback": "That keeps the current contact route and leaves the proposed change open.",
+          "text": "Leave the new setting on and ask someone to check it later.",
+          "feedback": "The practice call didn’t get through, so a real one might not either. Put the old settings back now, and check that a call gets through.",
           "nextNodeId": "pending",
-          "rationale": "No assumption about a setting is needed.",
-          "kind": "alternative"
+          "rationale": "The rehearsal just failed, so the new setting cannot stay on.",
+          "kind": "repair"
         },
         {
           "id": "test-phone-off",
-          "text": "Turn the whole phone off during the quiet period.",
+          "text": "Turn the whole phone off for the evening.",
           "kind": "repair",
           "nextNodeId": "pending",
-          "feedback": "Then the relative could not reach anyone. Try a smaller change and a practice call.",
+          "feedback": "Then the phone can’t ring at all, and the pick-up call would be missed. Put the old settings back and test the call again.",
           "rationale": "Added so the node has three or more plausible options."
         }
       ],
@@ -178,18 +178,18 @@
     },
     {
       "id": "planned",
-      "prompt": "Contact-first plan chosen",
+      "prompt": "You put the call first",
       "choices": [],
       "outcome": "completed",
-      "feedback": "You named a practical change, a benign check and what to do if it fails. The exercise did not verify delivery. Your plan: If an app keeps buzzing in the evening, then I quiet that app and keep the calls from family on. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "The practice call was missed, so the old settings went back. This story hasn’t tested a real phone. Your plan: If a chat keeps buzzing, I quiet just that chat. I check that the call I need still gets through. If it doesn’t, I put the old settings back straight away. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
       "assetIds": []
     },
     {
       "id": "pending",
-      "prompt": "Quiet setting deferred",
+      "prompt": "The call still has to get through",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "You kept the ordinary contact route while the proposed change was unresolved. Your plan: If an app keeps buzzing in the evening, then I quiet that app and keep the calls from family on. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "If nothing has changed, keep the settings that work. If you changed something and the practice call was missed, put the old settings back now and check again. Don’t rely on a new setting until a call gets through. Your plan: If a chat keeps buzzing, I quiet just that chat. I check that the call I need still gets through. If it doesn’t, I put the old settings back straight away. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
       "assetIds": []
     }
   ],
@@ -199,5 +199,5 @@
   ],
   "maxDepth": 2,
   "replay": "allowed",
-  "notice": null
+  "notice": "This is a made-up story. Leave your real phone as it is. If someone keeps sending you messages that frighten or upset you, stop here and tell an adult you trust now."
 }

@@ -12,8 +12,8 @@
       "compose-fictional-release-card"
     ],
     "behaviours": [
-      "Create a release card that connects the intended audience, disclosures and comment decision to a finished project.",
-      "Tell a named person an if-then plan at a set time."
+      "Make a short note: who the project is for, what to leave out and who handles replies.",
+      "Make an if-then plan, which can stay private."
     ],
     "prerequisites": [
       {
@@ -39,7 +39,7 @@
         "limits": [
           "Creating and earning online. For UK adults aged 18 or over.",
           "Read or have the fictional material read aloud. Pause, skip or leave without entering personal details.",
-          "Adult or facilitator note: if someone gets stuck, say 'Many people find this step hard. What would you look at next?' Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.",
+          "Adult or facilitator note: Take your time. Ask “What would I look at next?” You can use paper, talk it through or stop. Stop if it feels like a real situation, or if anyone is upset.",
           "Talk questions: Which audience did you pick and why? Who handles replies when you are busy?"
         ]
       }
@@ -126,7 +126,7 @@
         "url": "https://support.google.com/youtube/answer/157177?hl=en-GB",
         "locale": "en-GB",
         "checkedDate": "2026-11-27",
-        "conditions": "Use the provider’s current visibility guidance for the adult-owned YouTube channel.",
+        "conditions": "YouTube video privacy: who can watch private, unlisted and public videos.",
         "free": true
       },
       {
@@ -134,7 +134,7 @@
         "url": "https://support.google.com/youtube/answer/9483359?hl=en-GB",
         "locale": "en-GB",
         "checkedDate": "2026-11-27",
-        "conditions": "Check the controls that actually appear for the chosen audience and video.",
+        "conditions": "YouTube comment settings: how to turn comments off, or hold them all for checking.",
         "free": true
       },
       {
@@ -142,7 +142,7 @@
         "url": "https://support.google.com/youtube/answer/2801947?hl=en-GB",
         "locale": "en-GB",
         "checkedDate": "2026-11-27",
-        "conditions": "Use YouTube’s official channel-report route for suspected misleading impersonation.",
+        "conditions": "Impersonation on YouTube: what to do if a channel pretends to be yours.",
         "free": true
       }
     ]
@@ -151,23 +151,23 @@
   "steps": [
     {
       "id": "step-1",
-      "instruction": "Use the supplied paper-folding video description. Say what success looks like for an intended viewer in one line.",
+      "instruction": "Use this made-up video: two hands fold a paper boat on a table, and a paper label with a made-up name is in view. In one line, say what success looks like for a viewer.",
       "alternative": "A viewer can repeat the fold after seeing it once."
     },
     {
       "id": "step-2",
-      "instruction": "Pick offline, private invitees, link-only or public for that audience. Check which of the profile, image, sound, caption or file details add unnecessary information.",
+      "instruction": "Choose who can watch: nobody yet (keep it offline), only people you invite, anyone with the link, or everyone. On YouTube, anyone with an unlisted link can watch the video and pass the link on. Then check the picture, sound, caption, profile and file details for anything viewers don’t need.",
       "alternative": "Say “two workshop partners, private preview” and describe replacing the paper label with a blank one."
     },
     {
       "id": "step-3",
-      "instruction": "Choose who would handle replies and when, then choose held or off where available. If a channel pretends to be yours, point to the provider’s official report route.",
-      "alternative": "Leave it offline and make comments inapplicable. Say “check the impersonation policy” as the response to a copycat."
+      "instruction": "Decide what to do about comments. If comments are available, you can turn them off or choose ‘Hold all’. When you do this for real, check whether anyone is already on your approved users list, because their comments can appear automatically. If nobody has time to check comments, keep them off. If a channel pretends to be yours, you can report it to YouTube. The link is at the end of this page.",
+      "alternative": "Keep the project offline, so there are no comments to check. For a copycat channel, the answer is ‘Report it to YouTube’."
     },
     {
       "id": "step-4",
-      "instruction": "Read the fictional card back before calling it complete. If access remains unclear, record “draft stays offline”.",
-      "alternative": "Use four spoken phrases: intended viewer, selected audience, detail removed and reply or report plan."
+      "instruction": "Look back at your note. Does it say who the video is for, who can watch, what you left out and what happens with comments? If you’re still not sure who could see it, write ‘Stays offline for now’.",
+      "alternative": "Say, point to or think of four things: who it’s for, who can watch, what you left out, and what you’d do about comments or a copycat."
     },
     {
       "id": "optional-later-practice",
@@ -176,12 +176,12 @@
     },
     {
       "id": "if-then-plan",
-      "instruction": "Make a real plan. Pick one person: a friend or someone at home who will watch the project first. Say their name aloud; do not write it down. Pick one time: before you share it, this week. Tell them your plan: “If I want to share my project, then I pick the audience and take out details I do not need first.” Then ask them to say it back to you.",
-      "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
+      "instruction": "Make a plan for yourself: “If I want to share a project, then I first choose who can see it and take out what they don’t need”. Say it, write it or keep it in your head. You don’t have to tell anyone.",
+      "alternative": null
     }
   ],
-  "expectedOutput": "A fictional release card with the project aim, audience, avoidable details, comment handling and an official copycat reporting plan. One if-then plan told to a named person at a set time.",
-  "safeStop": "Stop at an offline draft if an audience, disclosure or moderation choice is unresolved. Any live account or personal example is outside this mission.",
+  "expectedOutput": "A short note about the made-up video: what it shows, who it’s for, what you left out, what happens with comments and where you’d report a copycat. And a plan you can keep to yourself.",
+  "safeStop": "Stop and keep the project offline if you’re not sure who could see it, what to leave out or who’ll check the comments. Don’t use a real account or a real project here.",
   "evidence": "read-reflect",
   "checkId": null,
   "privacyBoundary": "Use provided descriptions only. Do not upload an image or publish a post. No accounts, real identifiers, contacts or analytics are needed."

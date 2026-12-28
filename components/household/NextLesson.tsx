@@ -11,6 +11,7 @@ import { sliceReaders } from "../../features/_shell/generated-state";
 import { nextLesson, type LessonReason } from "../../lib/academy/next-lesson";
 import { courseFallback, type CourseTitles } from "../../lib/academy/course-fallback";
 import { ACADEMY_SLICE, EMPTY_ACADEMY, readAcademyProgress, type AcademyProgress } from "../../lib/academy/progress";
+import type { TrackSummary } from "../../lib/academy/tracks";
 import { approved } from "../../lib/household/copy";
 import { allActions, buildPlan } from "../../lib/household/plan";
 import type { HouseholdMap, PersonId } from "../../lib/household/state";
@@ -33,13 +34,13 @@ export const LESSON_REASONS: Record<LessonReason, string> = {
   adults: "This lesson is for adults managing the family plan.",
 };
 
-/** `titles`: the parent courses' titles, passed by the signed-in courses page (lib/academy/course-titles.ts). */
-export function NextLesson({ baseSchema, titles = {} }: { baseSchema: MemberSchema; titles?: CourseTitles }) {
+/** `titles` and `lessons`: the parent courses' titles and the open academy lessons', passed by the signed-in courses page (lib/academy/course-titles.ts). */
+export function NextLesson({ baseSchema, titles = {}, lessons = [] }: { baseSchema: MemberSchema; titles?: CourseTitles; lessons?: readonly TrackSummary[] }) {
   if (!approved("w3-lesson") || !approved("lesson-words")) return null;
-  return <SavedNextLesson baseSchema={baseSchema} titles={titles} />;
+  return <SavedNextLesson baseSchema={baseSchema} titles={titles} lessons={lessons} />;
 }
 
-function SavedNextLesson({ baseSchema, titles }: { baseSchema: MemberSchema; titles: CourseTitles }) {
+function SavedNextLesson({ baseSchema, titles, lessons }: { baseSchema: MemberSchema; titles: CourseTitles; lessons: readonly TrackSummary[] }) {
   const schema = useMemo(() => ({ ...baseSchema, sliceReaders }), [baseSchema]);
   const member = useMember(schema);
   const here = useSharingHere(true);
@@ -48,17 +49,17 @@ function SavedNextLesson({ baseSchema, titles }: { baseSchema: MemberSchema; tit
   if (display.view !== "map" || member.state.version !== 2) return null;
   const saved = member.state.slices[ACADEMY_SLICE];
   const academy = (saved === undefined ? null : readAcademyProgress(saved)) ?? EMPTY_ACADEMY;
-  return <NextLessonCard map={display.map} viewer={display.viewer} today={today} academy={academy} done={member.state.lessons ?? {}} titles={titles} />;
+  return <NextLessonCard map={display.map} viewer={display.viewer} today={today} academy={academy} done={member.state.lessons ?? {}} titles={titles} lessons={lessons} />;
 }
 
-export function NextLessonCard({ map, viewer = null, today, academy, done, titles = {} }: {
+export function NextLessonCard({ map, viewer = null, today, academy, done, titles = {}, lessons = [] }: {
   map: HouseholdMap; viewer?: PersonId | null; today: string; academy: AcademyProgress; done: Readonly<Record<string, string>>;
-  titles?: CourseTitles;
+  titles?: CourseTitles; lessons?: readonly TrackSummary[];
 }) {
   if (!approved("w3-lesson") || !approved("lesson-words")) return null;
   const { actions } = buildPlan(map, today, allActions(map, viewer));
   const served = (href: string) => !!servedPath(href);
-  const academyLesson = nextLesson(map, actions, academy, served);
+  const academyLesson = nextLesson(map, actions, academy, lessons, served);
   // The academy is closed (not on the launch list): the next lesson of a parent course instead.
   const course = academyLesson ? null : courseFallback(map, done, served, actions, titles);
   const lesson = academyLesson ? {

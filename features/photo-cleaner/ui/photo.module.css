@@ -118,3 +118,15 @@
   align-items: center;
   gap: var(--kw-space-2) var(--kw-space-3);
 }
+
+.outcome {
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+  inline-size: 100%;
+}
+
+.outcome h3,
+.outcome ul {
+  margin-block: 0;
+}

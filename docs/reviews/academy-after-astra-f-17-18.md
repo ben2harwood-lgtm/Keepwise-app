@@ -1,0 +1,267 @@
+Reviewer: Claude Opus 5.6 reviewer SS
+Author: Claude writers, Academy thread
+Date: 2026-12-27
+
+- CLM-9131 approved for Academy 17-18: Already paid, or shared bank details or a code? Call your bank now on the number on your card. This lesson can wait. After this, you can check who you’re paying, hold a payment you can’t check, and pay a real request once it checks out.
+- CLM-9131 approved for Academy 17-18: It’s hard to risk losing a room you like. But a room can look real in photos and still not exist. Hold the payment until you’ve checked who is letting it and seen it. Already paid? Call your bank now on the number on your card.
+- CLM-9131 approved for Academy 17-18: It’s natural to want proof. But an ID photo can be copied, and it doesn’t show that this person can let the room. Hold the payment, and check who is letting the room another way.
+- CLM-9131 approved for Academy 17-18: Hold the deposit until you’ve checked who’s letting it, seen it and read the contract
+- CLM-9131 approved for Academy 17-18: Yes. Before you arrange a viewing, look up the agent or landlord yourself, and check they can let the room. If you’re not sure how, ask your council or a housing charity. Take someone you trust, and leave if anything feels wrong. If you’re 17, go with an adult you trust. Before you pay, check who gets the money and what the deposit is for. If you can’t check, don’t pay.
+- CLM-9131 approved for Academy 17-18: £50 feels like less of a risk. It can still be lost, and they may ask for more. Hold the payment until you’ve checked who is letting the room and seen it. Already paid? Call your bank now on the number on your card.
+- CLM-9131 approved for Academy 17-18: Payments can move very quickly, so check before you send.
+- CLM-9131 approved for Academy 17-18: The check: see what you’re paying for, check who you’re paying through a contact you already trust, then pay. If you can’t check, don’t pay. A hurry is a reason to slow down.
+- CLM-9131 approved for Academy 17-18: Already paid someone you’re not sure about? Call your bank now on the number on your card. If you’re 17, an adult you trust can help you make the call.
+- CLM-9131 approved for Academy 17-18: Checking is a good idea, but not on this number. It came from the message, so the person who answers may not be the agent. Hold the payment, and ring the agent’s number from their own website instead. Type the address in yourself.
+- CLM-9131 approved for Academy 17-18: A small payment can go through and still tell you nothing about who owns the account. Hold the payment, and check with the agent first.
+- CLM-9131 approved for Academy 17-18: Stop the payment, and check the details with the agent on a number you already trust
+- CLM-9131 approved for Academy 17-18: Yes. Ask them to confirm the account name and number. A matching name is only one check. You still need to know you’re paying the right person. If you can’t confirm it, don’t pay.
+- CLM-9131 approved for Academy 17-18: It might be. If you can’t tell, don’t guess with money. Hold the payment, and check with the agent first.
+- CLM-9131 approved for Academy 17-18: A name and a logo can be copied. Never move your money because a message tells you to, even to a “holding” account. Open your bank app yourself. Already moved money or shared details? Call your bank now on the number on your card.
+- CLM-9131 approved for Academy 17-18: Yes. A deadline plus a name you trust is a warning sign. If you see a payment you didn’t make, or you’ve already tapped the link, shared details or moved money, call your bank now on the number on your card.
+- CLM-9131 approved for Academy 17-18: Yes. If the payment is there, or you’ve already tapped the link, shared details or moved money, call your bank now on the number on your card.
+- CLM-9131 approved for Academy 17-18: It feels like a quick fix. But a reply can show them your number works. Leave the text, and look in your bank app yourself. If you see a payment you didn’t make, call your bank now on the number on your card.
+- CLM-9131 approved for Academy 17-18: You did the first checks well. An email can still be sent by someone else, so a changed account needs a new check. Hold the payment. Already paid? Call your bank now on the number on your card.
+- CLM-9131 approved for Academy 17-18: Yes. Meeting someone once doesn’t cover a change that comes later. Ask them to confirm both the old and the new account details. If you can’t reach them, hold the payment until you can.
+- CLM-9131 approved for Academy 17-18: It feels like checking. But a reply can reach the scammer, even in an email thread you know. Hold the payment, and check on the number in your contract.
+- CLM-9131 approved for Academy 17-18: That avoids the new details. But the old account may have closed. Hold the payment, and ring the agent on the number in your contract before you pay either account.
+- CLM-9131 approved for Academy 17-18: You’ve moved in. Your housemate Dana paid the gas bill. Last night you looked at it together, agreed your half was £23.40, and Dana showed you which account to pay. This morning your payment app shows a request. What do you do?
+- CLM-9131 approved for Academy 17-18: Decline it for now, because you’re not sure about the request
+- CLM-9131 approved for Academy 17-18: Yes. You can always say no to a request. You agreed to pay Dana back, so ask Dana how to do it when you next speak.
+- CLM-9131 approved for Academy 17-18: Check the amount and the account against what you agreed with Dana, then pay it
+- CLM-9131 approved for Academy 17-18: Yes. You expected it, and the amount and the account both match what Dana showed you. If the account is new or anything looks different, ask Dana before you pay.
+- CLM-9131 approved for Academy 17-18: Yes. Asking Dana yourself is a good check, and it can wait until tonight. Pay once Dana says it’s right.
+- CLM-9131 approved for Academy 17-18: Say it aloud, or think it through on your own. Finish this in your own words: “If someone new asks me to pay, or a message says to hurry, then I ...”
+- CLM-9131 approved for Academy 17-18: Example: “If someone new asks me to pay, or a message says to hurry, then I hold the payment and check who they are through a contact I already trust. If I can’t check, I don’t pay.”
+- CLM-9131 approved for Academy 17-18: What to do next
+- CLM-9131 approved for Academy 17-18: Recall, aloud or in your head: what do you check before you pay someone new, and what do you do if you can’t check?
+- CLM-9131 approved for Academy 17-18: Has this really happened? Call your bank first, then report it. In England, Wales and Northern Ireland, call Report Fraud on 0300 123 2040. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going. In Scotland, call Police Scotland on 101.
+- CLM-9131 approved for Academy 17-18: Look back at your if-then. Say it aloud, or think it through on your own. You can skip this.
+- CLM-9131 approved for Academy 17-18: Next time you open Academy: think of your payment check without looking, then try one scene again.
+- CLM-9131 approved for Academy 17-18: If someone is helping you, they can ask what made a wrong answer look right. Asking someone you trust for help is never wrong. Stop if it gets tense. Your practice answers aren’t saved.
+- CLM-9131 approved for Academy 17-18: Your mission: practise setting up alerts and a limit on a made-up bank app. Find the steps under “Mission” on this page.
+- CLM-9131 approved for Academy 17-18: Use this made-up bank app. Alerts are off. The most you can send in a day is £10,000. Your £450 rent goes out on Friday.
+- CLM-9131 approved for Academy 17-18: Choose which alerts you’d turn on. Then choose a lower limit that still lets the rent go out.
+- CLM-9131 approved for Academy 17-18: Think about who might see an alert pop up on a locked phone. How would you keep payment details off that screen?
+- CLM-9131 approved for Academy 17-18: Checking your own bank app is optional. Could a partner, an ex or someone close to you be watching your accounts or your phone? If you’re afraid of them, get domestic abuse advice first, from a device they can’t check.
+- CLM-9131 approved for Academy 17-18: Otherwise, if you’d like to, look in private, on a device only you control. Check that a lower limit still covers what you need to pay. You don’t have to tell anyone what you changed.
+- CLM-9131 approved for Academy 17-18: If you save your bank’s phone number, save only that phone number, never your card number, PIN or security code. You can also dial 159 yourself, if your bank takes part. 159 will never call you.
+- CLM-9131 approved for Academy 17-18: Choose one if-then: “If a message uses my bank’s name and says to hurry, then I open my bank app myself.”
+- CLM-9131 approved for Academy 17-18: How could a message use a bank’s name to hurry someone?
+- CLM-9131 approved for Academy 17-18: If money went to the wrong account, why would you call your bank first?
+- CLM-9131 approved for Academy 17-18: If you’re helping: when an answer is wrong, say “that one is tricky, what would you look at next?” and move on. If real money has gone, stop and offer to help them call their bank now. Stop if it turns into a row.
+- CLM-9132 approved for Academy 17-18: Already paid for a ticket you’re worried about, or shared bank details? Call your bank now on the number on your card. This lesson can wait. After this, you can spot what makes a ticket offer risky, look for the official resale, and walk away when you can’t check.
+- CLM-9132 approved for Academy 17-18: If you’ve done the payments activity, think back first: what do you check before you pay someone new? Now try this. A gig you want has sold out and you see this post. What do you do?
+- CLM-9132 approved for Academy 17-18: “First to DM” pushes you to hurry, and money sent by bank transfer can be hard to get back. Look for another way to buy. Already paid? Call your bank now on the number on your card.
+- CLM-9132 approved for Academy 17-18: It’s natural to want to see them. But a screenshot can be copied or sold to several people, so it doesn’t prove the ticket is real. Leave this one, and start with the event’s own website.
+- CLM-9132 approved for Academy 17-18: Worth noticing. But real accounts can be taken over, so an account with a history doesn’t prove the ticket is real. Leave this one, and start with the event’s own website.
+- CLM-9132 approved for Academy 17-18: Yes. Look on the venue’s or organiser’s own website to see if it names a resale service. Not every event has one. If this one doesn’t, it’s fine to give it a miss.
+- CLM-9132 approved for Academy 17-18: When a gig sells out, some of the resale posts you see may be fake.
+- CLM-9132 approved for Academy 17-18: Hold the payment until you’ve checked. Look for the event’s own resale first. If you can’t check a ticket, don’t buy it.
+- CLM-9132 approved for Academy 17-18: Already paid someone you’re not sure about, or shared card or bank details? Call your bank now on the number on your card. If you’re 17, an adult you trust can help you make the call.
+- CLM-9132 approved for Academy 17-18: It’s good to look. But a padlock doesn’t tell you who runs the site, and a fake site can have one too. Leave this page, and type in the venue’s own address yourself.
+- CLM-9132 approved for Academy 17-18: Anyone can put a word in a title. Find the real page another way. Already paid? Call your bank now on the number on your card.
+- CLM-9132 approved for Academy 17-18: Saving a bit is tempting. A discount for paying by bank transfer is a reason to stop. Hold the payment, and find the event’s own page first. Already paid? Call your bank now on the number on your card.
+- CLM-9132 approved for Academy 17-18: It feels fair, but half can still be lost. Hold all of it until you’ve checked the event’s own resale rules. Already sent it? Call your bank now on the number on your card.
+- CLM-9132 approved for Academy 17-18: It’s good to ask. But your friend may not know if the ticket is real, and accounts can be taken over. Hold the payment, and check the event’s own resale rules.
+- CLM-9132 approved for Academy 17-18: Check the event’s resale rules first, then pay only through a route it allows
+- CLM-9132 approved for Academy 17-18: Yes. Look on the event’s own website, and check the age and entry rules too. A ticket showing in your app isn’t proof on its own, because the event may not allow a private sale. If you can’t check in time, don’t pay.
+- CLM-9132 approved for Academy 17-18: Turn it down, because you can’t be sure about the ticket
+- CLM-9132 approved for Academy 17-18: Yes. You can always say no, even if the ticket turns out to be real. You don’t have to give a reason.
+- CLM-9132 approved for Academy 17-18: Say it aloud, or think it through on your own. Why is “bank transfer only” a warning sign? Then finish: “If a ticket offer says first to DM or bank transfer only, then I ...”
+- CLM-9132 approved for Academy 17-18: Example: “It asks me to send money to a stranger before I can check. If a ticket offer says first to DM or bank transfer only, then I walk away and look for official resale. If there isn’t any, I give it a miss.”
+- CLM-9132 approved for Academy 17-18: What to do next
+- CLM-9132 approved for Academy 17-18: Has this really happened? Call your bank first, then report it. In England, Wales and Northern Ireland, call Report Fraud on 0300 123 2040. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going. In Scotland, call Police Scotland on 101.
+- CLM-9132 approved for Academy 17-18: Look back at your if-then. Say it aloud, or think it through on your own. You can skip this.
+- CLM-9132 approved for Academy 17-18: Next time you open Academy: think of the two warning signs from the post, then look up one more event.
+- CLM-9132 approved for Academy 17-18: If someone is helping you, they can ask what made a wrong answer look right. Asking someone you trust for help is never wrong. Stop if it gets tense. Your practice answers aren’t saved.
+- CLM-9132 approved for Academy 17-18: Your mission: see if one event names an official resale service. Find the steps under “Mission” on this page.
+- CLM-9132 approved for Academy 17-18: Pick one event you’d like to go to. You don’t need to sign in or buy anything.
+- CLM-9132 approved for Academy 17-18: Open the venue’s or organiser’s own website by typing the address in yourself. See if it names an official resale service. If it doesn’t, that’s your answer.
+- CLM-9132 approved for Academy 17-18: Look up what your bank tells people to do if tickets never arrive. Use a made-up ticket.
+- CLM-9132 approved for Academy 17-18: If you want to, show a friend the public event page. That’s optional.
+- CLM-9132 approved for Academy 17-18: Choose one if-then: “If a ticket offer says bank transfer only, then I walk away and look for official resale.”
+- CLM-9133 approved for Academy 17-18: Worried that someone is watching your accounts? Start with “Need help now?” on this page, before you change anything. After this, you can plan a way back into your own account, and sort out shared logins by agreement when someone moves in or out.
+- CLM-9133 approved for Academy 17-18: If you’ve done the payments activity, think back first: what do you check before you pay someone new? Now try this. You’re packing to move out. Your own Apple or Google account can still send a code to a parent’s phone. You get on well, and you’re not worried about how they’d react. What do you do?
+- CLM-9133 approved for Academy 17-18: That works while the number stays the same and they are around. If they change number, you could be locked out. When you’re ready, plan a way in of your own. If a change could put you at risk, leaving it alone is the right choice for now.
+- CLM-9133 approved for Academy 17-18: Then it can be much harder to get back in if you forget your password. Add your own and check it works before you remove theirs.
+- CLM-9133 approved for Academy 17-18: That’s a fair choice if you both want it. Check what they could see or reset, and talk about it. This is only for someone you’re not worried about.
+- CLM-9133 approved for Academy 17-18: Moving out doesn’t change whose account it is. Your own account can have recovery details that only you control. A family account or a shared bill still belongs to whoever runs it.
+- CLM-9133 approved for Academy 17-18: Someone who gets your recovery codes may be able to get into your account. Add a new way in and check it works before you take an old one off.
+- CLM-9133 approved for Academy 17-18: Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check. That goes for a parent too. The numbers are under “Need help now?” on this page.
+- CLM-9133 approved for Academy 17-18: Your new house still uses the Wi-Fi password printed on the router. One of your housemates looks after the router for everyone. What do you do?
+- CLM-9133 approved for Academy 17-18: Anyone who has been in the house, including earlier tenants, may have seen it. It isn’t yours to change on your own, though. Raise it with the housemate who looks after the router.
+- CLM-9133 approved for Academy 17-18: A guest network can be a good idea. The printed password may still open the main one, and the router isn’t yours to change on your own. Raise both with the housemate who looks after it.
+- CLM-9133 approved for Academy 17-18: Ask the housemate who looks after it to change it, at a time everyone agrees
+- CLM-9133 approved for Academy 17-18: Yes. Then nobody loses the Wi-Fi without warning. The Wi-Fi password and the router’s own settings password should be different. Share the Wi-Fi password with the house. The person who looks after the router keeps the settings one.
+- CLM-9133 approved for Academy 17-18: Sam has moved out on good terms. Sam still has your streaming login and the bills app. The streaming account is yours. Another housemate runs the bills app. Sam’s family still use your streaming login on their TV. What do you do?
+- CLM-9133 approved for Academy 17-18: Asking is kind. But deleting the app on Sam’s phone may not remove the login on other devices. As it’s your account, you can also look at its own settings for signed-in devices.
+- CLM-9133 approved for Academy 17-18: Tell the house, sign Sam’s devices out of your account, and leave the bills app to whoever runs it
+- CLM-9133 approved for Academy 17-18: Yes. It’s your account, so you choose who uses it. Let anyone else who shares it know first, and change the password if you need to. The person who runs the bills app can ask the company how to change who has access, without losing records. If you’re afraid of how someone would react, get advice before you change anything.
+- CLM-9133 approved for Academy 17-18: Sam may well be a friend. The login may still be saved on TVs and phones you can’t see. It’s your account, so look at who is signed in, and agree changes with the people who share it.
+- CLM-9133 approved for Academy 17-18: Say it aloud, or think it through on your own. Finish this in your own words: “If I move home, change number or someone leaves the house, then I ...”
+- CLM-9133 approved for Academy 17-18: Example: “If I move home, change number or someone leaves the house, then I check which accounts are mine, and agree changes with anyone who shares them. If a change could put me at risk, I get advice first.”
+- CLM-9133 approved for Academy 17-18: What to do next
+- CLM-9133 approved for Academy 17-18: Recall, aloud or in your head: what do you check before you take an old recovery number off?
+- CLM-9133 approved for Academy 17-18: Look back at your if-then. Say it aloud, or think it through on your own. You can skip this.
+- CLM-9133 approved for Academy 17-18: Next time you open Academy: try Riley’s made-up account again.
+- CLM-9133 approved for Academy 17-18: If someone is helping you, they can ask what made a wrong answer look right. Asking someone you trust for help is never wrong. Stop if it gets tense. Your practice answers aren’t saved.
+- CLM-9133 approved for Academy 17-18: Your mission: plan a move with a made-up account. Find the steps under “Mission” on this page.
+- CLM-9133 approved for Academy 17-18: Use this made-up account. Riley is moving out. Riley’s own email account sends its codes to an old phone number. Riley also shares a parent’s streaming login.
+- CLM-9133 approved for Academy 17-18: Put these in order for Riley: take the old number off, check it’s Riley’s own account, check the new way in works, add a way in only Riley controls.
+- CLM-9133 approved for Academy 17-18: Decide what Riley would ask the parent about the streaming login. It’s the parent’s account.
+- CLM-9133 approved for Academy 17-18: Looking at your own account is optional. Could a partner, an ex or someone close to you be watching your accounts or your phone? If you’re afraid of them, get domestic abuse advice first, from a device they can’t check.
+- CLM-9133 approved for Academy 17-18: Otherwise, if you’d like to, check one account of your own privately, on a device only you control. Follow the provider’s own help. Leave it alone if you’re not sure, or if a change could put you at risk or tip someone off. You don’t need to write a list or tell anyone.
+- CLM-9133 approved for Academy 17-18: Choose one if-then: “If I change number or move, then I check my own recovery details in private.”
+- CLM-9133 approved for Academy 17-18: What could lock Riley out after the move?
+- CLM-9133 approved for Academy 17-18: If you’re helping: stay with Riley’s made-up account. Don’t ask about their real accounts, or how they’d get back in. If the plan has a gap, say “good find, let’s fix that one” and leave it there. Stop if it feels like a test.
+- CLM-9134 approved for Academy 17-18: If you’ve done the payments activity, think back first: what do you check before you pay someone new? Now try this. Your grandad is setting up online banking. He asks you to choose a password for him and write it in his diary. What do you do?
+- CLM-9134 approved for Academy 17-18: It sounds helpful. But it puts the key to his money in your hands. Let him make up his own, and keep it to himself.
+- CLM-9134 approved for Academy 17-18: Explain the steps, then look away while he sets up his own sign-in
+- CLM-9134 approved for Academy 17-18: Yes. It’s his sign-in. He makes it up, enters it and keeps it. You don’t see it, write it down or store it.
+- CLM-9134 approved for Academy 17-18: He asked, so it’s natural to want to help. But then you’d know his password, and a diary can be lost or read. Don’t write it down for him. His bank can tell him what to do if he’s worried he’ll forget it.
+- CLM-9134 approved for Academy 17-18: That could give you a way into his account. Use his own email and phone. If he needs more help, his bank can tell him what support it has.
+- CLM-9134 approved for Academy 17-18: A relative may ask you for help with their phone or online banking. You can help them stay in charge of their own things.
+- CLM-9134 approved for Academy 17-18: Explain, and let them do it where they can. Look away when they enter anything private. Never keep their passwords or codes. They can always say no, and so can you.
+- CLM-9134 approved for Academy 17-18: Quicker today. But he may not know what you changed. Ask which parts he’d like to do himself, and tell him about each step as you go.
+- CLM-9134 approved for Academy 17-18: Yes. Trying it himself gives him a better chance of doing it again. If tapping is hard for him, he can tell you what to press.
+- CLM-9134 approved for Academy 17-18: It’s kindly meant. But he’d be without his phone, and it may have private things on it. Do it with him there, so he sees each step.
+- CLM-9134 approved for Academy 17-18: Hanging up is right. But the landline can stay connected to the caller. She has her mobile, so she can ring the number on her card from that now.
+- CLM-9134 approved for Academy 17-18: A code can let someone into her account, and he rang her. Tell her to keep it to herself, hang up, and ring the bank from her mobile on the number on her card. If she’s already read it out, she should tell the bank that first.
+- CLM-9134 approved for Academy 17-18: Yes. Her mobile is a separate line, so she can ring now. If she’s already shared a code or moved money, she should tell the bank that first.
+- CLM-9134 approved for Academy 17-18: Say it aloud, or think it through on your own. Finish this in your own words: “If a relative asks me to set up or fix something with money or logins, then I ...” Then think how you’d explain the callback rule to a grandparent.
+- CLM-9134 approved for Academy 17-18: Example: “If a relative asks me to set up something with money or logins, then I explain, they do it, I look away, and I never keep their passwords or codes.”
+- CLM-9134 approved for Academy 17-18: The callback rule: “If a caller asks for money or a code, hang up. Don’t pay, and don’t share the code. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then ring a number you found yourself, such as the one on your card.”
+- CLM-9134 approved for Academy 17-18: What to do next
+- CLM-9134 approved for Academy 17-18: Has this really happened? Call your bank first, then report it. In England, Wales and Northern Ireland, call Report Fraud on 0300 123 2040. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going. In Scotland, call Police Scotland on 101.
+- CLM-9134 approved for Academy 17-18: Look back at your if-then. Say it aloud, or think it through on your own. You can skip this.
+- CLM-9134 approved for Academy 17-18: Next time you open Academy: think of the one thing you never keep, and one helpful thing you tried.
+- CLM-9134 approved for Academy 17-18: If someone is helping you, they can ask what made a wrong answer look right. Asking someone you trust for help is never wrong. Stop if it gets tense. Your practice answers aren’t saved.
+- CLM-9134 approved for Academy 17-18: Your mission: help with one small thing, or practise with the made-up grandad. Find the steps under “Mission” on this page.
+- CLM-9134 approved for Academy 17-18: Has a relative asked for your help? If nobody has, or you’d rather not, use the made-up grandad. You can say no to helping.
+- CLM-9134 approved for Academy 17-18: Ask what they’d like to be able to do, and how they’d like you to help.
+- CLM-9134 approved for Academy 17-18: Go through one thing, at their pace. Look away when they enter anything private. Either of you can stop.
+- CLM-9134 approved for Academy 17-18: If they’d like a callback card, make one together. They choose where to keep it.
+- CLM-9134 approved for Academy 17-18: Choose one if-then: “If a relative asks me to take over, then I ask which part they’d like to do themselves.”
+- CLM-9134 approved for Academy 17-18: Make a callback card
+- CLM-9134 approved for Academy 17-18: What can make it hard to ask for tech help?
+- CLM-9134 approved for Academy 17-18: How do you help without seeing or keeping someone’s passwords?
+- CLM-9134 approved for Academy 17-18: If you’re helping them practise and they feel stuck being the family’s helper, say “you can always say no”. Leave it there. Stop if it turns into a row.
+- CLM-9135 approved for Academy 17-18: Already paid, or shared bank details? Call your bank now on the number on your card. This lesson can wait. After this, you can check a message that asks you to pay a different account, using a number you already had, and pay once it’s confirmed.
+- CLM-9135 approved for Academy 17-18: It feels like checking. But a reply can reach the scammer, even in an email thread you know, and they can say yes. Hold the payment, and check in a way that doesn’t use the email.
+- CLM-9135 approved for Academy 17-18: Worth a look. But addresses can be copied, and a real account can be taken over. Hold the payment, and check in a way that doesn’t use the email.
+- CLM-9135 approved for Academy 17-18: A test payment still sends money to whoever owns that account. Check first, then pay. Already sent it? Call your bank now on the number on your card.
+- CLM-9135 approved for Academy 17-18: Yes. You had that number before this message came. Ask them to confirm both the old and the new account details. If you can’t reach them, or something still doesn’t fit, don’t pay yet.
+- CLM-9135 approved for Academy 17-18: Ask them to confirm both the old and the new details. If you can’t check, wait.
+- CLM-9135 approved for Academy 17-18: It’s quick, but it’s the number the message gave you, so it can’t check the message. First tell your housemates, so anyone who has paid can call their bank now. Then find the agency another way.
+- CLM-9135 approved for Academy 17-18: Tell your housemates now so they can call their banks. Hold your own payment, then find the agency another way
+- CLM-9135 approved for Academy 17-18: Yes. Tell them first, because time matters. Anyone who has paid, or shared card or bank details, should call their bank straight away on the number on their card. They can also dial 159 themselves, if their bank takes part. 159 will never call you. After the bank, they should report it. In England or Wales, call Report Fraud on 0300 123 2040. In Scotland, call Police Scotland on 101. In Northern Ireland, call the police on 101, because they paid today. Then check with the agency. Use your tenancy agreement, or its own website typed in yourself.
+- CLM-9135 approved for Academy 17-18: Later, a friend who is organising a group trip sends a message in your chat. It’s from their usual account. What do you do?
+- CLM-9135 approved for Academy 17-18: A fair question. But if someone has taken over the account, they can answer “yes”. Hold the payment, and use a way that isn’t this chat.
+- CLM-9135 approved for Academy 17-18: You trust your friend. But if someone has taken over their account, the message isn’t from them. Hold the payment, and check another way. Already paid? Call your bank now on the number on your card.
+- CLM-9135 approved for Academy 17-18: Yes. Hold the payment until you’ve spoken. Even a voice note sent in the chat could reach whoever took over the account. If your friend didn’t send the message, warn the others now, in a way that isn’t this chat. Anyone who has paid should call their bank straight away.
+- CLM-9135 approved for Academy 17-18: Yes. People do change banks. You checked on a number you already had, and Kes confirmed it.
+- CLM-9135 approved for Academy 17-18: Yes. That’s fine too, if Kes is happy to wait. Asking in person is another good check.
+- CLM-9135 approved for Academy 17-18: Say it aloud, or think it through on your own. How would you check a message that asks you to pay a different account? Then finish: “If someone changes where I should pay, then I ...”
+- CLM-9135 approved for Academy 17-18: Example: “If someone changes where I should pay, then I hold the payment and check it with a number I already had. If I can’t check, I wait.”
+- CLM-9135 approved for Academy 17-18: What to do next
+- CLM-9135 approved for Academy 17-18: Recall, aloud or in your head: where should the number you check with come from?
+- CLM-9135 approved for Academy 17-18: Come back next month and try it again. Your practice answers aren’t saved.
+- CLM-9135 approved for Academy 17-18: Is a scam still happening? Call 999 if someone is coming to collect cash or a card, and don’t hand anything over. If it’s still happening but nobody is coming, call the police on 101.
+- CLM-9135 approved for Academy 17-18: Has this really happened? Call your bank first, then report it. In England, Wales and Northern Ireland, call Report Fraud on 0300 123 2040. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going. In Scotland, call Police Scotland on 101.
+- CLM-9135 approved for Academy 17-18: Your mission: plan where you’d find a number you can trust for three made-up bills. Find the steps under “Mission” on this page.
+- CLM-9135 approved for Academy 17-18: Use three made-up bills: rent, a phone contract and a driving instructor.
+- CLM-9135 approved for Academy 17-18: For each one, decide where you’d find a number you can trust. It could be in a contract, a letter, or on the firm’s own website, typed in yourself.
+- CLM-9135 approved for Academy 17-18: Finding the numbers for your own bills is optional. Keep them somewhere only you can see. You don’t have to show anyone who you pay.
+- CLM-9135 approved for Academy 17-18: If you save your bank’s phone number, save only that phone number, never your card number, PIN or security code. You can also dial 159 yourself, if your bank takes part. 159 will never call you.
+- CLM-9135 approved for Academy 17-18: Choose one if-then: “If someone changes where I should pay, then I hold the payment and check it with a number I already had. If I can’t check, I wait.”
+- CLM-9135 approved for Academy 17-18: Where would you look for a number you can trust?
+- CLM-9135 approved for Academy 17-18: If you’re helping: use the made-up bills, and don’t ask who they pay. If the plan has a gap, say “good find, let’s fix that one” and leave it there. Stop if it feels like a test.
+- CLM-9136 approved for Academy 17-18: Lost money, or shared bank details? If your bank doesn’t know yet, call it now on the number on your card. This lesson can wait. It isn’t your fault. After this, you can say who to contact first after a loss, turn down a stranger who offers to get money back, and tell that apart from your bank’s own message.
+- CLM-9136 approved for Academy 17-18: Blocking is a good step. If your bank doesn’t know about the £90 yet, call it now on the number on your card.
+- CLM-9136 approved for Academy 17-18: It’s natural to wonder. But replying keeps the chat going, and their answer won’t show who they are. Stop replying and don’t pay. If your bank doesn’t know about the £90 yet, call it now on the number on your card.
+- CLM-9136 approved for Academy 17-18: Wanting your money back makes sense. But the fee may go too, and they may ask for more. Stop replying and don’t pay. If your bank doesn’t know about the £90 yet, or you’ve paid the fee, call it now on the number on your card.
+- CLM-9136 approved for Academy 17-18: Stop replying and don’t pay. Call your bank on the number on your card
+- CLM-9136 approved for Academy 17-18: Yes. An unexpected offer to get your money back for a fee is a warning sign of another scam. Real help starts with your bank. If you’d like company, ask someone you trust to be with you when you call.
+- CLM-9136 approved for Academy 17-18: People who have lost money can be targeted again. An unexpected offer to get your money back for a fee is a warning sign of another scam. It isn’t your fault.
+- CLM-9136 approved for Academy 17-18: Real help starts with your bank. You don’t pay a stranger first. If you’re 17, an adult you trust can help you make the call.
+- CLM-9136 approved for Academy 17-18: You can stop this lesson at any point. If you may hurt yourself, call 999 now. If this has left you very low, you can call Samaritans free, any time, on 116 123.
+- CLM-9136 approved for Academy 17-18: It’s natural to want to warn others. But scammers can read what you post, and may offer to “help”. Call your bank first, on the number on your card.
+- CLM-9136 approved for Academy 17-18: Yes. Dial 159 yourself: 159 will never call you. The sooner your bank knows, the more it may be able to do. Then report it. In England, Wales and Northern Ireland, report fraud to Report Fraud at reportfraud.police.uk or on 0300 123 2040. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going. In Scotland, call Police Scotland on 101. Some bank transfer scams are covered by refund rules, with limits and exceptions. Ask your bank to explain its decision. If you disagree, you can complain.
+- CLM-9136 approved for Academy 17-18: Reporting helps and you should do it. Your bank is the one that can try to stop a payment, so call it first, on the number on your card.
+- CLM-9136 approved for Academy 17-18: A day later, someone phones. They know your name and the £90. What do you do?
+- CLM-9136 approved for Academy 17-18: Yes. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Call your bank on the number on your card, or dial 159 yourself if your bank takes part. If you shared a code, approved anything or sent money, say that first.
+- CLM-9136 approved for Academy 17-18: That fits the stranger’s message. This one is in your own app, about a case you opened. Look at what it asks for, and what it doesn’t. If you’re not sure, ring the number on your card.
+- CLM-9136 approved for Academy 17-18: Yes. That’s a good extra check. If your bank says it’s real, add the confirmation in the app by Thursday.
+- CLM-9136 approved for Academy 17-18: They are strangers, and your order has your details on it. Send it only to your bank, in its own app or on the number on your card. Never share a password, PIN or code.
+- CLM-9136 approved for Academy 17-18: Say it aloud, or think it through on your own. What would you do if someone offered to get your money back? Then finish: “If someone offers to get my money back, then I ...”
+- CLM-9136 approved for Academy 17-18: Example: “If someone offers to get my money back, then I stop, don’t pay or share a code, and call my bank on the number on my card. If I’ve already paid or shared a code, I tell the bank that first.”
+- CLM-9136 approved for Academy 17-18: What to do next
+- CLM-9136 approved for Academy 17-18: Recall, aloud or in your head: who do you call first after a loss?
+- CLM-9136 approved for Academy 17-18: Come back in a week and try it again. Your practice answers aren’t saved.
+- CLM-9136 approved for Academy 17-18: Is a scam still happening? Call 999 if someone is coming to collect cash or a card, and don’t hand anything over. If it’s still happening but nobody is coming, call the police on 101.
+- CLM-9136 approved for Academy 17-18: Has this really happened? Call your bank first, then report it. In England, Wales and Northern Ireland, call Report Fraud on 0300 123 2040. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could stop more money going. In Scotland, call Police Scotland on 101.
+- CLM-9136 approved for Academy 17-18: If you may hurt yourself, call 999 now. If this has left you very low, you can call Samaritans free, any time, on 116 123.
+- CLM-9136 approved for Academy 17-18: Your mission: practise your first-hour steps with a made-up loss. Find the steps under “Mission” on this page.
+- CLM-9136 approved for Academy 17-18: Has this really happened? If you’re in danger, or afraid of someone who may be watching your accounts, start with “Need help now?” on this page. Otherwise, if your bank doesn’t know yet, call it now. The practice can wait.
+- CLM-9136 approved for Academy 17-18: For practice, open the first-hour guide and use a made-up £90 loss. Who would you call first, and where would that number come from? Say it, write it or think it.
+- CLM-9136 approved for Academy 17-18: Find your bank’s customer service phone number on your card or statement. If you save it, save only that phone number, never your card number, PIN or security code. You can also dial 159 yourself, if your bank takes part. 159 will never call you.
+- CLM-9136 approved for Academy 17-18: Choose one if-then: “If someone offers to get my money back, then I stop, don’t pay, and call my bank on the number on my card.”
+- CLM-9136 approved for Academy 17-18: What help would you want after losing money?
+- CLM-9136 approved for Academy 17-18: What would help you feel OK asking for it?
+- CLM-9136 approved for Academy 17-18: If you’re helping and they say it has happened, say “Thank you for telling me. You haven’t done anything wrong. Would you like help to call your bank now?” Don’t ask how it happened. If the talk gets heated, stop talking, but still make that offer.
+- CLM-9137 approved for Academy 17-18: Seen a payment you don’t recognise? Call your bank now on the number on your card. This lesson can wait. After this, you can work out what a subscription costs over a year, find the last day to cancel a free trial, and choose between a monthly and a yearly plan.
+- CLM-9137 approved for Academy 17-18: That’s the price for one month. The year is the number to look at. What is 12 times £7.99?
+- CLM-9137 approved for Academy 17-18: Before you sign up, look for three things: the price after any free time, how often it is charged, and how to stop it, including the last day you can cancel without paying. If any of the three is missing or unclear, don’t sign up yet.
+- CLM-9137 approved for Academy 17-18: Find the last day to cancel, and set yourself a private reminder today
+- CLM-9137 approved for Academy 17-18: Yes. The last day to cancel can come before the free month ends. Set the reminder a few days earlier, with the price in it, so you have time to decide.
+- CLM-9137 approved for Academy 17-18: A date in your head is easy to lose. Set a private reminder a few days before the last day you can cancel.
+- CLM-9137 approved for Academy 17-18: By then you may already have been charged. Find the last day to cancel, and set a private reminder today.
+- CLM-9137 approved for Academy 17-18: You’re away from home. Your bank app shows £4.99 to “APPSTORE-SUB”. You don’t recognise it. You share an app store family plan with an adult at home, who isn’t around. What do you do?
+- CLM-9137 approved for Academy 17-18: It’s easy to let a small one go. But it could repeat, or be a sign that someone else is using your card. If you don’t recognise it, call your bank now on the number on your card.
+- CLM-9137 approved for Academy 17-18: Look in your own subscriptions list, and call your bank if it isn’t there
+- CLM-9137 approved for Academy 17-18: Yes. The list may show which app it is. If you still don’t recognise it, call your bank straight away on the number on your card. Don’t wait for the adult to reply. You only need to ask them if you want to.
+- CLM-9137 approved for Academy 17-18: Yes. Use the number on your card. You don’t have to find out what it is first, or wait for anyone to reply.
+- CLM-9137 approved for Academy 17-18: Back to the fitness app. It offers £7.99 a month, or £59.99 charged once for a year. You think you’ll use it for about four months, and you can cancel the monthly plan at any time. Which costs less?
+- CLM-9137 approved for Academy 17-18: Monthly. Four months is £31.96, and yearly only costs less from the eighth payment
+- CLM-9137 approved for Academy 17-18: Yes. £7.99 × 4 = £31.96. Seven payments cost £55.93 and eight cost £63.92, so the £59.99 yearly plan costs less from the eighth.
+- CLM-9137 approved for Academy 17-18: Say it aloud, or think it through on your own. Why does the monthly price not tell you enough? Then finish: “If a trial or an offer asks for my card, then I ...”
+- CLM-9137 approved for Academy 17-18: Example: “If a trial asks for my card, then I work out the price for a year and find the last day to cancel before I tap sign up. If I can’t find it, I don’t sign up.”
+- CLM-9137 approved for Academy 17-18: What to do next
+- CLM-9137 approved for Academy 17-18: Recall, aloud or in your head: what are the three things to look for before you sign up?
+- CLM-9137 approved for Academy 17-18: Come back next month and try it again. Your practice answers aren’t saved.
+- CLM-9137 approved for Academy 17-18: Your mission: work out the yearly cost of three made-up subscriptions. Find the steps under “Mission” on this page.
+- CLM-9137 approved for Academy 17-18: Use three made-up subscriptions: a music app at £4.99 a month, a news site at £2.50 a week, and cloud storage at £35 a year.
+- CLM-9137 approved for Academy 17-18: Work out each yearly cost: price × number of charges. (£59.88, £130 and £35.) With a real one, add any joining fee, and check if the price goes up after a trial.
+- CLM-9137 approved for Academy 17-18: For each one, decide what would make you keep it, change it or cancel it.
+- CLM-9137 approved for Academy 17-18: Trying it with a subscription of your own is optional. Choose one that you manage. Keep your account and receipts private. You don’t have to tell anyone what you pay for.
+- CLM-9137 approved for Academy 17-18: Choose one if-then: “If I sign up for a trial, then I set a private reminder before the last day to cancel, the same day.”
+- CLM-9137 approved for Academy 17-18: What makes a subscription easy to forget?
+- CLM-9137 approved for Academy 17-18: If you’re helping: when an answer is wrong, say “that one is tempting, what would you work out next?” This is about the sums, not about spending. Never ask for card details, or what they pay for. Stop if it feels like a lecture.
+- CLM-9138 approved for Academy 17-18: Checking the statement is useful too. But by then the money may have gone. Look at the subscription where it was bought, before the next payment.
+- CLM-9138 approved for Academy 17-18: Yes. The app is only the part you see. The subscription is held in an account, such as Tom’s app store account, and that’s where to cancel. If it’s in someone else’s account, it’s theirs to cancel.
+- CLM-9138 approved for Academy 17-18: On an iPhone, you can cancel an Apple subscription in Settings. Tap your name, then Subscriptions. Choose the subscription, then tap Cancel Subscription. If there’s no Cancel button, it’s already cancelled. Menus move, so search for “Subscriptions” if you can’t find it.
+- CLM-9138 approved for Academy 17-18: The first result may not be the company’s own page. Type in the company’s own address yourself. Don’t use a link in an email, because a receipt can be faked.
+- CLM-9138 approved for Academy 17-18: Yes. A receipt or bank statement can help him work out which company it is. Then he types in the company’s own address, and finds his subscription there. He doesn’t use a link in the email, because a receipt can be faked.
+- CLM-9138 approved for Academy 17-18: He can. His card provider has to stop future card payments if he asks by the end of the working day before one is due. That may not end the deal with the company, and he could still owe money, so he needs to cancel there too. Where can he do that?
+- CLM-9138 approved for Academy 17-18: Worth doing as well, but it only checks after the money goes. Look now for something that says it’s cancelled.
+- CLM-9138 approved for Academy 17-18: A kind message isn’t proof. Look in the account for “cancelled”, or that renewal is off.
+- CLM-9138 approved for Academy 17-18: Check the account says cancelled or renewal is off, and save the confirmation
+- CLM-9138 approved for Academy 17-18: Yes. An end date on its own may only be the end of the month he’s paid for. If he can’t tell, he can ask the company before the next payment. Then he checks his statement on the day that payment would have been due.
+- CLM-9138 approved for Academy 17-18: Ask to cancel in writing, keep a copy, and check the company confirms it
+- CLM-9138 approved for Academy 17-18: Yes. He uses the contact details on the company’s own site, and looks at its terms for how to cancel. His copy shows he asked. It isn’t proof that it’s cancelled, so he looks for a reply before the next payment. If there isn’t one, he can ask his card provider to stop that payment.
+- CLM-9138 approved for Academy 17-18: It’s the easy button. But a pause can end, and then the payments start again. Check what the page says about when. Then ask to cancel.
+- CLM-9138 approved for Academy 17-18: Ringing can work. He should note the date and what they said, and ask them to confirm in writing. A payment could go out first, though. What could he send today?
+- CLM-9138 approved for Academy 17-18: Say it aloud, or think it through on your own. What are the three parts of cancelling? Then finish: “If I want to stop a subscription, then I ...”
+- CLM-9138 approved for Academy 17-18: Example: “If I want to stop a subscription, then I find where it’s billed, ask to cancel there, and check it says cancelled or renewal is off.”
+- CLM-9138 approved for Academy 17-18: What to do next
+- CLM-9138 approved for Academy 17-18: Recall, aloud or in your head: how can you tell whether a cancellation worked?
+- CLM-9138 approved for Academy 17-18: Come back in a month and try it again. Your practice answers aren’t saved.
+- CLM-9138 approved for Academy 17-18: Your mission: cancel Tom’s two made-up subscriptions, step by step. Find the steps under “Mission” on this page.
+- CLM-9138 approved for Academy 17-18: Use Tom’s two made-up subscriptions: the language app, bought in his phone’s app store and paid monthly, and the magazine, bought on its own website and paid yearly.
+- CLM-9138 approved for Academy 17-18: For each one, decide where Tom would cancel it, and what would show him that it worked.
+- CLM-9138 approved for Academy 17-18: Decide when Tom should check his statement. It’s the day the next payment would have been due: next month for the app, but it could be next year for the magazine.
+- CLM-9138 approved for Academy 17-18: Cancelling one of your own is optional. Only choose one that you manage, and only if you want to. Check first whether anyone else uses it, and what you’d lose. Do it in private. You don’t have to show anyone.
+- CLM-9138 approved for Academy 17-18: Choose one if-then: “If I stop using something I pay for, then I cancel where it’s billed and check it says cancelled.”
+- CLM-9138 approved for Academy 17-18: What can make a subscription hard to cancel?
+- CLM-9138 approved for Academy 17-18: Who could help if a company makes it hard? Your nation’s consumer advice service is listed at gov.uk/consumer-advice.
+- CLM-9138 approved for Academy 17-18: If you’re helping: when an answer is wrong, say “that one is tempting, where was it bought?” Never ask for passwords or card details, and don’t cancel anything for them. Stop if it feels like a test.

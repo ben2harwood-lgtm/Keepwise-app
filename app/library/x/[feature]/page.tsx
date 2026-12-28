@@ -15,7 +15,7 @@ export default async function CapabilityPage({ params }: { params: Promise<{ fea
 
   const { manifest, Screen } = capability;
   return <MemberFrame title={manifest.title}>
-    {manifest.release === "dark" && <p>Preview · use fictional examples.</p>}
+    {manifest.release === "dark" && !manifest.realInformation && <p>Preview · use fictional examples.</p>}
     <p>{manifest.jobToBeDone}</p>
     {Screen && <div className={`kw-glass ${styles.panel}`}><Screen /></div>}
     <section className={`kw-glass ${styles.limits}`} aria-labelledby="capability-limits">

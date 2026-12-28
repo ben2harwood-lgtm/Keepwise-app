@@ -1,0 +1,225 @@
+Reviewer: Claude Opus 5.6 reviewer RR
+Author: Claude writers, Academy thread
+Date: 2026-12-27
+
+- CLM-9123 approved for Academy 15-16: After this, you can spot three warning signs in a job offer: pay us first, let us use your account, or pass money on. You can also say what you’d do about each.
+- CLM-9123 approved for Academy 15-16: Yes. You can stop there, however good the rest looks. If you’ve already paid for a job like this, call your bank now, on the number on your card, and tell an adult you trust.
+- CLM-9123 approved for Academy 15-16: Not quite. A promise to refund it doesn’t mean you’ll get it. If you’ve already paid for a job like this, call your bank now, on the number on your card, and tell an adult you trust.
+- CLM-9123 approved for Academy 15-16: Yes. You’ve kept your money, and that’s enough. You can report the post to the group admin if you want to. If you’ve already paid for a job like this, call your bank now, on the number on your card, and tell an adult you trust.
+- CLM-9123 approved for Academy 15-16: Checking is a good habit, but being listed doesn’t prove a business is honest. They still want your money before you start. If you’ve already paid, call your bank now, on the number on your card, and tell an adult you trust.
+- CLM-9123 approved for Academy 15-16: Part-time work from home can be real. But some “jobs” are built to take your money or use your bank account.
+- CLM-9123 approved for Academy 15-16: Stop if a job asks you to pay first, let someone use your account, or pass money on for someone else. Being paid doesn’t prove that a job is real.
+- CLM-9123 approved for Academy 15-16: Companies House is the official list of UK companies. It’s one check, and it can’t settle it alone. A dishonest business can be listed. A small, honest employer may not be, because some are sole traders and not companies.
+- CLM-9123 approved for Academy 15-16: If you’ve paid, shared bank details or had money come in, call your bank now. Then tell an adult you trust. That can be a teacher or someone else outside your home. If you’ve been tricked, you still deserve help.
+- CLM-9123 approved for Academy 15-16: Not quite. The cheque may be no good, or the money may be stolen. Then you’re the one who moved it. If you’ve already sent some on, stop now. Call your bank and tell an adult you trust.
+- CLM-9123 approved for Academy 15-16: Send nothing. Call your bank and tell them who asked and why
+- CLM-9123 approved for Academy 15-16: Yes. Someone may want to use your account to hide where money came from, so it looks as if you moved it. Don’t spend it or send it on. Stop replying, and tell an adult you trust. If you’ve already sent some, you can still get help from your bank.
+- CLM-9123 approved for Academy 15-16: Not quite. Cleared doesn’t tell you whose money it is. If it came from a crime, passing it on can get your account closed, and may be against the law. If you’ve already sent some, stop now. Call your bank and tell an adult you trust.
+- CLM-9123 approved for Academy 15-16: Good start. The money is still in your account, so call your bank now and tell them what happened. Tell an adult you trust too.
+- CLM-9123 approved for Academy 15-16: Check the form with an adult you trust, then take the job if you want it
+- CLM-9123 approved for Academy 15-16: Yes. You met her, saw the place, and she hasn’t asked you for money. Check the hours and the pay. If you’re still school age, ask her if she needs a permit for you. Those bank details let her pay you. She never needs your PIN, password or a code.
+- CLM-9123 approved for Academy 15-16: Tell her you’d like some time to think about it
+- CLM-9123 approved for Academy 15-16: Yes. You can take your time, ask questions or say no. If you decide you want it, check the hours, the pay and the form with an adult you trust first.
+- CLM-9123 approved for Academy 15-16: Nobody asks you to pay first this time. Your friend says they earn £50 a week from a “payments job”. They message you.
+- CLM-9123 approved for Academy 15-16: You don’t need to find out. Even if your friend’s explanation sounds convincing, say no. Don’t share your account details or use your account to receive and pass on their money. If you already have, call your bank now and tell an adult you trust.
+- CLM-9123 approved for Academy 15-16: Not quite. Those two numbers let people pay money in. That’s fine for your own wages. This is someone else’s money, and it would look like yours. If you’ve already shared them, call your bank now and tell an adult you trust.
+- CLM-9123 approved for Academy 15-16: Not quite. One payment is enough for your account to be used to move someone else’s money. If money has already come in, don’t spend it or send it on. Call your bank now and tell an adult you trust.
+- CLM-9123 approved for Academy 15-16: Say no, share nothing, and tell an adult you trust
+- CLM-9123 approved for Academy 15-16: Yes. Letting someone else’s money go through your account can get it closed, and may be against the law. Your friend may need help too, and you don’t have to sort it out alone. If you’ve already shared details or had money come in, call your bank now. You can still get help.
+- CLM-9123 approved for Academy 15-16: How was the café job different from the other three? Then finish this in your own words: “If a job wants me to pay first, lend my account or pass money on, then I ...” Say it, point to it or think it.
+- CLM-9123 approved for Academy 15-16: Example: “If a job wants me to pay first, lend my account or pass money on, then I stop, send nothing, and tell my bank and an adult I trust.”
+- CLM-9123 approved for Academy 15-16: What to do next
+- CLM-9123 approved for Academy 15-16: Recall: without scrolling up, think of the three things that mean stop. Why might someone want money to go through your account?
+- CLM-9123 approved for Academy 15-16: Come back in a week and see if you still remember them. Your practice answers aren’t saved.
+- CLM-9123 approved for Academy 15-16: Your mission: sort four made-up job offers. Find the steps under “Mission” on this page.
+- CLM-9123 approved for Academy 15-16: Sort the job offers
+- CLM-9123 approved for Academy 15-16: Choose an adult you trust to try this with. You don’t need a bank app or a real job post.
+- CLM-9123 approved for Academy 15-16: Read these made-up offers. “Shop work, paid by the hour.” “Pay £25 for your training first.” “Get £20 each time we use your account.” “Great pay, message us for details.”
+- CLM-9123 approved for Academy 15-16: Sort them: ordinary wages, wants money first, wants to use my account, or can’t tell yet. If you can’t tell, send no money and no bank details.
+- CLM-9123 approved for Academy 15-16: Know where to find your bank’s number: it’s on your bank card. You can also dial 159 yourself, if your bank takes part. If a call says it’s from 159, hang up.
+- CLM-9123 approved for Academy 15-16: This part is up to you. If you have a bank app, look at it in private. Check that it locks, and whether alerts show your money on a locked phone. Keep your PIN, codes and balance to yourself. Leave it if someone who worries you could notice a change.
+- CLM-9123 approved for Academy 15-16: Agree one if-then: “If a job asks me to pay first, lend my account or pass money on, then I stop and tell my bank and an adult I trust.”
+- CLM-9123 approved for Academy 15-16: Already paid or shared details? See the first steps after a scam
+- CLM-9123 approved for Academy 15-16: What would you say if a friend wanted someone else’s money paid into your account?
+- CLM-9124 approved for Academy 15-16: After this, you can say what a public page gives away, choose what to change on your own pages, and tell a friend privately about theirs.
+- CLM-9124 approved for Academy 15-16: This is made up, so you don’t need to search for anything. You search your own name. The top result is a public account from when you were 12. It shows your full name, your school and a photo in uniform. What do you do first?
+- CLM-9124 approved for Academy 15-16: You can do that. Check first whether you’d miss anything, because you may not get it back. What could you take out or hide without losing the rest?
+- CLM-9124 approved for Academy 15-16: Not quite. It was the top result, and it shows your school. Look at which parts are public, then change who can see them.
+- CLM-9124 approved for Academy 15-16: Check which parts are public, then take out your school and the photo, or make the account private
+- CLM-9124 approved for Academy 15-16: Yes. Look at the profile as well as the posts. Check again another day to see what still shows. You don’t have to delete the whole account.
+- CLM-9124 approved for Academy 15-16: Public posts and profiles can tell other people things about you, such as your school or where you go.
+- CLM-9124 approved for Academy 15-16: You can check what’s out there and change some of it. You may not be able to change everything, so what you post now matters too.
+- CLM-9124 approved for Academy 15-16: Yes. You’re in the photo, so you have a say. If they don’t take it down, you can report it in the app or ask an adult you trust for help.
+- CLM-9124 approved for Academy 15-16: Not quite. It’s their post, but you’re in it, so you have a say. You can ask them to take it down, report it, or ask an adult you trust for help.
+- CLM-9124 approved for Academy 15-16: Yes. You don’t have to ask your friend first, especially if they worry you. An adult you trust can help you report it.
+- CLM-9124 approved for Academy 15-16: Now it’s someone else’s. While you’re looking for a game, you come across an old public profile of your friend’s. It shows their real name, their school and the road they live on.
+- CLM-9124 approved for Academy 15-16: Tell them privately where to look, and offer to help
+- CLM-9124 approved for Academy 15-16: Yes. It’s their page, so they choose what to change. You don’t need to send a link or a copy.
+- CLM-9124 approved for Academy 15-16: Telling them is the right idea. But a screenshot makes one more copy of where they live. Just tell them where to look, with no picture and no link.
+- CLM-9124 approved for Academy 15-16: Not quite. You can’t edit their page, but they may not know it’s there. Look for a private way to tell them.
+- CLM-9124 approved for Academy 15-16: What could someone learn from the old account in the first case? Then finish this in your own words: “If I find something about me, or a friend, that shouldn’t be public, then I ...” Say it, point to it or think it.
+- CLM-9124 approved for Academy 15-16: Example: “If it’s about me, then I change who can see it. If it’s about my friend, then I tell them privately where to look, without sending a copy.”
+- CLM-9124 approved for Academy 15-16: What to do next
+- CLM-9124 approved for Academy 15-16: Recall: without scrolling up, think of two things you can do about an old post or a tag.
+- CLM-9124 approved for Academy 15-16: Come back in a week and see if you still remember them. You don’t have to search your own name. Your practice answers aren’t saved.
+- CLM-9124 approved for Academy 15-16: Adult alongside: if they pick a wrong option, say what is hard about it, then ask what they’d try next. Keep it light. Stop if it gets long, and carry on another day.
+- CLM-9124 approved for Academy 15-16: Your mission: tidy a made-up profile. Find the steps under “Mission” on this page.
+- CLM-9124 approved for Academy 15-16: Choose an adult you trust to try this with. You don’t need to search for anything real.
+- CLM-9124 approved for Academy 15-16: Read this made-up public profile: “Alex Reed, 15. Hill Street School. Football at Park Road every Tuesday at 6. Photo: me in uniform outside number 12.” Find what a stranger could learn.
+- CLM-9124 approved for Academy 15-16: Choose what Alex could take out, and what Alex could show to friends only.
+- CLM-9124 approved for Academy 15-16: If you want to change your own page, start with your address, phone number and school. If someone who scares you might notice, get advice from an adult you trust before you change anything.
+- CLM-9124 approved for Academy 15-16: Agree one if-then: “If I find something about me that shouldn’t be public, then I change it, or ask an adult I trust for help.”
+- CLM-9124 approved for Academy 15-16: What might someone want to change on an old profile?
+- CLM-9124 approved for Academy 15-16: Adult: if your teen finds something they’d rather hide, say “thanks for telling me, what would help?” Don’t ask to see it, and don’t ask for the details. Stop if it feels like a telling-off. If it’s a threat or their address, stop the practice and use the help at the top of this page.
+- CLM-9125 approved for Academy 15-16: After this, you can plan a strong sign-in for an account and say what to do when someone asks you for a code.
+- CLM-9125 approved for Academy 15-16: That’s needed too. But you used the same password for your email, and your email can be used to reset others. Which one comes first here?
+- CLM-9125 approved for Academy 15-16: Yes. Your email can be used to reset other accounts, so here it comes first. Next, change the password on the site that leaked, and anywhere else you used it. Use a different one each time.
+- CLM-9125 approved for Academy 15-16: Not quite. A password with a small change can be easy to guess from the old one. Look for a completely different one.
+- CLM-9125 approved for Academy 15-16: Not quite. Someone could try the leaked password on your email. Look at which other accounts use it.
+- CLM-9125 approved for Academy 15-16: If you use the same password in lots of places, one leak puts all of those accounts at risk.
+- CLM-9125 approved for Academy 15-16: Use a passkey where an app offers one. If it doesn’t, use a different strong password for each account. A password manager can remember them for you.
+- CLM-9125 approved for Academy 15-16: Two-step sign-in adds another check, so a password alone isn’t enough.
+- CLM-9125 approved for Academy 15-16: Your passwords and codes are private, also from friends.
+- CLM-9125 approved for Academy 15-16: Long and random is good. Using it everywhere is the problem: one leak puts them all at risk. Look for a way to have a different one each time.
+- CLM-9125 approved for Academy 15-16: Yes. Long, random and different each time is right. If it gets hard to remember them all, a password manager can do it for you.
+- CLM-9125 approved for Academy 15-16: Yes. The NCSC, which gives the UK’s official advice on online security, recommends passkeys where they’re offered. A password manager can remember long passwords for you.
+- CLM-9125 approved for Academy 15-16: Send nothing. Check your own account, and tell an adult you trust
+- CLM-9125 approved for Academy 15-16: Yes. Someone may be trying to get into your account, so open the app yourself and check it. If you’ve already sent a code, change your password now and sign out other devices. If it was a bank code, call your bank first.
+- CLM-9125 approved for Academy 15-16: Not quite. The code could let someone into your account, and it may not be your friend asking. If you’ve already sent one, open the app yourself, change your password now and sign out other devices. If it was a bank code, call your bank first. An adult you trust can help.
+- CLM-9125 approved for Academy 15-16: You can ring them on a number you already have. But even if it’s them, don’t pass the code on. They can use the app’s own help to get back in. What should you check on your own account?
+- CLM-9125 approved for Academy 15-16: Not quite. A screenshot still hands over the code. If you’ve already sent one, open the app yourself, change your password now and sign out other devices. If it was a bank code, call your bank first. An adult you trust can help.
+- CLM-9125 approved for Academy 15-16: What does two-step sign-in add, and why is a friend’s request for a code still a no? Then finish: “If anyone asks me for a code or a password, even a friend, then I ...” Say it, point to it or think it.
+- CLM-9125 approved for Academy 15-16: Example: “If anyone asks me for a code or a password, even a friend, then I don’t send it. I check my own account and tell an adult I trust.”
+- CLM-9125 approved for Academy 15-16: What to do next
+- CLM-9125 approved for Academy 15-16: Recall: without scrolling up, think back to the leak. Which accounts needed a new password, and which came first?
+- CLM-9125 approved for Academy 15-16: Come back in a week and see if you still remember what to do when someone asks for a code. Your practice answers aren’t saved.
+- CLM-9125 approved for Academy 15-16: Your mission: plan a strong sign-in for a made-up account. Find the steps under “Mission” on this page.
+- CLM-9125 approved for Academy 15-16: Plan a strong sign-in
+- CLM-9125 approved for Academy 15-16: Choose an adult you trust to try this with. Use a made-up email account that belongs to Sam. You don’t need to open a real one.
+- CLM-9125 approved for Academy 15-16: Plan Sam’s sign-in: a passkey, or a new strong password. Then two-step sign-in. Then a way back in if Sam’s phone is lost.
+- CLM-9125 approved for Academy 15-16: Sam gets backup codes. Choose what matters about where Sam keeps them: private, and easy to reach without the phone.
+- CLM-9125 approved for Academy 15-16: This part is up to you. If you want to set up your own account, do it in private, on a device you control. Search the security settings for “two-step verification” or “two-factor authentication”. Keep your passwords and codes to yourself, and check you can sign in before you finish.
+- CLM-9125 approved for Academy 15-16: If someone who worries you can get into your account or phone, get help from an adult you trust before you change anything.
+- CLM-9125 approved for Academy 15-16: Agree one if-then: “If anyone asks me for a code or a password, then I say no and tell an adult I trust.”
+- CLM-9125 approved for Academy 15-16: Why might someone’s email account matter more than their other accounts?
+- CLM-9125 approved for Academy 15-16: Adult: if your teen says they’ve shared a code or password, say “thanks for telling me, let’s sort it now.” If it was for a bank, help them call the bank first. Otherwise, help them open the real app, change the password there and anywhere else they used it, and sign out other devices. Look away while they type. If they’re locked out, use the app’s own help page. Don’t ask whose fault it was. Stop if it gets heated.
+- CLM-9126 approved for Academy 15-16: After this, you can keep a deal in the app, check for yourself whether a payment has arrived, and stop a sale that feels wrong.
+- CLM-9126 approved for Academy 15-16: This sale is made up. You and an adult you trust have checked the app’s age rule, and it lets you sell. You’re selling an old pair of trainers. A buyer messages you. What do you do?
+- CLM-9126 approved for Academy 15-16: Not quite. If the deal leaves the app, you can lose the help the app gives. Look for an answer that keeps it there.
+- CLM-9126 approved for Academy 15-16: Yes. You don’t have to answer. You can also report the message, so the app can look at it.
+- CLM-9126 approved for Academy 15-16: Selling old clothes or buying a second-hand console is normal. Some marketplace apps are for over-18s, so check the age rule first. If an adult has to be the buyer or seller, the adult handles the account and the deal. If the rules don’t allow it, don’t use that app.
+- CLM-9126 approved for Academy 15-16: Some apps help buyers or sellers when the payment goes through the app. Each app has its own rules, and you can lose that help if you pay outside it. The rule: payment and chat stay in the app.
+- CLM-9126 approved for Academy 15-16: If you’ve already sent money and think it was a scam, whoever the account belongs to should call the bank now, using the number on their card. If you’ve already sent the item, tell the app now. Tell an adult you trust too. That can be a teacher or someone else outside your home.
+- CLM-9126 approved for Academy 15-16: Walk away, and don’t send any money
+- CLM-9126 approved for Academy 15-16: Yes. A very low price and “pay first by transfer” are both warning signs. You can report the listing in the app. If you’ve already sent money this way, whoever the account belongs to should call the bank now, using the number on their card. Tell an adult you trust too.
+- CLM-9126 approved for Academy 15-16: You can ask, but photos can be copied from elsewhere. They don’t prove the console is there. Look at how the seller wants to be paid.
+- CLM-9126 approved for Academy 15-16: Not quite. A deposit is still money sent outside the app, and it can be hard to get back. If you’ve already sent one, whoever the account belongs to should call the bank now, using the number on their card. Tell an adult you trust too.
+- CLM-9126 approved for Academy 15-16: Ask an adult you trust to go over it with you first
+- CLM-9126 approved for Academy 15-16: Yes. It’s always fine to ask. Tell them the order shows as paid and the chat is in the app. If you’re both happy, post the parcel the way the app tells you.
+- CLM-9126 approved for Academy 15-16: Yes. You checked the paid order yourself, and the buyer hasn’t asked you to leave the app. Follow the app’s steps for posting.
+- CLM-9126 approved for Academy 15-16: This sale didn’t start on an app, so the in-app rule doesn’t help. Your friend Sam is selling an old bike. An adult Sam trusts has set up the collection and is dealing with the buyer. The buyer holds up a screenshot. Sam messages to tell you what it says.
+- CLM-9126 approved for Academy 15-16: Say: keep the bike until you’ve checked your own bank account
+- CLM-9126 approved for Academy 15-16: Yes. A buyer’s picture doesn’t show that the money has arrived. Sam looks in private. If anything still seems wrong, they can stop the sale and ask the bank.
+- CLM-9126 approved for Academy 15-16: Not quite. A screenshot like this can be faked. Look for what Sam can see in their own account.
+- CLM-9126 approved for Academy 15-16: Yes. There’s no rush, and Sam can say no to the sale. The picture won’t settle it, so Sam can check their own bank account in private. If the buyer threatens anyone, call 999.
+- CLM-9126 approved for Academy 15-16: Not quite. After the bike has gone, it’s hard to get it back. Look at whether the money is in Sam’s account first. If something like this has already happened to you, tell an adult you trust now.
+- CLM-9126 approved for Academy 15-16: Why did the birthday buyer’s request fit the app’s normal steps, when the first buyer’s didn’t? Then finish this in your own words: “If someone wants to move the chat or the payment off the app, then I ...” Say it, point to it or think it.
+- CLM-9126 approved for Academy 15-16: What to do next
+- CLM-9126 approved for Academy 15-16: Recall: without scrolling up, think how you’d check that an app sale is paid, and why a buyer’s screenshot isn’t enough.
+- CLM-9126 approved for Academy 15-16: Come back in a week and see if you still remember both. Your practice answers aren’t saved.
+- CLM-9126 approved for Academy 15-16: Your mission: find out what help an app gives buyers and sellers. Find the steps under “Mission” on this page.
+- CLM-9126 approved for Academy 15-16: Know the app’s help
+- CLM-9126 approved for Academy 15-16: Choose an adult you trust to try this with. Pick a marketplace app and use its public help pages. You don’t need an account.
+- CLM-9126 approved for Academy 15-16: Find the age rule. If an adult has to be the buyer or seller, the adult handles the account and the deal. If the rules don’t allow it, don’t use that app.
+- CLM-9126 approved for Academy 15-16: Find what help buyers get, and what help sellers get.
+- CLM-9126 approved for Academy 15-16: Don’t move an app sale off the app. If a sale never started on an app, an adult you trust sets it up and deals with the buyer. The next step is only for that kind of sale.
+- CLM-9126 approved for Academy 15-16: Agree one if-then: “If anyone asks me to move a deal off the app, then I say no and tell an adult I trust.”
+- CLM-9126 approved for Academy 15-16: How could someone check that a payment has really arrived?
+- CLM-9126 approved for Academy 15-16: Adult: if your teen says a deal went wrong, say “thank you for telling me, it isn’t your fault.” If money or bank details have gone, whoever the account belongs to should call the bank now, using the number on their card. If they’ve sent the item, tell the app, and ask the delivery company if it can be stopped. Then report it: Report Fraud on 0300 123 2040 in England and Wales, or the police on 101 in Scotland and Northern Ireland. Stop if it turns into a lecture.
+- CLM-9127 approved for Academy 15-16: After this, you can say what comes first if someone posts an address, school or phone number without consent, and choose not to pass on anyone else’s.
+- CLM-9127 approved for Academy 15-16: If someone is coming to your home, is nearby or is threatening violence, call 999 first. In this made-up case, nobody is. You fell out with someone over a game. Tonight they posted your address and phone number on a page that half your year follows. People are starting to comment. What do you do first?
+- CLM-9127 approved for Academy 15-16: A good step, and you can do it without saving a copy. The app may take time, and you don’t have to handle this alone. Who could help you tonight?
+- CLM-9127 approved for Academy 15-16: It’s good to have friends on your side. More comments can bring more people to the post. Who could help you get it taken down?
+- CLM-9127 approved for Academy 15-16: Tell an adult you trust, then report the post
+- CLM-9127 approved for Academy 15-16: Yes. You can tell them what happened. You don’t have to show them. They can help you call the police on 101 and report the post in the app. You don’t need a copy to report it. If someone is coming, nearby or threatening violence, call 999 first.
+- CLM-9127 approved for Academy 15-16: If anyone is in immediate danger or someone is threatening violence, call 999 now. That comes before everything else here.
+- CLM-9127 approved for Academy 15-16: If not, tell an adult you trust, call the police on 101, and report the post in the app. Then you can block the account.
+- CLM-9127 approved for Academy 15-16: If you’re afraid of someone at home or school, tell a different adult you trust. Don’t tell the person you’re afraid of. You can also call Childline free, any time, on 0800 1111.
+- CLM-9127 approved for Academy 15-16: Another evening, another made-up post. This one shows your school and the time you walk home. Nobody is threatening violence. You’ve reported it, and the app says it will take a look. The adult you live with is at work until midnight. What now?
+- CLM-9127 approved for Academy 15-16: Reporting it was a good step. The post may still be up tomorrow, when you walk home. Which adult you trust could help you now?
+- CLM-9127 approved for Academy 15-16: Yes. They can help you call the police on 101, tell the school and plan tomorrow. If nobody answers, call Childline free on 0800 1111. If someone is threatening violence, call 999 first.
+- CLM-9127 approved for Academy 15-16: You don’t have to wait until midnight. You don’t have to tell someone at home either, if you’re afraid of them. Which other adult you trust could you call now? If nobody answers, call Childline free on 0800 1111.
+- CLM-9127 approved for Academy 15-16: It makes sense to want to protect yourself. But posting another school or time could put someone else at risk. Think about which adult you trust could help you now.
+- CLM-9127 approved for Academy 15-16: Yes. You’re on your friend’s side without doing the same thing to someone else. An address can also lead people to his family, who did nothing. Your friend can tell an adult they trust now, and you can go with them.
+- CLM-9127 approved for Academy 15-16: Say no, and step away
+- CLM-9127 approved for Academy 15-16: Yes. You can say no and leave it there. If you’re worried about what your friend might do, tell an adult you trust now. If you think someone is about to be hurt, call 999.
+- CLM-9127 approved for Academy 15-16: That helps. Ask her what else she wants. Who could back her up, so she isn’t dealing with it alone?
+- CLM-9127 approved for Academy 15-16: Offer to go with her to an adult she trusts, and help her report it and block the account
+- CLM-9127 approved for Academy 15-16: What comes first if someone is in danger? What comes next if nobody is? Then finish: “If someone posts my details, or asks me to post someone else’s, then I ...” Say it, point to it or think it.
+- CLM-9127 approved for Academy 15-16: Example: “If I’m in danger, then I call 999. If not, I tell an adult I trust, call 101 and report the post. If someone asks me to post another person’s details, then I say no.”
+- CLM-9127 approved for Academy 15-16: What to do next
+- CLM-9127 approved for Academy 15-16: Recall: without scrolling up, think of what comes first, what comes next, and one thing not to do.
+- CLM-9127 approved for Academy 15-16: Come back in a week and see if you still remember the steps. Your practice answers aren’t saved.
+- CLM-9127 approved for Academy 15-16: Your mission: make a plan for a made-up case. Find the steps under “Mission” on this page.
+- CLM-9127 approved for Academy 15-16: Choose an adult you trust to try this with. You don’t have to tell them who you’d go to for help.
+- CLM-9127 approved for Academy 15-16: Read this made-up case: someone posts Sam’s address, and Sam is afraid of someone at home.
+- CLM-9127 approved for Academy 15-16: Plan what Sam could do: call 999 if anyone is in danger. If not, tell a different adult Sam trusts, call 101, report the post and block the account.
+- CLM-9127 approved for Academy 15-16: In private, think of two adults you trust, in case one can’t answer. You can keep their names to yourself.
+- CLM-9127 approved for Academy 15-16: This part is up to you. Look at your own profile in private. If strangers can see your address, school or phone number, you can take it out. If someone who scares you might notice, get advice from an adult you trust first.
+- CLM-9127 approved for Academy 15-16: Agree one if-then: “If someone posts my details, then I call 999 if I’m in danger. If not, I tell an adult I trust, call 101 and report the post, and I don’t hit back.”
+- CLM-9127 approved for Academy 15-16: What would help someone choose an adult to tell? You can keep your own choice to yourself.
+- CLM-9128 approved for Academy 15-16: The page could ask you to sign in or install something. Read the address before you open it. If you’ve already typed in a password somewhere like this, open the real app now and change it.
+- CLM-9128 approved for Academy 15-16: Anyone can put up a poster or stick a new code over an old one. Read the address first. If you’ve already typed in a password somewhere like this, open the real app now and change it.
+- CLM-9128 approved for Academy 15-16: Leave it closed: win-fest-tickets.example isn’t the festival’s own site
+- CLM-9128 approved for Academy 15-16: Yes. You read the address first, and you never have to open a code. If the prize is real, the festival’s own site should say so. If you’ve already typed in a password somewhere like this, open the real app now and change it.
+- CLM-9128 approved for Academy 15-16: A QR code can hold a web address or other text, so you can’t tell where it goes by looking. Some phone cameras show the web address before you open it. If yours doesn’t, leave the code alone.
+- CLM-9128 approved for Academy 15-16: The rule: read it first. You never have to open it.
+- CLM-9128 approved for Academy 15-16: A match doesn’t prove who put the code there. If a code asks you to pay or sign in, use the official app or ask someone who works there.
+- CLM-9128 approved for Academy 15-16: If you’ve already paid or typed in bank details, call your bank now, on the number on your card. Tell an adult you trust too. That can be a teacher or someone else outside your home.
+- CLM-9128 approved for Academy 15-16: Show the staff the address, and use it if they say yes, that’s ours
+- CLM-9128 approved for Academy 15-16: Yes. You asked about the exact address, not just whether they use codes. If they’re not sure, leave the sticker and order at the counter.
+- CLM-9128 approved for Academy 15-16: The name isn’t enough, because a sticker can be stuck over the real one. Ask the staff to check the address, or order at the counter. If you’ve already paid through a code that worries you, call your bank now, on the number on your card.
+- CLM-9128 approved for Academy 15-16: Yes. That’s always fine, and you still get your lunch.
+- CLM-9128 approved for Academy 15-16: A neat copy can look flat too, so it doesn’t settle it. Ask the staff to check the address, or order at the counter. If you’ve already paid through a code that worries you, call your bank now, on the number on your card.
+- CLM-9128 approved for Academy 15-16: Later, you open an email on a laptop. It says it’s from your bank (made up), and it has a code and the words “Scan to confirm your account”. Your phone camera shows bank-confirm.example/login, and hasn’t opened it. What do you do?
+- CLM-9128 approved for Academy 15-16: Open it on your phone, because it’s a different device from your laptop
+- CLM-9128 approved for Academy 15-16: A different device doesn’t change who owns the address. Don’t sign in through a code or link in a message. If you’ve already signed in, call your bank now, on the number on your card.
+- CLM-9128 approved for Academy 15-16: Yes. Your own app or the number on your card is a route the message didn’t pick for you. If you’ve already typed in bank details, call that number now, and tell an adult you trust.
+- CLM-9128 approved for Academy 15-16: Asking for help is a good idea, but don’t forward the email or its code. Tell an adult you trust what it says instead. Open your bank’s own app yourself to check.
+- CLM-9128 approved for Academy 15-16: What do you check before you open a QR code? Then finish: “If a QR code asks me to pay or sign in, then I ...” Say it, point to it or think it.
+- CLM-9128 approved for Academy 15-16: Example: “If a QR code asks me to pay or sign in, then I leave it and use the official app, or ask someone who works there.”
+- CLM-9128 approved for Academy 15-16: What to do next
+- CLM-9128 approved for Academy 15-16: Recall: without scrolling up, think of two things to check before you open a QR code.
+- CLM-9128 approved for Academy 15-16: Come back next week and see if you still remember them. Your practice answers aren’t saved.
+- CLM-9128 approved for Academy 15-16: Your mission: read two made-up codes. Find the steps under “Mission” on this page.
+- CLM-9128 approved for Academy 15-16: Choose an adult you trust to try this with. You don’t need to go out or scan anything.
+- CLM-9128 approved for Academy 15-16: Read these two made-up previews. A library poster shows townlibrary.example/events. A car park sign shows quick-pay-now.example/park.
+- CLM-9128 approved for Academy 15-16: For each one, choose what you’d check, and what you’d use instead of the code.
+- CLM-9128 approved for Academy 15-16: If you see a real code this week, you don’t need to scan it or open it.
+- CLM-9128 approved for Academy 15-16: Agree one if-then: “If a QR code asks me to pay or sign in, then I leave it and use the official app, or ask someone who works there.”
+- CLM-9129 approved for Academy 15-16: Take the photo out, then tell her and say sorry
+- CLM-9129 approved for Academy 15-16: That can make Priya feel her wish doesn’t count. She’s in the photo, so she decides. Take it out first, then say sorry in a sentence.
+- CLM-9129 approved for Academy 15-16: The rule: reduce who can see it first, then tell the person what you did. If there’s something you can’t undo, say that too.
+- CLM-9129 approved for Academy 15-16: Check who can still open the album, including anyone who has the link. Each app has its own controls. Turning off sharing doesn’t delete copies that people have already saved.
+- CLM-9129 approved for Academy 15-16: Tell Priya, and ask an adult you trust to help with the two people
+- CLM-9129 approved for Academy 15-16: Yes. Priya knows what happened, so she can choose what she wants next. You don’t have to contact the two people yourself.
+- CLM-9129 approved for Academy 15-16: Tell Priya, and ask the two to delete it if you know them
+- CLM-9129 approved for Academy 15-16: Yes. You can ask, but you can’t make them. If you don’t know them, or they worry you, don’t contact them. Ask an adult you trust for help.
+- CLM-9129 approved for Academy 15-16: That keeps it going, and puts someone else’s photo out there. Tell an adult you trust what happened, and report the post in the app.
+- CLM-9129 approved for Academy 15-16: Tell an adult you trust, and report it in the app
+- CLM-9129 approved for Academy 15-16: Yes. You can tell them what happened. You don’t have to show them the photo. You can also report a post without asking the person first.
+- CLM-9129 approved for Academy 15-16: It’s kind that they’d help. A pile of comments can bring more people to the photo. Who could help you report it instead?
+- CLM-9129 approved for Academy 15-16: Someone may already have read it. Delete it if your app lets you, then tell your friend before she hears from someone else.
+- CLM-9129 approved for Academy 15-16: Finish this in your own words: “If I share something and then wish I hadn’t, then I ...” Say it, point to it or think it.
+- CLM-9129 approved for Academy 15-16: Example: “If someone threatens me about it, then I stop replying, don’t pay, and tell an adult I trust.”
+- CLM-9129 approved for Academy 15-16: What to do next
+- CLM-9129 approved for Academy 15-16: Recall: without scrolling up, think of the three parts of a repair.
+- CLM-9129 approved for Academy 15-16: Come back in a month and see if you still remember them. Your practice answers aren’t saved.
+- CLM-9129 approved for Academy 15-16: Your mission: plan how you’d put a made-up mistake right. Find the steps under “Mission” on this page.
+- CLM-9129 approved for Academy 15-16: Choose an adult you trust to try this with.
+- CLM-9129 approved for Academy 15-16: Read this made-up mistake: you put a photo of Jo in a shared album. Jo is in it and doesn’t want it there. Two people have already saved it.
+- CLM-9129 approved for Academy 15-16: Plan the three parts: reduce who can see it, tell Jo, say what you can’t undo.
+- CLM-9129 approved for Academy 15-16: Look at one app’s public help page. Find how to delete a post, and how to change who can see it. You don’t need to open an account, post anything or delete anything.
+- CLM-9129 approved for Academy 15-16: Agree one if-then: “If I share something and wish I hadn’t, then I take it down first, tell the person, and say what I can’t undo.”
+- CLM-9129 approved for Academy 15-16: What might make someone wish they hadn’t sent a message?
+- CLM-9129 approved for Academy 15-16: Adult: if your teen got one wrong, say “that one is tempting, what would you do first?” Don’t ask whose fault the mistake was. Keep it light. If they tell you about something real, stop the practice and thank them for telling you. Don’t ask to see any pictures. Use the help at the top of this page.

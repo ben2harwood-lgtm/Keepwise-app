@@ -32,9 +32,9 @@
         ],
         "limits": [
           "Adult-led fictional practice.",
-          "Aim: after this, you can reduce an invented planning prompt to useful generic constraints or choose offline planning.",
-          "Adult or facilitator note: if a choice goes wrong, say 'Many people pick that first. What would you look at next?' Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.",
-          "Talk questions: Which details did the prompt really need? Who could you ask if you were not sure a detail was private? Say your plan aloud to someone."
+          "Aim: after this, you can ask a chatbot for ideas without giving away private details, or plan on paper.",
+          "Adult or facilitator note: if a choice goes wrong, say ‘It’s fine to change your mind. What would you look at next?’ Keep it light and short, and read aloud if that is easier. Stop if it feels like a real situation or someone is upset.",
+          "Talk questions: Which details did the prompt really need? How could the person in the story check without sharing the private detail? You can say your plan, point to it or just think it."
         ]
       }
     ],
@@ -102,7 +102,7 @@
   "nodes": [
     {
       "id": "prompt",
-      "prompt": "Recall first: name one detail you would leave out of a message to a chatbot. The made-up draft says ‘Suggest a rainy-day activity for two people, in 20 minutes, using paper and pencils.’ It also contains placeholders for a full address, a health detail and an account passcode. Choose what to do.",
+      "prompt": "Recall first: what kind of detail would you leave out of a message to a chatbot? The made-up draft says ‘Suggest a rainy-day activity for two people, in 20 minutes, using paper and pencils.’ It also has spaces for a full address, a health detail and an account passcode. Choose what to do.",
       "choices": [
         {
           "id": "minimise",
@@ -115,7 +115,7 @@
         {
           "id": "send",
           "text": "Send the whole draft",
-          "feedback": "The goal and materials are already clear. The address, health detail and passcode add exposure without helping with this task. Nothing was sent in the exercise.",
+          "feedback": "The chatbot already has what it needs. The address, health detail and passcode don’t help with this task. Nothing was sent here. If you have shared a real passcode, change it now, and anywhere else you used it. If bank details may be at risk, call your bank first.",
           "nextNodeId": "edit",
           "rationale": "The extra details are unnecessary for the stated purpose.",
           "kind": "repair"
@@ -164,7 +164,7 @@
         {
           "id": "details",
           "text": "Use the generic version but add an account passcode",
-          "feedback": "A passcode has no role in planning an activity. Leave the draft unsent and use the generic version or paper route.",
+          "feedback": "A passcode has no part in planning an activity. Leave it out, or plan on paper. If you have shared a real passcode, change it now, and anywhere else you used it. If bank details may be at risk, call your bank first.",
           "nextNodeId": "pause",
           "rationale": "A secret adds exposure even when other details are removed.",
           "kind": "repair"
@@ -179,7 +179,7 @@
       "prompt": "The useful details remain",
       "choices": [],
       "outcome": "completed",
-      "feedback": "Keep the purpose, time and materials. Leave personal details and secrets out of the example. Your plan: If I write a prompt for an AI tool, then I read it through first and take out private details before I send it. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "Keep the purpose, time and materials. Leave personal details and secrets out of the example. Your plan: If I write to a chatbot, I decide what it needs before I type. I leave out private details, passwords and codes from the start. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
       "assetIds": []
     },
     {
@@ -187,15 +187,15 @@
       "prompt": "An offline plan",
       "choices": [],
       "outcome": "completed",
-      "feedback": "Name an activity and check it fits the time and materials. You have a complete paper route. Your plan: If I write a prompt for an AI tool, then I read it through first and take out private details before I send it. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "Name an activity and check it fits the time and materials. You have a complete paper route. Your plan: If I write to a chatbot, I decide what it needs before I type. I leave out private details, passwords and codes from the start. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
       "assetIds": []
     },
     {
       "id": "pause",
-      "prompt": "Pause the prompt",
+      "prompt": "Start again without the private details",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "Leave a draft unsent while anything unnecessary or private is still in it. Your plan: If I write a prompt for an AI tool, then I read it through first and take out private details before I send it. Tell one person your plan this week, and try it again on a new example next time.",
+      "feedback": "Nothing was sent in this story. Keep the time, the number of people and the materials. If you have shared a real passcode, change it now, and anywhere else you used it. If bank details may be at risk, call your bank first. Your plan: If I write to a chatbot, I decide what it needs before I type. I leave out private details, passwords and codes from the start. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
       "assetIds": []
     }
   ],
@@ -206,5 +206,5 @@
   ],
   "maxDepth": 2,
   "replay": "allowed",
-  "notice": "Fictional practice. Read at your own pace, pause or stop whenever you wish."
+  "notice": "This is a made-up message. Don’t say or type any real private details. Already shared a real password or passcode? Stop here. If bank details may be at risk, call your bank first, using the number on your card. Then change the password or passcode you shared, everywhere you used it. Use the account’s own website or app, or your device’s settings for a screen lock."
 }

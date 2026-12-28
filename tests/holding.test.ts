@@ -107,9 +107,18 @@ describe("the quiet opening", () => {
       expect(await kind(await visit(path, {}, "POST"))).toBe("site");
     }
   });
-  it("never replaces the preview site", async () => {
+  it("never replaces the preview site, and never lets a preview open the real address", async () => {
     vi.stubEnv("KEEPWISE_RELEASE", ""); vi.stubEnv("KEEPWISE_PREVIEW", "1");
-    expect(await kind(await visit("/"))).toBe("site");
+    vi.stubEnv("APP_URL", "https://keepwise-preview.example.workers.dev");
+    expect(await kind(await visit("/", { host: "keepwise-preview.example.workers.dev" }))).toBe("site");
+    expect(await kind(await visit("/", { host: "keepwise.uk" }))).toBe("holding");
+  });
+  it("stays closed at every address of the Worker that is set up for keepwise.uk", async () => {
+    vi.stubEnv("APP_URL", "https://keepwise.uk"); vi.stubEnv("KEEPWISE_READY", "");
+    for (const value of ["", "of", "off"]) {
+      vi.stubEnv("KEEPWISE_HOLDING", value);
+      for (const host of ["app.keepwise.uk", "keepwise.co.uk", "keepwise.example.workers.dev"]) expect(holdingOn(host), `${value} ${host}`).toBe(true);
+    }
   });
   it("offers sign-in only where the release has it", () => {
     expect(holdingHtml()).toContain('href="/sign-in"');

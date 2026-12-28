@@ -127,6 +127,7 @@ describe("local household coordination", () => {
     expect(markup).toContain("Decision history");
     expect(markup).toContain("Family checking card");
     expect(markup).toContain("Print selected sheet");
+    expect(markup).toContain("included in the household backup file when you download it from Household");
     expect(markup).not.toMatch(/type="text"|<textarea|method="post"/);
   });
 });

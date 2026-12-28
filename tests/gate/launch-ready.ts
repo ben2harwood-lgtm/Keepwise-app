@@ -3,11 +3,17 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { icoRegistration } from "../../components/TrustNotes";
 import { capabilityVisible } from "../../features/_shell/catalogue";
+import { manifest as aiApps } from "../../features/ai-apps-compared/manifest";
+import { manifest as cleanUp } from "../../features/clean-up-whats-public/manifest";
+import { manifest as monitoringApps } from "../../features/monitoring-apps/manifest";
 import { manifest as somethingHappened } from "../../features/something-happened/manifest";
 import { SUBSCRIPTION_BILLING_READY } from "../../lib/account-release.mjs";
+import { ACTIVITY_KEYS } from "../../lib/academy/progress";
+import { screenApproved } from "../../lib/changes/published";
 import { KEEP_ANSWERS } from "../../lib/first-phone/keep-switch";
 import { dashboardApprovals } from "../../lib/household/approval.mjs";
 import { PLAN_REMINDERS } from "../../lib/household/reminders-switch";
+import { COURSE_SESSIONS } from "../../lib/course/sessions";
 import { FRESHNESS_OPEN, GUIDE_CHECK_DATES_OPEN } from "../../lib/launch";
 import { legal, noticesReady } from "../../lib/legal";
 import { GROUPS_AFTER_LAUNCH, launchHolds } from "../../lib/opening-holds";
@@ -17,14 +23,29 @@ import { claimSignedOff } from "../../lib/trust/claims";
 describe("the one full launch", () => {
   it("has every correction and every new piece of urgent help switched on", () => expect(launchHolds()).toEqual([]));
 
-  it("has every launch feature switched on", () => {
+  it("has every launch feature switched on", async () => {
     const open = dashboardApprovals().split(",");
     const groups = [...readFileSync("lib/household/approval.mjs", "utf8").split("export function dashboardApprovals")[0].matchAll(/"([a-z][\w-]*)": \[\[/g)].map(([, name]) => name);
     expect(groups.length).toBeGreaterThan(30);
     const waiting = groups.filter(group => !open.includes(group) && !(GROUPS_AFTER_LAUNCH as readonly string[]).includes(group)).map(group => `dashboard: ${group}`);
-    const switches = { "Something's happened": capabilityVisible(somethingHappened, false), "Keep my answers on this device": KEEP_ANSWERS, "guide check dates": GUIDE_CHECK_DATES_OPEN,
+    const switches = { "family updates": screenApproved(), "offline pages in the apps (KEEPWISE_APP_OFFLINE=1)": process.env.KEEPWISE_APP_OFFLINE === "1",
+      "Keep my answers on this device": KEEP_ANSWERS, "guide check dates": GUIDE_CHECK_DATES_OPEN,
       "the page of guide check dates": FRESHNESS_OPEN, "plan reminders": PLAN_REMINDERS, "buying (Ben's paid release decision)": SUBSCRIPTION_BILLING_READY,
-      "the family course": !!servedPath("/course"), "the academy": !!servedPath("/library/academy") };
+      "the family course": !!servedPath("/course"), "all of the course's practice tools (NEXT_PUBLIC_COURSE_FULL=1)": process.env.NEXT_PUBLIC_COURSE_FULL === "1",
+      "the academy": !!servedPath("/library/academy") };
+    // On in its own file, and on the list of pages this release serves.
+    for (const feature of [somethingHappened, aiApps, monitoringApps, cleanUp]) {
+      if (!capabilityVisible(feature, false)) waiting.push(feature.title);
+      if (!servedPath(`/library/x/${feature.slug}`)) waiting.push(`${feature.title}: its page isn't on the launch list (lib/launch.ts)`);
+    }
+    // A course session answers "not found" until its page shows the draft, even once its address is served.
+    for (const { id } of COURSE_SESSIONS) {
+      const page = await import(id === "the-voice-and-the-ask" ? "../../app/course/the-voice-and-the-ask/page" : "../../app/course/[session]/page");
+      const shown = await Promise.resolve().then(() => page.default({ params: Promise.resolve({ session: id }) })).then(() => true, () => false);
+      if (!shown || !servedPath(`/course/${id}`)) waiting.push(`course session: ${id}`);
+    }
+    const closed = ACTIVITY_KEYS.filter(key => !servedPath(`/library/academy/${key}`));
+    if (closed.length) waiting.push(`academy lessons: ${closed.length} of ${ACTIVITY_KEYS.length} closed`);
     expect([...waiting, ...Object.entries(switches).filter(([, on]) => !on).map(([name]) => name)]).toEqual([]);
   });
 

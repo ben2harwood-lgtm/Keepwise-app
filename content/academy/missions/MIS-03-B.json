@@ -13,7 +13,7 @@
     ],
     "behaviours": [
       "Compare a fictional caption with dated evidence and keep unknowns visible.",
-      "Tell a named person an if-then plan at a set time."
+      "Make an if-then plan for yourself. Sharing it is optional."
     ],
     "prerequisites": [],
     "expectedTime": null,
@@ -28,7 +28,7 @@
         ],
         "limits": [
           "Adult-led fictional practice.",
-          "Adult or facilitator note: if someone gets stuck, say 'Many people find this step hard. What would you look at next?' Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.",
+          "Adult or facilitator note: say ‘We can pause, or skip this bit. What would you look at next?’ Use paper, or just talk it through. If someone is upset or this has really happened to them, stop and help them first.",
           "Talk questions: What did the dates tell you about the clip? What is one thing you will check before the next share?"
         ]
       }
@@ -110,21 +110,21 @@
     },
     {
       "id": "evidence",
-      "instruction": "Compare the supplied fictional records. The local bulletin uploaded the same frames on 12 June and credited the venue. The venue’s 10 June log describes the filmed room-move rehearsal. Its notice dated 18 June covers weekday opening times but says nothing about the date in the claim.",
+      "instruction": "Compare the made-up records. The local bulletin put up the same clip on 12 June and credited the venue. The venue’s log, dated 10 June, describes a room-move rehearsal that matches the clip. Its notice, dated 18 June, gives weekday opening times but says nothing about 19 June.",
       "alternative": "Have another adult read the dates and what each source covers."
     },
     {
       "id": "conclusion",
-      "instruction": "Use three lines on paper. Caption, Evidence, Conclusion. Decide before comparing. The clip was already published on 12 June and the log ties it to the 10 June rehearsal. The 19 June closure remains unknown from these records. Name a current venue notice as your next check.",
-      "alternative": "Say the same three lines aloud, with ‘unknown’ for current status if you lack coverage."
+      "instruction": "Use three headings: Caption, Evidence, Conclusion. Compare the records first, then decide. Now check your answer. The clip was already online on 12 June, so it wasn’t filmed on 19 June. The log points to the 10 June rehearsal, but doesn’t prove the exact day. These records don’t tell you whether the hall closed on 19 June. A current notice from the venue is the next thing to look for.",
+      "alternative": "Say the same three parts aloud or in your head. Use ‘unknown’ where the records don’t tell you."
     },
     {
       "id": "if-then-plan",
-      "instruction": "Make a real plan. Pick one person: a friend or family member who shares videos with you. Say their name aloud; do not write it down. Pick one time: the next time they share a clip. Tell them your plan: “If a clip says something happened today, then I look for its date and a current notice before I share it.” Then ask them to say it back to you.",
-      "alternative": "Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked."
+      "instruction": "Make a plan for yourself: “If a clip says something happened today, then I look for its date and a current notice before I share it.” Say it, write it or keep it in your head. You don’t have to tell anyone.",
+      "alternative": "You can share your plan or keep it to yourself. Both count as finished."
     }
   ],
-  "expectedOutput": "A paper or spoken evidence worksheet separating the supported filming context from the unresolved closure claim. One if-then plan told to a named person at a set time.",
+  "expectedOutput": "Three lines: what the caption says, what the records show and what you still don’t know. A plan for yourself. Sharing it is up to you.",
   "safeStop": "Leave gaps visible when there is no dated source for a claim. Stop before forwarding the original example or drawing conclusions about a real post.",
   "evidence": "read-reflect",
   "checkId": null,

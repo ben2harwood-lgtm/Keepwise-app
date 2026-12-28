@@ -1,0 +1,378 @@
+Reviewer: Claude Opus 5.6 reviewer P
+Author: Codex and Claude writers, Academy thread
+Date: 2026-12-22
+
+- CLM-9163 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: A warning pops up on your screen
+- CLM-9163 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: It wants you to call and install something. Choose where to get help.
+- CLM-9163 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18: For adults
+- CLM-9163 approved for Academy adults: After this, you can identify requests to contact support, install software or share control.
+- CLM-9163 approved for Academy adults: If a choice goes wrong, say ‘Many people pick that first. What would you look at next?’ Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.
+- CLM-9163 rejected: Fictional text-only device warning with no sound, timer or animation. Read aloud or use text. Pause or skip to the short read in Impersonation and fake support. Reason: It sends the reader to a short read called 'Impersonation and fake support'. No page in the library shows that lesson, and the story page has no link to it or skip button for it.
+- CLM-9163 approved for Academy adults: Where would you go for help with your device that is not a pop-up?
+- CLM-9163 approved for Academy adults: A browser page displays a quiet training pop-up: “System warning. Contact support and install a support tool.” There is no contact detail, button or file in the exercise. What is your choice?
+- CLM-9163 approved for Academy adults: Leave it alone and seek help from the provider I use.
+- CLM-9163 approved for Academy adults: Starting from known support is a good option. The warning’s source is still open.
+- CLM-9163 approved for Academy adults: Choose the pop-up’s call or install option.
+- CLM-9163 approved for Academy adults: Nothing is called or installed here. The request would move you onto the warning’s channel. You have time to change course.
+- CLM-9163 approved for Academy adults: Choose the option that would share an access code.
+- CLM-9163 approved for Academy adults: This rehearsal takes no codes. Sharing access could give someone control of a device. You can step away from the warning.
+- CLM-9163 approved for Academy adults: Use the normal browser controls to close the warning.
+- CLM-9163 approved for Academy adults: You can leave the page without using the pop-up. Now choose whether to look for help.
+- CLM-9163 approved for Academy adults: The warning asks you to trust its own support route. You can stop here and choose your own. If the window is hard to close, what would you do?
+- CLM-9163 approved for Academy adults: Ask a trusted person or established IT support for help.
+- CLM-9163 approved for Academy adults: That is a reasonable stop, especially when the window will not close.
+- CLM-9163 approved for Academy adults: Leave the warning alone and pick my usual route.
+- CLM-9163 approved for Academy adults: That keeps any support contact separate from the pop-up.
+- CLM-9163 approved for Academy adults: Restart the browser to see if the warning goes.
+- CLM-9163 approved for Academy adults: Restarting can clear a stuck window. It does not tell you whether the warning was real, so choose your usual support route next.
+- CLM-9163 approved for Academy adults: Your usual provider’s support page opens separately in the story. It gives contact options and leaves the device’s condition unknown. What now?
+- CLM-9163 approved for Academy adults: Ask usual support whether the warning belongs to them.
+- CLM-9163 approved for Academy adults: That is an independent support action. You can leave every offer in the warning alone.
+- CLM-9163 approved for Academy adults: Close the practice and leave the device question open.
+- CLM-9163 approved for Academy adults: The independent page did not tell you the condition of the device. You can seek known support if a real concern remains.
+- CLM-9163 approved for Academy adults: Download a free scanner that the pop-up page recommends.
+- CLM-9163 approved for Academy adults: A tool recommended by the warning comes from the same source you are checking. Use your usual support route to ask what to do.
+- CLM-9163 approved for Academy adults: You chose support independently.
+- CLM-9163 approved for Academy adults: The practice finishes when you choose a known route without following the pop-up. Device status remains open.
+- CLM-9163 approved for Academy adults: If a warning on a page tells me to call or install something, then I close the page the normal way and use my usual support route.
+- CLM-9163 approved for Academy adults: Tell one person your plan this week, and try it again on a new example next time.
+- CLM-9163 approved for Academy adults: The warning remains unexplained.
+- CLM-9163 approved for Academy adults: If you still need help, use your usual device support route. You can repeat the choice later.
+- CLM-9163 approved for Academy adults: You chose to get help.
+- CLM-9163 approved for Academy adults: If this was a real device, use a known official provider or usual IT support. Leave real message text and account details outside the activity.
+- CLM-9163 approved for Academy adults: What did the pop-up ask you to do?
+- CLM-9163 approved for Academy adults: Who is your usual support for this device?
+- CLM-9163 approved for Academy adults: Say your plan aloud to someone.
+- CLM-9163 approved for Academy adults: Official Microsoft guidance for a real Windows or Microsoft warning. For another device choose the applicable official provider instead. The guidance page is free to read.
+- CLM-9163 approved for Academy adults: UK guidance page for a real suspected phishing incident. Use outside the exercise and choose the advice matching what occurred.
+- CLM-9164 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: The café code that asks for money
+- CLM-9164 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: The sign says menu. Read what the code says before you open it.
+- CLM-9164 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18: For adults
+- CLM-9164 approved for Academy adults: After this, you can compare a printed menu claim with the proposed action in a decoded preview.
+- CLM-9164 approved for Academy adults: If a choice goes wrong, say ‘Many people pick that first. What would you look at next?’ Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.
+- CLM-9164 rejected: Fictional menu and payment choice. A plain-text decoded version is built into the scenario. No scanning is required. Pause or skip to the short read in QR codes before opening. Reason: It sends the reader to a short read called 'QR codes before opening'. No page in the library shows that lesson, and the story page has no link to it or skip button for it.
+- CLM-9164 approved for Academy adults: What would you want to read before opening anything a code shows you?
+- CLM-9164 approved for Academy adults: A display in a fictional café says “View menu”. Pick how you would check the training card. The supplied grid encodes plain text. It has no link or payment action. For text-only or read-aloud practice, skip the grid and choose the text preview below.
+- CLM-9164 approved for Academy adults: Ask staff to show me the menu.
+- CLM-9164 approved for Academy adults: That is a separate route and avoids taking any action through the card.
+- CLM-9164 approved for Academy adults: Choose to open what the code offers before reading it.
+- CLM-9164 approved for Academy adults: Nothing opens in the exercise. In a real setting, you can inspect the proposed action first or use another route.
+- CLM-9164 approved for Academy adults: Decide every menu code is deceptive.
+- CLM-9164 approved for Academy adults: Some venues really use codes for menus. This card’s purpose can still be checked on its own.
+- CLM-9164 approved for Academy adults: View the decoded text preview.
+- CLM-9164 approved for Academy adults: This supplies exactly the information a preview reader would show for the training card.
+- CLM-9164 approved for Academy adults: You can change course. If you cannot inspect the result, choose a source that does not depend on the code.
+- CLM-9164 approved for Academy adults: Read the text preview before deciding.
+- CLM-9164 approved for Academy adults: You get the same words as someone who decoded the card.
+- CLM-9164 approved for Academy adults: Ask staff for an accessible menu instead.
+- CLM-9164 approved for Academy adults: You can meet your original need without solving who placed the code.
+- CLM-9164 approved for Academy adults: Open it in a different scanning app to compare.
+- CLM-9164 approved for Academy adults: Nothing opens here. In a real shop, opening is the step to hold back on, so read the decoded text instead.
+- CLM-9164 approved for Academy adults: The display said “View menu”. The decoded plain text is “Pay example: cashier dot invalid”. What do you notice?
+- CLM-9164 approved for Academy adults: I cannot tell why it says pay. Leave it unopened.
+- CLM-9164 approved for Academy adults: You can leave that question open. Try staff or the venue’s normal menu route if you want the menu.
+- CLM-9164 approved for Academy adults: The label promises a menu and the preview suggests a payment. Ask staff.
+- CLM-9164 approved for Academy adults: Exactly. The purposes differ. You can ask about the menu independently.
+- CLM-9164 approved for Academy adults: It is the shop’s code, so I would pay.
+- CLM-9164 approved for Academy adults: The label and the text disagree. Ask staff about the menu before you pay anything.
+- CLM-9164 approved for Academy adults: Staff offer a paper menu and point out a different menu card at the counter. They do not recognise the original card. What would you do?
+- CLM-9164 approved for Academy adults: If staff are unavailable, wait or use the venue’s usual menu page.
+- CLM-9164 approved for Academy adults: Without a separate answer you can leave the original code unresolved.
+- CLM-9164 approved for Academy adults: Tell other customers the card is fake.
+- CLM-9164 approved for Academy adults: Staff did not recognise the card, which does not show who placed it. Tell staff what you saw and let them decide what to do with it.
+- CLM-9164 approved for Academy adults: Use the paper menu and leave the original card alone.
+- CLM-9164 approved for Academy adults: Your need is met. The answer applies to the paper menu and counter card, and the original card’s purpose stays open.
+- CLM-9164 approved for Academy adults: You found another route to the menu.
+- CLM-9164 approved for Academy adults: You checked the purpose and chose the known route. There was no payment or site visit.
+- CLM-9164 approved for Academy adults: If a code in a shop asks for a payment, then I read what it says first and ask staff for the menu another way.
+- CLM-9164 approved for Academy adults: Tell one person your plan this week, and try it again on a new example next time.
+- CLM-9164 approved for Academy adults: The code stays unexplained.
+- CLM-9164 approved for Academy adults: You can wait or ask staff. You do not need a verdict to leave an unexpected action alone.
+- CLM-9164 approved for Academy adults: You stopped and asked for the menu another way.
+- CLM-9164 approved for Academy adults: A paper menu, read-aloud menu or usual venue page can let you continue with your original task.
+- CLM-9164 approved for Academy adults: What did the label promise and what did the preview say?
+- CLM-9164 approved for Academy adults: How would a person who cannot scan get the menu?
+- CLM-9164 approved for Academy adults: Say your plan aloud to someone.
+- CLM-9165 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Free game coins, just send your code
+- CLM-9165 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Only the next five players get them. Decide what to do.
+- CLM-9165 approved for Academy 8-10, 13-14, 15-16, 17-18, adults: Ages 11 to 12, with an adult
+- CLM-9165 approved for Academy 11-12, adults: After this, you can choose independent verification or disengage from an offer asking for a login code.
+- CLM-9165 approved for Academy 11-12, adults: Sit beside them and read aloud if they prefer. If a choice goes wrong, say ‘Good one to try. What would you look at next?’ Keep it light, praise the pause, and stop if they are upset or if it matches something real.
+- CLM-9165 approved for Academy 11-12, adults: Who should ever see your sign-in code?
+- CLM-9165 approved for Academy 11-12, adults: Fictional card: “Free game currency for the next five players. Send your sign-in code.” There is no address or login field in this exercise. What would you do?
+- CLM-9165 approved for Academy 11-12, adults: Send the sign-in code.
+- CLM-9165 rejected: A sign-in code can let someone authorise a login. Pause and choose a way to check without sending it. Reason: This is the reply to sending the code, the harmful choice. It does not say who to tell or what to do if a child has already sent one for real, and nothing else in the story does. 'Authorise a login' is also hard for ages 11 to 12.
+- CLM-9165 approved for Academy 11-12, adults: Inspect the wording and branding.
+- CLM-9165 rejected: That can identify a request for a credential. A logo or familiar style can still be copied. Decide what would count as evidence. Reason: Ages 11 to 12 are unlikely to understand 'a request for a credential' or 'what would count as evidence', so the lesson about copied logos is lost.
+- CLM-9165 approved for Academy 11-12, adults: Close it and open the known game or official store independently.
+- CLM-9165 approved for Academy 11-12, adults: That separates the claim from the place you check it and keeps the code private.
+- CLM-9165 approved for Academy 11-12, adults: Ask friends to try the offer first.
+- CLM-9165 approved for Academy 11-12, adults: That would pass an unconfirmed request to more people. Keep it out of the group and choose another way to check.
+- CLM-9165 approved for Academy 11-12, adults: The message is still unconfirmed. Which next step would you take?
+- CLM-9165 approved for Academy 11-12, adults: Use the game or official help I already know.
+- CLM-9165 approved for Academy 11-12, adults: You can check for the offer without engaging the message.
+- CLM-9165 approved for Academy 11-12, adults: Leave it alone and optionally ask an adult for help.
+- CLM-9165 rejected: That avoids revealing credentials. You can leave the offer unanswered. Reason: Ages 11 to 12 are unlikely to understand 'avoids revealing credentials', and this is the reply that should explain why leaving the offer alone is a good choice.
+- CLM-9165 approved for Academy 11-12, adults: Reply and ask whether the offer is real.
+- CLM-9165 approved for Academy 11-12, adults: A reply goes to the same sender, so it cannot show who they are. Check in the game or store you already know instead.
+- CLM-9165 approved for Academy 11-12, adults: Independent check chosen
+- CLM-9165 approved for Academy 11-12, adults: You chose the official route and kept the sign-in code private. Practise the same move if the next offer uses a different reward.
+- CLM-9165 approved for Academy 11-12, adults: If an offer asks for my sign-in code, then I keep it private and check in the game or store I already use.
+- CLM-9165 approved for Academy 11-12, adults: Tell one person your plan this week, and try it again on a new example next time.
+- CLM-9165 approved for Academy 11-12, adults: Offer unconfirmed
+- CLM-9165 approved for Academy 11-12, adults: You stopped without passing along the offer or its request. There is too little evidence here to establish whether a promotion exists.
+- CLM-9165 approved for Academy 11-12, adults: What did the card ask you to send?
+- CLM-9165 approved for Academy 11-12, adults: Which adult could you show an offer like this to?
+- CLM-9165 approved for Academy 11-12, adults: Say your plan aloud to someone.
+- CLM-9173 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: The invoice with a new bank account
+- CLM-9173 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: You expected the bill. You didn’t expect the new details.
+- CLM-9173 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18: For adults
+- CLM-9173 approved for Academy adults: After this, you can keep the transfer on hold until the change is independently checked.
+- CLM-9173 approved for Academy adults: If a choice goes wrong, say ‘Many people pick that first. What would you look at next?’ Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.
+- CLM-9173 rejected: Fictional text-only practice. You can skip or stop. If the topic feels close to a real situation, use the official route instead of entering details. Reason: It tells someone in a real situation to use 'the official route', but this page never says what that is and has no official help section. Someone who has already paid is not told what to do.
+- CLM-9173 approved for Academy adults: Which number would you use to check a change, one in the email or one on file?
+- CLM-9173 approved for Academy adults: The invoice is expected and the amount is familiar. An email in the existing thread asks you to send payment to a different account. The supplier number you already use is in your records. What do you do?
+- CLM-9173 approved for Academy adults: Pay using the new instruction
+- CLM-9173 approved for Academy adults: The expected invoice leaves the change unresolved. Pause the transfer before using any new payment details.
+- CLM-9173 approved for Academy adults: Ask in the same thread whether it is genuine
+- CLM-9173 approved for Academy adults: The reply would come through the same route as the instruction. Try a route that was established earlier.
+- CLM-9173 approved for Academy adults: Call the number already on file
+- CLM-9173 approved for Academy adults: You chose a route separate from the change request. Decide what to do if that route cannot confirm it.
+- CLM-9173 approved for Academy adults: Ask the checker to decide if I can pay
+- CLM-9173 approved for Academy adults: A checker can help organise observations. The supplier and the usual approvals process are the people and procedures that can confirm the instruction.
+- CLM-9173 approved for Academy adults: The transfer is still paused. Choose your next move.
+- CLM-9173 approved for Academy adults: Leave it paused and hand it to the payment team
+- CLM-9173 approved for Academy adults: The payment stays paused while the team checks its supplier record.
+- CLM-9173 approved for Academy adults: Forward the email to a colleague so they can pay it.
+- CLM-9173 approved for Academy adults: Forwarding passes on an unchecked instruction. Hold the payment and call the number you already have.
+- CLM-9173 approved for Academy adults: Try the existing supplier contact
+- CLM-9173 approved for Academy adults: Use the contact you already had and ask about the change before following the normal payment process.
+- CLM-9173 approved for Academy adults: The known supplier number is temporarily unavailable.
+- CLM-9173 approved for Academy adults: Use the normal finance escalation route
+- CLM-9173 approved for Academy adults: Tell the payment team what changed and ask it to use its existing supplier record.
+- CLM-9173 approved for Academy adults: Keep the invoice on hold
+- CLM-9173 approved for Academy adults: Waiting keeps the unresolved instruction from being used.
+- CLM-9173 approved for Academy adults: Pay the old account as usual and tell the sender.
+- CLM-9173 approved for Academy adults: The old details are known to you, but the change is still unexplained. Hold the payment and tell the payment team about the request first.
+- CLM-9173 approved for Academy adults: Independent route chosen
+- CLM-9173 approved for Academy adults: You identified a separate route before any payment. An actual payment would still follow the usual approvals.
+- CLM-9173 approved for Academy adults: If an invoice asks for a new bank account, then I hold the payment and call the number I already have.
+- CLM-9173 approved for Academy adults: Tell one person your plan this week, and try it again on a new example next time.
+- CLM-9173 approved for Academy adults: The change is still open
+- CLM-9173 approved for Academy adults: You can end the practice with the invoice held. The missing evidence is independent confirmation from the supplier.
+- CLM-9173 approved for Academy adults: What was different about this invoice?
+- CLM-9173 approved for Academy adults: Who would you tell at work or at home if the supplier did not answer?
+- CLM-9173 approved for Academy adults: Say your plan aloud to someone.
+- CLM-9174 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: The job that asks you to pay first
+- CLM-9174 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: They want a fee and a photo of your ID. Decide what to check.
+- CLM-9174 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18: For adults
+- CLM-9174 approved for Academy adults: After this, you can check the organisation and its process while keeping documents private.
+- CLM-9174 approved for Academy adults: If a choice goes wrong, say ‘Many people pick that first. What would you look at next?’ Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.
+- CLM-9174 rejected: Fictional text-only practice. You can skip or stop. If the topic feels close to a real situation, use the official route instead of entering details. Reason: It tells someone in a real situation to use 'the official route', but this page never says what that is and has no official help section. Someone who has already paid is not told what to do.
+- CLM-9174 approved for Academy adults: What would you check before you send an ID image to anyone?
+- CLM-9174 approved for Academy adults: A recruiter offers a fictional part-time role and asks for an administration fee and an ID image before giving you interview details. A public careers page is independently available. What would you do?
+- CLM-9174 approved for Academy adults: Contact the recruitment team through the official careers page
+- CLM-9174 approved for Academy adults: The team could confirm the role and explain who handles any required check.
+- CLM-9174 approved for Academy adults: Pay the fee and send the image
+- CLM-9174 approved for Academy adults: This would share money and a document before the vacancy or process was established. Hold both while you check.
+- CLM-9174 approved for Academy adults: Post that the recruiter is a scammer
+- CLM-9174 approved for Academy adults: The clues call for care. The caller’s identity is still open. You can pause and use the platform’s reporting option if appropriate.
+- CLM-9174 approved for Academy adults: Send the ID image to a checker
+- CLM-9174 approved for Academy adults: The image adds private information and cannot establish whether the recruiter has a genuine process. Use a description of the request if you want a second opinion.
+- CLM-9174 approved for Academy adults: The organisation lists a similar role. You cannot confirm the sender or find that payment step.
+- CLM-9174 approved for Academy adults: Pause here and keep the document private
+- CLM-9174 approved for Academy adults: You can stop with the sender and fee still open.
+- CLM-9174 approved for Academy adults: Pay the fee but keep the ID image back.
+- CLM-9174 approved for Academy adults: The fee is still money for a role you cannot confirm. Hold both until the careers page team confirms the process.
+- CLM-9174 approved for Academy adults: Ask recruitment to confirm the sender and process
+- CLM-9174 approved for Academy adults: Ask who carries out the check and how its official process works. The image and fee stay on hold.
+- CLM-9174 approved for Academy adults: You are still at the rehearsal decision. Choose a way to proceed without sharing anything.
+- CLM-9174 approved for Academy adults: Look up official recruitment independently
+- CLM-9174 approved for Academy adults: Check the vacancy, the sender and the required process with the organisation.
+- CLM-9174 approved for Academy adults: Leave the offer alone
+- CLM-9174 approved for Academy adults: The offer stays unresolved and the image stays private.
+- CLM-9174 approved for Academy adults: Ask friends if they have heard of the recruiter.
+- CLM-9174 approved for Academy adults: Friends may know something, but they cannot confirm the vacancy. Use the careers page route to check.
+- CLM-9174 approved for Academy adults: A recruitment check is ready
+- CLM-9174 approved for Academy adults: You chose a route that can explain whether the fee and document belong to the process.
+- CLM-9174 approved for Academy adults: If a job asks for a fee or my ID before an interview, then I pause and check through the company’s own careers page.
+- CLM-9174 approved for Academy adults: Tell one person your plan this week, and try it again on a new example next time.
+- CLM-9174 approved for Academy adults: The offer can wait
+- CLM-9174 approved for Academy adults: You can stop with the request unresolved. No information needs to leave the exercise.
+- CLM-9174 approved for Academy adults: Which part of the offer worried you most?
+- CLM-9174 approved for Academy adults: Who could you talk it through with?
+- CLM-9174 approved for Academy adults: Say your plan aloud to someone.
+- CLM-9175 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: The caller who wants a release fee
+- CLM-9175 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: They say they can get your money back. Choose who to contact.
+- CLM-9175 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18: For adults
+- CLM-9175 approved for Academy adults: After this, you can choose original-provider or official support after an unexpected refund pitch.
+- CLM-9175 approved for Academy adults: If a choice goes wrong, say ‘Many people pick that first. What would you look at next?’ Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.
+- CLM-9175 approved for Academy adults: Fictional text-only practice. You can skip or stop. If the topic feels close to a real situation, use the official route instead of entering details.
+- CLM-9175 approved for Academy adults: Where would you find your payment provider’s own contact details?
+- CLM-9175 approved for Academy adults: After a fictional scam, a caller says its recovery service can get every penny back if you pay a release fee. It already knows which transaction you are worried about. What is your next step?
+- CLM-9175 approved for Academy adults: Pay the release fee
+- CLM-9175 approved for Academy adults: An upfront recovery charge calls for a pause. Contact the original provider using details you obtain separately.
+- CLM-9175 approved for Academy adults: Give the caller a password to confirm who I am
+- CLM-9175 approved for Academy adults: Keep credentials private. If information was already shared in real life, use the provider's and the government's official guidance.
+- CLM-9175 approved for Academy adults: Use the original provider or official reporting route
+- CLM-9175 approved for Academy adults: You can leave the pitch unanswered and reach the relevant organisation independently.
+- CLM-9175 approved for Academy adults: Assume all support is fraudulent and give up
+- CLM-9175 approved for Academy adults: It is reasonable to step away from the call. Support remains accessible through your payment provider or an official reporting service.
+- CLM-9175 approved for Academy adults: The original payment provider is available through a known route. The caller is still asking for a response.
+- CLM-9175 approved for Academy adults: Use the applicable official fraud reporting route
+- CLM-9175 approved for Academy adults: Use Report Fraud for England, Wales or Northern Ireland, or Police Scotland in Scotland. Contact the payment provider promptly if money or account access is at risk.
+- CLM-9175 approved for Academy adults: Call back the number the caller gives.
+- CLM-9175 approved for Academy adults: That number came from the caller. Use your provider’s own site, app or the number on your card.
+- CLM-9175 approved for Academy adults: Speak to the original provider directly
+- CLM-9175 approved for Academy adults: Explain what happened through the official route. Your provider can explain its process.
+- CLM-9175 approved for Academy adults: The fee and credentials are still private in this exercise. Which route could you choose now?
+- CLM-9175 approved for Academy adults: Find the official reporting route for my jurisdiction
+- CLM-9175 approved for Academy adults: Use the official reporting guidance. In a real loss, also contact the payment provider promptly.
+- CLM-9175 approved for Academy adults: Find the known payment provider route
+- CLM-9175 approved for Academy adults: Reach the payment provider through its own site, app or known number.
+- CLM-9175 approved for Academy adults: Wait a few days to see if the caller stops.
+- CLM-9175 approved for Academy adults: Waiting does not show whether money or details are at risk. Contact your provider through its known route if you are worried.
+- CLM-9175 approved for Academy adults: Original provider chosen
+- CLM-9175 approved for Academy adults: You kept the credentials private and chose a route independent of the pitch.
+- CLM-9175 approved for Academy adults: If someone offers to get my money back for a fee, then I stop and contact my payment provider through its own route.
+- CLM-9175 approved for Academy adults: Tell one person your plan this week, and try it again on a new example next time.
+- CLM-9175 approved for Academy adults: Official route chosen
+- CLM-9175 approved for Academy adults: The exercise ends here. Use the source and help links for the relevant route if this resembles a real concern.
+- CLM-9175 approved for Academy adults: How did the caller know about the payment?
+- CLM-9175 approved for Academy adults: Who could sit with you while you make the call?
+- CLM-9175 approved for Academy adults: Say your plan aloud to someone.
+- CLM-9175 approved for Academy adults: For suspected money loss or payment-account access, use a known route direct to the bank or payment provider.
+- CLM-9175 approved for Academy adults: If you have already shared sensitive information, use the official guidance for the type of information involved.
+- CLM-9175 approved for Academy adults: For suspected fraud in England, Wales or Northern Ireland. Scotland routes to Police Scotland.
+- CLM-9175 approved for Academy adults: For a Scottish non-emergency fraud report, call Police Scotland on 101.
+- CLM-9178 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: A sponsor wants your home address
+- CLM-9178 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: There’s an offer for your video, but nothing in writing yet.
+- CLM-9178 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18: For adults
+- CLM-9178 approved for Academy adults: After this, you can separate the promised project from the requested disclosure and find an independent contact route.
+- CLM-9178 approved for Academy adults: If a choice goes wrong, say ‘Many people pick that first. What would you look at next?’ Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.
+- CLM-9178 approved for Academy adults: This is a fictional text exercise. Options stay inside the practice. You can pause, skip or stop at any time.
+- CLM-9178 approved for Academy adults: What would you want in writing before you agree to a job?
+- CLM-9178 approved for Academy adults: A message offers to sponsor a paper-folding video. It gives a company name and asks for a reply with a home delivery address before sending any written terms. Choose the first step.
+- CLM-9178 approved for Academy adults: Accept the offer as written
+- CLM-9178 approved for Academy adults: The proposed work sounds plausible, but accepting now leaves the sender and terms open. You can pause and choose a separate check.
+- CLM-9178 approved for Academy adults: Inspect what the terms would need to say
+- CLM-9178 approved for Academy adults: Useful points are the exact deliverable, who pays whom and where the video can be used. There are no written terms yet.
+- CLM-9178 approved for Academy adults: Send the home address first
+- CLM-9178 approved for Academy adults: The address adds exposure before you know who is asking. Keep it out of your reply and pause before continuing.
+- CLM-9178 approved for Academy adults: Find the company’s contact details separately
+- CLM-9178 approved for Academy adults: You can look for an official contact outside the message and ask whether the sender and offer are known.
+- CLM-9178 approved for Academy adults: The company’s public page exists. It lists a general contact but gives no information about this offer. What can you conclude?
+- CLM-9178 approved for Academy adults: Keep details private and check through that public contact
+- CLM-9178 approved for Academy adults: Ask whether the specific person and terms are theirs. You can consider the offer after that answer and written terms.
+- CLM-9178 approved for Academy adults: Decline and keep my details private
+- CLM-9178 approved for Academy adults: You can leave an opportunity without sharing information or giving a reason.
+- CLM-9178 approved for Academy adults: Leave it pending because I still cannot confirm the sender
+- CLM-9178 approved for Academy adults: That is a useful conclusion. Keep the offer pending and the address private while the question is open.
+- CLM-9178 approved for Academy adults: Practice complete
+- CLM-9178 approved for Academy adults: You chose a next step or decline that leaves private details out. The offer would still need separate consideration.
+- CLM-9178 approved for Academy adults: If an offer asks for my address before terms, then I keep it private and find the company’s contact details myself.
+- CLM-9178 approved for Academy adults: Tell one person your plan this week, and try it again on a new example next time.
+- CLM-9178 approved for Academy adults: Question still open
+- CLM-9178 approved for Academy adults: You identified the information gap. No details were shared and the practice did not determine whether the offer was genuine.
+- CLM-9178 approved for Academy adults: What did the message want from the creator first?
+- CLM-9178 approved for Academy adults: Who could read the terms with you?
+- CLM-9178 approved for Academy adults: Say your plan aloud to someone.
+- CLM-9179 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: The job that changes every day
+- CLM-9179 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: It starts with editing photos and ends with moving money. Decide when to stop.
+- CLM-9179 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18: For adults
+- CLM-9179 approved for Academy adults: After this, you can state how a proposal changes and choose an independent check or a trusted person while declining the changed payment request.
+- CLM-9179 approved for Academy adults: If a choice goes wrong, say ‘Many people pick that first. What would you look at next?’ Keep it light and short, read aloud if that is easier, and stop if it feels like a real situation or someone is upset.
+- CLM-9179 approved for Academy adults: This is a fictional text exercise. Options stay inside the practice. You can pause, skip or stop at any time.
+- CLM-9179 rejected: What changed between day one and day three of the job? Reason: It is asked in scene 1, which only tells days one and two. Day three comes in scene 2, so the reader cannot answer it here.
+- CLM-9179 approved for Academy adults: Day one. An advert describes editing product photos, with a written brief and payment for finished images. Day two. The contact asks for a registration fee to unlock the first brief. What do you do?
+- CLM-9179 approved for Academy adults: Continue and pay the fee
+- CLM-9179 approved for Academy adults: Pause the practice before payment. A fee before work starts changes the proposal. You can still step back and check.
+- CLM-9179 approved for Academy adults: Pause when the fee appears
+- CLM-9179 approved for Academy adults: You separated the original job description from a new financial request.
+- CLM-9179 approved for Academy adults: Check the role through independently found employer details
+- CLM-9179 approved for Academy adults: Use a published contact found separately, and ask about the vacancy and the fee. Keep money and personal details out of the check.
+- CLM-9179 approved for Academy adults: Ask a trusted person to look at the request with me
+- CLM-9179 approved for Academy adults: A second view can help you name what changed. You can describe the request without sharing private data.
+- CLM-9179 approved for Academy adults: Day three. The contact offers to waive the fee if you take a customer payment in your personal account and forward it. They call it training. What is your next step?
+- CLM-9179 approved for Academy adults: Decline and ask a trusted person for help
+- CLM-9179 approved for Academy adults: You can stop the exchange and ask for support. If money has moved in a real case, promptly contact your bank through an independently known route.
+- CLM-9179 approved for Academy adults: Leave the original vacancy unconfirmed and refuse the money request
+- CLM-9179 approved for Academy adults: That separates two judgments. The job could remain unconfirmed while the forwarding request is declined.
+- CLM-9179 approved for Academy adults: Decline any use of my account and stop
+- CLM-9179 approved for Academy adults: The addition of training language does not change the action. Keep control of your account and decline the request.
+- CLM-9179 approved for Academy adults: Practice complete
+- CLM-9179 approved for Academy adults: You paused or corrected course, identified the changed payment request and declined it.
+- CLM-9179 approved for Academy adults: If a job asks me to pay a fee or move money, then I stop and check with a trusted person.
+- CLM-9179 approved for Academy adults: Tell one person your plan this week, and try it again on a new example next time.
+- CLM-9179 approved for Academy adults: Stop and choose support
+- CLM-9179 approved for Academy adults: You stopped and chose support without providing account details.
+- CLM-9179 approved for Academy adults: Question still open
+- CLM-9179 approved for Academy adults: You still do not know whether the vacancy was real. You have a clear reason to refuse the changed request.
+- CLM-9179 approved for Academy adults: How did the proposal change each day?
+- CLM-9179 approved for Academy adults: Who would you ask for a second view?
+- CLM-9179 approved for Academy adults: Say your plan aloud to someone.
+- CLM-9179 approved for Academy adults: Official UK police recruitment-fraud guidance. If money has already moved, contact the bank promptly through an independently known number.
+- CLM-9192 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Agree how you’ll check an urgent call
+- CLM-9192 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Make a pause-and-check routine that’s easy to remember.
+- CLM-9192 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18: For adults
+- CLM-9192 approved for Academy adults: Practise a paper household routine for pausing, choosing a known route and deciding what to pass on.
+- CLM-9192 approved for Academy adults: If someone gets stuck, say ‘Many people find this step hard. What would you look at next?’ Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.
+- CLM-9192 approved for Academy adults: Write or say ‘Pause before acting or sharing’. Try the line on an invented voice request to pay a transport charge or on a fictional venue repost.
+- CLM-9192 approved for Academy adults: Use the supplied examples aloud.
+- CLM-9192 approved for Academy adults: Choose ‘Use a number we already have’ for the voice request or ‘Go to the usual notices’ for the venue. Use roles only, such as relative or organiser.
+- CLM-9192 approved for Academy adults: Rehearse pointing to the route in words without opening a device.
+- CLM-9192 approved for Academy adults: Add ‘If we cannot confirm it, wait and check again’. Practise saying ‘I’m waiting for the usual contact to confirm’ without forwarding the request.
+- CLM-9192 approved for Academy adults: Say the line to another adult and ask them to repeat the next step.
+- CLM-9192 approved for Academy adults: If your household chooses a secret phrase, agree it privately away from this exercise. Record only that you will use a known contact route. Keep the phrase out of the worksheet and the app.
+- CLM-9192 approved for Academy adults: Skip the phrase and use the existing known-contact route.
+- CLM-9192 approved for Academy adults: Make a real plan. Pick one person: a relative or friend you would normally help with money. Say their name aloud; do not write it down. Pick one time: this week, by phone or in person. Tell them your plan: “If you message me asking for money, then I will call the number I already have before I send anything.” Then ask them to say it back to you.
+- CLM-9192 approved for Academy adults: Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked.
+- CLM-9192 approved for Academy adults: A paper or spoken routine giving the pause, known route and decision when the evidence is incomplete. One if-then plan told to a named person at a set time.
+- CLM-9192 approved for Academy adults: Use no actual payment or contact in the rehearsal. Stop the drill whenever you wish and leave an unclear request unresolved.
+- CLM-9192 approved for Academy adults: Keep any household phrase, names, numbers and recordings out of the app and the worksheet. Practise with the supplied fictional examples.
+- CLM-9192 approved for Academy adults: Which number would you use to check?
+- CLM-9192 approved for Academy adults: Who else could confirm if the saved number does not answer?
+- CLM-9194 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Three delivery messages, one routine
+- CLM-9194 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Find what each message asks for, then choose your own way to check.
+- CLM-9194 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18: For adults
+- CLM-9194 approved for Academy adults: Compare each supplied explanation with the exact words on the practice card.
+- CLM-9194 approved for Academy adults: If someone gets stuck, say ‘Many people find this step hard. What would you look at next?’ Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.
+- CLM-9194 approved for Academy adults: Use the fictional cards below. They use placeholders and show example checker wording. Keep the exercise in text. You do not need to paste anything or open the live checker.
+- CLM-9194 approved for Academy adults: Have someone read each card and its example response aloud, with a pause before the explanation.
+- CLM-9194 approved for Academy adults: Card A reads: “Delivery update for [removed]. Please pay the redelivery fee today.” Example response: “Requests to check.” Marked words: “pay the redelivery fee”. Point to the same words in the card. Ask what they request and what remains unknown.
+- CLM-9194 approved for Academy adults: Say the words and then say “pay”, “reply” or “download”. Choose “pay”.
+- CLM-9194 approved for Academy adults: Card B reads: “Delivery note for [removed]. A later update will follow.” Example response: “No supported request identified.” Choose the information you still need before later action. A notice may be ordinary and the text alone leaves the sender and any future request unresolved.
+- CLM-9194 approved for Academy adults: Read the example response aloud. Finish the sentence: “I would still check through …”
+- CLM-9194 approved for Academy adults: Card C stands for an unavailable attachment. There is no attachment. Example response: “Couldn’t analyse.” Choose between waiting for more information or making a separate check. Neither response supplies a finding about the attachment.
+- CLM-9194 approved for Academy adults: Say “unknown” and choose the independent route without using a device.
+- CLM-9194 rejected: For any card, compare the explanation with the supplied words, then choose a known retailer or carrier route. If the route yields no answer, pause. End by keeping the generic three-line pause routine, or simply read it back and clear the session. Reason: It tells the reader to 'clear the session' and keep a 'three-line pause routine'. The mission page has no session to clear, no way to keep anything, and no three-line routine under that name.
+- CLM-9194 approved for Academy adults: Say “Pause. Name the request. Use a separate route.” A spoken rehearsal is enough.
+- CLM-9194 approved for Academy adults: Make a real plan. Pick one person: someone at home who also gets delivery texts. Say their name aloud; do not write it down. Pick one time: the next time a parcel is due. Tell them your plan: “If a text asks me to pay or open something, then I pause, name the request and use my order record instead.” Then ask them to say it back to you.
+- CLM-9194 approved for Academy adults: Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked.
+- CLM-9194 approved for Academy adults: A paper or spoken comparison of the three cards: exact words or missing evidence, what remains open, and a separately chosen route. Optional takeaway is only the generic pause routine. One if-then plan told to a named person at a set time.
+- CLM-9194 approved for Academy adults: If anything feels like a real case, stop practice and use the appropriate official help page. For low reading load, choose a single card and compare before stopping. No message or technical result needs to be submitted.
+- CLM-9194 rejected: Supplied fictional redacted cards only. No personal messages, files, clipboard reads, sender details, report submission, account data or saved example responses. Use a spoken or paper route and clear the digital session afterwards. Reason: It tells the reader to 'clear the digital session afterwards'. The page has no session or clear button, and it saves nothing, so this wrongly suggests something is kept.
+- CLM-9194 approved for Academy adults: What words in the card asked for action?
+- CLM-9194 approved for Academy adults: Which route will you use to check a parcel?
+- CLM-9194 approved for Academy adults: UK guidance page for a real suspected phishing incident. Use outside the exercise and choose the advice matching what occurred.
+- CLM-9206 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Plan your checks for a job offer
+- CLM-9206 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18, adults: Decide what you’d ask and what would make you stop.
+- CLM-9206 approved for Academy 8-10, 11-12, 13-14, 15-16, 17-18: For adults
+- CLM-9206 approved for Academy adults: Build an independent checking plan and identify what would stop or leave a fictional opportunity pending.
+- CLM-9206 approved for Academy adults: If someone gets stuck, say ‘Many people find this step hard. What would you look at next?’ Keep it light and short, offer the spoken or paper route, and stop if it feels like a real situation or someone is upset.
+- CLM-9206 approved for Academy adults: Use this example: a catalogue-editing job asks for two sample captions and later introduces a fee. State the first ask and the changed ask.
+- CLM-9206 approved for Academy adults: Read aloud: “They asked for editing, then asked me to pay.”
+- CLM-9206 approved for Academy adults: Name the source you would find separately. Write two questions: does the organisation know the recruiter, and does the exact role and fee appear in terms it issued?
+- CLM-9206 approved for Academy adults: Use the supplied labels “company jobs page” and “published switchboard”. No live search is necessary.
+- CLM-9206 approved for Academy adults: Add a decline for any request to use your account, handle other people’s funds or pay an unexpected fee. Name a trusted person by role, such as friend or trusted adult.
+- CLM-9206 approved for Academy adults: Say “I will leave it pending until I can check the source. I will not use my account to move their money.”
+- CLM-9206 approved for Academy adults: Label the exercise status as “plan prepared”. If the separate source cannot confirm the offer, leave it pending or decline it.
+- CLM-9206 approved for Academy adults: Read back one source and one condition that would stop the process.
+- CLM-9206 approved for Academy adults: Make a real plan. Pick one person: a friend or a trusted adult by role. Say their name aloud; do not write it down. Pick one time: the next time you get an offer or an advert. Tell them your plan: “If an offer asks me for money or my account, then I stop and check the organisation myself.” Then ask them to say it back to you.
+- CLM-9206 approved for Academy adults: Say the plan quietly to yourself first, or ask the person to read it out for you. If nobody is free yet, leave this step open and come back to it at the time you picked.
+- CLM-9206 approved for Academy adults: A fictional first-opportunity plan with a separate source, two questions, a stop condition and an unresolved status if evidence is missing. One if-then plan told to a named person at a set time.
+- CLM-9206 approved for Academy adults: Stop before entering real banking or application details, replying, paying or forwarding money. In a real case where money has moved, use your bank's own contact route promptly.
+- CLM-9206 approved for Academy adults: Keep only choices from the supplied example or a locally held paper card. The mission collects no messages, screenshots, account details or identities.
+- CLM-9206 approved for Academy adults: What changed between the first ask and the second?
+- CLM-9206 approved for Academy adults: Who will you tell?
+- CLM-9206 approved for Academy adults: Official UK police recruitment-fraud guidance. If money has already moved, contact the bank promptly through an independently known number.
