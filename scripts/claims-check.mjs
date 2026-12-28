@@ -13,31 +13,13 @@ import { heldClaims } from "../lib/held-claims.ts";
 import { canApprove } from "../lib/trust/approver.mjs";
 import { audienceReviewProblems, realDay } from "./age-group-review.mjs";
 import { astraProblems, hasName } from "./astra-approval.mjs";
-import { approvedWording, approvedWordingProblems, claimText } from "./approved-wording.mjs";
+import { approvedWording, approvedWordingProblems, claimText, repeatedFields } from "./approved-wording.mjs";
+
+export { repeatedFields };
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const STATUSES = new Set(["pending-ben", "approved", "withdrawn"]);
 const KINDS = new Set(["privacy", "boundary", "sources", "access", "testing", "comparison", "outcome"]);
-
-/**
- * JSON.parse keeps only the last of two fields with one name, so a bad merge can fold two claims into one and lose the
- * first without a word. This reads the text itself. @returns {string[]} problems
- */
-export function repeatedFields(text) {
-  const problems = [];
-  const open = [];
-  for (const { 0: token, 1: string, index } of text.matchAll(/("(?:[^"\\]|\\.)*")(?:\s*:)?|[{}]/g)) {
-    if (token === "{") open.push(new Set());
-    else if (token === "}") open.pop();
-    else if (token.endsWith(":")) {
-      const fields = open.at(-1);
-      const field = JSON.parse(string); // "stat\u0075s" is status.
-      if (fields.has(field)) problems.push(`line ${text.slice(0, index).split("\n").length}: "${field}" appears twice in one claim. Two claims may have been joined by a merge`);
-      fields.add(field);
-    }
-  }
-  return problems;
-}
 
 /**
  * @param {any} register

@@ -54,6 +54,11 @@
  * decided that Ben needn't. No word list can find every sensitive line, so nothing is taken as ordinary without that. It never
  * overrules BEN_READS. "reader": "Ben" sends a line to Ben.
  *
+ * WHAT IS REFUSED. This check doesn't try to understand an unusual line. It records nothing for one that holds hidden parts, a tag
+ * with anything in it, a link it can't read, a link that rings only part of the number or another one, or an invisible character
+ * (sentForm lists them), nor for a record or log with a field written twice. A line sent with a value filled in is no proof that
+ * its template passed, so a failure next to it blocks the template. The way out is always the same: write it more plainly, or send it again.
+ *
  * THE LATEST ANSWER COUNTS. When an answer fails, doesn't check or can't be read on the same words, on any page, every approved
  * claim with those words is blocked, whoever approved it, until a later answer passes them and the claim names that one. The same
  * words include a sentence of a longer line, a line with a value left out, and up to four lines next to each other that make up the claim.
@@ -68,7 +73,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { realDay } from "./age-group-review.mjs";
-import { claimText, fingerprint } from "./approved-wording.mjs";
+import { claimText, fingerprint, repeatedFields } from "./approved-wording.mjs";
 
 const DIR = "docs/astra";
 const FILE = /^docs\/astra\/[\w-][\w.-]*\.json$/;
@@ -115,8 +120,10 @@ const decoded = (text) => text.replace(/&(?:#(\d+)|#x([\da-f]+)|([a-z]+));/gi, (
 /** What a tag says only to a screen reader or in a pop-up. Null for one that isn't written out in full. */
 const labels = (tag) => [...tag.matchAll(/\s(?:aria-label|aria-description|title|alt)\s*=\s*(?:"([^"]*)"|'([^']*)'|\{\s*(["'`])([^"'`{}]*)\3\s*\})?/gi)].map(([, a, b, , c]) => a ?? b ?? c ?? null);
 const ANCHOR = /<a((?:\s+[\w:-]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|\{[^{}]*\}))?)*)\s*>(.*?)<\/a>/gis;
-/** What a link's tag may hold: its address, how it looks, and a label, which is compared with its words. */
-const LINK_PARTS = new Set(["href", "class", "classname", "target", "rel", "id", "key", "hreflang", "aria-label", "title"]);
+/** What a link's tag may hold: its address, how it opens, and a label, which must be its words. */
+const LINK_PARTS = new Set(["href", "target", "rel", "hreflang", "aria-label"]);
+/** Every other tag a claim may hold, with nothing in it. An attribute or a class could hide the words or change what is heard. */
+const PLAIN_TAG = /^<\/?(?:b|br|div|em|h\d|i|li|ol|p|span|strong|sub|sup|u|ul)\s*\/?>$/i;
 /** Where the one address in a link's tag leads, or null when it isn't written out in full. */
 function address(tag) {
   const all = [...tag.matchAll(/\s([\w:-]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|\{\s*(["'`])([^"'`{}]*)\4\s*\}|(\{[^{}]*\})))?/g)].filter(([, name]) => name.toLowerCase() === "href");
@@ -124,27 +131,44 @@ function address(tag) {
 }
 /**
  * A claim's words as a job shows them: no tags, and each link as [words](address), so that where it starts, ends and leads all count.
- * Null when a link can't be read, its label says anything else, or it rings another number than the one it shows. A number to ring
- * may hold digits and spaces only: a comma or a semicolon in it is a pause or an extension.
+ * Null for anything unusual, which this check refuses and doesn't try to understand:
+ * - a tag that isn't in PLAIN_TAG, or that holds anything at all, except a link and <Tel n="999" />;
+ * - a link with anything in it that LINK_PARTS doesn't list, with no address written out, or with a label that isn't its words;
+ * - a number to ring that isn't digits only, with "+" allowed first, or isn't the whole number shown;
+ * - an invisible character.
+ * Write the line in a plainer way, and send it again.
  */
 function sentForm(text) {
+  const raw = String(text ?? "");
+  if (/\p{Cf}/u.test(decoded(raw))) return null;
   let unread = false;
   const digits = (number) => number.replace(/[^\d+*#]/g, "").replace(/^\+44/, "0");
   const link = (words, to, tag = "") => {
     const plain = shown(words);
     // Astra sees only the words shown, and a label takes their place for a screen reader. So it must be the same words.
-    // Any other aria attribute could change what is heard, and an unknown one what the link does.
     if ([...tag.replace(/=\s*(?:"[^"]*"|'[^']*'|\{[^{}]*\})/g, " ").matchAll(/[\w:-]+/g)].some(([name]) => !LINK_PARTS.has(name.toLowerCase()))) unread = true;
     if (labels(tag).some((label) => label === null || shown(label) !== plain)) unread = true;
-    if (to === null || !to.trim() || !plain) unread = true;
-    else if (/^\s*tel:/i.test(to)) unread ||= !/^[\d ()+*#-]+$/.test(plain) || !/^\s*tel:\+?\d[\d ]*$/i.test(to) || digits(plain) !== digits(to.replace(/^\s*tel:/i, ""));
-    else return `[${words}](${to.trim()})`;
-    return words;
+    if (to === null || !to.trim() || !plain || /[()\s]/.test(to.trim())) unread = true;
+    else if (/^\s*tel:/i.test(to)) {
+      const number = to.trim().slice(4);
+      if (!/^[\d ()+-]+$/.test(plain) || !/^\+?\d+$/.test(number) || digits(plain) !== digits(number)) unread = true;
+      return `[${words}](tel:${digits(number)})`;
+    }
+    return `[${words}](${String(to).trim()})`;
   };
-  const raw = String(text ?? "").replace(ANCHOR, (_all, tag, words) => link(words, address(tag), tag)).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_all, words, to) => link(words, to));
-  if (unread || /<a\b/i.test(raw) || [...raw.matchAll(/<[a-z][^>]*>/gi)].some(([tag]) => labels(tag).length || /\saria/i.test(tag))) return null;
-  return spaced(rendered(raw));
+  // Markdown links first, because a link's tag is turned into one.
+  const linked = raw.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_all, words, to) => link(words, to))
+    .replace(ANCHOR, (_all, tag, words) => link(words, address(tag), tag))
+    .replace(/<Tel n="([\d ]+)" ?\/>/g, (_all, number) => link(number, `tel:${number.replace(/ /g, "")}`));
+  if (unread || (linked.match(/<[a-z/!?][^>]*>?/gi) ?? []).some((tag) => !PLAIN_TAG.test(tag))) return null;
+  // A number that carries on outside its link: tapping "116" in "116 000" rings someone else.
+  if (/\d[\s().-]*\[[^\]]+\]\(tel:|\]\(tel:\d+\)[\s().-]*\d/.test(linked)) return null;
+  return spaced(rendered(linked));
 }
+/** Without the links that ring a number, for a line that was sent with the number in plain words. */
+const unrung = (text) => text.replace(/\[([^\]]+)\]\(tel:\d+\)/g, "$1");
+/** Whether a claim's words are the line that was sent. A link that rings the number Astra saw is fine, but one Astra saw can't go missing. */
+const sentAs = (words, line) => words === line || (!/\]\(tel:/.test(line) && unrung(words) === line);
 /** A numbered line, with its links in the same form as a claim's. One sent as "Words <address>" doesn't say where its link starts, so it matches no link. */
 const asSent = (text) => (/\[[^\]]+\]\([^)\s]+\)/.test(text) && sentForm(text)) || spaced(text);
 /** As a page shows it: no tags, the number in a <Tel n="999" /> link, and "9&#57;9" reads as 999. */
@@ -159,8 +183,9 @@ const letters = remember((text) => text.toLowerCase().replace(/(\d),(?=\d{3}(?!\
 /** The words people see, with no link addresses, however a job or a claim writes its links. Failures are matched on these. */
 const plainly = remember((text) => shown(text.replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1").replace(/ <(?:[/#]|https?:|sms:|tel:|mailto:)[^<> ]*>/g, "")));
 
-/** Whether a decision says who made it. */
-export const hasName = (by) => typeof by === "string" && /\p{L}{3}/u.test(by) && !/^\W*(?:n\/?a|none|nobody|no one|unknown|tbc|tbd|pending|todo)\W*$/i.test(by);
+/** Whether a decision says who made it: "Claude reviewer B" and nothing looser, so "Pending review" can't pass for a name. */
+export const hasName = (by) => typeof by === "string" && /^Claude reviewer [A-Z]\d{0,2}$/.test(by);
+const WRITER = /^Claude (?:writer|reviewer) [A-Z]\d{0,2}$/;
 
 let ordinary;
 /** Whether a page is a guide, playbook or platform page that isn't listed as ordinary. A pattern such as /guides/[slug] or /guides/*, or a description such as "Every guide", covers them all. */
@@ -176,7 +201,10 @@ export function benReads(claim) {
   if (!claim.surfaces?.length) return "it doesn't say where it appears";
   if (claim.reader !== undefined && claim.reader !== "ordinary") return "it is marked for Ben to read"; // For meaning that no word list can spot.
   const own = claimText(claim).filter((one) => typeof one === "string");
-  const text = [...own, ...own.flatMap((one) => [...one.matchAll(/<[a-z][^>]*>/gi)].flatMap(([tag]) => labels(tag)))].filter((one) => one !== null).map(shown).join("\n");
+  const text = [...own, ...own.flatMap((one) => [...one.matchAll(/<[a-z][^>]*>/gi)].flatMap(([tag]) => labels(tag)))].filter((one) => one !== null)
+    // As written, and as people read it: no link addresses or marks for bold, and every kind of dash as a hyphen.
+    .flatMap((one) => [shown(one), plainly(one).replace(/[*_`~]+/g, "")]).join("\n").replace(/[\p{Pd}\u2212]/gu, "-");
+  if (/(?!\p{Script=Latin})\p{L}/u.test(text)) return "it has letters from another alphabet, which can pass for ours";
   const rule = BEN_READS.find(({ words, places, ids, pages, raw }) => words?.test(raw ? `${text}\n${decoded(own.join("\n"))}` : text) || ids?.has(claim.id) || (pages && ([...claim.surfaces, ...(claim.sources ?? [])].some(unlisted) || claim.surfaces.some((place) => /^(?!\/|https?:).*\b(?:guide|playbook|platform)s?\b/i.test(place))))
     || (places && [...claim.surfaces, ...(claim.sources ?? [])].some((place) => places.test(place))));
   return rule ? `it is ${rule.why}` : null;
@@ -217,12 +245,12 @@ const template = remember((text) => {
       from = found + bit.length;
     }
     return true;
-  }, { start: first.slice(0, 4), fixed: bits.join("") });
+  }, { start: first.slice(0, 4) });
 });
 /** A line and each of its sentences, with their letters. */
 const each = remember((text) => [...new Set([text, ...sentences(text)])].map((one) => ({ one, whole: letters(one) })));
 /** The same for each sentence of a line, and the whole of it. */
-const templates = remember((text) => (GAP.test(text) ? each(text).map(({ one }) => template(one)).filter(Boolean) : []));
+const templates = remember((text) => (GAP.test(text) ? each(text).map(({ one }) => { const fits = template(one); return fits && Object.assign((...all) => fits(...all), { start: fits.start, text: one }); }).filter(Boolean) : []));
 /** With only line breaks and spacing evened out. For a pass, nothing else may differ between what was sent and what a page shows. */
 const spaced = (text) => marked(String(text)).replace(/\s+/g, " ").trim();
 const sameList = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -364,15 +392,21 @@ const decidedAfter = (day, time, from) => day > String(from).slice(0, 10) || (St
 function read(root, path) {
   const problems = [];
   let record;
-  try { record = JSON.parse(readFileSync(join(root, path), "utf8")); } catch { /* Said below. */ }
+  let twice = [];
+  try {
+    const text = readFileSync(join(root, path), "utf8");
+    twice = repeatedFields(text);
+    record = JSON.parse(text);
+  } catch { /* Said below. */ }
   if (!record || typeof record !== "object") return { problems: [`${path} is not JSON`], items: new Map(), at: NaN, rows: [] };
   const need = (ok, problem) => { if (!ok) problems.push(`${path} ${problem}`); };
+  // JSON.parse keeps only the last of two fields with one name, so a second "doubts" would wipe out the first.
+  need(!twice.length, "has a field twice, so a merge may have joined two records");
   need(record.checker === "Astra" && typeof record.model === "string" && /\bastra\b/i.test(record.model), 'must have checker "Astra" and name the Astra model that answered');
   const at = moment(record.answeredAt);
   need(!Number.isNaN(at), 'needs answeredAt, such as "2026-12-23T09:10:00Z"');
   const { by, writer, at: comparedAt, files } = record.compared ?? {};
-  const name = (value) => (typeof value === "string" ? value.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim() : "");
-  need(name(by).length > 2 && name(writer).length > 2 && name(by) !== name(writer), "must name who compared the saved files with the log, and that can't be their writer");
+  need(hasName(by) && WRITER.test(writer) && by.split(" ")[2] !== writer.split(" ")[2], 'must name who compared the saved files with the log, such as "Claude reviewer B", and that can\'t be their writer, such as "Claude writer A"');
   need(moment(comparedAt) >= at, 'needs the time it was compared, such as "2026-12-23T10:00:00Z", at or after the answer');
   need(sameList(files, [record.sent?.sha256, record.answer?.sha256]), "must give the fingerprints of the two files that were compared, sent then answer");
   const original = (label, one) => {
@@ -387,7 +421,11 @@ function read(root, path) {
   const answer = verdict(original("answer", record.answer), job);
   const { by: handed, run, log } = record.delivered ?? {};
   let rows = [];
-  try { rows = JSON.parse(original("log", log)).runs; } catch { /* Said below. */ }
+  try {
+    const text = original("log", log);
+    need(!repeatedFields(text).length, "names a log that has a field twice");
+    rows = JSON.parse(text).runs;
+  } catch { /* Said below. */ }
   if (!Array.isArray(rows)) rows = [];
   const own = rows.filter((row) => row?.answer && row.answer === record.answer?.sha256 && (row.sentCommon ?? row.sent) === record.sent?.sha256);
   need(handed === "Codex run" && own.length === 1 && own[0].run === run && run === job.run, "must name the run log that ties this answer to the text sent, in one entry, and the run the job names");
@@ -458,8 +496,8 @@ function passProblems(claim, all, name) {
     if (!line.passed) out.push(`${file}: Astra did not pass ${item}: "${text}"${unread ? `. The answer can't be read: ${unread}` : ""}`);
     if (!line.claims.includes(claim.id)) out.push(`${file}: line ${item} was sent for ${line.claims.join(", ") || "no claim"}, not ${claim.id}`);
     const words = sentForm(text);
-    if (words === null) out.push(`${file}: "${text}" has a link that can't be read, or that rings another number than it shows`);
-    else if (words !== line.text) out.push(`${file}: "${text}" isn't the whole of line ${item}, with its links, as it was sent`);
+    if (words === null) out.push(`${file}: "${text}" has hidden or unusual parts, or a link that can't be read or rings another number than it shows. This check doesn't record such a line. Write it more plainly and send it again`);
+    else if (!sentAs(words, line.text)) out.push(`${file}: "${text}" isn't the whole of line ${item}, with its links, as it was sent`);
     for (const surface of claim.surfaces) if (!line.pages.includes(surface)) out.push(`${file}: line ${item} wasn't sent for ${surface}`);
   }
   if (!decidedAfter(claim.approvedOn, claim.approvedAt, record.compared.at)) out.push(`the approval must not come before ${file} was compared. If both were on one day, give approvedAt`);
@@ -536,7 +574,6 @@ export function astraProblems(claim, { root, today, files: cache = new Map(), be
   const texts = parts.flatMap((_, i) => [1, 2, 3, 4].flatMap((n) => (i + n <= parts.length ? [parts.slice(i, i + n).join(" ")] : [])));
   // Joined lines only count when they make up whole sentences of the claim, so most are ruled out by their first one.
   const known = new Set(texts.flatMap((one) => [one, ...sentences(one)]).map(letters));
-  const wholes = new Set(texts.map(letters));
   const firsts = new Set(texts.flatMap((one) => [letters(one), letters(sentences(one)[0])]));
   const gapped = texts.flatMap(templates);
   const every = texts.flatMap(each);
@@ -548,10 +585,9 @@ export function astraProblems(claim, { root, today, files: cache = new Map(), be
   const fills = (all, some) => some.length > 0 && all.some(({ one, whole }) => some.some((fits) => fits(one, whole)));
   const near = (fits) => (fits.start?.length === 4 ? starts.get(fits.start) ?? [] : every).filter(({ one, whole }) => fits(one, whole));
   // A gap at either end of a text would swallow the line next to it. So joined lines don't count when a line among them that passed has this text by itself.
-  // By itself means with its gap filled, or left open in the line too. "Pay" alone isn't "Pay \u00a3\u2026" when the \u00a399 after it failed.
-  const byItself = (fits, { one, whole }) => Boolean(fits?.(one, whole)) && (GAP.test(one) || whole !== fits.fixed);
-  const joins = ({ one, whole, open }, good) => wholes.has(whole) || gapped.some((mine) => mine(one, whole) && !good.some((line) => byItself(mine, line)))
-    || (open !== null && (open.length < 4 || starts.has(open)) && template(one) && near(template(one)).some((mine) => !good.some((line) => line.whole === mine.whole || byItself(template(mine.one), line))));
+  // By itself means exactly as the claim has it, gap and all. A line with a value in it may hold only the start of that value: "Renews on 3", then "May 2027.".
+  const joins = ({ one, whole, open }, good) => known.has(whole) || gapped.some((mine) => mine(one, whole) && !good.some((line) => line.one === mine.text))
+    || (open !== null && (open.length < 4 || starts.has(open)) && template(one) && near(template(one)).some((mine) => !good.some((line) => line.one === mine.one)));
   const same = ({ text, alone, over, good }) => inside(text) || (alone
     ? around(text) || fills(each(text), gapped) || templates(text).some((fits) => near(fits).length > 0)
     : over.some((run) => joins(run, good)));

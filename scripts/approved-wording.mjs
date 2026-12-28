@@ -16,6 +16,26 @@ const at = (path) => fileURLToPath(new URL(`../content/claims/${path}`, import.m
 const read = (path) => JSON.parse(readFileSync(at(path), "utf8"));
 export const approvedWording = () => read("approved-wording.json");
 
+/**
+ * JSON.parse keeps only the last of two fields with one name, so a bad merge can fold two claims into one and lose the
+ * first without a word. This reads the text itself. @returns {string[]} problems
+ */
+export function repeatedFields(text) {
+  const problems = [];
+  const open = [];
+  for (const { 0: token, 1: string, index } of text.matchAll(/("(?:[^"\\]|\\.)*")(?:\s*:)?|[{}]/g)) {
+    if (token === "{") open.push(new Set());
+    else if (token === "}") open.pop();
+    else if (token.endsWith(":")) {
+      const fields = open.at(-1);
+      const field = JSON.parse(string); // "stat\u0075s" is status.
+      if (fields.has(field)) problems.push(`line ${text.slice(0, index).split("\n").length}: "${field}" appears twice in one claim. Two claims may have been joined by a merge`);
+      fields.add(field);
+    }
+  }
+  return problems;
+}
+
 /** Every string a claim lets a page show. */
 export const claimText = ({ wording, lines = [], fixedParts = [], scenes = [], copy = [] }) => [wording, ...lines, ...fixedParts, ...scenes, ...copy];
 

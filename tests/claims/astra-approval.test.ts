@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
 import { canApprove } from "../../lib/trust/approver.mjs";
-import { benReads, changedHistory } from "../../scripts/astra-approval.mjs";
+import { benReads, changedHistory, hasName } from "../../scripts/astra-approval.mjs";
 import { fingerprint } from "../../scripts/approved-wording.mjs";
 import { checkRegister } from "../../scripts/claims-check.mjs";
 
@@ -322,15 +322,61 @@ describe("wording Astra has checked", () => {
     }
   });
 
-  it("refuses a number to ring that holds anything but digits and spaces (Q17 J01-3)", () => {
-    for (const [to, ok] of [["116000", true], ["116 000", true], ["+44116000", false], ["116,000", false], ["116000,1", false], ["116000;ext=2", false], ["116-000", false], ["116%20000", false], ["116000p1", false]] as const) {
+  it("refuses a number to ring that holds anything but digits (Q17 J01-3, Q02 J01-3)", () => {
+    for (const [to, ok] of [["116000", true], ["116 000", false], ["+44116000", false], ["116,000", false], ["116000,1", false], ["116000;ext=2", false], ["116-000", false], ["116%20000", false], ["116000p1", false]] as const) {
       const text = `<a href="tel:${to}">116 000</a>`;
       put("guide.mdx", text);
       record("one", { pages: [["/guides/tablets", "[116 000](tel:116000)"]], parts: { passed: "W1.1" }, ...lines(line(text, "W1.1")) });
       const said = check({ ...byBen, wording: text });
       if (ok) expect(said, to).toBe("");
-      else expect(said, to).toContain("has a link that can't be read, or that rings another number");
+      else expect(said, to).toContain("has hidden or unusual parts, or a link that can't be read");
     }
+  });
+
+  const linked = (text: string, sent: string) => {
+    put("guide.mdx", text);
+    record("one", { pages: [["/guides/tablets", sent]], parts: { passed: "W1.1" }, ...lines(line(text, "W1.1")) });
+    return check({ ...byBen, wording: text });
+  };
+
+  it("holds a number's link to the whole number, and won't let it go missing (Q02 J01-4)", () => {
+    const sent = "Call [116 000](tel:116000).";
+    for (const text of ['Call <a href="tel:116000">116 000</a>.', 'Call <Tel n="116 000" />.', sent]) expect(linked(text, sent), text).toBe("");
+    for (const text of ['Call <a href="tel:116">116</a> 000.', 'Call 116 <a href="tel:000">000</a>.', '<a href="tel:116">116</a>-<a href="tel:000">000</a>', "Call [116](tel:116) 000."]) expect(linked(text, sent), text).toContain("hidden or unusual parts");
+    expect(linked("Call 116 000.", sent)).toContain("with its links");
+    // Sent as plain words, a link that rings the whole number may stand, and one that rings part of it may not.
+    expect(linked('Call <a href="tel:116000">116 000</a>.', "Call 116 000.")).toBe("");
+    expect(linked('Call <a href="tel:116">116</a> 000.', "Call 116 000.")).toContain("hidden or unusual parts");
+  });
+
+  it("refuses hidden and unusual parts, and doesn't try to read them (Q02 J01-5)", () => {
+    const sent = "[Delete account (permanent)](/delete)";
+    expect(linked('<a href="/delete">Delete account <strong>(permanent)</strong></a>', sent)).toBe("");
+    for (const inside of ["<span hidden> (permanent)</span>", '<span class="sr-only"> (permanent)</span>', "<span style={{ display: 'none' }}> (permanent)</span>", '<span aria-hidden="true"> (permanent)</span>', "<template> (permanent)</template>", "<details> (permanent)</details>", "<Hidden> (permanent)</Hidden>", "<!-- --> (permanent)", "<span\nhidden> (permanent)</span>", "\u200b (permanent)", "&#8203; (permanent)"]) {
+      expect(linked(`<a href="/delete">Delete account${inside}</a>`, sent), inside).toContain("hidden or unusual parts");
+    }
+    for (const extra of ["hidden", 'class="gone"', 'className="gone"', 'style="display:none"', "inert", 'onclick="x()"', 'title="Delete account (permanent)"']) expect(linked(`<a href="/delete" ${extra}>Delete account (permanent)</a>`, sent), extra).toContain("hidden or unusual parts");
+  });
+
+  it("refuses a record with a field written twice, so a second list can't wipe out the first (Q02 J01-1)", () => {
+    record("one", { pages: [["/guides/tablets", wording]], parts: { passed: "W1.1" }, ...lines(line(wording, "W1.1")) });
+    put("guide.mdx", wording);
+    expect(check()).toBe("");
+    const path = join(root, "docs/astra/one.json");
+    const text = readFileSync(path, "utf8");
+    expect(text).toMatch(/"doubts":\s*\[\]/);
+    for (const twice of ['"doubts":["W1.1"],"doubts":[]', '"doubts":["W1.1"],"doub\\u0074s":[]']) {
+      writeFileSync(path, text.replace(/"doubts":\s*\[\]/, () => twice));
+      expect(check(), twice).toContain("has a field twice");
+    }
+  });
+
+  it("sends a line to Ben however it is formatted, and takes only a reviewer's name (Q02 J01-2)", () => {
+    const where = { id: "CLM-1234", surfaces: ["/sign-up"], reader: "ordinary" };
+    for (const text of ["We keep your child’s [location](/map) history for 30 days.", "We keep your child’s **location** history.", "We keep your child’s loc*ation* history.", "Ring 0345\u2011600\u20110459.", "Ring 0345\u2013600\u20130459.", "Ring [0345](/a) 600 0459.", "Ask the p\u043elice."]) expect(benReads({ ...where, wording: text }), text).not.toBeNull();
+    expect(benReads({ ...where, wording: "Open **Settings**, then [Screen Time](/guides) – it’s near the top." })).toBeNull();
+    for (const by of ["Pending review", "Awaiting reviewer", "Claude", "Claude reviewer", "Claude reviewer pending", "Reviewer B", "Claude reviewer b", " Claude reviewer B", undefined, null, ["Claude reviewer B"]]) expect(hasName(by), String(by)).toBe(false);
+    for (const by of ["Claude reviewer B", "Claude reviewer C12"]) expect(hasName(by)).toBe(true);
   });
 
   it("refuses a link that rings another number than it shows", () => {
@@ -424,14 +470,28 @@ describe("a later failure", () => {
     }
     // A line that passed isn't blocked by the failure of the line next to it, even when it starts or ends with a gap.
     put("guide.mdx", "Open the app.\nLast checked [date]\n[name]'s tablet\n");
-    for (const [wordingNow, sent] of [["Last checked [date]", "Last checked [date]"], ["Last checked [date]", "Last checked 3 May 2026"], ["Open the app.", "Open the app."]]) for (const next of ["Cancel any time.", "[removed]"]) expect(later({ wording: wordingNow }, [sent, next], { passed: "W1.1", failed: "W1.2" }), `${sent} ${next}`).toBe("");
+    for (const [wordingNow, sent] of [["Last checked [date]", "Last checked [date]"], ["Open the app.", "Open the app."]]) for (const next of ["Cancel any time.", "[removed]"]) expect(later({ wording: wordingNow }, [sent, next], { passed: "W1.1", failed: "W1.2" }), `${sent} ${next}`).toBe("");
     for (const [wordingNow, sent, parts] of [["Pay £…", ["Pay", "£99"], { passed: "W1.1", failed: "W1.2" }], ["Renews on [date]", ["Renews on", "3 May 2026"], { passed: "W1.1", failed: "W1.2" }], ["[name] can see your messages", ["Sam", "can see your messages"], { passed: "W1.2", failed: "W1.1" }]] as [string, string[], Parts][]) {
       put("guide.mdx", wordingNow);
       expect(later({ wording: wordingNow }, sent, parts), wordingNow).toContain("Astra failed");
     }
+    // With a value in it, a line may hold only the start of that value, so the failure next to it blocks the template too (Q02 J01-6).
+    for (const [wordingNow, ...sent] of [["Renews on [date]", "Renews on 3", "May 2027."], ["Last checked [date]", "Last checked 3 May 2026", "Cancel any time."]]) {
+      put("guide.mdx", wordingNow);
+      expect(later({ wording: wordingNow }, sent, { passed: "W1.1", failed: "W1.2" }), wordingNow).toContain("Astra failed");
+    }
     put("guide.mdx", "Open the app.\n[name]'s tablet\n");
     expect(later({ wording: "[name]'s tablet" }, ["Cancel any time.", "[name]'s tablet"], { passed: "W1.2", failed: "W1.1" })).toBe("");
     expect(later({ wording: "Open the app." }, ["Open the app.", "Then close it."], { passed: "W1.1", failed: "W1.2" })).toBe("");
+  });
+
+  it("blocks a longer claim when one of its sentences failed across two lines (Q02 J01-6)", () => {
+    record("one", { claims: [] });
+    put("guide.mdx", "Join today. You can cancel at any time.\n");
+    for (const parts of [{ failed: "W1.1-W1.2" }, { passed: "W1.1", failed: "W1.2" }, { unchecked: "W1.1-W1.2" }]) {
+      expect(later({ wording: "Join today. You can cancel at any time." }, ["You can cancel", "at any time. No refunds."], parts)).toContain("no later pass is named");
+    }
+    expect(later({ wording: "Join today. You can cancel at any time." }, ["You can cancel", "your order. No refunds."], { failed: "W1.1-W1.2" })).toBe("");
   });
 
   it("stays quick with long paragraphs that failed", () => {
@@ -458,14 +518,14 @@ describe("a link's label", () => {
   };
   it("must be the words Astra saw, with nothing added (Q17 J01-5)", () => {
     expect(seen("the page")).toBe("");
-    for (const label of ["the page about tablets", "the page (you can undo this)", "The page!", "Ignore this", "Do not trust the page", "the page, £50"]) expect(seen(label)).toContain("has a link that can't be read");
+    for (const label of ["the page about tablets", "the page (you can undo this)", "The page!", "Ignore this", "Do not trust the page", "the page, £50"]) expect(seen(label)).toContain("has hidden or unusual parts, or a link that can't be read");
   });
   it("can't be replaced by another attribute", () => {
     for (const extra of ['aria-labelledby="undo"', 'aria-describedby="undo"', 'aria-roledescription="button"', 'ariaLabel="the page (you can undo this)"', "onClick={go}", "{...props}", "download"]) {
       const linked = `Read <a href="/x" ${extra}>the page</a>.`;
       put("guide.mdx", linked);
       record("one", { pages: [["/guides/tablets", "Read [the page](/x)."]], parts: { passed: "W1.1" }, claims: [{ id: "CLM-1234", surfaces: ["/guides/tablets"], scope: base.scope, lines: [line(linked, "W1.1")] }] });
-      expect(check({ wording: linked }), extra).toContain("has a link that can't be read");
+      expect(check({ wording: linked }), extra).toContain("has hidden or unusual parts, or a link that can't be read");
     }
   });
   it("is read for Ben's words, and so are hidden characters and coded links", () => {
