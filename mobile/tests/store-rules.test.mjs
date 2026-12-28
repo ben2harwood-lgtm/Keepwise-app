@@ -353,6 +353,10 @@ test("A8 (J08-12): the native save and print guards stay in place", () => {
   // J08-3: main frame only, and never while locked or covered.
   assert.match(android, /WebViewFeature\.WEB_MESSAGE_LISTENER/);
   assert.match(android, /isUsingLegacyBridge\(\)/);
+  // J01-1: a positive check that the listener registration works (same origin rules), not just that it could.
+  assert.match(android, /listenerBridge = StoreRules\.listenerBridgeConfirmed\(/);
+  assert.match(android, /WebViewCompat\.addWebMessageListener\(web, "keepwiseBridgeCheck", getBridge\(\)\.getAllowedOriginRules\(\)/);
+  assert.match(android, /private boolean mainFrameOnlyBridge\(\) \{\s*return listenerBridge;\s*\}/);
   assert.equal((android.match(/if \(!filesAllowed\(\)\) \{ call\.reject\("unavailable"\); return; \}/g) ?? []).length, 2);
   assert.match(read("ios/App/App/KeepWiseBridge.swift"), /FileCallGate\.install\(on: capacitor, site: site\)/);
   assert.match(ios, /message\.frameInfo/);

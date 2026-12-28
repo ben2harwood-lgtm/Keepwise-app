@@ -26,6 +26,7 @@ import android.webkit.WebView;
 import androidx.activity.result.ActivityResult;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.webkit.WebViewCompat;
 import androidx.webkit.WebViewFeature;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
@@ -75,6 +76,8 @@ public class StoreRulesPlugin extends Plugin {
     // worker even if the activity is rebuilt, and until it ends no save or print can start, in any activity.
     private static final ExecutorService FILE_WRITER = Executors.newSingleThreadExecutor();
     private static final AtomicBoolean WRITING = new AtomicBoolean();
+    // J01-1: set once, in load(), only if the main-frame-only listener bridge is confirmed (see mainFrameOnlyBridge).
+    private boolean listenerBridge;
 
     @Override public void load() {
         ((MainActivity) getActivity()).rules = this;
@@ -82,6 +85,17 @@ public class StoreRulesPlugin extends Plugin {
         // finds no pending save and is ignored: the pending call died with the old activity.
         savePicker = getActivity().registerForActivityResult(new ActivityResultContracts.StartActivityForResult(),
             this::saveResult);
+        // Capacitor has already set up its bridge (before plugins load). Repeat its listener registration, with the
+        // same origin rules, under another name, and take it away again.
+        WebView web = view();
+        listenerBridge = StoreRules.listenerBridgeConfirmed(
+            WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER),
+            getBridge().getConfig().isUsingLegacyBridge(),
+            () -> {
+                WebViewCompat.addWebMessageListener(web, "keepwiseBridgeCheck", getBridge().getAllowedOriginRules(),
+                    (source, message, origin, mainFrame, reply) -> { });
+                WebViewCompat.removeWebMessageListener(web, "keepwiseBridgeCheck");
+            });
     }
 
     private WebView view() { return getBridge().getWebView(); }
@@ -408,11 +422,12 @@ public class StoreRulesPlugin extends Plugin {
      * J08-3: plugin calls can only have come from the main frame of an allowed origin. Capacitor delivers them that
      * way only through the WebMessageListener bridge (it drops sub-frame messages and checks the sender's origin).
      * The older JavascriptInterface bridge is reachable from every frame and says nothing about the sender, so save
-     * and print are refused there.
+     * and print are refused there. J01-1: Capacitor also falls back to that older bridge, silently, when registering
+     * the listener fails, so a positive check is needed (load(): WEB_MESSAGE_LISTENER supported, not the legacy
+     * bridge, and the same registration succeeded). Without it, fileSupport, saveFile and print all refuse.
      */
     private boolean mainFrameOnlyBridge() {
-        return WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER) &&
-            !getBridge().getConfig().isUsingLegacyBridge();
+        return listenerBridge;
     }
 
     /** J08-3: the app is covered, the lock screen is up or on its way, or a locked page is on screen. UI thread. */

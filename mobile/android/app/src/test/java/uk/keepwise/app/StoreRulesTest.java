@@ -198,4 +198,22 @@ public class StoreRulesTest {
         assertTrue(StoreRules.settlePrintNow(true, StoreRules.PRINT_CHECKS));
         assertTrue(StoreRules.settlePrintNow(true, StoreRules.PRINT_CHECKS + 1));
     }
+
+    @Test
+    public void fileMethodsNeedAConfirmedListenerBridge() {
+        boolean[] probed = { false };
+        StoreRules.ListenerProbe works = () -> probed[0] = true;
+        assertTrue(StoreRules.listenerBridgeConfirmed(true, false, works));
+        assertTrue(probed[0]);
+        // J01-1: registration that fails (as Capacitor's own can, falling back to the any-frame interface) refuses.
+        assertFalse(StoreRules.listenerBridgeConfirmed(true, false, () -> { throw new IllegalArgumentException("origin rule"); }));
+        assertFalse(StoreRules.listenerBridgeConfirmed(true, false, () -> { throw new UnsupportedOperationException(); }));
+        assertFalse(StoreRules.listenerBridgeConfirmed(true, false, () -> { throw new Exception("failed"); }));
+        assertFalse(StoreRules.listenerBridgeConfirmed(true, false, null));
+        // No listener feature, or the legacy bridge: refused without trying.
+        probed[0] = false;
+        assertFalse(StoreRules.listenerBridgeConfirmed(false, false, works));
+        assertFalse(StoreRules.listenerBridgeConfirmed(true, true, works));
+        assertFalse(probed[0]);
+    }
 }

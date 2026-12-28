@@ -144,6 +144,27 @@ final class StoreRules {
             ownAuthorities != null && !ownAuthorities.contains(authority);
     }
 
+    /** J01-1: installs a WebMessageListener with the bridge's own origin rules (and removes it). Throws if it can't. */
+    interface ListenerProbe {
+        void install() throws Exception;
+    }
+
+    /**
+     * J01-1: save and print need a positive sign that Capacitor's main-frame-only WebMessageListener bridge is in
+     * place. When its registration fails, Capacitor quietly falls back to a JavascriptInterface that every frame can
+     * reach, and nothing in the bridge says so. So the same registration, with the same origin rules, is repeated
+     * here: if it can't be done, the bridge's couldn't either, and save and print are refused. Fails closed.
+     */
+    static boolean listenerBridgeConfirmed(boolean featureSupported, boolean legacyBridge, ListenerProbe probe) {
+        if (!featureSupported || legacyBridge || probe == null) return false;
+        try {
+            probe.install();
+            return true;
+        } catch (Exception | LinkageError e) {
+            return false;
+        }
+    }
+
     /** J08-5: how many times a print still open after returning to the app is checked before it is answered. */
     static final int PRINT_CHECKS = 3;
 
