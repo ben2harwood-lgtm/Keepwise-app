@@ -42,15 +42,15 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-6177 approved for course 15-18: For assessed work, ask which awarding body’s rules apply. Submit your own work. If AI is allowed, check what to keep and how to acknowledge it.
 - CLM-6178 approved for course 15-18: Festival organiser’s own site · updated 9am today
 - CLM-6180 approved for course 15-18: Look for the organiser’s own update.
-- CLM-6181 approved for course 15-18: The organiser’s own site
-- CLM-6182 approved for course 15-18: That one gives different details. Which result repeats the screenshot’s claim?
-- CLM-6183 approved for course 15-18: The site says something new.
+- CLM-349-533 approved for course 15-18: The organiser’s own site
+- CLM-349-534 approved for course 15-18: That one gives different details. Which result repeats the screenshot’s claim?
+- CLM-349-535 approved for course 15-18: The site says something new.
 - CLM-6184 approved for course 15-18: Find the result that copies the claim.
 - CLM-6185 approved for course 15-18: That story is from last year. Which result repeats today’s claim?
 - CLM-6186 approved for course 15-18: The story is about another year.
 - CLM-6187 approved for course 15-18: Who runs the festival?
 - CLM-6190 approved for course 15-18: The “refunds today only” rumour stops with you.
-- CLM-6191 approved for course 15-18: Check the date. Which result is today’s update from the organiser?
+- CLM-349-536 approved for course 15-18: Check the date. Which result is today’s update from the organiser?
 - CLM-6193 approved for course 15-18: Festival organiser’s own site · updated 2pm today
 - CLM-6194 approved for course 15-18: Because of high winds, all Saturday shows are now cancelled. Ticket holders will be emailed about refunds.
 - CLM-6195 approved for course 15-18: Keep saying Saturday goes ahead, because you checked this morning
@@ -58,7 +58,7 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-6197 approved for course 15-18: Friends travel to a cancelled show.
 - CLM-6202 approved for course 15-18: Share the screenshot now, since it turned out right
 - CLM-6253 approved for course 15-18: Which warning signs can you remember? Point, say them or pass.
-- CLM-6254 approved for course 15-18: Need a clue? Think about what a message wants you to do, and how fast.
+- CLM-349-541 approved for course 15-18: Need a clue? Think about what a message wants you to do, and how fast.
 - CLM-6276 approved for course 15-18: Yes. It repeats the claim. That gives us no independent confirmation. Next, who runs the festival?
 - CLM-6277 approved for course 15-18: Yes. The organiser says only the late-night stage is cancelled. Tell someone with a Saturday ticket that Saturday goes ahead, and point them to the organiser’s page. Late-night stage tickets are the exception.
 - CLM-6278 approved for course 15-18: It’s 2pm. Read the new notice. What has changed?

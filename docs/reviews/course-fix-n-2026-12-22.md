@@ -23,7 +23,7 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-3092 approved for course 8-11, 12-14, 15-18: When and where it first appeared.
 - CLM-6015 approved for course 8-11, 12-14, 15-18, adults: My photo or ID
 - CLM-6060 approved for course 8-11, 12-14, 15-18, adults: A reply goes back to the same sender. Which number do you already have for him?
-- CLM-6062 approved for course 8-11, 12-14, 15-18, adults: Quiz night helper bot
+- CLM-349-507 approved for course 8-11, 12-14, 15-18, adults: Quiz night helper bot
 - CLM-6067 approved for course 8-11, 12-14, 15-18, adults: It may just say yes. Where could you see the guide’s own page?
 - CLM-6069 approved for course 8-11, 12-14, 15-18, adults: Naming a guide isn’t the guide’s words. Can you find the page?
 - CLM-6071 approved for course 8-11, 12-14, 15-18, adults: Plant swap post
@@ -31,25 +31,25 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-6076 approved for course 8-11, 12-14, 15-18, adults: A link isn’t the words. What do the swap’s own rules say?
 - CLM-6078 approved for course 8-11, 12-14, 15-18, adults: The rules say ‘one free plant for each plant you bring’. Tell people that, or nothing.
 - CLM-6080 approved for course 8-11, 12-14, 15-18, adults: Story-maker app
-- CLM-6085 approved for course 8-11, 12-14, 15-18, adults: A bedroom photo can still show private things. What could stand in for it?
-- CLM-6087 approved for course 8-11, 12-14, 15-18, adults: The story still works, and nothing private goes in.
-- CLM-6089 approved for course 8-11, 12-14, 15-18, adults: Homework group chat
-- CLM-6092 approved for course 8-11, 12-14, 15-18, adults: The teacher allows AI for ideas only, with a note saying how you used it. Write the answer yourself.
+- CLM-349-511 approved for course 8-11, 12-14, 15-18, adults: A bedroom photo can still show private things. What could stand in for it?
+- CLM-349-512 approved for course 8-11, 12-14, 15-18, adults: The story still works, and nothing private goes in.
+- CLM-349-514 approved for course 8-11, 12-14, 15-18, adults: Homework group chat
+- CLM-349-516 approved for course 8-11, 12-14, 15-18, adults: The teacher allows AI for ideas only, with a note saying how you used it. Write the answer yourself.
 - CLM-6094 approved for course 8-11, 12-14, 15-18, adults: That could break the rule for this task. Who sets the rule?
 - CLM-6096 approved for course 8-11, 12-14, 15-18, adults: Changed words are still AI work handed in as yours. What does the teacher allow for this task?
 - CLM-6098 approved for course 8-11, 12-14, 15-18, adults: Neighbourhood page
-- CLM-6101 approved for course 8-11, 12-14, 15-18, adults: Others may still pass it on as true. Can you check first?
+- CLM-349-517 approved for course 8-11, 12-14, 15-18, adults: Others may still pass it on as true. Can you check first?
 - CLM-6105 approved for course 8-11, 12-14, 15-18, adults: Possible isn’t the same as here and today. Where else could you look?
-- CLM-6110 approved for course 8-11, 12-14, 15-18, adults: The first copy is from another bakery’s opening last year. Don’t share it as today’s.
+- CLM-349-520 approved for course 8-11, 12-14, 15-18, adults: The first copy is from another bakery’s opening last year. Don’t share it as today’s.
 - CLM-6112 approved for course 8-11, 12-14, 15-18, adults: The clip might be old. When did it first appear?
-- CLM-6114 approved for course 8-11, 12-14, 15-18, adults: Someone may know, but who posted it first?
-- CLM-6116 approved for course 8-11, 12-14, 15-18, adults: Climbing wall bookings
-- CLM-6119 approved for course 8-11, 12-14, 15-18, adults: A reply goes to the same sender, and the code is still at risk. Which number do you already have for the centre?
-- CLM-6123 approved for course 8-11, 12-14, 15-18, adults: Someone could use it to sign in. How could you reach the centre another way?
+- CLM-349-522 approved for course 8-11, 12-14, 15-18, adults: Someone may know, but who posted it first?
+- CLM-349-524 approved for course 8-11, 12-14, 15-18, adults: Climbing wall bookings
+- CLM-349-526 approved for course 8-11, 12-14, 15-18, adults: A reply goes to the same sender, and the code is still at risk. Which number do you already have for the centre?
+- CLM-349-528 approved for course 8-11, 12-14, 15-18, adults: Someone could use it to sign in. How could you reach the centre another way?
 - CLM-6126 approved for course 8-11, 12-14, 15-18, adults: Lee, football club leader (saved contact)
 - CLM-6188 approved for course 15-18: Yes. The organiser says only the late-night stage is cancelled. Tell someone with a Saturday ticket that Saturday goes ahead, and point them to the organiser’s page.
 - CLM-6250 approved for course 8-11, 12-14, 15-18: Try first, or pass.
-- CLM-6259 approved for course 8-11, 12-14, 15-18, adults: Try the saved number. No answer, or someone else may have the phone? Ask another trusted person. Don’t pay while checking.
+- CLM-349-545 approved for course 8-11, 12-14, 15-18, adults: Try the saved number. No answer, or someone else may have the phone? Ask another trusted person. Don’t pay while checking.
 - CLM-6267 approved for course 8-11, 12-14, 15-18, adults: You call the centre. Staff confirm your original slot. Never read out or send a sign-in code.
 - CLM-6268 approved for course 8-11, 12-14, 15-18, adults: Already shared it? Tell a trusted adult now. Show which service sent the code. Use Help now to get the account back.
 - CLM-6270 approved for course 8-11, 12-14, 15-18, adults: The club page, opened separately, confirms it. You’d miss training. What would you agree with your grown-up?

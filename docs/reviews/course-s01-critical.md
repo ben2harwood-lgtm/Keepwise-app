@@ -10,7 +10,7 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-447 approved for course 15-18: Even if you’re unsure, you can pause and ask a trusted adult for help before you act.
 - CLM-6248 approved for course 15-18: Tell your manager now and keep the receipt.
 - CLM-6293 approved for course 12-14, 15-18: Already happened? Do the first step now. Help now has the rest.
-- CLM-6298 approved for course 12-14, 15-18: My photo or ID: tell a trusted adult now.
+- CLM-349-550 approved for course 12-14, 15-18: My photo or ID: tell a trusted adult now.
 - CLM-6300 approved for course 8-11: Already happened? Do this now. Help now has the rest.
 - CLM-6305 approved for course 8-11: A photo or ID? Tell a trusted adult now.
 - CLM-6370 approved for course 12-14, 15-18: Hang up. Use another phone if possible. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.

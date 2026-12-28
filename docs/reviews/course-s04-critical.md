@@ -8,7 +8,7 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 
 - CLM-2975 approved for course 8-11, 15-18: Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead.
 - CLM-6293 approved for course 12-14, 15-18: Already happened? Do the first step now. Help now has the rest.
-- CLM-6298 approved for course 12-14, 15-18: My photo or ID: tell a trusted adult now.
+- CLM-349-550 approved for course 12-14, 15-18: My photo or ID: tell a trusted adult now.
 - CLM-8422 approved for course 8-11, 12-14, 15-18: This is pretend. Leave the tool closed. For real practice, check the age rule and permission with your grown-up and check what your teacher allows for this task. A story app asks for a photo of your face to make a character. What do you do?
 - CLM-349-005 approved for course 8-11, 12-14, 15-18: Mission. Choose a person and a day next week, privately. If they’re busy, try another trusted adult. Replace private details in a made-up prompt with blanks. If it still identifies someone, leave it out. Try a different made-up case before looking at the answer.
 - CLM-349-050 approved for course 8-11: That works. You can practise on paper or ask someone you trust. Point to the practice words. What did we leave out?

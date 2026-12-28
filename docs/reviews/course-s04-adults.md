@@ -32,7 +32,7 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-3094 approved for course adults: And before that
 - CLM-6139 approved for course adults: Find the page. Which words support the fact? Who wrote it and how do they know? Leave it out if you can’t check.
 - CLM-6293 approved for course adults: Already happened? Do the first step now. Help now has the rest.
-- CLM-6298 approved for course adults: My photo or ID: tell a trusted adult now.
+- CLM-349-550 approved for course adults: My photo or ID: tell a trusted adult now.
 - CLM-8422 approved for course adults: This is pretend. Leave the tool closed. For real practice, check the age rule and permission with your grown-up and check what your teacher allows for this task. A story app asks for a photo of your face to make a character. What do you do?
 - CLM-8423 approved for course adults: Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. Three things pop up. What would you do with each one?
 - CLM-8440 approved for course adults: You and your adult have a revision tool allowed for your age and task. Choose the shortest useful prompt for a French food quiz.

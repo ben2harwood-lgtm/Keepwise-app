@@ -54,10 +54,10 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-6247 approved for course adults: Already gave bank details? Call your bank now. Contact payroll on the usual work number straight away too. Ask where your wages are going. If that changed without your agreement, ask payroll to stop payment or contact its bank immediately if sent.
 - CLM-6252 approved for course adults: Maker check: one pretend club notice has lost its date. The other has lost its colour. Which change could send us there on the wrong day? Show your grown-up where you’d check. You can point, say it, write or pass.
 - CLM-6253 approved for course adults: Which warning signs can you remember? Point, say them or pass.
-- CLM-6254 approved for course adults: Need a clue? Think about what a message wants you to do, and how fast.
-- CLM-6255 approved for course adults: Trouble · a deadline · a secret · an ask.
+- CLM-349-541 approved for course adults: Need a clue? Think about what a message wants you to do, and how fast.
+- CLM-349-542 approved for course adults: Trouble · a deadline · a secret · an ask.
 - CLM-6293 approved for course adults: Already happened? Do the first step now. Help now has the rest.
-- CLM-6298 approved for course adults: My photo or ID: tell a trusted adult now.
+- CLM-349-550 approved for course adults: My photo or ID: tell a trusted adult now.
 - CLM-6300 approved for course adults: Already happened? Do this now. Help now has the rest.
 - CLM-6305 approved for course adults: A photo or ID? Tell a trusted adult now.
 - CLM-2802 approved for course adults: Knowing your student number doesn’t prove the caller works there. End the call and use a contact you already trust.

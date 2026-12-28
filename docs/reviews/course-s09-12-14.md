@@ -23,7 +23,7 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-6207 approved for course 12-14: When and where it first appeared. Look for the earliest copy and who posted it.
 - CLM-6251 approved for course 12-14: Maker check: on a pretend message from a saved contact, change one detail so it no longer fits your plan. Which detail changed our plan? Show how you’d check it. Put it back.
 - CLM-6253 approved for course 12-14: Which warning signs can you remember? Point, say them or pass.
-- CLM-6254 approved for course 12-14: Need a clue? Think about what a message wants you to do, and how fast.
+- CLM-349-541 approved for course 12-14: Need a clue? Think about what a message wants you to do, and how fast.
 - CLM-8430 approved for course 12-14: Which words try to stop you asking anyone for help?
 - CLM-8431 approved for course 12-14: A message worries you and you can’t tell if it’s real. What do you do?
 - CLM-8432 approved for course 12-14: What would you do with each of these?

@@ -34,7 +34,7 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-3096 approved for course 8-11: Maker check: on a pretend text, change the sender to a new number. Show your partner what changes. Put it back and say which number you’d use instead.
 - CLM-6206 approved for course 8-11: Hold it. Check somewhere else first, such as the original source. Still can’t tell? Don’t share it.
 - CLM-6253 approved for course 8-11: Which warning signs can you remember? Point, say them or pass.
-- CLM-6254 approved for course 8-11: Need a clue? Think about what a message wants you to do, and how fast.
+- CLM-349-541 approved for course 8-11: Need a clue? Think about what a message wants you to do, and how fast.
 - CLM-2917 approved for course 8-11: You and your adult started sign-in in your usual pretend library app. The adult handles the app. Who started this, and where does it go?
 - CLM-349-002 approved for course 8-11: Pause and try another way.
 - CLM-349-002 approved for course 8-11: Try the decision again.

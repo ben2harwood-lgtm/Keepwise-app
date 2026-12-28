@@ -13,9 +13,9 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-2616 approved for course 8-11: Wait and see whether the stranger messages again before doing anything
 - CLM-8456 approved for course 8-11, 12-14: If who collects me changes, I show my teacher or group leader and stay with them. They use the contact details they hold. I only leave when staff confirm who can collect me. If nobody answers, I stay with staff while they follow the collection plan. If I feel uncomfortable, I tell another adult. I don’t have to go alone.
 - CLM-2971 approved for course 12-14, 15-18: If someone has your timetable or address and you’re worried, tell a trusted adult and school now. If home is the worry, go straight to a teacher or another trusted adult.
-- CLM-6255 approved for course 8-11, 12-14, 15-18: Trouble · a deadline · a secret · an ask.
+- CLM-349-542 approved for course 8-11, 12-14, 15-18: Trouble · a deadline · a secret · an ask.
 - CLM-6293 approved for course 12-14, 15-18: Already happened? Do the first step now. Help now has the rest.
-- CLM-6298 approved for course 12-14, 15-18: My photo or ID: tell a trusted adult now.
+- CLM-349-550 approved for course 12-14, 15-18: My photo or ID: tell a trusted adult now.
 - CLM-6300 approved for course 8-11: Already happened? Do this now. Help now has the rest.
 - CLM-6305 approved for course 8-11: A photo or ID? Tell a trusted adult now.
 - CLM-6325 approved for course 15-18: Already left it? Tell the owner straight away so they can check the door. Don’t go back for it alone.

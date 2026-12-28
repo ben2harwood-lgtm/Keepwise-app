@@ -22,7 +22,7 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-3096 approved for course 12-14: Maker check: on a pretend text, change the sender to a new number. Show your partner what changes. Put it back and say which number you’d use instead.
 - CLM-6206 approved for course 12-14: Hold it. Check somewhere else first, such as the original source. Still can’t tell? Don’t share it.
 - CLM-6253 approved for course 12-14: Which warning signs can you remember? Point, say them or pass.
-- CLM-6254 approved for course 12-14: Need a clue? Think about what a message wants you to do, and how fast.
+- CLM-349-541 approved for course 12-14: Need a clue? Think about what a message wants you to do, and how fast.
 - CLM-2918 approved for course 12-14: You started the reset in your usual game app. It’s waiting for a code.
 - CLM-349-002 approved for course 12-14: One question before we carry on. Say, point to or write one check you made in the first half, in your own words. One go is enough.
 - CLM-349-002 approved for course 12-14: A week later

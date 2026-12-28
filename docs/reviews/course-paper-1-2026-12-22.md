@@ -18,19 +18,19 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-6054 approved for course 8-11, 12-14, 15-18, adults: It’s Uncle Sam, new phone. I’m stuck at the station and need £15 for a ticket. Don’t call, my battery’s nearly gone.
 - CLM-6055 approved for course 8-11, 12-14, 15-18, adults: Send £15 because it’s only a ticket
 - CLM-6059 approved for course 8-11, 12-14, 15-18, adults: Reply to ask which station he’s at
-- CLM-6063 approved for course 8-11, 12-14, 15-18, adults: The tallest waterfall in our county is 90 metres. It’s in the county walking guide. Put it in the quiz?
+- CLM-349-508 approved for course 8-11, 12-14, 15-18, adults: The tallest waterfall in our county is 90 metres. It’s in the county walking guide. Put it in the quiz?
 - CLM-6064 approved for course 8-11, 12-14, 15-18, adults: Find the walking guide’s page first
 - CLM-6066 approved for course 8-11, 12-14, 15-18, adults: Ask the bot whether it’s sure
 - CLM-6068 approved for course 8-11, 12-14, 15-18, adults: Use 90 metres because it names a guide
 - CLM-6070 approved for course adults: New case: a quiz question, not a project. The bot names a guide. Good answer: find the page and use its words.
-- CLM-6072 approved for course 8-11, 12-14, 15-18, adults: Everyone gets a free plant at Saturday’s swap! Proof: link to the swap rules.
+- CLM-349-509 approved for course 8-11, 12-14, 15-18, adults: Everyone gets a free plant at Saturday’s swap! Proof: link to the swap rules.
 - CLM-6073 approved for course 8-11, 12-14, 15-18, adults: Share it and add ‘check the link’
 - CLM-6075 approved for course 8-11, 12-14, 15-18, adults: Share it because there’s a link
 - CLM-6079 approved for course adults: New case: a plant swap post with a link as proof. Good answer: leave the link, find the rules yourself and look for the words.
-- CLM-6222 approved for course adults: Answers for the adult · Seven days later
-- CLM-6257 approved for course 8-11, 12-14, 15-18, adults: Your phone has had Uncle Sam’s number saved for years.
-- CLM-6258 approved for course 8-11, 12-14, 15-18, adults: Check on Uncle Sam’s saved number
-- CLM-6261 approved for course 8-11, 12-14, 15-18, adults: Find the swap rules yourself
+- CLM-349-539 approved for course adults: Answers for the adult · Seven days later
+- CLM-349-543 approved for course 8-11, 12-14, 15-18, adults: Your phone has had Uncle Sam’s number saved for years.
+- CLM-349-544 approved for course 8-11, 12-14, 15-18, adults: Check on Uncle Sam’s saved number
+- CLM-349-546 approved for course 8-11, 12-14, 15-18, adults: Find the swap rules yourself
 - CLM-6286 approved for course 8-11, 12-14, 15-18, adults: Print the seven-day question
 - CLM-2923 approved for course 8-11, 12-14, 15-18, adults: Listen for what changed, why it matters and what they would do next.
 - CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Session 1 of 10 · paper version

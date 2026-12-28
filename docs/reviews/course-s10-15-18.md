@@ -30,7 +30,7 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-6208 approved for course 15-18: Keep it private. Don’t read it out or send it, even to someone you know. Check with the service or the person on a number you already have.
 - CLM-6252 approved for course 15-18: Maker check: one pretend club notice has lost its date. The other has lost its colour. Which change could send us there on the wrong day? Show your grown-up where you’d check. You can point, say it, write or pass.
 - CLM-6253 approved for course 15-18: Which warning signs can you remember? Point, say them or pass.
-- CLM-6254 approved for course 15-18: Need a clue? Think about what a message wants you to do, and how fast.
+- CLM-349-541 approved for course 15-18: Need a clue? Think about what a message wants you to do, and how fast.
 - CLM-2802 approved for course 15-18: Knowing your student number doesn’t prove the caller works there. End the call and use a contact you already trust.
 - CLM-2803 approved for course 15-18: Each case mixes ideas from earlier sessions. Decide first and explain why. Some messages fit the plan.
 - CLM-2925 approved for course 15-18: Which details did you agree?

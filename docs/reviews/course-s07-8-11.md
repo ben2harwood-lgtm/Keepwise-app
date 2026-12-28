@@ -25,7 +25,7 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-3094 approved for course 8-11: And before that
 - CLM-3095 approved for course 8-11: Maker check: on a pretend notice, cover the date. Show your partner what changes. Put it back and say where you’d look for the first copy.
 - CLM-6253 approved for course 8-11: Which warning signs can you remember? Point, say them or pass.
-- CLM-6254 approved for course 8-11: Need a clue? Think about what a message wants you to do, and how fast.
+- CLM-349-541 approved for course 8-11: Need a clue? Think about what a message wants you to do, and how fast.
 - CLM-8427 approved for course 8-11: Which words show this message has been passed along before it reached you?
 - CLM-8428 approved for course 8-11: A video says it shows snow in your town today. How would you check before you share it?
 - CLM-8429 approved for course 8-11: Three posts appear in the class chat. What would you do with each one?

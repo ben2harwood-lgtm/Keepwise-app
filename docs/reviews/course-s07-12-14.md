@@ -33,8 +33,8 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-6144 approved for course 12-14: Town pool operator · council leisure service · updated Monday
 - CLM-6145 approved for course 12-14: The operator’s update
 - CLM-6146 approved for course 12-14: That one gives different details. Which result uses the post’s own words?
-- CLM-6147 approved for course 12-14: The update says something new.
-- CLM-6148 approved for course 12-14: Find the result that copies the post.
+- CLM-349-531 approved for course 12-14: The update says something new.
+- CLM-349-532 approved for course 12-14: Find the result that copies the post.
 - CLM-6150 approved for course 12-14: You’ve found a copy, not a source.
 - CLM-6151 approved for course 12-14: Look for whoever runs the pool.
 - CLM-6152 approved for course 12-14: It’s older and about training. Which result uses the post’s own words?
@@ -63,7 +63,7 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-6175 approved for course 12-14: The wrong claim spreads again.
 - CLM-6176 approved for course 12-14: Pass on the operator’s date instead.
 - CLM-6253 approved for course 12-14: Which warning signs can you remember? Point, say them or pass.
-- CLM-6254 approved for course 12-14: Need a clue? Think about what a message wants you to do, and how fast.
+- CLM-349-541 approved for course 12-14: Need a clue? Think about what a message wants you to do, and how fast.
 - CLM-6275 approved for course 12-14: Yes. It repeats the claim. That gives us no independent confirmation. Next, who runs the pool?
 - CLM-8427 approved for course 12-14: Which words show this message has been passed along before it reached you?
 - CLM-8428 approved for course 12-14: A video says it shows snow in your town today. How would you check before you share it?

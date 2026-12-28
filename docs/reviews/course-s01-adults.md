@@ -46,7 +46,7 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-3144 approved for course adults: Maker check: on a pretend message, add a deadline such as ‘in the next ten minutes’. Show your partner what changes. Put it back and say what you’d do instead.
 - CLM-6248 approved for course adults: Tell your manager now and keep the receipt.
 - CLM-6293 approved for course adults: Already happened? Do the first step now. Help now has the rest.
-- CLM-6298 approved for course adults: My photo or ID: tell a trusted adult now.
+- CLM-349-550 approved for course adults: My photo or ID: tell a trusted adult now.
 - CLM-6300 approved for course adults: Already happened? Do this now. Help now has the rest.
 - CLM-6305 approved for course adults: A photo or ID? Tell a trusted adult now.
 - CLM-6370 approved for course adults: Hang up. Use another phone if possible. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.

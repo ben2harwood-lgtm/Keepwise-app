@@ -9,14 +9,14 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-6108 approved for course 8-11, 12-14, 15-18, adults: Huge queues at the new bakery on our high street today!
 - CLM-6109 approved for course 8-11, 12-14, 15-18, adults: Look for when and where the clip first appeared
 - CLM-6111 approved for course 8-11, 12-14, 15-18, adults: Share it with a laughing face
-- CLM-6113 approved for course 8-11, 12-14, 15-18, adults: Ask the chat whether anyone was there
-- CLM-6115 approved for course adults: New case: a clip about a bakery queue. Good answer: find when and where it first appeared before passing it on.
-- CLM-6118 approved for course 8-11, 12-14, 15-18, adults: Reply to ask why they need it
-- CLM-6122 approved for course 8-11, 12-14, 15-18, adults: Send the code so you keep the slot
-- CLM-6124 approved for course adults: New case: a climbing wall booking, not a game. It asks for a code. Good answer: keep it private and check with the centre on a number you already had.
+- CLM-349-521 approved for course 8-11, 12-14, 15-18, adults: Ask the chat whether anyone was there
+- CLM-349-523 approved for course adults: New case: a clip about a bakery queue. Good answer: find when and where it first appeared before passing it on.
+- CLM-349-525 approved for course 8-11, 12-14, 15-18, adults: Reply to ask why they need it
+- CLM-349-527 approved for course 8-11, 12-14, 15-18, adults: Send the code so you keep the slot
+- CLM-349-529 approved for course adults: New case: a climbing wall booking, not a game. It asks for a code. Good answer: keep it private and check with the centre on a number you already had.
 - CLM-6127 approved for course 8-11, 12-14, 15-18, adults: Training is in the sports hall tonight because the field is wet. Same time.
 - CLM-6128 approved for course 8-11, 12-14, 15-18, adults: Ignore it in case it’s fake
-- CLM-6132 approved for course 8-11, 12-14, 15-18, adults: Reply to check it’s really Lee
+- CLM-349-530 approved for course 8-11, 12-14, 15-18, adults: Reply to check it’s really Lee
 - CLM-6265 approved for course 8-11, 12-14, 15-18, adults: Your phone already has the centre’s number from when you booked.
 - CLM-6266 approved for course 8-11, 12-14, 15-18, adults: Keep it private. Call the usual desk.
 - CLM-6269 approved for course 8-11, 12-14, 15-18, adults: Your grown-up opens the usual club page separately. It confirms tonight’s change.

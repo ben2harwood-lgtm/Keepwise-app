@@ -12,9 +12,9 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-2935 approved for course 15-18: Blocking is a fair step, but not the whole fix. Don’t agree to receive money. If you said yes already, or money has come in, don’t spend, withdraw or send it on, even “back”. Tell your bank now, including any pressure, and let it investigate. Tell someone you trust.
 - CLM-2962 approved for course 15-18: If someone is in danger, call 999. Asked to receive money and pass it on for someone? Tell police on 101 and report the account where it contacted you.
 - CLM-6247 approved for course 15-18: Already gave bank details? Call your bank now. Contact payroll on the usual work number straight away too. Ask where your wages are going. If that changed without your agreement, ask payroll to stop payment or contact its bank immediately if sent.
-- CLM-6255 approved for course 8-11, 12-14, 15-18: Trouble · a deadline · a secret · an ask.
+- CLM-349-542 approved for course 8-11, 12-14, 15-18: Trouble · a deadline · a secret · an ask.
 - CLM-6293 approved for course 12-14, 15-18: Already happened? Do the first step now. Help now has the rest.
-- CLM-6298 approved for course 12-14, 15-18: My photo or ID: tell a trusted adult now.
+- CLM-349-550 approved for course 12-14, 15-18: My photo or ID: tell a trusted adult now.
 - CLM-6300 approved for course 8-11: Already happened? Do this now. Help now has the rest.
 - CLM-6305 approved for course 8-11: A photo or ID? Tell a trusted adult now.
 - CLM-349-009 approved for course 8-11, 12-14, 15-18: A stranger wants the sign-in code from your phone to unlock a bonus track.

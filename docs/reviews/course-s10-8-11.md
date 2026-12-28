@@ -39,7 +39,7 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-6208 approved for course 8-11: Keep it private. Don’t read it out or send it, even to someone you know. Check with the service or the person on a number you already have.
 - CLM-6252 approved for course 8-11: Maker check: one pretend club notice has lost its date. The other has lost its colour. Which change could send us there on the wrong day? Show your grown-up where you’d check. You can point, say it, write or pass.
 - CLM-6253 approved for course 8-11: Which warning signs can you remember? Point, say them or pass.
-- CLM-6254 approved for course 8-11: Need a clue? Think about what a message wants you to do, and how fast.
+- CLM-349-541 approved for course 8-11: Need a clue? Think about what a message wants you to do, and how fast.
 - CLM-2925 approved for course 8-11: Which details did you agree?
 - CLM-2926 approved for course 8-11: Compare the plan with what you agreed before the message.
 - CLM-349-002 approved for course 8-11: Pause and try another way.

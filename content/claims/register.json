@@ -40397,7 +40397,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-6000",
+      "id": "CLM-349-501",
       "wording": "Someone can see or control my screen",
       "sources": [
         "components/course/help.tsx"
@@ -40439,7 +40439,7 @@
       ]
     },
     {
-      "id": "CLM-6004",
+      "id": "CLM-349-502",
       "wording": "Ask them to stop the payment and block any card at risk. Use another phone if you can.",
       "sources": [
         "components/course/help.tsx",
@@ -40558,7 +40558,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-6014",
+      "id": "CLM-349-503",
       "wording": "Get help checking the device and run a full scan if you have antivirus. On a phone, contact your mobile provider. On a work device, tell IT now.",
       "sources": [
         "components/course/help.tsx",
@@ -41088,7 +41088,7 @@
       ]
     },
     {
-      "id": "CLM-6042",
+      "id": "CLM-349-504",
       "wording": "Someone says they're in trouble, or something bad will happen",
       "sources": [
         "components/course/tells.ts"
@@ -41119,7 +41119,7 @@
       ]
     },
     {
-      "id": "CLM-6044",
+      "id": "CLM-349-505",
       "wording": "Quick, now, before it goes",
       "sources": [
         "components/course/tells.ts"
@@ -41150,7 +41150,7 @@
       ]
     },
     {
-      "id": "CLM-6046",
+      "id": "CLM-349-506",
       "wording": "Don't tell anyone, don't call",
       "sources": [
         "components/course/tells.ts"
@@ -41368,7 +41368,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-6062",
+      "id": "CLM-349-507",
       "wording": "Quiz night helper bot",
       "sources": [
         "components/course/seven-day.ts"
@@ -41399,7 +41399,7 @@
       ]
     },
     {
-      "id": "CLM-6063",
+      "id": "CLM-349-508",
       "wording": "The tallest waterfall in our county is 90 metres. It’s in the county walking guide. Put it in the quiz?",
       "sources": [
         "components/course/seven-day.ts"
@@ -41660,7 +41660,7 @@
       ]
     },
     {
-      "id": "CLM-6072",
+      "id": "CLM-349-509",
       "wording": "Everyone gets a free plant at Saturday’s swap! Proof: link to the swap rules.",
       "sources": [
         "components/course/seven-day.ts"
@@ -41936,7 +41936,7 @@
       ]
     },
     {
-      "id": "CLM-6082",
+      "id": "CLM-349-510",
       "wording": "Add both for the best story",
       "sources": [
         "components/course/seven-day.ts"
@@ -42014,7 +42014,7 @@
       ]
     },
     {
-      "id": "CLM-6085",
+      "id": "CLM-349-511",
       "wording": "A bedroom photo can still show private things. What could stand in for it?",
       "sources": [
         "components/course/seven-day.ts"
@@ -42045,7 +42045,7 @@
       ]
     },
     {
-      "id": "CLM-6087",
+      "id": "CLM-349-512",
       "wording": "The story still works, and nothing private goes in.",
       "sources": [
         "components/course/seven-day.ts"
@@ -42076,7 +42076,7 @@
       ]
     },
     {
-      "id": "CLM-6088",
+      "id": "CLM-349-513",
       "wording": "New case: a story app asking for a photo and a school badge. Good answer: leave private details out and use made-up ones, or don’t use the tool.",
       "sources": [
         "components/course/seven-day.ts"
@@ -42104,7 +42104,7 @@
       ]
     },
     {
-      "id": "CLM-6089",
+      "id": "CLM-349-514",
       "wording": "Homework group chat",
       "sources": [
         "components/course/seven-day.ts"
@@ -42135,7 +42135,7 @@
       ]
     },
     {
-      "id": "CLM-6090",
+      "id": "CLM-349-515",
       "wording": "Just paste the history question into an AI and copy the answer. Everyone’s doing it.",
       "sources": [
         "components/course/seven-day.ts"
@@ -42166,7 +42166,7 @@
       ]
     },
     {
-      "id": "CLM-6092",
+      "id": "CLM-349-516",
       "wording": "The teacher allows AI for ideas only, with a note saying how you used it. Write the answer yourself.",
       "sources": [
         "components/course/seven-day.ts"
@@ -42442,7 +42442,7 @@
       ]
     },
     {
-      "id": "CLM-6101",
+      "id": "CLM-349-517",
       "wording": "Others may still pass it on as true. Can you check first?",
       "sources": [
         "components/course/seven-day.ts"
@@ -42473,7 +42473,7 @@
       ]
     },
     {
-      "id": "CLM-6102",
+      "id": "CLM-349-518",
       "wording": "Hold it and look for the photo somewhere else",
       "sources": [
         "components/course/seven-day.ts"
@@ -42504,7 +42504,7 @@
       ]
     },
     {
-      "id": "CLM-6103",
+      "id": "CLM-349-519",
       "wording": "A search shows the same photo from another town two years ago. Don’t pass it on as today’s.",
       "sources": [
         "components/course/seven-day.ts"
@@ -42672,7 +42672,7 @@
       ]
     },
     {
-      "id": "CLM-6110",
+      "id": "CLM-349-520",
       "wording": "The first copy is from another bakery’s opening last year. Don’t share it as today’s.",
       "sources": [
         "components/course/seven-day.ts"
@@ -42765,7 +42765,7 @@
       ]
     },
     {
-      "id": "CLM-6113",
+      "id": "CLM-349-521",
       "wording": "Ask the chat whether anyone was there",
       "sources": [
         "components/course/seven-day.ts"
@@ -42796,7 +42796,7 @@
       ]
     },
     {
-      "id": "CLM-6114",
+      "id": "CLM-349-522",
       "wording": "Someone may know, but who posted it first?",
       "sources": [
         "components/course/seven-day.ts"
@@ -42827,7 +42827,7 @@
       ]
     },
     {
-      "id": "CLM-6115",
+      "id": "CLM-349-523",
       "wording": "New case: a clip about a bakery queue. Good answer: find when and where it first appeared before passing it on.",
       "sources": [
         "components/course/seven-day.ts"
@@ -42855,7 +42855,7 @@
       ]
     },
     {
-      "id": "CLM-6116",
+      "id": "CLM-349-524",
       "wording": "Climbing wall bookings",
       "sources": [
         "components/course/seven-day.ts"
@@ -42902,7 +42902,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-6118",
+      "id": "CLM-349-525",
       "wording": "Reply to ask why they need it",
       "sources": [
         "components/course/seven-day.ts"
@@ -42933,7 +42933,7 @@
       ]
     },
     {
-      "id": "CLM-6119",
+      "id": "CLM-349-526",
       "wording": "A reply goes to the same sender, and the code is still at risk. Which number do you already have for the centre?",
       "sources": [
         "components/course/seven-day.ts"
@@ -42964,7 +42964,7 @@
       ]
     },
     {
-      "id": "CLM-6122",
+      "id": "CLM-349-527",
       "wording": "Send the code so you keep the slot",
       "sources": [
         "components/course/seven-day.ts"
@@ -42995,7 +42995,7 @@
       ]
     },
     {
-      "id": "CLM-6123",
+      "id": "CLM-349-528",
       "wording": "Someone could use it to sign in. How could you reach the centre another way?",
       "sources": [
         "components/course/seven-day.ts"
@@ -43026,7 +43026,7 @@
       ]
     },
     {
-      "id": "CLM-6124",
+      "id": "CLM-349-529",
       "wording": "New case: a climbing wall booking, not a game. It asks for a code. Good answer: keep it private and check with the centre on a number you already had.",
       "sources": [
         "components/course/seven-day.ts"
@@ -43147,7 +43147,7 @@
       ]
     },
     {
-      "id": "CLM-6132",
+      "id": "CLM-349-530",
       "wording": "Reply to check it’s really Lee",
       "sources": [
         "components/course/seven-day.ts"
@@ -43459,7 +43459,7 @@
       ]
     },
     {
-      "id": "CLM-6147",
+      "id": "CLM-349-531",
       "wording": "The update says something new.",
       "sources": [
         "components/course/returns.ts"
@@ -43497,7 +43497,7 @@
       ]
     },
     {
-      "id": "CLM-6148",
+      "id": "CLM-349-532",
       "wording": "Find the result that copies the post.",
       "sources": [
         "components/course/returns.ts"
@@ -44707,7 +44707,7 @@
       ]
     },
     {
-      "id": "CLM-6181",
+      "id": "CLM-349-533",
       "wording": "The organiser’s own site",
       "sources": [
         "components/course/returns.ts"
@@ -44745,7 +44745,7 @@
       ]
     },
     {
-      "id": "CLM-6182",
+      "id": "CLM-349-534",
       "wording": "That one gives different details. Which result repeats the screenshot’s claim?",
       "sources": [
         "components/course/returns.ts"
@@ -44783,7 +44783,7 @@
       ]
     },
     {
-      "id": "CLM-6183",
+      "id": "CLM-349-535",
       "wording": "The site says something new.",
       "sources": [
         "components/course/returns.ts"
@@ -45055,7 +45055,7 @@
       ]
     },
     {
-      "id": "CLM-6191",
+      "id": "CLM-349-536",
       "wording": "Check the date. Which result is today’s update from the organiser?",
       "sources": [
         "components/course/returns.ts"
@@ -45564,7 +45564,7 @@
       ]
     },
     {
-      "id": "CLM-6213",
+      "id": "CLM-349-537",
       "wording": "`${label}, step ${i + 1} of ${items.length}, ${item}`",
       "sources": [
         "components/course/ArrangeStep.tsx"
@@ -45598,7 +45598,7 @@
       ]
     },
     {
-      "id": "CLM-6214",
+      "id": "CLM-349-538",
       "wording": "Keep playing {route.name} at step {index + 1}",
       "sources": [
         "components/course/SessionPlayer.tsx"
@@ -45734,7 +45734,7 @@
       ]
     },
     {
-      "id": "CLM-6222",
+      "id": "CLM-349-539",
       "wording": "Answers for the adult · Seven days later",
       "sources": [
         "components/course/SevenDayPaper.tsx"
@@ -45763,7 +45763,7 @@
       ]
     },
     {
-      "id": "CLM-6223",
+      "id": "CLM-349-540",
       "wording": "Session {number} · Seven days later · {madeUpLabel(card.message.from)}",
       "sources": [
         "components/course/SevenDayPaper.tsx"
@@ -59589,7 +59589,7 @@
       ]
     },
     {
-      "id": "CLM-6254",
+      "id": "CLM-349-541",
       "wording": "Need a clue? Think about what a message wants you to do, and how fast.",
       "sources": [
         "components/course/tells.ts"
@@ -59767,7 +59767,7 @@
       ]
     },
     {
-      "id": "CLM-6255",
+      "id": "CLM-349-542",
       "wording": "Trouble · a deadline · a secret · an ask.",
       "sources": [
         "components/course/tells.ts"
@@ -59883,7 +59883,7 @@
       ]
     },
     {
-      "id": "CLM-6257",
+      "id": "CLM-349-543",
       "wording": "Your phone has had Uncle Sam’s number saved for years.",
       "sources": [
         "components/course/seven-day.ts"
@@ -59914,7 +59914,7 @@
       ]
     },
     {
-      "id": "CLM-6258",
+      "id": "CLM-349-544",
       "wording": "Check on Uncle Sam’s saved number",
       "sources": [
         "components/course/seven-day.ts"
@@ -59945,7 +59945,7 @@
       ]
     },
     {
-      "id": "CLM-6259",
+      "id": "CLM-349-545",
       "wording": "Try the saved number. No answer, or someone else may have the phone? Ask another trusted person. Don’t pay while checking.",
       "sources": [
         "components/course/seven-day.ts"
@@ -59992,7 +59992,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-6261",
+      "id": "CLM-349-546",
       "wording": "Find the swap rules yourself",
       "sources": [
         "components/course/seven-day.ts"
@@ -60023,7 +60023,7 @@
       ]
     },
     {
-      "id": "CLM-6262",
+      "id": "CLM-349-547",
       "wording": "Invent the room. Skip the badge",
       "sources": [
         "components/course/seven-day.ts"
@@ -60054,7 +60054,7 @@
       ]
     },
     {
-      "id": "CLM-6263",
+      "id": "CLM-349-548",
       "wording": "This is pretend. Keep the app closed. What would you do first?",
       "sources": [
         "components/course/seven-day.ts"
@@ -60350,7 +60350,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-6274",
+      "id": "CLM-349-549",
       "wording": "New case: a genuine change of venue. The club page, opened separately, confirms it. Good answer: agree how to get there and who will meet you, then go. A reply can’t prove who sent it. Ages 12 and up can agree to travel on their own.",
       "sources": [
         "components/course/seven-day.ts"
@@ -61185,7 +61185,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-6298",
+      "id": "CLM-349-550",
       "wording": "My photo or ID: tell a trusted adult now.",
       "sources": [
         "components/course/recovery.ts"
@@ -61331,7 +61331,7 @@
       ]
     },
     {
-      "id": "CLM-6299",
+      "id": "CLM-349-551",
       "wording": "Report it: if someone is in danger now, call 999.",
       "sources": [
         "components/course/recovery.ts"
@@ -61798,7 +61798,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-6312",
+      "id": "CLM-349-552",
       "wording": "Money arrived that you didn’t expect, or someone wants you to pass money on? Don’t spend, withdraw or send it on, even “back”. Tell your bank now. Then tell police on 101 and report the account where it contacted you.",
       "sources": [
         "components/course/help.tsx"
@@ -61815,7 +61815,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-6313",
+      "id": "CLM-349-553",
       "wording": "For a fake profile or another harmful post, report the post or account in the app first. Block unwanted contact.",
       "sources": [
         "components/course/help.tsx"
@@ -61832,7 +61832,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-6314",
+      "id": "CLM-349-554",
       "wording": "A suspicious call to your mobile? Text the word “Call” and their number to 7726.",
       "sources": [
         "components/course/help.tsx"
@@ -62008,7 +62008,7 @@
       ]
     },
     {
-      "id": "CLM-6324",
+      "id": "CLM-349-555",
       "wording": "Already sent it? Stop replying. Tell a trusted adult now, and the club or school.",
       "sources": [
         "components/course/recovery.ts"
@@ -62458,7 +62458,7 @@
       ]
     },
     {
-      "id": "CLM-6348",
+      "id": "CLM-349-556",
       "wording": "Already uploaded either item? Tell a trusted adult and school now. For ID, tell whoever issued it and ask your bank to watch for anything unusual. Help now has the rest.",
       "sources": [
         "components/course/sessions/session-10.ts"
@@ -62509,7 +62509,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-6351",
+      "id": "CLM-349-557",
       "wording": "If someone got into your real account, change the password if you can still sign in, or use the service’s account recovery if you can’t. For a separate profile pretending to be you, report impersonation on the platform.",
       "sources": [
         "components/course/help.tsx",
@@ -62598,7 +62598,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-6360",
+      "id": "CLM-349-558",
       "wording": "The contacts on the pretend phone and in the practice cases are made up. Don’t dial them. The numbers in this box are real. In real life, 159 connects you to your own bank and covers most UK current accounts. Your phone provider sets the call charge. 159 will never call you.",
       "sources": [
         "components/course/help.tsx"
@@ -62899,7 +62899,7 @@
       "withdrawWhen": "The wording, the source page or its advice changes."
     },
     {
-      "id": "CLM-6381",
+      "id": "CLM-349-559",
       "wording": "For example, “Send £5 before the bell” has an ask and a deadline. Who could you check with before doing anything?",
       "sources": [
         "components/course/tells.ts"

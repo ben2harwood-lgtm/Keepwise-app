@@ -10,9 +10,9 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-445 approved for course 15-18: Someone else would be using your account to move money.
 - CLM-8454 approved for course 8-11, 12-14, 15-18: Already used help you’re unsure about? Stop. Keep your own draft and the record of help. Tell your teacher now, even if you handed it in. Don’t change a submitted assessment yourself.
 - CLM-6247 approved for course 15-18: Already gave bank details? Call your bank now. Contact payroll on the usual work number straight away too. Ask where your wages are going. If that changed without your agreement, ask payroll to stop payment or contact its bank immediately if sent.
-- CLM-6255 approved for course 8-11, 12-14, 15-18: Trouble · a deadline · a secret · an ask.
+- CLM-349-542 approved for course 8-11, 12-14, 15-18: Trouble · a deadline · a secret · an ask.
 - CLM-6293 approved for course 12-14, 15-18: Already happened? Do the first step now. Help now has the rest.
-- CLM-6298 approved for course 12-14, 15-18: My photo or ID: tell a trusted adult now.
+- CLM-349-550 approved for course 12-14, 15-18: My photo or ID: tell a trusted adult now.
 - CLM-6300 approved for course 8-11: Already happened? Do this now. Help now has the rest.
 - CLM-6305 approved for course 8-11: A photo or ID? Tell a trusted adult now.
 - CLM-349-011 approved for course 8-11, 12-14, 15-18: Keep real details off this sheet: names, contact details, codes and your check word. You can tell someone you trust about a worry at any time. You can say your plan or point. Anyone who gets a printout or saved file may see it. If collection changes, stay with staff. They use the contacts they hold. Leave only when they confirm who may collect you. No answer? Stay with staff while they follow the plan. If you feel uneasy, tell another adult. You don’t have to go alone. When ___ happens, I’ll ___. Choose a person and day privately. Who else could help if they’re busy? Leave names off this sheet.

@@ -8,7 +8,7 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 
 - CLM-448 approved for course 8-11, 12-14, 15-18, adults: A clue to try.
 - CLM-3072 approved for course 8-11, 12-14, 15-18, adults: A clue to try.
-- CLM-6044 approved for course 8-11, 12-14, 15-18, adults: Quick, now, before it goes
+- CLM-349-505 approved for course 8-11, 12-14, 15-18, adults: Quick, now, before it goes
 - CLM-2922 approved for course 8-11, 12-14, 15-18, adults: Print blank routines
 - CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: Money
 - CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: A link

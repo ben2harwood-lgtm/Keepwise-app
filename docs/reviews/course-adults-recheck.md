@@ -13,7 +13,7 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-735 approved for course adults: Those details point to our home. What could we invent for the picture?
 - CLM-2972 approved for course 8-11, adults: At home, keep the door locked and let your grown-up check. If someone is trying to get in, call 999 now.
 - CLM-3029 approved for course adults: Maker check: on a pretend picture card, write a made-up photographer’s name, then cover it. Ask your partner who took the picture and how they’d find out. Uncover it and compare.
-- CLM-6255 approved for course adults: Trouble · a deadline · a secret · an ask.
+- CLM-349-542 approved for course adults: Trouble · a deadline · a secret · an ask.
 - CLM-6383 approved for course adults: Leave it out, or use a blank. Never make up a birthday or age: ask your adult, or don’t use the tool.
 - CLM-8441 approved for course adults: For this practice task your teacher and adult have agreed a tool for your age. Use made-up details. Your real statement stays out of the tool. If you want feedback on how to open a statement, which example would you give it? You can also edit alone.
 - CLM-349-002 approved for course adults: Pause and try another way.

@@ -42,10 +42,10 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-6207 approved for course adults: When and where it first appeared. Look for the earliest copy and who posted it.
 - CLM-6251 approved for course adults: Maker check: on a pretend message from a saved contact, change one detail so it no longer fits your plan. Which detail changed our plan? Show how you’d check it. Put it back.
 - CLM-6253 approved for course adults: Which warning signs can you remember? Point, say them or pass.
-- CLM-6254 approved for course adults: Need a clue? Think about what a message wants you to do, and how fast.
-- CLM-6255 approved for course adults: Trouble · a deadline · a secret · an ask.
+- CLM-349-541 approved for course adults: Need a clue? Think about what a message wants you to do, and how fast.
+- CLM-349-542 approved for course adults: Trouble · a deadline · a secret · an ask.
 - CLM-6293 approved for course adults: Already happened? Do the first step now. Help now has the rest.
-- CLM-6298 approved for course adults: My photo or ID: tell a trusted adult now.
+- CLM-349-550 approved for course adults: My photo or ID: tell a trusted adult now.
 - CLM-6300 approved for course adults: Already happened? Do this now. Help now has the rest.
 - CLM-6305 approved for course adults: A photo or ID? Tell a trusted adult now.
 - CLM-6325 approved for course adults: Already left it? Tell the owner straight away so they can check the door. Don’t go back for it alone.
