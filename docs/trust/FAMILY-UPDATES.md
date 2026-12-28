@@ -12,8 +12,9 @@ open problem. Nothing is marked as answered until the parent presses Done or Not
 - Changes that don't match are still listed underneath, so a half-finished map never hides one.
 - "Done" and "Not for us" keep the notice's id in the browser (the `family-updates` slice). It isn't shared or sent.
   Answers to a hidden notice are kept, so it is still answered if it comes back.
-- Coming back to the tab checks again whose household this is. Nothing about the last household stays in the page, even in its markup, until that settles. The reader's
-  place comes back only when the same household is confirmed.
+- Coming back to the tab checks again whose household this is. Nothing about the last household stays in the page, even
+  in its markup, until that settles. The reader's place comes back only when the same household is confirmed. For anyone
+  else the page starts again at its heading, and everything it remembered is forgotten (the key in FamilyChanges.tsx).
 - Anyone using the signed-in browser can still open the page and see what matched. The page says so.
 
 ## Adding one

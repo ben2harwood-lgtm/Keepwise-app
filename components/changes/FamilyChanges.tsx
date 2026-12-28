@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import NextLink from "next/link";
 import { sliceReaders } from "../../features/_shell/generated-state";
 import { COPY, dateLine } from "../../lib/changes/copy";
@@ -16,6 +16,9 @@ import styles from "./changes.module.css";
 
 const PAGE = "/library/whats-changing";
 const HOUSEHOLD = "/library/household";
+
+/** React warns about layout effects on the server, where there is nothing to paint. */
+const useBeforePaint = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 type Props = { changes: FamilyChange[]; baseSchema: MemberSchema; sharingEnabled: boolean };
 
@@ -78,30 +81,59 @@ function Change({ change, why, answer, onAnswer }: { change: FamilyChange; why?:
 
 function List({ children }: { children: ReactNode }) { return <div className={styles.list}>{children}</div>; }
 
+type Screen = { children?: ReactNode; guidesOpen?: boolean };
+
 /** `children` is the page's older content about our own guides. It folds away for a family with a map. */
-export function FamilyChanges({ children, guidesOpen = false, ...props }: Props & { children?: ReactNode; guidesOpen?: boolean }) {
-  const { member, now, stored, changes } = useFamilyChanges(props);
+export function FamilyChanges({ children, guidesOpen, ...props }: Props & Screen) {
+  const page = useFamilyChanges(props);
+  const { now } = page;
+  const settled = now.view !== "checking";
+  // Whose page this is. Null when we can't confirm it.
+  const home = now.view === "map" ? JSON.stringify([now.map, now.viewer]) : now.view === "empty" ? "empty" : null;
+  const confirmed = useRef<string | null>(null);
+  if (settled) confirmed.current = home;
+  // A different household or viewer, or one we can't confirm, starts at the heading. The reader's place would show the
+  // next person what was being read. This runs before the browser paints.
+  const heading = useRef<HTMLHeadingElement>(null);
+  const last = useRef<{ home: string | null; checking: boolean } | null>(null);
+  useBeforePaint(() => {
+    const before = last.current;
+    if (!settled) { if (before) before.checking = true; return; }
+    last.current = { home, checking: false };
+    if (!before || (before.home === home && (home !== null || !before.checking))) return;
+    // Focus too, or the next Tab press would carry on from the notice that was being read.
+    if (document.activeElement === document.body) heading.current?.focus({ preventScroll: true });
+    if (heading.current && heading.current.getBoundingClientRect().top < 0) heading.current.scrollIntoView({ behavior: "instant" });
+  }, [settled, home]);
+  // The key makes React start again for anyone else, so nothing the list remembers can pass from one to the other.
+  return <ChangesScreen key={confirmed.current ?? "unconfirmed"} page={page} home={home} heading={heading} guidesOpen={guidesOpen}>{children}</ChangesScreen>;
+}
+
+/** Everything in here is forgotten when the household or viewer changes. Keep all state for the list inside it. */
+function ChangesScreen({ children, guidesOpen = false, page, home, heading }: Screen & { page: ReturnType<typeof useFamilyChanges>; home: string | null; heading: RefObject<HTMLHeadingElement> }) {
+  const { member, now, stored, changes } = page;
   // Coming back to the tab checks again whose household this is. Until that settles, nothing of the last household stays
-  // in the page. Only the height of its list and the reader's place are kept, so the page doesn't jump. The place is
-  // forgotten unless the same household is confirmed again: it would show the next person what was being read.
+  // in the page. Only the height of its list and the reader's place are kept, so the page doesn't jump.
   const settled = now.view !== "checking";
   const list = useRef<HTMLDivElement>(null);
-  const home = now.view === "map" ? JSON.stringify([now.map, now.viewer]) : null;
-  const lastHome = useRef<string | null>(null);
-  const kept = useRef<{ height: number; home: string | null; at?: string } | null>(null);
+  const kept = useRef<{ height: number; at?: string } | null>(null);
   const folds = useRef(true);
-  if (settled) { folds.current = now.view === "map"; lastHome.current = home; }
-  else if (!kept.current && list.current) kept.current = { height: list.current.offsetHeight, home: lastHome.current, at: list.current.contains(document.activeElement) ? document.activeElement?.closest("article")?.id : undefined };
+  if (settled) folds.current = now.view === "map";
+  else if (!kept.current && list.current) kept.current = { height: list.current.offsetHeight, at: list.current.contains(document.activeElement) ? document.activeElement?.closest("article")?.id : undefined };
   useEffect(() => {
     if (!settled || !kept.current) return;
-    const { at, home: before } = kept.current;
+    const { at } = kept.current;
     kept.current = null;
-    if (at && home && home === before && document.activeElement === document.body) document.getElementById(at)?.focus({ preventScroll: true });
+    if (at && home && document.activeElement === document.body) document.getElementById(at)?.focus({ preventScroll: true });
   }, [settled, home]);
   // The order is set once, when the page opens, so answering one doesn't move it from under a finger or the focus.
   const [atOpen, setAtOpen] = useState<{ stored: typeof stored } | null>(null);
   useEffect(() => { if (settled) setAtOpen((before) => before ?? { stored }); }, [settled, stored]);
+  // "Saved" is only for the person who just answered.
+  const [answeredHere, setAnsweredHere] = useState(false);
+  useEffect(() => { if (!settled) setAnsweredHere(false); }, [settled]);
   const mark = (id: string) => (answer: Answer) => {
+    setAnsweredHere(true);
     member.update((current) => current.version !== 2 ? current
       : { ...current, slices: { ...current.slices, [UPDATES_SLICE]: toggleAnswer(readFamilyUpdates(current.slices[UPDATES_SLICE]) ?? stored, id, answer) } });
   };
@@ -131,10 +163,10 @@ export function FamilyChanges({ children, guidesOpen = false, ...props }: Props 
   </>;
 
   return <><section className={styles.section} aria-labelledby="family-changes">
-    <h2 id="family-changes">{COPY.heading}</h2>
+    <h2 id="family-changes" ref={heading} tabIndex={-1}>{COPY.heading}</h2>
     <p>{COPY.intro}</p>
     <div ref={list} style={!settled && kept.current ? { minHeight: kept.current.height } : undefined}>{body}</div>
-    <p role="status" className={styles.status}>{member.message}</p>
+    <p role="status" className={styles.status}>{settled && (answeredHere || member.readError) ? member.message : ""}</p>
   </section>
   {children && (folds.current
     ? <details className={styles.others} open={guidesOpen}><summary>{COPY.guides}</summary>{children}</details> : children)}
