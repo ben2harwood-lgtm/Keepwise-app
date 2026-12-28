@@ -11,9 +11,9 @@ export const ACCOUNT_COPIED = {
 export const ACCOUNT = {
   money: "Once any urgent call is made, look for payments, orders or game purchases you don't recognise, in the account itself and in your bank app.",
   moneyAsk: "You don't need to check payments first. If you're not sure, choose Yes.",
-  try: "Open the service's app, or type its address yourself, then try to sign in. Don't use links from unexpected messages.",
+  try: "If you're afraid someone close to you could be watching the account, get domestic abuse advice first from a device they can't check. Trying to sign in could alert them and show roughly where you are. When it's safe, use a device you trust. Open the service's app, or type its address yourself, then try to sign in. Don't use links from unexpected messages.",
   passkey: "Only add a passkey on a device only you can unlock.",
-  close: "If it could be a partner, an ex or someone close to you, you can tell the police from a device they can't check. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now.",
+  close: "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. If it could be a partner, an ex or someone close to you, you can tell the police from a device they can't check. If it isn't an emergency, call the police on 101 as soon as it's safe. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
   moved: "I've changed the email address on every account that used it.",
   tricked: "Were you tricked into sending money? Go back and choose “Money was sent to a scammer” instead.",
   helpers: "Anyone who messages offering to get an account back for you is very likely a scammer, even if other people say it worked.",
@@ -57,7 +57,7 @@ export const ACCOUNT_STEP_WORDS: Record<AccountStep, { title: string; done: stri
 
 export const ACCOUNT_NEXT: Record<AccountNextId, { title: string; text: string }> = {
   money: { title: "Check for money first", text: "One quick question, because a bank can sometimes stop a payment if it knows soon." },
-  bank: { title: "Call the bank", text: "If anyone is in immediate danger or someone is threatening violence, call 999 now. If someone close to you could be watching the account, read the warning here before you call. Otherwise, contact your bank or payment provider straight away." },
+  bank: { title: "Call the bank", text: "If anyone is in immediate danger or someone is threatening violence, call 999 now. If someone close to you could be watching the account, read the warning here before you contact your bank or payment provider. Otherwise, contact your bank or payment provider straight away." },
   email: { title: "Check your email first", text: "Someone who controls your email may be able to reset your other accounts." },
   "email-again": { title: "Get your email back", text: "Use your email service's own recovery page. When you're back in, make the check in step 2 and change your answer there." },
   "email-moved": { title: "Move your accounts to a new email address", text: "Someone else may still have the old one. Step 2 shows where to start, and what to tick when it's done." },
@@ -66,7 +66,7 @@ export const ACCOUNT_NEXT: Record<AccountNextId, { title: string; text: string }
   lock: { title: "Lock them out", text: "Change the password, then sign out every other device." },
   others: { title: "Close the other ways in", text: "Four checks for other ways someone could get back in." },
   warn: { title: "Warn people", text: "Hacked accounts are often used to ask friends and family for money." },
-  report: { title: "Report it, if you want to", text: "Choose where you live to see who to tell." },
+  report: { title: "How to report it", text: "Choose where you live to see who to tell." },
   "ask-service": { title: "Look for an answer from the service", text: "Check its messages, then change your answer in step 2 when you're back in." },
   "wait-service": { title: "Wait for the service", text: "It said you'd hear by the day below. Change your answer in step 2 when you're back in." },
   "chase-service": { title: "Go back to the service", text: "The day below has passed. Try its recovery page again, and put in any new day it gives you, or remove the date." },

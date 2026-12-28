@@ -53,6 +53,9 @@ async function world(opts = {}) {
     await p.clock.setFixedTime(new Date(t)); await p.goto(url); await p.waitForSelector(url === P ? '#root h2' : '#other'); if (url === P) await choose(p, problem); await p.waitForTimeout(150); return p; };
   return { c, open, sent, errs };
 }
+/** A kept record opens only from the list, never from an ordinary choice. */
+const carryOn = async (p) => { await p.getByRole('button', { name: 'Open a saved record' }).click(); await p.getByRole('button', { name: /^Carry on/ }).first().click(); await p.waitForTimeout(250); };
+const landed = p => p.evaluate(() => { const at = document.activeElement; return at.tagName === 'H2' && at.closest('div').nextElementSibling?.textContent.includes('999') ? at.textContent : `${at.tagName} ${at.id}`; });
 const raw = p => p.evaluate(k => localStorage.getItem(k), KEY), txt = p => p.locator('#keep-money').innerText(), next = p => p.locator('#next-money').innerText();
 const bank = async (p, r = 'AB 123') => { await p.locator('#money-bank input[type=text]').fill(r); await p.getByRole('button', { name: /I've called the bank/ }).click(); };
 const keep = p => p.getByRole('button', { name: 'Keep this on this device' }).click();
@@ -75,11 +78,14 @@ await Promise.all([
     const before = await raw(p);
     await p.reload();
     await choose(p, 'Money was sent');
-    await p.waitForTimeout(400);
+    await p.waitForTimeout(300);
+    ok('an ordinary choice never opens what is kept', !(await p.locator('body').innerText()).includes('AB 123') && (await txt(p)).includes('Open the kept record') && await raw(p) === before);
+    await p.getByRole('button', { name: 'Choose a different problem' }).and(p.locator(':visible')).click();
+    await carryOn(p);
     ok('comes back', await next(p) === 'Secure your accounts' && (await p.locator('#money-bank').innerText()).includes('AB 123'));
     ok('opening changes nothing', await raw(p) === before);
     await p.emulateMedia({ media: 'print' });
-    ok('print shows the facts only', /AB 123/.test(await p.locator('body').innerText()) && !/Hang up/.test(await p.locator('body').innerText()));
+    ok('print shows the facts only', /AB 123/.test(await p.locator('body').innerText()) && !/Hang up/.test(await p.locator('body').innerText()), await p.locator('body').innerText());
     await p.emulateMedia({ media: 'screen' });
     await p.getByRole('button', { name: 'Delete this record' }).click();
     ok('focus on cancel', await p.evaluate(() => document.activeElement.textContent) === 'Don’t delete it');
@@ -89,7 +95,7 @@ await Promise.all([
     ok('cancel keeps it', await raw(p) === before);
     await p.getByRole('button', { name: 'Delete this record' }).click();
     await p.getByRole('button', { name: 'Delete it now' }).click(); await p.waitForTimeout(300);
-    ok('deleted', await raw(p) === null && await next(p) === 'Contact the bank or payment provider' && (await txt(p)).includes('Deleted from this device'));
+    ok('deleted', await raw(p) === null && await next(p) === 'Contact the bank or payment provider' && (await txt(p)).includes('Deleted from this browser profile'));
     ok('form blank', await p.locator('#money-bank input[type=text]').inputValue() === '');
     await p.waitForTimeout(200);
     ok('not written back', await raw(p) === null);
@@ -115,7 +121,7 @@ await Promise.all([
     await w.c.close();
   }),
   run('other adult', async () => { const w = await world(); const p = await w.open(); await bank(p); await keep(p); await p.waitForTimeout(150); await w.c.addCookies([{ name: 'who', value: 'b', domain: 'localhost', path: '/' }]); const q = await w.open(); ok('another adult sees nothing', await raw(q) === null && await next(q) === 'Contact the bank or payment provider'); await p.waitForTimeout(600); ok('old tab dropped it too', !(await p.locator('body').innerText()).includes('AB 123') && await raw(p) === null); await w.c.close(); }),
-  run('expired session', async () => { const w = await world(); const p = await w.open(); await bank(p); await keep(p); await p.waitForTimeout(150); await w.c.clearCookies(); await p.goto(P); await p.waitForTimeout(500); ok('ended session hides it', !(await p.locator('body').innerText()).includes('AB 123')); await w.c.addCookies([{ name: 'who', value: 'a', domain: 'localhost', path: '/' }]); const q = await w.open(); ok('back after signing in', (await p.evaluate(k => localStorage.getItem(k), KEY)).includes('AB 123') && await next(q) === 'Secure your accounts'); await w.c.close(); }),
+  run('expired session', async () => { const w = await world(); const p = await w.open(); await bank(p); await keep(p); await p.waitForTimeout(150); await w.c.clearCookies(); await p.goto(P); await p.waitForTimeout(500); ok('ended session hides it', !(await p.locator('body').innerText()).includes('AB 123')); await w.c.addCookies([{ name: 'who', value: 'a', domain: 'localhost', path: '/' }]); const q = await w.open(P, '2027-01-11T10:00:00Z', null); await carryOn(q); ok('back after signing in', (await p.evaluate(k => localStorage.getItem(k), KEY)).includes('AB 123') && await next(q) === 'Secure your accounts'); await w.c.close(); }),
   run('two tabs', async () => {
     const w = await world();
     const p = await w.open(), q = await w.open();
@@ -136,7 +142,7 @@ await Promise.all([
     await p.getByRole('button', { name: 'Delete this record' }).click();
     await p.getByRole('button', { name: 'Delete it now' }).click(); await p.waitForTimeout(300);
     await q.waitForTimeout(200);
-    ok('deleted in both', await next(q) === 'Contact the bank or payment provider' && (await txt(q)).includes("isn't on this device any more"));
+    ok('deleted in both', await next(q) === 'Contact the bank or payment provider' && (await txt(q)).includes("isn't in this browser profile any more"), `${await next(q)} ${await txt(q)}`);
     await q.locator('#money-secure input').nth(1).check({ force: true }).catch(() => { });
     ok('never comes back', await raw(q) === null);
     ok('tabs no errors', !w.errs.length, w.errs.join('|'));
@@ -146,7 +152,7 @@ await Promise.all([
   run('damaged', async () => { const w = await world(); let p = await w.open(); await p.evaluate(k => localStorage.setItem(k, '{oops'), KEY); await p.reload(); await choose(p, 'Money was sent'); await p.waitForTimeout(400); ok('damaged explained', (await txt(p)).includes('can\'t be opened')); await bank(p); ok('damaged is emptied, not overwritten', !/oops|AB/.test(await raw(p)) && (await raw(p)).includes('"record":null')); await p.getByRole('button', { name: 'Delete this record' }).click(); await p.getByRole('button', { name: 'Delete it now' }).click(); await p.waitForTimeout(300); await p.waitForTimeout(150); ok('damaged deleted', await raw(p) === null); await w.c.close(); }),
   run('full', async () => { const w = await world(); const p = await w.open(); await bank(p); await p.evaluate(() => { Storage.prototype.setItem = () => { throw new Error('full'); }; }); await keep(p); await p.waitForTimeout(150); ok('full storage explained', (await txt(p)).includes("couldn't be kept") && await raw(p) === null); await w.c.close(); }),
   run('app', async () => { const w = await world({ userAgent: 'Mozilla KeepWiseApp/1' }); const p = await w.open(); await bank(p); ok('no print button in the apps', await p.getByRole('button', { name: 'Print a copy' }).count() === 0 && !/print/i.test((await p.locator('#root').innerText()).replace('or printed', ''))); await w.c.close(); }),
-  run('behind', async () => { const w = await world(); const p = await w.open(); await bank(p); await keep(p); await p.waitForTimeout(150); await p.evaluate(() => { const real = Storage.prototype.setItem; window.mend = () => { Storage.prototype.setItem = real; }; Storage.prototype.setItem = () => { throw new Error('full'); }; }); await p.getByRole('button', { name: /Secure your accounts/ }).first().click(); await p.locator('#money-secure input').first().check(); const all = await p.locator('body').innerText(); ok('a change that is not kept is never called kept', !all.includes('Changes you make are kept') && !all.includes('Kept on this device') && all.split("latest changes aren't kept").length === 2); await p.evaluate(() => window.mend()); await p.getByRole('button', { name: 'Try again' }).click(); ok('try again keeps it', (await raw(p)).includes('"password"') && (await txt(p)).includes('Kept on this device')); await w.c.close(); }),
+  run('behind', async () => { const w = await world(); const p = await w.open(); await bank(p); await keep(p); await p.waitForTimeout(150); await p.evaluate(() => { const real = Storage.prototype.setItem; window.mend = () => { Storage.prototype.setItem = real; }; Storage.prototype.setItem = () => { throw new Error('full'); }; }); await p.getByRole('button', { name: /Secure your accounts/ }).first().click(); await p.locator('#money-secure input').first().check(); const all = await p.locator('body').innerText(); ok('a change that is not kept is never called kept', !all.includes('Changes you make are kept') && !all.includes('Kept on this device') && all.split("latest changes aren't kept").length === 2); await p.evaluate(() => window.mend()); await p.getByRole('button', { name: 'Try again' }).click(); await p.waitForTimeout(150); ok('try again keeps it', (await raw(p)).includes('"password"') && (await txt(p)).includes('Kept on this device')); await w.c.close(); }),
   run('replaced date', async () => {
     const w = await world();
     const kept = await w.open();
@@ -180,14 +186,16 @@ await Promise.all([
     await shot('start');
     ok('asks what happened first', (await p.locator('h2:visible').allInnerTexts()).join() === 'What happened?' && !(await wide()));
     await choose(p, 'being bullied online');
-    ok('focus moves to what to do next', await p.evaluate(() => document.activeElement.id) === 'next-bullying');
+    ok('focus lands above the lines about danger', (await landed(p)).includes('bullied online'), await landed(p));
+    ok('opens at the question about danger', await p.locator('#bullying-crime').isVisible() && (await p.locator('section', { has: p.locator('#next-bullying') }).innerText()).includes('meet'));
+    await step(/Listen first/);
     for (const box of await p.locator('#bullying-listen input').all()) await box.check();
     await shot('bullying-1');
     await step(/Check whether to tell the police/);
     await p.getByLabel("Yes, or I'm not sure").first().check();
     ok('the police come first', await p.locator('#next-bullying').innerText() === 'Tell the police');
     await shot('bullying-2');
-    ok('999 and 101 are both one tap away, once', await p.locator('a.button[href="tel:999"]:visible').count() === 1 && await p.locator('a.button[href="tel:101"]:visible').count() === 1);
+    ok('999 and 101 are one tap away, at the top and beside the answer', await p.locator('section a.button[href="tel:999"]:visible').count() === 1 && await p.locator('#bullying-crime a.button[href="tel:999"]:visible').count() === 1 && await p.locator('a.button[href="tel:101"]:visible').count() === 2);
     await p.getByLabel('No, none of these').check();
     await step(/Keep what you'll need/);
     ok('the image warning is the first thing in the step', (await p.locator('#bullying-keep').innerText()).startsWith("Don't open, save, screenshot"));
@@ -263,7 +271,7 @@ await Promise.all([
     ok('the browser history never names the problem', !/account|bullying|money/.test(await p.evaluate(() => JSON.stringify(history.state))));
     await p.goto('http://localhost/library');
     await p.goto(P);
-    await choose(p, 'being bullied online');
+    await carryOn(p);
     await p.waitForFunction(() => document.querySelector('#next-bullying').innerText === 'Take it further');
     ok('bullying comes back', true);
     ok('problems: nothing sent, no errors', !w.sent.length && !w.errs.length, w.errs.join('|').slice(0, 300));
@@ -274,18 +282,19 @@ await Promise.all([
     const p = await w.open(P, '2027-01-11T10:00:00Z', "A child's picture");
     const shot = (name) => process.env.SHOTS && p.screenshot({ path: `${process.env.SHOTS}/${name}.png`, fullPage: true });
     const step = (name) => p.getByRole('button', { name }).first().click();
-    ok('the warning is in the top card', (await p.locator('section', { has: p.locator('#next-picture') }).innerText()).includes("Don't open, save, screenshot"));
+    ok('the warning is in the top card', (await p.locator('section', { has: p.locator('#next-picture') }).innerText()).includes("Don't open, save, screenshot"), await p.locator('section', { has: p.locator('#next-picture') }).innerText());
     await shot('picture-1');
+    await step(/Stay with your child/);
     for (const box of await p.locator('#picture-child input').all()) await box.check();
     await step(/Say what's happened/);
     await p.getByLabel(/^Nude, partly nude/).check();
     await p.getByRole('group', { name: 'Is any of this happening?' }).getByLabel("Yes, or I'm not sure").check();
     ok('picture: the police come first', await p.locator('#next-picture').innerText() === 'Tell the police');
     await shot('picture-2');
-    ok('picture: 999, 101 and CEOP are all there', await p.locator('a.button[href="tel:999"]:visible').count() === 1 && await p.locator('#picture-what a[href*="ceop"]').isVisible());
+    ok('picture: 999, 101 and CEOP are all there', await p.locator('#picture-what a.button[href="tel:999"]').isVisible() && await p.locator('#picture-what a.button[href="tel:101"]').isVisible() && await p.locator('#picture-what a[href*="ceop"]').isVisible());
     await p.getByRole('group', { name: 'Is any of this happening?' }).getByLabel('No, none of these').check();
     await step(/Ask for it to be taken down/);
-    ok('picture: nothing about removal before every answer', (await p.locator('#picture-remove').innerText()).includes('Answer every question in step 2 first') && await p.locator('#picture-remove a[href*="takeitdown"]').count() === 0);
+    ok('picture: nothing about removal before every answer', (await p.locator('#picture-remove').innerText()).includes('answer every question in step 2') && await p.locator('#picture-remove a[href*="takeitdown"]').count() === 0);
     await step(/Say what's happened/);
     await p.getByRole('group', { name: 'Is any of this true?' }).getByLabel('No, none of these').check();
     await shot('picture-2b');
@@ -303,7 +312,7 @@ await Promise.all([
     const kept = await p.evaluate(() => localStorage.getItem('member:incident:picture:v1'));
     ok('picture: never kept what it shows', kept.includes('removal') && !/sexual|"(kind|pressure|advice)":"/.test(kept));
     await p.reload();
-    await choose(p, "A child's picture");
+    await carryOn(p);
     await p.waitForFunction(() => document.querySelector('#next-picture').innerText === "Say what's happened");
     ok('picture: asks again after coming back', true);
     await p.emulateMedia({ media: 'print' });
@@ -362,7 +371,7 @@ await Promise.all([
     ok('phone: no sideways scroll', await wide() <= 0);
     await p.getByRole('button', { name: 'Choose a different problem' }).and(p.locator(':visible')).click();
     await choose(p, 'spent money without asking');
-    ok('focus follows to the new problem', await p.evaluate(() => document.activeElement.id) === 'next-spending');
+    ok('focus follows to the new problem', (await landed(p)).includes('spent money'), await landed(p));
     await shot('spending-1');
     for (const box of await p.locator('#spending-stop input').all()) await box.check();
     await step(/Ask for the money back/);
@@ -406,14 +415,15 @@ await Promise.all([
     await bank(first);
     await keep(first); await first.waitForTimeout(150);
     await first.close();
-    const p = await w.open(P, '2028-01-10T23:30:00Z');
+    const p = await w.open(P, '2028-01-10T23:30:00Z', null);
+    await carryOn(p);
     ok('still there on its last evening', (await p.locator('#money-bank').innerText()).includes('AB 123'));
     await p.clock.setFixedTime(new Date('2028-01-11T00:10:00Z'));
     await p.getByRole('button', { name: 'Choose a different problem' }).and(p.locator(':visible')).click();
     ok('a record past its time goes from the list', await p.getByRole('button', { name: 'Open a saved record' }).count() === 0 && await raw(p) === null);
     await choose(p, 'Money was sent');
     await p.waitForTimeout(200);
-    ok('and from the page that was open', !(await p.locator('#root').innerText()).includes('AB 123') && (await txt(p)).includes("isn't on this device any more"));
+    ok('and from the page that was open', !(await p.locator('#root').evaluate((root) => root.innerHTML)).includes('AB 123') && await next(p) === 'Contact the bank or payment provider' && !(await txt(p)).includes('Open the kept record'), await txt(p));
     await p.waitForTimeout(100);
     ok('and never comes back', await raw(p) === null);
     await w.c.close();
@@ -454,8 +464,7 @@ await Promise.all([
     await bank(p);
     await keep(p); await p.waitForTimeout(150);
     await q.reload();
-    await choose(q, 'Money was sent');
-    await q.waitForTimeout(200);
+    await carryOn(q);
     // One tab holds the turn while the other has a change waiting. The record is deleted first.
     await p.evaluate((k) => { navigator.locks.request('keepwise:incidents', () => new Promise((done) => { window.letGo = () => { localStorage.removeItem(k); setTimeout(done, 50); }; })); }, KEY);
     await q.getByRole('button', { name: /Secure your accounts/ }).first().click();
@@ -479,7 +488,7 @@ await Promise.all([
     if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/phone-back.png`, fullPage: true });
     await w.c.close();
   }),
-  run('half typed', async () => { const w = await world(); const p = await w.open(), q = await w.open(); await bank(p); await p.getByRole('button', { name: /Report it/ }).first().click(); await p.getByLabel('Scotland').check(); const ref = p.locator('#money-report input[type=text]'); await ref.fill('CR 999'); ok('beside the form', (await p.locator('#money-report').innerText()).includes('Not added yet')); await keep(p); await p.waitForTimeout(150); ok('says it is not kept', (await txt(p)).includes("isn't kept or printed yet")); await q.waitForTimeout(200); await q.getByRole('button', { name: 'Open the kept record' }).click(); await q.getByRole('button', { name: /Secure your accounts/ }).first().click(); await q.locator('#money-secure input').first().check(); await p.waitForTimeout(200); ok('another tab leaves it there', await ref.inputValue() === 'CR 999'); await p.getByRole('button', { name: 'Go to step 4' }).click(); await p.getByRole('button', { name: /I've reported it/ }).click(); await p.waitForFunction(() => !document.querySelector('#keep-money').innerText.includes("isn't kept or printed yet")); ok('then kept', (await raw(p)).includes('CR 999') && !(await txt(p)).includes("isn't kept or printed yet")); await w.c.close(); }),
+  run('half typed', async () => { const w = await world(); const p = await w.open(), q = await w.open(); await bank(p); await p.getByRole('button', { name: /Report it/ }).first().click(); await p.getByLabel('Scotland').check(); const ref = p.locator('#money-report input[type=text]'); await ref.fill('CR 999'); ok('beside the form', (await p.locator('#money-report').innerText()).includes('Not added yet')); await keep(p); await p.waitForTimeout(150); ok('says it is not kept', (await txt(p)).includes("isn't kept or printed yet")); await q.waitForTimeout(200); await q.getByRole('button', { name: 'Open the kept record' }).click(); await q.getByRole('button', { name: /Secure your accounts/ }).first().click(); await q.locator('#money-secure input').first().check(); await p.waitForTimeout(200); ok('another tab leaves it there', await ref.inputValue() === 'CR 999'); ok('an older copy says so, and can\'t be kept or printed', (await txt(p)).includes('an older copy') && await p.getByRole('button', { name: 'Keep this on this device' }).count() === 0 && await p.getByRole('button', { name: 'Print a copy' }).count() === 0, await txt(p)); await p.getByRole('button', { name: /I've reported it/ }).click(); await p.waitForTimeout(200); ok('an older copy never replaces the newer one', !(await raw(p)).includes('CR 999') && (await raw(p)).includes('"password"')); await p.getByRole('button', { name: 'Open the kept record' }).click(); await p.waitForTimeout(200); await p.getByLabel('Scotland').check(); await ref.fill('CR 999'); await p.getByRole('button', { name: /I've reported it/ }).click(); await p.waitForFunction(() => localStorage.getItem('member:incident:money:v1').includes('CR 999')); await p.waitForTimeout(150); ok('then kept', (await raw(p)).includes('CR 999') && (await raw(p)).includes('"password"') && !(await txt(p)).includes("isn't kept or printed yet"), await txt(p)); await w.c.close(); }),
 ]);
 console.log(out.join('\n'));
 await b.close();

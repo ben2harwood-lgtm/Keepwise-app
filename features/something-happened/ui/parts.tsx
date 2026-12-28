@@ -12,12 +12,9 @@ import { PICTURE } from "../words-picture";
 import { HOME_LINES, SHARED } from "../words-shared";
 import styles from "./path.module.css";
 
-/**
- * What a step is given. `copy` counts the times another copy of the record has replaced what the page shows. `now` is what
- * the top card shows, so a step doesn't repeat its call buttons.
- */
+/** What a step is given. It starts again from scratch whenever another copy of the record replaces what the page shows. */
 export type Part<R> = {
-  record: R; change: (next: Partial<R>) => void; today: string; typing: (id: string, unsaved: boolean) => void; copy: number; now: string;
+  record: R; change: (next: Partial<R>) => void; today: string; typing: (id: string, unsaved: boolean) => void;
 };
 
 /** Never 159: the phone in their hand may be the one the scammer controls, so that is a number to read and dial. */
@@ -209,14 +206,19 @@ export function Police({ first = SHARED.police999, children }: { first?: string;
     <P className={styles.lead}>{first}</P>
     <Call number="999" />
     {children}
+    <P>{SHARED.ni101}</P>
     <Call number="101" />
-    <P className={styles.hint}>{SHARED.ni101}</P>
   </>;
 }
 
 /** The emergency page's own line, so the two can't drift apart. */
 export function DontPay({ line }: { line: string }) {
   return <P className={styles.warning}>{line} <a href="/emergency#child-threatened">{BULLYING_HELP.BLACKMAIL.link}</a></P>;
+}
+
+/** Another person's calls and dates don't belong in this record. Shown once there are any to mix up. */
+export function OtherPerson({ contacts }: { contacts: Partial<Record<string, Contact>> }) {
+  return Object.keys(contacts).length > 0 ? <P>{NEW.otherPerson}</P> : null;
 }
 
 /** Calls made before something new was reported. A wrong tap can move one here, so the newest can be put back. */
@@ -253,6 +255,7 @@ export function Watched() {
 export function SchoolHelp({ sexual = false }: { sexual?: boolean }) {
   return <>
     <P className={styles.warning}>{sexual ? SHARED.staffPicture : SHARED.staff}</P>
+    <P>{SHARED.ni101}</P>
     <P>{SHARED.frightened}</P>
     <h4>If a child may be unsafe</h4>
     <P>{SHARED.policeFirst}</P>

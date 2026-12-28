@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { WatchedDevice } from "../../../components/safety/WatchedDevice";
-import { todayLocal } from "../../../lib/first-phone/progress";
+import { trustedToday } from "../../../lib/household/server-day";
 import { longDay } from "../logic/days";
 import { NEW, START } from "../words";
 import { SHARED } from "../words-shared";
@@ -11,18 +11,26 @@ import { P, type Part } from "./parts";
 import type { Plan } from "./plan";
 import styles from "./path.module.css";
 
+/** Where a fresh page starts: whatever has to be asked or done first. */
+const firstStep = <R, Step extends string, Id extends string>(plan: Plan<R, Step, Id>) => plan.next(plan.empty, "").step;
+
 /** One kind of problem from start to finish: what to do now, the steps, keeping it, and a copy to print. */
-export function Path<R extends object, Step extends string, Id extends string>({ plan, initial, day, headingRef }: {
+export function Path<R extends object, Step extends string, Id extends string>({ plan, initial, day, headingRef, shown = true, resume = 0, settled }: {
   plan: Plan<R, Step, Id>; initial?: R; day?: string; headingRef?: React.RefObject<HTMLHeadingElement>;
+  /** False while the adult is choosing a different problem. */
+  shown?: boolean;
+  /** Counts the times the adult has asked for the saved record. */
+  resume?: number;
+  /** Set to a function that says whether everything here is kept, so it can be put away. */
+  settled?: (ask: (() => boolean) | null) => void;
 }) {
   const { problem, steps, empty } = plan;
   const [today, setToday] = useState(day ?? "");
   const [record, update] = useReducer((last: R, next: R | null | ((last: R) => R)) =>
     typeof next === "function" ? next(last) : next ?? empty, initial ?? empty);
   const change = (next: Partial<R>) => update((last) => plan.changed(last === empty ? { ...last, ...plan.begin?.(today) } : last, next));
-  const [open, setOpen] = useState<Step | null>(steps[0]);
+  const [open, setOpen] = useState<Step | null>(() => firstStep(plan));
   const [clears, setClears] = useState(0);
-  const [copy, setCopy] = useState(0);
   const ownHeading = useRef<HTMLHeadingElement>(null);
   const heading = headingRef ?? ownHeading;
   const sections = useRef<Partial<Record<Step, HTMLElement | null>>>({});
@@ -30,7 +38,7 @@ export function Path<R extends object, Step extends string, Id extends string>({
   // The adult's own date, never the server's. Checked again when a page left open overnight is looked at.
   useEffect(() => {
     if (day) return;
-    const read = () => setToday(todayLocal());
+    const read = () => setToday(trustedToday());
     read();
     document.addEventListener("visibilitychange", read);
     return () => document.removeEventListener("visibilitychange", read);
@@ -38,21 +46,34 @@ export function Path<R extends object, Step extends string, Id extends string>({
 
   const next = plan.next(record, today);
   const finished = next.id === "finished";
-  const kept = useKept(plan, record, plan.asking?.(record) ? null : finished, today, (found, fresh) => {
-    update(found);
-    // The date fields start again from the new copy, or a replaced date would be written back into it. The other
-    // forms keep what is half-typed, unless the adult chose to open a different copy or the page is cleared.
-    if (found) setCopy((count) => count + 1);
-    if (!found || fresh) setClears((count) => count + 1);
+  const [unsaved, setUnsaved] = useState<readonly string[]>([]);
+  const started = record !== empty;
+  const kept = useKept(plan, {
+    record, finished: plan.asking?.(record) ? null : finished, dirty: unsaved.length > 0, started, today, resume,
+    adopt(found) {
+      update(found);
+      // Every form starts again from the new copy. What was typed for another one never joins it.
+      setClears((count) => count + 1);
+      if (!found) setOpen(firstStep(plan));
+    },
   });
   const prints = useCanPrint();
-  const [unsaved, setUnsaved] = useState<readonly string[]>([]);
+
+  useEffect(() => {
+    settled?.(kept.settled);
+    return () => settled?.(null);
+  });
+
+  // Answers that are never kept don't wait on the page either, once the adult looks at a different problem.
+  useEffect(() => {
+    if (!shown && plan.keepable) update((last) => last === empty ? last : plan.keepable!(last));
+  }, [shown, plan, empty]);
+
   const typing = useCallback((id: string, now: boolean) => setUnsaved((ids) =>
     ids.includes(id) === now ? ids : now ? [...ids, id] : ids.filter((other) => other !== id)), []);
   const waiting = steps.flatMap((step, index) =>
     unsaved.some((id) => plan.contactSteps[id] === step) ? [{ step, number: index + 1 }] : []);
   const keepTitle = prints ? "Keep, print or clear this" : "Keep or clear this";
-  const started = record !== empty;
   const words = plan.nextWords[next.id];
 
   function go(step: Step) {
@@ -74,14 +95,17 @@ export function Path<R extends object, Step extends string, Id extends string>({
   const offer = started && kept.state === "off";
 
   return <div className={styles.path}>
+    {/* Where the reader lands, so nothing below is reached before the lines about danger and being watched. */}
+    <div className={styles.start}><h2 ref={heading} tabIndex={-1}>{START[problem].title}</h2></div>
     <P className={styles.urgent}>{SHARED.urgent}</P>
+    <P>{SHARED.ni101}</P>
     <WatchedDevice />
     {plan.first}
     <P>{plan.notThis}</P>
 
     <section className={`card ${styles.next}`} aria-labelledby={`next-${problem}`}>
       <P className={styles.kicker}>Do this next</P>
-      <h2 id={`next-${problem}`} ref={heading} tabIndex={-1}>{words.title}</h2>
+      <h2 id={`next-${problem}`}>{words.title}</h2>
       <P>{words.text}</P>
       {next.on && <P className={styles.nextDate}><time dateTime={next.on}>{longDay(next.on)}</time></P>}
       {plan.actions?.[next.id]}
@@ -118,7 +142,7 @@ export function Path<R extends object, Step extends string, Id extends string>({
           </h3>
           {/* Every step stays mounted, so a half-typed reference is still there after looking at another step. */}
           <div id={`${problem}-${id}`} className={styles.body} hidden={!isOpen}>
-            <Body key={clears} record={record} change={change} today={today} typing={typing} copy={copy} now={next.id} />
+            <Body key={clears} record={record} change={change} today={today} typing={typing} />
             {/* Beside whatever is being typed, so it never pushes the first step down. */}
             {isOpen && kept.state !== "on" && <P className={styles.privacy}>{kept.state === "unavailable" ? NEW.notSaved : NEW.notKeptYet}</P>}
           </div>
@@ -129,10 +153,10 @@ export function Path<R extends object, Step extends string, Id extends string>({
     <KeepPanel problem={problem} keepNote={plan.keepNote} kept={kept} started={started} finished={finished} prints={prints} title={keepTitle} waiting={waiting} onOpen={go} onClear={() => {
       update(null);
       setClears((count) => count + 1);
-      setOpen(steps[0]);
+      setOpen(firstStep(plan));
       heading.current?.focus();
     }} />
-    {started && <PrintedCopy plan={plan} record={record} today={today} />}
+    {started && !kept.stale && <PrintedCopy plan={plan} record={record} today={today} />}
 
     <details className={styles.sources}>
       <summary>Where this comes from</summary>

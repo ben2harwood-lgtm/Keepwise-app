@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { IDBFactory } from "fake-indexeddb";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { sliceReaders } from "../../features/_shell/generated-state";
-import { deleteRecords, exclusive, keepRecord, keptProblems, openRecord, sweepRecords } from "../../features/something-happened/browser";
+import { deleteRecords, deleteSeen, exclusive, inIncidentTurn, keepRecord, keptProblems, openRecord, sweepRecords } from "../../features/something-happened/browser";
 import { INCIDENT_KEYS, incidentKey, PROBLEMS } from "../../features/something-happened/key";
 import { emptyAccount, parseAccount } from "../../features/something-happened/logic/account";
 import { emptyBullying, parseBullying } from "../../features/something-happened/logic/bullying";
@@ -22,7 +22,7 @@ const stored = () => window.localStorage.getItem(incidentKey("money"));
 
 const record: PathRecord = {
   startedOn: null, who: "child", nation: "scotland", payment: "transfer", contacts: { bank: { on: "2027-01-11", ref: "AB 123" } }, noBank: false,
-  promisedOn: "2027-01-15", arrivesOn: null, paused: false, outcome: null, finalOn: null, settled: false, secure: ["password"], keep: [], checkIns: ["today"],
+  promisedOn: "2027-01-15", arrivesOn: null, paused: false, outcome: null, replyOn: null, finalOn: null, settled: false, secure: ["password"], keep: [], checkIns: ["today"],
 };
 function keep(value = record, today = "2027-01-11", finished = false) {
   const written = keepRecord(slot, value, stored(), finished, today);
@@ -39,6 +39,7 @@ beforeEach(async () => {
     removeItem: (key: string) => map.delete(key),
   } });
   vi.stubGlobal("indexedDB", new IDBFactory());
+  vi.stubGlobal("navigator", { locks: { request: async (_name: string, ...rest: unknown[]) => (rest.at(-1) as () => unknown)() } });
   await signIn("a");
 });
 afterEach(() => vi.unstubAllGlobals());
@@ -67,6 +68,16 @@ describe("keeping a record on the device", () => {
     expect(keepRecord(slot, record, raw, false, "2027-01-12")).toEqual({ state: "conflict" });
     expect(stored()).toBe(other);
   });
+  it("never gives a record that ran out while its page was open another year", () => {
+    const { raw } = keep();
+    expect(keepRecord(slot, { ...record, nation: "ni" }, raw, false, "2028-01-11")).toEqual({ state: "conflict" });
+    expect(stored()).toBeNull();
+  });
+  it("keeps nothing in a browser that can't make its tabs take turns", () => {
+    vi.stubGlobal("navigator", {});
+    expect(keepRecord(slot, record, null, false, "2027-01-11")).toEqual({ state: "failed" });
+    expect(stored()).toBeNull();
+  });
   it("says so when the browser won't keep or delete it", () => {
     window.localStorage.setItem = () => { throw new Error("full"); };
     expect(keepRecord(slot, record, null, false, "2027-01-11")).toEqual({ state: "failed" });
@@ -82,6 +93,15 @@ describe("deleting it", () => {
     keep();
     expect(deleteRecords()).toBe(true);
     expect(stored()).toBeNull();
+  });
+  it("never deletes a newer copy than the one the adult was asked about", () => {
+    const { raw } = keep();
+    const newer = keep({ ...record, nation: "ni" }).raw;
+    expect(deleteSeen("money", raw)).toBe("changed");
+    expect(stored()).toBe(newer);
+    expect(deleteSeen("money", newer)).toBe("deleted");
+    expect(stored()).toBeNull();
+    expect(deleteSeen("money", newer)).toBe("deleted");
   });
   it("goes at sign-out, and can't be written while signed out", async () => {
     keep();
@@ -123,6 +143,14 @@ describe("deleting it", () => {
   it("isn't put off by a clock that was once wrong", () => {
     keep(record, "2031-01-01");
     expect(openRecord(slot, "2027-01-11")).toMatchObject({ state: "kept", endsOn: "2028-01-11" });
+    // The wrong clock may be today's instead, so the record's own dates are left as they were.
+    expect(JSON.parse(stored()!).changedOn).toBe("2031-01-01");
+    expect(openRecord(slot, "2031-01-02")).toMatchObject({ state: "kept", endsOn: "2032-01-01" });
+    sweepRecords("2028-01-10");
+    expect(stored()).not.toBeNull();
+    sweepRecords("2028-01-11");
+    expect(stored()).toBeNull();
+    keep();
     // A clock that is briefly slow must not bring the deletion forward either.
     const { raw } = keep({ ...record, nation: "ni" }, "2027-03-01", true);
     expect(openRecord(slot, "2027-01-20")).toMatchObject({ endsOn: "2027-03-31" });
@@ -134,7 +162,9 @@ describe("deleting it", () => {
     // Loading it only when a record exists would show the server that one does.
     expect(gate).not.toMatch(/INCIDENT_KEYS|member:incident/);
     expect(gate).toContain("void dropOldRecord();");
-    expect(gate).toContain("exclusive(() => sweepRecords())");
+    expect(gate).toContain("exclusive(() => sweepRecords(), () => undefined)");
+    // It waits for the account check, which brings the server's date.
+    expect(gate).toMatch(/trustServerTime\(account\?\.now\);[\s\S]*\}\)\.finally\(\(\) => \{ if \(!gone\) void dropOldRecord\(\); \}\);/);
     // Clear everything tries the records whatever happened to course progress, and when the check can't read them
     // (Astra B03 J03-2): tests/household/astra-26-dec.test.tsx.
     // Only records the dialog listed when it opened are deleted (Astra R40 J01-5).
@@ -206,7 +236,7 @@ describe("a damaged or altered record", () => {
   ])("isn't opened, overwritten or quietly deleted: %s", (_, value) => {
     const raw = typeof value === "string" ? value : JSON.stringify(value);
     window.localStorage.setItem(incidentKey("money"), raw);
-    expect(openRecord(slot, "2027-01-11")).toEqual({ state: "unreadable" });
+    expect(openRecord(slot, "2027-01-11")).toEqual({ state: "unreadable", raw });
     expect(keepRecord(slot, record, null, false, "2027-01-11")).toEqual({ state: "conflict" });
     expect(stored()).toBe(raw);
     expect(deleteRecords()).toBe(true);
@@ -216,8 +246,10 @@ describe("a damaged or altered record", () => {
     ["a damaged finish date", JSON.stringify({ ...good, finishedOn: 5 })],
   ])("empties one that nothing can open or date, says so, and lets it go after 30 days: %s", (_, raw) => {
     window.localStorage.setItem(incidentKey("money"), raw);
-    expect(openRecord(slot, "2027-01-11")).toEqual({ state: "unreadable" });
+    expect(openRecord(slot, "2027-01-11")).toMatchObject({ state: "unreadable" });
     expect(stored()).not.toMatch(/AB 123|scotland/);
+    // The notice that something was lost isn't a record to carry on with.
+    expect(keptProblems()).toEqual([]);
     sweepRecords("2027-02-09");
     expect(stored()).not.toBeNull();
     sweepRecords("2027-02-10");
@@ -247,14 +279,14 @@ describe("a damaged or altered record", () => {
 
 describe("a picture of a child", () => {
   const picture = { problem: "picture", parse: parsePicture, keepable: keepablePicture } as const;
-  const answered = { ...emptyPicture, startedOn: "2027-01-11", kind: "sexual" as const, pressure: "yes" as const, advice: "yes" as const, contacts: { police: { on: "2027-01-11", ref: "P 1" } } };
+  const answered = { ...emptyPicture, startedOn: "2027-01-11", kind: "sexual" as const, pressure: "yes" as const, advice: "yes" as const, contacts: { police: { on: "2027-01-11", ref: "P 1" } }, covered: "yes" as const };
   it("never stores what it shows or whether there were threats, and asks again", () => {
     keepRecord(picture, answered, null, false, "2027-01-11");
     expect(window.localStorage.getItem(incidentKey("picture"))).not.toMatch(/sexual|"(pressure|advice|kind)":"/);
     const found = openRecord(picture, "2027-01-12");
     expect(found).toMatchObject({ state: "kept", record: { kind: null, pressure: null, advice: null, contacts: answered.contacts } });
-    // Answering again never loses the call already made.
-    if (found.state === "kept") expect(changedPicture(found.record, { pressure: "yes" }).earlierPolice).toEqual([answered.contacts.police]);
+    // Answering again never loses the call already made, or decides for the adult whether it covers this.
+    if (found.state === "kept") expect(changedPicture(found.record, { pressure: "yes" })).toMatchObject({ contacts: answered.contacts, covered: null, earlierPolice: [] });
   });
   it("follows whether it's finished, even though the answers that decide it aren't kept", () => {
     const raw = () => window.localStorage.getItem(incidentKey("picture"));
@@ -267,7 +299,11 @@ describe("a picture of a child", () => {
     const before = raw();
     write(null, "2027-02-12");
     expect(raw()).toBe(before);
-    // A new threat opens it again.
+    // A change opens it again, even while the page is still asking.
+    keepRecord(picture, { ...answered, school: "no" }, before, null, "2027-02-12");
+    expect(dates()).toBeNull();
+    window.localStorage.setItem(incidentKey("picture"), before!);
+    // So does a new threat.
     write(false, "2027-02-13");
     expect(dates()).toBeNull();
     expect(openProblem("2027-02-13")).not.toBeNull();
@@ -279,15 +315,30 @@ describe("a picture of a child", () => {
 });
 
 describe("taking turns", () => {
-  it("runs straight away without locks, and once if the browser refuses them", async () => {
+  it("never makes a change out of turn", async () => {
+    const run = vi.fn(), busy = vi.fn();
+    vi.stubGlobal("navigator", { locks: { request: async () => { throw new Error("denied"); } } });
+    exclusive(run, busy);
+    await Promise.resolve(); await Promise.resolve();
+    expect(run).not.toHaveBeenCalled();
+    expect(busy).toHaveBeenCalledTimes(1);
+    // Clear everything fails instead of clearing under another tab.
+    await expect(inIncidentTurn(run)).rejects.toThrow();
+    expect(run).not.toHaveBeenCalled();
+  });
+  it("can still tidy up in a browser without locks, which never keeps a record", () => {
     const run = vi.fn();
     vi.stubGlobal("navigator", {});
-    exclusive(run);
+    exclusive(run, () => undefined);
     expect(run).toHaveBeenCalledTimes(1);
-    vi.stubGlobal("navigator", { locks: { request: async () => { throw new Error("denied"); } } });
-    exclusive(run);
-    await Promise.resolve(); await Promise.resolve();
-    expect(run).toHaveBeenCalledTimes(2);
+  });
+  it("tells this page about every change, even one that fails part way", () => {
+    const told = vi.fn();
+    window.dispatchEvent = told;
+    keep();
+    vi.stubGlobal("navigator", {});
+    expect(() => exclusive(() => { window.localStorage.removeItem(incidentKey("money")); throw new Error("stuck"); }, () => undefined)).toThrow("stuck");
+    expect(told).toHaveBeenCalled();
   });
 });
 

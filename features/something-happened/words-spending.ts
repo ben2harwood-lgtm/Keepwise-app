@@ -6,19 +6,24 @@ export const SPENDING = {
   calm: "This happens to a lot of families. Many games make it hard to see that the money is real.",
   ask: "Ask your child to explain what happened without opening the game. Check the receipt first.",
   noPromise: "We can't tell you whether you'll get the money back. Your legal rights still apply, whatever the shop's own refund rules say. Ask soon, because there are time limits.",
-  say: "Say that a child made the payments without your permission, how old they are, and which controls you've changed.",
+  say: "Say that your child made the payments, how old they are, what you did or didn't agree to, and which controls you've changed.",
   list: "Ask about each payment. Have the dates and amounts from the order history or your bank app.",
-  notBank: "You can tell your bank straight away that you didn't agree to these payments. Before you ask it to take the money back, ask it how that may affect a refund from the shop or the game account. Banks have time limits too, so don't wait weeks for the shop.",
+  notBank: "If you didn't agree to a payment or you're unsure, tell your bank straight away. Explain exactly what happened. Before asking it to take the money back, ask how that may affect a refund from the shop or the game account. Banks have time limits too, so don't wait weeks for the shop.",
   authorised: "Banks can treat these payments as ones you agreed to, for example if you gave your child the device with your card saved on it. That depends on what happened, so you can still ask the bank to look at it.",
   again: "Reply to the answer, or contact the shop's support team. Say why you disagree, and ask for a person to look at it. You can contact the company that makes the game too.",
   advice: "You can get free consumer advice at any stage. The 0300 number costs the same as a call to a normal landline.",
   subscription: "Cancel any subscription your child started. Taking your card off may not stop it.",
   settings: "Settings for each device are in our guides.",
   suggested: "The shop hasn't given a day, so we've suggested a week. Change it if they tell you one.",
-  agreed: "Ask when the money will arrive, and put that day here. A refund can take up to 30 days to show on a card, or longer on a phone bill. When it's there, change your answer above.",
-  otherShop: "Your refund request below, and the dates in step 3, are for",
-  otherShopHow: "If you've made a new request to a different company, press Change below and put in its date. If you only picked the wrong company before, press this button.",
+  agreed: "Ask when the money will arrive, and put that day here. Some card refunds take longer than 30 days, and refunds through a phone bill can take weeks too. When it's there, change your answer above.",
+  otherShop: "Your refund request, and the dates in step 3, are for",
+  otherShopHow: "Is this the same request, or a new one to a different company?",
   sameRequest: "It's the same request",
+  newRequest: "It's a new request",
+  newClears: "Choosing a new request clears the last one's date, reference and answers from this page. Write down anything you need first.",
+  unfinished: "You've started typing a refund request. Changing the company clears it.",
+  changeShop: "Change the company",
+  keepShop: "Don't change it",
   published: "That's the longest this shop says it normally takes.",
 } as const;
 export const ADVICE_LINES = [
@@ -28,8 +33,8 @@ export const ADVICE_LINES = [
 ] as const;
 
 export const STOP_WORDS: Record<SpendingRecord["stop"][number], string> = {
-  card: "Take your card or PayPal off the account, or set the spending limit to zero.",
-  approval: "Turn on a password or your approval for every purchase, and change the password if your child knows it.",
+  card: "Remove saved cards or PayPal where you can. If there's a spending limit, set it to zero and check that it covers your child's account and the device they used.",
+  approval: "Where available, require a password or your approval for every purchase. Change the password if your child knows it. On PlayStation child accounts, use the spending limit instead.",
 };
 export const SHOP_WORDS: Record<NonNullable<SpendingRecord["shop"]>, string> = {
   apple: "Apple, on an iPhone or iPad", google: "Google Play, on an Android phone or tablet", playstation: "PlayStation", xbox: "Xbox",
@@ -57,7 +62,7 @@ export const SHOP_HELP: Record<NonNullable<SpendingRecord["shop"]>, { text: stri
     link: "Nintendo: refunds", url: "https://www.nintendo.com/en-gb/Support/Purchases-Subscriptions/Refund-Request-for-Downloaded-Game-or-DLC-Wrong-Game-Didn-t-Like-Game-Accidental-Purchase--1379023.html",
   },
   roblox: {
-    text: "Contact Roblox before you ask your bank to take the money back. If Apple, Microsoft or a console shop took the payment, ask that shop instead. If the statement says Xsolla, ask Xsolla. Roblox says it can close an account that has payments the card holder didn't agree to.",
+    text: "For payments through Roblox, PayPal or Google Play, contact Roblox before asking your bank to take the money back. If Apple, Microsoft, PlayStation, Meta Quest, Samsung or Amazon took the payment, ask that company instead. If the statement says Xsolla, ask Xsolla. Roblox says it can close an account associated with payments the card holder didn't agree to.",
     link: "Roblox: unauthorised charges", url: "https://en.help.roblox.com/hc/en-us/articles/203312650",
   },
   epic: {
@@ -89,7 +94,8 @@ export const SPENDING_NEXT: Record<SpendingNextId, { title: string; text: string
   "wait-answer": { title: "Wait for an answer", text: "Look for a reply on the day below." },
   "chase-answer": { title: "Ask what's happening", text: "The day below has passed. Check your email, then ask. Put the answer, or a new day, in step 3." },
   "wait-refund": { title: "Check the refund has arrived", text: "They've agreed to pay it back. Change your answer in step 3 when the money is there." },
-  "chase-refund": { title: "Ask where the refund is", text: "The day below has passed. Check your account, then ask the shop. Put any new day in step 3." },
+  "chase-refund": { title: "Ask where the refund is", text: "The day below has passed. Check where the refund was due. Follow the shop’s instructions for a missing refund. You may need to contact your bank or phone company. Put any new day in step 3." },
+  "ask-refund": { title: "Ask when the refund will arrive", text: "They've agreed to pay it back. Ask for the day, and put it in step 3." },
   again: { title: "Ask them to look again", text: "You don't have to accept the first answer. Step 3 shows how. If you're happy with the answer, tick the last box there." },
   decide: { title: "Decide what to do next", text: "They've answered twice. You can call the advice line in step 3, or ask your bank to look at it. If you want to stop, tick the last box in step 3." },
   "check-in": { title: "Look again", text: "See step 5 for what to check." },

@@ -41,10 +41,10 @@ export const emptyAccount: AccountRecord = {
 
 export function changedAccount(record: AccountRecord, next: Partial<AccountRecord>): AccountRecord {
   const merged = { ...record, ...next };
-  // Check-ins ticked for one person's account say nothing about another's.
-  if (record.who && merged.who !== record.who) merged.checkIns = [];
+  // Checks made for one person's account say nothing about another's. Calls and their references stay, and the page says so.
+  if (record.who && merged.who !== record.who) Object.assign(merged, { money: null, email: null, access: null, lock: [], others: [], warned: false, moved: false, checkIns: [] });
   // Checks ticked as "doesn't apply" while locked out have to be made once they're back in, and the other way round.
-  if (record.access && merged.access !== record.access) {
+  if (record.access && merged.access && merged.access !== record.access) {
     const shut = (access: AccountRecord["access"]) => access === "out" || access === "lost";
     const wasShut = shut(record.access), isShut = shut(merged.access);
     if (wasShut !== isShut) merged.lock = [];
@@ -107,19 +107,25 @@ export function nextAccount(record: AccountRecord, today: string): AccountNext {
   if (access === null || access === "untried") return at("access", "access");
   if (access === "out" && !contacts.recovery) return at("recover", "access");
   if ((access === "in" || access === "back") && record.lock.length < LOCK.length) return at("lock", "access");
-  const chase = access === "out" && record.answerOn && today > record.answerOn ? at("chase-service", "access", record.answerOn) : undefined;
+  const chase = access === "out" && record.answerOn && today > record.answerOn ? at("chase-service", "access", record.answerOn) : null;
+  // A stranger may still hold the email, and it can open their other accounts, so it is never hidden behind a wait for the service.
+  const email = record.email === "cant" ? at("email-again", "access") : record.email === "gone" && !record.moved ? at("email-moved", "access") : null;
+  const beside = (first: AccountNext, ...others: (AccountNext | null)[]): AccountNext => {
+    const then = others.filter((step) => step !== null);
+    return then.length ? { ...first, then } : first;
+  };
   // These can't wait for the service. A day it has missed is shown beside them.
-  if (record.others.length < OTHERS.length) return { ...at("others", "others"), ...(chase && { then: [chase] }) };
-  if (!record.warned) return { ...at("warn", "report"), ...(chase && { then: [chase] }) };
-  if (chase) return chase;
-  if (!contacts.report && !record.noReport) return at("report", "report");
-  const waiting = access === "out" ? (record.answerOn ? at("wait-service", "access", record.answerOn) : at("ask-service", "access"))
-    // A stranger may still hold the email, so this is never finished while it is out of reach, whatever became of the account.
-    : record.email === "cant" ? at("email-again", "access") : record.email === "gone" && !record.moved ? at("email-moved", "access") : null;
+  if (record.others.length < OTHERS.length) return beside(at("others", "others"), chase, email);
+  if (!record.warned) return beside(at("warn", "report"), chase, email);
+  if (chase) return beside(chase, email);
+  if (!contacts.report && !record.noReport) return beside(at("report", "report"), email);
+  const wait = access !== "out" ? null : record.answerOn ? at("wait-service", "access", record.answerOn) : at("ask-service", "access");
   const checkIn = LOOK_BACK.find((id) => !record.checkIns.includes(id));
-  const on = checkIn ? checkInOn(record.startedOn, checkIn) : null;
-  if (checkIn && (!waiting || (on && (on <= today || (waiting.on && on < waiting.on))))) return at("check-in", "after", on);
-  return waiting ?? at("finished", "after");
+  const check = checkIn ? at("check-in", "after", checkInOn(record.startedOn, checkIn)) : null;
+  const checkDue = check !== null && check.on !== null && check.on <= today;
+  if (email) return beside(email, checkDue ? check : null, wait);
+  if (check && (!wait || checkDue || (check.on && wait.on && check.on < wait.on))) return beside(check, wait);
+  return wait ?? at("finished", "after");
 }
 
 export function accountDone(record: AccountRecord, step: AccountStep): boolean {

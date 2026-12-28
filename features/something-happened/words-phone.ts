@@ -32,7 +32,7 @@ export const PHONE = {
 } as const;
 
 export const LOCKED_WORDS = { yes: "Yes, it's marked as lost", cant: "I couldn't lock it, or I'm not sure" } as const;
-export const USED_WORDS = { yes: "Yes, or I'm not sure", no: "No, nobody else had it" } as const;
+export const USED_WORDS = { yes: "Yes, or I'm not sure", no: "No, nobody else had it, and our SIM is still in it" } as const;
 export const OPEN_WORDS = { yes: "Yes, or I'm not sure", no: "No, it was locked and nobody knows the passcode" } as const;
 export const CARD_WORDS = { yes: "Yes, or I'm not sure", no: "No" } as const;
 export const KIND_WORDS = { lost: "Lost, as far as I know", stolen: "Stolen, or I think it was stolen" } as const;

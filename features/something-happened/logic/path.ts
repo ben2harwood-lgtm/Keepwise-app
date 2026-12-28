@@ -1,4 +1,4 @@
-import { addDays, addMonths, addWorkingDays } from "./days";
+import { addMonths, addWorkingDays } from "./days";
 import { KEEP, SECURE, type PathRecord } from "./record";
 import { CHECK_INS, checkInOn, type Next as NextStep } from "./shared";
 
@@ -6,58 +6,39 @@ export const STEPS = ["bank", "secure", "keep", "report", "chase", "after"] as c
 export type StepId = (typeof STEPS)[number];
 
 /**
- * The published limits each date rests on. Checked 22 December 2026.
- * claim: Payment Systems Regulator (5 business days, outcome by 35). agreed: Financial Conduct Authority (end of the
- * next business day). complaint: FCA Handbook DISP 1.6.2A (15 business days, or 35 if it says why). cardComplaint: 8 weeks,
- * for a complaint about a chargeback or Section 75 (Financial Ombudsman Service). ombudsman: Financial Ombudsman Service
- * (6 months from the final response).
+ * The only limits a date is counted from. Checked 28 December 2026. transfer: Payment Systems Regulator and Pay.UK (5
+ * business days, a decision by 35), whose rules leave out weekends and UK bank holidays, as logic/days.ts does.
+ * ombudsman: Financial Ombudsman Service (6 months from the final response). Nothing is counted for a payment nobody
+ * agreed to, or for a complaint: those use the bank's own business days and depend on what the complaint is about, so the
+ * page gives the rule and asks the bank for its day.
  */
-export const LIMITS = { transfer: 5, transferLast: 35, notAgreed: 1, complaint: 15, complaintLast: 35, cardComplaintDays: 56, ombudsmanMonths: 6 } as const;
+export const LIMITS = { transfer: 5, transferLast: 35, ombudsmanMonths: 6 } as const;
 
 export type NextId =
-  | "bank" | "secure" | "keep" | "report" | "payment" | "ask-date" | "wait-bank" | "chase-bank" | "wait-refund" | "chase-refund" | "complain"
-  | "claim-late" | "wait-complaint" | "chase-complaint" | "chase-card-complaint" | "complaint-undated" | "ombudsman" | "ombudsman-late" | "wait-ombudsman" | "check-in" | "finished";
+  | "bank" | "secure" | "keep" | "report" | "payment" | "ask-date" | "wait-bank" | "chase-bank" | "claim-undated" | "wait-claim" | "claim-late"
+  | "ask-refund" | "wait-refund" | "chase-refund" | "complain" | "ask-complaint" | "wait-complaint" | "chase-complaint"
+  | "ombudsman" | "ombudsman-late" | "wait-ombudsman" | "check-in" | "finished";
 export type Next = NextStep<NextId, StepId>;
 
 /**
- * When the bank should have answered the first claim, and whether that date came from the bank itself. A later day from
- * the bank only counts once it has said why it needs longer, and never past the published limit.
+ * When the bank should have answered the first claim, and whether that date came from the bank itself. For a transfer, a
+ * later day only counts while the bank is waiting for information, and never past the outside limit.
  */
 export function bankDate(record: PathRecord): { on: string; from: "bank" | "rules" } | null {
   const { payment, promisedOn } = record;
   const claim = record.contacts.bank;
   if (!claim) return null;
-  const days = payment === "transfer" ? LIMITS.transfer : payment === "not-agreed" ? LIMITS.notAgreed : null;
-  const latest = days === null ? null : payment === "transfer" && record.paused ? lastBankDate(record) : addWorkingDays(claim.on, days);
-  if (promisedOn && (!latest || promisedOn <= latest)) return { on: promisedOn, from: "bank" };
-  return latest ? { on: latest, from: "rules" } : null;
+  if (payment !== "transfer") return promisedOn ? { on: promisedOn, from: "bank" } : null;
+  const usual = addWorkingDays(claim.on, LIMITS.transfer), last = lastBankDate(record);
+  if (!usual || !last) return null;
+  if (promisedOn && promisedOn <= (record.paused ? last : usual)) return { on: promisedOn, from: "bank" };
+  return { on: usual, from: "rules" };
 }
 
 /** The outside limit for a bank transfer claim, even if the bank paused to ask questions. */
 export function lastBankDate(record: PathRecord): string | null {
   const claim = record.contacts.bank;
   return claim && record.payment === "transfer" ? addWorkingDays(claim.on, LIMITS.transferLast) : null;
-}
-
-export function complaintDate(record: PathRecord): string | null {
-  const complaint = record.contacts.complaint;
-  if (!complaint) return null;
-  return record.payment === "card" ? addDays(complaint.on, LIMITS.cardComplaintDays) : addWorkingDays(complaint.on, LIMITS.complaint);
-}
-
-/** The outside limit once the bank has said why it needs longer. */
-export function lastComplaintDate(record: PathRecord): string | null {
-  const { complaint } = record.contacts;
-  return complaint && record.payment !== "card" ? addWorkingDays(complaint.on, LIMITS.complaintLast) : null;
-}
-
-/** A complaint doesn't stop the clock on the first claim or on an agreed refund, so a day that has passed is still followed up. */
-function claimLate(record: PathRecord, today: string): Next | null {
-  const { contacts, outcome, arrivesOn } = record;
-  if (contacts.complaint && !record.settled && outcome === "agreed" && arrivesOn && today > arrivesOn) return { id: "chase-refund", step: "chase", on: arrivesOn };
-  if (!contacts.complaint || contacts.ombudsman || record.finalOn || outcome !== null || record.settled) return null;
-  const last = lastBankDate(record);
-  return last && today > last ? { id: "claim-late", step: "chase", on: last } : null;
 }
 
 export function ombudsmanDate(record: PathRecord): string | null {
@@ -67,8 +48,9 @@ export function ombudsmanDate(record: PathRecord): string | null {
 /** The adult can complain: about the bank's answer, or the wait for one if its date has passed or it never gave a date. */
 export function canComplain(record: PathRecord, today: string): boolean {
   const { contacts, outcome, payment } = record;
+  if (contacts.complaint) return true;
   if (outcome !== null) return outcome !== "refunded";
-  if (record.settled || contacts.complaint) return true;
+  if (record.settled) return true;
   const due = bankDate(record);
   return contacts.bank !== undefined && payment !== null && (due === null || today > due.on);
 }
@@ -78,61 +60,68 @@ export function checkInDate(record: PathRecord, id: (typeof CHECK_INS)[number]):
   return checkInOn(record.contacts.bank?.on ?? (record.noBank ? record.startedOn : null), id);
 }
 
-function moneyNext(record: PathRecord, today: string): Next | null {
-  const { contacts, outcome, payment } = record;
-  if (outcome === "refunded" || record.settled || record.noBank) return null;
-  // A bank that never answers can be complained about too, so a complaint is followed up with or without its answer.
-  if (outcome === null && !contacts.complaint) {
-    if (!payment) return { id: "payment", step: "chase", on: null };
-    const due = bankDate(record);
-    if (!due) return { id: "ask-date", step: "chase", on: null };
-    return { id: today > due.on ? "chase-bank" : "wait-bank", step: "chase", on: due.on };
-  }
-  if (outcome === "agreed" && !contacts.complaint) {
-    const { arrivesOn } = record;
-    return { id: arrivesOn && today > arrivesOn ? "chase-refund" : "wait-refund", step: "chase", on: arrivesOn };
-  }
-  if (contacts.ombudsman) return { id: "wait-ombudsman", step: "chase", on: null };
-  if (record.finalOn) {
-    const last = ombudsmanDate(record);
-    return { id: last !== null && today > last ? "ombudsman-late" : "ombudsman", step: "chase", on: last };
-  }
-  if (!contacts.complaint) return { id: "complain", step: "chase", on: null };
-  const due = complaintDate(record);
+const chase = (id: NextId, on: string | null = null): Next => ({ id, step: "chase", on });
+
+/** What is left of the claim. A complaint never stops its clock, so it is followed on its own. */
+function claimNext(record: PathRecord, today: string): Next | null {
+  const { contacts, outcome, payment, arrivesOn } = record;
+  if (outcome === "refunded") return null;
+  if (outcome === "agreed") return arrivesOn ? chase(today > arrivesOn ? "chase-refund" : "wait-refund", arrivesOn) : chase("ask-refund");
+  if (outcome) return contacts.complaint ? null : chase("complain");
+  if (!payment) return chase("payment");
+  const last = lastBankDate(record);
+  if (last && today > last) return chase("claim-late", last);
   // Outside the years we hold holidays for. No date is better than a wrong one, but it's never left waiting.
-  if (!due) return { id: "complaint-undated", step: "chase", on: null };
-  return { id: today > due ? record.payment === "card" ? "chase-card-complaint" : "chase-complaint" : "wait-complaint", step: "chase", on: due };
+  if (payment === "transfer" && !last) return chase("claim-undated");
+  // A complaint about the wait takes the place of chasing the usual day. The outside limit still stands.
+  if (contacts.complaint) return last ? chase("wait-claim", last) : null;
+  const due = bankDate(record);
+  if (!due) return chase("ask-date");
+  // It is still waiting for information but has given no day, so there is one to ask for.
+  if (record.paused && due.from === "rules") return chase("ask-date");
+  return chase(today > due.on ? "chase-bank" : "wait-bank", due.on);
+}
+
+/** What is left of the complaint, whatever became of the claim. */
+function complaintNext(record: PathRecord, today: string): Next | null {
+  const { contacts, replyOn } = record;
+  if (!contacts.complaint) return null;
+  if (contacts.ombudsman) return chase("wait-ombudsman");
+  const last = ombudsmanDate(record);
+  if (last) return chase(today > last ? "ombudsman-late" : "ombudsman", last);
+  return replyOn ? chase(today > replyOn ? "chase-complaint" : "wait-complaint", replyOn) : chase("ask-complaint");
 }
 
 /** Money steps with a deadline that has passed or is running out. */
-const PRESSING: readonly NextId[] = ["chase-bank", "chase-refund", "chase-complaint", "chase-card-complaint", "complaint-undated", "claim-late", "ombudsman", "ombudsman-late"];
-const WAITING: readonly NextId[] = ["wait-bank", "wait-refund", "wait-complaint", "wait-ombudsman"];
+const PRESSING: readonly NextId[] = ["claim-late", "chase-bank", "chase-refund", "chase-complaint", "claim-undated", "ombudsman", "ombudsman-late"];
+const WAITING: readonly NextId[] = ["wait-bank", "wait-claim", "wait-refund", "wait-complaint", "wait-ombudsman"];
+/** Something to do before something to wait for, then the soonest day. */
+const order = ({ id, on }: Next) => `${PRESSING.includes(id) ? 0 : WAITING.includes(id) ? 2 : 1}${on ?? "9"}`;
 
-/** One thing to do now. Waiting only shows once nothing else can be done today. */
+/** One thing to do now, with everything else that is open beside it. Waiting only comes first once nothing else can be done today. */
 export function nextAction(record: PathRecord, today: string): Next {
-  if (!record.contacts.bank && !record.noBank) return { id: "bank", step: "bank", on: null };
-  const late = claimLate(record, today);
-  const answer = moneyNext(record, today);
-  // The claim's last day has passed, so it goes ahead of waiting for the complaint, and beside anything else that's due.
-  const money: Next | null = !late || !answer ? answer
-    : PRESSING.includes(answer.id) ? { ...answer, then: [late] } : { ...late, then: [answer] };
-  const pressing = money && PRESSING.includes(money.id) ? money : undefined;
-  // Some scams in Northern Ireland need the police straight away, so reporting is never hidden behind a tick.
+  // Some scams in Northern Ireland need the police straight away, so reporting is never hidden behind anything else.
   const report: Next[] = record.contacts.report ? [] : [{ id: "report", step: "report", on: null }];
-  const beside = [...(pressing ? [{ id: pressing.id, step: pressing.step, on: pressing.on }, ...(pressing.then ?? [])] : []), ...report];
+  const lead = (first: Next, ...then: Next[]): Next => then.length ? { ...first, then } : first;
+  if (!record.contacts.bank && !record.noBank) return lead({ id: "bank", step: "bank", on: null }, ...report);
+  const money = record.settled || record.noBank ? [] : [claimNext(record, today), complaintNext(record, today)]
+    .filter((step) => step !== null).sort((a, b) => order(a).localeCompare(order(b)));
+  const pressing = money.filter(({ id }) => PRESSING.includes(id));
+  // Any other day that is on its way stays in sight beside whatever comes first.
+  const dated = money.filter(({ id, on }) => !PRESSING.includes(id) && on !== null);
   // A scammer may still have a way in, so this comes even before a passed date. The date is shown beside it.
-  if (record.secure.length < SECURE.length) return { id: "secure", step: "secure", on: null, ...(beside.length && { then: beside }) };
-  if (pressing) return pressing;
-  if (record.keep.length < KEEP.length) return { id: "keep", step: "keep", on: null, ...(report.length && { then: report }) };
-  if (!record.contacts.report) return { id: "report", step: "report", on: null };
+  if (record.secure.length < SECURE.length) return lead({ id: "secure", step: "secure", on: null }, ...pressing, ...report, ...dated);
+  if (pressing.length) return lead(pressing[0], ...pressing.slice(1), ...report, ...dated);
+  if (record.keep.length < KEEP.length) return lead({ id: "keep", step: "keep", on: null }, ...report, ...dated);
+  if (report.length) return lead(report[0], ...dated);
 
-  if (money && !WAITING.includes(money.id)) return money;
   const checkIn = CHECK_INS.find((id) => !record.checkIns.includes(id));
-  const checkInOn = checkIn ? checkInDate(record, checkIn) : null;
-  if (checkIn && checkInOn && checkInOn <= today) return { id: "check-in", step: "after", on: checkInOn };
-  if (money && checkInOn && money.on && checkInOn < money.on) return { id: "check-in", step: "after", on: checkInOn };
-  if (money) return money;
-  return checkIn ? { id: "check-in", step: "after", on: checkInOn } : { id: "finished", step: "after", on: null };
+  const check: Next | null = checkIn ? { id: "check-in", step: "after", on: checkInDate(record, checkIn) } : null;
+  const checkDue = check !== null && check.on !== null && check.on <= today;
+  const [first, ...rest] = money;
+  if (first && !WAITING.includes(first.id)) return lead(first, ...rest, ...(checkDue ? [check] : []));
+  if (check && (!first || checkDue || (check.on && (!first.on || check.on < first.on)))) return lead(check, ...money.filter(({ on }) => on));
+  return first ? lead(first, ...rest) : check ?? { id: "finished", step: "after", on: null };
 }
 
 export function stepDone(record: PathRecord, step: StepId): boolean {

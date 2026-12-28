@@ -20,8 +20,13 @@ export function checkInOn(start: string | null | undefined, id: CheckIn): string
 
 export const MAX_REF = 40;
 
-/** A card number however its digits are spaced, on its own or beside something else, such as its expiry date. */
+/**
+ * A card number however its digits are spaced, on its own, beside something else such as its expiry date, or run
+ * together with it. No card has more than 19 digits, so a longer unbroken run is refused outright.
+ */
 function looksLikeCard(value: string): boolean {
+  if (/\d{20}/.test(value)) return true;
+  if ((value.match(/\d{17,19}/g) ?? []).some((run) => isCard(run.slice(0, 16)) || isCard(run.slice(0, 15)))) return true;
   return (value.match(/\d(?:[ ./-]*\d)+/g) ?? []).some((run) => {
     const parts = run.split(/\D+/);
     return parts.some((_, from) => parts.some((__, to) => to >= from && isCard(parts.slice(from, to + 1).join(""))));
@@ -63,6 +68,24 @@ export function validContact(value: unknown): boolean {
 export const MAX_EARLIER = 12;
 export const validEarlier = (value: unknown, valid: (item: unknown) => boolean = validContact): boolean =>
   Array.isArray(value) && value.length <= MAX_EARLIER && value.every(valid);
+
+/** Whether the last police call covers what is happening now. Null asks, "no" sets that call aside for a new one. */
+export type Covered = "yes" | "no" | null;
+type Policed = { contacts: { police?: Contact }; covered: Covered; earlierPolice: Contact[] };
+
+/**
+ * An earlier call may say nothing about something new, and only the adult knows. A call just recorded covers it. A new
+ * reason to call asks, and "no" sets the last call aside, with its reference, so the next one is a call of its own.
+ */
+export function policeChanged<R extends Policed>(record: R, merged: R, calls: (record: R) => boolean): R {
+  const { police, ...contacts } = merged.contacts;
+  const next = { ...merged };
+  if (!police) next.covered = null;
+  else if (police !== record.contacts.police) next.covered = "yes";
+  else if (next.covered === "no") Object.assign(next, { contacts, covered: null, earlierPolice: [...next.earlierPolice, police].slice(-MAX_EARLIER) });
+  else if (calls(next) && !calls(record)) next.covered = null;
+  return next;
+}
 
 /** Where England and Wales differ, as they do for schools. */
 export const FOUR_NATIONS = ["england", "wales", "scotland", "ni"] as const;

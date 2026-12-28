@@ -18,6 +18,10 @@ import styles from "./path.module.css";
 export function SomethingHappened({ start = null, day }: { start?: Problem | null; day?: string }) {
   const [problem, setProblem] = useState<Problem | null>(start);
   const [visited, setVisited] = useState<readonly Problem[]>(start ? [start] : []);
+  /** How many times the adult has asked for each saved record. An ordinary choice never opens one. */
+  const [resumed, setResumed] = useState<Partial<Record<Problem, number>>>({});
+  /** Whether everything on each open page is kept. */
+  const settled = useRef(new Map<Problem, () => boolean>());
   const [kept, setKept] = useState<readonly Problem[]>([]);
   /** What was kept isn't named until the adult asks, in case someone else is looking at the screen. */
   const [showKept, setShowKept] = useState(false);
@@ -28,28 +32,36 @@ export function SomethingHappened({ start = null, day }: { start?: Problem | nul
 
   function show(chosen: Problem | null) {
     moved.current = true;
+    if (chosen !== problem) {
+      // A page that is fully kept is put away, so the next person to choose this problem doesn't find it still open.
+      const away = [...settled.current].filter(([id, ask]) => id !== chosen && ask()).map(([id]) => id);
+      if (away.length) { setVisited((list) => list.filter((id) => !away.includes(id))); setResumed((counts) => ({ ...counts, ...Object.fromEntries(away.map((id) => [id, 0])) })); }
+    }
     setProblem(chosen);
     if (chosen) setVisited((list) => list.includes(chosen) ? list : [...list, chosen]);
   }
 
   // The browser's own back button returns to the question instead of leaving the page and losing what was typed. Its
   // history holds only a random mark. What the mark means stays in this open page, so nobody else can read it there.
-  function choose(chosen: Problem | null) {
+  function choose(chosen: Problem | null, saved = false) {
     try {
       const mark = String(Math.random());
       window.history.pushState({ ...window.history.state, mark }, "");
       marks.current.set(mark, chosen);
     } catch { /* the buttons still work */ }
     show(chosen);
+    if (chosen && saved) setResumed((counts) => ({ ...counts, [chosen]: (counts[chosen] ?? 0) + 1 }));
   }
+  const showNow = useRef(show);
+  useEffect(() => { showNow.current = show; });
   useEffect(() => {
     // A link within the page also lands here, with no state at all. That isn't a move back.
-    const back = (event: PopStateEvent) => { if (event.state) show(marks.current.get(event.state.mark) ?? null); };
+    const back = (event: PopStateEvent) => { if (event.state) showNow.current(marks.current.get(event.state.mark) ?? null); };
     window.addEventListener("popstate", back);
     return () => window.removeEventListener("popstate", back);
   }, []);
 
-  const look = () => exclusive(() => setKept(keptProblems()));
+  const look = () => exclusive(() => setKept(keptProblems()), () => undefined);
   // A record can go in another tab, or run out, while this list is on show.
   useEffect(() => {
     if (problem !== null) return;
@@ -68,7 +80,10 @@ export function SomethingHappened({ start = null, day }: { start?: Problem | nul
   }, [problem]);
 
   // Only the open path holds the heading, so focus always goes to the one on show.
-  const shared = (id: Problem) => ({ day, headingRef: id === problem ? heading : undefined });
+  const shared = (id: Problem) => ({
+    day, headingRef: id === problem ? heading : undefined, shown: id === problem, resume: resumed[id] ?? 0,
+    settled: (ask: (() => boolean) | null) => { if (ask) settled.current.set(id, ask); else settled.current.delete(id); },
+  });
   const paths: Record<Problem, () => ReactNode> = {
     money: () => <Path plan={money} {...shared("money")} />,
     phone: () => <Path plan={phone} {...shared("phone")} />,
@@ -84,7 +99,7 @@ export function SomethingHappened({ start = null, day }: { start?: Problem | nul
       <section className={styles.start}>
         <h2 ref={question} tabIndex={-1}>{START.question}</h2>
         {kept.length > 0 && (showKept
-          ? kept.map((id) => <button key={id} type="button" className={styles.problem} data-kept onClick={() => choose(id)}>
+          ? kept.map((id) => <button key={id} type="button" className={styles.problem} data-kept onClick={() => choose(id, true)}>
             <strong>{START.carryOn} {START[id].title.replace(/^./, (first) => first.toLowerCase())}</strong>
           </button>)
           : <button type="button" className="button button-secondary" onClick={() => setShowKept(true)}>{START.saved}</button>)}

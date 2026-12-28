@@ -7,7 +7,8 @@ import { OFFLINE_KEPT_WINDOW_MS } from "./offline-window";
 type Checked = NonNullable<Awaited<ReturnType<typeof browserSession>>>;
 // member and offline (A4) are optional: without them nothing is kept for offline opening.
 // kept: whether the server remembers a saved plan in this browser (unknown offline, so absent there).
-type Account = Omit<Checked, "member" | "offline" | "kept" | "ends"> & Partial<Pick<Checked, "member" | "offline" | "kept" | "ends">>;
+// now: the server's clock (lib/household/server-day.ts).
+type Account = Omit<Checked, "member" | "offline" | "kept" | "ends" | "now"> & Partial<Pick<Checked, "member" | "offline" | "kept" | "ends" | "now">>;
 export type CheckSession = () => Promise<Account | null>;
 export const OWNER_KEY = "keepwise:member-owner:v1";
 /**

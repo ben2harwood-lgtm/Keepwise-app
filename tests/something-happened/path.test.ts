@@ -7,7 +7,7 @@ import FirstHourPage from "../../app/first-hour/page";
 import { manifest } from "../../features/something-happened/manifest";
 import { capabilityVisible } from "../../features/_shell/catalogue";
 import { addMonths, addWorkingDays } from "../../features/something-happened/logic/days";
-import { bankDate, canComplain, checkInDate, complaintDate, lastBankDate, lastComplaintDate, nextAction, ombudsmanDate, stepDone } from "../../features/something-happened/logic/path";
+import { bankDate, canComplain, checkInDate, lastBankDate, nextAction, ombudsmanDate, stepDone } from "../../features/something-happened/logic/path";
 import { changed, emptyRecord, parseRecord, type PathRecord } from "../../features/something-happened/logic/record";
 import { account } from "../../features/something-happened/ui/account";
 import { bullying } from "../../features/something-happened/ui/bullying";
@@ -78,24 +78,32 @@ describe("what to do next", () => {
     expect(bankDate({ ...promised, promisedOn: "2027-01-15" })).toEqual({ on: "2027-01-15", from: "bank" });
     expect(bankDate({ ...promised, paused: true })).toEqual({ on: "2027-01-29", from: "bank" });
     expect(id({ ...promised, paused: true }, "2027-01-19")).toBe("wait-bank");
+    // Waiting for information doesn't hand the bank all 35 days. There is a day to ask for.
+    expect(bankDate({ ...waiting, paused: true })).toEqual({ on: "2027-01-18", from: "rules" });
+    expect(id({ ...waiting, paused: true, checkIns: ["today", "week"] }, "2027-01-19")).toBe("ask-date");
   });
   it("never lets the bank's date run past the published limit", () => {
     const late: PathRecord = { ...waiting, promisedOn: "2027-05-28", paused: true };
-    expect(bankDate(late)).toEqual({ on: "2027-03-01", from: "rules" });
-    expect(id(late, "2027-03-10")).toBe("chase-bank");
-    expect(bankDate({ ...late, payment: "not-agreed" })).toEqual({ on: "2027-01-12", from: "rules" });
+    // A day the rules don't allow is no day at all, so there is one to ask for until the outside limit.
+    expect(bankDate(late)).toEqual({ on: "2027-01-18", from: "rules" });
+    expect(id({ ...late, checkIns: ["today", "week", "month"] }, "2027-03-01")).toBe("ask-date");
+    expect(id(late, "2027-03-10")).toBe("claim-late");
+    // The bank's own business days decide this one, so only its own date is used.
+    expect(bankDate({ ...late, payment: "not-agreed", promisedOn: null })).toBeNull();
     expect(bankDate({ ...late, payment: "card" })).toEqual({ on: "2027-05-28", from: "bank" });
   });
   it("never hides a passed date or an ombudsman deadline behind an unticked box", () => {
     const loose: PathRecord = { ...waiting, secure: [], keep: [], contacts: { bank: called } };
     expect(id(loose, "2027-01-18")).toBe("secure");
     // Reporting is never hidden either, because some scams in Northern Ireland need the police straight away.
-    expect(nextAction(loose, "2027-01-18").then).toEqual([{ id: "report", step: "report", on: null }]);
+    expect(nextAction(loose, "2027-01-18").then).toEqual([{ id: "report", step: "report", on: null }, { id: "wait-bank", step: "chase", on: "2027-01-18" }]);
     // A way in for the scammer comes first, with the passed date shown beside it.
     expect(nextAction(loose, "2027-01-19")).toMatchObject({ id: "secure", then: [{ id: "chase-bank", on: "2027-01-18" }, { id: "report" }] });
     const secured: PathRecord = { ...loose, secure: waiting.secure };
     expect(id(secured, "2027-01-19")).toBe("chase-bank");
-    expect(id({ ...secured, outcome: "refused", finalOn: "2027-01-20" }, "2027-07-19")).toBe("ombudsman");
+    expect(nextAction(secured, "2027-01-19").then).toEqual([{ id: "report", step: "report", on: null }]);
+    expect(nextAction({ ...emptyRecord }, "2027-01-19").then).toEqual([{ id: "report", step: "report", on: null }]);
+    expect(id({ ...secured, outcome: "refused", finalOn: "2027-01-20", contacts: { bank: called, complaint: called } }, "2027-07-19")).toBe("ombudsman");
   });
   it("drops a date that a corrected call has overtaken", () => {
     const moved = changed({ ...waiting, promisedOn: "2027-01-15" }, { contacts: { bank: { on: "2027-02-01", ref: "" } } });
@@ -110,7 +118,8 @@ describe("what to do next", () => {
   });
   it("waits for money the bank has agreed to pay back", () => {
     const agreed: PathRecord = { ...waiting, outcome: "agreed", checkIns: ["today", "week", "month"] };
-    expect(id(agreed, "2027-01-20")).toBe("wait-refund");
+    // Agreed isn't arrived, and with no day there is one to ask for.
+    expect(id(agreed, "2027-01-20")).toBe("ask-refund");
     expect(canComplain(agreed, "2027-01-20")).toBe(true);
     expect(nextAction({ ...agreed, arrivesOn: "2027-01-22" }, "2027-01-22")).toMatchObject({ id: "wait-refund", on: "2027-01-22" });
     expect(id({ ...agreed, arrivesOn: "2027-01-22" }, "2027-01-23")).toBe("chase-refund");
@@ -132,18 +141,20 @@ describe("what to do next", () => {
     expect(changed({ ...waiting, outcome: "refused", settled: true }, { outcome: null }).settled).toBe(false);
   });
   it("invents no date for a payment without a fixed limit", () => {
-    for (const payment of ["card", "other", "transfer-outside", "unsure"] as const) {
+    for (const payment of ["card", "not-agreed", "other", "transfer-outside", "unsure"] as const) {
       expect(bankDate({ ...waiting, payment })).toBeNull();
       expect(id({ ...waiting, payment }, "2027-01-12")).toBe("ask-date");
     }
-    expect(bankDate({ ...waiting, payment: "not-agreed" })?.on).toBe("2027-01-12");
   });
   it("goes from a refusal to a complaint, the ombudsman and the late case", () => {
     const refused: PathRecord = { ...waiting, outcome: "refused", checkIns: ["today", "week", "month"] };
     expect(id(refused, "2027-01-20")).toBe("complain");
     const complained: PathRecord = { ...refused, contacts: { ...refused.contacts, complaint: { on: "2027-01-20", ref: "" } } };
-    expect(nextAction(complained, "2027-01-21")).toEqual({ id: "wait-complaint", step: "chase", on: "2027-02-10" });
-    expect(id(complained, "2027-02-11")).toBe("chase-complaint");
+    // The time limit depends on what the complaint is about, so the bank's own day is used and none is invented.
+    expect(nextAction(complained, "2027-01-21")).toEqual({ id: "ask-complaint", step: "chase", on: null });
+    const dated: PathRecord = { ...complained, replyOn: "2027-02-10" };
+    expect(nextAction(dated, "2027-02-10")).toEqual({ id: "wait-complaint", step: "chase", on: "2027-02-10" });
+    expect(id(dated, "2027-02-11")).toBe("chase-complaint");
     const answered: PathRecord = { ...complained, finalOn: "2027-02-09" };
     expect(ombudsmanDate(answered)).toBe("2027-08-09");
     expect(id(answered, "2027-02-11")).toBe("ombudsman");
@@ -159,40 +170,46 @@ describe("what to do next", () => {
     expect(canComplain({ ...quiet, payment: "card" }, "2027-01-12")).toBe(true);
     expect(canComplain({ ...quiet, payment: null }, "2027-01-12")).toBe(false);
     const complained = changed(quiet, { contacts: { ...quiet.contacts, complaint: { on: "2027-01-20", ref: "" } } });
-    expect(nextAction(complained, "2027-01-21")).toMatchObject({ id: "wait-complaint", on: "2027-02-10" });
-    expect(id(complained, "2027-02-11")).toBe("chase-complaint");
-    expect(id({ ...complained, contacts: { ...complained.contacts, ombudsman: called } }, "2027-02-11")).toBe("wait-ombudsman");
+    expect(nextAction(complained, "2027-01-21")).toMatchObject({ id: "ask-complaint", then: [{ id: "wait-claim", on: "2027-03-01" }] });
+    expect(nextAction({ ...complained, contacts: { ...complained.contacts, ombudsman: called } }, "2027-02-11")).toMatchObject({ id: "wait-claim", then: [{ id: "wait-ombudsman" }] });
     // They can end it without an answer too, with or without a complaint, and take that back.
     const left = changed(quiet, { settled: true });
     expect(id(left, "2027-06-14")).toBe("finished");
     expect(canComplain(left, "2027-06-14")).toBe(true);
     expect(parseRecord(left)).toEqual(left);
-    expect(id(changed(left, { settled: false }), "2027-06-14")).toBe("chase-bank");
+    expect(id(changed(left, { settled: false }), "2027-06-14")).toBe("claim-late");
     expect(changed(complained, { settled: true }).settled).toBe(true);
     expect(id({ ...complained, settled: true }, "2027-02-11")).toBe("finished");
   });
   it("still chases the first claim's last day once a delay complaint is made", () => {
-    const quiet: PathRecord = { ...waiting, checkIns: ["today", "week", "month"], contacts: { ...waiting.contacts, complaint: { on: "2027-02-22", ref: "" } } };
-    expect(nextAction(quiet, "2027-03-01")).toMatchObject({ id: "wait-complaint" });
+    const quiet: PathRecord = { ...waiting, checkIns: ["today", "week", "month"], replyOn: "2027-03-15", contacts: { ...waiting.contacts, complaint: { on: "2027-02-22", ref: "" } } };
+    // The nearer day is shown first, before it has passed and while it still helps.
+    expect(nextAction(quiet, "2027-03-01")).toMatchObject({ id: "wait-claim", on: "2027-03-01", then: [{ id: "wait-complaint", on: "2027-03-15" }] });
     expect(nextAction(quiet, "2027-03-02")).toMatchObject({ id: "claim-late", on: "2027-03-01", then: [{ id: "wait-complaint" }] });
-    expect(nextAction(quiet, "2027-03-20")).toMatchObject({ id: "chase-complaint", then: [{ id: "claim-late" }] });
+    expect(nextAction(quiet, "2027-03-20")).toMatchObject({ id: "claim-late", then: [{ id: "chase-complaint" }] });
     expect(nextAction({ ...quiet, secure: [] }, "2027-03-02")).toMatchObject({ id: "secure", then: [{ id: "claim-late" }, { id: "wait-complaint" }] });
     expect(id({ ...quiet, outcome: "refused" }, "2027-03-02")).toBe("wait-complaint");
   });
   it("still chases an agreed refund that hasn't come once there is a complaint", () => {
-    const agreed: PathRecord = { ...waiting, outcome: "agreed", arrivesOn: "2027-02-12", checkIns: ["today", "week", "month"], contacts: { ...waiting.contacts, complaint: { on: "2027-02-01", ref: "" } } };
-    expect(id(agreed, "2027-02-12")).toBe("wait-complaint");
+    const agreed: PathRecord = { ...waiting, outcome: "agreed", arrivesOn: "2027-02-12", replyOn: "2027-02-22", checkIns: ["today", "week", "month"], contacts: { ...waiting.contacts, complaint: { on: "2027-02-01", ref: "" } } };
+    expect(id(agreed, "2027-02-12")).toBe("wait-refund");
     expect(nextAction(agreed, "2027-02-20")).toMatchObject({ id: "chase-refund", on: "2027-02-12", then: [{ id: "wait-complaint" }] });
     expect(id({ ...agreed, settled: true }, "2027-02-20")).toBe("finished");
   });
-  it("gives a chargeback complaint 8 weeks, and never waits without a date", () => {
-    const complained: PathRecord = { ...waiting, payment: "card", outcome: "refused", checkIns: ["today", "week", "month"], contacts: { ...waiting.contacts, complaint: { on: "2027-01-20", ref: "" } } };
-    expect(complaintDate(complained)).toBe("2027-03-17");
-    expect(lastComplaintDate(complained)).toBeNull();
-    expect(id(complained, "2027-03-18")).toBe("chase-card-complaint");
-    expect(lastComplaintDate({ ...complained, payment: "transfer" })).toBe("2027-03-10");
-    const old: PathRecord = { ...complained, payment: "transfer", contacts: { bank: { on: "2026-08-03", ref: "" }, report: called, complaint: { on: "2026-08-10", ref: "" } } };
-    expect(nextAction(old, "2027-01-11")).toEqual({ id: "complaint-undated", step: "chase", on: null });
+  it("never waits without a date when it holds no holidays for that year", () => {
+    const old: PathRecord = { ...waiting, contacts: { bank: { on: "2026-08-03", ref: "" }, report: called } };
+    expect(nextAction(old, "2027-01-11")).toMatchObject({ id: "claim-undated", step: "chase", on: null });
+    // However late a day the bank gives, it can't stand in for one we can't check.
+    expect(nextAction({ ...old, paused: true, promisedOn: "2028-01-11" }, "2027-01-11").id).toBe("claim-undated");
+  });
+  it("asks again for what one payment or one person says nothing about in another", () => {
+    const cash: PathRecord = { ...waiting, noBank: true, payment: "other", contacts: { report: called } };
+    expect(changed(cash, { payment: "transfer" }).noBank).toBe(false);
+    const back: PathRecord = { ...waiting, outcome: "refunded", settled: true, paused: true, promisedOn: "2027-01-15" };
+    expect(changed(back, { payment: "card" })).toMatchObject({ outcome: null, settled: false, paused: false, promisedOn: null, contacts: back.contacts });
+    expect(changed(back, { who: "me" })).toMatchObject({ secure: [], checkIns: [], settled: false, contacts: back.contacts });
+    // The same rules hold for a copy that was kept before.
+    expect(parseRecord({ ...cash, payment: "transfer" })?.noBank).toBe(false);
   });
   it("opens later check-ins, and the money part, when something they rest on changes", () => {
     const done: PathRecord = { ...waiting, checkIns: ["today", "week", "month"], settled: true };
@@ -216,8 +233,9 @@ describe("what can be typed", () => {
   it("takes a reference and refuses a card number, a long note or a future date", () => {
     expect(makeContact("2027-01-11", " NFRC 2701-000123 ", "2027-01-11")).toEqual({ on: "2027-01-11", ref: "NFRC 2701-000123" });
     expect(refProblem("4111 1111 1111 1111")).toBe("card");
-    for (const card of ["4111.1111.1111.1111", "4111/1111/1111/1111", "Card 4111-1111-1111-1111", "4111 1111 1111 1111 VISA", "4111111111111111 12/29", "12 4111111111111111", "4111 1111 1111 1111 12/29 123", "3782 822463 10005"]) expect(refProblem(card), card).toBe("card");
+    for (const card of ["4111.1111.1111.1111", "4111/1111/1111/1111", "Card 4111-1111-1111-1111", "4111 1111 1111 1111 VISA", "4111111111111111 12/29", "12 4111111111111111", "4111 1111 1111 1111 12/29 123", "41111111111111111230", "3782 822463 10005"]) expect(refProblem(card), card).toBe("card");
     expect(refProblem("Ref 12/345678/26")).toBeNull();
+    expect(refProblem("NFRC270100012345")).toBeNull();
     expect(refProblem("he rang & said: pay")).toBe("characters");
     expect(refProblem("a".repeat(41))).toBe("characters");
     expect(makeContact("2027-01-12", "", "2027-01-11")).toBeNull();
@@ -339,6 +357,41 @@ describe("wording", () => {
     inOrder(text(shown(money)), SHARED.urgent, SHARED.stillHappening, "Do this next", APPROVED.stop, SHARED.watched, APPROVED.screen, SHARED.landline, APPROVED.callBank);
     const secure = text(shown(money, { contacts: { bank: called } }));
     inOrder(secure, "Do this next", SHARED.watched, APPROVED.password);
+  });
+  it("puts the urgent step straight after the answer that calls for it, before the next question or form", () => {
+    const at = (html: string, id: string) => text(step(html, id));
+    inOrder(at(shown(picture, { pressure: "yes" }), "picture-what"), SHARED.meeting, "Is any of this happening?", SHARED.police999, SHARED.ni101, SHARED.policeShort, "What kind of picture");
+    inOrder(at(shown(picture, { pressure: "no", kind: "sexual", advice: "yes" }), "picture-what"), "Is any of this true?", SHARED.police999, SHARED.ni101, SHARED.policeShort, "I've told the police");
+    inOrder(at(shown(bullying, { crime: "yes" }), "bullying-crime"), SHARED.meeting, "Is any of this happening?", SHARED.police999, SHARED.ni101, SHARED.policeShort, "I've told the police");
+    inOrder(at(shown(account, { money: "yes" }), "account-money"), "Could the person who got into", SHARED.watched, APPROVED.callBank, "I've called the bank");
+    inOrder(at(shown(phone), "phone-money"), SHARED.phoneBank, "Was a physical bank card");
+    inOrder(at(shown(phone, { kind: "stolen" }), "phone-report"), SHARED.theft, SHARED.theftLater, "Is it insured?");
+  });
+  it("asks about danger first in both paths about a child, and opens at that question", () => {
+    for (const [plan, id] of [[picture, "picture-what"], [bullying, "bullying-crime"]] as const) {
+      const html = shown(plan as { empty: object });
+      inOrder(text(html), SHARED.urgent, SHARED.ni101, "Do this next", SHARED.meeting);
+      expect(html).toMatch(new RegExp(`aria-expanded="true" aria-controls="${id}"`));
+    }
+  });
+  it("won't call the school part finished while a danger question is unanswered", () => {
+    const tick = "The school part is finished.";
+    expect(text(shown(picture, { school: "yes" }))).not.toContain(tick);
+    expect(text(shown(picture, { school: "yes" }))).toContain(pictureWords.PICTURE.unsafeFirst);
+    expect(text(shown(picture, { school: "yes", pressure: "yes" }))).not.toContain(tick);
+    expect(text(shown(picture, { school: "yes", kind: "other", pressure: "no" }))).toContain(tick);
+  });
+  it("puts the police exceptions before Report Fraud", () => {
+    for (const plan of [money, account]) {
+      const ni = text(shown(plan as { empty: object }, { nation: "ni" } as object)), england = text(shown(plan as { empty: object }, { nation: "england-wales" } as object));
+      inOrder(ni, SHARED.niScam, SHARED.scotland, "Otherwise, use Report Fraud online");
+      inOrder(england, SHARED.englandScam, SHARED.scotland, "Otherwise, use Report Fraud online");
+    }
+  });
+  it("mentions Report Remove only for a sexual picture", () => {
+    const again = { pressure: "no" as const, advice: "no" as const, down: "no" as const, contacts: { removal: called } };
+    expect(text(shown(picture, { ...again, kind: "sexual" }))).toContain(pictureWords.PICTURE.againRemove);
+    expect(text(shown(picture, { ...again, kind: "other" }))).not.toContain(pictureWords.PICTURE.againRemove);
   });
   it("puts 999, theft and a missing child at the top of the phone path", () => {
     inOrder(text(shown(phone)), SHARED.urgent, SHARED.theft, SHARED.missing, SHARED.watched, "Do this next");

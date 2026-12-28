@@ -1,11 +1,11 @@
 "use client";
 
-import React from "react";
+import React, { useCallback, useState } from "react";
 import Link from "next/link";
 import { LOOK_BACK } from "../logic/account";
 import { checkInOn, toggled } from "../logic/shared";
 import {
-  answerDate, changedSpending, CONTACTS, emptySpending, nextSpending, OUTCOMES, parseSpending, SHOPS, spendingAnswered, spendingDone, SPENDING_STEPS, STOP, TALK,
+  answerDate, changedSpending, CONTACTS, emptySpending, newRequest, nextSpending, OUTCOMES, parseSpending, SHOPS, spendingAnswered, spendingDone, SPENDING_STEPS, STOP, TALK,
   type SpendingNextId, type SpendingRecord, type SpendingStep,
 } from "../logic/spending";
 import {
@@ -31,10 +31,21 @@ function Stop({ record, change }: SpendingPart) {
 }
 
 function Refund(part: SpendingPart) {
-  const { record, change } = part;
+  const { record, change, typing } = part;
   const help = record.shop && SHOP_HELP[record.shop];
+  const other = record.contacts.refund && record.askedShop && record.askedShop !== record.shop;
+  const [typed, setTyped] = useState(false);
+  /** Chosen while a request to a different company is half-typed. */
+  const [wanted, setWanted] = useState<SpendingRecord["shop"]>(null);
+  const noted = useCallback((id: string, unsaved: boolean) => { setTyped(unsaved); typing(id, unsaved); }, [typing]);
   return <>
-    <Choice legend="Which company took the payment? Check the receipt or bank statement if you’re not sure." options={SHOPS} words={SHOP_WORDS} value={record.shop} onChange={(shop) => change({ shop })} />
+    <Choice legend="Which company took the payment? Check the receipt or bank statement if you’re not sure." options={SHOPS} words={SHOP_WORDS} value={record.shop}
+      onChange={(shop) => { if (typed && shop !== record.shop) setWanted(shop); else { setWanted(null); change({ shop }); } }} />
+    {wanted && <div className={`${styles.warning} ${styles.ask}`} role="status">
+      <P>{SPENDING.unfinished}</P>
+      <button type="button" className="button button-primary" onClick={() => { setWanted(null); change({ shop: wanted }); }}>{SPENDING.changeShop}</button>
+      <button type="button" className="button button-secondary" onClick={() => setWanted(null)}>{SPENDING.keepShop}</button>
+    </div>}
     {help && <>
       <P>{help.text}</P>
       {"url" in help && <P><Outside href={help.url}>{help.link}</Outside></P>}
@@ -42,17 +53,19 @@ function Refund(part: SpendingPart) {
       <P>{SPENDING.list}</P>
       <P className={styles.warning}>{SPENDING.notBank}</P>
       <P>{SPENDING.noPromise}</P>
-      {record.contacts.refund && record.askedShop && record.askedShop !== record.shop && <>
-        <P className={styles.warning}>{SPENDING.otherShop} <strong>{SHOP_WORDS[record.askedShop]}</strong>. {SPENDING.otherShopHow}</P>
+      {other && <>
+        <P className={styles.warning}>{SPENDING.otherShop} <strong>{SHOP_WORDS[record.askedShop!]}</strong>. {SPENDING.otherShopHow}</P>
         <button type="button" className="button button-secondary" onClick={() => change({ askedShop: record.shop })}>{SPENDING.sameRequest}</button>
+        <P>{SPENDING.newClears}</P>
+        <button type="button" className="button button-secondary" onClick={() => change(newRequest)}>{SPENDING.newRequest}</button>
       </>}
-      <ContactForm id="refund" words={CONTACT_WORDS.refund} max={record.contacts.again?.on} part={part} />
+      {!other && <ContactForm key={record.shop} id="refund" words={CONTACT_WORDS.refund} max={record.contacts.again?.on} part={{ ...part, typing: noted }} />}
     </>}
   </>;
 }
 
 function Answer(part: SpendingPart) {
-  const { record, change, copy } = part;
+  const { record, change } = part;
   const { contacts, outcome } = record;
   const asked = contacts.again ?? contacts.refund;
   const answer = answerDate(record);
@@ -60,7 +73,7 @@ function Answer(part: SpendingPart) {
     {!asked && !record.settled && <P>Add the date you asked for a refund in step 2 to see when to follow it up.</P>}
     {asked && <>
       {!outcome && !record.settled && <>
-        <DateField key={`answer-${copy}-${contacts.again ? 2 : 1}`} label="When did the shop say it would reply?" value={record.answerOn} min={asked.on}
+        <DateField key={`answer-${contacts.again ? 2 : 1}`} label="When did the shop say it would reply?" value={record.answerOn} min={asked.on}
           onChange={(answerOn) => change({ answerOn })} />
         <Due label={ANSWER_WORDS[answer?.from ?? "us"]} on={answer?.on ?? null} context="Refund answer" />
         {answer && answer.from !== "shop" && <P>{answer.from === "us" ? SPENDING.suggested : SPENDING.published}</P>}
@@ -70,7 +83,7 @@ function Answer(part: SpendingPart) {
     </>}
     {outcome === "agreed" && !record.settled && <>
       <P>{SPENDING.agreed}</P>
-      <DateField key={`arrives-${copy}-${contacts.again ? 2 : 1}`} label="When did the shop say the money would arrive?" value={record.arrivesOn} min={asked?.on ?? ""}
+      <DateField key={`arrives-${contacts.again ? 2 : 1}`} label="When did the shop say the money would arrive?" value={record.arrivesOn} min={asked?.on ?? ""}
         onChange={(arrivesOn) => change({ arrivesOn })} />
       <Due label="They said the money would arrive by" on={record.arrivesOn} context="Refund arriving" />
     </>}
@@ -95,7 +108,7 @@ function Child({ record, change }: SpendingPart) {
 }
 
 function After({ record, change, today }: SpendingPart) {
-  return <CheckIns ids={LOOK_BACK} words={SPENDING_CHECK_INS} dateFor={(id) => checkInOn(record.startedOn, id)} ticked={record.checkIns} today={today}
+  return <CheckIns ids={LOOK_BACK} words={SPENDING_CHECK_INS} dateFor={(id) => checkInOn(record.startedOn, id)} ticked={record.checkIns} today={today }
     onToggle={(id) => change({ checkIns: toggled(record.checkIns, id) })} />;
 }
 
