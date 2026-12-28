@@ -15,7 +15,7 @@ const urgent = "In an emergency, call 999.";
 const base = {
   id: "CLM-1234", wording, sources: ["guide.mdx"], surfaces: ["/guides/tablets"], kind: "sources", evidence: "Maker's help page.",
   scope: "One guide step.", owner: "Team 8", status: "approved", withdrawWhen: "The menu changes.",
-  approvedBy: "Astra", approvedOn: "2026-12-24", astraReview: "docs/astra/one.json",
+  approvedBy: "Astra", approvedOn: "2026-12-24", astraReview: "docs/astra/one.json", reader: "ordinary", readerBy: "Claude reviewer B",
 };
 type Page = [address: string, ...lines: string[]];
 /** A job as our scripts write it. Each line may carry its own note above it, as "(note)\nwords". */
@@ -54,7 +54,7 @@ function record(name = "one", { pages = PAGES, parts = { passed: ALL }, role, ru
   put(`docs/astra/${name}.json`, JSON.stringify({
     checker: "Astra", model: "GPT-6.2 Astra", answeredAt, ...files,
     delivered: { by: "Codex run", run, log },
-    compared: { by: "Claude reviewer B", writer: "Claude writer A", at: "2026-12-23T12:00:00Z", files: [files.sent.sha256, files.answer.sha256], ...compared },
+    compared: { by: "Claude reviewer B", writer: "Claude writer A", at: "2026-12-23T12:00:00Z", files: [files.sent.sha256, files.answer.sha256], doubts: [], ...compared },
     claims: claims ?? [{ id: "CLM-1234", surfaces: ["/guides/tablets"], scope: base.scope, lines: [line(wording, "W1.1")] }], ...rest,
   }));
 }
@@ -249,15 +249,15 @@ describe("wording Astra has checked", () => {
     expect(seen(pages(failed), "W2.1", "W1.1-W1.2, W2.1")).toContain("CLM-1234");
   });
 
-  it("reads a sent link in either form, and still needs the same words and address", () => {
+  it("needs a link sent as [words](address), so that where it starts, ends and leads all count", () => {
     const linked = "Read [the maker’s page](https://example.com/a) first.";
     put("guide.mdx", linked);
     const seen = (sent: string) => {
       record("one", { pages: [["/guides/tablets", sent]], parts: { passed: "W1.1" }, claims: [{ id: "CLM-1234", surfaces: ["/guides/tablets"], scope: base.scope, lines: [line(linked, "W1.1")] }] });
       return check({ wording: linked });
     };
-    for (const sent of [linked, "Read the maker’s page <https://example.com/a> first."]) expect(seen(sent)).toBe("");
-    for (const sent of ["Read [the maker’s page](https://example.com/b) first.", "Read [the page](https://example.com/a) first.", "Read [the maker’s page first](https://example.com/a)."]) expect(seen(sent)).toContain("with its links");
+    expect(seen(linked)).toBe("");
+    for (const sent of ["Read the maker’s page <https://example.com/a> first.", "[Read the maker’s page](https://example.com/a) first.", "Read [the maker’s page](https://example.com/b) first.", "Read [the page](https://example.com/a) first.", "Read [the maker’s page first](https://example.com/a)."]) expect(seen(sent)).toContain("with its links");
   });
 
   it("takes \"None. All 5 numbered lines checked.\" as nothing missing, only for its own count", () => {
@@ -309,8 +309,28 @@ describe("wording Astra has checked", () => {
     const text = 'Read <a href="https://example.com/a">the maker’s page</a> first.';
     put("guide.mdx", text);
     const seen = (sent: string) => { record("one", { pages: [["/guides/tablets", sent]], parts: { passed: "W1.1" }, ...lines(line(text, "W1.1")) }); return check({ wording: text }); };
-    expect(seen("Read the maker’s page <https://example.com/a> first.")).toBe("");
-    for (const other of ["Read the maker’s page first.", "Read the maker’s page <https://example.com/b> first.", "Read the maker’s page first. <https://example.com/a>"]) expect(seen(other)).toContain("with its links");
+    expect(seen("Read [the maker’s page](https://example.com/a) first.")).toBe("");
+    for (const other of ["Read the maker’s page first.", "Read [the maker’s page](https://example.com/b) first.", "Read the maker’s [page](https://example.com/a) first.", "Read the maker’s page first. <https://example.com/a>"]) expect(seen(other)).toContain("with its links");
+  });
+
+  it("tells a link that starts earlier from the one Astra saw (Q17 J01-4)", () => {
+    const text = '<a href="/delete">Keep your account or delete it</a>.';
+    put("guide.mdx", text);
+    for (const sent of ["Keep your account or [delete it](/delete).", "Keep your account or delete it </delete>."]) {
+      record("one", { pages: [["/guides/tablets", sent]], parts: { passed: "W1.1" }, ...lines(line(text, "W1.1")) });
+      expect(check({ wording: text })).toContain("with its links");
+    }
+  });
+
+  it("refuses a number to ring that holds anything but digits and spaces (Q17 J01-3)", () => {
+    for (const [to, ok] of [["116000", true], ["116 000", true], ["+44116000", false], ["116,000", false], ["116000,1", false], ["116000;ext=2", false], ["116-000", false], ["116%20000", false], ["116000p1", false]] as const) {
+      const text = `<a href="tel:${to}">116 000</a>`;
+      put("guide.mdx", text);
+      record("one", { pages: [["/guides/tablets", "[116 000](tel:116000)"]], parts: { passed: "W1.1" }, ...lines(line(text, "W1.1")) });
+      const said = check({ ...byBen, wording: text });
+      if (ok) expect(said, to).toBe("");
+      else expect(said, to).toContain("has a link that can't be read, or that rings another number");
+    }
   });
 
   it("refuses a link that rings another number than it shows", () => {
@@ -389,18 +409,37 @@ describe("a later failure", () => {
     expect(later({ wording: "Say “Pay £99 now.” Then wait." }, ["Then wait."], { failed: "W1.1" })).toContain("Astra failed W1.1");
     expect(later({ wording: "Pay £99 a month." }, ["Pay £99", "a month."], { passed: "W1.1-W1.2" })).toBe("");
   });
+
+  it("blocks a sentence that failed across two lines, with more words around it (Q17 J01-6)", () => {
+    record("one", { claims: [] });
+    put("guide.mdx", "You can cancel at any time.\nPay £99 a year.\nOpen the app.\n");
+    const cancel = { wording: "You can cancel at any time." };
+    for (const parts of [{ failed: "W1.1-W1.2" }, { failed: "W1.1", passed: "W1.2" }, { failed: "W1.2", passed: "W1.1" }, { unchecked: "W1.1-W1.2" }]) expect(later(cancel, ["You can cancel", "at any time. No refunds."], parts)).toContain("no later pass is named");
+    expect(later(cancel, ["Read this. You can", "cancel at", "any time. No refunds."], { failed: "W1.1-W1.3" })).toContain("Astra failed");
+    expect(later({ wording: "Pay £99 a year." }, ["Then pay. Pay £…", "a year. Stop."], { failed: "W1.1-W1.2" })).toContain("Astra failed");
+    expect(later({ wording: "Pay £… a year." }, ["Then pay. Pay £99", "a year. Stop."], { failed: "W1.1-W1.2" })).toContain("Astra failed");
+    // A line that passed isn't blocked by the failure of the line next to it.
+    expect(later({ wording: "Open the app." }, ["Open the app.", "Then close it."], { passed: "W1.1", failed: "W1.2" })).toBe("");
+  });
+
+  it("blocks a price or a figure whose template failed, however few letters it has (Q17 J01-7)", () => {
+    record("one", { claims: [] });
+    put("guide.mdx", "£99/yr\n£8.99\n40%\n£99/mo\n");
+    for (const [text, sent] of [["£99/yr", "£…/yr"], ["£1,099/yr", "£…/yr"], ["£99/yr", "Only £5. £…/yr"], ["£…/yr", "£99/yr"], ["£8.99", "£…"], ["40%", "…%"], ["£99/yr", "£${price}/yr"]]) expect(later({ wording: text }, [sent], { failed: "W1.1" }), `${text} ${sent}`).toContain("Astra failed W1.1");
+    for (const [text, sent] of [["£99/mo", "£…/yr"], ["40%", "£…"]]) expect(later({ wording: text }, [sent], { failed: "W1.1" }), `${text} ${sent}`).toBe("");
+  });
 });
 
 describe("a link's label", () => {
   const seen = (label: string) => {
     const linked = `Read <a href="/x" aria-label="${label}">the page</a>.`;
     put("guide.mdx", linked);
-    record("one", { pages: [["/guides/tablets", "Read the page </x>."]], parts: { passed: "W1.1" }, claims: [{ id: "CLM-1234", surfaces: ["/guides/tablets"], scope: base.scope, lines: [line(linked, "W1.1")] }] });
+    record("one", { pages: [["/guides/tablets", "Read [the page](/x)."]], parts: { passed: "W1.1" }, claims: [{ id: "CLM-1234", surfaces: ["/guides/tablets"], scope: base.scope, lines: [line(linked, "W1.1")] }] });
     return check({ wording: linked });
   };
-  it("may add to the words Astra saw, never replace them or bring in a number", () => {
-    expect(seen("the page about tablets")).toBe("");
-    for (const label of ["Ignore this", "Do not trust the page", "the page, £50"]) expect(seen(label)).toContain("has a link that can't be read");
+  it("must be the words Astra saw, with nothing added (Q17 J01-5)", () => {
+    expect(seen("the page")).toBe("");
+    for (const label of ["the page about tablets", "the page (you can undo this)", "The page!", "Ignore this", "Do not trust the page", "the page, £50"]) expect(seen(label)).toContain("has a link that can't be read");
   });
   it("is read for Ben's words, and so are hidden characters and coded links", () => {
     for (const words of ['<a href="/x" aria-label="Tell a trusted adult about nudes">x</a>', "Send nu\u2063des", "Send nu\u202ddes", '<a href="&#116;el:0123">call now</a>']) expect(benReads({ ...base, wording: words })).toBeTruthy();
@@ -465,6 +504,23 @@ describe("an answer", () => {
   it("keeps a pass when only links, or other pages, hold numbers", () => {
     record("one", { parts: { passed: "W1.1, W1.3-W1.4, W2.1", failed: "W1.2", findings: "J01-1 — blocker — W1.2. Wrong. [Police, page 48](https://example.com/W1.1).", missing: "One PDF, and [its guide](https://example.com/guides/tablets)." } });
     expect(check()).toBe("");
+  });
+});
+
+describe("what the answer's words point at", () => {
+  const wide: Page[] = [["/guides/tablets", wording, price, "Wait 2 days.", "Open it."]];
+  const said = (missing: string, doubts?: unknown) => {
+    record("one", { pages: wide, parts: { passed: "W1.1-W1.2, W1.4", unchecked: "W1.3", missing }, ...(doubts !== undefined && { compared: { doubts } }) });
+    return check();
+  };
+  it("refuses lines given only by where they stand, and a range with an end that wasn't sent (Q17 J01-1)", () => {
+    for (const words of ["W1.3 and those before it.", "W1.3, plus the two above.", "W1.3 and everything before it.", "W1.3 and its neighbours.", "W1.3 and the preceding lines.", "W1.3 (and all above).", "W1.0–W1.3.", "W1.0 to W1.3", "W1.3 to W1.9", "W1.3 and its predecessors"]) expect(said(words), words).toContain("Astra did not pass W1.1");
+    expect(said("W1.3 (reminder settings and sending rules). The supplied material does not establish it.")).toBe("");
+  });
+  it("needs an independent reader to say which lines the words cast doubt on, whatever they are", () => {
+    expect(said("W1.3. The same goes for the opening step.")).toBe("");
+    expect(said("W1.3. The same goes for the opening step.", ["W1.1"])).toContain("Astra did not pass W1.1");
+    for (const wrong of [null, "none", ["W1.9"], [3]]) expect(said("none", wrong)).toContain('must say in "doubts"');
   });
 });
 
@@ -566,6 +622,21 @@ describe("the latest answer", () => {
     checkRegister({ claims }, { root, today: "2026-12-26" });
     expect(performance.now() - from).toBeLessThan(6000);
   }, 20000);
+});
+
+describe("who reads a line", () => {
+  it("sends the lines Astra got past it to Ben (Q17 J01-2)", () => {
+    const on = (surface: string, text: string) => benReads({ ...base, sources: ["app/x.tsx"], surfaces: [surface], wording: text });
+    for (const text of ["Call 116-000.", "Call 116.123.", "What to do if your child stops breathing.", "Your child is choking.", "We keep your child’s location history for 30 days."]) expect(on("/help", text), text).toBeTruthy();
+    for (const page of ["/privacy-policy", "/privacy-notice", "/terms-of-use", "/terms-and-conditions", "/privacy"]) expect(on(page, "We keep settings for 30 days."), page).toBeTruthy();
+    expect(on("/topics/privacy-and-footprint", "Open Settings.")).toBeNull();
+  });
+  it("needs a named person's decision before Astra's pass is enough, and the decision can't overrule the list", () => {
+    for (const change of [{ reader: undefined, readerBy: undefined }, { readerBy: undefined }, { readerBy: " " }]) expect(check(change)).toMatch(/nobody has decided|needs "readerBy"/);
+    expect(check({ reader: "Ben", readerBy: undefined })).toContain("Ben must read this one");
+    expect(benReads({ ...base, wording: urgent, reader: "ordinary" })).toContain("emergency wording");
+    expect(check({ reader: "anyone" })).toContain('reader can only be "Ben" or "ordinary"');
+  });
 });
 
 describe("which pages go to Ben", () => {
