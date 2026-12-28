@@ -31,7 +31,7 @@ export function parseReviewRecord(value: unknown): ReviewRecord | null {
 }
 
 /** Existing guide URL and consultation date, plus versioned claims and source review. */
-export interface SourceRecord extends Pick<Guide["source"], "url" | "consulted">, Pick<BlockMeta, "version"> {
+export interface SourceRecord extends Required<Pick<Guide["source"], "url" | "consulted">>, Pick<BlockMeta, "version"> {
   id: string;
   status: ContentStatus;
   claims: string[];
