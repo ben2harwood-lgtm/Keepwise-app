@@ -30,6 +30,9 @@ test("sage mist is the default and only dark mode switches to Night Forest", () 
 test("bundled text scales and reflows, with roomy footer and emergency targets", () => {
   assert.doesNotMatch(css, /(?:font(?:-size)?|line-height): [\d.]+px/);
   assert.match(css, /font: -apple-system-body/);
+  // Android: no -apple-system-body, and the WebView's own text zoom is off; the phone's font scale comes in as
+  // --kw-type-scale (android TextSize.java) and the root grows by it.
+  assert.match(css, /@supports not \(font: -apple-system-body\) \{\s*html \{ font-size: calc\(100% \* var\(--kw-type-scale, 1\)\); \}/);
   assert.match(css, /font: [\d.]+rem\//);
   // Words break only when one can't fit a line by itself (never "KeepWis/e" at the largest sizes; device test 11b).
   assert.match(css, /overflow-wrap: break-word/);
@@ -129,4 +132,20 @@ test("11b round 2: largest sizes keep cards, header and 999 band inside the scre
   assert.match(css, /\.nowrap \{ white-space: nowrap; \}/);
   assert.match(app, /keepHyphenatedWhole\(document\.body\);/);
   assert.match(app, /span\.className = "nowrap";\s*span\.textContent = part;/);
+});
+
+test("Android hands the phone's font scale to the site and the bundled pages, with its own text zoom off", () => {
+  const textSize = read("android/app/src/main/java/uk/keepwise/app/TextSize.java");
+  const main = read("android/app/src/main/java/uk/keepwise/app/MainActivity.java");
+  assert.match(textSize, /static final int TEXT_ZOOM = 100;/);
+  assert.match(textSize, /setTextZoom\(TEXT_ZOOM\)/);
+  assert.match(textSize, /--kw-type-scale/);
+  assert.match(textSize, /addDocumentStartJavaScript/);
+  // The site and the bundled pages' own origin; refreshed when the app comes back or the configuration changes.
+  assert.match(main, /textSizeOrigins\.add\("https:\/\/" \+ host\)/);
+  assert.match(main, /bridge\.getLocalUrl\(\)[\s\S]*textSizeOrigins\.add\(local/);
+  assert.match(main, /textSize\.apply\(webView, textSizeOrigins\)/);
+  assert.equal((main.match(/textSize\.refresh\(/g) || []).length, 2);
+  // A font size change recreates the activity (fontScale is not handled in configChanges), so onCreate runs again.
+  assert.doesNotMatch(read("android/app/src/main/AndroidManifest.xml"), /configChanges="[^"]*fontScale/);
 });

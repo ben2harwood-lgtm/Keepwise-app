@@ -105,6 +105,11 @@
 
 * { box-sizing: border-box; }
 html { font: -apple-system-body; scroll-padding-bottom: calc(7rem + env(safe-area-inset-bottom)); }
+/* Android has no -apple-system-body. The app turns the WebView's own text zoom off and hands the phone's font scale
+   in as --kw-type-scale (android TextSize.java), so these pages grow from the root as they do on iPhone. */
+@supports not (font: -apple-system-body) {
+  html { font-size: calc(100% * var(--kw-type-scale, 1)); }
+}
 body {
   margin: 0 auto;
   max-width: 640px;
