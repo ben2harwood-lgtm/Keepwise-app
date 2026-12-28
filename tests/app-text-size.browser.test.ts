@@ -52,6 +52,10 @@ describe.skipIf(!existsSync(chrome))("the app-only text size rules change nothin
         const now = parseFloat(line.split(" ")[1]);
         expect(now, line).toBeGreaterThanOrEqual(was);
         if (was < 20 && !line.startsWith("app-tabs")) expect(now, line).toBeGreaterThan(was * 2);
+        // Lines never overlap: where the web's line height was at least the text size, so is the app's.
+        const [, , wasHeight] = before[index].split(" ");
+        const [, , nowHeight] = line.split(" ");
+        if (wasHeight.endsWith("px") && parseFloat(wasHeight) >= was) expect(parseFloat(nowHeight), line).toBeGreaterThanOrEqual(now * 0.99);
       });
     });
   }

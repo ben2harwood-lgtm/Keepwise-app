@@ -66,6 +66,14 @@ describe("the app-only text size rules (lib/postcss/app-text-size.cjs)", () => {
     expect(appValue("--kw-text-body", "1.0625rem")).toBeNull();
     expect(appValue("font", "650 16px/1 var(--font-sans)")).toBe("650 calc(16px * var(--kw-type-scale, 1))/1 var(--font-sans)");
     expect(appValue("letter-spacing", "2px")).toBeNull();
+    // Line heights grow with the scale and are never capped, so a line is never shorter than its text (review, 28 Dec).
+    expect(appValue("line-height", "44px")).toBe("calc(44px * var(--kw-type-scale, 1))");
+    expect(appValue("line-height", "20px")).toBe("calc(20px * var(--kw-type-scale, 1))");
+    expect(appValue("line-height", "1.3")).toBeNull();
+    expect(appValue("font", "400 20px/32px Newsreader")).toBe(
+      "400 calc(20px * var(--kw-type-scale, 1))/calc(32px * var(--kw-type-scale, 1)) Newsreader");
+    expect(appValue("font", "400 30px/40px Newsreader")).toBe(
+      "400 min(calc(30px * var(--kw-type-scale, 1)), max(calc(calc(30px * var(--kw-type-scale, 1)) / var(--kw-type-scale, 1)), 13vw, 1.0625rem))/calc(40px * var(--kw-type-scale, 1)) Newsreader");
     expect(appSelector("html")).toBe('html:where([data-app="1"])');
     expect(appSelector(":root")).toBe(':root:where([data-app="1"])');
     expect(appSelector(".a > .b::before")).toBe(':where(html[data-app="1"]) .a > .b::before');
