@@ -9,6 +9,7 @@ import { sliceReaders } from "../../features/_shell/generated-state";
 import { MEMBER_CHANGE_EVENT } from "../../lib/member/change-event";
 import type { MemberSchema } from "../../lib/member/types";
 import { SyncProblem, VIEWER_EVENT, loadDevice, syncNow, type SyncStatus } from "../../lib/sync/client";
+import { listen } from "../../lib/sync/viewer";
 import { noticeText } from "./notices";
 import styles from "./sharing.module.css";
 
@@ -67,9 +68,11 @@ export function HouseholdSync({ baseSchema, enabled }: { baseSchema: MemberSchem
     const changed = () => { void run(); };
     window.addEventListener(MEMBER_CHANGE_EVENT, soon);
     window.addEventListener(VIEWER_EVENT, changed);
+    // Another tab or window started, changed or stopped sharing: look again, so this line never claims sharing after a stop there.
+    const others = listen(changed);
     document.addEventListener("visibilitychange", visible);
     return () => {
-      stopped = true; clearTimeout(timer);
+      stopped = true; clearTimeout(timer); others.close();
       window.removeEventListener(MEMBER_CHANGE_EVENT, soon);
       window.removeEventListener(VIEWER_EVENT, changed);
       document.removeEventListener("visibilitychange", visible);

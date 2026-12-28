@@ -160844,6 +160844,2841 @@
       "owner": "KW-352/plan-reminders",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, cookie, records, audience or behaviour changes, WebKit changes its storage rule, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-424-010",
+      "wording": "Make your household plan first, then come back to share it.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Message under the Sharing page buttons when an action fails, chosen by the error code. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-011",
+      "wording": "Starting sharing was interrupted.",
+      "lines": [
+        "Starting sharing was interrupted. Please try again. If your account still shows a shared plan, stop sharing there first."
+      ],
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Message under the Sharing page buttons when an action fails, chosen by the error code. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-012",
+      "wording": "Starting a shared plan needs a KeepWise membership. You can still join one you’re invited to.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Message under the Sharing page buttons when an action fails, chosen by the error code. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-013",
+      "wording": "This invite link has expired or was already used. Ask for a new one.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Message under the Sharing page buttons when an action fails, chosen by the error code. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-014",
+      "wording": "This account already shares a household plan. Leave that one first.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Message under the Sharing page buttons when an action fails, chosen by the error code. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-015",
+      "wording": "This household is full (6 adults or 12 browsers).",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Message under the Sharing page buttons when an action fails, chosen by the error code. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-016",
+      "wording": "There are already 3 open invites. Cancel them to make a new one.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Message under the Sharing page buttons when an action fails, chosen by the error code. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-017",
+      "wording": "There is no recovery code for a household on this account.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Message under the Sharing page buttons when an action fails, chosen by the error code. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-018",
+      "wording": "That recovery code didn’t work. Check each character and try again.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Message under the Sharing page buttons when an action fails, chosen by the error code. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-019",
+      "wording": "Too many changes in a short time. Wait ten minutes and try again. Stop sharing still works.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Message under the Sharing page buttons when an action fails, chosen by the error code. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-020",
+      "wording": "Check the code again.",
+      "lines": [
+        "That request changed. Nothing was approved. Check the code again."
+      ],
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Message under the Sharing page buttons when an action fails, chosen by the error code. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-021",
+      "wording": "Please sign in again. You can still stop sharing on this browser below.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Message under the Sharing page buttons when an action fails, chosen by the error code. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-022",
+      "wording": "The shared plan looked older than the copy here, so nothing was changed.",
+      "lines": [
+        "The shared plan looked older than the copy here, so nothing was changed. Try again later."
+      ],
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Message under the Sharing page buttons when an action fails, chosen by the error code. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-023",
+      "wording": "This browser couldn’t check the household’s new key, so it didn’t use it. Ask an adult in the household to remove this browser, then join again.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Message under the Sharing page buttons when an action fails, chosen by the error code. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-024",
+      "wording": "This browser isn’t on the household’s own list of approved browsers. Ask an adult to remove it, then join again.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Message under the Sharing page buttons when an action fails, chosen by the error code. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-025",
+      "wording": "To take this browser or your own account out, use Stop sharing below.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Message under the Sharing page buttons when an action fails, chosen by the error code. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-026",
+      "wording": "The plan was cleared in this browser, so nothing is sent or brought back. Stop sharing below to finish, or join again later.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Message under the Sharing page buttons when an action fails, chosen by the error code. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-027",
+      "wording": "The plan was cleared in this browser, but a copy that had just arrived couldn’t be removed, so it may still be here. Nothing more is sent or brought back. Use “Clear only the household map” or “Clear everything saved in this browser” on the Household page again, then stop sharing below.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Message under the Sharing page buttons when an action fails, chosen by the error code. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-028",
+      "wording": "This browser’s sharing record doesn’t match the household, so nothing was sent. Stop sharing below, then join again.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Message under the Sharing page buttons when an action fails, chosen by the error code. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-029",
+      "wording": "Sharing was stopped on this browser, so nothing was sent.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Message under the Sharing page buttons when an action fails, chosen by the error code. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-030",
+      "wording": "Sharing couldn’t be reached. Nothing was sent and nothing in this browser was changed.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Message under the Sharing page buttons when an action fails, chosen by the error code. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-031",
+      "wording": "What every adult in the household can see",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "WhatIsShared: the lists of what every adult can see and do, shown before starting, joining and approving. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-032",
+      "wording": "Everyone on the map by role and age band, what devices, apps and AI tools each person uses, and their main account type.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "WhatIsShared: the lists of what every adult can see and do, shown before starting, joining and approving. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-033",
+      "wording": "Who can get each person back into their accounts, and who each person checks with before acting on an urgent request.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "WhatIsShared: the lists of what every adult can see and do, shown before starting, joining and approving. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-034",
+      "wording": "Which steps are done or set aside, and on which day; the dates of household check-ins; and a short list of recent steps, some linked to a person.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "WhatIsShared: the lists of what every adult can see and do, shown before starting, joining and approving. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-035",
+      "wording": "Change anything on the plan, including other people’s entries. A tick shows a step was marked done, not who did it.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "WhatIsShared: the lists of what every adult can see and do, shown before starting, joining and approving. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-036",
+      "wording": "Invite other adults, approve or decline them, and remove any adult or browser.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "WhatIsShared: the lists of what every adult can see and do, shown before starting, joining and approving. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-037",
+      "wording": "If there is something you don’t want others to see, such as who can recover your account, leave it as “Not sure” on the plan. Changes you make on the Household page are sent automatically while sharing is on, so stop sharing first if you need to change something privately.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "WhatIsShared: the lists of what every adult can see and do, shown before starting, joining and approving. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-038",
+      "wording": "This browser tries to delete its sharing keys first, even offline or signed out, and the next screen tells you whether that worked. Once they are deleted it can’t read or send anything new. Another open KeepWise tab can stop the delete.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Stop sharing panel, shown whenever this browser shares (also when sharing is switched off), after the abuse question. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-039",
+      "wording": "No one is emailed. The other adults will see this browser (or your account) leave the list the next time their screen checks, which can be straight away.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Stop sharing panel, shown whenever this browser shares (also when sharing is switched off), after the abuse question. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-040",
+      "wording": "Your entry on the plan, its history and recovery details stay on the shared plan, and in other people’s browsers and any screenshots. Leaving doesn’t take back what they’ve already seen.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Stop sharing panel, shown whenever this browser shares (also when sharing is switched off), after the abuse question. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-041",
+      "wording": "If another adult gets into KeepWise through your membership, that access ends when you leave, unless they have their own, and they may notice.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Stop sharing panel, shown whenever this browser shares (also when sharing is switched off), after the abuse question. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-042",
+      "wording": "After you leave, the household’s key changes the next time another adult’s browser checks, and any printed recovery code stops working.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Stop sharing panel, shown whenever this browser shares (also when sharing is switched off), after the abuse question. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-043",
+      "wording": "Also remove the household plan from this browser (only this browser). Without this, the plan as it is now stays readable here.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Stop sharing panel, shown whenever this browser shares (also when sharing is switched off), after the abuse question. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-044",
+      "wording": "Its sharing keys are deleted.",
+      "lines": [
+        "stopped. Its sharing keys are deleted."
+      ],
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "What happened, after Stop sharing: each part is said only when it is true (keys deleted, server told, other tabs told, plan removed). Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-045",
+      "wording": "This tab’s sharing keys are deleted, but browser storage couldn’t tell your other KeepWise tabs, so one that is joining or recovering could still save new keys. Close every other KeepWise tab and press Stop sharing again below.",
+      "lines": [
+        "not confirmed. This tab’s sharing keys are deleted, but browser storage couldn’t tell your other KeepWise tabs, so one that is joining or recovering could still save new keys. Close every other KeepWise tab and press Stop sharing again below."
+      ],
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "What happened, after Stop sharing: each part is said only when it is true (keys deleted, server told, other tabs told, plan removed). Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-046",
+      "wording": "its sharing keys couldn’t be deleted, perhaps because another KeepWise tab is open. It is off the household list, so it gets nothing new, but the old keys are still stored here. Close other KeepWise tabs and press Stop sharing again below.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "What happened, after Stop sharing: each part is said only when it is true (keys deleted, server told, other tabs told, plan removed). Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-047",
+      "wording": "still shares: its keys couldn’t be deleted, perhaps because another KeepWise tab is open.",
+      "lines": [
+        "still shares: its keys couldn’t be deleted, perhaps because another KeepWise tab is open. Close other KeepWise tabs and press Stop sharing again below."
+      ],
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "What happened, after Stop sharing: each part is said only when it is true (keys deleted, server told, other tabs told, plan removed). Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-048",
+      "wording": "you and all your browsers have been taken off it.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "What happened, after Stop sharing: each part is said only when it is true (keys deleted, server told, other tabs told, plan removed). Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-049",
+      "wording": "this browser has been taken off it.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "What happened, after Stop sharing: each part is said only when it is true (keys deleted, server told, other tabs told, plan removed). Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-050",
+      "wording": "not asked, because this browser’s sharing record couldn’t be read. If it was in a household, the other adults may still see it listed until one of them removes it.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "What happened, after Stop sharing: each part is said only when it is true (keys deleted, server told, other tabs told, plan removed). Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-051",
+      "wording": "not confirmed: the request failed or its answer was lost. Your other browsers may still be connected and able to see and change the plan, and the other adults may still see them listed. Try again when you’re online and signed in, or stop sharing on each of them.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "What happened, after Stop sharing: each part is said only when it is true (keys deleted, server told, other tabs told, plan removed). Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-052",
+      "wording": "not confirmed: the request failed or its answer was lost, so the other adults may still see this browser listed until you try again or someone removes it. It can’t read anything new.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "What happened, after Stop sharing: each part is said only when it is true (keys deleted, server told, other tabs told, plan removed). Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-053",
+      "wording": "not confirmed: the request failed or its answer was lost, so the other adults may still see this browser listed. Until you close your other KeepWise tabs and stop sharing again, one of them could still be in the household.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "What happened, after Stop sharing: each part is said only when it is true (keys deleted, server told, other tabs told, plan removed). Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-054",
+      "wording": "not confirmed either, so this browser may still be in the household and able to read and change the plan. Close other KeepWise tabs, then press Stop sharing again; or use “Leave shared households” on your account page from any browser.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "What happened, after Stop sharing: each part is said only when it is true (keys deleted, server told, other tabs told, plan removed). Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-055",
+      "wording": "Other tabs: browser storage couldn’t record the stop for other KeepWise tabs. Close any other KeepWise tabs now, in case one of them is joining or recovering.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "What happened, after Stop sharing: each part is said only when it is true (keys deleted, server told, other tabs told, plan removed). Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-056",
+      "wording": "couldn’t be removed. Use Household to clear it.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "What happened, after Stop sharing: each part is said only when it is true (keys deleted, server told, other tabs told, plan removed). Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-057",
+      "wording": "Please sign in",
+      "lines": [
+        "Please sign in to start, join or manage sharing. If someone sent you an invite link, open it again once you’re signed in."
+      ],
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Sharing page, signed out. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-058",
+      "wording": "You won’t see their plan until one of them checks a code with you and says yes.",
+      "lines": [
+        "You won’t see their plan until one of them checks a code with you and says yes. Then their plan replaces any household plan in this browser. Download a copy first if you want to keep yours."
+      ],
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Join panel, opened from an invite link, after the abuse question. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-059",
+      "wording": "The invite code has been taken out of this page’s address. If you reload the page, open the link again.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Join panel, opened from an invite link, after the abuse question. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-060",
+      "wording": "A partner, an older relative or another adult who helps run the house can see the plan and tick things off on their own phone.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Start panel: what is shared, what is not, what KeepWise can see, the optional recovery code. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-061",
+      "wording": "Your courses, tools, practice and first-phone answers. Those stay in this browser.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Start panel: what is shared, what is not, what KeepWise can see, the optional recovery code. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-062",
+      "wording": "Nothing in the plan. It’s locked in this browser before it is sent, with a key that only your household’s browsers hold, and padded to a fixed size so its length gives nothing away.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Start panel: what is shared, what is not, what KeepWise can see, the optional recovery code. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-063",
+      "wording": "Which accounts share a household, each browser’s public key, and when each browser was added or asked to join.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Start panel: what is shared, what is not, what KeepWise can see, the optional recovery code. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-064",
+      "wording": "When the plan was made and last changed, how many times it has changed, and whether there is a recovery code.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Start panel: what is shared, what is not, what KeepWise can see, the optional recovery code. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-065",
+      "wording": "When each account sends or fetches changes, and a count of its recent requests, to stop misuse. Our server also gets each request’s internet address and browser type, as any website does. No name is sent for any browser.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Start panel: what is shared, what is not, what KeepWise can see, the optional recovery code. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-066",
+      "wording": "The locking is done by the KeepWise page your browser loads from our server, so you are trusting that page as well as the lock.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Start panel: what is shared, what is not, what KeepWise can see, the optional recovery code. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-067",
+      "wording": "If every browser is lost and there is no recovery code, the plan can’t be read by anyone, including us.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Start panel: what is shared, what is not, what KeepWise can see, the optional recovery code. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-068",
+      "wording": "Make a recovery code to print. Anyone who finds it and can sign in to the account of an adult still in the household could use it to add a browser, so keep it somewhere only you go.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Start panel: what is shared, what is not, what KeepWise can see, the optional recovery code. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-069",
+      "wording": "Invite an adult below.",
+      "lines": [
+        "Sharing is on. Invite an adult below."
+      ],
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Start panel: what is shared, what is not, what KeepWise can see, the optional recovery code. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-070",
+      "wording": "This browser is back in your household. It shows in the list for everyone.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Start panel: what is shared, what is not, what KeepWise can see, the optional recovery code. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-071",
+      "wording": "Ask the adult who invited you to open Household, then Sharing, on their phone or computer.",
+      "lines": [
+        "Ask the adult who invited you to open Household, then Sharing, on their phone or computer. They should see these numbers:"
+      ],
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Joining: waiting for approval, then the joiner's last check of eight digits. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-072",
+      "wording": "Check them together in person, or on a call you start yourself. If they don’t match, don’t go ahead.",
+      "lines": [
+        "Check them together in person, or on a call you start yourself. If they don’t match, don’t go ahead. They can already see your partly hidden email, a short code for this browser and when you asked."
+      ],
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Joining: waiting for approval, then the joiner's last check of eight digits. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-073",
+      "wording": "You’ve been let in.",
+      "lines": [
+        "You’ve been let in. One last check"
+      ],
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Joining: waiting for approval, then the joiner's last check of eight digits. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-074",
+      "wording": "The adult who said yes should see these numbers on their screen too:",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Joining: waiting for approval, then the joiner's last check of eight digits. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-075",
+      "wording": "Only carry on if they match. Nothing from the household is used on this browser until you do.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Joining: waiting for approval, then the joiner's last check of eight digits. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-076",
+      "wording": "Choose below which person you are on the map, then open Household to see the shared plan.",
+      "lines": [
+        "You’re in. Choose below which person you are on the map, then open Household to see the shared plan."
+      ],
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Joining: waiting for approval, then the joiner's last check of eight digits. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-077",
+      "wording": "If they don’t match, use Stop sharing below.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Joining: waiting for approval, then the joiner's last check of eight digits. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-078",
+      "wording": "This browser no longer shares a household plan",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Shown when the server no longer lists this browser. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-079",
+      "wording": "Someone in the household removed this browser, the request was declined, or you left from another browser or your account page. The plan already here stays in this browser. New changes won’t reach it. Use Stop sharing below to tidy up.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Shown when the server no longer lists this browser. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-080",
+      "wording": "Print it or write it down now. It won’t be shown again. It stops working when the household’s key changes, which happens whenever an adult or browser leaves or is removed.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Recovery code panel, shown once after a code is made. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-081",
+      "wording": "One of your own browsers wants to join",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "A request to join, on an approved adult's screen, then the approver's last check. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-082",
+      "wording": "Their screen shows a code. Only say yes if it matches this one exactly:",
+      "lines": [
+        "{Partly hidden email} asked on {date} from browser {short code}."
+      ],
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "A request to join, on an approved adult's screen, then the approver's last check. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-083",
+      "wording": "Check in person, or on a call you start yourself. A message or email isn’t enough.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "A request to join, on an approved adult's screen, then the approver's last check. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-084",
+      "wording": "Saying yes lets them see and change everything listed below, and invite or remove others.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "A request to join, on an approved adult's screen, then the approver's last check. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-085",
+      "wording": "The code checks the phone or computer, not whether the person is choosing freely.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "A request to join, on an approved adult's screen, then the approver's last check. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-086",
+      "wording": "Their screen should now show these numbers. If it shows anything else, remove that browser below.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "A request to join, on an approved adult's screen, then the approver's last check. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-087",
+      "wording": "and all their browsers are removed. The plan now has a new key, so any printed recovery code no longer works.",
+      "lines": [
+        "{Partly hidden email} and all their browsers are removed. The plan now has a new key, so any printed recovery code no longer works.",
+        "Removed. The plan now has a new key, so any printed recovery code no longer works."
+      ],
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household list section: every browser, removing, the recovery code status and button, inviting. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-088",
+      "wording": "Every adult in the household can see whether there is one.",
+      "lines": [
+        "This household has a printed recovery code for its current key. Making a new one stops the old one working. Every adult in the household can see whether there is one.",
+        "This household has no working recovery code. If every browser is lost, the plan can’t be read by anyone, including us. Every adult in the household can see whether there is one."
+      ],
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household list section: every browser, removing, the recovery code status and button, inviting. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-089",
+      "wording": "This household has a printed recovery code for its current key. Making a new one stops the old one working.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household list section: every browser, removing, the recovery code status and button, inviting. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-090",
+      "wording": "This household has no working recovery code. If every browser is lost, the plan can’t be read by anyone, including us.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "privacy",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household list section: every browser, removing, the recovery code status and button, inviting. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-091",
+      "wording": "Your new recovery code is above.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household list section: every browser, removing, the recovery code status and button, inviting. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-092",
+      "wording": "This browser’s plan and the shared plan are now the same.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household list section: every browser, removing, the recovery code status and button, inviting. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-093",
+      "wording": "Works once, for 24 hours. It stops working sooner if you cancel open invites or the household’s key changes. The link alone doesn’t let anyone in: you’ll still check a code with them.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household list section: every browser, removing, the recovery code status and button, inviting. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-094",
+      "wording": "Saved on this browser.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household list section: every browser, removing, the recovery code status and button, inviting. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-095",
+      "wording": "Takes every browser of theirs, including any they add or ask to add while you decide. They keep what they’ve already seen and any screenshots, but get nothing new. No one is emailed; they’ll see they’ve gone the next time they open the plan.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Removing an adult or browser: the list note, then the confirm panel after the abuse question. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-096",
+      "wording": "and all their browsers?",
+      "lines": [
+        "Remove {partly hidden email} and all their browsers?",
+        "Remove browser {short code}?"
+      ],
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Removing an adult or browser: the list note, then the confirm panel after the abuse question. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-097",
+      "wording": "Every browser of theirs goes, including any they add or ask to add while you decide.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Removing an adult or browser: the list note, then the confirm panel after the abuse question. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-098",
+      "wording": "That browser goes from the household list.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Removing an adult or browser: the list note, then the confirm panel after the abuse question. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-099",
+      "wording": "They keep what they’ve already seen and any screenshots or downloads, but get nothing new.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Removing an adult or browser: the list note, then the confirm panel after the abuse question. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-100",
+      "wording": "They’ll see they’ve gone the next time they open the plan, and the other adults will see the change in the list.",
+      "lines": [
+        "No one is emailed. They’ll see they’ve gone the next time they open the plan, and the other adults will see the change in the list."
+      ],
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Removing an adult or browser: the list note, then the confirm panel after the abuse question. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-101",
+      "wording": "The household key changes, so any printed recovery code stops working. Any adult still in the household can make a new one.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Removing an adult or browser: the list note, then the confirm panel after the abuse question. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-102",
+      "wording": "Which one is you on the map?",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Which person on the map this adult is (kept on this browser only). Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-103",
+      "wording": "The household’s plan hasn’t come into this browser yet.",
+      "lines": [
+        "The household’s plan hasn’t come into this browser yet. Open your household: the plan arrives there, and it asks which person you are before showing the map."
+      ],
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Which person on the map this adult is (kept on this browser only). Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-104",
+      "wording": "the plan shows your own steps as yours. This is kept on this browser only.",
+      "lines": [
+        "So the plan shows your own steps as yours. This is kept on this browser only.",
+        "The person you chose is no longer on the household map. Choose again, so the plan shows your own steps as yours. This is kept on this browser only."
+      ],
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Which person on the map this adult is (kept on this browser only). Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-105",
+      "wording": "The person you chose is no longer on the household map.",
+      "lines": [
+        "The person you chose is no longer on the household map. Choose again, so the plan shows your own steps as yours. This is kept on this browser only."
+      ],
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Which person on the map this adult is (kept on this browser only). Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-106",
+      "wording": "Sign in with the same account first. This adds this browser to your household, and it shows in the list for every adult.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Recovery form, in the start panel's fold. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-107",
+      "wording": "Sharing the plan between adults is paused.",
+      "lines": [
+        "Sharing the plan between adults is paused. Nothing new is shared. To take yourself out of a shared household from any browser, use “Leave shared households” on your account page."
+      ],
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Sharing page while sharing is switched off for the site or paused. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-108",
+      "wording": "Sharing the plan between adults is being tested and isn’t switched on yet.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Sharing page while sharing is switched off for the site or paused. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-109",
+      "wording": "Your plan stays in this browser.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Sharing page while sharing is switched off for the site or paused. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-110",
+      "wording": "This browser still has sharing keys from earlier, so it may still be in a shared household. Stop sharing here to delete them.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Sharing page while sharing is switched off for the site or paused. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-111",
+      "wording": "We couldn’t check whether this browser still shares, so we can’t say the plan stays only here. If it joined a household before, stop sharing here.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Sharing page while sharing is switched off for the site or paused. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-112",
+      "wording": "You cleared the plan in this browser, but this browser still shares it, so nothing was sent or brought back. To keep it cleared here, stop sharing on this browser.",
+      "sources": [
+        "components/sync/HouseholdSync.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Status line on /library/household while this browser shares. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-113",
+      "wording": "You cleared the plan in this browser, but a copy that had just arrived couldn’t be removed, so it may still be here.",
+      "lines": [
+        "You cleared the plan in this browser, but a copy that had just arrived couldn’t be removed, so it may still be here. Nothing more is sent or brought back. Clear it again, then stop sharing on this browser."
+      ],
+      "sources": [
+        "components/sync/HouseholdSync.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Status line on /library/household while this browser shares. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-114",
+      "wording": "Please sign in again to keep sharing. Changes stay in this browser until you do.",
+      "sources": [
+        "components/sync/HouseholdSync.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Status line on /library/household while this browser shares. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-115",
+      "wording": "This browser couldn’t check the household’s new key, so it stopped sending changes.",
+      "lines": [
+        "This browser couldn’t check the household’s new key, so it stopped sending changes. Ask an adult in the household to remove this browser, then join again."
+      ],
+      "sources": [
+        "components/sync/HouseholdSync.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Status line on /library/household while this browser shares. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-116",
+      "wording": "This browser isn’t on the household’s list of approved browsers, so it stopped sending changes.",
+      "lines": [
+        "This browser isn’t on the household’s list of approved browsers, so it stopped sending changes. Ask an adult to remove it, then join again."
+      ],
+      "sources": [
+        "components/sync/HouseholdSync.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Status line on /library/household while this browser shares. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-117",
+      "wording": "The shared plan looked older than the copy here, so nothing was changed or sent.",
+      "sources": [
+        "components/sync/HouseholdSync.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Status line on /library/household while this browser shares. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-118",
+      "wording": "Stop sharing here, then join again.",
+      "lines": [
+        "This browser’s sharing record doesn’t match the household, so nothing was sent. Stop sharing here, then join again."
+      ],
+      "sources": [
+        "components/sync/HouseholdSync.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Status line on /library/household while this browser shares. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-119",
+      "wording": "Couldn’t reach the shared plan just now. Sharing is still on: your changes are kept here and will be sent next time.",
+      "sources": [
+        "components/sync/HouseholdSync.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Status line on /library/household while this browser shares. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-120",
+      "wording": "No other adults have joined yet. Changes here are sent automatically.",
+      "lines": [
+        "Sharing is on ({1 browser | N browsers}). No other adults have joined yet. Changes here are sent automatically."
+      ],
+      "sources": [
+        "components/sync/HouseholdSync.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Status line on /library/household while this browser shares. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-121",
+      "wording": "in all). Changes here are sent automatically.",
+      "lines": [
+        "Shared with {1 other adult | N other adults} ({N browsers} in all). Changes here are sent automatically."
+      ],
+      "sources": [
+        "components/sync/HouseholdSync.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Status line on /library/household while this browser shares. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-122",
+      "wording": "Waiting for an adult in the household to say yes.",
+      "sources": [
+        "components/sync/HouseholdSync.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Status line on /library/household while this browser shares. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-123",
+      "wording": "Almost there: check the digits with the adult who approved you on the Sharing page.",
+      "sources": [
+        "components/sync/HouseholdSync.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Status line on /library/household while this browser shares. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-124",
+      "wording": "This browser no longer shares the plan.",
+      "sources": [
+        "components/sync/HouseholdSync.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Status line on /library/household while this browser shares. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-125",
+      "wording": "A browser is asking to join.",
+      "sources": [
+        "components/sync/HouseholdSync.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Status line on /library/household while this browser shares. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-126",
+      "wording": "You and another adult changed the same person at the same time. Their version was kept. Check that person on the plan.",
+      "sources": [
+        "components/sync/notices.ts"
+      ],
+      "surfaces": [
+        "/library/household",
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Notice after a sync when two adults' changes overlapped (Household page and Sharing page). Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-127",
+      "wording": "Your changes and another adult’s couldn’t be combined, so the shared plan was kept and your recent changes on this browser were replaced. Check the plan and make them again.",
+      "sources": [
+        "components/sync/notices.ts"
+      ],
+      "surfaces": [
+        "/library/household",
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Notice after a sync when two adults' changes overlapped (Household page and Sharing page). Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-128",
+      "wording": "That couldn’t be saved. Reload and try again, or choose on the Sharing page.",
+      "sources": [
+        "components/household/HouseholdApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household page while this browser shares, is starting to share, is waiting to join, or has stopped. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-129",
+      "wording": "This change wasn’t saved: this browser has started sharing the household plan in another window, so changes here are now sent to the other adults. Check the map, then make the change again.",
+      "sources": [
+        "components/household/HouseholdApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household page while this browser shares, is starting to share, is waiting to join, or has stopped. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-130",
+      "wording": "We couldn’t confirm whether this browser shares the household plan. Reload and try again, or stop sharing on the Sharing page first.",
+      "lines": [
+        "Nothing was cleared. We couldn’t confirm whether this browser shares the household plan. Reload and try again, or stop sharing on the Sharing page first."
+      ],
+      "sources": [
+        "components/household/HouseholdApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household page while this browser shares, is starting to share, is waiting to join, or has stopped. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-131",
+      "wording": "Couldn’t check whether this browser shares the plan, so nothing was cleared. Try again, or open the Sharing page.",
+      "sources": [
+        "components/household/HouseholdApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household page while this browser shares, is starting to share, is waiting to join, or has stopped. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-132",
+      "wording": "This browser is off the household list.",
+      "lines": [
+        "Done. This browser is off the household list."
+      ],
+      "sources": [
+        "components/household/HouseholdApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household page while this browser shares, is starting to share, is waiting to join, or has stopped. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-133",
+      "wording": "Still couldn’t reach the household list. Try again when you’re online, or ask another adult to remove this browser.",
+      "sources": [
+        "components/household/HouseholdApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household page while this browser shares, is starting to share, is waiting to join, or has stopped. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-134",
+      "wording": "Sharing is being set up in another window",
+      "sources": [
+        "components/household/HouseholdApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household page while this browser shares, is starting to share, is waiting to join, or has stopped. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-135",
+      "wording": "This browser is starting to share the household plan with the other adults.",
+      "lines": [
+        "This browser is starting to share the household plan with the other adults. Nothing here can be changed until that finishes; this page updates by itself. If it doesn’t, open Sharing."
+      ],
+      "sources": [
+        "components/household/HouseholdApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household page while this browser shares, is starting to share, is waiting to join, or has stopped. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-136",
+      "wording": "We couldn’t open this browser’s sharing details",
+      "sources": [
+        "components/household/HouseholdApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household page while this browser shares, is starting to share, is waiting to join, or has stopped. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-137",
+      "wording": "Reload to try again, or open",
+      "lines": [
+        "Reload to try again, or open Sharing."
+      ],
+      "sources": [
+        "components/household/HouseholdApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household page while this browser shares, is starting to share, is waiting to join, or has stopped. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-138",
+      "wording": "This browser has asked to join a shared household plan.",
+      "lines": [
+        "This browser has asked to join a shared household plan. Once an adult in the household lets it in and you’ve checked the numbers on the Sharing page, the plan arrives here and you choose which person you are. Until then, nothing here can be changed."
+      ],
+      "sources": [
+        "components/household/HouseholdApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household page while this browser shares, is starting to share, is waiting to join, or has stopped. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-139",
+      "wording": "so the plan shows your own steps as yours and nobody else’s details read as “You”. This is kept on this browser only.",
+      "lines": [
+        "Choose which person you are on the household map, so the plan shows your own steps as yours and nobody else’s details read as “You”. This is kept on this browser only.",
+        "The person you chose is no longer on the household map. Choose again, so the plan shows your own steps as yours and nobody else’s details read as “You”. This is kept on this browser only."
+      ],
+      "sources": [
+        "components/household/HouseholdApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household page while this browser shares, is starting to share, is waiting to join, or has stopped. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-140",
+      "wording": "Choose which person you are on the household map",
+      "sources": [
+        "components/household/HouseholdApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household page while this browser shares, is starting to share, is waiting to join, or has stopped. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-141",
+      "wording": "This browser still shares the household plan, so nothing is sent or brought back until you choose.",
+      "sources": [
+        "components/household/HouseholdApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household page while this browser shares, is starting to share, is waiting to join, or has stopped. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-142",
+      "wording": "Sharing is paused, but this browser is still in a shared household. Leave first, before you start a new map, or it would replace everyone’s plan if sharing comes back on. Leaving deletes this browser’s sharing keys and takes it off the household list; the other adults will see it go.",
+      "sources": [
+        "components/household/HouseholdApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household page while this browser shares, is starting to share, is waiting to join, or has stopped. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-143",
+      "wording": "We couldn’t check whether this browser shares the household plan. Reload to try again, or stop sharing on the Sharing page before you start a new map.",
+      "sources": [
+        "components/household/HouseholdApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household page while this browser shares, is starting to share, is waiting to join, or has stopped. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-144",
+      "wording": "The other adults keep their copy.",
+      "sources": [
+        "components/household/HouseholdApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household page while this browser shares, is starting to share, is waiting to join, or has stopped. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-145",
+      "wording": "Saved here only: sharing is paused on this browser because the plan was being cleared.",
+      "sources": [
+        "components/household/HouseholdApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household page while this browser shares, is starting to share, is waiting to join, or has stopped. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-146",
+      "wording": "While sharing works, it’s sent to the shared plan.",
+      "lines": [
+        "Saved here. While sharing works, it’s sent to the shared plan."
+      ],
+      "sources": [
+        "components/household/HouseholdApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household page while this browser shares, is starting to share, is waiting to join, or has stopped. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-147",
+      "wording": "Sharing is paused, but this browser is still in a shared household: if sharing comes back on, this change is sent to the other adults. Leave first if you don’t want that.",
+      "lines": [
+        "Saved in this browser. Sharing is paused, but this browser is still in a shared household: if sharing comes back on, this change is sent to the other adults. Leave first if you don’t want that."
+      ],
+      "sources": [
+        "components/household/HouseholdApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household page while this browser shares, is starting to share, is waiting to join, or has stopped. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-148",
+      "wording": "We can’t confirm yet whether this browser shares the household plan, so this change may be sent to the other adults.",
+      "lines": [
+        "Saved in this browser. We can’t confirm yet whether this browser shares the household plan, so this change may be sent to the other adults."
+      ],
+      "sources": [
+        "components/household/HouseholdApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household page while this browser shares, is starting to share, is waiting to join, or has stopped. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-149",
+      "wording": "Try again to take this browser off the list",
+      "sources": [
+        "components/household/HouseholdApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household page while this browser shares, is starting to share, is waiting to join, or has stopped. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-150",
+      "wording": "This browser stopped sharing: its keys are deleted, so it can’t read or send anything new.",
+      "sources": [
+        "components/household/HouseholdApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household page while this browser shares, is starting to share, is waiting to join, or has stopped. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-151",
+      "wording": "Close every other KeepWise tab, then open Sharing and use Stop sharing again.",
+      "lines": [
+        "This tab’s sharing keys are deleted, but browser storage couldn’t tell your other KeepWise tabs, so one that is joining or recovering could still save new keys. Close every other KeepWise tab, then open Sharing and use Stop sharing again."
+      ],
+      "sources": [
+        "components/household/HouseholdApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household page while this browser shares, is starting to share, is waiting to join, or has stopped. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-152",
+      "wording": "This browser’s keys couldn’t be deleted, perhaps because another KeepWise tab is open, so it still holds them. Close other KeepWise tabs, then open Sharing and use Stop sharing again.",
+      "sources": [
+        "components/household/HouseholdApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household page while this browser shares, is starting to share, is waiting to join, or has stopped. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-153",
+      "wording": "The plan stays in this browser.",
+      "sources": [
+        "components/household/HouseholdApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household page while this browser shares, is starting to share, is waiting to join, or has stopped. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-154",
+      "wording": "The plan is removed from this browser.",
+      "sources": [
+        "components/household/HouseholdApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household page while this browser shares, is starting to share, is waiting to join, or has stopped. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-155",
+      "wording": "The plan couldn’t be removed from this browser: use “Clear only the household map” below.",
+      "sources": [
+        "components/household/HouseholdApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household page while this browser shares, is starting to share, is waiting to join, or has stopped. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-156",
+      "wording": "This browser is off the household list, so other adults may see it leave straight away.",
+      "sources": [
+        "components/household/HouseholdApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household page while this browser shares, is starting to share, is waiting to join, or has stopped. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-157",
+      "wording": "We couldn’t confirm that this browser is off the household list (the request failed or its answer was lost), so other adults may still see it listed until you try again or they remove it.",
+      "sources": [
+        "components/household/HouseholdApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household page while this browser shares, is starting to share, is waiting to join, or has stopped. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-158",
+      "wording": "This browser’s sharing record couldn’t be read, so we couldn’t ask for it to be taken off the household list. If it was in a household, other adults may still see it listed until one of them removes it.",
+      "sources": [
+        "components/household/HouseholdApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household page while this browser shares, is starting to share, is waiting to join, or has stopped. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-159",
+      "wording": "Browser storage couldn’t record the stop for other KeepWise tabs: close any other KeepWise tabs now, in case one of them is joining or recovering.",
+      "sources": [
+        "components/household/HouseholdApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household page while this browser shares, is starting to share, is waiting to join, or has stopped. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-160",
+      "wording": "Other adults’ copies of the plan stay.",
+      "lines": [
+        "{What happened to the keys} {Other tabs, when they couldn’t be told} {What happened to the plan} {What happened on the household list} Other adults’ copies of the plan stay."
+      ],
+      "sources": [
+        "components/household/HouseholdApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household page while this browser shares, is starting to share, is waiting to join, or has stopped. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-161",
+      "wording": "Sharing is paused on this browser because the plan was being cleared here.",
+      "lines": [
+        "Sharing is paused on this browser because the plan was being cleared here. Nothing is sent. Finish on the Sharing page"
+      ],
+      "sources": [
+        "components/household/MapHome.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household page: the sharing line above the map, and the Clear the map confirmation while this browser shares (after the abuse question). Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-162",
+      "wording": "Set up to share with the adults in your household. Changes here are sent end-to-end encrypted, so KeepWise can’t read them, while this browser is still in the household (the Sharing page shows the last check).",
+      "lines": [
+        "Set up to share with the adults in your household. Changes here are sent end-to-end encrypted, so KeepWise can’t read them, while this browser is still in the household (the Sharing page shows the last check). Sharing"
+      ],
+      "sources": [
+        "components/household/MapHome.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household page: the sharing line above the map, and the Clear the map confirmation while this browser shares (after the abuse question). Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-163",
+      "wording": "Household sharing is paused, so nothing is sent now.",
+      "lines": [
+        "Household sharing is paused, so nothing is sent now. This browser is still in a shared household: if sharing comes back on, changes you make here will be sent to the other adults. To stop that, use “Leave shared households” on your account page."
+      ],
+      "sources": [
+        "components/household/MapHome.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household page: the sharing line above the map, and the Clear the map confirmation while this browser shares (after the abuse question). Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-164",
+      "wording": "We can’t confirm yet whether this browser shares the household plan, so changes here may be sent to the other adults.",
+      "lines": [
+        "We can’t confirm yet whether this browser shares the household plan, so changes here may be sent to the other adults. Sharing"
+      ],
+      "sources": [
+        "components/household/MapHome.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household page: the sharing line above the map, and the Clear the map confirmation while this browser shares (after the abuse question). Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-166",
+      "wording": "Sharing is paused, but this browser is still in a shared household, so clearing it here also takes this browser out:",
+      "sources": [
+        "components/household/MapHome.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household page: the sharing line above the map, and the Clear the map confirmation while this browser shares (after the abuse question). Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-167",
+      "wording": "This browser shares the plan, so clearing it here also stops sharing on this browser:",
+      "sources": [
+        "components/household/MapHome.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household page: the sharing line above the map, and the Clear the map confirmation while this browser shares (after the abuse question). Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-168",
+      "wording": "Its keys are deleted first, so it can’t read or send anything new.",
+      "sources": [
+        "components/household/MapHome.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household page: the sharing line above the map, and the Clear the map confirmation while this browser shares (after the abuse question). Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-169",
+      "wording": "No one is emailed, but the other adults will see this browser leave the household list the next time their screen checks, which can be straight away.",
+      "sources": [
+        "components/household/MapHome.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household page: the sharing line above the map, and the Clear the map confirmation while this browser shares (after the abuse question). Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-170",
+      "wording": "The map, its done marks and programme progress are removed from this browser only. The shared plan, its history and other adults’ copies stay.",
+      "sources": [
+        "components/household/MapHome.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household page: the sharing line above the map, and the Clear the map confirmation while this browser shares (after the abuse question). Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-171",
+      "wording": "This removes the map, its done marks and programme progress from this browser. Download your household first if you want a copy.",
+      "sources": [
+        "components/household/MapHome.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household page: the sharing line above the map, and the Clear the map confirmation while this browser shares (after the abuse question). Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-172",
+      "wording": "Leave the household here and clear the map",
+      "sources": [
+        "components/household/MapHome.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Household page: the sharing line above the map, and the Clear the map confirmation while this browser shares (after the abuse question). Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-173",
+      "wording": "If you’re worried about someone you share with, you can talk to a specialist before you change anything here. Leaving or removing someone changes the list they see.",
+      "sources": [
+        "components/sync/HelpIfWorried.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Support and quick exit fold on the Sharing page. Emergency thread's file and words, registered so the page's lines have ids; not changed here. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Emergency thread (components/sync/HelpIfWorried.tsx)",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-174",
+      "wording": "National Domestic Abuse Helpline (England):",
+      "lines": [
+        "National Domestic Abuse Helpline (England): 0808 2000 247"
+      ],
+      "sources": [
+        "components/sync/HelpIfWorried.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Support and quick exit fold on the Sharing page. Emergency thread's file and words, registered so the page's lines have ids; not changed here. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Emergency thread (components/sync/HelpIfWorried.tsx)",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-175",
+      "wording": "If you can’t speak, cough or tap, and on a mobile press 55 when asked.",
+      "lines": [
+        "In danger now: call 999. If you can’t speak, cough or tap, and on a mobile press 55 when asked."
+      ],
+      "sources": [
+        "components/sync/HelpIfWorried.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Support and quick exit fold on the Sharing page. Emergency thread's file and words, registered so the page's lines have ids; not changed here. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Emergency thread (components/sync/HelpIfWorried.tsx)",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-176",
+      "wording": "Calling a number leaves it in your phone’s call log. The Quick exit button at the top of this page opens a weather page at once, but it doesn’t clear your browser history or call log.",
+      "sources": [
+        "components/sync/HelpIfWorried.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "scope": "Support and quick exit fold on the Sharing page. Emergency thread's file and words, registered so the page's lines have ids; not changed here. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Emergency thread (components/sync/HelpIfWorried.tsx)",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-177",
+      "wording": "Could someone who hurts or controls you be watching this device or your accounts? If you’re afraid of them, don’t change anything yet. Use a device they can’t check and get domestic abuse advice first.",
+      "sources": [
+        "components/sync/AbuseFirst.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "rolling/shared-words.md item 1, word for word, with its numbers. tests/sync/household-lock.test.ts checks it is shown before starting, joining, inviting, approving, removing and stopping.",
+      "scope": "The shared abuse question, before starting, joining, inviting, approving, removing anyone and stopping sharing (Sharing page), and before stopping sharing from the Household page. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync (words: emergency thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "Shared item 1 changes, or the sharing screens change."
+    },
+    {
+      "id": "CLM-424-178",
+      "wording": "England, for women: 0808 2000 247.",
+      "lines": [
+        "England, for women: 0808 2000 247. England, for anyone, including men: Victim Support, 0808 168 9111. Scotland, for anyone: 0800 027 1234. Wales, for anyone: 0808 80 10 800. Northern Ireland, for anyone aged 18 or over: 0808 802 1414. If you’re under 19: Childline, 0800 1111."
+      ],
+      "sources": [
+        "components/sync/AbuseFirst.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing",
+        "/library/household"
+      ],
+      "kind": "boundary",
+      "evidence": "rolling/shared-words.md item 1, word for word, with its numbers. tests/sync/household-lock.test.ts checks it is shown before starting, joining, inviting, approving, removing and stopping.",
+      "scope": "The numbers under the shared abuse question (shared-words.md item 1), each a phone link. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync (words: emergency thread)",
+      "status": "pending-ben",
+      "withdrawWhen": "Shared item 1 changes, or the sharing screens change."
     }
   ]
 }

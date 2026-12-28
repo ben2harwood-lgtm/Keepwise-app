@@ -70,6 +70,29 @@ describe("kwsync", () => {
     await expect(call("kwsync_create", [h.owner, randomUUID(), randomUUID(), b64(91), wrap(), ...record(), null, null])).rejects.toThrow(/sync_already_member/);
   });
 
+  it("makes a new recovery code for the current key only, refused until the key has changed after someone left", async () => {
+    const h = await household();
+    const recovery = () => JSON.stringify({ v: 1, salt: b64(32), iv: b64(12), ct: b64(48) });
+    const check = sha(b64(32));
+    expect(await call("kwsync_state", [h.owner, h.device])).toMatchObject({ hasRecovery: false, version: 1 });
+    expect(await call("kwsync_set_recovery", [h.owner, h.device, 1, recovery(), check])).toEqual({ ok: true });
+    // The plan didn't change: same version. Every approved adult sees that a code exists.
+    expect(await call("kwsync_state", [h.owner, h.device])).toMatchObject({ hasRecovery: true, version: 1 });
+    await expect(call("kwsync_set_recovery", [h.owner, h.device, 2, recovery(), check])).rejects.toThrow(/sync_stale_epoch/);
+    await expect(call("kwsync_set_recovery", [h.owner, h.device, 1, null, check])).rejects.toThrow(/sync_invalid/);
+    await expect(call("kwsync_set_recovery", [h.owner, h.device, 1, recovery(), "x"])).rejects.toThrow(/sync_invalid/);
+    await expect(call("kwsync_set_recovery", [await adult(), h.device, 1, recovery(), check])).rejects.toThrow(/sync_not_member/);
+    // Someone left: no new code until the key has changed.
+    const j = await joined(h);
+    await call("kwsync_approve", [h.owner, h.device, j.device, 1, wrap(), ...await version(h), ...record()]);
+    await call("kwsync_leave", [j.user, j.device, false]);
+    expect(await call("kwsync_set_recovery", [h.owner, h.device, 1, recovery(), check])).toEqual({ ok: false, reason: "rotate" });
+    // A key change deletes the code.
+    expect(await call("kwsync_rotate", [h.owner, h.device, [], 2, ...await version(h), ...record(), one(h.device), null, link(), []])).toMatchObject({ ok: true });
+    expect(await call("kwsync_state", [h.owner, h.device])).toMatchObject({ hasRecovery: false, epoch: 2 });
+    expect(await call("kwsync_set_recovery", [h.owner, h.device, 2, recovery(), check])).toEqual({ ok: true });
+  });
+
   it("writes by compare-and-swap only", async () => {
     const h = await household();
     expect(await call("kwsync_put", [h.owner, h.device, 1, 1, ...record()])).toEqual({ ok: true, version: 2 });

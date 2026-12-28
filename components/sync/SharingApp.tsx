@@ -8,6 +8,9 @@
  *   or after an error: the keys go first, then the server is asked. Each part is reported separately.
  * - Every browser with access is listed with its own code; this browser is marked; each can be removed.
  * - What others can see and do is said in full before starting, joining and approving.
+ * - The shared abuse question (AbuseFirst, rolling/shared-words.md item 1) comes before starting, joining, inviting,
+ *   approving, removing anyone and stopping: sharing can be used to watch someone, and each of these shows on the others' screens.
+ * - An invite code is taken out of the page's address as soon as the page has read it.
  */
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import encodeQR from "qr";
@@ -19,11 +22,12 @@ import { clearWithPlan } from "../../lib/household/check-in-ticks";
 import { OUTSIDE_VIEWER, isPersonId, viewerStands, type PersonId } from "../../lib/household/state";
 import { deviceCode } from "../../lib/sync/crypto";
 import {
-  SyncProblem, approveDevice, cancelInvites, codeFor, confirmJoin, declineDevice, joinHousehold, loadDevice, makeInvite, peekNow,
+  SyncProblem, approveDevice, cancelInvites, codeFor, confirmJoin, declineDevice, joinHousehold, loadDevice, makeInvite, makeRecoveryCode, peekNow,
   removeFromHousehold, restoreWithCode, retryLeave, setViewer, sharingState, startHousehold, stopSharing, syncNow, type Member, type SharingState,
   type StopResult, type SyncStatus,
 } from "../../lib/sync/client";
 import { HelpIfWorried, QuickExit } from "./HelpIfWorried";
+import { AbuseFirst } from "./AbuseFirst";
 import { approved } from "../../lib/household/copy";
 import { noticeText } from "./notices";
 import styles from "./sharing.module.css";
@@ -90,10 +94,13 @@ function StopHere({ schema, onDone }: { schema: MemberSchema; onDone: (result: S
   const stop = async (everywhere: boolean) => { setBusy(true); try { const result = await stopSharing(schema, everywhere, clear); onDone({ ...result, ticksLeft: clear && !await clearWithPlan() }); } finally { setBusy(false); } };
   return <section className={styles.glass} aria-labelledby="stop-h">
     <h2 id="stop-h" className={styles.h2}>Stop sharing</h2>
+    <AbuseFirst id="stop-watched" />
     <ul className={styles.points}>
       <li>This browser tries to delete its sharing keys first, even offline or signed out, and the next screen tells you whether that worked. Once they are deleted it can’t read or send anything new. Another open KeepWise tab can stop the delete.</li>
       <li>No one is emailed. The other adults will see this browser (or your account) leave the list the next time their screen checks, which can be straight away.</li>
       <li>Your entry on the plan, its history and recovery details stay on the shared plan, and in other people’s browsers and any screenshots. Leaving doesn’t take back what they’ve already seen.</li>
+      <li>If another adult gets into KeepWise through your membership, that access ends when you leave, unless they have their own, and they may notice.</li>
+      <li>After you leave, the household’s key changes the next time another adult’s browser checks, and any printed recovery code stops working.</li>
     </ul>
     <label className={styles.check}>
       <input type="checkbox" checked={clear} onChange={(event) => setClear(event.target.checked)} />
@@ -152,6 +159,8 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
   const [approved, setApproved] = useState<{ adult: string; check: string } | null>(null);
   const [stopped, setStopped] = useState<Stopped | null>(null);
   const [notes, setNotes] = useState<string[]>([]);
+  // A removal the adult has asked for but not yet confirmed (after reading the abuse question).
+  const [removing, setRemoving] = useState<Removing | null>(null);
 
   /** Look only. Never sends this browser's edits. */
   const look = useCallback(async () => {
@@ -164,8 +173,9 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
   }, [signedIn]);
   useEffect(() => {
     // The invite token travels in the link’s #fragment, which browsers never send to a server.
+    // It is taken out of the address at once, so it doesn't stay on screen, in this tab's history or in a copied link.
     const match = /^#join=([A-Za-z0-9_-]{43})$/.exec(window.location.hash);
-    if (match) setToken(match[1]);
+    if (match) { setToken(match[1]); history.replaceState(null, "", window.location.pathname + window.location.search); }
     void look().finally(() => setBusy(false));
   }, [look]);
   useEffect(() => {
@@ -198,21 +208,23 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
     {status?.kind === "off" && signedIn && !stopped && <>
       {token ? <section className={styles.glass} aria-labelledby="join-h">
         <h2 id="join-h" className={styles.h2}>Ask to join a shared household plan</h2>
+        <AbuseFirst id="join-watched" />
         <ul className={styles.points}>
           <li>When you ask, the adults already in the household will see your email (partly hidden), a short code for this browser and the date you asked.</li>
           <li>You won’t see their plan until one of them checks a code with you and says yes. Then their plan replaces any household plan in this browser. <a href="/library/household">Download a copy first</a> if you want to keep yours.</li>
+          <li>The invite code has been taken out of this page’s address. If you reload the page, open the link again.</li>
         </ul>
         <WhatIsShared />
         <div className={styles.actions}>
           <button type="button" className={button(true)} disabled={busy} onClick={() => act(async () => {
             await joinHousehold(token);
-            history.replaceState(null, "", window.location.pathname);
             setToken(null);
           })}>Ask to join</button>
         </div>
       </section> : <section className={styles.glass} aria-labelledby="start-h">
         <h2 id="start-h" className={styles.h2}>Share your household plan with another adult</h2>
         <p className={styles.lede}>A partner, an older relative or another adult who helps run the house can see the plan and tick things off on their own phone.</p>
+        <AbuseFirst id="start-watched" />
         <WhatIsShared />
         <h3 className={styles.h3}>What is not shared</h3>
         <ul className={styles.points}>
@@ -220,13 +232,16 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
         </ul>
         <h3 className={styles.h3}>What KeepWise can see</h3>
         <ul className={styles.points}>
-          <li>Nothing in the plan. It’s scrambled in this browser with a key that only your household’s browsers hold.</li>
-          <li>Which accounts share a household, how many browsers, and when it last changed.</li>
+          <li>Nothing in the plan. It’s locked in this browser before it is sent, with a key that only your household’s browsers hold, and padded to a fixed size so its length gives nothing away.</li>
+          <li>Which accounts share a household, each browser’s public key, and when each browser was added or asked to join.</li>
+          <li>When the plan was made and last changed, how many times it has changed, and whether there is a recovery code.</li>
+          <li>When each account sends or fetches changes, and a count of its recent requests, to stop misuse. Our server also gets each request’s internet address and browser type, as any website does. No name is sent for any browser.</li>
+          <li>The locking is done by the KeepWise page your browser loads from our server, so you are trusting that page as well as the lock.</li>
           <li>If every browser is lost and there is no recovery code, the plan can’t be read by anyone, including us.</li>
         </ul>
         <label className={styles.check}>
           <input type="checkbox" checked={recovery} onChange={(event) => setRecovery(event.target.checked)} />
-          <span>Make a recovery code to print. Anyone who finds it and can sign in to a member’s account could use it to add a browser, so keep it somewhere only you go.</span>
+          <span>Make a recovery code to print. Anyone who finds it and can sign in to the account of an adult still in the household could use it to add a browser, so keep it somewhere only you go.</span>
         </label>
         <div className={styles.actions}>
           <button type="button" className={button(true)} disabled={busy || !canStart} onClick={() => act(async () => {
@@ -262,7 +277,7 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
 
     {status?.kind === "removed" && <section className={styles.glass} aria-labelledby="removed-h">
       <h2 id="removed-h" className={styles.h2}>This browser no longer shares a household plan</h2>
-      <p>Someone in the household removed this browser, or the request was declined. The plan already here stays in this browser. New changes won’t reach it. Use Stop sharing below to tidy up.</p>
+      <p>Someone in the household removed this browser, the request was declined, or you left from another browser or your account page. The plan already here stays in this browser. New changes won’t reach it. Use Stop sharing below to tidy up.</p>
     </section>}
 
     {status?.kind === "synced" && <>
@@ -291,6 +306,7 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
             <li>Saying yes lets them see and change everything listed below, and invite or remove others.</li>
             <li>The code checks the phone or computer, not whether the person is choosing freely.</li>
           </ul>
+          <AbuseFirst id={`watched-${member.id}`} />
           <WhatIsShared />
           <div className={styles.actions}>
             <button type="button" className={button(true)} disabled={busy || !codes[member.id]} onClick={() => act(async () => {
@@ -319,14 +335,28 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
               {member.status === "pending" && <span className={styles.tag}>Asking to join</span>}
               <span className={`${styles.small} ${styles.muted}`}> · since {member.joined}</span>
             </span>
-            {member.id !== status.device && <button type="button" className={button()} disabled={busy} onClick={() => {
-              if (window.confirm(`Remove browser ${tags[member.id] ?? ""}? It keeps what it has already seen, but gets nothing new. Its owner will see it has gone.`)) {
-                void act(() => removeFromHousehold({ devices: [member.id] }), "Removed. The plan now has a new key.");
-              }
-            }}>Remove this browser</button>}
+            {member.id !== status.device && <button type="button" className={button()} disabled={busy}
+              onClick={() => setRemoving({ device: member.id, label: tags[member.id] ?? "" })}>Remove this browser</button>}
           </li>)}
         </ul>
-        <AdultRemoval members={status.members} busy={busy} onRemove={(adult, label) => act(() => removeFromHousehold({ adult }), `${label} and all their browsers are removed. The plan now has a new key.`)} />
+        <AdultRemoval members={status.members} busy={busy} onAsk={(adult, label) => setRemoving({ adult, label })} />
+        {removing ? <RemoveConfirm removing={removing} busy={busy} onCancel={() => setRemoving(null)} onRemove={() => {
+          const target = removing; setRemoving(null);
+          void act(() => removeFromHousehold(target.adult ? { adult: target.adult } : { devices: [target.device!] }), target.adult
+            ? `${target.label} and all their browsers are removed. The plan now has a new key, so any printed recovery code no longer works.`
+            : "Removed. The plan now has a new key, so any printed recovery code no longer works.");
+        }} /> : <>
+        <h3 className={styles.h3}>Recovery code</h3>
+        <p className={styles.small}>{status.hasRecovery ? "This household has a printed recovery code for its current key. Making a new one stops the old one working."
+          : "This household has no working recovery code. If every browser is lost, the plan can’t be read by anyone, including us."}{" "}
+          Every adult in the household can see whether there is one.</p>
+        <div className={styles.actions}>
+          <button type="button" className={button()} disabled={busy} onClick={() => act(async () => {
+            setRecoveryCode(await makeRecoveryCode());
+          }, "Your new recovery code is above.")}>Make a new recovery code</button>
+        </div>
+        <h3 className={styles.h3}>Invite an adult</h3>
+        <AbuseFirst id="invite-watched" />
         <div className={styles.actions}>
           <button type="button" className={button(true)} disabled={busy} onClick={() => act(async () => {
             const made = await makeInvite();
@@ -339,11 +369,12 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
             setNotes(notes);
           }, "This browser’s plan and the shared plan are now the same.")}>Send and get changes now</button>
         </div>
+        </>}
         {invite && <div>
           <h3 className={styles.h3}>Send this link to one adult</h3>
           <p className={styles.link}>{invite.link}</p>
           <QrCode text={invite.link} />
-          <p className={styles.small}>Works once, for 24 hours. The link alone doesn’t let anyone in: you’ll still check a code with them.</p>
+          <p className={styles.small}>Works once, for 24 hours. It stops working sooner if you cancel open invites or the household’s key changes. The link alone doesn’t let anyone in: you’ll still check a code with them.</p>
         </div>}
       </section>
 
@@ -357,21 +388,38 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
 }
 
 /** Remove an adult: every browser they have, or are asking to add, at the moment the server makes the change. */
-function AdultRemoval({ members, busy, onRemove }: { members: Member[]; busy: boolean; onRemove: (adult: string, label: string) => void }) {
+function AdultRemoval({ members, busy, onAsk }: { members: Member[]; busy: boolean; onAsk: (adult: string, label: string) => void }) {
   const others = [...new Map(members.filter((m) => !m.mine).map((m) => [m.adultId, m.adult])).entries()];
   if (!others.length) return null;
   return <>
     <h3 className={styles.h3}>Remove an adult</h3>
-    <p className={styles.small}>Takes every browser of theirs, including any they add or ask to add while you decide. They keep what they’ve already seen and any screenshots, but get nothing new. No one is emailed; they’ll see they’ve gone the next time they open the plan. If that could put you at risk, use Support below first.</p>
+    <p className={styles.small}>Takes every browser of theirs, including any they add or ask to add while you decide. They keep what they’ve already seen and any screenshots, but get nothing new. No one is emailed; they’ll see they’ve gone the next time they open the plan.</p>
     <ul className={styles.list}>
       {others.map(([adultId, label]) => <li key={adultId}>
         <span>{label}</span>
-        <button type="button" className={`button button-secondary ${styles.button}`} disabled={busy} onClick={() => {
-          if (window.confirm(`Remove ${label} and all their browsers?`)) onRemove(adultId, label);
-        }}>Remove this adult</button>
+        <button type="button" className={`button button-secondary ${styles.button}`} disabled={busy} onClick={() => onAsk(adultId, label)}>Remove this adult</button>
       </li>)}
     </ul>
   </>;
+}
+
+type Removing = { device?: string; adult?: string; label: string };
+/** Asked before anyone is removed, on the page rather than in a browser dialog, with the abuse question first. */
+function RemoveConfirm({ removing, busy, onCancel, onRemove }: { removing: Removing; busy: boolean; onCancel: () => void; onRemove: () => void }) {
+  return <section className={`${styles.glass} ${styles.tinted}`} aria-labelledby="remove-h">
+    <h3 id="remove-h" className={styles.h3}>{removing.adult ? `Remove ${removing.label} and all their browsers?` : `Remove browser ${removing.label}?`}</h3>
+    <AbuseFirst id="remove-watched" />
+    <ul className={styles.points}>
+      <li>{removing.adult ? "Every browser of theirs goes, including any they add or ask to add while you decide." : "That browser goes from the household list."}</li>
+      <li>They keep what they’ve already seen and any screenshots or downloads, but get nothing new.</li>
+      <li>No one is emailed. They’ll see they’ve gone the next time they open the plan, and the other adults will see the change in the list.</li>
+      <li>The household key changes, so any printed recovery code stops working. Any adult still in the household can make a new one.</li>
+    </ul>
+    <div className={styles.actions}>
+      <button type="button" className={`button button-primary ${styles.button}`} disabled={busy} onClick={onRemove}>Yes, remove</button>
+      <button type="button" className={`button button-secondary ${styles.button}`} disabled={busy} onClick={onCancel}>Cancel</button>
+    </div>
+  </section>;
 }
 
 /** Which person on the map this adult is: their own steps then read as “You”. Kept on this browser only. */
