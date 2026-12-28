@@ -12,6 +12,9 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 import androidx.webkit.WebViewAssetLoader;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 
 /**
  * J01-1: the Who to contact widget opens this screen straight away. It shows the bundled offline help page
@@ -32,7 +35,14 @@ public class EmergencyActivity extends Activity {
             .setDomain(HOST)
             .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
             .build();
-        WebView view = new WebView(this);
+        WebView view;
+        try {
+            view = new WebView(this);
+        } catch (RuntimeException noWebView) {
+            // The phone's WebView is missing, disabled or updating: the page's own numbers as plain call buttons.
+            showCalls();
+            return;
+        }
         WebSettings settings = view.getSettings();
         settings.setJavaScriptEnabled(false);
         settings.setDomStorageEnabled(false);
@@ -57,6 +67,29 @@ public class EmergencyActivity extends Activity {
         root.addView(view);
         setContentView(root);
         view.loadUrl(PAGE);
+    }
+
+    /** J01-1: no WebView. The bundled page's title, its 999 line and a button for each of its numbers (EmergencyCalls). */
+    private void showCalls() {
+        String html = readPage();
+        NativeScreen screen = new NativeScreen(this)
+            .text(EmergencyCalls.title(html), 24)
+            .text(EmergencyCalls.band(html), 18);
+        for (EmergencyCalls.Call call : EmergencyCalls.calls(html)) {
+            screen.button(call.label, () -> open(Uri.parse(call.uri)));
+        }
+        setContentView(screen.view());
+    }
+
+    private String readPage() {
+        try (InputStream in = getAssets().open("public/emergency.html"); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+            byte[] buf = new byte[8192];
+            int n;
+            while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+            return out.toString(StandardCharsets.UTF_8.name());
+        } catch (Exception unreadable) {
+            return null;
+        }
     }
 
     /** A link on the page: back to the app, or a number or website in the phone's own app. Never in this view. */

@@ -290,3 +290,24 @@ test("J01-11: the check-in count shows only on a Home Screen host, never on a lo
   assert.match(provider, /Widgets\.drawCheckIn\(context, manager, ids\);/);
   assert.match(provider, /onAppWidgetOptionsChanged[\s\S]*Widgets\.checkInViews\(context, Widgets\.onHomeScreen\(options\)\)/);
 });
+
+test("J01-1: with no working WebView, Who to contact shows the bundled page's own numbers as call buttons", () => {
+  const screen = java("EmergencyActivity");
+  assert.match(screen, /try \{\s*view = new WebView\(this\);\s*\} catch \(RuntimeException noWebView\) \{\s*(\/\/[^\n]*\n\s*)*showCalls\(\);\s*return;/);
+  assert.match(screen, /getAssets\(\)\.open\("public\/emergency\.html"\)/);
+  const calls = java("EmergencyCalls");
+  const code = calls.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\n]*/g, "");
+  // No wording of its own beyond the page's 999 label (used only if the page can't be read).
+  const quoted = [...code.matchAll(/"((?:[^"\\\n]|\\.)*)"/g)].map(m => m[1]).filter(w => w.includes(" ") && !w.includes("<"));
+  assert.deepEqual(quoted, ["999 emergency services"]);
+  const page = read("www/emergency.html");
+  assert.match(page, /aria-label="999 emergency services"/);
+  // Same reading as EmergencyCalls: title, the 999 line, then each number once.
+  const band = /<p class="band"><a [^>]*>([^<]+)<\/a><\/p>/;
+  assert.equal(band.exec(page)[1], "If a child is in immediate danger, call 999 now.");
+  assert.match(calls, /Pattern\.compile\("<p class=\\"band\\"><a \[\^>\]\*>\(\[\^<\]\+\)<\/a><\/p>"\)/);
+  const labels = new Set([...page.replace(band, "").matchAll(/<a href="(?:tel|sms):[^"]+" aria-label="([^"]+)">/g)].map(m => m[1]));
+  assert.equal(labels.size, 10);
+  assert.ok(labels.has("999 emergency services") && labels.has("116 123 Samaritans"));
+  assert.match(read("android/app/src/main/AndroidManifest.xml"), /android:name="\.EmergencyActivity"[^>]*android:launchMode="singleTop"/);
+});
