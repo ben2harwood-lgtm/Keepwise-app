@@ -24,7 +24,7 @@ function fakeDb(recheck: { user_id: string; email: string; key: string }[], used
       calls.push({ name, args });
       if (name === "kwn_due_recheck") return { data: recheck, error: null };
       if (name === "kwn_claim") return { data: [{ id: `claim-${++ids}`, attempt: 1, basis_at: NOW.toISOString() }], error: null };
-      if (name === "kwn_finish") return { data: null, error: null };
+      if (name === "kwn_finish") return { data: true, error: null };
       if (["kwn_due_confirmations", "kwn_due_gift_confirmations", "kwn_due_acks", "kwn_due_renewals", "kwn_due_cooling_off", "kwn_due_optin", "kwn_renewal_support"].includes(name)) {
         return { data: [], error: null };
       }

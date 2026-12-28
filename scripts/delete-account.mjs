@@ -1,5 +1,5 @@
 /**
- * Deletes one account after its owner asked by email. Steps to follow first: docs/launch/SUPPORT_DRILL.md.
+ * Deletes one account after its owner asked by email and Ben approved it in writing. Steps to follow first: docs/launch/SUPPORT_DRILL.md.
  *   node scripts/delete-account.mjs
  * Run it in a terminal on your own computer that isn't being recorded or shared. It asks for everything, so nothing goes in
  * the command or its history. Never put a setting in the command, a file or chat. Keys don't show as you paste them. The
@@ -37,4 +37,4 @@ const question = (text, secret) => new Promise((resolve, reject) => {
 const talk = { say: (line) => console.log(line), ask: (text) => question(text, false), secret: (text) => question(text, true) };
 const result = await readSettings(talk) ? await runDeletion(talk) : "stopped";
 console.log("\nClose this window when you've finished with it.");
-process.exit(result === "deleted" || result === "issued" ? 0 : 1);
+process.exit(["deleted", "prepared", "withdrawn"].includes(result) ? 0 : 1);

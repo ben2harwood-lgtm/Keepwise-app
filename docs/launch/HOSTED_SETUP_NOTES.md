@@ -48,7 +48,7 @@ real PostgreSQL 18.6 and a stand-in for the hosted sign-in and data service (`sc
 41. `supabase/migrations/kws_short_retention.sql` (after file 40, before sign-in opens. The retention job, four times a day, then removes unused sign-in records within 30 days, finished deletion receipts after 24 hours, unused invitation codes 30 days after they expire, and free-year records within 24 months of the year ending)
 42. `supabase/migrations/kwn_claim_token.sql` (after file 41, before deploying the notices code that calls the five-argument `kwn_finish`: a send is finished only by the claim that took it)
 43. `supabase/migrations/kwn_late_receipts.sql` (after file 42. Turn the notices timer off and let any run finish, apply it, deploy the notices code, then turn the timer on: the old way to finish a send without its claim is gone, and an email accepted too late is recorded for 30 days)
-44. `supabase/migrations/kwe_delete_requests.sql` (after file 43, before using `scripts/delete-account.mjs`: each code belongs to one request, and the account, its sign-in and the form records are deleted in one step)
+44. `supabase/migrations/kwe_delete_requests.sql` (after file 43, before using `scripts/delete-account.mjs`: each deletion needs a stored approval that names the account, the sign-in and each form record, and exactly those are deleted in one step)
 
 - Set a separate random server-only `ERASURE_RECEIPT_SECRET` of at least 32 characters for the site. Never reuse the service role key. Missing or short values prevent new self-service deletion requests. Scheduled retention generates a random receipt per job and retries provider deletion by stored hash, independently of the site's signing key.
 - Before offering scheduled deletion, rehearse the notices and retention jobs with test data, including cancellation recovery, a late terminal webhook and withdrawal. The existing retention run consumes due requests only after provider cancellation. Run it frequently enough for period-end requests. A dry run only lists candidates. R0 middleware blocks operations routes. Arrange a separate authorised job host for rollback, or reconcile outstanding requests before rollback and resume the jobs before reopening. Confirm that no provider checkout can complete before using explicit `BILLING_MODE=off` to retire unpaid intents on erasure.
@@ -137,6 +137,10 @@ sandbox Worker's server-side secret setting. See [Supabase's key migration guide
 
 ## 5. Sign-in settings on the hosted service
 - Email sign-in on, with email confirmation on. The app refuses a user whose email is not confirmed.
+- **Email is the only sign-in method.** Keep the Phone provider off (Authentication, Sign In / Providers), and every other provider and
+  anonymous sign-ins too. A code sent to a phone looks the same in the sign-in token as an emailed one, so it could pass
+  for the fresh email check that deleting and paying need. As a second guard the app refuses any account that has a phone
+  number. Check this before opening sign-in, and again after any change to the sign-in settings.
 - The provider's built-in email sender delivers only to the project team's own addresses, at 2 messages an hour, and is
   "not meant for production use" (provider docs). Real customers need a separate email sender connected to it. That is a
   new outside service and a decision for Ben.

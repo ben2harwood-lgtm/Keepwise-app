@@ -68,7 +68,7 @@ export async function POST(request: Request) {
     }
     return Response.json(alert === true ? { ...report, alerted } : report,
       // What could be read was sent. The error makes the timer try again and tell support.
-      { status: alerted === "failed" ? 502 : report.exceptions.some((e) => e.key === UNREADABLE) ? 503 : 200, headers: AUTH_HEADERS });
+      { status: alerted === "failed" ? 502 : report.receiptsNotCleared || report.exceptions.some((e) => e.key === UNREADABLE) ? 503 : 200, headers: AUTH_HEADERS });
   } catch {
     return Response.json({ error: "unavailable" }, { status: 503, headers: AUTH_HEADERS });
   }

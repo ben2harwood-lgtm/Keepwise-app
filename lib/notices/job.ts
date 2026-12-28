@@ -14,7 +14,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { expectedPence, isPlan } from "../pricing";
 import { cancelDeadlines } from "../billing/subscription";
 import { addDays, ukDate } from "../billing/uk-days.mjs";
-import { SendFailed, type EmailSender } from "./provider";
+import { SendFailed, type EmailSender, type SendResult } from "./provider";
 import { acknowledgement, checkInReminder, coolingOffNotice, giftCancelled, giftPurchaseConfirmation, purchaseConfirmation, radarEmail, renewalReminder, yearlyRecheckReminder, type Plan, type Rendered } from "./templates";
 import { unsubscribeQuery, type OptInKind } from "./tokens";
 import { DEFAULT_WINDOWS, type NoticeWindows } from "./schedule";
@@ -59,6 +59,8 @@ export interface RunReport {
   renewalSupport?: { kind: NoticeKind; unresolved: number }[];
   /** Emails the provider accepted after another run had taken the send over, not known to have arrived. Daily run only. */
   lateReceipts?: { kind: NoticeKind; key: string; provider_id: string; accepted_at: string }[];
+  /** The daily run could not clear or read the late receipts, so some may be kept past their 30 days. */
+  receiptsNotCleared?: true;
   skipped: { capped: number; batched: number; claimed: number; noUnsubscribeLink: number; noRadarIssue: boolean; nearMidnight: number; expired: number };
 }
 
@@ -210,10 +212,14 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
   const done = await send(db, sender, due, report, options);
   // Check the ledger after sending, including bounces and expired windows that are no longer due.
   done.renewalSupport = await rpc(db, "kwn_renewal_support", { at, lease_minutes: LEASE_MINUTES });
-  // This also clears receipts after 30 days. A fault here must not undo a run that has sent its emails.
+  // This also clears receipts after 30 days. A fault here must not undo a run that has sent its emails, so it is told
+  // apart, and the route answers with an error: the timer tries again and tells support (Astra Q11 J01-8).
   if (!dryRun) {
-    try { done.lateReceipts = await rpc(db, "kwn_late_receipts", { at }); }
-    catch { console.error("notice_late_receipts_unreadable"); }
+    try {
+      const { data, error } = await db.rpc("kwn_late_receipts", { at });
+      if (error || !Array.isArray(data)) throw new Error("notices_kwn_late_receipts");
+      done.lateReceipts = data;
+    } catch { done.receiptsNotCleared = true; console.error("notice_late_receipts_unreadable"); }
   }
   return done;
 }
@@ -352,9 +358,15 @@ async function send(db: SupabaseClient, sender: EmailSender | null, due: Due[], 
     if (!claim) { report.skipped.claimed += 1; pending(d, "claimed"); continue; }
     budget -= 1;
     calls += 1;
+    // True: this claim's outcome is recorded. False: the claim has moved on. Anything else confirms nothing (Astra Q11 J01-1).
+    const finish = async (outcome: "sent" | "failed" | "unknown", provider: string | null) => {
+      const recorded = await rpcValue<unknown>(db, "kwn_finish", { send: claim, claimed: claimedAt, outcome, provider, at: new Date().toISOString() });
+      if (typeof recorded !== "boolean") throw new Error("notices_kwn_finish");
+      return recorded;
+    };
     // Pacing or the claim itself may have crossed UK midnight. No provider call was made.
     if (skipExpiredReminder(d)) {
-      await rpcValue(db, "kwn_finish", { send: claim, claimed: claimedAt, outcome: "failed", provider: null, at: new Date().toISOString() });
+      await finish("failed", null);
       continue;
     }
     // The ledger's basis stays the same while an earlier try may have gone (an unknown outcome inside the
@@ -362,15 +374,25 @@ async function send(db: SupabaseClient, sender: EmailSender | null, due: Due[], 
     // A new basis (nothing went, or the window has passed) gets a new key.
     const basis = new Date(claimed.basis_at ?? Date.now());
     const rendered = d.render(basis)!;
-    const finish = async (outcome: "sent" | "failed" | "unknown", provider: string | null) =>
-      await rpcValue<boolean>(db, "kwn_finish", { send: claim, claimed: claimedAt, outcome, provider, at: new Date().toISOString() }) !== false;
     let ours = true;
+    let result: SendResult | null = null;
     const headers = d.optIn ? optInHeaders(origin, d.userId, d.optIn, env) : undefined;
     try {
       if (sender.name === "resend") nextSend = Date.now() + 125;
-      const result = await sender.send({ to: d.email, subject: rendered.subject, text: rendered.text, html: rendered.html,
+      result = await sender.send({ to: d.email, subject: rendered.subject, text: rendered.text, html: rendered.html,
         headers, idempotencyKey: `${claim}:${basis.getTime()}` });
-      ours = await finish("sent", result.id);
+    } catch (error) {
+      ours = await finish(definitelyNotSent(error) ? "failed" : "unknown", null);
+      if (ours) { report.failed[d.kind] += 1; pending(d, "failed"); }
+      // A provider-wide problem (key refused, rate limit) would fail every send: stop and retry next run.
+      if (!(error instanceof SendFailed) || error.reason === "status_401" || error.reason === "status_403" || error.reason === "status_429") stopped = true;
+    }
+    // The provider has accepted it, so from here a fault is about our record and never sends it again or drops the
+    // receipt. One more try, which counts towards the batch. If that fails too, the claim stays as it is: after its lease
+    // the next run asks again, under the same key where the words haven't changed (Astra Q11 J01-6).
+    if (result) try {
+      const { id } = result;
+      ours = await finish("sent", id).catch(() => { calls += 1; return finish("sent", id); });
       // Delivery normally arrives later as the provider's event (POST /api/notices/events).
       if (ours && result.delivered) {
         const at = new Date().toISOString();
@@ -378,11 +400,10 @@ async function send(db: SupabaseClient, sender: EmailSender | null, due: Due[], 
         await rpcValue(db, "kwn_delivery_event", { provider: result.id, event: "delivered", at });
       }
       if (ours) { report.sent[d.kind] += 1; reportLate(d); }
-    } catch (error) {
-      ours = await finish(definitelyNotSent(error) ? "failed" : "unknown", null);
-      if (ours) { report.failed[d.kind] += 1; pending(d, "failed"); }
-      // A provider-wide problem (key refused, rate limit) would fail every send: stop and retry next run.
-      if (!(error instanceof SendFailed) || error.reason === "status_401" || error.reason === "status_403" || error.reason === "status_429") stopped = true;
+    } catch {
+      report.failed[d.kind] += 1; pending(d, "failed");
+      console.error("notice_receipt_not_recorded");
+      stopped = true;
     }
     // Too late: another run has taken this send over, and its outcome stands. That isn't a failed email. If the provider
     // accepted ours, the database has kept the receipt (kwn_late_receipts.sql).

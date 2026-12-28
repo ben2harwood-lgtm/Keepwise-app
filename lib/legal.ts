@@ -118,7 +118,7 @@ export function privacyChecked(scope?: NoticeScope): boolean {
 /**
  * What the notice says must also be how this site is set up: the inbox it names is the one that was checked, sign-in uses
  * the database project that was checked, our own emails go through the named sender, and automatic deletion
- * is on and has run in the last day (lib/billing/retention-run.ts).
+ * is on and the timer has run it lately (lib/billing/retention-run.ts).
  */
 function setUpAsChecked(scope: NoticeScope | undefined, email: string | null, deletionRuns: boolean): boolean {
   const { supportInboxAddress, databaseProject } = PRIVACY_VERIFICATION;
