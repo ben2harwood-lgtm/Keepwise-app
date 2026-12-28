@@ -67655,11 +67655,11 @@
     {
       "id": "CLM-8739",
       "wording": "Print the plan if you want to keep a copy of it.",
-      "lines": ["If you clear your browser's data they are gone."],
+      "lines": ["Clearing this site’s data in your browser removes anything saved there.", "Close any open KeepWise tabs too, and delete any copies you downloaded."],
       "sources": ["app/terms/page.tsx"],
       "surfaces": ["/terms"],
       "kind": "privacy",
-      "evidence": "Follows the outside check R08, 27 Dec 2026: the downloaded file makes the plan again without its ticks. See lib/first-phone. Its recheck, then Ben, due before merge.",
+      "evidence": "Follows the outside check R08, 27 Dec 2026: the downloaded file makes the plan again without its ticks. See lib/first-phone. The clearing line is Astra's words, roll-29 Q03 J01-3 (28 Dec): an open page holds answers in memory. Its recheck, then Ben, due before merge.",
       "scope": "The opening terms.",
       "owner": "KW-PRIVACY-OPENING",
       "status": "pending-ben",

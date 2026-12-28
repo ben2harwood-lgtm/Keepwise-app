@@ -42,7 +42,8 @@ describe.skipIf(!existsSync(chrome))("a free plan that lasts only for its tab", 
   const load = (page: Page, text: string) => page.locator("input[type=file]").setInputFiles({ name: "first-phone-answers.json", mimeType: "application/json", buffer: Buffer.from(text) });
   const fromFile = async (choices: FirstPhoneChoices) => { const page = await open("/start"); await load(page, serialiseChoices(choices)); await plan(page).waitFor(); return page; };
   beforeAll(async () => {
-    browser = await chromium.launch({ executablePath: chrome });
+    // Playwright switches off the pages Chrome keeps for Back and Forward. These tests need them.
+    browser = await chromium.launch({ executablePath: chrome, ignoreDefaultArgs: ["--disable-back-forward-cache"] });
     script = (await build({ absWorkingDir: root, bundle: true, write: false, platform: "browser", format: "iife", plugins: [nextReact],
       define: { "process.env.NODE_ENV": '"production"', "process.env": "{}" }, loader: { ".module.css": "local-css" }, outdir: "out", external: ["/images/*"],
       stdin: { resolveDir: root, loader: "tsx", contents: app } })).outputFiles.find((file) => file.path.endsWith(".js"))!.text;
@@ -134,6 +135,67 @@ describe.skipIf(!existsSync(chrome))("a free plan that lasts only for its tab", 
     await page.getByText("Answers loaded from your file.").waitFor();
     await arrive(page, "older"); await page.waitForTimeout(100);
     expect(await page.locator(".fp-summary").textContent()).toBe(wanted);
+  });
+
+  it("drops a file still being read once the parent starts answering by hand (roll-29 Q03 J01-1)", async () => {
+    const page = await open("/start");
+    await slowFiles(page);
+    await choose(page, "late", B);
+    await page.getByRole("button", { name: "11 to 12", exact: true }).click();
+    await arrive(page, "late"); await page.waitForTimeout(600);
+    expect(new URL(page.url()).pathname).toBe("/start");
+    expect(await page.locator(".fp-progress").textContent()).toContain("Question 2");
+    await page.getByRole("button", { name: "Back", exact: true }).click();
+    expect(await page.getByRole("button", { name: "11 to 12", exact: true }).getAttribute("aria-pressed")).toBe("true");
+  });
+
+  /**
+   * Playwright loses a page that comes back from the browser's history, so each page says what it shows as it returns,
+   * then again once a file it was still reading has arrived.
+   */
+  const watch = (page: Page, name: string) => page.evaluate((visit) => {
+    addEventListener("pageshow", (event) => {
+      const shown = () => `${!!document.querySelector("[data-plan]")}-${!!document.querySelector(".is-selected")}`;
+      const say = (when: string) => void fetch(`/told/${visit}/${when}/${event.persisted}/${shown()}`, { keepalive: true });
+      say("back");
+      (window as unknown as { waiting?: Record<string, (ok: boolean) => void> }).waiting?.late?.(true);
+      setTimeout(() => say("later"), 200);
+    }, { capture: true, once: true });
+  }, name);
+  const listen = async () => {
+    const told: string[] = [];
+    await context.route("**/told/**", (route) => { told.push(new URL(route.request().url()).pathname); return route.fulfill({ body: "" }); });
+    return told;
+  };
+
+  it("brings a page back empty with Back, whatever was being answered (roll-29 Q03 J01-2)", async () => {
+    const told = await listen();
+    const page = await open("/start");
+    await page.getByRole("button", { name: "11 to 12", exact: true }).click();
+    await page.waitForTimeout(550);
+    await page.getByRole("button", { name: "Back", exact: true }).click();
+    expect(await page.locator(".is-selected").count()).toBe(1);
+    await watch(page, "questions");
+    await page.goto(site + "/start?second");
+    await page.evaluate(() => { setTimeout(() => history.back()); });
+    await expect.poll(() => told).toEqual(["/told/questions/back/true/false-false", "/told/questions/later/true/false-false"]);
+  });
+
+  it("never brings back an earlier visit's plan, or a file it was still reading, with Back or Forward (roll-29 Q03 J01-2)", async () => {
+    const told = await listen();
+    const page = await fromFile(A);
+    await slowFiles(page); await choose(page, "late", B);
+    // First visit: /start, /plan. Second: /start?second, /plan. Third: /start?third.
+    await watch(page, "first");
+    await page.goto(site + "/start?second");
+    await load(page, serialiseChoices(B)); await plan(page).waitFor();
+    await watch(page, "second");
+    await page.goto(site + "/start?third");
+    await page.evaluate(() => { setTimeout(() => history.go(-3)); });
+    // With no answers left, the plan page goes on to the questions, as it does after a reload.
+    await page.waitForURL("**/start#no-plan");
+    await page.evaluate(() => { setTimeout(() => history.go(2)); });
+    await expect.poll(() => told).toEqual(["/told/first/back/true/false-false", "/told/second/back/true/false-false"]);
   });
 
   it("drops a file still being read when the parent answers the questions instead", async () => {
