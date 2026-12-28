@@ -15,6 +15,7 @@ import { getCurrentUser } from "../../lib/access";
 import { renewalNotice } from "../../components/RenewalNotice";
 import { planNotice } from "../../components/StandingNote";
 import { isFreeSiteOnly } from "../../lib/release";
+import { CLEARING_WARNING } from "../../lib/deletion-copies";
 import { claimSignedOff } from "../../lib/trust/claims";
 import { salesOpen } from "../../lib/sales-open";
 
@@ -53,7 +54,7 @@ export default async function PlanPage() {
             <FirstPhonePlan facts={publicFacts} isMember={isMember} notice={notice} sales={sales} keepNote={KEEP_ANSWERS ? <KeepAnswersNote /> : <TabOnlyNote />}
               clearLabel={!KEEP_ANSWERS && claimSignedOff("CLM-400-104") ? "Clear my answers from this tab" : undefined}
               unreadFile={claimSignedOff("CLM-400-105") ? "We couldn’t read that file. Try again." : null}
-              removeProblem={claimSignedOff("CLM-400-089") ? "We couldn’t confirm that your saved answers have gone from this browser. Before anyone else uses it, clear this site’s data in your browser settings." : null}
+              removeProblem={claimSignedOff("CLM-400-089") ? `We couldn’t confirm that your saved answers have gone from this browser. Before anyone else uses it, clear this site’s data in your browser settings.${CLEARING_WARNING}` : null}
               clearChanged={claimSignedOff("CLM-400-097") ? "Your saved answers changed in another tab, so they weren’t cleared. Check the answers saved now. To clear them, press the button again." : null}
               keepChanged={claimSignedOff("CLM-400-110") ? "Another tab changed your saved answers. These answers are still only in this tab. To replace the saved answers, choose “Save these answers instead” again." : null}
               untickChanged={claimSignedOff("CLM-400-112") ? "Your saved answers changed in another tab, so they are still saved on this device. Check them first. To remove them, untick the box again." : null}

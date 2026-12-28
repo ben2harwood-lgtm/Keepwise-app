@@ -10,7 +10,7 @@ const RENEWAL_WORDS = Array.from({ length: 19 }, (_, i) => `CLM-400-${215 + i}`)
 export const REQUIRED_EMAIL_CLAIMS = ["CLM-160", ...["030", "047", "048", "063", "064",
   "123", "130", "131", "132", "133", "135", "143"].map(n => `CLM-400-${n}`), ...RENEWAL_WORDS];
 /** What the account and the library say about refunds and payments we can't check. */
-const ACCOUNT = ["100", "101", "102", "103"].map(n => `CLM-400-${n}`);
+const ACCOUNT = ["100", "101", "102", "103", "191", "192", "194"].map(n => `CLM-400-${n}`);
 /**
  * Until Ben approves every line above no real money is taken (lib/billing/available.ts), so nobody real gets one of these
  * emails with a line he hasn't read. An email is never sent with some of its lines left out. tests/notices/required-wording.test.ts finds any line missing here.

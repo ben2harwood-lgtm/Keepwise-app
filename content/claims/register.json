@@ -53695,7 +53695,7 @@
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
       "withdrawWhen": "The renewal, refund, cancellation or email behaviour it describes changes.",
-      "lines": ["Your ${plan} membership renews on ${date} for ${price}.", "Your previous renewal was ${amount}.", "This renewal costs the same.", "Your next payment of ${price} becomes due on ${date}.", "To avoid this payment, choose “Cancel renewal” on your account page by the end of ${date} (UK time).", "If you don’t cancel, ${price} is the least you will have to pay.", "Your membership renews every ${year} at ${price} until you cancel.", "Your following renewal is on ${date}."]
+      "lines": ["Your ${plan} membership renews on ${date} for ${price}.", "Your previous renewal was ${amount}.", "This renewal costs the same.", "This renewal costs ${amount} more.", "This renewal costs ${amount} less.", "Your next payment of ${price} becomes due on ${date}.", "To avoid this payment, choose “Cancel renewal” on your account page by the end of ${date} (UK time).", "If you don’t cancel, ${price} is the least you will have to pay.", "Your membership renews every ${year} at ${price} until you cancel.", "Your following renewal is on ${date}."]
     },
     {
       "id": "CLM-400-220",
@@ -54049,10 +54049,10 @@
       "id": "CLM-400-122",
       "wording": "Clearing a site’s data removes everything KeepWise has saved in that browser profile, including anything saved by someone else who uses it. Save a copy of anything you or they still need first.",
       "sources": ["lib/deletion-copies.ts"],
-      "surfaces": ["/account/delete"],
+      "surfaces": ["/account/delete", "/account", "/privacy", "/plan", "/course"],
       "kind": "privacy",
       "evidence": "Clearing site data removes localStorage and IndexedDB for the whole site in that browser profile, whoever saved them. Astra roll-44 Q04 J01-6 (28 Dec).",
-      "scope": "Follows CLM-5540, only while household sharing is on. Approve before sharing is switched on.",
+      "scope": "Follows CLM-5540, only while household sharing is on. Approve before sharing is switched on. It follows every line that names site-data settings, so it must be approved before sign-in opens.",
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
@@ -54080,6 +54080,30 @@
       "owner": "Team 2 Money, account and legal",
       "status": "pending-ben",
       "withdrawWhen": "The cookie, how long it lasts or what it holds changes."
+    },
+    {
+      "id": "CLM-400-234",
+      "wording": "Your membership then renews automatically for another year or month on your chosen plan, and the renewal price becomes due on the renewal date, and we charge your card on or after it, unless you cancel before then.",
+      "sources": ["app/terms/page.tsx"],
+      "surfaces": ["/terms"],
+      "kind": "access",
+      "evidence": "Stripe collects a renewal about an hour after it falls due, or later. Astra roll-20 Q06 J01-4 (28 Dec).",
+      "scope": "Terms, section 5. Renumber to the real pull request.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "How or when a renewal is charged changes."
+    },
+    {
+      "id": "CLM-400-235",
+      "wording": "At checkout you ask us to start your membership straight away, so it opens when we record delivery of your confirmation email or you confirm that you have saved your copy.",
+      "sources": ["app/terms/page.tsx"],
+      "surfaces": ["/terms"],
+      "kind": "access",
+      "evidence": "lib/access.ts and kwn_confirmation_given. Same words as CLM-400-218 and 224. Astra roll-43 Q03 J01-7 (28 Dec).",
+      "scope": "Terms, section 6. Renumber to the real pull request.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "What opens a membership changes."
     },
     {
       "id": "CLM-415-002",

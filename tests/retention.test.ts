@@ -195,9 +195,12 @@ describe("eraseLapsedMembers", () => {
       return Array.from({ length: most ?? 0 }, (_, i) => ({ intent: `${user}-${i}`, provider_session: "cs_test_1" })); };
     const now = new Date("2029-03-15T03:00:00Z");
     const first = await eraseLapsedMembers(db, now, { ...small, proofs });
-    // 8 of its own, 1 to read ten checkouts and 4 for each: 49. Before, this account alone would have made 80.
-    expect(first).toMatchObject({ erased: 0, held: [{ user: "u0001", reason: "checkouts_left" }] }); expect(asked).toEqual([10]);
-    expect((await eraseLapsedMembers(db, now, { ...small, proofs })).erased).toBe(1); expect(tried(calls)).toEqual(["s2"]);
+    // 8 of its own, and half of the 42 left: 1 to read five checkouts and 4 for each. The account behind it goes in the
+    // other half, so one that is always too big never keeps the rest waiting. Before, it alone would have made 80.
+    expect(first).toMatchObject({ erased: 1, held: [{ user: "u0001", reason: "checkouts_left" }] }); expect(asked).toEqual([5]);
+    expect(tried(calls)).toEqual(["s2"]);
+    // Alone, it gets the whole run, and then it fits.
+    expect((await eraseLapsedMembers(db, now, { ...small, proofs })).erased).toBe(0); expect(asked).toEqual([5, 10]);
     expect((await eraseLapsedMembers(db, now, { ...small, proofs })).erased).toBe(1); expect(tried(calls)).toEqual(["s2", "s1"]);
     // One that isn't late yet is held on purpose, so it's no fault.
     const fresh = fakeDb([{ ...row(1), due: "2029-03-15T01:00:00Z" }], { checkouts: { u0001: 20 } });

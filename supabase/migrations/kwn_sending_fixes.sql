@@ -43,7 +43,7 @@ $$;
 -- change this is not always the sixth renewal: a contract made on 8 January at 23:30 has five in its first period.
 -- Returns the number of the latest renewal, up to this one, that needs a reminder. 0 when there is none yet.
 create function kwn_last_reminder_renewal(contract timestamptz, renews timestamptz) returns integer
-language plpgsql immutable set search_path = public, pg_temp as $$
+language plpgsql immutable strict set search_path = public, pg_temp as $$
 declare
   this integer := kwn_renewal_number(contract, renews); found_at integer := 0; candidate integer; starts date; ends date;
 begin
@@ -650,7 +650,7 @@ drop function kwn_due_acks(timestamptz,text);
 create function kwn_due_acks(at timestamptz, only_key text, mode text default 'live')
 returns table (key text, user_id uuid, email text, action text, ends_at timestamptz, past_due boolean, amount_pence integer,
   ended_on timestamptz, upgrade boolean, family_end timestamptz, family_kept boolean, later_payments boolean,
-  notified_at timestamptz, channel text)
+  notified_at timestamptz, channel text, gift_ordered_at timestamptz, gift_paid_at timestamptz)
 language sql stable set search_path = public, pg_temp as $$
   select k.key, a.user_id, u.email, a.action, a.ends_at, a.past_due, a.amount_pence,
     -- A refund ends the contract on the day it was asked for, unless it had already ended.
@@ -663,11 +663,12 @@ language sql stable set search_path = public, pg_temp as $$
     coalesce(p.invoice_id is distinct from s.upgrade_invoice and exists (select 1 from billing_payments q
       where q.subscription_id = s.id and q.invoice_id <> p.invoice_id and q.paid_at >= p.paid_at), false),
     case when k.outcome then p.refunded_at else coalesce(a.notified_at, a.recorded_at) end,
-    case when k.outcome then 'account' else coalesce(a.channel, 'account') end
+    case when k.outcome then 'account' else coalesce(a.channel, 'account') end, bought.created_at, bought.paid_at
   from notice_acknowledgements a join users u on u.id = a.user_id
   left join billing_subscriptions s on s.id = a.subscription_id and a.action = 'refund'
   left join billing_payments p on p.invoice_id = a.invoice_id
   left join billing_payments family on family.invoice_id = s.family_invoice
+  left join billing_intents bought on a.key = 'gift:' || bought.id::text
   cross join lateral (
     select a.key, false as outcome
     union all

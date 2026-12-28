@@ -133,11 +133,16 @@ export async function eraseLapsedMembers(db: SupabaseClient, now: Date,
 
   const mine: Row[] = [], resend = usesResend(), entries = work.suppressed ?? [];
   let left = requests - OWN_REQUESTS - work.jobs.length * JOB_REQUESTS - (entries.length && entries.length + 1);
-  let tooMany: Row | undefined;
+  let tooMany: Row | undefined, settle = 0;
   for (const row of work.accounts) {
     // With billing off no checkout is asked about (terminalProofs).
     const cost = ACCOUNT_REQUESTS + (resend ? 1 : 0) + (process.env.BILLING_MODE === "off" ? 0 : row.checkouts * CHECKOUT_REQUESTS);
-    if (cost > left) { if (!mine.length) tooMany = row; break; }
+    if (cost > left) {
+      if (mine.length || tooMany) break;
+      // The first is too much for one run. It gets half of this one, and those behind it still go in the rest.
+      tooMany = row; settle = work.accounts.length > 1 ? Math.floor(left / 2) : left; left -= settle;
+      continue;
+    }
     left -= cost;
     mine.push(row);
   }
@@ -168,7 +173,7 @@ export async function eraseLapsedMembers(db: SupabaseClient, now: Date,
   if (tooMany) {
     let reason = "checkouts_left";
     try {
-      for (const proof of await proofs(db, tooMany.user_id, Math.max(1, Math.floor((left - 1) / SETTLE_REQUESTS)))) {
+      for (const proof of await proofs(db, tooMany.user_id, Math.max(1, Math.floor((settle - 1) / SETTLE_REQUESTS)))) {
         if (proof.provider_session && (await db.rpc("kwa8b_retire_intent", { intent: proof.intent, provider_session: proof.provider_session })).error) throw new Error("erasure_unavailable");
       }
     } catch (error) { reason = error instanceof Error ? error.message : "erasure_unavailable"; }

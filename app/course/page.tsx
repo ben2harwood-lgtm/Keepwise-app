@@ -1,3 +1,4 @@
+import { CLEARING_WARNING } from "../../lib/deletion-copies";
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -40,7 +41,7 @@ export default function CoursePage() {
           </div>
         </section>
         <div className={`narrow ${styles.stack}`}>
-          <CoursePath returnPractice={returnPracticeEnabled()} />
+          <CoursePath returnPractice={returnPracticeEnabled()} clearing={CLEARING_WARNING} />
         </div>
       </main>
       <SiteFooter />
