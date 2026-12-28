@@ -3,12 +3,12 @@ import styles from "./academy.module.css";
 
 /**
  * What an adult says and does if a child tells them something worrying. The same words on every academy page, copied
- * exactly from the course (components/course/help.tsx in PR 349, commit 1517dbfd). Change both or neither. Once that
+ * exactly from the course (components/course/help.tsx in PR 349, commit 24dc71a3). Change both or neither. Once that
  * merges, use its lines here instead. 999 comes first, and each line is its own paragraph.
  */
 const FIRST = [
   "If anyone is in immediate danger or someone is threatening violence, call 999 now. Call 999 now if there may have been an overdose or serious self-injury, or if you can’t keep them from harm.",
-  "If you can keep them from harm for now, stay with them and get urgent advice today. For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000.",
+  "If none of those emergencies applies and you can keep them from harm for now, stay with them and get urgent advice today. For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000.",
 ] as const;
 const SAY = "Thank you for telling me. I’m listening. You did the right thing. If someone has hurt you, it isn’t your fault.";
 const STEPS = [
@@ -19,7 +19,7 @@ const STEPS = [
   "For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
   "Children and young people under 19 can call Childline free, any time, on 0800 1111.",
   "If the person telling you is 18 or over, they can still call Childline until they turn 19. If it isn’t an emergency, help them call the police on 101 or contact the council’s adult social care team. In Scotland, that’s the council’s social work service. In Northern Ireland, that’s the Adult Protection Gateway Service at the local Health and Social Care Trust. Don’t involve anyone who may be harming them.",
-  "Afterwards, write down what they said, in their words, and when. Keep the note where the person you’re worried about can’t find it: not on a shared device or account, and not on the family sheet.",
+  "Afterwards, write down what they said, in their words, and when. Keep the note private and somewhere anyone who may be harming them can’t find it. Don’t use a shared device or account, or the family sheet.",
 ] as const;
 
 /** The signed line stays in view. The rest opens on a tap, so a young child doesn't read the adult's job as theirs. */
