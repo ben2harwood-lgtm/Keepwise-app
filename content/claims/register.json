@@ -70886,6 +70886,24 @@
       "withdrawWhen": "The guide check list opens, or the way source checks are recorded changes."
     },
     {
+      "id": "CLM-433-014",
+      "wording": "Each guide lists its sources. If we correct published advice, we record it in our public correction log.",
+      "sources": [
+        "app/page.tsx",
+        "app/how-it-works/page.tsx"
+      ],
+      "surfaces": [
+        "/",
+        "/how-it-works"
+      ],
+      "kind": "sources",
+      "evidence": "Added 28 Dec 2026 after Astra roll-20 Q02, replacing the Sourced and dated card's words while guide check dates are off (GUIDE_CHECK_DATES_OPEN in lib/launch.ts). Checked on 2622411a: every one of the 37 free guides has at least one sourceLinks entry, listed at the end of the guide page (components/guides/GuidePage.tsx). The public correction log is /trust/corrections (app/trust/corrections/page.tsx, content/corrections/log.json), served on the free site and linked from the footer (CLM-865); it records each correction or withdrawal of published advice and is empty today. Ben has not read this wording.",
+      "scope": "Shown under the heading Sourced on the home page and /how-it-works only while guide check dates are off.",
+      "owner": "Team 10 Trust and sources",
+      "status": "pending-ben",
+      "withdrawWhen": "Guide check dates are switched on, a free guide has no source links, or the public correction log is withdrawn."
+    },
+    {
       "id": "CLM-4714",
       "wording": "Schools are expected to have an anti-bullying policy, and what they must do differs between England, Scotland, Wales and Northern Ireland.",
       "sources": [

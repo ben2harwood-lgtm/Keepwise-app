@@ -14,6 +14,9 @@ import { GUIDE_CHECK_DATES_OPEN } from "../lib/launch";
 import { servedPath, showMembershipToday } from "../components/marketing/served";
 import { FullOffer, WhyNow } from "../components/marketing/Sections";
 
+/** The Sourced card while guide check dates are off (CLM-433-014). */
+const SOURCED = "Each guide lists its sources. If we correct published advice, we record it in our public correction log.";
+
 /*
  * Home: the front door, "family safety for the AI age" (plan of record: "KeepWise Ultimate: the 10/10 product").
  * Keep claims factual and show only features families can use today.
@@ -246,8 +249,11 @@ export default function HomePage() {
             </div>
             <div className="kw-home-trust">
               <div><h3>Your data</h3><p>{offer.data}</p></div>
-              {/* Promises check dates, so it waits while guide check dates are off (lib/launch.ts). */}
-              {GUIDE_CHECK_DATES_OPEN && <div><h3>Sourced and dated</h3><p>Every step links to its source and shows when it was last checked. When something changes, we correct it and say so.</p></div>}
+              {/* The dated words promise check dates, so while those are off (lib/launch.ts) the card says only what is
+                  true today (CLM-433-014, Astra roll-20 Q02). */}
+              {GUIDE_CHECK_DATES_OPEN
+                ? <div><h3>Sourced and dated</h3><p>Every step links to its source and shows when it was last checked. When something changes, we correct it and say so.</p></div>
+                : <div><h3>Sourced</h3><p>{SOURCED}</p></div>}
               <div><h3>What it isn&apos;t</h3><p>{offer.isnt}</p></div>
             </div>
             {about && <p className="kw-home-fine"><Link href={about}>Who is behind KeepWise</Link></p>}
