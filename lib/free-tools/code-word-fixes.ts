@@ -28,7 +28,7 @@ export const CODE_WORD_FIXES = {
    * back (R41 J01-8). `now` starts with SIGNED_999 word for word.
    */
   ON_A_CALL: {
-    now: "If anyone is in immediate danger or someone is threatening violence, call 999 now. Otherwise, if a call worries you, hang up.",
+    now: "If anyone is in immediate danger or someone is threatening violence, call 999 now. If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don't hand anything over. Otherwise, if a call worries you, hang up.",
     callBack: "Call the person on a number you already know.",
   },
   ALREADY: { ask: "Already sent money or shared details?", link: "Get help now" },
@@ -49,7 +49,7 @@ export const CODE_WORD_FIXES = {
   /** Step 4, instead of printing while a contact needs checking (Astra R41 J01-13). */
   CHECK_FIRST: "Check the contacts marked above before you print, or leave those boxes empty.",
   /** Step 1, before the suggestion is read out by a screen reader (Astra R41 J01-12). */
-  LISTENERS: "A screen reader will read the suggestion out loud. Check nobody else can hear first.",
+  LISTENERS: "A screen reader may read the suggestion out loud. Check nobody else can hear first.",
   /** Step 3, replacing "Close the page and it's gone, so print before you leave." (Astra R41 J01-14). */
   COPIES: "Press Clear everything when you're done. Printed cards and any saved copy keep these details.",
   /** Step 4 (Astra R41 J01-16): no size promise, a check instead. */

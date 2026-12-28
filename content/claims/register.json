@@ -30179,7 +30179,7 @@
     },
     {
       "id": "CLM-422-315",
-      "wording": "Call 999 if anyone is in immediate danger, a crime is happening now, or someone is seriously hurt or dangerously ill. For other concerns about a child’s safety, don’t wait for a helpline to open. Call the police on 101, or contact children’s social services where the child lives. In Northern Ireland, that’s the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 wherever this sheet says 101.",
+      "wording": "If someone is seriously hurt or dangerously ill, call 999 now. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now. Don’t wait for a helpline to open. You can also contact children’s social services where the child lives. In Northern Ireland, that’s the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 wherever this sheet says 101.",
       "sources": [
         "components/household/CarerBrief.tsx"
       ],
@@ -50530,8 +50530,8 @@
     },
     {
       "id": "CLM-422-151",
-      "wording": "If anyone is in immediate danger or someone is threatening violence, call 999 now. Otherwise, if a call worries you, hang up.",
-      "lines": ["If anyone is in immediate danger or someone is threatening violence, call 999 now. Otherwise, if a call worries you, hang up.","Call the person on a number you already know."],
+      "wording": "If anyone is in immediate danger or someone is threatening violence, call 999 now. If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don't hand anything over. Otherwise, if a call worries you, hang up.",
+      "lines": ["If anyone is in immediate danger or someone is threatening violence, call 999 now. If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don't hand anything over. Otherwise, if a call worries you, hang up.","Call the person on a number you already know."],
       "sources": ["lib/free-tools/code-word-fixes.ts"],
       "surfaces": ["/code-word"],
       "kind": "boundary",
@@ -50811,7 +50811,7 @@
     },
     {
       "id": "CLM-422-452",
-      "wording": "A screen reader will read the suggestion out loud. Check nobody else can hear first.",
+      "wording": "A screen reader may read the suggestion out loud. Check nobody else can hear first.",
       "sources": ["lib/free-tools/code-word-fixes.ts"],
       "surfaces": ["/code-word"],
       "kind": "privacy",

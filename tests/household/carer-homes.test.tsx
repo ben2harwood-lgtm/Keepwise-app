@@ -209,7 +209,7 @@ describe("carer and two-home views", () => {
     expect(page).not.toMatch(/href=|https?:/);
     expect(page.replace(/0800 197 9995/, "")).not.toMatch(/\b\d{5,}\b/);
     expect(page).not.toMatch(/\bsafe\b|safer|protected|guarantee/i);
-    expect(page).not.toMatch(/\bYou\b(?! don't| did the right thing)|your child/);
+    expect(page).not.toMatch(/\bYou\b(?! don't| did the right thing| can also contact children’s social services| can also contact children's social services)|your child/);
   });
 
   it("leads with Ben's signed 999 line, then the line for someone seriously hurt or ill, keeps the safeguarding lines in order, and adds Childline (Astra B46, B47)", () => {
@@ -228,7 +228,8 @@ describe("carer and two-home views", () => {
     expect(page).toContain("Regional Emergency Social Work Service on 0800 197 9995 at other times.");
     // Astra R40 J01-9: the later child-safety line starts with the same 999 cases as the first, so a crime happening now
     // is never sent to 101; then the paper Northern Ireland 101 line (shared words item 4; R39 J01-2, W3.13).
-    expect(plain(CARER_SAFETY.night)).toMatch(/^Call 999 if anyone is in immediate danger, a crime is happening now, or someone is seriously hurt or dangerously ill\. For other concerns about a child's safety, /);
+    // Astra roll-14 Q07 J01-1: shared item 0 after the medical line, so a serious crime that has just happened is a 999 call.
+    expect(plain(CARER_SAFETY.night)).toMatch(/^If someone is seriously hurt or dangerously ill, call 999 now\. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened\. If it isn't an emergency, call the police on 101 now\. Don't wait for a helpline to open\. /);
     expect(page).toContain("In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 wherever this sheet says 101.");
     expect(page.indexOf("028 9065 0222")).toBeGreaterThan(page.indexOf("police on 101"));
     expect(page).not.toMatch(/Otherwise call the police on 101|Call 999 if they're in immediate danger/);
