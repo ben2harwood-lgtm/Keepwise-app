@@ -1,3 +1,49 @@
 {
-  "rechecks": []
+  "rechecks": [
+    {
+      "url": "https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions",
+      "raisedOn": "2026-12-28",
+      "bits": 11,
+      "figuresChanged": false,
+      "documentsChanged": false,
+      "pages": [
+        "source:SRC-14-OPENAI-INSTRUCTIONS",
+        "source:h16-chat-instructions"
+      ],
+      "reason": "The official page changed (its wording) since it was last recorded."
+    },
+    {
+      "url": "https://techcrunch.com/2020/04/16/tiktok-to-launch-parental-controls-globally-disable-direct-messaging-for-users-under-16/",
+      "raisedOn": "2026-12-28",
+      "bits": 8,
+      "figuresChanged": true,
+      "documentsChanged": false,
+      "pages": [
+        "/guides/tiktok-family-pairing"
+      ],
+      "reason": "The official page changed (its figures) since it was last recorded."
+    },
+    {
+      "url": "https://techcrunch.com/2024/09/17/instagram-tightens-restrictions-on-teen-accounts-putting-parents-in-control/",
+      "raisedOn": "2026-12-28",
+      "bits": 8,
+      "figuresChanged": true,
+      "documentsChanged": false,
+      "pages": [
+        "/guides/instagram-teen-accounts"
+      ],
+      "reason": "The official page changed (its figures) since it was last recorded."
+    },
+    {
+      "url": "https://techcrunch.com/2026/01/23/meta-pauses-teen-access-to-ai-characters-ahead-of-new-version/",
+      "raisedOn": "2026-12-28",
+      "bits": 12,
+      "figuresChanged": true,
+      "documentsChanged": false,
+      "pages": [
+        "/guides/other-ai-apps"
+      ],
+      "reason": "The official page changed (its wording, its figures) since it was last recorded."
+    }
+  ]
 }

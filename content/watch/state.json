@@ -184,7 +184,10 @@
       "fingerprint": "51670a059fa57836",
       "figures": "55a3e3bd61e75206",
       "documents": "e3b0c44298fc1c14",
-      "recordedOn": "2026-12-21"
+      "recordedOn": "2026-12-21",
+      "pendingFingerprint": "45431a019f6c5836",
+      "pendingFigures": "55a3e3bd61e75206",
+      "pendingDocuments": "e3b0c44298fc1c14"
     },
     "https://help.openai.com/en/articles/8590148-memory-in-chatgpt": {
       "fingerprint": "4e19aa79110168d3",
@@ -826,19 +829,28 @@
       "fingerprint": "578458fa64a1495e",
       "figures": "889f4f080d91ce79",
       "documents": "e3b0c44298fc1c14",
-      "recordedOn": "2026-12-21"
+      "recordedOn": "2026-12-21",
+      "pendingFingerprint": "5785f0bb74a14d5e",
+      "pendingFigures": "9c00abf95e79591a",
+      "pendingDocuments": "e3b0c44298fc1c14"
     },
     "https://techcrunch.com/2024/09/17/instagram-tightens-restrictions-on-teen-accounts-putting-parents-in-control/": {
       "fingerprint": "2eb28de41e4bf0bd",
       "figures": "011fbf3abc704335",
       "documents": "e3b0c44298fc1c14",
-      "recordedOn": "2026-12-21"
+      "recordedOn": "2026-12-21",
+      "pendingFingerprint": "2ab280e41ec970b5",
+      "pendingFigures": "52d37c198409f710",
+      "pendingDocuments": "e3b0c44298fc1c14"
     },
     "https://techcrunch.com/2026/01/23/meta-pauses-teen-access-to-ai-characters-ahead-of-new-version/": {
       "fingerprint": "2c8b5fdbfd6a5a1c",
       "figures": "011fbf3abc704335",
       "documents": "e3b0c44298fc1c14",
-      "recordedOn": "2026-12-21"
+      "recordedOn": "2026-12-21",
+      "pendingFingerprint": "2ccb9e83746a5818",
+      "pendingFigures": "52d37c198409f710",
+      "pendingDocuments": "e3b0c44298fc1c14"
     },
     "https://www.aboutamazon.co.uk/news/devices/set-parental-controls-using-amazon-parent-dashboard": {
       "fingerprint": "801416ca57cf79cc",
@@ -1484,11 +1496,11 @@
     }
   },
   "lastRun": {
-    "on": "2026-12-22",
-    "at": "2026-12-22T19:18:26.329Z",
+    "on": "2026-12-28",
+    "at": "2026-12-28T16:29:46.364Z",
     "total": 308,
-    "firstRecorded": 3,
-    "compared": 239,
+    "firstRecorded": 0,
+    "compared": 236,
     "failures": [
       {
         "url": "https://acamh.onlinelibrary.wiley.com/doi/10.1111/camh.70118",
@@ -1527,7 +1539,7 @@
       },
       {
         "url": "https://esafety.gov.au/research/the-online-experiences-of-children-in-australia/who-knows-who-helps",
-        "status": 403,
+        "status": 0,
         "pages": [
           "/trust/evidence/make-it-easy-to-tell-you"
         ]
@@ -1604,17 +1616,38 @@
         ]
       },
       {
-        "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
-        "status": 0,
-        "pages": [
-          "source:SRC-02-NIST"
-        ]
-      },
-      {
         "url": "https://pediatrics.jmir.org/2025/1/e70745",
         "status": 0,
         "pages": [
           "/research#src-zgambo-parent-interventions-2025"
+        ]
+      },
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5380441",
+        "status": 0,
+        "pages": [
+          "/trust/evidence/phones-out-of-bedrooms-at-night"
+        ]
+      },
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6599795",
+        "status": 0,
+        "pages": [
+          "/trust/evidence/limit-in-game-spending"
+        ]
+      },
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8602050",
+        "status": 0,
+        "pages": [
+          "/trust/evidence/dont-trust-how-it-looks-or-sounds"
+        ]
+      },
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8872790",
+        "status": 0,
+        "pages": [
+          "/trust/evidence/dont-trust-how-it-looks-or-sounds"
         ]
       },
       {
@@ -1683,6 +1716,13 @@
         ]
       },
       {
+        "url": "https://www.childline.org.uk/info-advice/friends-relationships-sex/friends/helping-friend/",
+        "status": 403,
+        "pages": [
+          "source:SRC-01-CHILDLINE-FRIEND"
+        ]
+      },
+      {
         "url": "https://www.ebu.ch/news/2025/10/ai-s-systemic-distortion-of-news-is-consistent-across-languages-and-territories-international-study-by-public-service-broadcaste",
         "status": 403,
         "pages": [
@@ -1705,21 +1745,21 @@
       },
       {
         "url": "https://www.esafety.gov.au/kids/I-want-help-with/personal-information-online",
-        "status": 403,
+        "status": 0,
         "pages": [
           "source:src-08-ask-first"
         ]
       },
       {
         "url": "https://www.esafety.gov.au/parents/resources/family-tech-agreement",
-        "status": 403,
+        "status": 0,
         "pages": [
           "source:h11-esafety-agreements"
         ]
       },
       {
         "url": "https://www.esafety.gov.au/research/talking-to-machines-childrens-experiences-with-ai-assistants-and-companions",
-        "status": 403,
+        "status": 0,
         "pages": [
           "/research#src-esafety-talking-to-machines-2026"
         ]
@@ -1782,10 +1822,32 @@
         ]
       },
       {
+        "url": "https://www.nspcc.org.uk/keeping-children-safe/online-safety/children-phones-online-safety/",
+        "status": 403,
+        "pages": [
+          "source:h11-nspcc-phones"
+        ]
+      },
+      {
         "url": "https://www.nspcc.org.uk/keeping-children-safe/online-safety/parental-controls/",
         "status": 403,
         "pages": [
           "source:SRC-01-NSPCC-CONTROLS"
+        ]
+      },
+      {
+        "url": "https://www.nspcc.org.uk/keeping-children-safe/online-safety/talking-child-online-safety/",
+        "status": 403,
+        "pages": [
+          "source:SRC-01-NSPCC-TALK",
+          "source:h11-nspcc-conversations"
+        ]
+      },
+      {
+        "url": "https://www.nspcc.org.uk/keeping-children-safe/reporting-abuse/what-to-do-child-reveals-abuse/",
+        "status": 403,
+        "pages": [
+          "/guides/deepfake-of-your-child"
         ]
       },
       {
@@ -1958,13 +2020,6 @@
         "status": 403,
         "pages": [
           "/research#src-livingstone-stoilova-controls-2023"
-        ]
-      },
-      {
-        "url": "https://www.unesco.org/sites/default/files/journalism_fake_news_disinformation_print_friendly_0.pdf",
-        "status": 0,
-        "pages": [
-          "source:SRC-03-UNESCO"
         ]
       }
     ],
