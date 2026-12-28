@@ -29,7 +29,7 @@ const answers = "Leaving this page can clear answers you have not kept. To keep 
 /** While answers can't be kept (lib/first-phone/keep-switch.ts), said before the first question and beside the plan. */
 export function TabOnlyNote() {
   if (!claimSignedOff("CLM-400-098")) return null;
-  return <p className="fine" data-tab-only>Your answers are only in this tab. Reloading, leaving or closing it can clear them. To use them again, choose “Download my answers” on your plan and load that file next time.</p>;
+  return <p className="fine" data-tab-only>Reloading, leaving or closing this tab can clear your answers. To use them again, choose “Download my answers” on your plan. Keep the file private and load it next time.</p>;
 }
 
 /** The free plan's answers live in the open page, so leaving it to sign in or pay loses them unless they are kept. */

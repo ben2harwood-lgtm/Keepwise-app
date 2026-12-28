@@ -40,7 +40,7 @@ export function dueJobs(now, { retention = false } = {}) {
     jobs.push({ name: "renewals", path: "/api/ops/notices", body: { mode: "send", only: "renewals", batch: BATCH } });
   }
   // Four times a day, so one failed run never breaks a time limit in the privacy notice (kws_short_retention.sql).
-  if (retention && hour % 6 === 3 && minute < 5) jobs.push({ name: "retention", path: "/api/ops/retention", body: { mode: "erase" } });
+  if (retention && hour % 6 === 3 && minute < 5) jobs.push({ name: "retention", path: "/api/ops/retention", body: { mode: "erase", scheduled: true } });
   return jobs;
 }
 
@@ -54,7 +54,8 @@ async function call(env, job) {
     await response.body?.cancel();
     // Erasing has its own switch (RETENTION_ERASE). Off is a choice, not a fault.
     if (response.ok || (job.name === "retention" && response.status === 409)) return null;
-    return `status ${response.status}`;
+    const late = job.name === "retention" && response.status === 500 ? Number(response.headers.get("x-overdue")) || 0 : 0;
+    return `status ${response.status}${late ? `, ${late} overdue` : ""}`;
   } catch { return "no answer"; }
 }
 
@@ -88,7 +89,12 @@ export async function tick(env, now, { wait = (ms) => new Promise((done) => setT
   const failures = [];
   for (const job of dueJobs(now, { retention: Boolean(env.RETENTION_JOB_SECRET) })) {
     let problem = await call(env, job);
-    if (problem) { await wait(RETRY_AFTER_MS); problem = await call(env, job); }
+    if (problem) {
+      const first = problem;
+      await wait(RETRY_AFTER_MS); problem = await call(env, job);
+      // A deletion that missed its time limit is told to support even when the second try then finishes it.
+      if (!problem && first.endsWith("overdue")) problem = first;
+    }
     if (problem) failures.push({ name: job.name, problem });
   }
   if (failures.length) {

@@ -1,8 +1,7 @@
 "use server";
 
 import { cookies } from "next/headers";
-import { SESSION_COOKIE } from "../auth/policy";
-import { keepSecondsLeft, keptSignIn, RENEW_COOKIE, signedOutSince } from "../auth/renewal";
+import { keepSecondsLeft, keptSignIn, signInHere } from "../auth/renewal";
 import { getAdultSession } from "../auth/session";
 import { hasLibraryAccess } from "../access";
 import { claimSignedOff } from "../trust/claims";
@@ -15,9 +14,9 @@ import { PLAN_KEPT_COOKIE, planKeptTag } from "./plan-kept-cookie";
 export async function browserSession() {
   const jar = await cookies();
   // middleware.ts renews before this runs. A renewal cookie with no working session means the provider was down.
-  if (signedOutSince(jar)) return null;
-  const waiting = jar.has(RENEW_COOKIE);
-  if (!jar.has(SESSION_COOKIE) && !waiting) return null;
+  const here = signInHere(jar);
+  if (!here) return null;
+  const waiting = !!here.renew;
   const session = await getAdultSession();
   if (session.status === "unavailable" || (waiting && ["absent", "expired"].includes(session.status))) throw new Error("Account check unavailable");
   if (session.status !== "authenticated") return null;
@@ -30,7 +29,7 @@ export async function browserSession() {
   const now = Date.now();
   // Only a sign-in with the "Keep me signed in" tick, still inside its 30 days, gets the longer window. getAdultSession
   // has just verified this token.
-  const keep = keptSignIn(jar) ? keepSecondsLeft(jar.get(SESSION_COOKIE)?.value ?? "", now) * 1000 : 0;
+  const keep = keptSignIn(here) ? keepSecondsLeft(here.session ?? "", now) * 1000 : 0;
   const longest = keep > 0 ? Math.min(keep, OFFLINE_KEPT_WINDOW_MS) : Math.min(expires - now, OFFLINE_WINDOW_MS);
   // Nothing is kept for offline opening while its switch is off, or before Ben has approved what adults are told.
   const offline = member && appOfflineEnabled() ? Math.max(0, Math.min(longest, (Number.isNaN(accessEnds) ? 0 : accessEnds) - now)) : 0;

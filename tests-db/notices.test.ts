@@ -136,6 +136,33 @@ describe("kwn_notices", () => {
     expect(await rows("select 1 from notice_late_receipts where provider_id = $1", [late])).toHaveLength(0);
   });
 
+  it("a delivery event that lands while its receipt is being recorded is never lost (Astra Q11 J01-7)", async () => {
+    const blocked = (what: string) => vi.waitFor(async () => expect(await rows(
+      "select 1 from pg_stat_activity where wait_event_type='Lock' and query like $1 and pid <> pg_backend_pid()", [`%${what}%`])).toHaveLength(1));
+    const deliveredAt = async (send: string) => (await rows<{ delivered_at: Date | null }>("select delivered_at from notice_sends where id = $1", [send]))[0].delivered_at;
+    for (const first of ["receipt", "event"]) {
+      const u = await adult(); await subscription(u, { renewsInDays: 10 });
+      const [d] = mine(await dueRenewals(), u);
+      const send = (await claim(u, d.kind, d.key))!; const mail = pid("em");
+      const [one, two] = [await stack.connect(), await stack.connect()];
+      const finish = ["select kwn_finish($1, 'sent', $2, $3, $4) as ok", [send, mail, at(0.001), NOW.toISOString()]] as const;
+      const event = ["select kwn_delivery_event($1, 'delivered', $2) as ok", [mail, at(0.002)]] as const;
+      const [open, waits] = first === "receipt" ? [finish, event] : [event, finish];
+      try {
+        await one.query("begin"); await one.query(...open);
+        const second = two.query(...waits);
+        await blocked(first === "receipt" ? "kwn_delivery_event" : "kwn_finish");
+        await one.query("commit");
+        expect((await second).rows).toEqual([{ ok: true }]);
+      } finally { await one.end(); await two.end(); }
+      expect((await deliveredAt(send))?.toISOString(), first).toBe(at(0.002));
+      expect(await rows("select 1 from notice_events_waiting where provider_id = $1", [mail])).toHaveLength(0);
+      // The first answer was lost, so the same worker tells it again: recorded, not a late receipt (J01-6).
+      expect(await rows(finish[0], [...finish[1]])).toEqual([{ ok: true }]);
+      expect(await rows("select 1 from notice_late_receipts where provider_id = $1", [mail])).toHaveLength(0);
+    }
+  });
+
   it("leaves no way to finish a send without its claim (R69 J01-6)", async () => {
     expect(await rows("select pg_get_function_identity_arguments(oid) as args from pg_proc where proname = 'kwn_finish'"))
       .toEqual([{ args: "send uuid, outcome text, provider text, at timestamp with time zone, claimed timestamp with time zone" }]);

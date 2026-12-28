@@ -42,12 +42,13 @@ describe("answers that last only for the tab", () => {
       expect(held.get(STORAGE_KEY)).toBe(raw);
     });
 
-  it("removes an earlier record only when an adult presses Clear", () => {
+  it("clears only this tab, and never a record the adult can't see (Astra roll-24 Q04 J01-11)", () => {
     held.set(STORAGE_KEY, earlier);
     browser.setTabAnswers(A);
     expect(browser.clearAnswersFrom(null)).toBe("done");
-    expect(held.has(STORAGE_KEY)).toBe(false);
     expect(browser.readAnswers()).toBeNull();
+    for (const touch of Object.values(localStorage)) expect(touch).not.toHaveBeenCalled();
+    expect(held.get(STORAGE_KEY)).toBe(earlier);
   });
 
   it("shows no Keep box, says what leaving does and opens makers' pages beside the plan", () => {

@@ -1,5 +1,5 @@
 import { randomBytes, timingSafeEqual } from "node:crypto";
-import { KEEP_COOKIE, KEPT_COOKIE, RENEW_COOKIE, SESSION_COOKIE, tokenTime } from "./renewal";
+import { KEEP_COOKIE, KEPT_COOKIE, RENEW_COOKIE, SESSION_COOKIE, signIns, tokenTime } from "./renewal";
 import { PLAN_KEPT_COOKIE } from "../household/plan-kept-cookie";
 
 export { SESSION_COOKIE };
@@ -57,17 +57,29 @@ export function cookieOptions(maxAge: number, path = "/") {
 }
 
 type CookieJar = { cookies: { set(name: string, value: string, options: ReturnType<typeof cookieOptions>): unknown } };
-/** Forget the sign-in on this browser. The renewal cookie always goes with the session, or it would bring it back. */
-export function clearSession(response: CookieJar): void {
-  response.cookies.set(SESSION_COOKIE, "", cookieOptions(0));
-  response.cookies.set(RENEW_COOKIE, "", cookieOptions(0));
-  response.cookies.set(KEPT_COOKIE, "", cookieOptions(0));
-  // Signing out clears the plan in this browser, so there is nothing left to restore here.
-  response.cookies.set(PLAN_KEPT_COOKIE, "", cookieOptions(0));
+type AskingJar = { has(name: string): boolean; getAll(): { name: string; value: string }[] };
+/**
+ * Forget every sign-in this request carried, and only those: someone may have signed in here while the answer was on
+ * its way (Astra Q12 J01-11). The renewal cookie always goes with the session, or it would bring it back.
+ */
+export function dropSignIns(response: CookieJar, asked: AskingJar): void {
+  for (const { id } of signIns(asked)) {
+    response.cookies.set(`${SESSION_COOKIE}-${id}`, "", cookieOptions(0));
+    response.cookies.set(`${RENEW_COOKIE}-${id}`, "", cookieOptions(0));
+    response.cookies.set(`${KEPT_COOKIE}-${id}`, "", cookieOptions(0));
+  }
 }
-/** Forget an unfinished sign-in request. */
-export function clearFlow(response: CookieJar): void {
-  for (const name of [FLOW_COOKIE, EMAIL_COOKIE, KEEP_COOKIE]) response.cookies.set(name, "", cookieOptions(0, "/auth"));
+/** Signing out or deleting the account. */
+export function clearSession(response: CookieJar, asked: AskingJar): void {
+  dropSignIns(response, asked);
+  // Signing out clears the plan in this browser, so there is nothing left to restore here.
+  if (asked.has(PLAN_KEPT_COOKIE)) response.cookies.set(PLAN_KEPT_COOKIE, "", cookieOptions(0));
+}
+/** Forget an unfinished sign-in request. With asked, only one that the request carried, as above. */
+export function clearFlow(response: CookieJar, asked?: AskingJar): void {
+  for (const name of [FLOW_COOKIE, EMAIL_COOKIE, KEEP_COOKIE]) {
+    if (!asked || asked.has(name)) response.cookies.set(name, "", cookieOptions(0, "/auth"));
+  }
 }
 
 export function newFlowNonce(): string { return randomBytes(32).toString("hex"); }
@@ -121,11 +133,32 @@ export function tokenExpiry(token: string): number | null {
   return tokenTime(token, "exp");
 }
 
+/** The random value of one press, which only the tab that made it knows (components/household/BrowserBoundary.tsx). */
+export const readPress = (value: string | null): string | null => value && /^[a-f0-9]{32}$/.test(value) ? value : null;
+
 /** Bounded plain HTML-form payload; don't read arbitrary uploads into memory. */
 export async function readAuthForm(request: Request): Promise<URLSearchParams> {
   if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/x-www-form-urlencoded")) {
     throw new Error("invalid_form");
   }
+  return new URLSearchParams(new TextDecoder("utf-8", { fatal: true }).decode(await readBounded(request)));
+}
+/**
+ * The same, and multipart/form-data too: mail apps may send a one-click unsubscribe as either (RFC 8058 section 3.2).
+ * Text fields only, within the same limit.
+ */
+export async function readMailForm(request: Request): Promise<URLSearchParams> {
+  const type = request.headers.get("content-type") ?? "";
+  if (!type.toLowerCase().startsWith("multipart/form-data")) return readAuthForm(request);
+  const body = await readBounded(request);
+  const fields = new URLSearchParams();
+  for (const [name, value] of await new Response(body, { headers: { "content-type": type } }).formData()) {
+    if (typeof value !== "string") throw new Error("invalid_form");
+    fields.append(name, value);
+  }
+  return fields;
+}
+async function readBounded(request: Request): Promise<Buffer<ArrayBuffer>> {
   const reader = request.body?.getReader();
   if (!reader) throw new Error("invalid_form");
   const chunks: Uint8Array[] = [];
@@ -137,5 +170,5 @@ export async function readAuthForm(request: Request): Promise<URLSearchParams> {
     if (length > 4096) { await reader.cancel(); throw new Error("invalid_form"); }
     chunks.push(result.value);
   }
-  return new URLSearchParams(new TextDecoder("utf-8", { fatal: true }).decode(Buffer.concat(chunks)));
+  return Buffer.concat(chunks);
 }

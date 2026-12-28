@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
-import { MAX_INPUT_CHARS, searchOutcome, type SearchEntry } from "../../features/library-search/search";
+import { MAX_INPUT_CHARS, searchOutcome, shownResults, type SearchEntry } from "../../features/library-search/search";
 import { useForgetOnLeave } from "../../features/library-search/ui/forget";
 import { SEARCH_WORDS, searchStatus } from "../../features/library-search/ui/search";
 import styles from "./glance.module.css";
@@ -39,7 +39,8 @@ export function FindRow({ entries }: { entries: readonly SearchEntry[] }) {
     return () => window.removeEventListener("hashchange", opened);
   }, []);
   const outcome = searchOutcome(entries, query);
-  const results = outcome.results.slice(0, SHOWN);
+  // Six shown: an ordinary search's Find official help, last on its list, keeps the sixth place (Astra Q18, J01-6).
+  const results = shownResults(outcome.results, SHOWN);
   const typed = query.trim().length > 0;
   const status = <p role="status" className={styles.findStatus}>{searchStatus(typed, results.length, outcome.matched, query)}</p>;
   // The menu's item on this page focuses this section (MemberMenu focusTarget), which opens the box even when the

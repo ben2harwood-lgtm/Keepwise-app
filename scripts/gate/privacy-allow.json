@@ -42,9 +42,9 @@
     "supabase <url> (server) in lib/auth/session.ts": "createAuthClient: url comes only from authConfig(), i.e. process.env.SUPABASE_URL checked to be https (or localhost outside production)."
   },
   "cookie": {
-    "kw_adult_session": "Signed-in adult session (httpOnly).",
-    "kw_adult_renew": "Renews the signed-in session for up to 30 days (httpOnly). Set only when the adult ticks \"Keep me signed in\".",
-    "kw_adult_kept": "A random mark (httpOnly, 30 days at most) set only by a sign-in with \"Keep me signed in\" ticked and removed by signing out. A renewal that crossed the sign-out lacks it, so its cookies are refused. No id or personal data. Notice wording: CLM-5529.",
+    "kw_adult_session-${…}": "Signed-in adult session (httpOnly). Its name ends with the sign-in's own id: when it began, something random and 16 characters of a one-way digest of the account id, so a late answer can only remove the sign-in it was about.",
+    "kw_adult_renew-${…}": "Renews the signed-in session for up to 30 days (httpOnly). Set only when the adult ticks \"Keep me signed in\".",
+    "kw_adult_kept-${…}": "A random mark (httpOnly, 30 days at most) set only by a sign-in with \"Keep me signed in\" ticked and removed by signing out. A renewal that crossed the sign-out lacks it, so its cookies are refused. No id or personal data. Notice wording: CLM-5529.",
     "<dynamic name> in lib/auth/policy.ts": "clearFlow: removal only, of the fixed sign-in step cookies kw_auth_flow, kw_auth_email and kw_auth_keep.",
     "kw_auth_email": "Email held during the sign-in code step only.",
     "kw_auth_flow": "Sign-in flow state during the code step only.",

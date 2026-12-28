@@ -10,7 +10,7 @@ vi.mock("../../lib/db", () => ({ getDb: () => ({
   from: () => ({ select: () => ({ eq: async () => ({ data: [], error: null }) }) }),
   rpc: async () => ({ data: { pending: false, due: null }, error: null }),
 }) }));
-vi.mock("next/headers", () => ({ headers: async () => new Headers(), cookies: () => ({ get: () => undefined }) }));
+vi.mock("next/headers", () => ({ headers: async () => new Headers(), cookies: () => ({ get: () => undefined, getAll: () => [] }) }));
 
 afterEach(() => {
   vi.unstubAllEnvs();

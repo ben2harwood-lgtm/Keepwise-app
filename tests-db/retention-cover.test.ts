@@ -552,6 +552,79 @@ describe("before claiming full retention coverage (Astra, PR 76 round 7)", () =>
     await expect(rows("select kws_erase_lapsed_signins(now() + interval '1 day')")).rejects.toThrow(/cutoff_not_allowed/);
   });
 
+  it("a sign-in somebody else has locked is a fault at once and goes next time, never a wait that undoes the rest (Astra Q15 J01-10)", async () => {
+    const make = async () => (await rows<{ id: string }>("insert into auth.users (email, created_at) values ($1, $2) returning id", [`l-${randomUUID()}@example.test`, ago(40)]))[0].id;
+    const locked = await make(), refused = await make(), free = await make();
+    const run = async () => (await rows<{ gone: object }>("select kws_erase_lapsed_signins($1::timestamptz, 500) as gone", [AT()]))[0].gone;
+    const other = await stack.connect();
+    try {
+      await other.query("begin"); await other.query("select 1 from auth.users where id = $1 for update", [locked]);
+      // Any other refusal from the database is a fault too: only not_lapsed is expected.
+      await rows(`create function test_refuse() returns trigger language plpgsql as $$ begin
+        if old.id = '${refused}' then raise exception 'something_else'; end if; return old; end $$`);
+      await rows("create trigger test_refuse before delete on auth.users for each row execute function test_refuse()");
+      expect(await run()).toEqual({ found: 3, erased: 1, held: 0, faults: 2 });
+      expect(await rows("select 1 from auth.users where id = $1", [free])).toHaveLength(0);
+    } finally {
+      await other.query("rollback"); await other.end();
+      await rows("drop trigger if exists test_refuse on auth.users"); await rows("drop function if exists test_refuse()");
+    }
+    expect(await run()).toEqual({ found: 2, erased: 2, held: 0, faults: 0 });
+  });
+
+  it("lists the work past a thousand accounts, carrying on after the last one tried (Astra Q15 J01-8)", async () => {
+    type Work = { pending: number; jobs: { receipt_hash: string; created_at: string }[]; found: number; overdue: number; signins: number;
+      accounts: { user_id: string; due: string; checkouts: number }[] };
+    const work = async (most: number | null) => (await rows<{ work: Work }>("select kws_retention_work($1::timestamptz, $2::timestamptz, $3) as work", [AT(), ago(2), most]))[0].work;
+    const keep = (job: Work["jobs"][number] | null, account: Work["accounts"][number] | null) => rows("select kws_keep_retention_place($1, $2, $3, $4)",
+      [job?.created_at ?? null, job?.receipt_hash ?? null, account?.due ?? null, account?.user_id ?? null]);
+    const before = await work(null);
+    await rows(`with made as (insert into auth.users (email, created_at) select 'many-' || n || '@example.test', now() - interval '900 days' + n * interval '1 second'
+        from generate_series(1, 1010) n returning id, email, created_at)
+      insert into users (email, auth_subject, created_at) select email, id, created_at from made`);
+    try {
+      const all = await work(null);
+      expect(all.found).toBe(before.found + 1010); expect(all.overdue).toBe(before.overdue + 1010);
+      expect(all.signins).toBe(before.signins);
+      // The same accounts, in the same order, as the listing the erasure's own check follows.
+      expect(all.accounts.slice(0, 500).map(a => a.user_id)).toEqual(await listed());
+      const ids = all.accounts.map(a => a.user_id);
+      expect((await work(5)).accounts.map(a => a.user_id)).toEqual(ids.slice(0, 5));
+      await keep(null, all.accounts[1001]);
+      expect((await work(5)).accounts.map(a => a.user_id)).toEqual(ids.slice(1002, 1007));
+      // The end of the list, then its start again. The place outlives the account it names.
+      await keep(null, all.accounts.at(-3)!);
+      await rows("delete from users where id = $1", [ids.at(-3)]);
+      expect((await work(5)).accounts.map(a => a.user_id)).toEqual([...ids.slice(-2), ...ids.slice(0, 3)]);
+
+      // Deletions left to finish keep a place of their own, and moving one leaves the other.
+      for (let i = 0; i < 4; i += 1) await rows("insert into kwe_erasure_jobs(receipt_hash, subject) values ($1, $2)", [digest(), randomUUID()]);
+      const jobs = await work(null);
+      expect(jobs.pending).toBe(before.pending + 4);
+      const hashes = jobs.jobs.map(j => j.receipt_hash);
+      await keep(jobs.jobs.at(-2)!, null);
+      const next = await work(3);
+      expect(next.jobs.map(j => j.receipt_hash)).toEqual([hashes.at(-1), hashes[0], hashes[1]]);
+      expect(next.accounts[0].user_id).toBe(ids.at(-2));
+
+      const one = all.accounts.find(a => a.user_id === ids.at(-1))!;
+      expect(one.checkouts).toBe(0);
+      await rows(`insert into billing_intents(user_id, auth_subject, tier, plan, price_id, amount_pence, period_start, period_end, session_id)
+        select id, auth_subject, 'system', 'family-year', 'price_madeup', 9900, now(), now() + interval '1 year', $2 from users where id = $1`, [one.user_id, id("cs_test")]);
+      expect((await work(null)).accounts.find(a => a.user_id === one.user_id)?.checkouts).toBe(1);
+      await expect(rows("select kws_retention_work(now() + interval '1 day', now())")).rejects.toThrow(/cutoff_not_allowed/);
+      for (const fn of ["kws_retention_work(timestamptz,timestamptz,integer)", "kws_keep_retention_place(timestamptz,text,timestamptz,uuid)"]) {
+        for (const [role, ok] of [["anon", false], ["authenticated", false], ["service_role", true]] as const) {
+          expect(await rows("select has_function_privilege($1, $2, 'execute') as ok", [role, fn])).toEqual([{ ok }]);
+        }
+      }
+    } finally {
+      await rows("delete from billing_intents where user_id in (select id from users where email like 'many-%')");
+      await rows("delete from users where email like 'many-%'"); await rows("delete from auth.users where email like 'many-%'");
+      await rows("delete from kwe_erasure_jobs where subject is not null");
+    }
+  });
+
   it("remembers when a deletion run last finished", async () => {
     await rows("select kws_set_access_days(null)");
     await rows("select kws_note_retention_run()");

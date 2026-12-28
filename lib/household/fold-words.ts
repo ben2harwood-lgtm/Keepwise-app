@@ -23,7 +23,7 @@ export const COPY_ALSO = "The download also includes your household map and the 
  * consultations to your saved first-phone choices". CLM-3984 to CLM-3986.
  */
 export const PRACTICE_NONE = "You haven’t saved any practice conversations yet.";
-export const PRACTICE_SAVED = "Your practice conversations are saved for next time.";
+export const PRACTICE_SAVED = "The conversation openings you picked are saved in this browser for next time.";
 export const UPDATES_LINK = "Read the family updates";
 /** Before any other saved part, listed by its stored name. */
 export const COPY_OTHERS = "saved choices for ";

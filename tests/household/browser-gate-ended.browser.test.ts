@@ -25,12 +25,12 @@ const app = `
     React.createElement("button", null, action));
   const field = (value) => React.createElement("input", { type: "hidden", name: "confirm", value });
   // window.owner: the adult the pretend server made this page for.
-  const made = (page) => window.owner ? React.createElement(AdultPage, { owner: window.owner }, page) : page;
+  const made = (page) => window.owner || window.nobody ? React.createElement(AdultPage, { owner: window.owner }, page) : page;
   const root = createRoot(document.getElementById("root"));
   // A refresh hands the gate a new copy of the same server action.
   window.refresh = () => root.render(React.createElement(BrowserGate,
     { checkAction: async () => (await fetch("/check")).json() },
-    made(React.createElement("main", { id: "held", "data-for": window.owner }, React.createElement(SignedOutNotice, { everywhereLine: null }), React.createElement("input", { id: "typed" }), form("/auth/sign-out"), form("/auth/sign-out-everywhere"), form("/auth/delete-account", field("delete"))))));
+    made(React.createElement("main", { id: "held", "data-for": window.owner }, React.createElement(SignedOutNotice, { everywhereLine: null }), React.createElement("input", { id: "typed" }), window.news && React.createElement("p", { id: "news" }, window.news), form("/auth/sign-out"), form("/auth/sign-out-everywhere"), form("/auth/delete-account", field("delete"))))));
   window.refresh();
 `;
 const site = "http://127.0.0.1:9";
@@ -81,7 +81,7 @@ describe.skipIf(!existsSync(chrome))("a saved plan when the sign-in is over", ()
         if (!refused) session = null;
         const sent = new URLSearchParams(route.request().postData() ?? "");
         const pressed = `&press=${sent.get("press")}&adult=${encodeURIComponent(sent.get("owner") ?? "")}`;
-        const to = pathname === "/auth/sign-out" ? `/sign-in?signed_out=1${pressed}` : pathname === "/auth/sign-out-everywhere" ? `/sign-in?signed_out=everywhere${pressed}` : `/account/delete?state=${refused ? "payment" : `done${pressed}`}`;
+        const to = pathname === "/auth/sign-out" ? `/sign-in?signed_out=1${pressed}` : pathname === "/auth/sign-out-everywhere" ? `/sign-in?signed_out=everywhere${pressed}` : `/account/delete?state=${refused ? "payment" : "done"}${pressed}`;
         return route.fulfill({ contentType: "text/html", body: `<script>location.replace(${JSON.stringify(to)})</script>` });
       }
       return route.fulfill({ contentType: "text/html", body: `<!doctype html><html lang="en-GB"><body><div id="root"></div><script>window.owner=${JSON.stringify(made)}</script><script>${script}</script></body></html>` });
@@ -162,7 +162,7 @@ describe.skipIf(!existsSync(chrome))("a saved plan when the sign-in is over", ()
     await other.evaluate(() => { document.getElementById("held")!.dataset.typed = "yes"; });
     refused = true;
     await page.click("#delete-account button");
-    await page.waitForURL(site + "/account/delete?state=payment");
+    await page.waitForURL((url) => url.searchParams.get("state") === "payment");
     await other.waitForFunction(() => !document.documentElement.hidden && document.getElementById("held")?.dataset.typed === "yes");
     expect(await plan(other)).toBe("mine");
   });
@@ -173,7 +173,7 @@ describe.skipIf(!existsSync(chrome))("a saved plan when the sign-in is over", ()
     await page.evaluate(() => { document.getElementById("held")!.dataset.old = "yes"; });
     const other = await open("/start");
     // A plain sign-out that never reached the server, or another adult's sign-in, clears the plan here first.
-    await other.evaluate(() => localStorage.setItem("keepwise:member-owner:v1", "clearing"));
+    await other.evaluate(() => localStorage.setItem("keepwise:member-owner:v1", "clearing:a"));
     session = { ...signedIn()!, owner };
     const next = await open("/library");
     await ready(next);
@@ -231,6 +231,47 @@ describe.skipIf(!existsSync(chrome))("a saved plan when the sign-in is over", ()
     await page.waitForFunction(() => document.querySelector('[data-for="b"]') && !document.querySelector("[inert]"));
     expect(concealed).toBe(false); // Only the fresh page, checked for them, ever drew it.
     expect(await page.evaluate(() => document.querySelector<HTMLElement>("[data-kw-adult]")?.dataset.kwAdult)).toBe("b");
+  });
+
+  it("says when whose sign-out it is was only guessed from the choices saved here", async () => {
+    const page = await saved();
+    failing = true;
+    await page.reload();
+    await page.getByRole("heading", { name: "Saved choices are unavailable" }).waitFor();
+    const [sent] = await Promise.all([page.waitForRequest((request) => request.method() === "POST"),
+      page.getByRole("button", { name: "Sign out and clear saved choices" }).click()]);
+    expect(Object.fromEntries(new URLSearchParams(sent.postData()!))).toMatchObject({ owner: "a", guess: "1" });
+  });
+
+  it("holds back a refreshed page, and keeps what is typed, until the server names the same adult again (Q12 J01-1)", async () => {
+    made = "a";
+    const page = await saved();
+    await page.fill("#typed", "half a sentence");
+    // A page made for A arrives after B has signed in, and the server is slow to say so.
+    session = { ...signedIn()!, owner: "b" };
+    let answer = () => {};
+    await context.route("**/check", async (route) => { await new Promise<void>((resolve) => { answer = resolve; }); await route.fulfill({ json: session }); });
+    const news = () => page.evaluate(() => document.getElementById("news")?.textContent ?? null);
+    await page.evaluate(() => { Object.assign(window, { news: "Private and new" }); (window as unknown as { refresh: () => void }).refresh(); });
+    await page.waitForTimeout(300);
+    expect([await news(), await page.inputValue("#typed")]).toEqual([null, "half a sentence"]);
+    // The same adult after all: it shows, around what was typed.
+    session = signedIn(); answer();
+    await expect.poll(news).toBe("Private and new");
+    expect(await page.inputValue("#typed")).toBe("half a sentence");
+  });
+
+  it("never shows a page that says nobody is signed in to someone who is (Q12 J01-10)", async () => {
+    session = signedIn(); made = "";
+    const page = await context.newPage();
+    await page.addInitScript(() => { Object.assign(window, { nobody: true });
+      new MutationObserver(() => { if (document.getElementById("held")) void fetch("/concealed"); }).observe(document, { childList: true, subtree: true }); });
+    await page.goto(site + "/account/delete?state=done");
+    await page.getByRole("heading", { name: "Saved choices are unavailable" }).waitFor();
+    expect(concealed).toBe(false);
+    session = null;
+    await page.getByRole("button", { name: "Try again" }).click();
+    await ready(page);
   });
 
   it("hides the page when a check fails on return, and gives back what was typed (R73 J01-4)", async () => {
@@ -292,7 +333,7 @@ describe.skipIf(!existsSync(chrome))("a saved plan when the sign-in is over", ()
     const page = await saved();
     refused = true;
     await page.click("#delete-account button");
-    await page.waitForURL(site + "/account/delete?state=payment");
+    await page.waitForURL((url) => url.searchParams.get("state") === "payment");
     await ready(page);
     session = null;
     const again = await open("/account/delete?state=done");

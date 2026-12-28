@@ -7,5 +7,5 @@ export type GateWords = { again?: string; local?: string; kept?: string };
 export const gateWords = (): GateWords => ({
   ...(claimSignedOff("CLM-400-095") && { again: "Check this browser again" }),
   ...(claimSignedOff("CLM-400-096") && { local: LOCAL_SIGN_OUT }),
-  ...(claimSignedOff("CLM-400-093") && { kept: "This page is still open. If you’re still signed in to the same account, it comes back with anything you typed." }),
+  ...(claimSignedOff("CLM-400-093") && { kept: "This page is still open. If you’re still signed in to the same account, it comes back. You may need to type some things again." }),
 });
