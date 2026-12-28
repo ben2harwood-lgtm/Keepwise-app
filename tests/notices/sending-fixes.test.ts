@@ -2,15 +2,15 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const f = vi.hoisted(() => ({ approved: false }));
 vi.mock("../../lib/trust/claims", async original => ({ ...await original<typeof import("../../lib/trust/claims")>(),
-  claimSignedOff: (id: string) => /^CLM-400-(1[34]\d|059)$/.test(id) && f.approved }));
+  claimSignedOff: (id: string) => /^CLM-400-(1[34]\d|059|222|230)$/.test(id) && f.approved }));
 import { runNotices } from "../../lib/notices/job";
 import { acknowledgement, coolingOffNotice } from "../../lib/notices/templates";
 import type { EmailMessage, EmailSender } from "../../lib/notices/provider";
 
 const NOW = new Date("2027-12-20T12:00:00Z"); const USER = "0b7e3c1a-9a4f-4c4e-8f6a-2d3e4f5a6b7c";
 const options = { origin: "https://keepwise.test", now: NOW, dryRun: false, env: { NOTICES_TOKEN_SECRET: "s".repeat(40) } };
-const reminder = (i: number, over = {}) => ({ user_id: USER, email: `p${i}@example.test`, plan: "family-year", renews_at: "2027-12-23T09:00:00Z",
-  kind: "renewal_late", key: `sub${i}:x`, contract_made: "2026-12-23T09:00:00Z", anchor_at: null, ...over });
+const reminder = (i: number, over = {}) => ({ user_id: USER, email: `p${i}@example.test`, plan: "family-year", renews_at: "2027-12-25T09:00:00Z",
+  kind: "renewal_late", key: `sub${i}:x`, contract_made: "2026-12-25T09:00:00Z", anchor_at: null, ...over });
 type Answer = { data: unknown; error: { message: string } | null };
 function world(lists: Record<string, unknown[]>, answer: (name: string, args: Record<string, unknown>) => Answer | void = () => {}) {
   const calls: { name: string; args: Record<string, unknown> }[] = []; const sent: EmailMessage[] = []; let ids = 0;
@@ -115,7 +115,7 @@ describe("a retry whose facts have changed", () => {
   });
   it("sends what is true now under a new key, with the same day's dates and no extension", async () => {
     const { one, w } = await retried(paid);
-    expect(one.sent[0].subject).toContain("payment is pending");
+    expect(one.sent[0].subject).toBe("Your KeepWise renewal and your 14 days to cancel");
     expect(w.sent).toHaveLength(1);
     expect(w.sent[0].idempotencyKey).toBe(`c1:${NOW.getTime()}`);
     expect(w.sent[0].text).toContain("£99 was paid on 20 December 2027");
@@ -143,13 +143,10 @@ describe("wording waiting for approval", () => {
     endedOn: new Date("2028-02-01T12:00:00Z"), ...over }).text;
   const familyEnd = new Date("2028-06-01T12:00:00Z");
   it("the refund record gives the real end date, or what decides it", () => {
-    expect(refund({ laterPayments: true })).toContain("has ended and will not renew.");
-    expect(refund({ laterPayments: true })).not.toContain("later payment");
-    f.approved = true;
     expect(refund()).toContain("The membership that payment was for ended on 1 February 2028 and will not renew.");
     expect(refund()).not.toContain("later payment");
     expect(refund({ laterPayments: true })).toContain("We also refund any later payment this cancellation covers.");
-    expect(refund({ upgrade: { familyEnd, kept: null } })).toContain("Your Family Plus upgrade ended on 3 February 2028. If your Family payment is still inside its refund period when we refund Plus, your Family access continues until 1 June 2028 and will not renew. Otherwise, your membership ended with Family Plus.");
+    expect(refund({ upgrade: { familyEnd, kept: null } })).toContain("Your membership contract, including Family Plus, ended on 1 February 2028 and will not renew.\n\nIf your Family payment is still inside its refund period when we refund Plus, your Family access continues until 1 June 2028 and will not renew. Otherwise, you have no remaining Family access.");
     expect(refund({ upgrade: { familyEnd, kept: true } })).toContain("Your KeepWise Family access continues until 1 June 2028 and will not renew.");
     // Family's own time was already over, or the refund did not bring it back.
     for (const upgrade of [{ familyEnd: new Date("2028-02-02T12:00:00Z"), kept: null }, { familyEnd, kept: false }]) expect(refund({ upgrade })).toContain("ended on 1 February 2028");
@@ -157,10 +154,8 @@ describe("wording waiting for approval", () => {
   it("the renewal notice before payment says End now is there while the payment is being taken", () => {
     const pending = () => coolingOffNotice({ origin: "https://keepwise.test", plan: "family-year", renewedAt: new Date("2028-01-05T10:00:00Z"), paidAt: null,
       deliveredAt: new Date("2028-01-05T11:00:00Z"), pence: 9900, periodEnd: new Date("2029-01-04T10:00:00Z"), contractMade: new Date("2027-01-05T10:00:00Z") });
-    expect(pending().text).toContain("If the payment has failed");
-    f.approved = true;
     expect(pending().subject).toBe("Your KeepWise renewal and your 14 days to cancel");
-    expect(pending().text).toContain('We have not received that payment yet. When it goes through');
+    expect(pending().text).toContain('We haven’t yet confirmed receipt of that payment.');
     expect(pending().text).toContain('If the payment has not gone through yet, choose "End now".');
     expect(pending().text).not.toContain("another card");
   });

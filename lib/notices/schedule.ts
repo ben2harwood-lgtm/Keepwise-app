@@ -1,23 +1,30 @@
-export interface NoticeWindows {
-  /** Days before a yearly renewal that the early reminder may go. */
-  earlyDays: number;
-  /** Days before any renewal that the second (yearly) or only (monthly) reminder may go. */
-  lateDays: number;
-  /** How many days after a renewal its notice stays due if not yet sent (a late one states the extension). */
-  coolingOffWithinDays: number;
-}
-/**
- * Monthly plans are reminded before the last renewal payment in each six months, counted in UK days from the contract
- * (DMCC Act 2024 s258; kwn_sending_fixes.sql picks them). Only the window lives here.
- *
- * Shared by the scheduled job and the membership wording. Keep this module safe for client imports. */
-export const DEFAULT_WINDOWS: Readonly<NoticeWindows> = { earlyDays: 30, lateDays: 7, coolingOffWithinDays: 400 };
+import { REMINDER_DAYS } from "../billing/subscription";
+import { planPrices, renewsAtSamePrice } from "../offer";
+import { claimSignedOff } from "../trust/claims";
+
+/** How many days after a renewal its notice stays due if not yet sent (a late one states the later deadline). */
+export const COOLING_OFF_WITHIN_DAYS = 400;
 
 /**
- * The two periods the job can send in, in UK days. The law asks for the period a reminder arrives in, and it must arrive
- * inside it (DMCC Act 2024 s259(3) and Sch 23 para 10), so never state a rough day here.
+ * When reminders arrive, in public words. The days are REMINDER_DAYS in lib/billing/subscription.ts, which the job and the
+ * database use too. The law asks for the period a reminder arrives in, and it must arrive inside it (DMCC Act 2024 s259(3)
+ * and Sch 23 para 10), so never state a rough day here.
+ *
+ * Until Ben approves both new lines the earlier ones show. They stay true: seven to three days before is still in the seven
+ * days before. No real money is taken until then (lib/notices/wording.ts). Server only, because approval is read here.
  */
-export const yearlyReminderTiming = (renewal: string) =>
-  `between ${DEFAULT_WINDOWS.earlyDays} and ${DEFAULT_WINDOWS.lateDays + 1} days before ${renewal}, and again in the ${DEFAULT_WINDOWS.lateDays} days before it`;
-export const YEARLY_REMINDERS = `We email you ${yearlyReminderTiming("each yearly renewal")}, with the date, the price and how to cancel.`;
-export const MONTHLY_REMINDERS = `We email you a reminder in the ${DEFAULT_WINDOWS.lateDays} days before a renewal, at least once every six months, with the date, the price and how to cancel.`;
+export const REMINDER_WORDS = ["CLM-400-215", "CLM-400-216"];
+const approved = () => REMINDER_WORDS.every(claimSignedOff);
+const { early, final } = REMINDER_DAYS;
+
+export const yearlyReminderTiming = (renewal: string) => approved()
+  ? `between ${early.first} and ${early.last} days before ${renewal}, and again between ${final.first} and ${final.last} days before it`
+  : `between ${early.first} and ${early.last} days before ${renewal}, and again in the ${final.first} days before it`;
+export const yearlyReminders = () => `We email you ${yearlyReminderTiming("each yearly renewal")}, with the date, the price and how to cancel.`;
+export const monthlyReminders = () => approved()
+  ? `We email you a reminder before the last renewal in each six months of your membership, which is usually every sixth one. It arrives between ${final.first} and ${final.last} days before that renewal, with the date, the price and how to cancel.`
+  : `We email you a reminder in the ${final.first} days before a renewal, at least once every six months, with the date, the price and how to cancel.`;
+
+/** The prices, renewal and reminders in one line, for the home, pricing and what-you-get pages. */
+export const priceLine = () =>
+  `${planPrices()} ${renewsAtSamePrice} ${yearlyReminders()} If you pay monthly, ${monthlyReminders().replace("We", "we")} Cancel any time from your account.`;

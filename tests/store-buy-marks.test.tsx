@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import HomePage from "../app/page";
 import WhatYouGetPage from "../app/what-you-get/page";
 import HowItWorksPage from "../app/how-it-works/page";
-import { offer } from "../lib/offer";
+import { priceLine } from "../lib/notices/schedule";
 
 afterEach(() => { vi.unstubAllEnvs(); });
 
@@ -19,7 +19,7 @@ describe("store apps: price marked data-kw-buy", () => {
       vi.stubEnv("KEEPWISE_RELEASE", "");
       vi.stubEnv("LAUNCH_ALL", "1");
       const html = renderToStaticMarkup(Page());
-      const price = esc(offer.priceLine);
+      const price = esc(priceLine());
       let at = html.indexOf(price);
       while (at !== -1) {
         const mark = html.lastIndexOf("data-kw-buy", at);

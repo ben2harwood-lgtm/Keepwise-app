@@ -7,7 +7,7 @@ import { AdultPage } from "../../../components/household/AdultPage";
 import { adultTag } from "../../../lib/household/adult-tag";
 import { claimSignedOff } from "../../../lib/trust/claims";
 import { MemberFrame } from "../../../lib/member/ui";
-import { MONTHLY_REMINDERS, YEARLY_REMINDERS } from "../../../lib/notices/schedule";
+import { monthlyReminders, yearlyReminders } from "../../../lib/notices/schedule";
 import { optInOpen, readChoices, type NoticeChoices } from "../../../lib/notices/choices";
 import { optInEmailsReady } from "../../../lib/notices/provider";
 import { unsubscribeQuery } from "../../../lib/notices/tokens";
@@ -74,8 +74,8 @@ export default async function EmailsPage(props: { searchParams?: Promise<{ resul
         <li>Sign-in codes, when you ask for one.</li>
         {foundingMessage}
         {claimSignedOff("CLM-400-017") && <li>A confirmation of your household membership purchase, explaining your 14 days to cancel and how to do it.</li>}
-        <li>{YEARLY_REMINDERS}</li>
-        <li>Monthly memberships only. {MONTHLY_REMINDERS}</li>
+        <li>{yearlyReminders()}</li>
+        <li>Monthly memberships only. {monthlyReminders()}</li>
         <li>{claimSignedOff("CLM-400-138") ? "A note on the day your membership renews, or as soon as we can after it, saying you have 14 days to cancel and get that payment back." : "A note on the day your membership renews, saying you have 14 days to cancel and get that payment back."}</li>
         {claimSignedOff("CLM-400-018") && <li>A record of your cancellation or refund request once we receive it. A refund request can be acknowledged before the money is returned.</li>}
       </ul>

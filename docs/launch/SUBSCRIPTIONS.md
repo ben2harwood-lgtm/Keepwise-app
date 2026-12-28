@@ -166,14 +166,15 @@ Install the new `kws_bind_subscription` overload from `kws_family_plans.sql` bef
   The event store keeps its present rules: verified signature, events applied once and in order, provider objects re-fetched, and no metadata trusted for ownership.
 ## Renewal reminder emails
 
-KeepWise sends both reminders via the daily notices job. We email you between 30 and 8 days before each yearly renewal, and again in the 7 days before it, with the date, the price and how to cancel.
+KeepWise sends both reminders through the notices job: between 30 and 8 days before each yearly renewal, and again between 7 and 3 days before it, with the date, the price and how to cancel. Until Ben approves CLM-400-215 and 216 the site gives the second one as “in the 7 days before it”, which is also true. The law asks for reasonable time before the last day to cancel (DMCC Act 2024 s259(4)), so days 2 and 1 are too late to count.
 This is the only reminder schedule. Keep Stripe’s upcoming-renewal and trial-ending emails off. Leave payment receipts on.
-Monthly Family reminders run in the seven days before the last renewal in each six months, counted from the contract.
+Monthly Family reminders use the second window, before the last renewal in each six months, counted from the contract.
 
 Use the UK payment day, never a common start date. These examples follow `firstRenewal` (365 UK days)
-and `DEFAULT_WINDOWS` in `lib/notices/schedule.ts`. The schedule test checks the dates and wording against the job.
+and `REMINDER_DAYS` in `lib/billing/subscription.ts`. The schedule test checks the dates and wording against the job. The expected dates for
+both the site and the database are in one table, `tests/fixtures/renewal-dates.json`.
 
-| Paid and started | First renewal | Early email | Second email |
+| Paid and started | First renewal | Early email from | Second email from |
 |---|---|---|---|
 | 11 December 2026 | 11 December 2027 | 11 November 2027 | 4 December 2027 |
 | 18 December 2026 | 18 December 2027 | 18 November 2027 | 11 December 2027 |
@@ -298,7 +299,7 @@ Live-charging holds (Astra, PRs 78 and 79). Ticks show what is built. Hosted pro
 - [x] G2 cooling-off email matches the account controls in tests with mocked Stripe. “End now” clears the unpaid renewal and automatically refunds a payment taken during cancellation. “Cancel renewal” alone leaves it due. Paid renewals use “Refund this payment”. AI review until revenue; solicitor review after revenue (Ben, 13 Dec)
 - [x] A full refund in the Stripe dashboard also ends the subscription (`endRefundedSubscription`). PR 85 is included in `ultimate` (`aade58f`). In either webhook order, `refundPaymentsAfterRefund` leaves earlier payments alone and refunds payments captured at or after the first full refund. A partial refund on one of those payments still needs manual review (503). See [webhook tests](../../tests/billing-subscription-webhook.test.ts).
 - [x] G6 tests cover recording cancellation before Stripe, independent acknowledgement retries, refund recovery and deadline alerts to Ben. See the [email and postal procedure](../notices/NOTICES.md#cancellations). Hosted rehearsal remains open. AI review until revenue; solicitor review after revenue (Ben, 13 Dec)
-- [x] The notices job schedules both yearly reminders about 30 and 7 days before renewal, with the date, price and cancellation instructions (PR 104).
+- [x] The notices job schedules both yearly reminders from 30 and 7 days before renewal, with the date, price and cancellation instructions (PR 104).
 - [x] G3 local tests cover the original order across midnight, renewal liability, delayed capture, dispatch and delivery, separate statutory and promised dates, and the leap-year correction cutoff. AI review until revenue; solicitor review after revenue (Ben, 13 Dec)
 - [x] G8 local tests cover the buyer’s downloadable confirmation, late one-off cancellation dates, the longer working-day promise, cancellation record and one-off checkout (`tests/gift.test.tsx`, `tests/checkout.test.ts`). PostgreSQL and hosted verification remain open.
 - [x] After the correction window closes, purchase confirmations and renewal notices give fixed cancellation deadlines (PR 109). The confirmation instructions now omit the later-date clause whenever the later-arrival extension is absent.

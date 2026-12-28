@@ -12,6 +12,7 @@ import WhatYouGetPage from "../app/what-you-get/page";
 import EmergencyPage from "../app/emergency/page";
 import CheckoutPage, { generateMetadata as checkoutMetadata } from "../app/checkout/[tier]/page";
 import { offer } from "../lib/offer";
+import { priceLine } from "../lib/notices/schedule";
 import { claims } from "../content/claims/register.json";
 import { brand } from "../lib/brand";
 import { gbp, pricing } from "../lib/pricing";
@@ -133,7 +134,7 @@ describe("KW-A1 membership offer", () => {
     expect(t).toContain("Save £33 a year when you pay annually, equivalent to three months free.");
     expect(t).toContain(offer.startLine);
     expect(t).toContain("Get a full refund within 14 days of every payment, including renewals.");
-    expect(pricingMetadata().description).toBe(offer.priceLine);
+    expect(pricingMetadata().description).toBe(priceLine());
     for (const line of offer.youGet) expect(t).toContain(line);
     for (const html of [pricingHtml, pricingMetadata().description, homeHtml, checkoutHtml, renderToStaticMarkup(await TermsPage())]) {
       expect(html).not.toMatch(/Family Plus|£199|plus-year/);
@@ -181,7 +182,7 @@ describe("KW-A1 membership offer", () => {
 
   it("home and pricing carry the offer, the boundary line and both links", () => {
     expect(text(homeHtml)).toContain(offer.headline);
-    expect(text(homeHtml)).toContain(offer.priceLine);
+    expect(text(homeHtml)).toContain(priceLine());
     expect(text(homeHtml)).toContain(offer.refund);
     expect(text(homeHtml)).toContain(`KeepWise Family costs ${gbp(pricing.system)} a year or £11 a month.`);
     expect(text(homeHtml)).toContain("renews automatically at the same price unless you cancel");
@@ -445,14 +446,14 @@ describe("KW-A8B checkout page", () => {
 
 describe("membership key information (Ben, 11 Dec: charge on the day access starts)", () => {
   it("shows the whole bargain: today's total, start today, first renewal date and price, reminders, cancel, refunds, household", async () => {
-    const { keyInfo, RENEWAL_REMINDER_LINE } = await import("../lib/checkout");
+    const { keyInfo, renewalReminderLine } = await import("../lib/checkout");
     const december = keyInfo(new Date("2026-12-18T10:00:00Z")).join(" ");
     expect(december).toContain("you pay £99 for your first year (about £8.25 a month)");
     expect(december).toContain("Starts: today.");
     expect(december).toContain("First renewal: 18 December 2027 if you pay before midnight tonight (UK time), and a day later if you pay after it: always 365 days after the day you pay, at £99 (about £8.25 a month)");
     expect(december).toContain("renews automatically every year");
-    expect(december).toContain(RENEWAL_REMINDER_LINE);
-    expect(RENEWAL_REMINDER_LINE).toContain("between 30 and 8 days before each yearly renewal, and again in the 7 days before it");
+    expect(december).toContain(renewalReminderLine());
+    expect(renewalReminderLine()).toContain("between 30 and 8 days before each yearly renewal, and again in the 7 days before it");
     expect(december).toContain("in one step, from your account page");
     expect(december).toContain("by the end of the 14th day after the day you pay (or of the next working day, if that day is a weekend or a bank holiday anywhere in the UK), and get the whole payment back");
     expect(december).toContain("We promise the same after every yearly renewal.");

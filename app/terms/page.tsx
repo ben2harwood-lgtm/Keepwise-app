@@ -13,7 +13,7 @@ import { companyIntro, legal, noticesReady, libraryRequirements, noticeDetails, 
 import { CANCEL_NOTICE, firstRenewalDate, MINIMUM_COMMITMENT, PRICE_CHANGES, SUBSCRIPTION_BILLING_READY } from "../../lib/checkout";
 import { foundingDisclosed, foundingTerms } from "../../lib/billing/founding";
 import { giftRefunds, GIFT_TERMS } from "../../lib/billing/gift";
-import { MONTHLY_REMINDERS, YEARLY_REMINDERS } from "../../lib/notices/schedule";
+import { monthlyReminders, yearlyReminders } from "../../lib/notices/schedule";
 import { membershipStart, planPrices, MONTHLY_BILLING } from "../../lib/offer";
 import { isOfferedPlan } from "../../lib/pricing";
 
@@ -147,7 +147,7 @@ function MembershipTerms({ identity, email }: { identity: string; email: string 
         {SUBSCRIPTION_BILLING_READY && <p><strong>Gift membership.</strong> {GIFT_TERMS}</p>}
         <p>{SUBSCRIPTION_BILLING_READY && <strong>Family and Family Plus. </strong>}{membershipStart} Your membership then renews automatically for another year or month on your chosen plan, and the renewal price is taken on the renewal date, unless you cancel before then.</p>
         <p>For example, if you pay yearly on 18 December 2026, your first renewal is on {firstRenewalDate(new Date("2026-12-18T12:00:00Z"))}. If you pay on 8 January 2027, it is on {firstRenewalDate(new Date("2027-01-08T12:00:00Z"))}.</p>
-        <p>{YEARLY_REMINDERS} On the monthly plan, {MONTHLY_REMINDERS.replace("We", "we")} You can cancel at any time from your account page in one step. Your membership then runs to the end of the period you have paid for and is not renewed.</p>
+        <p>{yearlyReminders()} On the monthly plan, {monthlyReminders().replace("We", "we")} You can cancel at any time from your account page in one step. Your membership then runs to the end of the period you have paid for and is not renewed.</p>
       </section>
       <section id="cancelling">
         <h2>6. Cancelling and refunds.</h2>

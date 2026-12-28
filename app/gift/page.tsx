@@ -8,7 +8,7 @@ import { getAdultSession } from "../../lib/auth/session";
 import { giftSalesHere } from "../../lib/billing/available";
 import { stripeConfig } from "../../lib/billing/fulfilment";
 import { buyerGifts, GIFT_TERMS, giftRefunds, giftWording, type Gift } from "../../lib/billing/gift";
-import { checkoutConfig, checkoutOpenNow, START_NOW_DECEMBER, START_NOW_FIELD, startNowWording, SUBSCRIPTION_BILLING_READY } from "../../lib/checkout";
+import { checkoutConfig, checkoutOpenNow, START_NOW_FIELD, startNowWording, SUBSCRIPTION_BILLING_READY } from "../../lib/checkout";
 import { getDb } from "../../lib/db";
 import { legal } from "../../lib/legal";
 import { gbpPence } from "../../lib/pricing";
@@ -81,7 +81,7 @@ export default async function GiftPage({ searchParams }: { searchParams: Promise
   const { version } = startNowWording(now);
   const offer = checkoutConfig("gift");
   const selling = await giftSalesHere();
-  const acknowledgeContent = version === START_NOW_DECEMBER.version;
+  const acknowledgeContent = version.startsWith("2026-");
   const message = messages.get((await searchParams).result ?? "");
   return <>
     <SiteHeader descriptor="Gift membership" />

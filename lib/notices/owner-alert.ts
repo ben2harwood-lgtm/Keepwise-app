@@ -6,14 +6,13 @@
 import { createHash } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { RunReport } from "./job";
+import { COOLING_OFF_WITHIN_DAYS } from "./schedule";
 import type { EmailSender } from "./provider";
 
 const SUPPORT = "hello@keepwise.uk";
-/** Renewals this far back are checked, the same reach as the renewal notice (DEFAULT_WINDOWS.coolingOffWithinDays). */
-const MISSED_WITHIN_DAYS = 400;
 const LISTED = 50;
 
-interface Missed { kind: string; key: string; renewed_at: string }
+interface Missed { kind: string; key: string; renewed_at: string; cancel_until: string | null }
 
 const listed = (lines: string[]) => lines.length > LISTED ? [...lines.slice(0, LISTED), `and ${lines.length - LISTED} more`] : lines;
 
@@ -24,7 +23,7 @@ const listed = (lines: string[]) => lines.length > LISTED ? [...lines.slice(0, L
  */
 export async function alertOwner(db: SupabaseClient, sender: EmailSender | null, report: RunReport, now: Date, deletionStopped = false): Promise<number> {
   const at = now.toISOString();
-  const { data, error } = await db.rpc("kwn_note_missed", { at, within_days: MISSED_WITHIN_DAYS });
+  const { data, error } = await db.rpc("kwn_note_missed", { at, within_days: COOLING_OFF_WITHIN_DAYS });
   if (error) throw new Error("notices_kwn_note_missed");
   const missed = (data ?? []) as Missed[];
   const unresolved = (report.renewalSupport ?? []).map((r) => `${r.kind}: ${r.unresolved} not confirmed delivered`);
@@ -32,8 +31,8 @@ export async function alertOwner(db: SupabaseClient, sender: EmailSender | null,
   const late = report.exceptions.filter((e) => e.reason !== "batched").map((e) => `${e.kind} ${e.key}: ${e.reason}, last safe day ${e.lastSafeDay}`);
   const lines = [
     ...(deletionStopped ? ["Automatic deletion is switched on but the timer has not finished a run without problems in the last 13 and a half hours. The privacy notice shows as a draft until it does. Check the timer, RETENTION_JOB_SECRET and the last run’s report."] : []),
-    ...(missed.length ? ["Renewals that went ahead without a reminder arriving first. The member can cancel for 12 months, so check each one:",
-      ...listed(missed.map((m) => `${m.kind} ${m.key}`))] : []),
+    ...(missed.length ? ["Renewals whose reminder did not arrive on one of its own days. Check each one, and settle it by hand (docs/launch/BREACH_CANCELLATION.md):",
+      ...listed(missed.map((m) => `${m.kind} ${m.key}${m.cancel_until ? `: the member may have a legal right to cancel until ${m.cancel_until}` : ""}`))] : []),
     ...(unresolved.length ? ["Reminders to check in notice_sends:", ...unresolved] : []),
     ...(late.length ? ["Notices at or past their last safe day:", ...listed(late)] : []),
   ];

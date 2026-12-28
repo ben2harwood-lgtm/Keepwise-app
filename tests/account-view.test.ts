@@ -37,7 +37,7 @@ import { gbpPence, offer } from "../lib/pricing";
 import PlanPage from "../app/plan/page";
 import PricingPage from "../app/pricing/page";
 import LibraryHubPage from "../app/library/page";
-import { confirmationFor, DEFAULT_WINDOWS } from "../lib/notices/job";
+import { confirmationFor } from "../lib/notices/job";
 import { claimSignedOff } from "../lib/trust/claims";
 import * as trust from "../lib/trust/claims";
 import AccountPage from "../app/account/page";
@@ -1044,7 +1044,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
       payments: [{ ...sub().payments[0], paidAt: start, cancelInfoAt: start, periodEnd: end }] }));
     const html = await account();
     expect(html).toContain(`It renews on ${date} at £99 a year unless you cancel.`);
-    expect(html).toContain(`between ${DEFAULT_WINDOWS.earlyDays} and ${DEFAULT_WINDOWS.lateDays + 1} days before each yearly renewal, and again in the ${DEFAULT_WINDOWS.lateDays} days before it`);
+    expect(html).toContain(`between 30 and 8 days before each yearly renewal, and again in the 7 days before it`);
   });
   it("states no legal cancellation date while there is no record the details arrived", async () => {
     vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ payments: [{ ...sub().payments[0], cancelInfoAt: null }] }));
@@ -1072,7 +1072,7 @@ describe("KW-S2 auto-renewing membership on the account page", () => {
   it("never promises the two yearly emails to a monthly member", async () => {
     vi.mocked(memberSubscription).mockResolvedValueOnce(sub({ plan: "family-month" }));
     const html = await account();
-    expect(html).toContain(`in the ${DEFAULT_WINDOWS.lateDays} days before a renewal`);
+    expect(html).toContain("in the 7 days before a renewal");
     expect(html).not.toContain("each yearly renewal");
   });
   it("shows the renewal date and price with a one-step cancel, and hides the duplicate one-off card", async () => {

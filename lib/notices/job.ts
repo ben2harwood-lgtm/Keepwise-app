@@ -14,12 +14,12 @@ import { createHash } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { expectedPence, isPlan } from "../pricing";
 import { stripeConfig } from "../billing/fulfilment";
-import { cancelDeadlines } from "../billing/subscription";
-import { addDays, ukDate } from "../billing/uk-days.mjs";
+import { cancelDeadlines, lastCancellationDay, reminderDays } from "../billing/subscription";
+import { ukDate } from "../billing/uk-days.mjs";
 import { SendFailed, type EmailSender, type SendResult } from "./provider";
 import { acknowledgement, checkInReminder, coolingOffNotice, giftCancelled, giftPurchaseConfirmation, paymentFailed, purchaseConfirmation, radarEmail, renewalReminder, yearlyRecheckReminder, type Plan, type Rendered } from "./templates";
 import { unsubscribeQuery, type OptInKind } from "./tokens";
-import { DEFAULT_WINDOWS, type NoticeWindows } from "./schedule";
+import { COOLING_OFF_WITHIN_DAYS } from "./schedule";
 import { ukQuarter, ukWeek } from "./periods";
 import { radarIssueFor } from "./radar";
 import { claimSignedOff } from "../trust/claims";
@@ -30,7 +30,6 @@ import type { RadarIssue } from "./templates";
 
 export type NoticeKind = "purchase_confirmation" | "gift_confirmation" | "acknowledgement" | "renewal_early" | "renewal_late" | "renewal_monthly" | "cooling_off" | "payment_failed" | "checkin" | "radar" | "recheck";
 
-export { DEFAULT_WINDOWS, type NoticeWindows } from "./schedule";
 /** Resend's free plan allows 100 a day; keep a margin for anything sent by hand. */
 export const DEFAULT_DAILY_CAP = 90;
 /** Emails no law requires stop once half the day's places are gone, so a quarter's first morning leaves room for the rest. */
@@ -43,7 +42,6 @@ export interface RunOptions {
   origin: string;
   now: Date;
   dryRun: boolean;
-  windows?: NoticeWindows;
   cap?: number;
   /** At most this many provider calls in this run, so one run fits the host's request limit. The rest wait for the next. */
   batch?: number;
@@ -75,11 +73,14 @@ export interface NoticeDates {
   dispatched_at: string | null;
   cancel_info_at: string | null;
   info_duty_met: boolean | null;
+  /** The first compliant correction on record. The notice going now is one itself, so none means that one. */
+  info_corrected_at?: string | null;
 }
 
 // A retry uses any proven earlier dispatch, even if the original has not yet arrived.
 function noticeTiming(row: NoticeDates, basis: Date) {
   return { contractMade: new Date(row.contract_made), asOf: basis, infoDutyMet: row.info_duty_met,
+    ...(row.info_corrected_at ? { correctedAt: new Date(row.info_corrected_at) } : {}),
     dispatchedAt: row.dispatched_at ? new Date(row.dispatched_at) : basis,
     deliveredAt: row.cancel_info_at ? new Date(row.cancel_info_at) : basis };
 }
@@ -88,7 +89,7 @@ function noticeTiming(row: NoticeDates, basis: Date) {
 const fingerprint = (d: Due, r: Rendered, headers?: Record<string, string>) =>
   createHash("sha256").update(JSON.stringify([d.key, d.email, r.subject, r.text, r.html, headers ?? null])).digest("hex");
 
-interface Due { kind: NoticeKind; userId: string; email: string; key: string; lastSafeDay?: string; render: (basis: Date) => Rendered | null; optIn?: OptInKind }
+interface Due { kind: NoticeKind; userId: string; email: string; key: string; lastSafeDay?: string; /** After the last safe day, a late one still helps until this day. */ lastUsefulDay?: string; render: (basis: Date) => Rendered | null; optIn?: OptInKind }
 
 const zero = (): Record<NoticeKind, number> =>
   ({ purchase_confirmation: 0, gift_confirmation: 0, acknowledgement: 0, renewal_early: 0, renewal_late: 0, renewal_monthly: 0, cooling_off: 0, payment_failed: 0, checkin: 0, radar: 0, recheck: 0 });
@@ -138,7 +139,6 @@ export const giftMode = () => stripeConfig()?.mode ?? "live";
 
 export async function runNotices(db: SupabaseClient, sender: EmailSender | null, options: RunOptions): Promise<RunReport> {
   const { origin, now, dryRun } = options;
-  const w = options.windows ?? DEFAULT_WINDOWS;
   const env = options.env ?? process.env;
   const at = now.toISOString();
   const report: RunReport = { dryRun, due: zero(), sent: zero(), failed: zero(), backlog: zero(), exceptions: [],
@@ -186,18 +186,21 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
 
   // 1. Renewal reminders (statutory for contracts from 1 Jan 2027, our promise before; not a choice).
   const renewals = await listOf<{ user_id: string; email: string; plan: string; renews_at: string; kind: NoticeKind; key: string; contract_made: string;
-    last_paid_pence: number | null; last_paid_at: string | null; last_refunded: boolean | null; anchor_at: string | null }>("renewal_late",
-    "kwn_due_renewals", { at, early_days: w.earlyDays, late_days: w.lateDays });
+    price_pence: number | null; previous_renewed_at: string | null; previous_pence: number | null; anchor_at: string | null }>("renewal_late",
+    "kwn_due_renewals", { at });
   due.push(...readable(report, now, "renewal_late", renewals, (r) => {
     const p = plan(r.plan);
     const stage = r.kind === "renewal_early" ? "early" : r.kind === "renewal_late" ? "late" : "monthly";
+    const renewsAt = new Date(r.renews_at);
+    // The price agreed at checkout. An upgrade changes it, and Stripe's price for Plus is checked against ours at every event.
+    const pence = r.price_pence ?? expectedPence(p);
     return { kind: r.kind, userId: r.user_id, email: r.email, key: r.key,
-      // kwn_due_renewals switches to late on D-7. Leave the whole renewal day out of the final window.
-      lastSafeDay: addDays(ukDate(new Date(r.renews_at)), stage === "early" ? -w.lateDays - 1 : -1),
-      render: () => renewalReminder({ origin, plan: p, renewsAt: new Date(r.renews_at), pence: expectedPence(p), stage,
-        contractMade: new Date(r.contract_made),
-        lastPaid: r.last_paid_pence && r.last_paid_at
-          ? { pence: r.last_paid_pence, at: new Date(r.last_paid_at), refunded: r.last_refunded === true } : null,
+      lastSafeDay: reminderDays(stage === "early" ? "early" : "final", renewsAt).last,
+      // A final reminder that is late still leaves time to cancel. It is reported, and noted as missed (kwn_note_missed).
+      ...(stage === "early" ? {} : { lastUsefulDay: lastCancellationDay(renewsAt) }),
+      render: () => renewalReminder({ origin, plan: p, renewsAt, pence, stage, contractMade: new Date(r.contract_made),
+        // A renewal nobody paid for still cost its price.
+        previousRenewal: r.previous_renewed_at ? { pence: r.previous_pence ?? pence } : null,
         // Monthly checkout verifies the cycle anchor against subscription creation. Capture may be later.
         anchor: p === "family-month" ? new Date(r.contract_made) : r.anchor_at ? new Date(r.anchor_at) : null }) };
   }));
@@ -281,11 +284,10 @@ async function paymentNotes(db: SupabaseClient, due: Due[], report: RunReport, o
  */
 async function renewalNotes(db: SupabaseClient, due: Due[], report: RunReport, options: RunOptions): Promise<void> {
   const { origin, now } = options;
-  const w = options.windows ?? DEFAULT_WINDOWS;
   const at = now.toISOString();
   const renewed = await rpc<NoticeDates & { user_id: string; email: string; plan: string; renewed_at: string; period_end: string; amount_pence: number | null;
     paid_at: string | null; key: string }>(db, "kwn_due_cooling_off",
-    { at, within_days: w.coolingOffWithinDays });
+    { at, within_days: COOLING_OFF_WITHIN_DAYS });
   due.push(...readable(report, now, "cooling_off", renewed, (r) => {
     const p = plan(r.plan);
     // Past every deadline (a correction more than 12 months late): nothing left to cancel, so no notice.
@@ -372,7 +374,8 @@ async function send(db: SupabaseClient, sender: EmailSender | null, due: Due[], 
   // An early reminder also expires as soon as the final window opens.
   function skipExpiredReminder(d: Due) {
     if (!d.kind.startsWith("renewal_") || !d.lastSafeDay) return false;
-    if (d.lastSafeDay >= today && (dryRun || d.lastSafeDay >= ukDate(new Date()))) return false;
+    const last = d.lastUsefulDay ?? d.lastSafeDay;
+    if (last >= today && (dryRun || last >= ukDate(new Date()))) return false;
     report.skipped.expired += 1;
     report.exceptions.push({ kind: d.kind, key: d.key, lastSafeDay: d.lastSafeDay, reason: "expired" });
     return true;

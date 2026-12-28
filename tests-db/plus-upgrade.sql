@@ -141,16 +141,16 @@ begin
         and start_wording = wording and start_requested_at = changed + interval '250 milliseconds')
       or not exists(select 1 from kwn_purchase_copy(adult, family) where plan = 'family-year')
       or exists(select 1 from kwn_due_cooling_off(stops, 7) where subscription_id = s.id)
-      or not exists(select 1 from kwn_due_renewals(ends - interval '2 days', 30, 7)
+      or not exists(select 1 from kwn_due_renewals(ends - interval '4 days')
         where subscription_id = s.id and plan = 'plus-year' and anchor_at = ends) then
       raise exception 'wrong notice or receipt';
     end if;
 
     if not exists(select 1 from kwn_due_confirmations(changed) c
       join kwn_payment_dates p on p.invoice_id = c.invoice_id
-      join kwn_due_renewals(ends - interval '2 days', 30, 7) r on r.subscription_id = c.subscription_id
+      join kwn_due_renewals(ends - interval '4 days') r on r.subscription_id = c.subscription_id
       where c.invoice_id = plus and c.contract_made = starts and c.contract_made = p.contract_made
-        and c.contract_made = r.contract_made and p.renewal and p.renewed_at = changed and c.paid_at = changed) then
+        and c.contract_made = r.contract_made and p.renewal and p.renewed_at is null and r.previous_renewed_at is null and r.price_pence is null and c.paid_at = changed) then
       raise exception 'Plus confirmation must share the Family cohort and use the upgrade payment for its own window';
     end if;
     if not exists(select 1 from kwn_due_confirmations(changed) c where c.invoice_id = plus

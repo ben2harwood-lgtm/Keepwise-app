@@ -18,8 +18,11 @@ export interface MemberPayment {
   contractMade?: string;
   renewedAt?: string | null;
   plan?: Plan;
+  /** The Family Plus upgrade's own payment. */
+  upgrade?: boolean;
   dispatchedAt?: string | null;
   infoDutyMet?: boolean | null;
+  infoCorrectedAt?: string | null;
   /** Actual delivery or saved copy, independent of dispatch. */
   cancelInfoAt: string | null;
 }
@@ -63,14 +66,14 @@ export async function memberSubscription(db: SupabaseClient, adult: Pick<AccessU
   const sub = await subscriptionDetails(db, adult, subscriptionId);
   if (!sub) return null;
   const pays = await db.from("kwn_payment_dates")
-    .select("subscription_id,invoice_id,payment_id,amount_pence,renewal,paid_at,period_end,refunded,cancel_info_at,payment_plan,contract_made,renewed_at,dispatched_at,info_duty_met").eq("subscription_id", sub.id);
+    .select("subscription_id,invoice_id,payment_id,amount_pence,renewal,paid_at,period_end,refunded,cancel_info_at,payment_plan,contract_made,renewed_at,dispatched_at,info_duty_met,info_corrected_at").eq("subscription_id", sub.id);
   if (pays.error || !Array.isArray(pays.data)) throw new Error("membership_unavailable");
   return {
     ...sub,
     payments: pays.data.filter((p) => p.subscription_id === sub.id).map((p) => ({
       invoice: p.invoice_id, paymentId: p.payment_id, amountPence: p.amount_pence, renewal: p.renewal === true,
-      contractMade: p.contract_made, plan: p.payment_plan ?? sub.plan, renewedAt: p.renewed_at,
-      dispatchedAt: p.dispatched_at, infoDutyMet: p.info_duty_met,
+      contractMade: p.contract_made, plan: p.payment_plan ?? sub.plan, upgrade: p.invoice_id === sub.upgradeInvoice, renewedAt: p.renewed_at,
+      dispatchedAt: p.dispatched_at, infoDutyMet: p.info_duty_met, infoCorrectedAt: p.info_corrected_at ?? null,
       paidAt: p.paid_at, periodEnd: p.period_end, refunded: p.refunded === true, cancelInfoAt: p.cancel_info_at ?? null,
     })).sort((a, b) => Date.parse(b.paidAt) - Date.parse(a.paidAt)),
   };
@@ -89,8 +92,9 @@ export { endDateWords as ukDay } from "../membership";
 
 export function paymentPeriod(payment: MemberPayment) {
   return { paidAt: new Date(payment.paidAt), renewal: payment.renewal, refunded: payment.refunded,
-    contractMade: payment.contractMade ? new Date(payment.contractMade) : undefined, plan: payment.plan,
+    contractMade: payment.contractMade ? new Date(payment.contractMade) : undefined, plan: payment.plan, upgrade: payment.upgrade,
     renewedAt: payment.renewedAt ? new Date(payment.renewedAt) : undefined, infoDutyMet: payment.infoDutyMet,
+    correctedAt: payment.infoCorrectedAt == null ? payment.infoCorrectedAt : new Date(payment.infoCorrectedAt),
     dispatchedAt: payment.dispatchedAt == null ? payment.dispatchedAt : new Date(payment.dispatchedAt),
     cancelInfoAt: payment.cancelInfoAt ? new Date(payment.cancelInfoAt) : null };
 }

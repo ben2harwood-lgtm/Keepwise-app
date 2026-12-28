@@ -1,4 +1,3 @@
-import { MONTHLY_REMINDERS, YEARLY_REMINDERS } from "./notices/schedule";
 import { gbpPence, isOfferedPlan, plans } from "./pricing";
 
 /**
@@ -26,6 +25,7 @@ export function planPrices() {
   const family = `${plans["family-year"].name} costs ${price} a year or ${gbpPence(monthly)} a month.`;
   return isOfferedPlan("plus-year") ? `${family} ${plans["plus-year"].name} costs ${gbpPence(plans["plus-year"].pence)} a year.` : family;
 }
+export const renewsAtSamePrice = "Your plan renews automatically at the same price unless you cancel.";
 export const MONTHLY_BILLING = "Monthly Family renews on the original billing day in UTC. If a month is shorter, we use its last day and return to the original day when possible. We show dates in UK time, so the date can shift when UK clocks change.";
 export const membershipStart = "Your membership starts on the day you pay. Your first year lasts 365 days or, if you pay monthly, your first month lasts one calendar month.";
 
@@ -59,9 +59,6 @@ export const offer = {
     ] as const;
   },
   alsoIncluded: "Updates to your plan are included while you are a member.",
-  get priceLine() {
-    return `${planPrices()} Your plan renews automatically at the same price unless you cancel. ${YEARLY_REMINDERS} If you pay monthly, ${MONTHLY_REMINDERS.replace("We", "we")} Cancel any time from your account.`;
-  },
   refund: "14-day refund if it isn't for you.",
   data:
     "The first-phone questions ask for an age band, devices and apps only. No child names, no school, no screenshots. Your answers and your plan stay on your own device.",

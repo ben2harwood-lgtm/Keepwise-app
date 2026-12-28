@@ -10,6 +10,7 @@ import { FullOffer, Moments, WhyNow } from "../../components/marketing/Sections"
 import { servedPath, showMembershipToday } from "../../components/marketing/served";
 import { showStatus } from "../../components/marketing/product";
 import { brand } from "../../lib/brand";
+import { priceLine } from "../../lib/notices/schedule";
 import { offer } from "../../lib/offer";
 import { salesShown } from "../../lib/release";
 
@@ -66,7 +67,7 @@ export default function WhatYouGetPage() {
               </ol>
               {sales && <p className="kw-home-fine">{offer.alsoIncluded}</p>}
               {sales && <div data-kw-buy>
-                <p className="kw-home-price__line">{offer.priceLine}</p>
+                <p className="kw-home-price__line">{priceLine()}</p>
                 <p className="kw-home-fine">{offer.refund}</p>
               </div>}
               <BuyBox sales={sales}><PurchaseNotes surface="/what-you-get" /></BuyBox>

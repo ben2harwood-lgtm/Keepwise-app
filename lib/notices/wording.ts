@@ -1,19 +1,19 @@
 import { claimSignedOff } from "../trust/claims";
 
 /** The separate email about paying a declined renewal. Not sent until Ben has approved these lines. */
-export const PAYMENT_FAILED_CLAIMS = ["CLM-400-136", "CLM-400-137", "CLM-400-139", "CLM-400-140", "CLM-400-141", "CLM-400-142", "CLM-400-059"];
+export const PAYMENT_FAILED_CLAIMS = ["CLM-400-136", "CLM-400-137", "CLM-400-139", "CLM-400-142", "CLM-400-059", "CLM-400-222", "CLM-400-230"];
 
-/** What happened to Family after a Plus refund that isn't confirmed yet. */
-export const UPGRADE_REFUND_CLAIMS = ["CLM-400-131", "CLM-400-143", "CLM-400-144"];
+/** Reminders, cancellation periods and end dates as corrected on 28 December 2026: CLM-400-215 to 233. 230 is only in the email about a declined payment. */
+const RENEWAL_WORDS = Array.from({ length: 19 }, (_, i) => `CLM-400-${215 + i}`).filter(id => id !== "CLM-400-230");
 
 /** Required membership emails: the confirmation, reminders, the renewal's 14 days (s266) and the end notice (s261(3)(a)). */
-export const REQUIRED_EMAIL_CLAIMS = ["CLM-160", ...["030", "031", "032", "033", "034", "035", "047", "048", "049", "050", "055", "063", "064",
-  "130", "132", "133", "134", "135"].map(n => `CLM-400-${n}`), ...UPGRADE_REFUND_CLAIMS];
+export const REQUIRED_EMAIL_CLAIMS = ["CLM-160", ...["030", "047", "048", "063", "064",
+  "130", "131", "132", "133", "135", "143"].map(n => `CLM-400-${n}`), ...RENEWAL_WORDS];
 /** What the account and the library say about refunds and payments we can't check. */
 const ACCOUNT = ["100", "101", "102", "103"].map(n => `CLM-400-${n}`);
 /**
- * Until Ben approves every line above, the earlier words are sent, never nothing, and no real money is taken
- * (lib/billing/available.ts). tests/notices/required-wording.test.ts finds any line missing here.
+ * Until Ben approves every line above no real money is taken (lib/billing/available.ts), so nobody real gets one of these
+ * emails with a line he hasn't read. An email is never sent with some of its lines left out. tests/notices/required-wording.test.ts finds any line missing here.
  */
 export const requiredEmailWordingReady = () => [...REQUIRED_EMAIL_CLAIMS, ...ACCOUNT].every(claimSignedOff);
 
