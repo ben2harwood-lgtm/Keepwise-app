@@ -416,6 +416,9 @@ enum StoreRules {
     /// A7 (roll-46 J01-5): the one exception. With KWAppleIAP on, the iPhone app may POST to exactly the two Apple
     /// routes on a KeepWise host, written plainly (no encoding, no query, no trailing slash). Every other method, path
     /// and spelling under /api/billing stays blocked. Mirrors lib/apple-iap/paths.ts and middleware.ts.
+    /// This sees navigations only. The purchase screen's fetch() POSTs never reach decidePolicyFor, so this exception
+    /// changes almost nothing in practice: it only keeps a navigated POST to those two routes from being stopped. What
+    /// actually lets the POSTs through is the server's middleware (isAppleAppRequest).
     static let appleAppPosts: Set<String> = ["/api/billing/apple/start", "/api/billing/apple/transaction"]
 
     static func isBlocked(_ url: URL?, method: String?) -> Bool {
