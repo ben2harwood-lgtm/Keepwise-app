@@ -237,18 +237,21 @@ struct SignInWatch {
     /// The website's own rule (lib/auth/renewal.ts, signInHere). Each sign-in has its own cookies,
     /// kw_adult_{session,renew,kept}-<36 hex id>. The one in use is the newest id with a session or renewal cookie
     /// that kw_adult_current names (its first 20 characters) and that hasn't signed out since. None: signed out
-    /// (kw_adult_current alone never means signed in). Only while no named cookie is here at all, the older fixed
-    /// names count instead. Mirrors SignInWatch.choose in SignInWatch.java.
+    /// (kw_adult_current alone never means signed in). Only while no named cookie and no kw_adult_current is here
+    /// (today's preview site), the older fixed names count instead: the joined site never clears them, so after its
+    /// sign-out a leftover one must not hide it. A repeated name: the last one counts, as on the site. Values are used
+    /// as they are, never URL-decoded, which is right for hex ids, marks, JWTs and renewal tokens.
+    /// Mirrors SignInWatch.choose in SignInWatch.java.
     static func choose(_ cookies: [(name: String, value: String)]) -> (session: String?, renew: String?) {
         var found: [String: [String: String]] = [:]
         for cookie in cookies where !cookie.value.isEmpty {
             guard let (part, id) = named(cookie.name) else { continue }
             found[id, default: [:]][part] = cookie.value
         }
-        if found.isEmpty {
-            return (cookies.first { $0.name == session }?.value, cookies.first { $0.name == renew }?.value)
+        let inUse = cookies.last { $0.name == current }?.value
+        if found.isEmpty && inUse == nil {
+            return (cookies.last { $0.name == session }?.value, cookies.last { $0.name == renew }?.value)
         }
-        let inUse = cookies.first { $0.name == current }?.value
         for id in found.keys.sorted(by: >) {
             let signIn = found[id] ?? [:]
             guard signIn["session"] != nil || signIn["renew"] != nil, inUse == currentMark(id),
@@ -264,10 +267,15 @@ struct SignInWatch {
             let prefix = "kw_adult_\(part)-"
             guard name.hasPrefix(prefix) else { continue }
             let id = String(name.dropFirst(prefix.count))
-            guard id.count == 36, id.allSatisfy({ ("0"..."9").contains($0) || ("a"..."f").contains($0) }) else { return nil }
+            guard id.utf8.count == 36, isLowerHex(id) else { return nil }
             return (part, id)
         }
         return nil
+    }
+
+    /// Only 0-9 and a-f, byte by byte.
+    private static func isLowerHex(_ text: String) -> Bool {
+        text.utf8.allSatisfy { (0x30...0x39).contains($0) || (0x61...0x66).contains($0) }
     }
 
     /// What kw_adult_current holds for a sign-in: its id without whose it is.
@@ -276,10 +284,10 @@ struct SignInWatch {
     /// A renewal cookie here without the mark it came with (32 hex, then "."): this browser signed out since.
     static func signedOutSince(renew: String?, kept: String?) -> Bool {
         guard let renew else { return false }
-        let mark = String(renew.prefix(32))
-        let readable = renew.count > 32 && renew[renew.index(renew.startIndex, offsetBy: 32)] == "." &&
-            mark.allSatisfy { ("0"..."9").contains($0) || ("a"..."f").contains($0) }
-        return !readable || mark != (kept ?? "")
+        let bytes = Array(renew.utf8)
+        guard bytes.count > 32, bytes[32] == UInt8(ascii: "."),
+              let mark = String(bytes: bytes[0..<32], encoding: .utf8), isLowerHex(mark) else { return true }
+        return mark != (kept ?? "")
     }
 }
 

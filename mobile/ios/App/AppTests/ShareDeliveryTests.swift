@@ -659,8 +659,40 @@ final class HouseholdLockTests: XCTestCase {
                      "not named by kw_adult_current")
         XCTAssertEqual(picked([cookie(SignInWatch.session, a), cookie("kw_adult_session-\(older)", token("adult-b", 2)), current(older)]).session,
                        token("adult-b", 2))
-        // kw_adult_current alone isn't a named sign-in cookie: the old names still count beside it.
-        XCTAssertEqual(picked([cookie(SignInWatch.session, a), current(older)]).session, a)
+        // The joined site never clears the old names: once kw_adult_current is here they never count.
+        XCTAssertNil(picked([cookie(SignInWatch.session, a), current(older)]).session)
+        XCTAssertNil(picked([cookie(SignInWatch.renew, "r"), current(older)]).renew)
+    }
+
+    func testALeftoverOldRenewalCookieNeverHidesASignOut() {
+        var watch = SignInWatch()
+        func look(_ cookies: [HTTPCookie]) -> Bool {
+            let (session, renew) = picked(cookies)
+            return watch.changed(session: session, renew: renew)
+        }
+        let leftover = cookie(SignInWatch.renew, "old-renewal")
+        XCTAssertFalse(look([current(older)]))
+        XCTAssertTrue(look(signIn(older, session: token("adult-a", 1), renewToken: "r1", kept: kept) + [current(older), leftover]), "signed in by name")
+        XCTAssertTrue(look([leftover, current(older)]), "signed out: only the old renewal and kw_adult_current are left")
+    }
+
+    func testRepeatedNamesEmptyValuesAndANewerSignInThatSignedOut() {
+        let a = token("adult-a", 1), b = token("adult-b", 2)
+        // A repeated name: the last one counts, as on the site.
+        XCTAssertEqual(picked(signIn(older, session: a, kept: nil) + [cookie(SignInWatch.current, "x"), current(older)]).session, a)
+        XCTAssertNil(picked(signIn(older, session: a, kept: nil) + [current(older), cookie(SignInWatch.current, "x")]).session)
+        XCTAssertEqual(picked([cookie("kw_adult_session-\(older)", a), cookie("kw_adult_session-\(older)", b), current(older)]).session, b)
+        // An empty value is no cookie.
+        let mark = String(older.prefix(20))
+        XCTAssertNil(SignInWatch.choose([("kw_adult_session-\(older)", ""), (SignInWatch.current, mark)]).session)
+        XCTAssertEqual(SignInWatch.choose([("kw_adult_session-\(older)", ""), ("kw_adult_renew-\(older)", "\(kept).r1"),
+                                           ("kw_adult_kept-\(older)", kept), (SignInWatch.current, mark)]).renew, "\(kept).r1")
+        // The newer id signed out since, though kw_adult_current names it: no sign-in, not the older one.
+        let crossed = signIn(older, session: a, kept: nil) + signIn(newer, session: b, renewToken: "r2", kept: nil) + [current(newer)]
+        XCTAssertNil(picked(crossed).session)
+        // An id of 36 characters that aren't all single bytes is not an id.
+        XCTAssertNil(SignInWatch.named("kw_adult_session-" + String(repeating: "é", count: 36)))
+        XCTAssertNil(SignInWatch.named("kw_adult_session-" + String(older.dropLast()) + "e\u{301}"))
     }
 
     private final class Page {
