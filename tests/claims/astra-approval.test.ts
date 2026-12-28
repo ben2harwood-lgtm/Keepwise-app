@@ -5,8 +5,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeEach, describe, expect, it } from "vitest";
 import { canApprove } from "../../lib/trust/approver.mjs";
-import { astraJob, benReads, blockCode, changedHistory, claimBlock, hasName, strayMarks } from "../../scripts/astra-approval.mjs";
-import { fingerprint } from "../../scripts/approved-wording.mjs";
+import { astraJob, benParts, benReads, blockCode, changedHistory, claimBlock, hasName, strayMarks } from "../../scripts/astra-approval.mjs";
+import { approval, fingerprint } from "../../scripts/approved-wording.mjs";
 import { checkRegister } from "../../scripts/claims-check.mjs";
 
 const wording = "Open Settings, then choose Family.";
@@ -489,6 +489,57 @@ describe("who reads a line", () => {
   });
 });
 
+describe("a lesson that Ben reads in part", () => {
+  const tell = "If someone frightens you, tell an adult you trust now.";
+  const story = "Kai saw two pupils laugh about bullying.";
+  const lesson = { wording: "Open the game together.", lines: [`Pick a name for your robot. ${tell}`, `${story} Then the bell rang.`], surfaces: ["/help/robots"] };
+  const benRead = { on: "2026-12-24", lines: [tell] };
+  /** Two readers' marks, each with the sentences that they say only mention the subject. */
+  const marked = (change: object, mentions: (string[] | undefined)[] = [[story], [story]], mark = "ordinary") => {
+    const one = claim(change);
+    put("guide.mdx", one.wording);
+    record("one", { claims: [one] });
+    mentions.forEach((own, i) => put(`docs/astra/readers/${one.id}-${i}.json`, JSON.stringify({ by: `Claude reviewer ${"DE"[i]}`, at: "2026-12-23T08:00:00Z",
+      marks: { [one.id]: [blockCode(one), mark, ...(own ? [own] : [])] } })));
+    return see(one);
+  };
+
+  it("finds the sentences, and two that are stopped only together", () => {
+    expect(benParts(claim(lesson))).toEqual([tell, story]);
+    expect(benParts(claim({ wording: "Ask who they meet. Up the road is a shop. It sells tea." }))).toEqual(["Ask who they meet.", "Up the road is a shop."]);
+  });
+
+  it("passes once Ben has read the advice and both readers say the rest only mentions it", () => {
+    expect(marked({ ...lesson, benRead })).toBe("");
+    expect(marked({ ...lesson, benRead: { ...benRead, lines: [tell, story] } }, [undefined, undefined])).toBe("");
+  });
+
+  it("stops while any sentence is open", () => {
+    expect(marked(lesson)).toContain(tell);
+    expect(marked({ ...lesson, benRead }, [[story], undefined])).toContain(story);
+    expect(marked({ ...lesson, benRead }, [undefined, undefined])).toContain(story);
+    expect(marked({ ...lesson, benRead: { ...benRead, lines: [story] } }, [undefined, undefined])).toContain(tell);
+  });
+
+  it("never lets a reader clear a number, or a claim that a reader sent to Ben", () => {
+    const ring = "Call 999 now.";
+    expect(marked({ ...lesson, lines: [ring] }, [[ring], [ring]], "ordinary number")).toContain("Ben must read");
+    put("docs/astra/readers/more.json", JSON.stringify({ by: "Claude reviewer F", at: "2026-12-23T08:00:00Z", marks: { "CLM-1234": [blockCode(claim({ ...lesson, benRead })), "Ben"] } }));
+    expect(marked({ ...lesson, benRead })).toContain("Claude reviewer F marked it for Ben");
+  });
+
+  it("is only for words: a page, an id or a mark in the register is still Ben's whole", () => {
+    for (const change of [{ surfaces: ["/privacy"] }, { surfaces: ["/guides/cyberbullying"] }, { reader: "Ben" }]) expect(marked({ ...lesson, benRead, ...change })).toContain("Ben must read this one");
+  });
+
+  it("takes only whole sentences of this claim, a real day and nothing else", () => {
+    for (const wrong of [{ lines: ["tell an adult you trust now."] }, { lines: [] }, { lines: [tell, tell] }, { on: "2026-12-25" }, { on: "2026-12-20" }, { by: "Claude reviewer D" }]) expect(marked({ ...lesson, benRead: { ...benRead, ...wrong } })).toContain('"benRead"');
+    expect(marked({ ...lesson, benRead, approvedBy: "Ben" })).toContain('"benRead" is only for');
+  });
+
+  it("is part of the recorded approval", () => expect(approval(claim({ ...lesson, benRead }))).not.toBe(approval(claim(lesson))));
+});
+
 describe("which pages go to Ben", () => {
   it("sends running away, missing people and every guide not listed as ordinary to Ben", () => {
     for (const change of [{ wording: "If you’ve run away, call Missing People on 116 000." }, { wording: "Ring 116 000 at any time." }, { wording: "They may be thinking of running away." },
@@ -497,6 +548,11 @@ describe("which pages go to Ben", () => {
     }
     for (const change of [{}, { surfaces: ["/guides"] }, { surfaces: ["/library/platforms/steam"] }, { surfaces: ["/apps/steam"] }, { sources: ["app/guides/page.tsx"] }]) expect(benReads({ ...base, ...change })).toBeNull();
     expect(benReads({ ...base, wording: "Call 101 today." })).toBe("it is emergency wording");
+  });
+
+  it("doesn't take a lesson's address for a guide, because its words and its two jobs decide", () => {
+    for (const place of ["/library/academy/adults/[activity]", "/library/courses/[slug]"]) expect(benReads(claim({ surfaces: [place] }))).toBeNull();
+    for (const place of ["/library/[...slug]", "/library/*", "/library/playbooks/[slug]", "/library/academy-or-guides/[slug]"]) expect(benReads(claim({ surfaces: [place] }))).not.toBeNull();
   });
 
   it("lists only pages that exist, and none about harm, as ordinary", () => {

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Ties each approval to the exact words that Ben or Astra approved. content/claims/approved-wording.json holds a fingerprint of
- * every approved claim: its words, pages and scope, who approved it and when, and whether Ben must read it. If any of
+ * every approved claim: its words, pages and scope, who approved it and when, whether Ben must read it, and the sentences Ben read. If any of
  * them changes and the approval stays, or two branches merge one's new wording with the other's approval, the
  * fingerprint no longer fits and claims-check.mjs fails.
  *
@@ -47,7 +47,7 @@ export const fingerprint = ({ wording, lines = [], fixedParts = [], scenes = [],
 
 /** One whole approval, so that no part of it can come from another (Astra roll-64 J01-4). */
 export const approval = (claim) => createHash("sha256").update(JSON.stringify([fingerprint(claim), claim.approvedBy ?? null, claim.approvedOn ?? null, claim.reader ?? null,
-  claim.surfaces ?? null, claim.scope ?? null])).digest("hex").slice(0, 32);
+  claim.surfaces ?? null, claim.scope ?? null, ...(claim.benRead === undefined ? [] : [claim.benRead])])).digest("hex").slice(0, 32);
 
 export function approvedWordingProblems({ claims }, recorded) {
   return claims.filter((claim) => claim.status === "approved" && recorded[claim.id] !== approval(claim)).map(({ id }) =>

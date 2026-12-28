@@ -68,6 +68,13 @@
  * same reader later marks the exact words now in the register ordinary. BEN_READS is a net under them. It can only add to Ben's lines, never clear one, and "reader": "Ben" in
  * the register does the same.
  *
+ * WHEN BEN READS PART OF A CLAIM. A lesson can be one claim of a thousand words with three safety sentences in it. Ben may read
+ * those alone. The claim then says approvedBy "Astra", with "benRead": { "on": "2027-01-06", "lines": ["The exact sentence."] }.
+ * Every sentence that BEN_READS stops must be in "lines", or both named readers must have said that it only mentions the subject and
+ * tells nobody what to do: "CLM-1234": ["<blockCode>", "ordinary", ["The exact sentence."]]. When two sentences are stopped only
+ * together, both need it. What is left must then pass BEN_READS as one text. This is only for a claim that is stopped by its words.
+ * One stopped by its page, its id, or "reader" is Ben's whole, and so is one that a reader marked "Ben". `node scripts/astra-approval.mjs --parts CLM-1234` prints the sentences.
+ *
  * Ben's approvals from before this rule are in docs/astra-before.json, with a fingerprint of their words, their pages and
  * their scope. A new page or scope is a new use, and needs Astra's pass.
  * Nothing in docs/astra/ may be edited or removed once merged: node scripts/astra-approval.mjs --base HEAD^1
@@ -236,9 +243,9 @@ export const hasName = (by) => typeof by === "string" && /^Claude reviewer [A-Z]
 const WRITER = /^Claude (?:writer|reviewer) [A-Z]\d{0,2}$/;
 
 let ordinary;
-/** Whether a page is a guide, playbook or platform page that isn't listed as ordinary. A pattern such as /guides/[slug] or /guides/*, or a description such as "Every guide", covers them all. */
+/** Whether a page is a guide, playbook or platform page that isn't listed as ordinary. A pattern such as /guides/[slug] or /guides/*, or a description such as "Every guide", covers them all. A pattern for lessons covers no guide. */
 function unlisted(place) {
-  if (/^(?:https?:\/\/[^/]+)?\/(?:guides|library|playbooks|platforms|apps)\/.*[^\w/#?&=.-]/i.test(place)) return true;
+  if (/^(?:https?:\/\/[^/]+)?\/(?:guides|library(?!\/(?:academy|courses)\/)|playbooks|platforms|apps)\/.*[^\w/#?&=.-]/i.test(place)) return true;
   const [, kind, name] = /(?:^\/?|^(?:https?:\/\/)?[\w.-]+\.\w+\/|\/library\/|^content\/(?=.*\.mdx))(guides|playbooks|platforms|apps)\/([\w-]+)/i.exec(place) ?? [];
   ordinary ??= new Set(JSON.parse(readFileSync(join(HERE, "../docs/astra-ordinary-pages.json"), "utf8")).pages);
   return Boolean(kind) && !ordinary.has(`${kind === "apps" ? "platforms" : kind}/${name}`);
@@ -246,10 +253,9 @@ function unlisted(place) {
 
 const says = (claim) => claimText(claim).map((one) => (typeof one === "string" ? one : JSON.stringify(one) ?? ""));
 /** Why Ben must read this claim, or null when only the two readers can say. */
-export function benReads(claim) {
+export function benReads(claim, own = says(claim)) {
   if (!claim.surfaces?.length) return "it doesn't say where it appears";
   if (claim.reader !== undefined) return "it is marked for Ben to read";
-  const own = says(claim);
   // Sentences can stand one after the other on a page, so the rules read all of a claim's words as one text too.
   const words = [...own, own.map(plainly).join(" "), own.join(" ").replace(/<[^>]*>/g, "")];
   // As written, as people read it, and once more as letters and digits alone, so that no mark can part a phrase.
@@ -265,6 +271,17 @@ export function benReads(claim) {
     || (one.places && places.some((place) => one.places.test(place))));
   return rule ? `it is ${rule.why}` : null;
 }
+/** Every string inside a scene or a piece of copy, without its field names. */
+const strings = (value) => (typeof value === "string" ? [value] : value && typeof value === "object" ? Object.values(value).flatMap(strings) : []);
+/** The sentences of a claim, in order, exactly as they are written. */
+export const sentences = (claim) => claimText(claim).flatMap(strings).flatMap((one) => one.split(/\n+|(?<=[.!?]["'*_)\u2019\u201d]*)\s+/)).map((one) => one.trim()).filter(Boolean);
+/** The sentences that need Ben, or null when Ben must read the claim whole, because it isn't its words that stop it. */
+export function benParts(claim) {
+  if (benReads(claim, [])) return null;
+  const all = sentences(claim);
+  const alone = all.map((one) => Boolean(benReads(claim, [one])));
+  return all.filter((one, i) => alone[i] || [i - 1, i].some((at) => at >= 0 && at + 1 < all.length && !alone[at] && !alone[at + 1] && benReads(claim, [`${all[at]} ${all[at + 1]}`])));
+}
 /** Three digits or more, with no letter between them, may be a number to ring. No guess is made: each reader says. */
 const holdsNumber = (claim) => says(claim).some((one) => /[?&](?:phone|tel|number)=|\b(?:wa|t|m)\.me\//i.test(one)) || /\d(?:[^\p{L}\d]*\d){2}/u.test(`${says(claim).map(plainly).join(" ")}\n${says(claim).join(" ")}`);
 
@@ -274,6 +291,28 @@ function readerProblem(claim, marks, writers) {
   const enough = new Set(mine.filter(({ mark }) => mark === "ordinary number" || !holdsNumber(claim)).map(({ by }) => by));
   if (enough.size >= 2) return null;
   return `two named readers, neither the writer of the job, must each mark these exact words ${holdsNumber(claim) ? '"ordinary number", because they hold three digits or more' : '"ordinary"'}, and ${enough.size ? "one has" : "neither has"}`;
+}
+
+const NUMBERS = /\d(?:[^\p{L}\d]*\d){2}|<Tel\b|(?:tel|sms):|nine nine nine|(?:5|five) twice|\b55\b/iu;
+/** What is wrong with a claim that Ben read in part, as problems. */
+function partProblems(claim, marks, writers, today) {
+  const { on, lines, ...more } = claim.benRead ?? {};
+  const problems = [];
+  if (claim.benRead !== undefined) {
+    if (Object.keys(more).length || !Array.isArray(lines) || !lines.length || new Set(lines).size !== lines.length || !lines.every((one) => sentences(claim).includes(one))) problems.push('"benRead" must hold only "on" and "lines", and each line must be one whole sentence of this claim, once');
+    if (!realDay(on) || on > today || on < RULE_DAY || on > claim.approvedOn) problems.push(`"benRead" needs the real day Ben read them, from ${RULE_DAY} to the day of the approval`);
+    if (problems.length) return problems;
+  }
+  const parts = benParts(claim);
+  if (!parts) return [`Ben must read this one: ${benReads(claim)}`];
+  const mine = (marks.get(claim.id) ?? []).filter((one) => one.block === blockCode(claim) && !writers.has(who(one.by)));
+  // Nobody but Ben can clear a sentence with a number to ring or message in it.
+  const mentioned = (one) => !NUMBERS.test(plainly(one)) && !NUMBERS.test(one) && new Set(mine.filter(({ mentions }) => mentions.includes(one)).map(({ by }) => by)).size >= 2;
+  const settled = (one) => (lines ?? []).includes(one) || mentioned(one);
+  const open = parts.filter((one) => !settled(one));
+  if (open.length) return [`Ben must read this one: ${benReads(claim)}. Or Ben reads these sentences, or two named readers say that they only mention the subject: ${JSON.stringify(open)}`];
+  const left = sentences(claim).filter((one) => !settled(one));
+  return left.length && benReads(claim, left) ? [`Ben must read this one: what is left when those sentences are taken out still can't go by: ${benReads(claim, left)}`] : [];
 }
 
 /* The same words in another claim. */
@@ -456,9 +495,10 @@ function saved(root, files) {
   // Every exact claim that was ever sent, by its code. A mark tied to another claim's code was copied to the wrong place.
   const sentAs = new Map(all.flatMap((one) => one.items).map(({ id, block }) => [sha256(block).slice(0, 16), id]));
   for (const { by, at, path, marks: own } of decided("readers", READER)) for (const [id, mark] of Object.entries(own ?? {})) {
-    if (mark.length !== 2 || !/^[\da-f]{16}$/.test(mark[0]) || !["ordinary", "ordinary number", "Ben"].includes(mark[1])) problems.push(`${path} has a mark for ${id} that can't be read`);
+    const [, , mentions = []] = mark;
+    if (![2, 3].includes(mark.length) || !Array.isArray(mentions) || !mentions.every((one) => typeof one === "string") || (mark.length === 3 && (mark[1] === "Ben" || !mentions.length)) || !/^[\da-f]{16}$/.test(mark[0]) || !["ordinary", "ordinary number", "Ben"].includes(mark[1])) problems.push(`${path} has a mark for ${id} that can't be read`);
     if (sentAs.has(mark[0]) && sentAs.get(mark[0]) !== id) problems.push(`${path} marks ${id} with the code of ${sentAs.get(mark[0])}`);
-    marks.set(id, [...(marks.get(id) ?? []), { by, at: moment(at), block: mark[0], mark: mark[1] }]);
+    marks.set(id, [...(marks.get(id) ?? []), { by, at: moment(at), block: mark[0], mark: mark[1], mentions }]);
   }
   const clear = new Set(decided("shared", SHARED).flatMap((one) => one.clear ?? []).map((one) => `${one.claim} ${one.block} ${one.failed}`));
   const items = all.flatMap((one) => one.items);
@@ -480,9 +520,14 @@ export function astraProblems(claim, { root, today, files = new Map(), before = 
   const texts = JSON.stringify(claimText(claim));
   const writers = new Set(items.filter(({ words }) => JSON.stringify(words) === texts).map(({ writer }) => writer));
   const why = benReads(claim) ?? (sentToBen ? `${sentToBen.by} marked it for Ben` : null);
+  if (claim.benRead !== undefined && !byAstra) problems.push('"benRead" is only for a claim that Astra approves and Ben read in part');
   if (byAstra) {
-    const reader = why ? `Ben must read this one: ${why}` : readerProblem(claim, marks, writers);
-    if (reader) problems.push(reader);
+    if (sentToBen) problems.push(`Ben must read this one: ${sentToBen.by} marked it for Ben`);
+    else {
+      if (why || claim.benRead !== undefined) problems.push(...partProblems(claim, marks, writers, today));
+      const reader = readerProblem(claim, marks, writers);
+      if (reader) problems.push(reader);
+    }
     if (!realDay(claim.approvedOn) || claim.approvedOn > today || claim.approvedOn < RULE_DAY) problems.push(`approvedOn must be a real day from ${RULE_DAY} to today`);
   }
   const then = !byAstra && claim.approvedOn < ASTRA_FIRST && Object.hasOwn(before, claim.id) ? before[claim.id] : null;
@@ -534,7 +579,14 @@ export function strayMarks(root, base) {
     .filter(([id, mark]) => !claims.has(id) || mark?.[0] !== blockCode(claims.get(id))).map(([id]) => `${path}: ${id}`));
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1] && process.argv[2] === "--parts") {
+  const { claims } = JSON.parse(readFileSync(join(HERE, "../content/claims/register.json"), "utf8"));
+  for (const id of process.argv.slice(3)) {
+    const claim = claims.find((one) => one.id === id);
+    if (!claim) throw new Error(`${id} is not in the register`);
+    console.log(JSON.stringify({ id, block: blockCode(claim), whole: benParts(claim) === null, sentences: benParts(claim) ?? [] }, null, 2));
+  }
+} else if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const base = process.argv[process.argv.indexOf("--base") + 1];
   if (!process.argv.includes("--base") || !base) throw new Error("Name the commit to compare with: --base HEAD^1");
   const changed = changedHistory(join(dirname(fileURLToPath(import.meta.url)), ".."), base);
