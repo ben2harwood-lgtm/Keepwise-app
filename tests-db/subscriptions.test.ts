@@ -62,10 +62,11 @@ insert into kws_start_requests(intent_id, requested_at, wording)
     and not exists (select 1 from kws_start_requests r where r.intent_id = s.intent_id and r.requested_at <= p.paid_at)`;
 const ago = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString();
 async function window(user: string) {
-  const windows = await rows<{ access_starts: Date; access_ends: Date; via_gift: boolean; subscription_ends: Date }>(
+  const windows = await rows<{ access_starts: Date; access_ends: Date; via_gift: boolean; via_apple: boolean; subscription_ends: Date }>(
     "select * from kws_access_window($1)", [user]);
   // These adults own their subscriptions. Check the gift metadata as well as the exact paid period.
-  return windows.map(({ via_gift, subscription_ends, ...period }) => {
+  return windows.map(({ via_gift, via_apple, subscription_ends, ...period }) => {
+    expect(via_apple).toBe(false);
     expect(via_gift).toBe(false);
     expect(subscription_ends).toEqual(period.access_ends);
     return period;
