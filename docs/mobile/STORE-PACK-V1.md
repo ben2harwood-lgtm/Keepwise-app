@@ -291,6 +291,10 @@ Privacy Report is saved). Before attestation, engineering on the Mac also:
   timestamps) and tracking domains;
 - records every network connection the app and its web view make (proxy log on a test phone), so the "no tracking"
   and "no analytics" answers rest on evidence.
+  Simulator evidence, 28 Dec (network-evidence-28-dec.md in the project files): every walk reached only our own site and
+  the bundled pages, https only, no third party and no SDK calls. The one other connection is iOS's own Safe Browsing
+  check, which Apple runs for WKWebView (isFraudulentWebsiteWarningEnabled); it is not data KeepWise collects. Still
+  to do on real phones: Android, request bodies, and the live suppliers (Supabase, Stripe, the email sender, Cloudflare).
 The collected-types list in the manifests (seven types from commit c7ef4389, marked not attested) must be brought
 into line with this table once Ben attests: it lacks Contacts and, depending on the provider checks, Coarse location.
 
