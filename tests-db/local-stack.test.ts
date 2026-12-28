@@ -7,6 +7,7 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi, onTestFinished } from "vitest";
 import { createHash, createHmac } from "node:crypto";
 import { execFile } from "node:child_process";
+import { readdirSync, readFileSync } from "node:fs";
 import { createServer, type AddressInfo } from "node:net";
 import path from "node:path";
 import { promisify } from "node:util";
@@ -214,6 +215,26 @@ describe("the local database is the real schema", () => {
     for (const table of ["users", "purchases", "subscriptions", "billing_intents"]) {
       expect((await fetch(`${stack.apiUrl}/rest/v1/${table}?select=id`, { headers: asPublic })).status).toBe(403);
     }
+  });
+  it("counts rows without sending them, as the email limit does", async () => {
+    const service = { apikey: KEYS.service, authorization: `Bearer ${KEYS.service}` };
+    const day = "2041-02-03";
+    await stack.sql("insert into notice_places (request, day) values ('count-a', $1), ('count-b', $1)", [day]);
+    onTestFinished(() => stack.sql("delete from notice_places where day = $1", [day]).then(() => undefined));
+    const { count, data, error } = await getDb()!.from("notice_places").select("request", { count: "exact", head: true }).eq("day", day);
+    expect({ count, data, error }).toEqual({ count: 2, data: null, error: null });
+    expect((await fetch(`${stack.apiUrl}/rest/v1/notice_places?select=request`, { method: "HEAD", headers: service })).status).toBe(501);
+  });
+  it("knows every database function the app names, so a rehearsal meets none missing", async () => {
+    // Any quoted name that is a real function counts, because many calls go through a helper or choose between two names.
+    const { rows } = await stack.sql(`select distinct proname as name from pg_proc where pronamespace = 'public'::regnamespace
+      and not exists (select 1 from pg_depend where objid = pg_proc.oid and deptype = 'e')`);
+    const files = ["lib", "app"].flatMap(dir => readdirSync(dir, { recursive: true, encoding: "utf8" }).filter(f => /\.tsx?$/.test(f)).map(f => `${dir}/${f}`));
+    const quoted = new Set(files.flatMap(f => [...readFileSync(f, "utf8").matchAll(/["'`]([a-z][a-z0-9_]+)["'`]/g)].map(([, name]) => name)));
+    const named = rows.map((row: { name: string }) => row.name).filter((name: string) => quoted.has(name));
+    expect(named).toEqual(expect.arrayContaining(["kwsync_create", "kwn_claim", "kwa_billing_source"]));
+    const standIn = readFileSync("scripts/local-stack/stand-in.mjs", "utf8");
+    expect(named.filter((name: string) => !standIn.includes(`"${name}"`))).toEqual([]);
   });
   it("keeps account writes narrow and held tables outside the fresh Data API grants", async () => {
     const grants = await stack.sql(`select

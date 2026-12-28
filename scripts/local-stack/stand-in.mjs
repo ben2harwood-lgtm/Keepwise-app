@@ -20,7 +20,7 @@ import path from "node:path";
 
 const TABLES = ["users", "purchases", "subscriptions", "billing_intents", "kwe_erasure_jobs", "kw_founding_grants", "kwe_delete_requests"];
 /** Read only: the auto-renewing membership the account page shows (KW-S2). They change only through kws_apply_event. */
-const READ_TABLES = [...TABLES, "billing_subscriptions", "billing_payments", "kwn_payment_dates", "notice_choices", "kws_refund_holds", "kws_failed_refunds", "notice_acknowledgements", "kws_start_requests"];
+const READ_TABLES = [...TABLES, "billing_subscriptions", "billing_payments", "kwn_payment_dates", "notice_choices", "kws_refund_holds", "kws_failed_refunds", "notice_acknowledgements", "kws_start_requests", "notice_places"];
 const FUNCTIONS = [
   ...(process.env.CIRCLE_TEST_ADULTS?.trim() ? ["kw_circle"] : []),
   // KW-RECHECK (dark): only while supabase/migrations/kwn_yearly_recheck.sql is applied.
@@ -35,7 +35,7 @@ const FUNCTIONS = [
   "kws_reviewer_reserve", "kws_reviewer_reset",
   "kw_redeem_founding", "kw_revoke_founding", "kw_founding_report",
   // Apple in-app subscriptions (supabase/migrations/kwa_apple.sql).
-  "kwa_start", "kwa_apply", "kwa_seen", "kwa_unseen", "kwa_standing", "kwa_export", "kwa_to_check", "kwa_checked", "kwa_read_to", "kwa_note_read", "kwa_alerts_due", "kwa_alerts_told", "kwa_tidy",
+  "kwa_start", "kwa_billing_source", "kwa_apply", "kwa_seen", "kwa_unseen", "kwa_standing", "kwa_export", "kwa_to_check", "kwa_checked", "kwa_read_to", "kwa_note_read", "kwa_alerts_due", "kwa_alerts_told", "kwa_tidy",
   // Team 12 notices (supabase/migrations/kwn_notices.sql).
   "kwn_record_ack", "kwn_due_acks", "kwn_note_outcome",
   "kwn_request_cancellation", "kwn_complete_cancellation", "kwn_resume", "kwn_cancellation_work",
@@ -267,7 +267,9 @@ export function createStandIn({ sql, asRole, appUrl, outboxDir, now, otpTtlSecon
       details: `The result contains ${rows.length} rows`, hint: null });
   }
 
-  async function readRows(table, request, url) {
+  /** head: count only, as supabase-js asks for it: no rows, and the total in Content-Range. */
+  async function readRows(table, request, url, head = false) {
+    if (head && !(request.headers.prefer ?? "").includes("count=exact")) throw notHandled("this kind of count");
     const where = []; const values = []; let limit = "";
     for (const [key, value] of url.searchParams) {
       if (key === "select") continue;
@@ -279,6 +281,10 @@ export function createStandIn({ sql, asRole, appUrl, outboxDir, now, otpTtlSecon
       if (!value.startsWith("eq.")) throw notHandled(`the filter ${key}=${value}`);
       values.push(value.slice(3));
       where.push(`"${key}" = $${values.length}`);
+    }
+    if (head) {
+      const { rows } = await asRole(apiRole(request), `select count(*)::int as total from public."${table}"${where.length ? ` where ${where.join(" and ")}` : ""}`, values);
+      return { status: 200, headers: { "Content-Range": `*/${rows[0].total}` } };
     }
     const result = await asRole(apiRole(request),
       `select coalesce(json_agg(row_to_json(t)), '[]')::text as body from (select ${columnList(url.searchParams.get("select"), "select")}
@@ -437,7 +443,7 @@ Open a link in the same browser that asked for it, or type its code there.</p><u
     const rpc = pathname.match(/^\/rest\/v1\/rpc\/([a-z0-9_]+)$/);
     if (method === "POST" && rpc && FUNCTIONS.includes(rpc[1])) return callFunction(rpc[1], request);
     const table = pathname.match(/^\/rest\/v1\/([a-z0-9_]+)$/);
-    if (table && READ_TABLES.includes(table[1]) && method === "GET") return readRows(table[1], request, url);
+    if (table && READ_TABLES.includes(table[1]) && (method === "GET" || method === "HEAD")) return readRows(table[1], request, url, method === "HEAD");
     if (table && TABLES.includes(table[1]) && method === "POST") return insertRow(table[1], request, url);
     throw notHandled(`${method} ${pathname}`);
   }
@@ -451,7 +457,7 @@ Open a link in the same browser that asked for it, or type its code there.</p><u
         : new Reply(500, { message: `The local stand-in failed: ${error?.message ?? error}` });
       if (reply.status === 501 || reply.status === 500) log(`${reply.status} ${request.method} ${url.pathname}: ${reply.body.message}`);
     }
-    const headers = { "Cache-Control": "no-store" };
+    const headers = { "Cache-Control": "no-store", ...reply.headers };
     if (reply.html) response.writeHead(reply.status, { ...headers, "Content-Type": "text/html; charset=utf-8" }).end(reply.html);
     else if (reply.body === undefined) response.writeHead(reply.status, headers).end();
     else response.writeHead(reply.status, { ...headers, "Content-Type": "application/json; charset=utf-8" }).end(JSON.stringify(reply.body));

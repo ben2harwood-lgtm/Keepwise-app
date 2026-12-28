@@ -164,7 +164,9 @@ describe("one-click unsubscribe", () => {
     expect((await press(fields(), link().slice(0, -3) + "zzz")).status).toBe(400);
     expect((await press(fields("Something else"))).status).toBe(400);
     const large = fields(); large.set("padding", "x".repeat(200_000));
-    expect((await press(large)).status).toBe(400);
+    // Sent as bytes, as a real request arrives. Node 25 raises an unhandled error when reading stops part-way through a form it is still writing out.
+    const sent = new Response(large);
+    expect((await press(await sent.arrayBuffer(), link(), { "content-type": sent.headers.get("content-type")! })).status).toBe(400);
     expect((await press("nonsense", link(), { "content-type": "multipart/form-data; boundary=x" })).status).toBe(400);
     expect(calls).not.toHaveBeenCalled();
   });
