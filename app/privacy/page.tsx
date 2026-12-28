@@ -8,7 +8,7 @@ import { icoRegistration, PrivacySummary } from "../../components/TrustNotes";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { foundingDisclosed } from "../../lib/billing/founding";
-import { PRIVACY_VERIFICATION, PROVIDER_WORDS, VERIFIED_HOST } from "../../lib/privacy-verification";
+import { INTERIM_TRANSFER_WORDS, PRIVACY_VERIFICATION, PROVIDER_WORDS, VERIFIED_HOST } from "../../lib/privacy-verification";
 import { PAYMENT_RETENTION } from "../../lib/payment-retention";
 import { approved as groupApproved } from "../../lib/household/copy";
 import { capabilityVisible } from "../../features/_shell/catalogue";
@@ -28,6 +28,9 @@ const storageNotice = () => groupApproved("storage");
 // What approved adults see about each child (CLM-7823): its own group, opened with the sharing screens' lines.
 const sharingDetails = () => groupApproved("sharing-details");
 // The records an adult chooses to keep in "Something's happened": described whenever that tool is open.
+
+/** The company the site was built for. Set to anything else, the notice names no host until that one is checked. */
+const hostKnown = legal.hostingProvider === VERIFIED_HOST;
 
 export const metadata: Metadata = { ...searchMetadata("/privacy"), title: "Privacy notice, in plain English" };
 // Built on each request, to match the release, contact settings and household sharing.
@@ -66,13 +69,14 @@ export default async function PrivacyPage() {
               <p>We answer ordinary questions because we have a legitimate interest in helping you and improving the service. The law also requires us to deal with data protection complaints and requests to use your rights.</p>
               {checked
                 ? <p>Zoho runs our inbox for us. {PRIVACY_VERIFICATION.supportInboxWords} We remove ordinary support messages from our inbox within 12 months of the last message, or sooner if appropriate. We keep messages needed for a complaint or legal claim until that matter is settled. Zoho may keep recovery copies for another 30 days after permanent deletion. Backup copies are removed after three months. Zoho keeps email delivery logs for six months.{accounts && foundingDisclosed() && " Founding Family feedback has its own time limit, above."}</p>
-                : <p>We have not yet confirmed where our inbox is kept or how long messages stay in it.</p>}
+                : <p>Zoho runs our inbox for us. It may handle your message outside the UK. We remove ordinary support messages from our inbox within 12 months of the last message, or sooner if appropriate. We keep messages needed for a complaint or legal claim until that matter is settled. Zoho may keep backup copies and delivery records for a limited time after that.</p>}
               <p>If someone tells us about you in a message, we may receive your contact details or information about their concern. We use only what we need to deal with it.</p>
             </section>}
             <section>
               <h2>Who we share it with</h2>
-              {/* Until our provider checks are finished the notice names no company, so this would be untrue. */}
-              {(checked || accounts) && <p>The companies we name, and suppliers they authorise, help us provide this service. They handle information for us under written agreements. Some also have legal duties of their own.</p>}
+              {/* Until our provider checks are finished we can't say that every agreement is in place, so this says only who they are. */}
+              {checked || accounts ? <p>The companies we name, and suppliers they authorise, help us provide this service. They handle information for us under written agreements. Some also have legal duties of their own.</p>
+                : hostKnown && <p>{legal.hostingProvider} handles information for us, as described above.{email && " So does Zoho, if you email us."}</p>}
               <p>We may give necessary information to the police, emergency services or safeguarding authorities when the law requires it or when this is necessary to protect a child or someone at risk. We share only what is needed. Our inbox is not an emergency service.</p>
               <p>How long we keep safeguarding records depends on any continuing risk, the need for follow-up, any investigation or legal claim and any legal duty to keep them. We review these records and delete them when we no longer need them for those reasons.</p>
               <p>When the law requires it, that is our legal basis. Otherwise, we may rely on a recognised legitimate interest when sharing information is necessary to safeguard a child or an adult at risk. You can object to this use. Where sharing is necessary to protect someone’s life, we may rely on a separate legal basis called vital interests.</p>
@@ -86,14 +90,14 @@ export default async function PrivacyPage() {
               <h2>Your rights.</h2>
               <p>You can ask to see, correct or delete what we hold or restrict how we use it. You can ask for a portable copy of information you gave us when we process it automatically on the basis of consent or a contract.{accounts && foundingDisclosed() ? " Your account page lets you download your email address, any purchase details and any free-year record." : membership && " Your account page lets you download your email address and purchase details."}{syncLive() && " We cannot read or export a shared household plan, so download it from your browser. Deleting your account removes your browsers from our server’s list and signs you out. It also clears the plan and its keys from the browser you delete it in. On your other browsers, and on all of them if you schedule deletion or ask us to delete your account by email, they stay until you sign out there, stop sharing there with “Also remove the household plan from this browser” ticked, or clear this site’s data there. The shared plan stays for any other approved adults."}{email && ` Email ${email}.`}</p>
               {accounts && <p>Where we use your information with your permission, you can withdraw it at any time. This does not affect anything we lawfully did before you withdrew it.</p>}
-              <p>You can complain to us by email or post. We will acknowledge your complaint within 30 days, investigate without unnecessary delay, keep you informed of progress and tell you the outcome. You can also complain to the ICO, the UK’s data protection regulator, at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk/make-a-complaint</a>.</p>
+              <p>{email ? "You can complain to us by email or post." : identity ? "You can complain to us by post, at the address at the top of this notice." : "You can complain to us."} We will acknowledge your complaint within 30 days, investigate without unnecessary delay, keep you informed of progress and tell you the outcome. You can also complain to the ICO, the UK’s data protection regulator, at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk/make-a-complaint</a>.</p>
             </section>
             <section id="children">
               <h2>For children: {course ? "the family course and the guides" : "reading the guides"}.</h2>
               <p>This part is written for you. You can {course ? "use the family course and the guides" : "read the guides"} without giving us your name.{accounts && " Accounts are for adults."}</p>
-              <p>{checked ? <>When you open a page, our website gets the page address, the time and a number your internet connection uses. {legal.hostingProvider} helps us send the page and stop attacks. We can see some records for up to {PRIVACY_VERIFICATION.cloudflareRetentionDays} days. {legal.hostingProvider} may keep other records for longer and may use computers outside the UK.</> : "Your device sends its internet address so the page can reach you."}</p>
+              <p>{checked ? <>When you open a page, our website gets the page address, the time and a number your internet connection uses. {legal.hostingProvider} helps us send the page and stop attacks. We can see some records for up to {PRIVACY_VERIFICATION.cloudflareRetentionDays} days. {legal.hostingProvider} may keep other records for longer and may use computers outside the UK.</> : hostKnown ? <>When you open a page, our website gets the page address, the time and a number your internet connection uses. {legal.hostingProvider} helps us send the page and stop attacks. It may keep records of this and may use computers outside the UK.</> : "Your device sends its internet address so the page can reach you."}</p>
               <p>Someone using this device might see which pages you visited. An adult can also save things about your phone and apps on this device. We cannot read their saved answers.</p>
-              <p>You can ask what we know about you. You can ask us to correct it, delete it or stop using it. You can complain to us too. You can do this yourself or ask somebody you trust to help. If you email us, we will see your email address and message. Use an email account only you can open. Someone who can read your emails could see your message and our reply. If the law says we must, or we need to protect someone, we may tell the police, emergency services or people whose job is to look after children and adults at risk. We share only what they need to know. We cannot give emergency help by email.{email && ` Our email address is ${email}.`}</p>
+              <p>You can ask what we know about you. You can ask us to correct it, delete it or stop using it. You can complain to us too. You can do this yourself or ask somebody you trust to help.{" "}{email ? `If you email us, we will see your email address and message. Use an email account only you can open. Someone who can read your emails could see your message and our reply. If the law says we must, or we need to protect someone, we may tell the police, emergency services or people whose job is to look after children and adults at risk. We share only what they need to know. We cannot give emergency help by email. Our email address is ${email}.` : "If the law says we must, or we need to protect someone, we may tell the police, emergency services or people whose job is to look after children and adults at risk. We share only what they need to know. We cannot give emergency help."}</p>
               <p>You can also ask the ICO for help at ico.org.uk.</p>
               {course && <ul>
                   <li>We don&apos;t ask for your name, school, photos or messages to play a session.</li>
@@ -117,7 +121,12 @@ export default async function PrivacyPage() {
 }
 
 function HostingDetails({ checked }: { checked: boolean }) {
-  if (!checked) return <p>We have not yet confirmed who handles request details, how long they are kept or whether they are handled outside the UK.</p>;
+  // The site runs on Cloudflare from its first day, so this is true before our own account checks are finished. It gives the length of
+  // time and the safeguards only as Cloudflare publishes them, and the notice stays marked Draft (Astra, 28 December, Q23 J01-1).
+  if (!checked) return hostKnown ? <>
+    <p>{legal.hostingProvider} runs this website for us. It receives details such as your internet address, the page requested, the time and technical information about your browser. It uses them to deliver pages and to stop attacks. We can see some security and visit records for a limited time. How long {legal.hostingProvider} keeps its own records depends on what they are needed for, security risks and any legal requirements. Read <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a>.</p>
+    <p>{INTERIM_TRANSFER_WORDS}</p>
+  </> : <p>We have not yet confirmed who handles request details, how long they are kept or whether they are handled outside the UK.</p>;
   return <>
     <p>{legal.hostingProvider} runs this website for us. It receives details such as your internet address, the page requested, the time and technical information about your browser. We can see some security and visit records for up to {PRIVACY_VERIFICATION.cloudflareRetentionDays} days. {legal.hostingProvider} keeps other records separately. How long depends on what the records are needed for, security risks, whether less information would do and any legal requirements. Its agreement with us also limits how long it can keep information it processes for us. Read <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a>.</p>
     <p>{PROVIDER_WORDS.cloudflare}</p>

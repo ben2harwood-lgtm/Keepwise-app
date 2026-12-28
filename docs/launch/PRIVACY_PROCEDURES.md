@@ -30,7 +30,10 @@ People don't have to use a form or the right words. Anyone can ask by email or p
 
 Our inbox isn't an emergency service, and the notice says so. We don't investigate and we don't watch it around the clock.
 
-1. **Danger now:** call 999. Outside that, use the police on 101, or the children's services of the council where the child lives.
+1. **Danger now:** call 999 if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about
+   to happen or has just happened. If it isn't an emergency, use the police on 101, or children's social services where the child lives. In England, Wales and
+   Scotland that is the council. In Northern Ireland it is the Gateway team of the local Health and Social Care Trust, and at nights and weekends the
+   Regional Emergency Social Work Service on 0800 197 9995. The numbers are on nidirect.gov.uk/articles/reporting-child-abuse-and-neglect.
 2. If anything suggests someone else reads the inbox they wrote from, do not reply there. Tell Ben. Otherwise, reply without quoting their
    message, with a plain subject line, and point the person to [`/emergency`](../../app/emergency/page.tsx) in its own words. Never ask for pictures, screenshots or the full story.
 3. Share only what the police, emergency services or children's services need. Ben decides, or the stand-in if Ben can't be reached and waiting
@@ -59,7 +62,7 @@ older version, for six months after we stop handling this kind of information.
 | Only what's needed | Note who told us, when, the worry in as few words as possible, what we shared, with whom and why. No pictures and no copies of a whole conversation. If someone sends a sexual picture of a child, don't open, copy or forward it. Call the police and do what they say |
 | Accurate | Write "they told us" for something a person said, and keep it apart from what we know ourselves. Never write that someone committed an offence unless a court has decided it. If a detail is wrong, correct it the same day, with the date and what changed, and tell anyone we shared it with. If someone disputes it, note that beside the record |
 | Kept no longer than needed | Look at each record at the monthly clear-out. We expect most to go within 12 months of the last contact. Keeping one longer needs a written reason and a date to look again |
-| Kept secure | One folder that only Ben can open, or the stand-in while they stand in, on an account with a strong password and a second sign-in step. Record each time the stand-in opens it, and take the access away afterwards. Share by phone, or by the secure route the police or the council give us. Check the number on their official website first. Nothing in chat apps, on paper or in a shared document |
+| Kept secure | One folder that only Ben can open, or the stand-in while they stand in, on an account with a strong password and a second sign-in step. Record each time the stand-in opens it, and take the access away afterwards. Share by phone, or by the secure route the police, the council or the Trust give us. Check the number on their official website first. Nothing in chat apps, on paper or in a shared document |
 | Able to show it | Keep a dated list of decisions, corrections and deletions, with no detail about the worry itself. Ben checks it at each clear-out |
 
 ## Information about someone who didn't write to us
@@ -93,7 +96,7 @@ say that the guides are free to read without an account, and don't ask for proof
 | Account, sign-in codes and a free year | The agreement with the adult | Nothing works without an email address. Children have no accounts |
 | Email delivery records | Legitimate interests | Shows whether an email arrived. Kept with the account and deleted with it |
 | Inviting Founding Families to give feedback, and using their replies | Legitimate interests, for improving KeepWise. It isn't marketing, so those emails never sell anything | We need to hear what doesn't work, and asking is the only way. At most three short emails, only to adults who joined. They can say no at the start or later, and keep the free year |
-| Resend's list of addresses it can't send to | Legitimate interests, for reliable email | It stops emails to an address that refused them. We remove the entry when the person asks us to start again, after checking who is asking, and whenever an account is deleted, by email or automatically. For automatic deletion, compare the list with our live accounts at each monthly clear-out and remove every address that no longer has one |
+| Resend's list of addresses it can't send to | Legitimate interests, for reliable email | It stops emails to an address that refused them. We remove the entry when the person asks us to start again, after checking who is asking, and whenever an account is deleted. Look the address up on the list as part of the deletion, before our own copy of it goes, and write down the id of its entry. Remove that one entry by its id, then or at the next monthly clear-out, and cross the id off. Never work out what to remove by comparing the list with our live accounts: someone may have joined again with the same address, and the list covers every site that shares the Resend team. KeepWise uses a Resend team of its own. The automatic deletion job must do the same before sign-in opens |
 | Safeguarding records | Legal duty, the recognised legitimate interest in safeguarding, or vital interests | See "Someone may be in danger". At each monthly clear-out, look at every safeguarding record. Keep it only while there is a continuing risk, follow-up still to do, an investigation or legal claim, or a legal duty. Otherwise delete it, and write down that you did and why |
 | Quotes | Permission | Asked for each quote, with the words, the place and how long |
 | Reminder emails | Permission | Not offered yet |

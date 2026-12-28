@@ -24,7 +24,7 @@ We don't know which visitors are children, and we don't try to find out. Checkin
 | Callback card | Names and phone numbers of trusted people. It tells people not to type the code word | Only this page and any printout | Until the page closes. Printouts last |
 | Guide reminders | A calendar file with the guide's name | Whoever can see the calendar | Until removed there |
 | Emergency and first-hour pages | Links, numbers and steps. No form | Anyone who sees the screen, browser history or call log | Browser history |
-| Email to hello@keepwise.uk | The address and whatever the person writes | Ben, and Zoho, which runs the inbox | Within 12 months of the last message. Zoho then keeps recovery copies for 30 days and backups for three months. Safeguarding messages have their own rule |
+| Email to hello@keepwise.uk | The address and whatever the person writes. A safeguarding message can hold what a child says about abuse | Ben, the named stand-in while they cover for Ben, and Zoho, which runs the inbox | Within 12 months of the last message. Zoho then keeps recovery copies for 30 days and backups for three months. Safeguarding messages have their own rule |
 
 A page address can hint at a worry, such as a page about blackmail. We treat that as sensitive, although it carries no name.
 
@@ -40,7 +40,7 @@ A page address can hint at a worry, such as a page about blackmail. We treat tha
 | Free year | When the invitation was issued and used, start and end dates, any early end and reminders | Us and Supabase | At the latest 24 months after the free year ends. Unused invitations go within 60 days of expiring |
 | Sign-in cookies, and an account reference in the browser | Keep an adult signed in, and keep one adult's plans apart from another's | This browser, and us when it contacts the site | Up to an hour, or 30 days if the adult ticks "Keep me signed in". The reference stays until sign-out |
 | Emails we send | Address, message and delivery record | Us and Resend | 30 days at Resend, then seven days of backups. Our delivery record goes with the account |
-| Resend's list of addresses it can't send to | An email address, and why an email to it failed or was refused | Us and Resend | Resend has no set end date for it. We remove an address when the person asks, when an account is deleted by email, and at the next monthly clear-out after an automatic deletion |
+| Resend's list of addresses it can't send to | An email address, and why an email to it failed or was refused | Us and Resend | Resend has no set end date for it. We remove an address when the person asks and whenever an account is deleted. The entry is found by its own id during the deletion, and removed then or at the next monthly clear-out |
 | Deletion receipt | A coded receipt and the time | Us and Supabase | Up to two days after deletion |
 | Founding Family feedback and quotes | What an adult writes. We ask them to leave children's details out | Us and Zoho | 24 months after the free year ends |
 
@@ -107,6 +107,7 @@ We have no data protection officer. We are a very small company and don't watch 
 | 6 | A child signs in by pretending to be an adult | B | Medium, minor | The tick says adults only. The account holds an email address, dates and any free-year record. A free year needs an invitation. We delete a child's account when we learn of it (a new step in the procedures) | Low |
 | 7 | Deleting an account warns someone dangerous, or the wrong person asks | B | Low, serious | Written steps ask about safety before anything else, and Ben decides every request that a code can't confirm. They must be rehearsed first (section 7) | Low, once rehearsed |
 | 8 | A company we use loses or misuses information | A and B | Low, moderate | Few companies, little information, written agreements, short keeping times. Written steps for a leak, including telling the ICO within 72 hours when the law requires it | Low, once the agreements are checked |
+| 8a | A safeguarding email is seen by the wrong person, through a break-in to the inbox, a reply to a shared address, a mistake by us, or a stand-in's access left open. The person it is about, or someone abusive at home, could learn what a child told us | A and B | Low, very serious | A strong password and a second sign-in step. Only Ben opens the folder, or the named stand-in while they cover, and each opening is recorded and the access taken away afterwards. We don't reply to an address someone else may read, we don't quote the message, and we share only by phone or a secure route. The message is kept only as long as the safeguarding rule needs. The leak steps start with the child's safety, before any notice to the ICO or to them | **Medium.** The harm would be very serious even though we think it is unlikely. We accept it only once the second sign-in step is on, the stand-in is named and briefed or there is none, and the inbox steps have been practised once with a made-up message. If any of these isn't true, this risk is high and Part A doesn't open with the email address shown |
 | 9 | Wrong or unclear guidance leads a child to harm, for example by saving a sexual picture as evidence | A | Low, very serious | The emergency page already tells people not to save, send or screenshot these pictures. One older line on the online harms page could be misread, and its correction waits for Ben | Low, only once the corrected line is signed and live |
 
 **Is any high risk left?** We think not, if everything in section 7 for that part is done first. Finishing the list isn't enough on its own. On the day Ben signs, they look at each risk again as it then stands. If any is still high, we don't open that part, and we ask the ICO first, even if every item on the list is done.
@@ -119,7 +120,7 @@ We have no data protection officer. We are a very small company and don't watch 
 2. A real page has been checked for cookies, scripts and what it saves in the browser, with Cloudflare's own visitor counting off. The number of days Cloudflare keeps each kind of record has been seen on our account and matches the notice.
    The warning in risk 1a shows beside sensitive help on /emergency, /first-hour, /topics/online-harms and the guides about bullying, pictures, blackmail and AI companions, including when the page is opened directly. The two guides that gave the most away have their plainer addresses and tab titles, and the old addresses lead to the new ones (risk 1b). If they don't, those two guides stay closed.
 3. The corrected emergency and child-safety words are signed and live. This includes the words about pictures of under-18s, and the new line on the online harms page, which still says "keep the evidence" today. New cards stay hidden until signed, but old lines stay on show until their replacements are signed. Help for abuse at home is not on this list. We are choosing to open without it, because a way out that might fail could be worse than none. Until it is ready, the emergency page still gives 999, Childline and the NSPCC, but it has no button to leave quickly.
-4. Ben has adopted the inbox steps, with a date for the first monthly clear-out, and either someone named for when Ben is away or a notice on the site that replies will be slower.
+4. Ben has adopted the inbox steps, with a date for the first monthly clear-out, and either someone named for when Ben is away or a notice on the site that replies will be slower. The inbox has its second sign-in step on, and the safeguarding steps have been practised once with a made-up message (risk 8a).
 5. Ben has adopted the steps for a leak of information.
 6. Ben has signed this assessment.
 
@@ -141,7 +142,7 @@ We have no data protection officer. We are a very small company and don't watch 
 | | Part A: free site | Part B: sign-in |
 | --- | --- | --- |
 | Open once its list in section 7 is done? | | |
-| Risks left over accepted (Part A: 1a, 1b and 4 are medium. Part B: 1, 1a, 1b and 4) | | |
+| Risks left over accepted (Part A: 1a, 1b, 4 and 8a are medium. Part B: 1, 1a, 1b, 4 and 8a) | | |
 | Name and date | | |
 | Next review | 3 April 2027 | 3 April 2027 |
 

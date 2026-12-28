@@ -110,7 +110,7 @@ const FAMILY_LINK_CANNOT_SUPERVISE =
 const SAME_COUNTRY = "Parent and child must live in the same country.";
 // A15
 const GOOGLE_PARENT_CANNOT =
-  "Family Link doesn't let you watch your child's screen remotely or listen to calls. If you both chose to add supervision once your child was old enough to manage their own Google Account, Family Link won't show you their past searches, Chrome history, YouTube watch history, emails, messages or password, or let you reset their password or set a new phone screen lock. If your child needed your consent to keep using an existing account because they were under 13, you can change their password and access the account. Google emails them and signs them out.";
+  "Family Link doesn't let you watch your child's screen remotely or listen to calls. If you both chose to add supervision once your child was old enough to manage their own Google Account, Family Link won't show you their past searches, Chrome history, YouTube watch history, emails, messages or password, or let you reset their password or set a new phone screen lock. If your child is under 13 and you've given consent for them to keep using their existing Google Account, you can change their password and access the account. Google emails them and signs them out.";
 // A15 limit (checked again 27 Dec 2026)
 const GOOGLE_PASSWORD_RESET =
   "For an account you created for a child under 13, a separate Google page says you can reset the child's password. That signs them out, and supervision stops working until they sign in again. It also turns off 2-Step Verification, so turn that back on afterwards.";
