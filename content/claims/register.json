@@ -160774,6 +160774,22 @@
       "withdrawWhen": "What the household map holds about a child changes."
     },
     {
+      "id": "CLM-1227-065",
+      "wording": "If a purchase in our iPhone app has to wait for someone in your Apple family group to approve it, the phone keeps a note of the membership you chose, when you asked and two codes that stand for your account. The note holds no name or email address. It counts for 24 hours. The app deletes it when the purchase comes through, or the next time it checks after that. Signing out doesn’t delete it.",
+      "sources": [
+        "lib/privacy-app-words.ts"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "mobile/ios/App/App/AppleStore.swift (AskToBuyMarks): product, account token, account mark and date in the app's own settings on the phone; dropped after 24 hours the next time the list is read, or when a transaction for it arrives; not cleared at sign-out.",
+      "scope": "Privacy notice, hidden until approved (lib/privacy-app-words.ts), and shown only while memberships can be bought through Apple. Renumber to the real pull request.",
+      "owner": "Project review",
+      "status": "pending-ben",
+      "withdrawWhen": "What the notice describes changes."
+    },
+    {
       "id": "CLM-422-960",
       "wording": "Use a different phone line if you can. If you call your bank on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
       "sources": [

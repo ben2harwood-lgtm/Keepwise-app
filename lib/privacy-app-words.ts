@@ -32,6 +32,10 @@ export const NOTICE_ADDITIONS = {
     id: "CLM-1227-047",
     lines: ["Apple takes the payment and deals with refunds. Apple also tells us when something about your subscription changes, and we check with Apple regularly, so we know whether your membership is running. If you restore a purchase, Apple gives us the same details again."],
   },
+  appleWaiting: {
+    id: "CLM-1227-065",
+    lines: ["If a purchase in our iPhone app has to wait for someone in your Apple family group to approve it, the phone keeps a note of the membership you chose, when you asked and two codes that stand for your account. The note holds no name or email address. It counts for 24 hours. The app deletes it when the purchase comes through, or the next time it checks after that. Signing out doesn’t delete it."],
+  },
   appleHandles: {
     id: "CLM-1227-048",
     lines: ["Apple takes payments made in our iPhone app. Apple decides how it uses the information it collects, under its own privacy policy. It does this for itself, not on our behalf."],

@@ -22,7 +22,7 @@ async function notice(approved: string[], { sharing = false, apple = false, acco
 const { NOTICE_ADDITIONS } = await import("../lib/privacy-app-words");
 const all = Object.values(NOTICE_ADDITIONS);
 const has = (html: string, id: string) => all.find(one => one.id === id)!.lines.every(line => html.includes(line));
-const APPLE = ["applePays", "appleHandles", "appleRecords", "appleEmails", "deleteApple"] as const;
+const APPLE = ["applePays", "appleWaiting", "appleHandles", "appleRecords", "appleEmails", "deleteApple"] as const;
 
 afterEach(() => { vi.doUnmock("../lib/trust/claims"); vi.doUnmock("../lib/billing/apple/store"); vi.doUnmock("../lib/legal"); });
 
@@ -40,7 +40,7 @@ describe("lines the outside check asked the privacy notice to add", () => {
 
   it("shows Apple's lines once memberships can be bought through Apple, and sharing's while sharing is on", async () => {
     const html = await notice([...all.map(({ id }) => id), "CLM-400-238", "CLM-400-120", "CLM-400-121", "CLM-400-123"], { sharing: true, apple: true });
-    for (const name of ["applePays", "appleRecords", "appleEmails", "deleteApple", "deleteNow", "sharingLater", "sharingLinks", "sharingChild", "sharingRecovery", "sharingInvites", "sharingPage"] as const) expect(has(html, NOTICE_ADDITIONS[name].id), name).toBe(true);
+    for (const name of ["applePays", "appleWaiting", "appleRecords", "appleEmails", "deleteApple", "deleteNow", "sharingLater", "sharingLinks", "sharingChild", "sharingRecovery", "sharingInvites", "sharingPage"] as const) expect(has(html, NOTICE_ADDITIONS[name].id), name).toBe(true);
     // The child's line sits in the part written for children.
     expect(html.indexOf(NOTICE_ADDITIONS.sharingChild.lines[0])).toBeGreaterThan(html.indexOf('id="children"'));
   });

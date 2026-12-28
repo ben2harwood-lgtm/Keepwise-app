@@ -222,6 +222,7 @@ function AccountPrivacy({ checked, running, membership, course, email }: { check
         <h2>What we get from Apple.</h2>
         <p>If you subscribe in our iPhone app, Apple tells us your plan, the price and dates of each payment, its references, and whether it was refunded or will renew. Apple doesn’t give us your card details. We give Apple a random account number, so it can tell us whose payment it is.</p>
         <Added line="applePays" />
+        <Added line="appleWaiting" />
         <p>If you delete your account, we delete these records. We keep only a coded form of Apple’s reference, so nobody else can claim your subscription, until 24 months after Apple last tells us about it.</p>
       </section>}
       <section>
