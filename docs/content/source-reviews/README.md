@@ -33,15 +33,16 @@ must hold, or the guide shows no check date:
 - Every table is a step table: its header has a `Step` and a `Result` column.
   Each row has a step and a result that is exactly one of Match, Corrected,
   Removed, Reworded, Restored, Rewritten, Added or Advice. Explanations don't go in
-  the record (see below). At least one row must be a product result, not Advice.
+  the record (see below). At least one row must be a product result, not Advice
+  (and since 28 December no row may be Advice: see "Every block, once, in full").
 - `- Guide text: sha256 <hash>` matches the guide as it is now. The hash covers
   the whole guide file except its `updatedAt` and `sourcesCheckedOn` lines, so
   any edit to the steps, summary or source links needs a new review. Print it
   with `npx tsx scripts/content/guide-fingerprint.ts <slug>`.
 - Every source link in the guide that carries `consultedOn` carries this date.
 
-The review covers product instructions. Family advice is marked "advice" and
-recorded separately; it isn't checked against a maker's page.
+The review covers the whole guide. Since 28 December an Advice row confirms
+nothing: every block needs a source (see "Every block, once, in full").
 
 A record that confirms a date holds only these lines, and nothing else:
 
@@ -51,7 +52,7 @@ A record that confirms a date holds only these lines, and nothing else:
   together, each once, with a blank line after them;
 - step tables with outer pipes and Step, Says (or What the guide says), Source
   (or Source read) and Result columns. The Step cell is a number such as `3` or
-  `3a`. The Says cell quotes the guide word for word, with no brackets,
+  `3a`, or `—` for the intro or an unnumbered section. The Says cell quotes the guide word for word, with no brackets,
   semicolons or colons. The Source cell is one bare https link, exactly as
   it appears in the guide's own `sourceLinks` (an Advice row's Source cell is exactly `—`). The Says
   quote comes from the guide's body, not its frontmatter. A Notes column is allowed, but each
@@ -65,3 +66,59 @@ None of the records below has a `Guide text` line yet, and their result cells
 carry notes, so they need the format above when they're redone: each was written for an
 earlier version of its guide, so no guide shows a check date until it is
 reviewed again.
+
+## Every block, once, in full (added 28 December 2026, Astra Q22 and its second review)
+
+The table covers every step in the guide, and only those steps. Every line a
+family reads is in at least one step: the intro and each unnumbered section are
+steps too, so a claim in "What this does and doesn't do" needs a source just as
+a numbered instruction does. For each step there is exactly one row whose Step
+cell is the step's number (`—` for the intro and for unnumbered sections) and
+whose Says cell is the step's **whole** text. A part of a step is not enough:
+"turn off approval" does not match "Do not turn off approval", and a section's
+heading alone does not cover the section. The record confirms nothing if a step
+has no row, a step has two rows, a row names a step the guide doesn't have, or a
+row's Says is not that step's full text.
+
+**No Advice rows.** A guide doesn't mark which of its blocks are advice and
+which are product facts, so an Advice row can't stand in for any step. Every
+row has a resolved result (Match, Corrected and so on) and one of the guide's
+own source links. A record with an Advice row still reads, but it confirms no
+date. (This replaces the earlier allowance for Advice rows above.)
+
+### Which lines are steps
+
+The guide's body is read as the page shows it: the frontmatter is removed (the
+build passes gray-matter's parsed content) and Windows line endings count as
+ordinary line breaks. A step is:
+
+- the **intro**: everything before the first heading, if it has any words. Its
+  number is `—`;
+- an **unnumbered section**, such as `## What this does and doesn't do`. Its
+  number is `—`. Its text is the heading's words and every line under it, up to
+  the next heading of any level;
+- a **numbered heading**, such as `## 2. Turn off guest browsing` (any heading
+  level, `2.` or `2)`). Its number is 2. Its text is the heading's words and
+  every line under it, up to the next heading of any level;
+- outside fenced code blocks, a **numbered list item**, such as
+  `3. Turn off **Guest browsing**.` (or `3)`), at the start of a line or
+  indented under a bullet. Its text is the item's words and every line that
+  belongs to it: lines straight after it with no blank line between, and
+  indented lines (a numbered list nested inside the item is part of its text,
+  not a step of its own). It ends at the next numbered item at its own level, a
+  bullet that isn't indented, a heading, or an unindented line after a blank
+  line.
+
+So every non-blank line of the body, fenced code included, belongs to the intro
+or to one heading's block, and a numbered list item is also a step of its own.
+Lists that restart at 1 in each section are fine, because a step is the pair of
+its number and its text. If two steps have the same number and the same text,
+the record confirms nothing, because a row can't say which one it covers. A
+guide with no steps can't earn a date.
+
+When comparing a Says cell with a step, only these differences are allowed:
+bold, italic and code marks, a link written as `[words](address)` read as its
+words, runs of spaces and line breaks, and one full stop at the end. Every word
+must be there, in order, with the same capital letters. A Says cell can't hold a
+colon, semicolon or bracket, so a step whose text has one can't earn a date
+until it's reworded.

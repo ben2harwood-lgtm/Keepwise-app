@@ -167,8 +167,10 @@ async function guideChecks() {
   });
   const { confirmedCheck, readReview } = await import(`data:text/javascript;base64,${Buffer.from(result.outputFiles[0].text).toString("base64")}`);
   const reviews = path.join(root, "docs/content/source-reviews");
-  return (slug, data, raw) => confirmedCheck(slug, data.sourcesCheckedOn, raw,
-    (Array.isArray(data.sourceLinks) ? data.sourceLinks : []).filter((link) => link && typeof link === "object"), (name) => readReview(name, reviews));
+  // The steps are matched against gray-matter's parsed content, so the frontmatter never counts as guide text, whatever
+  // the file's line endings (Astra Q22, J01-7).
+  return (slug, data, raw, content) => confirmedCheck(slug, data.sourcesCheckedOn, raw,
+    (Array.isArray(data.sourceLinks) ? data.sourceLinks : []).filter((link) => link && typeof link === "object"), (name) => readReview(name, reviews), content);
 }
 
 /** Published legacy library MDX (contentTrace) and the public guides: the only content/ MDX the app serves. */
@@ -219,7 +221,7 @@ export async function collectMdx({ check = false } = {}) {
       frontmatter[sha256(raw)] = [data, content.length];
       if (dir === "content" && served(rel.split(path.sep).join("/"), data)) {
         const name = rel.split(path.sep).join("/");
-        const checked = data.type === "guide" ? checkedOn(path.basename(name, ".mdx"), data, raw) : undefined;
+        const checked = data.type === "guide" ? checkedOn(path.basename(name, ".mdx"), data, raw, content) : undefined;
         docs.push({ file: name, data, ...(checked ? { checkedOn: checked } : {}), body: content });
         bodies.add(content);
       }

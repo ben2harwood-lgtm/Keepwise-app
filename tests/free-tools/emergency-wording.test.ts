@@ -172,8 +172,8 @@ describe("shared instructions in first-hour help and free guides", () => {
 
   it("keeps the incident-specific emergency instructions", () => {
     expect(instructions(web, blackmail)[0].startsWith(danger)).toBe(true);
-    expect(guide("ai-photo-apps")).toContain("If someone is blackmailing, sexually pressuring or threatening a child and there is no immediate danger, contact the police on 101 now.");
-    expect(guide("ai-companions")).toContain("If someone may be sexually pressuring, threatening or grooming your child, contact the police on 101 if there is no immediate danger.");
+    expect(guide("ai-photo-apps")).toContain("If someone is blackmailing, sexually pressuring or threatening a child, tell the police. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now.");
+    expect(guide("ai-companions")).toContain("If someone may be sexually pressuring, threatening or grooming your child, tell the police. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now.");
     expect(guide("hacked-account-or-lost-phone")).toContain("If anyone is in immediate danger or someone is threatening violence, call 999 now.");
     expect(guide("hacked-account-or-lost-phone")).toContain("Call 999 now if the theft is happening or has just happened, the person who took the phone may still be nearby, someone has been hurt or threatened, or anyone feels unsafe.");
     expect(text(firstHour.querySelector('[aria-labelledby="other"]'))).toContain("If it was stolen, report it to the police on 101.");
