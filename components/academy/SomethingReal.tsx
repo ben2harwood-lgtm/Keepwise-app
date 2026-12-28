@@ -1,4 +1,5 @@
 import React from "react";
+import { Numbers } from "../safety/Dial";
 import styles from "./academy.module.css";
 
 /**
@@ -29,9 +30,9 @@ export function SomethingReal() {
     <p style={{ margin: 0 }}><strong>If anyone is in immediate danger or someone is threatening violence, call 999 now.</strong></p>
     <details className={styles.help} data-print-open>
       <summary>For the adult: what to do if a child tells you something worrying</summary>
-      {FIRST.map((text, index) => <p key={text} style={line}>{index === 0 ? <strong>{text}</strong> : text}</p>)}
+      {FIRST.map((text, index) => <p key={text} style={line}>{index === 0 ? <strong>{text}</strong> : <Numbers>{text}</Numbers>}</p>)}
       <p style={line}>Stop the activity and say: “{SAY}”</p>
-      {STEPS.map((text) => <p key={text} style={line}>{text}</p>)}
+      {STEPS.map((text) => <p key={text} style={line}><Numbers>{text}</Numbers></p>)}
       <p style={line}><a href="/emergency">See what to do next</a>.</p>
     </details>
   </div>;

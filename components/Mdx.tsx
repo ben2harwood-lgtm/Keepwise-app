@@ -2,6 +2,7 @@ import Link from "next/link";
 import { compiledMdx } from "../lib/mdx";
 import { servedPath } from "../lib/release";
 import type { ComponentProps } from "react";
+import { Numbers } from "./safety/Dial";
 
 /**
  * Renders a library MDX body (spec §7.6). GFM enabled for the markdown tables in
@@ -18,7 +19,12 @@ function MdxLink({ href = "", ...props }: ComponentProps<"a">) {
   return <a href={href} target="_blank" rel="noopener noreferrer" {...props} />;
 }
 
-export const mdxComponents = { a: MdxLink };
+// Phone numbers in a guide's text dial (components/safety/Dial.tsx).
+const P = ({ children, ...props }: ComponentProps<"p">) => <p {...props}><Numbers>{children}</Numbers></p>;
+const Li = ({ children, ...props }: ComponentProps<"li">) => <li {...props}><Numbers>{children}</Numbers></li>;
+const Td = ({ children, ...props }: ComponentProps<"td">) => <td {...props}><Numbers>{children}</Numbers></td>;
+
+export const mdxComponents = { a: MdxLink, p: P, li: Li, td: Td };
 
 export function Mdx({ source }: { source: string }) {
   const Content = compiledMdx(source);

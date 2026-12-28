@@ -1,3 +1,4 @@
+import { Numbers } from "../safety/Dial";
 import React from "react";
 import type { LearningContent } from "../../contracts/learning-content";
 import type { Item } from "../../lib/academy/practice-library";
@@ -19,7 +20,7 @@ export function BeforeYouStart({ item }: { item: Item<unknown> }) {
 export function TalkAboutIt({ item }: { item: Item<unknown> }) {
   return <section className={styles.glass} aria-labelledby="talk-title">
     <h2 id="talk-title" className={styles.h2}>Talk about it</h2>
-    <ul className={styles.steps}>{item.talk.map((question) => <li key={question}>{question}</li>)}</ul>
+    <ul className={styles.steps}>{item.talk.map((question) => <li key={question}><Numbers>{question}</Numbers></li>)}</ul>
     <p className={styles.small} style={{ margin: "var(--kw-space-3) 0 0" }}>Anyone can skip a question. Nobody has to say who they would tell.</p>
     <SomethingReal />
   </section>;

@@ -94,6 +94,14 @@ it("trust page and guide list: the rule's meaning and overdue sentence, and Chec
   expect(list).not.toContain('<time dateTime="2026-10-01"');
 });
 
+it("guide page: says how long a saved offline copy stays true, to the day its check is due", () => {
+  const keep = (guide: typeof current | typeof none, marks = false) => render(<GuidePage guide={guide} today={TODAY} showFreshness={marks} />).match(/<main[^>]*>/)![0];
+  expect(keep(current)).toContain('data-kw-keep="2027-04-15"');
+  expect(keep(none)).toContain('data-kw-keep="any"');
+  expect(keep(overdue)).toContain('data-kw-keep="any"');
+  expect(keep(current, true)).not.toContain("data-kw-keep");
+});
+
 it("guide route: rendered when asked for while dates are unlocked", async () => {
   vi.spyOn(guides, "getGuide").mockReturnValue(current);
   render(await GuideRoute({ params: Promise.resolve({ slug: current.slug }) }));

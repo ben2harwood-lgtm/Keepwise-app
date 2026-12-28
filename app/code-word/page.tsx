@@ -1,3 +1,4 @@
+import { Numbers } from "../../components/safety/Dial";
 import { searchMetadata } from "@/lib/search";
 import React from "react";
 import Link from "next/link";
@@ -59,14 +60,14 @@ export default function CodeWordPage() {
                 <p>{FIX.ON_A_CALL.now} {LANDLINE}</p>
                 <p>{FIX.STILL_101}</p>
                 {/* Shared words item 4 beside every 101 (Astra Q03 J01-2). */}
-                <p>{FIX.NI_NETWORK}</p>
+                <p><Numbers>{FIX.NI_NETWORK}</Numbers></p>
                 <p>{FIX.WATCHING}</p>
                 <p>{FIX.OTHERWISE} {BANK}</p>
                 <p>{FIX.PASSWORD_OR_CODE}</p>
                 <p>{FIX.ALREADY.ask} <Link href="/first-hour">{FIX.ALREADY.link}</Link>.</p>
                 <p>{FIX.ON_A_CALL.callBack}</p>
-                <p>{FIX.REPORT}</p>
-                <p>{FIX.NI_NETWORK}</p>
+                <p><Numbers>{FIX.REPORT}</Numbers></p>
+                <p><Numbers>{FIX.NI_NETWORK}</Numbers></p>
               </div>
             ) : (
               <div className={styles.panelBody}>

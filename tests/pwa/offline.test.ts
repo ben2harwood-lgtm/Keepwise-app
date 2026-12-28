@@ -160,6 +160,36 @@ it("evicts withdrawn guides and rejects private, non-HTML and redirected copies"
   }
 });
 
+it("keeps a guide built on request only when the page says how long it stays true, and never shows it after that day", async () => {
+  const w = await worker();
+  const today = new Date().toISOString().slice(0, 10);
+  const page = (keep: string, words = "guide") => new Response(`<html><body><main class="a"${keep && ` data-kw-keep="${keep}"`}>${words}</main></body></html>`,
+    { headers: { "content-type": "text/html", "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate" } });
+  for (const keep of ["any", today, "2999-01-01"]) {
+    w.network.mockResolvedValueOnce(page(keep, `kept ${keep}`));
+    await w.save(guide);
+    w.network.mockRejectedValueOnce(new Error("offline"));
+    expect(await (await w.navigate(guide).result)?.text(), keep).toContain(`kept ${keep}`);
+  }
+  // No word from the page (a holding page, a member page), a day that has passed, or anything else: not kept, and the older copy goes.
+  for (const keep of ["", "2020-01-01", "soon"]) {
+    w.network.mockResolvedValueOnce(page("any"));
+    await w.save(guide);
+    w.network.mockResolvedValueOnce(page(keep));
+    await w.save(guide);
+    expect(w.entries(), keep).toEqual([]);
+  }
+  // Only a guide can say so.
+  w.network.mockResolvedValueOnce(page("any"));
+  await w.save("/guides");
+  expect(w.entries()).toEqual([]);
+  // Its day has passed since it was kept.
+  w.stores.get("kw-offline-v1")!.set(origin + guide, page("2020-01-01"));
+  w.network.mockRejectedValueOnce(new Error("offline"));
+  await expect(w.navigate(guide).result).rejects.toThrow("offline");
+  expect(w.entries()).toEqual([]);
+});
+
 it("clears only Keepwise caches on sign-out, leaving the POST to the browser and fencing pending writes", async () => {
   const w = await worker();
   await w.dispatch("activate").done;

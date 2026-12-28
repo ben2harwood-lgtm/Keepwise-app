@@ -29,6 +29,9 @@ export const metadata: Metadata = {
   description:
     "Four questions, an instant first-phone plan, and step-by-step set-up linked to Apple's and Google's own instructions. Not monitoring software.",
   metadataBase: new URL(brand.url),
+  // iPhone Safari turns phone numbers into links before React starts, and React then draws the whole page again. Numbers
+  // that matter are real links instead (components/safety/Dial.tsx).
+  formatDetection: { telephone: false },
   ...SHARE_METADATA,
   // Only individual free pages can opt in through searchMetadata.
   robots: { index: false, follow: false },

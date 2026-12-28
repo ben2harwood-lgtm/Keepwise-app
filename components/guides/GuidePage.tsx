@@ -11,6 +11,7 @@ import { RecheckReminder } from "../notices/RecheckReminder";
 import { guideArea, guideTabTitle, type Guide } from "../../lib/guides";
 import { Research } from "../trust/Research";
 import { checkRuleClaim, guideTemplateClaim } from "../../lib/trust/claims";
+import { GUIDE_CHECK_DATES_OPEN } from "../../lib/launch";
 import { CHECK_RULE, CHECK_RULE_CLAIMS, ruleToday, shownCheck } from "../../lib/trust/check-rule";
 import { servedPath } from "../../lib/release";
 import { WhyWeAdvise } from "../trust/WhyWeAdvise";
@@ -55,12 +56,15 @@ export function GuidePage({ guide, showFreshness, today = ruleToday() }: { guide
   const check = shownCheck(guide, today);
   const ruleLine = (key: keyof typeof CHECK_RULE) =>
     servedPath(`/guides/${guide.slug}`) && checkRuleClaim(CHECK_RULE_CLAIMS[key], CHECK_RULE[key], "/guides/[slug]");
+  // How long a saved offline copy of this page stays true (lib/pwa/worker.js): while a check shows, until the day it is
+  // due again. With no dated check on the page, nothing in it runs out. Older freshness marks set no day, so no copy is kept.
+  const keep = !GUIDE_CHECK_DATES_OPEN || showFreshness ? undefined : check.state === "current" ? check.dueOn : "any";
   return (
     <>
       <SearchArticle path={`/guides/${guide.slug}`} headline={guideTabTitle(guide)} dateModified={guide.updatedAt}
         parent={{ path: "/guides", name: "Free guides" }} />
       <SiteHeader descriptor={guide.kind === "Family guide" ? "Free family guide" : guide.kind} />
-      <main className={styles.page}>
+      <main className={styles.page} data-kw-keep={keep}>
         <section className={`kw-backdrop ${styles.hero}`}>
           <div className="narrow">
             <p className={styles.kicker}>

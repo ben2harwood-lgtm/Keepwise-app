@@ -1,4 +1,5 @@
 import React from "react";
+import { Dial, Numbers } from "../safety/Dial";
 import { PrintOpen } from "./PrintOpen";
 import styles from "./academy.module.css";
 
@@ -21,22 +22,22 @@ export function AdultHelp({ child, young = false }: { child?: "script" | "link";
     <h2 id="help-now-title" className={styles.h2}>Need help now?</h2>
     <p style={{ margin: 0 }}><strong>If anyone is in immediate danger or someone is threatening violence, call 999 now.</strong></p>
     <p style={{ margin: "var(--kw-space-3) 0 0" }}>If you’re afraid of someone who may be watching your accounts or phone, open the first question below before you call your bank or change a password.</p>
-    {young && <p style={{ margin: "var(--kw-space-3) 0 0" }}>You can stop this activity at any point. You don’t have to tell the person with you why. If you’re under 19, you can call Childline free, any time, on 0800 1111, or chat at childline.org.uk.</p>}
+    {young && <p style={{ margin: "var(--kw-space-3) 0 0" }}>You can stop this activity at any point. You don’t have to tell the person with you why. If you’re under 19, you can call Childline free, any time, on <Dial n="0800 1111" />, or chat at childline.org.uk.</p>}
     <details className={styles.help} data-print-open>
       <summary>Afraid of someone close to you?</summary>
       <p>Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check.</p>
       <p>Domestic abuse advice, free, any time</p>
-      <ul className={styles.steps}>{LINES.map((line) => <li key={line}>{line}</li>)}</ul>
+      <ul className={styles.steps}>{LINES.map((line) => <li key={line}><Numbers>{line}</Numbers></li>)}</ul>
     </details>
     <details className={styles.help} data-print-open>
       <summary>Is someone threatening you, or pushing you for money or pictures?</summary>
       <p>Stop replying. Don’t pay, and don’t send anything else. If nobody is in immediate danger and nobody is threatening violence, call the police on 101 now. <a href="/emergency#sextortion">Get help with threats and blackmail now.</a></p>
-      <p>In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.</p>
+      <p><Numbers>In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.</Numbers></p>
     </details>
     <details className={styles.help} data-print-open>
       <summary>Is a scam still happening?</summary>
       <p>Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. Don’t hand anything over. Use a different phone line if you can, because the scammer may still be on the landline. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. In England, Wales or Northern Ireland, if the scam is still happening and it isn’t an emergency, call the police on 101.</p>
-      <p>In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.</p>
+      <p><Numbers>In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.</Numbers></p>
     </details>
     <details className={styles.help} data-print-open>
       <summary>Already paid, shared bank details or a code, or let someone into your device?</summary>
