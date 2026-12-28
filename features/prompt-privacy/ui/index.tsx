@@ -4,11 +4,21 @@ import React, { useEffect, useRef, useState } from "react";
 import { memberButton } from "../../../lib/member/ui";
 import { sliceTextSpan } from "../../_kit/text-span";
 import styles from "./prompt.module.css";
-import { checkPrompt, MAX_PROMPT_LENGTH, replaceFinding, type PromptCheck } from "../logic/check";
+import { checkPrompt, MAX_PROMPT_LENGTH, NEXT_STEP, REPLACEMENTS, replaceFinding, type PromptCheck } from "../logic/check";
 
 const example = "Help me write a polite note to the club. My contact is organiser@example.test. Login code: 123456.";
+const cannotSpot = [
+  "A person's story or situation that others would recognise.",
+  "First names on their own, nicknames and usernames.",
+  "Towns, clubs, teams and events that point to where you live.",
+  "Photos, screenshots and files you attach to the AI tool.",
+  "Details that are misspelt or written in an unusual way.",
+];
+const before = "Robin Example is 11 and goes to Pretend Primary School. He has ADHD. We live at 14 Pretend Road, ZZ99 9ZZ. Help me plan a homework routine.";
+const after = "My 11-year-old has ADHD. Help me plan a homework routine that works after school.";
+
 const statusCopy = {
-  empty: "Add a fictional extract before checking.",
+  empty: "Add some text before checking.",
   "too-long": "The new extract was too long and was not kept or checked. Your previous text is still in the editor. Use 4,000 characters or fewer, or review the extract yourself.",
   "too-many-matches": "The check stopped before it could finish. Try a shorter extract.",
   incomplete: "The check could not finish. Try a shorter extract or read it through yourself.",
@@ -55,12 +65,13 @@ export default function PromptPrivacyScreen() {
 
   const summary = result?.status === "complete"
     ? result.findings.length
-      ? `${result.findings.length} ${result.findings.length === 1 ? "detail to review" : "details to review"}.`
-      : "No supported pattern was found. Read through the whole extract for other private details."
+      ? `${result.findings.length} ${result.findings.length === 1 ? "detail to review" : "details to review"}. This is not a full list, so read the rest too.`
+      : "No supported pattern was found. That does not mean it is fine to share. Read through the whole extract for other private details."
     : result ? statusCopy[result.status] : message;
 
-  return <section aria-label="Check a fictional prompt">
-    <p>Type or paste only the fictional extract you want to check. The check runs on this page only when you choose Check this text. It does not read other text or send your extract to an AI service.</p>
+  return <section aria-label="Check text before you share it">
+    <p>Paste the text you are about to give an AI tool, such as a message, an email or notes about your child. It stays in this browser. KeepWise does not store it or send it anywhere, and leaving the page clears it.</p>
+    <p>The check runs on this page only when you choose Check this text. It does not read other text or send your extract to an AI service.</p>
     <p id="prompt-privacy-limits">This checks a small set of patterns and can miss secrets, names and other identifying details. Review the whole extract yourself before sharing. You can edit any text and check it again.</p>
     <button type="button" className="button button-secondary" style={memberButton} onClick={() => {
       updateText(example, "Fictional example loaded. Choose Check this text to scan it.");
@@ -80,7 +91,7 @@ export default function PromptPrivacyScreen() {
       value={text}
       onChange={(event) => updateText(event.currentTarget.value)}
     />
-    <p id="prompt-privacy-note">Use up to 4,000 characters. Leave out real messages, passwords and private information.</p>
+    <p id="prompt-privacy-note">Use up to 4,000 characters.</p>
     <div className={styles.actions}>
       <button type="button" className="button button-primary" style={memberButton} onClick={runCheck}>Check this text</button>
       <button type="button" className="button button-secondary" style={memberButton} onClick={() => {
@@ -89,25 +100,41 @@ export default function PromptPrivacyScreen() {
       }}>Clear text and results</button>
     </div>
     <p role="status">{summary}</p>
-    {result?.status === "complete" && result.findings.length > 0 && <section className={`kw-glass ${styles.findings}`} aria-labelledby="prompt-privacy-findings">
+    {result?.status === "complete" && <section className={`kw-glass ${styles.findings} ${styles.gap}`} aria-labelledby="prompt-privacy-cannot">
+      <h2 id="prompt-privacy-cannot">What this check can’t spot</h2>
+      <ul className={styles.list}>{cannotSpot.map((line) => <li key={line}>{line}</li>)}</ul>
+      <p>Review the whole extract yourself before sharing.</p>
+    </section>}
+    {result?.status === "complete" && result.findings.length > 0 && <section className={`kw-glass ${styles.findings} ${styles.gap}`} aria-labelledby="prompt-privacy-findings">
       <h2 id="prompt-privacy-findings">Review the highlights</h2>
       <ol>
         {result.findings.map((finding, index) => <li key={finding.start}>
           <p><strong>{finding.labels.join(", ")}</strong><br /><mark className={styles.match}>
             {sliceTextSpan(text, finding)}
           </mark></p>
+          <p>{NEXT_STEP[finding.labels[0]]}</p>
           <div className={styles.actions}>
             <button type="button" className="button button-secondary" style={memberButton} onClick={() => {
               editor.current?.focus();
               editor.current?.setSelectionRange(finding.start, finding.end);
             }}>Edit detail {index + 1} in text</button>
             <button type="button" className="button button-secondary" style={memberButton} onClick={() => {
-              updateText(replaceFinding(text, finding), "Detail replaced. Check the edited text again.");
+              updateText(replaceFinding(text, finding, REPLACEMENTS[finding.labels[0]]), "Detail replaced. Check the edited text again.");
               editor.current?.focus();
-            }}>Replace detail {index + 1} with [removed]</button>
+            }}>Replace detail {index + 1} with “{REPLACEMENTS[finding.labels[0]]}”</button>
           </div>
         </li>)}
       </ol>
+    </section>}
+    {result?.status === "complete" && <section className={`kw-glass ${styles.findings} ${styles.gap}`} aria-labelledby="prompt-privacy-next">
+      <h2 id="prompt-privacy-next">What to do next</h2>
+      <p>Swap each detail for a general word, then check again. For example, write “my 11-year-old” instead of a name and age, and “a school in our town” instead of the school’s name.</p>
+      <dl className={styles.example}>
+        <dt>Before</dt>
+        <dd>{before}</dd>
+        <dt>After</dt>
+        <dd>{after}</dd>
+      </dl>
     </section>}
   </section>;
 }

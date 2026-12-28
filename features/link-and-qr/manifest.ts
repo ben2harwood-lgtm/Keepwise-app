@@ -5,7 +5,7 @@ export const manifest = {
   slug: "link-and-qr",
   title: "Link and QR preview",
   audience: ["adult"],
-  jobToBeDone: "Read a QR image or compare a web address with the host you expected.",
+  jobToBeDone: "Check where a link or QR code goes, before anyone opens it.",
   applicability: [{ platform: "web", versions: [], locales: ["en-GB"] }],
   mode: "observed-test",
   requiredPermissions: [],
@@ -17,6 +17,7 @@ export const manifest = {
   sourceIds: ["SRC-04-QR-PREVIEW", "SRC-04-QR", "SRC-04-URI"],
   reviewStatus: "draft",
   release: "dark",
+  realInformation: true,
   dependencies: [],
   supportOwner: "KeepWise",
 } satisfies CapabilityManifest;

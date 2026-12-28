@@ -31,3 +31,25 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+.gap {
+  margin-top: var(--kw-space-3);
+}
+
+.list {
+  margin: 0 0 var(--kw-space-2);
+  padding-left: var(--kw-space-4);
+}
+
+.example {
+  margin: 0;
+}
+
+.example dt {
+  font-weight: 700;
+}
+
+.example dd {
+  margin: 0 0 var(--kw-space-2);
+  overflow-wrap: anywhere;
+}
