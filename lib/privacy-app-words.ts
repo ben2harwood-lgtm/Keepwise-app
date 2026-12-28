@@ -81,6 +81,11 @@ export const NOTICE_ADDITIONS = {
     id: "CLM-1227-059",
     lines: ["If you pay through Apple, Apple takes your payments, renews your membership, tells you about price rises and sends the renewal reminders. We don’t send renewal reminders for those payments. Cancel in your Apple subscriptions settings, and ask Apple for any refund. These parts of the terms are only for memberships bought on keepwise.uk: “Payment and commitment” and “Renewal” just below, sections 4, 5 and 6 (including our own 14-day refund promise), the purchase and renewal emails in section 7, and the billing dates at the end. The rest of these terms still apply to you, including our promises in sections 11 and 12. Nothing here takes away your legal rights, whether against us or Apple."],
   },
+  /** Only while the website keeps guides to read offline (lib/pwa/config.ts). app/kw-offline.js leaves the sensitive ones out. */
+  offlineGuides: {
+    id: "CLM-1227-066",
+    lines: ["So that you can read them with no connection, this browser keeps copies of the free guides you open and our list of guides. Our app keeps the course session you’re on and the next one instead. The copies hold nothing you’ve told us, but someone who checks this device could see which guides you opened. We don’t keep copies of our guides about bullying, sexual pictures and AI companions. Signing out or deleting your account in this browser deletes the copies. Otherwise they stay until we replace them or you clear them in this browser’s site-data settings."],
+  },
   sharingRecovery: {
     id: "CLM-1227-060",
     lines: ["If your household has a recovery code, we also keep when the current one was made and which account made it. Every approved adult sees the date, and whether they or another adult made it. Any of them can make a new code, and then the old one stops working. We delete this record with the code. If the account that made the code is deleted, we no longer hold who made it."],

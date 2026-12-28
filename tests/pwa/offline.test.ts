@@ -5,6 +5,8 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { GET as manifest } from "../../app/keepwise.webmanifest/route";
 import { GET as script } from "../../app/kw-offline.js/route";
 import { brand } from "../../lib/brand";
+import { getGuides } from "../../lib/guides";
+import { guideNeedsWarning } from "../../lib/safety/watched-device";
 import { serve as middleware } from "../../middleware";
 
 const origin = "https://family.test";
@@ -128,6 +130,19 @@ it("does not handle other routes, origins, parameters, writes or Next data reque
   expect(w.navigate(guide, "GET", "cors").result).toBeUndefined();
   expect(w.network).not.toHaveBeenCalled();
   expect(w.entries()).toEqual([]);
+});
+
+it("never keeps a guide that someone checking the device shouldn't find", async () => {
+  const w = await worker();
+  await w.dispatch("activate").done;
+  const kept = w.entries();
+  for (const slug of ["cyberbullying", "ai-photo-apps", "picture-help", "ai-companions"]) {
+    expect(guideNeedsWarning(slug)).toBe(true);
+    expect(getGuides().some(one => one.slug === slug), slug).toBe(true);
+    await w.save("/guides/" + slug);
+    expect(w.navigate("/guides/" + slug).result, slug).toBeUndefined();
+  }
+  expect(w.entries()).toEqual(kept);
 });
 
 it("evicts withdrawn guides and rejects private, non-HTML and redirected copies", async () => {

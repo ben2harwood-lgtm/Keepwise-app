@@ -63,6 +63,16 @@ describe("lines the outside check asked the privacy notice to add", () => {
     expect(has(await notice(ids, { page: "terms" }), NOTICE_ADDITIONS.termsApple.id)).toBe(false);
   });
 
+  it("says which guides this browser keeps to read offline, account or not, only while it keeps them", async () => {
+    const ids = all.map(({ id }) => id);
+    expect(has(await notice(ids), NOTICE_ADDITIONS.offlineGuides.id)).toBe(false);
+    vi.stubEnv("KEEPWISE_PWA", "1");
+    try {
+      for (const accounts of [true, false]) expect(has(await notice(ids, { accounts }), NOTICE_ADDITIONS.offlineGuides.id)).toBe(true);
+      expect(has(await notice([]), NOTICE_ADDITIONS.offlineGuides.id)).toBe(false);
+    } finally { vi.unstubAllEnvs(); }
+  });
+
   it("offers deleting now only while the deletion page does", async () => {
     expect(has(await notice(all.map(({ id }) => id)), NOTICE_ADDITIONS.deleteNow.id)).toBe(false);
   });

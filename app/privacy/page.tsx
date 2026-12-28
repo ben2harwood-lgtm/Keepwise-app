@@ -1,6 +1,7 @@
 import { appleStore } from "../../lib/billing/apple/store";
 import { OFFLINE_NOTICE } from "../../lib/household/offline-copy";
 import { appOfflineEnabled } from "../../lib/pwa/app-offline";
+import { pwaEnabled } from "../../lib/pwa/config";
 import { claims } from "../../lib/trust/claims-slim.generated.json";
 import { searchMetadata } from "@/lib/search";
 import React from "react";
@@ -177,6 +178,7 @@ function FreeToolsPrivacy({ accounts = false }: { accounts?: boolean }) {
     <p>Names and numbers you type on the callback card stay on the page. We do not save or receive them. Keep any downloads and printouts private. Clearing the browser does not remove those copies.</p>
     <p>Your browser makes guide reminders as calendar files. We do not receive them. If you add one to a shared calendar, other people may see it.</p>
     <p>An adult may enter information about a child or another trusted person when using these tools. The browser uses it to make the plan or card. We do not receive those entries. Only enter what you need, and tell the other person where it is safe and appropriate to do so.</p>
+    {pwaEnabled() && <Added line="offlineGuides" />}
   </>;
 }
 

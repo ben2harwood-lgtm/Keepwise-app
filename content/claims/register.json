@@ -164618,6 +164618,22 @@
       "owner": "Content: overnight charging fix",
       "status": "pending-ben",
       "withdrawWhen": "The wording, the source or its advice changes."
+    },
+    {
+      "id": "CLM-1227-066",
+      "wording": "So that you can read them with no connection, this browser keeps copies of the free guides you open and our list of guides. Our app keeps the course session you’re on and the next one instead. The copies hold nothing you’ve told us, but someone who checks this device could see which guides you opened. We don’t keep copies of our guides about bullying, sexual pictures and AI companions. Signing out or deleting your account in this browser deletes the copies. Otherwise they stay until we replace them or you clear them in this browser’s site-data settings.",
+      "sources": [
+        "lib/privacy-app-words.ts"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "lib/pwa/worker.js and app/kw-offline.js/route.ts: public copies of visited guides and the guide index, fetched without cookies; cleared at sign-out, account deletion and by each new worker. Guides in lib/safety/watched-device.ts are left out (tests/pwa/offline.test.ts). In the app, components/course/CourseOffline.tsx keeps the current and next course sessions.",
+      "scope": "Privacy notice, hidden until approved (lib/privacy-app-words.ts), and shown only with KEEPWISE_PWA=1. Renumber to the real pull request.",
+      "owner": "Project review",
+      "status": "pending-ben",
+      "withdrawWhen": "What the notice describes changes."
     }
   ]
 }
