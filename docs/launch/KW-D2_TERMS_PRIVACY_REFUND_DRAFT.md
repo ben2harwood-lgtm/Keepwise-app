@@ -268,7 +268,7 @@ While account deletion is unfinished, we keep a coded receipt, the time and the 
 
 **Keeping one adult’s choices apart from another’s**
 
-To keep one adult’s saved choices apart from another’s, this browser keeps a coded reference to the signed-in account. It is removed or replaced after you sign out here or another account signs in here. If your sign-in simply expires, it stays. When you sign out everywhere, this browser also keeps the time you asked. It removes that when KeepWise next opens here and finds that the sign-out has finished or failed. Clearing KeepWise’s site data removes both. When you sign out everywhere or confirm account deletion, this tab briefly keeps the account reference so we clear the right person’s choices. We remove that temporary reference when the check finishes. If the check is interrupted, it may stay until the tab closes.
+To keep one adult’s saved choices apart from another’s, this browser keeps a coded reference to the signed-in account. It is removed or replaced after you sign out here or another account signs in here. If your sign-in simply expires, it stays. When you sign out here or confirm account deletion, this browser also keeps a short record of it: what you asked for, a random code, a time limit and the same coded reference. It removes that when KeepWise next opens here and finds that the request has finished or failed. Clearing KeepWise’s site data removes both. This tab briefly keeps a copy of that record so we clear the right person’s choices. We remove that copy when the check finishes. If the check is interrupted, it may stay until the tab closes.
 
 We do not use advertising or tracking cookies.
 

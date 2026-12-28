@@ -641,6 +641,14 @@ describe("kwn_notices", () => {
     expect((await due("2031-03-13T12:00:00Z")).map((r) => [r.key, r.invoice_id])).toEqual([[key(r2), march.invoice_id]]);
     await sendAndDeliver(await claim(u, "cooling_off", key(r2), "2031-03-13T12:00:00.000Z"), "2031-03-13T12:00:00.000Z");
     expect((await info())?.toISOString()).toBe("2031-03-13T12:00:00.000Z");
+    // A message Stripe made before a renewal, and that we handled after it, still counts one.
+    const late = await adult(); const lateSub = await subscription(late, { startsInDays: -3000, renewsInDays: 20, status: "past_due" });
+    const over = new Date(Date.now() - DAY).toISOString(); const before = new Date(Date.now() - 2 * DAY).toISOString();
+    const set = (end: string, invoice: string | null) => rows("update billing_subscriptions set current_period_end=$2, status_at=$3, upgrade_invoice=$4 where id=$1", [lateSub, end, before, invoice]);
+    const count = async () => (await rows("select 1 from notice_renewals where subscription_id=$1", [lateSub])).length;
+    await rows("delete from notice_renewals where subscription_id=$1", [lateSub]);
+    await set(over, null); expect(await count()).toBe(0);
+    await set(new Date(Date.now() + 29 * DAY).toISOString(), null); expect(await count()).toBe(1);
     // Erasing the membership takes its renewals too. An upgrade moves the end while the old period is still running: not a renewal.
     await move("2032-03-20T09:00:00Z", "2031-03-20T09:00:00Z", "active");
     expect((await rows("select 1 from notice_renewals where subscription_id = $1", [sub]))).toHaveLength(2);
@@ -1188,7 +1196,7 @@ describe("kwn_notices", () => {
         "kwn_request_cancellation(uuid,uuid,text,text,timestamptz,text,text,boolean)", "kwn_cancellation_work(timestamptz)",
         "kwn_complete_cancellation(text,timestamptz,boolean)", "kwn_resume(uuid,uuid,uuid)",
         "kwn_claim_renewal(uuid,uuid,text)", "kwn_release_renewal(uuid,uuid)",
-        "kwn_record_ack(uuid,uuid,text,timestamptz,boolean,text,bigint)", "kwn_due_acks(timestamptz,text,text)",
+        "kwn_record_ack(uuid,uuid,text,timestamptz,boolean,text,bigint)", "kwn_due_acks(timestamptz,text,text)", "kwn_note_outcome(text,boolean)",
         "kwn_waiting_confirmation(uuid)", "kwn_confirmation_saved(uuid,text,timestamptz)", "kwn_confirmation_given(text)", "kwn_confirmation_downloaded(uuid,text,timestamptz)", "kwn_due_payment_failed(timestamptz)",
         "kwn_last_reminder_renewal(timestamptz,timestamptz)", "kwn_period_edges(uuid)", "kwn_claim(uuid,text,text,timestamptz,integer,integer,integer,text)", "kwn_reword(uuid,uuid,timestamptz,integer,text)", "kwn_retry_keys(timestamptz,integer,integer)", "kwn_finish(uuid,text,text,timestamptz,uuid)",
         "kwn_purchase_copy(uuid,text)", "kwn_start_request(uuid,timestamptz)", "kwn_delivery_event(text,text,timestamptz)",

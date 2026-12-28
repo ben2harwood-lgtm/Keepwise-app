@@ -75,6 +75,14 @@ describe("the day's limit", () => {
     expect(w.calls.filter((c) => c.name === "kwn_claim").map((c) => c.args.send_key)).toEqual(["sub1:x", "sub3:x"]);
     expect(report.skipped.capped).toBe(2);
   });
+  it("lets one that holds a place be tried again when the day is already full", async () => {
+    const w = world({ kwn_due_renewals: [reminder(1), reminder(2)], kwn_retry_keys: [{ kind: "renewal_late", key: "sub2:x" }] });
+    const db = { from: () => ({ select: () => ({ eq: () => ({ count: 90, error: null }) }) }), rpc: (w.db as unknown as { rpc: unknown }).rpc } as never;
+    const report = await runNotices(db, { ...w.sender, name: "resend" }, options);
+    expect(w.sent.map((m) => m.to)).toEqual(["p2@example.test"]);
+    expect(w.calls.filter((c) => c.name === "kwn_claim").map((c) => c.args.send_key)).toEqual(["sub2:x"]);
+    expect(report.skipped.capped).toBe(1);
+  });
   it("leaves half of itself to required emails", async () => {
     const checkin = Array.from({ length: 5 }, (_, i) => ({ user_id: USER, email: `c${i}@example.test`, key: `${USER}:${i}` }));
     const w = world({ checkin, kwn_due_renewals: [reminder(1)] });
@@ -91,6 +99,31 @@ describe("the day's limit", () => {
     const report = await runNotices(w.db, w.sender, options);
     expect(w.sent.map((m) => m.to)).toEqual(["p1@example.test"]);
     expect(report.backlog.checkin).toBe(1);
+  });
+});
+
+describe("the record of a Family Plus refund", () => {
+  const ack = { user_id: USER, email: "u@example.test", key: "sub:req", action: "refund", ends_at: "2027-12-20T09:00:00Z", past_due: false, amount_pence: 11000,
+    ended_on: "2027-12-20T09:00:00Z", upgrade: true, family_end: "2028-05-01T09:00:00Z", family_kept: null as boolean | null, later_payments: false };
+  it("notes before it goes whether it could only say if, so the second follows", async () => {
+    const notes = async (row: object) => {
+      const w = world({ kwn_due_acks: [row] }, (name) => name === "kwn_note_outcome" ? { data: true, error: null } : undefined);
+      await runNotices(w.db, w.sender, options);
+      const names = w.calls.map((c) => c.name); const note = w.calls.find((c) => c.name === "kwn_note_outcome");
+      if (note) expect(names.indexOf("kwn_note_outcome")).toBeLessThan(names.indexOf("kwn_claim"));
+      expect(w.sent).toHaveLength(1);
+      return note?.args;
+    };
+    expect(await notes(ack)).toEqual({ request_key: "sub:req", owed: true });
+    expect(await notes({ ...ack, family_kept: true })).toEqual({ request_key: "sub:req", owed: false });
+    expect(await notes({ ...ack, family_end: "2027-12-01T09:00:00Z" })).toEqual({ request_key: "sub:req", owed: false });
+    expect(await notes({ ...ack, key: "sub:req:outcome", family_kept: true })).toBeUndefined();
+    expect(await notes({ ...ack, upgrade: false })).toBeUndefined();
+  });
+  it("is not sent while that can't be written down", async () => {
+    const w = world({ kwn_due_acks: [ack] }, (name) => name === "kwn_note_outcome" ? { data: null, error: { message: "down" } } : undefined);
+    await runNotices(w.db, w.sender, options);
+    expect(w.sent).toHaveLength(0);
   });
 });
 

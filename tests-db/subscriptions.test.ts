@@ -656,6 +656,19 @@ describe("requested erasure (migration 32)", () => {
     expect(await held()).toBe(`${full} 9900`);
   });
 
+  it("keeps a refund we have asked for again when Stripe repeats the same failure", async () => {
+    const payment = id("pi"); const [first, second] = [id("re"), id("re")];
+    const hold = (refund: string, gaveUp = false) => rows("select kws_hold_refund($1,$2,9900,$3,9900)", [payment, refund, gaveUp]);
+    const owed = async () => (await rows<{ owed: boolean }>("select owed from kws_refund_holds where payment_id=$1", [payment]))[0].owed;
+    await hold(first); expect(await owed()).toBe(false);
+    await rows("select kws_owe_refund($1,9900)", [payment]);
+    await hold(first); expect(await owed()).toBe(true);
+    // A new failure, or giving up, still needs a person.
+    await hold(second); expect(await owed()).toBe(false);
+    await rows("select kws_owe_refund($1,9900)", [payment]);
+    await hold(first, true); expect(await owed()).toBe(false);
+  });
+
   it("counts each failed refund of one payment, up to the whole of it, and settles them together", async () => {
     const payment = id("pi"); const re = [id("re"), id("re"), id("re"), id("re")];
     const hold = (refund: string | null, amount: number) => rows("select kws_hold_refund($1,$2,$3,false,9900)", [payment, refund, amount]);

@@ -35,7 +35,7 @@ const FUNCTIONS = [
   "kws_reviewer_reserve", "kws_reviewer_reset",
   "kw_redeem_founding", "kw_revoke_founding", "kw_founding_report",
   // Team 12 notices (supabase/migrations/kwn_notices.sql).
-  "kwn_record_ack", "kwn_due_acks",
+  "kwn_record_ack", "kwn_due_acks", "kwn_note_outcome",
   "kwn_request_cancellation", "kwn_complete_cancellation", "kwn_resume", "kwn_cancellation_work",
   "kwn_claim_renewal", "kwn_release_renewal",
   "kwn_member_open", "kwn_set_choices", "kwn_unsubscribe", "kwn_due_gift_confirmations", "kwn_due_renewals", "kwn_renewal_support", "kwn_note_missed", "kwn_missed_alerted", "kwn_due_cooling_off", "kwn_due_optin", "kwn_claim", "kwn_finish", "kwn_late_receipts", "kwn_reword", "kwn_retry_keys", "kwn_not_ready", "kwn_accepted", "kwn_support_place", "kwn_due_confirmations", "kwn_waiting_confirmation", "kwn_confirmation_saved", "kwn_confirmation_downloaded", "kwn_due_payment_failed", "kwn_purchase_copy", "kwn_delivery_event",

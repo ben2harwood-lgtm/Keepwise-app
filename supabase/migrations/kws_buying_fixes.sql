@@ -123,14 +123,17 @@ alter table kws_refund_holds add column owed boolean not null default false;
 drop function kws_hold_refund(text,text,integer,boolean);
 create function kws_hold_refund(payment text, refund text, amount integer, gave_up boolean, whole integer default null) returns void
 language plpgsql security definer set search_path = public, pg_temp as $$
-declare outstanding integer;
+declare outstanding integer; told boolean := false;
 begin
   if gave_up is not true and kws_gift_refund_open(payment) then return; end if;
   -- One message at a time for a payment, so two failures at once are both counted.
   perform pg_advisory_xact_lock(hashtextextended('kws_refund:' || payment, 0));
   if refund is not null then
     insert into kws_failed_refunds(refund_id, payment_id, amount_pence) values (refund, payment, amount) on conflict (refund_id) do nothing;
+    told := not found;
     if exists(select from kws_failed_refunds f where f.refund_id = refund and f.settled_at is not null) then return; end if;
+    -- Stripe sends the same failure more than once. We have already asked for that money again, so it stays ours to finish.
+    if told and gave_up is not true and exists(select from kws_refund_holds h where h.payment_id = payment and h.owed and h.closed_at is null) then return; end if;
   end if;
   select sum(f.amount_pence) into outstanding from kws_failed_refunds f where f.payment_id = payment and f.settled_at is null;
   outstanding := greatest(amount, least(coalesce(outstanding, 0), coalesce(whole, amount)));

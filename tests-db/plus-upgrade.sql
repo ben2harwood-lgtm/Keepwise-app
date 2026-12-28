@@ -165,6 +165,7 @@ begin
       raise exception 'wrong upgrade refund record before the refund';
     end if;
     -- The first record goes out now, so it can only say what depends on the refund.
+    if kwn_note_outcome(cancel_key, true) is not true then raise exception 'outcome not noted'; end if;
     insert into notice_sends(user_id, kind, key, state, claimed_at, first_claimed_at, basis_at, sent_at, provider_id)
       values (adult, 'acknowledgement', cancel_key, 'sent', now(), now(), now(), now(), 'em_' || cancel_key);
     if exists(select 1 from kwn_due_acks(now(), null) a where starts_with(a.key, cancel_key)) then raise exception 'second refund record before the refund'; end if;
@@ -190,12 +191,12 @@ begin
     -- The second says which way it went, with its own day to go out in. Not sent when the first already knew, or once it has gone.
     if (select count(*) from kwn_due_acks(now(), null) a where starts_with(a.key, cancel_key)) <> 1
       or not exists(select 1 from kwn_due_acks(now(), cancel_key || ':outcome') a where a.upgrade and a.family_kept = restore
-        and a.family_end = stops and a.ended_on = changed and a.channel = 'account' and a.notified_at > now() - interval '1 minute') then
+        and a.family_end = stops and a.ended_on = changed and a.channel = 'account' and a.notified_at = refunded) then
       raise exception 'wrong upgrade refund record after the refund';
     end if;
-    update notice_sends set basis_at = now() + interval '1 minute' where key = cancel_key;
+    perform kwn_note_outcome(cancel_key, false);
     if exists(select 1 from kwn_due_acks(now(), null) a where starts_with(a.key, cancel_key)) then raise exception 'second refund record not needed'; end if;
-    update notice_sends set basis_at = now() where key = cancel_key;
+    perform kwn_note_outcome(cancel_key, true);
     insert into notice_sends(user_id, kind, key, state, claimed_at, first_claimed_at, basis_at, sent_at, delivered_at, provider_id)
       values (adult, 'acknowledgement', cancel_key || ':outcome', 'sent', now(), now(), now(), now(), now(), 'em_o' || cancel_key);
     if exists(select 1 from kwn_due_acks(now(), null) a where starts_with(a.key, cancel_key)) then raise exception 'second refund record sent twice'; end if;

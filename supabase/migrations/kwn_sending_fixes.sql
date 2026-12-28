@@ -89,8 +89,10 @@ grant select, insert on notice_renewals to service_role;
 create function kwn_note_renewal() returns trigger
 language plpgsql set search_path = public, pg_temp as $$
 begin
-  -- The old period was over by the time Stripe reported this one. A Plus upgrade moves the end before that, so it never counts.
-  if new.current_period_end > old.current_period_end and old.current_period_end <= new.status_at then
+  -- The old period is over. By our own clock too, because a message Stripe made before the renewal can arrive after it and
+  -- carry the new end. A Plus upgrade moves the end early, so it never counts.
+  if new.current_period_end > old.current_period_end and old.current_period_end <= greatest(new.status_at, clock_timestamp())
+      and new.upgrade_invoice is not distinct from old.upgrade_invoice then
     insert into notice_renewals (subscription_id, renewed_at) values (new.id, old.current_period_end) on conflict do nothing;
   end if;
   return new;
@@ -635,16 +637,15 @@ end $$;
 -- record's own deadline. One the provider accepted but never delivered is due again after 24 hours, like other required
 -- notices. A cancelled gift's record is listed only for the kind of payment this site takes. Without a mode, only real ones.
 -- A refund of a Plus upgrade gets a second record once it is known whether Family carries on, if the first one was written
--- before that. The first goes at once, so it can only say "if". When we learnt of each refund, by our own clock:
-alter table billing_payments add column refund_recorded_at timestamptz;
-create function kwn_refund_recorded() returns trigger
+-- before that. The first goes at once, so it can only say "if". The run notes which it is, just before each send of the first.
+alter table notice_acknowledgements add column outcome_owed boolean not null default false;
+grant update (outcome_owed) on notice_acknowledgements to service_role;
+create function kwn_note_outcome(request_key text, owed boolean) returns boolean
 language plpgsql set search_path = public, pg_temp as $$
 begin
-  new.refund_recorded_at := case when new.refunded then coalesce(new.refund_recorded_at, clock_timestamp()) end;
-  return new;
+  update notice_acknowledgements a set outcome_owed = owed where a.key = request_key;
+  return found;
 end $$;
-create trigger kwn_refund_recorded before insert or update of refunded on billing_payments
-  for each row execute function kwn_refund_recorded();
 drop function kwn_due_acks(timestamptz,text);
 create function kwn_due_acks(at timestamptz, only_key text, mode text default 'live')
 returns table (key text, user_id uuid, email text, action text, ends_at timestamptz, past_due boolean, amount_pence integer,
@@ -661,7 +662,7 @@ language sql stable set search_path = public, pg_temp as $$
     case when p.invoice_id = s.upgrade_invoice and p.refunded then coalesce(s.plan = s.family_plan and s.ended_at > p.refunded_at, false) end,
     coalesce(p.invoice_id is distinct from s.upgrade_invoice and exists (select 1 from billing_payments q
       where q.subscription_id = s.id and q.invoice_id <> p.invoice_id and q.paid_at >= p.paid_at), false),
-    case when k.outcome then p.refund_recorded_at else coalesce(a.notified_at, a.recorded_at) end,
+    case when k.outcome then p.refunded_at else coalesce(a.notified_at, a.recorded_at) end,
     case when k.outcome then 'account' else coalesce(a.channel, 'account') end
   from notice_acknowledgements a join users u on u.id = a.user_id
   left join billing_subscriptions s on s.id = a.subscription_id and a.action = 'refund'
@@ -670,10 +671,9 @@ language sql stable set search_path = public, pg_temp as $$
   cross join lateral (
     select a.key, false as outcome
     union all
-    -- A send keeps the time its words were written for (basis_at). Ten seconds for two clocks that differ.
-    select a.key || ':outcome', true where p.invoice_id = s.upgrade_invoice and p.refunded and family.period_end > a.ends_at
-      and exists (select 1 from notice_sends n where n.kind = 'acknowledgement' and n.key = a.key and n.provider_id is not null
-        and n.basis_at < p.refund_recorded_at + interval '10 seconds')) k
+    -- Until the first has gone, it is tried again with what is known by then.
+    select a.key || ':outcome', true where a.outcome_owed and p.invoice_id = s.upgrade_invoice and p.refunded
+      and kwn_notice_done('acknowledgement', a.key, at)) k
   where (only_key is null or k.key = only_key) and u.email is not null
     and not kwn_notice_done('acknowledgement', k.key, at)
     and (a.key not like 'gift:%' or exists (select 1 from billing_intents i
@@ -798,7 +798,7 @@ language sql immutable set search_path = public, pg_temp as $$
   end;
 $$;
 
-revoke all on function kwn_note_renewal(), kwn_refund_recorded(), kwn_reminder_days(text,timestamptz), kwn_monthly_renewal(timestamptz,integer), kwn_missed_right_ends(timestamptz),
+revoke all on function kwn_note_renewal(), kwn_note_outcome(text,boolean), kwn_reminder_days(text,timestamptz), kwn_monthly_renewal(timestamptz,integer), kwn_missed_right_ends(timestamptz),
   kwn_monthly_reminder_needed(uuid,timestamptz), kwn_due_renewals(timestamptz), kwn_rebuild_renewals(),
   kwn_note_info_duty(text,boolean,timestamptz), kwn_settle_missed(text,text,text,text,timestamptz,timestamptz),
   kwn_note_missed(timestamptz,integer), kwn_membership_until(uuid,timestamptz), kwn_due_cooling_off(timestamptz,integer),
@@ -810,7 +810,7 @@ revoke all on function kwn_note_renewal(), kwn_refund_recorded(), kwn_reminder_d
   kwn_accepted(uuid,bigint,text,timestamptz), kwn_late_receipts(timestamptz), kwn_reword(uuid,uuid,timestamptz,integer,text),
   kwn_retry_keys(timestamptz,integer,integer), kwn_due_acks(timestamptz,text,text)
   from public, anon, authenticated;
-grant execute on function kwn_reminder_days(text,timestamptz), kwn_monthly_renewal(timestamptz,integer), kwn_missed_right_ends(timestamptz),
+grant execute on function kwn_note_outcome(text,boolean), kwn_reminder_days(text,timestamptz), kwn_monthly_renewal(timestamptz,integer), kwn_missed_right_ends(timestamptz),
   kwn_monthly_reminder_needed(uuid,timestamptz), kwn_due_renewals(timestamptz), kwn_rebuild_renewals(),
   kwn_note_info_duty(text,boolean,timestamptz), kwn_settle_missed(text,text,text,text,timestamptz,timestamptz),
   kwn_note_missed(timestamptz,integer), kwn_membership_until(uuid,timestamptz), kwn_due_cooling_off(timestamptz,integer),

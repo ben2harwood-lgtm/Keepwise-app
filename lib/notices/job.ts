@@ -109,7 +109,9 @@ interface Due { kind: NoticeKind; userId: string; email: string; key: string; la
   /** After the last safe day, a late one still helps until this day. */
   lastUsefulDay?: string;
   /** The moment the law gives, where it is not the end of a day. */
-  deadline?: Date; render: (basis: Date) => Rendered | null; optIn?: OptInKind }
+  deadline?: Date; render: (basis: Date) => Rendered | null; optIn?: OptInKind;
+  /** What the ledger must know before this one is claimed. */
+  note?: () => Promise<unknown> }
 
 const zero = (): Record<NoticeKind, number> =>
   ({ purchase_confirmation: 0, gift_confirmation: 0, acknowledgement: 0, renewal_early: 0, renewal_late: 0, renewal_monthly: 0, cooling_off: 0, payment_failed: 0, checkin: 0, radar: 0, recheck: 0 });
@@ -203,6 +205,9 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
     const deadline = r.notified_at && Number.isFinite(Date.parse(r.notified_at)) ? ackDeadline(r.channel, new Date(r.notified_at)) : undefined;
     due.push({ kind: "acknowledgement", userId: r.user_id, email: r.email, key: r.key,
       ...(deadline ? { deadline, lastSafeDay: ukDate(deadline) } : {}),
+      // Written before a Plus refund settled, it can only say "if" about Family. Then a second one follows (kwn_due_acks).
+      ...(r.upgrade === true && !r.key.endsWith(":outcome") ? { note: () => rpcValue(db, "kwn_note_outcome", { request_key: r.key, 
+        owed: (r.family_kept ?? null) === null && !!r.family_end && Date.parse(r.family_end) > Date.parse(r.ends_at) }) } : {}),
     render: () => r.key.startsWith(GIFT_ACK) ? giftCancelled({ reference: r.key.slice(GIFT_ACK.length), askedAt: new Date(r.ends_at), pence: r.amount_pence })
       : acknowledgement({ action: r.action, endsAt: new Date(r.ends_at), pastDue: r.past_due, amountPence: r.amount_pence,
         ...(r.ended_on ? { endedOn: new Date(r.ended_on) } : {}), laterPayments: r.later_payments === true,
@@ -425,7 +430,15 @@ async function send(db: SupabaseClient, sender: EmailSender | null, due: Due[], 
   let nextSend = 0;
   // The most calls one email can take: claim, new words, send, and its result, told twice and delivered (outbox only).
   const EACH = 5; const keep = options.keep ?? 0;
-  const full = () => options.budget !== undefined && !options.budget.room(EACH + keep);
+  const full = (d: Due) => options.budget !== undefined && !options.budget.room(EACH + (d.note ? 1 : 0) + keep);
+  // Sends that already hold one of today's places may still be tried again once the day is full: an outage at the provider
+  // must not stop everything until midnight. kwn_claim keeps the limit.
+  const onlyRetries = async (): Promise<Set<string>> => {
+    try {
+      return new Set((await rpc<{ kind: string; key: string }>(db, "kwn_retry_keys", { at: new Date().toISOString(), lease_minutes: LEASE_MINUTES,
+        window_hours: IDEMPOTENCY_WINDOW_HOURS })).map((r) => `${r.kind} ${r.key}`));
+    } catch { return new Set(); }
+  };
   // Ones tried a moment ago can't be taken yet. Knowing that first keeps a queue of them from using up the run.
   const notYet = new Set<string>();
   if (sender && !dryRun) try {
@@ -438,8 +451,9 @@ async function send(db: SupabaseClient, sender: EmailSender | null, due: Due[], 
     const optional = OPTIONAL.has(d.kind);
     if (notYet.has(`${d.kind} ${d.key}`)) { report.skipped.claimed += 1; pending(d, "claimed"); continue; }
     if (stopped) { pending(d, "providerStopped"); continue; }
-    if (budget <= 0 || (optional && cap - budget >= optionalCap(cap)) || (retries && !retries.has(`${d.kind} ${d.key}`))) { report.skipped.capped += 1; pending(d, "capped"); continue; }
-    if (!dryRun && ((options.batch !== undefined && calls >= options.batch) || full())) { report.skipped.batched += 1; pending(d, "batched"); continue; }
+    if (budget <= 0 && !retries && sender?.name === "resend" && !dryRun) retries = await onlyRetries();
+    if (retries ? !retries.has(`${d.kind} ${d.key}`) : budget <= 0 || (optional && cap - budget >= optionalCap(cap))) { report.skipped.capped += 1; pending(d, "capped"); continue; }
+    if (!dryRun && ((options.batch !== undefined && calls >= options.batch) || full(d))) { report.skipped.batched += 1; pending(d, "batched"); continue; }
     if (dryRun) { budget -= 1; reportLate(d); continue; }
     if (!sender) { pending(d, "senderOff"); continue; }
     // Written before the claim, so a record that can't be written never takes a place.
@@ -472,6 +486,7 @@ async function send(db: SupabaseClient, sender: EmailSender | null, due: Due[], 
     if (DATED_NOTICES.has(d.kind) && nearUkMidnight(new Date())) { report.skipped.nearMidnight += 1; pending(d, "nearMidnight"); continue; }
     let claimed: { id: string | null; claim: string; basis_at: string; capped?: boolean; words?: string | null; placed?: boolean };
     try {
+      await d.note?.();
       [claimed] = await rpc(db, "kwn_claim",
         { adult: d.userId, what: d.kind, send_key: d.key, at: claimedAt.toISOString(), lease_minutes: LEASE_MINUTES,
           window_hours: IDEMPOTENCY_WINDOW_HOURS, day_cap: sender.name === "resend" ? (optional ? optionalCap(cap) : cap) : null,
@@ -485,17 +500,11 @@ async function send(db: SupabaseClient, sender: EmailSender | null, due: Due[], 
       if (++lost >= 3) stopped = true;
       continue;
     }
-    // Other runs, or sends whose outcome is unknown, hold the day's last places. Those sends may still be tried again: an
-    // outage at the provider must not stop everything until midnight.
+    // Other runs, or sends whose outcome is unknown, hold the day's last places.
     if (claimed?.capped) {
       report.skipped.capped += 1;
       pending(d, "capped");
-      if (retries) { budget = 0; continue; }
-      try {
-        retries = new Set((await rpc<{ kind: string; key: string }>(db, "kwn_retry_keys", { at: new Date().toISOString(), lease_minutes: LEASE_MINUTES,
-          window_hours: IDEMPOTENCY_WINDOW_HOURS }))
-          .map((r) => `${r.kind} ${r.key}`));
-      } catch { budget = 0; }
+      retries ??= await onlyRetries();
       continue;
     }
     const claim = claimed?.id;
