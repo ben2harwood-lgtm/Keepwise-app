@@ -57377,6 +57377,22 @@
       "withdrawWhen": "The provider checks are recorded, or a provider or what the site collects changes."
     },
     {
+      "id": "CLM-1227-037",
+      "wording": "You can complain to us.",
+      "sources": [
+        "app/privacy/page.tsx"
+      ],
+      "surfaces": [
+        "/privacy"
+      ],
+      "kind": "privacy",
+      "evidence": "Written 28 Dec 2026 after the outside check (roll-12 Q23, J01-1 and J01-2): the free site must say who handles visitors' details before our own provider checks are finished. Cloudflare's published agreement, version 6.4, 3 April 2026, clauses 1.1(h), 1.1(q) and 6.2(b). Reworded 28 Dec after roll-30 Q02 and Q03 with the published figures: Cloudflare's security events and analytics (31 days on our plan), Zoho's deletion policy (30 days, then three months), its message trace (six months) and its privacy FAQ (standard contract terms for support access from India). Its recheck, then Ben, due before merge.",
+      "scope": "The opening privacy notice, while the provider checks for the free site aren't recorded.",
+      "owner": "KW-PRIVACY-OPENING",
+      "status": "pending-ben",
+      "withdrawWhen": "The provider checks are recorded, or a provider or what the site collects changes."
+    },
+    {
       "id": "CLM-1227-035",
       "wording": "When you open a page, our website gets the page address, the time and a number your internet connection uses. Cloudflare helps us send the page and stop attacks. It may keep records of this and may use computers outside the UK.",
       "sources": [

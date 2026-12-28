@@ -27,8 +27,9 @@ describe("the one full launch", () => {
     expect([...waiting, ...Object.entries(switches).filter(([, on]) => !on).map(([name]) => name)]).toEqual([]);
   });
 
-  it("shows a finished privacy notice, with a working email or the postal address", () => {
-    expect(legal.supportEmail !== "to be confirmed" || legal.address !== "to be confirmed", "no email and no postal address").toBe(true);
+  it("shows a finished privacy notice, with the postal address people can complain to", () => {
+    // Every version of the complaints line points to the address, so an email alone isn't enough.
+    expect(legal.address, "no postal address").not.toBe("to be confirmed");
     // The daily deletion is checked on the live project itself, and recorded in lib/privacy-verification.ts.
     expect(noticesReady("payments", legal.supportEmail, !!icoRegistration(legal.icoNumber, legal.name), true), "the notice is still a draft").toBe(true);
   });
