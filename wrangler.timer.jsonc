@@ -2,7 +2,7 @@
   // The membership timer (workers/timer/worker.mjs, docs/notices/NOTICES.md "The timer"). Deploy before
   // sign-in opens, because it also runs automatic deletion every day: npx wrangler deploy --config wrangler.timer.jsonc
   // Secrets (wrangler secret put, same values as the site): NOTICES_JOB_SECRET, RESEND_API_KEY, NOTICES_FROM, and
-  // RETENTION_JOB_SECRET. No public address and no logs.
+  // RETENTION_TIMER_SECRET, which nobody else holds or uses. A missing one is reported as a fault. No public address and no logs.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "keepwise-timer",
   "main": "workers/timer/worker.mjs",

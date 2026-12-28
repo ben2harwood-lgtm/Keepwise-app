@@ -8,7 +8,7 @@ export const UPGRADE_REFUND_CLAIMS = ["CLM-400-131", "CLM-400-143", "CLM-400-144
 
 /** Required membership emails: the confirmation, reminders, the renewal's 14 days (s266) and the end notice (s261(3)(a)). */
 export const REQUIRED_EMAIL_CLAIMS = ["CLM-160", ...["030", "031", "032", "033", "034", "035", "047", "048", "049", "050", "055", "063", "064",
-  "130", "132", "133", "134", "135"].map(n => `CLM-400-${n}`), ...UPGRADE_REFUND_CLAIMS];
+  "123", "130", "132", "133", "134", "135"].map(n => `CLM-400-${n}`), ...UPGRADE_REFUND_CLAIMS];
 /** What the account and the library say about refunds and payments we can't check. */
 const ACCOUNT = ["100", "101", "102", "103"].map(n => `CLM-400-${n}`);
 /**

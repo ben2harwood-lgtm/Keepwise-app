@@ -53056,6 +53056,56 @@
       "withdrawWhen": "The emails we send change."
     },
     {
+      "id": "CLM-400-120",
+      "wording": "Your membership ends straight away, for you and for anyone else it covers. You lose the rest of the time you have paid for. If your membership renewed in the last 14 days, we refund that renewal payment. We do not refund any other payment, so ask for any refund first.",
+      "lines": ["Or delete your account now", "We email you a record that your membership has ended. Then come back to this page to confirm, and your account is deleted straight away. If you do not come back, our next clean-up deletes it.", "I understand. End my membership and permanently delete my account.", "Delete my account now"],
+      "sources": ["app/account/delete/page.tsx"],
+      "surfaces": ["/account/delete"],
+      "kind": "access",
+      "evidence": "kwe_delete_now (supabase/migrations/kwe_deletion_queue.sql) stores the ending and the deletion in one step. endNow and renewalStart (lib/billing/membership-account.ts) refund only a renewal inside its own 14 days. tests-db/delete-now.test.ts and tests/deletion-loop.test.tsx.",
+      "scope": "Shown beside the scheduled deletion to a member whose membership is paid up and running. Apple asks for it (Astra roll-46 Q04 J01-1), so approve it with CLM-400-123 before the app is sent to Apple.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-400-121",
+      "wording": "If you pay for KeepWise through Apple, deleting your account does not stop Apple charging you.",
+      "lines": ["Cancel your subscription with Apple as well:", "open your Apple subscriptions"],
+      "sources": ["app/account/delete/page.tsx"],
+      "surfaces": ["/account/delete"],
+      "kind": "access",
+      "evidence": "Only Apple can end a subscription it bills. https://developer.apple.com/help/app-review/guideline-reference/5-1-1-account-deletion and https://apps.apple.com/account/subscriptions",
+      "scope": "Shown only when memberships are sold through Apple (KEEPWISE_APPLE_IAP=1). Approve before that is switched on.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-400-122",
+      "wording": "Clearing a site’s data removes everything KeepWise has saved in that browser profile, including anything saved by someone else who uses it. Save a copy of anything you or they still need first.",
+      "sources": ["lib/deletion-copies.ts"],
+      "surfaces": ["/account/delete"],
+      "kind": "privacy",
+      "evidence": "Clearing site data removes localStorage and IndexedDB for the whole site in that browser profile, whoever saved them. Astra roll-44 Q04 J01-6 (28 Dec).",
+      "scope": "Follows CLM-5540, only while household sharing is on. Approve before sharing is switched on.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-400-123",
+      "wording": "If a renewal payment was unpaid, it has been cancelled.",
+      "sources": ["lib/notices/templates.ts"],
+      "surfaces": ["email: membership ended now"],
+      "kind": "access",
+      "evidence": "A paid-up membership can now be ended at once too (CLM-400-120), so the email can't say that every member had an unpaid renewal. Until approved, the earlier sentence is sent and the new choice doesn't show.",
+      "scope": "The email that records a membership ended straight away.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
       "id": "CLM-415-002",
       "wording": "Does the data protection law stop me taking photographs of my children at school?",
       "sources": [
@@ -56718,16 +56768,10 @@
     },
     {
       "id": "CLM-8733",
-      "wording": "Clear this site’s data in your browser settings. If you used an installed web app, you may need to clear its data separately too.",
-      "lines": [
-        "Some saved plans or answers may still be in this browser or app.",
-        "Copies on your other devices, and files you downloaded, stay there."
-      ],
+      "wording": "Some saved plans or answers may still be in this browser or app.",
+      "lines": ["If you used an installed web app, you may need to clear its data separately too.", "Copies on your other devices, and files you downloaded, stay there."],
       "sources": ["lib/deletion-copies.ts"],
-      "surfaces": [
-        "/account/delete",
-        "/account/deleted"
-      ],
+      "surfaces": ["/account/delete", "/account/deleted"],
       "kind": "privacy",
       "evidence": "Follows the outside check A16, 26 Dec 2026, in our own words. Checked against the code in this branch. Its recheck, then Ben, due before merge.",
       "scope": "The opening privacy notice, terms and account deletion.",

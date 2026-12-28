@@ -10,7 +10,8 @@ begin;
 -- file must not go on as if it had them. There is no upgrade: nothing real was ever built from it.
 do $$ begin
   if to_regclass('public.kws_refund_holds') is null
-    or not exists(select from pg_proc where oid = to_regprocedure('public.kwe_deletion_state(uuid)') and strpos(prosrc, 'gift_only') > 0)
+    or not exists(select from pg_proc where oid = to_regprocedure('public.kwe_deletion_state(uuid)') and strpos(prosrc, '''ending''') > 0)
+    or to_regprocedure('public.kwe_delete_now(uuid,uuid,timestamptz,timestamptz)') is null
     or not exists(select from pg_proc where oid = to_regprocedure('public.kwe_erase_account(uuid,text,jsonb)') and strpos(prosrc, 'is not true') > 0)
     or not exists(select from pg_proc where oid = to_regprocedure('public.kwe_erase_account_core(uuid,text,jsonb)')
       and strpos(prosrc, 'p->''provider_session'' = ''null''::jsonb') > 0) then
@@ -74,7 +75,9 @@ begin
         'created_at', u.created_at)), '[]') from users u where lower(trim(u.email)) = wanted),
     -- With the sign-in of an account found above, even when its address is different.
     'sign_ins', (select coalesce(jsonb_agg(jsonb_build_object('id', a.id, 'created_at', a.created_at,
-        'last_sign_in_at', a.last_sign_in_at, 'same_address', coalesce(lower(trim(a.email)) = wanted, false),
+        'last_sign_in_at', a.last_sign_in_at,
+        -- When a change of this sign-in's address was last asked for (the sign-in service keeps it, a small test copy may not).
+        'address_changed_at', to_jsonb(a)->>'email_change_sent_at', 'same_address', coalesce(lower(trim(a.email)) = wanted, false),
         'joined', exists(select from users u where u.auth_subject = a.id),
         'erasing', exists(select from kwe_erasure_jobs j where j.subject = a.id))), '[]')
       from auth.users a where lower(trim(a.email)) = wanted

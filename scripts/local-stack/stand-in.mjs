@@ -26,8 +26,8 @@ const FUNCTIONS = [
   // KW-RECHECK (dark): only while supabase/migrations/kwn_yearly_recheck.sql is applied.
   ...(process.env.KEEPWISE_YEARLY_RECHECK?.trim() === "1" ? ["kwn_set_recheck", "kwn_due_recheck"] : []),
   ...(process.env.ASK_TEST_ADULTS?.trim() ? ["kw_ask_take", "kw_ask_outcome", "kw_ask_prune"] : []),
-  "kws_prepare_upgrade", "kws_create_intent", "kws_can_rejoin", "kws_bind_subscription", "kws_apply_event", "kws_note_start_now", "kws_note_cancel_info", "kws_lapsed_members", "kws_erase_lapsed", "kws_set_access_days", "kws_lapsed_signins", "kws_erase_signin", "kws_clear_short_records", "kws_erase_lapsed_signins", "kws_note_retention_run", "kws_last_retention_run", "kws_retention_work", "kws_keep_retention_place", "kw005_create_intent", "kw005_bind_session", "kw005_apply_event", "kwa8b_create_intent", "kwa8b_retire_intent", "kwa8d_create_renewal", "kwe_erase_account", "kws_access_window", "kws_household_window", "kws_household_browsers", "kws_leave_households",
-  "kws_upgrade_request", "kwe_deletion_state", "kwe_queue_deletion", "kwe_cancel_deletion", "kws_hold_refund", "kws_release_refund", "kws_close_refund",
+  "kws_prepare_upgrade", "kws_create_intent", "kws_can_rejoin", "kws_bind_subscription", "kws_apply_event", "kws_note_start_now", "kws_note_cancel_info", "kws_lapsed_members", "kws_erase_lapsed", "kwe_erase_noted", "kwe_suppressions_removed", "kws_set_access_days", "kws_lapsed_signins", "kws_erase_signin", "kws_clear_short_records", "kws_erase_lapsed_signins", "kws_note_retention_run", "kws_last_retention_run", "kws_retention_work", "kws_keep_retention_place", "kw005_create_intent", "kw005_bind_session", "kw005_apply_event", "kwa8b_create_intent", "kwa8b_retire_intent", "kwa8d_create_renewal", "kwe_erase_account", "kws_access_window", "kws_household_window", "kws_household_browsers", "kws_leave_households",
+  "kws_upgrade_request", "kwe_deletion_state", "kwe_queue_deletion", "kwe_delete_now", "kwe_cancel_deletion", "kws_hold_refund", "kws_release_refund", "kws_close_refund",
   "kwe_find_person", "kwe_delete_checked", "kwe_withdraw_delete",
   "kw_funnel_increment", "kw_funnel_prune", "kw_funnel_counts",
   "kw_plus_register", "kw_plus_withdraw", "kw_plus_claim",
@@ -309,8 +309,8 @@ export function createStandIn({ sql, asRole, appUrl, outboxDir, now, otpTtlSecon
     // A verified recovery sign-in rebinds the pending job to its freshly issued receipt.
     if (Object.keys(row).join(",") === "receipt_hash" && /^[a-f0-9]{64}$/.test(row.receipt_hash ?? "")
       && /^eq\.[0-9a-f-]{36}$/.test(subject ?? "") && !hash) {
-      await asRole(apiRole(request), "update kwe_erasure_jobs set receipt_hash=$1 where subject=$2", [row.receipt_hash, subject.slice(3)]);
-      return { status: 204 };
+      const { rows } = await asRole(apiRole(request), "update kwe_erasure_jobs set receipt_hash=$1 where subject=$2 returning subject, receipt_hash", [row.receipt_hash, subject.slice(3)]);
+      return url.searchParams.has("select") ? { status: 200, body: rows } : { status: 204 };
     }
     if (Object.keys(row).join(",") !== "subject" || row.subject !== null || !/^eq\.[a-f0-9]{64}$/.test(hash ?? ""))
       throw notHandled("this erasure acknowledgement");

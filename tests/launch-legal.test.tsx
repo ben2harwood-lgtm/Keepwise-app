@@ -59,7 +59,7 @@ const fixture = () => {
   vi.stubEnv("NEXT_PUBLIC_ICO_NUMBER", "ZC332779");
   // The site set up as the record says: the checked database project, and automatic deletion on.
   vi.stubEnv("SUPABASE_URL", "https://abcdefghijklmnopqrst.supabase.co");
-  vi.stubEnv("RETENTION_JOB_SECRET", "x".repeat(32));
+  vi.stubEnv("RETENTION_TIMER_SECRET", "x".repeat(32));
   vi.stubEnv("RETENTION_ERASE", "1");
   // The household tools' part of the notice is approved.
   vi.stubEnv("KEEPWISE_DASHBOARD_COPY", "notice");

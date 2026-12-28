@@ -31,7 +31,7 @@ export async function alertOwner(db: SupabaseClient, sender: EmailSender | null,
   // One left over from this run's batch goes in the next, a few minutes later.
   const late = report.exceptions.filter((e) => e.reason !== "batched").map((e) => `${e.kind} ${e.key}: ${e.reason}, last safe day ${e.lastSafeDay}`);
   const lines = [
-    ...(deletionStopped ? ["Automatic deletion is switched on but the timer has not finished a run without problems in the last 13 and a half hours. The privacy notice shows as a draft until it does. Check the timer, RETENTION_JOB_SECRET and the last run’s report."] : []),
+    ...(deletionStopped ? ["Automatic deletion is switched on but the timer has not finished a run without problems in the last 13 and a half hours. The privacy notice shows as a draft until it does. Check the timer, RETENTION_TIMER_SECRET and the last run’s report."] : []),
     ...(missed.length ? ["Renewals that went ahead without a reminder arriving first. The member can cancel for 12 months, so check each one:",
       ...listed(missed.map((m) => `${m.kind} ${m.key}`))] : []),
     ...(unresolved.length ? ["Reminders to check in notice_sends:", ...unresolved] : []),

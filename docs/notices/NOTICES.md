@@ -162,16 +162,32 @@ The site only answers requests, so a second small Worker, `keepwise-timer` (`wor
 | Every 15 minutes, 8am to 8pm | Reminders, renewal notices and opt-in emails |
 | Every 5 minutes, 8pm to 8am | Renewal notices only, so a late renewal still gets its notice that day, or minutes after midnight. A notice waits until the payment is taken or has failed, two hours have passed, or it is the last half hour of the renewal day |
 | 5pm | The same run also emails support about failed, late or missed reminders |
-| 3am, 9am, 3pm and 9pm, only with `RETENTION_JOB_SECRET` | Automatic deletion (does nothing until `RETENTION_ERASE=1`) |
+| 3am, 9am, 3pm and 9pm | Automatic deletion, with its own key `RETENTION_TIMER_SECRET` (does nothing until `RETENTION_ERASE=1`) |
 
 It uses one of the free plan's five schedules. Each run sends at most 12 emails, because the free plan allows
 [50 outgoing requests per call](https://developers.cloudflare.com/workers/platform/limits/). The free plan also
 allows 10 ms of processor time per call. Check that in the hosted rehearsal and move to the paid plan if runs are cut off.
 
 To deploy: `npx wrangler deploy --config wrangler.timer.jsonc`, then `npx wrangler secret put` for
-`NOTICES_JOB_SECRET`, `RESEND_API_KEY` and `NOTICES_FROM` with `--config wrangler.timer.jsonc`. Check the first
-runs in the Worker's Cron Events list. A job that fails twice is emailed to hello@keepwise.uk once a day and shows
-as a failed run. If email itself is down only the failed run shows, so look at that list weekly.
+`NOTICES_JOB_SECRET`, `RETENTION_TIMER_SECRET`, `RESEND_API_KEY` and `NOTICES_FROM` with `--config wrangler.timer.jsonc`.
+Set all of them, with the same values as the site. A missing key is reported as a failed job. Check the first
+runs in the Worker's Cron Events list. A job that fails twice is emailed to hello@keepwise.uk and shows
+as a failed run. The same fault is emailed once a day, and a different one straight away. If email itself is down only the
+failed run shows, so look at that list weekly.
+
+### If the timer itself stops
+
+A timer that has stopped can't send a warning, and neither can the 5pm support email, because the timer sends that too. So
+something outside it has to look:
+
+- `GET https://keepwise.uk/api/ops/retention` answers 200 when the timer has finished a deletion run without problems in the last
+  13 and a half hours, and 503 when it hasn't or deletion is off. It needs no key and says nothing else.
+- The [timer watch](../../.github/workflows/timer-watch.yml) on GitHub asks it four times a day. When the answer isn't 200 the
+  run fails, and GitHub emails the person who last changed its schedule. A stopped timer is found within about 20 hours,
+  before anything can be two days late. **It is off until someone sets the repository variable `TIMER_WATCH_URL`** to that address.
+  Do that on the day `RETENTION_ERASE=1` is set, run it once by hand, and check that the email for a failed run arrives.
+- Its limits: it only runs from the default branch, GitHub can start it late, and GitHub stops schedules in a public repository
+  after 60 days with no activity. It watches deletion only, but every job is on the same timer, so a stopped timer shows here too.
 
 ## When a reminder fails
 
@@ -254,11 +270,14 @@ The larger budget exists only in the test. Actual capacity and a staffed handove
 1. Create a Resend account (free plan: 3,000 emails a month, 100 a day, up to 3 domains). Add the domain
    `keepwise.uk` and put the DNS records it gives you (SPF/DKIM, and a return-path) into Cloudflare DNS.
    They sit alongside the Zoho Mail records; Resend sends from a subdomain return-path, so they don't clash.
-2. Create an API key with "sending access" only.
+2. Create an API key with "sending access" only, for `RESEND_API_KEY`. Create a second one with full access, for
+   `RESEND_SUPPRESSIONS_KEY`. Only the site uses it, to take a deleted account's address off Resend's list of addresses it
+   won't send to (`lib/suppressions.ts`). A key that can only send is refused there.
 3. Set these on the live site (Cloudflare settings, secrets marked secret):
    - `NOTICES_SENDER=resend`
    - `NOTICES_FROM=KeepWise <hello@keepwise.uk>` and `NOTICES_REPLY_TO=hello@keepwise.uk`
-   - `RESEND_API_KEY` (secret)
+   - `RESEND_API_KEY` (secret) and `RESEND_SUPPRESSIONS_KEY` (secret, full access). Without the second, automatic deletion
+     holds each account and reports a fault. Never give it to the timer
    - `RESEND_WEBHOOK_SECRET` (secret, `whsec_...`): in Resend, add a webhook to
      `https://keepwise.uk/api/notices/events` for `email.sent`, `email.delivered` and `email.bounced`, and copy
      its signing secret here. Without the secret the sender stays off. The signed send event records

@@ -5,7 +5,8 @@ import { getAdultSession, getAuthClient, verifyProviderIdentity } from "../../..
 import { adultTag } from "../../../lib/household/adult-tag";
 import { getDb } from "../../../lib/db";
 import { canEndNow, memberSubscription } from "../../../lib/billing/membership-account";
-import { requestCancellation } from "../../../lib/notices/acknowledgement";
+import { processCancellation, requestCancellation } from "../../../lib/notices/acknowledgement";
+import { sendAcknowledgement } from "../../../lib/notices/quick-send";
 import { ERASURE_COOKIE, freshForDeletion, erasureReceipt, eraseAccount, finishErasure, readReceipt, receiptCookie } from "../../../lib/account-erasure";
 import { signInHere } from "../../../lib/auth/renewal";
 import { appOrigin, AUTH_HEADERS, clearFlow, clearSession, cookieOptions, readAuthForm, readPress, sameOriginPost } from "../../../lib/auth/policy";
@@ -17,8 +18,20 @@ async function changeMembership(db: SupabaseClient, user: AccessUser, action: st
   const adult = user.id;
   const sub = await memberSubscription(db, user);
   if (!sub || sub.endedAt) return "membership";
-  if (action === "queue") {
+  if (action === "queue" || action === "delete-now") {
     if (period !== sub.currentPeriodEnd || !["active", "trialing"].includes(sub.status)) return "membership";
+  }
+  if (action === "delete-now") {
+    const { data, error } = await db.rpc("kwe_delete_now", { adult, sub: sub.id, period_end: sub.currentPeriodEnd, sent_at: notifiedAt.toISOString() });
+    const row = Array.isArray(data) && data.length === 1 ? data[0] : null;
+    if (error || typeof row?.key !== "string" || typeof row.notified_at !== "string") return "held";
+    sendAcknowledgement(db, row.key);
+    // Both halves are stored. If Stripe can't be asked now, the notices job asks again, and the page says it is being finished.
+    // "recovery" because this membership is paid up, which the first attempt at an ordinary ending refuses.
+    await processCancellation(db, sub, { action: "end-now", invoice_id: null, key: row.key, notified_at: row.notified_at }, "recovery").catch(() => undefined);
+    return "ending";
+  }
+  if (action === "queue") {
     const queue = await db.rpc("kwe_queue_deletion", {
       adult, sub: sub.id, period_end: sub.currentPeriodEnd, sent_at: notifiedAt.toISOString(),
     });
@@ -52,8 +65,8 @@ export async function POST(request: NextRequest) {
     const owner = form.get("owner");
     press = readPress(form.get("press"));
     const keys = [...form.keys()].filter(key => key !== "owner" && key !== "press");
-    if (!action || !["delete", "queue", "unqueue", "end-now"].includes(action) ||
-        (action === "queue" ? keys.length !== 2 || !form.has("period") : keys.length !== 1)) return back("confirm");
+    if (!action || !["delete", "queue", "delete-now", "unqueue", "end-now"].includes(action) ||
+        (action === "queue" || action === "delete-now" ? keys.length !== 2 || !form.has("period") : keys.length !== 1)) return back("confirm");
     const db = getDb();
     if (!db) return back("retry");
     // The retry receipt is issued only after a freshly verified adult requests erasure.
@@ -70,10 +83,11 @@ export async function POST(request: NextRequest) {
         return back(!result.error && result.data === true ? "cancelled" : "held");
       }
       if (!freshForDeletion(session.signedInAt)) return reauthenticate();
-      const identity = await db.from("users").select("auth_subject").eq("id", session.user.id).single();
+      const identity = await db.from("users").select("auth_subject,email").eq("id", session.user.id).single();
       if (identity.error || !identity.data?.auth_subject) return back("retry");
       const expected = erasureReceipt(identity.data.auth_subject);
-      if (receipt && receipt !== expected) return signInRequired();
+      // A receipt left here by someone else's deletion is theirs, not this adult's. This adult is freshly checked, so their own
+      // deletion goes on with their own receipt, which takes its place.
       if (action !== "delete") {
         try {
           const result = await changeMembership(db, session.user, action, form.get("period"), notifiedAt);
@@ -83,7 +97,7 @@ export async function POST(request: NextRequest) {
       receipt = expected;
       adultHere = owner;
       try {
-        await eraseAccount(db, session.user.id, identity.data.auth_subject, receipt);
+        await eraseAccount(db, session.user.id, identity.data.auth_subject, receipt, undefined, identity.data.email);
       } catch (error) {
         if (error instanceof Error && error.message === "payment_in_progress") return back("payment");
         if (error instanceof Error && error.message === "cancellation_pending") return back("ending");

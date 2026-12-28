@@ -1587,7 +1587,7 @@ describe("prepaid gift memberships", () => {
     const [{ auth_subject: subject }] = (await stack.sql("select auth_subject from users where id=$1", [details.buyer])).rows;
     const erase = "select kwe_erase_account($1,$2)"; const receipt = hash(`erase-${details.intent}`);
     const state = async () => (await db.rpc("kwe_deletion_state", { adult: details.buyer })).data;
-    expect(await state()).toEqual({ due: null, pending: false, gift_only: false });
+    expect(await state()).toEqual({ due: null, pending: false, gift_only: false, ending: false });
     const [refund, deletion] = [await stack.connect(), await stack.connect()];
     try {
       await refund.query("begin");
@@ -1598,7 +1598,7 @@ describe("prepaid gift memberships", () => {
       await refund.query("commit");
       expect(await racing).toMatch(/cancellation_pending/);
     } finally { await refund.end(); await deletion.end(); }
-    expect(await state()).toEqual({ due: null, pending: true, gift_only: true });
+    expect(await state()).toEqual({ due: null, pending: true, gift_only: true, ending: false });
     await applyEvent({ ...madeUpEvent("refunded", terms), occurredAt: new Date().toISOString() });
     expect(await state()).toMatchObject({ pending: false });
     await stack.sql(erase, [subject, receipt]);
