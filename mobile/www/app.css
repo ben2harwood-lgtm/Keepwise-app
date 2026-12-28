@@ -411,4 +411,10 @@ details[id], .card[id] { scroll-margin-top: calc(8px + env(safe-area-inset-top))
   #family-card:not([hidden]) { flex-wrap: wrap; }
   /* 999 on its own line above the band's words, which wrap inside the band. */
   .band a { display: flex; flex-direction: column; align-items: flex-start; text-align: start; }
+  /*
+   * The emergency routes' titles keep whole words inside their row in the narrowest windows (iPad mini in a third of
+   * the screen or Slide Over, 320 points, at the two largest sizes): they shrink only as far as the longest word needs
+   * beside the dot and the arrow (77px). From 375 points up nothing changes, so every iPhone is as before.
+   */
+  summary { font-size: min(1em, calc((100cqi - 77px) / 5)); }
 }
