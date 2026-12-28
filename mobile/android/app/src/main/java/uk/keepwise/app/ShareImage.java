@@ -36,6 +36,15 @@ final class ShareImage {
         return url.equals(local) || url.equals(local + "/") || url.equals(local + "/index.html");
     }
 
+    /**
+     * Q03: where a return to the app may show a lost share's "couldn't check" note: Home, or the checker. Never over
+     * another page: closing a picker or a system dialog also resumes the app, on whatever page was open, and the note
+     * then waits for the next Home (said on the next Home or return, not over the page they went to).
+     */
+    static boolean reportsLostShareOn(String url, String local, String site) {
+        return isPlainHome(url, local) || isCheckerPage(url, site, (String) null);
+    }
+
     /** Q03 J01-7 (second reading): evaluateJavascript's JSON answer when a hand-over script ran on an unexpected page. */
     static boolean handOverFailed(String value) {
         return "\"failed\"".equals(value);

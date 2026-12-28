@@ -336,6 +336,9 @@ test("Q03: a share lost before the checker was ready is reported once on the nex
   // Android: the same, by share generation (a newer share moves it on).
   assert.match(main, /case LOST: lostGeneration = reads\.shareGeneration; lostWasText = shareIsText; break;/);
   assert.match(main, /if \(bridge != null && ShareImage\.isPlainHome\(view\.getUrl\(\), bridge\.getLocalUrl\(\)\)\) reportLostShare\(\);/);
-  assert.match(main, /public void onResume\(\) \{[\s\S]{0,400}reportLostShare\(\);/);
+  assert.match(main, /public void onResume\(\) \{[\s\S]{0,800}reportLostShare\(\);/);
+  // Review of 3dae60ef8: on a return only on Home or the checker, never over the page a picker or dialog returns to.
+  assert.match(main, /if \(bridge != null && ShareImage\.reportsLostShareOn\(bridge\.getWebView\(\)\.getUrl\(\), bridge\.getLocalUrl\(\),\s*getString\(R\.string\.keepwise_site\)\)\) \{\s*reportLostShare\(\);\s*\}/);
+  assert.doesNotMatch(main, /\n {8}reportLostShare\(\);\n {4}\}/, "never on every resume");
   assert.match(main, /private void reportLostShare\(\) \{\s*int lost = lostGeneration;\s*lostGeneration = -1;\s*if \(lost < 0 \|\| lost != reads\.shareGeneration \|\| bridge == null \|\| isFinishing\(\)\) return;\s*shareIsText = lostWasText;\s*shareFailed\(\);/);
 });
