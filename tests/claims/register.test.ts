@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { approvedWording, approvedWordingProblems, record } from "../../scripts/approved-wording.mjs";
+import { approvedWording, approvedWordingProblems, fingerprint, record } from "../../scripts/approved-wording.mjs";
 import { checkRegister, repeatedFields } from "../../scripts/claims-check.mjs";
 
 const ROOT = join(__dirname, "../..");
@@ -50,13 +50,29 @@ describe("FIN-CLAIMS register (KW148)", () => {
     expect(approvedWordingProblems(register, approvedWording())).toEqual([]);
   });
 
+  it("keeps an approval recorded before 28 December only as Ben's, for the same words", () => {
+    const approved = { ...base, id: "CLM-1234", status: "approved", approvedBy: "Ben", approvedOn: "2026-12-21" };
+    const old = { "CLM-1234": fingerprint(approved as unknown as Parameters<typeof fingerprint>[0]) };
+    expect(approvedWordingProblems({ claims: [approved] }, old)).toEqual([]);
+    for (const change of [{ wording: "New words." }, { approvedBy: "Astra" }, { reader: "Ben" }]) expect(approvedWordingProblems({ claims: [{ ...approved, ...change }] }, old)).toHaveLength(1);
+  });
+
+  it("never lets one side of a merge lend its approval to the other's words (Astra roll-64 J01-4)", () => {
+    const bens = { ...base, id: "CLM-1234", wording: "These notes are saved.", status: "approved", approvedBy: "Ben", reader: "Ben", approvedOn: "2026-12-24" };
+    const astras = { ...bens, wording: "Only you can see these notes.", approvedBy: "Astra", reader: undefined, approvedOn: "2026-12-25" };
+    const codes = [bens, astras].map((one) => record({ claims: [one] }, {}, ["CLM-1234"]));
+    for (const code of codes) for (const [words, approval] of [[bens, astras], [astras, bens]]) {
+      expect(approvedWordingProblems({ claims: [{ ...approval, wording: words.wording }] }, code)).toHaveLength(1);
+    }
+  });
+
   it("fails when wording changes and its approval stays, as when two branches merge", () => {
     const approved = { ...base, id: "CLM-1234", status: "approved", approvedBy: "Ben", approvedOn: "2026-12-21" };
     const recorded = record({ claims: [approved] }, {}, ["CLM-1234"]);
     expect(approvedWordingProblems({ claims: [approved] }, recorded)).toEqual([]);
     for (const change of [{ wording: "New words." }, { lines: ["One more line."] }, { fixedParts: ["A new part."] }, { scenes: ["A new scene."] }, { copy: ["A new choice."] },
-      { courseCopyFile: "package.json" }]) {
-      expect(approvedWordingProblems({ claims: [{ ...approved, ...change }] }, recorded)).toEqual([expect.stringContaining("the wording changed after it was approved")]);
+      { courseCopyFile: "package.json" }, { approvedBy: "Astra" }, { approvedOn: "2026-12-22" }, { reader: "Ben" }, { surfaces: ["/new"] }, { scope: "Everything." }]) {
+      expect(approvedWordingProblems({ claims: [{ ...approved, ...change }] }, recorded)).toEqual([expect.stringContaining("changed after it was approved")]);
     }
     expect(approvedWordingProblems({ claims: [{ ...approved, wording: "New words.", status: "pending-ben" }] }, recorded)).toEqual([]);
     expect(approvedWordingProblems({ claims: [approved] }, {})).toEqual([expect.stringContaining("no record of the exact words")]);

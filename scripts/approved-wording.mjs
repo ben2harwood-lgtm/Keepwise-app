@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 /**
  * Ties each approval to the exact words that Ben or Astra approved. content/claims/approved-wording.json holds a fingerprint of
- * every approved claim. If the wording changes and the approval stays, or two branches merge one's new wording with
- * the other's approval, the fingerprint no longer fits and claims-check.mjs fails.
+ * every approved claim: its words, pages and scope, who approved it and when, and whether Ben must read it. If any of
+ * them changes and the approval stays, or two branches merge one's new wording with the other's approval, the
+ * fingerprint no longer fits and claims-check.mjs fails. Approvals recorded before 28 December 2026 cover the words
+ * alone. They stand only as Ben's.
  *
  * After the exact words now in the register are approved, record them by id:
  *     node scripts/approved-wording.mjs CLM-1234 CLM-1235
@@ -44,9 +46,15 @@ export const fingerprint = ({ wording, lines = [], fixedParts = [], scenes = [],
   createHash("sha256").update(JSON.stringify([wording, lines, fixedParts, scenes, ...(copy ? [copy] : []),
     ...(courseCopyFile ? [readFileSync(new URL(`../${courseCopyFile}`, import.meta.url), "utf8")] : [])])).digest("hex").slice(0, 16);
 
+/** One whole approval, so that no part of it can come from another (Astra roll-64 J01-4). */
+export const approval = (claim) => createHash("sha256").update(JSON.stringify([fingerprint(claim), claim.approvedBy ?? null, claim.approvedOn ?? null, claim.reader ?? null,
+  claim.surfaces ?? null, claim.scope ?? null])).digest("hex").slice(0, 32);
+
+const stands = (claim, recorded) => recorded === approval(claim) || (claim.approvedBy === "Ben" && claim.reader === undefined && recorded === fingerprint(claim));
+
 export function approvedWordingProblems({ claims }, recorded) {
-  return claims.filter((claim) => claim.status === "approved" && recorded[claim.id] !== fingerprint(claim)).map(({ id }) =>
-    `${id}: ${recorded[id] ? "the wording changed after it was approved. Set it back to pending-ben" : "no record of the exact words that were approved"}. ` +
+  return claims.filter((claim) => claim.status === "approved" && !stands(claim, recorded[claim.id])).map(({ id }) =>
+    `${id}: ${recorded[id] ? "the wording, its pages, its scope or who approved it changed after it was approved. Set it back to pending-ben" : "no record of the exact words that were approved"}. ` +
     `Once these exact words are approved, run: node scripts/approved-wording.mjs ${id}`);
 }
 
@@ -55,7 +63,7 @@ export function record({ claims }, recorded, ids) {
   for (const id of ids) {
     const claim = claims.find((one) => one.id === id);
     if (claim?.status !== "approved") throw new Error(`${id} is not approved in the register`);
-    next[id] = fingerprint(claim);
+    next[id] = approval(claim);
   }
   return Object.fromEntries(Object.entries(next).sort(([a], [b]) => a.localeCompare(b, "en", { numeric: true })));
 }

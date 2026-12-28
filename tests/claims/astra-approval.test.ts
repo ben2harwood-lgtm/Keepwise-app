@@ -33,7 +33,7 @@ const reply = (run: string, sent: string, said: string[], findings?: string) => 
 type Extra = { claims?: Claim[]; said?: string[]; findings?: string; title?: string; run?: string; sent?: string; answer?: string; at?: string; rows?: object[]; compared?: object } & Record<string, unknown>;
 /** Saves a job, its answer, its log and the record that ties them together. */
 function record(name = "one", { claims = [claim()], said = claims.map(() => "PASSED"), findings, title = "Guides", run = `F${name.length}${name.charCodeAt(0)}`, at = "2026-12-23T09:10:00Z",
-  sent = astraJob(run, title, "How to answer.", claims), answer = reply(run, sent, said, findings), rows = [], compared, ...rest }: Extra = {}) {
+  sent = astraJob(run, title, "How to answer.", claims), answer = reply(run, sent, said, findings), rows = [], compared, writer = "Claude writer A", ...rest }: Extra = {}) {
   const save = (kind: string, text: string) => {
     const file = `docs/astra/originals/${name}.${kind}`;
     put(file, text);
@@ -42,7 +42,7 @@ function record(name = "one", { claims = [claim()], said = claims.map(() => "PAS
   const files = { sent: save("sent.md", sent), answer: save("answer.md", answer) };
   const log = save("log.json", JSON.stringify({ runs: [{ run, sent: files.sent.sha256, answer: files.answer.sha256, answeredAt: at }, ...rows] }));
   put(`docs/astra/${name}.json`, JSON.stringify({ checker: "Astra", model: "GPT-6.2 Astra", answeredAt: at, ...files, log,
-    compared: { by: "Claude reviewer B", writer: "Claude writer A", at: "2026-12-23T23:00:00Z", doubts: [], ...compared }, ...rest }));
+    compared: { writer, readers: ["Claude reviewer B", "Claude reviewer C"].map((by, i) => ({ by, at: "2026-12-23T23:00:00Z", doubts: [], ...(i ? {} : compared) })) }, ...rest }));
 }
 /** Two readers' marks for a claim, as it stands. */
 const read = (one: Claim, marks = ["ordinary", "ordinary"], names = ["Claude reviewer D", "Claude reviewer E"]) => marks.forEach((mark, i) =>
@@ -314,7 +314,7 @@ describe("the same words in another claim", () => {
 describe("the saved files", () => {
   it("must be whole, unchanged and tied together by the log", () => {
     for (const [extra, reason] of [[{ answeredAt: "yesterday" }, "needs answeredAt"], [{ log: undefined }, 'original "log"'], [{ sent: { file: "docs/astra/originals/one.sent.md", sha256: "0" } }, "different fingerprint"], [{ answer: { file: "../x.answer.md", sha256: "0" } }, 'original "answer"'],
-      [{ answeredAt: "2026-12-23T09:11:00Z" }, "one entry of its log"], [{ compared: { by: "Claude writer A" } }, "must name who compared"], [{ compared: { by: "Claude reviewer A" } }, "must name who compared"], [{ compared: { at: "2026-12-23T09:00:00Z" } }, "at or after the answer"],
+      [{ answeredAt: "2026-12-23T09:11:00Z" }, "one entry of its log"], [{ compared: { by: "Claude writer A" } }, "must name two people"], [{ compared: { by: "Claude reviewer A" } }, "must name two people"], [{ compared: { by: "Claude reviewer C" } }, "must name two people"], [{ compared: { at: "2026-12-23T09:00:00Z" } }, "at or after the answer"],
       [{ doubts: [] }, "one this check doesn't know"], [{ notes: "x" }, "one this check doesn't know"], [{ compared: { note: "x" } }, "one this check doesn't know"], [{ rows: [{ run: "F09", sent: "a", note: "x" }] }, "one this check doesn't know"]] as [Extra, string][]) {
       record("one", {});
       const { sent, answer, ...rest } = extra;
@@ -553,4 +553,78 @@ it("spots a record that was edited or removed, but not a new one", () => {
   git("add", ".");
   git("commit", "-qm", "three");
   expect(changedHistory(root, "HEAD^1")).toEqual(["docs/astra-before.json", "docs/astra/one.json", "docs/astra/originals/two.answer.md"]);
+});
+
+describe("Astra's roll-64 cases", () => {
+  const later = (one: Claim, said: string, extra: Extra = {}) => record("later", { claims: [one], said: [said], at: "2026-12-23T12:00:00Z", ...extra });
+
+  it("treats a claim that didn't pass as in doubt whole, under any other id (J01-1)", () => {
+    const text = "Ring 116 000 at any time.";
+    const one = { wording: `If your child is missing, call the police. ${text}`, approvedBy: "Ben" };
+    expect(passes(one)).toBe("");
+    for (const [said, extra] of [["NOT CHECKED", {}], ["FAILED 1", {}], ["PASSED", { compared: { doubts: ["CLM-2222"] } }],
+      ["PASSED", { claims: [other(text), claim({ id: "CLM-3333", wording: "Tap Done now, please." })], said: ["PASSED", "FAILED 1"], findings: "CLM-3333 - blocker - Wrong, like CLM-2222." }]] as [string, Extra][]) {
+      later(other(text), said, extra);
+      expect(see(claim(one)), said).toContain("words that Astra failed");
+    }
+  });
+
+  it("puts failed texts that stand in a row back together (J01-2)", () => {
+    const one = { wording: "Call (0800) [1111](tel:1111).", approvedBy: "Ben" };
+    expect(passes(one)).toBe("");
+    for (const said of ["FAILED 1, 2", "FAILED 2, 1", "NOT CHECKED"]) {
+      later(other("Call (0800)", { lines: ["[1111](tel:1111)."] }), said);
+      expect(see(claim(one)), said).toContain("words that Astra failed");
+    }
+  });
+
+  it("finds a failed link that has no words of its own (J01-3)", () => {
+    for (const one of [{ wording: "Call Childline on", lines: ["<tel:1111>"], approvedBy: "Ben" }, { wording: "Call Childline on <tel:1111> now.", approvedBy: "Ben" }]) {
+      later(other("Tap Done."), "PASSED");
+      expect(passes(one)).toBe("");
+      later(other("Call Childline on", { lines: ["<tel:1111>"] }), "FAILED 2");
+      expect(see(claim(one))).toContain("words that Astra failed");
+    }
+  });
+
+  it("never counts the job's writer as a reader, and needs two people on each answer (J01-5)", () => {
+    record("one", { writer: "Claude reviewer D" });
+    expect(check()).toContain("neither the writer of the job");
+    read(claim(), ["ordinary", "ordinary"], ["Claude reviewer F", "Claude reviewer E"]);
+    expect(check()).toBe("");
+    const path = join(root, "docs/astra/one.json");
+    const saved = JSON.parse(readFileSync(path, "utf8"));
+    for (const readers of [saved.compared.readers.slice(0, 1), [], undefined, [saved.compared.readers[0], { ...saved.compared.readers[1], doubts: undefined }]]) {
+      writeFileSync(path, JSON.stringify({ ...saved, compared: { ...saved.compared, readers } }));
+      expect(check()).not.toBe("");
+    }
+    writeFileSync(path, JSON.stringify({ ...saved, compared: { ...saved.compared, readers: [saved.compared.readers[0], { ...saved.compared.readers[1], doubts: ["CLM-1234"] }] } }));
+    expect(check()).toContain("didn't pass");
+  });
+
+  it("keeps a mark for Ben that was tied to the wrong code, until that reader marks the exact words ordinary (J01-6)", () => {
+    const next = claim({ id: "CLM-1235", wording: "Tap Done." });
+    record("next", { claims: [next] });
+    const mark = (at: string, id: string, block: string, said: string) => put(`docs/astra/readers/third-${at.slice(11, 13)}.json`, JSON.stringify({ by: "Claude reviewer F", at, marks: { [id]: [block, said] } }));
+    mark("2026-12-23T09:00:00Z", "CLM-1234", blockCode(next), "Ben");
+    expect(check()).toContain("marks CLM-1234 with the code of CLM-1235");
+    expect(check()).toContain("Claude reviewer F marked it for Ben");
+    mark("2026-12-23T09:00:00Z", "CLM-1234", "0123456789abcdef", "Ben");
+    expect(check()).toContain("Claude reviewer F marked it for Ben");
+    mark("2026-12-23T08:00:00Z", "CLM-1234", blockCode(claim()), "ordinary");
+    expect(check()).toContain("Claude reviewer F marked it for Ben");
+    mark("2026-12-23T10:00:00Z", "CLM-1234", blockCode(claim()), "ordinary");
+    expect(check()).toBe("");
+  });
+
+  it("takes back the claim in the middle however the range is written (J01-7)", () => {
+    const three = ["001", "002", "003"].map((n, i) => claim({ id: `CLM-384-${n}`, wording: ["Tap Done.", "Choose Family.", "Close the app."][i], approvedBy: "Ben" }));
+    put("guide.mdx", three.map((one) => one.wording).join("\n"));
+    for (const range of ["CLM-384-001 to 003", "CLM-384-001 up to 003", "`CLM-384-001` to `003`", "CLM-384-001 through to 003", "**CLM-384-001** \u2013 **003**", "CLM-384-001 thru 003", "CLM-384-001, and on as far as 003"]) {
+      record("one", { claims: three, said: ["FAILED 1", "PASSED", "FAILED 1"], findings: `CLM-384-001 - blocker - Wrong in ${range}.\nCLM-384-003 - blocker - Wrong.` });
+      expect(see(three[1]), range).toContain("didn't pass");
+    }
+    record("one", { claims: three, said: ["FAILED 1", "PASSED", "PASSED"], findings: "CLM-384-001 - blocker - It should say 999 within 30 seconds." });
+    expect(see(three[1])).toBe("");
+  });
 });

@@ -41,16 +41,18 @@
  *     { "checker": "Astra", "model": "gpt-6.3-astra", "answeredAt": "2026-12-28T22:10:00Z",
  *       "sent": { "file": "docs/astra/originals/<name>.sent.md", "sha256": "..." }, "answer": { "file": "...answer.md", "sha256": "..." },
  *       "log": { "file": "docs/astra/originals/<name>.log.json", "sha256": "..." },
- *       "compared": { "by": "Claude reviewer B", "writer": "Claude writer A", "at": "2026-12-28T23:00:00Z", "doubts": ["CLM-1237"] } }
+ *       "compared": { "writer": "Claude writer A", "readers": [{ "by": "Claude reviewer B", "at": "2026-12-28T23:00:00Z", "doubts": ["CLM-1237"] },
+ *         { "by": "Claude reviewer C", "at": "2026-12-28T23:10:00Z", "doubts": [] }] } }
  * The program that asked Astra writes the log: { "runs": [{ "run": "F01", "sent": "<sha256>", "answer": "<sha256>", "answeredAt": "..." }] }.
  * Every finished run in it needs a record, so a failing answer can't be left out. A job may be sent again: each answer has its own
- * record, and the newest counts. "compared" names a reviewer who set both files beside the log and read the whole answer. "doubts"
- * lists any other claim that its words cast doubt on, or is empty.
+ * record, and the newest counts. "compared" names two reviewers who each set both files beside the log and read the whole answer, and
+ * neither is the job's writer. "doubts" lists any other claim that its words cast doubt on, or is empty. One doubt is enough.
  *
  * THE NEWEST ANSWER COUNTS. A claim is passed when the newest answer about it passed it, and its words, pages and scope are still
  * exactly those. Answers from before this layout aren't kept here and count for nothing, good or bad.
  *
  * THE SAME WORDS IN ANOTHER CLAIM. Astra read every passed claim whole, so this is a second net, for one sentence judged both ways.
+ * - A claim that didn't pass, with no text named as wrong, counts as wrong in every text. Failed texts in a row also count as one.
  * - If a claim holds the whole of a text that Astra failed, in any claim, it waits for a later pass, whoever approved it. A text of one or
  *   two words counts when it is the whole of one of the claim's texts or sentences. Marks and capitals don't matter. A gap such as
  *   [price] stands for up to six words, as long as three others are the same, or two when nothing else differs.
@@ -61,8 +63,9 @@
  * WHO READS IT. Two named reviewers each mark every claim, in docs/astra/readers/<name>.json: { "by": "Claude reviewer D", "at": "...",
  * "marks": { "CLM-1234": ["<blockCode>", "ordinary"] } }. The other marks are "Ben" and "ordinary number", which means ordinary, and
  * the digits in it aren't a number to ring or message. A claim needs that one when three digits stand in it with no letter between
- * them. Astra may approve a line only when both have marked these exact words ordinary. One "Ben" is enough to send it to Ben, and it
- * still needs Astra's pass. BEN_READS is a net under them. It can only add to Ben's lines, never clear one, and "reader": "Ben" in
+ * them. Astra may approve a line only when both have marked these exact words ordinary, and the writer of the job that passed it is neither
+ * of them. One "Ben" is enough to send it to Ben, and it still needs Astra's pass. A "Ben" stands, whatever happens to the words, until the
+ * same reader later marks the exact words now in the register ordinary. BEN_READS is a net under them. It can only add to Ben's lines, never clear one, and "reader": "Ben" in
  * the register does the same.
  *
  * Ben's approvals from before this rule are in docs/astra-before.json, with a fingerprint of their words, their pages and
@@ -137,6 +140,8 @@ function sentJob(text) {
   return { run, code, items, role: /\(safety\)$/.test(title) ? "safety" : /\(teaching\)$/.test(title) ? "teaching" : null };
 }
 const lastNumber = (id) => /\d+$/.exec(id)[0];
+/** Ways to write "to" between two ids. */
+const TO = /\s+(?:up\s*to|(?:right\s+)?through\s+to|thru|till|as\s+far\s+as)\s+/gi;
 /** "CLM-1235 - blocker - ...": one id, a dash, and words. */
 const OPENS = /^\s*(CLM-\d+(?:-\d+)?):? [-\u2013\u2014] ?[A-Za-z]/;
 /** Every claim a paragraph names, as its group and number: "CLM-384-001", "CLM-384-001 to 003", "CLM-1230, 1234 and 1240", "CLM-1230-40". */
@@ -173,11 +178,13 @@ function verdicts(answer, { run, code, items }) {
     const opener = OPENS.exec(one)?.[1];
     if (!items.some(({ id }) => id === opener)) return null;
     // By number alone, so that no way of writing an id, a list or a range hides one. It can take back a pass it needn't, never less.
-    const plain = one.normalize("NFKC").replace(/\p{Cf}/gu, "").replace(/[\p{Pd}\u2212]/gu, "-");
+    const plain = one.normalize("NFKC").replace(/\p{Cf}/gu, "").replace(/[\p{Pd}\u2212]/gu, "-").replace(/[`"'*_\u2018\u2019\u201c\u201d]/g, "").replace(TO, " to ");
     const numbers = new Set(plain.match(/\d+/g));
     const ends = claimNumbers(plain, items);
     const mine = (id) => { const [, group = "", n] = /^CLM-(?:(\d+)-)?(\d+)$/.exec(id); return [group, +n]; };
-    const at = items.flatMap(({ id }, i) => { const [group, n] = mine(id); return ends.some((one) => one[0] === group && one[1] === n) || (!group && numbers.has(lastNumber(id))) ? [i] : []; });
+    // A number on its own is an end too, once the paragraph has named its group: "CLM-384-001, and everything as far as 003".
+    const loose = new Set(plain.replace(/CLM\W?\d+(?:\W\d+)?/gi, " ").match(/\d+/g));
+    const at = items.flatMap(({ id }, i) => { const [group, n] = mine(id); return ends.some((one) => one[0] === group && one[1] === n) || (group ? ends.some((one) => one[0] === group) && loose.has(lastNumber(id)) : numbers.has(lastNumber(id))) ? [i] : []; });
     const spans = [...plain.replace(/CLM\W?\d+(?:\W\d+)?/gi, " ").matchAll(/(?<!\d)(\d{3,})\s*(?:-|to|through|until)\s*(\d{3,})/gi)].map(([, from, to]) => [+from, +to]);
     for (const [i, { id }] of items.entries()) {
       const [group, n] = mine(id);
@@ -225,6 +232,8 @@ const shown = remember((text) => clean(rendered(text)));
 const plainly = remember((text) => shown(String(text ?? "").replace(/\{\s*(["'`])\s*\1\s*\}/g, " ").replace(/\[([^[\]]+)\]\([^)]*\)/g, "$1").replace(/ <(?:[/#]|https?:|sms:|tel:|mailto:)[^<> ]*>/g, "")).replace(/<[a-z/!][^>]*>/gi, " ").replace(/&#?\w+;/g, " ").replace(/[*_`~\\]+/g, "").replace(/\s+/g, " ").trim());
 
 
+/** The letter that names a person, so "Claude writer A" and "Claude reviewer A" are one. */
+const who = (name) => String(name).split(" ")[2];
 /** Whether a decision says who made it: "Claude reviewer B" and nothing looser, so "Pending review" can't pass for a name. */
 export const hasName = (by) => typeof by === "string" && /^Claude reviewer [A-Z]\d{0,2}$/.test(by);
 const WRITER = /^Claude (?:writer|reviewer) [A-Z]\d{0,2}$/;
@@ -263,11 +272,11 @@ export function benReads(claim) {
 const holdsNumber = (claim) => says(claim).some((one) => /[?&](?:phone|tel|number)=|\b(?:wa|t|m)\.me\//i.test(one)) || /\d(?:[^\p{L}\d]*\d){2}/u.test(`${says(claim).map(plainly).join(" ")}\n${says(claim).join(" ")}`);
 
 /** Why two readers haven't yet said that Ben needn't read these exact words, or null. */
-function readerProblem(claim, marks) {
-  const mine = (marks.get(claim.id) ?? []).filter((one) => one.block === blockCode(claim));
+function readerProblem(claim, marks, writers) {
+  const mine = (marks.get(claim.id) ?? []).filter((one) => one.block === blockCode(claim) && !writers.has(who(one.by)));
   const enough = new Set(mine.filter(({ mark }) => mark === "ordinary number" || !holdsNumber(claim)).map(({ by }) => by));
   if (enough.size >= 2) return null;
-  return `two named readers must each mark these exact words ${holdsNumber(claim) ? '"ordinary number", because they hold three digits or more' : '"ordinary"'}, and ${enough.size ? "one has" : "neither has"}`;
+  return `two named readers, neither the writer of the job, must each mark these exact words ${holdsNumber(claim) ? '"ordinary number", because they hold three digits or more' : '"ordinary"'}, and ${enough.size ? "one has" : "neither has"}`;
 }
 
 /* The same words in another claim. */
@@ -289,7 +298,7 @@ function fits(short, long, at, { whole, least }) {
   while (next.length) {
     const [i, j, same] = next.pop();
     if (i === short.length && same >= least && (!whole || j === long.length)) return true;
-    const key = `${i} ${j} ${same}`;
+    const key = (i * (long.length + FILLS + 2) + j) * 4 + same; // `same` never goes above `least`, which is 3 at most.
     if (i > short.length || j > long.length || seen.has(key)) continue;
     seen.add(key);
     if (i < short.length && short[i] === long[j]) next.push([i + 1, j + 1, Math.min(least, same + (short[i] === GAP ? 0 : 1))]);
@@ -300,6 +309,9 @@ function fits(short, long, at, { whole, least }) {
   }
   return false;
 }
+/** A list's different words and how many gaps it has, worked out once for each list. */
+const lists = new WeakMap();
+const counted = (all) => { if (!lists.has(all)) lists.set(all, { words: new Set(all), gaps: all.filter((one) => one === GAP).length }); return lists.get(all); };
 /** Whether a claim's words hold the whole of a text: as one of its texts or sentences, or anywhere for three words or more. */
 function holds(texts, all, failed) {
   const real = failed.filter((one) => one !== GAP).length;
@@ -307,9 +319,9 @@ function holds(texts, all, failed) {
   if (texts.some((one) => fits(failed, one, 0, { whole: true, least: Math.min(2, real) }))) return true;
   if (real < 3) return false;
   // Rules most claims out quickly: a word that the claim lacks can only stand where the claim has a gap.
-  const own = new Set(all);
-  const missing = failed.filter((one) => one !== GAP && !own.has(one)).length;
-  if (real - missing < 3 || missing > FILLS * all.filter((one) => one === GAP).length) return false;
+  const { words, gaps: blanks } = counted(all);
+  const missing = failed.filter((one) => one !== GAP && !words.has(one)).length;
+  if (real - missing < 3 || missing > FILLS * blanks) return false;
   return all.some((one, at) => (one === failed[0] || one === GAP || failed[0] === GAP) && fits(failed, all, at, { least: 3 }));
 }
 const RUN = 6;
@@ -321,7 +333,7 @@ const runs = (words) => words.flatMap((_, i) => { const run = words.slice(i, i +
 const moment = (time) => /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{3})?)?Z$/.test(time ?? "") && realDay(time.slice(0, 10)) ? Date.parse(time) : NaN;
 const FILE_FIELDS = { file: 1, sha256: 1 };
 /** Every field each saved file may hold, at every level. "*" stands for any name. */
-const RECORD = { checker: 1, model: 1, answeredAt: 1, sent: FILE_FIELDS, answer: FILE_FIELDS, log: FILE_FIELDS, compared: { by: 1, writer: 1, at: 1, doubts: [1] } };
+const RECORD = { checker: 1, model: 1, answeredAt: 1, sent: FILE_FIELDS, answer: FILE_FIELDS, log: FILE_FIELDS, compared: { writer: 1, readers: [{ by: 1, at: 1, doubts: [1] }] } };
 const LOG = { runs: [{ run: 1, sent: 1, answer: 1, answeredAt: 1 }] };
 const READER = { by: 1, at: 1, marks: { "*": [1] } };
 const SHARED = { by: 1, at: 1, clear: [{ claim: 1, block: 1, failed: 1 }] };
@@ -353,9 +365,12 @@ function read(root, path) {
   need(record.checker === "Astra" && typeof record.model === "string" && /\bastra\b/i.test(record.model), 'must have checker "Astra" and name the Astra model that answered');
   const at = moment(record.answeredAt);
   need(!Number.isNaN(at), 'needs answeredAt, such as "2026-12-23T09:10:00Z"');
-  const { by, writer, at: comparedAt, doubts } = record.compared ?? {};
-  need(hasName(by) && WRITER.test(writer) && by.split(" ")[2] !== writer.split(" ")[2], 'must name who compared the saved files with the log, such as "Claude reviewer B", and that can\'t be their writer, such as "Claude writer A"');
-  need(moment(comparedAt) >= at, 'needs the time it was compared, such as "2026-12-23T10:00:00Z", at or after the answer');
+  const { writer, readers } = record.compared ?? {};
+  const two = Array.isArray(readers) ? readers : [];
+  const people = [writer, ...two.map((one) => one?.by)];
+  need(two.length >= 2 && WRITER.test(writer) && two.every((one) => hasName(one?.by)) && new Set(people.map(who)).size === people.length, 'must name two people who each compared the saved files with the log, such as "Claude reviewer B", and neither can be their writer, such as "Claude writer A"');
+  need(two.length > 0 && two.every((one) => moment(one?.at) >= at), 'needs the time each of them compared it, such as "2026-12-23T10:00:00Z", at or after the answer');
+  const doubts = two.length >= 2 && two.every((one) => Array.isArray(one?.doubts)) ? two.flatMap((one) => one.doubts) : null;
   const original = (label) => {
     const { file, sha256: code } = record[label] ?? {};
     if (typeof file !== "string" || !ORIGINAL[label].test(file) || !existsSync(join(root, file))) { need(false, `must name the original "${label}" file in ${DIR}/originals/`); return ""; }
@@ -370,10 +385,10 @@ function read(root, path) {
   // An answer that came back has a fingerprint. Without it, a failing answer would look like a run that never finished.
   need(rows.every((row) => ((row.answer ?? row.answeredAt ?? null) === null) || (/^[\da-f]{64}$/.test(row.answer) && !Number.isNaN(moment(row.answeredAt)))), "names a log with an answer that has no fingerprint or time");
   need(rows.filter((row) => row.answer === record.answer?.sha256 && row.sent === record.sent?.sha256 && row.run === job.run && row.answeredAt === record.answeredAt).length === 1, "must fit one entry of its log: the run, both fingerprints and the time");
-  need(Array.isArray(doubts) && doubts.every((one) => job.items.some(({ id }) => id === one)), 'must say in "doubts" which claims the answer\'s words cast doubt on, in the opinion of the reviewer who compared it, or [] for none');
+  need(Array.isArray(doubts) && doubts.every((one) => job.items.some(({ id }) => id === one)), 'must say in "doubts" which claims the answer\'s words cast doubt on, in the opinion of each reviewer who compared it, or [] for none');
   const items = job.items.map((item, i) => {
     const { passed, failed } = said?.[i] ?? { passed: false, failed: item.words.map((_, n) => n + 1) };
-    return { ...item, name: `${job.run} ${item.id} ${record.answeredAt}`, passed: passed && Array.isArray(doubts) && !doubts.includes(item.id), failed: failed.map((n) => item.words[n - 1]), unread: !said, at, role: job.role };
+    return { ...item, name: `${job.run} ${item.id} ${record.answeredAt}`, writer: who(writer), passed: passed && Array.isArray(doubts) && !doubts.includes(item.id), failed, unread: !said, at, role: job.role };
   });
   return { path, record, run: job.run, items, at, problems, rows };
 }
@@ -393,6 +408,18 @@ function gaps(root, all) {
   }
   return [...new Set(problems)];
 }
+/**
+ * What another claim may not hold because of this answer. A claim that didn't pass, with no text named as wrong, is in doubt
+ * whole. Failed texts that stand one after the other are also taken together, because a page can show them as one (roll-64 J01-1, J01-2).
+ */
+function suspect({ words, passed, failed }) {
+  if (passed) return [];
+  const all = words.map((one) => (typeof one === "string" ? one : JSON.stringify(one)));
+  const wrong = failed.length ? failed.map((n) => n - 1).sort((a, b) => a - b) : all.map((_, i) => i);
+  const out = new Set(wrong.map((i) => all[i]));
+  for (const from of wrong) for (let to = from + 1; wrong.includes(to) && to < from + 6; to += 1) out.add(all.slice(from, to + 1).join(" "));
+  return [...out];
+}
 /** Everything in docs/astra/, read once and kept in `files`. */
 function saved(root, files) {
   if (files.has(DIR)) return files.get(DIR);
@@ -407,13 +434,16 @@ function saved(root, files) {
     return [];
   });
   const marks = new Map();
-  for (const { by, path, marks: own } of decided("readers", READER)) for (const [id, mark] of Object.entries(own ?? {})) {
+  // Every exact claim that was ever sent, by its code. A mark tied to another claim's code was copied to the wrong place.
+  const sentAs = new Map(all.flatMap((one) => one.items).map(({ id, block }) => [sha256(block).slice(0, 16), id]));
+  for (const { by, at, path, marks: own } of decided("readers", READER)) for (const [id, mark] of Object.entries(own ?? {})) {
     if (mark.length !== 2 || !/^[\da-f]{16}$/.test(mark[0]) || !["ordinary", "ordinary number", "Ben"].includes(mark[1])) problems.push(`${path} has a mark for ${id} that can't be read`);
-    marks.set(id, [...(marks.get(id) ?? []), { by, block: mark[0], mark: mark[1] }]);
+    if (sentAs.has(mark[0]) && sentAs.get(mark[0]) !== id) problems.push(`${path} marks ${id} with the code of ${sentAs.get(mark[0])}`);
+    marks.set(id, [...(marks.get(id) ?? []), { by, at: moment(at), block: mark[0], mark: mark[1] }]);
   }
   const clear = new Set(decided("shared", SHARED).flatMap((one) => one.clear ?? []).map((one) => `${one.claim} ${one.block} ${one.failed}`));
   const items = all.flatMap((one) => one.items);
-  const faults = items.flatMap((item) => item.failed.map((text) => ({ item, text, forms: tokens(typeof text === "string" ? text : JSON.stringify(text)) }))).map((one) => ({ ...one, runs: one.forms.flatMap(runs) }));
+  const faults = items.flatMap((item) => suspect(item).map((text) => ({ item, text, raw: clean(text), wordless: !gapped(text).some((one) => one !== GAP), forms: tokens(text) }))).map((one) => ({ ...one, runs: one.forms.flatMap(runs) }));
   files.set(DIR, { problems, marks, clear, items, faults });
   return files.get(DIR);
 }
@@ -423,10 +453,14 @@ export function astraProblems(claim, { root, today, files = new Map(), before = 
   const { problems: broken, marks, clear, items, faults } = saved(root, files);
   const problems = [...broken];
   const byAstra = claim.approvedBy === "Astra";
-  const sentToBen = (marks.get(claim.id) ?? []).find((one) => one.mark === "Ben" && one.block === blockCode(claim));
+  const said = marks.get(claim.id) ?? [];
+  const sentToBen = said.find((one) => one.mark === "Ben" && !said.some((later) => later.by === one.by && later.at > one.at && later.mark !== "Ben" && later.block === blockCode(claim)));
+  const block = claimBlock(claim);
+  const about = items.filter(({ id }) => id === claim.id);
+  const writers = new Set(about.filter((one) => one.passed && one.block === block).map(({ writer }) => writer));
   const why = benReads(claim) ?? (sentToBen ? `${sentToBen.by} marked it for Ben` : null);
   if (byAstra) {
-    const reader = why ? `Ben must read this one: ${why}` : readerProblem(claim, marks);
+    const reader = why ? `Ben must read this one: ${why}` : readerProblem(claim, marks, writers);
     if (reader) problems.push(reader);
     if (!realDay(claim.approvedOn) || claim.approvedOn > today || claim.approvedOn < RULE_DAY) problems.push(`approvedOn must be a real day from ${RULE_DAY} to today`);
   }
@@ -434,8 +468,6 @@ export function astraProblems(claim, { root, today, files = new Map(), before = 
   const old = then && then.words === fingerprint(claim) && then.scope === claim.scope && claim.surfaces?.every((surface) => then.surfaces.includes(surface));
   // Two jobs read each course and Academy line, one for safety and one for teaching. Both must pass it, whoever approves it.
   const both = Boolean(claim.audienceReviews);
-  const block = claimBlock(claim);
-  const about = items.filter(({ id }) => id === claim.id);
   const newest = (list) => list.reduce((last, one) => (!last || one.at > last.at || (one.at === last.at && !one.passed) ? one : last), null);
   let passedAt = Infinity;
   const passedFor = {};
@@ -454,10 +486,13 @@ export function astraProblems(claim, { root, today, files = new Map(), before = 
   const whole = [...says(claim), ...parts].flatMap(tokens);
   const all = [0, 1].map((n) => says(claim).flatMap((one) => tokens(one)[n] ?? tokens(one)[0]));
   const mine = new Set([...whole, ...all].flatMap(runs));
-  for (const { item, text, forms, runs: theirs } of faults) {
+  // With nothing taken out. A failed text that has no words, such as <tel:1111>, is looked for anywhere (roll-64 J01-3).
+  const own = new Set(says(claim).map(clean));
+  const written = [...own].join(" ");
+  for (const { item, text, raw, wordless, forms, runs: theirs } of faults) {
     // Its own failure in a safety job is cleared by its own later pass for safety.
     if (passedAt > item.at || (item.id === claim.id && passedFor[item.role] > item.at)) continue;
-    if (forms.some((words) => all.some((one) => holds(whole, one, words)))) problems.push(`it holds words that Astra failed in ${item.name}, and no later answer passes it: "${text}"`);
+    if (own.has(raw) || (wordless && raw && written.includes(raw)) || forms.some((words) => all.some((one) => holds(whole, one, words)))) problems.push(`it holds words that Astra failed in ${item.name}, and no later answer passes it: "${text}"`);
     else if (theirs.some((run) => mine.has(run)) && !clear.has(`${claim.id} ${blockCode(claim)} ${item.name}`)) problems.push(`it shares six words with a text that Astra failed in ${item.name}. It needs a later pass, or a named reviewer in ${DIR}/shared/: "${text}"`);
   }
   return [...new Set(problems)];

@@ -119,11 +119,11 @@ Reviewers still verify the actual wording, scope, model identities and Ben’s p
   in `BEN_READS`. Those need Astra's pass too. Astra's check is enough for the rest (Ben, 22 December 2026). The claim then
   says `approvedBy: "Astra"`, never Ben, and a Claude review never counts as Astra's. `scripts/astra-job.mjs` writes each job
   from the register, `docs/astra/` holds the text sent and Astra's answer unchanged, and the check compares every character of a
-  claim with what was sent. The newest answer about a claim counts. Two named reviewers also mark every claim, and one "Ben" is
+  claim with what was sent. The newest answer about a claim counts. Two named reviewers, neither the job's writer, also mark every claim, and one "Ben" is
   enough to send it to Ben. The rules and the format are in `scripts/astra-approval.mjs`. If a line might be about a child's
   safety, add `"reader": "Ben"` to its claim.
-- Each approval is tied to the exact words approved (`content/claims/approved-wording.json`). If the words change and
-  the approval stays, or a merge joins new words to an old approval, the claims check fails. Set the claim back to
+- Each approval is tied to the exact words approved, their pages and scope, and who approved them
+  (`content/claims/approved-wording.json`). If any of them changes and the approval stays, or a merge joins new words to an old approval, the claims check fails. Set the claim back to
   `pending-ben`. After the new words are approved, run `node scripts/approved-wording.mjs CLM-1234`, naming each claim.
 - An approved course or Academy claim needs a review for each age group that sees it (`audienceReviews`), then an
   approval on the same day or later, from Ben, or from Astra for lines Ben doesn't read. The format is at the top of `scripts/age-group-review.mjs`. The check can't tell which
