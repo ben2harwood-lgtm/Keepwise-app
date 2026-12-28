@@ -105,7 +105,9 @@ say that the guides are free to read without an account, and don't ask for proof
 | Resend's list of addresses it can't send to | Legitimate interests, for reliable email | It stops emails to an address that refused them. We remove the entry when the person asks us to start again, after checking who is asking, and whenever an account is deleted. Look the address up on the list as part of the deletion, before our own copy of it goes, and write down the id of its entry. Remove that one entry by its id, then or at the next monthly clear-out, and cross the id off. Never work out what to remove by comparing the list with our live accounts: someone may have joined again with the same address, and the list covers every site that shares the Resend team. KeepWise uses a Resend team of its own. The automatic deletion job must do the same before sign-in opens |
 | Safeguarding records | Legal duty, the recognised legitimate interest in safeguarding, or vital interests | See "Someone may be in danger". These are never part of the ordinary 12-month clear-out. In their own monthly review, look at every one. Keep it only while there is a continuing risk, follow-up still to do, an investigation or legal claim, or a legal duty. Otherwise delete it, and write down that you did and why |
 | Quotes | Permission | Asked for each quote, with the words, the place and how long |
-| Reminder emails | Permission | Not offered yet |
+| Purchases, refunds and gifts | The agreement with the adult, then legal duty for tax records | Card details go only to Stripe. We keep payment records for six years after the financial year, and nothing about a child |
+| Renewal and end-of-term reminders | Legal duty | The law on subscriptions taken out from 1 January 2027 requires them. They say only what is renewing, when, for how much and how to stop it |
+| Other reminder emails | Permission | Not offered yet |
 
 Children read the guides, so each reason above was weighed for a child reader too: no account, no profile, nothing asked of them.
 

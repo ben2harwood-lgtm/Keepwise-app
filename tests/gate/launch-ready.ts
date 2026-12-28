@@ -11,6 +11,7 @@ import { PLAN_REMINDERS } from "../../lib/household/reminders-switch";
 import { FRESHNESS_OPEN, GUIDE_CHECK_DATES_OPEN } from "../../lib/launch";
 import { legal, noticesReady } from "../../lib/legal";
 import { GROUPS_AFTER_LAUNCH, launchHolds } from "../../lib/opening-holds";
+import { servedPath } from "../../lib/release";
 
 describe("the one full launch", () => {
   it("has every correction and every new piece of urgent help switched on", () => expect(launchHolds()).toEqual([]));
@@ -21,7 +22,8 @@ describe("the one full launch", () => {
     expect(groups.length).toBeGreaterThan(30);
     const waiting = groups.filter(group => !open.includes(group) && !(GROUPS_AFTER_LAUNCH as readonly string[]).includes(group)).map(group => `dashboard: ${group}`);
     const switches = { "Something's happened": capabilityVisible(somethingHappened, false), "Keep my answers on this device": KEEP_ANSWERS, "guide check dates": GUIDE_CHECK_DATES_OPEN,
-      "the page of guide check dates": FRESHNESS_OPEN, "plan reminders": PLAN_REMINDERS, "buying (Ben's paid release decision)": SUBSCRIPTION_BILLING_READY };
+      "the page of guide check dates": FRESHNESS_OPEN, "plan reminders": PLAN_REMINDERS, "buying (Ben's paid release decision)": SUBSCRIPTION_BILLING_READY,
+      "the family course": !!servedPath("/course"), "the academy": !!servedPath("/library/academy") };
     expect([...waiting, ...Object.entries(switches).filter(([, on]) => !on).map(([name]) => name)]).toEqual([]);
   });
 
