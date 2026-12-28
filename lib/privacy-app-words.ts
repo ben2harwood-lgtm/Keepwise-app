@@ -9,7 +9,7 @@ export const NOTICE_ADDITIONS = {
     id: "CLM-1227-043",
     lines: [
       "If you use the KeepWise app.",
-      "The KeepWise app on iPhone and Android shows this website and a few pages of its own, so everything in this notice applies there too. The app also keeps a few things on your phone: your reminder and lock choices, which family course session to go back to, and whether a household plan is saved for use without a connection. It keeps a scrambled mark for the last account signed in, and the random code used to make it, so it can notice when a different adult signs in. The mark doesn’t show your email address, and it can’t be used to sign in. On Android the app also keeps the folder you chose for saved files and a random code that shows a reminder really came from the app. It doesn’t send these to us.",
+      "The KeepWise app on iPhone and Android shows this website and a few pages of its own, so everything in this notice applies there too. The app also keeps a few things on your phone: your reminder and lock choices, which family course session to go back to, and whether a household plan is saved for use without a connection. While you’re signed in, it keeps a scrambled mark for your account, so it can notice if your sign-in ends or a different adult signs in. The mark doesn’t show your email address, and it can’t be used to sign in. The app removes it when you sign out, or when it notices your sign-in has ended. The random code used to make the mark stays until you delete the app. On Android the app also keeps the folder you chose for saved files and a random code that shows a reminder really came from the app. It doesn’t send these to us.",
     ],
   },
   appReminders: {
@@ -26,7 +26,7 @@ export const NOTICE_ADDITIONS = {
   },
   appAccount: {
     id: "CLM-1227-058",
-    lines: ["When you sign out in the app, its lock goes back on. The app also forgets which course session to go back to, whether a plan is saved and any folder you chose. If your sign-in runs out while the app is closed, it does this the next time it opens. Your reminders stay until you turn them off in the app or delete the app, even if you delete your account. Deleting the app doesn’t delete your KeepWise account."],
+    lines: ["When you sign out in the app, its lock goes back on. The app also forgets which course session to go back to, whether a plan is saved and any folder you chose. If your sign-in runs out while the app is closed, the lock goes back on and the app forgets these things the next time it opens. Your reminders stay until you turn them off in the app or delete the app, even if you delete your account. Deleting the app doesn’t delete your KeepWise account."],
   },
   applePays: {
     id: "CLM-1227-047",
