@@ -7,7 +7,7 @@ import { setImmediate as settle } from "node:timers/promises";
 const read = file => readFileSync(new URL("../" + file, import.meta.url), "utf8");
 const reject = async () => { throw new Error("plugin unavailable"); };
 
-function home(saved = "off", overrides = {}, App) {
+function home(saved = "off", overrides = {}, App, Preferences) {
   const events = {}, elements = {};
   const listen = (name, fn) => { events[name] = fn; };
   const radios = ["off", "monthly", "quarterly"].map(value => ({
@@ -43,7 +43,7 @@ function home(saved = "off", overrides = {}, App) {
     ...overrides,
   };
   const context = vm.createContext({
-    Capacitor: { Plugins: { LocalNotifications: plugin, App } },
+    Capacitor: { Plugins: { LocalNotifications: plugin, App, Preferences } },
     navigator: { onLine: false }, location: { hash: "" },
     localStorage: { getItem: () => saved, setItem(key, value) { saved = value; }, removeItem() { saved = null; } },
     addEventListener: listen,
@@ -493,4 +493,74 @@ test("J01-7: every reminder is scheduled as inexact, so Android never opens the 
     assert.ok(ours.length > 0);
     for (const n of ours) assert.equal(n.isExactNotification, false);
   }
+});
+
+// Q03 J01-4: the choice in native storage (Capacitor Preferences), moved once from localStorage.
+function preferences(initial = {}, { failSet = false } = {}) {
+  const store = new Map(Object.entries(initial));
+  return {
+    store,
+    get: async ({ key }) => ({ value: store.has(key) ? store.get(key) : null }),
+    async set({ key, value }) { if (failSet) throw new Error("write failed"); store.set(key, value); },
+    async remove({ key }) { store.delete(key); },
+  };
+}
+
+test("Q03 J01-4: an older choice in localStorage moves to native storage once, then localStorage is cleared", async () => {
+  const prefs = preferences();
+  const app = home("monthly", {}, undefined, prefs);
+  await settle();
+  assert.equal(prefs.store.get("kw.reminder"), "monthly");
+  assert.equal(app.saved(), null, "removed from localStorage after the copy was written");
+  assert.equal(app.ours().length, 12);
+  // Later changes go to native storage only.
+  app.choose("quarterly");
+  await settle();
+  assert.equal(prefs.store.get("kw.reminder"), "quarterly");
+  assert.equal(app.saved(), null);
+  assert.equal(app.ours().length, 8);
+});
+
+test("Q03 J01-4: native storage wins over a stale localStorage value, and a failed move keeps the old copy", async () => {
+  const prefs = preferences({ "kw.reminder": "quarterly" });
+  const app = home("monthly", {}, undefined, prefs);
+  await settle();
+  assert.equal(app.ours().length, 8, "the native choice is the one used");
+  const failing = preferences({}, { failSet: true });
+  const kept = home("monthly", {}, undefined, failing);
+  await settle();
+  assert.equal(kept.saved(), "monthly", "never removed when the native copy wasn't written");
+  assert.equal(failing.store.size, 0);
+});
+
+test("Q03 J01-4: pages without the reminder card (account deletion) never touch reminders or widgets", async () => {
+  const calls = [];
+  const spy = new Proxy({}, { get: (_, name) => (...args) => { calls.push(name); return Promise.resolve({ notifications: [], value: null }); } });
+  const context = vm.createContext({
+    Capacitor: { Plugins: { LocalNotifications: spy, Preferences: spy, Widgets: spy } },
+    navigator: { onLine: true }, location: { hash: "" },
+    localStorage: { getItem: () => "monthly", setItem() { calls.push("localStorage.setItem"); }, removeItem() {} },
+    addEventListener() {},
+    document: {
+      addEventListener() {}, visibilityState: "visible",
+      getElementById: () => ({ addEventListener() {}, setAttribute() {}, querySelectorAll: () => [] }),
+      querySelectorAll: () => [],
+    },
+  });
+  context.window = context;
+  vm.runInContext(read("www/logic.js"), context);
+  const app = read("www/app.js");
+  vm.runInContext(app.slice(app.lastIndexOf("(function () {")), context);
+  await settle(); await settle(); await settle();
+  assert.deepEqual(calls, []);
+  assert.match(read("www/account-deletion.html"), /<script src="app\.js"><\/script>/);
+  assert.match(app, /if \(!radios\.length\) return;\s*const prefs = window\.Capacitor\?\.Plugins\?\.Preferences;/);
+});
+
+test("Q03 J01-4: the Preferences plugin is installed in both apps", () => {
+  assert.match(read("package.json"), /"@capacitor\/preferences": "\^9\./);
+  assert.match(read("ios/App/CapApp-SPM/Package.swift"), /\.product\(name: "CapacitorPreferences", package: "CapacitorPreferences"\)/);
+  assert.match(read("ios/App/CapApp-SPM/Package.swift"), /platforms: \[\.iOS\(\.v16\)\]/);
+  assert.match(read("android/capacitor.settings.gradle"), /include ':capacitor-preferences'/);
+  assert.match(read("android/app/capacitor.build.gradle"), /implementation project\(':capacitor-preferences'\)/);
 });

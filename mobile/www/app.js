@@ -146,6 +146,10 @@
   const notes = window.Capacitor?.Plugins?.LocalNotifications;
   const status = document.getElementById("remind-status");
   const radios = document.querySelectorAll('input[name="remind"]');
+  // Q03 J01-4: the reminder sync runs on the bundled Home only (the page with the reminder card). Other bundled
+  // pages that load this file (account deletion) never touch reminders or the widgets.
+  if (!radios.length) return;
+  const prefs = window.Capacitor?.Plugins?.Preferences;
   const key = "kw.reminder";
   const ids = window.KWLogic.reminderIds();
   const retry = "Could not update reminders. Please try again.";
@@ -294,8 +298,30 @@
     return "Off.";
   }
 
+  // Q03 J01-4: the choice lives in native storage (Capacitor Preferences), which the system doesn't clear the way it
+  // can clear a web view's storage. A choice from an older version, in localStorage, is moved over once: copied,
+  // then removed only after the copy was written. Without the plugin (an older native build) localStorage is used.
+  async function readChoice() {
+    if (!prefs) return localStorage.getItem(key);
+    const { value } = await prefs.get({ key });
+    if (value !== null && value !== undefined) return value;
+    const old = localStorage.getItem(key);
+    if (old === "off" || old === "monthly" || old === "quarterly") {
+      await prefs.set({ key, value: old });
+      localStorage.removeItem(key);
+      return old;
+    }
+    return null;
+  }
+
+  async function saveChoice(value) {
+    if (!prefs) return localStorage.setItem(key, value);
+    await prefs.set({ key, value });
+    localStorage.removeItem(key);
+  }
+
   async function update(request, resume) {
-    const saved = localStorage.getItem(key);
+    const saved = await readChoice();
     const previous = saved === "monthly" || saved === "quarterly" ? saved : "off";
     const value = request || previous;
     let message;
@@ -311,7 +337,7 @@
       }
       // J01-4: the family's choice is kept from here on, whatever happens below, so a failed or interrupted change
       // is tried again when the app next opens or comes back.
-      localStorage.setItem(key, value);
+      await saveChoice(value);
       if (value === "off" || !allowed) {
         // J01-4: every KeepWise reminder id, whatever the plugin lists as scheduled.
         await notes.cancel({ notifications: ids.map(id => ({ id })) });
