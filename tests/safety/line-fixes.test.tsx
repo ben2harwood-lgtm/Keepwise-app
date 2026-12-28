@@ -82,7 +82,7 @@ describe("corrections to safety lines on the site", () => {
     const replace = vi.fn();
     const { LeavePage } = await import("../../components/free-tools/LeavePage");
     const exit = QuickExit() as React.ReactElement<{ to?: string }>;
-    // The same link as on /emergency, which calls leaveNow. 
+    // The same link as on /emergency, which calls leaveNow.
     // tests/free-tools/leave-page.mjs tries it in a browser.
     expect(exit.type).toBe(LeavePage);
     expect(exit.props.to).toBeUndefined();
