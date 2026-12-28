@@ -71,7 +71,7 @@ describe("the app-only text size rules (lib/postcss/app-text-size.cjs)", () => {
     expect(appSelector(".a > .b::before")).toBe(':where(html[data-app="1"]) .a > .b::before');
   });
 
-  it("are in the build, with the root, the text tokens, the tab bar and the inline emergency lede", () => {
+  it("are in the build, with the root, the text tokens, the tab bar, the Learn switch and the inline emergency lede", () => {
     expect(readFileSync("postcss.config.mjs", "utf8")).toContain("./lib/postcss/app-text-size.cjs");
     const brand = withTwins(readFileSync("app/brand.css", "utf8"), "app/brand.css").toString();
     expect(brand).toContain('html:where([data-app="1"]) {\n  font-size: calc(17px * var(--kw-type-scale, 1));');
@@ -83,6 +83,8 @@ describe("the app-only text size rules (lib/postcss/app-text-size.cjs)", () => {
     expect(store).toContain('html[data-app="1"] .app-tabs a {\n  font-size: calc(.7rem / var(--kw-type-scale, 1));');
     expect(store).toContain('html[data-app="1"] .page-lede[style*="font-size"] {\n  font-size: calc(19px * var(--kw-type-scale, 1)) !important;');
     expect(store).toContain('html[data-app="1"] {\n  overflow-x: clip;');
+    expect(readFileSync("app/app/learn/learn.css", "utf8")).toContain(
+      'html[data-app="1"] .learn-switch button {\n  font-size: calc(.875rem / var(--kw-type-scale, 1));');
   });
 });
 
