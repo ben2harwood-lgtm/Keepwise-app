@@ -3,18 +3,19 @@ import { createHash, createHmac, randomBytes, randomInt } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { deletionState, receiptHash, refusal, terminalProofs, type TerminalProof } from "../../lib/account-erasure";
 import { getDb } from "../../lib/db";
+import { forgetSuppressions, suppressionEntry, usesResend } from "../../lib/suppressions";
 
 /** `ask` fails when the person closes the terminal. `secret` never shows what is typed. */
 export interface Talk { say(line: string): void; ask(question: string): Promise<string>; secret(question: string): Promise<string> }
 export type Outcome = "deleted" | "prepared" | "withdrawn" | "stopped" | "unfinished";
 
-type SignIn = { id: string; created_at: string; last_sign_in_at: string | null; same_address: boolean; joined: boolean; erasing: boolean };
+type SignIn = { id: string; created_at: string; last_sign_in_at: string | null; address_changed_at: string | null; same_address: boolean; joined: boolean; erasing: boolean };
 type FormRecord = { source: string; id: string; at: string };
 type Found = { accounts: { id: string; auth_subject: string | null; created_at: string }[]; sign_ins: SignIn[]; records: FormRecord[] };
 /** Exactly who goes: an account with its sign-in, a sign-in alone, or nobody. `since` is the day that began. */
 type Target = { account: string | null; subject: string | null; since: string | null };
 /** What Ben approves, stored before he does. `removed` is what the database really deleted. */
-type Approval = Target & { records: (FormRecord & { keep: boolean })[]; expires_at: string; used_at: string | null;
+type Approval = Target & { records: (FormRecord & { keep: boolean; theirs?: false })[]; expires_at: string; used_at: string | null;
   removed: { account: boolean; sign_in: boolean; enquiries: number; plus_interest: number; quiz_responses: number } | null };
 /** `started` decides what may be said if this stops: nothing changed, or unknown until the finished job is read back. */
 type Run = { db: SupabaseClient; talk: Talk; email: string; reference: string; started: boolean };
@@ -29,9 +30,21 @@ const answer = async (talk: Talk, question: string) => (await talk.ask(question)
 const yes = async (talk: Talk, question: string) => await answer(talk, question) === "yes";
 const stop = (talk: Talk, why: string): Outcome => { talk.say(`\nStopped. Nothing was deleted. ${why}`); return "stopped"; };
 const ukTime = (at: string | number) => new Date(at).toLocaleString("sv-SE", { timeZone: "Europe/London" }).slice(0, 16);
-/** UK time as typed, or undefined. An hour that comes twice counts as the first, so fewer records are offered. */
-export const arrivedAt = (typed: string) => /^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(typed)
-  ? [3_600_000, 0].map((hour) => Date.parse(`${typed.replace(" ", "T")}Z`) - hour).find((at) => ukTime(at) === typed) : undefined;
+/**
+ * The first and last moment the typed time can mean, or undefined. UK time, unless an offset follows. Seconds left out, or an
+ * hour that comes twice, make it wider, so nothing in between is decided by a guess (Astra roll-44 Q04 J01-4).
+ */
+export function arrivedAt(typed: string): { from: number; to: number } | undefined {
+  const [, day, minute, second, offset] = /^(\d{4}-\d\d-\d\d) (\d\d:\d\d)(?::(\d\d))?(?: ?(z|[+-]\d\d:?\d\d))?$/i.exec(typed) ?? [];
+  const at = Date.parse(`${day}T${minute}:${second ?? "00"}Z`);
+  // Date.parse turns 30 February into March.
+  if (!Number.isFinite(at) || !new Date(at).toISOString().startsWith(`${day}T${minute}`)) return undefined;
+  const [, sign, hours, minutes] = /^([+-])(\d\d):?(\d\d)$/.exec(offset ?? "") ?? [];
+  if (Number(hours ?? 0) > 14 || Number(minutes ?? 0) > 59) return undefined;
+  const can = offset ? [at - (sign === "-" ? -1 : 1) * (Number(hours ?? 0) * 60 + Number(minutes ?? 0)) * 60_000]
+    : [at - 3_600_000, at].filter((one) => ukTime(one) === `${day} ${minute}`);
+  return can.length ? { from: can[0], to: can.at(-1)! + (second ? 999 : 59_999) } : undefined;
+}
 const counted = (n: number) => `${n} form record${n === 1 ? "" : "s"}`;
 const line = (r: FormRecord) => `${r.source}, ${ukTime(r.at)}, ${r.id}`;
 const began = (since: string | null) => since ? day(since) : "none";
@@ -50,7 +63,7 @@ export function projectHost(address: string | undefined): string | null {
 
 /** Every setting is asked for, so a key left in the shell is never used by mistake. The project is agreed before the key is typed. */
 export async function readSettings(talk: Talk): Promise<boolean> {
-  for (const name of ["SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", "BILLING_MODE", "APP_URL", "STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET", "STRIPE_PRICE_SYSTEM"])
+  for (const name of ["SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", "BILLING_MODE", "APP_URL", "STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET", "STRIPE_PRICE_SYSTEM", "RESEND_API_KEY", "RESEND_SUPPRESSIONS_KEY"])
     delete process.env[name];
   const set = async (name: string, ask: (question: string) => Promise<string>, note = "") => {
     const value = (await ask(`${name}${note}: `)).trim();
@@ -74,6 +87,8 @@ export async function readSettings(talk: Talk): Promise<boolean> {
       await set("STRIPE_WEBHOOK_SECRET", hidden, " (won't show)");
       await set("STRIPE_PRICE_SYSTEM", plain);
     }
+    talk.say("The next one finds this address on Resend's list of addresses it won't send to. Without it you check that list by hand.");
+    await set("RESEND_SUPPRESSIONS_KEY", hidden, " (won't show)");
     return true;
   } catch { stop(talk, "The settings weren't finished."); return false; }
 }
@@ -127,14 +142,16 @@ async function caseAndAddress(run: Run): Promise<string | null> {
 }
 
 /** Who this is, or why it can't be decided here. */
-function identify({ accounts, sign_ins }: Found, arrived: number): Target | string {
+function identify({ accounts, sign_ins }: Found, arrived: { from: number }): Target | string {
   if (accounts.length > 1 || (!accounts.length && sign_ins.length > 1)) return "More than one record has this address. Tell Ben.";
   const [account] = accounts; const subject = account ? account.auth_subject : sign_ins[0]?.id ?? null;
   if (account && !subject) return "This account has no sign-in record attached, so this script can't delete it safely. Tell Ben.";
   if (account && sign_ins.some((s) => s.id === subject && !s.same_address)) return "The sign-in record has a different address from the account. Tell Ben.";
   if (sign_ins.some((s) => s.id !== subject)) return "This address has a newer sign-in record that doesn't belong to the account. Tell Ben.";
   if (!account && sign_ins[0]?.joined) return "This sign-in belongs to an account with a different address. Tell Ben.";
-  if ([...accounts, ...sign_ins].some((one) => Date.parse(one.created_at) > arrived)) return "The account or sign-in is newer than the request, so it may be someone else's. Tell Ben.";
+  if ([...accounts, ...sign_ins].some((one) => Date.parse(one.created_at) > arrived.from)) return "The account or sign-in is newer than the request, so it may be someone else's. Tell Ben.";
+  // An older account can take this address after the request. Then it was never the one they asked about (Astra roll-44 Q04 J01-1).
+  if (sign_ins.some((s) => s.address_changed_at && Date.parse(s.address_changed_at) >= arrived.from)) return "The sign-in's address was being changed when the request arrived or after it, so the account may be someone else's. Tell Ben.";
   return { account: account?.id ?? null, subject, since: (account ?? sign_ins[0])?.created_at ?? null };
 }
 
@@ -161,8 +178,8 @@ async function prepare(run: Run): Promise<Outcome> {
   if (!await yes(talk, "Has the account holder agreed a safe way to hear from us, and when it's safe to delete? Type yes or no: ")) return stop(talk, "Agree both first. A deletion can be noticed.");
   const number = await caseAndAddress(run);
   if (!number) return "stopped";
-  const arrived = arrivedAt(await answer(talk, "When the request arrived, in UK time, such as 2026-12-05 14:05: "));
-  if (!arrived || arrived > Date.now()) return stop(talk, "That isn't a date and time in the past.");
+  const arrived = arrivedAt(await answer(talk, "When the request arrived, in UK time, with the seconds if the email shows them, such as 2026-12-05 14:05:43. If it shows another time zone, add it, such as +00:00: "));
+  if (!arrived || arrived.from > Date.now()) return stop(talk, "That isn't a date and time in the past.");
   if (read(await db.rpc("kwe_withdraw_delete", { case_number: number })) as number) talk.say("\nAn earlier approval for this case was waiting. It has been withdrawn.");
   const found = await find(db, run.email);
   const target = identify(found, arrived);
@@ -175,14 +192,24 @@ async function prepare(run: Run): Promise<Outcome> {
     if (signIn?.erasing) talk.say("  They deleted their account, but it stopped before the sign-in was removed. This finishes it.");
     const held = target.account && await membership(run, target.account);
     if (held) return stop(talk, held);
+    // We hold no history of addresses, so nothing here can show whose this account was on that day. Only the proof can.
+    if (!await yes(talk, `Does the proof Ben wrote down show that this exact ${target.account ? "account" : "sign-in"}, which began on ${day(target.since)}, already belonged to the person asking when the request arrived? Type yes or no: `))
+      return stop(talk, "It may be someone else's. Tell Ben.");
   } else talk.say("\nNo account or sign-in in this project has exactly this address today.");
 
   talk.say(`\nThis address has ${counted(found.records.length)} from the website.`);
   const records: Approval["records"] = [];
   for (const record of found.records) {
     talk.say(`\n  ${line(record)}`);
-    const later = Date.parse(record.at) > arrived;
+    const at = Date.parse(record.at); const later = at > arrived.to;
     if (later) talk.say("  It arrived after the request, so it isn't part of it and stays.");
+    else {
+      if (at >= arrived.from) talk.say("  It arrived so close to the request that it may have come after it. Compare it with the exact time on the email. Keep it if you can't tell.");
+      if (!await yes(talk, "Does the proof show that the person asking sent this one? Their address on it isn't proof, because someone else can use or type it. Type yes or no: ")) {
+        talk.say("  It stays. Tell Ben, and don't tell the person asking about it.");
+        records.push({ ...record, keep: true, theirs: false }); continue;
+      }
+    }
     const said = later ? "keep" : await answer(talk, "Look at it in Supabase, and change nothing there. Keep it only for a reason, such as a complaint or a legal claim, and write that down. Type delete or keep: ");
     if (said !== "delete" && said !== "keep") return stop(talk, "Each form record needs a decision.");
     records.push({ ...record, keep: said === "keep" });
@@ -190,11 +217,11 @@ async function prepare(run: Run): Promise<Outcome> {
   if (!target.subject && records.every((r) => r.keep)) return stop(talk, "There is nothing here to delete. This looked only for an account, a sign-in and form records with this exact address. It doesn't show that an earlier deletion finished. Run this again with its reference to check that.");
 
   const code = newCode();
-  if ((await db.from("kwe_delete_requests").insert({ proof: requestProof(number, run.email, code), case_number: number, arrived_at: new Date(arrived).toISOString(), ...target, records })).error)
+  if ((await db.from("kwe_delete_requests").insert({ proof: requestProof(number, run.email, code), case_number: number, arrived_at: new Date(Math.max(arrived.from, Math.min(arrived.to, Date.now() - 1000))).toISOString(), ...target, records })).error)
     return stop(talk, "The list couldn't be saved, so there is nothing for Ben to approve. Try again.");
   talk.say("\nNothing is approved yet. Ben checks this and writes it in his own approval, with the address:");
   talk.say(`  Code            ${code.toUpperCase()}`);
-  talk.say(`  Case            ${number}, which arrived ${ukTime(arrived)}`);
+  talk.say(`  Case            ${number}, which arrived ${ukTime(arrived.from)}`);
   talk.say(`  ${target.account ? "Account" : "Sign-in"} began   ${began(target.since)}`);
   listed(talk, records);
   if (target.account) talk.say("  Payment records stay, without the address. Stripe's references in them can still lead back to the person.");
@@ -205,7 +232,7 @@ function listed(talk: Talk, records: Approval["records"]) {
   for (const keep of [false, true]) {
     const some = records.filter((r) => r.keep === keep);
     talk.say(`  ${keep ? "Keep  " : "Delete"}          ${counted(some.length)}`);
-    for (const record of some) talk.say(`    ${line(record)}`);
+    for (const record of some) talk.say(`    ${line(record)}${record.theirs === false ? " (not shown to be theirs)" : ""}`);
   }
 }
 
@@ -213,7 +240,7 @@ function listed(talk: Talk, records: Approval["records"]) {
 async function withdraw({ db, talk }: Run): Promise<Outcome> {
   const number = await caseNumber(talk);
   if (!number) return "stopped";
-  talk.say(read(await db.rpc("kwe_withdraw_delete", { case_number: number })) ? "\nWithdrawn. The approval for this case can't be used now." : "\nNo approval was waiting for this case.");
+  talk.say(read(await db.rpc("kwe_withdraw_delete", { case_number: number })) ? "\nWithdrawn. The approval for this case can't be used now." : "\nNo approval was waiting for this case. It may already have been used. Check the private record.");
   return "withdrawn";
 }
 
@@ -244,6 +271,14 @@ async function remove(run: Run): Promise<Outcome> {
   const held = account && await membership(run, account);
   if (held) return stop(talk, held);
 
+  // Looked up while the address is still here. Only Resend's id for the entry is kept (lib/suppressions.ts).
+  let entry: string | null = null;
+  if (usesResend()) {
+    try { entry = await suppressionEntry(run.email); }
+    catch { return stop(talk, "Resend couldn't say whether this address is on its list. Check that the key has full access, and try again."); }
+  } else if (!await yes(talk, "Open Suppressions in Resend and search for this address. If it's there, remove it. Is it off that list? Type yes or no: "))
+    return stop(talk, "Do that first. After the deletion nothing here shows which entry was theirs.");
+
   if (!await yes(talk, "Is now a time the account holder agreed is safe to delete it? Type yes or no: ")) return stop(talk, "Agree a time first. A deletion can be noticed.");
   run.reference = makeReference(run.email);
   talk.say(`\nWrite this reference in the private record now: ${run.reference}`);
@@ -256,9 +291,12 @@ async function remove(run: Run): Promise<Outcome> {
     try { terminal_proofs = await terminalProofs(db, account); } catch { return stop(talk, REFUSED.payment_in_progress); }
   }
   run.started = true;
-  const { error } = await db.rpc("kwe_delete_checked", { proof, address: run.email, receipt_hash: receiptHash(run.reference), terminal_proofs });
+  const { error } = await db.rpc("kwe_delete_checked", { proof, address: run.email, receipt_hash: receiptHash(run.reference), terminal_proofs, suppression: entry });
   const refused = error && REFUSED[refusal(error)];
-  return refused ? stop(talk, refused) : finish(run);
+  if (refused) return stop(talk, refused);
+  // Stored with the deletion, so the clean-up removes it if this doesn't.
+  if (entry && !error) talk.say(await forgetSuppressions(db, [entry]).catch(() => 1) ? "\nThe address is still on Resend's list. The clean-up tries again within six hours." : "\nThe address was on Resend's list and has been removed.");
+  return finish(run);
 }
 
 const TRIES = 3;
@@ -276,8 +314,11 @@ async function finish(run: Run): Promise<Outcome> {
   if (!approval?.removed) return unknown(run);
   const { removed } = approval;
   const now = await find(db, run.email);
-  const kept = now.records.filter((r) => approval.records.some((k) => k.id === r.id)).length;
-  const more = now.records.length - kept; const someone = now.accounts.length + now.sign_ins.length > 0;
+  // The same form sent again keeps its id and takes a new date, so it isn't the record Ben decided about (Astra roll-44 Q04 J01-5).
+  const same = (r: FormRecord, k: FormRecord) => k.source === r.source && k.id === r.id;
+  const kept = now.records.filter((r) => approval.records.some((k) => same(r, k) && k.at === r.at)).length;
+  const again = now.records.filter((r) => approval.records.some((k) => same(r, k) && k.at !== r.at)).length;
+  const more = now.records.length - kept - again; const someone = now.accounts.length + now.sign_ins.length > 0;
   talk.say(`\nDeleted. The deletion with reference ${reference} is finished.`);
   talk.say("\nFor the private record:");
   talk.say(`  Reference  ${reference}`);
@@ -285,8 +326,8 @@ async function finish(run: Run): Promise<Outcome> {
     counted(removed.enquiries + removed.plus_interest + removed.quiz_responses)].filter(Boolean).join(", ")}`);
   talk.say(`  Kept       ${counted(kept)}`);
   talk.say(`  Date       ${day(new Date().toISOString())}`);
-  if (more || someone) {
-    talk.say(`\nFound since the approval: ${[someone && "an account or a sign-in", more && counted(more)].filter(Boolean).join(", ")}. Ben hasn't approved deleting that, and it may be someone else's.`);
+  if (more || again || someone) {
+    talk.say(`\nFound since the approval: ${[someone && "an account or a sign-in", more && counted(more), again && `${counted(again)} on the keep list, sent again since`].filter(Boolean).join(", ")}. Ben hasn't approved deleting that, and it may be someone else's.`);
     talk.say("It hasn't been touched. Don't tell them that everything is gone. Tell Ben.");
     return "unfinished";
   }

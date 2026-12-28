@@ -5,6 +5,7 @@ import type { CheckoutIntent } from "./checkout";
 import { nativeTerminalUnpaid, stripeConfig } from "./billing/fulfilment";
 import { appOrigin } from "./auth/policy";
 import { recentlyProved } from "./auth/renewal";
+import { forgetSuppressions, suppressionEntry, SuppressionUnknown } from "./suppressions";
 
 export type TerminalProof = { intent: string; provider_session: string | null; billing_off?: true };
 type TerminalUnpaid = (intent: CheckoutIntent) => Promise<string>;
@@ -17,13 +18,14 @@ const nativeTerminal: TerminalUnpaid = async intent => {
 /**
  * Provider proof, read only at Stripe, that each of the adult's unpaid, unretired checkouts has ended (expired, or a cancelled
  * payment), so erasure may retire them. Throws payment_in_progress when any checkout may still be paid. SQL
- * rechecks and retires under the billing user lock.
+ * rechecks and retires under the billing user lock. `most` reads only the oldest few, for an account with too many to check at once.
  */
 export async function terminalProofs(db: SupabaseClient, userId: string,
-  terminalUnpaid: TerminalUnpaid = nativeTerminal): Promise<TerminalProof[]> {
-  const pending = await db.from("billing_intents")
+  terminalUnpaid: TerminalUnpaid = nativeTerminal, most?: number): Promise<TerminalProof[]> {
+  const unpaid = db.from("billing_intents")
     .select("id,tier,plan,amount_pence,currency,price_id,session_id,created_at,provider_context")
     .eq("user_id", userId).is("paid_at", null).eq("refunded", false).is("retired_at", null);
+  const pending = await (most === undefined ? unpaid : unpaid.order("created_at").limit(most));
   if (pending.error || !pending.data) throw new Error("payment_in_progress");
   const proofs: TerminalProof[] = [];
   for (const row of pending.data) {
@@ -52,12 +54,24 @@ export async function terminalProofs(db: SupabaseClient, userId: string,
 /** What the database itself refused, so the whole step was undone. Anything else, even with the same words in it, proves nothing. */
 export const refusal = (error: { code?: string; message: string }) => error.code === "P0001" ? error.message : "erasure_unavailable";
 
-/** Read-only proof first; SQL rechecks and retires under the billing user lock. */
+/**
+ * Read-only proof first; SQL rechecks and retires under the billing user lock. The address is also looked up on Resend's list
+ * (lib/suppressions.ts), before our copy goes. If Resend can't be reached, nothing is deleted and the adult is asked to try
+ * again. If it refuses the key, that is our mistake and no retry would help, so the adult's deletion goes on. The clean-up
+ * reports a refused key as a fault every few hours.
+ */
 export async function eraseAccount(db: SupabaseClient, userId: string, subject: string, receipt: string,
-  terminalUnpaid: TerminalUnpaid = nativeTerminal): Promise<void> {
+  terminalUnpaid: TerminalUnpaid = nativeTerminal, email = ""): Promise<void> {
   const proofs = await terminalProofs(db, userId, terminalUnpaid);
-  const { error } = await db.rpc("kwe_erase_account", { subject, receipt_hash: receiptHash(receipt), terminal_proofs: proofs });
+  const entry = await suppressionEntry(email).catch((error) => {
+    if (!(error instanceof SuppressionUnknown) || error.why !== "refused") throw error;
+    console.error("suppression_lookup_refused"); return null;
+  });
+  const job = { subject, receipt_hash: receiptHash(receipt), terminal_proofs: proofs };
+  const { error } = entry ? await db.rpc("kwe_erase_noted", { ...job, at: null, entry }) : await db.rpc("kwe_erase_account", job);
   if (error) throw new Error(refusal(error));
+  // The clean-up tries again if this doesn't work.
+  if (entry) await forgetSuppressions(db, [entry]).catch(() => undefined);
 }
 
 export const ERASURE_COOKIE = "kw_erasure_retry";
@@ -100,9 +114,10 @@ export async function finishErasure(db: SupabaseClient, receipt: string,
 /** Deletion needs an emailed link or code from the last ten minutes. A renewed session never counts as one. */
 export const freshForDeletion = (signedInAt: number | undefined, now = Date.now()) => recentlyProved(signedInAt, 600, now);
 
-export async function deletionState(db: SupabaseClient, adult: string): Promise<{ due: string | null; pending: boolean }> {
+/** `ending`: a stored request to end the membership now is still being carried out, or our copy hasn't caught up with it. */
+export async function deletionState(db: SupabaseClient, adult: string): Promise<{ due: string | null; pending: boolean; ending: boolean }> {
   const { data, error } = await db.rpc("kwe_deletion_state", { adult });
   if (error || typeof data?.pending !== "boolean" ||
       (data.due !== null && !Number.isFinite(Date.parse(data.due)))) throw new Error("erasure_unavailable");
-  return data;
+  return { due: data.due, pending: data.pending, ending: data.ending === true };
 }

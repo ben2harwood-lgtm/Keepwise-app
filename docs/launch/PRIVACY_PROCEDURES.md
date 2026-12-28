@@ -80,8 +80,8 @@ A parent may name a child or a relative in an email. The website's tools don't s
 
 ## If we learn that an account belongs to a child
 
-Accounts are for adults. Follow the [deletion steps](SUPPORT_DRILL.md), including the question about whether it is safe to write to that address. Explain it kindly,
-say that the guides are free to read without an account, and don't ask for proof of age. If anything suggests the child is at risk, use "Someone may be in danger" first.
+Accounts are for adults. Follow the [deletion steps](SUPPORT_DRILL.md). Never write to the account's inbox. Tell Ben, who decides how to explain it.
+The guides are free to read without an account. Don't ask for proof of age. If anything suggests the child is at risk, use "Someone may be in danger" first.
 
 ## Why we may use each kind of information
 
@@ -93,7 +93,7 @@ say that the guides are free to read without an account, and don't ask for proof
 | Account, sign-in codes and a free year | The agreement with the adult | Nothing works without an email address. Children have no accounts |
 | Email delivery records | Legitimate interests | Shows whether an email arrived. Kept with the account and deleted with it |
 | Inviting Founding Families to give feedback, and using their replies | Legitimate interests, for improving KeepWise. It isn't marketing, so those emails never sell anything | We need to hear what doesn't work, and asking is the only way. At most three short emails, only to adults who joined. They can say no at the start or later, and keep the free year |
-| Resend's list of addresses it can't send to | Legitimate interests, for reliable email | It stops emails to an address that refused them. We remove the entry when the person asks us to start again, after checking who is asking, and whenever an account is deleted, by email or automatically. For automatic deletion, compare the list with our live accounts at each monthly clear-out and remove every address that no longer has one |
+| Resend's list of addresses it can't send to | Legitimate interests, for reliable email | It stops emails to an address that refused them. We remove the entry when the person asks us to start again, after checking who is asking, and whenever an account is deleted: by the member, by email or automatically. The deletion looks up that one address first, keeps only Resend's id for the entry, and removes the entry by that id. If that fails, the clean-up tries again every six hours and reports a fault. Never compare the whole list with our accounts. Not covered yet: someone who asked for a code and never signed in. Their sign-in record goes within 30 days without a look at Resend's list, because there can be too many to ask about one at a time |
 | Safeguarding records | Legal duty, the recognised legitimate interest in safeguarding, or vital interests | See "Someone may be in danger". At each monthly clear-out, look at every safeguarding record. Keep it only while there is a continuing risk, follow-up still to do, an investigation or legal claim, or a legal duty. Otherwise delete it, and write down that you did and why |
 | Quotes | Permission | Asked for each quote, with the words, the place and how long |
 | Reminder emails | Permission | Not offered yet |

@@ -17,7 +17,7 @@ import { MONTHLY_BILLING, offer } from "../offer";
 import { RECHECK_EMAIL } from "../recheck/copy";
 import { appOrigin } from "../auth/policy";
 import { claimSignedOff } from "../trust/claims";
-import { giftWordingReady, UPGRADE_REFUND_CLAIMS } from "./wording";
+import { giftWordingReady } from "./wording";
 
 export { followingRenewal };
 export type { Plan } from "../pricing";
@@ -448,7 +448,8 @@ export function acknowledgement(f: {
   }
   return render("KeepWise: your membership has ended", "We received your cancellation", [
     { p: `Your membership contract ended on ${day}. It will not renew.`, strong: true },
-    { p: "Your unpaid renewal has been cancelled. Nothing more is due. If a payment was taken for this cancelled renewal, or after you asked us to end your membership, you are entitled to a full refund to your original payment method. This email does not confirm that a refund has been issued. If you see a charge on your statement, please contact us." },
+    // CLM-400-123: a membership that was paid up can be ended too, so there may be no unpaid renewal.
+    { p: `${claimSignedOff("CLM-400-123") ? "If a renewal payment was unpaid, it has been cancelled." : "Your unpaid renewal has been cancelled."} Nothing more is due. If a payment was taken for this cancelled renewal, or after you asked us to end your membership, you are entitled to a full refund to your original payment method. This email does not confirm that a refund has been issued. If you see a charge on your statement, please contact us.` },
   ], foot);
 }
 

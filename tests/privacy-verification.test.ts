@@ -90,7 +90,7 @@ describe("evidence that proves nothing (outside check A16, J01-3)", () => {
     expect(readFileSync("docs/launch/PROVIDER_RECORD.md", "utf8")).toContain(`"${runSentence("<reference>")}"`);
     for (const said of [right, `${right}.`, `Checked in the live project. ${right}. Page saved.`]) expect(accounts(said), said).toBe(true);
     for (const said of [`${other}. Production project abcdefghijklmnopqrst.`, `${other} abcdefghijklmnopqrst`, `We expect that ${right}`,
-      `${right} on a copy`, "The scheduled run removed the made-up account on project abcdefghijklmnopqrst"]) expect(accounts(said), said).toBe(false);
+      `${right} on a copy`, `We expect that\n${right}.`, `${right}\non a copy.`, `${right}\r\n\ton a copy.`, "The scheduled run removed the made-up account on project abcdefghijklmnopqrst"]) expect(accounts(said), said).toBe(false);
   });
   it("refuses evidence about another company, an old check, a different sending period and a made-up project", () => {
     expect(verificationComplete(full)).toBe(true);

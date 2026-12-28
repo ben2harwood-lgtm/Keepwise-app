@@ -1,0 +1,39 @@
+name: Timer watch
+
+# A second pair of eyes on automatic deletion (Astra roll-44 Q05 J01-17). Our own timer tells support when a job fails, but a timer
+# that has stopped can't. This asks the site, from outside, whether the timer has finished a deletion run lately. When it
+# hasn't, the run fails, and GitHub emails the person who last changed this schedule. It holds no key and changes nothing.
+#
+# Off until the repository variable TIMER_WATCH_URL is set to https://keepwise.uk/api/ops/retention, on the day
+# RETENTION_ERASE=1 is set (docs/notices/NOTICES.md, The timer). GitHub starts schedules late when it's busy, runs them only
+# from the default branch, and stops them in a public repository after 60 days with no activity.
+on:
+  schedule:
+    - cron: "43 1,7,13,19 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: timer-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    if: vars.TIMER_WATCH_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Ask whether automatic deletion is running
+        env:
+          WATCH_URL: ${{ vars.TIMER_WATCH_URL }}
+        run: |
+          set -u
+          for try in 1 2 3; do
+            status="$(curl --silent --output /dev/null --max-time 30 --write-out '%{http_code}' -- "$WATCH_URL" || true)"
+            if [ "$status" = 200 ]; then echo "Automatic deletion ran lately."; exit 0; fi
+            echo "Try $try: status $status"
+            [ "$try" = 3 ] || sleep 60
+          done
+          echo "::error::The timer has not finished a deletion run in the last 13 and a half hours, or the site did not answer. See docs/notices/NOTICES.md, The timer."
+          exit 1

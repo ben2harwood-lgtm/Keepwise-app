@@ -34,8 +34,9 @@ export async function completeSignIn(
     // Bind the pending job to a freshly issued receipt for this verified subject, so a lost cookie or a
     // rotated server key never strands the deletion behind a receipt nobody holds.
     const receipt = erasureReceipt(verified.id);
-    const rebound = await db.from("kwe_erasure_jobs").update({ receipt_hash: receiptHash(receipt) }).eq("subject", verified.id);
-    if (rebound.error) throw error;
+    const rebound = await db.from("kwe_erasure_jobs").update({ receipt_hash: receiptHash(receipt) }).eq("subject", verified.id).select("subject,receipt_hash");
+    // An update that matched no job reports no error, and the receipt would then open nothing.
+    if (rebound.error || rebound.data?.length !== 1 || rebound.data[0].subject !== verified.id || rebound.data[0].receipt_hash !== receiptHash(receipt)) throw error;
     const retry = NextResponse.redirect(new URL("/account/delete?state=retry", destination.origin), { status: 303, headers: AUTH_HEADERS });
     retry.cookies.set(ERASURE_COOKIE, receipt, cookieOptions(3600));
     clearSession(retry, request.cookies);

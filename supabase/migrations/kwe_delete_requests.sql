@@ -5,7 +5,7 @@
 -- 2. The deletion takes everything it deletes from that row. The account, its sign-in and the chosen records go together
 --    or not at all, and only if each is still exactly what was approved. Nothing else is touched.
 -- Rollback: drop kws_clear_short_records and rename kws_clear_short_records_core back to it (and grant it to service_role);
---   drop function kwe_delete_checked(text, text, text, jsonb), kwe_withdraw_delete(text); drop table kwe_delete_requests.
+--   drop function kwe_delete_checked(text, text, text, jsonb, text), kwe_withdraw_delete(text); drop table kwe_delete_requests.
 begin;
 
 create table kwe_delete_requests (
@@ -16,8 +16,9 @@ create table kwe_delete_requests (
   account uuid,
   subject uuid,
   since timestamptz check (since <= arrived_at),
-  -- [{source, id, at, keep}]. Once used, only the kept ones stay here, so a later look can tell them from new ones.
-  records jsonb not null check (jsonb_typeof(records) = 'array'),
+  -- [{source, id, at, keep, theirs}]. theirs is false for a record nobody could show this person sent, which is always
+  -- kept. Once used, only the kept ones stay here, so a later look can tell them from new ones.
+  records jsonb not null check (jsonb_typeof(records) = 'array' and not jsonb_path_exists(records, '$[*] ? (@.theirs == false && @.keep != true)')),
   created_at timestamptz not null default now(),
   expires_at timestamptz not null default now() + interval '14 days' check (expires_at <= created_at + interval '14 days'),
   used_at timestamptz,
@@ -45,8 +46,9 @@ begin
   return gone;
 end $$;
 
+-- `suppression` is the entry this address has on Resend's list, if it has one (kwe_suppression_removals, file 41).
 create function kwe_delete_checked(proof text, address text, receipt_hash text,
-    terminal_proofs jsonb default '[]'::jsonb) returns void
+    terminal_proofs jsonb default '[]'::jsonb, suppression text default null) returns void
 language plpgsql security definer set search_path = public, pg_temp as $$
 #variable_conflict use_variable
 declare wanted text := lower(trim(address)); r kwe_delete_requests; held text; signed_in boolean := false;
@@ -105,6 +107,7 @@ begin
       (select count(*) from jsonb_array_elements(r.records) t where t->'keep' is distinct from 'true'::jsonb) then
     raise exception 'record_changed';
   end if;
+  if suppression is not null then insert into kwe_suppression_removals(entry) values (suppression) on conflict do nothing; end if;
   update kwe_delete_requests d set used_at = now(), reference = receipt_hash, account = null, subject = null, since = null,
     records = (select coalesce(jsonb_agg(t), '[]') from jsonb_array_elements(r.records) t where t->'keep' = 'true'::jsonb),
     removed = jsonb_build_object('account', r.account is not null, 'sign_in', signed_in,
@@ -117,17 +120,23 @@ end $$;
 alter function kws_clear_short_records(timestamptz) rename to kws_clear_short_records_core;
 revoke all on function kws_clear_short_records_core(timestamptz) from public, anon, authenticated, service_role;
 create function kws_clear_short_records(at timestamptz) returns jsonb
-language plpgsql security definer set search_path = public, pg_temp as $$
+language plpgsql security definer set search_path = public, pg_temp set lock_timeout = '100ms' as $$
+declare stuck integer := 0; done jsonb;
 begin
   if at is null or at > now() then raise exception 'cutoff_not_allowed'; end if;
-  delete from kwe_delete_requests d where (d.used_at is null and d.expires_at <= at) or d.used_at <= at - interval '24 hours'
-    or (d.account is not null and not exists(select from users u where u.id = d.account))
-    or (d.account is null and d.subject is not null and not exists(select from auth.users a where a.id = d.subject));
-  return kws_clear_short_records_core(at);
+  -- One that is being used now is a fault and goes next time. It never stops the rest.
+  begin
+    delete from kwe_delete_requests d where (d.used_at is null and d.expires_at <= at) or d.used_at <= at - interval '24 hours'
+      or (d.account is not null and not exists(select from users u where u.id = d.account))
+      or (d.account is null and d.subject is not null and not exists(select from auth.users a where a.id = d.subject));
+  exception when others then stuck := 1;
+  end;
+  done := kws_clear_short_records_core(at);
+  return done || jsonb_build_object('faults', (done->>'faults')::integer + stuck);
 end $$;
 
-revoke all on function kwe_delete_checked(text, text, text, jsonb), kwe_withdraw_delete(text),
+revoke all on function kwe_delete_checked(text, text, text, jsonb, text), kwe_withdraw_delete(text),
   kws_clear_short_records(timestamptz) from public, anon, authenticated;
-grant execute on function kwe_delete_checked(text, text, text, jsonb), kwe_withdraw_delete(text),
+grant execute on function kwe_delete_checked(text, text, text, jsonb, text), kwe_withdraw_delete(text),
   kws_clear_short_records(timestamptz) to service_role;
 commit;

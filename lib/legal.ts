@@ -160,8 +160,8 @@ export function canSell(): boolean {
 
 /** Household sharing is described on the legal pages while it is live or paused (lib/sync/switch.ts). */
 export function syncLive(): boolean { return syncDisclosed(); }
-/** Automatic deletion is switched on: the job secret is set AND RETENTION_ERASE=1 (set only once the daily timer is deployed). */
-export function retentionRunning(secret: string | undefined = process.env.RETENTION_JOB_SECRET,
+/** Automatic deletion is switched on: the timer's own secret is set AND RETENTION_ERASE=1 (set only once the daily timer is deployed). */
+export function retentionRunning(secret: string | undefined = process.env.RETENTION_TIMER_SECRET,
   erase: string | undefined = process.env.RETENTION_ERASE): boolean {
   return (secret ?? "").length >= 32 && erase === "1";
 }
