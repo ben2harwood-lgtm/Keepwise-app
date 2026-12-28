@@ -170,10 +170,11 @@ function announce(message: string): void {
     region.id = "kw-file-status";
     region.setAttribute("role", "status");
     region.className = "kw-file-status";
+    // A tap clears it. It stays in the page while empty, so screen readers announce the next message.
+    region.addEventListener?.("click", () => { if (region) region.textContent = ""; });
     document.body.append(region);
   }
   region.textContent = message;
-  region.hidden = !message;
 }
 
 /**

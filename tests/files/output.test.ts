@@ -206,14 +206,13 @@ describe("in the apps", () => {
     native.mockRejectedValueOnce(new Error("failed"));
     await expect(click()).resolves.toBe("failed");
     expect(status()?.textContent).toBe(SAVE_FAILED_MESSAGE);
-    expect(status()?.hidden).toBe(false);
     expect(status()?.attrs.get("role")).toBe("status");
     native.mockResolvedValueOnce({ outcome: "cancelled" });
     await expect(click()).resolves.toBe("cancelled");
-    expect(status()?.hidden).toBe(true);
+    expect(status()?.textContent).toBe("");
     native.mockRejectedValueOnce(new Error("busy"));
     await expect(click()).resolves.toBe("busy");
-    expect(status()?.hidden).toBe(true);
+    expect(status()?.textContent).toBe("");
     native.mockRejectedValueOnce(new Error("unavailable"));
     await expect(click()).resolves.toBe("unavailable");
     expect(status()?.textContent).toBe(SAVE_FAILED_MESSAGE);

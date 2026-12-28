@@ -842,4 +842,4 @@ html[data-app="1"] [data-kw-web-only] { display: none !important; }
   margin: 0 auto; max-width: 32rem; padding: 0.875rem 1rem; border-radius: 0.75rem;
   background: var(--kw-color-text-strong); color: var(--kw-color-bg); font-size: 1rem; line-height: 1.4;
 }
-.kw-file-status[hidden] { display: none; }
+.kw-file-status:empty { padding: 0; background: none; pointer-events: none; }
