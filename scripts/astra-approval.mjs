@@ -223,7 +223,7 @@ export function benReads(claim) {
   if (rule) return `it is ${rule.why}`;
   if (own.some((one) => sentForm(one) === null)) return ODD;
   // Three digits or more, whatever stands between them, may be a number to ring. A year on its own isn't, unless the claim talks of ringing.
-  const digits = /\b(?:call|ring|dial|text|phone|message|whatsapp|sms|number|contact)/i.test(whole) ? whole
+  const digits = /(?:\b(?:call|ring|dial|text|txt|message|whatsapp|sms|number|contact|reach us)|phon(?:e|ing))/i.test(whole) ? whole
     : whole.replace(/(?<![\d.,/+-] ?|\d[^A-Za-z\d]{0,9})(?:19|20)\d\d(?![^A-Za-z\d]{0,9}\d)/g, "year");
   // An address can hold a number to message too.
   const message = own.some((one) => /(?:wa\.me|t\.me|whatsapp\.com|signal\.me|m\.me)\/|[?&](?:phone|tel|number)=/i.test(one));
@@ -290,10 +290,14 @@ function sentJob(text) {
   if (!starts.length) {
     // A job about code has no lines, and passes no words. One that does hold numbered lines isn't in the layout, so none of
     // them passes, and each blocks its words until a job in the layout passes them.
-    for (const line of all) {
-// However the number is marked: "**[W1.1]** ", "1. [W1.1] ", "W1.1: " or "| W1.1 | ".
-      const [, item, words] = /^[^A-Za-z\d]*(?:\d+[.)][^A-Za-z\d]*)?([A-Z]\d+\.\d+)(?![\d.-]*\d)[^A-Za-z\d]*?\s*(?:\((?:heading|title)\) )?([^\s\])*|:].*)$/.exec(line) ?? [];
-      if (item) items.set(`${item}#${items.size}`, { text: words, pages: [], claims: [] });
+    // However the number is marked: in brackets anywhere in a line, or bare at the start, after a short label or in a table. The words on
+    // either side of it count, or the next line when it stands alone.
+    for (const [i, line] of all.entries()) {
+      const [number] = /[[(]\s*[A-Z]\d+\.\d+\s*[\])]/i.exec(line) ?? /^(?:[^A-Za-z\d]|<[^>]*>)*(?:(?:line|item|\(?(?:heading|title)\)?|\w{1,3})[^A-Za-z\d]+)?[A-Z]\d+\.\d+(?![\d.-]*\d)/i.exec(line) ?? [];
+      if (!number) continue;
+      const sides = line.split(number).filter((one) => /[A-Za-z]/.test(one));
+      const texts = sides.length ? sides : all.slice(i + 1).filter((one) => one.trim()).slice(0, 1);
+      for (const text of texts) items.set(`${/[A-Z]\d+\.\d+/i.exec(number)[0]}#${items.size}`, { text: text.replace(/^[\s*_|:\])]+|[\s|*_[(]+$/g, "").replace(/^\((?:heading|title)\) /, ""), pages: [], claims: [] });
     }
     return { ...job, code: true, ...(items.size && { unlaid: `the job has numbered lines but no "${LINES}"` }) };
   }
@@ -464,7 +468,7 @@ function read(root, path) {
     const saved = JSON.parse(text);
     need(!strange(saved, LOG).length, `names a log with a field this check doesn't know: ${strange(saved, LOG).slice(0, 3).join(", ")}`);
     // An answer that came back has a fingerprint. Without it, a failing answer would look like a run that never finished.
-    need((saved.runs ?? []).every((row) => row?.answeredAt === undefined || /^[\da-f]{64}$/.test(row.answer)), "names a log with an answer that has no fingerprint");
+    need((saved.runs ?? []).every((row) => (row?.answeredAt === undefined && (row?.answer === undefined || row.answer === null)) || /^[\da-f]{64}$/.test(row.answer)), "names a log with an answer that has no fingerprint");
     rows = saved.runs;
   } catch { /* Said below. */ }
   if (!Array.isArray(rows)) rows = [];
