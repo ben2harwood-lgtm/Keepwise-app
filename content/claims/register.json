@@ -81960,7 +81960,7 @@
     },
     {
       "id": "CLM-366-949",
-      "wording": "Hang up. Use a different phone line if you can. If you call your bank on the landline they rang, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes after hanging up, because the scammer may still be connected.",
+      "wording": "Hang up. Use a different phone line if you can. If you call your bank on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes after hanging up, because the scammer may still be connected.",
       "sources": [
         "content/guides/hi-mum-texts.mdx",
         "content/guides/parcel-texts.mdx"
@@ -81970,7 +81970,7 @@
         "/guides/parcel-texts"
       ],
       "kind": "boundary",
-      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Ben's approved landline words (CLM-3635), used in place of Astra A22 J02-13's five-minute wait (sorted overview GROUP-A: keep Ben's words) (https://www.reportfraud.police.uk/courier-fraud/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Changed 28 Dec 2026 after Astra roll-12 (Q04, Q09, Q11, Q12, Q16) and the emergency thread's shared item 0 (999 or 101, 28 December): new words are pending Ben's sign-off.",
+      "evidence": "Added 26 Dec 2026 (urgent guides, after Astra A21/A22): Ben's approved landline words (CLM-3635), used in place of Astra A22 J02-13's five-minute wait (sorted overview GROUP-A: keep Ben's words) (https://www.reportfraud.police.uk/courier-fraud/). EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Changed 28 Dec 2026 after Astra roll-12 (Q04, Q09, Q11, Q12, Q16) and the emergency thread's shared item 0 (999 or 101, 28 December): new words are pending Ben's sign-off. Reworded 28 Dec 2026: one word, \"someone else whose voice you know\", from rolling shared-words.md item 19 (emergency thread, 28 Dec 11:35), so the check call isn't to the person being impersonated. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off.",
       "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
       "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
@@ -82250,7 +82250,7 @@
     },
     {
       "id": "CLM-366-966",
-      "wording": "On a call with them? Hang up. Use a different phone line if you can. If you call your bank on the landline they rang, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes after hanging up, because the scammer may still be connected.",
+      "wording": "On a call with them? Hang up. Use a different phone line if you can. If you call your bank on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes after hanging up, because the scammer may still be connected.",
       "sources": [
         "content/guides/hi-mum-texts.mdx",
         "content/guides/parcel-texts.mdx"
@@ -82260,7 +82260,7 @@
         "/guides/parcel-texts"
       ],
       "kind": "boundary",
-      "evidence": "Added 26 Dec 2026 (urgent guides, final shared words): Final shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md, final set for the recheck) part 11: Ben's signed 10 to 15 minutes, above the bank's number and 159. Same words as approved CLM-8321 on /emergency. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Changed 28 Dec 2026 after Astra roll-12 (Q04, Q09, Q11, Q12, Q16) and the emergency thread's shared item 0 (999 or 101, 28 December): new words are pending Ben's sign-off.",
+      "evidence": "Added 26 Dec 2026 (urgent guides, final shared words): Final shared words (emergency-pages/practice-fixes/chosen-words-2026-12-26.md, final set for the recheck) part 11: Ben's signed 10 to 15 minutes, above the bank's number and 159. Same words as approved CLM-8321 on /emergency. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off. Ben has not read this wording. Changed 28 Dec 2026 after Astra roll-12 (Q04, Q09, Q11, Q12, Q16) and the emergency thread's shared item 0 (999 or 101, 28 December): new words are pending Ben's sign-off. Reworded 28 Dec 2026: one word, \"someone else whose voice you know\", from rolling shared-words.md item 19 (emergency thread, 28 Dec 11:35), so the check call isn't to the person being impersonated. EMERGENCY WORDING: needs Astra's check and then Ben's editor sign-off.",
       "scope": "UK reporting and help routes as at 26 December 2026. Not legal advice.",
       "owner": "Content: urgent-help guides from the answer-bank review (PR 366 split)",
       "status": "pending-ben",
