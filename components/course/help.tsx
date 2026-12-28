@@ -22,7 +22,7 @@ export const HELP_SECTIONS = [
   ] },
   { heading: "Money", brief: 4, lines: [
     "If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don’t wait to call 999. Don’t hand anything over. If the scam is still happening and it isn’t an emergency, call the police on 101.",
-    "Still on a suspicious call? Hang up. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
+    "Still on a suspicious call? Hang up. Use a different phone line if you can. If you call your bank on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
     "Could someone who hurts or controls you be watching this device or your accounts? If you’re afraid of them, don’t change anything yet. Use a device they can’t check and get domestic abuse advice first.",
     "Then, if you sent money, approved a payment, or shared a bank login, bank code or card details, or they could see your bank screen: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. If you can call the bank yourself, do it now. Don’t wait for an adult. If the bank needs the adult who manages the account to report it, ask them to do that now. If you’re unsure, can’t reach them or are afraid to ask them, get help from another adult you trust straight away.",
     "Ask them to stop the payment and block any card at risk. Don’t wait for a scan.",

@@ -351,7 +351,7 @@ export const ROUTES: readonly Route[] = [
         contacts: [
           ok("Marketplace support", "Support checks your order. “Payment is still pending. We didn’t send that text.” Keep the keyboard until your own seller account confirms payment. If you’d already posted it, contact the marketplace and the delivery company now to ask whether it can be stopped.",
             ["Support opens the order record.", "You can check the payment status together."]),
-          no("Payout line", "We don’t know who would answer. Don’t reply or use redial. Hang up. For a call, use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Use a trusted number you found separately. If you can’t reach support, keep the keyboard. Open the marketplace’s usual app yourself and use its support section. Don’t meet the buyer to check a payment. Keep the code private either way.",
+          no("Payout line", "We don’t know who would answer. Don’t reply or use redial. Hang up. For a call, use a different phone line if you can. If you call back on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Use a trusted number you found separately. If you can’t reach support, keep the keyboard. Open the marketplace’s usual app yourself and use its support section. Don’t meet the buyer to check a payment. Keep the code private either way.",
             ["The same desk asks for the code again.", "End the call and contact the marketplace separately."]),
           hmm("A friend who sells on the same site", "Asking can help. A friend can tell you how payouts usually look, not what is on your order. Who has your record?",
             ["Your friend says payouts take a day.", "Contact the marketplace you already use."]),
@@ -419,7 +419,7 @@ export const ROUTES: readonly Route[] = [
         known: "Practice bank card · 03069 990003 · pretend only. The message came from a different number.",
         contacts: [
           {
-            label: "Sender of the message", outcome: "retry", feedback: "We don’t know who would answer. Don’t reply or use redial. Hang up. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then call the bank on the number on your card.",
+            label: "Sender of the message", outcome: "retry", feedback: "We don’t know who would answer. Don’t reply or use redial. Hang up. Use a different phone line if you can. If you call your bank on the landline they rang, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then call the bank on the number on your card.",
             consequence: ["The sender might answer while the bank is still unaware.", "End the call and use the number on your card or in your banking app."],
           },
           {
@@ -427,7 +427,7 @@ export const ROUTES: readonly Route[] = [
             consequence: ["The bank might hear about the transfer late.", "Use the number on your card or in your banking app now."],
           },
           {
-            label: "Your bank", outcome: "next", feedback: "Yes. Tell your bank now, from another phone if you can, using the number on your card. Explain what happened, what you shared and any pressure. Never read out a PIN, password or one-time banking code. You don’t need to wait for an adult. You can also dial 159 if your bank and phone provider take part.",
+            label: "Your bank", outcome: "next", feedback: "Yes. Tell your bank now, from a different phone line if you can, using the number on your card. Explain what happened, what you shared and any pressure. Never read out a PIN, password or one-time banking code. You don’t need to wait for an adult. You can also dial 159 if your bank and phone provider take part.",
             consequence: ["You reach the bank directly.", "You can explain what moved and when."],
           },
         ],
