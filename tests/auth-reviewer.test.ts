@@ -12,7 +12,7 @@ vi.mock("../lib/db", () => ({ getDb: mocks.getDb }));
 import { POST as requestLink } from "../app/auth/request/route";
 import { POST as typeCode } from "../app/auth/code/route";
 import * as reviewer from "../lib/auth/reviewer";
-import { isReviewerCode, isReviewerEmail, reviewerConfig } from "../lib/auth/reviewer";
+import { isReviewerAddress, isReviewerCode, isReviewerEmail, isReviewPurchaser, reviewerAccount, reviewerAddresses } from "../lib/auth/reviewer";
 import { cookiesOf, setBy } from "./helpers/sign-in-cookies";
 const HERE = cookiesOf("adult");
 
@@ -21,8 +21,11 @@ const NOW = Date.parse("2026-12-20T09:00:00Z");
 const DAY = 24 * 3600 * 1000;
 const NONCE = "a".repeat(64);
 const TOKEN = `header.${Buffer.from(JSON.stringify({ exp: NOW / 1000 + 3600 })).toString("base64url")}.signature`;
-const REVIEWER = "app-review@keepwise.uk";
+// Made-up addresses and codes: the real ones live only in Worker secrets.
+const REVIEWER = "review-apple4821@keepwise.uk";
 const CODE = "4829105736";
+const EXPIRED = "review-expired4821@keepwise.uk", EXPIRED_CODE = "5930216847";
+const ACTIVE = "review-active4821@keepwise.uk", ACTIVE_CODE = "6041327958";
 
 function form(path: string, body: string, cookie = "") {
   return new NextRequest(`${ORIGIN}${path}`, { method: "POST", headers: {
@@ -32,8 +35,12 @@ function form(path: string, body: string, cookie = "") {
 const withCookies = (email: string) => `${FLOW_COOKIE}=${NONCE}; ${EMAIL_COOKIE}=${encodeURIComponent(email)}`;
 const reasonOf = (r: Response) => new URL(r.headers.get("location")!).searchParams.get("reason");
 
-function on(until = new Date(NOW + 30 * DAY).toISOString()) {
-  vi.stubEnv("REVIEWER_EMAIL", REVIEWER); vi.stubEnv("REVIEWER_CODE", CODE); vi.stubEnv("REVIEWER_UNTIL", until);
+/** The three accounts set, and review sign-in switched on (unless told otherwise). */
+function on(signIn = "1") {
+  vi.stubEnv("REVIEWER_NONE_EMAIL", REVIEWER); vi.stubEnv("REVIEWER_NONE_CODE", CODE);
+  vi.stubEnv("REVIEWER_EXPIRED_EMAIL", EXPIRED); vi.stubEnv("REVIEWER_EXPIRED_CODE", EXPIRED_CODE);
+  vi.stubEnv("REVIEWER_ACTIVE_EMAIL", ACTIVE); vi.stubEnv("REVIEWER_ACTIVE_CODE", ACTIVE_CODE);
+  vi.stubEnv("REVIEWER_SIGN_IN", signIn);
 }
 
 beforeEach(() => {
@@ -53,30 +60,65 @@ beforeEach(() => {
 afterEach(() => { vi.useRealTimers(); vi.unstubAllEnvs(); });
 
 describe("store-review sign-in settings", () => {
-  it("is off unless every setting is present and valid", () => {
-    expect(reviewerConfig(NOW)).toBeNull();
-    on(); expect(reviewerConfig(NOW)).not.toBeNull();
-    vi.stubEnv("REVIEWER_CODE", ""); expect(reviewerConfig(NOW)).toBeNull();
+  it("is off unless the switch is exactly 1, and each account needs its own address and code", () => {
+    expect(reviewerAccount(REVIEWER)).toBeNull();
+    on(""); expect(reviewerAccount(REVIEWER)).toBeNull();
+    for (const value of ["true", "yes", "on", " 1x", "0"]) { on(value); expect(reviewerAccount(REVIEWER), value).toBeNull(); }
+    on(); expect(reviewerAccount(REVIEWER)).toEqual({ slot: "none", email: REVIEWER, code: CODE });
+    expect(reviewerAccount(EXPIRED)?.slot).toBe("expired");
+    expect(reviewerAccount(ACTIVE)?.slot).toBe("active");
+    vi.stubEnv("REVIEWER_EXPIRED_CODE", ""); expect(reviewerAccount(EXPIRED)).toBeNull();
+    expect(reviewerAccount(REVIEWER)).not.toBeNull();
   });
-  it.each(["someone@gmail.com", "x@keepwise.uk.evil.test", "ab@keepwise.uk", "a b@keepwise.uk"])("only ever accepts our own domain: %s", (email) => {
-    on(); vi.stubEnv("REVIEWER_EMAIL", email); expect(reviewerConfig(NOW)).toBeNull();
+  it("has no end date: an account still works years later while the switch is on", () => {
+    on(); vi.setSystemTime(NOW + 3 * 365 * DAY);
+    expect(isReviewerEmail(ACTIVE)).toBe(true);
+    expect(isReviewerCode(ACTIVE, ACTIVE_CODE)).toBe(true);
+  });
+  it.each(["someone@gmail.com", "x@keepwise.uk.evil.test", "hello@keepwise.uk", "app-review@keepwise.uk", "review-short@keepwise.uk", "review-with space1@keepwise.uk"])("only ever signs in review-<random> on our own domain: %s", (email) => {
+    on(); vi.stubEnv("REVIEWER_NONE_EMAIL", email);
+    expect(reviewerAccount(email)).toBeNull();
+    expect(isReviewerCode(email, CODE)).toBe(false);
+    // The bar on real payments is wider: any address of ours in a setting, even a mistyped one.
+    expect(isReviewerAddress(email)).toBe(email.endsWith("@keepwise.uk"));
   });
   it.each(["123456", "12345678901", "48291057ab", "4829 105736"])("needs a ten-digit code: %s", (code) => {
-    on(); vi.stubEnv("REVIEWER_CODE", code); expect(reviewerConfig(NOW)).toBeNull();
+    on(); vi.stubEnv("REVIEWER_NONE_CODE", code); expect(reviewerAccount(REVIEWER)).toBeNull();
   });
-  it("switches itself off after its date and refuses a window over 45 days", () => {
-    on(new Date(NOW - 1000).toISOString()); expect(reviewerConfig(NOW)).toBeNull();
-    on(new Date(NOW + 46 * DAY).toISOString()); expect(reviewerConfig(NOW)).toBeNull();
-    on(new Date(NOW + 45 * DAY).toISOString()); expect(reviewerConfig(NOW)).not.toBeNull();
-    expect(reviewerConfig(NOW + 46 * DAY)).toBeNull();
+  it("refuses an address set for two accounts, for both", () => {
+    on(); vi.stubEnv("REVIEWER_ACTIVE_EMAIL", EXPIRED);
+    expect(reviewerAccount(EXPIRED)).toBeNull();
+    expect(reviewerAddresses().map(a => a.slot)).toEqual(["none"]);
+    expect(isReviewerAddress(EXPIRED)).toBe(true); // Still barred from real payments.
   });
-  it("matches the address in any case and the code exactly", () => {
+  it("refuses a code set for two accounts, for both", () => {
+    on(); vi.stubEnv("REVIEWER_ACTIVE_CODE", ` ${EXPIRED_CODE} `);
+    expect([REVIEWER, EXPIRED, ACTIVE].map(email => reviewerAccount(email)?.slot)).toEqual(["none", undefined, undefined]);
+  });
+  it("matches the address in any case and each account's own code exactly", () => {
     on();
-    expect(isReviewerEmail("App-Review@KeepWise.uk", NOW)).toBe(true);
-    expect(isReviewerEmail("other@keepwise.uk", NOW)).toBe(false);
-    expect(isReviewerCode(REVIEWER, CODE, NOW)).toBe(true);
-    expect(isReviewerCode(REVIEWER, "4829105737", NOW)).toBe(false);
-    expect(isReviewerCode("other@keepwise.uk", CODE, NOW)).toBe(false);
+    expect(isReviewerEmail("Review-Apple4821@KeepWise.uk")).toBe(true);
+    expect(isReviewerEmail("other@keepwise.uk")).toBe(false);
+    expect(isReviewerCode(REVIEWER, CODE)).toBe(true);
+    expect(isReviewerCode(REVIEWER, "4829105737")).toBe(false);
+    expect(isReviewerCode(REVIEWER, ACTIVE_CODE)).toBe(false);
+    expect(isReviewerCode(ACTIVE, CODE)).toBe(false);
+    expect(isReviewerCode("other@keepwise.uk", CODE)).toBe(false);
+  });
+  it("only the never-had and expired accounts may start a test purchase", () => {
+    on();
+    expect([REVIEWER, EXPIRED, ACTIVE, "other@keepwise.uk"].map(isReviewPurchaser)).toEqual([true, true, false, false]);
+    on(""); expect([REVIEWER, EXPIRED].map(isReviewPurchaser)).toEqual([false, false]);
+  });
+  it("bars every reviewer address from real payments for good, switch on or off, and the older single address too", () => {
+    on(""); vi.stubEnv("REVIEWER_NONE_CODE", ""); vi.stubEnv("REVIEWER_EXPIRED_CODE", ""); vi.stubEnv("REVIEWER_ACTIVE_CODE", "");
+    expect([REVIEWER, EXPIRED, ACTIVE].map(isReviewerAddress)).toEqual([true, true, true]);
+    expect(isReviewerAddress("Review-Active4821@KeepWise.uk ")).toBe(true);
+    expect(isReviewerAddress("adult@example.test")).toBe(false);
+    expect(isReviewerAddress("")).toBe(false);
+    vi.stubEnv("REVIEWER_EMAIL", "old-review@keepwise.uk");
+    expect(isReviewerAddress("old-review@keepwise.uk")).toBe(true);
+    expect(isReviewerEmail("old-review@keepwise.uk")).toBe(false);
   });
 });
 
@@ -85,7 +127,6 @@ describe("store-review sign-in routes", () => {
     on();
     let attempts = 0;
     mocks.rpc.mockImplementation(async (name: string) => {
-      if (name === "kws_reviewer_locked") return { data: false, error: null };
       return { data: name === "kws_reviewer_reserve" && attempts < 5 ? ++attempts : null, error: null };
     });
     const compare = vi.spyOn(reviewer, "isReviewerCode");
@@ -130,7 +171,7 @@ describe("store-review sign-in routes", () => {
     on();
     const response = await typeCode(form("/auth/code", "code=4829105737", withCookies(REVIEWER)));
     expect(reasonOf(response)).toBe("code-invalid");
-    expect(mocks.rpc.mock.calls).toEqual([["kws_reviewer_reserve"]]);
+    expect(mocks.rpc.mock.calls).toEqual([["kws_reviewer_reserve", { p_slot: "none" }]]);
     expect(mocks.generateLink).not.toHaveBeenCalled();
     expect(setBy(response, "session")).toBeUndefined();
   });
@@ -159,15 +200,29 @@ describe("store-review sign-in routes", () => {
     on();
     const response = await typeCode(form("/auth/code", `code=${CODE}`, withCookies(REVIEWER)));
     expect(setBy(response, "session")?.value).toBe(TOKEN);
-    expect(mocks.rpc.mock.calls).toEqual([["kws_reviewer_reserve"], ["kws_reviewer_reset", { p_attempt: 5 }]]);
+    expect(mocks.rpc.mock.calls).toEqual([["kws_reviewer_reserve", { p_slot: "none" }], ["kws_reviewer_reset", { p_slot: "none", p_attempt: 5 }]]);
   });
-  it("never lets the fixed code sign in another address, or anyone once it has expired", async () => {
+  it("never lets a fixed code sign in another address or another reviewer account, or anyone once the switch is off", async () => {
     on();
     mocks.verifyOtp.mockResolvedValue({ data: { session: null }, error: { status: 403, code: "otp_expired" } });
     expect(reasonOf(await typeCode(form("/auth/code", `code=${CODE}`, withCookies("adult@example.test"))))).toBe("code-invalid");
-    vi.setSystemTime(NOW + 31 * DAY);
+    expect(reasonOf(await typeCode(form("/auth/code", `code=${CODE}`, withCookies(ACTIVE))))).toBe("code-invalid");
+    vi.stubEnv("REVIEWER_SIGN_IN", "");
     expect(reasonOf(await typeCode(form("/auth/code", `code=${CODE}`, withCookies(REVIEWER))))).toBe("code-invalid");
     expect(mocks.generateLink).not.toHaveBeenCalled();
+  });
+  it("counts guesses per account: each sign-in reserves against its own account", async () => {
+    on();
+    await typeCode(form("/auth/code", "code=1111111111", withCookies(EXPIRED)));
+    await typeCode(form("/auth/code", `code=${ACTIVE_CODE}`, withCookies(ACTIVE)));
+    expect(mocks.rpc.mock.calls).toEqual([["kws_reviewer_reserve", { p_slot: "expired" }],
+      ["kws_reviewer_reserve", { p_slot: "active" }], ["kws_reviewer_reset", { p_slot: "active", p_attempt: 5 }]]);
+    expect(mocks.generateLink).toHaveBeenCalledWith({ type: "magiclink", email: ACTIVE });
+  });
+  it("emails a reviewer address like any other once review sign-in is off", async () => {
+    on("");
+    await requestLink(form("/auth/request", `email=${encodeURIComponent(REVIEWER)}&adult=yes`));
+    expect(mocks.signInWithOtp).toHaveBeenCalledTimes(1);
   });
   it("is unavailable, not signed in, if the provider cannot make a session", async () => {
     on();
@@ -175,7 +230,7 @@ describe("store-review sign-in routes", () => {
     mocks.createUser.mockResolvedValue({ error: { message: "down" } });
     const response = await typeCode(form("/auth/code", `code=${CODE}`, withCookies(REVIEWER)));
     expect(reasonOf(response)).toBe("unavailable");
-    expect(mocks.rpc.mock.calls).toEqual([["kws_reviewer_reserve"]]);
+    expect(mocks.rpc.mock.calls).toEqual([["kws_reviewer_reserve", { p_slot: "none" }]]);
     expect(setBy(response, "session")).toBeUndefined();
   });
 });

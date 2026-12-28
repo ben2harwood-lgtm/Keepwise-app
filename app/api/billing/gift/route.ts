@@ -1,6 +1,7 @@
 import { createHash, randomBytes } from "node:crypto";
 import { PAY_FRESH_SECONDS, recentlyProved } from "../../../../lib/auth/renewal";
 import { getAdultSession } from "../../../../lib/auth/session";
+import { isReviewerAddress } from "../../../../lib/auth/reviewer";
 import { appOrigin, AUTH_HEADERS, readAuthForm, sameOriginPost } from "../../../../lib/auth/policy";
 import { checkoutOpenNow, databaseCheckoutIo, prepareCheckout, START_NOW_FIELD, startNowWording, SUBSCRIPTION_BILLING_READY } from "../../../../lib/checkout";
 import { checkoutContext, nativeCheckoutSession, nativeTerminalUnpaid, stripeConfig, stripePriceId } from "../../../../lib/billing/fulfilment";
@@ -41,6 +42,8 @@ export async function POST(request: Request): Promise<Response> {
       const wording = form.get(START_NOW_FIELD);
       if (wording !== startNowWording(now).version || !checkoutOpenNow(now)) return redirect("/gift?result=changed");
       if (action === "buy") {
+        // A store-reviewer account never pays for real, during a review or after it (lib/auth/reviewer.ts).
+        if (isReviewerAddress(session.user.email)) return redirect("/gift?result=held");
         const price = stripePriceId("gift");
         if (!price) return redirect("/gift?result=held");
         if (!recentlyProved(session.signedInAt, PAY_FRESH_SECONDS)) return redirect("/sign-in?reason=pay&next=%2Fgift");

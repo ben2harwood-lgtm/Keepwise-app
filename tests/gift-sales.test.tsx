@@ -5,14 +5,14 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { stubSender } from "./helpers/sender-env";
 
-const f = vi.hoisted(() => ({ gifts: false, approved: true, rpc: vi.fn(), from: vi.fn() }));
+const f = vi.hoisted(() => ({ gifts: false, approved: true, rpc: vi.fn(), from: vi.fn(), email: "a@example.test" }));
 vi.mock("next/headers", () => ({ headers: async () => new Headers({ host: "keepwise.test" }) }));
 vi.mock("next/server", async original => ({ ...await original<typeof import("next/server")>(), after: vi.fn() }));
 vi.mock("../lib/account-release.mjs", async original => ({ ...await original<typeof import("../lib/account-release.mjs")>(),
   SUBSCRIPTION_BILLING_READY: true, get GIFT_SALES_READY() { return f.gifts; } }));
 vi.mock("../lib/trust/claims", async original => ({ ...await original<typeof import("../lib/trust/claims")>(), claimSignedOff: () => f.approved }));
 vi.mock("../lib/legal", async original => ({ ...await original<typeof import("../lib/legal")>(), canSell: () => true, sellerDisclosure: "Fixture Seller Ltd" }));
-vi.mock("../lib/auth/session", () => ({ getAdultSession: async () => ({ status: "authenticated", signedInAt: Math.floor(Date.now() / 1000), user: { id: "adult", email: "a@example.test" } }) }));
+vi.mock("../lib/auth/session", () => ({ getAdultSession: async () => ({ status: "authenticated", signedInAt: Math.floor(Date.now() / 1000), user: { id: "adult", email: f.email } }) }));
 vi.mock("../lib/db", () => ({ getDb: () => ({ rpc: f.rpc, from: f.from }) }));
 vi.mock("../components/SiteHeader", () => ({ SiteHeader: () => null }));
 vi.mock("../components/SiteFooter", () => ({ SiteFooter: () => null }));
@@ -32,7 +32,7 @@ const buy = () => post(`action=buy&start_now=${startNowWording().version}`);
 
 beforeEach(() => {
   vi.useFakeTimers({ now: Date.parse("2027-02-01T12:00:00Z"), toFake: ["Date"] });
-  f.gifts = false; f.approved = true;
+  f.gifts = false; f.approved = true; f.email = "a@example.test";
   f.from.mockReset().mockReturnValue({ select: () => ({ eq: () => ({ single: async () => ({ data: { auth_subject: "subject" }, error: null }) }) }) });
   f.rpc.mockReset().mockImplementation(async (name: string) => name === "kws_gifts_for"
     ? { data: [{ intent, paid_at: "2027-01-20T09:00:00Z", amount_pence: 9900, refund_until: null, refundable: true }], error: null }
@@ -90,6 +90,17 @@ describe("the gift switch", () => {
     vi.stubEnv("NOTICES_SENDER", "");
     expect(await page()).not.toContain('value="buy"');
     expect(await buy()).toBe("/gift?result=held");
+  });
+
+  it("never lets a store-reviewer account buy a gift, review sign-in on or off (Q06 J01-16)", async () => {
+    f.gifts = true; vi.stubEnv("REVIEWER_EXPIRED_EMAIL", "review-expired4821@keepwise.uk");
+    for (const signIn of ["1", ""]) {
+      vi.stubEnv("REVIEWER_SIGN_IN", signIn); f.email = "review-expired4821@keepwise.uk";
+      expect(await buy()).toBe("/gift?result=held");
+    }
+    expect(f.rpc.mock.calls.some(([name]) => name === "kwa8b_create_intent")).toBe(false);
+    f.email = "a@example.test"; await buy();
+    expect(f.rpc.mock.calls.some(([name]) => name === "kwa8b_create_intent")).toBe(true);
   });
 
   it("takes no real money for a gift until its wording is approved", () => {
