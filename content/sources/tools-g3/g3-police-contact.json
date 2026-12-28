@@ -1,0 +1,28 @@
+{
+  "id": "g3-police-contact",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "police-999-101"
+  ],
+  "url": "https://www.police.uk/pu/contact-us/",
+  "supportingSection": "Call 999 when there is an immediate danger to life, someone is using violence or is threatening to be violent, or a crime is happening right now. Call 101 for non-emergency enquiries.",
+  "consulted": "2026-12-28",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-03-28",
+  "review": null,
+  "contentHash": "4cd9fa7bd5b39ad1fc6c5ba47ca2cb889002bb97635731c7745b89171bdd048a",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

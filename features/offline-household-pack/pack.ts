@@ -17,6 +17,8 @@ type PublicPackItem = {
 };
 
 export const MAX_PACK_BYTES = 16_384;
+/** Printed at the end of every pack, as on the printed first-phone pack (lib/safety/printed-pack-lines.ts). */
+export const NOT_A_SERVICE = "KeepWise can’t receive reports or give emergency help. Contact these services directly.";
 
 export function currentPackItems(items: readonly unknown[], day: string): PublicPackItem[] {
   if (!validDay(day)) return [];
@@ -51,14 +53,15 @@ export function buildPack(items: readonly unknown[], selectedIds: readonly strin
   const document = [
     "Household offline pack",
     `Created ${day} · United Kingdom`,
-    "This copy keeps the wording it had on the date shown. It cannot receive corrections. Use the correction links when you reconnect and check contact details for your location.",
+    "This copy keeps the wording it had on the date shown and won't change. When you're online again, open each corrections link to see whether anything has changed since.",
     ...selected.map((item) => [
       `${item.title} · version ${item.version}`,
-      `Source consulted ${item.consultedOn}. Reviewed ${item.reviewedOn}. Review due ${item.reviewBy}.`,
+      `Source read ${item.consultedOn}. Checked against it ${item.reviewedOn}. Next check due ${item.reviewBy}.`,
       `Source: ${item.sourceUrl}`,
       `Corrections: ${item.correctionUrl}`,
       item.printText,
     ].join("\n")),
+    NOT_A_SERVICE,
   ].join("\n\n");
   const bytes = new TextEncoder().encode(document).byteLength;
   return bytes <= MAX_PACK_BYTES ? { state: "available", document, bytes } as const : { state: "too-large" } as const;

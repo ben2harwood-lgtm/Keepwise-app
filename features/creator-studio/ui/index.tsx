@@ -1,13 +1,12 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { memberButton, memberInput } from "../../../lib/member/ui";
 import { exportRaster } from "../../photo-cleaner/logic/raster";
 import { audiences, canSeeProject, comments, details, impersonationChoices, makeArtwork, projects, sponsorChoices, viewers } from "../project";
 import { saveFile, fileMessage, appSaveClick } from "../../../lib/files/output";
+import styles from "./studio.module.css";
 
 const advertising = { url: "https://www.asa.org.uk/static/17cf70a4-f904-4684-a68c8310ba7700e1/Influencers-guide-to-making-clear-that-ads-are-ads.pdf", consulted: "2026-11-27" };
-const impersonation = { url: "https://www.reportfraud.police.uk/should-i-report-to-report-fraud/", consulted: "2026-11-27" };
 
 export default function CreatorStudio() {
   const [project, setProject] = useState(projects[0] as (typeof projects)[number]);
@@ -68,49 +67,51 @@ export default function CreatorStudio() {
   }
 
   return <>
-    <p>Choose a finished project to share in the rehearsal. Work together to keep the details the audience needs.</p>
-    <label>Fictional project <select style={memberInput} value={project.id}
+    <p>For a parent or carer. Rehearse sharing a finished project with a made-up example before your child posts anything real. You make each choice. Your child can sit with you while you talk it through.</p>
+    <div className={styles.form}>
+    <label className={styles.field}>Fictional project <select value={project.id}
       onChange={(event) => setProject(projects.find(({ id }) => id === event.target.value)!)}>
       {projects.map(({ id, title }) => <option key={id} value={id}>{title}</option>)}
     </select></label>
-    <fieldset style={{ minInlineSize: 0 }}>
+    <fieldset className={styles.details}>
       <legend>Visible details on the card</legend>
-      {details.map(({ id, control, text }) => <div key={id}><label>
+      {details.map(({ id, control, text }) => <label key={id} className={styles.check}>
         <input type="checkbox" checked={included.includes(id)} onChange={(event) =>
-          setIncluded(event.target.checked ? [...included, id] : included.filter((value) => value !== id))} />{" "}{control} ({text})
-      </label></div>)}
+          setIncluded(event.target.checked ? [...included, id] : included.filter((value) => value !== id))} />
+        <span>{control} ({text})</span>
+      </label>)}
       <p>A venue and a recurring time together can show where a group meets. Which detail helps someone make the craft?</p>
     </fieldset>
-    <label>Audience <select style={memberInput} value={audience.id}
+    <label className={styles.field}>Audience <select value={audience.id}
       onChange={(event) => setAudience(audiences.find(({ id }) => id === event.target.value)!)}>
       {audiences.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
     </select></label>
-    <label>Preview as <select style={memberInput} value={viewer.id}
+    <label className={styles.field}>Preview as <select value={viewer.id}
       onChange={(event) => setViewer(viewers.find(({ id }) => id === event.target.value)!)}>
       {viewers.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
     </select></label>
-    <label>Comment plan <select style={memberInput} value={comment.id}
+    <label className={styles.field}>Comment plan <select value={comment.id}
       onChange={(event) => setComment(comments.find(({ id }) => id === event.target.value)!)}>
       {comments.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
     </select></label>
+    </div>
     <h2>Review a sponsorship offer</h2>
-    <p>A fictional kit maker offers materials in return for a post that follows its brief. The message asks you to use the draft they sent and name the club venue.</p>
-    <label>How would you respond? <select style={memberInput} value={sponsor?.id ?? ""}
+    <p>A fictional kit maker offers your child materials in return for a post that follows its brief. The message asks them to use the draft the brand sent and name the club venue.</p>
+    <label className={styles.field}>What would you do? <select value={sponsor?.id ?? ""}
       onChange={(event) => setSponsor(sponsorChoices.find(({ id }) => id === event.target.value))}>
       <option value="">Choose a response</option>
       {sponsorChoices.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
     </select></label>
     <p aria-live="polite">{sponsor?.feedback}</p>
-    <p><a href={advertising.url}>ASA and CAP · UK influencer advertising guidance</a> · source checked {advertising.consulted}</p>
+    <p><a href={advertising.url} rel="noreferrer">ASA and CAP · UK influencer advertising guidance</a> · source checked {advertising.consulted}</p>
     <h2>Respond to a copy</h2>
-    <p>A lookalike account posts the project with a new contact form. Decide how to point your audience back to the original.</p>
-    <label>What would you do? <select style={memberInput} value={response?.id ?? ""}
+    <p>A lookalike account posts your child’s project with a new contact form. Decide how you’d point viewers back to the original.</p>
+    <label className={styles.field}>What would you do? <select value={response?.id ?? ""}
       onChange={(event) => setResponse(impersonationChoices.find(({ id }) => id === event.target.value))}>
       <option value="">Choose a response</option>
       {impersonationChoices.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
     </select></label>
     <p aria-live="polite">{response?.feedback}</p>
-    <p><a href={impersonation.url}>Report Fraud · Platform reporting routes</a> · source checked {impersonation.consulted}</p>
     <section aria-labelledby="creator-preview-heading">
       <h2 id="creator-preview-heading">Audience preview</h2>
       <div aria-live="polite">
@@ -119,17 +120,16 @@ export default function CreatorStudio() {
           <figcaption>{ad && <><strong>Ad</strong><br /></>}
             <strong>{project.title}</strong><br />{project.caption}
           </figcaption>
-          <canvas ref={preview} width={640} height={440} aria-hidden="true"
-            style={{ display: "block", maxWidth: "100%", height: "auto" }} />
+          <canvas ref={preview} width={640} height={440} aria-hidden="true" className={styles.canvas} />
           {visibleDetails.length > 0 && <ul>{visibleDetails.map((detail) => <li key={detail}>{detail}</li>)}</ul>}
           <p>Comment plan. {comment.label}.</p>
         </figure>}
       </div>
       <p>The PNG is a fresh local copy with the selected visible details. The plan is a separate file. The rehearsal sends nothing and changes no sharing settings.</p>
-      <button type="button" className="button" style={memberButton} disabled={exporting} data-kw-save onClick={() => void downloadArt()}>
+      <button type="button" className={`button button-primary ${styles.button}`} disabled={exporting} data-kw-save onClick={() => void downloadArt()}>
         {exporting ? "Preparing PNG…" : "Download fictional PNG"}
       </button>{" "}
-      <a className="button button-secondary" style={memberButton} download="fictional-creator-plan.json" data-kw-save
+      <a className={`button button-secondary ${styles.button}`} download="fictional-creator-plan.json" data-kw-save
         onClick={(event) => void appSaveClick(event, "fictional-creator-plan.json", "application/json")}
         href={`data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(card, null, 2))}`}>Download rehearsal plan</a>
       <p role="status">{notice}</p>

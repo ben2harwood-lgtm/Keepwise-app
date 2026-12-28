@@ -41024,12 +41024,10 @@
         "/library/x/ai-companion-boundaries"
       ],
       "kind": "boundary",
-      "evidence": "features/ai-companion-boundaries/practice.ts and tests/ult/h16/practice.test.ts.",
+      "evidence": "features/ai-companion-boundaries/practice.ts and tests/ult/h16/practice.test.ts. Withdrawn 28 Dec 2026 (full launch, tools group 3): replaced by the shared 999 and 101 line (shared-words.md item 0) under If something real comes up, and by CLM-422-720.",
       "scope": "Member tool ai-companion-boundaries. Adult-held.",
       "owner": "KW-tools/ai-companion-boundaries",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "editor": "Ben",
       "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
@@ -158166,6 +158164,1609 @@
       "evidence": "components/MemberTool.tsx MemberTool, under each library tool's summary. Registered on 28 Dec 2026 (tools group 1b) because it had been covered only by CLM-6754's matching sentence, withdrawn here. Words unchanged; not edited by this group. Note for its owner: the choices are saved through useMember in this browser's local storage and are also included in the household backup file when the adult downloads it on /library/household.",
       "scope": "Library household wording tools (/library/tools/<id>). Fixed words only.",
       "owner": "KW-MEMBER-LINES",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-720",
+      "wording": "Stop the practice straight away if something real comes up, and use the help below.",
+      "sources": [
+        "features/ai-companion-boundaries/practice.ts"
+      ],
+      "surfaces": [
+        "/library/x/ai-companion-boundaries"
+      ],
+      "kind": "boundary",
+      "evidence": "features/ai-companion-boundaries (practice.ts, ui/index.tsx). Adult practice with fictional apps; nothing is stored. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/h16/practice.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool ai-companion-boundaries (dark, draft). Adult-held.",
+      "owner": "KW-tools/ai-companion-boundaries",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-721",
+      "wording": "If something real comes up",
+      "sources": [
+        "features/ai-companion-boundaries/practice.ts"
+      ],
+      "surfaces": [
+        "/library/x/ai-companion-boundaries"
+      ],
+      "kind": "boundary",
+      "evidence": "features/ai-companion-boundaries (practice.ts, ui/index.tsx). Adult practice with fictional apps; nothing is stored. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/h16/practice.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool ai-companion-boundaries (dark, draft). Adult-held.",
+      "owner": "KW-tools/ai-companion-boundaries",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-722",
+      "wording": "Worried that someone is grooming a child through an app or a chat?",
+      "sources": [
+        "features/ai-companion-boundaries/practice.ts"
+      ],
+      "surfaces": [
+        "/library/x/ai-companion-boundaries"
+      ],
+      "kind": "boundary",
+      "evidence": "features/ai-companion-boundaries (practice.ts, ui/index.tsx). Adult practice with fictional apps; nothing is stored. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/h16/practice.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool ai-companion-boundaries (dark, draft). Adult-held.",
+      "owner": "KW-tools/ai-companion-boundaries",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-723",
+      "wording": "Has a chat turned to self-harm or suicide?",
+      "sources": [
+        "features/ai-companion-boundaries/practice.ts"
+      ],
+      "surfaces": [
+        "/library/x/ai-companion-boundaries"
+      ],
+      "kind": "boundary",
+      "evidence": "features/ai-companion-boundaries (practice.ts, ui/index.tsx). Adult practice with fictional apps; nothing is stored. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/h16/practice.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool ai-companion-boundaries (dark, draft). Adult-held.",
+      "owner": "KW-tools/ai-companion-boundaries",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-724",
+      "wording": "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now.",
+      "sources": [
+        "lib/safety/tool-lines.ts"
+      ],
+      "surfaces": [
+        "/library/x/ai-companion-boundaries"
+      ],
+      "kind": "boundary",
+      "evidence": "shared-words.md item 0 (the 11:40 sentence with the suspect still at the scene), word for word, imported from lib/safety/tool-lines.ts (TOOL_SAFETY_LINES / CHILDLINE_UNDER_19 in lib/safety/tool-lines.ts), never retyped. Sources: content/sources/tools-g3/g3-police-contact.json (police.uk contact us, read 28 Dec 2026). Emergency or child-safety line: needs Astra and Ben's signature before the tool opens. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool ai-companion-boundaries (dark, draft). Adult-held.",
+      "owner": "KW-tools/ai-companion-boundaries",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the shared wording it copies changes."
+    },
+    {
+      "id": "CLM-422-725",
+      "wording": "In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
+      "sources": [
+        "lib/safety/help-page-lines.ts"
+      ],
+      "surfaces": [
+        "/library/x/ai-companion-boundaries"
+      ],
+      "kind": "boundary",
+      "evidence": "shared-words.md item 4, word for word, imported from lib/safety/help-page-lines.ts (TOOL_SAFETY_LINES / CHILDLINE_UNDER_19 in lib/safety/tool-lines.ts), never retyped. Sources: content/sources/tools-g3/g3-psni-contact.json (PSNI contact page shows 028 9065 0222 for non-emergencies; it does not name Tesco Mobile or giffgaff, which comes from the emergency thread's shared wording). Emergency or child-safety line: needs Astra and Ben's signature before the tool opens. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool ai-companion-boundaries (dark, draft). Adult-held.",
+      "owner": "KW-tools/ai-companion-boundaries",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the shared wording it copies changes."
+    },
+    {
+      "id": "CLM-422-726",
+      "wording": "Is the abuse happening now, or is your child going to meet them, already with them, or missing? Call 999 now. Don't confront the person, and don't arrange a meeting yourself.",
+      "sources": [
+        "lib/safety/help-page-lines.ts"
+      ],
+      "surfaces": [
+        "/library/x/ai-companion-boundaries"
+      ],
+      "kind": "boundary",
+      "evidence": "shared-words.md item 13, word for word, imported from lib/safety/help-page-lines.ts (TOOL_SAFETY_LINES / CHILDLINE_UNDER_19 in lib/safety/tool-lines.ts), never retyped. Sources: shared-words.md item 13; 999 per content/sources/tools-g3/g3-police-contact.json. Emergency or child-safety line: needs Astra and Ben's signature before the tool opens. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool ai-companion-boundaries (dark, draft). Adult-held.",
+      "owner": "KW-tools/ai-companion-boundaries",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the shared wording it copies changes."
+    },
+    {
+      "id": "CLM-422-727",
+      "wording": "Call 999 now for a serious injury or possible overdose, even if the person seems well. Call 999 if you can't keep yourself or someone else safe. For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000. To talk to someone, any time: call Samaritans on 116 123, or text SHOUT to 85258. Under 19? Call Childline free on 0800 1111.",
+      "sources": [
+        "lib/safety/tool-lines.ts"
+      ],
+      "surfaces": [
+        "/library/x/ai-companion-boundaries"
+      ],
+      "kind": "boundary",
+      "evidence": "shared-words.md item 20 (new: Astra, then Ben), word for word, imported from lib/safety/tool-lines.ts (TOOL_SAFETY_LINES / CHILDLINE_UNDER_19 in lib/safety/tool-lines.ts), never retyped. Sources: content/sources/tools-g3/g3-nhs-urgent-mental-health.json, g3-lifeline-ni.json, g3-samaritans.json, g3-shout.json, g3-childline.json (read 28 Dec 2026). Emergency or child-safety line: needs Astra and Ben's signature before the tool opens. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool ai-companion-boundaries (dark, draft). Adult-held.",
+      "owner": "KW-tools/ai-companion-boundaries",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the shared wording it copies changes."
+    },
+    {
+      "id": "CLM-422-728",
+      "wording": "Offline household pack",
+      "sources": [
+        "features/offline-household-pack/manifest.ts"
+      ],
+      "surfaces": [
+        "/library/x/offline-household-pack"
+      ],
+      "kind": "boundary",
+      "evidence": "features/offline-household-pack (pack.ts buildPack, public-items.ts publicItems, ui/pack-builder.tsx). The page lists public help cards from an explicit allowlist; each card is made only of shared-words.md lines (lib/safety/tool-lines.ts). The text file is built in the browser and saved only when the adult chooses Save text pack (lib/files/output.ts saveFile); nothing is stored or sent. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/h10/accessibility.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool offline-household-pack (dark, draft). Adult-held.",
+      "owner": "KW-tools/offline-household-pack",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-729",
+      "wording": "Save public help cards as a small text file that works offline.",
+      "sources": [
+        "features/offline-household-pack/manifest.ts"
+      ],
+      "surfaces": [
+        "/library/x/offline-household-pack"
+      ],
+      "kind": "boundary",
+      "evidence": "features/offline-household-pack (pack.ts buildPack, public-items.ts publicItems, ui/pack-builder.tsx). The page lists public help cards from an explicit allowlist; each card is made only of shared-words.md lines (lib/safety/tool-lines.ts). The text file is built in the browser and saved only when the adult chooses Save text pack (lib/files/output.ts saveFile); nothing is stored or sent. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/h10/accessibility.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool offline-household-pack (dark, draft). Adult-held.",
+      "owner": "KW-tools/offline-household-pack",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-730",
+      "wording": "Your finished agreements and member material stay out of the pack.",
+      "sources": [
+        "features/offline-household-pack/manifest.ts"
+      ],
+      "surfaces": [
+        "/library/x/offline-household-pack"
+      ],
+      "kind": "privacy",
+      "evidence": "features/offline-household-pack (pack.ts buildPack, public-items.ts publicItems, ui/pack-builder.tsx). The page lists public help cards from an explicit allowlist; each card is made only of shared-words.md lines (lib/safety/tool-lines.ts). The text file is built in the browser and saved only when the adult chooses Save text pack (lib/files/output.ts saveFile); nothing is stored or sent. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/h10/accessibility.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool offline-household-pack (dark, draft). Adult-held.",
+      "owner": "KW-tools/offline-household-pack",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-731",
+      "wording": "KeepWise can’t receive reports or give emergency help. Contact these services directly.",
+      "sources": [
+        "features/offline-household-pack/pack.ts"
+      ],
+      "surfaces": [
+        "/library/x/offline-household-pack"
+      ],
+      "kind": "boundary",
+      "evidence": "features/offline-household-pack (pack.ts buildPack, public-items.ts publicItems, ui/pack-builder.tsx). The page lists public help cards from an explicit allowlist; each card is made only of shared-words.md lines (lib/safety/tool-lines.ts). The text file is built in the browser and saved only when the adult chooses Save text pack (lib/files/output.ts saveFile); nothing is stored or sent. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/h10/accessibility.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool offline-household-pack (dark, draft). Adult-held.",
+      "owner": "KW-tools/offline-household-pack",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-732",
+      "wording": "Help card: police, and a child in danger",
+      "sources": [
+        "features/offline-household-pack/public-items.ts"
+      ],
+      "surfaces": [
+        "/library/x/offline-household-pack"
+      ],
+      "kind": "boundary",
+      "evidence": "features/offline-household-pack (pack.ts buildPack, public-items.ts publicItems, ui/pack-builder.tsx). The page lists public help cards from an explicit allowlist; each card is made only of shared-words.md lines (lib/safety/tool-lines.ts). The text file is built in the browser and saved only when the adult chooses Save text pack (lib/files/output.ts saveFile); nothing is stored or sent. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/h10/accessibility.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool offline-household-pack (dark, draft). Adult-held.",
+      "owner": "KW-tools/offline-household-pack",
+      "status": "pending-ben",
+      "fixedParts": [
+        "Help card: self-harm or suicide",
+        "Help card: if someone who hurts or controls you may be watching"
+      ],
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-733",
+      "wording": "This selection is unavailable. Reload the page to see the current options.",
+      "sources": [
+        "features/offline-household-pack/ui/pack-builder.tsx"
+      ],
+      "surfaces": [
+        "/library/x/offline-household-pack"
+      ],
+      "kind": "boundary",
+      "evidence": "features/offline-household-pack (pack.ts buildPack, public-items.ts publicItems, ui/pack-builder.tsx). The page lists public help cards from an explicit allowlist; each card is made only of shared-words.md lines (lib/safety/tool-lines.ts). The text file is built in the browser and saved only when the adult chooses Save text pack (lib/files/output.ts saveFile); nothing is stored or sent. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/h10/accessibility.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool offline-household-pack (dark, draft). Adult-held.",
+      "owner": "KW-tools/offline-household-pack",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-734",
+      "wording": "The text pack was saved. Open it once to check it works before you need it.",
+      "sources": [
+        "features/offline-household-pack/ui/pack-builder.tsx"
+      ],
+      "surfaces": [
+        "/library/x/offline-household-pack"
+      ],
+      "kind": "boundary",
+      "evidence": "features/offline-household-pack (pack.ts buildPack, public-items.ts publicItems, ui/pack-builder.tsx). The page lists public help cards from an explicit allowlist; each card is made only of shared-words.md lines (lib/safety/tool-lines.ts). The text file is built in the browser and saved only when the adult chooses Save text pack (lib/files/output.ts saveFile); nothing is stored or sent. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/h10/accessibility.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool offline-household-pack (dark, draft). Adult-held.",
+      "owner": "KW-tools/offline-household-pack",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-735",
+      "wording": "The text pack couldn’t be saved. Nothing was changed. Try again.",
+      "sources": [
+        "features/offline-household-pack/ui/pack-builder.tsx"
+      ],
+      "surfaces": [
+        "/library/x/offline-household-pack"
+      ],
+      "kind": "boundary",
+      "evidence": "features/offline-household-pack (pack.ts buildPack, public-items.ts publicItems, ui/pack-builder.tsx). The page lists public help cards from an explicit allowlist; each card is made only of shared-words.md lines (lib/safety/tool-lines.ts). The text file is built in the browser and saved only when the adult chooses Save text pack (lib/files/output.ts saveFile); nothing is stored or sent. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/h10/accessibility.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool offline-household-pack (dark, draft). Adult-held.",
+      "owner": "KW-tools/offline-household-pack",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-736",
+      "wording": "Choose help cards to save",
+      "sources": [
+        "features/offline-household-pack/ui/pack-builder.tsx"
+      ],
+      "surfaces": [
+        "/library/x/offline-household-pack"
+      ],
+      "kind": "boundary",
+      "evidence": "features/offline-household-pack (pack.ts buildPack, public-items.ts publicItems, ui/pack-builder.tsx). The page lists public help cards from an explicit allowlist; each card is made only of shared-words.md lines (lib/safety/tool-lines.ts). The text file is built in the browser and saved only when the adult chooses Save text pack (lib/files/output.ts saveFile); nothing is stored or sent. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/h10/accessibility.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool offline-household-pack (dark, draft). Adult-held.",
+      "owner": "KW-tools/offline-household-pack",
+      "status": "pending-ben",
+      "fixedParts": [
+        "Help cards",
+        "· version",
+        "Read this card",
+        "Save text pack",
+        "Text file size",
+        "bytes.",
+        "Text file size … bytes."
+      ],
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-737",
+      "wording": "A text file works offline. It keeps the versions and dates shown, along with links to current corrections and local sources.",
+      "sources": [
+        "features/offline-household-pack/ui/pack-builder.tsx"
+      ],
+      "surfaces": [
+        "/library/x/offline-household-pack"
+      ],
+      "kind": "boundary",
+      "evidence": "features/offline-household-pack (pack.ts buildPack, public-items.ts publicItems, ui/pack-builder.tsx). The page lists public help cards from an explicit allowlist; each card is made only of shared-words.md lines (lib/safety/tool-lines.ts). The text file is built in the browser and saved only when the adult chooses Save text pack (lib/files/output.ts saveFile); nothing is stored or sent. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/h10/accessibility.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool offline-household-pack (dark, draft). Adult-held.",
+      "owner": "KW-tools/offline-household-pack",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-738",
+      "wording": "Your household choices, agreements you filled in, and member lessons stay out of the pack.",
+      "sources": [
+        "features/offline-household-pack/ui/pack-builder.tsx"
+      ],
+      "surfaces": [
+        "/library/x/offline-household-pack"
+      ],
+      "kind": "privacy",
+      "evidence": "features/offline-household-pack (pack.ts buildPack, public-items.ts publicItems, ui/pack-builder.tsx). The page lists public help cards from an explicit allowlist; each card is made only of shared-words.md lines (lib/safety/tool-lines.ts). The text file is built in the browser and saved only when the adult chooses Save text pack (lib/files/output.ts saveFile); nothing is stored or sent. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/h10/accessibility.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool offline-household-pack (dark, draft). Adult-held.",
+      "owner": "KW-tools/offline-household-pack",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-739",
+      "wording": "No current public items are available to save.",
+      "sources": [
+        "features/offline-household-pack/ui/pack-builder.tsx"
+      ],
+      "surfaces": [
+        "/library/x/offline-household-pack"
+      ],
+      "kind": "boundary",
+      "evidence": "features/offline-household-pack (pack.ts buildPack, public-items.ts publicItems, ui/pack-builder.tsx). The page lists public help cards from an explicit allowlist; each card is made only of shared-words.md lines (lib/safety/tool-lines.ts). The text file is built in the browser and saved only when the adult chooses Save text pack (lib/files/output.ts saveFile); nothing is stored or sent. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/h10/accessibility.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool offline-household-pack (dark, draft). Adult-held.",
+      "owner": "KW-tools/offline-household-pack",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-740",
+      "wording": "Choose fewer items for a smaller file.",
+      "sources": [
+        "features/offline-household-pack/ui/pack-builder.tsx"
+      ],
+      "surfaces": [
+        "/library/x/offline-household-pack"
+      ],
+      "kind": "boundary",
+      "evidence": "features/offline-household-pack (pack.ts buildPack, public-items.ts publicItems, ui/pack-builder.tsx). The page lists public help cards from an explicit allowlist; each card is made only of shared-words.md lines (lib/safety/tool-lines.ts). The text file is built in the browser and saved only when the adult chooses Save text pack (lib/files/output.ts saveFile); nothing is stored or sent. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/h10/accessibility.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool offline-household-pack (dark, draft). Adult-held.",
+      "owner": "KW-tools/offline-household-pack",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-741",
+      "wording": "Household offline pack",
+      "sources": [
+        "features/offline-household-pack/pack.ts"
+      ],
+      "surfaces": [
+        "/library/x/offline-household-pack"
+      ],
+      "kind": "boundary",
+      "evidence": "features/offline-household-pack (pack.ts buildPack, public-items.ts publicItems, ui/pack-builder.tsx). The page lists public help cards from an explicit allowlist; each card is made only of shared-words.md lines (lib/safety/tool-lines.ts). The text file is built in the browser and saved only when the adult chooses Save text pack (lib/files/output.ts saveFile); nothing is stored or sent. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/h10/accessibility.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool offline-household-pack (dark, draft). Adult-held.",
+      "owner": "KW-tools/offline-household-pack",
+      "status": "pending-ben",
+      "fixedParts": [
+        "United Kingdom",
+        "Source read",
+        "Checked against it",
+        "Next check due",
+        "Corrections:"
+      ],
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-742",
+      "wording": "This copy keeps the wording it had on the date shown and won't change. When you're online again, open each corrections link to see whether anything has changed since.",
+      "sources": [
+        "features/offline-household-pack/pack.ts"
+      ],
+      "surfaces": [
+        "/library/x/offline-household-pack"
+      ],
+      "kind": "boundary",
+      "evidence": "features/offline-household-pack (pack.ts buildPack, public-items.ts publicItems, ui/pack-builder.tsx). The page lists public help cards from an explicit allowlist; each card is made only of shared-words.md lines (lib/safety/tool-lines.ts). The text file is built in the browser and saved only when the adult chooses Save text pack (lib/files/output.ts saveFile); nothing is stored or sent. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/h10/accessibility.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool offline-household-pack (dark, draft). Adult-held.",
+      "owner": "KW-tools/offline-household-pack",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-743",
+      "wording": "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now.",
+      "sources": [
+        "lib/safety/tool-lines.ts"
+      ],
+      "surfaces": [
+        "/library/x/offline-household-pack"
+      ],
+      "kind": "boundary",
+      "evidence": "shared-words.md item 0 (the 11:40 sentence with the suspect still at the scene), word for word, imported from lib/safety/tool-lines.ts (TOOL_SAFETY_LINES / CHILDLINE_UNDER_19 in lib/safety/tool-lines.ts), never retyped. Sources: content/sources/tools-g3/g3-police-contact.json (police.uk contact us, read 28 Dec 2026). Emergency or child-safety line: needs Astra and Ben's signature before the tool opens. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool offline-household-pack (dark, draft). Adult-held.",
+      "owner": "KW-tools/offline-household-pack",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the shared wording it copies changes."
+    },
+    {
+      "id": "CLM-422-744",
+      "wording": "In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 wherever this sheet says 101.",
+      "sources": [
+        "lib/safety/tool-lines.ts"
+      ],
+      "surfaces": [
+        "/library/x/offline-household-pack"
+      ],
+      "kind": "boundary",
+      "evidence": "shared-words.md item 4, on paper, word for word, imported from lib/safety/tool-lines.ts (TOOL_SAFETY_LINES / CHILDLINE_UNDER_19 in lib/safety/tool-lines.ts), never retyped. Sources: content/sources/tools-g3/g3-psni-contact.json (as NI_101). Emergency or child-safety line: needs Astra and Ben's signature before the tool opens. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool offline-household-pack (dark, draft). Adult-held.",
+      "owner": "KW-tools/offline-household-pack",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the shared wording it copies changes."
+    },
+    {
+      "id": "CLM-422-745",
+      "wording": "Is the abuse happening now, or is your child going to meet them, already with them, or missing? Call 999 now. Don't confront the person, and don't arrange a meeting yourself.",
+      "sources": [
+        "lib/safety/help-page-lines.ts"
+      ],
+      "surfaces": [
+        "/library/x/offline-household-pack"
+      ],
+      "kind": "boundary",
+      "evidence": "shared-words.md item 13, word for word, imported from lib/safety/help-page-lines.ts (TOOL_SAFETY_LINES / CHILDLINE_UNDER_19 in lib/safety/tool-lines.ts), never retyped. Sources: shared-words.md item 13; 999 per content/sources/tools-g3/g3-police-contact.json. Emergency or child-safety line: needs Astra and Ben's signature before the tool opens. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool offline-household-pack (dark, draft). Adult-held.",
+      "owner": "KW-tools/offline-household-pack",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the shared wording it copies changes."
+    },
+    {
+      "id": "CLM-422-746",
+      "wording": "Never open, screenshot, record, save or share a nude or sexual image or video of anyone who may have been under 18 when it was taken, even as evidence. That includes fakes.",
+      "sources": [
+        "lib/safety/help-page-lines.ts"
+      ],
+      "surfaces": [
+        "/library/x/offline-household-pack"
+      ],
+      "kind": "boundary",
+      "evidence": "shared-words.md item 11, word for word, imported from lib/safety/help-page-lines.ts (TOOL_SAFETY_LINES / CHILDLINE_UNDER_19 in lib/safety/tool-lines.ts), never retyped. Sources: shared-words.md item 11; no number in it. Emergency or child-safety line: needs Astra and Ben's signature before the tool opens. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool offline-household-pack (dark, draft). Adult-held.",
+      "owner": "KW-tools/offline-household-pack",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the shared wording it copies changes."
+    },
+    {
+      "id": "CLM-422-747",
+      "wording": "Call 999 now for a serious injury or possible overdose, even if the person seems well. Call 999 if you can't keep yourself or someone else safe. For urgent mental health help in England, Scotland or Wales, call 111 and choose the mental health option. In Northern Ireland, call Lifeline on 0808 808 8000. To talk to someone, any time: call Samaritans on 116 123, or text SHOUT to 85258. Under 19? Call Childline free on 0800 1111.",
+      "sources": [
+        "lib/safety/tool-lines.ts"
+      ],
+      "surfaces": [
+        "/library/x/offline-household-pack"
+      ],
+      "kind": "boundary",
+      "evidence": "shared-words.md item 20 (new: Astra, then Ben), word for word, imported from lib/safety/tool-lines.ts (TOOL_SAFETY_LINES / CHILDLINE_UNDER_19 in lib/safety/tool-lines.ts), never retyped. Sources: content/sources/tools-g3/g3-nhs-urgent-mental-health.json, g3-lifeline-ni.json, g3-samaritans.json, g3-shout.json, g3-childline.json (read 28 Dec 2026). Emergency or child-safety line: needs Astra and Ben's signature before the tool opens. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool offline-household-pack (dark, draft). Adult-held.",
+      "owner": "KW-tools/offline-household-pack",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the shared wording it copies changes."
+    },
+    {
+      "id": "CLM-422-748",
+      "wording": "Could someone who hurts or controls you be watching this device or your accounts? If you're afraid of them, don't change anything yet. Use a device they can't check and get domestic abuse advice first.",
+      "sources": [
+        "lib/safety/help-page-lines.ts"
+      ],
+      "surfaces": [
+        "/library/x/offline-household-pack"
+      ],
+      "kind": "boundary",
+      "evidence": "shared-words.md item 1, word for word, imported from lib/safety/help-page-lines.ts (TOOL_SAFETY_LINES / CHILDLINE_UNDER_19 in lib/safety/tool-lines.ts), never retyped. Sources: shared-words.md item 1; no number in it. Emergency or child-safety line: needs Astra and Ben's signature before the tool opens. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool offline-household-pack (dark, draft). Adult-held.",
+      "owner": "KW-tools/offline-household-pack",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the shared wording it copies changes."
+    },
+    {
+      "id": "CLM-422-749",
+      "wording": "England, for women: 0808 2000 247. England, for anyone, including men: Victim Support, 0808 168 9111. Scotland, for anyone: 0800 027 1234. Wales, for anyone: 0808 80 10 800. Northern Ireland, for anyone aged 18 or over: 0808 802 1414. If you're under 19: Childline, 0800 1111.",
+      "sources": [
+        "lib/safety/help-page-lines.ts"
+      ],
+      "surfaces": [
+        "/library/x/offline-household-pack"
+      ],
+      "kind": "boundary",
+      "evidence": "shared-words.md item 1's helplines, word for word, imported from lib/safety/help-page-lines.ts (TOOL_SAFETY_LINES / CHILDLINE_UNDER_19 in lib/safety/tool-lines.ts), never retyped. Sources: content/sources/tools-g3/g3-refuge-ndah.json, g3-victim-support-da.json, g3-sdafmh.json, g3-dsa-helpline-ni.json, g3-childline.json, content/sources/clean-up-whats-public/pub-live-fear-free.json (each read 28 Dec 2026 except Live Fear Free, 22 Dec). Emergency or child-safety line: needs Astra and Ben's signature before the tool opens. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool offline-household-pack (dark, draft). Adult-held.",
+      "owner": "KW-tools/offline-household-pack",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the shared wording it copies changes."
+    },
+    {
+      "id": "CLM-422-750",
+      "wording": "Available in this model",
+      "sources": [
+        "features/recovery-map/logic/simulate.ts"
+      ],
+      "surfaces": [
+        "/library/x/recovery-map"
+      ],
+      "kind": "boundary",
+      "evidence": "features/recovery-map (state.ts readSlice, logic/simulate.ts, ui/*.tsx). Map entries are the member slice recovery-map in this browser's local storage (lib/member/browser.ts useMember; every write takes the household save lock through updateMember); readBackup puts it in the household backup file only when the adult downloads one on /library/household; household sharing (lib/sync) does not carry it. The fictional map and simulations are not stored. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/t3/recovery-map.test.ts, tests/ult/fin-t3/connection-identity.test.tsx, tests/recovery-map-support.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool recovery-map (dark, draft). Adult-held.",
+      "owner": "KW-tools/recovery-map",
+      "status": "pending-ben",
+      "fixedParts": [
+        "Availability unknown",
+        "No starting route in this model",
+        "Unavailable in this scenario"
+      ],
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-751",
+      "wording": "Recovery and access map",
+      "sources": [
+        "features/recovery-map/manifest.ts"
+      ],
+      "surfaces": [
+        "/library/x/recovery-map"
+      ],
+      "kind": "boundary",
+      "evidence": "features/recovery-map (state.ts readSlice, logic/simulate.ts, ui/*.tsx). Map entries are the member slice recovery-map in this browser's local storage (lib/member/browser.ts useMember; every write takes the household save lock through updateMember); readBackup puts it in the household backup file only when the adult downloads one on /library/household; household sharing (lib/sync) does not carry it. The fictional map and simulations are not stored. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/t3/recovery-map.test.ts, tests/ult/fin-t3/connection-identity.test.tsx, tests/recovery-map-support.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool recovery-map (dark, draft). Adult-held.",
+      "owner": "KW-tools/recovery-map",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-752",
+      "wording": "Map what you rely on and see what might change if a device, account, helper or access connection became unavailable.",
+      "sources": [
+        "features/recovery-map/manifest.ts"
+      ],
+      "surfaces": [
+        "/library/x/recovery-map"
+      ],
+      "kind": "boundary",
+      "evidence": "features/recovery-map (state.ts readSlice, logic/simulate.ts, ui/*.tsx). Map entries are the member slice recovery-map in this browser's local storage (lib/member/browser.ts useMember; every write takes the household save lock through updateMember); readBackup puts it in the household backup file only when the adult downloads one on /library/household; household sharing (lib/sync) does not carry it. The fictional map and simulations are not stored. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/t3/recovery-map.test.ts, tests/ult/fin-t3/connection-identity.test.tsx, tests/recovery-map-support.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool recovery-map (dark, draft). Adult-held.",
+      "owner": "KW-tools/recovery-map",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-753",
+      "wording": "Only the provider can confirm whether it would restore an account or how access works.",
+      "sources": [
+        "features/recovery-map/manifest.ts"
+      ],
+      "surfaces": [
+        "/library/x/recovery-map"
+      ],
+      "kind": "boundary",
+      "evidence": "features/recovery-map (state.ts readSlice, logic/simulate.ts, ui/*.tsx). Map entries are the member slice recovery-map in this browser's local storage (lib/member/browser.ts useMember; every write takes the household save lock through updateMember); readBackup puts it in the household backup file only when the adult downloads one on /library/household; household sharing (lib/sync) does not carry it. The fictional map and simulations are not stored. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/t3/recovery-map.test.ts, tests/ult/fin-t3/connection-identity.test.tsx, tests/recovery-map-support.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool recovery-map (dark, draft). Adult-held.",
+      "owner": "KW-tools/recovery-map",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-754",
+      "wording": "The map cannot see live permissions, other routes, or copies already made.",
+      "sources": [
+        "features/recovery-map/manifest.ts"
+      ],
+      "surfaces": [
+        "/library/x/recovery-map"
+      ],
+      "kind": "boundary",
+      "evidence": "features/recovery-map (state.ts readSlice, logic/simulate.ts, ui/*.tsx). Map entries are the member slice recovery-map in this browser's local storage (lib/member/browser.ts useMember; every write takes the household save lock through updateMember); readBackup puts it in the household backup file only when the adult downloads one on /library/household; household sharing (lib/sync) does not carry it. The fictional map and simulations are not stored. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/t3/recovery-map.test.ts, tests/ult/fin-t3/connection-identity.test.tsx, tests/recovery-map-support.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool recovery-map (dark, draft). Adult-held.",
+      "owner": "KW-tools/recovery-map",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-755",
+      "wording": "Primary phone",
+      "sources": [
+        "features/recovery-map/state.ts"
+      ],
+      "surfaces": [
+        "/library/x/recovery-map"
+      ],
+      "kind": "boundary",
+      "evidence": "features/recovery-map (state.ts readSlice, logic/simulate.ts, ui/*.tsx). Map entries are the member slice recovery-map in this browser's local storage (lib/member/browser.ts useMember; every write takes the household save lock through updateMember); readBackup puts it in the household backup file only when the adult downloads one on /library/household; household sharing (lib/sync) does not carry it. The fictional map and simulations are not stored. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/t3/recovery-map.test.ts, tests/ult/fin-t3/connection-identity.test.tsx, tests/recovery-map-support.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool recovery-map (dark, draft). Adult-held.",
+      "owner": "KW-tools/recovery-map",
+      "status": "pending-ben",
+      "fixedParts": [
+        "Spare device",
+        "Primary email account",
+        "Backup email account",
+        "Usual helper",
+        "Backup helper",
+        "Separate recovery method",
+        "Mobile service account",
+        "Cloud account",
+        "Other account category",
+        "Camera access",
+        "Location sharing",
+        "Shared photos",
+        "Shared calendar",
+        "Recovery role",
+        "App permissions",
+        "Another adult",
+        "An app",
+        "Unknown role",
+        "Unknown owner",
+        "Account recovery",
+        "Household coordination",
+        "Shared viewing",
+        "App feature",
+        "Temporary access",
+        "Unknown reason",
+        "Available independently in this model",
+        "Needs a route",
+        "Known in my map"
+      ],
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-756",
+      "wording": "Recovery routes",
+      "sources": [
+        "features/recovery-map/ui/editors.tsx"
+      ],
+      "surfaces": [
+        "/library/x/recovery-map"
+      ],
+      "kind": "boundary",
+      "evidence": "features/recovery-map (state.ts readSlice, logic/simulate.ts, ui/*.tsx). Map entries are the member slice recovery-map in this browser's local storage (lib/member/browser.ts useMember; every write takes the household save lock through updateMember); readBackup puts it in the household backup file only when the adult downloads one on /library/household; household sharing (lib/sync) does not carry it. The fictional map and simulations are not stored. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/t3/recovery-map.test.ts, tests/ult/fin-t3/connection-identity.test.tsx, tests/recovery-map-support.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool recovery-map (dark, draft). Adult-held.",
+      "owner": "KW-tools/recovery-map",
+      "status": "pending-ben",
+      "fixedParts": [
+        "Device, account or role",
+        "Starting availability",
+        "Unrecorded",
+        "Starting availability unrecorded",
+        "Change this route",
+        "Add a recovery route",
+        "Editing route:",
+        "First requirement",
+        "Second requirement, if both are needed",
+        "None",
+        "Save route",
+        "Add recovery route",
+        "Cancel route edit",
+        "Edit",
+        "Remove from map",
+        "Access connections",
+        "Get urgent help",
+        "Return to access map",
+        "Find specialist support for a sensitive change",
+        "Change this connection",
+        "Add an access connection",
+        "Resource",
+        "Recipient role",
+        "Owner",
+        "Reason",
+        "Review date",
+        "Save connection",
+        "Add access connection",
+        "Cancel connection edit",
+        "Date unknown",
+        "Preview removal",
+        "Delete map entry",
+        "Edit route for",
+        "Remove from map: route for",
+        "Editing connection:",
+        "Preview removal of",
+        "Delete map entry:"
+      ],
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-757",
+      "wording": "Choose what you could still use on its own. Add a separate route for each alternative, and a second requirement only when both are needed.",
+      "sources": [
+        "features/recovery-map/ui/editors.tsx"
+      ],
+      "surfaces": [
+        "/library/x/recovery-map"
+      ],
+      "kind": "boundary",
+      "evidence": "features/recovery-map (state.ts readSlice, logic/simulate.ts, ui/*.tsx). Map entries are the member slice recovery-map in this browser's local storage (lib/member/browser.ts useMember; every write takes the household save lock through updateMember); readBackup puts it in the household backup file only when the adult downloads one on /library/household; household sharing (lib/sync) does not carry it. The fictional map and simulations are not stored. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/t3/recovery-map.test.ts, tests/ult/fin-t3/connection-identity.test.tsx, tests/recovery-map-support.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool recovery-map (dark, draft). Adult-held.",
+      "owner": "KW-tools/recovery-map",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-758",
+      "wording": "Choose two different requirements, or leave the second empty.",
+      "sources": [
+        "features/recovery-map/ui/editors.tsx"
+      ],
+      "surfaces": [
+        "/library/x/recovery-map"
+      ],
+      "kind": "boundary",
+      "evidence": "features/recovery-map (state.ts readSlice, logic/simulate.ts, ui/*.tsx). Map entries are the member slice recovery-map in this browser's local storage (lib/member/browser.ts useMember; every write takes the household save lock through updateMember); readBackup puts it in the household backup file only when the adult downloads one on /library/household; household sharing (lib/sync) does not carry it. The fictional map and simulations are not stored. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/t3/recovery-map.test.ts, tests/ult/fin-t3/connection-identity.test.tsx, tests/recovery-map-support.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool recovery-map (dark, draft). Adult-held.",
+      "owner": "KW-tools/recovery-map",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-759",
+      "wording": "That route is already in your map. Use its edit button to change what you know about it.",
+      "sources": [
+        "features/recovery-map/ui/editors.tsx"
+      ],
+      "surfaces": [
+        "/library/x/recovery-map"
+      ],
+      "kind": "boundary",
+      "evidence": "features/recovery-map (state.ts readSlice, logic/simulate.ts, ui/*.tsx). Map entries are the member slice recovery-map in this browser's local storage (lib/member/browser.ts useMember; every write takes the household save lock through updateMember); readBackup puts it in the household backup file only when the adult downloads one on /library/household; household sharing (lib/sync) does not carry it. The fictional map and simulations are not stored. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/t3/recovery-map.test.ts, tests/ult/fin-t3/connection-identity.test.tsx, tests/recovery-map-support.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool recovery-map (dark, draft). Adult-held.",
+      "owner": "KW-tools/recovery-map",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-760",
+      "wording": "What needs this route?",
+      "sources": [
+        "features/recovery-map/ui/editors.tsx"
+      ],
+      "surfaces": [
+        "/library/x/recovery-map"
+      ],
+      "kind": "boundary",
+      "evidence": "features/recovery-map (state.ts readSlice, logic/simulate.ts, ui/*.tsx). Map entries are the member slice recovery-map in this browser's local storage (lib/member/browser.ts useMember; every write takes the household save lock through updateMember); readBackup puts it in the household backup file only when the adult downloads one on /library/household; household sharing (lib/sync) does not carry it. The fictional map and simulations are not stored. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/t3/recovery-map.test.ts, tests/ult/fin-t3/connection-identity.test.tsx, tests/recovery-map-support.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool recovery-map (dark, draft). Adult-held.",
+      "owner": "KW-tools/recovery-map",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-761",
+      "wording": "How sure are you about the route?",
+      "sources": [
+        "features/recovery-map/ui/editors.tsx"
+      ],
+      "surfaces": [
+        "/library/x/recovery-map"
+      ],
+      "kind": "boundary",
+      "evidence": "features/recovery-map (state.ts readSlice, logic/simulate.ts, ui/*.tsx). Map entries are the member slice recovery-map in this browser's local storage (lib/member/browser.ts useMember; every write takes the household save lock through updateMember); readBackup puts it in the household backup file only when the adult downloads one on /library/household; household sharing (lib/sync) does not carry it. The fictional map and simulations are not stored. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/t3/recovery-map.test.ts, tests/ult/fin-t3/connection-identity.test.tsx, tests/recovery-map-support.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool recovery-map (dark, draft). Adult-held.",
+      "owner": "KW-tools/recovery-map",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-762",
+      "wording": "Your map has the maximum of 24 routes.",
+      "sources": [
+        "features/recovery-map/ui/editors.tsx"
+      ],
+      "surfaces": [
+        "/library/x/recovery-map"
+      ],
+      "kind": "boundary",
+      "evidence": "features/recovery-map (state.ts readSlice, logic/simulate.ts, ui/*.tsx). Map entries are the member slice recovery-map in this browser's local storage (lib/member/browser.ts useMember; every write takes the household save lock through updateMember); readBackup puts it in the household backup file only when the adult downloads one on /library/household; household sharing (lib/sync) does not carry it. The fictional map and simulations are not stored. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/t3/recovery-map.test.ts, tests/ult/fin-t3/connection-identity.test.tsx, tests/recovery-map-support.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool recovery-map (dark, draft). Adult-held.",
+      "owner": "KW-tools/recovery-map",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-763",
+      "wording": "Record what a role can access, who owns that access, why it exists and when to review it. A review date is a reminder to check; it does not send a notification.",
+      "sources": [
+        "features/recovery-map/ui/editors.tsx"
+      ],
+      "surfaces": [
+        "/library/x/recovery-map"
+      ],
+      "kind": "boundary",
+      "evidence": "features/recovery-map (state.ts readSlice, logic/simulate.ts, ui/*.tsx). Map entries are the member slice recovery-map in this browser's local storage (lib/member/browser.ts useMember; every write takes the household save lock through updateMember); readBackup puts it in the household backup file only when the adult downloads one on /library/household; household sharing (lib/sync) does not carry it. The fictional map and simulations are not stored. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/t3/recovery-map.test.ts, tests/ult/fin-t3/connection-identity.test.tsx, tests/recovery-map-support.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool recovery-map (dark, draft). Adult-held.",
+      "owner": "KW-tools/recovery-map",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-764",
+      "wording": "That connection is already in your map. Use its edit button to change its review date or certainty.",
+      "sources": [
+        "features/recovery-map/ui/editors.tsx"
+      ],
+      "surfaces": [
+        "/library/x/recovery-map"
+      ],
+      "kind": "boundary",
+      "evidence": "features/recovery-map (state.ts readSlice, logic/simulate.ts, ui/*.tsx). Map entries are the member slice recovery-map in this browser's local storage (lib/member/browser.ts useMember; every write takes the household save lock through updateMember); readBackup puts it in the household backup file only when the adult downloads one on /library/household; household sharing (lib/sync) does not carry it. The fictional map and simulations are not stored. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/t3/recovery-map.test.ts, tests/ult/fin-t3/connection-identity.test.tsx, tests/recovery-map-support.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool recovery-map (dark, draft). Adult-held.",
+      "owner": "KW-tools/recovery-map",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-765",
+      "wording": "How sure are you about this access?",
+      "sources": [
+        "features/recovery-map/ui/editors.tsx"
+      ],
+      "surfaces": [
+        "/library/x/recovery-map"
+      ],
+      "kind": "boundary",
+      "evidence": "features/recovery-map (state.ts readSlice, logic/simulate.ts, ui/*.tsx). Map entries are the member slice recovery-map in this browser's local storage (lib/member/browser.ts useMember; every write takes the household save lock through updateMember); readBackup puts it in the household backup file only when the adult downloads one on /library/household; household sharing (lib/sync) does not carry it. The fictional map and simulations are not stored. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/t3/recovery-map.test.ts, tests/ult/fin-t3/connection-identity.test.tsx, tests/recovery-map-support.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool recovery-map (dark, draft). Adult-held.",
+      "owner": "KW-tools/recovery-map",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-766",
+      "wording": "Your map has the maximum of 16 access connections.",
+      "sources": [
+        "features/recovery-map/ui/editors.tsx"
+      ],
+      "surfaces": [
+        "/library/x/recovery-map"
+      ],
+      "kind": "boundary",
+      "evidence": "features/recovery-map (state.ts readSlice, logic/simulate.ts, ui/*.tsx). Map entries are the member slice recovery-map in this browser's local storage (lib/member/browser.ts useMember; every write takes the household save lock through updateMember); readBackup puts it in the household backup file only when the adult downloads one on /library/household; household sharing (lib/sync) does not carry it. The fictional map and simulations are not stored. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/t3/recovery-map.test.ts, tests/ult/fin-t3/connection-identity.test.tsx, tests/recovery-map-support.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool recovery-map (dark, draft). Adult-held.",
+      "owner": "KW-tools/recovery-map",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-767",
+      "wording": "Deleting a map entry only changes this browser’s record. Real access can change through the provider or service.",
+      "sources": [
+        "features/recovery-map/ui/editors.tsx"
+      ],
+      "surfaces": [
+        "/library/x/recovery-map"
+      ],
+      "kind": "privacy",
+      "evidence": "features/recovery-map (state.ts readSlice, logic/simulate.ts, ui/*.tsx). Map entries are the member slice recovery-map in this browser's local storage (lib/member/browser.ts useMember; every write takes the household save lock through updateMember); readBackup puts it in the household backup file only when the adult downloads one on /library/household; household sharing (lib/sync) does not carry it. The fictional map and simulations are not stored. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/t3/recovery-map.test.ts, tests/ult/fin-t3/connection-identity.test.tsx, tests/recovery-map-support.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool recovery-map (dark, draft). Adult-held.",
+      "owner": "KW-tools/recovery-map",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-768",
+      "wording": "Apple location sharing help",
+      "sources": [
+        "features/recovery-map/ui/index.tsx"
+      ],
+      "surfaces": [
+        "/library/x/recovery-map"
+      ],
+      "kind": "boundary",
+      "evidence": "features/recovery-map (state.ts readSlice, logic/simulate.ts, ui/*.tsx). Map entries are the member slice recovery-map in this browser's local storage (lib/member/browser.ts useMember; every write takes the household save lock through updateMember); readBackup puts it in the household backup file only when the adult downloads one on /library/household; household sharing (lib/sync) does not carry it. The fictional map and simulations are not stored. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/t3/recovery-map.test.ts, tests/ult/fin-t3/connection-identity.test.tsx, tests/recovery-map-support.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool recovery-map (dark, draft). Adult-held.",
+      "owner": "KW-tools/recovery-map",
+      "status": "pending-ben",
+      "fixedParts": [
+        "Google Family Link location help"
+      ],
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-769",
+      "wording": "What if I lose access?",
+      "sources": [
+        "features/recovery-map/ui/results.tsx"
+      ],
+      "surfaces": [
+        "/library/x/recovery-map"
+      ],
+      "kind": "boundary",
+      "evidence": "features/recovery-map (state.ts readSlice, logic/simulate.ts, ui/*.tsx). Map entries are the member slice recovery-map in this browser's local storage (lib/member/browser.ts useMember; every write takes the household save lock through updateMember); readBackup puts it in the household backup file only when the adult downloads one on /library/household; household sharing (lib/sync) does not carry it. The fictional map and simulations are not stored. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/t3/recovery-map.test.ts, tests/ult/fin-t3/connection-identity.test.tsx, tests/recovery-map-support.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool recovery-map (dark, draft). Adult-held.",
+      "owner": "KW-tools/recovery-map",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-770",
+      "wording": "Make one item unavailable",
+      "sources": [
+        "features/recovery-map/ui/results.tsx"
+      ],
+      "surfaces": [
+        "/library/x/recovery-map"
+      ],
+      "kind": "boundary",
+      "evidence": "features/recovery-map (state.ts readSlice, logic/simulate.ts, ui/*.tsx). Map entries are the member slice recovery-map in this browser's local storage (lib/member/browser.ts useMember; every write takes the household save lock through updateMember); readBackup puts it in the household backup file only when the adult downloads one on /library/household; household sharing (lib/sync) does not carry it. The fictional map and simulations are not stored. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/t3/recovery-map.test.ts, tests/ult/fin-t3/connection-identity.test.tsx, tests/recovery-map-support.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool recovery-map (dark, draft). Adult-held.",
+      "owner": "KW-tools/recovery-map",
+      "status": "pending-ben",
+      "fixedParts": [
+        "No loss · current map",
+        "Show the available chain for",
+        "Circular routes in your map",
+        "Uncertain loop",
+        "Recorded loop",
+        "Dependencies to review",
+        "Removal preview",
+        "· Source checked",
+        "depends on",
+        "Showing the model without",
+        "Independent starting points in this model:",
+        ", these lose their known routes:",
+        "This preview leaves out one connection for",
+        "Selected connection · Owner:",
+        "Another entry with this role remains in the model"
+      ],
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-771",
+      "wording": "Showing the current map.",
+      "sources": [
+        "features/recovery-map/ui/results.tsx"
+      ],
+      "surfaces": [
+        "/library/x/recovery-map"
+      ],
+      "kind": "boundary",
+      "evidence": "features/recovery-map (state.ts readSlice, logic/simulate.ts, ui/*.tsx). Map entries are the member slice recovery-map in this browser's local storage (lib/member/browser.ts useMember; every write takes the household save lock through updateMember); readBackup puts it in the household backup file only when the adult downloads one on /library/household; household sharing (lib/sync) does not carry it. The fictional map and simulations are not stored. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/t3/recovery-map.test.ts, tests/ult/fin-t3/connection-identity.test.tsx, tests/recovery-map-support.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool recovery-map (dark, draft). Adult-held.",
+      "owner": "KW-tools/recovery-map",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-772",
+      "wording": "Your provider decides whether recovery is possible. Unrecorded details and uncertain routes can change the result.",
+      "sources": [
+        "features/recovery-map/ui/results.tsx"
+      ],
+      "surfaces": [
+        "/library/x/recovery-map"
+      ],
+      "kind": "boundary",
+      "evidence": "features/recovery-map (state.ts readSlice, logic/simulate.ts, ui/*.tsx). Map entries are the member slice recovery-map in this browser's local storage (lib/member/browser.ts useMember; every write takes the household save lock through updateMember); readBackup puts it in the household backup file only when the adult downloads one on /library/household; household sharing (lib/sync) does not carry it. The fictional map and simulations are not stored. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/t3/recovery-map.test.ts, tests/ult/fin-t3/connection-identity.test.tsx, tests/recovery-map-support.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool recovery-map (dark, draft). Adult-held.",
+      "owner": "KW-tools/recovery-map",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-773",
+      "wording": "Add a recovery route or choose a starting point to see how the map responds.",
+      "sources": [
+        "features/recovery-map/ui/results.tsx"
+      ],
+      "surfaces": [
+        "/library/x/recovery-map"
+      ],
+      "kind": "boundary",
+      "evidence": "features/recovery-map (state.ts readSlice, logic/simulate.ts, ui/*.tsx). Map entries are the member slice recovery-map in this browser's local storage (lib/member/browser.ts useMember; every write takes the household save lock through updateMember); readBackup puts it in the household backup file only when the adult downloads one on /library/household; household sharing (lib/sync) does not carry it. The fictional map and simulations are not stored. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/t3/recovery-map.test.ts, tests/ult/fin-t3/connection-identity.test.tsx, tests/recovery-map-support.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool recovery-map (dark, draft). Adult-held.",
+      "owner": "KW-tools/recovery-map",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-774",
+      "wording": "Review whether any item in the loop could be reached through an independent route.",
+      "sources": [
+        "features/recovery-map/ui/results.tsx"
+      ],
+      "surfaces": [
+        "/library/x/recovery-map"
+      ],
+      "kind": "boundary",
+      "evidence": "features/recovery-map (state.ts readSlice, logic/simulate.ts, ui/*.tsx). Map entries are the member slice recovery-map in this browser's local storage (lib/member/browser.ts useMember; every write takes the household save lock through updateMember); readBackup puts it in the household backup file only when the adult downloads one on /library/household; household sharing (lib/sync) does not carry it. The fictional map and simulations are not stored. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/t3/recovery-map.test.ts, tests/ult/fin-t3/connection-identity.test.tsx, tests/recovery-map-support.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool recovery-map (dark, draft). Adult-held.",
+      "owner": "KW-tools/recovery-map",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-775",
+      "wording": "Review what each affected item depends on and which alternatives the provider currently offers.",
+      "sources": [
+        "features/recovery-map/ui/results.tsx"
+      ],
+      "surfaces": [
+        "/library/x/recovery-map"
+      ],
+      "kind": "boundary",
+      "evidence": "features/recovery-map (state.ts readSlice, logic/simulate.ts, ui/*.tsx). Map entries are the member slice recovery-map in this browser's local storage (lib/member/browser.ts useMember; every write takes the household save lock through updateMember); readBackup puts it in the household backup file only when the adult downloads one on /library/household; household sharing (lib/sync) does not carry it. The fictional map and simulations are not stored. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/t3/recovery-map.test.ts, tests/ult/fin-t3/connection-identity.test.tsx, tests/recovery-map-support.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool recovery-map (dark, draft). Adult-held.",
+      "owner": "KW-tools/recovery-map",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-776",
+      "wording": "Whether the selected connection exists is unknown.",
+      "sources": [
+        "features/recovery-map/ui/results.tsx"
+      ],
+      "surfaces": [
+        "/library/x/recovery-map"
+      ],
+      "kind": "boundary",
+      "evidence": "features/recovery-map (state.ts readSlice, logic/simulate.ts, ui/*.tsx). Map entries are the member slice recovery-map in this browser's local storage (lib/member/browser.ts useMember; every write takes the household save lock through updateMember); readBackup puts it in the household backup file only when the adult downloads one on /library/household; household sharing (lib/sync) does not carry it. The fictional map and simulations are not stored. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/t3/recovery-map.test.ts, tests/ult/fin-t3/connection-identity.test.tsx, tests/recovery-map-support.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool recovery-map (dark, draft). Adult-held.",
+      "owner": "KW-tools/recovery-map",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-777",
+      "wording": "The map records no other connection for this resource and role. Other access may exist.",
+      "sources": [
+        "features/recovery-map/ui/results.tsx"
+      ],
+      "surfaces": [
+        "/library/x/recovery-map"
+      ],
+      "kind": "boundary",
+      "evidence": "features/recovery-map (state.ts readSlice, logic/simulate.ts, ui/*.tsx). Map entries are the member slice recovery-map in this browser's local storage (lib/member/browser.ts useMember; every write takes the household save lock through updateMember); readBackup puts it in the household backup file only when the adult downloads one on /library/household; household sharing (lib/sync) does not carry it. The fictional map and simulations are not stored. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/t3/recovery-map.test.ts, tests/ult/fin-t3/connection-identity.test.tsx, tests/recovery-map-support.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool recovery-map (dark, draft). Adult-held.",
+      "owner": "KW-tools/recovery-map",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-778",
+      "wording": "The map also has an entry with an unknown recipient for this resource.",
+      "sources": [
+        "features/recovery-map/ui/results.tsx"
+      ],
+      "surfaces": [
+        "/library/x/recovery-map"
+      ],
+      "kind": "boundary",
+      "evidence": "features/recovery-map (state.ts readSlice, logic/simulate.ts, ui/*.tsx). Map entries are the member slice recovery-map in this browser's local storage (lib/member/browser.ts useMember; every write takes the household save lock through updateMember); readBackup puts it in the household backup file only when the adult downloads one on /library/household; household sharing (lib/sync) does not carry it. The fictional map and simulations are not stored. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/t3/recovery-map.test.ts, tests/ult/fin-t3/connection-identity.test.tsx, tests/recovery-map-support.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool recovery-map (dark, draft). Adult-held.",
+      "owner": "KW-tools/recovery-map",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-779",
+      "wording": "These recovery routes also use this helper role. Try making the helper unavailable in the loss simulator to explore that impact.",
+      "sources": [
+        "features/recovery-map/ui/results.tsx"
+      ],
+      "surfaces": [
+        "/library/x/recovery-map"
+      ],
+      "kind": "boundary",
+      "evidence": "features/recovery-map (state.ts readSlice, logic/simulate.ts, ui/*.tsx). Map entries are the member slice recovery-map in this browser's local storage (lib/member/browser.ts useMember; every write takes the household save lock through updateMember); readBackup puts it in the household backup file only when the adult downloads one on /library/household; household sharing (lib/sync) does not carry it. The fictional map and simulations are not stored. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/t3/recovery-map.test.ts, tests/ult/fin-t3/connection-identity.test.tsx, tests/recovery-map-support.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool recovery-map (dark, draft). Adult-held.",
+      "owner": "KW-tools/recovery-map",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-780",
+      "wording": "Your map was removed from this browser.",
+      "sources": [
+        "features/recovery-map/ui/screen.tsx"
+      ],
+      "surfaces": [
+        "/library/x/recovery-map"
+      ],
+      "kind": "privacy",
+      "evidence": "features/recovery-map (state.ts readSlice, logic/simulate.ts, ui/*.tsx). Map entries are the member slice recovery-map in this browser's local storage (lib/member/browser.ts useMember; every write takes the household save lock through updateMember); readBackup puts it in the household backup file only when the adult downloads one on /library/household; household sharing (lib/sync) does not carry it. The fictional map and simulations are not stored. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/t3/recovery-map.test.ts, tests/ult/fin-t3/connection-identity.test.tsx, tests/recovery-map-support.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool recovery-map (dark, draft). Adult-held.",
+      "owner": "KW-tools/recovery-map",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-781",
+      "wording": "Use categories and roles only, never names, numbers or passwords. Map entries are saved in this browser and go into its household backup file only if you download one. Anyone who uses this browser profile can see them. Simulations are temporary.",
+      "sources": [
+        "features/recovery-map/ui/screen.tsx"
+      ],
+      "surfaces": [
+        "/library/x/recovery-map"
+      ],
+      "kind": "privacy",
+      "evidence": "features/recovery-map (state.ts readSlice, logic/simulate.ts, ui/*.tsx). Map entries are the member slice recovery-map in this browser's local storage (lib/member/browser.ts useMember; every write takes the household save lock through updateMember); readBackup puts it in the household backup file only when the adult downloads one on /library/household; household sharing (lib/sync) does not carry it. The fictional map and simulations are not stored. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/t3/recovery-map.test.ts, tests/ult/fin-t3/connection-identity.test.tsx, tests/recovery-map-support.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool recovery-map (dark, draft). Adult-held.",
+      "owner": "KW-tools/recovery-map",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-782",
+      "wording": "Return to my map",
+      "sources": [
+        "features/recovery-map/ui/screen.tsx"
+      ],
+      "surfaces": [
+        "/library/x/recovery-map"
+      ],
+      "kind": "boundary",
+      "evidence": "features/recovery-map (state.ts readSlice, logic/simulate.ts, ui/*.tsx). Map entries are the member slice recovery-map in this browser's local storage (lib/member/browser.ts useMember; every write takes the household save lock through updateMember); readBackup puts it in the household backup file only when the adult downloads one on /library/household; household sharing (lib/sync) does not carry it. The fictional map and simulations are not stored. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/t3/recovery-map.test.ts, tests/ult/fin-t3/connection-identity.test.tsx, tests/recovery-map-support.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool recovery-map (dark, draft). Adult-held.",
+      "owner": "KW-tools/recovery-map",
+      "status": "pending-ben",
+      "fixedParts": [
+        "Try a fictional map",
+        "Remove my map",
+        "Keep my map",
+        "Remove my map from this browser"
+      ],
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-783",
+      "wording": "Fictional example. Edits here are temporary.",
+      "sources": [
+        "features/recovery-map/ui/screen.tsx"
+      ],
+      "surfaces": [
+        "/library/x/recovery-map"
+      ],
+      "kind": "boundary",
+      "evidence": "features/recovery-map (state.ts readSlice, logic/simulate.ts, ui/*.tsx). Map entries are the member slice recovery-map in this browser's local storage (lib/member/browser.ts useMember; every write takes the household save lock through updateMember); readBackup puts it in the household backup file only when the adult downloads one on /library/household; household sharing (lib/sync) does not carry it. The fictional map and simulations are not stored. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/t3/recovery-map.test.ts, tests/ult/fin-t3/connection-identity.test.tsx, tests/recovery-map-support.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool recovery-map (dark, draft). Adult-held.",
+      "owner": "KW-tools/recovery-map",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-784",
+      "wording": "Remove your whole map from this browser? This can’t be undone, unless you have a household backup file.",
+      "sources": [
+        "features/recovery-map/ui/screen.tsx"
+      ],
+      "surfaces": [
+        "/library/x/recovery-map"
+      ],
+      "kind": "privacy",
+      "evidence": "features/recovery-map (state.ts readSlice, logic/simulate.ts, ui/*.tsx). Map entries are the member slice recovery-map in this browser's local storage (lib/member/browser.ts useMember; every write takes the household save lock through updateMember); readBackup puts it in the household backup file only when the adult downloads one on /library/household; household sharing (lib/sync) does not carry it. The fictional map and simulations are not stored. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/t3/recovery-map.test.ts, tests/ult/fin-t3/connection-identity.test.tsx, tests/recovery-map-support.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool recovery-map (dark, draft). Adult-held.",
+      "owner": "KW-tools/recovery-map",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-785",
+      "wording": "Review the owner, who still needs access, and what they could lose in the provider’s own settings before making a real change.",
+      "sources": [
+        "features/recovery-map/ui/results.tsx"
+      ],
+      "surfaces": [
+        "/library/x/recovery-map"
+      ],
+      "kind": "boundary",
+      "evidence": "features/recovery-map (state.ts readSlice, logic/simulate.ts, ui/*.tsx). Map entries are the member slice recovery-map in this browser's local storage (lib/member/browser.ts useMember; every write takes the household save lock through updateMember); readBackup puts it in the household backup file only when the adult downloads one on /library/household; household sharing (lib/sync) does not carry it. The fictional map and simulations are not stored. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/t3/recovery-map.test.ts, tests/ult/fin-t3/connection-identity.test.tsx, tests/recovery-map-support.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool recovery-map (dark, draft). Adult-held.",
+      "owner": "KW-tools/recovery-map",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-786",
+      "wording": "Access through other roles and copies already made are unknown.",
+      "sources": [
+        "features/recovery-map/ui/results.tsx"
+      ],
+      "surfaces": [
+        "/library/x/recovery-map"
+      ],
+      "kind": "boundary",
+      "evidence": "features/recovery-map (state.ts readSlice, logic/simulate.ts, ui/*.tsx). Map entries are the member slice recovery-map in this browser's local storage (lib/member/browser.ts useMember; every write takes the household save lock through updateMember); readBackup puts it in the household backup file only when the adult downloads one on /library/household; household sharing (lib/sync) does not carry it. The fictional map and simulations are not stored. Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/t3/recovery-map.test.ts, tests/ult/fin-t3/connection-identity.test.tsx, tests/recovery-map-support.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool recovery-map (dark, draft). Adult-held.",
+      "owner": "KW-tools/recovery-map",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-787",
+      "wording": "Could someone who hurts or controls you be watching this device or your accounts? If you're afraid of them, don't change anything yet. Use a device they can't check and get domestic abuse advice first.",
+      "sources": [
+        "lib/safety/help-page-lines.ts"
+      ],
+      "surfaces": [
+        "/library/x/recovery-map"
+      ],
+      "kind": "boundary",
+      "evidence": "shared-words.md item 1, word for word, imported from lib/safety/help-page-lines.ts (TOOL_SAFETY_LINES / CHILDLINE_UNDER_19 in lib/safety/tool-lines.ts), never retyped. Sources: shared-words.md item 1; no number in it. Emergency or child-safety line: needs Astra and Ben's signature before the tool opens. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool recovery-map (dark, draft). Adult-held.",
+      "owner": "KW-tools/recovery-map",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the shared wording it copies changes."
+    },
+    {
+      "id": "CLM-422-788",
+      "wording": "If you're under 19: Childline, 0800 1111.",
+      "sources": [
+        "lib/safety/tool-lines.ts"
+      ],
+      "surfaces": [
+        "/library/x/recovery-map"
+      ],
+      "kind": "boundary",
+      "evidence": "shared-words.md item 1's Childline sentence, word for word, imported from lib/safety/tool-lines.ts (TOOL_SAFETY_LINES / CHILDLINE_UNDER_19 in lib/safety/tool-lines.ts), never retyped. Sources: content/sources/tools-g3/g3-childline.json (childline.org.uk: anyone under 19; 0800 1111, free, any time). Emergency or child-safety line: needs Astra and Ben's signature before the tool opens. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool recovery-map (dark, draft). Adult-held.",
+      "owner": "KW-tools/recovery-map",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the shared wording it copies changes."
+    },
+    {
+      "id": "CLM-422-789",
+      "wording": "Creator Studio",
+      "sources": [
+        "features/creator-studio/manifest.ts"
+      ],
+      "surfaces": [
+        "/library/x/creator-studio"
+      ],
+      "kind": "boundary",
+      "evidence": "features/creator-studio (project.ts, ui/index.tsx). A fictional rehearsal written to the parent or carer (manifest audience adult). Nothing is posted, sent or stored; the PNG (photo-cleaner exportRaster) and the JSON plan are made in the browser and saved only when the adult chooses. Sponsorship wording follows the ASA and CAP influencer guide (content/sources/household-creative-ai/h17-asa-disclosure.json, read again 28 Dec 2026). Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/h17/labs.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool creator-studio (dark, draft). Adult-held.",
+      "owner": "KW-tools/creator-studio",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-790",
+      "wording": "Rehearse, as a parent or carer, how a child’s project could be shared, and make a copy for the audience you choose.",
+      "sources": [
+        "features/creator-studio/manifest.ts"
+      ],
+      "surfaces": [
+        "/library/x/creator-studio"
+      ],
+      "kind": "boundary",
+      "evidence": "features/creator-studio (project.ts, ui/index.tsx). A fictional rehearsal written to the parent or carer (manifest audience adult). Nothing is posted, sent or stored; the PNG (photo-cleaner exportRaster) and the JSON plan are made in the browser and saved only when the adult chooses. Sponsorship wording follows the ASA and CAP influencer guide (content/sources/household-creative-ai/h17-asa-disclosure.json, read again 28 Dec 2026). Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/h17/labs.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool creator-studio (dark, draft). Adult-held.",
+      "owner": "KW-tools/creator-studio",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-791",
+      "wording": "The audience view is a rehearsal. There is no post, comment, sponsorship or report sent.",
+      "sources": [
+        "features/creator-studio/manifest.ts"
+      ],
+      "surfaces": [
+        "/library/x/creator-studio"
+      ],
+      "kind": "boundary",
+      "evidence": "features/creator-studio (project.ts, ui/index.tsx). A fictional rehearsal written to the parent or carer (manifest audience adult). Nothing is posted, sent or stored; the PNG (photo-cleaner exportRaster) and the JSON plan are made in the browser and saved only when the adult chooses. Sponsorship wording follows the ASA and CAP influencer guide (content/sources/household-creative-ai/h17-asa-disclosure.json, read again 28 Dec 2026). Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/h17/labs.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool creator-studio (dark, draft). Adult-held.",
+      "owner": "KW-tools/creator-studio",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-792",
+      "wording": "Make a paper fox",
+      "sources": [
+        "features/creator-studio/project.ts"
+      ],
+      "surfaces": [
+        "/library/x/creator-studio"
+      ],
+      "kind": "boundary",
+      "evidence": "features/creator-studio (project.ts, ui/index.tsx). A fictional rehearsal written to the parent or carer (manifest audience adult). Nothing is posted, sent or stored; the PNG (photo-cleaner exportRaster) and the JSON plan are made in the browser and saved only when the adult chooses. Sponsorship wording follows the ASA and CAP influencer guide (content/sources/household-creative-ai/h17-asa-disclosure.json, read again 28 Dec 2026). Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/h17/labs.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool creator-studio (dark, draft). Adult-held.",
+      "owner": "KW-tools/creator-studio",
+      "status": "pending-ben",
+      "fixedParts": [
+        "Plan a moon garden",
+        "Show venue sign",
+        "Venue: Sample Craft Hall",
+        "Show regular meeting time",
+        "Club meets every Tuesday at 4",
+        "Show mock contact label",
+        "Contact: Fictional Desk",
+        "Named viewers",
+        "Anyone with the link",
+        "An invited viewer with the link",
+        "Someone who received a forwarded link",
+        "A visitor without the link",
+        "Turn comments off",
+        "Hold comments for a moderator to read",
+        "Invite feedback in a separate group discussion",
+        "Decline and keep the project independent",
+        "Pause and check who sent it and what the brief asks for",
+        "Rehearse a post with an upfront Ad label",
+        "Use the platform's own report option and tell the group through its usual channel",
+        "Reply to the copy with a private contact detail",
+        "Look at the original and the copy side by side with your child"
+      ],
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-793",
+      "wording": "Fold, unfold and draw a tail.",
+      "sources": [
+        "features/creator-studio/project.ts"
+      ],
+      "surfaces": [
+        "/library/x/creator-studio"
+      ],
+      "kind": "boundary",
+      "evidence": "features/creator-studio (project.ts, ui/index.tsx). A fictional rehearsal written to the parent or carer (manifest audience adult). Nothing is posted, sent or stored; the PNG (photo-cleaner exportRaster) and the JSON plan are made in the browser and saved only when the adult chooses. Sponsorship wording follows the ASA and CAP influencer guide (content/sources/household-creative-ai/h17-asa-disclosure.json, read again 28 Dec 2026). Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/h17/labs.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool creator-studio (dark, draft). Adult-held.",
+      "owner": "KW-tools/creator-studio",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-794",
+      "wording": "Arrange paper moons around a flower.",
+      "sources": [
+        "features/creator-studio/project.ts"
+      ],
+      "surfaces": [
+        "/library/x/creator-studio"
+      ],
+      "kind": "boundary",
+      "evidence": "features/creator-studio (project.ts, ui/index.tsx). A fictional rehearsal written to the parent or carer (manifest audience adult). Nothing is posted, sent or stored; the PNG (photo-cleaner exportRaster) and the JSON plan are made in the browser and saved only when the adult chooses. Sponsorship wording follows the ASA and CAP influencer guide (content/sources/household-creative-ai/h17-asa-disclosure.json, read again 28 Dec 2026). Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/h17/labs.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool creator-studio (dark, draft). Adult-held.",
+      "owner": "KW-tools/creator-studio",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-795",
+      "wording": "You can still share the original project and keep full control of the wording.",
+      "sources": [
+        "features/creator-studio/project.ts"
+      ],
+      "surfaces": [
+        "/library/x/creator-studio"
+      ],
+      "kind": "boundary",
+      "evidence": "features/creator-studio (project.ts, ui/index.tsx). A fictional rehearsal written to the parent or carer (manifest audience adult). Nothing is posted, sent or stored; the PNG (photo-cleaner exportRaster) and the JSON plan are made in the browser and saved only when the adult chooses. Sponsorship wording follows the ASA and CAP influencer guide (content/sources/household-creative-ai/h17-asa-disclosure.json, read again 28 Dec 2026). Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/h17/labs.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool creator-studio (dark, draft). Adult-held.",
+      "owner": "KW-tools/creator-studio",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-796",
+      "wording": "Find a contact for the brand through a source you already trust. Ask what is offered, what they want to publish and what information they want to use.",
+      "sources": [
+        "features/creator-studio/project.ts"
+      ],
+      "surfaces": [
+        "/library/x/creator-studio"
+      ],
+      "kind": "boundary",
+      "evidence": "features/creator-studio (project.ts, ui/index.tsx). A fictional rehearsal written to the parent or carer (manifest audience adult). Nothing is posted, sent or stored; the PNG (photo-cleaner exportRaster) and the JSON plan are made in the browser and saved only when the adult chooses. Sponsorship wording follows the ASA and CAP influencer guide (content/sources/household-creative-ai/h17-asa-disclosure.json, read again 28 Dec 2026). Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/h17/labs.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool creator-studio (dark, draft). Adult-held.",
+      "owner": "KW-tools/creator-studio",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-797",
+      "wording": "This mock deal exchanges materials for a post under the brand's brief. Put Ad where a viewer will see it before the promotion. Keep private details out of the draft, and read the terms yourself before anything is agreed.",
+      "sources": [
+        "features/creator-studio/project.ts"
+      ],
+      "surfaces": [
+        "/library/x/creator-studio"
+      ],
+      "kind": "boundary",
+      "evidence": "features/creator-studio (project.ts, ui/index.tsx). A fictional rehearsal written to the parent or carer (manifest audience adult). Nothing is posted, sent or stored; the PNG (photo-cleaner exportRaster) and the JSON plan are made in the browser and saved only when the adult chooses. Sponsorship wording follows the ASA and CAP influencer guide (content/sources/household-creative-ai/h17-asa-disclosure.json, read again 28 Dec 2026). Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/h17/labs.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool creator-studio (dark, draft). Adult-held.",
+      "owner": "KW-tools/creator-studio",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-798",
+      "wording": "Use the place where the copy appears to flag it. Point the group to the original through the channel they already know.",
+      "sources": [
+        "features/creator-studio/project.ts"
+      ],
+      "surfaces": [
+        "/library/x/creator-studio"
+      ],
+      "kind": "boundary",
+      "evidence": "features/creator-studio (project.ts, ui/index.tsx). A fictional rehearsal written to the parent or carer (manifest audience adult). Nothing is posted, sent or stored; the PNG (photo-cleaner exportRaster) and the JSON plan are made in the browser and saved only when the adult chooses. Sponsorship wording follows the ASA and CAP influencer guide (content/sources/household-creative-ai/h17-asa-disclosure.json, read again 28 Dec 2026). Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/h17/labs.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool creator-studio (dark, draft). Adult-held.",
+      "owner": "KW-tools/creator-studio",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-799",
+      "wording": "Replying would give the copied account another detail. Leave the reply unsent and use the platform's own report option.",
+      "sources": [
+        "features/creator-studio/project.ts"
+      ],
+      "surfaces": [
+        "/library/x/creator-studio"
+      ],
+      "kind": "boundary",
+      "evidence": "features/creator-studio (project.ts, ui/index.tsx). A fictional rehearsal written to the parent or carer (manifest audience adult). Nothing is posted, sent or stored; the PNG (photo-cleaner exportRaster) and the JSON plan are made in the browser and saved only when the adult chooses. Sponsorship wording follows the ASA and CAP influencer guide (content/sources/household-creative-ai/h17-asa-disclosure.json, read again 28 Dec 2026). Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/h17/labs.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool creator-studio (dark, draft). Adult-held.",
+      "owner": "KW-tools/creator-studio",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-800",
+      "wording": "Compare where the two posts in the exercise appeared, then decide together how you'll report the copy.",
+      "sources": [
+        "features/creator-studio/project.ts"
+      ],
+      "surfaces": [
+        "/library/x/creator-studio"
+      ],
+      "kind": "boundary",
+      "evidence": "features/creator-studio (project.ts, ui/index.tsx). A fictional rehearsal written to the parent or carer (manifest audience adult). Nothing is posted, sent or stored; the PNG (photo-cleaner exportRaster) and the JSON plan are made in the browser and saved only when the adult chooses. Sponsorship wording follows the ASA and CAP influencer guide (content/sources/household-creative-ai/h17-asa-disclosure.json, read again 28 Dec 2026). Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/h17/labs.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool creator-studio (dark, draft). Adult-held.",
+      "owner": "KW-tools/creator-studio",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-801",
+      "wording": "PNG copy prepared from the visible details you selected. Check the saved picture before sharing.",
+      "sources": [
+        "features/creator-studio/ui/index.tsx"
+      ],
+      "surfaces": [
+        "/library/x/creator-studio"
+      ],
+      "kind": "boundary",
+      "evidence": "features/creator-studio (project.ts, ui/index.tsx). A fictional rehearsal written to the parent or carer (manifest audience adult). Nothing is posted, sent or stored; the PNG (photo-cleaner exportRaster) and the JSON plan are made in the browser and saved only when the adult chooses. Sponsorship wording follows the ASA and CAP influencer guide (content/sources/household-creative-ai/h17-asa-disclosure.json, read again 28 Dec 2026). Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/h17/labs.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool creator-studio (dark, draft). Adult-held.",
+      "owner": "KW-tools/creator-studio",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-802",
+      "wording": "The browser could not prepare this PNG copy.",
+      "sources": [
+        "features/creator-studio/ui/index.tsx"
+      ],
+      "surfaces": [
+        "/library/x/creator-studio"
+      ],
+      "kind": "boundary",
+      "evidence": "features/creator-studio (project.ts, ui/index.tsx). A fictional rehearsal written to the parent or carer (manifest audience adult). Nothing is posted, sent or stored; the PNG (photo-cleaner exportRaster) and the JSON plan are made in the browser and saved only when the adult chooses. Sponsorship wording follows the ASA and CAP influencer guide (content/sources/household-creative-ai/h17-asa-disclosure.json, read again 28 Dec 2026). Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/h17/labs.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool creator-studio (dark, draft). Adult-held.",
+      "owner": "KW-tools/creator-studio",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-803",
+      "wording": "For a parent or carer. Rehearse sharing a finished project with a made-up example before your child posts anything real. You make each choice. Your child can sit with you while you talk it through.",
+      "sources": [
+        "features/creator-studio/ui/index.tsx"
+      ],
+      "surfaces": [
+        "/library/x/creator-studio"
+      ],
+      "kind": "boundary",
+      "evidence": "features/creator-studio (project.ts, ui/index.tsx). A fictional rehearsal written to the parent or carer (manifest audience adult). Nothing is posted, sent or stored; the PNG (photo-cleaner exportRaster) and the JSON plan are made in the browser and saved only when the adult chooses. Sponsorship wording follows the ASA and CAP influencer guide (content/sources/household-creative-ai/h17-asa-disclosure.json, read again 28 Dec 2026). Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/h17/labs.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool creator-studio (dark, draft). Adult-held.",
+      "owner": "KW-tools/creator-studio",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-804",
+      "wording": "Fictional project",
+      "sources": [
+        "features/creator-studio/ui/index.tsx"
+      ],
+      "surfaces": [
+        "/library/x/creator-studio"
+      ],
+      "kind": "boundary",
+      "evidence": "features/creator-studio (project.ts, ui/index.tsx). A fictional rehearsal written to the parent or carer (manifest audience adult). Nothing is posted, sent or stored; the PNG (photo-cleaner exportRaster) and the JSON plan are made in the browser and saved only when the adult chooses. Sponsorship wording follows the ASA and CAP influencer guide (content/sources/household-creative-ai/h17-asa-disclosure.json, read again 28 Dec 2026). Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/h17/labs.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool creator-studio (dark, draft). Adult-held.",
+      "owner": "KW-tools/creator-studio",
+      "status": "pending-ben",
+      "fixedParts": [
+        "Visible details on the card",
+        "Audience",
+        "Preview as",
+        "Comment plan",
+        "Review a sponsorship offer",
+        "Choose a response",
+        "· source checked",
+        "ASA and CAP · UK influencer advertising guidance",
+        "Respond to a copy",
+        "Audience preview",
+        "in the rehearsal.",
+        "can open the card",
+        "would be denied",
+        "Ad",
+        "Preparing PNG…",
+        "Download fictional PNG",
+        "Download rehearsal plan",
+        "Comment plan."
+      ],
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-805",
+      "wording": "A venue and a recurring time together can show where a group meets. Which detail helps someone make the craft?",
+      "sources": [
+        "features/creator-studio/ui/index.tsx"
+      ],
+      "surfaces": [
+        "/library/x/creator-studio"
+      ],
+      "kind": "boundary",
+      "evidence": "features/creator-studio (project.ts, ui/index.tsx). A fictional rehearsal written to the parent or carer (manifest audience adult). Nothing is posted, sent or stored; the PNG (photo-cleaner exportRaster) and the JSON plan are made in the browser and saved only when the adult chooses. Sponsorship wording follows the ASA and CAP influencer guide (content/sources/household-creative-ai/h17-asa-disclosure.json, read again 28 Dec 2026). Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/h17/labs.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool creator-studio (dark, draft). Adult-held.",
+      "owner": "KW-tools/creator-studio",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-806",
+      "wording": "A fictional kit maker offers your child materials in return for a post that follows its brief. The message asks them to use the draft the brand sent and name the club venue.",
+      "sources": [
+        "features/creator-studio/ui/index.tsx"
+      ],
+      "surfaces": [
+        "/library/x/creator-studio"
+      ],
+      "kind": "boundary",
+      "evidence": "features/creator-studio (project.ts, ui/index.tsx). A fictional rehearsal written to the parent or carer (manifest audience adult). Nothing is posted, sent or stored; the PNG (photo-cleaner exportRaster) and the JSON plan are made in the browser and saved only when the adult chooses. Sponsorship wording follows the ASA and CAP influencer guide (content/sources/household-creative-ai/h17-asa-disclosure.json, read again 28 Dec 2026). Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/h17/labs.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool creator-studio (dark, draft). Adult-held.",
+      "owner": "KW-tools/creator-studio",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-807",
+      "wording": "What would you do?",
+      "sources": [
+        "features/creator-studio/ui/index.tsx"
+      ],
+      "surfaces": [
+        "/library/x/creator-studio"
+      ],
+      "kind": "boundary",
+      "evidence": "features/creator-studio (project.ts, ui/index.tsx). A fictional rehearsal written to the parent or carer (manifest audience adult). Nothing is posted, sent or stored; the PNG (photo-cleaner exportRaster) and the JSON plan are made in the browser and saved only when the adult chooses. Sponsorship wording follows the ASA and CAP influencer guide (content/sources/household-creative-ai/h17-asa-disclosure.json, read again 28 Dec 2026). Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/h17/labs.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool creator-studio (dark, draft). Adult-held.",
+      "owner": "KW-tools/creator-studio",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-808",
+      "wording": "A lookalike account posts your child’s project with a new contact form. Decide how you’d point viewers back to the original.",
+      "sources": [
+        "features/creator-studio/ui/index.tsx"
+      ],
+      "surfaces": [
+        "/library/x/creator-studio"
+      ],
+      "kind": "boundary",
+      "evidence": "features/creator-studio (project.ts, ui/index.tsx). A fictional rehearsal written to the parent or carer (manifest audience adult). Nothing is posted, sent or stored; the PNG (photo-cleaner exportRaster) and the JSON plan are made in the browser and saved only when the adult chooses. Sponsorship wording follows the ASA and CAP influencer guide (content/sources/household-creative-ai/h17-asa-disclosure.json, read again 28 Dec 2026). Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/h17/labs.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool creator-studio (dark, draft). Adult-held.",
+      "owner": "KW-tools/creator-studio",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-809",
+      "wording": "The PNG is a fresh local copy with the selected visible details. The plan is a separate file. The rehearsal sends nothing and changes no sharing settings.",
+      "sources": [
+        "features/creator-studio/ui/index.tsx"
+      ],
+      "surfaces": [
+        "/library/x/creator-studio"
+      ],
+      "kind": "privacy",
+      "evidence": "features/creator-studio (project.ts, ui/index.tsx). A fictional rehearsal written to the parent or carer (manifest audience adult). Nothing is posted, sent or stored; the PNG (photo-cleaner exportRaster) and the JSON plan are made in the browser and saved only when the adult chooses. Sponsorship wording follows the ASA and CAP influencer guide (content/sources/household-creative-ai/h17-asa-disclosure.json, read again 28 Dec 2026). Tests: tests/ult/tools-g3/g3-tools.test.tsx, tests/ult/h17/labs.test.ts. Full launch, tools group 3 (28 Dec 2026): whole feature, kept draft and dark until Astra and Ben pass it.",
+      "scope": "Member tool creator-studio (dark, draft). Adult-held.",
+      "owner": "KW-tools/creator-studio",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     }

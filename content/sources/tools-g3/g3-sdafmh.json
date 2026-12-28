@@ -1,0 +1,28 @@
+{
+  "id": "g3-sdafmh",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "domestic-abuse-scotland"
+  ],
+  "url": "https://sdafmh.org.uk/",
+  "supportingSection": "Scotland's Domestic Abuse and Forced Marriage Helpline, 0800 027 1234, 24 hours a day, 7 days a week, for anyone experiencing domestic abuse or forced marriage.",
+  "consulted": "2026-12-28",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-03-28",
+  "review": null,
+  "contentHash": "08375c5850029afeca3c977c1ce3e8a230b1576f0621bf9049312ce3557a0e8b",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

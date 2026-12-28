@@ -1,3 +1,7 @@
+/**
+ * Colours below are canvas art drawn into the PNG, not page styling, so they can't read CSS tokens. They are fixed so the
+ * saved picture looks the same in every theme. Dark text (#24232a) on the white card and on each fill keeps contrast.
+ */
 export const projects = [
   { id: "paper-fox", title: "Make a paper fox", caption: "Fold, unfold and draw a tail.", colour: "#eab377", shape: "fox" },
   { id: "moon-garden", title: "Plan a moon garden", caption: "Arrange paper moons around a flower.", colour: "#cbbbe5", shape: "moon" },
@@ -40,16 +44,16 @@ export const sponsorChoices = [
   { id: "check", label: "Pause and check who sent it and what the brief asks for",
     feedback: "Find a contact for the brand through a source you already trust. Ask what is offered, what they want to publish and what information they want to use." },
   { id: "disclose", label: "Rehearse a post with an upfront Ad label",
-    feedback: "This mock deal exchanges materials for a post under the brand's brief. Put Ad where a viewer will see it before the promotion. Keep private details out of the draft and check the terms with an adult." },
+    feedback: "This mock deal exchanges materials for a post under the brand's brief. Put Ad where a viewer will see it before the promotion. Keep private details out of the draft, and read the terms yourself before anything is agreed." },
 ] as const;
 
 export const impersonationChoices = [
   { id: "platform", label: "Use the platform's own report option and tell the group through its usual channel",
     feedback: "Use the place where the copy appears to flag it. Point the group to the original through the channel they already know." },
   { id: "reply", label: "Reply to the copy with a private contact detail",
-    feedback: "Replying would give the copied account another detail. Leave the reply unsent and use a platform report or ask an adult for help." },
-  { id: "help", label: "Ask an adult to look at the original and the copy with you",
-    feedback: "Show the two posts in the exercise and compare where they appeared. You can work out how to report the copy together." },
+    feedback: "Replying would give the copied account another detail. Leave the reply unsent and use the platform's own report option." },
+  { id: "help", label: "Look at the original and the copy side by side with your child",
+    feedback: "Compare where the two posts in the exercise appeared, then decide together how you'll report the copy." },
 ] as const;
 
 type Project = (typeof projects)[number];

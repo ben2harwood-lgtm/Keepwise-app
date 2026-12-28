@@ -29,6 +29,12 @@
 }
 
 .card select {
+  width: 100%;
+  max-width: 100%;
+  min-height: 44px;
+  padding: var(--kw-space-2);
+  font: inherit;
+  box-sizing: border-box;
   border-radius: var(--kw-radius-md);
 }
 
@@ -40,4 +46,15 @@
 
 .exitCard {
   padding: var(--kw-space-4);
+}
+
+.button {
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.4;
+}
+
+.notes h3 {
+  margin: var(--kw-space-3) 0 var(--kw-space-2);
+  font-size: var(--kw-text-body);
 }
