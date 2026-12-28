@@ -1,5 +1,6 @@
 import { isFreeSiteOnly, isSalesPath, SUBSCRIPTION_BILLING_READY } from "./account-release.mjs";
 import { OCR_ASSETS } from "./launch";
+import { codeWordWaits, correctionsHeld } from "./opening-holds";
 import { isPreviewSite } from "./preview";
 
 /**
@@ -15,7 +16,7 @@ export function holdingOn(host: string | null | undefined, value: string | undef
 }
 /** Opened for everyone, whatever address is asked for. */
 export function siteOpened(value: string | undefined = process.env.KEEPWISE_HOLDING): boolean {
-  return isPreviewSite() || (value?.trim().toLowerCase() === "off" && !salesTooEarly());
+  return isPreviewSite() || (value?.trim().toLowerCase() === "off" && !salesTooEarly() && !correctionsWait());
 }
 /**
  * The sales release (r1) can't open keepwise.uk while live buying is still shut in code: every page would offer a
@@ -23,6 +24,10 @@ export function siteOpened(value: string | undefined = process.env.KEEPWISE_HOLD
  */
 function salesTooEarly(): boolean {
   return process.env.KEEPWISE_RELEASE?.trim().toLowerCase() === "r1" && !SUBSCRIPTION_BILLING_READY && configuredHost() === LIVE_HOST;
+}
+/** keepwise.uk can't open while a page would still show words whose correction is switched off (lib/opening-holds.ts). */
+function correctionsWait(): boolean {
+  return configuredHost() === LIVE_HOST && correctionsHeld().length > 0;
 }
 /** A request that arrives without its host is judged by the address this Worker is set up for, so it stays closed too. */
 export function configuredHost(): string {
@@ -64,6 +69,7 @@ export function openWhileHolding(pathname: string): boolean {
   if (/^\/api(\/|$)/.test(path)) return true; // Not pages. Each route checks its own caller.
   if (/^\/[^/]+\.(ico|png|svg|txt|xml|webmanifest)$/.test(path) || OCR_ASSETS.includes(path)) return true;
   if (/^\/(fonts|images)\//.test(path)) return true;
+  if (codeWordWaits(path)) return false;
   return OPEN.some(open => path === open || path.startsWith(`${open}/`));
 }
 
