@@ -392,7 +392,8 @@ export function FirstPhoneQuestions({ tabNote, unreadFile, cleared }: {
     if (mine !== loading.current) return;
     if (loaded === "unread") return setProblem(unreadFile || UNREAD_FILE_MESSAGE);
     if (loaded === "not-answers") return setProblem(BAD_FILE_MESSAGE);
-    setTabAnswers(loaded);
+    // Something saved here can't be read. The file's answers still open in this tab, and the plan page says so.
+    try { setTabAnswers(loaded); } catch { /* Held in this tab all the same. */ }
     // The questions show the same answers, in case the plan can't open yet.
     filled.current = true;
     dispatch({ type: "restore", choices: loaded });

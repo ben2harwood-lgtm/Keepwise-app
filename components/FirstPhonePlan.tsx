@@ -322,6 +322,8 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote
   const clearing = useRef(false);
   // The newest file chosen. An older one, or one still being read when the answers are cleared, is dropped.
   const loading = useRef(0);
+  // The last press of the Keep box or button. A file opens after it, or the answers being kept would push it off the page.
+  const keeping = useRef<Promise<void>>(Promise.resolve());
 
   // The plan is made here, on the device, from the saved answers. With none saved, go to the questions.
   const look = useCallback(() => {
@@ -377,6 +379,7 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote
     if (!file) return;
     const mine = ++loading.current;
     const loaded = await answersInFile(file);
+    await keeping.current;
     if (mine !== loading.current) return;
     if (loaded === "unread" || loaded === "not-answers") {
       setMessage(loaded === "unread" ? unreadFile || UNREAD_FILE_MESSAGE : BAD_FILE_MESSAGE);
@@ -398,8 +401,9 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote
 
   async function keepAnswers(keep: boolean) {
     if (!plan) return;
-    // What the parent knew when they pressed, not after waiting for the lock.
-    const from = told.current ?? seen.current;
+    // What the parent knew when they pressed, not after waiting for the lock. Being told of another tab's answers is
+    // enough to replace them with these, but never to remove them unseen.
+    const from = keep ? told.current ?? seen.current : seen.current;
     try {
       const done = await inTurn((alone) => keepAnswersFrom(plan.choices, keep, from, alone));
       if (done !== "done") {
@@ -490,7 +494,7 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote
         onLoad={() => fileInput.current?.click()}
         onClear={() => { void clear(); }}
         kept={kept}
-        onKeep={KEEP_ANSWERS ? (keep) => { void keepAnswers(keep); } : undefined}
+        onKeep={KEEP_ANSWERS ? (keep) => { keeping.current = keepAnswers(keep); } : undefined}
         keepNote={keepNote}
         storedNote={stored && storedNote}
         clearLabel={clearLabel}

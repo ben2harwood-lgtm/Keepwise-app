@@ -571,6 +571,8 @@ export function FirstPhoneWalkthrough({ facts }: { facts: FactSet<Step> }) {
         const { plans: saved, known: seen } = await changeProgress(allKeys(facts), phone, batch, known.current, () => {
           // The ticks of kept answers that were cleared aren't written either, whoever has kept others since.
           if (clearedSince(keptHere.current)) throw new ProgressCleared();
+          // This page saw no ticks and its answers aren't kept, so ticks here now are for a plan it never showed.
+          if (known.current === false && keptHere.current === null && window.localStorage.getItem(PROGRESS_KEY) !== null) throw new ProgressCleared();
           for (const child of children) if (!answersAreFor(child, choices)) next.current ??= "look";
         });
         for (const child of children) naming.current.delete(child);

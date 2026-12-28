@@ -31,6 +31,8 @@ const app = `
   import { FirstPhonePlan } from "./components/FirstPhonePlan";
   import { FirstPhoneQuestions } from "./components/FirstPhoneQuestions";
   import { publicFacts } from "./lib/first-phone/plan";
+  import { FirstPhoneWalkthrough } from "./components/FirstPhoneWalkthrough";
+  import { apps, pairings, steps } from "./lib/first-phone/facts";
   import { MemberHousehold } from "./components/MemberHousehold";
   import { HouseholdApp } from "./components/household/HouseholdApp";
   import { useMember } from "./lib/member/browser";
@@ -66,9 +68,10 @@ const app = `
   // Moves as the site does, within the page, so that this tab keeps its own answers.
   const root = createRoot(document.getElementById("root"));
   window.go = (to) => { history.pushState(null, "", to); root.render(h("div", { key: to }, draw(to))); };
-  const draw = (path) => ({ "/plan": () => h(FirstPhonePlan, { facts: publicFacts, isMember: false, sales: false, clearChanged: "Changed elsewhere", removeProblem: "May still be here", untickChanged: "Untick again", unreadable: "Saved but closed" }),
+  const draw = (path) => ({ "/plan": () => h(FirstPhonePlan, { facts: publicFacts, isMember: false, sales: false, clearChanged: "Changed elsewhere", removeProblem: "May still be here", untickChanged: "Untick again", keepChanged: "Only in this tab", storedNote: new URLSearchParams(location.search).has("note") && "Others are saved", unreadable: "Saved but closed" }),
     "/start": () => h(FirstPhoneQuestions, { cleared: "Cleared elsewhere" }),
     "/lesson": () => h(Lesson),
+    "/steps": () => h(FirstPhoneWalkthrough, { facts: { pairings, steps, apps } }),
     "/forms": () => h(Forms),
     "/mission": () => h(Mission),
     "/tool": () => h(MemberTool, { schema: getMemberSchema(), tool: getTools().find((tool) => tool.fields?.some((field) => !field.choices)) }),
@@ -234,6 +237,55 @@ describe.skipIf(!existsSync(chrome))("one browser's saved choices in two tabs", 
       await expect.poll(() => stored(one)).toBeNull();
       expect(await plan(one).count()).toBe(1);
     }
+  });
+
+  it("replaces answers it was told of, but never removes them unseen (fresh review)", async () => {
+    const setup = await open("/blank");
+    await put(setup, serialiseKeptChoices(A));
+    const one = await open("/plan?note");
+    await plan(one).waitFor();
+    const file = { ...B, ageBand: "13-14" };
+    await one.locator('input[type="file"]').setInputFiles({ name: "answers.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(file)) });
+    await one.getByText("Answers loaded from your file.").waitFor();
+    await put(setup, serialiseKeptChoices(B));
+    await one.waitForTimeout(150);
+    for (const _ of [1, 2, 3]) {
+      await one.getByRole("checkbox").click();
+      await one.getByText("Only in this tab").waitFor();
+      await one.waitForTimeout(100);
+      expect(await stored(one)).toBe(serialiseKeptChoices(B));
+    }
+    await press(one, "Save these answers instead");
+    await expect.poll(async () => JSON.parse((await stored(one))!).choices.ageBand).toBe("13-14");
+  });
+
+  it("opens a file's plan even when something saved can't be read (fresh review)", async () => {
+    const page = await open("/blank");
+    await put(page, "{damaged");
+    await page.goto(site + "/start");
+    await page.locator('input[type="file"]').setInputFiles({ name: "answers.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(A)) });
+    await plan(page).waitFor();
+    expect(await stored(page)).toBe("{damaged");
+  });
+
+  it("never puts a first tick, saved late, into ticks another tab restored (Q16 J01-4, fresh review)", async () => {
+    const [other, one] = [await open("/blank"), await open("/start")];
+    await one.locator('input[type="file"]').setInputFiles({ name: "answers.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(A)) });
+    await plan(one).waitFor();
+    await one.evaluate((key) => {
+      const real = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (name, value) { if (name === key) throw new Error("full"); return real.call(this, name, value); };
+      Object.assign(window, { mend: () => { Storage.prototype.setItem = real; } });
+      (window as unknown as { go: (to: string) => void }).go("/steps");
+    }, PROGRESS_KEY);
+    await one.locator('input[type="checkbox"]').first().click();
+    await one.locator("[data-unsaved]").waitFor();
+    const restored = JSON.stringify({ version: 3, child: 1, completed: { "1:iphone": { version: 2, activeStage: "agreement", completed: { "agreement:come-to-me": "2026-12-01" } } }, made: "8".repeat(16) });
+    await put(other, restored, PROGRESS_KEY);
+    await one.evaluate(() => (window as unknown as { mend: () => void }).mend());
+    await one.locator("[data-unsaved] button").first().click();
+    await one.locator("[data-unsaved]").waitFor({ state: "detached" });
+    expect(await stored(other, PROGRESS_KEY)).toBe(restored);
   });
 
   /** Holds the first-phone lock in this tab until the returned function is called. */
