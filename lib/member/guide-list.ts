@@ -15,15 +15,15 @@ const CHATBOTS = keys(AI_TOOLS).filter((id) => id !== "voice-assistant");
 type Listing = { name: string; group: typeof GUIDE_GROUPS[number]; words?: string };
 
 export const GUIDE_LIST: Record<string, Listing> = {
-  "apple-screen-time": { name: "iPhone and iPad", group: DEVICE, words: "apple screen time ios phones tablet parental controls time limits bedtime downtime block apps websites porn adult content family sharing" },
+  "apple-screen-time": { name: "iPhone and iPad", group: DEVICE, words: "apple screen time ios phones tablet parental controls time limits bedtime downtime block apps websites porn adult content family sharing se x xr xs" },
   "google-family-link": { name: "Android phone and tablet", group: DEVICE, words: "google family link screen time samsung pixel galaxy phones chromebook parental controls time limits bedtime downtime block apps websites porn adult content" },
   "broadband-router": { name: "Home Wi-Fi and router", group: DEVICE, words: "wifi broadband internet filter block websites porn adult content bt sky virgin talktalk" },
   "windows-family-safety": { name: "Windows computer", group: DEVICE, words: "microsoft family safety pc computer laptop parental controls" },
   "mac-screen-time": { name: "Mac", group: DEVICE, words: "macbook macos imac apple computer laptop screen time" },
   "smart-speakers": { name: "Smart speakers", group: DEVICE, words: "alexa amazon echo dot google home nest mini assistant voice" },
-  smartwatches: { name: "Smartwatches", group: DEVICE, words: "apple watch smart watch kids" },
+  smartwatches: { name: "Smartwatches", group: DEVICE, words: "apple watch smart watch kids se" },
   chromebook: { name: "Chromebook", group: DEVICE, words: "google laptop computer" },
-  "amazon-kids": { name: "Amazon Fire tablet", group: DEVICE, words: "amazon kids kindle parental controls" },
+  "amazon-kids": { name: "Amazon Fire tablet", group: DEVICE, words: "amazon kids kids+ kindle parental controls hd" },
   "apple-ask-to-buy": { name: "Apple Ask to Buy", group: DEVICE, words: "iphone ipad app store purchases spending money approve" },
   "google-play": { name: "Google Play", group: DEVICE, words: "android app store purchases spending money approve" },
 
@@ -41,7 +41,7 @@ export const GUIDE_LIST: Record<string, Listing> = {
 
   playstation: { name: "PlayStation", group: GAMES, words: "ps4 ps5 sony" },
   xbox: { name: "Xbox", group: GAMES, words: "x box one series x s 360 microsoft" },
-  "nintendo-switch": { name: "Nintendo Switch", group: GAMES },
+  "nintendo-switch": { name: "Nintendo Switch", group: GAMES, words: "lite oled" },
   roblox: { name: "Roblox", group: GAMES, words: "robux" },
   minecraft: { name: "Minecraft", group: GAMES },
   fortnite: { name: "Fortnite", group: GAMES, words: "fortnight epic games vbucks v-bucks" },
@@ -93,7 +93,7 @@ export const guideHref = (slug: string) => MAKER_HELP[slug] ? MAKER_HELP[slug].h
 export const guideName = (slug: string) => (MAKER_HELP[slug] ?? GUIDE_LIST[slug]).name;
 
 /** Lower case, with accents and punctuation dropped, so "Wi-Fi", "wifi" and "wi fi" all match. */
-const plain = (text: string) => text.toLowerCase().normalize("NFKD").replace(/[^a-z0-9+ ]/g, "");
+const plain = (text: string) => text.toLowerCase().normalize("NFKD").replace(/[^a-z0-9+ ]/g, "").replace(/ +/g, " ").trim();
 const squeezed = (text: string) => plain(text).replace(/ /g, "");
 
 /** A letter missing, added, changed or swapped, so "watsapp" and "instgram" still find the app. */
@@ -111,16 +111,26 @@ const CONSOLE_GUIDES = ["playstation", "xbox", "nintendo-switch"];
 const CONTROLS = /\bparent(al)? controls?\b/;
 const MAKER = /^(apple|google|amazon|microsoft)$/;
 
+/** Said by someone who wants help, not the name of anything. */
+const PLEA = /\b(i |we )?(need |want )?help( me| us)?( with| on)?\b/;
+const SAFETY = /^(safe|safer|safety|internet|stay|staying|keep|keeping)$/;
+
 /** Words people add around a name: "tiktok app", "iphone 15 pro", "how to set up roblox". Dropped only if nothing matches. */
-const EXTRA = /^(\d+|a|an|the|my|our|for|on|in|to|how|set|up|setup|app|apps|game|games|guide|settings|pro|max|mini|plus|air|new|old|child|childs|son|sons|daughter|daughters|kid|kids|children|childrens|online|what|are|is|and)$/;
+const EXTRA = /^(\d+|a|an|the|my|our|for|on|in|to|how|set|up|setup|app|apps|game|games|guide|settings|pro|max|mini|plus|air|new|old|child|childs|son|sons|daughter|daughters|kid|kids|children|childrens|online|what|are|is|and|ultra|[as]\d+|\d+e)$/;
 
 export function findGuides(slugs: readonly string[], query: string): string[] {
   // "Roblox parental controls" means the Roblox guide. Without a name ("my kids parental controls"), or with only a
   // maker's ("Apple parental controls"), it means the phone, tablet and computer settings.
-  const words = plain(query).replace(/\bvideo (?=games?\b)/, "").split(" ").filter(Boolean);
+  const words = plain(query).replace(PLEA, " ").replace(/\bvideo (?=games?\b)/, "").replace(/\bone ?plus\b/, "android phone").split(" ").filter(Boolean);
   const named = words.join(" ").replace(CONTROLS, " ").split(" ").filter(Boolean);
-  if (askWhich(query)) return slugs.filter((slug) => slug === "windows-family-safety");
+  const none = noGuide(query);
+  if (none) return slugs.filter((slug) => slug === none.general);
+  const which = askWhich(query);
+  if (which) return which === ASK_WHICH["pc-games"] ? slugs.filter((slug) => slug === "windows-family-safety") : [];
+  const game = namedGame(query);
+  if (game) return withSetUp(search(slugs, game));
   const names = named.filter((word) => !EXTRA.test(word));
+  if (names.some((word) => /^safe/.test(word)) && names.every((word) => SAFETY.test(word))) return []; // "Online safety" isn't Microsoft Family Safety.
   if (names.join() === "x") return []; // The app that was Twitter, which we have no guide for. Not Xbox.
   if (named.length === words.length) return withSetUp(search(slugs, words.join(" ")));
   if (names.every((word) => MAKER.test(word))) return search(slugs, [...names, "parental controls"].join(" "));
@@ -132,15 +142,60 @@ const withSetUp = (found: string[]) => found.length && CONSOLE_GUIDES.includes(f
   ? [SET_UP, ...found.filter((slug) => slug !== SET_UP)] : found;
 
 /** "PC games" could be any of several services, so the answer asks which one, as the child's own list does. */
-const PC_GAMES = /\b(pc|computer|laptop) (games?|gaming)\b|\b(games?|gaming) (on )?(a |the |my )?(pc|computer|laptop)\b/;
-export const askWhich = (query: string) => PC_GAMES.test(plain(query)) ? ASK_WHICH["pc-games"] : undefined;
+const PC_GAMES = /\b(pc|computer|laptop) (games?|gaming)\b|\b(games?|gaming) (on |for )?(a |the |my )?(pc|computer|laptop)\b/;
+/**
+ * "Roblox games on PC" names the game, so it means that game's guide and not the question. Only games, and the two
+ * places people talk about them, count: "block pc games" mustn't open whatever guide mentions blocking.
+ */
+const PLAYED = [...Object.keys(GUIDE_LIST).filter((slug) => GUIDE_LIST[slug].group === GAMES), "discord", "twitch"];
+const NOT_A_GAME = /^(accounts?|settings?|consoles?|controls?|parental|connect|store|overview|games?|gaming|play|playing|switch|battle|royale|stars?|league|series|beach|guys|fall|video)$/;
+function namedGame(query: string): string | undefined {
+  if (!PC_GAMES.test(plain(query))) return undefined;
+  const game = plain(query).split(" ").filter((word) => (word.length > 3 || word === "ea") && !NOT_A_GAME.test(word) && !EXTRA.test(word) &&
+    match(PLAYED, word).some((slug) => slug !== "kindle-e-reader")).join(" ");
+  return game && match(PLAYED, game).length ? game : undefined;
+}
+
+/** A voice assistant can be on a speaker, a phone or a tablet, so that is asked too. */
+const VOICE = /\b(voice|google) assistants?\b/;
+export const askWhich = (query: string) => noGuide(query) ? undefined : VOICE.test(plain(query)) ? ASK_WHICH["voice-assistant"]
+  : PC_GAMES.test(plain(query)) && !namedGame(query) ? ASK_WHICH["pc-games"] : undefined;
+
+/**
+ * Products with no guide whose names sit close to one that has. Their own name says so, or a parent could take another
+ * product's guide for theirs. `general`: a guide that helps in part, shown apart as general advice.
+ */
+const NO_GUIDE: { is: RegExp; name: string; general?: string }[] = [
+  { is: /\bgoogle ?pay\b|\bg ?pay\b/, name: "Google Pay" },
+  { is: /\bgoogle ?voice\b/, name: "Google Voice" },
+  { is: /\bsky ?kids\b/, name: "Sky Kids" },
+  { is: /\bapple ?tv ?(app\b|plus\b|\+)/, name: "the Apple TV app" },
+  { is: /\bpc ?game ?pass\b|\bgame ?pass (on |for )?(a |the |my )?(pc|computer|laptop)\b/, name: "PC Game Pass", general: "windows-family-safety" },
+  { is: /\bgrok\b/, name: "Grok", general: "ai-chatbots" },
+  { is: /\bperplexi?ty\b/, name: "Perplexity", general: "ai-chatbots" },
+  { is: /\bspotify ?kids\b/, name: "Spotify Kids" },
+  { is: /\bsamsung ?kids\b/, name: "Samsung Kids", general: "google-family-link" },
+  { is: /\bkhan ?(academy ?)?kids\b/, name: "Khan Academy Kids" },
+  { is: /\bmeet ?me\b/, name: "MeetMe" },
+  { is: /\bgoogle ?play ?games\b/, name: "Google Play Games" },
+  { is: /\bconnect ?(4|four)\b/, name: "Connect 4" },
+];
+export function noGuide(query: string) {
+  const asked = plain(query).split(" ").map((word) => nearly(word, "perplexity") ? "perplexity" : word).join(" ");
+  return NO_GUIDE.find(({ is }) => is.test(asked));
+}
 
 function search(slugs: readonly string[], query: string): string[] {
   const found = match(slugs, query);
   if (found.length) return found;
   const words = plain(query).split(" ").filter(Boolean);
   const kept = words.filter((word) => !EXTRA.test(word));
-  return kept.length && kept.length < words.length ? match(slugs, kept.join(" ")) : found;
+  if (!kept.length) return found;
+  const again = kept.length < words.length ? match(slugs, kept.join(" ")) : found;
+  const named = kept.filter((word) => !/^(pc|computer|laptop)$/.test(word)); // "roblox on pc", but never "my laptop"
+  if (again.length || named.length === kept.length) return again;
+  // Only an app named that way: "laptop time limits" mustn't open a phone's guide because it mentions time limits.
+  return match(slugs, named.join(" ")).filter((slug) => slug === "epic-account" || PLAYED.includes(slug) || named.some((word) => inside(guideName(slug), word)));
 }
 
 /** Found from the start of a word, so "wifi" is in "Home Wi-Fi" but "ring" is not in "sharing". */
@@ -154,7 +209,8 @@ function match(guides: readonly string[], query: string): string[] {
   if (!wanted) return [];
   const parts = plain(query).split(" ").filter(Boolean);
   const rank = (slug: string) => {
-    const { name, words = "" } = MAKER_HELP[slug] ?? GUIDE_LIST[slug];
+    // A maker's help is found by the product, never by the words that explain it ("help", "search", "child").
+    const { name, words = "" } = MAKER_HELP[slug] ? { name: slug.replace(/-/g, " "), words: MAKER_HELP[slug].words } : GUIDE_LIST[slug];
     const own = squeezed(name);
     if (own.startsWith(wanted) || squeezed(slug) === wanted) return 0;
     if (wanted.length > 2 && inside(name, wanted)) return 1;
@@ -214,6 +270,8 @@ export function guidesFor(person: Pick<Person, "apps" | "devices" | "ai">) {
   }
   if (person.ai.includes("voice-assistant")) unsure.push({ device: AI_TOOLS["voice-assistant"], ...ASK_WHICH["voice-assistant"]! });
   for (const id of person.ai) if (AI_GUIDES[id]) add(AI_GUIDES[id], GUIDE_LIST[AI_GUIDES[id]].name);
+  // The general guide doesn't cover these two by name, so the card says there's no guide for them as well.
+  for (const id of person.ai) if (id === "grok" || id === "perplexity") missing.push(AI_TOOLS[id]);
   if (person.ai.some((id) => id !== "voice-assistant")) add("ai-chatbots", GUIDE_LIST["ai-chatbots"].name);
   // The set-up steps for all three consoles are in one guide, so it comes before each console's own.
   if (CONSOLES.some((id) => id !== "pc-games" && person.devices.includes(id))) add(SET_UP, GUIDE_LIST[SET_UP].name);

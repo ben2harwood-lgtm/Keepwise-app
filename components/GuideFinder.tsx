@@ -8,7 +8,7 @@ import Link from "next/link";
 import { sliceReaders } from "../features/_shell/generated-state";
 import { useMember } from "../lib/member/browser";
 import type { MemberSchema } from "../lib/member/types";
-import { askWhich, findGuides, GUIDE_GROUPS, GUIDE_LIST, guideHref, guideName, guidesFor, list } from "../lib/member/guide-list";
+import { askWhich, findGuides, GUIDE_GROUPS, GUIDE_LIST, guideHref, guideName, guidesFor, list, noGuide } from "../lib/member/guide-list";
 import { AGE_BAND_LABELS } from "../lib/household/catalogue";
 import { personLabel, type HouseholdMap, type PersonId } from "../lib/household/state";
 import { servedPath } from "../lib/release";
@@ -27,13 +27,21 @@ export function GuideFinder({ slugs, baseSchema }: { slugs: readonly string[]; b
   const loaded = member.ready && here.loaded;
   const [seen, setSeen] = useState(false);
   useEffect(() => { if (loaded) setSeen(true); }, [loaded]);
-  return <GuideFinderView slugs={slugs} ready={seen || loaded} looking={whoIsLooking(display)}
+  // A read that fails, or takes too long to answer, counts as someone new: the box empties and can be used again.
+  const looking = !here.loaded ? undefined : here.unknown ? "error" : whoIsLooking(display);
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    if (looking !== undefined) { setSlow(false); return; }
+    const timer = setTimeout(() => setSlow(true), 3000);
+    return () => clearTimeout(timer);
+  }, [looking]);
+  return <GuideFinderView slugs={slugs} ready={seen || loaded} looking={looking ?? (slow ? "error" : undefined)}
     household={display.view === "map" ? { map: display.map, viewer: display.viewer } : display.view === "empty" ? null : undefined} />;
 }
 
-/** Who this browser is showing the page to, or undefined while it is still being read, when nobody has changed. */
+/** Who this browser is showing the page to, or undefined while that is still being read. A failed read counts as someone new. */
 export function whoIsLooking(display: ReturnType<typeof householdDisplay>): string | undefined {
-  if (display.view === "checking" || display.view === "starting" || display.view === "error") return undefined;
+  if (display.view === "checking") return undefined;
   return display.view === "map" ? `map:${display.viewer ?? ""}` : display.view;
 }
 
@@ -43,19 +51,33 @@ export function GuideFinderView({ slugs, household, looking, ready = true }: {
   household: { map: HouseholdMap; viewer: PersonId | null } | null | undefined;
 }) {
   const [query, setQuery] = useState("");
-  // What one adult typed must not be there for the next: a change of who is looking at this browser empties the box.
+  // What one adult typed must not be there for the next: a change of who is looking at this browser empties the box,
+  // and nothing typed shows while that is being checked.
   const [last, setLast] = useState(looking);
-  if (looking !== undefined && looking !== last) {
-    if (last !== undefined) setQuery("");
+  const [waited, setWaited] = useState(false);
+  if (looking === undefined) {
+    if (!waited) setWaited(true);
+  } else if (waited || looking !== last) {
+    if (last !== undefined && (looking !== last || looking === "error")) setQuery("");
     setLast(looking);
+    setWaited(false);
   }
+  // Nobody is confirmed after a failed read, so nothing typed is kept once they leave the tab.
+  useEffect(() => {
+    if (looking !== "error") return;
+    const left = () => { if (document.visibilityState === "hidden") setQuery(""); };
+    document.addEventListener("visibilitychange", left);
+    return () => document.removeEventListener("visibilitychange", left);
+  }, [looking]);
   const box = useRef<HTMLDivElement>(null);
-  const asked = query.trim();
+  const checking = looking === undefined && last !== undefined;
+  const asked = checking ? "" : query.trim();
+  const none = noGuide(asked);
   const found = findGuides(slugs, asked);
   const which = askWhich(asked);
   const count = found.length + (which?.options.length ?? 0);
   const byName = [...slugs].sort((a, b) => GUIDE_LIST[a].name.localeCompare(GUIDE_LIST[b].name, "en-GB"));
-  const asking = asked !== "";
+  const asking = query.trim() !== "";
   // The first letter brings the box to the top, so on a phone the answers are above the keyboard.
   useEffect(() => { if (asking) box.current?.scrollIntoView({ block: "start" }); }, [asking]);
   // Hidden, not missing, until the household map is read: otherwise the list jumps down when the child's apps arrive.
@@ -64,10 +86,11 @@ export function GuideFinderView({ slugs, household, looking, ready = true }: {
     <div role="search" ref={box} tabIndex={-1} className={styles.find}>
       <label htmlFor="guide-query">Find an app or device</label>
       <input id="guide-query" type="search" autoComplete="off" autoCapitalize="none" spellCheck={false} enterKeyHint="search"
-        value={query} onChange={(event) => setQuery(event.target.value)} />
+        value={checking ? "" : query} readOnly={checking} onChange={(event) => setQuery(event.target.value)} />
     </div>
-    <p role="status" className="visually-hidden">{asked ? count === 1 ? "1 result found" : `${count} results found` : ""}</p>
-    {asked ? <div className={styles.answers}>{count > 0
+    {checking && asking && <p aria-hidden="true">Checking who’s here…</p>}
+    <p role="status" className="visually-hidden">{checking && asking ? "Checking who’s here…" : none ? `No guide yet for ${none.name}.` : asked ? count === 1 ? "1 result found" : `${count} results found` : ""}</p>
+    {asked ? <div className={styles.answers}>{count > 0 && !none
       ? <>
         {which && <div className={styles.which}>
           <p><b>{which.question}</b></p>
@@ -76,8 +99,10 @@ export function GuideFinderView({ slugs, household, looking, ready = true }: {
         <Names items={found.map((slug) => ({ slug, label: guideName(slug) }))} />
       </>
       : <div className={styles.none}>
-        <p><b>No guides matched your search.</b> Try just the app or device name, or browse all guides.</p>
+        {none ? <p><b>No guide yet for {none.name}.</b></p>
+          : <p><b>No guides matched your search.</b> Try just the app or device name, or browse all guides.</p>}
         <Urgent />
+        {none?.general && <p>General advice: <Entry slug={none.general} label={guideName(none.general)} /></p>}
         <button type="button" className="button button-secondary" onClick={() => { setQuery(""); box.current?.focus(); }}>Browse all guides</button>
         <h2 className={styles.group}>What to check</h2>
         <NotCovered />
