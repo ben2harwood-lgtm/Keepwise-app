@@ -7,9 +7,11 @@ import { recordNotice, recordSubscription, UnknownToApple } from "./record";
 import { NotSigned } from "./signed";
 import { missedNotices, readNotice, type AppleStore, type AppleWorld } from "./store";
 
-const MINUTE = 60_000, HOUR = 60 * MINUTE, DAY = 24 * HOUR;
+const SECOND = 1000, HOUR = 3600 * SECOND, DAY = 24 * HOUR;
 /** Apple keeps its list this long. A test one is kept 30 days. */
 const KEPT: Record<AppleWorld, number> = { Production: 179 * DAY, Sandbox: 29 * DAY };
+/** One that still can't be recorded after this long is reported each time and no longer waited for. */
+const GIVE_UP = 7 * DAY;
 const SUPPORT = "hello@keepwise.uk";
 
 /** Each is a kind in kwa_alerts. For support only, never shown to a member. */
@@ -45,13 +47,15 @@ export async function catchUp(db: SupabaseClient, store: AppleStore, sender: Ema
   while (allRead && start < now.getTime()) {
     if (!messageRoom()) { allRead = false; break; }
     const end = Math.min(start + span, now.getTime());
-    const found = await missedNotices(store, start, end, page, fetcher);
-    const messages = await Promise.all(found.signed.map(async signed => ({ signed, id: await readNotice(store, signed).then(n => n.id, () => null) })));
+    // Trouble with Apple's list never stops the daily check below.
+    const found: { signed: string[]; next: string | null } | null = await missedNotices(store, start, end, page, fetcher).catch(() => null);
+    if (!found) { result.failed += 1; allRead = false; break; }
+    const messages = await Promise.all(found.signed.map(async signed => ({ signed, ...await readNotice(store, signed).then(n => ({ id: n.id, at: n.signed_at }), () => ({ id: null, at: null })) })));
     const ids = messages.flatMap(m => m.id ? [m.id] : []);
     const fresh = new Set(ids.length ? await call("kwa_unseen", { notes: ids }) as string[] : []);
     // A stretch about to be read again counts its unreadable ones then.
-    const shorter = found.next !== null && span > MINUTE;
-    for (const { signed, id } of messages) {
+    const shorter = found.next !== null && span > SECOND;
+    for (const { signed, id, at } of messages) {
       if (!id) { if (!shorter) result.failed += 1; continue; }
       if (!fresh.has(id) || tried.has(id)) continue;
       if (!messageRoom()) { allRead = false; break; }
@@ -59,11 +63,12 @@ export async function catchUp(db: SupabaseClient, store: AppleStore, sender: Ema
       await recordNotice(db, store, signed, fetcher).then(() => { result.read += 1; }, error => {
         // One that will never be readable, or about a purchase Apple itself doesn't know, is reported now and not waited for.
         // Anything else is tried again next time, and the place stays before it.
-        result.failed += 1; if (!(error instanceof NotSigned || error instanceof UnknownToApple)) certain = false;
+        result.failed += 1; const old = at !== null && Date.parse(at) < now.getTime() - GIVE_UP;
+        if (!(old || error instanceof NotSigned || error instanceof UnknownToApple)) certain = false;
       });
     }
     if (!allRead) break;
-    if (shorter) { span = Math.max(MINUTE, Math.min(span / 2, DAY)); continue; }
+    if (shorter) { span = Math.max(SECOND, Math.min(Math.floor(span / 10), DAY)); continue; }
     page = found.next;
     if (page) continue;
     start = end; span *= 2;

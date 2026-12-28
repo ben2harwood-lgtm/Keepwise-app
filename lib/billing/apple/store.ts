@@ -106,7 +106,7 @@ export async function currentSubscription(store: AppleStore, original: string, w
     signed_at: renewalSigned > payment.signed_at ? renewalSigned : payment.signed_at };
 }
 
-export interface Notice { id: string; kind: string; subtype: string | null; world: AppleWorld; signedPayment: string | null }
+export interface Notice { id: string; kind: string; subtype: string | null; world: AppleWorld; signedPayment: string | null; signed_at: string | null }
 /** One of Apple's messages to our server, signed by Apple and about our app. */
 export async function readNotice(store: AppleStore, signed: unknown): Promise<Notice> {
   const p = await readSigned(signed, { root: store.root ?? APPLE_ROOT });
@@ -117,7 +117,7 @@ export async function readNotice(store: AppleStore, signed: unknown): Promise<No
   if (where === "Production" && store.world === "Production" && about.appAppleId !== store.appId) throw new NotSigned("not ours");
   return { id: text(p.notificationUUID, UUID).toLowerCase(), kind: text(p.notificationType, /^[A-Z_]{1,60}$/),
     subtype: p.subtype === undefined || p.subtype === null || p.subtype === "" ? null : text(p.subtype, /^[A-Z_]{1,60}$/), world: where,
-    signedPayment: p.data && typeof about.signedTransactionInfo === "string" ? about.signedTransactionInfo : null };
+    signedPayment: p.data && typeof about.signedTransactionInfo === "string" ? about.signedTransactionInfo : null, signed_at: optional(p.signedDate) };
 }
 
 /** The messages Apple could not deliver to us since then, a page of twenty at a time. */
