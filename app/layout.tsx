@@ -54,13 +54,19 @@ export default function RootLayout({
             type-scale on <html>, which the app-only rules use (lib/postcss/app-text-size.cjs). It is read
             again when the page comes back, since the text size is changed in Settings, outside the app.
             Android has no -apple-system-body: its WebView already scales text by the phone's font scale, so
-            nothing is set there. The web never runs this. */}
+            --kw-type-scale stays unset there. Only that zoom is measured (pass 2): 100px text with line height 1
+            stands 100px times the zoom, which goes in --kw-text-zoom, so the few things that keep a set size in
+            the app (the tab labels' cap, the home page's picture) can divide it back out. A failed measurement
+            leaves it unset and never stops the rest of this script. The web never runs this. */}
         {/* Older Android WebViews inject the native guard only after load. Apply the buy CSS before first paint. */}
         <script dangerouslySetInnerHTML={{ __html:
           `if(navigator.userAgent.includes(${JSON.stringify(STORE_APP_MARKER)})){const root=document.documentElement;root.classList.add("kw-store-app");if(root.setAttribute)root.setAttribute("data-app","1");
 if(typeof CSS!=="undefined"&&CSS.supports&&CSS.supports("font","-apple-system-body")){const size=function(){const probe=document.createElement("span");probe.style.font="-apple-system-body";probe.style.position="absolute";probe.style.visibility="hidden";root.appendChild(probe);
 const scale=parseFloat(getComputedStyle(probe).fontSize)/17;probe.remove();if(scale>0)root.style.setProperty("--kw-type-scale",String(Math.round(scale*1000)/1000))};
-size();addEventListener("pageshow",size);document.addEventListener("visibilitychange",size)}}`
+size();addEventListener("pageshow",size);document.addEventListener("visibilitychange",size)}
+else try{const zoom=function(){try{const probe=document.createElement("div");probe.style.cssText="position:absolute;visibility:hidden;font:100px/1 monospace";probe.textContent="0";root.appendChild(probe);
+const z=probe.getBoundingClientRect().height/100;probe.remove();if(z>0)root.style.setProperty("--kw-text-zoom",String(Math.round(z*1000)/1000))}catch(e){}};
+zoom();addEventListener("pageshow",zoom);document.addEventListener("visibilitychange",zoom)}catch(e){}}`
         }} />
         {/* First, so it is ready before the skip link can be pressed. See components/free-tools/EarlyLeave.tsx. */}
         {!homeAbuseHelpHeld() && <EarlyLeave path="/emergency" />}

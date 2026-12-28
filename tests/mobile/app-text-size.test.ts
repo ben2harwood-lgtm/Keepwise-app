@@ -3,7 +3,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { runInNewContext } from "node:vm";
 import postcss from "postcss";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import RootLayout from "../../app/layout";
 import { STORE_APP_MARKER } from "../../lib/store-app";
@@ -91,6 +91,10 @@ describe("the app-only text size rules (lib/postcss/app-text-size.cjs)", () => {
     expect(store).toContain('html[data-app="1"] .app-tabs a {\n  font-size: calc(.7rem / var(--kw-type-scale, 1));');
     expect(store).toContain('html[data-app="1"] .page-lede[style*="font-size"] {\n  font-size: calc(19px * var(--kw-type-scale, 1)) !important;');
     expect(store).toContain('html[data-app="1"] {\n  overflow-x: clip;');
+    // Pass 2, Android at a large font scale: the tab labels stop at 15px after the WebView's zoom, and the home
+    // page's picture keeps its size.
+    expect(store).toContain("font-size: min(calc(.7rem / var(--kw-type-scale, 1)), calc(15px / var(--kw-text-zoom, 1)));");
+    expect(store).toContain("--kw-picture-px: calc(1px * var(--kw-type-scale, 1) / var(--kw-text-zoom, 1));");
     expect(readFileSync("app/app/learn/learn.css", "utf8")).toContain(
       'html[data-app="1"] .learn-switch button {\n  font-size: calc(.875rem / var(--kw-type-scale, 1));');
   });
@@ -100,7 +104,7 @@ describe("the first paint script measures the phone's text size in the iPhone ap
   const html = renderToStaticMarkup(RootLayout({ children: "page content" }));
   const script = html.split("<body")[0].match(/<script[^>]*>([^<]*kw-store-app[^<]*)<\/script>/)?.[1];
 
-  function run(userAgent: string, body: string | null) {
+  function run(userAgent: string, body: string | null, zoomed = 100) {
     const set: Record<string, string> = {};
     const listeners: string[] = [];
     const root = {
@@ -111,7 +115,7 @@ describe("the first paint script measures the phone's text size in the iPhone ap
       navigator: { userAgent },
       document: {
         documentElement: root,
-        createElement: () => ({ style: {}, remove() {} }),
+        createElement: () => ({ style: {}, remove() {}, getBoundingClientRect: () => ({ height: zoomed }) }),
         addEventListener: (name: string) => listeners.push(name),
       },
       addEventListener: (name: string) => listeners.push(name),
@@ -138,7 +142,19 @@ describe("the first paint script measures the phone's text size in the iPhone ap
     expect(run(`${STORE_APP_MARKER}1 (ios)`, "14px").set).toEqual({ "--kw-type-scale": "0.824" });
   });
 
-  it("sets nothing on Android, whose WebView scales text by the phone's font scale itself", () => {
-    expect(run(`${STORE_APP_MARKER}1 (android)`, null).set).toEqual({});
+  it("on Android sets no scale (the WebView zooms text itself), only the zoom, for the few fixed sizes", () => {
+    expect(run(`${STORE_APP_MARKER}1 (android)`, null).set).toEqual({ "--kw-text-zoom": "1" });
+    const large = run(`${STORE_APP_MARKER}1 (android)`, null, 200);
+    expect(large.set).toEqual({ "--kw-text-zoom": "2" });
+    expect(large.listeners).toEqual(["pageshow", "visibilitychange"]);
+  });
+
+  it("never lets a failed Android measurement stop the first paint script", () => {
+    const add = vi.fn();
+    expect(() => runInNewContext(script!, {
+      navigator: { userAgent: `${STORE_APP_MARKER}1 (android)` },
+      document: { documentElement: { classList: { add } } }, addEventListener() {},
+    })).not.toThrow();
+    expect(add).toHaveBeenCalledWith("kw-store-app");
   });
 });
