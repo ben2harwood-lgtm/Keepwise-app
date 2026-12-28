@@ -8,7 +8,7 @@ import vm from "node:vm";
 // only: no words change.
 const read = path => readFileSync(new URL("../" + path, import.meta.url), "utf8");
 const html = read("www/lock.html");
-const face = html.match(/<path id="lock-glyph" d="([^"]+)"/)?.[1];
+const start = html.match(/<path id="lock-glyph" d="([^"]+)"/)?.[1];
 
 async function drawn(plugin) {
   const nodes = {};
@@ -23,9 +23,9 @@ async function drawn(plugin) {
   return nodes["lock-glyph"]?.d;
 }
 
-test("the lock screen's mark starts as the face, with an id to change it", () => {
-  assert.ok(face);
-  assert.equal(face, "M4 8V6q0-2 2-2h2m8 0h2q2 0 2 2v2m0 8v2q0 2-2 2h-2m-8 0H6q-2 0-2-2v-2M9 10v1m6-1v1m-3-1v3h-1m-1.5 3q2.5 2 5 0");
+// Review of 84b978eef: it starts as the plain lock, so a Touch ID or Android device never flashes a face.
+test("the lock screen's mark starts as the plain lock, with an id to change it", () => {
+  assert.equal(start, "M8 11V7a4 4 0 0 1 8 0v4m-8 0h8q3 0 3 3v4q0 3-3 3H8q-3 0-3-3v-4q0-3 3-3");
 });
 
 test("each kind of unlock draws its own mark, and no biometry draws a plain lock", async () => {
@@ -34,7 +34,8 @@ test("each kind of unlock draws its own mark, and no biometry draws a plain lock
     marks[glyph] = await drawn({ lockGlyph: async () => ({ glyph }) });
     assert.match(marks[glyph], /^M[\d .,A-Za-z-]+$/, glyph);
   }
-  assert.equal(marks.face, face);
+  assert.equal(marks.face, "M4 8V6q0-2 2-2h2m8 0h2q2 0 2 2v2m0 8v2q0 2-2 2h-2m-8 0H6q-2 0-2-2v-2M9 10v1m6-1v1m-3-1v3h-1m-1.5 3q2.5 2 5 0");
+  assert.equal(marks.lock, start);
   assert.equal(marks.fingerprint, marks.touch);
   assert.equal(new Set([marks.face, marks.touch, marks.optic, marks.lock]).size, 4);
   assert.equal(await drawn({ lockGlyph: async () => ({ glyph: "something new" }) }), marks.lock);

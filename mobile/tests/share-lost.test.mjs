@@ -65,7 +65,7 @@ test("while pending, #share-lost renders nothing; once approved, its own line", 
 
 test("both apps keep the note off while pending, and only with shares open", () => {
   assert.match(swift, /enum ShareLostNote \{\s*static let approved = false\s*static let note = "share-lost"/);
-  assert.match(swift, /guard ShareLostNote\.approved, sharesOpen else \{ return \}\s*shareIsText = text\s*loadHomeNote\(webView, ShareLostNote\.note\)/);
+  assert.match(swift, /guard ShareLostNote\.approved, sharesOpen else \{ return \}\s*shareIsText = left\.text\s*loadHomeNote\(webView, ShareLostNote\.note\)/);
   assert.match(lost, /static final boolean APPROVED = false;/);
   assert.match(main, /if \(!LostAfterRestart\.APPROVED \|\| !sharesOpen\(\)\) return;\s*shareIsText = text;\s*showHomeNote\(LostAfterRestart\.NOTE\);/);
 });
@@ -73,7 +73,7 @@ test("both apps keep the note off while pending, and only with shares open", () 
 test("never to another account: an account change drops it, and it waits for the first look at the sign-in", () => {
   // iOS: accountChanged calls dropWaitingShare during the first look at the cookies, before the note may show.
   assert.match(swift.slice(swift.indexOf("func dropWaitingShare()")), /^func dropWaitingShare\(\) \{[\s\S]{0,400}leftOver = nil\s*restart\.ended\(\)/);
-  assert.match(swift, /private func reportLeftOver\(_ webView: WKWebView\) \{\s*guard rules\.signIn\.looked, let text = leftOver else \{ return \}\s*leftOver = nil/);
+  assert.match(swift, /func reportLeftOver\(_ webView: WKWebView\) \{\s*guard rules\.signIn\.looked, let left = leftOver,\s*let home = bridge\?\.config\.appStartServerURL, CheckerPage\.isPlainHome\(webView\.url, start: home\) else \{ return \}/);
   assert.match(swift, /if leftOver != nil \{\s*rules\.readSignIn\(webView\.configuration\.websiteDataStore\.httpCookieStore\) \{ \[weak self, weak webView\] in\s*guard let self, let webView else \{ return \}\s*self\.reportLeftOver\(webView\)/);
   // Android: the account check is synchronous and moves the share generation on; a left-over from before it goes.
   assert.match(main, /void dropWaitingShare\(\) \{\s*dropHeldShare\(\);\s*pending\.cancel\(\);\s*reads\.replace\([^;]*;\s*(\/\/[^\n]*\n\s*)*leftOver = null;\s*leftOvers\.ended\(\);/);
@@ -81,4 +81,24 @@ test("never to another account: an account change drops it, and it waits for the
   assert.match(main, /if \(rules != null\) rules\.resume\(\);[\s\S]{0,900}reportLeftOver\(\);/);
   // Kept between runs: the request, the kind and the time only (never what was shared, nothing about the account).
   assert.match(swift, /defaults\.set\("\\\(request\)\|\\\(text \? 1 : 0\)\|\\\(boot \?\? "-"\)\|\\\(at\)", forKey: Self\.key\)/);
+});
+
+test("review of 84b978eef: only on the plain Home, never over a newer share, and every deliberate end clears the marker", () => {
+  // iOS: the plain Home's own hook (as reportLostShare), and a newer request drops it; a share in hand keeps it waiting.
+  assert.match(swift, /CheckerPage\.isPlainHome\(webView\.url, start: home\) \{\s*self\.reportLostShare\(webView\)\s*self\.reportLeftOver\(webView\)/);
+  assert.match(swift, /if let current = ShareRequest\.current\(\)\?\.id, current != left\.request \{ leftOver = nil; return \}\s*guard heldShare == nil, !delivery\.isWaiting, handOverWatch\.request == nil else \{ return \}/);
+  assert.match(swift, /heldShare = nil\s*\/\/[^\n]*\n\s*leftOver = nil/);
+  assert.match(swift, /lastShareRequest = request\s*leftOver = nil/);
+  assert.match(swift, /private func loadHomeNote\([^)]*\) \{[\s\S]{0,300}restart\.ended\(\)/);
+  // Android: only on Home or the checker, only after a real account check, and each deliberate drop clears the marker.
+  assert.match(main, /private void reportLeftOver\(\) \{\s*if \(leftOver == null \|\| bridge == null \|\| isFinishing\(\)\) return;\s*if \(rules == null \|\| !rules\.signInLooked\(\)\) return;\s*if \(!ShareImage\.reportsLostShareOn\(/);
+  assert.match(read("android/app/src/main/java/uk/keepwise/app/SignInWatch.java"), /boolean looked\(\) \{\s*return last != null;\s*\}/);
+  assert.match(read("android/app/src/main/java/uk/keepwise/app/StoreRulesPlugin.java"), /boolean signInLooked\(\) \{\s*return signIn != null && signIn\.looked\(\);\s*\}/);
+  for (const name of ["void dropWaitingPicture(", "void openEmergencyScreen(", "void showHomeNote(String note) {\n"]) {
+    const at = main.indexOf(name);
+    assert.ok(at > 0, name);
+    assert.match(main.slice(at, at + 900), /leftOvers\.ended\(\);/, name);
+  }
+  assert.match(main, /default: if \(generation == reads\.shareGeneration\) leftOvers\.ended\(\); break;/);
+  assert.match(main, /reportLostShare\(\);\s*\/\/[^\n]*\n\s*if \(bridge != null && ShareImage\.isPlainHome\(view\.getUrl\(\), bridge\.getLocalUrl\(\)\)\) reportLeftOver\(\);/);
 });

@@ -25,19 +25,35 @@ export function markMainTarget(doc: Document = document): HTMLElement | null {
  */
 export function watchMainTarget(onTarget: (id: string | null) => void): () => void {
   let wait: ReturnType<typeof setTimeout> | undefined;
-  const mark = () => {
+  let tries = 0;
+  const mark = (retry = false) => {
     clearTimeout(wait);
+    if (!retry) tries = 0;
     const main = document.getElementById(TARGET) ?? document.querySelector("main");
     // A page held back from hydrating (BrowserBoundary) still has the server's <main>: an id or tabindex added now
-    // doesn't match the server HTML, and React warns. Hydrating changes nothing in the page, so look again shortly.
-    if (main && heldByReact(main)) { wait = setTimeout(mark, 100); return; }
+    // doesn't match the server HTML, and React warns. Hydrating changes nothing in the page, so look again shortly,
+    // a few times only (a page change looks again anyway).
+    if (main && heldByReact(main)) {
+      if (tries++ < HELD_TRIES) wait = setTimeout(() => mark(true), 100);
+      return;
+    }
     onTarget(markMainTarget()?.id ?? null);
   };
   mark();
-  const observer = new MutationObserver(mark);
+  const observer = new MutationObserver(() => mark());
   observer.observe(document.body, { childList: true, subtree: true });
   return () => { clearTimeout(wait); observer.disconnect(); };
 }
+
+/** Where the skip link goes when pressed. A <main> React still holds is only focused, not marked: marking it now
+ * would make React warn. */
+export function skipTarget(): HTMLElement | null {
+  const main = document.getElementById(TARGET) ?? document.querySelector("main");
+  return main && heldByReact(main) ? (main as HTMLElement) : markMainTarget();
+}
+
+/** How many times a <main> React still holds is looked at again, 100ms apart. */
+const HELD_TRIES = 30;
 
 /** React runs this page (its <body> is React's) but hasn't reached this element yet. */
 function heldByReact(element: Element): boolean {
@@ -61,7 +77,7 @@ export function SkipLink() {
       href={`#${target ?? TARGET}`}
       hidden={target === null}
       onClick={(event) => {
-        const main = markMainTarget();
+        const main = skipTarget();
         if (!main) return;
         event.preventDefault();
         main.focus();

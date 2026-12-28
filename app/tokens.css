@@ -550,6 +550,8 @@
 @media screen {
   :root[data-app="1"] {
     --kw-app-wash: var(--kw-mist-100);
+    /* The status bar strip (store-app.css): one flat colour, as WKWebView ignores background-attachment: fixed. */
+    --kw-app-wash-flat: var(--kw-mist-100);
     --kw-app-card: var(--kw-glass-bg);
     --kw-app-text: var(--kw-color-text);
     --kw-app-accent: var(--kw-color-highlight);
@@ -571,6 +573,7 @@
 @media screen and (prefers-color-scheme: dark) {
   :root[data-app="1"] {
     --kw-app-wash: var(--kw-deep-bg);
+    --kw-app-wash-flat: var(--kw-deep-base);
     --kw-app-card: var(--kw-deep-pill-bg);
     --kw-app-glass: var(--kw-deep-glass-bg);
     --kw-app-edge: 1px solid var(--kw-deep-glass-border);

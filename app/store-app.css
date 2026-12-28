@@ -46,7 +46,8 @@ html[data-app="1"] :is([data-member-box]:has(> [data-kw-buy]), .hero-actions:has
     background: var(--kw-app-wash) fixed;
   }
   /* The page runs under the status bar (viewport-fit=cover): a strip as tall as the status bar, in the page's own
-     background (light, or Night Forest when dark), keeps scrolled text from showing under the clock. */
+     background colour (light, or Night Forest when dark), keeps scrolled text from showing under the clock. Flat:
+     WKWebView ignores background-attachment: fixed, so the wash's gradient would draw a different band there. */
   html[data-app="1"] body::before {
     content: "";
     position: fixed;
@@ -54,7 +55,7 @@ html[data-app="1"] :is([data-member-box]:has(> [data-kw-buy]), .hero-actions:has
     left: 0;
     right: 0;
     height: env(safe-area-inset-top, 0px);
-    background: var(--kw-app-wash) fixed;
+    background: var(--kw-app-wash-flat);
     z-index: 2147483000;
     pointer-events: none;
   }

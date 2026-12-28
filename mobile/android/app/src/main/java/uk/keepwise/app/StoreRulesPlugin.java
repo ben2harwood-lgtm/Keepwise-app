@@ -684,6 +684,11 @@ public class StoreRulesPlugin extends Plugin {
         acceptPickedSave();
     }
 
+    /** Whether checkAccount has really looked at the sign-in cookies this run (it can stop early). */
+    boolean signInLooked() {
+        return signIn != null && signIn.looked();
+    }
+
     /** Q02 J01-1: reads the sign-in cookies (natively; they are HttpOnly) and acts if the account has changed. */
     private void checkAccount() {
         String cookies;

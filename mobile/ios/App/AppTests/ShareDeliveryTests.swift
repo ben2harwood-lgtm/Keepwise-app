@@ -978,10 +978,12 @@ final class LostAfterRestartTests: XCTestCase {
     func testAHandOverStillUnderWayAtTheNextStartIsReportedOnce() {
         let restart = LostAfterRestart(defaults: defaults)
         restart.started("A", text: true, boot: "B1", at: 100)
-        XCTAssertEqual(restart.takeLeftOver(newestRequest: "A", boot: "B1", at: 160), true)
+        XCTAssertEqual(restart.takeLeftOver(newestRequest: "A", boot: "B1", at: 160)?.text, true)
+        restart.started("A", text: true, boot: "B1", at: 100)
+        XCTAssertEqual(restart.takeLeftOver(newestRequest: "A", boot: "B1", at: 160)?.request, "A")
         XCTAssertNil(restart.takeLeftOver(newestRequest: "A", boot: "B1", at: 161), "once")
         restart.started("A", text: false, boot: "B1", at: 100)
-        XCTAssertEqual(restart.takeLeftOver(newestRequest: nil, boot: "B1", at: 160), false)
+        XCTAssertEqual(restart.takeLeftOver(newestRequest: nil, boot: "B1", at: 160)?.text, false)
     }
 
     func testAHandOverThatEndedLeavesNothing() {
@@ -1017,9 +1019,18 @@ final class LostAfterRestartTests: XCTestCase {
     /// dropWaitingShare during the first look at the sign-in cookies, before the note may show).
     func testAnAccountChangeDropsItSoItNeverReachesTheNextAccount() {
         let bridge = KeepWiseBridgeViewController()
-        bridge.leftOver = true
+        bridge.leftOver = ("A", true)
         bridge.dropWaitingShare()
         XCTAssertNil(bridge.leftOver)
+    }
+
+    /// Review of 84b978eef: never over a page just opened (a widget's or a reminder's, or emergency help); it waits for
+    /// the next plain Home.
+    func testItWaitsForThePlainHome() {
+        let bridge = KeepWiseBridgeViewController()
+        bridge.leftOver = ("A", false)
+        bridge.reportLeftOver(WKWebView())
+        XCTAssertEqual(bridge.leftOver?.request, "A", "not on the plain Home: kept for later")
     }
 
     func testItWaitsForTheFirstLookAtTheSignInCookies() {

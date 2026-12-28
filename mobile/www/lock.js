@@ -21,7 +21,8 @@
   mode();
 
   // Dry run 28 Dec: the mark shows how this device unlocks (Face ID, Touch ID or Optic ID; a fingerprint or face on
-  // Android), or a plain lock when there's none set up. The face in lock.html stays until the app answers.
+  // Android), or a plain lock when there's none set up. lock.html starts with the plain lock, which stays until the app
+  // answers, so no device flashes a face it doesn't have.
   const glyphs = {
     face: "M4 8V6q0-2 2-2h2m8 0h2q2 0 2 2v2m0 8v2q0 2-2 2h-2m-8 0H6q-2 0-2-2v-2M9 10v1m6-1v1m-3-1v3h-1m-1.5 3q2.5 2 5 0",
     touch: "M7 5.5A8 8 0 0 1 19.5 11m-15 0A8 8 0 0 1 5.5 8M8 20q2-3 2-8a2 2 0 0 1 4 0v1m-6.5 4q.5-2 .5-5a4 4 0 0 1 8 0q0 4-1.5 8M12 12q0 6-3 9m9-4q.5-2 .5-5",
@@ -32,7 +33,7 @@
   Promise.resolve().then(() => window.Capacitor.Plugins.StoreRules.lockGlyph()).then(result => {
     const kind = Object.prototype.hasOwnProperty.call(glyphs, result?.glyph) ? result.glyph : "lock";
     document.getElementById("lock-glyph").setAttribute("d", glyphs[kind]);
-  }, () => { /* keep the face */ });
+  }, () => { /* keep the plain lock */ });
 
   function reset() {
     revision++;

@@ -192,6 +192,8 @@ public class MainActivity extends BridgeActivity {
                 }
                 // Q03: back on Home (with no note of its own) after a share was lost.
                 if (bridge != null && ShareImage.isPlainHome(view.getUrl(), bridge.getLocalUrl())) reportLostShare();
+                // A hand-over the last run didn't finish, kept until now because the first page wasn't Home.
+                if (bridge != null && ShareImage.isPlainHome(view.getUrl(), bridge.getLocalUrl())) reportLeftOver();
             }
         });
 
@@ -273,7 +275,8 @@ public class MainActivity extends BridgeActivity {
                 getString(R.string.keepwise_site))) {
             reportLostShare();
         }
-        // After the account check above (rules.resume): a hand-over the last run didn't finish.
+        // After the account check above (rules.resume): a hand-over the last run didn't finish. Same rule: only on Home
+        // or the checker, else kept for the next plain Home.
         reportLeftOver();
         // The font size changed in Settings while the app was away: later pages and the page showing now follow it.
         if (bridge != null) textSize.refresh(bridge.getWebView(), textSizeOrigins, getResources().getConfiguration());
@@ -333,6 +336,7 @@ public class MainActivity extends BridgeActivity {
         dropHeldShare();
         pending.cancel();
         reads.replace(bridge == null ? null : bridge.getWebView());
+        leftOvers.ended();
     }
 
     /**
@@ -343,6 +347,7 @@ public class MainActivity extends BridgeActivity {
     void openEmergencyScreen() {
         ReminderTaps.superseded();
         dropHeldShare();
+        leftOvers.ended();
         pending.cancel();
         reads.replace(bridge == null ? null : bridge.getWebView());
         startActivity(EmergencyActivity.intent(this));
@@ -637,7 +642,8 @@ public class MainActivity extends BridgeActivity {
                 switch (handOverWatch.answer(generation, value, SystemClock.elapsedRealtime())) {
                     case NOTE: shareFailed(); break;
                     case KEEP: watchHandOver(view, generation); break;
-                    default: leftOvers.ended(); break;
+                    // An old answer never ends a newer share's marker.
+                    default: if (generation == reads.shareGeneration) leftOvers.ended(); break;
                 }
             });
         }, ShareImage.WATCH_EVERY_MS);
@@ -664,9 +670,12 @@ public class MainActivity extends BridgeActivity {
      * changed while closed has dropped it by then). Its note's words await approval: until then, nothing.
      */
     private void reportLeftOver() {
-        Boolean text = leftOver;
+        if (leftOver == null || bridge == null || isFinishing()) return;
+        if (rules == null || !rules.signInLooked()) return;
+        if (!ShareImage.reportsLostShareOn(bridge.getWebView().getUrl(), bridge.getLocalUrl(),
+                getString(R.string.keepwise_site))) return;
+        boolean text = leftOver;
         leftOver = null;
-        if (text == null || bridge == null || isFinishing()) return;
         if (!LostAfterRestart.APPROVED || !sharesOpen()) return;
         shareIsText = text;
         showHomeNote(LostAfterRestart.NOTE);
@@ -696,6 +705,8 @@ public class MainActivity extends BridgeActivity {
         }
         // Home replaces the page: whatever a hand-over was still waiting for is over (and isn't reported twice).
         handOverWatch.stop();
+        // So is the share: the next start never says KeepWise closed.
+        leftOvers.ended();
         bridge.getWebView().post(() -> {
             if (generation == reads.shareGeneration && bridge != null && !isFinishing()) {
                 bridge.getWebView().loadUrl(bridge.getLocalUrl() + "/index.html#" + note);
