@@ -65,5 +65,5 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-072 approved for course adults: Spelling can’t tell us who sent it. Check the usual club page before changing plans.
 - CLM-349-074 approved for course adults: Let’s try that choice again. The ask is the problem, not the amount. Leave it and check the courier’s own app. The parcel can wait.
 - CLM-349-074 approved for course adults: Sender of the message
-- CLM-349-089 approved for course adults: The council's page (made up)
-- CLM-349-089 approved for course adults: If a message asks me to pay, tap a link or give a code
+- CLM-349-088 approved for course adults: The council's page (made up)
+- CLM-349-088 approved for course adults: If a message asks me to pay, tap a link or give a code

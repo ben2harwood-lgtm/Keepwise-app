@@ -30,7 +30,6 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-2975 approved for course adults: Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead.
 - CLM-3027 approved for course adults: Maker check: on paper, hide the made-up school name ‘Moon School’ in a pretend prompt. Point to it and replace it with a blank. Leave everyone’s real details out.
 - CLM-3094 approved for course adults: And before that
-- CLM-6035 approved for course adults: Already uploaded it? Tell your manager or data lead immediately what went where and when. If your bank details might be misused, call your bank now too.
 - CLM-6139 approved for course adults: Find the page. Which words support the fact? Who wrote it and how do they know? Leave it out if you can’t check.
 - CLM-6293 approved for course adults: Already happened? Do the first step now. Help now has the rest.
 - CLM-6298 approved for course adults: My photo or ID: tell a trusted adult now.

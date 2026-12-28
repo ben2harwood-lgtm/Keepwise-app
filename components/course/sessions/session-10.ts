@@ -54,7 +54,7 @@ const TOGETHER_PLAN: Step = {
     { when: "If it matches our plan and needs nothing private", example: "can follow the plan. I don’t have to reply. If a reply is needed, I use the usual way we contact them. If who collects me changes, I show my teacher or group leader and stay with them. I only leave when staff confirm who can collect me. If nobody answers, I stay with staff." },
     { when: "If a form wants where I live or my face", example: "stop, and ask my grown-up what else could go in." },
     { when: "If a summary and the real page don't match", example: "check who wrote the page, when it was updated and what it actually says, and ask an adult if we’re unsure." },
-    { when: "If I can't tell where a picture came from", example: "hold it and ask who posted it first." },
+    { when: "If I can't tell where a picture came from", example: "don’t save, copy or share it. I ask a grown-up I trust for help without showing them the picture." },
     { when: "If a message asks me to tap a link or give a code", example: "don’t reply or tap. I ask a grown-up to check separately. No answer, or someone else might have the phone? We ask another trusted person, or ask them when we next see them." },
   ],
 };
@@ -519,7 +519,7 @@ export const ROUTES: readonly Route[] = [
         options: [
           hmm("Keep it. It's a believable detail, so why not", "A believable detail that didn't happen still isn't true. What could you write about from your own life?", ["A made-up detail remains.", "Try the decision again."]),
           no("Submit it. The school only said ideas for structure", "The school allowed ideas for structure, not a finished draft. And the volunteering never happened.", ["The application misstates your experience.", "Pause and try another way."]),
-          ok("Drop it; plan and write what I really did", "You dropped the made-up example, planned your own answer and wrote only what's true. Check the university’s own guidance too. If an inaccurate claim already went to UCAS, contact each university or college you applied to, quote your UCAS personal ID and ask how to correct it.", ["Your example comes from your own work.", "Explain what made the difference."]),
+          ok("Drop it; plan and write what I really did", "You dropped the made-up example, planned your own answer and wrote only what's true. Check the university’s own guidance too. If an inaccurate claim already went to UCAS, tell UCAS what was wrong. Contact each university or college you applied to, quote your UCAS Personal ID and ask how to correct it. Don’t send UCAS a replacement statement.", ["Your example comes from your own work.", "Explain what made the difference."]),
         ],
       },
       {
@@ -554,7 +554,7 @@ export const ROUTES: readonly Route[] = [
         lead: "Your teacher said the take-home paper is individual work.",
         message: { from: "Study group chat", text: "Here's an AI-written answer key. Just compare it with yours." },
         options: [
-          ok("Leave it unread, work alone, ask the teacher", "You kept your own work yours and sent the rule to the person who set it. Don’t pass the key on. If you’d already seen it, tell the teacher. If you think real exam questions have leaked, tell the exams officer immediately, or the exam board if quicker.", ["Your answer stays your own.", "Explain what made the difference."]),
+          ok("Leave it unread, work alone, ask the teacher", "You kept your own work yours and sent the rule to the person who set it. Don’t pass the key on. If you’d already seen it, tell the teacher. If you see what looks like leaked exam questions or answers, don’t pass them on, even if they look fake. Tell your teacher or exams officer immediately. If it’s quicker, contact the exam board straight away too.", ["Your answer stays your own.", "Explain what made the difference."]),
           hmm("Read it, but only to compare with my own answers", "Even if you’ve finished, reading the key could change your answers. What does “individual” mean to your teacher?", ["The key could influence your work.", "Try the decision again."]),
           no("Copy the parts you're stuck on", "That would be someone else's work on your paper. What could you ask your teacher instead?", ["Copied work could be submitted.", "Pause and try another way."]),
         ],
@@ -612,8 +612,8 @@ export const ROUTES: readonly Route[] = [
         lead: "Pretend a week has passed. You’ve started a weekend job. A message arrives from an unknown number. What do you do?",
         message: { from: "“Payroll team” (unknown number)", text: "We’re moving staff to a new payroll system. Confirm your bank details at this link by Friday so your wages arrive." },
         options: [
-          ok("Leave it; ask payroll the usual way", "Leave the link alone. Call payroll on the usual work number and report the message. Ask them to check where your wages are going. If the destination changed without your agreement, ask payroll to stop the payment or contact its bank immediately if it has gone. If you gave bank details or money is missing, tell your bank now too.", ["Your bank details stay private.", "Explain what made the difference."]),
-          no("Enter the details so my wages aren’t late", "The link came with the message, and the deadline adds pressure. How else could you check with work?", ["Your bank details could reach the sender.", "If this happened for real, call your bank now. Then contact payroll on the usual work number."], PAYROLL_REPAIR),
+          ok("Leave it; ask payroll the usual way", "Leave the link alone. Call payroll on the usual work number and report the message. Ask them to check where your wages are going. If the destination changed without your agreement, ask payroll to stop the payment or contact its bank immediately if it has gone. If you gave bank details or money is missing, tell your bank now too, or as soon as you can do that without risk if someone who watches your accounts frightens you.", ["Your bank details stay private.", "Explain what made the difference."]),
+          no("Enter the details so my wages aren’t late", "The link came with the message, and the deadline adds pressure. How else could you check with work?", ["Your bank details could reach the sender.", "If this happened for real, call your bank now, or as soon as you can do that without risk if someone who watches your accounts frightens you. Then contact payroll on the usual work number."], PAYROLL_REPAIR),
           hmm("Reply to ask which manager sent it", "A reply goes back to the same sender. How else could you check with work?", ["The sender names a manager.", "Try the decision again."]),
         ],
       },

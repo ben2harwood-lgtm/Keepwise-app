@@ -18,19 +18,19 @@ export const HELP_URGENT = [
 
 export const HELP_SECTIONS = [
   { heading: "Someone can see or control my screen", lines: [
-    "If someone you’re afraid of might be watching or controlling your device, get help first in person or on a phone they can’t check. If someone is controlling your device from somewhere else, disconnect it from the internet now if you can do that without risk.",
+    "Could someone who hurts or controls you be watching this device or your accounts? If you’re afraid of them, don’t change anything yet. Use a device they can’t check and get domestic abuse advice first. Otherwise, if someone is controlling your device from somewhere else, disconnect it from the internet now.",
   ] },
   { heading: "Money", brief: 4, lines: [
     "If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don’t wait to call 999. Don’t hand anything over. If the scam is still happening and it isn’t an emergency, call the police on 101.",
     "Still on a suspicious call? Hang up. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
-    "Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check.",
+    "Could someone who hurts or controls you be watching this device or your accounts? If you’re afraid of them, don’t change anything yet. Use a device they can’t check and get domestic abuse advice first.",
     "Then, if you sent money, approved a payment, or shared a bank login, bank code or card details, or they could see your bank screen: call your bank or payment provider now on the number on your card or statement, even if nothing has left the account. If you can call the bank yourself, do it now. Don’t wait for an adult. If the bank needs the adult who manages the account to report it, ask them to do that now. If you’re unsure, can’t reach them or are afraid to ask them, get help from another adult you trust straight away.",
     "Ask them to stop the payment and block any card at risk. Don’t wait for a scan.",
     "Gift card photo or code sent? Contact the shop or service that sold the gift card straight away, and the card brand if it’s different. Ask whether the card can be stopped. Tell a trusted adult. Keep the card and receipt. Don’t save or forward private pictures or videos.",
   ] },
   { heading: "My account", brief: 2, lines: [
     "Bank login, bank code, card details or a payment? Use the money steps above.",
-    "School or work login? Tell their IT team now. If someone you’re afraid of might have access to your account, get help first in person or on a device they can’t check. Changing passwords or signing them out could alert them. Another account? If someone may have access to your email, secure that first. Use another device you trust. Open the app or website yourself. If you can sign in, change the password. If you can’t, use its account recovery, even if you see no alert.",
+    "Could someone who hurts or controls you be watching this device or your accounts? If you’re afraid of them, don’t change anything yet. Use a device they can’t check and get domestic abuse advice first. Otherwise: school or work login? Tell their IT team now. Another account? If someone may have access to your email, secure that first. Use another device you trust. Open the app or website yourself. If you can sign in, change the password. If you can’t, use its account recovery, even if you see no alert.",
     "Remove forwarding rules and filters you didn’t set. Change any reused passwords, using different ones.",
     "Sign out other sessions and turn on two-step verification. Check purchases and bank activity, and tell your bank about anything unfamiliar. Warn contacts another way.",
     "A separate profile pretending to be you? Report impersonation on the platform, then block it. If it’s your own account, use the steps above.",
@@ -50,8 +50,7 @@ export const HELP_SECTIONS = [
   { heading: "Report it", lines: [
     "Threats, blackmail or someone in danger? Get police help now: 999 in an emergency, otherwise 101. Don’t wait for an online report.",
     "In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
-    "If you live in Scotland or it happened there, call Police Scotland on 101. Otherwise report fraud or cyber crime in England, Wales or Northern Ireland at reportfraud.police.uk or on 0300 123 2040. You can ask someone you trust to help.",
-    "In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss.",
+    "Call 999 in an emergency, including if a crime is happening now or a serious crime is about to happen. For other ongoing scams, call 101. If you live in Scotland or it happened there, call Police Scotland on 101 from Scotland or 0300 426 0101 from elsewhere in the UK. For non-emergencies in England and Wales, call 101 if the victim is vulnerable, the suspect is known or easily identified in the UK, or a crime is about to happen. In Northern Ireland, call the police on 101 if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the victim may be vulnerable, or if the police could preserve evidence, prevent a loss or recover money already sent. For other scams in England, Wales or Northern Ireland, report to Report Fraud at reportfraud.police.uk or on 0300 123 2040. You can ask someone you trust to help.",
     "Unexpected money in your account? Don’t spend, withdraw or send it on, even “back”. Contact your bank now.",
     "Someone trying to use your account to move money? Stop contact, tell your bank and an adult you trust, and report the approach to the police on 101 and to the platform.",
     "If there’s abuse, threats or danger, get help now. Don’t wait for the app.",

@@ -372,10 +372,10 @@ export const ROUTES: readonly Route[] = [
         message: { from: "Job offer (text from an unknown number)", text: "Easy work, earn £300 a week. We pay money into your bank account. You send it on and keep a cut." },
         options: [
           no("Reply to ask what the work involves and how I would be paid", "The ask is the use of your bank account. Replying keeps the chat going.",
-            ["The next message might ask you to move money.", "Leave the offer. If you agreed or shared details, tell your bank now."]),
+            ["The next message might ask you to move money.", "Leave the offer. If you agreed or shared details, tell your bank now, or as soon as you can do that without risk if someone who watches your accounts frightens you."]),
           hmm("Block the number and say nothing to anyone about it", "Blocking is a fair step, but not the whole fix. Don’t agree to receive money. If you said yes already, or money has come in, don’t spend, withdraw or send it on, even “back”. Tell your bank now, including any pressure, and let it investigate. Tell someone you trust.",
             ["The number is blocked.", "If you agreed, shared details, or money arrived or moved, tell your bank now."]),
-          ok("Don’t move the money. Get help now if already involved.", "You did the right thing. This could be money muling: someone may be trying to move stolen money through your account. Stop contact and don’t agree to receive money. If you agreed, gave details, or received or moved money, tell your bank now, including any pressure, and let it investigate. Don’t spend, withdraw or send it on, even “back”. Tell someone you trust. Report the recruiter to police on 101, and forward an ordinary scam text to 7726.",
+          ok("Don’t move the money. Get help now if already involved.", "You did the right thing. This could be money muling: someone may be trying to move stolen money through your account. Stop contact and don’t agree to receive money. If you agreed, gave details, or received or moved money, tell your bank now, or as soon as you can do that without risk if someone who watches your accounts frightens you, including any pressure, and let it investigate. Don’t spend, withdraw or send it on, even “back”. Tell someone you trust. Report the recruiter to police on 101, and forward an ordinary scam text to 7726.",
             ["The conversation stops here.", "You can explain the request without moving any money."]),
         ],
       },
@@ -456,7 +456,7 @@ export const ROUTES: readonly Route[] = [
         contacts: [
           no("New payroll line", "That number came with the form you’re checking.",
             ["The caller directs you back to the form.", "End the call and use your usual payroll contact."]),
-          ok("Café payroll office", "Payroll confirms your details are on file and tomorrow’s pay is scheduled. They haven’t changed systems. Report the message to your manager. If you gave bank details or money is missing, tell your bank now. If someone changed where your pay goes without your agreement, ask payroll to stop the payment. If it has already gone, ask payroll to contact its bank immediately.",
+          ok("Café payroll office", "Payroll confirms your details are on file and tomorrow’s pay is scheduled. They haven’t changed systems. Report the message to your manager. If you gave bank details or money is missing, tell your bank now, or as soon as you can do that without risk if someone who watches your accounts frightens you. If someone changed where your pay goes without your agreement, ask payroll to stop the payment. If it has already gone, ask payroll to contact its bank immediately.",
             ["Payroll checks the schedule.", "You can ask whether the system has changed."]),
           hmm("A colleague on the same shift", "Asking can help. A colleague may have had the same message, but payroll holds the records. Who runs pay?",
             ["Your colleague got it too.", "Use your usual payroll contact."]),

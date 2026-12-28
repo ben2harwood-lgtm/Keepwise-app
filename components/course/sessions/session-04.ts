@@ -432,7 +432,7 @@ export const ROUTES: readonly Route[] = [
           ok("“I learned to plan, and I want to study design.”", "This works without the family detail. Add your own true example back privately, in your own words.",
             ["The line still makes sense.", "Read it back once for anything that points to you."]),
         ],
-        followUp: "What if an inaccurate statement already went to UCAS? Use the official UCAS website to check how to correct it. Contact the universities or colleges through their published admissions contacts. Only give your application details through a route you’ve checked.",
+        followUp: "What if an inaccurate statement already went to UCAS? Tell UCAS what was wrong, using the official UCAS website. Contact the universities or colleges through their published admissions contacts. Only give your application details through a route you’ve checked.",
       },
       {
         kind: "choice",

@@ -38,6 +38,12 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-008 approved for course 8-11, 12-14, 15-18, adults: 3. Don’t reply. Get help. Cutting off the date can make an old clip look new. Don’t repost it. Tell an adult you trust.
 - CLM-349-008 approved for course 8-11, 12-14, 15-18, adults: Leave the clip off the page and check the original caption.
 - CLM-349-009 approved for course 8-11, 12-14, 15-18, adults: 2. Don’t reply. Get help. Keep the code private. Tell an adult you trust, such as a teacher. You can say what happened without showing your phone.
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: 2. Don’t reply. Get help. Never send the code. Check with Dad on his saved number, or ask another adult you trust to help.
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: 4. Don’t reply. Get help. Don’t reply, and don’t go to meet them. Tell an adult you trust now, even if you already replied or sent something. Together, use Report, then Block. If they can’t help, tell another adult.
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: New case: a genuine change of venue. The club page, opened separately, confirms it. Good answer: agree the journey with a trusted adult who knows the plan, and who will meet you. A reply can’t prove who sent it.
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: Your password stays private.
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: You still don’t know who is outside.
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: Keep the door closed and show your grown-up the message.
 - CLM-349-011 approved for course 8-11, 12-14, 15-18, adults: Let’s try that choice again. Your school name could help someone work out where to find you. It can stay private too.
 - CLM-349-011 approved for course 8-11, 12-14, 15-18, adults: The sender learns your school name.
 - CLM-349-011 approved for course 8-11, 12-14, 15-18, adults: The timetable matches the plan you agreed. You don’t have to reply.
@@ -51,9 +57,3 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-073 approved for course 12-14, 15-18, adults: You check without using the new number.
 - CLM-349-074 approved for course 15-18, adults: We don’t know who would answer. Don’t reply or use redial. Hang up. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then call the bank on the number on your card.
 - CLM-349-074 approved for course 15-18, adults: Already gave bank details? Call your bank now, then payroll on the usual work number.
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: New case: a genuine change of venue. The club page, opened separately, confirms it. Good answer: agree the journey with a trusted adult who knows the plan, and who will meet you. A reply can’t prove who sent it.
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: 2. Don’t reply. Get help. Never send the code. Check with Dad on his saved number, or ask another adult you trust to help.
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: 4. Don’t reply. Get help. Don’t reply, and don’t go to meet them. Tell an adult you trust now, even if you already replied or sent something. Together, use Report, then Block. If they can’t help, tell another adult.
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: Your password stays private.
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: You still don’t know who is outside.
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: Keep the door closed and show your grown-up the message.

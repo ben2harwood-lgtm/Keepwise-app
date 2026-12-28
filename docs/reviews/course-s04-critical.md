@@ -7,7 +7,6 @@ Date: 2026-12-21
 Restated on 22 December 2026 by the course writer from the reviewer's own record, with the claim that holds each line in place of the reviewer's line label. The verdicts and the words are the reviewer's, unchanged. A line held by more than one claim appears once for each.
 
 - CLM-2975 approved for course 8-11, 15-18: Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead.
-- CLM-6035 approved for course 15-18: Already uploaded it? Tell your manager or data lead immediately what went where and when. If your bank details might be misused, call your bank now too.
 - CLM-6293 approved for course 12-14, 15-18: Already happened? Do the first step now. Help now has the rest.
 - CLM-6298 approved for course 12-14, 15-18: My photo or ID: tell a trusted adult now.
 - CLM-8422 approved for course 8-11, 12-14, 15-18: This is pretend. Leave the tool closed. For real practice, check the age rule and permission with your grown-up and check what your teacher allows for this task. A story app asks for a photo of your face to make a character. What do you do?

@@ -31,11 +31,11 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-068 approved for course 15-18, adults: Write or say: "If I've shared ordinary news and then find it was wrong, then I ..."
 - CLM-349-070 approved for course 8-11, adults: “Wait a few days and see what happens.”
 - CLM-349-070 approved for course 8-11, adults: I don't tap, and codes stay private. I tell a grown-up I trust, and we check in the real app.
-- CLM-349-084 approved for course 8-11, adults: Closing the game is fine. Tell a grown-up you trust. They can help you check with Ravi's family. How could they reach them?
-- CLM-349-084 approved for course 8-11, adults: “Skip practice, because the day has changed this week.”
-- CLM-349-084 approved for course 8-11, adults: That works. You can draw on paper. If the photo already went in, tell your teacher or another grown-up you trust now. Ask them to help remove it.
-- CLM-349-089 approved for course 12-14, adults: Stay with staff and your group. Only go when staff confirm the change. If nobody answers, stay with staff. If you feel uncomfortable, tell another adult. You don’t have to go alone.
-- CLM-349-089 approved for course 12-14, adults: Don't pay. Ring her, or ask an adult I trust
-- CLM-349-089 approved for course 12-14, adults: You checked without using the link, and no money moved. If someone else might have her phone, ask another relative you trust.
-- CLM-349-089 approved for course 12-14, adults: Stay with staff and your group. Only leave when staff confirm the change. If nobody answers, stay with staff. If you feel uncomfortable, tell another adult.
-- CLM-349-089 approved for course 12-14, adults: don’t reply or tap. I check separately: a number I already had, or another trusted person. Don’t pay while I check. A code stays private, even if the check says yes.
+- CLM-349-083 approved for course 8-11, adults: Closing the game is fine. Tell a grown-up you trust. They can help you check with Ravi's family. How could they reach them?
+- CLM-349-083 approved for course 8-11, adults: “Skip practice, because the day has changed this week.”
+- CLM-349-083 approved for course 8-11, adults: That works. You can draw on paper. If the photo already went in, tell your teacher or another grown-up you trust now. Ask them to help remove it.
+- CLM-349-088 approved for course 12-14, adults: Stay with staff and your group. Only go when staff confirm the change. If nobody answers, stay with staff. If you feel uncomfortable, tell another adult. You don’t have to go alone.
+- CLM-349-088 approved for course 12-14, adults: Don't pay. Ring her, or ask an adult I trust
+- CLM-349-088 approved for course 12-14, adults: You checked without using the link, and no money moved. If someone else might have her phone, ask another relative you trust.
+- CLM-349-088 approved for course 12-14, adults: Stay with staff and your group. Only leave when staff confirm the change. If nobody answers, stay with staff. If you feel uncomfortable, tell another adult.
+- CLM-349-088 approved for course 12-14, adults: don’t reply or tap. I check separately: a number I already had, or another trusted person. Don’t pay while I check. A code stays private, even if the check says yes.

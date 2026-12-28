@@ -147,52 +147,52 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-007 approved for course 8-11, 12-14, 15-18, adults: A label helps, but you’d still be showing it before you know how it was made. Ask Noor first.
 - CLM-349-008 approved for course 8-11, 12-14, 15-18, adults: · session 7 of 10
 - CLM-349-009 approved for course 8-11, 12-14, 15-18, adults: · session 8 of 10
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: · session 9 of 10
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: A game message Made up. Account warning: Your account will close in an hour. Sign in through this link to appeal. What do you do? Follow the link before the hour is up. Ask a friend whether they got the same message. Leave the link and open the game as usual.
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: Made up · Account warning
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: Your account will close in an hour. Sign in through this link to appeal.
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: Follow the link before the hour is up
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: Ask a friend whether they got the same message
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: Leave the link and open the game as usual
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: A friend can’t tell you what your account says. Open the game the way you usually do, with an adult.
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: You can look for a warning inside the game, with an adult, without using the link.
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: On the way home Made up. Your sibling on their usual number: Can you pick up milk on the way home? What do you do? Reply about the milk. Block the number. Ask them to ring instead.
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: Made up · Your sibling on their usual number
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: Reply about the milk
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: Ask them to ring instead
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: Look at the request again. What would you be giving away by saying yes or no?
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: The park picture Made up. Town chat: The park is flooded today! The photo matches one in a newspaper from three years ago. What do you do? Share it as news about today. Share it with a note that it might be old. Leave the post unshared for now.
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: Made up · Town chat
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: The park is flooded today! The photo matches one in a newspaper from three years ago.
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: Share it as news about today
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: Share it with a note that it might be old
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: Leave the post unshared for now
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: When did the paper print this picture?
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: A note helps, but the newspaper shows the picture is at least three years old. Look for a current update first.
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: An old photo can show a real flood. It can’t tell you what the park looks like today, so look for a current update.
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: Lost and found Made up. A number you don’t know: I found your phone case at the park. What’s your address so I can drop it round? What do you do? Keep my address private. Send my address to get it back. Wait and see if they message again.
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: Made up · A number you don’t know
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: I found your phone case at the park. What’s your address so I can drop it round?
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: Keep my address private
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: Send my address to get it back
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: Wait and see if they message again
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: You can ask a trusted adult for help getting the case back without telling a stranger where you live.
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: That would tell a stranger where you live. Who could help instead?
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: Waiting is fine, but you may still want the case. A trusted adult can help you without anyone being told where you live.
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: Tonight’s training Made up. Football club: Football cancelled tonight. The hall is flooded. Updates on the club website as usual. What do you do? Dismiss it because it sounds urgent. Take note and check the usual club site. Reply to ask which hall is flooded today.
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: Football cancelled tonight. The hall is flooded. Updates on the club website as usual.
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: Dismiss it because it sounds urgent
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: Take note and check the usual club site
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: Reply to ask which hall is flooded today
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: The news is for tonight. Does it ask you to send anything in a rush?
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: The club has changed a plan. There’s nothing to send and no new link to follow.
+- CLM-349-010 approved for course 8-11, 12-14, 15-18, adults: That’s a fair question, but nothing here asks for a reply. The club’s usual site will say more.
 - CLM-349-011 approved for course 8-11, 12-14, 15-18, adults: · session 10 of 10
 - CLM-349-016 rejected: Someone could use that code to sign in. How could Mum reach Grandma another way? Reason: Check 5 fails. Reading out a sign-in code puts Mum's account at risk, but the line and its option carry no repair: tell Mum or a trusted adult now and secure the account on a device you trust. Other risky rewinds in the same round carry a repair line.
 - CLM-349-017 rejected: Keep every digit private. How can Mum check another way? Reason: Check 5 fails. Part of a sign-in code has been given away, but the line and its option say nothing about telling Mum or a trusted adult now. Other risky rewinds in the same round carry a repair line.
 - CLM-349-028 rejected: That would give away where you go to school. What could you leave out? Reason: Check 5 fails. Full name, birthday and school given to an unknown game are personal details at risk, but the line and its option give no next step (stop, tell a trusted adult now). The address rewind in session 9 carries a repair line; this one has none.
 - CLM-349-029 rejected: The message would choose where you sign in. How do you usually open the game? Reason: Check 5 fails. Signing in through the message's link puts the game account at risk, but the line and its option give no next step (close it, tell a grown-up now, get the account back on another device you trust). Other risky rewinds in these rounds carry a repair line.
 - CLM-349-030 approved for course 8-11, 12-14, 15-18, adults: A surprise Made up. Grandma on a new phone: Quick, read me the sign-in code on Mum’s phone before it goes. Keep it a secret! What do you do? Leave the code alone, ask Mum to call. Read out the code before it goes. Read out only the first three digits, then stop.
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: · session 9 of 10
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: A game message Made up. Account warning: Your account will close in an hour. Sign in through this link to appeal. What do you do? Follow the link before the hour is up. Ask a friend whether they got the same message. Leave the link and open the game as usual.
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: Made up · Account warning
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: Your account will close in an hour. Sign in through this link to appeal.
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: Follow the link before the hour is up
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: Ask a friend whether they got the same message
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: Leave the link and open the game as usual
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: A friend can’t tell you what your account says. Open the game the way you usually do, with an adult.
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: You can look for a warning inside the game, with an adult, without using the link.
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: On the way home Made up. Your sibling on their usual number: Can you pick up milk on the way home? What do you do? Reply about the milk. Block the number. Ask them to ring instead.
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: Made up · Your sibling on their usual number
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: Reply about the milk
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: Ask them to ring instead
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: Look at the request again. What would you be giving away by saying yes or no?
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: The park picture Made up. Town chat: The park is flooded today! The photo matches one in a newspaper from three years ago. What do you do? Share it as news about today. Share it with a note that it might be old. Leave the post unshared for now.
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: Made up · Town chat
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: The park is flooded today! The photo matches one in a newspaper from three years ago.
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: Share it as news about today
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: Share it with a note that it might be old
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: Leave the post unshared for now
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: When did the paper print this picture?
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: A note helps, but the newspaper shows the picture is at least three years old. Look for a current update first.
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: An old photo can show a real flood. It can’t tell you what the park looks like today, so look for a current update.
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: Lost and found Made up. A number you don’t know: I found your phone case at the park. What’s your address so I can drop it round? What do you do? Keep my address private. Send my address to get it back. Wait and see if they message again.
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: Made up · A number you don’t know
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: I found your phone case at the park. What’s your address so I can drop it round?
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: Keep my address private
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: Send my address to get it back
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: Wait and see if they message again
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: You can ask a trusted adult for help getting the case back without telling a stranger where you live.
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: That would tell a stranger where you live. Who could help instead?
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: Waiting is fine, but you may still want the case. A trusted adult can help you without anyone being told where you live.
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: Tonight’s training Made up. Football club: Football cancelled tonight. The hall is flooded. Updates on the club website as usual. What do you do? Dismiss it because it sounds urgent. Take note and check the usual club site. Reply to ask which hall is flooded today.
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: Football cancelled tonight. The hall is flooded. Updates on the club website as usual.
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: Dismiss it because it sounds urgent
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: Take note and check the usual club site
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: Reply to ask which hall is flooded today
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: The news is for tonight. Does it ask you to send anything in a rush?
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: The club has changed a plan. There’s nothing to send and no new link to follow.
-- CLM-349-076 approved for course 8-11, 12-14, 15-18, adults: That’s a fair question, but nothing here asks for a reply. The club’s usual site will say more.
 - CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: The voice and the ask
 - CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: AI, Fakes & What to Trust
 - CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: AI writes, it doesn't know
