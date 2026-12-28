@@ -25,7 +25,7 @@ submission. Drop the section (and its keyword) if its dependency isn't met:
 | Face ID or fingerprint on the code word and plan | A3 merged (PR 370) |
 | Family course | The course released on keepwise.uk (it is held on ordinary releases today) |
 | Your household plan, offline plan | Sign-in live on keepwise.uk (R0m or R1) and A4 merged |
-| Home Screen widgets (Android) | A5 merged. iPhone widgets are not built yet (N5): keep this section out of the App Store listing until they ship |
+| Home Screen widgets | A5 merged (Android) and N5 built (iPhone, in 2351a56b8). Each listing keeps it out until STORE-PACK-V1.md section 6 step 9 passes on that store's signed build |
 
 See [STORE-PACK-V1.md](STORE-PACK-V1.md) for privacy answers, review risks, reviewer notes and the release order.
 
@@ -33,8 +33,8 @@ Version 3 rule (Q06 J01-5): the table above says what must be merged; that is no
 also names the real-device step in STORE-PACK-V1.md section 6 that proves it on the **same signed release build**.
 A section, and any keyword or caption for it, stays out of the listing until that step has passed and is recorded.
 Widgets: iPhone Home Screen widgets are built (N5, WidgetKit extension `uk.keepwise.app.Widgets`, in commit
-2351a56b8). The "(Android)" limits that commit c7ef4389 adds to this file and to the reviewer note can be dropped
-once the iPhone widget step in section 6 passes on a device; until then the iPhone listing leaves widgets out.
+2351a56b8), so the "(Android)" limits commit c7ef4389 added here and to the reviewer note are dropped. The rule above
+still applies: the iPhone listing leaves widgets out until the iPhone widget step in section 6 passes on a device.
 
 ## Both stores
 
@@ -193,7 +193,7 @@ Replaced by version 3 above. Kept so the claim history (CLM-5402 to CLM-5413) st
 > QUIET CHECK-IN REMINDERS
 > Choose a reminder for a ten-minute family check-in every month or every three months. It's set on your phone.
 >
-> HOME SCREEN WIDGETS (ANDROID)
+> HOME SCREEN WIDGETS
 > Who to contact, your next check-in and your code word, one tap from your Home Screen.
 >
 > PRIVATE BY DESIGN
