@@ -1,5 +1,5 @@
 import { help } from "./hints";
-import { hmm, ok, type Route } from "./types";
+import { fine, hmm, ok, type Route } from "./types";
 
 export const PRACTICE = "Fictional practice. No call or message is sent.";
 
@@ -20,7 +20,7 @@ export const SAMPLE: Pick<Route, "name" | "how" | "steps"> = {
         {
           label: "Send Pat the photo now",
           outcome: "retry",
-          feedback: "The sender could spend the gift card. Try again while you still have the code.",
+          feedback: "Someone could spend the gift card even if you still have it. In this practice, try another choice. Already sent a real gift card code or photo? Tell a trusted adult now and use the gift card steps in Help now.",
         },
         ok("Check with Pat another way", "You still have the code. How could you reach Pat?"),
         hmm("Ask for a voice note", "A voice might sound like Pat’s. What else would help?"),
@@ -31,13 +31,15 @@ export const SAMPLE: Pick<Route, "name" | "how" | "steps"> = {
       ...help.contact,
       title: "Which number would you try?",
       lead: "Point to one entry in the pretend phone.",
+      known: "Before today, your phone already had Pat at 07700 900501. The message came from 07700 900502.",
       contacts: [
-        ok("Pat (saved before today)", "Pat answers. “I’ve already paid for the shirts. I didn’t send that message.”"),
+        ok("Pat · 07700 900501", "Pat answers. “I’ve already paid for the shirts. I didn’t send that message.”"),
         {
-          label: "Pat (number in the message)",
+          label: "Pat · 07700 900502",
           outcome: "retry",
-          feedback: "You reach whoever sent the message. Which number did you have before today?",
+          feedback: "You can’t tell who would answer that number. Which number did you have before today?",
         },
+        hmm("A teammate who also got a message", "Asking can help. A teammate may know who else got the message, but not whether Pat sent it. Which number did you have before today?"),
       ],
     },
     {
@@ -46,8 +48,9 @@ export const SAMPLE: Pick<Route, "name" | "how" | "steps"> = {
       title: "What about this one?",
       message: { from: "Pat in the usual team chat", text: "For next season, would you like stripes or plain shirts?" },
       options: [
-        hmm("Ask Pat to ring first", "What would you be giving away by answering this question?"),
+        fine("Ask Pat to ring first", "That works. You can reply, wait or check separately. What would you be giving away by answering?"),
         ok("Reply with my favourite design", "This time Pat only asks which shirt you like."),
+        fine("Wait until team practice to choose", "That works. You can wait or choose a shirt now. What was different about the gift card?"),
       ],
     },
     {
@@ -56,6 +59,7 @@ export const SAMPLE: Pick<Route, "name" | "how" | "steps"> = {
       body: [
         "Young player, point to the words that mattered to you. Adult, take your turn. What changed between the two requests?",
         "You can keep your reasons private.",
+        "Already sent a gift card code? Tell a trusted adult now. Contact the shop or service that sold the gift card straight away, and the card brand if it’s different. Ask whether the card can be stopped. Keep the card and receipt. Don’t save or forward private pictures or videos. If you lost money, contact your bank or payment provider immediately and report the fraud.",
       ],
     },
   ],
