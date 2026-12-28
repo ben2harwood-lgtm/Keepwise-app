@@ -66,13 +66,27 @@ dependencies {
 apply from: 'capacitor.build.gradle'
 
 // BridgeFileCallsTest starts the real Capacitor bridge, which reads capacitor.config.json from the app's assets.
-// `npx cap sync` writes that file; a debug build or unit-test run without a sync gets the project's own config (the
-// file cap sync starts from). A file a sync wrote is never replaced, and release builds are untouched.
-def capConfig = file('src/main/assets/capacitor.config.json')
-def copyCapConfig = tasks.register('copyCapConfigForDebug', Copy) {
-    from('../../capacitor.config.json')
-    into('src/main/assets')
-    onlyIf { !capConfig.exists() }
+// `npx cap sync` writes that file into src/main/assets. Without a sync, debug builds and unit tests (which use the
+// debug assets) get the project's own config (the file cap sync starts from), copied into the build folder only.
+// Nothing is written to src/main/assets, and release builds never see the copy.
+def capConfigSynced = file('src/main/assets/capacitor.config.json')
+def capConfigDir = layout.buildDirectory.dir('generated/capConfigDebug').get().asFile
+// Debug only (unit tests read the merged debug assets; local unit tests have no asset source set of their own).
+android.sourceSets.debug.assets.srcDir(capConfigDir)
+def copyCapConfig = tasks.register('copyCapConfigForDebug') {
+    inputs.file('../../capacitor.config.json')
+    inputs.property('synced', capConfigSynced.exists())
+    outputs.dir(capConfigDir)
+    doLast {
+        project.delete(capConfigDir)
+        capConfigDir.mkdirs()
+        if (!capConfigSynced.exists()) {
+            project.copy {
+                from('../../capacitor.config.json')
+                into(capConfigDir)
+            }
+        }
+    }
 }
 tasks.matching { it.name == 'mergeDebugAssets' }.configureEach { dependsOn copyCapConfig }
 

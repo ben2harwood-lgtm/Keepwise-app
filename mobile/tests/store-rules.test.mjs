@@ -444,5 +444,17 @@ test("A8: Save as PDF and the folder line are registered, and stay off until Ben
   const pdf = android.slice(android.indexOf("private void savePdfInto("), android.indexOf("private void pdfDone("));
   assert.match(pdf, /openNewDocument\(context, folder, name, "application\/pdf"\)/);
   assert.match(pdf, /if \(!filesAllowed\(\) \|\| !StoreRules\.saveStillWanted\(savingPage, savingSince, view\(\)\.getUrl\(\), relockedAt\)\)/);
-  assert.match(pdf, /PdfWriter\.write\(view\(\)\.createPrintDocumentAdapter\("KeepWise"\), attributes, file,/);
+  assert.match(pdf, /PdfWriter\.write\(view\(\)\.createPrintDocumentAdapter\("KeepWise"\), attributes,\s*document\.file, cancel, finished\);\s*\} catch \(RuntimeException e\) \{[^}]*finished\.finished\(false\);/);
+  // A time limit cancels the drawing, and so does the plugin being destroyed; either way the call is answered once.
+  assert.match(pdf, /view\(\)\.postDelayed\(stop\[0\], PDF_TIME_LIMIT_MS\);/);
+  assert.match(android, /PDF_TIME_LIMIT_MS = 60_000;/);
+  assert.match(android, /handleOnDestroy\(\) \{[\s\S]{0,700}if \(stop != null\) \{\s*stop\.run\(\);/);
+  // The busy flag is always released, and a document that wasn't written is deleted.
+  const done = android.slice(android.indexOf("private void pdfDone("), android.indexOf("private Uri savedFolder("));
+  assert.match(done, /try \{\s*done = document != null && finishDocument\(context, document, written\);\s*\} finally \{\s*WRITING\.set\(false\);/);
+  assert.match(android, /boolean done = closeDocument\(document\.file, written\);\s*if \(!done\) deleteDocument\(context\.getContentResolver\(\), document\.uri\);/);
+  // The writer answers once, whatever the adapter does.
+  const writer = readFileSync(new URL("../android/app/src/main/java/android/print/PdfWriter.java", import.meta.url), "utf8");
+  assert.match(writer, /if \(!ended\.compareAndSet\(false, true\)\) return;/);
+  assert.equal((writer.match(/catch \(RuntimeException e\)/g) ?? []).length, 3);
 });

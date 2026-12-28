@@ -88,6 +88,9 @@ public class StoreRulesPlugin extends Plugin {
     private String savingType;
     // J01-4: the save in progress is the page itself as a PDF (savePdf), not bytes from the web.
     private boolean savingPdf;
+    // J01-4: a PDF being drawn gets at most this long, and stops when the plugin is destroyed (pdfStop).
+    private static final long PDF_TIME_LIMIT_MS = 60_000;
+    private Runnable pdfStop;
     // J01-5: the folder the family chose once (a tree URI with a persisted grant), in app-private preferences.
     private static final String SAVE_FOLDER = "kw.saveFolder";
 
@@ -730,30 +733,60 @@ public class StoreRulesPlugin extends Plugin {
         Activity activity = getActivity();
         String name = savingName;
         FILE_WRITER.execute(() -> {
-            ParcelFileDescriptor file = openNewDocument(context, folder, name, "application/pdf");
-            if (activity.isFinishing() || activity.isDestroyed()) { pdfDone(activity, call, file, false, null); return; }
+            NewDocument document = openNewDocument(context, folder, name, "application/pdf");
+            if (activity.isFinishing() || activity.isDestroyed()) { pdfDone(activity, call, document, false, null); return; }
             activity.runOnUiThread(() -> {
-                if (file == null || saving != call) { pdfDone(activity, call, file, false, null); return; }
+                if (document == null || saving != call) { pdfDone(activity, call, document, false, null); return; }
                 if (!filesAllowed() || !StoreRules.saveStillWanted(savingPage, savingSince, view().getUrl(), relockedAt)) {
-                    pdfDone(activity, call, file, false, "unavailable");
+                    pdfDone(activity, call, document, false, "unavailable");
                     return;
                 }
-                PrintAttributes attributes = new PrintAttributes.Builder()
-                    .setMediaSize(PrintAttributes.MediaSize.ISO_A4)
-                    .setResolution(new PrintAttributes.Resolution("pdf", "pdf", 600, 600))
-                    .setMinMargins(PrintAttributes.Margins.NO_MARGINS)
-                    .build();
-                android.print.PdfWriter.write(view().createPrintDocumentAdapter("KeepWise"), attributes, file,
-                    written -> pdfDone(activity, call, file, written, null));
+                // Answered once: by the writer, by the time limit, or when the plugin is destroyed.
+                AtomicBoolean answered = new AtomicBoolean();
+                CancellationSignal cancel = new CancellationSignal();
+                Runnable[] stop = new Runnable[1];
+                stop[0] = () -> {
+                    cancel.cancel();
+                    if (pdfStop == stop[0]) pdfStop = null;
+                    if (answered.compareAndSet(false, true)) pdfDone(activity, call, document, false, null);
+                };
+                pdfStop = stop[0];
+                view().postDelayed(stop[0], PDF_TIME_LIMIT_MS);
+                android.print.PdfWriter.Done finished = written -> {
+                    if (!answered.compareAndSet(false, true)) return;
+                    view().removeCallbacks(stop[0]);
+                    if (pdfStop == stop[0]) pdfStop = null;
+                    pdfDone(activity, call, document, written, null);
+                };
+                try {
+                    PrintAttributes attributes = new PrintAttributes.Builder()
+                        .setMediaSize(PrintAttributes.MediaSize.ISO_A4)
+                        .setResolution(new PrintAttributes.Resolution("pdf", "pdf", 600, 600))
+                        .setMinMargins(PrintAttributes.Margins.NO_MARGINS)
+                        .build();
+                    android.print.PdfWriter.write(view().createPrintDocumentAdapter("KeepWise"), attributes,
+                        document.file, cancel, finished);
+                } catch (RuntimeException e) {
+                    // For example "printing is already pending" while an earlier print is still rendering.
+                    finished.finished(false);
+                }
             });
         });
     }
 
-    /** J01-4: closes the PDF (on the worker), lets the next save or print start, and answers the call once. */
-    private void pdfDone(Activity activity, PluginCall call, ParcelFileDescriptor file, boolean written, String refusal) {
+    /**
+     * J01-4: closes the PDF (on the worker), deletes it unless it was written, lets the next save or print start
+     * (WRITING is always released), and answers the call once.
+     */
+    private void pdfDone(Activity activity, PluginCall call, NewDocument document, boolean written, String refusal) {
+        Context context = activity.getApplicationContext();
         FILE_WRITER.execute(() -> {
-            boolean done = file != null && closeDocument(file, written);
-            WRITING.set(false);
+            boolean done;
+            try {
+                done = document != null && finishDocument(context, document, written);
+            } finally {
+                WRITING.set(false);
+            }
             if (activity.isFinishing() || activity.isDestroyed()) return;
             activity.runOnUiThread(() -> {
                 if (saving != call) return;
@@ -789,7 +822,7 @@ public class StoreRulesPlugin extends Plugin {
      * folder with DocumentsContract.createDocument, which always makes a new document (the provider adds " (1)" if
      * the name is taken), and only then opened with "w". A folder whose provider can't create documents
      * (no FLAG_DIR_SUPPORTS_CREATE) is refused ("failed"). On a failed write the provider is told (closeWithError,
-     * where it supports it) and the call fails; nothing is deleted. Worker thread only.
+     * where it supports it), the new document is deleted, and the call fails. Worker thread only.
      */
     private static boolean writeNewDocument(Context context, Uri folder, String name, String type, String base64) {
         byte[] bytes;
@@ -799,26 +832,26 @@ public class StoreRulesPlugin extends Plugin {
             bytes = null;
         }
         if (bytes == null) return false;
-        ParcelFileDescriptor file = openNewDocument(context, folder, name, type);
-        if (file == null) return false;
+        NewDocument document = openNewDocument(context, folder, name, type);
+        if (document == null) return false;
         boolean written;
         try {
-            // Not closed itself: the descriptor stays owned by `file`, which is closed (or closed with an error) below.
-            FileOutputStream out = new FileOutputStream(file.getFileDescriptor());
+            // Not closed itself: the descriptor stays owned by the document, which is closed (or closed with an error) below.
+            FileOutputStream out = new FileOutputStream(document.file.getFileDescriptor());
             out.write(bytes);
             out.flush();
             written = true;
         } catch (Exception | OutOfMemoryError e) {
             written = false;
         }
-        return closeDocument(file, written);
+        return finishDocument(context, document, written);
     }
 
     /**
      * J01-5: a new document in the chosen folder, opened with "w", or null. Only a content:// folder that this app
      * holds a write grant for, and never one of the app's own providers (J08-2). Worker thread only.
      */
-    private static ParcelFileDescriptor openNewDocument(Context context, Uri folder, String name, String type) {
+    private static NewDocument openNewDocument(Context context, Uri folder, String name, String type) {
         boolean tree;
         try {
             tree = DocumentsContract.isTreeUri(folder);
@@ -851,10 +884,45 @@ public class StoreRulesPlugin extends Plugin {
             target = null;
         }
         if (target == null) return null;
+        ParcelFileDescriptor file;
         try {
-            return resolver.openFileDescriptor(target, "w");
+            file = resolver.openFileDescriptor(target, "w");
         } catch (Exception e) {
+            file = null;
+        }
+        if (file == null) {
+            deleteDocument(resolver, target);
             return null;
+        }
+        return new NewDocument(target, file);
+    }
+
+    /** J01-5: a document this save has just created, and its open "w" descriptor. */
+    private static final class NewDocument {
+        final Uri uri;
+        final ParcelFileDescriptor file;
+
+        NewDocument(Uri uri, ParcelFileDescriptor file) {
+            this.uri = uri;
+            this.file = file;
+        }
+    }
+
+    /**
+     * Closes a document this save created. If it wasn't written (refused, failed, cancelled), it is deleted, so no
+     * empty or partial file is left behind; only ever the document just made, never one that existed. True if written.
+     */
+    private static boolean finishDocument(Context context, NewDocument document, boolean written) {
+        boolean done = closeDocument(document.file, written);
+        if (!done) deleteDocument(context.getContentResolver(), document.uri);
+        return done;
+    }
+
+    private static void deleteDocument(ContentResolver resolver, Uri document) {
+        try {
+            DocumentsContract.deleteDocument(resolver, document);
+        } catch (Exception e) {
+            // The provider wouldn't delete it: the call still fails, and the family sees no "saved".
         }
     }
 
@@ -993,6 +1061,12 @@ public class StoreRulesPlugin extends Plugin {
     @Override protected void handleOnDestroy() {
         // A save whose picker is still open dies with the activity: nothing is written later. A write already
         // accepted finishes on the shared worker and keeps every new save and print waiting until it has (J08-9).
+        // J01-4: a PDF still being drawn is cancelled; its file is deleted and save and print are free again.
+        // (A time limit that fires later finds the call already answered and does nothing.)
+        Runnable stop = pdfStop;
+        if (stop != null) {
+            stop.run();
+        }
         saving = null;
         picked = null;
         savingName = null;

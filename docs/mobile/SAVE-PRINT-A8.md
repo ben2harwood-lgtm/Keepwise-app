@@ -82,7 +82,9 @@ One sheet at a time: a second save or print while one is open rejects with "busy
   will show one line, "Choose a folder for your KeepWise files. Next time they’ll save there.", with the system's own
   OK and Cancel; that line is wording pending Ben's approval (CLM-414-002), so until `FOLDER_LINE_APPROVED` is set the
   picker opens with no app text. The app has no control yet to choose a different folder later (that needs new
-  wording). A failed save may leave an empty or incomplete file. Keep your previous backup until you have checked the new one. If the app is killed while the picker is open, the save is lost and nothing is written later. Print uses the system print sheet with
+  wording). A refused, failed or cancelled save leaves no file: the new file is deleted (Save as PDF too, which also
+  stops after 60 seconds or when the app closes). If the storage provider won't delete it, an empty or incomplete
+  file can remain. Keep your previous backup until you have checked the new one. If the app is killed while the picker is open, the save is lost and nothing is written later. Print uses the system print sheet with
   the page itself; no file.
 
 ## Manual device test (both apps)
@@ -106,13 +108,13 @@ Use a signed-in member on the KeepWise site, with the web side's save and print 
 6. **Temporary folder (iPhone).** After each of 1 to 3, `tmp/KeepWiseFiles` holds nothing.
 7. **Print.** Print a household plan page (Android: with the household lock off; with it on, print isn't offered
    there and `print()` is refused).
+   Expect the print sheet, the page's print layout, "opened" after printing or saving as PDF, and "cancelled" after
+   closing it. No file is left behind.
 7a. **Save as PDF (Android, once CLM-414-001 is approved).** With the lock on and unlocked, on a household plan page,
    `fileSupport()` answers `pdf: true` with the label. Save as PDF: a new PDF of the page appears in the chosen folder
    (a second one gets " (1)"); it opens and prints from Files or Drive. Before approval: `pdf: false` and `savePdf()`
    is refused. Tap Save as PDF, then lock and stay away past the lock time while the folder picker is open: nothing
-   is written ("unavailable").
-   Expect the print sheet, the page's print layout, "opened" after printing or saving as PDF, and "cancelled" after
-   closing it. No file is left behind.
+   is written ("unavailable") and no empty PDF is left in the folder.
 8. **iPad.** The share and print sheets appear centred on the page in both orientations.
 9. **Not KeepWise.** On a bundled page (Home, check-in, emergency) and on any other site, `fileSupport()`,
    `saveFile()` and `print()` all reject, and the web side shows no save or print controls.
@@ -126,12 +128,16 @@ Use a signed-in member on the KeepWise site, with the web side's save and print 
 9b. **Android after Home.** Open the bundled Home, go on to the KeepWise site, and check that save and print are
    offered (`Capacitor.Plugins.StoreRules.fileSupport()` answers).
 10. **Offline.** With no connection, a save or print from an already-open page still works (nothing is fetched).
+11. **Android 15 and 16 log check (needs a real device).** With the phone connected, run `adb logcat` while doing a
+   Save as PDF (CLM-414-001 approved build). There must be no hidden-API or "Accessing hidden" warnings naming the
+   print layout or write callbacks used by `android.print.PdfWriter`, and the PDF must be written.
 
 ## Known risks for the first version
 
 Accepted for the first version, with no code change (Astra J01-9, J01-10, J01-11):
 
-- **A stalled storage provider (Android, J01-9).** Writing to the chosen place has no deadline. If the provider never
+- **A stalled storage provider (Android, J01-9).** Writing a saved file to the chosen place has no deadline (Save as
+  PDF stops drawing the page after 60 seconds). If the provider never
   answers, save and print stay "busy" until the app is restarted. The chosen file may be empty or incomplete.
 - **Print outcomes (Android, J01-10).** A print job the system reports as blocked is answered "opened", and one whose
   state is still unresolved after the last check is answered "cancelled". "Opened" means the page reached the print
