@@ -928,7 +928,7 @@ export function syncNow(schema: MemberSchema): Promise<SyncStatus> {
  */
 function oneTabAtATime<T>(work: () => Promise<T>): Promise<T> {
   const locks = typeof navigator !== "undefined" ? (navigator as { locks?: LockManager }).locks : undefined;
-  return locks ? (locks.request("keepwise-sync", work) as Promise<T>) : work();
+  return locks ? (locks.request("keepwise-sync", async () => work()) as Promise<T>) : work();
 }
 
 async function syncOnce(schema: MemberSchema): Promise<SyncStatus> {
