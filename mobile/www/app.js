@@ -297,24 +297,26 @@
   async function update(request, resume) {
     const saved = localStorage.getItem(key);
     const previous = saved === "monthly" || saved === "quarterly" ? saved : "off";
-    let value = request || previous;
+    const value = request || previous;
     let message;
     try {
+      // Q03 J01-3: the family's choice (how often) is kept apart from notification permission. With permission off
+      // the choice is still saved and shown, nothing is scheduled, and the reminders are scheduled when permission
+      // comes back (checked every time the app opens or comes back).
+      let allowed = true;
       if (value !== "off") {
         const permission = request ? await notes.requestPermissions() : await notes.checkPermissions();
-        if (permission.display !== "granted") {
-          value = "off";
-          message = denied;
-        }
+        allowed = permission.display === "granted";
+        if (!allowed) message = denied;
       }
       // J01-4: the family's choice is kept from here on, whatever happens below, so a failed or interrupted change
       // is tried again when the app next opens or comes back.
       localStorage.setItem(key, value);
-      if (value === "off") {
+      if (value === "off" || !allowed) {
         // J01-4: every KeepWise reminder id, whatever the plugin lists as scheduled.
         await notes.cancel({ notifications: ids.map(id => ({ id })) });
         if ((await scheduled()).size) throw new Error("Cancellation incomplete");
-        return ["off", message || describe("off"), false];
+        return [value, message || describe("off"), false];
       }
       const tok = await reminderToken();
       const found = await scheduled();

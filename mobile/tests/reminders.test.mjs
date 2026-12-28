@@ -76,24 +76,49 @@ function home(saved = "off", overrides = {}, App) {
   };
 }
 
-test("denied permission restores Off and explains settings", async () => {
-  const app = home("off", { requestPermissions: async () => ({ display: "denied" }) });
+test("Q03 J01-3: with permission denied the choice is kept, nothing is scheduled, and Settings is explained", async () => {
+  const app = home("off", { requestPermissions: async () => ({ display: "denied" }), checkPermissions: async () => ({ display: "denied" }) });
   await settle();
   app.choose("monthly");
   await settle();
-  app.check("off", 0);
+  app.check("monthly", 0);
   assert.match(app.status(), /Settings/);
+  assert.equal(app.elements["ring-count"].textContent, "", "nothing counts down while nothing is scheduled");
+  // Permission comes back (the person turned it on in Settings): the next resume schedules the kept choice,
+  // without asking again.
+  app.plugin.requestPermissions = reject;
+  app.plugin.checkPermissions = async () => ({ display: "granted" });
+  app.events.visibilitychange();
+  await settle();
+  app.check("monthly", 12);
+  assert.equal(app.status(), "12 monthly reminders scheduled. Timing can vary.");
 });
 
-test("returning after revocation cancels without another permission prompt", async () => {
+test("returning after revocation cancels without another permission prompt, and keeps the choice for later", async () => {
   const app = home("quarterly", { requestPermissions: reject });
   await settle();
   app.check("quarterly", 8);
   app.plugin.checkPermissions = async () => ({ display: "denied" });
   app.events.visibilitychange();
   await settle();
-  app.check("off", 0);
+  app.check("quarterly", 0);
   assert.match(app.status(), /Settings/);
+  app.plugin.checkPermissions = async () => ({ display: "granted" });
+  app.events.visibilitychange();
+  await settle();
+  app.check("quarterly", 8);
+});
+
+test("Q03 J01-3: choosing Off with permission denied cancels everything and asks nothing", async () => {
+  let asked = 0;
+  const app = home("monthly", { requestPermissions: async () => { asked++; return { display: "denied" }; } });
+  await settle();
+  app.check("monthly", 12);
+  app.choose("off");
+  await settle();
+  app.check("off", 0);
+  assert.equal(asked, 0);
+  assert.equal(app.status(), "Off.");
 });
 
 test("rapid changes while scheduling are serialised, last choice wins", async () => {
@@ -237,7 +262,7 @@ test("a native resume checks for revocation without relying on browser visibilit
   app.plugin.checkPermissions = async () => ({ display: "denied" });
   resume({ isActive: true });
   await settle();
-  app.check("off", 0);
+  app.check("monthly", 0);
 });
 
 test("unverified partial reminders never leave a stored Off, and keep the family's choice", async () => {
