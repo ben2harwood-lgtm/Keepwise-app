@@ -89,7 +89,11 @@ export function useKept<R>(slot: Slot<R>, { record, finished, dirty, started, to
     }
     if (was === "on" || old) {
       if (found.state === "kept") {
-        if (found.raw === seen.current || old) return;
+        if (found.raw === seen.current || old) {
+          // A change that couldn't be written while this was out of reach gets another try.
+          if (!old && latest.current.behind && write(seen.current)) setNote("kept");
+          return;
+        }
         // Something here isn't in that copy, so the adult chooses before it is replaced.
         if (pending()) { seen.current = null; become("elsewhere", true); setNote(null); }
         else { show(found); setNote("changed"); }

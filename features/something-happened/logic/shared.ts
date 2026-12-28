@@ -27,9 +27,9 @@ export const MAX_REF = 40;
 function looksLikeCard(value: string): boolean {
   if (/\d{20}/.test(value)) return true;
   return (value.match(/\d(?:[ ./-]*\d)+/g) ?? []).some((run) => {
-    // More digits than a card has: one may start anywhere in them.
+    // More digits than a card has: one may be at either end of them.
     const digits = run.replace(/\D/g, "");
-    if (digits.length > 16 && [...digits].some((_, from) => isCard(digits.slice(from, from + 16)) || isCard(digits.slice(from, from + 15)))) return true;
+    if (digits.length > 16 && [digits.slice(0, 16), digits.slice(0, 15), digits.slice(-16), digits.slice(-15)].some(isCard)) return true;
     const parts = run.split(/\D+/);
     return parts.some((_, from) => parts.some((__, to) => to >= from && isCard(parts.slice(from, to + 1).join(""))));
   });
@@ -93,6 +93,9 @@ export function policeChanged<R extends Policed>(record: R, merged: R, calls: (r
 /** A plan that belongs to one person. `before` holds the plans of anyone else chosen first, one each, with none of their own. */
 type Personal = { who: Person | null; contacts: Partial<Record<string, Contact>>; before: Personal[] };
 
+const untouched = <R extends Personal>(record: R, empty: R) =>
+  JSON.stringify({ ...record, who: null, startedOn: null, before: [] }) === JSON.stringify(empty);
+
 /**
  * One person's calls, checks and dates never count for another. Choosing a different person sets the whole plan aside and
  * starts theirs, or goes back to it. Null if the person is the same.
@@ -101,17 +104,19 @@ export function forPerson<R extends Personal>(record: R, who: Person | null, emp
   if (!record.who || !who || who === record.who) return null;
   const before = (record.before as R[]).filter((plan) => plan.who !== who);
   const theirs = (record.before as R[]).find((plan) => plan.who === who) ?? { ...empty, who };
-  const blank = JSON.stringify({ ...record, who: null, startedOn: null, before: [] }) === JSON.stringify(empty);
-  return { ...theirs, before: blank ? before : [...before, { ...record, before: [] }] };
+  return { ...theirs, before: untouched(record, empty) ? before : [...before, { ...record, before: [] }] };
 }
 
 /** Names the plan on show, so nothing half-typed for one person is left in another's forms. Empty until there is more than one. */
 export const planOf = ({ who, before }: Pick<Personal, "who" | "before">) => before.length ? [who, ...before.map((plan) => plan.who)].join() : "";
 
-/** The wrong person was chosen first: the plan just set aside is this one's after all. */
-export function bringBack<R extends Personal>(record: R): R | null {
+/** The plans set aside for anyone else. Problems that aren't about one person have none. */
+export const plansBefore = <R>(record: R): readonly R[] => (record as { before?: readonly R[] }).before ?? [];
+
+/** The wrong person was chosen first: the plan just set aside is this one's after all. Only while this one is untouched, so nothing in it is lost. */
+export function bringBack<R extends Personal>(record: R, empty: R): R | null {
   const last = (record.before as R[]).at(-1);
-  return last && Object.keys(record.contacts).length === 0 ? { ...last, who: record.who, before: record.before.slice(0, -1) } : null;
+  return last && untouched(record, empty) ? { ...last, who: record.who, before: record.before.slice(0, -1) } : null;
 }
 
 export const validBefore = (value: unknown, parse: (item: unknown) => Personal | null): boolean =>

@@ -278,6 +278,14 @@ describe("a damaged or altered record", () => {
   });
 });
 
+it("tells the dashboard about the soonest step in anyone's plan", () => {
+  const over: PathRecord = { ...record, who: "me", contacts: { ...record.contacts, report: record.contacts.bank }, outcome: "refunded", secure: ["password", "code", "card", "device"], keep: ["messages", "numbers", "payment"], checkIns: ["today", "week", "month"] };
+  keep(over, "2027-01-11", true);
+  expect(openProblem("2027-01-12")).toBeNull();
+  keep({ ...over, before: [record] }, "2027-01-11", false);
+  expect(openProblem("2027-01-12")).toEqual({ on: null });
+});
+
 describe("a picture of a child", () => {
   const picture = { problem: "picture", parse: parsePicture, keepable: keepablePicture } as const;
   const answered = { ...emptyPicture, startedOn: "2027-01-11", kind: "sexual" as const, pressure: "yes" as const, advice: "yes" as const, contacts: { police: { on: "2027-01-11", ref: "P 1" } }, covered: "yes" as const };

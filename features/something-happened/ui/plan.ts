@@ -16,8 +16,8 @@ export type Plan<R, Step extends string, Id extends string> = Slot<R> & {
   begin?: (today: string) => Partial<R>;
   /** Read before anything else, straight after the 999 line. It stays on show however far the adult has got. */
   first?: ReactElement;
-  /** The step that asks who it happened to, where a plan set aside for someone else can be opened again. */
-  personStep?: Step;
+  /** The step that asks who it happened to, and what each answer is called. Each person has a plan of their own. */
+  person?: { step: Step; words: Record<Person, string> };
   /** The lines that send an adult with a more urgent problem to the emergency page. */
   notThis: ReactNode;
   /** Anything more to know before keeping this kind of record. */
@@ -51,13 +51,6 @@ export function contactRows<C extends string>(
     const reference = noReference.includes(id) ? "" : contact?.ref ? `. Reference: ${contact.ref}` : ". No reference yet";
     return [words[id].saved, contact && longDay(contact.on) + reference];
   });
-}
-
-/** The calls made for anyone else, each under the person they were for. */
-export function beforeRows<C extends string>(
-  ids: readonly C[], before: readonly { who: Person | null; contacts: Partial<Record<C, Contact>> }[], words: Record<C, { saved: string }>, people: Record<Person, string>,
-): Row[] {
-  return before.flatMap(({ who, contacts }) => contactRows(ids, contacts, words).map(([label, value]): Row => [`${who && people[who]}: ${label}`, value]));
 }
 
 export function checkInRow<T extends CheckIn>(ids: readonly T[], ticked: readonly CheckIn[], dateFor: (id: T) => string | null, today: string): Row {

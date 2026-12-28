@@ -217,9 +217,9 @@ export function DontPay({ line }: { line: string }) {
 }
 
 /** Beside the question about who it happened to, once another person's plan has been set aside. */
-export function OtherPerson<R extends Parameters<typeof bringBack>[0]>({ record, change }: { record: R; change: (next: Partial<R>) => void }) {
+export function OtherPerson<R extends Parameters<typeof bringBack>[0]>({ record, empty, change }: { record: R; empty: R; change: (next: Partial<R>) => void }) {
   if (!record.before.length) return null;
-  const back = bringBack(record);
+  const back = bringBack(record, empty);
   return <div className={styles.warning}>
     <P role="status">{NEW.otherPerson}</P>
     {back && <button type="button" className="button button-secondary" onClick={() => change(back)}>{NEW.wrongPerson}</button>}

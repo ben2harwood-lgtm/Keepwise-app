@@ -506,8 +506,9 @@ await Promise.all([
     ok('with nothing typed for the first in its forms', await p.locator('#money-bank input[type=text]').inputValue() === '' && !(await txt(p)).includes('typed something'));
     if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/someone-else.png`, fullPage: true });
     await p.waitForTimeout(150);
+    ok('what is left for the first stays in the top card', /Me\n+Secure your accounts/.test(await p.locator('section', { has: p.locator('#next-money') }).innerText()));
     ok('and both are kept', (await raw(p)).includes('AB 123'));
-    await pick('Me');
+    await p.getByRole('button', { name: /Open this plan/ }).click();
     ok('and going back finds the first', (await p.locator('#money-bank').innerText()).includes('AB 123'));
     await pick('A child');
     await p.getByRole('button', { name: /I chose the wrong person/ }).click();

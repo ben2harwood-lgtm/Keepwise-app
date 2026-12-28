@@ -135,3 +135,6 @@ export function stepDone(record: PathRecord, step: StepId): boolean {
     case "after": return record.checkIns.length === CHECK_INS.length;
   }
 }
+
+/** Done without a bank call or a report, so the page never says one was made. */
+export const stepAnswered = ({ contacts }: PathRecord, step: StepId) => (step === "bank" && !contacts.bank) || (step === "report" && !contacts.report);

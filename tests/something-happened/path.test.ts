@@ -221,8 +221,9 @@ describe("what to do next", () => {
     expect(back).toMatchObject({ ...waiting, before: [{ who: "me", contacts: { bank: { ref: "ME 1" } } }] });
     expect(changed(back, { who: "me" }).contacts.bank?.ref).toBe("ME 1");
     // A wrong tap at the start can be put right, but never over calls already made for this one.
-    expect(changed(theirs, bringBack(theirs)!)).toEqual({ ...waiting, who: "me" });
-    expect(bringBack(mine)).toBeNull();
+    expect(changed(theirs, bringBack(theirs, emptyRecord)!)).toEqual({ ...waiting, who: "me" });
+    expect(bringBack(mine, emptyRecord)).toBeNull();
+    expect(bringBack({ ...theirs, secure: ["code"] }, emptyRecord)).toBeNull();
     // Nothing is set aside when there is nothing to set aside.
     expect(changed({ ...emptyRecord, startedOn: "2027-01-11", who: "me" }, { who: "child" }).before).toEqual([]);
     expect(parseRecord({ ...waiting, before: [{ ...waiting, before: [waiting] }] })).toBeNull();
@@ -395,6 +396,21 @@ describe("wording", () => {
     inOrder(at(shown(account, { money: "yes" }), "account-money"), "Could the person who got into", SHARED.watched, APPROVED.callBank, "I've called the bank");
     inOrder(at(shown(phone), "phone-money"), SHARED.phoneBank, "Was a physical bank card");
     inOrder(at(shown(phone, { kind: "stolen" }), "phone-report"), SHARED.theft, SHARED.theftLater, "Is it insured?");
+  });
+  it("never says a call or a report was made when it wasn't", () => {
+    const html = text(shown(money, { noBank: true, noReport: true }));
+    expect(html).not.toMatch(/You reported it|You called the bank/);
+    expect(html).toContain("Answered by you");
+    expect(html).toContain("(answered by you)");
+  });
+  it("isn't finished while anyone else's plan is open, on screen or on paper", () => {
+    const over: PathRecord = { ...firstDay, who: "child", payment: "transfer", outcome: "refunded", checkIns: ["today", "week", "month"] };
+    const refused: PathRecord = { ...firstDay, who: "me", payment: "transfer", outcome: "refused", contacts: { ...firstDay.contacts, complaint: called }, finalOn: "2027-01-11" };
+    expect(text(shown(money, over))).toContain("Nothing left to do");
+    const both = text(shown(money, { ...over, before: [refused] }));
+    expect(both).not.toContain("Nothing left to do");
+    inOrder(both, "This plan is finished", "Me", "Decide whether to go to the ombudsman");
+    expect(both).toContain("Send your complaint to the ombudsman by");
   });
   it("keeps help for a child who may hurt themselves in sight before the first question", () => {
     for (const html of [shown(bullying, {}), shown(picture, {})]) inOrder(text(html), SHARED.urgent, bullyingWords.BULLYING.hurting, APPROVED.lifeAtRisk, APPROVED.crisis, "Do this next");

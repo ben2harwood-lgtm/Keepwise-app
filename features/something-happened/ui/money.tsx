@@ -2,7 +2,7 @@
 
 import React from "react";
 import { longDay } from "../logic/days";
-import { bankDate, canComplain, checkInDate, lastBankDate, nextAction, ombudsmanDate, stepDone, STEPS } from "../logic/path";
+import { bankDate, canComplain, checkInDate, lastBankDate, nextAction, ombudsmanDate, stepAnswered, stepDone, STEPS } from "../logic/path";
 import { changed, CONTACTS, emptyRecord, KEEP, OUTCOMES, parseRecord, PAYMENTS, SECURE, type PathRecord } from "../logic/record";
 import { CHECK_INS, NATIONS, PEOPLE, toggled } from "../logic/shared";
 import {
@@ -10,7 +10,7 @@ import {
 } from "../words";
 import { SHARED } from "../words-shared";
 import { CheckIns, Choice, ContactForm, DateField, Due, OtherPerson, P, Threats, Tick, Watched, type Part } from "./parts";
-import { beforeRows, checkInRow, contactRows, dated, type Plan, type Row } from "./plan";
+import { checkInRow, contactRows, dated, type Plan, type Row } from "./plan";
 import styles from "./path.module.css";
 
 type MoneyPart = Part<PathRecord>;
@@ -155,7 +155,7 @@ function After({ record, change, today }: MoneyPart) {
     <P>{APPROVED.low}</P>
     <P>{APPROVED.crisis}</P>
     <Choice legend="Who did it happen to?" options={PEOPLE} words={PEOPLE_WORDS} value={who} onChange={(next) => change({ who: next })} />
-    <OtherPerson record={record} change={change} />
+    <OtherPerson record={record} empty={emptyRecord} change={change} />
     {who && who !== "me" && <P className={styles.warning}><strong>{APPROVED.lifeAtRisk}</strong></P>}
     {who && <CheckIns ids={CHECK_INS} words={CHECK_IN_WORDS[who]} dateFor={(id) => checkInDate(record, id)} ticked={record.checkIns} today={today }
       onToggle={(id) => change({ checkIns: toggled(record.checkIns, id) })} />}
@@ -173,7 +173,6 @@ function rows(record: PathRecord, today: string): Row[] {
     ["Who it happened to", who && PEOPLE_WORDS[who]],
     ["How the money was paid", payment && PAYMENT_WORDS[payment]],
     ...contactRows(CONTACTS, contacts, CONTACT_WORDS),
-    ...beforeRows(CONTACTS, record.before, CONTACT_WORDS, PEOPLE_WORDS),
     [bank?.from === "bank" ? "The bank said you’d hear by" : "You should hear by", bank && !outcome && !record.settled ? longDay(bank.on) : null],
     ["A decision is due no later than", payment === "transfer" && !outcome ? dated(lastBankDate(record)) : null],
     ["What the bank said", outcome && OUTCOME_WORDS[outcome]],
@@ -187,9 +186,9 @@ function rows(record: PathRecord, today: string): Row[] {
 export const money: Plan<PathRecord, (typeof STEPS)[number], keyof typeof NEXT_WORDS> = {
   problem: "money", parse: parseRecord, empty: emptyRecord, changed, first: <P className={styles.urgent}>{SHARED.stillHappening}</P>, notThis: <><Threats /> {SHARED.threatsMoney}</>,
   begin: (startedOn) => ({ startedOn }),
-  steps: STEPS, stepWords: STEP_WORDS, done: stepDone, next: nextAction, nextWords: NEXT_WORDS,
+  steps: STEPS, stepWords: STEP_WORDS, done: stepDone, answered: stepAnswered, next: nextAction, nextWords: NEXT_WORDS,
   actions: { bank: callBank },
-  personStep: "after", bodies: { bank: Bank, secure: Secure, keep: Keep, report: Report, chase: Chase, after: After },
+  person: { step: "after", words: PEOPLE_WORDS }, bodies: { bank: Bank, secure: Secure, keep: Keep, report: Report, chase: Chase, after: After },
   contactSteps: { bank: "bank", report: "report", complaint: "chase", ombudsman: "chase" },
   rows, sources: SOURCES,
   sourceNote: <>Last checked 22 December 2026. The steps come from our <a href="/first-hour">first hour guide</a>. The dates come from:</>,
