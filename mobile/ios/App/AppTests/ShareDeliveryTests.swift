@@ -218,6 +218,17 @@ final class CheckerPageTests: XCTestCase {
         XCTAssertFalse(StoreRules.isBlocked(URL(string: "capacitor://localhost/account-deletion.html")))
     }
 
+    /// Both buying checks read a host the same way, so "keepwise.uk." is keepwise.uk for the Apple routes too.
+    func testStoreRulesHostDropsATrailingDot() {
+        for (address, host) in [("https://KeepWise.uk./api/billing/apple/start", "keepwise.uk"),
+                                ("https://keepwise.uk/x", "keepwise.uk"), ("https://checkout.stripe.com./", "checkout.stripe.com")] {
+            XCTAssertEqual(StoreRules.normalHost(URLComponents(string: address)!), host, address)
+        }
+        XCTAssertTrue(StoreRules.isBlocked(URL(string: "https://keepwise.uk./pricing")))
+        // With KWAppleIAP off (the default build), even a plain POST to an Apple route stays blocked.
+        XCTAssertTrue(StoreRules.isBlocked(URL(string: "https://keepwise.uk./api/billing/apple/start"), method: "POST"))
+    }
+
     func testStoreRulesBlockBuying() {
         XCTAssertTrue(StoreRules.isBlocked(URL(string: "https://keepwise.uk/checkout")))
         XCTAssertTrue(StoreRules.isBlocked(URL(string: "https://keepwise.uk/library/../Pricing/")))

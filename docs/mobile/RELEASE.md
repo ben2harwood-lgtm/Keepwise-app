@@ -139,6 +139,12 @@ subscription, so "no sales offers" is no longer true there. Use the Apple and Go
       visible words unchanged), so its approval lapsed and CLM-8502 is `pending-ben`. Ben must re-approve it himself
       (`node scripts/approved-wording.mjs CLM-8502`) before this reaches the website branch or any store build. Only
       Ben runs that command. `mobile/tests/emergency.test.mjs` keeps this line here while the claim is pending.
+- [ ] **HOLD iOS permission strings CLM-414-003, CLM-418-008, CLM-418-009 (release blocker):** the Face ID,
+      camera and Photos usage strings in `mobile/ios/App/App/Info.plist` (`NSFaceIDUsageDescription`,
+      `NSCameraUsageDescription`, `NSPhotoLibraryAddUsageDescription`) are shown to users by iOS and are still
+      `pending-ben`. Ben approves each one himself before any store build ships them; only Ben runs
+      `node scripts/approved-wording.mjs`. `mobile/tests/ios-permission-holds.test.mjs` keeps this line here while
+      any of them is pending, and names a new usage string that has no claim in the register.
 - [ ] For the OFF release, confirm there is no share entry on either platform, no Android SEND alias, no
       `CheckThis.appex` or wake-up scheme in the iOS archive, and no checker prompt on the home screen.
       Check the app privacy manifest. Keep share-to-check out of the listing.

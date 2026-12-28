@@ -65,10 +65,18 @@
   // A7-1: the one exemption. Apple's own in-app purchase screen shows StoreKit's price, only at exactly
   // /app/membership, only in the iPhone app, and only inside the screen's [data-kw-apple-paywall] root.
   // Links and forms to /pricing, /checkout, /api/billing and Stripe stay hidden there too (CSS above).
+  // Also only in a build with KWAppleIAP on: the app registers the StoreKit plugin only then (KeepWiseBridge.swift),
+  // and Capacitor lists each registered plugin in window.Capacitor.PluginHeaders, which is all the page can see of
+  // the native setting. Read when a price is checked, not at start, so the header is always in place by then.
+  function appleIAPOn() {
+    var headers = (window.Capacitor && window.Capacitor.PluginHeaders) || [];
+    return Array.prototype.some.call(headers, function (header) { return header && header.name === "AppleStore"; });
+  }
+
   function applePaywall(element) {
     var agent = (window.navigator && window.navigator.userAgent) || "";
     return location.pathname === "/app/membership" && agent.indexOf("KeepWiseApp/") !== -1 &&
-      agent.indexOf("(ios)") !== -1 && typeof element.closest === "function" &&
+      agent.indexOf("(ios)") !== -1 && appleIAPOn() && typeof element.closest === "function" &&
       element.closest("[data-kw-apple-paywall]") !== null;
   }
 

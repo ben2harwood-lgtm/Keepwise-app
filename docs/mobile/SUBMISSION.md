@@ -54,14 +54,29 @@ Each item below names who does it. Nothing here is claimed as done until its evi
    pre-purchase information and renewal line (CLM-393-021, CLM-393-022) stay empty, and no buy button shows, until
    that wording is approved. Stripe (web) purchases are KeepWise's own contracts. Then test both channels
    (STORE-PACK-V1.md section 6 step 13). **Who:** Ben with a legal view; engineering for the tests. Not done.
-8. **Export compliance.** `mobile/ios/App/App/Info.plist` sets `ITSAppUsesNonExemptEncryption` to false. That
-   stands only if a written assessment confirms it for the whole app and its libraries. Inventory found so far:
-   HTTPS through the operating system; in the web view, the browser's built-in Web Crypto (AES-GCM for the locked
-   household plan and recovery copy, `lib/household/backup.ts`; SHA-256 in `lib/sync/client.ts`); Apple's
-   CryptoKit in `HouseholdLock.swift`. No separate JavaScript or native crypto library was found in package.json or
-   the Android sources. Engineering completes the inventory (including the share extension if the checker ships);
-   Ben, as declarant, records the answer and any document (including Apple's France declaration if France is a
-   storefront) before upload. **Who:** engineering, then Ben. Not done.
+8. **Export compliance.** `mobile/ios/App/App/Info.plist` sets `ITSAppUsesNonExemptEncryption` to false
+   (pinned by `mobile/tests/export-compliance.test.mjs`). Engineering's evidence (Q06 J01-20, 28 Dec), for the app,
+   its two extensions and the website it shows:
+   - **Network:** HTTPS only, through the operating system (WKWebView, URLSession, StoreKit). No VPN, no custom
+     TLS, no own transport encryption.
+   - **Native iOS:** Apple's CryptoKit `SHA256` in `HouseholdLock.swift` (salted hash of the sign-in mark; a hash,
+     not encryption) and `SecRandomCopyBytes` from Security in `HouseholdLock.swift` and `FileSave.swift` (random
+     salt and file names). Face ID and the passcode go through LocalAuthentication; the app holds no keys of its
+     own. The CheckThis and Widgets extensions import no crypto. The test above fails if any Swift file imports
+     a module outside the listed Apple frameworks.
+   - **In the web view:** the browser's built-in Web Crypto: AES-GCM to lock the household plan and recovery copy
+     on the device (`lib/household/backup.ts`) and SHA-256 in `lib/sync/client.ts`. The evidence workspace uses
+     `@contentauth/c2pa-web` to read and verify content credentials on pictures (signature checks for
+     authenticity, not secrecy); confirm it at the assessment.
+   - **No crypto library** of our own in either package.json (the test checks the names), and none in the
+     Android sources beyond the system `MessageDigest` (SHA-256 and constant-time compares).
+   - **Why this points to "exempt":** everything above is encryption built into Apple's operating system or the
+     browser, used for HTTPS, local data protection, hashing or authentication, with nothing proprietary or
+     non-standard. Apple's guidance treats that as exempt, so the value is false.
+   Ben, as declarant, still answers Apple's export questionnaire himself in App Store Connect, confirms the
+   assessment, and records any document (including Apple's France declaration if France is a storefront) before
+   upload. Re-check before each submission if a crypto source is added (including the share extension if the
+   checker ships). **Who:** engineering (evidence done), then Ben. Not done.
 9. **Household sharing disclosures and children's data.** Sharing is held in code (`lib/sync/held.ts`) until the
    sharing work lands and Ben approves it. If it ships in January this is a blocker; otherwise it must pass before
    sharing opens. The screens shown before

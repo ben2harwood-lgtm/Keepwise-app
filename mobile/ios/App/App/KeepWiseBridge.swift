@@ -1036,8 +1036,7 @@ enum StoreRules {
     static func isBlocked(_ url: URL?) -> Bool {
         guard let url else { return false }
         guard let parts = URLComponents(url: url, resolvingAgainstBaseURL: false) else { return true }
-        var host = (parts.host ?? "").lowercased()
-        if host.hasSuffix(".") { host.removeLast() }
+        let host = normalHost(parts)
         if host == "stripe.com" || host.hasSuffix(".stripe.com") { return true }
         guard keepwiseHosts.contains(host) else { return false }
         return isBlockedPath(parts.percentEncodedPath)
@@ -1051,10 +1050,17 @@ enum StoreRules {
     /// actually lets the POSTs through is the server's middleware (isAppleAppRequest).
     static let appleAppPosts: Set<String> = ["/api/billing/apple/start", "/api/billing/apple/transaction"]
 
+    /// The host as both checks compare it: lower case, without a trailing dot ("keepwise.uk." is keepwise.uk).
+    static func normalHost(_ parts: URLComponents) -> String {
+        var host = (parts.host ?? "").lowercased()
+        if host.hasSuffix(".") { host.removeLast() }
+        return host
+    }
+
     static func isBlocked(_ url: URL?, method: String?) -> Bool {
         if method?.uppercased() == "POST", AppleStorePlugin.enabled, let url,
            let parts = URLComponents(url: url, resolvingAgainstBaseURL: false), parts.scheme == "https",
-           keepwiseHosts.contains((parts.host ?? "").lowercased()), parts.port == nil, parts.query == nil,
+           keepwiseHosts.contains(normalHost(parts)), parts.port == nil, parts.query == nil,
            parts.fragment == nil, appleAppPosts.contains(parts.percentEncodedPath) {
             return false
         }
