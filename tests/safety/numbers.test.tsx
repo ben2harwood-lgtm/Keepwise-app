@@ -7,9 +7,7 @@ import { ChildHelp } from "../../components/academy/ChildHelp";
 import { SomethingReal } from "../../components/academy/SomethingReal";
 import { mdxComponents } from "../../components/Mdx";
 import { Numbers } from "../../components/safety/Dial";
-
-/** Every full phone number outside a link. */
-const loose = (html: string) => html.replace(/<a\b[^>]*>.*?<\/a>/g, "").replace(/<[^>]+>/g, " ").match(/\b0\d{2,4}(?: \d{2,4}){1,3}\b|\b116 123\b/g) ?? [];
+import { loose } from "../helpers/phone-numbers";
 
 it("turns off the iPhone's own number links, which rewrite the page before React starts", () => {
   expect(metadata.formatDetection).toEqual({ telephone: false });
@@ -30,4 +28,12 @@ it("leaves no plain number in the academy's help", () => {
     expect(html).toContain('href="tel:08001111"');
     expect(loose(html)).toEqual([]);
   }
+});
+
+it("finds any full UK number, but never links Ofcom's made-up drama numbers or other digits in groups", () => {
+  const line = "Call 0808 8020 133 or 08000 886 725, text 07401 288595. The caller said 0161 496 0777, then 07700 900123 and 020 7946 0000. Order 0123 45.";
+  const html = render(<Numbers>{line}</Numbers>);
+  expect(html).toBe('Call <a href="tel:08088020133">0808 8020 133</a> or <a href="tel:08000886725">08000 886 725</a>, text <a href="tel:07401288595">07401 288595</a>. The caller said 0161 496 0777, then 07700 900123 and 020 7946 0000. Order 0123 45.');
+  expect(loose(html)).toEqual([]);
+  expect(loose("Call 0800 011 3764 or 0161 496 0777.")).toEqual(["0800 011 3764"]);
 });

@@ -10,6 +10,7 @@ import { KEEP_ANSWERS } from "../../lib/first-phone/keep-switch";
 import { icoRegistration, PrivacySummary } from "../../components/TrustNotes";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
+import { Numbers } from "../../components/safety/Dial";
 import { foundingDisclosed } from "../../lib/billing/founding";
 import { INTERIM_TRANSFER_WORDS, PRIVACY_VERIFICATION, PROVIDER_WORDS, VERIFIED_HOST } from "../../lib/privacy-verification";
 import { PLAN_REMINDERS } from "../../lib/household/reminders-switch";
@@ -136,7 +137,7 @@ export default async function PrivacyPage() {
                   <li>You can leave the certificate blank. If you type names, they stay on this page. We don&apos;t keep them or send them anywhere. Anyone with access to the PDF or printer may see them.</li>
                   <li>Read aloud only uses a voice that is built into your device. If your device doesn&apos;t have one, the button is hidden.</li>
               </ul>}
-              <p>If somebody at home worries you, you can tell a teacher or another adult you trust outside your home. You can call Childline free on 0800 1111. A call may show in your phone’s history. If someone checks your phone, use a safer phone if you can. If you are in danger now, call 999.</p>
+              <p><Numbers>If somebody at home worries you, you can tell a teacher or another adult you trust outside your home. You can call Childline free on 0800 1111. A call may show in your phone’s history. If someone checks your phone, use a safer phone if you can. If you are in danger now, call 999.</Numbers></p>
             </section>
             <section>
               <h2>Changes to this notice.</h2>

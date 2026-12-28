@@ -1,5 +1,6 @@
 import Link from "next/link";
 import React from "react";
+import { Numbers } from "../../../../../components/safety/Dial";
 import { notFound } from "next/navigation";
 import { requireLibraryAccess } from "../../../../../lib/guard";
 import { getMemberSchema } from "../../../../../lib/member/content";
@@ -52,7 +53,7 @@ export default async function ActivityPage({ params }: { params: Promise<{ track
       </div>
       <section id="mission" tabIndex={-1} className={styles.glass} aria-labelledby="mission-title">
         <h2 id="mission-title" className={styles.h2}>Mission: {activity.mission.title}</h2>
-        <ol className={styles.steps}>{activity.mission.steps.map((s, i) => <li key={i}>{s}</li>)}</ol>
+        <ol className={styles.steps}>{activity.mission.steps.map((s, i) => <li key={i}><Numbers>{s}</Numbers></li>)}</ol>
         {activity.mission.link && <p style={{ margin: "var(--kw-space-3) 0 0" }}><a href={activity.mission.link.href}>{activity.mission.link.label}</a></p>}
         <p className={styles.noPrint}><a href="#practice">Try the practice round</a></p>
       </section>

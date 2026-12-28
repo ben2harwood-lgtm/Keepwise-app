@@ -1,4 +1,5 @@
 import React from "react";
+import { Numbers } from "../../../../../components/safety/Dial";
 import { notFound } from "next/navigation";
 import { requireLibraryAccess } from "../../../../../lib/guard";
 import { MemberFrame } from "../../../../../lib/member/ui";
@@ -43,7 +44,7 @@ export default async function AdvancedSessionPage({ params }: { params: Promise<
       </div>
       <section id="action" tabIndex={-1} className={styles.glass} aria-labelledby="action-title">
         <h2 id="action-title" className={styles.h2}>{session.action.title}</h2>
-        <ol className={styles.steps}>{session.action.steps.map((s, i) => <li key={i}>{s}</li>)}</ol>
+        <ol className={styles.steps}>{session.action.steps.map((s, i) => <li key={i}><Numbers>{s}</Numbers></li>)}</ol>
       </section>
       <section className={styles.glass} aria-labelledby="talk-title">
         <h2 id="talk-title" className={styles.h2}>Talk about it</h2>

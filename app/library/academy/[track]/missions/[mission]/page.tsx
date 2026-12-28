@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import React from "react";
+import { Numbers } from "../../../../../../components/safety/Dial";
 import { HelpFirst } from "../../../../../../components/academy/HelpFirst";
 import { BeforeYouStart, OfficialHelp, TalkAboutIt } from "../../../../../../components/academy/ItemNotes";
 import styles from "../../../../../../components/academy/academy.module.css";
@@ -25,14 +26,14 @@ export default async function MissionPage({ params }: { params: Promise<{ track:
       <BeforeYouStart item={item} />
       <section className={styles.glass} aria-labelledby="stop-title">
         <h2 id="stop-title" className={styles.h2}>When to stop</h2>
-        <p style={{ margin: 0 }}>{safeStop}</p>
+        <p style={{ margin: 0 }}><Numbers>{safeStop}</Numbers></p>
         <h2 className={styles.h2} style={{ marginTop: "var(--kw-space-4)" }}>Keep it private</h2>
         <p style={{ margin: 0 }}>{privacyBoundary}</p>
       </section>
       <section className={styles.glass} aria-labelledby="steps-title">
         <h2 id="steps-title" className={styles.h2}>What to do</h2>
         <ol className={styles.missionSteps}>{steps.map(({ id, instruction, alternative }) => <li key={id}>
-          <p className={styles.instruction}>{instruction}</p>
+          <p className={styles.instruction}><Numbers>{instruction}</Numbers></p>
           {alternative && <p className={styles.message}><strong>Another way:</strong> {alternative}</p>}
         </li>)}</ol>
       </section>

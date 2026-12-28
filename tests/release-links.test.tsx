@@ -39,6 +39,7 @@ import { checkRegister } from "../scripts/claims-check.mjs";
 import { checkRenderedClaims, publicRoutes } from "../scripts/gate/rendered-claims.mjs";
 import { affectedRoutes, routeFromPageFile } from "../scripts/gate/routes.mjs";
 import { auditPage, parsePage } from "../scripts/content/free-launch-link-audit.mjs";
+import { loose } from "./helpers/phone-numbers";
 
 // Static rendering has no mounted App Router. Keep real redirects and fail on navigation during render.
 vi.mock("next/navigation", async original => ({
@@ -391,6 +392,37 @@ it.each(["r0", "r0m", "r1"])("%s renders no internal anchor to a closed or held 
   if (release === "r0") console.log(`R0 launch audit passed on ${screens.length} pages.`);
   // Renders every page in the release; the member tools added more pages than fit the 5 s default.
 }, 30_000);
+
+it.each(["r0", "r0m", "r1"])("%s shows no full phone number that can't be tapped", async (release) => {
+  vi.stubEnv("KEEPWISE_RELEASE", release);
+  const paths = new Set<string>();
+  for (const file of Object.keys(pages)) {
+    const path = file.slice("../app".length, -"/page.tsx".length) || "/";
+    if (!path.includes("[") && status(path) === 200) paths.add(path);
+  }
+  for (const [base, ids] of Object.entries(slugs)) {
+    for (const id of ids) if (status(base + "/" + id) === 200) paths.add(base + "/" + id);
+  }
+  const found: string[] = [];
+  for (const screen of paths) {
+    const document = await renderScreen(screen, release);
+    // The one exception: the line beside the buy buttons (components/BuyBox.tsx) keeps its Northern Ireland number,
+    // 028 9065 0222, as words. It waits on Ben, who has said the home page changes in words only.
+    for (const line of document.querySelectorAll("[data-buy-box] [data-boundary]")) line.remove();
+    // Left as it is on purpose: the printed fridge card on /code-word (components/free-tools/CodeWordBuilder.tsx), whose
+    // Report Fraud number, 0300 123 2040, is read off paper.
+    for (const card of document.querySelectorAll('[aria-label="Fridge card preview"]')) card.remove();
+    for (const number of loose(document.toString())) found.push(`${screen}: ${number}`);
+  }
+  expect(found).toEqual([]);
+}, 30_000);
+
+it("shows no full phone number that can't be tapped in any guide, playbook or platform guide", () => {
+  const found = (["guide", "playbook", "platform"] as const).flatMap((type) => byType(type).flatMap(({ slug, body }) =>
+    loose(renderToStaticMarkup(<Mdx source={body} />)).map((number) => `${type} ${slug}: ${number}`)));
+  expect(byType("playbook").length).toBeGreaterThan(0);
+  expect(found).toEqual([]);
+});
 
 // Include pages with no incoming link and generated slugs beyond the gate's samples.
 function signedOutRoutes(release: string) {
