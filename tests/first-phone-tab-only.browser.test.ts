@@ -89,10 +89,80 @@ describe.skipIf(!existsSync(chrome))("a free plan that lasts only for its tab", 
     await one.evaluate(([key, raw]) => localStorage.setItem(key, raw), [STORAGE_KEY, serialiseKeptChoices(B)]);
     await two.waitForTimeout(200);
     expect([await words(one), await words(two)]).toEqual([first, second]);
-    await one.getByRole("button", { name: "Clear my answers from this device" }).click();
+    await one.getByRole("button", { name: "Clear my answers" }).click();
     await one.waitForURL("**/start");
-    expect(await one.evaluate((key) => localStorage.getItem(key), STORAGE_KEY)).toBeNull();
+    expect(await one.evaluate((key) => localStorage.getItem(key), STORAGE_KEY)).toBe(serialiseKeptChoices(B));
     expect(await words(two)).toBe(second);
+  });
+
+  /** Files whose text arrives when the test says, or never can be read. */
+  const slowFiles = (page: Page) => page.evaluate(() => {
+    const waiting: Record<string, (go: boolean) => void> = {};
+    Object.assign(window, { waiting });
+    const read = Blob.prototype.text;
+    File.prototype.text = function (this: File) { return new Promise((resolve, reject) => { waiting[this.name] = (go) => go ? resolve(read.call(this)) : reject(new DOMException("locked", "NotReadableError")); }); };
+  });
+  const choose = (page: Page, name: string, choices: FirstPhoneChoices) => page.locator("input[type=file]").setInputFiles({ name, mimeType: "application/json", buffer: Buffer.from(serialiseChoices(choices)) });
+  const arrive = (page: Page, name: string, go = true) => page.evaluate(([file, ok]) => (window as unknown as { waiting: Record<string, (go: boolean) => void> }).waiting[file as string](ok as boolean), [name, go] as const);
+
+  it("never brings answers back from a file still being read when Clear is pressed, and empties the page at once (roll-24 Q04 J01-12, J01-13)", async () => {
+    const page = await fromFile(A);
+    await slowFiles(page);
+    await choose(page, "late", B);
+    // The next page never comes, as on a slow connection. Nothing can be asked of a page on its way out, so it tells us.
+    let told = "";
+    await context.route("**/start", () => undefined);
+    await context.route("**/told/*", (route) => { told = route.request().url(); return route.fulfill({ body: "" }); });
+    await page.evaluate(() => {
+      const shown = () => !!document.querySelector("[data-plan]");
+      document.addEventListener("click", () => setTimeout(() => {
+        const cleared = !shown();
+        (window as unknown as { waiting: Record<string, (go: boolean) => void> }).waiting.late(true);
+        setTimeout(() => void fetch(`/told/${cleared}-${shown()}`), 200);
+      }, 100));
+    });
+    await page.getByRole("button", { name: "Clear my answers" }).click({ noWaitAfter: true });
+    await expect.poll(() => told).toContain("true-false");
+  });
+
+  it("uses only the newest file, however late an older one is read", async () => {
+    const wanted = await (await fromFile(B)).locator(".fp-summary").textContent();
+    const page = await fromFile(A);
+    await slowFiles(page);
+    await choose(page, "older", A); await choose(page, "newer", B);
+    await arrive(page, "newer");
+    await page.getByText("Answers loaded from your file.").waitFor();
+    await arrive(page, "older"); await page.waitForTimeout(100);
+    expect(await page.locator(".fp-summary").textContent()).toBe(wanted);
+  });
+
+  it("drops a file still being read when the parent answers the questions instead", async () => {
+    const page = await open("/start");
+    await slowFiles(page);
+    await choose(page, "late", B);
+    for (const name of ["11 to 12", "iPhone", "iPhone"]) { await page.getByRole("button", { name, exact: true }).click(); await page.waitForTimeout(550); }
+    await page.getByRole("button", { name: /None yet/ }).click();
+    await page.getByRole("button", { name: "See my plan" }).click();
+    await plan(page).waitFor();
+    const before = await page.locator(".fp-summary").textContent();
+    await arrive(page, "late"); await page.waitForTimeout(100);
+    expect(await page.locator(".fp-summary").textContent()).toBe(before);
+  });
+
+  it("shows a loaded file's answers in the questions while there is no connection (J01-14)", async () => {
+    const page = await open("/start");
+    await context.setOffline(true);
+    await load(page, serialiseChoices(B));
+    await page.locator('[aria-pressed="true"]', { hasText: "15 to 16" }).waitFor();
+    expect(new URL(page.url()).pathname).toBe("/start");
+  });
+
+  it("never calls a file it couldn't read the wrong kind of file (J01-16)", async () => {
+    for (const page of [await open("/start"), await fromFile(A)]) {
+      await slowFiles(page);
+      await choose(page, "locked", B); await arrive(page, "locked", false);
+      await page.getByText("Nothing was loaded.", { exact: true }).waitFor();
+    }
   });
 
   it("forgets the answers on a reload, and asks the questions again", async () => {

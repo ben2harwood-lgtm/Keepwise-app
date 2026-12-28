@@ -51,6 +51,8 @@ export default async function PlanPage() {
           <div className="kw-glass">
             {isMember && await renewalNotice(user)}
             <FirstPhonePlan facts={publicFacts} isMember={isMember} notice={notice} sales={sales} keepNote={KEEP_ANSWERS ? <KeepAnswersNote /> : <TabOnlyNote />}
+              clearLabel={!KEEP_ANSWERS && claimSignedOff("CLM-400-104") ? "Clear my answers from this tab" : undefined}
+              unreadFile={claimSignedOff("CLM-400-105") ? "We couldn’t read that file. Try again." : null}
               removeProblem={claimSignedOff("CLM-400-089") ? "We couldn’t confirm that your saved answers have gone from this browser. Before anyone else uses it, clear this site’s data in your browser settings." : null}
               clearChanged={claimSignedOff("CLM-400-097") ? "Your saved answers changed in another tab, so they weren’t cleared. Check the answers saved now. To clear them, press the button again." : null}
               storedNote={claimSignedOff("CLM-400-068") && <p className="fine">These answers are only in this tab. The answers saved on this device are the ones kept before. To save these in their place, choose “Save these answers instead”.</p>}>
