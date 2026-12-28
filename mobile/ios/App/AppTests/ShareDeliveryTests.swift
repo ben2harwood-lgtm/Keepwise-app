@@ -377,4 +377,13 @@ final class HouseholdLockTests: XCTestCase {
         XCTAssertTrue(pages.holds(account))
         XCTAssertTrue(pages.holds(url: URL(string: "https://keepwise.uk/account")))
     }
+
+    func testThePreviewHostComesOnlyFromTheBuildsSite() {
+        XCTAssertEqual(StoreRules.hosts(site: "https://keepwise.uk"), ["keepwise.uk", "www.keepwise.uk"])
+        XCTAssertEqual(StoreRules.hosts(site: nil), ["keepwise.uk", "www.keepwise.uk"])
+        XCTAssertEqual(StoreRules.hosts(site: "http://preview.example"), ["keepwise.uk", "www.keepwise.uk"])
+        XCTAssertEqual(StoreRules.hosts(site: "https://Preview.Example"), ["keepwise.uk", "www.keepwise.uk", "preview.example"])
+        // The cookie pick reads the production host (apex keepwise.uk), as the committed Info.plist says.
+        XCTAssertEqual(URL(string: Bundle.main.object(forInfoDictionaryKey: "KWSite") as? String ?? "")?.host, "keepwise.uk")
+    }
 }

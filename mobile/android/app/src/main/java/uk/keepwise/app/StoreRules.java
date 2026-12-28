@@ -13,7 +13,16 @@ import java.util.Locale;
  */
 final class StoreRules {
     static final String[] BLOCKED_PATHS = { "/checkout", "/pricing", "/gift", "/api/billing" };
-    static final String[] KEEPWISE_HOSTS = { "keepwise.uk", "www.keepwise.uk", "keepwise-preview.ben2harwood.workers.dev" };
+    /**
+     * The KeepWise hosts, plus the preview site's host in a test build (BuildConfig.PREVIEW_HOST, from the Gradle
+     * property kwPreviewHost or the git-ignored mobile/preview-site.local; never committed).
+     */
+    static final String[] KEEPWISE_HOSTS = hosts(BuildConfig.PREVIEW_HOST);
+
+    static String[] hosts(String preview) {
+        if (preview == null || preview.isEmpty()) return new String[] { "keepwise.uk", "www.keepwise.uk" };
+        return new String[] { "keepwise.uk", "www.keepwise.uk", preview };
+    }
 
     private StoreRules() {}
 

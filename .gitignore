@@ -39,3 +39,6 @@ public/ocr/
 # Precompiled MDX and parsed frontmatter, made by scripts/generate-mdx.mjs (build, dev, test and typecheck run it)
 /lib/mdx.generated.json
 /lib/frontmatter.generated.json
+
+# The preview site for mobile test builds (docs/mobile/README.md, Building); never committed.
+mobile/preview-site.local

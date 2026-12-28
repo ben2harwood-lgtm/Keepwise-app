@@ -599,7 +599,17 @@ enum ShareLink {
 /// Mirrors StoreRules.java (unit-tested there) and tests/store-rules.test.mjs.
 enum StoreRules {
     static let blockedPaths = ["/checkout", "/pricing", "/gift", "/api/billing"]
-    static let keepwiseHosts: Set<String> = ["keepwise.uk", "www.keepwise.uk", "keepwise-preview.ben2harwood.workers.dev"]
+    /// The KeepWise hosts, plus the preview site's host in a test build pointed at it (scripts/configure.mjs writes
+    /// KWSite from the git-ignored preview-site.local, so the preview name is never committed).
+    static let keepwiseHosts: Set<String> = hosts(site: Bundle.main.object(forInfoDictionaryKey: "KWSite") as? String)
+
+    static func hosts(site: String?) -> Set<String> {
+        var hosts: Set<String> = ["keepwise.uk", "www.keepwise.uk"]
+        if let site, let url = URL(string: site), url.scheme == "https", let host = url.host?.lowercased(), !host.isEmpty {
+            hosts.insert(host)
+        }
+        return hosts
+    }
 
     static func isBlocked(_ url: URL?) -> Bool {
         guard let url else { return false }

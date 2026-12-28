@@ -15,7 +15,22 @@ import { dirname, join } from "node:path";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PRODUCTION = "https://keepwise.uk";
-const ALLOWED = new Set([PRODUCTION, "https://keepwise-preview.ben2harwood.workers.dev"]);
+// The preview site for test builds is never committed: KW_PREVIEW_SITE, or the first line of mobile/preview-site.local
+// (git-ignored; see preview-site.local.example). Without either, only the production site is allowed.
+export function previewSite(env = process.env) {
+  let value = env.KW_PREVIEW_SITE;
+  if (!value) {
+    try {
+      value = readFileSync(join(root, "preview-site.local"), "utf8").split("\n")[0].trim();
+    } catch {
+      value = "";
+    }
+  }
+  if (!value) return null;
+  const url = new URL(value);
+  if (url.protocol !== "https:") throw new Error("The preview site must be an https address");
+  return url.origin;
+}
 
 function shareEntry(xml, name, enabled) {
   const start = "<!-- " + name + " -->\n";
@@ -46,6 +61,8 @@ export function configure(site = PRODUCTION, { checkerLive = false, planOffline 
   const accounts = accountPathAllowed("/sign-in", undefined);
   const url = new URL(site);
   const origin = url.origin;
+  const preview = previewSite();
+  const ALLOWED = new Set(preview ? [PRODUCTION, preview] : [PRODUCTION]);
   if (!ALLOWED.has(origin)) throw new Error(`Unknown KeepWise site: ${origin}. Allowed: ${[...ALLOWED].join(", ")}`);
   const hosts = [url.host];
   configureExtension(checkerLive);

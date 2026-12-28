@@ -6,7 +6,7 @@ import vm from "node:vm";
 
 const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
 const course = createRequire(import.meta.url)("../www/course.js");
-const PREVIEW = "https://keepwise-preview.ben2harwood.workers.dev";
+const PREVIEW = "https://preview.example";
 
 test("the bundled session list matches the course, in order", () => {
   const ids = [...read("../lib/course/sessions.ts").matchAll(/number: (\d+), id: "([^"]+)"/g)];

@@ -214,11 +214,18 @@ cd mobile
 npm ci
 npm test                         # store rules, share link, reminders, offline page vs app/emergency
 node scripts/configure.mjs       # store builds: https://keepwise.uk (default)
-node scripts/configure.mjs https://keepwise-preview.ben2harwood.workers.dev   # test builds only; don't commit
+node scripts/configure.mjs <the preview host's https address>   # test builds only; don't commit the result
 node scripts/configure.mjs --plan-offline   # A4: only once the site sets KEEPWISE_APP_OFFLINE=1; don't commit
 npx cap sync
 node scripts/icons.mjs           # redraw icons and splash from the KeepWise mark (needs Playwright)
 ```
+
+The preview host is never written into the repo. Put its https address on the first line of
+`mobile/preview-site.local` (git-ignored; copy `mobile/preview-site.local.example`) or set `KW_PREVIEW_SITE`.
+`configure.mjs` allows it only then, and writes it into the iOS Info.plist (`KWSite`) and Android strings for that
+test build; Android's Gradle build reads the same file (or `-PkwPreviewHost=<host>`) into `BuildConfig.PREVIEW_HOST`.
+Store builds have neither, so only keepwise.uk is allowed. `tests/no-preview-host.test.mjs` fails if a
+`<name>.<account>.workers.dev` address appears in tracked files.
 
 CI (`.github/workflows/mobile.yml`) runs the tests, builds a debug APK (downloadable from the run for testing on an
 Android phone) and an unsigned iPhone simulator build with Xcode 26 on GitHub's free macOS runner. Signed builds and

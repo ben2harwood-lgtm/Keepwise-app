@@ -18,11 +18,21 @@ android {
         versionCode = Integer.parseInt(System.getenv("KW_VERSION_CODE") ?: "1")
         versionName = System.getenv("KW_VERSION_NAME") ?: "1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        // The preview site's host for test builds, never committed: -PkwPreviewHost=<host>, or the host of the first
+        // line of mobile/preview-site.local (git-ignored). Empty in store builds.
+        def previewFile = rootProject.file("../preview-site.local")
+        def previewHost = findProperty("kwPreviewHost") ?:
+            (previewFile.exists() ? (new URI(previewFile.readLines()[0].trim()).host ?: "") : "")
+        if (!(previewHost ==~ /[a-z0-9.-]*/)) throw new GradleException("kwPreviewHost must be a plain host name")
+        buildConfigField "String", "PREVIEW_HOST", "\"${previewHost}\""
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
              // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
+    }
+    buildFeatures {
+        buildConfig = true
     }
     testOptions {
         // Robolectric runs the share reader (Android graphics, EXIF, cancellation) on the JVM.

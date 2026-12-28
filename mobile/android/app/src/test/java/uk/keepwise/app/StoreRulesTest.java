@@ -234,4 +234,11 @@ public class StoreRulesTest {
         assertFalse(StoreRules.isUnreachableError(android.webkit.WebViewClient.ERROR_REDIRECT_LOOP));
         assertFalse(StoreRules.isUnreachableError(android.webkit.WebViewClient.ERROR_UNSUPPORTED_SCHEME));
     }
+
+    @Test
+    public void thePreviewHostIsAddedOnlyWhenTheBuildSuppliesOne() {
+        assertArrayEquals(new String[] { "keepwise.uk", "www.keepwise.uk" }, StoreRules.hosts(""));
+        assertArrayEquals(new String[] { "keepwise.uk", "www.keepwise.uk" }, StoreRules.hosts(null));
+        assertArrayEquals(new String[] { "keepwise.uk", "www.keepwise.uk", "preview.example" }, StoreRules.hosts("preview.example"));
+    }
 }
