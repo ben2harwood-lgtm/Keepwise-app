@@ -308,6 +308,12 @@ then re-attest, and ship a new iOS build with a matching manifest, before sharin
    Restore purchases on a second device opens it there; cancel in Apple's subscription settings, and access stays
    to the end of the period; let a sandbox subscription expire, and access ends; a member who paid on the web sees
    no purchase screen; a refund (sandbox) ends access.
+   a. A StoreKit error after the parent confirms in Apple's sheet: the purchase screen currently shows the "try
+      again" line (`copy.failed`), because StoreKit throws and the app reads that as nothing bought. Check on a
+      device in the sandbox whether money can already have been taken at that point (for example a network drop just
+      after confirming): note what the screen shows, whether Subscribe comes back, and whether the purchase later
+      arrives through Restore or on reopening. If it can arrive later, "try again" is wrong there and invites a
+      second purchase: raise it with the Apple client piece before submission.
 13. iPhone only: saved choices survive Safari's 7-day storage rule. In Safari, WebKit deletes a site's
    browser storage (localStorage, IndexedDB) after seven days of Safari use with no interaction on that site,
    and members' household choices, ticked steps and progress live only there. Apple documents no such rule for
