@@ -866,6 +866,22 @@ extension ShareDeliveryTests {
         XCTAssertNil(bridge.lostShare.take(newestRequest: "A"), "no note for the next account, though A is still the newest request")
     }
 
+    /// A picture dropped because the app went into the background: its note on the return never reaches an account
+    /// that changed while away, and never replaces a share started since.
+    func testThePictureDroppedWhileAwayIsNotedOnlyForTheSameAccountAndNewestShare() {
+        let bridge = KeepWiseBridgeViewController()
+        bridge.holdAwayNote("A")
+        bridge.dropWaitingShare()
+        XCTAssertNil(bridge.lostShare.take(newestRequest: "A"), "the account changed while away: no note")
+        bridge.holdAwayNote("A")
+        XCTAssertNil(bridge.lostShare.take(newestRequest: "B"), "a newer share started: it isn't replaced by the note")
+        bridge.holdAwayNote("A")
+        XCTAssertEqual(bridge.lostShare.take(newestRequest: "A"), false, "the same account, nothing newer: the note shows once")
+        XCTAssertNil(bridge.lostShare.take(newestRequest: "A"))
+        bridge.holdAwayNote(nil)
+        XCTAssertNil(bridge.lostShare.take(newestRequest: nil))
+    }
+
     func testOnlyThePlainHomeReportsIt() {
         let start = URL(string: "capacitor://localhost")!
         XCTAssertTrue(CheckerPage.isPlainHome(URL(string: "capacitor://localhost/index.html"), start: start))
