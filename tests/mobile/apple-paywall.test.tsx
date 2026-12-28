@@ -391,7 +391,7 @@ it("the real store guard keeps StoreKit's price visible only on the iPhone purch
   ] });
   stubDevice(IOS, store);
   const html = await render(<ApplePaywall copy={copy} gated={GATED_OFF} productIds={APPLE_PRODUCT_IDS} signedIn accountHash={HASH} />);
-  expect(html).toContain("<p>£79.99 a year</p>");
+  expect(html).toMatch(/<p id="[^"]+">£79\.99 a year<\/p>/);
   expect(html).toContain("data-kw-apple-paywall");
   expect(guarded(html, "/app/membership", IOS).hidden("£79.99 a year")).toBe(false);
   for (const path of ["/app/membership/", "/app/membershipx", "/terms", "/account", "/pricing"]) {
@@ -766,6 +766,41 @@ it("J01-1, J01-2, J01-3 and the outcome lines: registered pending Ben, slots mar
   expect(html.indexOf("Family monthly")).toBeLessThan(html.indexOf(GATED_ON.tierFamily));
   expect(html).toContain(GATED_ON.renewal);
   expect(html.indexOf(GATED_ON.renewal)).toBeLessThan(html.indexOf(copy.terms));
+});
+
+it("labels: each Subscribe names its own plan and price, standing words aren't live, and the dot isn't read", async () => {
+  const store = plugin();
+  stubDevice(IOS, store);
+  page.states = [];
+  const { html } = (await screen(store, { gated: GATED_ON }))();
+  const buttons = [...html.matchAll(/<button[^>]*aria-describedby="([^"]+)"[^>]*>([^<]*)<\/button>/g)];
+  expect(buttons.length).toBeGreaterThan(1);
+  const seen = new Set<string>();
+  for (const [, describedBy, label] of buttons) {
+    expect(label).toBe(copy.subscribe);
+    const [nameId, priceId, ...rest] = describedBy.split(" ");
+    expect(rest).toEqual([]);
+    const name = html.match(new RegExp(`<h2 id="${nameId}">([^<]+)</h2>`))?.[1];
+    const price = html.match(new RegExp(`<p id="${priceId}">([^<]+)</p>`))?.[1];
+    expect(name, nameId).toBeTruthy();
+    expect(price, priceId).toBeTruthy();
+    // Its own plan: the name and price sit in the same list item as the button.
+    const item = html.split("<li>").find(part => part.includes(`aria-describedby="${describedBy}"`))!;
+    expect(item).toContain(`id="${nameId}"`);
+    expect(item).toContain(`id="${priceId}"`);
+    seen.add(describedBy);
+  }
+  expect(seen.size).toBe(buttons.length);
+  // No new words: the button's own text is unchanged.
+  // role=status only on a result line; the standing words (before the plans, under each, by the buttons) are plain.
+  const escaped = (words: string) => words.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;");
+  for (const words of [GATED_ON.prePurchase, GATED_ON.tierFamily, GATED_ON.renewal]) {
+    const standing = escaped(words);
+    expect(html).toContain(`<p>${standing}</p>`);
+    expect(html).not.toContain(`<p role="status">${standing}</p>`);
+  }
+  expect(html).toMatch(/<\/a> <span aria-hidden="true">·<\/span> <a href="\/privacy">/);
+  expect(html.replace(/<span aria-hidden="true">·<\/span>/g, "")).not.toContain("·");
 });
 
 it("J01-7: Restore works when products fail to load, needs a signed-in account, and every outcome shows", async () => {

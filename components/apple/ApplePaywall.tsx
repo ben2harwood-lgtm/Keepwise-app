@@ -185,7 +185,11 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash }:
 
   const signIn = `/sign-in?next=${encodeURIComponent(APPLE_PAYWALL_PATH)}`;
   const canBuy = signedIn && looked && slotsFilled && !NO_BUYING.includes(status);
+  // role=status only on the result of what the person just did; the screen's standing words are plain text.
   const line = (text: string | null) => text ? <p role="status">{text}</p> : null;
+  const plain = (text: string | null) => text ? <p>{text}</p> : null;
+  /** Each plan's name and price, so its Subscribe button is read with them (no new words). */
+  const planId = (productId: string, part: "name" | "price") => `kw-plan-${productId.replace(/[^a-z0-9]/gi, "-")}-${part}`;
   return (
     <main className="app-membership" data-kw-apple-paywall="">
       <h1>{copy.heading}</h1>
@@ -198,25 +202,26 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash }:
       {status === "nothing" ? line(gated.nothingToRestore) : null}
       {status === "failed" ? <p role="alert">{copy.failed}</p> : null}
       {!signedIn || status === "signIn" ? <p><a href={signIn}>{copy.signIn}</a></p> : null}
-      {line(gated.prePurchase)}
+      {plain(gated.prePurchase)}
       {products?.length ? (
         <ul>
           {products.map(product => (
             <li key={product.id}>
-              <h2>{product.displayName}</h2>
-              <p>{product.displayPrice}</p>
+              <h2 id={planId(product.id, "name")}>{product.displayName}</h2>
+              <p id={planId(product.id, "price")}>{product.displayPrice}</p>
               <p>{product.periodUnit === "month" ? copy.monthly : copy.yearly}</p>
-              {line(product.id.includes(".familyplus.") ? gated.tierPlus : gated.tierFamily)}
+              {plain(product.id.includes(".familyplus.") ? gated.tierPlus : gated.tierFamily)}
               {canBuy ? (
-                <button type="button" disabled={busy} onClick={() => void buy(product.id)}>{copy.subscribe}</button>
+                <button type="button" disabled={busy} onClick={() => void buy(product.id)}
+                  aria-describedby={`${planId(product.id, "name")} ${planId(product.id, "price")}`}>{copy.subscribe}</button>
               ) : null}
             </li>
           ))}
         </ul>
       ) : null}
-      {line(gated.renewal)}
+      {plain(gated.renewal)}
       <p>{copy.terms}</p>
-      <p><a href="/terms">{copy.termsLink}</a> · <a href="/privacy">{copy.privacyLink}</a></p>
+      <p><a href="/terms">{copy.termsLink}</a> <span aria-hidden="true">·</span> <a href="/privacy">{copy.privacyLink}</a></p>
       <p>
         <button type="button" disabled={busy || !hasStore || !signedIn} onClick={() => void restore()}>{copy.restore}</button>{" "}
         <button type="button" onClick={() => void manage()}>{copy.manage}</button>
