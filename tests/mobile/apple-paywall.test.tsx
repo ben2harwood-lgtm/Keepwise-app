@@ -364,7 +364,8 @@ function parse(html: string): El {
   return root;
 }
 
-function guarded(html: string, pathname: string, userAgent: string) {
+/** appleIAP: whether the app registered the StoreKit plugin (KWAppleIAP on), as Capacitor lists it for the page. */
+function guarded(html: string, pathname: string, userAgent: string, appleIAP = true) {
   const body = parse(html);
   const all = (node: Node): Node[] => [node, ...((node as El).childNodes ?? []).flatMap(all)];
   const document = {
@@ -374,7 +375,8 @@ function guarded(html: string, pathname: string, userAgent: string) {
       return { nextNode: () => nodes.shift() };
     },
   };
-  const window = { navigator: { userAgent }, history: { pushState() {}, replaceState() {} }, addEventListener() {} };
+  const Capacitor = { PluginHeaders: [{ name: "StoreRules" }, ...(appleIAP ? [{ name: "AppleStore" }] : [])] };
+  const window = { navigator: { userAgent }, history: { pushState() {}, replaceState() {} }, addEventListener() {}, Capacitor };
   vm.runInNewContext(readFileSync("mobile/www/store-guard.js", "utf8"), {
     window, location: { pathname }, document, MutationObserver: class { observe() {} },
   });
@@ -394,6 +396,8 @@ it("the real store guard keeps StoreKit's price visible only on the iPhone purch
   expect(html).toContain("<p>£79.99 a year</p>");
   expect(html).toContain("data-kw-apple-paywall");
   expect(guarded(html, "/app/membership", IOS).hidden("£79.99 a year")).toBe(false);
+  // A build with KWAppleIAP off has no StoreKit plugin, so the price stays hidden even there.
+  expect(guarded(html, "/app/membership", IOS, false).hidden("£79.99 a year")).toBe(true);
   for (const path of ["/app/membership/", "/app/membershipx", "/terms", "/account", "/pricing"]) {
     expect(guarded(html, path, IOS).hidden("£79.99 a year"), path).toBe(true);
   }
