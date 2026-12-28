@@ -12,12 +12,14 @@ import { isPreviewSite } from "./preview";
  */
 export function holdingOn(host: string | null | undefined, value: string | undefined = process.env.KEEPWISE_HOLDING): boolean {
   if (siteOpened(value, host)) return false;
-  return value?.trim() === "1" || (siteHost(host) || configuredHost()) === LIVE_HOST || (opening(value) && notReady(host));
+  // Any address of ours, or any address at all on the Worker that is set up for keepwise.uk (its workers.dev one, say).
+  return value?.trim() === "1" || maybeLive(host);
 }
 const opening = (value: string | undefined) => value?.trim().toLowerCase() === "off";
 /** Opened for everyone. Give the address asked for where there is a request, so a wrong or missing APP_URL can't open the real one. */
 export function siteOpened(value: string | undefined = process.env.KEEPWISE_HOLDING, host?: string | null): boolean {
-  return isPreviewSite() || (opening(value) && !salesTooEarly(host) && !notReady(host));
+  // A preview shows unchecked pages, so it never opens the real address, even if it is deployed there by mistake.
+  return (isPreviewSite() && !maybeLive(host)) || (opening(value) && !salesTooEarly(host) && !notReady(host));
 }
 const isLive = (host: string) => host === LIVE_HOST || host.endsWith(`.${LIVE_HOST}`);
 /** Either address may be the real one: the one asked for, which Cloudflare always sends, or the one this Worker is set up for. */

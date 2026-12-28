@@ -3,8 +3,12 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { icoRegistration } from "../../components/TrustNotes";
 import { capabilityVisible } from "../../features/_shell/catalogue";
+import { manifest as aiApps } from "../../features/ai-apps-compared/manifest";
+import { manifest as cleanUp } from "../../features/clean-up-whats-public/manifest";
+import { manifest as monitoringApps } from "../../features/monitoring-apps/manifest";
 import { manifest as somethingHappened } from "../../features/something-happened/manifest";
 import { SUBSCRIPTION_BILLING_READY } from "../../lib/account-release.mjs";
+import { screenApproved } from "../../lib/changes/published";
 import { KEEP_ANSWERS } from "../../lib/first-phone/keep-switch";
 import { dashboardApprovals } from "../../lib/household/approval.mjs";
 import { PLAN_REMINDERS } from "../../lib/household/reminders-switch";
@@ -21,9 +25,15 @@ describe("the one full launch", () => {
     const groups = [...readFileSync("lib/household/approval.mjs", "utf8").split("export function dashboardApprovals")[0].matchAll(/"([a-z][\w-]*)": \[\[/g)].map(([, name]) => name);
     expect(groups.length).toBeGreaterThan(30);
     const waiting = groups.filter(group => !open.includes(group) && !(GROUPS_AFTER_LAUNCH as readonly string[]).includes(group)).map(group => `dashboard: ${group}`);
-    const switches = { "Something's happened": capabilityVisible(somethingHappened, false), "Keep my answers on this device": KEEP_ANSWERS, "guide check dates": GUIDE_CHECK_DATES_OPEN,
+    const switches = { "family updates": screenApproved(), "offline pages in the apps (KEEPWISE_APP_OFFLINE=1)": process.env.KEEPWISE_APP_OFFLINE === "1",
+      "Keep my answers on this device": KEEP_ANSWERS, "guide check dates": GUIDE_CHECK_DATES_OPEN,
       "the page of guide check dates": FRESHNESS_OPEN, "plan reminders": PLAN_REMINDERS, "buying (Ben's paid release decision)": SUBSCRIPTION_BILLING_READY,
       "the family course": !!servedPath("/course"), "the academy": !!servedPath("/library/academy") };
+    // On in its own file, and on the list of pages this release serves.
+    for (const feature of [somethingHappened, aiApps, monitoringApps, cleanUp]) {
+      if (!capabilityVisible(feature, false)) waiting.push(feature.title);
+      if (!servedPath(`/library/x/${feature.slug}`)) waiting.push(`${feature.title}: its page isn't on the launch list (lib/launch.ts)`);
+    }
     expect([...waiting, ...Object.entries(switches).filter(([, on]) => !on).map(([name]) => name)]).toEqual([]);
   });
 

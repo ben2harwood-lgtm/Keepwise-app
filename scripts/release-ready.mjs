@@ -7,6 +7,7 @@
  * The whole test suite is part of it. It already fails while a launch page shows words that are pending or failed.
  */
 import { execFileSync, spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -21,12 +22,22 @@ const host = (address) => { try { return new URL(address).hostname.replace(/\.$/
 /** Whether any address this build is given is the real one. */
 export const forTheRealSite = (env = process.env) => [env.APP_URL, env.NEXT_PUBLIC_APP_URL].some((address) => /(?:^|\.)keepwise\.uk$/.test(host(address ?? "")));
 
-/** Whether this exact commit, with nothing changed since, passed for this release. Anything it can't tell is a no. */
-export function launchChecked(release, { note = NOTE, commit = () => git("rev-parse", "HEAD"), changes = () => git("status", "--porcelain", "--untracked-files=no") } = {}) {
+/** Every file that isn't as committed, new ones included, because the build takes those too. Next rewrites next-env.d.ts on each build, and it holds only types. */
+const changed = () => git("status", "--porcelain", "--untracked-files=all", "--", ".", ":!next-env.d.ts");
+/** The settings that are fixed into the build, as one code. KEEPWISE_HOLDING is read on each request, so it isn't one, and next.config.mjs works out the other two itself. */
+const NOT_SETTINGS = ["KEEPWISE_HOLDING", "KEEPWISE_READY", "KEEPWISE_DASHBOARD_COPY"];
+export const settingsCode = (env = process.env) => createHash("sha256").update(JSON.stringify(Object.entries(env)
+  .filter(([name, value]) => value && !NOT_SETTINGS.includes(name) && (/^(?:NEXT_PUBLIC_|KEEPWISE_|PRICING_)/.test(name) || ["PLUS_ON_SALE", "APP_URL"].includes(name))).sort(([a], [b]) => a < b ? -1 : 1))).digest("hex");
+/** Dates on the pages move, so a pass is good for a day. */
+const DAY = 86_400_000;
+
+/** Whether this exact commit, with nothing changed since and the same settings, passed for this release in the last day. Anything it can't tell is a no. */
+export function launchChecked(release, { note = NOTE, commit = () => git("rev-parse", "HEAD"), changes = changed, settings = settingsCode } = {}) {
   try {
     if (!existsSync(note)) return false;
     const saved = JSON.parse(readFileSync(note, "utf8"));
-    return saved.release === release && saved.commit === commit() && changes() === "";
+    const age = Date.now() - Date.parse(saved.at);
+    return saved.release === release && saved.settings === settings() && age >= 0 && age <= DAY && saved.commit === commit() && changes() === "";
   } catch { return false; }
 }
 
@@ -35,22 +46,27 @@ function main() {
   const fail = (why) => { console.error(`✖ Not ready to launch: ${why}`); process.exit(1); };
   if (process.env.KEEPWISE_RELEASE !== FULL) fail(`the full launch is KEEPWISE_RELEASE=${FULL}.`);
   if (!forTheRealSite()) fail("set APP_URL and NEXT_PUBLIC_APP_URL to https://keepwise.uk, as for the build.");
-  if (git("status", "--porcelain", "--untracked-files=no")) fail("there are changes that aren't committed.");
+  if (changed()) fail(`there are changes or new files that aren't committed:\n${changed()}`);
   const commit = git("rev-parse", "HEAD");
   const run = (name, command, args, env = process.env) => {
     console.log(`\n→ ${name}`);
     if (spawnSync(command, args, { cwd: ROOT, stdio: "inherit", env }).status !== 0) fail(`${name} failed.`);
   };
   // The tests set their own release and address, so the build's own must not reach them.
-  const { KEEPWISE_RELEASE: _release, KEEPWISE_HOLDING: _holding, APP_URL: _app, NEXT_PUBLIC_APP_URL: _public, ...plain } = process.env;
+  const plain = Object.fromEntries(Object.entries(process.env).filter(([name]) => !/^(?:NEXT_PUBLIC_|KEEPWISE_|PRICING_)/.test(name) && !["PLUS_ON_SALE", "APP_URL"].includes(name)));
+  const settings = settingsCode();
+  // Next also reads these files when it builds, and the checks don't.
+  const files = [".env", ".env.local", ".env.production", ".env.production.local"].filter((name) => existsSync(join(ROOT, name)));
+  if (files.length) fail(`give the settings in the environment, not in ${files.join(", ")}.`);
+  run("Files the checks read", "npm", ["run", "-s", "pretypecheck"], plain);
   run("Launch switches, the privacy notice and the claims", "npx", ["vitest", "run", "--config", "scripts/gate/vitest.ready.ts"]);
   run("Claims register", "node", ["scripts/claims-check.mjs"]);
   run("Content", "node", ["scripts/content-lint.mjs"]);
   run("Privacy guard", "node", ["scripts/gate/privacy-guard.mjs"]);
   run("Types", "npx", ["tsc", "--noEmit", "-p", "."]);
   run("Every test", "npm", ["test"], plain);
-  if (git("rev-parse", "HEAD") !== commit || git("status", "--porcelain", "--untracked-files=no")) fail("the code changed while the checks ran.");
-  writeFileSync(NOTE, JSON.stringify({ commit, release: FULL, at: new Date().toISOString() }) + "\n");
+  if (git("rev-parse", "HEAD") !== commit || changed()) fail("the code changed while the checks ran.");
+  writeFileSync(NOTE, JSON.stringify({ commit, release: FULL, settings, at: new Date().toISOString() }) + "\n");
   console.log(`\n✓ ${commit} passed every launch check. Build it now, with nothing changed: npm run build:cloudflare`);
 }
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) main();

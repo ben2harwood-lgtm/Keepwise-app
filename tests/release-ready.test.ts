@@ -3,21 +3,35 @@ import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { forTheRealSite, launchChecked } from "../scripts/release-ready.mjs";
+import { forTheRealSite, launchChecked, settingsCode } from "../scripts/release-ready.mjs";
 
 const saved = (text: string) => { const note = join(mkdtempSync(join(tmpdir(), "kw-ready-")), "note.json"); writeFileSync(note, text); return note; };
-const at = (note: string, commit = "abc", changes = "") => ({ note, commit: () => commit, changes: () => changes });
+const at = (note: string, commit = "abc", changes = "") => ({ note, commit: () => commit, changes: () => changes, settings: () => "s" });
+const pass = (over: object = {}) => saved(JSON.stringify({ commit: "abc", release: "r1", settings: "s", at: new Date().toISOString(), ...over }));
 
 describe("a build for keepwise.uk needs every launch check to have passed", () => {
   it("takes only the exact commit and release that passed, with nothing changed since", () => {
-    const note = saved('{"commit":"abc","release":"r1"}');
+    const note = pass();
     expect(launchChecked("r1", at(note))).toBe(true);
     expect(launchChecked("r1", at(note, "abd"))).toBe(false);
     expect(launchChecked("r1", at(note, "abc", " M lib/holding.ts"))).toBe(false);
     expect(launchChecked("r0", at(note))).toBe(false);
+    expect(launchChecked("r1", at(note, "abc", "?? app/new/page.tsx"))).toBe(false);
     expect(launchChecked("r1", at("/nowhere/note.json"))).toBe(false);
+    // Other settings, an old pass, or one dated ahead.
+    for (const over of [{ settings: "t" }, { settings: undefined }, { at: undefined }, { at: new Date(Date.now() - 90_000_000).toISOString() }, { at: new Date(Date.now() + 90_000_000).toISOString() }]) {
+      expect(launchChecked("r1", at(pass(over))), JSON.stringify(over)).toBe(false);
+    }
     for (const text of ["", "{}", "null", '{"release":"r1"}']) expect(launchChecked("r1", at(saved(text))), text).toBe(false);
     expect(launchChecked("r1", { note, commit: () => { throw new Error("no git"); }, changes: () => "" })).toBe(false);
+  });
+
+  it("tells builds with different settings apart, but not by the setting that opens the site", () => {
+    const base = { KEEPWISE_RELEASE: "r1", NEXT_PUBLIC_ICO_NUMBER: "Z1" };
+    expect(settingsCode({ ...base, KEEPWISE_HOLDING: "off", HOME: "/x" } as never)).toBe(settingsCode({ NEXT_PUBLIC_ICO_NUMBER: "Z1", KEEPWISE_RELEASE: "r1" } as never));
+    for (const extra of [{ NEXT_PUBLIC_CODE_WORD_SHARE: "1" }, { NEXT_PUBLIC_ICO_NUMBER: "" }, { APP_URL: "https://keepwise.uk" }, { PLUS_ON_SALE: "1" }]) {
+      expect(settingsCode({ ...base, ...extra } as never), JSON.stringify(extra)).not.toBe(settingsCode(base as never));
+    }
   });
 
   it("knows the real address however it is written", () => {
