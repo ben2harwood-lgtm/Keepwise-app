@@ -2,8 +2,8 @@ import { getAdultSession } from "../../../../../lib/auth/session";
 import { AUTH_HEADERS, sameOriginPost } from "../../../../../lib/auth/policy";
 import { accountMark } from "../../../../../lib/billing/apple/account-mark";
 import { appleStore, fromTestShop } from "../../../../../lib/billing/apple/store";
-import { APPLE_PRODUCT_IDS, accountToken, isIosStoreApp } from "../../../../../lib/apple-iap/config";
-import { appleSalesOpen, reviewPurchaseOn } from "../../../../../lib/apple-iap/review";
+import { accountToken, isIosStoreApp } from "../../../../../lib/apple-iap/config";
+import { appleProductsOnSale, appleSalesOpen, reviewPurchaseOn } from "../../../../../lib/apple-iap/review";
 import { isReviewerAddress, isReviewPurchaser } from "../../../../../lib/auth/reviewer";
 import { getDb } from "../../../../../lib/db";
 import { syncLive } from "../../../../../lib/sync/switch";
@@ -42,7 +42,7 @@ export async function POST(request: Request): Promise<Response> {
   if (!db) return answer({ reason: "unavailable" }, 503);
   try {
     const body = await readAppPost(request);
-    if (typeof body?.productId !== "string" || !APPLE_PRODUCT_IDS.includes(body.productId)) return answer({ reason: "product" }, 400);
+    if (typeof body?.productId !== "string" || !appleProductsOnSale().includes(body.productId)) return answer({ reason: "product" }, 400);
     const session = await getAdultSession();
     if (session.status === "unavailable") return answer({ reason: "unavailable" }, 503);
     const token = session.status === "authenticated" ? accountToken(session.user.id) : null;

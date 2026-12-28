@@ -181,6 +181,13 @@ it("serves the screen only in the iPhone app with the flag on, never on Android,
   page.ua = IOS;
   stubDevice(IOS, null);
   const html = await paywallPage();
+  // It asks StoreKit only for what the website sells too: no Family Plus until that is on sale.
+  const ids = (tree: React.ReactNode) => flat(tree).find(e => "productIds" in e.props)?.props as { productIds?: string[] } | undefined;
+  const { default: Page } = await import("@/app/app/membership/page");
+  expect(ids(await Page())?.productIds).toEqual(["uk.keepwise.family.monthly", "uk.keepwise.family.yearly"]);
+  vi.stubEnv("PLUS_ON_SALE", "1");
+  expect(ids(await Page())?.productIds).toEqual(APPLE_PRODUCT_IDS);
+  vi.stubEnv("PLUS_ON_SALE", "0");
   expect(html).toContain(copy.restore);
   expect(html).toContain(copy.manage);
   expect(html).toContain(copy.terms);

@@ -100,6 +100,12 @@ describe("putting it on record", () => {
     await expect(recordSubscription(db.client, store, ORIGINAL, "Production", { fetcher: says({ errorCode: 4040010 }, 404) })).rejects.toThrow("apple_purchase_unknown");
     expect(db.rpc).not.toHaveBeenCalled();
   });
+  it("still records Family Plus bought in the phone's Settings while it isn't on sale here", async () => {
+    vi.stubEnv("PLUS_ON_SALE", "0"); const plus = { productId: "uk.keepwise.familyplus.yearly" };
+    const db = database({ kwa_apply: { outcome: "recorded" }, users: { id: adult.id, email: adult.email } });
+    expect(await recordFromApp(db.client, store, apple.signed(paid(plus)), { adult, restore: false, fresh: true }, says(standing(1, plus)))).toEqual({ outcome: "recorded" });
+    expect(db.rpc.mock.calls[0][1]!.e).toMatchObject({ plan: "plus-year", status: "active" });
+  });
   it("counts a test purchase on the live site for the reviewer alone", async () => {
     const sandbox = () => says(standing(1, { environment: "Sandbox" }, { environment: "Sandbox" }, { environment: "Sandbox" }));
     const test = apple.signed(paid({ environment: "Sandbox" })); const db = database({ kwa_apply: { outcome: "recorded" }, users: { id: adult.id, email: "review-first4821@keepwise.uk" } });
@@ -396,6 +402,19 @@ describe("the doors", () => {
       const others = database({ ...recorded, users: adult });
       expect(await recordSubscription(others.client, store, ORIGINAL, "Production", { fetcher: says(standing()) })).toEqual({ outcome: "recorded" });
     });
+  });
+
+  it("sells only what the website sells: Family Plus waits until it is on sale", async () => {
+    const { appleProductsOnSale } = await import("../lib/apple-iap/review");
+    const family = ["uk.keepwise.family.monthly", "uk.keepwise.family.yearly"]; const plus = "uk.keepwise.familyplus.yearly";
+    const start = async (productId: string) => { signedIn({ status: "authenticated", user: adult, signedInAt: Math.floor(NOW / 1000) }, { kwa_start: null });
+      const { POST } = await import("../app/api/billing/apple/start/route");
+      return (await POST(new Request("https://keepwise.example/api/billing/apple/start", { method: "POST", body: JSON.stringify({ productId }), headers: { "user-agent": IOS, origin: "https://keepwise.example" } }))).status; };
+    for (const [name, value] of Object.entries({ KEEPWISE_PREVIEW: "1", KEEPWISE_APPLE_IAP: "1", KEEPWISE_HOLDING: "off", APP_URL: "https://keepwise.example", APPLE_IAP_ENVIRONMENT: "Sandbox", PLUS_ON_SALE: "0" })) vi.stubEnv(name, value);
+    expect(appleProductsOnSale()).toEqual(family);
+    expect(await start(family[0])).toBe(200); expect(await start(plus)).toBe(400);
+    vi.stubEnv("PLUS_ON_SALE", "1");
+    expect(appleProductsOnSale()).toEqual([...family, plus]); expect(await start(plus)).toBe(200);
   });
 
   it("answers whether this household can buy", async () => {

@@ -154964,6 +154964,54 @@
       "withdrawWhen": "What we keep about Apple purchases changes."
     },
     {
+      "id": "CLM-400-239",
+      "wording": "KeepWise membership plans",
+      "sources": ["docs/launch/APPLE-SUBSCRIPTIONS.md"],
+      "surfaces": ["Apple subscription group display name"],
+      "kind": "access",
+      "evidence": "The name above our plans in the phone's subscription settings. 25 characters; Apple's help gives no number for this one. Apple's limits (App Store Connect help, In-App Purchase information, read 28 December 2026): display name 2 to 30 characters, description up to 45. Apple asks for distinct names for the app, the group and each subscription (developer.apple.com/app-store/subscriptions).",
+      "scope": "App Store Connect only, for the iPhone subscriptions. Not shown by our own code, except that the purchase screen shows the display name Apple gives it.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The plan is renamed, or what a Family membership opens changes, such as courses or tools not being open on the day the app is sent in."
+    },
+    {
+      "id": "CLM-400-240",
+      "wording": "KeepWise Family yearly",
+      "sources": ["docs/launch/APPLE-SUBSCRIPTIONS.md"],
+      "surfaces": ["Apple subscription display name: uk.keepwise.family.yearly"],
+      "kind": "access",
+      "evidence": "The approved plan name (CLM-057) and its period: one year, renewing (lib/pricing.ts family-year). 22 characters. Apple's limits (App Store Connect help, In-App Purchase information, read 28 December 2026): display name 2 to 30 characters, description up to 45. Apple asks for distinct names for the app, the group and each subscription (developer.apple.com/app-store/subscriptions).",
+      "scope": "App Store Connect only, for the iPhone subscriptions. Not shown by our own code, except that the purchase screen shows the display name Apple gives it.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The plan is renamed, or what a Family membership opens changes, such as courses or tools not being open on the day the app is sent in."
+    },
+    {
+      "id": "CLM-400-241",
+      "wording": "KeepWise Family monthly",
+      "sources": ["docs/launch/APPLE-SUBSCRIPTIONS.md"],
+      "surfaces": ["Apple subscription display name: uk.keepwise.family.monthly"],
+      "kind": "access",
+      "evidence": "The approved plan name (CLM-057) and its period: one month, renewing (lib/pricing.ts family-month). 23 characters. Apple's limits (App Store Connect help, In-App Purchase information, read 28 December 2026): display name 2 to 30 characters, description up to 45. Apple asks for distinct names for the app, the group and each subscription (developer.apple.com/app-store/subscriptions).",
+      "scope": "App Store Connect only, for the iPhone subscriptions. Not shown by our own code, except that the purchase screen shows the display name Apple gives it.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The plan is renamed, or what a Family membership opens changes, such as courses or tools not being open on the day the app is sent in."
+    },
+    {
+      "id": "CLM-400-242",
+      "wording": "Courses, guides and tools for one household",
+      "sources": ["docs/launch/APPLE-SUBSCRIPTIONS.md"],
+      "surfaces": ["Apple subscription description: uk.keepwise.family.yearly", "Apple subscription description: uk.keepwise.family.monthly"],
+      "kind": "access",
+      "evidence": "What a Family member opens: /library/courses, the guides at /library/platforms, /library/tools and /library/household. It does not rely on the academy or playbooks, which open separately. One household: the terms already say so (CLM-165). Yearly and monthly open the same things. 43 characters. Apple's limits (App Store Connect help, In-App Purchase information, read 28 December 2026): display name 2 to 30 characters, description up to 45. Apple asks for distinct names for the app, the group and each subscription (developer.apple.com/app-store/subscriptions).",
+      "scope": "App Store Connect only, for the iPhone subscriptions. Not shown by our own code, except that the purchase screen shows the display name Apple gives it.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The plan is renamed, or what a Family membership opens changes, such as courses or tools not being open on the day the app is sent in."
+    },
+    {
       "id": "CLM-393-001",
       "wording": "Membership in the KeepWise app",
       "sources": ["lib/apple-iap/copy.ts"],

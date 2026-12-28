@@ -2,10 +2,17 @@ import { isFreeSiteOnly, isMembersNoCheckout } from "../account-release.mjs";
 import { holdingOn } from "../holding";
 import { isStudyBuild } from "../launch";
 import { isPreviewSite } from "../preview";
-import { APPLE_START_PATH, appleIapEnabled, isAppleAppRequest } from "./config";
+import { isOfferedPlan } from "../pricing";
+import { APPLE_PRODUCTS, APPLE_START_PATH, appleIapEnabled, isAppleAppRequest } from "./config";
 
 /** Whether anybody at all may start buying in the iPhone app here and now: switched on, and nothing holds sales closed. */
 export const appleSalesOpen = (host: string | null | undefined) => appleIapEnabled() && (isPreviewSite() || !isMembersNoCheckout()) && !holdingOn(host);
+
+/**
+ * What may be bought in the iPhone app: only plans the website offers too (lib/pricing.ts). Family Plus is not on sale, so it
+ * isn't here even if it exists in App Store Connect. A purchase of it that Apple reports anyway is still recorded.
+ */
+export const appleProductsOnSale = (): string[] => APPLE_PRODUCTS.filter(({ plan }) => isOfferedPlan(plan)).map(({ productId }) => productId);
 
 /**
  * Apple tests a purchase before it lets the app into the App Store, while everything is still closed. With this setting on, one

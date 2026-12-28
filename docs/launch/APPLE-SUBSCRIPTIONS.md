@@ -24,6 +24,24 @@ In App Store Connect, set both App Store Server Notifications addresses, version
 `/api/billing/apple/notifications` for Production and the test site's for Sandbox. Also turn on the billing grace period, and leave
 Family Sharing off for these subscriptions. One membership already covers a household.
 
+## Words for App Store Connect
+Apple shows these on the App Store, on its payment sheet and in the phone's Settings. All are pending: nobody types them in until Astra has
+checked them and Ben has approved them. Apple allows 2 to 30 characters for a subscription's display name and 45 for its description, and asks for
+different names for the app, the group and each subscription, with no emoji, accents or special characters. Its help pages give no number for the
+group's name, so ours is kept within 30 as well. App Store Connect shows the limit when the words are typed in.
+
+| Where | Words | Characters | Claim |
+| --- | --- | --- | --- |
+| Subscription group display name | KeepWise membership plans | 25 | CLM-400-239 |
+| Yearly display name (`uk.keepwise.family.yearly`) | KeepWise Family yearly | 22 | CLM-400-240 |
+| Monthly display name (`uk.keepwise.family.monthly`) | KeepWise Family monthly | 23 | CLM-400-241 |
+| Description, yearly and monthly | Courses, guides and tools for one household | 43 | CLM-400-242 |
+
+**Family Plus has no words, on purpose, and isn't sent to Apple with the first version.** It is not on sale on the website, and nothing in the
+library opens for Plus alone. `appleProductsOnSale()` keeps it off the purchase screen and refuses to start a purchase until the website offers it.
+Don't make `uk.keepwise.familyplus.yearly` available in App Store Connect before then: a member could switch to it in the phone's Settings,
+which our server can't stop. Its description must say what it really includes on the day it goes on sale.
+
 ## How it works
 - **Start** (`/api/billing/apple/start`): the app asks before Apple's sheet opens. The answer is no if anyone in the household already
   pays, a web checkout is open, another adult is buying, or a free year or gift has more than 30 days left. Otherwise the
@@ -41,7 +59,9 @@ Family Sharing off for these subscriptions. One membership already covers a hous
 
 ## The iPhone app's side
 - The app finishes a purchase with Apple only after the transaction route answers `recorded: true` with a well-formed `account`. Only the
-  purchase screen, which knows who is signed in, also checks that `account` is its own. Nothing about the account is kept on the phone.
+  purchase screen, which knows who is signed in, also checks that `account` is its own. The phone keeps nothing about the account, except while
+  an Ask to Buy request waits: then a note holds the product, the time and which account asked (no name or email). It counts for 24 hours, and
+  is deleted when the purchase arrives or the next time the app looks after that.
 - Each purchase is sent once at a time, told apart by the transactionId in what Apple signed (Apple re-signs it each time it hands it over),
   so the purchase screen and the every-page check never both send it. One check of unfinished purchases runs at a time.
 - A purchase Apple took but the phone couldn't verify is never sent. The screen keeps saying it is waiting, and the server learns of it from
