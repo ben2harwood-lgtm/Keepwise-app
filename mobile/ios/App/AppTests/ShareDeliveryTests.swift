@@ -487,3 +487,41 @@ extension ShareDeliveryTests {
         XCTAssertEqual(ShareDelivery.deadline(requestStarted: at(0), now: at(110)), at(120))
     }
 }
+
+/// Q02 J01-11: restarting the ready poll never cancels the waiting share's own expiry.
+final class ShareTimersTests: XCTestCase {
+    func timer() -> Timer { Timer(timeInterval: 60, repeats: false) { _ in } }
+
+    func testPollingKeepsTheExpiry() throws {
+        var timers = ShareTimers()
+        let expiry = timer()
+        timers.startExpiry(expiry)
+        let first = timer()
+        timers.startPoll(first)
+        let second = timer()
+        timers.startPoll(second)
+        XCTAssertTrue(expiry.isValid, "the share's own expiry survives the poll starting and restarting")
+        XCTAssertTrue(timers.expiry === expiry)
+        XCTAssertFalse(first.isValid)
+        XCTAssertTrue(second.isValid)
+        timers.stopReadyPoll()
+        XCTAssertTrue(expiry.isValid)
+        XCTAssertNil(timers.readyPoll)
+    }
+
+    func testEndingTheShareStopsBothAndANewExpiryReplacesTheOld() {
+        var timers = ShareTimers()
+        let old = timer()
+        timers.startExpiry(old)
+        let new = timer()
+        timers.startExpiry(new)
+        XCTAssertFalse(old.isValid)
+        let poll = timer()
+        timers.startPoll(poll)
+        timers.stopAll()
+        XCTAssertFalse(new.isValid)
+        XCTAssertFalse(poll.isValid)
+        XCTAssertNil(timers.expiry)
+        XCTAssertNil(timers.readyPoll)
+    }
+}

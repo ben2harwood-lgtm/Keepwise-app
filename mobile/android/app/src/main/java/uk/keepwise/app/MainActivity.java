@@ -16,6 +16,7 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import androidx.activity.EdgeToEdge;
+import androidx.lifecycle.Lifecycle;
 import androidx.webkit.WebViewCompat;
 import androidx.webkit.WebViewFeature;
 import com.getcapacitor.BridgeActivity;
@@ -410,6 +411,9 @@ public class MainActivity extends BridgeActivity {
             return jpeg == null || jpeg.length == 0 || jpeg.length > ShareImage.MAX_BYTES ? null
                 : java.util.Base64.getEncoder().encodeToString(jpeg);
         }, base64 -> {
+            // The read finished after KeepWise left the screen: the picture is dropped, as on iOS, never asked about
+            // on a stopped screen.
+            if (!getLifecycle().getCurrentState().isAtLeast(Lifecycle.State.STARTED)) return;
             ShareHold picture = ShareHold.image(base64, sharedAt);
             if (picture == null) showHomeNote("share-failed");
             else askBeforeShowing(picture);

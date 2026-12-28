@@ -20,15 +20,15 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     /// Q02 J01-8: a share taken from the extension, in memory only, while the family is asked whether to show it.
     private var heldShare: (payload: ShareDelivery.Payload, request: String)?
     private weak var shareQuestion: UIAlertController?
-    /// Q02 J01-11: ends a waiting share at its deadline even if no page callback, poll answer or return ever comes.
-    private var shareExpiry: Timer?
+    /// The ready poll, and (Q02 J01-11) the waiting share's own expiry, which ends it at its deadline even if no page
+    /// callback, poll answer or return ever comes. Starting the poll never touches the expiry (ShareTimers).
+    private var shareTimers = ShareTimers()
     let rules = StoreRulesPlugin()
     private var urlObserver: NSKeyValueObservation?
     /// N6: sits in front of Capacitor's navigation delegate to see failed or stalled loads of the site.
     private let siteLoads = SiteLoadWatch()
     private var siteWait = 0
     private var loadingObserver: NSKeyValueObservation?
-    private var readyPoll: Timer?
     /// A picture was dropped because the app went into the background; say so when it comes back.
     private var failedWhileAway = false
     /// Q02: sees every touch in the window, for the idle re-lock.
@@ -208,6 +208,8 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
             guard sharesOpen else { loadHomeNote(webView, "checker-soon"); return }
             // Only the newest request's picture.
             guard let newest = ShareRequest.current(), newest.id == request else { return }
+            // J01-12: in time by elapsed time since its request started, not only by the file's date.
+            guard newest.elapsed <= SharedImageInbox.maxAge else { loadHomeNote(webView, "share-failed"); return }
             askBeforeShowing(.image(jpeg), request: request)
             return
         case nil:
@@ -266,12 +268,11 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
 
     /// Q02 J01-11: the waiting share ends at its deadline on its own timer, not only on page callbacks or a return.
     private func startExpiry(_ expires: Date, _ webView: WKWebView) {
-        shareExpiry?.invalidate()
         let wait = max(0, expires.timeIntervalSince(ShareClock.now())) + 0.05
-        shareExpiry = Timer.scheduledTimer(withTimeInterval: wait, repeats: false) { [weak self, weak webView] _ in
+        shareTimers.startExpiry(Timer.scheduledTimer(withTimeInterval: wait, repeats: false) { [weak self, weak webView] _ in
             guard let self, let webView else { return }
             self.act(on: self.delivery.resumed(now: ShareClock.now()), webView)
-        }
+        })
     }
 
     /// Q02 J01-1 and J01-8: the account changed (or someone signed out). Every share goes: one waiting in the
@@ -313,23 +314,22 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
 
     /// Asks the checker page four times a second whether it is ready. Every answer goes through ShareDelivery.tick,
     /// which re-checks the request, the page and the deadline before the picture leaves the app.
+    /// Q02 J01-11: restarting the poll leaves the share's own expiry running, so a web process that never answers
+    /// still ends in the "couldn't check" note at the deadline.
     private func startPolling(_ webView: WKWebView) {
-        stopPolling()
-        readyPoll = Timer.scheduledTimer(withTimeInterval: 0.25, repeats: true) { [weak self, weak webView] _ in
+        shareTimers.startPoll(Timer.scheduledTimer(withTimeInterval: 0.25, repeats: true) { [weak self, weak webView] _ in
             guard let self, let webView, let request = self.delivery.request else { return }
             webView.evaluateJavaScript(CheckerPage.readyProbe) { [weak self, weak webView] result, _ in
                 guard let self, let webView, let site = self.site, self.delivery.request == request else { return }
                 self.act(on: self.delivery.tick(pageReady: (result as? Bool) == true, url: webView.url, site: site,
                                                 newestRequest: ShareRequest.current()?.id, now: ShareClock.now()), webView, request: request)
             }
-        }
+        })
     }
 
+    /// The share is over (delivered, failed, dropped or replaced): both its timers stop.
     private func stopPolling() {
-        readyPoll?.invalidate()
-        readyPoll = nil
-        shareExpiry?.invalidate()
-        shareExpiry = nil
+        shareTimers.stopAll()
     }
 
     /// The page said it was ready a moment ago and every check passed: hand the picture over now. The script's own
@@ -552,6 +552,34 @@ final class KeyActivity: NSObject, WKScriptMessageHandler {
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
         guard message.name == Self.name, message.world == Self.world, message.frameInfo.isMainFrame else { return }
         onKey()
+    }
+}
+
+/// Q02 J01-11: the two timers of a waiting share. The ready poll is restarted on every page answer; the share's own
+/// expiry is not touched by that, only by a new expiry or by the share ending. Unit-tested (AppTests).
+struct ShareTimers {
+    private(set) var readyPoll: Timer?
+    private(set) var expiry: Timer?
+
+    mutating func startPoll(_ timer: Timer) {
+        stopReadyPoll()
+        readyPoll = timer
+    }
+
+    mutating func startExpiry(_ timer: Timer) {
+        expiry?.invalidate()
+        expiry = timer
+    }
+
+    mutating func stopReadyPoll() {
+        readyPoll?.invalidate()
+        readyPoll = nil
+    }
+
+    mutating func stopAll() {
+        stopReadyPoll()
+        expiry?.invalidate()
+        expiry = nil
     }
 }
 

@@ -205,3 +205,24 @@ test("Android J01-8: the held share goes on leaving, a newer share, emergency he
   assert.match(drop, /ShareImage\.isCheckerPage\(webView\.getUrl\(\), site, \(String\) null\)\) \{\s*webView\.loadUrl\(bridge\.getLocalUrl\(\) \+ "\/index\.html"\);/);
   assert.match(javaFile("StoreRulesPlugin"), /dropWaitingShare\(\)/);
 });
+
+test("checker review: starting the ready poll never invalidates the waiting share's own expiry (J01-11)", () => {
+  const start = bridge.slice(bridge.indexOf("private func startPolling("), bridge.indexOf("private func stopPolling()"));
+  assert.ok(start.length > 0);
+  assert.doesNotMatch(start, /stopPolling\(\)|stopAll\(\)|shareTimers\.startExpiry|expiry\?\.invalidate/);
+  assert.match(start, /shareTimers\.startPoll\(/);
+  const timers = bridge.slice(bridge.indexOf("struct ShareTimers"), bridge.indexOf("/// A shared picture waiting to be handed"));
+  const startPoll = timers.slice(timers.indexOf("mutating func startPoll"), timers.indexOf("mutating func startExpiry"));
+  assert.doesNotMatch(startPoll, /expiry/);
+  assert.match(timers, /mutating func stopReadyPoll\(\) \{\s*readyPoll\?\.invalidate\(\)\s*readyPoll = nil\s*\}/);
+  assert.doesNotMatch(bridge, /private var shareExpiry|private var readyPoll/);
+  // J01-12: a picture is asked about only while its request is in time by elapsed time.
+  assert.match(bridge, /guard newest\.elapsed <= SharedImageInbox\.maxAge else \{ loadHomeNote\(webView, "share-failed"\); return \}\s*askBeforeShowing\(\.image\(jpeg\), request: request\)/);
+});
+
+test("checker review: on Android a picture read after the app has stopped is dropped, never asked about", () => {
+  const main = read("android/app/src/main/java/uk/keepwise/app/MainActivity.java");
+  const image = main.slice(main.indexOf("private void openSharedImage"), main.indexOf("abstract static class ShareReads"));
+  assert.match(image, /if \(!getLifecycle\(\)\.getCurrentState\(\)\.isAtLeast\(Lifecycle\.State\.STARTED\)\) return;\s*ShareHold picture = ShareHold\.image\(base64, sharedAt\);/);
+  assert.match(main, /import androidx\.lifecycle\.Lifecycle;/);
+});
