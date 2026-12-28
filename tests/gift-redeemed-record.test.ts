@@ -23,7 +23,7 @@ describe("gift confirmation record", () => {
     expect(text).toContain("Reference in_1");
     expect(text).toContain("already been redeemed");
     expect(text).not.toMatch(/refund promise|Refund this unused gift|the code is available|cancel my contract/i);
-    expect(calls.some(c => c.fn === "kws_save_gift_confirmation")).toBe(true);
+    expect(calls.some(c => c.fn === "kws_gift_confirmation_downloaded")).toBe(true);
   });
 
   it("still carries the refund and release promises for a gift that has not been redeemed", async () => {

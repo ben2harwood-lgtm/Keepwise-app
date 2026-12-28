@@ -57,7 +57,7 @@ const dueRenewals = (now = NOW.toISOString()) =>
   rows<{ user_id: string; kind: string; key: string }>("select * from kwn_due_renewals($1, 30, 7)", [now]);
 const mine = <T extends { user_id: string }>(list: T[], user: string) => list.filter((r) => r.user_id === user);
 /** The time of the claim that holds send $1 now, for steps that aren't about two workers. */
-const OWN_CLAIM = "(select claimed_at from notice_sends where id = $1)";
+const OWN_CLAIM = "(select claim from notice_sends where id = $1)";
 /** Records a send as accepted by the provider and then delivered (the provider's event), as the job and webhook do. */
 async function sendAndDeliver(send: string | null, at: string, deliveredAt = at) {
   const provider = pid("em");
@@ -89,31 +89,36 @@ describe("kwn_notices", () => {
     for (const u of [far, cancelled, ended, pastDue]) expect(mine(due, u)).toHaveLength(0);
   });
 
+  const claimOf = async (send: string) => (await rows<{ claim: string }>("select claim from notice_sends where id = $1", [send]))[0].claim;
+
   it("a send is finished only by the claim that took it, never by a slower earlier worker (A02 J01-10)", async () => {
     const u = await adult(); await subscription(u, { renewsInDays: 10 });
     const [d] = mine(await dueRenewals(), u);
-    const firstAt = NOW.toISOString();
-    const send = await claim(u, d.kind, d.key, firstAt);
+    const take = async (when: string) => { const id = (await claim(u, d.kind, d.key, when))!; return { id, claim: await claimOf(id) }; };
+    const finish = async (outcome: string, provider: string | null, when: string, claimed: string | null) =>
+      (await rows<{ ok: boolean }>("select kwn_finish($1, $2, $3, $4, $5) as ok", [first.id, outcome, provider, when, claimed]))[0].ok;
+    const row = async () => (await rows<{ state: string; provider_id: string }>("select state, provider_id from notice_sends where id = $1", [first.id]))[0];
+    const first = await take(NOW.toISOString());
     // The first worker stalls past its lease; a second takes the same send again.
-    const secondAt = at(0.03);
-    expect(await claim(u, d.kind, d.key, secondAt)).toBe(send);
-    const slow = await rows("select kwn_finish($1, 'failed', null, $2, $3) as ok", [send, at(0.031), firstAt]);
-    expect(slow).toEqual([{ ok: false }]);
+    const second = await take(at(0.03));
+    expect(second.id).toBe(first.id);
+    expect(await finish("failed", null, at(0.031), first.claim)).toBe(false);
     // The first worker's email did go: its receipt is kept apart, and the newer claim stays as it was (R69 J01-7).
     const late = pid("em");
-    expect(await rows("select kwn_finish($1, 'sent', $3, $2, $4) as ok", [send, at(0.0315), late, firstAt])).toEqual([{ ok: false }]);
-    expect(await rows("select state, provider_id, sent_at, claimed_at from notice_sends where id = $1", [send]))
-      .toEqual([{ state: "claimed", provider_id: null, sent_at: null, claimed_at: new Date(secondAt) }]);
-    expect(await rows("select send_id from notice_late_receipts where provider_id = $1", [late])).toEqual([{ send_id: send }]);
+    expect(await finish("sent", late, at(0.0315), first.claim)).toBe(false);
+    expect(await rows("select state, provider_id, sent_at, claimed_at from notice_sends where id = $1", [first.id]))
+      .toEqual([{ state: "claimed", provider_id: null, sent_at: null, claimed_at: new Date(at(0.03)) }]);
+    expect(await rows("select send_id from notice_late_receipts where provider_id = $1", [late])).toEqual([{ send_id: first.id }]);
     expect(await rows("select 1 from notice_deliveries where provider_id = $1", [late])).toHaveLength(0);
     const accepted = pid("em");
-    await rows("select kwn_finish($1, 'sent', $3, $2, $4)", [send, at(0.032), accepted, secondAt]);
-    const [row] = await rows<{ state: string; provider_id: string }>("select state, provider_id from notice_sends where id = $1", [send]);
-    expect(row).toEqual({ state: "sent", provider_id: accepted });
+    expect(await finish("sent", accepted, at(0.032), second.claim)).toBe(true);
+    expect(await row()).toEqual({ state: "sent", provider_id: accepted });
     // Once finished, neither claim can finish it again.
-    expect(await rows("select kwn_finish($1, 'unknown', null, $2, $3) as ok", [send, at(0.033), secondAt])).toEqual([{ ok: false }]);
-    // The same receipt told twice is not a late one.
-    await rows("select kwn_finish($1, 'sent', $3, $2, $4)", [send, at(0.034), accepted, firstAt]);
+    for (const { claim: old } of [first, second]) expect(await finish("unknown", null, at(0.033), old)).toBe(false);
+    expect(await row()).toEqual({ state: "sent", provider_id: accepted });
+    // The same receipt told twice is not a late one, and a claim that isn't named is refused.
+    expect(await finish("sent", accepted, at(0.034), second.claim)).toBe(true);
+    expect(await finish("sent", accepted, at(0.034), null)).toBe(false);
     expect(await rows("select 1 from notice_late_receipts where provider_id = $1", [accepted])).toHaveLength(0);
   });
 
@@ -121,8 +126,8 @@ describe("kwn_notices", () => {
     const u = await adult(); await subscription(u, { renewsInDays: 10 });
     const [d] = mine(await dueRenewals(), u);
     const send = await claim(u, d.kind, d.key); const late = pid("em"); const same = pid("em");
-    const second = at(0.03); await claim(u, d.kind, d.key, second);
-    for (const id of [late, same]) await rows("select kwn_finish($1, 'sent', $2, $3, $4)", [send, id, at(0.031), NOW.toISOString()]);
+    const first = await claimOf(send!); await claim(u, d.kind, d.key, at(0.03)); const second = await claimOf(send!);
+    for (const id of [late, same]) await rows("select kwn_finish($1, 'sent', $2, $3, $4)", [send, id, at(0.031), first]);
     const listed = async (when: string) => (await rows<{ kind: string; key: string; provider_id: string }>("select kind, key, provider_id from kwn_late_receipts($1)", [when]))
       .filter((r) => r.key === d.key);
     expect((await listed(at(1))).map((r) => r.provider_id).sort()).toEqual([late, same].sort());
@@ -145,7 +150,7 @@ describe("kwn_notices", () => {
       const [d] = mine(await dueRenewals(), u);
       const send = (await claim(u, d.kind, d.key))!; const mail = pid("em");
       const [one, two] = [await stack.connect(), await stack.connect()];
-      const finish = ["select kwn_finish($1, 'sent', $2, $3, $4) as ok", [send, mail, at(0.001), NOW.toISOString()]] as const;
+      const finish = ["select kwn_finish($1, 'sent', $2, $3, $4) as ok", [send, mail, at(0.001), await claimOf(send)]] as const;
       const event = ["select kwn_delivery_event($1, 'delivered', $2) as ok", [mail, at(0.002)]] as const;
       const [open, waits] = first === "receipt" ? [finish, event] : [event, finish];
       try {
@@ -165,8 +170,8 @@ describe("kwn_notices", () => {
 
   it("leaves no way to finish a send without its claim (R69 J01-6)", async () => {
     expect(await rows("select pg_get_function_identity_arguments(oid) as args from pg_proc where proname = 'kwn_finish'"))
-      .toEqual([{ args: "send uuid, outcome text, provider text, at timestamp with time zone, claimed timestamp with time zone" }]);
-    for (const fn of ["kwn_finish(uuid,text,text,timestamptz,timestamptz)", "kwn_late_receipts(timestamptz)"]) {
+      .toEqual([{ args: "send uuid, outcome text, provider text, at timestamp with time zone, claimed uuid" }]);
+    for (const fn of ["kwn_finish(uuid,text,text,timestamptz,uuid)", "kwn_late_receipts(timestamptz)"]) {
       for (const [role, ok] of [["anon", false], ["authenticated", false], ["service_role", true]] as const) {
         expect(await rows("select has_function_privilege($1, $2, 'execute') as ok", [role, fn])).toEqual([{ ok }]);
       }
@@ -352,12 +357,14 @@ describe("kwn_notices", () => {
     expect(await basis(NOW.toISOString(), key2)).toBe(NOW.toISOString());
     await rows(`select kwn_finish($1, 'failed', null, $2, ${OWN_CLAIM})`, [await id(key2), NOW.toISOString()]);
     expect(await basis(at(0.5), key2)).toBe(new Date(at(0.5)).toISOString());
-    // A purchase confirmation always works its words out afresh: its deadline runs from when it actually arrives.
-    // So does a renewal notice.
+    // A purchase confirmation and a renewal notice count a deadline from the UK day they go. A retry that day keeps the words
+    // and the key, so the provider can't send it twice. On a later day it starts afresh.
     for (const [kind, k] of [["purchase_confirmation", `in_${pid("b")}`], ["cooling_off", `${randomUUID()}:20310309T090000`]]) {
       expect(await basis(NOW.toISOString(), k, kind)).toBe(NOW.toISOString());
       await rows(`select kwn_finish($1, 'unknown', null, $2, ${OWN_CLAIM})`, [await id(k), NOW.toISOString()]);
-      expect(await basis(at(0.5), k, kind)).toBe(new Date(at(0.5)).toISOString());
+      expect(await basis(at(0.5), k, kind)).toBe(NOW.toISOString());
+      await rows(`select kwn_finish($1, 'unknown', null, $2, ${OWN_CLAIM})`, [await id(k), at(0.5)]);
+      expect(await basis(at(0.8), k, kind)).toBe(new Date(at(0.8)).toISOString());
     }
   });
   it("an opt-in email stops retrying after 5 attempts; a renewal reminder never stops", async () => {
@@ -387,11 +394,14 @@ describe("kwn_notices", () => {
 
   it.each([
     ["the guidance example", "2027-06-01T10:00:00Z", ["2027-12-01", "2028-06-01", "2028-12-01"]],
-    ["the last day of January", "2027-01-31T23:59:58Z", ["2027-07-31", "2028-01-31", "2028-07-31"]],
+    ["the last day of January", "2027-01-31T12:00:00Z", ["2027-07-31", "2028-01-31", "2028-07-31"]],
+    // Late in the UTC evening, a summer renewal falls on the next UK day and so just outside the six months.
+    ["the last minute of January", "2027-01-31T23:59:58Z", ["2027-06-30", "2027-12-31", "2028-05-31"]],
+    ["a winter evening", "2027-01-08T23:30:00Z", ["2027-06-08", "2027-12-08", "2028-05-08"]],
     ["a leap day", "2028-02-29T09:00:00Z", ["2028-08-29", "2029-02-28", "2029-08-29"]],
-    ["just after a UK summer midnight", "2027-06-30T23:30:00Z", ["2027-12-30", "2028-06-30", "2028-12-30"]],
+    ["just after a UK summer midnight", "2027-06-30T23:30:00Z", ["2027-12-30", "2028-05-30", "2028-11-30"]],
     ["the last day of August", "2027-08-31T12:00:00Z", ["2028-02-29", "2028-08-31", "2029-02-28"]],
-  ])("monthly plans: a reminder before every sixth renewal payment and no other (%s)", async (_name, made, expected) => {
+  ])("monthly plans: a reminder before the last renewal in each six months and no other (%s)", async (_name, made, expected) => {
     const m = await monthlyFrom(made);
     const reminded: string[] = [];
     for (let n = 1; n <= 18; n++) {
@@ -548,6 +558,149 @@ describe("kwn_notices", () => {
     const fresh = await adult(); const subF = await subscription(fresh, { status: "active", renewsInDays: 300 });
     await pay(subF, false, at(-65), at(300));
     expect(await due(fresh)).toHaveLength(0);
+  });
+
+  it("after a month nobody paid, each notice and payment still goes with its own renewal", async () => {
+    type Row = { user_id: string; key: string; period_end: Date; invoice_id: string | null };
+    const [start, r1, r2, r3] = ["2031-01-10T09:00:00.000Z", "2031-02-10T09:00:00.000Z", "2031-03-10T09:00:00.000Z", "2031-04-10T09:00:00.000Z"];
+    const u = await adult(); const sub = await subscription(u, { plan: "family-month", status: "active", renewsInDays: 0 });
+    const move = (to: string, when: string, status: string) => rows(
+      "update billing_subscriptions set access_starts = $2, contract_made = $2, current_period_end = $3, status = $4, status_at = $5 where id = $1", [sub, start, to, status, when]);
+    const pay = (renewal: boolean, paidAt: string, periodEnd: string) => rows<{ invoice_id: string }>(`insert into billing_payments(invoice_id,
+      subscription_id, payment_id, amount_pence, currency, renewal, paid_at, period_end) values ($1,$2,$3,1100,'GBP',$4,$5,$6) returning invoice_id`,
+      [pid("in"), sub, pid("pi"), renewal, paidAt, periodEnd]);
+    const key = (r: string) => `${sub}:${r.slice(0, 19).replace(/[-:]/g, "")}`;
+    const due = async (when: string) => mine(await rows<Row>("select * from kwn_due_cooling_off($1, 400)", [when]), u);
+    await pay(false, start, r1); await move(r1, start, "active");
+    await move(r2, "2031-02-10T09:00:05Z", "past_due");
+    await move(r3, "2031-03-10T09:00:05Z", "past_due");
+    // Both renewals are owed a notice. Before, the second had none.
+    const later = "2031-03-12T10:00:00.000Z";
+    expect((await due(later)).map((r) => [r.key, r.invoice_id, r.period_end.toISOString()])).toEqual([[key(r1), null, r2], [key(r2), null, r3]]);
+    await sendAndDeliver(await claim(u, "cooling_off", key(r1), later), later);
+    // March is paid. It takes March's notice, not February's.
+    const [march] = await pay(true, "2031-03-13T10:00:00Z", r3);
+    const info = async () => (await rows<{ cancel_info_at: Date | null }>("select cancel_info_at from billing_payments where invoice_id = $1", [march.invoice_id]))[0].cancel_info_at;
+    expect(await info()).toBeNull();
+    expect((await rows<{ renewed_at: Date }>("select renewed_at from kwn_payment_dates where invoice_id = $1", [march.invoice_id]))[0].renewed_at.toISOString()).toBe(r2);
+    expect((await due("2031-03-13T12:00:00Z")).map((r) => [r.key, r.invoice_id])).toEqual([[key(r2), march.invoice_id]]);
+    await sendAndDeliver(await claim(u, "cooling_off", key(r2), "2031-03-13T12:00:00.000Z"), "2031-03-13T12:00:00.000Z");
+    expect((await info())?.toISOString()).toBe("2031-03-13T12:00:00.000Z");
+    // Erasing the membership takes its renewals too. An upgrade moves the end while the old period is still running: not a renewal.
+    await move("2032-03-20T09:00:00Z", "2031-03-20T09:00:00Z", "active");
+    expect((await rows("select 1 from notice_renewals where subscription_id = $1", [sub]))).toHaveLength(2);
+  });
+
+  it("a membership Stripe calls unpaid has still renewed, so its notice is owed", async () => {
+    const u = await adult(); const sub = await subscription(u, { status: "unpaid", renewsInDays: 364 });
+    await rows(`insert into billing_payments(invoice_id, subscription_id, payment_id, amount_pence, currency, renewal, paid_at, period_end)
+      values ($1, $2, $3, 9900, 'GBP', false, $4, $5)`, [pid("in"), sub, pid("pi"), at(-366), at(-1)]);
+    const [d] = mine(await rows<{ user_id: string; paid_at: Date | null }>("select * from kwn_due_cooling_off($1, 400)", [NOW.toISOString()]), u);
+    expect(d.paid_at).toBeNull();
+  });
+
+  it("the email about a declined payment is due once, only while Stripe says it is past due", async () => {
+    const list = async (u: string, when = NOW.toISOString()) => mine(await rows<{ user_id: string; key: string }>("select * from kwn_due_payment_failed($1)", [when]), u);
+    const member = async (status: string) => {
+      const u = await adult(); const sub = await subscription(u, { status, renewsInDays: 364 });
+      await rows(`insert into billing_payments(invoice_id, subscription_id, payment_id, amount_pence, currency, renewal, paid_at, period_end)
+        values ($1, $2, $3, 9900, 'GBP', false, $4, $5)`, [pid("in"), sub, pid("pi"), at(-366), at(-1)]);
+      return { u, sub };
+    };
+    for (const status of ["active", "unpaid", "canceled"]) expect(await list((await member(status)).u)).toHaveLength(0);
+    const { u, sub } = await member("past_due");
+    const [d] = await list(u);
+    expect(await list(u, at(15))).toHaveLength(0);
+    await sendAndDeliver(await claim(u, "payment_failed", d.key), NOW.toISOString());
+    expect(await list(u)).toHaveLength(0);
+    const other = await member("past_due");
+    expect(await list(other.u)).toHaveLength(1);
+    await rows(`insert into billing_payments(invoice_id, subscription_id, payment_id, amount_pence, currency, renewal, paid_at, period_end)
+      values ($1, $2, $3, 9900, 'GBP', true, $4, $5)`, [pid("in"), other.sub, pid("pi"), NOW.toISOString(), at(364)]);
+    expect(await list(other.u)).toHaveLength(0);
+    expect(sub).toBeTruthy();
+  });
+
+  it("a slow run can't finish a send another run has since taken, but its accepted email is kept", async () => {
+    const u = await adult(); const key = `${randomUUID()}:20310309T090000`;
+    const take = async (when: string) => (await rows<{ id: string; claim: string; basis_at: Date }>("select * from kwn_claim($1, 'renewal_late', $2, $3, 15, 23, null, null)", [u, key, when]))[0];
+    const finish = async (id: string, outcome: string, provider: string | null, claimed: string) =>
+      (await rows<{ ok: boolean }>("select kwn_finish($1, $2, $3, $4, $5) as ok", [id, outcome, provider, at(0.03), claimed]))[0].ok;
+    const state = async () => (await rows<{ state: string }>("select state from notice_sends where key = $1", [key]))[0].state;
+    const slow = await take(NOW.toISOString()); const next = await take(at(0.02));
+    expect([next.id, next.basis_at.toISOString()]).toEqual([slow.id, NOW.toISOString()]);
+    expect(next.claim).not.toBe(slow.claim);
+    expect(await finish(slow.id, "failed", null, slow.claim)).toBe(false);
+    expect(await state()).toBe("claimed");
+    const mail = pid("em");
+    expect(await finish(slow.id, "sent", mail, slow.claim)).toBe(false);
+    expect(await state()).toBe("claimed");
+    // Kept as a late receipt, so its place in the day counts.
+    expect(await rows("select 1 from notice_late_receipts where provider_id = $1", [mail])).toHaveLength(1);
+    expect((await rows<{ capped: boolean }>("select * from kwn_claim($1, 'renewal_late', $2, $3, 15, 23, 1, null)", [u, `${randomUUID()}:x`, at(0.04)]))[0].capped).toBe(true);
+    expect(await finish(next.id, "sent", mail, next.claim)).toBe(true);
+    expect(await state()).toBe("sent");
+  });
+
+  it("two runs at once can't go over the day's limit", async () => {
+    // The local database is kept between runs.
+    await rows("delete from notice_sends where claimed_at >= '2040-01-01'"); const day = "2040-01-01T10:00:00.000Z"; const people = await Promise.all([1, 2, 3, 4, 5, 6].map(() => adult()));
+    const clients = await Promise.all(people.map(() => stack.connect()));
+    try {
+      const got = await Promise.all(people.map((u, i) => clients[i].query("select * from kwn_claim($1, 'renewal_late', $2, $3, 15, 23, 2, null)", [u, `${randomUUID()}:x`, day])));
+      expect(got.filter((r: { rows: { id: string | null }[] }) => r.rows[0].id)).toHaveLength(2);
+      expect(got.filter((r: { rows: { capped: boolean }[] }) => r.rows[0].capped)).toHaveLength(4);
+      // The next day has its own places.
+      expect(await rows("select * from kwn_claim($1, 'renewal_late', $2, $3, 15, 23, 2, null)", [people[0], `${randomUUID()}:x`, new Date(Date.parse(day) + DAY).toISOString()])).toMatchObject([{ capped: false }]);
+    } finally { await Promise.all(clients.map((c: { end: () => Promise<void> }) => c.end())); }
+  });
+
+  it("a full day still lets a send that holds a place be tried again, and says which ones those are", async () => {
+    await rows("delete from notice_sends where claimed_at >= '2040-01-01'");
+    const day = Date.UTC(2041, 0, 1, 10); const when = (mins: number) => new Date(day + mins * 60_000).toISOString();
+    const u = await adult(); const key = `${randomUUID()}:x`;
+    const take = async (k: string, mins: number) => (await rows<{ id: string | null; claim: string; capped: boolean }>(
+      "select * from kwn_claim($1, 'renewal_late', $2, $3, 15, 23, 1, null)", [u, k, when(mins)]))[0];
+    const first = await take(key, 0);
+    await rows("select kwn_finish($1, 'unknown', null, $2, $3)", [first.id, when(0), first.claim]);
+    const ready = async (mins: number) => rows("select * from kwn_retry_keys($1, 15)", [when(mins)]);
+    expect(await ready(4)).toEqual([]);
+    expect(await ready(6)).toEqual([{ kind: "renewal_late", key }]);
+    expect(await take(`${randomUUID()}:x`, 6)).toMatchObject({ id: null, capped: true });
+    expect(await take(key, 6)).toMatchObject({ id: first.id, capped: false });
+  });
+
+  it("keeps a fingerprint of the words each key was used for, and moves both together", async () => {
+    const u = await adult(); const key = `${randomUUID()}:20310309T090000`; const [a, b] = ["a".repeat(64), "b".repeat(64)];
+    const take = async (when: string, words: string) => (await rows<{ id: string; claim: string; basis_at: Date; words: string }>(
+      "select * from kwn_claim($1, 'cooling_off', $2, $3, 15, 23, null, $4)", [u, key, when, words]))[0];
+    const first = await take(NOW.toISOString(), a);
+    expect(first).toMatchObject({ basis_at: NOW, words: a });
+    await rows("select kwn_finish($1, 'unknown', null, $2, $3)", [first.id, NOW.toISOString(), first.claim]);
+    const again = await take(at(0.1), b);
+    expect(again).toMatchObject({ basis_at: NOW, words: a });
+    const reword = async (claimed: string) => (await rows<{ ok: boolean }>("select kwn_reword($1, $2, $3, $4) as ok", [first.id, claimed, at(0.1), b]))[0].ok;
+    expect(await reword(first.claim)).toBe(false);
+    expect(await reword(again.claim)).toBe(true);
+    await rows("select kwn_finish($1, 'unknown', null, $2, $3)", [first.id, at(0.1), again.claim]);
+    expect(await take(at(0.2), a)).toMatchObject({ basis_at: new Date(at(0.1)), words: b });
+    await expect(rows("update notice_sends set words = 'Dear parent' where id = $1", [first.id])).rejects.toThrow(/words/);
+  });
+
+  it("a refund record knows the day the membership ended and whether later payments go back too", async () => {
+    // Requests are dated now, so this one uses real days.
+    const day = (days: number) => new Date(asked.getTime() + days * DAY).toISOString(); const asked = new Date();
+    const u = await adult(); const sub = await subscription(u, { renewsInDays: 30, plan: "family-month" });
+    const pay = (paidAt: string, end: string) => rows<{ invoice_id: string }>(`insert into billing_payments(invoice_id, subscription_id, payment_id,
+      amount_pence, currency, renewal, paid_at, period_end) values ($1,$2,$3,1100,'GBP',true,$4,$5) returning invoice_id`, [pid("in"), sub, pid("pi"), paidAt, end]);
+    const [first] = await pay(day(-1), day(29));
+    const [ack] = await rows<{ key: string }>("select key from kwn_request_cancellation($1, $2, 'refund', 'account', $3, $4, null, true)", [u, sub, asked.toISOString(), first.invoice_id]);
+    const facts = async () => (await rows("select ended_on, upgrade, family_end, family_kept, later_payments from kwn_due_acks($1, $2)", [asked.toISOString(), ack.key]))[0];
+    expect(await facts()).toEqual({ ended_on: asked, upgrade: false, family_end: null, family_kept: null, later_payments: false });
+    await pay(day(-0.4), day(60));
+    // Already over when they asked: the earlier day is the one that counts.
+    await rows("update billing_subscriptions set ended_at = $2 where id = $1", [sub, day(-0.5)]);
+    expect(await facts()).toMatchObject({ ended_on: new Date(day(-0.5)), later_payments: true });
   });
 
   it("a bounced required notice is sent again; an accepted one with no delivery in 24 hours is too", async () => {
@@ -724,6 +877,13 @@ describe("kwn_notices", () => {
     const other = await adult();
     expect((await rows<{ ok: boolean }>("select kwn_confirmation_saved($1, $2, $3) as ok", [other, inv2, NOW.toISOString()]))[0].ok).toBe(false);
     expect(await win(bySaving)).toHaveLength(0);
+    // Saying it is saved counts only after a download, and a download alone opens nothing: it can break off.
+    expect((await rows<{ ok: boolean }>("select kwn_confirmation_saved($1, $2, $3) as ok", [bySaving, inv2, NOW.toISOString()]))[0].ok).toBe(false);
+    expect((await rows<{ ok: boolean }>("select kwn_confirmation_downloaded($1, $2, $3) as ok", [other, inv2, NOW.toISOString()]))[0].ok).toBe(false);
+    expect((await rows<{ ok: boolean }>("select kwn_confirmation_downloaded($1, $2, $3) as ok", [bySaving, inv2, NOW.toISOString()]))[0].ok).toBe(true);
+    expect(await win(bySaving)).toHaveLength(0);
+    expect(await waiting(bySaving)).toHaveLength(1);
+    expect((await rows<{ cancel_info_at: Date | null }>("select cancel_info_at from billing_payments where invoice_id = $1", [inv2]))[0].cancel_info_at).toBeNull();
     expect((await rows<{ ok: boolean }>("select kwn_confirmation_saved($1, $2, $3) as ok", [bySaving, inv2, NOW.toISOString()]))[0].ok).toBe(true);
     expect((await rows<{ ok: boolean }>("select kwn_confirmation_saved($1, $2, $3) as ok", [bySaving, inv2, NOW.toISOString()]))[0].ok).toBe(true);
     expect(await win(bySaving)).toHaveLength(1);
@@ -731,6 +891,7 @@ describe("kwn_notices", () => {
       .cancel_info_at).not.toBeNull();
     // No start-straight-away request on file before the payment: nothing opens, even with the confirmation given.
     const noRequest = await adult(); const inv3 = await paid(noRequest, false);
+    await rows("select kwn_confirmation_downloaded($1, $2, $3)", [noRequest, inv3, NOW.toISOString()]);
     await rows("select kwn_confirmation_saved($1, $2, $3)", [noRequest, inv3, NOW.toISOString()]);
     expect(await win(noRequest)).toHaveLength(0);
     // The copy can be downloaded again at any time, refunded payments included.
@@ -796,7 +957,7 @@ describe("kwn_notices", () => {
 
   it("is service-only", async () => {
     for (const role of ["anon", "authenticated"]) {
-      for (const table of ["kwn_payment_dates", "notice_choices", "notice_sends", "notice_deliveries", "notice_events_waiting", "notice_late_receipts", "notice_acknowledgements", "notice_missed"]) {
+      for (const table of ["kwn_payment_dates", "notice_choices", "notice_sends", "notice_deliveries", "notice_events_waiting", "notice_late_receipts", "notice_acknowledgements", "notice_missed", "notice_renewals"]) {
         const [grant] = await rows<{ ok: boolean }>("select has_table_privilege($1, $2, 'select') as ok", [role, table]);
         expect(grant.ok).toBe(false);
       }
@@ -805,8 +966,9 @@ describe("kwn_notices", () => {
         "kwn_request_cancellation(uuid,uuid,text,text,timestamptz,text,text,boolean)", "kwn_cancellation_work(timestamptz)",
         "kwn_complete_cancellation(text,timestamptz,boolean)", "kwn_resume(uuid,uuid,uuid)",
         "kwn_claim_renewal(uuid,uuid,text)", "kwn_release_renewal(uuid,uuid)",
-        "kwn_record_ack(uuid,uuid,text,timestamptz,boolean,text,bigint)", "kwn_due_acks(timestamptz,text)",
-        "kwn_waiting_confirmation(uuid)", "kwn_confirmation_saved(uuid,text,timestamptz)", "kwn_confirmation_given(text)",
+        "kwn_record_ack(uuid,uuid,text,timestamptz,boolean,text,bigint)", "kwn_due_acks(timestamptz,text,text)",
+        "kwn_waiting_confirmation(uuid)", "kwn_confirmation_saved(uuid,text,timestamptz)", "kwn_confirmation_given(text)", "kwn_confirmation_downloaded(uuid,text,timestamptz)", "kwn_due_payment_failed(timestamptz)",
+        "kwn_last_reminder_renewal(timestamptz,timestamptz)", "kwn_period_edges(uuid)", "kwn_claim(uuid,text,text,timestamptz,integer,integer,integer,text)", "kwn_reword(uuid,uuid,timestamptz,text)", "kwn_retry_keys(timestamptz,integer)", "kwn_finish(uuid,text,text,timestamptz,uuid)",
         "kwn_purchase_copy(uuid,text)", "kwn_start_request(uuid,timestamptz)", "kwn_delivery_event(text,text,timestamptz)",
         "kwn_notice_done(text,text,timestamptz)"]) {
         const [fn] = await rows<{ ok: boolean }>("select has_function_privilege($1, $2, 'execute') as ok", [role, sig]);

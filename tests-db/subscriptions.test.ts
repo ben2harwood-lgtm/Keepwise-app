@@ -608,6 +608,19 @@ describe("requested erasure (migration 32)", () => {
     expect(await rows("select 1 from users where id=$1", [m.user])).toHaveLength(0);
   });
 
+  it("takes an end-now request for a renewal still being paid for, and for no other running membership", async () => {
+    const asked = (m: { user: string; sub: string }) => rows("select * from kwn_request_cancellation($1,$2,'end-now','account',now(),null,null,true)", [m.user, m.sub]);
+    const m = await member("active");
+    await rows("update billing_payments set period_end = now() + interval '1 hour' where subscription_id=$1", [m.sub]);
+    expect(await asked(m)).toHaveLength(0);
+    await rows("update billing_payments set paid_at = now() - interval '40 days', period_end = now() - interval '1 hour' where subscription_id=$1", [m.sub]);
+    await rows("update billing_subscriptions set cancel_at_period_end = true, current_period_end = now() - interval '2 hours' where id=$1", [m.sub]);
+    expect(await asked(m)).toHaveLength(0); // Stopped before it was due: nothing is being taken.
+    await rows("update billing_subscriptions set current_period_end = now() + interval '30 days' where id=$1", [m.sub]);
+    expect(await asked(m)).toHaveLength(1);
+    expect(await rows("select has_function_privilege('anon','kws_renewal_owed(uuid,timestamptz)','execute') a, has_function_privilege('authenticated','kws_renewal_owed(uuid,timestamptz)','execute') b")).toEqual([{ a: false, b: false }]);
+  });
+
   it("lets support close a membership refund request returned another way, with a case reference", async () => {
     const m = await member("active");
     const [{ payment }] = await rows<{ payment: string }>("select payment_id as payment from billing_payments where subscription_id=$1", [m.sub]);

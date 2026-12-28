@@ -9,12 +9,12 @@ import { SiteFooter } from "../../components/SiteFooter";
 import { getAdultSession } from "../../lib/auth/session";
 import { getDb } from "../../lib/db";
 import { foundingEnds, giftCoversAccess } from "../../lib/billing/founding";
-import { START_NOW_FIELD, SUBSCRIPTION_BILLING_READY, upgradeStartWording } from "../../lib/checkout";
+import { START_NOW_FIELD, GIFT_SALES_READY, SUBSCRIPTION_BILLING_READY, upgradeStartWording } from "../../lib/checkout";
 import { accountPurchases, refundEligible, type AccountPurchase } from "../../lib/billing/account";
 import { localBillingRequest, localBillingUrl } from "../../lib/billing/local";
 import { salesOpen } from "../../lib/sales-open";
 import { paymentsHere } from "../../lib/billing/available";
-import { canRejoin } from "../../lib/billing/standing";
+import { purchaseDetails } from "../../lib/billing/standing";
 import { servedPath } from "../../lib/release";
 import { brand } from "../../lib/brand";
 import { isStoreApp } from "../../lib/store-app";
@@ -25,7 +25,7 @@ import { gbp, gbpPence, plans } from "../../lib/pricing";
 import { followingRenewal } from "../../lib/billing/subscription";
 import { upgradeAvailable, upgradeQuote } from "../../lib/billing/upgrade";
 import { stripeConfig } from "../../lib/billing/fulfilment";
-import { memberSubscription, pastMemberships, needsEndNowCheck, settledAtStripe, ukDay, paymentRefund, endNowProgress, refundRequested, upgradeRequested, type MemberSubscription } from "../../lib/billing/membership-account";
+import { memberSubscription, pastMemberships, needsEndNowCheck, settledAtStripe, ukDay, paymentRefund, endNowProgress, refundRequested, refundedTogether, renewalOwed, upgradeRequested, type MemberSubscription } from "../../lib/billing/membership-account";
 import { OFFLINE_NOTICE } from "../../lib/household/offline-copy";
 import { appOfflineEnabled } from "../../lib/pwa/app-offline";
 import { ScheduledDeletion } from "./ScheduledDeletion";
@@ -65,35 +65,39 @@ function Membership({ sub, state, progress, canUpgrade, queued, storeApp, paymen
 }) {
   const renews = state.kind === "active" && state.source === "automatic";
   const now = new Date();
+  const payable = sub.status === "past_due" && state.kind === "past_due" && !queued && !storeApp;
+  const collecting = !progress && state.kind !== "past_due" && renewalOwed(sub, now);
+  // A page left open must never act on a membership bought since (app/api/account/membership/route.ts).
+  const named = <input type="hidden" name="membership" value={sub.id} />;
   return <article className="kw-glass" data-membership={renewalMarker(state)} data-membership-state={state.kind}>
     <h2>{plans[sub.plan].name}</h2>
     {state.kind === "unpaid" && <p>{unpaidMessage()}</p>}
     {state.message && !renews && state.kind !== "past_due" && <p>{state.message}</p>}
-    {state.kind === "past_due" && !queued && !storeApp && payments && <>
-      <p>To keep your membership, pay with another card. It opens again once the payment goes through.{state.control.value === "cancel" && " We then use that card for your later renewals."}</p>
-      <form action="/api/account/membership" method="post" data-kw-buy><input type="hidden" name="action" value="pay" />
+    {payable && payments && <>
+      <p>To keep your membership, pay with another card. It opens again once the payment goes through.{state.control?.value === "cancel" && " We then use that card for your later renewals."}</p>
+      <form action="/api/account/membership" method="post" data-kw-buy><input type="hidden" name="action" value="pay" />{named}
         <button className="button button-primary" type="submit">Pay with another card</button></form>
     </>}
-    {state.kind === "past_due" && !queued && !storeApp && !payments && claimSignedOff("CLM-400-081") &&
+    {payable && !payments && claimSignedOff("CLM-400-081") &&
       <p>You can’t make a payment on this page right now. Stripe may still try to take the renewal payment again. You can still cancel your membership.</p>}
-    {state.kind === "past_due" && <>
-      <p>{state.message} Choose “End now” to end your membership straight away and cancel the unpaid renewal.</p>
-      <form action="/api/account/membership" method="post"><input type="hidden" name="action" value="end-now" />
+    {(state.kind === "past_due" || collecting) && <>
+      <p>{state.kind === "past_due" && `${state.message} `}Choose “End now” to end your membership straight away and cancel the unpaid renewal.</p>
+      <form action="/api/account/membership" method="post"><input type="hidden" name="action" value="end-now" />{named}
         <button className="button button-secondary" type="submit">End now</button></form>
-      <p>{state.control.value === "resume" ? "You have stopped future renewals." : "“Cancel renewal” only stops future renewals."} We may still take the payment already due.</p>
+      {state.kind === "past_due" && state.control && <p>{state.control.value === "resume" ? "You have stopped future renewals." : "“Cancel renewal” only stops future renewals."} We may still take the payment already due.</p>}
     </>}
     {renews && <p data-kw-commitment>{state.message} {plans[sub.plan].interval === "month" ? MONTHLY_REMINDERS : YEARLY_REMINDERS}</p>}
     {renews && sub.plan === "family-month" && <p>{MONTHLY_BILLING}</p>}
     {renews && canUpgrade && !storeApp && payments && <Upgrade sub={sub} now={now} />}
     {!queued && state.control && ((!storeApp && payments) || state.control.value === "cancel") && <form action="/api/account/membership" method="post">
-      <input type="hidden" name="action" value={state.control.value} />
+      <input type="hidden" name="action" value={state.control.value} />{named}
       <button className="button button-secondary" type="submit">{state.control.label}</button>
     </form>}
     {renews && <p>Cancelling renewal takes one step. Your membership stays open until {ukDay(state.date)}, with no further renewal charge.{sub.payments.some(payment => !payment.refunded && paymentRefund(payment, now).right) && " To cancel your purchase and get money back, use “Refund this payment” below."}</p>}
     {progress === "complete" && <p role="status">Nothing more will be taken for this membership.</p>}
     {progress === "pending" && <form action="/api/account/membership" method="post">
       <p role="alert">Your renewal payment is still due. Finish cancelling it now.</p>
-      <input type="hidden" name="action" value="end-now" />
+      <input type="hidden" name="action" value="end-now" />{named}
       <button className="button button-primary" type="submit">Finish cancelling payment</button>
     </form>}
     {sub.payments.some(payment => !payment.renewal) && <p><Link prefetch={false} href={`/account/receipt?purchase=${sub.intentId}`}>View and print your first receipt</Link></p>}
@@ -104,8 +108,9 @@ function Membership({ sub, state, progress, canUpgrade, queued, storeApp, paymen
       const refund = paymentRefund(payment, now);
       // A refund you asked for in time ends the membership first; if the money step then failed, you can
       // finish it here after the deadline (the server checks Stripe's record of your request).
+      const over = state.kind === "ended" || state.kind === "refunded";
       const ended = sub.endedAt ? Date.parse(sub.endedAt) : NaN;
-      const unfinished = !payment.refunded && !refund.right && (state.kind === "ended" || state.kind === "refunded") && Number.isFinite(ended) &&
+      const unfinished = !payment.refunded && !refund.right && over && Number.isFinite(ended) &&
         ended >= Date.parse(payment.paidAt) && paymentRefund(payment, new Date(ended)).right !== null;
       return <li key={payment.invoice}>
         <p>{storeApp ? "Paid" : gbpPence(payment.amountPence)} on {ukDay(payment.paidAt)}{payment.invoice === sub.upgradeInvoice ? ", Family Plus upgrade" : payment.renewal ? ", renewal" : `, first ${plans[sub.checkoutPlan ?? sub.plan].interval}`}. {payment.refunded ? "Refunded." : ""}</p>
@@ -115,7 +120,9 @@ function Membership({ sub, state, progress, canUpgrade, queued, storeApp, paymen
         {!payment.refunded && (!refund.right || !payment.cancelInfoAt) && <p>{refundMessage(payment)}</p>}
         {refund.right && refund.until && <form action="/api/account/membership" method="post">
           <input type="hidden" name="action" value="refund" /><input type="hidden" name="invoice" value={payment.invoice} />
-          <p>{payment.cancelInfoAt && <>You can cancel and get this payment back in full until {refundDeadline(refund.until)}. </>}{payment.invoice === sub.upgradeInvoice ? PLUS_REFUND : plus && Date.parse(payment.paidAt) < Date.parse(plus.paidAt) ? (state.kind === "ended" || state.kind === "refunded" ? "This refunds your Family payment only. Your Family Plus payment is listed separately." : "A refund ends your membership straight away, including Family Plus. It does not refund your Family Plus payment, which is listed separately.") : state.kind === "ended" || state.kind === "refunded" ? "" : "A refund ends your membership straight away."}</p>
+          <p>{payment.cancelInfoAt && <>You can cancel and get this payment back in full until {refundDeadline(refund.until)}. </>}{payment.invoice === sub.upgradeInvoice ? PLUS_REFUND
+            : refundedTogether(sub, payment, now).length ? (claimSignedOff("CLM-400-101") ? over ? "We also refund every payment for it made since this one." : "Cancelling ends your membership straight away, including Family Plus if you have it. We also refund every payment for it made since this one." : over ? "" : "A refund ends your membership straight away.")
+            : plus && Date.parse(payment.paidAt) < Date.parse(plus.paidAt) ? (over ? "This refunds your Family payment only. Your Family Plus payment is listed separately." : "A refund ends your membership straight away, including Family Plus. It does not refund your Family Plus payment, which is listed separately.") : over ? "" : "A refund ends your membership straight away."}</p>
           <button className="button button-secondary" type="submit">Refund this payment</button>
         </form>}
         {unfinished && <form action="/api/account/membership" method="post">
@@ -172,7 +179,8 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   const own = membership && state.source === "covered"
     ? membershipState(session.user, membership, { purchase, own: true, endedNow: !!progress }) : state;
   const billing = !unavailable && own.kind === "ended" && getDb();
-  const rejoin = billing ? await canRejoin(billing, session.user) : false;
+  // The same check as the other pages, so a new payment still being taken is not followed by an offer to pay again.
+  const rejoin = !!billing && (await purchaseDetails(session.user, billing)).rejoin === true;
   // A redirect can be replayed or arrive before the billing webhook. Confirm against this adult's records.
   const result = searchParams?.result;
   const renewable = own.control && membership?.status !== "incomplete" ? membership : null;
@@ -227,11 +235,11 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
       {/* Until the words are approved, the line from /account/delete, so nobody is left with nothing after a request that failed. */}
       {claimSignedOff("CLM-400-014") ? <>{unconfirmedBefore}<a href={`mailto:${brand.supportEmail}`}>email us</a>{unconfirmedAfter}</>
         : <>Need help? Email <a href={`mailto:${brand.supportEmail}`}>{brand.supportEmail}</a>.</>}
-      {claimSignedOff("CLM-400-066") && claimSignedOff("CLM-400-054") && <> <Link prefetch={false} href="/account">Check your account again</Link> in a few minutes before you try again.</>}
+      {claimSignedOff("CLM-400-066") && claimSignedOff("CLM-400-054") && <> <Link prefetch={false} href="/account">Check your account again</Link> {claimSignedOff("CLM-400-102") ? "in a few minutes. Send your cancellation before the deadline, even if we haven’t confirmed your request yet." : "in a few minutes before you try again."}</>}
     </p>}
     <div className={styles.actions}>
       <p><Link prefetch={false} href="/library">{state.kind === "waiting" && state.source !== "covered" ? "Check your confirmation" : "Open your membership"}</Link></p>
-      {SUBSCRIPTION_BILLING_READY && sales && <p data-kw-buy><Link prefetch={false} href="/gift">Give a membership or use a gift code</Link></p>}
+      {SUBSCRIPTION_BILLING_READY && sales && <p data-kw-buy><Link prefetch={false} href="/gift">{GIFT_SALES_READY ? "Give a membership or use a gift code" : "Gift membership"}</Link></p>}
       <p><Link prefetch={false} href="/library/emails">Choose your emails</Link></p>
     </div>
     {membership && <Membership sub={membership} state={own} progress={progress} storeApp={storeApp} payments={payments}

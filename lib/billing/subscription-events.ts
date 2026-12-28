@@ -44,7 +44,7 @@ function instant(value: unknown): string {
   return new Date(value * 1000).toISOString();
 }
 
-function invoiceSubscription(invoice: Record<string, unknown>): string {
+export function invoiceSubscription(invoice: Record<string, unknown>): string {
   const parent = object(invoice.parent);
   if (parent.type !== "subscription_details") throw new Error("stripe_invoice_parent");
   return providerId(object(parent.subscription_details).subscription, "sub");
@@ -56,7 +56,7 @@ function subscriptionPeriod(invoice: Record<string, unknown>) {
   return object(lines[0].period);
 }
 
-async function fetchInvoice(id: string, config: StripeConfig, fetcher: typeof fetch): Promise<Record<string, unknown>> {
+export async function fetchInvoice(id: string, config: StripeConfig, fetcher: typeof fetch): Promise<Record<string, unknown>> {
   const invoice = modeObject(await stripeRequest(config, `/v1/invoices/${id}?expand[]=payments`, undefined, undefined, fetcher), "invoice", config);
   if (invoice.id !== id) throw new Error("stripe_invoice");
   return invoice;
@@ -554,7 +554,11 @@ export async function refundPayment(paymentId: string, amount: number, config: S
     await holdRefund(db, paymentId, failed[0], amount, true);
     throw new Error("stripe_refund_failed");
   }
-  if (returned) throw new Error("stripe_partial_refund_held");
+  if (returned) {
+    // Stripe can't take the whole amount any more, so a person returns the rest.
+    await holdRefund(db, paymentId, null, amount, true);
+    throw new Error("stripe_partial_refund_held");
+  }
   const refund = await stripeRequest(config, "/v1/refunds", new URLSearchParams({
     payment_intent: paymentId, amount: String(amount), reason: "requested_by_customer",
   }), `${key}${failed.length ? `-${failed.length}` : ""}`, fetcher).catch(async (error: Error) => {

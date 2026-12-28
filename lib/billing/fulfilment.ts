@@ -429,8 +429,9 @@ export async function receiveStripeEvent(request: Request, config: StripeConfig,
     if (isSubscriptionEventType(event.type)) {
       if (await returnLateRenewal(event, config, db, fetcher)) return new Response(null, { status: 204, headers });
       const projection = await subscriptionProjection(event, config, db, fetcher);
+      // Once the ending is on record the adult can buy again, so any bill they could still pay is cleared first.
+      if (projection?.kind === "subscription_state" && projection.status === "canceled") await voidOpenInvoices(config, projection.subscription, fetcher);
       if (projection) await persistSubscriptionEvent(db, projection, subscriptionEventDigest(event));
-      if (event.type === "customer.subscription.deleted") await voidOpenInvoices(config, providerId(object(object(event.data).object).id, "sub"), fetcher);
       // A renewal collected across a refund made outside the account: recorded first, then refunded (Astra round 6).
       if (projection?.kind === "invoice_paid") await settleRenewalAfterRefund(projection, config, db, fetcher);
       return new Response(null, { status: 204, headers });

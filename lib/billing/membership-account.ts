@@ -11,7 +11,7 @@ import { isPlan } from "../pricing";
 import type { AccessUser } from "../access";
 import { type StripeConfig, stripeRequest, modeObject, list, object, providerId } from "./fulfilment";
 import { endNowCutoff, payableRenewal, refundPayment, refundPaymentsSince, unrefundedSince, type Plan, openInvoices, voidOpenInvoices } from "./subscription-events";
-import { refundWindow } from "./subscription";
+import { commercialRefundEnds, refundWindow } from "./subscription";
 
 export interface MemberPayment {
   invoice: string; paymentId: string; amountPence: number; renewal: boolean; paidAt: string; periodEnd: string; refunded: boolean;
@@ -153,19 +153,37 @@ export function canEndNow(status: string) {
   return ["past_due", "paused", "unpaid", "incomplete"].includes(status);
 }
 
+/**
+ * True when a live membership's paid period was over at this moment and Stripe has started the next one, so its payment is
+ * due or being taken. The same rule as kws_renewal_owed (supabase/migrations/kws_buying_fixes.sql).
+ */
+export function renewalOwed(sub: MemberSubscription, at = new Date()): boolean {
+  const until = Math.max(...sub.payments.filter((p) => Date.parse(p.paidAt) <= +at).map((p) => Date.parse(p.periodEnd)));
+  return !sub.endedAt && LIVE.includes(sub.status) && Number.isFinite(until) && until <= +at &&
+    (!sub.cancelAtPeriodEnd || Date.parse(sub.currentPeriodEnd) > until);
+}
+
+/** When the renewal being ended began, while its own 14 days run. Its payment may have been taken before we heard of it. */
+function renewalStart(sub: MemberSubscription, at: Date): Date | null {
+  const start = Math.max(...sub.payments.map((p) => Date.parse(p.periodEnd)).filter((end) => end <= +at));
+  return Number.isFinite(start) && at < commercialRefundEnds(new Date(start)) ? new Date(start) : null;
+}
+
 /** Only the scheduler can retry a queued end-now after the failed renewal has been collected. */
 export async function endNow(db: SupabaseClient, config: StripeConfig, sub: MemberSubscription, notifiedAt: Date,
   fetcher: typeof fetch = fetch, attempt: "initial" | "recovery" = "initial"): Promise<string> {
-  const eligible = canEndNow(sub.status) && !sub.endedAt;
+  const owed = renewalOwed(sub, notifiedAt);
+  const eligible = (canEndNow(sub.status) || owed) && !sub.endedAt;
   if (attempt !== "recovery" && !eligible && sub.status !== "canceled") throw new Error("membership_not_past_due");
-  const startedAt = new Date(notifiedAt);
+  // Ending a renewal gives back its payment too, even one taken moments before the request.
+  const startedAt = new Date(renewalStart(sub, notifiedAt) ?? notifiedAt);
   startedAt.setUTCMilliseconds(0); // Stripe dates captures to the second. Include the starting second.
   let provider = await liveSubscription(config, sub, fetcher);
   const id = sub.providerSubscription;
   if (attempt !== "recovery") {
     const accepted = endNowCutoff(provider);
     if (accepted) startedAt.setTime(accepted.getTime());
-    else if (!eligible || provider.status !== sub.status || provider.ended_at !== null) throw new Error("membership_not_past_due");
+    else if (!eligible || !(provider.status === sub.status || (owed && LIVE.includes(String(provider.status)))) || provider.ended_at !== null) throw new Error("membership_not_past_due");
   }
   if (provider.status !== "canceled" && provider.status !== "incomplete_expired") {
     provider = await cancelImmediately(config, id, `${END_NOW}:${Math.floor(startedAt.getTime() / 1000)}`, fetcher);
@@ -177,7 +195,7 @@ export async function endNow(db: SupabaseClient, config: StripeConfig, sub: Memb
 
 /** Check for an unfinished void even after the webhook. A redirect can also beat that webhook. */
 export function needsEndNowCheck(sub: MemberSubscription, result?: string): boolean {
-  return sub.status === "canceled" || (sub.status === "past_due" && (result === "ended" || result === "held"));
+  return sub.status === "canceled" || ((sub.status === "past_due" || renewalOwed(sub)) && (result === "ended" || result === "held"));
 }
 
 /** A redirect alone cannot confirm that the unpaid renewal was cleared. */
@@ -235,7 +253,18 @@ export async function settledAtStripe(config: StripeConfig, sub: MemberSubscript
 }
 
 /**
- * Full refund of one payment, which ends the membership straight away (terms section 6). The
+ * The other payments that go back with this one. Cancelling inside the legal period cancels the whole contract, or the
+ * renewal, so every payment made under it since is owed back as well. A Family Plus upgrade is refunded on its own, because
+ * the Family membership may carry on.
+ */
+export function refundedTogether(sub: MemberSubscription, payment: MemberPayment, now = new Date()): MemberPayment[] {
+  const { statutory } = paymentRefund(payment, now);
+  if (payment.invoice === sub.upgradeInvoice || !statutory || now >= statutory) return [];
+  return sub.payments.filter((p) => p.invoice !== payment.invoice && !p.refunded && Date.parse(p.paidAt) >= Date.parse(payment.paidAt));
+}
+
+/**
+ * Full refund of one payment, with any refundedTogether, which ends the membership straight away (terms section 6). The
  * subscription is ended first so no renewal can be charged meanwhile, then the payment is refunded
  * in full. Both steps are safe to repeat: an ended subscription is left alone, and refundPayment
  * never asks twice for money that has gone back or is on its way.
@@ -250,7 +279,19 @@ export async function refundAndEnd(db: SupabaseClient, config: StripeConfig, sub
   const accepted = endedFor(provider, marker);
   if (!accepted && !paymentRefund(payment, now).right) throw new Error("refund_window_ended");
   if (provider.status !== "canceled") await cancelImmediately(config, sub.providerSubscription, marker, fetcher);
-  return refundPayment(payment.paymentId, payment.amountPence, config, db, fetcher);
+  // The others first: once this one is on record as refunded, a retry has nothing left to look at.
+  let complete = true; let held: Error | null = null;
+  for (const other of refundedTogether(sub, payment, now)) {
+    try { if (!await refundPayment(other.paymentId, other.amountPence, config, db, fetcher)) complete = false; }
+    catch (error) {
+      // These are already on the support list (kws_refund_holds), so they don't hold up the payment asked for.
+      if (!(error instanceof Error) || !["stripe_refund_failed", "stripe_refused", "stripe_partial_refund_held"].includes(error.message)) throw error;
+      held = error;
+    }
+  }
+  if (!await refundPayment(payment.paymentId, payment.amountPence, config, db, fetcher)) complete = false;
+  if (held) throw held;
+  return complete;
 }
 
 /** True when our records hold this adult's own refund request for this payment, and Stripe has accepted it. */

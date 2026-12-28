@@ -1,10 +1,19 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { brand } from "../brand";
 import { gbpPence } from "../pricing";
+import { giftWordingReady } from "../notices/wording";
 import { cancelDeadlines } from "./subscription";
 
 export const GIFT_TERMS = "After payment, save your confirmation on the gift page. A late save can delay release. You can’t download or use the code until the 14-day refund window and any longer cancellation period have ended. While it’s locked, you can cancel on the gift page for a full refund. The 365 days start when the recipient redeems the code, even if they already have access. The gift doesn’t renew. Any existing subscription continues separately.";
 export const GIFT_REFUNDS = "While your account stays open, an unused gift stays locked and refundable until you save the confirmation and both deadlines pass. You have at least until the end of the 14th day after payment, UK time, extended to the next working day if that falls on a weekend or UK bank holiday. Your confirmation shows both deadlines and the release date. If you delete your account, you lose access to the download and refund buttons for this gift. Cancellation or a refund voids an unused code. A later refund leaves an already redeemed gift running. Your legal rights are unaffected.";
+
+/** These refund terms name "your confirmation", which the email is also called, but only the file has the dates. */
+export const giftRefunds = () => giftWordingReady() ? GIFT_REFUNDS.replace("Your confirmation shows both deadlines and the release date.",
+  "The confirmation file you download from your gift page shows the cancellation and refund deadlines and when the code becomes available.") : GIFT_REFUNDS;
+const GIFT_ARRIVED = "The code stays locked until you tell us on your gift page that this file has arrived.";
+/** For the email and the file: the legal period apart from our longer promise, and what counts as cancelling in time. */
+export const GIFT_CANCEL_LAW = "You normally have until the end of the 14th day after the day you enter into this contract to cancel. If we failed to give you the required cancellation information, the law can give you longer. Our full refund promise also covers the whole time your gift is locked.";
+export const GIFT_CANCEL_SENT = "You only need to send your cancellation before the deadline. It still counts if we receive it later. We will refund your original payment method without charging a fee.";
 
 /** The intent tier and the UK start-now version together identify the words shown.
  * Only the recipient asks for immediate access. */
@@ -25,6 +34,8 @@ export interface Gift {
   refunded: boolean;
   pending: boolean;
   refundable: boolean;
+  /** When the emailed contract was delivered, if it was. */
+  emailed_at?: string | null;
 }
 
 export async function buyerGifts(db: SupabaseClient, buyer: string, mode: "test" | "live"): Promise<Gift[]> {
@@ -34,8 +45,12 @@ export async function buyerGifts(db: SupabaseClient, buyer: string, mode: "test"
 }
 
 // One-off supplies continue to use receipt-based correction after the subscription change.
-export function giftDeadlines(paidAt: Date, savedAt: Date) {
-  return cancelDeadlines({ paidAt, cancelInfoAt: savedAt, oneOffGift: true });
+// Our promise counts from the saved file. The law counts from the first time the buyer got the cancellation details, usually by email.
+export function giftDeadlines(paidAt: Date, savedAt: Date, emailedAt: Date | null = null) {
+  const saved = cancelDeadlines({ paidAt, cancelInfoAt: savedAt, oneOffGift: true });
+  if (!emailedAt || emailedAt >= savedAt) return saved;
+  const { statutory, extended } = cancelDeadlines({ paidAt, cancelInfoAt: emailedAt, oneOffGift: true });
+  return { ...saved, statutory, extended };
 }
 
 const day = (date: Date) => date.toLocaleDateString("en-GB", { dateStyle: "long", timeZone: "Europe/London" });
@@ -47,7 +62,7 @@ export async function giftConfirmation(db: SupabaseClient, buyer: string, intent
   if (!gift) throw new Error("gift_unavailable");
   const paid = new Date(gift.paid_at);
   const saved = new Date();
-  const { statutory, promised, extended } = giftDeadlines(paid, saved);
+  const { statutory, promised, extended } = giftDeadlines(paid, saved, gift.emailed_at ? new Date(gift.emailed_at) : null);
   if (!statutory) throw new Error("gift_unavailable");
   const purchase = `${brand.name} gift membership\n${seller ? seller + "\n" : ""}Reference ${intent}\nPaid ${gbpPence(gift.amount_pence)} once on ${day(paid)}.`;
   const availability = promised <= saved
@@ -60,15 +75,16 @@ export async function giftConfirmation(db: SupabaseClient, buyer: string, intent
        "This gift has already been redeemed. This is a record of your purchase only."].join("\n\n")
     : null;
   const receipt = redeemedRecord ? redeemedRecord : seller ? [
-    purchase, details.service, GIFT_TERMS, GIFT_REFUNDS,
+    purchase, details.service, GIFT_TERMS, giftRefunds(),
     `Confirmation saved on ${day(saved)}. All dates are UK dates.`,
-    `Your legal cancellation period${extended ? " has been extended and" : ""} ends at the end of ${lastDay(statutory)}. Our full refund promise runs through ${lastDay(promised)}.`,
+    `Your legal cancellation period${extended ? " has been extended and" : ""} ${statutory <= saved ? "ended" : "ends"} at the end of ${lastDay(statutory)}. Our full refund promise runs through ${lastDay(promised)}.`,
+    ...(giftWordingReady() ? [GIFT_CANCEL_LAW, GIFT_CANCEL_SENT, GIFT_ARRIVED] : []),
     `Unless cancelled or refunded, the code is available ${availability} at ${origin}/gift. Give it privately to an adult parent or carer. They sign in there to start access. Neither of you is charged again for this gift.`,
     `To cancel without giving a reason, choose "Refund this unused gift" at ${origin}/gift or send us a clear message by email or post using the details above before the deadline. You can use this optional form.`,
     `To ${seller}\nI hereby give notice that I cancel my contract for the ${brand.name} gift membership above. Name ______ Address ______ Date ______ Signature (paper only) ______`,
     `${details.complaints} Our full terms are at ${origin}/terms.`,
   ].join("\n\n") : null;
-  const { data, error } = await db.rpc("kws_save_gift_confirmation", {
+  const { data, error } = await db.rpc("kws_gift_confirmation_downloaded", {
     buyer, intent, mode, saved_at: saved.toISOString(), release_at: promised.toISOString(), receipt,
   });
   if (error || !data) throw new Error("gift_unavailable");
@@ -77,5 +93,15 @@ export async function giftConfirmation(db: SupabaseClient, buyer: string, intent
     data.refunded && "The payment has been refunded.",
   ].filter(Boolean).join("\n");
   if (!data.copy && !status) throw new Error("gift_unavailable");
-  return [data.copy ?? purchase, status].filter(Boolean).join("\n\n");
+  if (data.copy) return [data.copy, status].filter(Boolean).join("\n\n");
+  // Cancelled before any copy was saved: the outcome first, then the contract they made.
+  return [purchase, status, ...(seller ? ["The contract as it stood when you paid, for your records:", details.service, GIFT_TERMS, giftRefunds(),
+    `${details.complaints} Our full terms are at ${origin}/terms.`] : [])].join("\n\n");
+}
+
+/** The buyer says the file arrived. Only now do its dates count. False when no copy was downloaded first. */
+export async function giftConfirmationSaved(db: SupabaseClient, buyer: string, intent: string, mode: "test" | "live"): Promise<boolean> {
+  const { data, error } = await db.rpc("kws_gift_confirmation_saved", { buyer, intent, mode });
+  if (error) throw new Error("gift_unavailable");
+  return data === true;
 }

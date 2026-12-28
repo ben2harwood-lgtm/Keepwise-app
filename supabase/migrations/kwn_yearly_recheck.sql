@@ -1,5 +1,5 @@
 -- KW-RECHECK (dark): the yearly re-check reminder, an opt-in email like the quarterly check-in. Design: docs/YEARLY-RECHECK.md.
--- Apply after kwn_ack.sql. Deliberately NOT in the hosted install list (docs/launch/HOSTED_SETUP_NOTES.md section 1):
+-- Apply after kwn_sending_fixes.sql. Deliberately NOT in the hosted install list (docs/launch/HOSTED_SETUP_NOTES.md section 1):
 -- the local stack applies it only while KEEPWISE_YEARLY_RECHECK=1, as Circle phase 1 does with kw_circle.sql.
 -- No new personal data: one opt-in time per adult. No household content and no email address is stored; the job reads
 -- users.email at send time. Everything cascades when kwe_erase_account deletes the users row.
@@ -10,7 +10,7 @@ alter table notice_choices add column recheck_since timestamptz;
 alter table notice_sends drop constraint notice_sends_kind_check;
 alter table notice_sends add constraint notice_sends_kind_check
   check (kind in ('renewal_early','renewal_late','renewal_monthly','cooling_off','checkin','radar',
-    'purchase_confirmation','purchase_confirmation_copy','acknowledgement','recheck','gift_confirmation','circle_drill'));
+    'purchase_confirmation','purchase_confirmation_copy','acknowledgement','recheck','gift_confirmation','circle_drill','payment_failed'));
 
 -- Turn the yearly re-check email on or off for one adult. Turning it on keeps its first opt-in time; off clears it.
 -- Leaves the check-in and radar choices as they are.
@@ -64,14 +64,14 @@ language sql stable set search_path = public, pg_temp as $$
   order by c.user_id;
 $$;
 
--- kwn_claim as in kwn_confirmation.sql, with the yearly re-check counted as an opt-in email (5 tries and the window
+-- kwn_claim as in kwn_sending_fixes.sql, with the yearly re-check counted as an opt-in email (5 tries and the window
 -- rule), not as a notice the law requires. The only changes are the 'recheck' lines.
 create or replace function kwn_claim(adult uuid, what text, send_key text, at timestamptz, lease_minutes integer, window_hours integer)
 returns table (id uuid, attempt integer, basis_at timestamptz)
 language plpgsql set search_path = public, pg_temp as $$
 declare claimed uuid; tries integer; basis timestamptz;
   statutory boolean := what not in ('checkin', 'radar', 'recheck');
-  fresh boolean := what in ('purchase_confirmation', 'cooling_off');
+  dated boolean := what in ('purchase_confirmation', 'cooling_off');
 begin
   -- The adult first, as every deletion does, so the two can't deadlock.
   perform 1 from users u where u.id = adult for key share;
@@ -90,9 +90,10 @@ begin
     values (adult, what, send_key, 'claimed', at, at, at)
   on conflict (kind, key) do nothing returning notice_sends.id, notice_sends.attempts, notice_sends.basis_at into claimed, tries, basis;
   if claimed is null then
-    update notice_sends n set state = 'claimed', attempts = least(n.attempts + 1, 1000), claimed_at = at, sent_at = null,
+    update notice_sends n set state = 'claimed', attempts = least(n.attempts + 1, 1000), claim = gen_random_uuid(), claimed_at = at, sent_at = null,
       ambiguous = n.ambiguous or n.state <> 'failed',
-      basis_at = case when fresh or (n.state = 'failed' and not n.ambiguous)
+      basis_at = case when (n.state = 'failed' and not n.ambiguous)
+          or (dated and kwn_days_before(at, coalesce(n.basis_at, n.first_claimed_at)) <> 0)
           or at >= coalesce(n.basis_at, n.first_claimed_at) + make_interval(hours => window_hours)
         then at else coalesce(n.basis_at, n.first_claimed_at) end
     where n.kind = what and n.key = send_key and n.user_id = adult and (statutory or n.attempts < 5) and n.delivered_at is null

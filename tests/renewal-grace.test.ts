@@ -12,7 +12,11 @@ it("keeps the page wording and the database on the same number of days, and noth
   expect(sql).toContain(`w.paid_until + interval '${RENEWAL_GRACE_DAYS} days'`);
   const at = SQL_FILES.indexOf("supabase/migrations/kws_renewal_grace.sql"); expect(at).toBeGreaterThan(-1);
   const ours = [...sql.matchAll(/^create (?:or replace )?function (\w+)/gm)].map(match => match[1]); expect(ours).toHaveLength(4);
-  for (const file of SQL_FILES.slice(at + 1)) for (const name of ours) expect(readFileSync(file, "utf8"), file).not.toMatch(new RegExp(`function ${name}\\b`));
+  for (const file of SQL_FILES.slice(at + 1)) for (const name of ours) {
+    const later = readFileSync(file, "utf8").split(/^(?=create |drop )/m).filter(part => new RegExp(`function ${name}\\b`).test(part.split("\n")[0]));
+    // Only the list of renewal notes may be written again, and it must still wait for the first payment attempt.
+    for (const part of later) { expect(name, file).toBe("kwn_due_cooling_off"); expect(part, file).toContain("and kwn_renewal_note_ready("); }
+  }
 });
 
 it.each(["family-year", "family-month", "plus-year"] as Plan[])("the database accepts the tick each %s buyer sees, and the earlier one", plan => {

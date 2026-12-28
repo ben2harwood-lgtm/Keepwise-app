@@ -4,10 +4,10 @@ import { getAdultSession } from "../../../../lib/auth/session";
 import { appOrigin, AUTH_HEADERS, readAuthForm, sameOriginPost } from "../../../../lib/auth/policy";
 import { checkoutOpenNow, databaseCheckoutIo, prepareCheckout, START_NOW_FIELD, startNowWording, SUBSCRIPTION_BILLING_READY } from "../../../../lib/checkout";
 import { checkoutContext, nativeCheckoutSession, nativeTerminalUnpaid, stripeConfig, stripePriceId } from "../../../../lib/billing/fulfilment";
-import { paymentsAvailable, requestHost } from "../../../../lib/billing/available";
+import { giftSalesAvailable, requestHost } from "../../../../lib/billing/available";
 import { brand } from "../../../../lib/brand";
 import { getDb } from "../../../../lib/db";
-import { giftConfirmation } from "../../../../lib/billing/gift";
+import { giftConfirmation, giftConfirmationSaved } from "../../../../lib/billing/gift";
 import { requestGiftRefund } from "../../../../lib/billing/gift-refund";
 import { canSell, giftContract, sellerDisclosure } from "../../../../lib/legal";
 
@@ -23,11 +23,11 @@ export async function POST(request: Request): Promise<Response> {
     const form = await readAuthForm(request);
     const action = form.get("action");
     const fields = action === "buy" ? [START_NOW_FIELD] : action === "redeem" ? [START_NOW_FIELD, "code"] : ["intent"];
-    if (!action || !["buy", "redeem", "issue", "replace", "refund", "confirm"].includes(action) ||
+    if (!action || !["buy", "redeem", "issue", "replace", "refund", "confirm", "saved"].includes(action) ||
         form.size !== fields.length + 1 || fields.some(key => form.getAll(key).length !== 1)) return invalid();
 
     const config = stripeConfig(); const origin = appOrigin();
-    if (!config || !origin || (action === "buy" && !paymentsAvailable(requestHost(request)))) return redirect("/gift?result=held");
+    if (!config || !origin || (action === "buy" && !giftSalesAvailable(requestHost(request)))) return redirect("/gift?result=held");
     const session = await getAdultSession();
     if (session.status !== "authenticated") return redirect("/sign-in?next=%2Fgift");
     const db = getDb();
@@ -60,6 +60,8 @@ export async function POST(request: Request): Promise<Response> {
           "Content-Disposition": 'attachment; filename="gift-confirmation.txt"' },
       });
     }
+    // Pressed once the file is there: a download can break off, and the refund time must not start without the copy.
+    if (action === "saved") return redirect(await giftConfirmationSaved(db, buyer, intent, mode) ? "/gift" : "/gift?result=held");
     if (action === "refund") {
       await requestGiftRefund(db, buyer, intent, config);
       return redirect("/gift?result=refund");

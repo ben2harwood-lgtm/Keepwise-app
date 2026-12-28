@@ -1,7 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { randomUUID } from "node:crypto";
 import { stripeConfig, type StripeConfig } from "../billing/fulfilment";
-import { canEndNow, endNow, paymentRefund, refundAndEnd, setRenewal, type MemberSubscription } from "../billing/membership-account";
+import { canEndNow, endNow, paymentRefund, refundAndEnd, renewalOwed, setRenewal, type MemberSubscription } from "../billing/membership-account";
 import { refundPaymentsSince } from "../billing/subscription-events";
 import { sendAcknowledgement } from "./quick-send";
 
@@ -66,7 +66,8 @@ export async function requestCancellation(db: SupabaseClient, adult: string, sub
   action: Cancellation["action"], invoice: string | null, notifiedAt: Date) {
   const payment = sub.payments.find(p => p.invoice === invoice);
   if (action === "refund" && !payment) throw new Error("payment_unknown");
-  if (action === "end-now" && !canEndNow(sub.status) && sub.status !== "canceled") throw new Error("membership_not_past_due");
+  // A renewal still being paid for can be ended as an unpaid one can. The database checks the same rule.
+  if (action === "end-now" && !canEndNow(sub.status) && !renewalOwed(sub, notifiedAt) && sub.status !== "canceled") throw new Error("membership_not_past_due");
   const { data, error } = await db.rpc("kwn_request_cancellation", {
     adult, sub: sub.id, kind: action, channel: "account", sent_at: notifiedAt.toISOString(), invoice, evidence: null,
     allow_new: !payment || !!paymentRefund(payment, notifiedAt).right,

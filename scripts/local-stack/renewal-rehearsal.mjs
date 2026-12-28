@@ -77,7 +77,7 @@ export async function renewalRehearsal(io, chooseRenewal, env = process.env) {
 /** Node 24's type stripping loads the existing app modules; resolve their extensionless imports locally. */
 export async function appFunctions() {
   const { registerHooks } = await import("node:module");
-  const { existsSync } = await import("node:fs");
+  const { existsSync, readFileSync } = await import("node:fs");
   const hook = registerHooks({ resolve(specifier, context, next) {
     if (specifier.startsWith(".") && context.parentURL?.startsWith(new URL("../../lib/", import.meta.url).href)) {
       const ts = new URL(`${specifier}.ts`, context.parentURL);
@@ -85,6 +85,12 @@ export async function appFunctions() {
     }
     if (["next/headers", "next/cache"].includes(specifier)) return next(`${specifier}.js`, context);
     return next(specifier, context);
+  }, load(url, context, next) {
+    // The app imports named fields from its JSON files, as its bundler allows. Node offers only the whole file.
+    if (!url.startsWith(new URL("../../lib/", import.meta.url).href) || !url.endsWith(".json")) return next(url, context);
+    const data = JSON.parse(readFileSync(new URL(url), "utf8"));
+    const fields = Array.isArray(data) ? [] : Object.keys(data).filter((name) => /^[a-z]\w*$/i.test(name) && name !== "default");
+    return { format: "module", shortCircuit: true, source: `const data = ${JSON.stringify(data)};\nexport default data;\n${fields.map((name) => `export const ${name} = data.${name};`).join("\n")}` };
   } });
   try {
     const [checkout, session, membership, billing] = await Promise.all([

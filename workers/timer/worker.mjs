@@ -35,8 +35,8 @@ export function dueJobs(now, { retention = false } = {}) {
       body: { mode: "send", batch: BATCH, ...(hour === 17 && minute < 5 ? { alert: true } : {}) } });
   }
   // A renewal keeps the time of day of the purchase, and its note must go on the renewal day itself. After 8pm the notes
-  // carry on alone until midnight. One due overnight goes at 8am, still the same day.
-  if (hour >= 20) {
+  // carry on alone all night, so one due just before midnight goes minutes after it, not at 8am.
+  if (hour >= 20 || hour < 8) {
     jobs.push({ name: "renewals", path: "/api/ops/notices", body: { mode: "send", only: "renewals", batch: BATCH } });
   }
   // Four times a day, so one failed run never breaks a time limit in the privacy notice (kws_short_retention.sql).

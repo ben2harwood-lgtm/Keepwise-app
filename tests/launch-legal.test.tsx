@@ -14,9 +14,9 @@ vi.mock("../lib/sync/held", () => ({ sharingHeld: () => false }));
 const verified = vi.hoisted(() => ({ value: true }));
 const account = vi.hoisted(() => ({ session: vi.fn(), purchases: vi.fn(), subscriptions: vi.fn() }));
 vi.mock("../lib/auth/session", () => ({ getAdultSession: account.session }));
-vi.mock("../lib/db", () => ({ getDb: () => ({ from: (table: string) => ({ select: () => ({ eq: async (column: string, id: string) => {
-  return table === "billing_subscriptions" ? account.subscriptions(column, id) : { data: null, error: { message: "unavailable" } };
-} }) }) }) }));
+vi.mock("../lib/db", () => ({ getDb: () => ({ from: (table: string) => ({ select: () => ({ eq: (column: string, id: string) =>
+  Object.assign((async () => table === "billing_subscriptions" ? account.subscriptions(column, id) : { data: null, error: { message: "unavailable" } })(),
+    { eq: async () => ({ data: [], error: null }) }) }) }) }) }));
 // These tests are about the words. tests/retention.test.ts covers how recent a run must be.
 vi.mock("../lib/billing/retention-run", async () => ({ deletionRuns: async () => (await import("../lib/legal")).retentionRunning() }));
 vi.mock("../lib/billing/account", () => ({ accountPurchases: account.purchases }));
@@ -494,7 +494,7 @@ describe("launch legal settings and copy", () => {
     });
 
   it("shows the company details before the checkout form", async () => {
-    fixture();
+    fixture(); account.subscriptions.mockResolvedValue({ data: [], error: null });
     const html = await checkout();
     expect(html).toContain('action="/api/billing/checkout"');
     expect(text(html.split("<form")[0])).toContain(`Seller: ${companyDisclosure}`);

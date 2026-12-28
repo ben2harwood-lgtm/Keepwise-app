@@ -50,7 +50,7 @@ describe("members, no checkout", () => {
       body: "action=" + action, headers: { origin, "content-type": "application/x-www-form-urlencoded" } }));
     expect((await press("upgrade&quote=q&start=v")).status).toBe(404);
     expect((await press("resume")).status).toBe(404);
-    expect((await press("cancel")).headers.get("location")).toBe("/sign-in?next=%2Faccount");
+    expect((await press("cancel&membership=m")).headers.get("location")).toBe("/sign-in?next=%2Faccount");
   });
 
   it("keeps links to member pages and drops links to buying pages", () => {

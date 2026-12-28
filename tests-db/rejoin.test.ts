@@ -37,7 +37,7 @@ async function resolveAdult(client: SupabaseClient, subject: string) {
 
 const DAY = 86_400_000;
 const from = (days: number) => new Date(Date.now() + days * DAY);
-interface Case { status?: string; endedDays?: number | null; refunded?: boolean; asked?: boolean; unfinished?: boolean; leaving?: boolean; paid?: boolean }
+interface Case { status?: string; endedDays?: number | null; refunded?: boolean; asked?: boolean; unfinished?: boolean; checking?: boolean; leaving?: boolean; paid?: boolean }
 const one = async (sql: string, args: unknown[] = []) => (await stack.sql(sql, args)).rows[0];
 
 /** A paid, confirmed subscription on this checkout. */
@@ -76,6 +76,8 @@ async function past(state: Case = {}) {
     values ($1, $2, $3, 'refund', $4, 'account', now(), now(), false, 1100)`, [randomUUID(), user, made.sub, made.invoice]);
   if (state.unfinished) await stack.sql(`insert into notice_acknowledgements(key, user_id, subscription_id, action, channel, notified_at, ends_at, past_due)
     values ($1, $2, $3, 'end-now', 'account', now(), now(), false)`, [randomUUID(), user, made.sub]);
+  if (state.checking) await stack.sql(`insert into notice_acknowledgements(key, user_id, subscription_id, action, channel, notified_at, ends_at, past_due, completed_at, check_end)
+    values ($1, $2, $3, 'cancel', 'account', now(), now(), false, now(), true)`, [randomUUID(), user, made.sub]);
   if (state.leaving) await stack.sql("insert into kwe_deletion_queue(user_id, subscription_id, due) values ($1, $2, $3)", [user, made.sub, from(-9)]);
   return { user, subject, first: first.id as string, ...made };
 }
@@ -101,6 +103,7 @@ it.each<[string, Case]>([
   ["was never paid for", { paid: false }],
   ["has a refund being made", { asked: true }],
   ["has an overdue invoice still being cleared", { unfinished: true }],
+  ["has a cancellation support still has to check", { checking: true }],
   ["is about to be deleted with its account", { leaving: true }],
 ])("hands back the same checkout when the membership %s", async (_label, state) => {
   const m = await past(state);

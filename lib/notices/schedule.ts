@@ -7,8 +7,8 @@ export interface NoticeWindows {
   coolingOffWithinDays: number;
 }
 /**
- * Monthly plans are reminded before every sixth renewal payment, counted from the contract (DMCC Act 2024 s258;
- * kwn_reminder_rules.sql picks them). Only the window lives here.
+ * Monthly plans are reminded before the last renewal payment in each six months, counted in UK days from the contract
+ * (DMCC Act 2024 s258; kwn_sending_fixes.sql picks them). Only the window lives here.
  *
  * Shared by the scheduled job and the membership wording. Keep this module safe for client imports. */
 export const DEFAULT_WINDOWS: Readonly<NoticeWindows> = { earlyDays: 30, lateDays: 7, coolingOffWithinDays: 400 };

@@ -16,8 +16,9 @@ import { getAdultSession } from "../lib/auth/session";
 const fixture = vi.hoisted(() => ({ ready: false, rpc: vi.fn(), canSell: true }));
 vi.mock("../lib/checkout", async original => ({
   ...await original<typeof import("../lib/checkout")>(),
-  get SUBSCRIPTION_BILLING_READY() { return fixture.ready; },
+  get SUBSCRIPTION_BILLING_READY() { return fixture.ready; }, GIFT_SALES_READY: true,
 }));
+vi.mock("next/headers", () => ({ headers: async () => new Headers({ host: "keepwise.test" }) }));
 vi.mock("../lib/auth/session", () => ({ getAdultSession: vi.fn(async () => ({ status: "authenticated", signedInAt: Math.floor(Date.now() / 1000), user: { id: "adult" } })) }));
 vi.mock("../lib/db", () => ({ getDb: () => ({ rpc: fixture.rpc }) }));
 vi.mock("../lib/legal", async original => ({ ...await original<typeof import("../lib/legal")>(), canSell: () => fixture.canSell, sellerDisclosure: "Fixture Seller Ltd, help@example.test" }));
@@ -92,6 +93,7 @@ describe("gift page and server actions", () => {
   });
 
   it("shows the lock before payment and offers only a refund until the deadline", async () => {
+    stubSender();
     const gift = { intent, paid_at: "2026-12-11T09:00Z", amount_pence: offer.giftPence,
       refund_until: "2026-12-30T00:00Z", refundable: true };
     fixture.rpc.mockResolvedValueOnce({ data: [gift], error: null });
@@ -156,11 +158,20 @@ describe("gift page and server actions", () => {
       "What the recipient gets: One membership for your household", "You need an up-to-date web browser", "Complaints: if something is wrong"]) {
       expect(copy).toContain(phrase);
     }
-    expect(fixture.rpc).toHaveBeenLastCalledWith("kws_save_gift_confirmation", expect.objectContaining({
+    expect(fixture.rpc).toHaveBeenLastCalledWith("kws_gift_confirmation_downloaded", expect.objectContaining({
       buyer: "adult", mode: "test", intent, saved_at: "2027-01-23T14:00:00.000Z",
       release_at: "2027-02-09T00:00:00.000Z", receipt: copy,
     }));
     expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it("takes the buyer's word that the file arrived as its own step", async () => {
+    const saved = () => post("action=saved&intent=" + intent);
+    fixture.rpc.mockResolvedValueOnce({ data: true, error: null });
+    expect((await saved()).headers.get("location")).toBe("/gift");
+    expect(fixture.rpc).toHaveBeenCalledWith("kws_gift_confirmation_saved", { buyer: "adult", mode: "test", intent });
+    fixture.rpc.mockResolvedValueOnce({ data: false, error: null }); // Nothing was downloaded first.
+    expect((await saved()).headers.get("location")).toBe("/gift?result=held");
   });
 
   it("does not backdate availability when the first save follows the correction backstop", async () => {
@@ -192,7 +203,7 @@ describe("gift page and server actions", () => {
       amount_pence: 9900, refund_until: "2027-01-20T00:00Z" }], error: null })
       .mockResolvedValueOnce({ data: { copy: "Original gift confirmation" }, error: null });
     expect(await (await post("action=confirm&intent=" + intent)).text()).toBe("Original gift confirmation");
-    expect(fixture.rpc).toHaveBeenLastCalledWith("kws_save_gift_confirmation", expect.objectContaining({ receipt: null }));
+    expect(fixture.rpc).toHaveBeenLastCalledWith("kws_gift_confirmation_downloaded", expect.objectContaining({ receipt: null }));
   });
 
   it("requires the same origin, a verified adult and server-owned purchase details", async () => {

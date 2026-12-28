@@ -259,6 +259,9 @@ describe("email words", () => {
     }
     expect(r.text).toMatch(/If you see neither button, email .+ and tell us you want to cancel\./);
     expect(r.text).not.toContain("nothing more is taken");
+    // Keeping the membership by paying is separate information (DMCC s266(3)(b)), and "nothing to do" isn't true yet.
+    expect(r.text).not.toContain("Pay with another card");
+    expect(r.text).not.toContain("you don't need to do anything");
     expect(r.text).toContain('choose "Refund this payment" next to it on your account page within 14 days of the day it is taken');
     expect(r.text).not.toContain("choose \"Refund this payment\" next to this renewal");
   });
@@ -536,7 +539,7 @@ function fakeDb(due: { missed?: unknown[]; support?: unknown[]; acks?: unknown[]
     if (name === "kwn_due_optin") return { data: (args.what === "checkin" ? due.checkin : due.radar) ?? [], error: null };
     if (name === "kwn_claim") {
       onClaim?.();
-      return { data: [{ id: `claim-${++ids}`, attempt: 1, basis_at: "2027-12-20T07:00:00Z" }], error: null };
+      return { data: [{ id: `claim-${++ids}`, claim: "try-1", basis_at: "2027-12-20T07:00:00Z" }], error: null };
     }
     if (name === "kwn_note_missed") return { data: due.missed ?? [], error: null };
     if (name === "kwn_missed_alerted") return { data: 1, error: null };
@@ -565,6 +568,7 @@ describe("the gift buyer's confirmation email", () => {
     expect(sent[0]).toMatchObject({ to: "buyer@example.test", headers: undefined });
     expect(sent[0].text).toContain(reference);
     expect(calls.find((c) => c.name === "kwn_claim")!.args).toMatchObject({ adult: USER, what: "gift_confirmation", send_key: reference });
+    expect(calls.find((c) => c.name === "kwn_due_gift_confirmations")!.args).toMatchObject({ mode: "live" });
   });
 
   it("still sends membership confirmations, and tells support, when the gifts can't be read", async () => {
@@ -781,10 +785,14 @@ describe("notices job", () => {
       adult: USER, what: "acknowledgement", send_key: row.key,
     }) });
   });
-  it("mentions Family Plus only when the refund could be for an upgrade", () => {
-    const text = (pence: number) => acknowledgement({ action: "refund", endsAt: new Date("2027-06-30T12:00:00Z"), pastDue: false, amountPence: pence }).text;
-    expect(text(13607)).toContain("The one exception is a refund for a Family Plus upgrade");
-    for (const plan of ["family-year", "family-month", "plus-year"] as const) expect(text(expectedPence(plan))).not.toContain("Family Plus upgrade");
+  it("mentions Family Plus only when the refund is for an upgrade, whatever its price", () => {
+    const text = (pence: number, upgrade: boolean) => acknowledgement({ action: "refund", endsAt: new Date("2027-06-30T12:00:00Z"), pastDue: false, amountPence: pence,
+      upgrade: upgrade ? { familyEnd: new Date("2027-12-01T12:00:00Z"), kept: null } : null }).text;
+    // A founding or old price is not an upgrade, and an upgrade can cost exactly what a plan does.
+    for (const pence of [13607, 4900, expectedPence("family-year")]) {
+      expect(text(pence, true)).toContain("The one exception is a refund for a Family Plus upgrade");
+      expect(text(pence, false)).not.toContain("Family Plus upgrade");
+    }
   });
   it("a dry run counts and sends nothing", async () => {
     const { db, calls } = fakeDb({ renewals: [renewalRow(1)] });
@@ -902,9 +910,8 @@ describe("notices job", () => {
     expect(sent.map((m) => m.to)).toEqual(["p1@example.test", "p2@example.test"]);
     expect(report.skipped.capped).toBe(1);
     expect(calls.filter((c) => c.name === "kwn_finish").map((c) => c.args.outcome)).toEqual(["sent", "sent"]);
-    // Each send is finished with its own claim's time (A02 J01-10).
-    expect(calls.filter((c) => c.name === "kwn_finish").map((c) => c.args.claimed))
-      .toEqual(calls.filter((c) => c.name === "kwn_claim").slice(0, 2).map((c) => c.args.at));
+    // Each send is finished with its own claim (A02 J01-10).
+    expect(calls.filter((c) => c.name === "kwn_finish").map((c) => c.args.claimed)).toEqual(["try-1", "try-1"]);
     expect(sent[0].idempotencyKey).toBe(`claim-1:${Date.parse("2027-12-20T07:00:00Z")}`);
   });
   it("stops the run when the provider refuses the key, and marks that send failed", async () => {
@@ -974,6 +981,8 @@ describe("notices job", () => {
     expect(definitelyNotSent(new SendFailed("status_422", false))).toBe(true);
     expect(definitelyNotSent(new SendFailed("status_429", true))).toBe(true);
     expect(definitelyNotSent(new SendFailed("recipient", false))).toBe(true);
+    // The key is in use, or was used for other words: an email may be going or gone.
+    expect(definitelyNotSent(new SendFailed("status_409", false))).toBe(false);
     expect(definitelyNotSent(new SendFailed("status_503", true))).toBe(false);
     expect(definitelyNotSent(new SendFailed("status_302", true))).toBe(false);
     expect(definitelyNotSent(new SendFailed("network", true))).toBe(false);

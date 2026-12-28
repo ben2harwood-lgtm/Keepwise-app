@@ -34,7 +34,11 @@ function fakes(allowed: unknown, session: Record<string, unknown> | null = null)
     from: () => ({ select: () => ({ eq: () => ({ eq: async () => ({ data, error: null }) }) }) }) };
   const fetcher = vi.fn(async (input: string | URL | Request) => Response.json(String(input).includes("/payment_intents/")
     ? { object: "payment_intent", id: "pi_next", livemode: false, status: "processing" }
-    : { object: "checkout.session", id: "cs_test_next", livemode: false, client_reference_id: NEXT, status: "complete", payment_intent: "pi_next", ...session }));
+    : String(input).includes("/invoices/") ? { object: "invoice", id: "in_next", livemode: false, status: "open",
+      parent: { type: "subscription_details", subscription_details: { subscription: "sub_next" } },
+      payments: { object: "list", has_more: false, data: [{ status: "open", payment: { type: "payment_intent", payment_intent: "pi_next" } }] } }
+    : { object: "checkout.session", id: "cs_test_next", livemode: false, client_reference_id: NEXT, status: "complete", mode: "subscription",
+      payment_intent: null, subscription: "sub_next", invoice: "in_next", ...session }));
   return { db: db as unknown as SupabaseClient, rpc: db.rpc, fetcher };
 }
 

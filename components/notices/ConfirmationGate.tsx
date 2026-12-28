@@ -4,7 +4,7 @@ import type { WaitingConfirmation } from "../../lib/notices/waiting";
 /**
  * Team 12: shown in place of the library after the first payment, until the purchase confirmation has been
  * given (CCR 2013 reg 16(4)(b)). The membership opens once the email is delivered (the provider confirms
- * delivery) or, in a browser, at once when this copy is saved. The apps hide the save (brief A8). The full confirmation is on the page, not behind a link.
+ * delivery) or, in a browser, once the buyer has downloaded this copy and says so. The apps hide the save (brief A8). The full confirmation is on the page, not behind a link.
  */
 export function ConfirmationGate({ waiting }: { waiting: WaitingConfirmation }) {
   const paragraphs = waiting.rendered.text.split("\n\n").filter((p) => p.trim() && p.trim() !== "--");
@@ -22,7 +22,11 @@ export function ConfirmationGate({ waiting }: { waiting: WaitingConfirmation }) 
             <input type="hidden" name="invoice" value={waiting.invoice} />
             <p><button className="button button-primary" type="submit">Save my confirmation</button></p>
           </form>
-          <p data-kw-web-only>Once it has downloaded, <a href="/library">open your library</a>.</p>
+          {/* Pressed only once the file is there: a download can break off, and the membership must not open without the copy. */}
+          <form method="post" action="/api/notices/confirmation" data-kw-web-only>
+            <input type="hidden" name="invoice" value={waiting.invoice} /><input type="hidden" name="saved" value="yes" />
+            <p>Once it has downloaded, <button className="button button-secondary" type="submit">open your library</button></p>
+          </form>
           <article aria-label="Your purchase confirmation" style={{ whiteSpace: "pre-wrap" }}>
             {paragraphs.map((p, i) => <p key={i}>{p}</p>)}
           </article>

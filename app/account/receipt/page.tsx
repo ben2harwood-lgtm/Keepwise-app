@@ -13,6 +13,7 @@ import { getDb } from "../../../lib/db";
 import { sellerDisclosure } from "../../../lib/legal";
 import { gbpPence, plans } from "../../../lib/pricing";
 import { receiptMembership } from "../../../lib/billing/membership-state";
+import { claimSignedOff } from "../../../lib/trust/claims";
 import { memberSubscription, ukDay } from "../../../lib/billing/membership-account";
 
 export const dynamic = "force-dynamic";
@@ -33,7 +34,9 @@ export default async function ReceiptPage(props: { searchParams: Promise<{ purch
     <p>{purchase.tier === "gift" ? "Gift membership" : receipt.plan ? plans[receipt.plan].name : purchase.tier === "system" ? "Household membership" : "Membership renewal"} · {gbpPence(receipt.amountPence)} {purchase.currency}{receipt.plan && ` · ${plans[receipt.plan].interval}ly`}</p>
     <p>Paid: {ukDay(receipt.paidAt)} · {purchase.tier === "gift" ? "365 days from redemption. No automatic renewal." : receipt.paidThrough ? <>Paid until: {ukDay(receipt.paidThrough)}{receipt.renews ? ", when it renews unless you cancel before then" : ""}</> : "Paid-until date: shown once the payment is confirmed"}</p>
     {purchase.tier !== "gift" && receipt.message && <p data-kw-commitment>{receipt.message}</p>}
-    {purchase.tier === "gift" ? !receipt.refunded && <p>If the gift hasn’t been used, your gift confirmation shows the refund deadline. You can save it from your gift page.</p> : receipt.refund && <p>{receipt.refund}</p>}
+    {purchase.tier === "gift" ? !receipt.refunded && <p>{claimSignedOff("CLM-400-173")
+      ? "If your gift is unused and you haven’t cancelled it, save its confirmation from your gift page to see the refund deadline. If you have already cancelled, you can save your cancellation record there."
+      : "If the gift hasn’t been used, your gift confirmation shows the refund deadline. You can save it from your gift page."}</p> : receipt.refund && <p>{receipt.refund}</p>}
     <p>Status: {receipt.refunded ? "Refund confirmed" : "Paid"}</p>
     {purchase.session_id?.startsWith("cs_test_local_") && <p>Fictional local payment. This is a rehearsal receipt.</p>}
     <p><PrintButton /></p><Link prefetch={false} href="/account">Back to your account</Link>

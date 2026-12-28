@@ -28,7 +28,7 @@ beforeAll(async () => {
     appUrl: "http://localhost:3996", reset: true });
 });
 /** The time of the claim that holds send $1 now. */
-const OWN_CLAIM = "(select claimed_at from notice_sends where id = $1)";
+const OWN_CLAIM = "(select claim from notice_sends where id = $1)";
 afterAll(async () => { await stack?.stop(); delete process.env.KEEPWISE_YEARLY_RECHECK; });
 
 let n = 0;
