@@ -290,3 +290,33 @@ test("a Home tap supersedes a queued lock screen on both platforms", () => {
   assert.match(body(bridge, "@objc func openHome("),
     /self\.supersedeQueuedLock\(\)\s*webView\.load\(URLRequest\(url: bridge\.config\.appStartServerURL\.appendingPathComponent\("index\.html"\)\)\)/);
 });
+
+test("J01-6: a sub-frame never drives the main page; a protected address there is cancelled, not queued", () => {
+  const load = body(bridge, "override func shouldOverrideLoad(");
+  // iOS: intercept() (which queues the lock screen over the main page) runs only for the main frame.
+  assert.match(load, /guard navigationAction\.targetFrame\?\.isMainFrame == true else \{\s*if HouseholdLock\.requiresUnlock\(url\), !session\.unlocked, enabled \{ return true \}\s*return nil\s*\}\s*if intercept\(url\) \{ return true \}/);
+  assert.ok(load.indexOf("guard navigationAction.targetFrame?.isMainFrame") < load.indexOf("intercept(url)"));
+  // Android: a sub-frame request never reaches the plugins; what it may not open is cancelled there.
+  const main = source("android/app/src/main/java/uk/keepwise/app/MainActivity.java");
+  assert.match(main, /public boolean shouldOverrideUrlLoading\(WebView view, WebResourceRequest request\) \{\s*if \(!request\.isForMainFrame\(\)\) return rules == null \|\| rules\.refuseSubFrame\(request\.getUrl\(\)\.toString\(\)\);\s*return super\.shouldOverrideUrlLoading\(view, request\);/);
+  const refuse = body(plugin, "boolean refuseSubFrame(");
+  assert.match(refuse, /return StoreRules\.isBlocked\(target\) \|\|\s*\(HouseholdLock\.requiresUnlock\(target\) && !session\.unlocked && enabled\(\)\);/);
+  assert.doesNotMatch(refuse, /intercept|pending|awaitingLockPage|loadUrl/);
+});
+
+test("J01-7: a buying page reached by pushState (/pricing) is hidden at once and left: back, or Home", () => {
+  // iOS: the address observer checks every change, including pushState, before anything else.
+  const check = body(bridge, "func checkVisiblePage(");
+  assert.match(check, /^func checkVisiblePage\(_ view: WKWebView, finished: Bool = false\) \{\s*(\/\/[^\n]*\n\s*)*if StoreRules\.isBlocked\(view\.url\) \{\s*view\.isHidden = true\s*if view\.canGoBack \{\s*view\.goBack\(\)\s*\} else if let home = bridge\?\.config\.appStartServerURL \{\s*view\.load\(URLRequest\(url: home\.appendingPathComponent\("index\.html"\)\)\)\s*\}\s*return\s*\}/);
+  assert.match(bridge, /urlObserver = webView\?\.observe\(\\\.url, options: \[\.new\]\) \{ \[weak self\] view, _ in\s*self\?\.rules\.checkVisiblePage\(view\)/);
+  // Android: doUpdateVisitedHistory (which pushState also fires) does the same.
+  const history = body(plugin, "void checkHistory(");
+  assert.match(history, /if \(StoreRules\.isBlocked\(url\)\) \{\s*leaveBlockedPage\(\);\s*return;\s*\}/);
+  assert.match(body(plugin, "private void leaveBlockedPage("), /coverUntilDrawn\(\);\s*if \(view\(\)\.canGoBack\(\)\) \{\s*leavingBlocked = true;\s*view\(\)\.goBack\(\);\s*\} else \{\s*leavingBlocked = false;\s*view\(\)\.loadUrl\(local\("index\.html"\)\);/);
+  // Back within the same document draws no page, so the page before is shown there (unless locked).
+  assert.match(history, /if \(leavingBlocked && drawnDocument != null\) \{\s*leavingBlocked = false;\s*coveredUntilDrawn = false;\s*drawWait\+\+;\s*safeHomeWait\+\+;\s*if \(!away\) showUnlessLocked\(\);\s*return;\s*\}/);
+  // The address pushState gives is one the rules block, however it is written.
+  const store = source("android/app/src/main/java/uk/keepwise/app/StoreRules.java");
+  assert.match(store, /"\/pricing"/);
+  assert.match(bridge, /static let blockedPaths = \["\/checkout", "\/pricing", "\/gift", "\/api\/billing"\]/);
+});

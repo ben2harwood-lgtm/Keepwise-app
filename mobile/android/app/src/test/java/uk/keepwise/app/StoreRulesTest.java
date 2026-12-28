@@ -79,4 +79,14 @@ public class StoreRulesTest {
         assertFalse(ShareLink.isPlainText("image/png"));
         assertFalse(ShareLink.isPlainText(null));
     }
+
+    /** J01-7: the addresses history.pushState can show without a load, as doUpdateVisitedHistory sees them. */
+    @Test
+    public void pushStateToPricingIsBlocked() {
+        for (String address : new String[] {"https://keepwise.uk/pricing", "https://keepwise.uk/pricing?plan=family#top",
+                "https://www.keepwise.uk/PRICING/", "https://keepwise.uk/library/../pricing"}) {
+            assertTrue(address, StoreRules.isBlocked(address));
+        }
+        assertFalse(StoreRules.isBlocked("https://keepwise.uk/library?from=pricing"));
+    }
 }

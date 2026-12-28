@@ -574,6 +574,17 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     func checkVisiblePage(_ view: WKWebView, finished: Bool = false) {
+        // J01-7: a buying page reached without a load (pushState, say) never stays: hidden, and back (or Home).
+        // Going back changes the address again, which comes here and shows the page before it.
+        if StoreRules.isBlocked(view.url) {
+            view.isHidden = true
+            if view.canGoBack {
+                view.goBack()
+            } else if let home = bridge?.config.appStartServerURL {
+                view.load(URLRequest(url: home.appendingPathComponent("index.html")))
+            }
+            return
+        }
         if awaitingLockPage {
             guard finished, bundled(view.url, "lock.html") else { return }
             awaitingLockPage = false
@@ -625,8 +636,14 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
     override func shouldOverrideLoad(_ navigationAction: WKNavigationAction) -> NSNumber? {
         let url = navigationAction.request.url
         if StoreRules.isBlocked(url) { return true }
+        // J01-6: a sub-frame (or a new window) never drives the main page. A protected address is cancelled there,
+        // without changing the main page and without queuing it.
+        guard navigationAction.targetFrame?.isMainFrame == true else {
+            if HouseholdLock.requiresUnlock(url), !session.unlocked, enabled { return true }
+            return nil
+        }
         if intercept(url) { return true }
-        if navigationAction.targetFrame?.isMainFrame == true, !bundled(url, "lock.html") {
+        if !bundled(url, "lock.html") {
             pending = nil
             prompt?.invalidate()
             prompt = nil

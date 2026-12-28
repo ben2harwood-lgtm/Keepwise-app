@@ -11,6 +11,7 @@ import android.os.Bundle;
 import android.os.CancellationSignal;
 import android.os.SystemClock;
 import android.webkit.CookieManager;
+import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import androidx.activity.EdgeToEdge;
@@ -90,6 +91,14 @@ public class MainActivity extends BridgeActivity {
                 super.onPageStarted(view, url, icon);
                 WidgetsPlugin.pageStarted();
                 rules.pageStarted(url);
+            }
+
+            // J01-6: a sub-frame never drives the main page. What it may not open is cancelled there; anything else
+            // loads in the frame, never through the plugins (which would queue a lock screen or open another app).
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                if (!request.isForMainFrame()) return rules == null || rules.refuseSubFrame(request.getUrl().toString());
+                return super.shouldOverrideUrlLoading(view, request);
             }
 
             @Override

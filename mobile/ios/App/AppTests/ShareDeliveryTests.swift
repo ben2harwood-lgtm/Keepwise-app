@@ -202,6 +202,15 @@ final class CheckerPageTests: XCTestCase {
         XCTAssertTrue(StoreRules.isBlocked(URL(string: "https://checkout.stripe.com/x")))
         XCTAssertFalse(StoreRules.isBlocked(URL(string: "https://keepwise.uk/library/check")))
     }
+
+    /// J01-7: the addresses history.pushState can show without a load, as the address observer sees them.
+    func testPushStateToPricingIsBlocked() {
+        for address in ["https://keepwise.uk/pricing", "https://keepwise.uk/pricing?plan=family#top",
+                        "https://www.keepwise.uk/PRICING/", "https://keepwise.uk/library/../pricing"] {
+            XCTAssertTrue(StoreRules.isBlocked(URL(string: address)), address)
+        }
+        XCTAssertFalse(StoreRules.isBlocked(URL(string: "https://keepwise.uk/library?from=pricing")))
+    }
 }
 
 final class HouseholdLockTests: XCTestCase {

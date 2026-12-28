@@ -284,6 +284,7 @@ public class StoreRulesPlugin extends Plugin {
             awaitingLockPage = false;
             view().clearHistory();
         }
+        leavingBlocked = false;
         if (widgetPageArrived(url)) return;
         if (!coveredUntilDrawn || widgetPage != null) return;
         // The locked page itself redrawing: still covered.
@@ -332,9 +333,47 @@ public class StoreRulesPlugin extends Plugin {
         // onPageLoaded: clear the flag here too, and show the page, or nothing else would.
         boolean shareArrived = shareNavigation && !local("lock.html").equals(url);
         if (shareArrived) shareNavigation = false;
-        if (awaitingLockPage || StoreRules.isBlocked(url)) return;
+        // J01-7: a buying page reached without a load (pushState, say) never stays: hidden, and back (or Home).
+        if (StoreRules.isBlocked(url)) {
+            leaveBlockedPage();
+            return;
+        }
+        // Back from it within the same document (no new page started since the last one was drawn): no page will be
+        // drawn, so show it here, unless it is locked. A new document is shown when drawn (pageCommitVisible).
+        if (leavingBlocked && drawnDocument != null) {
+            leavingBlocked = false;
+            coveredUntilDrawn = false;
+            drawWait++;
+            safeHomeWait++;
+            if (!away) showUnlessLocked();
+            return;
+        }
+        if (awaitingLockPage) return;
         if (!intercept(url) && shareArrived && !away && !coveredUntilDrawn &&
                 HouseholdLock.sameDocument(drawnDocument, url)) view().setVisibility(View.VISIBLE);
+    }
+
+    // J01-7: going back from a buying page; cleared once the page before it is showing.
+    private boolean leavingBlocked;
+
+    private void leaveBlockedPage() {
+        coverUntilDrawn();
+        if (view().canGoBack()) {
+            leavingBlocked = true;
+            view().goBack();
+        } else {
+            leavingBlocked = false;
+            view().loadUrl(local("index.html"));
+        }
+    }
+
+    /**
+     * J01-6: a sub-frame never drives the main page. A buying page, or a protected one while locked, is cancelled
+     * there and nothing is queued for the main page.
+     */
+    boolean refuseSubFrame(String target) {
+        return StoreRules.isBlocked(target) ||
+            (HouseholdLock.requiresUnlock(target) && !session.unlocked && enabled());
     }
 
     void pageLoaded(WebView web) {
