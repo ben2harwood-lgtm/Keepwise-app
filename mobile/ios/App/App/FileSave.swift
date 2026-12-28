@@ -342,7 +342,8 @@ extension StoreRulesPlugin {
         // Back in the app: look at once, in case the sheet went while the app was away.
         sheets.openSheetCheck = { check() }
         sheets.closeForLock = {
-            if sheet.presentingViewController != nil { sheet.dismiss(animated: false) }
+            // Dismiss from the presenter, so a share extension the sheet opened (Mail, Save to Files) closes too.
+            if let presenting = sheet.presentingViewController { presenting.dismiss(animated: false) }
             finish(outcome.abandon())
         }
         presenter.present(sheet, animated: true) {
