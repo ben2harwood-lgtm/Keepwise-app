@@ -57,6 +57,11 @@ export function incidentLine(records: boolean | null): string | null {
 
 /** Records are still here, or may be. Trying again lists them. */
 const INCIDENTS_LEFT = "Household choices were cleared, but we couldn’t clear your Something’s happened records. Try again.";
+/**
+ * Records found at confirmation that the dialog didn't list: kept, and the parent is told the clear was incomplete and
+ * that starting again lists them (Astra Q17 J01-6). CLM-422-477, group clear-kept, pending; closed, INCIDENTS_LEFT.
+ */
+export const INCIDENTS_KEPT = "Household choices were cleared, but your Something’s happened records are still in this browser because they weren’t listed. Start the clear again to see them listed and confirm.";
 
 /**
  * Clear everything's last two parts, each tried whatever happened to the other, so a course progress failure never
@@ -71,8 +76,13 @@ export function clearRest(forgetCourses: () => boolean = forgetCourseProgress, i
   // Records are deleted only when the dialog listed them (Astra R40 J01-5): with clear-words closed and storage that
   // can't be read, the dialog leaves them out, so they stay. `listed` is what the dialog showed when it opened.
   const shown = listed ?? incidentLine(found) !== null;
-  // Never left without a word: the next confirmation lists them (Q18 J01-14).
-  if (found !== false && (!shown || !deleteIncidents())) left.push(INCIDENTS_LEFT);
+  // Never left without a word: the next confirmation lists them (Q18 J01-14). Records the dialog didn't list are never
+  // deleted, and the clear is never reported as complete while they stay (Astra Q17 J01-6).
+  if (found !== false) {
+    // Only records seen to be there are said to be there; unreadable storage keeps the "may be" line.
+    if (!shown) left.push(found === true && approved("clear-kept") ? INCIDENTS_KEPT : INCIDENTS_LEFT);
+    else if (!deleteIncidents()) left.push(INCIDENTS_LEFT);
+  }
   return left;
 }
 
@@ -356,7 +366,7 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
       })));
       if (cleared === null) { setMessage(""); return; }
       const left = cleared;
-      if (scope === "all") incidentsLeft.current = left.includes(INCIDENTS_LEFT);
+      if (scope === "all") incidentsLeft.current = left.includes(INCIDENTS_LEFT) || left.includes(INCIDENTS_KEPT);
       if (left.length) { setMessage(left.join(" ") + pause); return; }
       setMessage((scope === "map"
         ? "Household map, done marks and programme progress cleared. Your other choices are still here."

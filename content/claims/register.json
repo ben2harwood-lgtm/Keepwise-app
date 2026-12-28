@@ -31813,7 +31813,7 @@
     },
     {
       "id": "CLM-3985",
-      "wording": "Your practice conversations are saved for next time.",
+      "wording": "The conversation openings you picked are saved in this browser for next time.",
       "sources": [
         "lib/household/fold-words.ts"
       ],
@@ -31821,7 +31821,7 @@
         "/library/household"
       ],
       "kind": "privacy",
-      "evidence": "lib/household/fold-words.ts (PRACTICE_NONE, PRACTICE_SAVED, UPDATES_LINK), shown by components/MemberHousehold.tsx under Saved sheets and practice; tests/household/member-pending-wording.test.tsx",
+      "evidence": "lib/household/fold-words.ts (PRACTICE_NONE, PRACTICE_SAVED, UPDATES_LINK), shown by components/MemberHousehold.tsx under Saved sheets and practice; tests/household/member-pending-wording.test.tsx Astra roll-18 Q02 J01-1 (28 Dec), her words, in place of \"Your practice conversations are saved for next time.\": only the openings picked are kept, in this browser, not whole conversations (ICO guidance on explaining browser storage).",
       "scope": "Member household page (/library/household), Saved sheets and practice, near Keep a copy. Adult-held. Plain words in place of \"fictional openings\" and \"Match source consultations to your saved first-phone choices\", launch review 23 Dec. While household-page is closed, the earlier words stay.",
       "owner": "KW-352/household-page",
       "status": "pending-ben",
@@ -50000,7 +50000,7 @@
         "/library/household"
       ],
       "kind": "boundary",
-      "evidence": "\"Note which account ... devices sign in with\". Astra B38 J04-B15 proposed words, in place of \"Windows uses a Microsoft account.\" (Windows also supports local accounts). lib/household/plan.ts. Group plan-safety, closed: the plan reads exactly as before. tests/household/plan-safety.test.ts.",
+      "evidence": "\"Note which account ... devices sign in with\". Astra B38 J04-B15 proposed words, in place of \"Windows uses a Microsoft account.\" (Windows also supports local accounts). lib/household/plan.ts. Group plan-safety, closed: the plan reads exactly as before. tests/household/plan-safety.test.ts. Astra Q17 J01-9 (28 Dec): now the step on its own, with no Apple, Google or Microsoft account assumed (Apple and Google sign-in can be skipped at set-up; Windows has local accounts). Closed, the step list is empty and only the title shows.",
       "scope": "Member dashboard and household page, household plan steps. Fixed words only.",
       "owner": "KW-352/plan-safety",
       "status": "pending-ben",
@@ -50187,7 +50187,7 @@
         "/library/household"
       ],
       "kind": "boundary",
-      "evidence": "\"Check the home broadband router\". Astra R40 J01-14's words (BT, NSPCC: home broadband filters don't cover a phone on mobile data), in place of \"filters that cover every device at home\", then the line's existing second half. lib/household/plan-safety-copy.ts (router), lib/household/plan.ts. Group plan-safety; closed, as before. tests/household/plan-safety.test.ts.",
+      "evidence": "\"Check the home broadband router\". Astra R40 J01-14's words (BT, NSPCC: home broadband filters don't cover a phone on mobile data), in place of \"filters that cover every device at home\", then the line's existing second half. lib/household/plan-safety-copy.ts (router), lib/household/plan.ts. Group plan-safety; closed, as before. tests/household/plan-safety.test.ts. Astra Q17 J01-10 (28 Dec): closed, the reason is now only this line's last sentence, with no promise that filters cover every device.",
       "scope": "Member dashboard and household page, household plan steps. Fixed words only.",
       "owner": "KW-352/plan-safety",
       "status": "pending-ben",
@@ -51126,6 +51126,71 @@
       "owner": "KW-tools/code-word",
       "status": "pending-ben",
       "withdrawWhen": "Astra's recheck or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-422-475",
+      "wording": "Use a different phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to the scammer.",
+      "sources": [
+        "lib/free-tools/code-word-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/programmes"
+      ],
+      "kind": "boundary",
+      "evidence": "Ben's signed landline line (CLM-3635, approved 22 Dec for the relative's view), reused from its shared source (LANDLINE in lib/free-tools/code-word-fixes.ts), never retyped, before every instruction to call back in the programmes: new device's numbers step, and both versions of the relative going online's numbers step (callBack in lib/programmes/catalogue.ts). The reasons no longer tell anyone to call back. Astra Q17 J01-8 (28 Dec, blocker; Police.uk, North Wales Police: the scammer can stay on the line). Its own row because /library/programmes is a new place for it. Group programme-landline; closed, no callback instruction shows, so none comes before the precaution. No step that calls back has a 999 line, so the wait never comes before one. tests/programmes/astra-q17.test.ts.",
+      "scope": "Member programmes page, numbers steps. Adult-held.",
+      "owner": "KW-352/programme-landline",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-476",
+      "wording": "In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
+      "sources": [
+        "lib/programmes/catalogue.ts"
+      ],
+      "surfaces": [
+        "/library/programmes"
+      ],
+      "kind": "boundary",
+      "evidence": "Shared words item 4 (emergency thread, 28 Dec), word for word, after the travel programme's missing-child line, which keeps the 999 instruction first. Only 028 9065 0222 is a link (tel:02890650222, components/programmes/ProgrammesApp.tsx StepLine); 101 stays plain text. Astra Q17 J01-11 (28 Dec; NI Direct reporting crime). Group travel-ni; closed, the travel plan reads as before. tests/programmes/astra-q17.test.ts.",
+      "scope": "Member programmes page, travel programme, plan step. Adult-held.",
+      "owner": "KW-352/travel-ni",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-477",
+      "wording": "Household choices were cleared, but your Something’s happened records are still in this browser because they weren’t listed. Start the clear again to see them listed and confirm.",
+      "sources": [
+        "components/MemberHousehold.tsx"
+      ],
+      "surfaces": [
+        "/library/household"
+      ],
+      "kind": "privacy",
+      "evidence": "components/MemberHousehold.tsx INCIDENTS_KEPT, from clearRest: Something's happened records found at confirmation that the Clear everything dialog didn't list are kept, the clear is reported as incomplete, and the next Clear everything dialog lists them. Astra Q17 J01-6 (28 Dec). Shown only when the records were seen; unreadable storage keeps the existing \"may be\" line. Group clear-kept; closed, the existing line (couldn't clear, try again) shows. tests/household/astra-q17.test.tsx.",
+      "scope": "Member household page, Clear everything result. Adult-held; local record only.",
+      "owner": "KW-352/clear-kept",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-478",
+      "wording": "Knowing the case details doesn’t show who is calling. Hang up and check.",
+      "sources": [
+        "lib/academy/tracks-scams-money.ts"
+      ],
+      "surfaces": [
+        "/library/academy/17-18",
+        "/library/academy/adults"
+      ],
+      "kind": "boundary",
+      "evidence": "Existing words in the activity changed-payment-details (the solicitor's office call), unchanged. Its short last sentence was held only by CLM-499-743, the relative programme's old reason, withdrawn 28 Dec 2026 for Astra Q17 J01-8; registered here so it keeps a row of its own. The best answer in the same activity gives the landline precaution before calling back.",
+      "scope": "Feedback on a wrong answer in the activity changed-payment-details. UK only.",
+      "owner": "KW-EDU-L1",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
       "id": "CLM-413-005",
@@ -65644,7 +65709,7 @@
       "sources": ["lib/programmes/catalogue.ts"],
       "surfaces": ["/library/programmes"],
       "kind": "boundary",
-      "evidence": "Words from the outside check B19, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
+      "evidence": "Words from the outside check B19, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck. Astra Q17 J01-8 (28 Dec): shown only after Ben's signed landline line (CLM-3635), with group programme-landline open (CLM-422-475). Closed, it doesn't show.",
       "scope": "Members' pages and the steps they share, before sign-in opens.",
       "owner": "KW-MEMBER-LINES",
       "status": "pending-ben",
@@ -66460,10 +66525,10 @@
       "sources": ["lib/programmes/catalogue.ts"],
       "surfaces": ["/library/programmes"],
       "kind": "boundary",
-      "evidence": "Words from the outside check B19, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
+      "evidence": "Words from the outside check B19, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck. Withdrawn 28 Dec 2026 (Astra Q17 J01-8): the relative programme's reasons no longer tell anyone to call back; the callback is a step, after Ben's signed landline line (CLM-3635, CLM-422-475).",
       "scope": "Members' pages and the steps they share, before sign-in opens.",
       "owner": "KW-MEMBER-LINES",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -66472,7 +66537,7 @@
       "sources": ["lib/programmes/catalogue.ts"],
       "surfaces": ["/library/programmes"],
       "kind": "boundary",
-      "evidence": "Words from the outside check B19, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
+      "evidence": "Words from the outside check B19, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck. Astra Q17 J01-8 (28 Dec): shown only after Ben's signed landline line (CLM-3635), with group programme-landline open (CLM-422-475). Closed, it doesn't show and the landline line CLM-499-746 stays.",
       "scope": "Members' pages and the steps they share, before sign-in opens.",
       "owner": "KW-MEMBER-LINES",
       "status": "pending-ben",
@@ -66484,10 +66549,10 @@
       "sources": ["lib/programmes/catalogue.ts"],
       "surfaces": ["/library/programmes"],
       "kind": "boundary",
-      "evidence": "Words from the outside check B19, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
+      "evidence": "Words from the outside check B19, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck. Withdrawn 28 Dec 2026 (Astra Q17 J01-8): it followed a callback that came before the landline precaution; the callback now follows Ben's signed landline line (CLM-3635), which says to use a different phone.",
       "scope": "Members' pages and the steps they share, before sign-in opens.",
       "owner": "KW-MEMBER-LINES",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The source, the maker's instructions or what the site does changes."
     },
     {
@@ -66672,11 +66737,11 @@
     },
     {
       "id": "CLM-499-761",
-      "wording": "Keep to the rule: if anyone asks for money, hang up and call back on a number you already trust. Use a different phone line if you can. If the landline they rang is your only phone, first ring someone whose voice you know, or wait at least 10 to 15 minutes.",
+      "wording": "Keep to the rule: if anyone asks for money, hang up and call back on a number you already trust.",
       "sources": ["lib/programmes/catalogue.ts"],
       "surfaces": ["/library/programmes"],
       "kind": "boundary",
-      "evidence": "Words from the outside check B19, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck.",
+      "evidence": "Words from the outside check B19, 26 Dec 2026, compared with the code or the cited source on 27 Dec 2026. Waiting for its recheck. Astra Q17 J01-8 (28 Dec): the callback now comes only after Ben's signed landline line (CLM-3635), with group programme-landline open (CLM-422-475); the line's last two sentences went, because the landline line covers them. Closed, the callback doesn't show and the separate landline line stays.",
       "scope": "Members' pages and the steps they share, before sign-in opens.",
       "owner": "KW-MEMBER-LINES",
       "status": "pending-ben",

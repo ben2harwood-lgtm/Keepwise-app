@@ -122,7 +122,7 @@ describe("J01-6, J01-7: household selections stay in this tab, for this adult an
     expect(read("components/household/MapHome.tsx")).not.toContain("#person=");
     const programmes = read("components/programmes/ProgrammesApp.tsx");
     expect(programmes).not.toContain("location.hash");
-    expect(programmes).toContain("takePersonTarget()");
+    expect(programmes).toContain("takePersonTarget(map ?? undefined)");
   });
 
   it("hands a step or person over once, only to the adult who set it", async () => {
@@ -161,7 +161,7 @@ describe("J01-6, J01-7: household selections stay in this tab, for this adult an
     for (const other of [{ metaKey: true }, { ctrlKey: true }, { shiftKey: true }, { altKey: true }, { button: 1 }, { defaultPrevented: true }]) {
       expect(sameTabClick({ ...click, ...other })).toBe(false);
     }
-    expect(read("components/household/HouseholdGlance.tsx")).toContain("if (sameTabClick(e)) aimAtStep(a.key);");
+    expect(read("components/household/HouseholdGlance.tsx")).toContain("if (sameTabClick(e)) aimAtStep(a.key, map);");
     expect(read("components/household/MapHome.tsx").match(/if \(sameTabClick\(e\)\) aimAtPerson\(/g)).toHaveLength(2);
   });
 });
