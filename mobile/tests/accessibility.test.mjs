@@ -172,3 +172,16 @@ test("the accessibility audit (AppUITests) has its own scheme, and its offline s
   assert.match(audit, /performAccessibilityAudit/);
   for (const screen of ["home", "emergency", "offline", "lock"]) assert.match(audit, new RegExp(`"${screen}"`));
 });
+
+test("Android has the same audit, ready for an emulator, and CI compiles it", () => {
+  const audit = read("android/app/src/androidTest/java/uk/keepwise/app/AccessibilityAuditTest.java");
+  assert.match(audit, /AccessibilityCheckPreset\.getAccessibilityHierarchyChecksForPreset\(AccessibilityCheckPreset\.LATEST\)/);
+  for (const screen of ["home", "emergency", "offline", "lock"]) assert.match(audit, new RegExp(`audit\\("${screen}"`));
+  assert.match(audit, /auditEveryScreen\("1\.0"\)/);
+  assert.match(audit, /auditEveryScreen\("2\.0"\)/);
+  assert.match(audit, /cmd uimode night /);
+  const gradle = read("android/app/build.gradle");
+  assert.match(gradle, /androidTestImplementation "com\.google\.android\.apps\.common\.testing\.accessibility\.framework:accessibility-test-framework:4\.1\.1"/);
+  const ci = readFileSync(new URL("../../.github/workflows/mobile.yml", import.meta.url), "utf8");
+  assert.match(ci, /\.\/gradlew --no-daemon testDebugUnitTest assembleDebug assembleRelease assembleDebugAndroidTest/);
+});

@@ -71,6 +71,11 @@ dependencies {
     testImplementation "androidx.test:core:1.7.0"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+    // AccessibilityAuditTest: Google's Accessibility Test Framework (Apache License 2.0), from Google's Maven
+    // repository. Its API returns Guava collections, and Guava (Apache License 2.0) is only on its runtime classpath,
+    // so it is declared here at the version the framework asks for.
+    androidTestImplementation "com.google.android.apps.common.testing.accessibility.framework:accessibility-test-framework:4.1.1"
+    androidTestImplementation "com.google.guava:guava:31.0.1-android"
 }
 
 apply from: 'capacitor.build.gradle'
