@@ -42,6 +42,7 @@ describe("corrections to safety lines on the site", () => {
         "Use Quick exit to leave this page. It doesn’t erase your browser history or call log, and Back may still bring you here.",
         "Calls can show in your phone’s call log. If someone checks your phone, use one they can’t check, if you can.",
         "In danger now? Call 999. Listen to the operator. Speak, whisper, cough or tap only if nobody who might hurt you can hear. On a mobile, press 55 when you’re asked to. On a landline, stay on the line.",
+        "Can't speak or hear? See other ways to reach 999.",
         "England, for women: 0808 2000 247",
         "England, for anyone, including men: Victim Support, 0808 168 9111",
         "Scotland, for anyone: 0800 027 1234",
@@ -65,7 +66,7 @@ describe("corrections to safety lines on the site", () => {
   });
 
   it.each([
-    { held: true, app: "1", to: "https://www.bbc.co.uk/weather" },
+    { held: true, app: "1", to: "/" },
     { held: false, app: "1", to: "/" },
     { held: false, app: undefined, to: "https://www.bbc.co.uk/weather" },
   ])("leaves the sharing page the way its line says (held: $held, app: $app)", async ({ held, app, to }) => {
@@ -74,15 +75,17 @@ describe("corrections to safety lines on the site", () => {
     const { HelpIfWorried, QuickExit } = await import("../../components/sync/HelpIfWorried");
     const panel = parsePage(renderToStaticMarkup(<HelpIfWorried />)).text;
     for (const line of words(QUICK_EXIT_LINE)) expect(panel.includes(line)).toBe(!held);
-    expect(panel.includes("opens a weather page at once")).toBe(held);
+    // While the words wait, nothing older stands in for them.
+    if (held) expect(panel.trim()).toBe("");
+    else expect(panel.trim().indexOf(QUICK_EXIT_LINE.DANGER)).toBe("Support and quick exit".length);
 
     const replace = vi.fn();
     const { LeavePage } = await import("../../components/free-tools/LeavePage");
     const exit = QuickExit() as React.ReactElement<{ to?: string }>;
-    // The same link as on /emergency, which calls leaveNow. While its line is held it goes where that line says, in the apps
-    // too. tests/free-tools/leave-page.mjs tries it in a browser.
+    // The same link as on /emergency, which calls leaveNow. 
+    // tests/free-tools/leave-page.mjs tries it in a browser.
     expect(exit.type).toBe(LeavePage);
-    expect(exit.props.to).toBe(held ? to : undefined);
+    expect(exit.props.to).toBeUndefined();
     const link = { focus: vi.fn(), addEventListener: vi.fn(), href: "" };
     const body = { childNodes: [{}, {}], firstChild: {}, replaceChildren: vi.fn() };
     const page = { documentElement: { dataset: { app } }, title: "Emergency help", body, createElement: () => link };

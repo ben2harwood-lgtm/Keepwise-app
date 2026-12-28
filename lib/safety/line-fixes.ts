@@ -13,12 +13,13 @@ export const LINE_FIXES = {
   },
 } as const;
 
-/** The sharing page's support panel, in the browser. Apart from the line above, so it isn't sent with it. They change together. */
+/** The sharing page's support panel, in the browser. Apart from the line above, so it isn't sent with it. While it is held the panel isn't shown. */
 export const QUICK_EXIT_LINE = {
   held: true as boolean,
   text: "Use Quick exit to leave this page. It doesn’t erase your browser history or call log, and Back may still bring you here.",
   CALL_LOG: "Calls can show in your phone’s call log. If someone checks your phone, use one they can’t check, if you can.",
   DANGER: "In danger now? Call 999. Listen to the operator. Speak, whisper, cough or tap only if nobody who might hurt you can hear. On a mobile, press 55 when you’re asked to. On a landline, stay on the line.",
+  NO_VOICE: "Can't speak or hear? See other ways to reach 999.",
   NUMBERS: [
     "England, for women: 0808 2000 247",
     "England, for anyone, including men: Victim Support, 0808 168 9111",
