@@ -26,7 +26,6 @@ import android.webkit.WebView;
 import androidx.activity.result.ActivityResult;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
-import androidx.webkit.WebViewCompat;
 import androidx.webkit.WebViewFeature;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
@@ -38,13 +37,16 @@ import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.ProviderInfo;
 import android.database.Cursor;
+import android.os.Looper;
 import android.os.Process;
 import android.provider.DocumentsContract;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -76,14 +78,42 @@ public class StoreRulesPlugin extends Plugin {
     // worker even if the activity is rebuilt, and until it ends no save or print can start, in any activity.
     private static final ExecutorService FILE_WRITER = Executors.newSingleThreadExecutor();
     private static final AtomicBoolean WRITING = new AtomicBoolean();
-    // J01-1: set once, in load(), only if the main-frame-only listener bridge is confirmed (see mainFrameOnlyBridge).
-    private boolean listenerBridge;
-    // J01-4: a save belongs to the page and the unlocked session that started it. The picker's destination waits
-    // here until onResume has run the lock check; a re-lock in between (lockEpoch moves on) or another page refuses it.
+    // J01-4, J01-12: a save belongs to the page and the unlocked session that started it (the web sends the page's
+    // URL and the time of the tap). The picker's destination waits here until onResume has run the lock check; a
+    // re-lock at or after the tap, or another page, refuses it.
     private String savingPage;
-    private int savingEpoch;
-    private int lockEpoch;
+    private Long savingSince;
+    // J01-5: the checked name and type of the file being saved, for createDocument.
+    private String savingName;
+    private String savingType;
+    // J01-5: the folder the family chose once (a tree URI with a persisted grant), in app-private preferences.
+    private static final String SAVE_FOLDER = "kw.saveFolder";
+    // J01-12: wall-clock time of the last re-lock (System.currentTimeMillis), 0 if none.
+    private long relockedAt;
     private Uri picked;
+
+    // J01-1: counts main-frame page loads (pageStarted). A call that was sent from one page and is handled after
+    // another has started belongs to a page that has gone, so it is refused.
+    private static volatile int pages;
+
+    // J01-1 (as PR 418's J01-10): file calls that arrived through Capacitor's WebMessageListener (main frame, allowed
+    // origins only), by callback id, with the page they came from. Capacitor falls back to a JavascriptInterface (any
+    // frame) if the listener can't be registered; those calls arrive on another thread and are never recorded here.
+    private static final Map<String, Integer> received = new ConcurrentHashMap<>();
+    private static final Set<String> FILE_METHODS = new HashSet<>(Arrays.asList("fileSupport", "saveFile", "print"));
+
+    /** MainActivity runs this on every plugin call message before Capacitor's own handling. */
+    static void received(JSObject message) {
+        if (Looper.myLooper() != Looper.getMainLooper() || !"StoreRules".equals(message.getString("pluginId")) ||
+                !FILE_METHODS.contains(message.getString("methodName"))) return;
+        String id = message.getString("callbackId");
+        if (id != null) received.put(id, pages);
+    }
+
+    /** The page a file call was recorded from, or null if it didn't come through the main-frame listener. Once. */
+    static Integer takeReceived(String callbackId) {
+        return callbackId == null ? null : received.remove(callbackId);
+    }
 
     @Override public void load() {
         ((MainActivity) getActivity()).rules = this;
@@ -91,17 +121,6 @@ public class StoreRulesPlugin extends Plugin {
         // finds no pending save and is ignored: the pending call died with the old activity.
         savePicker = getActivity().registerForActivityResult(new ActivityResultContracts.StartActivityForResult(),
             this::saveResult);
-        // Capacitor has already set up its bridge (before plugins load). Repeat its listener registration, with the
-        // same origin rules, under another name, and take it away again.
-        WebView web = view();
-        listenerBridge = StoreRules.listenerBridgeConfirmed(
-            WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER),
-            getBridge().getConfig().isUsingLegacyBridge(),
-            () -> {
-                WebViewCompat.addWebMessageListener(web, "keepwiseBridgeCheck", getBridge().getAllowedOriginRules(),
-                    (source, message, origin, mainFrame, reply) -> { });
-                WebViewCompat.removeWebMessageListener(web, "keepwiseBridgeCheck");
-            });
     }
 
     private WebView view() { return getBridge().getWebView(); }
@@ -239,6 +258,7 @@ public class StoreRulesPlugin extends Plugin {
     }
 
     void pageStarted(String url) {
+        pages++;
         if (prompt != null) cancelPrompt();
         if (shareNavigation && !local("lock.html").equals(url)) shareNavigation = false;
         if (awaitingLockPage) return;
@@ -286,7 +306,7 @@ public class StoreRulesPlugin extends Plugin {
         session.resume(SystemClock.elapsedRealtime());
         // Only a session that has just re-locked can have protected pages in its history. A session that was never
         // unlocked cannot, so its history (Home, the checker, public pages) is kept for Back.
-        if (wasUnlocked && !session.unlocked) lockEpoch++;
+        if (wasUnlocked && !session.unlocked) relockedAt = System.currentTimeMillis();
         if (wasUnlocked && !session.unlocked && enabled() && view().canGoBack()) view().clearHistory();
         // A locked page being left is about to be replaced by a share: stay covered until the share's page loads
         // (re-locking here would queue a lock screen over the share). Only for a share that has just started: a
@@ -401,6 +421,7 @@ public class StoreRulesPlugin extends Plugin {
         success = success && promptPage.equals(view().getUrl());
         if (success && home(promptPage)) {
             getActivity().getPreferences(Context.MODE_PRIVATE).edit().putBoolean("lockDisabled", enabled()).apply();
+            if (session.unlocked) relockedAt = System.currentTimeMillis();
             session.unlocked = false;
             view().clearHistory();
         } else if (success && local("lock.html").equals(promptPage)) {
@@ -433,11 +454,12 @@ public class StoreRulesPlugin extends Plugin {
      * way only through the WebMessageListener bridge (it drops sub-frame messages and checks the sender's origin).
      * The older JavascriptInterface bridge is reachable from every frame and says nothing about the sender, so save
      * and print are refused there. J01-1: Capacitor also falls back to that older bridge, silently, when registering
-     * the listener fails, so a positive check is needed (load(): WEB_MESSAGE_LISTENER supported, not the legacy
-     * bridge, and the same registration succeeded). Without it, fileSupport, saveFile and print all refuse.
+     * the listener fails, so each call also needs its own positive record (received, on the main thread). A call
+     * without one is refused by fileSupport, saveFile and print alike.
      */
     private boolean mainFrameOnlyBridge() {
-        return listenerBridge;
+        return WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER) &&
+            !getBridge().getConfig().isUsingLegacyBridge();
     }
 
     /** J08-3: the app is covered, the lock screen is up or on its way, or a locked page is on screen. UI thread. */
@@ -451,35 +473,55 @@ public class StoreRulesPlugin extends Plugin {
             getContext().getSystemService(PrintManager.class) != null;
     }
 
+    /**
+     * J01-4: print is off on pages the household lock protects while the lock is on, unlocked or not. The system print
+     * preview runs in the print spooler, above the app: the app can't notice a re-lock while it is open (that is
+     * only checked when the app itself comes back), can't reliably bring itself back in front from the background,
+     * and pages already rendered in the preview (and a PDF saved from them) don't need the app again. Jobs already
+     * sent are left alone. UI thread.
+     */
+    private boolean printOffHere() {
+        return HouseholdLock.requiresUnlock(view().getUrl()) && enabled();
+    }
+
     /** Save and print may start: main-frame bridge, the KeepWise site on screen, nothing locked or covered. */
     private boolean filesAllowed() {
         return mainFrameOnlyBridge() && onKeepWiseSite() && !filesBlocked();
     }
 
     @PluginMethod public void fileSupport(PluginCall call) {
+        Integer page = takeReceived(call.getCallbackId());
         getActivity().runOnUiThread(() -> {
+            if (page == null || page != pages) { call.reject("unavailable"); return; }
             if (!mainFrameOnlyBridge() || !onKeepWiseSite()) { call.reject("unavailable"); return; }
             JSObject response = new JSObject();
             response.put("save", true);
-            // J08-10: only offer print where the device can actually print.
-            response.put("print", canPrint());
+            // J08-10: only offer print where the device can actually print. J01-4: and not where print is off.
+            response.put("print", canPrint() && !printOffHere());
             call.resolve(response);
         });
     }
 
     /**
-     * Opens the system save-to-file picker (ACTION_CREATE_DOCUMENT) for one file. No temporary file, no
-     * FileProvider: the bytes are decoded only once a destination is chosen, written straight to it, then dropped.
+     * Saves one file into a folder the family chooses once with the system folder picker (ACTION_OPEN_DOCUMENT_TREE);
+     * later saves go straight to that folder. No temporary file, no FileProvider: the bytes are decoded only once the
+     * folder is known, written straight into a new file there, then dropped.
      */
     @PluginMethod public void saveFile(PluginCall call) {
+        Integer page = takeReceived(call.getCallbackId());
+        String from = call.getString("page");
+        Long since = call.getLong("since");
         getActivity().runOnUiThread(() -> {
+            if (page == null || page != pages) { call.reject("unavailable"); return; }
+            // J01-12: the page that asked is the one on screen, and the lock hasn't re-locked since the tap.
+            if (!StoreRules.saveStillWanted(from, since, view().getUrl(), relockedAt)) { call.reject("unavailable"); return; }
             if (!filesAllowed()) { call.reject("unavailable"); return; }
             if (sheetOpen()) { call.reject("busy"); return; }
             // J08-8: claimed before any expensive work. The name, type and base64 (up to about 14 million
             // characters) are checked on the worker, never on the UI thread.
             saving = call;
-            savingPage = view().getUrl();
-            savingEpoch = lockEpoch;
+            savingPage = from;
+            savingSince = since;
             String name = call.getString("name");
             String requested = call.getString("type");
             String base64 = call.getString("base64");
@@ -493,10 +535,25 @@ public class StoreRulesPlugin extends Plugin {
                     if (!valid) { saving = null; call.reject("failed"); return; }
                     // Still allowed now the check is done (the page may have changed or been covered meanwhile).
                     if (!filesAllowed()) { saving = null; call.reject("unavailable"); return; }
-                    Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT)
-                        .addCategory(Intent.CATEGORY_OPENABLE)
-                        .setType(type)
-                        .putExtra(Intent.EXTRA_TITLE, name);
+                    // J01-12: still the page that asked, with no re-lock since the tap (as on iPhone, before any sheet).
+                    if (!StoreRules.saveStillWanted(savingPage, savingSince, view().getUrl(), relockedAt)) {
+                        saving = null;
+                        call.reject("unavailable");
+                        return;
+                    }
+                    savingName = name;
+                    savingType = type;
+                    // J01-5: a folder chosen before, still granted: create the file there now (the same checks).
+                    Uri folder = savedFolder();
+                    if (folder != null) {
+                        picked = folder;
+                        acceptPickedSave();
+                        return;
+                    }
+                    // Starts in Documents where the device has it (only where the picker opens; the family can move).
+                    Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE)
+                        .putExtra(DocumentsContract.EXTRA_INITIAL_URI, DocumentsContract.buildDocumentUri(
+                            "com.android.externalstorage.documents", "primary:Documents"));
                     try {
                         savePicker.launch(intent);
                     } catch (ActivityNotFoundException | IllegalStateException e) {
@@ -523,8 +580,18 @@ public class StoreRulesPlugin extends Plugin {
         Intent data = result.getData();
         Uri target = data == null ? null : data.getData();
         if (result.getResultCode() != Activity.RESULT_OK || target == null) { call.reject("failed"); return; }
-        // J01-6: the write grant must come with this result, not from an earlier one.
-        if ((data.getFlags() & Intent.FLAG_GRANT_WRITE_URI_PERMISSION) == 0) { call.reject("failed"); return; }
+        // J01-6: the write grant must come with this result, not from an earlier one, and be one that can be kept.
+        int grants = Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION;
+        if ((data.getFlags() & grants) != grants) { call.reject("failed"); return; }
+        // J01-5: keep the folder's grant, so the folder is asked for once.
+        try {
+            getContext().getContentResolver().takePersistableUriPermission(target,
+                Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+        } catch (RuntimeException e) {
+            call.reject("failed");
+            return;
+        }
+        prefs().edit().putString(SAVE_FOLDER, target.toString()).apply();
         // J01-4: Android delivers the result before onResume. Hold the destination (and keep save and print busy)
         // until resume() has checked the lock; if the app was never left, check now.
         saving = call;
@@ -538,7 +605,7 @@ public class StoreRulesPlugin extends Plugin {
         Uri target = picked;
         if (call == null || target == null) return;
         picked = null;
-        if (!filesAllowed() || savingEpoch != lockEpoch || savingPage == null || !savingPage.equals(view().getUrl())) {
+        if (!filesAllowed() || !StoreRules.saveStillWanted(savingPage, savingSince, view().getUrl(), relockedAt)) {
             saving = null;
             call.reject("unavailable");
             return;
@@ -549,11 +616,13 @@ public class StoreRulesPlugin extends Plugin {
         Context context = getContext().getApplicationContext();
         Activity activity = getActivity();
         String base64 = call.getString("base64");
+        String name = savingName;
+        String type = savingType;
         call.getData().remove("base64");
         FILE_WRITER.execute(() -> {
             boolean done;
             try {
-                done = writeNewDocument(context, target, base64);
+                done = writeNewDocument(context, target, name, type, base64);
             } finally {
                 WRITING.set(false);
             }
@@ -574,26 +643,55 @@ public class StoreRulesPlugin extends Plugin {
     }
 
     /**
-     * J08-1: writes only into a new, empty document, so an existing backup is never truncated or overwritten (the
-     * picker can hand back an existing file). Opened with "w", never "wt". On a failed write the provider is told
-     * (closeWithError, where it supports it) and the call fails; nothing is deleted. Worker thread only.
+     * J01-5: the folder chosen before, if this app still holds a persisted write grant for it (the family may have
+     * taken it away, or the folder may have gone), else null and the folder is asked for again. UI thread.
      */
-    private static boolean writeNewDocument(Context context, Uri target, String base64) {
-        // J08-2: only a content:// document that the picker granted this app write access to, and never one of the
-        // app's own providers (where the app's own access would apply).
-        boolean document;
-        try {
-            document = DocumentsContract.isDocumentUri(context, target);
-        } catch (RuntimeException e) {
-            document = false;
+    private Uri savedFolder() {
+        String saved = prefs().getString(SAVE_FOLDER, null);
+        if (saved == null) return null;
+        Uri folder = Uri.parse(saved);
+        for (android.content.UriPermission grant : getContext().getContentResolver().getPersistedUriPermissions()) {
+            if (grant.getUri().equals(folder) && grant.isWritePermission()) return folder;
         }
-        boolean granted = context.checkUriPermission(target, Process.myPid(), Process.myUid(),
+        prefs().edit().remove(SAVE_FOLDER).apply();
+        return null;
+    }
+
+    /**
+     * J01-5 (and J08-1): never writes into a document that might already exist. The file is created in the chosen
+     * folder with DocumentsContract.createDocument, which always makes a new document (the provider adds " (1)" if
+     * the name is taken), and only then opened with "w". A folder whose provider can't create documents
+     * (no FLAG_DIR_SUPPORTS_CREATE) is refused ("failed"). On a failed write the provider is told (closeWithError,
+     * where it supports it) and the call fails; nothing is deleted. Worker thread only.
+     */
+    private static boolean writeNewDocument(Context context, Uri folder, String name, String type, String base64) {
+        // J08-2: only a content:// folder that this app holds a write grant for, and never one of the app's own
+        // providers (where the app's own access would apply).
+        boolean tree;
+        try {
+            tree = DocumentsContract.isTreeUri(folder);
+        } catch (RuntimeException e) {
+            tree = false;
+        }
+        boolean granted = context.checkUriPermission(folder, Process.myPid(), Process.myUid(),
             Intent.FLAG_GRANT_WRITE_URI_PERMISSION) == PackageManager.PERMISSION_GRANTED;
-        if (!StoreRules.isSaveTarget(target.getScheme(), target.getAuthority(), document, granted, ownAuthorities(context))) {
+        if (!StoreRules.isSaveTarget(folder.getScheme(), folder.getAuthority(), tree, granted, ownAuthorities(context))) {
             return false;
         }
+        if (name == null || type == null) return false;
         ContentResolver resolver = context.getContentResolver();
-        if (!StoreRules.isFreshDocument(documentSize(resolver, target))) return false;
+        Uri parent;
+        try {
+            parent = DocumentsContract.buildDocumentUriUsingTree(folder, DocumentsContract.getTreeDocumentId(folder));
+        } catch (RuntimeException e) {
+            return false;
+        }
+        // The provider must say it can create documents in this folder. If it can't (or the folder has gone), the
+        // folder is forgotten, and the next save asks for one again.
+        if (!StoreRules.canCreateIn(documentFlags(resolver, parent))) {
+            forgetFolder(context, folder);
+            return false;
+        }
         byte[] bytes;
         try {
             bytes = StoreRules.decodeFile(base64);
@@ -601,6 +699,13 @@ public class StoreRulesPlugin extends Plugin {
             bytes = null;
         }
         if (bytes == null) return false;
+        Uri target;
+        try {
+            target = DocumentsContract.createDocument(resolver, parent, type, name);
+        } catch (Exception e) {
+            target = null;
+        }
+        if (target == null) return false;
         ParcelFileDescriptor file = null;
         boolean written = false;
         try {
@@ -641,11 +746,22 @@ public class StoreRulesPlugin extends Plugin {
         }
     }
 
-    /** The document's size in bytes, or null if the provider doesn't say. */
-    private static Long documentSize(ContentResolver resolver, Uri target) {
-        try (Cursor cursor = resolver.query(target, new String[] { DocumentsContract.Document.COLUMN_SIZE }, null, null, null)) {
+    /** J01-5: drop the remembered folder and its kept grant. */
+    private static void forgetFolder(Context context, Uri folder) {
+        context.getSharedPreferences("keepwise_app", Context.MODE_PRIVATE).edit().remove(SAVE_FOLDER).apply();
+        try {
+            context.getContentResolver().releasePersistableUriPermission(folder,
+                Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+        } catch (RuntimeException e) {
+            // Not held any more: nothing to release.
+        }
+    }
+
+    /** The document's flags (DocumentsContract.Document.COLUMN_FLAGS), or null if the provider doesn't say. */
+    private static Integer documentFlags(ContentResolver resolver, Uri document) {
+        try (Cursor cursor = resolver.query(document, new String[] { DocumentsContract.Document.COLUMN_FLAGS }, null, null, null)) {
             if (cursor == null || !cursor.moveToFirst() || cursor.isNull(0)) return null;
-            return cursor.getLong(0);
+            return cursor.getInt(0);
         } catch (RuntimeException e) {
             return null;
         }
@@ -653,8 +769,11 @@ public class StoreRulesPlugin extends Plugin {
 
     /** Prints the page on screen with the system print sheet. Creates no file of its own. */
     @PluginMethod public void print(PluginCall call) {
+        Integer page = takeReceived(call.getCallbackId());
         getActivity().runOnUiThread(() -> {
+            if (page == null || page != pages) { call.reject("unavailable"); return; }
             if (!filesAllowed()) { call.reject("unavailable"); return; }
+            if (printOffHere()) { call.reject("unavailable"); return; }
             if (sheetOpen()) { call.reject("busy"); return; }
             if (!canPrint()) { call.reject("unavailable"); return; }
             PrintManager manager = getContext().getSystemService(PrintManager.class);
@@ -737,6 +856,8 @@ public class StoreRulesPlugin extends Plugin {
         // accepted finishes on the shared worker and keeps every new save and print waiting until it has (J08-9).
         saving = null;
         picked = null;
+        savingName = null;
+        savingType = null;
         printing = null;
         printJob = null;
         super.handleOnDestroy();

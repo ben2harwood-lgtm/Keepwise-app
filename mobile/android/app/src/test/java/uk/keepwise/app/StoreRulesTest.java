@@ -160,13 +160,14 @@ public class StoreRulesTest {
     }
 
     @Test
-    public void savesOnlyIntoANewEmptyDocument() {
-        assertTrue(StoreRules.isFreshDocument(0L));
-        // An existing backup (anything in it) is never truncated or overwritten.
-        assertFalse(StoreRules.isFreshDocument(1L));
-        assertFalse(StoreRules.isFreshDocument(4096L));
-        // A provider that won't say how big the file is: not known to be new, so not written.
-        assertFalse(StoreRules.isFreshDocument(null));
+    public void savesOnlyIntoAFolderThatCanCreateANewDocument() {
+        int create = android.provider.DocumentsContract.Document.FLAG_DIR_SUPPORTS_CREATE;
+        assertTrue(StoreRules.canCreateIn(create));
+        assertTrue(StoreRules.canCreateIn(create | 1));
+        // J01-5: a folder whose provider can't create documents, or won't say: refused, nothing written.
+        assertFalse(StoreRules.canCreateIn(0));
+        assertFalse(StoreRules.canCreateIn(~create));
+        assertFalse(StoreRules.canCreateIn(null));
     }
 
     @Test
@@ -200,20 +201,17 @@ public class StoreRulesTest {
     }
 
     @Test
-    public void fileMethodsNeedAConfirmedListenerBridge() {
-        boolean[] probed = { false };
-        StoreRules.ListenerProbe works = () -> probed[0] = true;
-        assertTrue(StoreRules.listenerBridgeConfirmed(true, false, works));
-        assertTrue(probed[0]);
-        // J01-1: registration that fails (as Capacitor's own can, falling back to the any-frame interface) refuses.
-        assertFalse(StoreRules.listenerBridgeConfirmed(true, false, () -> { throw new IllegalArgumentException("origin rule"); }));
-        assertFalse(StoreRules.listenerBridgeConfirmed(true, false, () -> { throw new UnsupportedOperationException(); }));
-        assertFalse(StoreRules.listenerBridgeConfirmed(true, false, () -> { throw new Exception("failed"); }));
-        assertFalse(StoreRules.listenerBridgeConfirmed(true, false, null));
-        // No listener feature, or the legacy bridge: refused without trying.
-        probed[0] = false;
-        assertFalse(StoreRules.listenerBridgeConfirmed(false, false, works));
-        assertFalse(StoreRules.listenerBridgeConfirmed(true, true, works));
-        assertFalse(probed[0]);
+    public void saveOnlyFromThePageOnScreenAndBeforeAnyReLock() {
+        String page = "https://keepwise.uk/account";
+        assertTrue(StoreRules.saveStillWanted(page, 2_000L, page, 0));
+        assertTrue(StoreRules.saveStillWanted(page, 2_000L, page, 1_999));
+        // J01-12: re-locked at or after the tap.
+        assertFalse(StoreRules.saveStillWanted(page, 2_000L, page, 2_000));
+        assertFalse(StoreRules.saveStillWanted(page, 2_000L, page, 2_001));
+        // Another page on screen now, or anything missing.
+        assertFalse(StoreRules.saveStillWanted(page, 2_000L, "https://keepwise.uk/library", 0));
+        assertFalse(StoreRules.saveStillWanted(page, 2_000L, null, 0));
+        assertFalse(StoreRules.saveStillWanted(null, 2_000L, page, 0));
+        assertFalse(StoreRules.saveStillWanted(page, null, page, 0));
     }
 }

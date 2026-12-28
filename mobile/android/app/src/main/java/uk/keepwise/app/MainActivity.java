@@ -17,6 +17,7 @@ import androidx.webkit.WebViewCompat;
 import androidx.webkit.WebViewFeature;
 import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.BridgeWebViewClient;
+import com.getcapacitor.MessageHandler;
 import com.getcapacitor.WebViewListener;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
@@ -50,6 +51,15 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(StoreRulesPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
+
+        // J01-1: note which file calls came through the main-frame listener (StoreRulesPlugin.received).
+        MessageHandler.Interceptor calls = bridge.getCallInterceptor("message");
+        if (calls != null) {
+            bridge.registerInterceptor("message", message -> {
+                StoreRulesPlugin.received(message);
+                calls.intercept(message);
+            });
+        }
 
         WebView webView = bridge.getWebView();
         WebSettings settings = webView.getSettings();

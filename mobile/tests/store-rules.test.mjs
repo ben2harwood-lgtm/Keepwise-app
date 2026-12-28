@@ -345,18 +345,38 @@ test("A8 (J08-12): the native save and print guards stay in place", () => {
   // J08-1: never truncate an existing document; tell the provider when a write fails.
   assert.doesNotMatch(android, /open(OutputStream|FileDescriptor)\([^)]*"wt"/);
   assert.match(android, /openFileDescriptor\(target, "w"\)/);
-  assert.match(android, /isFreshDocument\(documentSize\(/);
+  // J01-5: never into a document that might exist: a new one, created in the chosen folder, then opened.
+  assert.match(android, /new Intent\(Intent\.ACTION_OPEN_DOCUMENT_TREE\)/);
+  assert.doesNotMatch(android, /ACTION_CREATE_DOCUMENT/);
+  assert.match(android, /takePersistableUriPermission\(target,/);
+  assert.match(android, /if \(!StoreRules\.canCreateIn\(documentFlags\(resolver, parent\)\)\)/);
+  assert.match(android, /target = DocumentsContract\.createDocument\(resolver, parent, type, name\);[\s\S]{0,500}openFileDescriptor\(target, "w"\)/);
   assert.match(android, /closeWithError\(/);
   // J08-2: only a granted content:// document from another app's provider.
-  assert.match(android, /StoreRules\.isSaveTarget\(target\.getScheme\(\), target\.getAuthority\(\)/);
+  assert.match(android, /StoreRules\.isSaveTarget\(folder\.getScheme\(\), folder\.getAuthority\(\), tree, granted/);
   assert.match(android, /FLAG_GRANT_WRITE_URI_PERMISSION/);
   // J08-3: main frame only, and never while locked or covered.
   assert.match(android, /WebViewFeature\.WEB_MESSAGE_LISTENER/);
   assert.match(android, /isUsingLegacyBridge\(\)/);
-  // J01-1: a positive check that the listener registration works (same origin rules), not just that it could.
-  assert.match(android, /listenerBridge = StoreRules\.listenerBridgeConfirmed\(/);
-  assert.match(android, /WebViewCompat\.addWebMessageListener\(web, "keepwiseBridgeCheck", getBridge\(\)\.getAllowedOriginRules\(\)/);
-  assert.match(android, /private boolean mainFrameOnlyBridge\(\) \{\s*return listenerBridge;\s*\}/);
+  // J01-1: each file call needs its own record that it came through the main-frame listener (on the main thread),
+  // from the page now open (the same interceptor as the widgets' J01-10).
+  assert.match(android, /if \(Looper\.myLooper\(\) != Looper\.getMainLooper\(\) \|\| !"StoreRules"\.equals\(message\.getString\("pluginId"\)\)/);
+  assert.match(android, /String id = message\.getString\("callbackId"\);\s*if \(id != null\) received\.put\(id, pages\);/);
+  assert.match(read("android/app/src/main/java/uk/keepwise/app/MainActivity.java"),
+    /bridge\.registerInterceptor\("message", message -> \{\s*StoreRulesPlugin\.received\(message\);\s*calls\.intercept\(message\);/);
+  for (const method of ["fileSupport", "saveFile", "print"]) {
+    const body = android.slice(android.indexOf(`public void ${method}(PluginCall call)`));
+    assert.match(body, /^[^{]*\{\s*Integer page = takeReceived\(call\.getCallbackId\(\)\);[\s\S]{0,200}?runOnUiThread\(\(\) -> \{\s*if \(page == null \|\| page != pages\) \{ call\.reject\("unavailable"\); return; \}/, method);
+  }
+  assert.doesNotMatch(android, /keepwiseBridgeCheck|listenerBridgeConfirmed/);
+  // J01-4: Android print is off on pages the household lock protects while the lock is on.
+  assert.match(android, /private boolean printOffHere\(\) \{\s*return HouseholdLock\.requiresUnlock\(view\(\)\.getUrl\(\)\) && enabled\(\);/);
+  assert.match(android, /if \(printOffHere\(\)\) \{ call\.reject\("unavailable"\); return; \}/);
+  // J01-12: saveFile needs the asking page and the tap time, and a re-lock time is recorded.
+  assert.match(android, /if \(!StoreRules\.saveStillWanted\(from, since, view\(\)\.getUrl\(\), relockedAt\)\)/);
+  // ... again before the folder picker opens (or the remembered folder is used), as iPhone does before its sheet.
+  assert.match(android, /if \(!StoreRules\.saveStillWanted\(savingPage, savingSince, view\(\)\.getUrl\(\), relockedAt\)\) \{\s*saving = null;\s*call\.reject\("unavailable"\);\s*return;\s*\}\s*savingName = name;/);
+  assert.match(android, /if \(wasUnlocked && !session\.unlocked\) relockedAt = System\.currentTimeMillis\(\);/);
   assert.equal((android.match(/if \(!filesAllowed\(\)\) \{ call\.reject\("unavailable"\); return; \}/g) ?? []).length, 2);
   assert.match(read("ios/App/App/KeepWiseBridge.swift"), /FileCallGate\.install\(on: capacitor, site: site\)/);
   assert.match(ios, /message\.frameInfo/);
@@ -366,13 +386,13 @@ test("A8 (J08-12): the native save and print guards stay in place", () => {
   assert.doesNotMatch(result, /FILE_WRITER|writeNewDocument/);
   assert.match(result, /if \(!away\) acceptPickedSave\(\);/);
   assert.match(android, /showUnlessLocked\(\);\s*\/\/[^\n]*\n\s*acceptPickedSave\(\);/);
-  assert.match(android, /savingEpoch != lockEpoch \|\| savingPage == null \|\| !savingPage\.equals\(view\(\)\.getUrl\(\)\)/);
+  assert.match(android, /!filesAllowed\(\) \|\| !StoreRules\.saveStillWanted\(savingPage, savingSince, view\(\)\.getUrl\(\), relockedAt\)/);
   // J01-6: the write grant must come with this picker result.
-  assert.match(result, /data\.getFlags\(\) & Intent\.FLAG_GRANT_WRITE_URI_PERMISSION\) == 0/);
+  assert.match(result, /int grants = Intent\.FLAG_GRANT_WRITE_URI_PERMISSION \| Intent\.FLAG_GRANT_PERSISTABLE_URI_PERMISSION;\s*if \(\(data\.getFlags\(\) & grants\) != grants\)/);
   // J01-4 (iPhone): a re-lock closes an open share sheet or print preview and a save started before it is not shown.
   const bridge = read("ios/App/App/KeepWiseBridge.swift");
-  assert.match(bridge, /if wasUnlocked && !session\.unlocked \{[^}]*lockEpoch \+= 1\s*FileSheets\.shared\.closeForLock\?\(\)/);
-  assert.match(ios, /webView\.url == page, self\.lockEpoch == epoch else/);
+  assert.match(bridge, /if wasUnlocked && !session\.unlocked \{[^}]*relockedAt = Date\(\)\s*FileSheets\.shared\.closeForLock\?\(\)/);
+  assert.equal((ios.match(/FileRules\.saveStillWanted\(page: page, since: since, pageNow: webView\.url,/g) ?? []).length, 2);
   assert.equal((ios.match(/FileSheets\.shared\.closeForLock = \{|sheets\.closeForLock = \{/g) ?? []).length, 2);
   // J01-11: a sheet still being dismissed is not yet gone.
   assert.doesNotMatch(ios, /isBeingDismissed\)\)/);
@@ -388,7 +408,7 @@ test("A8 (J08-12): the native save and print guards stay in place", () => {
   assert.match(android, /static final AtomicBoolean WRITING/);
   assert.doesNotMatch(android, /\.shutdown\(\)/);
   // J08-10: print offered only where it works.
-  assert.match(android, /response\.put\("print", canPrint\(\)\)/);
+  assert.match(android, /response\.put\("print", canPrint\(\) && !printOffHere\(\)\)/);
   assert.match(ios, /"print": UIPrintInteractionController\.isPrintingAvailable/);
   // Only the outcomes the web helper knows (lib/files/output.ts): no other rejection words.
   for (const [name, text] of [["android", android.slice(android.indexOf("---- A8"))], ["ios", ios]]) {

@@ -8,22 +8,35 @@ and accepts save and print only from the main frame of the KeepWise site (`WKFra
 On Android, Capacitor's WebMessageListener bridge drops messages from sub-frames and checks the sender's origin;
 the plugin doesn't get the origin itself, so save and print are refused when the WebView lacks WebMessageListener
 support or the legacy bridge is configured. If Capacitor's call to add the listener fails at start, it falls back to
-the older JavascriptInterface bridge (reachable from every frame) without saying so; so when the plugin loads it
-repeats the same registration, with the same origin rules, and refuses all three calls unless that succeeds.
+the older JavascriptInterface bridge (reachable from every frame) without saying so. So each call needs its own
+positive record: MainActivity's interceptor notes the calls that arrive through the listener (on the main thread;
+the fallback's calls arrive on another thread), with the page they came from, and `fileSupport`, `saveFile` and
+`print` refuse any call that wasn't recorded or whose page has since been replaced (the same interceptor as the
+widgets').
 Capacitor is 9.2.1 or later on both platforms (advisory GHSA-7h4g-wwcm-g79w; on Android, the KeepWise site gets the
 plugin interface after navigating from the bundled Home).
 Both refuse save and print (reject "unavailable") while the app is covered, the lock screen is up or on its way, an
 unlock prompt is open, or a page the household lock protects is on screen and locked. Saving from other pages still
-works while the lock is set. A save or print belongs to the page and unlocked session that started it: on Android the
-place chosen in the picker is written to only after the return to the app has checked the lock, and only if the
-session hasn't re-locked and the same page is on screen (otherwise "unavailable", nothing written). On iPhone a
+works while the lock is set. A save or print belongs to the page and unlocked session that started it. `saveFile` gets
+the asking page's URL and the time of the tap (`page`, `since`); it is refused ("unavailable") if either is missing,
+if that page isn't the one on screen, or if the household lock re-locked at or after the tap (each re-lock records
+the clock time). Android checks again before the folder picker opens (or the remembered folder is used), and once
+more after the return to the app has checked the lock, before anything is written (otherwise "unavailable", nothing
+written). iPhone checks again just before showing the share sheet.
+On Android, print is off on any page the household lock protects while the lock is on, unlocked or not: `fileSupport`
+answers `print: false` there and `print()` rejects "unavailable". Print works everywhere else, and on those pages
+when the lock is off. Wrapping the print adapter, bringing the app back in front and cancelling the job on a re-lock
+were looked at and can't be made reliable: the system print preview runs in the print spooler above the app, so the
+app only notices a re-lock when it comes back itself; Android blocks an app from bringing itself to the front from
+the background; and pages already rendered in the preview (and a PDF saved from them) don't ask the app again. On
+iPhone a
 re-lock closes an open share sheet or print preview (answered "cancelled"); while the app is away the open sheet is
 covered too. A file a destination already took, or a job already sent, is not affected.
 
 | Call | Answer |
 |---|---|
-| `fileSupport()` | `{ save: true, print: <the device can print> }`, or rejects ("unavailable") |
-| `saveFile({ name, type, base64 })` | `{ outcome: "shared" }` or `{ outcome: "cancelled" }`; rejects with "busy", "unavailable" or "failed" |
+| `fileSupport()` | `{ save: true, print: <the device can print, and print isn't off on this page> }`, or rejects ("unavailable") |
+| `saveFile({ name, type, base64, page, since })` | `{ outcome: "shared" }` or `{ outcome: "cancelled" }`; rejects with "busy", "unavailable" or "failed" |
 | `print()` | `{ outcome: "opened" }` or `{ outcome: "cancelled" }`; rejects with "busy", "unavailable" or "failed" |
 
 The rejection's message is exactly one of those three words; the web helper (`lib/files/output.ts`) reads it.
@@ -49,10 +62,17 @@ One sheet at a time: a second save or print while one is open rejects with "busy
   again); the answer is "failed" if the sheet reported any error, otherwise "cancelled". The whole `KeepWiseFiles` folder is
   swept on start and whenever the app becomes active, never while a sheet is open. On iPad the sheet points at the
   middle of the page. Print uses the system print sheet with the page itself; no file.
-- **Android.** Only the system "save to" picker (`ACTION_CREATE_DOCUMENT`). No temporary file, no FileProvider: the
-  base64 is decoded only after a place is chosen, written straight there, then dropped. The chosen file must be empty: a file with anything in it, or one
-  whose size the provider won't report, is refused ("failed") and left unchanged. Only content:// documents the
-  picker granted write access to are written. A failed save may leave an empty or incomplete file. Keep your previous backup until you have checked the new one. If the app is killed while the picker is open, the save is lost and nothing is written later. Print uses the system print sheet with
+- **Android.** The first save asks for a folder with the system folder picker (`ACTION_OPEN_DOCUMENT_TREE`, starting
+  in Documents where the device has one); the grant is kept (`takePersistableUriPermission`) and later saves go
+  straight to that folder. Each file is a new document made with `DocumentsContract.createDocument` (the provider
+  adds " (1)" if the name is taken) and only then opened with "w", so an existing file is never written over. A
+  folder whose provider can't create documents (no `FLAG_DIR_SUPPORTS_CREATE`) is refused ("failed") and forgotten,
+  so the next save asks for a folder again; so is a folder whose grant has gone. No temporary file, no FileProvider:
+  the base64 is decoded only once the folder is known, written straight into the new file, then dropped. Only
+  content:// folders the app holds write access to (never its own providers) are used. Known behaviour: on Android
+  11 and later the system picker won't allow the top of Downloads or the top of the phone's storage; choose a folder
+  inside them (for example Documents, or a new folder in Downloads). The app has no control yet to choose a different
+  folder later (that needs new wording). A failed save may leave an empty or incomplete file. Keep your previous backup until you have checked the new one. If the app is killed while the picker is open, the save is lost and nothing is written later. Print uses the system print sheet with
   the page itself; no file.
 
 ## Manual device test (both apps)
@@ -60,20 +80,24 @@ One sheet at a time: a second save or print while one is open rejects with "busy
 Use a signed-in member on the KeepWise site, with the web side's save and print controls switched on.
 
 1. **Shared.** Save a backup (.json), the recovery code (.txt) and a privacy export. iPhone: pick Save to Files,
-   then Mail. Android: pick a Downloads folder, then Drive. Expect "shared"; the file opens with the right content.
+   then Mail. Android: the first save asks for a folder (pick Documents or a folder in Downloads); the next saves go
+   there without asking. Then repeat on a fresh install choosing a Drive folder. Expect "shared"; the file opens with the right content.
 2. **Cancelled.** Open the sheet or picker and close it without choosing. Expect "cancelled"; no "saved" message.
    iPhone: open an extension (for example Mail), cancel it, then pick Save to Files: expect "shared".
 3. **Failed.** Android: save to a provider that refuses writes (or with no space). Expect a rejection. iPhone: start a share to an extension and make it fail; expect "cancelled" or a rejection.
-3a. **Existing file (Android).** In the picker, choose an existing backup to replace. Expect a refusal ("failed")
-   and the old file unchanged. Also try Drive and any other provider you use: if a new file there is refused too, the
-   provider doesn't report sizes; write down which ones.
+3a. **Existing file (Android).** Save the same backup twice into the same folder. Expect two files (the second
+   named with " (1)" or similar) and the first unchanged. Try the top of Downloads in the folder picker: the system
+   doesn't allow it (Android 11+); pick a folder inside. Also try Drive and any other provider you use: if saving
+   there is refused ("failed"), the provider can't create files in that folder; write down which ones.
 4. **Busy.** Tap save twice quickly, or print while a save sheet is open. The second rejects with "busy".
 5. **Kill and relaunch.** Open the sheet or picker, then kill the app from the app switcher and open it again.
    iPhone: `tmp/KeepWiseFiles` is gone (check with the Xcode container download or the Files debug build).
-   Android: nothing written later (an empty file the picker made may remain; it is left alone on purpose).
+   Android: nothing written later.
 6. **Temporary folder (iPhone).** After each of 1 to 3, `tmp/KeepWiseFiles` holds nothing.
-7. **Print.** Print a household plan page. Expect the print sheet, the page's print layout, "opened" after
-   printing or saving as PDF, and "cancelled" after closing it. No file is left behind.
+7. **Print.** Print a household plan page (Android: with the household lock off; with it on, print isn't offered
+   there and `print()` is refused).
+   Expect the print sheet, the page's print layout, "opened" after printing or saving as PDF, and "cancelled" after
+   closing it. No file is left behind.
 8. **iPad.** The share and print sheets appear centred on the page in both orientations.
 9. **Not KeepWise.** On a bundled page (Home, check-in, emergency) and on any other site, `fileSupport()`,
    `saveFile()` and `print()` all reject, and the web side shows no save or print controls.
@@ -81,7 +105,22 @@ Use a signed-in member on the KeepWise site, with the web side's save and print 
    Lock the phone, or switch away, with a save sheet about to open: refused. Save from an unprotected page while the
    lock is set: works. Unlock, start a save from a protected page, leave the picker or sheet open for over five
    minutes away from the app, then return: Android writes nothing ("unavailable"); iPhone's sheet or print preview
-   is closed. The app switcher never shows an open sheet.
+   is closed. The app switcher never shows an open sheet. Android, lock on: print isn't offered on a protected page
+   (`fileSupport` says `print: false`) and `print()` is refused, even when unlocked. iPhone: open a print preview on a
+   protected page, stay away past the lock time, come back: the preview is gone and no PDF can be saved from it. Tap save, then change page before the sheet appears: refused.
 9b. **Android after Home.** Open the bundled Home, go on to the KeepWise site, and check that save and print are
    offered (`Capacitor.Plugins.StoreRules.fileSupport()` answers).
 10. **Offline.** With no connection, a save or print from an already-open page still works (nothing is fetched).
+
+## Known risks for the first version
+
+Accepted for the first version, with no code change (Astra J01-9, J01-10, J01-11):
+
+- **A stalled storage provider (Android, J01-9).** Writing to the chosen place has no deadline. If the provider never
+  answers, save and print stay "busy" until the app is restarted. The chosen file may be empty or incomplete.
+- **Print outcomes (Android, J01-10).** A print job the system reports as blocked is answered "opened", and one whose
+  state is still unresolved after the last check is answered "cancelled". "Opened" means the page reached the print
+  system, not that it was printed.
+- **A very late share answer (iPhone, J01-11).** If the share sheet's own result arrives long after the sheet has gone,
+  the save can be reported as "cancelled" although it went through. The file the family chose is kept by the
+  destination; only the app's message is wrong.

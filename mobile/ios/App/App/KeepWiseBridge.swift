@@ -535,8 +535,8 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
     private var lockLoad = 0
     // The page shown when the last load finished: tells Back from Forward when arriving on a spent lock screen.
     private weak var lastPage: WKBackForwardListItem?
-    /// J01-4: moves on each time the session re-locks. A save started before then is not presented.
-    private(set) var lockEpoch = 0
+    /// J01-12: wall-clock time of the last re-lock. A save tapped at or before it is not presented.
+    private(set) var relockedAt: Date?
     /// J01-4: covers an open share sheet or print preview (they sit above the hidden web view) while the app is away.
     private var sheetCover: UIView?
 
@@ -598,7 +598,7 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
         session.resume(.now)
         if wasUnlocked && !session.unlocked {
             // J01-4: re-locked. Close any open share sheet or print preview before the cover comes off.
-            lockEpoch += 1
+            relockedAt = Date()
             FileSheets.shared.closeForLock?()
         }
         sheetCover?.removeFromSuperview()
@@ -716,6 +716,7 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
                 guard success, view.url == page else { return call.resolve(["success": false]) }
                 if changing {
                     UserDefaults.standard.set(self.enabled, forKey: self.preference)
+                    if self.session.unlocked { self.relockedAt = Date() }
                     self.session.unlocked = false
                     view.allowsBackForwardNavigationGestures = !self.enabled
                 } else if page.fragment != "card" {

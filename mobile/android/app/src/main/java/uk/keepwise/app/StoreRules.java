@@ -126,15 +126,15 @@ final class StoreRules {
     }
 
     /**
-     * J08-1: the save writes only into a document that is new and empty. The picker can hand back an existing file;
-     * one with anything in it (or whose size the provider won't say) is never written over.
+     * J01-5 (replaces J08-1's empty-file check): the save writes only into a document it has just created with
+     * createDocument, in a folder whose provider says it can create documents. Unknown flags refuse.
      */
-    static boolean isFreshDocument(Long size) {
-        return size != null && size == 0L;
+    static boolean canCreateIn(Integer folderFlags) {
+        return folderFlags != null && (folderFlags & android.provider.DocumentsContract.Document.FLAG_DIR_SUPPORTS_CREATE) != 0;
     }
 
     /**
-     * J08-2: where the save may write. Only a content:// document URI the picker granted write access to, from a
+     * J08-2: where the save may write. Only a content:// folder (tree) URI the app holds write access to, from a
      * provider that isn't the app's own (a file:// URI or one of the app's providers would be written with the app's
      * own access). Unknown own authorities (null) refuse.
      */
@@ -144,28 +144,16 @@ final class StoreRules {
             ownAuthorities != null && !ownAuthorities.contains(authority);
     }
 
-    /** J01-1: installs a WebMessageListener with the bridge's own origin rules (and removes it). Throws if it can't. */
-    interface ListenerProbe {
-        void install() throws Exception;
-    }
-
     /**
-     * J01-1: save and print need a positive sign that Capacitor's main-frame-only WebMessageListener bridge is in
-     * place. When its registration fails, Capacitor quietly falls back to a JavascriptInterface that every frame can
-     * reach, and nothing in the bridge says so. So the same registration, with the same origin rules, is repeated
-     * here: if it can't be done, the bridge's couldn't either, and save and print are refused. Fails closed.
+     * J01-12: a save is still wanted where it was asked for: the web sent the page's URL and the time of the tap
+     * (Date.now()), that page is the one on screen, and the household lock hasn't re-locked at or after the tap.
+     * Anything missing refuses.
      */
-    static boolean listenerBridgeConfirmed(boolean featureSupported, boolean legacyBridge, ListenerProbe probe) {
-        if (!featureSupported || legacyBridge || probe == null) return false;
-        try {
-            probe.install();
-            return true;
-        } catch (Exception | LinkageError e) {
-            return false;
-        }
+    static boolean saveStillWanted(String page, Long since, String pageNow, long relockedAt) {
+        return page != null && since != null && page.equals(pageNow) && relockedAt < since;
     }
 
-    /** J08-5: how many times a print still open after returning to the app is checked before it is answered. */
+        /** J08-5: how many times a print still open after returning to the app is checked before it is answered. */
     static final int PRINT_CHECKS = 3;
 
     /** J08-5: answer a print now (its job has moved on, or this was the last check), or check again later. */

@@ -75,6 +75,15 @@ enum FileRules {
             port == (url.port ?? 0)
     }
 
+    /// J01-12: a save is still wanted where it was asked for: the web sent the page's URL and the time of the tap
+    /// (Date.now(), in milliseconds), that page is the one on screen, and the household lock hasn't re-locked at or
+    /// after the tap. Anything missing refuses.
+    static func saveStillWanted(page: String?, since: Double?, pageNow: URL?, relockedAt: Date?) -> Bool {
+        guard let page, let since, let pageNow, page == pageNow.absoluteString else { return false }
+        guard let relockedAt else { return true }
+        return relockedAt.timeIntervalSince1970 * 1000 < since
+    }
+
     /// The page is on the KeepWise site: the site half of householdUnlocked's check.
     static func isSite(_ page: URL?, site: String?) -> Bool {
         guard let page, let site, !site.isEmpty else { return false }
@@ -268,9 +277,13 @@ extension StoreRulesPlugin {
             let name = call.getString("name")
             let type = call.getString("type")
             let base64 = call.getString("base64")
-            // J01-4: the save belongs to this page and this unlocked session.
-            let page = webView.url
-            let epoch = self.lockEpoch
+            // J01-4, J01-12: the save belongs to the page that asked (it is the one on screen) and to the unlocked
+            // session it was tapped in.
+            let page = call.getString("page")
+            let since = call.getDouble("since")
+            guard FileRules.saveStillWanted(page: page, since: since, pageNow: webView.url, relockedAt: self.relockedAt) else {
+                return call.reject("unavailable")
+            }
             guard let base64, base64.utf8.count <= FileRules.maxBase64Chars else { return call.reject("failed") }
             guard presenter.presentedViewController == nil, FileSheets.shared.claim() else { return call.reject("busy") }
             let sheets = FileSheets.shared
@@ -290,7 +303,8 @@ extension StoreRulesPlugin {
                     // Still allowed now the work is done (the page may have changed or been covered meanwhile).
                     guard presenter.viewIfLoaded?.window != nil, presenter.presentedViewController == nil,
                           FileRules.isSite(webView.url, site: self.keepWiseSite), !self.filesBlocked,
-                          webView.url == page, self.lockEpoch == epoch else {
+                          FileRules.saveStillWanted(page: page, since: since, pageNow: webView.url,
+                                                    relockedAt: self.relockedAt) else {
                         sheets.release()
                         sheets.sweep()
                         return call.reject("unavailable")

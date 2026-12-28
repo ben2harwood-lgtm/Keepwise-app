@@ -230,4 +230,23 @@ final class FileRulesTests: XCTestCase {
         sheets.release()
         XCTAssertNil(sheets.closeForLock)
     }
+
+    func testSaveOnlyFromThePageOnScreenAndBeforeAnyReLock() {
+        let page = "https://keepwise.uk/account"
+        let now = URL(string: page)
+        XCTAssertTrue(FileRules.saveStillWanted(page: page, since: 2_000, pageNow: now, relockedAt: nil))
+        XCTAssertTrue(FileRules.saveStillWanted(page: page, since: 2_000, pageNow: now,
+                                                relockedAt: Date(timeIntervalSince1970: 1.999)))
+        // J01-12: re-locked at or after the tap.
+        XCTAssertFalse(FileRules.saveStillWanted(page: page, since: 2_000, pageNow: now,
+                                                 relockedAt: Date(timeIntervalSince1970: 2)))
+        XCTAssertFalse(FileRules.saveStillWanted(page: page, since: 2_000, pageNow: now,
+                                                 relockedAt: Date(timeIntervalSince1970: 3)))
+        // Another page on screen now, or anything missing.
+        XCTAssertFalse(FileRules.saveStillWanted(page: page, since: 2_000, pageNow: URL(string: "https://keepwise.uk/library"),
+                                                 relockedAt: nil))
+        XCTAssertFalse(FileRules.saveStillWanted(page: page, since: 2_000, pageNow: nil, relockedAt: nil))
+        XCTAssertFalse(FileRules.saveStillWanted(page: nil, since: 2_000, pageNow: now, relockedAt: nil))
+        XCTAssertFalse(FileRules.saveStillWanted(page: page, since: nil, pageNow: now, relockedAt: nil))
+    }
 }
