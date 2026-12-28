@@ -185,3 +185,14 @@ test("Android has the same audit, ready for an emulator, and CI compiles it", ()
   const ci = readFileSync(new URL("../../.github/workflows/mobile.yml", import.meta.url), "utf8");
   assert.match(ci, /\.\/gradlew --no-daemon testDebugUnitTest assembleDebug assembleRelease assembleDebugAndroidTest/);
 });
+
+test("Home's code word dots and calendar mark are drawn with CSS, hidden from VoiceOver, with no text", () => {
+  const home = read("www/index.html");
+  assert.match(home, /<span class="dots" aria-hidden="true"><\/span>/);
+  assert.match(home, /<i class="calendar" aria-hidden="true"><\/i>/);
+  assert.doesNotMatch(home, /•/);
+  assert.doesNotMatch(home, /M22 24h22v20H22z/);
+  assert.match(css, /#family-card \.dots \{[^}]*radial-gradient\(circle, currentColor/);
+  assert.match(css, /\.calendar \{[^}]*border: var\(--b\) solid currentColor;/);
+  assert.match(css, /\.ring:has\(strong:not\(:empty\)\) \.calendar \{ display: none; \}/);
+});
