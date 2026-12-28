@@ -10,6 +10,9 @@ import { claims } from "../../content/claims/register.json";
 import { PROGRAMMES_LINK } from "../../lib/member/menu";
 import { MemberMenu, focusTarget, samePage } from "../../components/member/MemberMenu";
 import { getMemberSchema } from "../../lib/member/content";
+import { COURSE_TITLE } from "../../lib/course/sessions";
+import { metadata as academyPage } from "../../app/library/academy/page";
+import { buildSearchIndex, menuPages } from "../../features/library-search/index-source";
 
 const access = vi.hoisted(() => vi.fn(async () => true));
 vi.mock("../../lib/guard", () => ({ canAccessLibrary: access }));
@@ -28,7 +31,7 @@ const manifests = readdirSync("features").filter(slug => existsSync(`features/${
 
 describe("member side menu", () => {
   it("hides a heading with nothing under it for this family", () => {
-    const learnOff = memberMenu({ ...everything, featureOpen: () => false, served: href => !href.startsWith("/library/courses") && !href.startsWith("/library/programmes") && !href.startsWith("/library/practice") && !href.startsWith("/library/platforms") });
+    const learnOff = memberMenu({ ...everything, featureOpen: () => false, served: href => !href.startsWith("/library/courses") && !href.startsWith("/library/programmes") && !href.startsWith("/library/practice") && !href.startsWith("/library/platforms") && href !== "/course" && href !== "/library/academy" });
     expect(learnOff.sections.map(s => s.id)).toEqual(["family", "check", "reviews"]);
     // Before the household is read, family-specific items wait; a section left empty by that is hidden too.
     const onlyNeeds = { top: [], today: null, sections: [{ id: "reviews" as const, title: "Reviews", items: [MENU_SECTIONS[3].items[0]] }] };
@@ -201,8 +204,8 @@ describe("every menu target exists", () => {
 
   it("puts AI apps compared and the monitoring guide in Learn, under the plan's names, only while each is open", () => {
     const learn = (open: (slug: string) => boolean) => memberMenu({ ...everything, featureOpen: open }).sections.find(s => s.id === "learn")!.items.map(i => i.label);
-    expect(learn(() => true)).toEqual(["Parent courses", "Practise a conversation", "App, device and console guides", "AI apps compared", "Honest guide to monitoring apps"]);
-    expect(learn(() => false)).toEqual(["Parent courses", "Practise a conversation", "App, device and console guides"]);
+    expect(learn(() => true)).toEqual(["Parent courses", "AI, Fakes & What to Trust", "Academy", "Practise a conversation", "App, device and console guides", "AI apps compared", "Honest guide to monitoring apps"]);
+    expect(learn(() => false)).toEqual(["Parent courses", "AI, Fakes & What to Trust", "Academy", "Practise a conversation", "App, device and console guides"]);
     expect(learn(slug => slug === "monitoring-apps")).not.toContain("AI apps compared");
     // Not served (the page isn't on this build's list): hidden even when the capability says open.
     const unserved = memberMenu({ ...everything, served: href => !href.startsWith("/library/x/") });
@@ -212,6 +215,41 @@ describe("every menu target exists", () => {
     // The plan's names: Family updates, not "What's changed".
     expect(ALL_MENU_ITEMS.map(i => i.label)).toContain("Family updates");
     expect(ALL_MENU_ITEMS.map(i => i.label)).not.toContain("What’s changed");
+  });
+});
+
+describe("the family course and the academy in Learn", () => {
+  const learn = (served: (href: string) => boolean) => memberMenu({ ...everything, served }).sections.find(s => s.id === "learn")!.items;
+
+  it("shows each while its page is served, under the page's own title", () => {
+    const items = learn(() => true);
+    expect(items.find(i => i.href === "/course")!.label).toBe(COURSE_TITLE);
+    expect(items.find(i => i.href === "/library/academy")!.label).toBe(academyPage.title);
+  });
+
+  it("hides each, on its own, while its page isn't served", () => {
+    for (const shut of ["/course", "/library/academy"]) {
+      const hrefs = learn(href => href !== shut).map(i => i.href);
+      expect(hrefs).not.toContain(shut);
+      expect(hrefs).toContain(shut === "/course" ? "/library/academy" : "/course");
+    }
+  });
+
+  it("follows the release's own served rule: both closed in r1 as built, both open with everything launched", () => {
+    vi.stubEnv("KEEPWISE_RELEASE", "r1");
+    vi.stubEnv("LAUNCH_ALL", "");
+    expect(learn(href => !!servedPath(href)).map(i => i.id)).not.toEqual(expect.arrayContaining(["familycourse"]));
+    expect(learn(href => !!servedPath(href)).map(i => i.id)).not.toContain("academy");
+    vi.stubEnv("LAUNCH_ALL", "1");
+    expect(learn(href => !!servedPath(href)).map(i => i.id)).toEqual(expect.arrayContaining(["familycourse", "academy"]));
+  });
+
+  it("is found by the member search under the same titles, only while the page is open", () => {
+    const pages = menuPages(() => true).filter(p => p.href === "/course" || p.href === "/library/academy");
+    expect(pages.map(p => p.title)).toEqual([COURSE_TITLE, academyPage.title]);
+    const index = (open: boolean) => buildSearchIndex({ manifest: [], guides: [], courses: [], tools: [], pages }, () => open);
+    expect(index(true).map(e => e.href)).toEqual(["/course", "/library/academy"]);
+    expect(index(false)).toEqual([]);
   });
 });
 

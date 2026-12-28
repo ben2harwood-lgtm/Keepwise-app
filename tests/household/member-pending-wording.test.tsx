@@ -259,7 +259,8 @@ async function olderElements(): Promise<{ older: Older; elements: string[] }[]> 
 const withoutApproved = (markup: string, older: { elements: string[] }[]) => {
   const rest = older.flatMap(({ elements }) => elements).reduce((page, element) => page.split(element).join(" "), markup);
   // The picture's approved heading (CLM-5301 with its fixed part) contains the pending step title (CLM-3897): take it out first.
-  return normalise(rest).split("Agree tonight's phone time.").join("");
+  // "Khan Academy", another maker's name in the app guides, is not the menu's "Academy" (CLM-422-951).
+  return normalise(rest).split("Agree tonight's phone time.").join("").split("Khan Academy").join("");
 };
 const shown = (markup: string, older: { elements: string[] }[]) => {
   const page = withoutApproved(markup, older);
