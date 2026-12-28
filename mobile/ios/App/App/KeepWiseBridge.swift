@@ -174,8 +174,8 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
 
     /// Q02 J01-1: the account changed, so a picture waiting for the checker (here or in the page) is dropped.
     func dropWaitingShare() {
-        guard let view = webView else { return }
-        cancelWaitingHandOver(view)
+        guard let webView else { return }
+        cancelWaitingHandOver(webView)
     }
 
     /// A new share replaces any picture still waiting, in the app or already in the page.

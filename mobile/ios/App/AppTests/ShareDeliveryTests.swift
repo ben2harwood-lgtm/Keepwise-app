@@ -276,4 +276,19 @@ final class HouseholdLockTests: XCTestCase {
         XCTAssertEqual(SignInWatch.subject(token("adult-a", 1)), "adult-a")
         XCTAssertNil(SignInWatch.subject("not-a-token"))
     }
+
+    func testNoSessionToSessionAndSessionToNoSessionAreBothChanges() {
+        var watch = SignInWatch()
+        _ = watch.changed(session: nil, renew: nil)
+        XCTAssertTrue(watch.changed(session: token("adult-a", 1), renew: nil), "sign-in: no session to session")
+        XCTAssertTrue(watch.changed(session: nil, renew: nil), "sign-out or expiry: session to no session")
+        XCTAssertTrue(watch.changed(session: token("adult-a", 2), renew: "renew-1"), "signed in again")
+        XCTAssertTrue(watch.changed(session: nil, renew: nil), "a kept sign-in signed out (both cookies cleared)")
+        var fromSignedIn = SignInWatch()
+        _ = fromSignedIn.changed(session: token("adult-a", 1), renew: nil)
+        XCTAssertTrue(fromSignedIn.changed(session: nil, renew: nil))
+        var cleared = SignInWatch()
+        _ = cleared.changed(session: token("adult-a", 1), renew: "renew-1")
+        XCTAssertTrue(cleared.changed(session: "", renew: ""), "empty values count as no session")
+    }
 }

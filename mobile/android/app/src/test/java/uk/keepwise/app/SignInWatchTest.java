@@ -64,4 +64,23 @@ public class SignInWatchTest {
         assertNull(SignInWatch.cookieValue("a=1; kw_adult_session_x=2", "kw_adult_session"));
         assertEquals("2", SignInWatch.cookieValue("a=1; kw_adult_session=2", "kw_adult_session"));
     }
+
+    @Test
+    public void noSessionToSessionAndSessionToNoSessionAreBothChanges() {
+        SignInWatch watch = new SignInWatch();
+        watch.changed(cookies(null, null));
+        assertTrue("sign-in: no session to session", watch.changed(cookies(token("adult-a", 1), null)));
+        assertTrue("sign-out or expiry: session to no session", watch.changed(cookies(null, null)));
+        assertTrue("signed in again", watch.changed(cookies(token("adult-a", 2), "renew-1")));
+        // Sign-out clears the renewal cookie too, so a kept sign-in that ends is a change as well.
+        assertTrue("a kept sign-in signed out", watch.changed(cookies(null, null)));
+        // Starting signed in: a sign-out or expiry from the first look is a change.
+        SignInWatch fromSignedIn = new SignInWatch();
+        fromSignedIn.changed(cookies(token("adult-a", 1), null));
+        assertTrue(fromSignedIn.changed(cookies(null, null)));
+        // Empty values (a cookie being cleared) count as no session.
+        SignInWatch cleared = new SignInWatch();
+        cleared.changed(cookies(token("adult-a", 1), "renew-1"));
+        assertTrue(cleared.changed(cookies("", "")));
+    }
 }
