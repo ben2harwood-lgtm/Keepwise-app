@@ -35,10 +35,19 @@ describe("store listing drafts (version 3)", () => {
     expect(text).toMatch(/https:\/\/keepwise\.uk\/privacy/);
   });
 
-  it("offer no buying on Google Play (consumption-only)", () => {
-    const text = fields(play).join("\n");
-    expect(text).toContain("Memberships can't be bought in this app.");
-    expect(text.replace("Memberships can't be bought in this app.", "")).not.toMatch(/\bbuy|bought|subscri|purchase|upgrade/i);
+  it("offer no buying on Google Play (consumption-only), in the description as it will be pasted", () => {
+    // The Play description is the App Store body with its MEMBERSHIP section removed and the two listed replacements.
+    const replacements = [...play.matchAll(/^ {2}\d\. .*?: "(.*)"$/gm)].map((m) => m[1]);
+    expect(replacements).toHaveLength(2);
+    const [lock, membership] = replacements;
+    const body = quoted(apple).join("\n");
+    const appleLock = body.match(/On iPhone and iPad you can keep[^\n]*/)![0];
+    const withoutMembership = body.replace(/MEMBERSHIP\n[^\n]*\n/, "");
+    expect(withoutMembership).not.toBe(body);
+    const playDescription = withoutMembership.replace(appleLock, lock).replace(/(PRIVATE BY DESIGN)/, `MEMBERSHIP\n${membership}\n\n$1`);
+    expect(playDescription).toContain("Memberships can't be bought in this app.");
+    const rest = [playDescription.replace("Memberships can't be bought in this app.", ""), field("Short description")].join("\n");
+    expect(rest).not.toMatch(/\bbuy|bought|subscri|purchase|upgrade|apple|iphone|ipad|face id|touch id|£|\$|€|\bprice|pricing|checkout|free trial/i);
   });
 
   it("fit the store field limits, with every keyword longer than two characters and no What's New for 1.0", () => {
