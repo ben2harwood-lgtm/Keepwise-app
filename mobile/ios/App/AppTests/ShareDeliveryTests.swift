@@ -1,4 +1,5 @@
 import XCTest
+import WebKit
 @testable import App
 
 /// S3/B3: a shared picture stays in the app until the checker on our site, opened for it, says it is ready; it is
@@ -56,18 +57,18 @@ final class ShareDeliveryTests: XCTestCase {
                       "http://keepwise.uk/library/check#share-image", "https://keepwise.uk:8443/library/check#share-image",
                       "https://keepwise.uk/library/check/x#share-image", "https://user@keepwise.uk/library/check#share-image"] {
             var d = waiting()
-            XCTAssertEqual(d.pageFinished(url: URL(string: other), site: site, newestRequest: "r1", now: at(1)), .dropped, other)
+            XCTAssertEqual(d.pageFinished(url: URL(string: other), site: site, newestRequest: "r1", now: at(1)), .lost, other)
             XCTAssertFalse(d.isWaiting)
         }
         var d = waiting()
-        XCTAssertEqual(d.pageFinished(url: nil, site: site, newestRequest: "r1", now: at(1)), .dropped)
+        XCTAssertEqual(d.pageFinished(url: nil, site: site, newestRequest: "r1", now: at(1)), .lost)
     }
 
     func testLeavingTheCheckerDropsIt() {
         var moved = onPage()
-        XCTAssertEqual(moved.tick(pageReady: true, url: URL(string: "https://keepwise.uk/guides"), site: site, newestRequest: "r1", now: at(2)), .dropped)
+        XCTAssertEqual(moved.tick(pageReady: true, url: URL(string: "https://keepwise.uk/guides"), site: site, newestRequest: "r1", now: at(2)), .lost)
         var reloaded = onPage()
-        XCTAssertEqual(reloaded.pageFinished(url: checker, site: site, newestRequest: "r1", now: at(2)), .dropped)
+        XCTAssertEqual(reloaded.pageFinished(url: checker, site: site, newestRequest: "r1", now: at(2)), .lost)
     }
 
     func testLateIsReportedNotDelivered() {
@@ -174,22 +175,43 @@ final class CheckerPageTests: XCTestCase {
         XCTAssertNil(CheckerPage.handOverScript(Data([1]), site: "javascript:alert(1)", deadline: deadline))
     }
 
-    func testCheckURLMatchesEncodeURIComponentAndMarksCuts() {
-        XCTAssertEqual(ShareLink.checkURL(site: "https://keepwise.uk", text: " Pay £5 now! ")?.absoluteString,
-                       "https://keepwise.uk/library/check#share=Pay%20%C2%A35%20now!")
-        let long = String(repeating: "a", count: 4001)
-        let url = ShareLink.checkURL(site: "https://keepwise.uk", text: long)?.absoluteString ?? ""
-        XCTAssertTrue(url.hasSuffix("&cut=1"))
-        XCTAssertEqual(url.count, "https://keepwise.uk/library/check#share=".count + 4000 + "&cut=1".count)
-        XCTAssertNil(ShareLink.checkURL(site: "https://keepwise.uk", text: "  \n "))
+    /// The text is a JSON string literal in the script: quotes, line breaks, script tags and placeholder names stay
+    /// text. Cut to 4,000 and marked cut.
+    func testTextHandOverScriptKeepsTheTextInert() throws {
+        let deadline = Date(timeIntervalSince1970: 1_800_000_030)
+        let text = "He said \"pay\"\n</script><script>alert(1)</script> __KW_ID__ \\"
+        let script = try XCTUnwrap(CheckerPage.textHandOverScript(text, cut: false, site: "https://keepwise.uk", deadline: deadline))
+        let encoded = try XCTUnwrap(String(data: JSONSerialization.data(withJSONObject: [text], options: [.withoutEscapingSlashes]), encoding: .utf8))
+        XCTAssertTrue(script.contains("{ text: " + encoded.dropFirst().dropLast() + ", cut: false, id: \""))
+        XCTAssertTrue(script.contains("\"https://keepwise.uk\", 1800000030000,"))
+        XCTAssertTrue(script.contains("kw:share-text"))
+        XCTAssertFalse(script.contains("#share="))
+        let long = try XCTUnwrap(CheckerPage.textHandOverScript(String(repeating: "a", count: 4001), cut: false,
+                                                                site: "https://keepwise.uk", deadline: deadline))
+        XCTAssertTrue(long.contains("cut: true"))
+        XCTAssertFalse(long.contains(String(repeating: "a", count: 4001)))
+        XCTAssertNil(CheckerPage.textHandOverScript("  \n ", cut: false, site: "https://keepwise.uk", deadline: deadline))
+        XCTAssertNil(CheckerPage.textHandOverScript("x", cut: false, site: "javascript:alert(1)", deadline: deadline))
+    }
+
+    /// Q02 J01-8: until its words are approved, the question is never asked, so no waiting share is ever shown.
+    func testTheQuestionStaysOffUntilApproved() {
+        XCTAssertFalse(ShareConfirm.approved)
     }
 
     func testDeletionInApp() {
         XCTAssertFalse(StoreRules.isBlocked(URL(string: "https://keepwise.uk/account/delete")))
         XCTAssertFalse(StoreRules.isBlocked(URL(string: "https://keepwise.uk/auth/delete-account")))
         XCTAssertFalse(StoreRules.isBlocked(URL(string: "https://keepwise.uk/auth/%64elete-account/")))
-        XCTAssertTrue(StoreRules.isBlocked(URL(string: "https://keepwise.uk/account/delete/extra")))
-        XCTAssertTrue(StoreRules.isBlocked(URL(string: "https://keepwise.uk/auth/delete-account/extra")))
+        // J01-2: every step of the deletion journey opens (confirmation, cancel, done, the POST's children).
+        for path in ["/account/delete/confirm", "/account/delete/cancel", "/account/delete/done", "/Account/Delete/Done/",
+                     "/auth/delete-account/confirm", "/auth/delete-account/cancel", "/auth/%64elete-account/done"] {
+            XCTAssertFalse(StoreRules.isBlocked(URL(string: "https://keepwise.uk" + path)), path)
+        }
+        // A deletion address never becomes a way round the buying block.
+        for path in ["/account/delete/../../pricing", "/auth/delete-account/../../checkout/system", "/account/delete/%2e%2e/%2e%2e/gift"] {
+            XCTAssertTrue(StoreRules.isBlocked(URL(string: "https://keepwise.uk" + path)), path)
+        }
         XCTAssertTrue(StoreRules.isBlocked(URL(string: "https://keepwise.uk/gift")))
         XCTAssertTrue(StoreRules.isBlocked(URL(string: "https://keepwise.uk/api/billing/checkout")))
         XCTAssertFalse(StoreRules.isBlocked(URL(string: "https://keepwise.uk/account")))
@@ -201,6 +223,33 @@ final class CheckerPageTests: XCTestCase {
         XCTAssertTrue(StoreRules.isBlocked(URL(string: "https://keepwise.uk/library/../Pricing/")))
         XCTAssertTrue(StoreRules.isBlocked(URL(string: "https://checkout.stripe.com/x")))
         XCTAssertFalse(StoreRules.isBlocked(URL(string: "https://keepwise.uk/library/check")))
+    }
+
+    /// N6: only a real failure to reach the KeepWise site shows the note; cancelled loads and other sites don't.
+    func testSiteUnreachable() {
+        let site = URL(string: "https://keepwise.uk/library")
+        let offline = NSError(domain: NSURLErrorDomain, code: NSURLErrorNotConnectedToInternet)
+        XCTAssertTrue(SiteUnreachable.showsNote(error: offline, url: site))
+        XCTAssertTrue(SiteUnreachable.showsNote(error: NSError(domain: NSURLErrorDomain, code: NSURLErrorTimedOut),
+                                                url: URL(string: "https://www.keepwise.uk./guides")))
+        XCTAssertFalse(SiteUnreachable.showsNote(error: NSError(domain: NSURLErrorDomain, code: NSURLErrorCancelled), url: site))
+        XCTAssertFalse(SiteUnreachable.showsNote(error: NSError(domain: "WebKitErrorDomain", code: 102), url: site))
+        XCTAssertFalse(SiteUnreachable.showsNote(error: offline, url: URL(string: "https://example.com/")))
+        XCTAssertFalse(SiteUnreachable.showsNote(error: offline, url: URL(string: "capacitor://localhost/index.html")))
+        XCTAssertFalse(SiteUnreachable.showsNote(error: offline, url: nil))
+        let failing = NSError(domain: NSURLErrorDomain, code: NSURLErrorCannotFindHost,
+                              userInfo: [NSURLErrorFailingURLErrorKey: site!])
+        XCTAssertEqual(SiteUnreachable.failingURL(failing), site)
+        XCTAssertEqual(SiteUnreachable.firstPaintTimeout, 8)
+    }
+
+    /// J01-7: the addresses history.pushState can show without a load, as the address observer sees them.
+    func testPushStateToPricingIsBlocked() {
+        for address in ["https://keepwise.uk/pricing", "https://keepwise.uk/pricing?plan=family#top",
+                        "https://www.keepwise.uk/PRICING/", "https://keepwise.uk/library/../pricing"] {
+            XCTAssertTrue(StoreRules.isBlocked(URL(string: address)), address)
+        }
+        XCTAssertFalse(StoreRules.isBlocked(URL(string: "https://keepwise.uk/library?from=pricing")))
     }
 }
 
@@ -230,5 +279,616 @@ final class HouseholdLockTests: XCTestCase {
         lock.leave(now)
         lock.resume(now.advanced(by: .seconds(300)))
         XCTAssertFalse(lock.unlocked)
+    }
+
+    func testFiveMinutesInFrontWithNoTouchReLocks() {
+        var lock = HouseholdLock()
+        let now = ContinuousClock.now
+        XCTAssertFalse(lock.idle(now.advanced(by: .seconds(1000))), "locked: nothing to re-lock")
+        lock.unlock()
+        lock.touched(now)
+        XCTAssertFalse(lock.idle(now.advanced(by: .seconds(299))))
+        lock.touched(now.advanced(by: .seconds(200)))
+        XCTAssertFalse(lock.idle(now.advanced(by: .seconds(499))), "a touch starts the five minutes again")
+        XCTAssertTrue(lock.idle(now.advanced(by: .seconds(500))))
+        XCTAssertFalse(lock.unlocked)
+        // Time away is not idle time in front: it starts again on return.
+        var away = HouseholdLock()
+        away.unlock()
+        away.touched(now)
+        away.leave(now.advanced(by: .seconds(200)))
+        away.resume(now.advanced(by: .seconds(400)))
+        XCTAssertTrue(away.unlocked)
+        XCTAssertFalse(away.idle(now.advanced(by: .seconds(699))))
+        XCTAssertTrue(away.idle(now.advanced(by: .seconds(700))))
+    }
+
+    /// Q02: hardware keyboard typing counts for the idle re-lock through KeyActivity, which lives in its own content
+    /// world. The page cannot reach its handler, and keydown events the page makes up (isTrusted false) never count,
+    /// so a page cannot keep the household unlocked. Typed keys (trusted) were checked on the simulator.
+    @MainActor
+    func testThePageCannotFakeKeyboardActivity() async throws {
+        var lock = HouseholdLock()
+        let start = ContinuousClock.now
+        lock.unlock()
+        lock.touched(start)
+        var keys = 0
+        let webView = WKWebView(frame: CGRect(x: 0, y: 0, width: 320, height: 480))
+        KeyActivity.install(on: webView.configuration.userContentController) {
+            keys += 1
+            lock.touched(start.advanced(by: .seconds(200)))
+        }
+        let loaded = expectation(description: "page loaded")
+        let waiter = LoadWaiter { loaded.fulfill() }
+        webView.navigationDelegate = waiter
+        webView.loadHTMLString("<!doctype html><input id=f>", baseURL: URL(string: "https://keepwise.uk/"))
+        await fulfillment(of: [loaded], timeout: 10)
+
+        // From the page world: the handler isn't there, posting to it does nothing, made-up key events are ignored.
+        let seen = try await webView.evaluateJavaScript(
+            "typeof (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.kwKeyActivity)")
+        XCTAssertEqual(seen as? String, "undefined")
+        _ = try await webView.evaluateJavaScript("""
+            try { window.webkit.messageHandlers.kwKeyActivity.postMessage(1); } catch (e) {}
+            document.getElementById('f').dispatchEvent(new KeyboardEvent('keydown', {key: 'a', bubbles: true}));
+            document.dispatchEvent(new KeyboardEvent('keydown', {key: 'b'}));
+            1
+            """)
+        // Made up in KeyActivity's own world too: still not trusted, still ignored.
+        _ = try await webView.evaluateJavaScript("document.dispatchEvent(new KeyboardEvent('keydown', {key: 'c'})); 1",
+                                                 in: nil, contentWorld: KeyActivity.world)
+        try await Task.sleep(nanoseconds: 700_000_000)
+        XCTAssertEqual(keys, 0, "nothing the page does counts as activity")
+        XCTAssertTrue(lock.idle(start.advanced(by: .seconds(300))), "the idle re-lock still happens on time")
+
+        // The handler is wired, but only in KeyActivity's world.
+        var relock = HouseholdLock()
+        relock.unlock()
+        relock.touched(start)
+        lock = relock
+        _ = try await webView.evaluateJavaScript("window.webkit.messageHandlers.kwKeyActivity.postMessage(1); 1",
+                                                 in: nil, contentWorld: KeyActivity.world)
+        for _ in 0..<50 where keys == 0 { try await Task.sleep(nanoseconds: 100_000_000) }
+        XCTAssertEqual(keys, 1)
+        XCTAssertFalse(lock.idle(start.advanced(by: .seconds(300))), "a counted key restarts the five minutes")
+        withExtendedLifetime(waiter) {}
+    }
+
+    private final class LoadWaiter: NSObject, WKNavigationDelegate {
+        let done: () -> Void
+        init(done: @escaping () -> Void) { self.done = done }
+        func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) { done() }
+    }
+
+    private func token(_ sub: String, _ iat: Int) -> String {
+        func url(_ text: String) -> String {
+            Data(text.utf8).base64EncodedString().replacingOccurrences(of: "+", with: "-")
+                .replacingOccurrences(of: "/", with: "_").replacingOccurrences(of: "=", with: "")
+        }
+        return url("{}") + "." + url("{\"sub\":\"\(sub)\",\"iat\":\(iat)}") + ".sig\(iat)"
+    }
+
+    func testAccountChangesAreNoticedAndRenewalsAreNot() {
+        var watch = SignInWatch()
+        XCTAssertFalse(watch.changed(session: nil, renew: nil), "the first look is the starting point")
+        XCTAssertTrue(watch.changed(session: token("adult-a", 1), renew: nil), "signed in")
+        XCTAssertFalse(watch.changed(session: token("adult-a", 3601), renew: "renew-2"), "an hourly renewal")
+        XCTAssertFalse(watch.changed(session: nil, renew: "renew-2"), "only the renewal cookie: nothing can be told")
+        XCTAssertTrue(watch.changed(session: token("adult-b", 2), renew: nil), "another adult")
+        XCTAssertTrue(watch.changed(session: nil, renew: nil), "signed out")
+        let hash = SignInWatch.account(session: token("adult-a", 1), renew: nil)
+        XCTAssertEqual(hash?.count, 64)
+        XCTAssertFalse(hash?.contains("adult-a") ?? true)
+        XCTAssertEqual(SignInWatch.subject(token("adult-a", 1)), "adult-a")
+        XCTAssertNil(SignInWatch.subject("not-a-token"))
+    }
+
+    func testNoSessionToSessionAndSessionToNoSessionAreBothChanges() {
+        var watch = SignInWatch()
+        _ = watch.changed(session: nil, renew: nil)
+        XCTAssertTrue(watch.changed(session: token("adult-a", 1), renew: nil), "sign-in: no session to session")
+        XCTAssertTrue(watch.changed(session: nil, renew: nil), "sign-out or expiry: session to no session")
+        XCTAssertTrue(watch.changed(session: token("adult-a", 2), renew: "renew-1"), "signed in again")
+        XCTAssertTrue(watch.changed(session: nil, renew: nil), "a kept sign-in signed out (both cookies cleared)")
+        var fromSignedIn = SignInWatch()
+        _ = fromSignedIn.changed(session: token("adult-a", 1), renew: nil)
+        XCTAssertTrue(fromSignedIn.changed(session: nil, renew: nil))
+        var cleared = SignInWatch()
+        _ = cleared.changed(session: token("adult-a", 1), renew: "renew-1")
+        XCTAssertTrue(cleared.changed(session: "", renew: ""), "empty values count as no session")
+    }
+
+    /// The app's mark between runs, as SignInWatch sees it.
+    private final class Marks: SignInMemory {
+        var values: [String: String] = [:]
+        func get(_ key: String) -> String? { values[key] }
+        func set(_ value: String, for key: String) { values[key] = value }
+        func remove(_ key: String) { values.removeValue(forKey: key) }
+    }
+
+    /// One run of the app: a fresh watch over the same mark, its first look, and the commit after a change.
+    private func start(_ marks: Marks, _ session: String?, _ renew: String? = nil) -> Bool {
+        var watch = SignInWatch(memory: marks)
+        let changed = watch.changed(session: session, renew: renew)
+        if changed { watch.commit() }
+        return changed
+    }
+
+    func testTheFirstStartEverRecordsTheAccountAndClearsNothing() throws {
+        let marks = Marks()
+        XCTAssertFalse(start(marks, token("adult-a", 1)))
+        let mark = try XCTUnwrap(marks.values[SignInWatch.markKey])
+        let salt = try XCTUnwrap(marks.values[SignInWatch.saltKey])
+        XCTAssertEqual(mark.count, 64)
+        XCTAssertEqual(salt.count, 32)
+        XCTAssertEqual(mark, SignInWatch.mark(salt: salt, sub: "adult-a"))
+        XCTAssertNotEqual(mark, SignInWatch.account(session: token("adult-a", 1), renew: nil), "salted, unlike the in-memory hash")
+        for value in marks.values.values { XCTAssertFalse(value.contains("adult-a") || value.contains("sig1")) }
+        XCTAssertFalse(start(marks, token("adult-a", 3601), "r"), "the same adult next time, after a renewal")
+        let signedOut = Marks()
+        XCTAssertFalse(start(signedOut, nil))
+        XCTAssertNil(signedOut.values[SignInWatch.markKey])
+    }
+
+    func testAnAccountChangeWhileClosedIsNoticedAtStart() {
+        let marks = Marks()
+        _ = start(marks, token("adult-a", 1))
+        XCTAssertTrue(start(marks, token("adult-b", 2)), "another adult")
+        XCTAssertFalse(start(marks, token("adult-b", 9)))
+        // Signed out while closed: a change, and the mark goes only after the clearing.
+        var watch = SignInWatch(memory: marks)
+        XCTAssertTrue(watch.changed(session: nil, renew: nil))
+        XCTAssertNotNil(marks.values[SignInWatch.markKey])
+        watch.commit()
+        XCTAssertNil(marks.values[SignInWatch.markKey])
+        XCTAssertFalse(start(marks, nil), "signed out again: nothing to clear")
+        XCTAssertTrue(start(marks, token("adult-a", 5)), "signed in with no mark left: the last account is unknown")
+        let before = marks.values[SignInWatch.markKey]
+        XCTAssertFalse(start(marks, nil, "renew-1"), "only the renewal cookie: nothing can be told")
+        XCTAssertEqual(marks.values[SignInWatch.markKey], before)
+        // Changes while running keep the mark up to date.
+        var running = SignInWatch(memory: marks)
+        _ = running.changed(session: token("adult-a", 6), renew: nil)
+        XCTAssertTrue(running.changed(session: token("adult-c", 7), renew: nil))
+        running.commit()
+        XCTAssertEqual(marks.values[SignInWatch.markKey], SignInWatch.mark(salt: marks.values[SignInWatch.saltKey]!, sub: "adult-c"))
+    }
+
+    func testTheMarkFileIsKeptOutOfBackups() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let url = folder.appendingPathComponent("sign-in-mark.json")
+        let file = SignInMarkFile(url: url)
+        file.set("abc", for: SignInWatch.markKey)
+        XCTAssertEqual(SignInMarkFile(url: url).get(SignInWatch.markKey), "abc", "kept between runs")
+        XCTAssertEqual(try url.resourceValues(forKeys: [.isExcludedFromBackupKey]).isExcludedFromBackup, true)
+        file.remove(SignInWatch.markKey)
+        XCTAssertNil(SignInMarkFile(url: url).get(SignInWatch.markKey))
+    }
+
+    /// Review of 1ff5cc40f: at a cold start WebKit may answer with no cookies before it has loaded its saved ones. That
+    /// empty read is not a sign-out: the lock-off choice and the mark stay. A delayed store, then the cookies arrive.
+    func testAColdStartsEmptyCookieReadIsNotASignOut() {
+        let marks = Marks()
+        _ = start(marks, token("adult-a", 1))
+        let stored = marks.values[SignInWatch.markKey]
+        var watch = SignInWatch(memory: marks, waitsForSite: true)
+        XCTAssertFalse(watch.changed(session: nil, renew: nil), "nothing loaded yet: not a sign-out")
+        XCTAssertEqual(marks.values[SignInWatch.markKey], stored)
+        XCTAssertFalse(watch.changed(session: token("adult-a", 2), renew: nil), "the saved cookies arrive: the same adult")
+        XCTAssertTrue(watch.changed(session: nil, renew: nil), "a real sign-out later is still a change")
+        // Another adult's saved cookies arriving late is still a change against the stored mark.
+        let again = Marks()
+        _ = start(again, token("adult-a", 3))
+        var late = SignInWatch(memory: again, waitsForSite: true)
+        XCTAssertFalse(late.changed(session: nil, renew: nil))
+        XCTAssertTrue(late.changed(session: token("adult-b", 4), renew: nil))
+    }
+
+    /// Signed out while the app was closed: acted on once the site has answered (every site page's response reads
+    /// the cookies again before it is shown, SignInResponseWatch).
+    func testASignOutWhileClosedIsActedOnOnceTheSiteHasAnswered() {
+        let marks = Marks()
+        _ = start(marks, token("adult-a", 1))
+        var watch = SignInWatch(memory: marks, waitsForSite: true)
+        XCTAssertFalse(watch.changed(session: nil, renew: nil))
+        watch.siteResponded()
+        XCTAssertTrue(watch.changed(session: nil, renew: nil), "the site has answered: signed out is real")
+        watch.commit()
+        XCTAssertNil(marks.values[SignInWatch.markKey])
+    }
+
+    /// Review of 1ff5cc40f: a mark file that is there but can't be decoded (damaged), with the phone unlocked, is a
+    /// change of account, never a first start that records the account and clears nothing.
+    func testADamagedMarkFileIsAChangeNotAFirstStart() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let url = folder.appendingPathComponent("sign-in-mark.json")
+        try Data("{not json".utf8).write(to: url)
+        var watch = SignInWatch(memory: SignInMarkFile(url: url))
+        XCTAssertTrue(watch.changed(session: token("adult-a", 1), renew: nil))
+        watch.commit()
+        // Started again, now holding this account.
+        let file = SignInMarkFile(url: url)
+        XCTAssertTrue(file.readable)
+        let salt = try XCTUnwrap(file.get(SignInWatch.saltKey))
+        XCTAssertEqual(file.get(SignInWatch.markKey), SignInWatch.mark(salt: salt, sub: "adult-a"))
+        // No file at all is still the first start ever.
+        var first = SignInWatch(memory: SignInMarkFile(url: folder.appendingPathComponent("none.json")))
+        XCTAssertFalse(first.changed(session: token("adult-a", 1), renew: nil))
+    }
+
+    /// Review of 1ff5cc40f: before the phone's first unlock the mark file can't be read. Nothing is looked at or
+    /// written; the next look tries again, and compares once it can read the file.
+    func testAMarkFileUnreadableBeforeTheFirstUnlockIsLeftAndReadAgainLater() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let url = folder.appendingPathComponent("sign-in-mark.json")
+        var earlier = SignInWatch(memory: SignInMarkFile(url: url))
+        XCTAssertFalse(earlier.changed(session: token("adult-a", 1), renew: nil), "the first start ever")
+        let before = try Data(contentsOf: url)
+        // File protection: the file is there, but reading it fails.
+        try FileManager.default.setAttributes([.posixPermissions: 0o000], ofItemAtPath: url.path)
+        defer { try? FileManager.default.setAttributes([.posixPermissions: 0o644], ofItemAtPath: url.path) }
+        let file = SignInMarkFile(url: url)
+        XCTAssertFalse(file.readable)
+        var unlocked = false
+        var watch = SignInWatch(memory: file, deviceUnlocked: { unlocked })
+        XCTAssertFalse(watch.changed(session: token("adult-b", 2), renew: nil), "not looked at yet")
+        XCTAssertFalse(watch.changed(session: nil, renew: nil), "still not")
+        file.set("x", for: SignInWatch.markKey)
+        try FileManager.default.setAttributes([.posixPermissions: 0o644], ofItemAtPath: url.path)
+        XCTAssertEqual(try Data(contentsOf: url), before, "never written over")
+        // Readable again (the phone was unlocked): the next look compares with what was stored.
+        XCTAssertTrue(watch.changed(session: token("adult-b", 3), renew: nil), "another adult than the stored one")
+        // Still unreadable after the unlock: a change.
+        try FileManager.default.setAttributes([.posixPermissions: 0o000], ofItemAtPath: url.path)
+        unlocked = true
+        var damaged = SignInWatch(memory: SignInMarkFile(url: url), deviceUnlocked: { unlocked })
+        XCTAssertTrue(damaged.changed(session: token("adult-a", 4), renew: nil))
+    }
+
+    private func cookie(_ name: String, _ value: String, domain: String = "keepwise.uk", path: String = "/",
+                        httpOnly: Bool = true) -> HTTPCookie {
+        var properties: [HTTPCookiePropertyKey: Any] = [.name: name, .value: value, .domain: domain, .path: path]
+        if httpOnly { properties[HTTPCookiePropertyKey("HttpOnly")] = "TRUE" }
+        return HTTPCookie(properties: properties)!
+    }
+
+    func testOnlyTheSitesOwnSignInCookiesCount() {
+        let real = cookie(SignInWatch.session, "real")
+        XCTAssertTrue(real.isHTTPOnly)
+        XCTAssertEqual(SignInWatch.pick([real], host: "keepwise.uk").session, "real")
+        // A cookie a page script wrote (not HttpOnly) can't hide a sign-out, nor one for another host or path.
+        let forged = cookie(SignInWatch.session, "forged", httpOnly: false)
+        XCTAssertNil(SignInWatch.pick([forged], host: "keepwise.uk").session)
+        XCTAssertEqual(SignInWatch.pick([forged, real], host: "keepwise.uk").session, "real")
+        XCTAssertNil(SignInWatch.pick([cookie(SignInWatch.session, "x", domain: "www.keepwise.uk")], host: "keepwise.uk").session)
+        XCTAssertNil(SignInWatch.pick([cookie(SignInWatch.session, "x", path: "/library")], host: "keepwise.uk").session)
+        XCTAssertEqual(SignInWatch.pick([cookie(SignInWatch.renew, "r", domain: ".keepwise.uk")], host: "keepwise.uk").renew, "r")
+        XCTAssertNil(SignInWatch.pick([real], host: nil).session)
+    }
+
+    // The joined website's cookies (lib/auth/renewal.ts): one set per sign-in, named by its 36-hex id (12 hex of time,
+    // 8 random, 16 of whose it is), and kw_adult_current with the id's first 20. Made-up values.
+    private let older = "018bcfe56800a1b2c3d40123456789abcdef"
+    private let newer = "018bcfe9a2f0e5f60718fedcba9876543210"
+    private let kept = String(repeating: "7", count: 32)
+
+    private func signIn(_ id: String, session: String? = nil, renewToken: String? = nil, renewMark: String? = nil,
+                        kept: String?) -> [HTTPCookie] {
+        var cookies: [HTTPCookie] = []
+        if let session { cookies.append(cookie("kw_adult_session-\(id)", session)) }
+        if let renewToken { cookies.append(cookie("kw_adult_renew-\(id)", "\(renewMark ?? self.kept).\(renewToken)")) }
+        if let kept { cookies.append(cookie("kw_adult_kept-\(id)", kept)) }
+        return cookies
+    }
+
+    private func current(_ id: String) -> HTTPCookie { cookie(SignInWatch.current, String(id.prefix(20))) }
+
+    private func picked(_ cookies: [HTTPCookie]) -> (session: String?, renew: String?) {
+        SignInWatch.pick(cookies, host: "keepwise.uk")
+    }
+
+    func testTheJoinedSitesSignInIsTheOneItsCurrentCookieNames() {
+        let a = token("adult-a", 1), b = token("adult-b", 2)
+        // One sign-in, kept.
+        let one = picked(signIn(older, session: a, renewToken: "r1", kept: kept) + [current(older)])
+        XCTAssertEqual(one.session, a)
+        XCTAssertEqual(one.renew, "\(kept).r1")
+        // Two sign-ins after answers crossed: kw_adult_current picks one, even the older id.
+        let both = signIn(older, session: a, kept: nil) + signIn(newer, session: b, kept: nil)
+        XCTAssertEqual(picked(both + [current(older)]).session, a)
+        XCTAssertEqual(picked(both + [current(newer)]).session, b)
+        // It names the id's first 20 characters, no more and no fewer.
+        XCTAssertNil(picked(both + [cookie(SignInWatch.current, older)]).session)
+        XCTAssertNil(picked(both + [cookie(SignInWatch.current, String(older.prefix(19)))]).session)
+        XCTAssertNil(picked(both).session, "with no kw_adult_current, no sign-in is in use")
+        // Signed out: the sign-in's cookies went, kw_adult_current stayed. On its own it never means signed in.
+        let out = picked([current(older)])
+        XCTAssertNil(out.session)
+        XCTAssertNil(out.renew)
+        XCTAssertNotNil(SignInWatch.account(session: out.session, renew: out.renew), "told: signed out")
+        // Only the HttpOnly cookies the site set count, for the named ones too.
+        XCTAssertNil(picked([cookie("kw_adult_session-\(older)", a, httpOnly: false), current(older)]).session)
+        // Ids are 36 lowercase hex: anything else isn't a sign-in.
+        XCTAssertNil(picked([cookie("kw_adult_session-\(older.uppercased())", a), cookie(SignInWatch.current, String(older.uppercased().prefix(20)))]).session)
+    }
+
+    func testARenewalCookieCountsOnlyWithTheMarkItCameWith() {
+        // Renewal only, with its kept mark: the session ran out and the next page renews it. Nothing can be told.
+        let waiting = picked(signIn(older, renewToken: "r1", kept: kept) + [current(older)])
+        XCTAssertNil(waiting.session)
+        XCTAssertEqual(waiting.renew, "\(kept).r1")
+        XCTAssertNil(SignInWatch.account(session: waiting.session, renew: waiting.renew))
+        // Kept missing or different: signed out since (a late renewal put it back). Signed out, session or not.
+        for stale in [signIn(older, renewToken: "r1", kept: nil), signIn(older, renewToken: "r1", kept: String(repeating: "8", count: 32)),
+                      signIn(older, session: token("adult-a", 1), renewToken: "r1", kept: nil),
+                      signIn(older, renewToken: "r1", renewMark: "not-a-mark", kept: "not-a-mark")] {
+            let out = picked(stale + [current(older)])
+            XCTAssertNil(out.session)
+            XCTAssertNil(out.renew)
+        }
+        // A session alone (not kept) is signed in.
+        XCTAssertEqual(picked(signIn(older, session: token("adult-a", 1), kept: nil) + [current(older)]).session, token("adult-a", 1))
+    }
+
+    func testTheJoinedSitesRenewalAndSignInsAreSeenByTheWatch() {
+        var watch = SignInWatch()
+        func look(_ cookies: [HTTPCookie]) -> Bool {
+            let (session, renew) = picked(cookies)
+            return watch.changed(session: session, renew: renew)
+        }
+        XCTAssertFalse(look([current(older)]), "the first look, signed out, is the starting point")
+        XCTAssertTrue(look(signIn(older, session: token("adult-a", 1), renewToken: "r1", kept: kept) + [current(older)]), "signed in")
+        // The hourly renewal rewrites the same id's cookies with new values: not a change.
+        XCTAssertFalse(look(signIn(older, session: token("adult-a", 3601), renewToken: "r2", kept: kept) + [current(older)]))
+        XCTAssertFalse(look(signIn(older, renewToken: "r2", kept: kept) + [current(older)]), "renewal only: can't tell")
+        // Another adult signs in: a new id, and kw_adult_current moves to it.
+        XCTAssertTrue(look(signIn(older, session: token("adult-a", 3601), kept: nil) + signIn(newer, session: token("adult-b", 9), kept: nil) + [current(newer)]))
+        XCTAssertTrue(look([current(newer)]), "signed out")
+    }
+
+    func testTheOlderFixedNamesCountOnlyWithNoNamedCookie() {
+        let a = token("adult-a", 1)
+        XCTAssertEqual(picked([cookie(SignInWatch.session, a), cookie(SignInWatch.renew, "r")]).session, a, "today's preview site")
+        // Any named sign-in cookie here: the website's rule alone decides, and the old names are ignored.
+        XCTAssertNil(picked([cookie(SignInWatch.session, a), cookie("kw_adult_kept-\(older)", kept)]).session)
+        XCTAssertNil(picked([cookie(SignInWatch.session, a), cookie("kw_adult_session-\(older)", token("adult-b", 2))]).session,
+                     "not named by kw_adult_current")
+        XCTAssertEqual(picked([cookie(SignInWatch.session, a), cookie("kw_adult_session-\(older)", token("adult-b", 2)), current(older)]).session,
+                       token("adult-b", 2))
+        // kw_adult_current alone isn't a named sign-in cookie: the old names still count beside it.
+        XCTAssertEqual(picked([cookie(SignInWatch.session, a), current(older)]).session, a)
+    }
+
+    private final class Page {
+        let url: URL
+        init(_ address: String) { url = URL(string: address)! }
+    }
+
+    func testPagesFromBeforeAnAccountChangeAreNeverShownAgain() {
+        var pages = LastAccountPages<Page> { [$0.url] }
+        let account = Page("https://keepwise.uk/account")
+        let plan = Page("https://keepwise.uk/plan")
+        let later = Page("https://keepwise.uk/library")
+        XCTAssertFalse(pages.holds(account))
+        pages.record([account, plan])
+        XCTAssertTrue(pages.holds(account))
+        XCTAssertTrue(pages.holds(plan))
+        XCTAssertFalse(pages.holds(later), "a page opened after the change is the new adult's")
+        XCTAssertFalse(pages.holds(nil))
+        XCTAssertTrue(pages.holds(url: URL(string: "https://keepwise.uk/plan")))
+        XCTAssertFalse(pages.holds(url: URL(string: "https://keepwise.uk/library")))
+        XCTAssertTrue(pages.anyIn([later, plan]), "swiping stays off while any is left")
+        XCTAssertFalse(pages.anyIn([later]))
+        pages.record([])
+        XCTAssertFalse(pages.holds(account))
+    }
+
+    func testSigningOutFromAProtectedPageRecordsItSoBackGoesHome() {
+        // Adult A on /account signs out: a POST, then a redirect to Home. The account change runs while /account is
+        // still the current entry; Home then pushes it into Back. accountChanged records back + current + forward.
+        var pages = LastAccountPages<Page> { [$0.url] }
+        let home = Page("https://keepwise.uk/")
+        let account = Page("https://keepwise.uk/account")
+        let back: [Page] = [home]
+        let current: Page? = account
+        pages.record(back + [current].compactMap { $0 } + [])
+        // Back from the new Home lands on /account's entry: it is held, so the app goes to Home instead.
+        XCTAssertTrue(pages.holds(account))
+        XCTAssertTrue(pages.holds(url: URL(string: "https://keepwise.uk/account")))
+    }
+
+    func testThePreviewHostComesOnlyFromTheBuildsSite() {
+        XCTAssertEqual(StoreRules.hosts(site: "https://keepwise.uk"), ["keepwise.uk", "www.keepwise.uk"])
+        XCTAssertEqual(StoreRules.hosts(site: nil), ["keepwise.uk", "www.keepwise.uk"])
+        XCTAssertEqual(StoreRules.hosts(site: "http://preview.example"), ["keepwise.uk", "www.keepwise.uk"])
+        XCTAssertEqual(StoreRules.hosts(site: "https://Preview.Example"), ["keepwise.uk", "www.keepwise.uk", "preview.example"])
+        // The cookie pick reads the production host (apex keepwise.uk), as the committed Info.plist says.
+        XCTAssertEqual(URL(string: Bundle.main.object(forInfoDictionaryKey: "KWSite") as? String ?? "")?.host, "keepwise.uk")
+    }
+}
+
+/// Q02 J01-8: shared text in ShareDelivery.
+extension ShareDeliveryTests {
+    /// Q02 J01-8: shared text goes the same way as a picture, to the checker opened with #share-text, never in the
+    /// address; a page opened for a picture never gets it.
+    func testTextIsDeliveredOnlyToTheCheckerOpenedForText() {
+        let textPage = URL(string: "https://keepwise.uk/library/check#share-text")
+        var d = ShareDelivery()
+        d.wait(.text("Pay now", cut: true), expires: at(30), request: "r1")
+        XCTAssertNil(d.jpeg)
+        XCTAssertEqual(d.pageFinished(url: textPage, site: site, newestRequest: "r1", now: at(1)), .poll)
+        XCTAssertEqual(d.tick(pageReady: true, url: checkerNoHash, site: site, newestRequest: "r1", now: at(2)),
+                       .deliverText("Pay now", cut: true, cutoff: at(11)))
+        XCTAssertFalse(d.isWaiting)
+
+        var other = ShareDelivery()
+        other.wait(.text("Pay now", cut: false), expires: at(30), request: "r1")
+        XCTAssertEqual(other.pageFinished(url: checker, site: site, newestRequest: "r1", now: at(1)), .lost)
+        var picture = waiting()
+        XCTAssertEqual(picture.pageFinished(url: textPage, site: site, newestRequest: "r1", now: at(1)), .lost)
+    }
+
+    func testTextWaitsUpToTenMinutesFromItsRequestAndAPictureTwo() {
+        XCTAssertEqual(ShareDelivery.deadline(requestStarted: at(0), now: at(590), maxAge: ShareDelivery.Payload.text("x", cut: false).maxAge), at(600))
+        XCTAssertEqual(ShareDelivery.deadline(requestStarted: at(0), now: at(110), maxAge: ShareDelivery.Payload.image(picture).maxAge), at(120))
+        XCTAssertEqual(ShareDelivery.deadline(requestStarted: at(0), now: at(110)), at(120))
+    }
+}
+
+/// Q02 J01-11: restarting the ready poll never cancels the waiting share's own expiry.
+final class ShareTimersTests: XCTestCase {
+    func timer() -> Timer { Timer(timeInterval: 60, repeats: false) { _ in } }
+
+    func testPollingKeepsTheExpiry() throws {
+        var timers = ShareTimers()
+        let expiry = timer()
+        timers.startExpiry(expiry)
+        let first = timer()
+        timers.startPoll(first)
+        let second = timer()
+        timers.startPoll(second)
+        XCTAssertTrue(expiry.isValid, "the share's own expiry survives the poll starting and restarting")
+        XCTAssertTrue(timers.expiry === expiry)
+        XCTAssertFalse(first.isValid)
+        XCTAssertTrue(second.isValid)
+        timers.stopReadyPoll()
+        XCTAssertTrue(expiry.isValid)
+        XCTAssertNil(timers.readyPoll)
+    }
+
+    func testEndingTheShareStopsBothAndANewExpiryReplacesTheOld() {
+        var timers = ShareTimers()
+        let old = timer()
+        timers.startExpiry(old)
+        let new = timer()
+        timers.startExpiry(new)
+        XCTAssertFalse(old.isValid)
+        let poll = timer()
+        timers.startPoll(poll)
+        timers.stopAll()
+        XCTAssertFalse(new.isValid)
+        XCTAssertFalse(poll.isValid)
+        XCTAssertNil(timers.expiry)
+        XCTAssertNil(timers.readyPoll)
+    }
+}
+
+/// Q03 J01-7 (second reading): only the hand-over scripts' own "failed" answer shows the "couldn't check" note.
+extension ShareDeliveryTests {
+    func testOnlyAFailedAnswerReportsALostHandOver() {
+        XCTAssertTrue(CheckerPage.handOverFailed("failed"))
+        XCTAssertFalse(CheckerPage.handOverFailed("started"))
+        XCTAssertFalse(CheckerPage.handOverFailed(nil))
+        XCTAssertFalse(CheckerPage.handOverFailed(true))
+        XCTAssertFalse(CheckerPage.handOverFailed(NSNull()))
+        XCTAssertTrue(CheckerPage.stateProbe.contains("window.__kwShareState='reported'"))
+        XCTAssertGreaterThan(CheckerPage.watchFor, 0.25 + 0.5)
+    }
+
+    /// Q03 J01-7 (second reading): a full page load while the page still has the hand-over is a failure.
+    func testAPageLoadWhileTheHandOverWaitsEndsItWithTheNote() {
+        let start = Date(timeIntervalSince1970: 1_800_000_000)
+        var watch = HandOverWatch()
+        XCTAssertEqual(watch.navigationStarted(), .stop, "nothing watched: a load is just a load")
+        watch.start("A", until: start.addingTimeInterval(1.5))
+        XCTAssertEqual(watch.answer("waiting", now: start), .keep)
+        XCTAssertEqual(watch.answer(nil, now: start), .keep)
+        XCTAssertEqual(watch.navigationStarted(), .note)
+        XCTAssertNil(watch.request)
+        XCTAssertEqual(watch.navigationStarted(), .stop, "reported once")
+    }
+
+    func testTheWatchEndsWhenThePageAnswers() {
+        let start = Date(timeIntervalSince1970: 1_800_000_000)
+        var watch = HandOverWatch()
+        watch.start("A", until: start.addingTimeInterval(1.5))
+        XCTAssertEqual(watch.answer("failed", now: start), .note)
+        XCTAssertEqual(watch.answer("failed", now: start), .stop, "reported once")
+        for done in ["delivered", "gave-up", "cancelled", "reported"] {
+            watch.start("A", until: start.addingTimeInterval(1.5))
+            XCTAssertEqual(watch.answer(done, now: start), .stop, done)
+            XCTAssertEqual(watch.navigationStarted(), .stop, "a load after \(done) is not a failure")
+        }
+        watch.start("A", until: start.addingTimeInterval(1.5))
+        XCTAssertEqual(watch.answer("waiting", now: start.addingTimeInterval(1.6)), .stop)
+        watch.start("A", until: start.addingTimeInterval(1.5))
+        watch.stop()
+        XCTAssertEqual(watch.navigationStarted(), .stop, "stopped by a newer share or Home's own note")
+    }
+
+    /// Q03: text has its own "couldn't check" line, only while shares are open; pictures keep theirs.
+    func testTheTextFailureNoteOnlyWhileSharesAreOpen() {
+        XCTAssertEqual(CheckerPage.failureNote(text: true, sharesOpen: true), "share-text-failed")
+        XCTAssertEqual(CheckerPage.failureNote(text: true, sharesOpen: false), "share-failed")
+        XCTAssertEqual(CheckerPage.failureNote(text: false, sharesOpen: true), "share-failed")
+        XCTAssertEqual(CheckerPage.failureNote(text: false, sharesOpen: false), "share-failed")
+        XCTAssertTrue(ShareDelivery.Payload.text("hi", cut: false).isText)
+        XCTAssertFalse(ShareDelivery.Payload.image(Data([1])).isText)
+    }
+}
+
+/// Q03: leaving the checker before it is ready loses the share (dropped at once), and it is reported once, on the
+/// next Home or return, only while it is still the newest request.
+extension ShareDeliveryTests {
+    func testANewerRequestStillDropsQuietlyButLeavingIsLost() {
+        var newer = waiting(request: "A")
+        XCTAssertEqual(newer.pageFinished(url: URL(string: "https://keepwise.uk/guides"), site: site, newestRequest: "B", now: at(1)), .dropped)
+        var left = onPage(request: "A")
+        XCTAssertEqual(left.tick(pageReady: false, url: URL(string: "https://keepwise.uk/guides"), site: site, newestRequest: "B", now: at(2)), .dropped)
+        var gone = onPage(request: "A")
+        XCTAssertEqual(gone.tick(pageReady: false, url: URL(string: "https://keepwise.uk/guides"), site: site, newestRequest: "A", now: at(2)), .lost)
+        XCTAssertFalse(gone.isWaiting)
+    }
+
+    func testALostShareIsReportedOnceAndOnlyWhileNewest() {
+        var lost = LostShare()
+        XCTAssertNil(lost.take(newestRequest: "A"))
+        lost.lost("A", text: true)
+        XCTAssertEqual(lost.take(newestRequest: "A"), true)
+        XCTAssertNil(lost.take(newestRequest: "A"), "once")
+        lost.lost("A", text: false)
+        XCTAssertNil(lost.take(newestRequest: "B"), "a newer share replaced it")
+        XCTAssertNil(lost.take(newestRequest: "A"))
+        lost.lost("A", text: false)
+        XCTAssertEqual(lost.take(newestRequest: "A"), false)
+    }
+
+    /// Review of 1ff5cc40f (blocker): a share lost, then the account changes (StoreRulesPlugin.accountChanged calls
+    /// dropWaitingShare). The lost share's "couldn't check" note must not show on the next account's Home.
+    func testAnAccountChangeForgetsALostShareSoItsNoteNeverReachesTheNextAccount() {
+        let bridge = KeepWiseBridgeViewController()
+        bridge.lostShare.lost("A", text: false)
+        bridge.dropWaitingShare()
+        XCTAssertNil(bridge.lostShare.take(newestRequest: "A"), "no note for the next account, though A is still the newest request")
+    }
+
+    /// A picture dropped because the app went into the background: its note on the return never reaches an account
+    /// that changed while away, and never replaces a share started since.
+    func testThePictureDroppedWhileAwayIsNotedOnlyForTheSameAccountAndNewestShare() {
+        let bridge = KeepWiseBridgeViewController()
+        bridge.holdAwayNote("A")
+        bridge.dropWaitingShare()
+        XCTAssertNil(bridge.lostShare.take(newestRequest: "A"), "the account changed while away: no note")
+        bridge.holdAwayNote("A")
+        XCTAssertNil(bridge.lostShare.take(newestRequest: "B"), "a newer share started: it isn't replaced by the note")
+        bridge.holdAwayNote("A")
+        XCTAssertEqual(bridge.lostShare.take(newestRequest: "A"), false, "the same account, nothing newer: the note shows once")
+        XCTAssertNil(bridge.lostShare.take(newestRequest: "A"))
+        bridge.holdAwayNote(nil)
+        XCTAssertNil(bridge.lostShare.take(newestRequest: nil))
+    }
+
+    func testOnlyThePlainHomeReportsIt() {
+        let start = URL(string: "capacitor://localhost")!
+        XCTAssertTrue(CheckerPage.isPlainHome(URL(string: "capacitor://localhost/index.html"), start: start))
+        XCTAssertTrue(CheckerPage.isPlainHome(URL(string: "capacitor://localhost/"), start: start))
+        XCTAssertFalse(CheckerPage.isPlainHome(URL(string: "capacitor://localhost/index.html#share-failed"), start: start))
+        XCTAssertFalse(CheckerPage.isPlainHome(URL(string: "capacitor://localhost/check-in.html"), start: start))
+        XCTAssertFalse(CheckerPage.isPlainHome(URL(string: "https://keepwise.uk/index.html"), start: start))
+        XCTAssertFalse(CheckerPage.isPlainHome(nil, start: start))
     }
 }

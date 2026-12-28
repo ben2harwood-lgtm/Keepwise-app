@@ -269,7 +269,9 @@ struct AskToBuyMarks {
         return answer
     }
 
+    /// No account mark (an older website, or none sent): nothing is written, since the note couldn't be tied to an account.
     func mark(_ productId: String, token: UUID, account: String, at now: Date = Date()) {
+        guard !account.isEmpty else { return }
         change { marks in
             marks.removeAll { $0.productId == productId && $0.token == token.uuidString }
             marks.append(Mark(productId: productId, token: token.uuidString, account: account, at: now))
@@ -285,10 +287,11 @@ struct AskToBuyMarks {
 
     func clear(_ transaction: Transaction) { clear(transaction.productID, token: transaction.appAccountToken) }
 
-    /// Those still waiting, oldest dropped. A mark from the future (the clock moved back) counts as fresh.
+    /// Those still waiting, oldest dropped. A mark from the future (the clock moved back) counts as fresh, but only up to
+    /// maxAge ahead: one dated further ahead could otherwise outlive the 24 hours, so it is dropped too.
     func list(now: Date = Date()) -> [[String: String]] {
         change { marks in
-            marks.removeAll { now.timeIntervalSince($0.at) > Self.maxAge }
+            marks.removeAll { abs(now.timeIntervalSince($0.at)) > Self.maxAge }
             return marks.map { ["productId": $0.productId, "account": $0.account] }
         }
     }

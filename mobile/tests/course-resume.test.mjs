@@ -6,7 +6,7 @@ import vm from "node:vm";
 
 const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
 const course = createRequire(import.meta.url)("../www/course.js");
-const PREVIEW = "https://keepwise-preview.ben2harwood.workers.dev";
+const PREVIEW = "https://preview.example";
 
 test("the bundled session list matches the course, in order", () => {
   const ids = [...read("../lib/course/sessions.ts").matchAll(/number: (\d+), id: "([^"]+)"/g)];
@@ -87,10 +87,11 @@ test("native code keeps only a checked session number, clears it on request, and
   assert.match(swift, /override func webViewConfiguration[\s\S]*?configuration\.websiteDataStore = \.default\(\)/);
   assert.doesNotMatch(swift, /nonPersistent|HTTPCookie|expiresDate|setCookie/);
   const plugin = read("android/app/src/main/java/uk/keepwise/app/StoreRulesPlugin.java");
+  // J01-3: on Android, Help opens the bundled contacts in their own screen (EmergencyActivity).
+  assert.match(plugin, /public void openEmergency\(PluginCall call\) \{[\s\S]*?\(\(MainActivity\) getActivity\(\)\)\.openEmergencyScreen\(\);/);
   assert.match(plugin, /Integer course = call\.getInt\("course"\);\s*if \(course != null && course >= 0 && course <= 10\) saveCourse\(course\);/);
   assert.match(plugin, /if \(course >= 1 && course <= 10\) prefs\(\)\.edit\(\)\.putInt\(COURSE, course\)\.apply\(\);\s*else prefs\(\)\.edit\(\)\.remove\(COURSE\)\.apply\(\);/);
   assert.match(plugin, /public void forgetCourse\(PluginCall call\) \{\s*saveCourse\(0\);/);
-  assert.match(plugin, /public void openEmergency[\s\S]*?getLocalUrl\(\) \+ "\/emergency\.html"/);
   const activity = read("android/app/src/main/java/uk/keepwise/app/MainActivity.java");
   assert.match(activity, /public void onPause\(\) \{\s*if \(rules != null\) rules\.cover\(\);\s*super\.onPause\(\);\s*CookieManager\.getInstance\(\)\.flush\(\);\s*\}/);
   assert.doesNotMatch(activity + plugin, /setCookie|removeAllCookies|Max-Age|Expires=/);

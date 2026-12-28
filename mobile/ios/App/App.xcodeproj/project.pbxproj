@@ -7,6 +7,12 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		782B013284CDB638C0EC35FA /* KeepWiseWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74D6CB4D72A97E833C76542C /* KeepWiseWidgets.swift */; };
+		4399450E8411D736A0E6F3F6 /* WidgetData.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF282C485E061124A3CB54B2 /* WidgetData.swift */; };
+		57E35C09814D441920102CF2 /* WidgetData.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF282C485E061124A3CB54B2 /* WidgetData.swift */; };
+		D32C96B27B2DB3E8A0575EE3 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 47DB245DF908796AEF64B834 /* PrivacyInfo.xcprivacy */; };
+		BCC460FAB0A7009C5E3D2983 /* Widgets.appex in Embed Widget Extension */ = {isa = PBXBuildFile; fileRef = 4CA94F1085FDC21AC4A79CD9 /* Widgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		5BFA59362C5A0F4FFE9631F6 /* WidgetDataTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E41CB2FEE858644D5E24F763 /* WidgetDataTests.swift */; };
 		A7ADC28E36A4C97510E5CB0E /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 5C436B1BD99D4131B0302537 /* PrivacyInfo.xcprivacy */; };
 		93B2316248D9EBB4DE4FD3DA /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = AF6E30089D461C15EFAFC2AA /* PrivacyInfo.xcprivacy */; };
 		05E2A08F8A2B0750FA0EA37C /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83F4AA533E9745FF0A315148 /* ShareViewController.swift */; };
@@ -21,6 +27,8 @@
 		50B271D11FEDC1A000F3C39B /* public in Resources */ = {isa = PBXBuildFile; fileRef = 50B271D01FEDC1A000F3C39B /* public */; };
 		51FD6EC9D3E4A635B1D84F71 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 42C7EC4C2961136F038B394C /* Foundation.framework */; };
 		57B06DA9EAAA1ED7A8AFC867 /* ShareDeliveryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D7461F7D63871A921ADD0C /* ShareDeliveryTests.swift */; };
+		A8F11E5A0000000000000001 /* FileSave.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8F11E5A0000000000000002 /* FileSave.swift */; };
+		A8F11E5A0000000000000003 /* FileRulesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8F11E5A0000000000000004 /* FileRulesTests.swift */; };
 		6CE6E5563C2B5DE5B02701D5 /* KeepWiseBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 013E0ABDFFA30AC93EEF302F /* KeepWiseBridge.swift */; };
 		73B06983A5B04D9DB3EC9832 /* HouseholdLock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EF966711D6C4C88A93E10CE /* HouseholdLock.swift */; };
 		A7A1B2C3D4E5F60718293A4B /* AppleStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7A1B2C3D4E5F60718293A4C /* AppleStore.swift */; };
@@ -35,6 +43,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		7453D9819ADC6FA34EA46AF8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8BD62D9F2D0199A04BCE141B;
+			remoteInfo = Widgets;
+		};
 		41D291560A6BB33D4D29D1E9 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
@@ -52,6 +67,17 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
+		0CD7642D472FBED224C564A3 /* Embed Widget Extension */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				BCC460FAB0A7009C5E3D2983 /* Widgets.appex in Embed Widget Extension */,
+			);
+			name = "Embed Widget Extension";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		95C0BDA17FCACFEFE638BDFF /* Embed Foundation Extensions */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
@@ -66,8 +92,17 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		74D6CB4D72A97E833C76542C /* KeepWiseWidgets.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KeepWiseWidgets.swift; sourceTree = "<group>"; };
+		EF282C485E061124A3CB54B2 /* WidgetData.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WidgetData.swift; sourceTree = "<group>"; };
+		BA8B54EE155A42F7711F43D3 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		47DB245DF908796AEF64B834 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		08631CF0589CD0628BC94FB8 /* Widgets.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = Widgets.entitlements; sourceTree = "<group>"; };
+		4CA94F1085FDC21AC4A79CD9 /* Widgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = Widgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		E41CB2FEE858644D5E24F763 /* WidgetDataTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WidgetDataTests.swift; sourceTree = "<group>"; };
 		5C436B1BD99D4131B0302537 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		AF6E30089D461C15EFAFC2AA /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		A8F11E5A0000000000000002 /* FileSave.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FileSave.swift; sourceTree = "<group>"; };
+		A8F11E5A0000000000000004 /* FileRulesTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FileRulesTests.swift; sourceTree = "<group>"; };
 		013E0ABDFFA30AC93EEF302F /* KeepWiseBridge.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KeepWiseBridge.swift; sourceTree = "<group>"; };
 		A7A1B2C3D4E5F60718293A4C /* AppleStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppleStore.swift; sourceTree = "<group>"; };
 		A7A1B2C3D4E5F60718293A4D /* Products.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = Products.storekit; sourceTree = "<group>"; };
@@ -97,6 +132,13 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		B48F33AC03D496CB60EB923F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		19B92567D1B54AAC5FB855DC /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -124,6 +166,19 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		67D774E09D002CE9454488FB /* Widgets */ = {
+			isa = PBXGroup;
+			children = (
+				74D6CB4D72A97E833C76542C /* KeepWiseWidgets.swift */,
+				EF282C485E061124A3CB54B2 /* WidgetData.swift */,
+				BA8B54EE155A42F7711F43D3 /* Info.plist */,
+				47DB245DF908796AEF64B834 /* PrivacyInfo.xcprivacy */,
+				08631CF0589CD0628BC94FB8 /* Widgets.entitlements */,
+			);
+			name = Widgets;
+			path = Widgets;
+			sourceTree = "<group>";
+		};
 		02CCE991830A7E5AA7C17DAF /* CheckThis */ = {
 			isa = PBXGroup;
 			children = (
@@ -140,8 +195,10 @@
 		0FEA842974D301B2014A3AFF /* AppTests */ = {
 			isa = PBXGroup;
 			children = (
+				A8F11E5A0000000000000004 /* FileRulesTests.swift */,
 				E5D7461F7D63871A921ADD0C /* ShareDeliveryTests.swift */,
 				1BB1CDCA2826D72F8508D252 /* SharedInboxTests.swift */,
+				E41CB2FEE858644D5E24F763 /* WidgetDataTests.swift */,
 				A7B10000000000000000A002 /* AppleStoreTests.swift */,
 			);
 			name = AppTests;
@@ -164,6 +221,7 @@
 				75F3EDA020A1384F34CA65FD /* Frameworks */,
 				02CCE991830A7E5AA7C17DAF /* CheckThis */,
 				0FEA842974D301B2014A3AFF /* AppTests */,
+				67D774E09D002CE9454488FB /* Widgets */,
 			);
 			sourceTree = "<group>";
 		};
@@ -173,6 +231,7 @@
 				504EC3041FED79650016851F /* App.app */,
 				E80D2F009C4AA26F828CE955 /* CheckThis.appex */,
 				D73CF7210434780FF1DB1BB3 /* AppTests.xctest */,
+				4CA94F1085FDC21AC4A79CD9 /* Widgets.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -192,6 +251,7 @@
 				2FAD9762203C412B000D30F8 /* config.xml */,
 				50B271D01FEDC1A000F3C39B /* public */,
 				013E0ABDFFA30AC93EEF302F /* KeepWiseBridge.swift */,
+				A8F11E5A0000000000000002 /* FileSave.swift */,
 				3EF966711D6C4C88A93E10CE /* HouseholdLock.swift */,
 				A7A1B2C3D4E5F60718293A4C /* AppleStore.swift */,
 				A7A1B2C3D4E5F60718293A4D /* Products.storekit */,
@@ -219,11 +279,13 @@
 				504EC3011FED79650016851F /* Frameworks */,
 				504EC3021FED79650016851F /* Resources */,
 				// 95C0BDA17FCACFEFE638BDFF /* Embed Foundation Extensions */,
+				0CD7642D472FBED224C564A3 /* Embed Widget Extension */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				// 7B8B6A47D7900FA29A85F946 /* PBXTargetDependency */,
+				2C74FA33527E74C6564A6721 /* PBXTargetDependency */,
 			);
 			name = App;
 			packageProductDependencies = (
@@ -268,6 +330,23 @@
 			productReference = E80D2F009C4AA26F828CE955 /* CheckThis.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		8BD62D9F2D0199A04BCE141B /* Widgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DCFF5DE3E4326865333249BA /* Build configuration list for PBXNativeTarget "Widgets" */;
+			buildPhases = (
+				166E39B997E0395DAE607168 /* Sources */,
+				B48F33AC03D496CB60EB923F /* Frameworks */,
+				3491CDFDCAD8DA9B4148A6C0 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Widgets;
+			productName = Widgets;
+			productReference = 4CA94F1085FDC21AC4A79CD9 /* Widgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -303,11 +382,20 @@
 				504EC3031FED79650016851F /* App */,
 				A318BB46C39907BCF2264583 /* CheckThis */,
 				5BFC360392F33379E80BD863 /* AppTests */,
+				8BD62D9F2D0199A04BCE141B /* Widgets */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		3491CDFDCAD8DA9B4148A6C0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D32C96B27B2DB3E8A0575EE3 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		0EA58DB936FF9D33BCB7E8EA /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -340,6 +428,15 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		166E39B997E0395DAE607168 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				782B013284CDB638C0EC35FA /* KeepWiseWidgets.swift in Sources */,
+				4399450E8411D736A0E6F3F6 /* WidgetData.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		504EC3001FED79650016851F /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -350,7 +447,9 @@
 				9575E849302683D7004C1ED7 /* SceneDelegate.swift in Sources */,
 				3607C0F781FE38781FF7F5CE /* SharedInbox.swift in Sources */,
 				6CE6E5563C2B5DE5B02701D5 /* KeepWiseBridge.swift in Sources */,
+				A8F11E5A0000000000000001 /* FileSave.swift in Sources */,
 				73B06983A5B04D9DB3EC9832 /* HouseholdLock.swift in Sources */,
+				57E35C09814D441920102CF2 /* WidgetData.swift in Sources */,
 				A7A1B2C3D4E5F60718293A4B /* AppleStore.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -359,8 +458,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A8F11E5A0000000000000003 /* FileRulesTests.swift in Sources */,
 				57B06DA9EAAA1ED7A8AFC867 /* ShareDeliveryTests.swift in Sources */,
 				75027DDDCD81F072ED454339 /* SharedInboxTests.swift in Sources */,
+				5BFA59362C5A0F4FFE9631F6 /* WidgetDataTests.swift in Sources */,
 				A7B10000000000000000A001 /* AppleStoreTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -377,6 +478,12 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		2C74FA33527E74C6564A6721 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = Widgets;
+			target = 8BD62D9F2D0199A04BCE141B /* Widgets */;
+			targetProxy = 7453D9819ADC6FA34EA46AF8 /* PBXContainerItemProxy */;
+		};
 		6A27EC4B1A97842516390C1D /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = App;
@@ -403,6 +510,61 @@
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
+		0AD405F812EB4EA7F5FD2F04 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = "";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = Widgets/Widgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Widgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = uk.keepwise.app.Widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B1BC08437BBC064EF3C336FE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = "";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = Widgets/Widgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Widgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = uk.keepwise.app.Widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 		3617C3E4B79EF0162D0C9A03 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -651,6 +813,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		DCFF5DE3E4326865333249BA /* Build configuration list for PBXNativeTarget "Widgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B1BC08437BBC064EF3C336FE /* Release */,
+				0AD405F812EB4EA7F5FD2F04 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		4784D6D25E4DAACA1B03C356 /* Build configuration list for PBXNativeTarget "AppTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

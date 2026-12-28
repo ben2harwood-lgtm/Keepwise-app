@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A5 widgets, light: the bundled pages' solid card, ink and icon green (www/app.css). -->
+<resources>
+    <color name="widget_background">#F9FBF8</color>
+    <color name="widget_text">#0E1512</color>
+    <color name="widget_muted">#3C4A43</color>
+    <color name="widget_icon">#1A5C45</color>
+</resources>

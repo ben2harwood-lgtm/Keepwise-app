@@ -101,6 +101,17 @@ for (const [name, offline] of pages) {
   });
 }
 
+test("release blocker: while the Shout card (CLM-8502) waits for Ben's re-approval, RELEASE.md holds the release", () => {
+  // The mobile tests have no release mode; like the other named holds, the gate is the HOLD line in RELEASE.md, which
+  // must stay until Ben has re-approved the card's changed link himself.
+  const { claims } = JSON.parse(readFileSync(new URL("../../content/claims/register.json", import.meta.url), "utf8"));
+  const card = claims.find(c => c.id === "CLM-8502");
+  assert.ok(card, "CLM-8502 is in the register");
+  const release = readFileSync(new URL("../../docs/mobile/RELEASE.md", import.meta.url), "utf8");
+  const held = /\*\*HOLD CLM-8502 \(release blocker\):\*\*[\s\S]{0,600}node scripts\/approved-wording\.mjs CLM-8502/.test(release);
+  if (card.status !== "approved") assert.ok(held, "CLM-8502 is not approved: keep its release blocker in docs/mobile/RELEASE.md");
+});
+
 test("every bundled contact card has its exact wording in the claims register", () => {
   const { claims } = JSON.parse(readFileSync(new URL("../../content/claims/register.json", import.meta.url), "utf8"));
   const entries = claims.filter(c => c.sources.includes("mobile/www/emergency.html") && c.status !== "withdrawn");
@@ -109,4 +120,12 @@ test("every bundled contact card has its exact wording in the claims register", 
   for (const [, card] of cards) {
     assert.ok(entries.some(c => c.wording === card.trim()), card.trim().split("\n")[0]);
   }
+});
+
+// The same-day step and the eight disclosures are checked per page inside the loop above.
+test("Q03 J01-1: the Shout link opens a blank message to 85258, with the visible words unchanged", () => {
+  const shout = shipped.match(/<p>Shout \(24\/7 text\): <strong>text SHOUT to <a href="([^"]+)" aria-label="85258 Shout">85258<\/a><\/strong><\/p>/);
+  assert.ok(shout, "the Shout line keeps its exact words");
+  assert.equal(shout[1], "sms:85258");
+  for (const [, offline] of pages) assert.doesNotMatch(offline, /sms:[^"]*\?body=|sms:[^"]*&body=/);
 });

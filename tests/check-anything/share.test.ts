@@ -24,7 +24,7 @@ describe("Check anything: share-to-check from the phone apps", () => {
 });
 
 import { readFileSync } from "node:fs";
-import { clearShareMarker, SHARE_IMAGE_EVENT, SHARE_IMAGE_MAX_BYTES, shareImageKey, sharedImage } from "../../features/check-anything/ui/share-image";
+import { clearShareMarker, SHARE_IMAGE_EVENT, SHARE_IMAGE_MAX_BYTES, SHARE_TEXT_EVENT, shareImageKey, sharedImage, sharedTextDetail } from "../../features/check-anything/ui/share-image";
 
 /** A minimal PNG header (signature + IHDR) of the given size. */
 function png(width: number, height: number): string {
@@ -97,5 +97,30 @@ describe("Check anything: a shortened share stays marked through edits (Codex re
     expect(source).toMatch(/selectionStart === 0 && box\.selectionEnd === box\.value\.length\) setSharedCut\(false\)/);
     const clear = source.slice(source.indexOf("const clearAll = useCallback"), source.indexOf("}, []);", source.indexOf("const clearAll = useCallback")));
     expect(clear).toContain("setSharedCut(false)");
+  });
+});
+
+describe("Check anything: text shared from the iPhone app arrives in memory (Q02 J01-8)", () => {
+  it("accepts only text with a one-use id and a cut flag, cut to the limit", () => {
+    expect(SHARE_TEXT_EVENT).toBe("kw:share-text");
+    expect(sharedTextDetail({ text: "Pay now", cut: false, id: "share-text-0001" })).toEqual({ text: "Pay now", cut: false, key: "id:share-text-0001" });
+    const long = sharedTextDetail({ text: "a".repeat(4_050), cut: false, id: "share-text-0002" });
+    expect(long?.text).toHaveLength(4_000);
+    expect(long?.cut).toBe(true);
+    expect(sharedTextDetail({ text: "Pay", cut: true, id: "share-text-0003" })?.cut).toBe(true);
+    for (const bad of [null, "Pay", { text: "Pay", cut: false }, { text: "Pay", cut: "no", id: "share-text-0004" }, { text: " \n", cut: false, id: "share-text-0005" }, { text: 5, cut: false, id: "share-text-0006" }, { text: "Pay", cut: false, id: "bad id!" }]) {
+      expect(sharedTextDetail(bad)).toBeNull();
+    }
+  });
+  it("clears the #share-text marker too, and fills the box once per delivery without running the check", () => {
+    const calls: unknown[][] = [];
+    clearShareMarker({ location: { hash: "#share-text", pathname: "/library/check", search: "" }, history: { state: null, replaceState: (...args: unknown[]) => calls.push(args) } } as never);
+    expect(calls).toEqual([[null, "", "/library/check"]]);
+    const source = readFileSync("components/check-anything/CheckAnything.tsx", "utf8");
+    const receiveText = source.slice(source.indexOf("const receiveText = (event: Event) =>"), source.indexOf("const receive = (event: Event) =>"));
+    expect(receiveText).toMatch(/if \(!shared \|\| handledShares\.current\.has\(shared\.key\)\) return;\s*handledShares\.current\.add\(shared\.key\);/);
+    expect(receiveText).toContain("setText(shared.text);");
+    expect(receiveText).not.toMatch(/runCheck|setOutcome\(check|fetch\(/);
+    expect(source).toContain("window.addEventListener(SHARE_TEXT_EVENT, receiveText);");
   });
 });

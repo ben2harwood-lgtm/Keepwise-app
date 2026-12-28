@@ -1,5 +1,6 @@
 package uk.keepwise.app;
 
+import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
@@ -14,8 +15,17 @@ public class StoreRulesTest {
         assertFalse(StoreRules.isBlocked("https://keepwise.uk/account/delete"));
         assertFalse(StoreRules.isBlocked("https://keepwise.uk/auth/delete-account"));
         assertFalse(StoreRules.isBlocked("https://keepwise.uk/auth/%64elete-account/"));
-        assertTrue(StoreRules.isBlocked("https://keepwise.uk/account/delete/extra"));
-        assertTrue(StoreRules.isBlocked("https://keepwise.uk/auth/delete-account/extra"));
+        // J01-2: every step of the deletion journey opens (confirmation, cancel, done, the POST's children).
+        String[] journey = {
+            "/account/delete/confirm", "/account/delete/cancel", "/account/delete/done", "/Account/Delete/Done/",
+            "/auth/delete-account/confirm", "/auth/delete-account/cancel", "/auth/%64elete-account/done",
+        };
+        for (String path : journey) assertFalse(path, StoreRules.isBlocked("https://keepwise.uk" + path));
+        // A deletion address never becomes a way round the buying block.
+        String[] escapes = {
+            "/account/delete/../../pricing", "/auth/delete-account/../../checkout/system", "/account/delete/%2e%2e/%2e%2e/gift",
+        };
+        for (String path : escapes) assertTrue(path, StoreRules.isBlocked("https://keepwise.uk" + path));
         assertTrue(StoreRules.isBlocked("https://keepwise.uk/gift"));
         assertFalse(StoreRules.isBlocked("https://keepwise.uk/account"));
         assertFalse(StoreRules.isBlocked("https://localhost/account-deletion.html"));
@@ -44,22 +54,14 @@ public class StoreRulesTest {
     }
 
     @Test
-    public void shareLinkMatchesEncodeURIComponent() {
-        assertEquals("https://keepwise.uk/library/check#share=Hi%20Mum%2C%20send%20%C2%A3200%3F%20(now)",
-            ShareLink.checkUrl("https://keepwise.uk", "  Hi Mum, send £200? (now) "));
-        assertNull(ShareLink.checkUrl("https://keepwise.uk", "  "));
-        assertNull(ShareLink.checkUrl("https://keepwise.uk", null));
-    }
-
-    @Test
-    public void cutSharesSaySo() {
+    public void sharedTextIsCutToTheAgreedLengthAndSaysSo() {
         StringBuilder s = new StringBuilder();
         for (int i = 0; i < 4000; i++) s.append('a');
-        assertFalse(ShareLink.checkUrl("https://keepwise.uk", "  " + s + "  ").contains("&cut"));
-        String cut = ShareLink.checkUrl("https://keepwise.uk", s + "b");
-        assertTrue(cut.endsWith("&cut=1"));
-        assertEquals(4000, cut.length() - "https://keepwise.uk/library/check#share=".length() - "&cut=1".length());
-        assertEquals("https://keepwise.uk/library/check#share=a%26cut%3D1", ShareLink.checkUrl("https://keepwise.uk", "a&cut=1"));
+        assertFalse(ShareLink.isCut("  " + s + "  "));
+        assertTrue(ShareLink.isCut(s + "b"));
+        assertEquals(4000, ShareLink.clean(s + "b").length());
+        assertNull(ShareLink.clean("  "));
+        assertNull(ShareLink.clean(null));
     }
 
     @Test
@@ -78,5 +80,166 @@ public class StoreRulesTest {
         assertTrue(ShareLink.isPlainText("TEXT/PLAIN"));
         assertFalse(ShareLink.isPlainText("image/png"));
         assertFalse(ShareLink.isPlainText(null));
+    }
+
+    /** J01-7: the addresses history.pushState can show without a load, as doUpdateVisitedHistory sees them. */
+    @Test
+    public void pushStateToPricingIsBlocked() {
+        for (String address : new String[] {"https://keepwise.uk/pricing", "https://keepwise.uk/pricing?plan=family#top",
+                "https://www.keepwise.uk/PRICING/", "https://keepwise.uk/library/../pricing"}) {
+            assertTrue(address, StoreRules.isBlocked(address));
+        }
+        assertFalse(StoreRules.isBlocked("https://keepwise.uk/library?from=pricing"));
+    }
+
+    /** N6: only the KeepWise site over https counts as a site load. */
+    @Test
+    public void siteLoadsAreOnlyKeepWisePagesOverHttps() {
+        assertTrue(StoreRules.isSite("https://keepwise.uk/library"));
+        assertTrue(StoreRules.isSite("https://WWW.keepwise.uk./guides"));
+        assertFalse(StoreRules.isSite("http://keepwise.uk/library"));
+        assertFalse(StoreRules.isSite("https://example.com/"));
+        assertFalse(StoreRules.isSite("https://localhost/index.html"));
+        assertFalse(StoreRules.isSite("not a url"));
+        assertFalse(StoreRules.isSite(null));
+    }
+
+    // A8: save sheet rules (mirrored by FileRulesTests on iOS).
+
+    @Test
+    public void fileNamesAndTypesThatAreAllowed() {
+        assertEquals("text/plain", StoreRules.fileMimeType("KeepWise recovery code.txt", "text/plain"));
+        assertEquals("text/plain", StoreRules.fileMimeType("notes.txt", "text/plain;charset=utf-8"));
+        assertEquals("text/calendar", StoreRules.fileMimeType("reminders.ics", "text/calendar"));
+        assertEquals("application/json", StoreRules.fileMimeType("household-backup_2026-12-22.json", "application/json"));
+        assertEquals("image/png", StoreRules.fileMimeType("card.png", "IMAGE/PNG"));
+        assertEquals("audio/wav", StoreRules.fileMimeType("code-word.wav", "audio/wav"));
+        assertEquals("audio/wav", StoreRules.fileMimeType("code-word.wav", "audio/x-wav"));
+        assertEquals("application/pdf", StoreRules.fileMimeType("plan.pdf", "application/pdf"));
+        StringBuilder longest = new StringBuilder();
+        for (int i = 0; i < 96; i++) longest.append('a');
+        assertEquals("text/plain", StoreRules.fileMimeType(longest + ".txt", "text/plain"));
+    }
+
+    @Test
+    public void fileNamesThatAreRefused() {
+        StringBuilder tooLong = new StringBuilder();
+        for (int i = 0; i < 97; i++) tooLong.append('a');
+        String[] refused = {
+            null, "", ".txt", ".hidden.txt", "a..txt", "..", "notes", "notes.", "notes.exe", "notes.TXT",
+            "notes.txt.pdf", "backup.2026.json", "../notes.txt", "a/b.txt", "a\\b.txt", "caf\u00e9.txt", "notes\n.txt",
+            "notes.txt ", "notes:txt.txt", "notes%2e.txt", tooLong + ".txt",
+        };
+        for (String name : refused) assertNull(String.valueOf(name), StoreRules.fileMimeType(name, "text/plain"));
+    }
+
+    @Test
+    public void extraDotsAreRefusedEvenWithTheRightTypeForTheLastExtension() {
+        // J08-12: with the matching type, only the name rule can refuse these, so a broken dot check would show.
+        assertNull(StoreRules.fileMimeType("notes.txt.pdf", "application/pdf"));
+        assertNull(StoreRules.fileMimeType("backup.2026.json", "application/json"));
+        assertNull(StoreRules.fileMimeType("card.exe.png", "image/png"));
+        assertNull(StoreRules.fileMimeType("a..txt", "text/plain"));
+    }
+
+    @Test
+    public void fileTypeMustMatchTheExtension() {
+        assertNull(StoreRules.fileMimeType("notes.txt", "application/json"));
+        assertNull(StoreRules.fileMimeType("plan.pdf", "text/plain"));
+        assertNull(StoreRules.fileMimeType("card.png", "image/jpeg"));
+        assertNull(StoreRules.fileMimeType("notes.txt", "audio/x-wav"));
+        assertNull(StoreRules.fileMimeType("notes.txt", ""));
+        assertNull(StoreRules.fileMimeType("notes.txt", null));
+        assertNull(StoreRules.fileMimeType("notes.txt", "text/plainx"));
+    }
+
+    @Test
+    public void fileSizeIsCappedBeforeDecoding() {
+        assertEquals(5, StoreRules.base64FileSize("aGVsbG8="));
+        assertArrayEquals("hello".getBytes(java.nio.charset.StandardCharsets.US_ASCII), StoreRules.decodeFile("aGVsbG8="));
+        assertEquals(1, StoreRules.base64FileSize("QQ=="));
+        assertEquals(3, StoreRules.base64FileSize("QUJD"));
+        // Exactly 10 MB is allowed; one byte more is refused without decoding.
+        byte[] max = new byte[StoreRules.MAX_FILE_BYTES];
+        String atLimit = java.util.Base64.getEncoder().encodeToString(max);
+        assertEquals(StoreRules.MAX_FILE_BYTES, StoreRules.base64FileSize(atLimit));
+        assertEquals(StoreRules.MAX_FILE_BYTES, StoreRules.decodeFile(atLimit).length);
+        String over = java.util.Base64.getEncoder().encodeToString(new byte[StoreRules.MAX_FILE_BYTES + 1]);
+        assertEquals(-1, StoreRules.base64FileSize(over));
+        assertNull(StoreRules.decodeFile(over));
+        StringBuilder huge = new StringBuilder();
+        for (int i = 0; i < StoreRules.MAX_BASE64_CHARS + 4; i++) huge.append('A');
+        assertEquals(-1, StoreRules.base64FileSize(huge.toString()));
+    }
+
+    @Test
+    public void badBase64IsRefused() {
+        String[] bad = { null, "", "aGVsbG8", "aGVsbG8=\n", "aGV sbG8=", "aGVs*G8=", "aGVsbG8-", "aGVsbG8_",
+            "a===", "aG=sbG8=", "====", "QQ=Q" };
+        for (String value : bad) {
+            assertEquals(String.valueOf(value), -1, StoreRules.base64FileSize(value));
+            assertNull(String.valueOf(value), StoreRules.decodeFile(value));
+        }
+    }
+
+    @Test
+    public void savesOnlyIntoAFolderThatCanCreateANewDocument() {
+        int create = android.provider.DocumentsContract.Document.FLAG_DIR_SUPPORTS_CREATE;
+        assertTrue(StoreRules.canCreateIn(create));
+        assertTrue(StoreRules.canCreateIn(create | 1));
+        // J01-5: a folder whose provider can't create documents, or won't say: refused, nothing written.
+        assertFalse(StoreRules.canCreateIn(0));
+        assertFalse(StoreRules.canCreateIn(~create));
+        assertFalse(StoreRules.canCreateIn(null));
+    }
+
+    @Test
+    public void savesOnlyToAGrantedDocumentFromAnotherApp() {
+        java.util.Set<String> own = new java.util.HashSet<>(java.util.Arrays.asList("uk.keepwise.app.fileprovider"));
+        String downloads = "com.android.providers.downloads.documents";
+        assertTrue(StoreRules.isSaveTarget("content", downloads, true, true, own));
+        // Not content://, not a document, no write grant, or no provider named.
+        assertFalse(StoreRules.isSaveTarget("file", "", true, true, own));
+        assertFalse(StoreRules.isSaveTarget("file", null, true, true, own));
+        assertFalse(StoreRules.isSaveTarget("CONTENT", downloads, true, true, own));
+        assertFalse(StoreRules.isSaveTarget(null, downloads, true, true, own));
+        assertFalse(StoreRules.isSaveTarget("content", downloads, false, true, own));
+        assertFalse(StoreRules.isSaveTarget("content", downloads, true, false, own));
+        assertFalse(StoreRules.isSaveTarget("content", "", true, true, own));
+        // The app's own provider: its own access would apply, whatever the picker said.
+        assertFalse(StoreRules.isSaveTarget("content", "uk.keepwise.app.fileprovider", true, true, own));
+        // Can't tell which providers are the app's own: refuse.
+        assertFalse(StoreRules.isSaveTarget("content", downloads, true, true, null));
+    }
+
+    @Test
+    public void aPrintWithNoFinalCallbackIsStillAnswered() {
+        // The job has moved on (queued, printing, cancelled, failed): answer at once.
+        assertTrue(StoreRules.settlePrintNow(false, 1));
+        // Still only created: check again, but never for ever.
+        assertFalse(StoreRules.settlePrintNow(true, 1));
+        assertFalse(StoreRules.settlePrintNow(true, StoreRules.PRINT_CHECKS - 1));
+        assertTrue(StoreRules.settlePrintNow(true, StoreRules.PRINT_CHECKS));
+        assertTrue(StoreRules.settlePrintNow(true, StoreRules.PRINT_CHECKS + 1));
+    }
+
+    @Test
+    public void onlyNetworkErrorsCountAsUnreachable() {
+        assertTrue(StoreRules.isUnreachableError(android.webkit.WebViewClient.ERROR_HOST_LOOKUP));
+        assertTrue(StoreRules.isUnreachableError(android.webkit.WebViewClient.ERROR_CONNECT));
+        assertTrue(StoreRules.isUnreachableError(android.webkit.WebViewClient.ERROR_TIMEOUT));
+        assertTrue(StoreRules.isUnreachableError(android.webkit.WebViewClient.ERROR_IO));
+        assertTrue(StoreRules.isUnreachableError(android.webkit.WebViewClient.ERROR_FAILED_SSL_HANDSHAKE));
+        assertTrue(StoreRules.isUnreachableError(android.webkit.WebViewClient.ERROR_PROXY_AUTHENTICATION));
+        assertFalse(StoreRules.isUnreachableError(android.webkit.WebViewClient.ERROR_BAD_URL));
+        assertFalse(StoreRules.isUnreachableError(android.webkit.WebViewClient.ERROR_REDIRECT_LOOP));
+        assertFalse(StoreRules.isUnreachableError(android.webkit.WebViewClient.ERROR_UNSUPPORTED_SCHEME));
+    }
+
+    @Test
+    public void thePreviewHostIsAddedOnlyWhenTheBuildSuppliesOne() {
+        assertArrayEquals(new String[] { "keepwise.uk", "www.keepwise.uk" }, StoreRules.hosts(""));
+        assertArrayEquals(new String[] { "keepwise.uk", "www.keepwise.uk" }, StoreRules.hosts(null));
+        assertArrayEquals(new String[] { "keepwise.uk", "www.keepwise.uk", "preview.example" }, StoreRules.hosts("preview.example"));
     }
 }

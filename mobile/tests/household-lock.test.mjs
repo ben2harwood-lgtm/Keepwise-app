@@ -54,6 +54,27 @@ test("a fragment, cancellation and a stale result cannot reveal the callback car
   assert.equal(node("callback").hidden, true);
 });
 
+test("a code word widget tap on an open lock page (a #fragment change only) still shows the card after unlock", async () => {
+  let resolve;
+  const { node, listeners, context } = screen("", { unlock: () => new Promise(done => { resolve = done; }) });
+  assert.equal(node("subject").textContent, undefined);
+  context.location.hash = "#card";
+  listeners.hashchange();
+  assert.equal(node("subject").textContent, "Your code word card");
+  assert.equal(node("heading")["aria-label"], "Your code word card is locked.");
+  // The fragment change still resets anything in progress.
+  assert.equal(node("callback").hidden, true);
+  const attempt = node("unlock").click();
+  resolve({ success: true });
+  await attempt;
+  assert.equal(node("callback").hidden, false);
+  // And back to the plain lock page: the card mode goes with it.
+  context.location.hash = "";
+  listeners.hashchange();
+  assert.equal(node("callback").hidden, true);
+  assert.notEqual(node("subject").textContent, "Your code word card");
+});
+
 test("client navigation to the plan goes through a document load, including encoded history writes", async () => {
   const navigations = [], writes = [], listeners = {};
   const location = new URL("https://keepwise.uk/guides");
@@ -147,15 +168,68 @@ const body = (text, start) => text.slice(text.indexOf(start), text.indexOf("\n  
 test("Android: a share that only changes the #fragment never leaves the web view hidden", () => {
   const resume = body(plugin, "void resume()");
   // Covered for a share only while a locked page is on screen; otherwise the page shows at once.
-  assert.match(resume, /if \(shareNavigation && lockedHere\(\) && SystemClock\.elapsedRealtime\(\) - shareAt < 2_000\)/);
-  assert.match(resume, /postDelayed\([\s\S]*shareAt == at && !away[\s\S]*showUnlessLocked\(\)/);
+  assert.match(resume, /if \(HouseholdLock\.awaitingNewPage\(shareNavigation, lockedHere\(\), SystemClock\.elapsedRealtime\(\) - shareAt\)\)/);
+  assert.match(source("android/app/src/main/java/uk/keepwise/app/HouseholdLock.java"),
+    /return navigating && lockedHere && sinceStart >= 0 && sinceStart < 2_000;/);
+  // J01-2: stays covered until the share's page is drawn, never lifted on a timer.
+  assert.match(resume, /- shareAt\)\) \{\s*(\/\/[^\n]*\n\s*)*coverUntilDrawn\(\);\s*\/\/ J01-4: a destination chosen while away may be written to only after the lock check \(PR 414\)\.\s*acceptPickedSave\(\);\s*return;/);
+  assert.doesNotMatch(resume, /postDelayed/);
   assert.match(plugin, /private boolean lockedHere\(\) \{\s*return HouseholdLock\.requiresUnlock\(view\(\)\.getUrl\(\)\) && !session\.unlocked && enabled\(\);/);
   const history = body(plugin, "void checkHistory(");
-  assert.match(history, /if \(!intercept\(url\) && shareArrived && !away\) view\(\)\.setVisibility\(View\.VISIBLE\);/);
+  // J01-2: a #fragment-only arrival shows only on a document already confirmed drawn.
+  assert.match(history, /if \(!intercept\(url\) && shareArrived && !away && !coveredUntilDrawn &&\s*HouseholdLock\.sameDocument\(drawnDocument, url\)\) view\(\)\.setVisibility\(View\.VISIBLE\);/);
+});
+
+test("Android (J09-4): a page replacing a locked one shows only once drawn, never at start or commit", () => {
+  assert.match(body(plugin, "void openingShare()"), /supersedeQueuedLock\(\);\s*if \(lockedHere\(\)\) coverUntilDrawn\(\);/);
+  // While it is covered: no other path shows the view, and no lock screen is queued over the page that is coming.
+  assert.match(body(plugin, "private boolean intercept("), /if \(widgetPage != null \|\| coveredUntilDrawn\) return true;/);
+  // J01-2: a loaded page never lifts the cover; only a drawn one does.
+  assert.doesNotMatch(body(plugin, "void pageLoaded("), /setVisibility/);
+  // The queued lock screen is itself covered until drawn, and shown from its own visual commit.
+  assert.match(body(plugin, "private boolean intercept("), /awaitingLockPage = true;\s*(\/\/[^\n]*\n\s*)*coverUntilDrawn\(\);/);
+  assert.doesNotMatch(body(plugin, "private boolean intercept("), /View\.VISIBLE/);
+  // Only a drawn document counts for #fragment-only shortcuts; a new document forgets it as it starts.
+  assert.match(body(plugin, "void pageStarted("), /drawnDocument = null;/);
+  assert.match(plugin, /void pageCommitVisible\(String url\) \{\s*(\/\/[^\n]*\n\s*)*drawnDocument = url;\s*if \(awaitingLockPage && local\("lock\.html"\)\.equals\(url\)\) \{\s*awaitingLockPage = false;/);
+  assert.match(body(plugin, "private void showUnlessLocked()"), /!coveredUntilDrawn && widgetPage == null/);
+  // Shown from onPageCommitVisible, unless it is the locked page itself; a page that never draws falls back in time.
+  const drawn = body(plugin, "void pageCommitVisible(");
+  assert.match(drawn, /if \(HouseholdLock\.requiresUnlock\(url\) && !session\.unlocked && enabled\(\)\) return;/);
+  assert.match(drawn, /coveredUntilDrawn = false;[\s\S]*showUnlessLocked\(\)/);
+  // J01-2: a page that never says it is drawn never has its cover lifted on a timer: the bundled Home opens instead,
+  // itself covered until drawn.
+  const cover = body(plugin, "private void coverUntilDrawn()");
+  assert.match(cover, /postDelayed\(\(\) -> \{\s*if \(draw == drawWait && coveredUntilDrawn\) openSafeHome\(\);\s*\}/);
+  assert.doesNotMatch(cover, /showUnlessLocked|setVisibility\(View\.VISIBLE\)|coveredUntilDrawn = false/);
+  const safe = body(plugin, "private void openSafeHome(int attempt)");
+  assert.match(safe, /coveredUntilDrawn = true;[\s\S]*setVisibility\(View\.INVISIBLE\);\s*view\(\)\.loadUrl\(local\("index\.html"\)\);/);
+  assert.doesNotMatch(safe, /View\.VISIBLE|coveredUntilDrawn = false/);
+  // Home not drawn after 10 s: loaded once more; still not drawn, the native screen. Never uncovered on a timer.
+  assert.match(safe, /postDelayed\(\(\) -> \{\s*if \(wait != safeHomeWait \|\| !coveredUntilDrawn\) return;\s*if \(attempt < 2\) openSafeHome\(attempt \+ 1\);\s*else showSafeScreen\(\);\s*\}, 10_000\);/);
+  // The native screen uses only the app's existing words: its name, Try again and Who to contact.
+  const screen = body(plugin, "private void showSafeScreen()");
+  assert.deepEqual([...screen.matchAll(/R\.string\.(\w+)/g)].map(m => m[1]), ["app_name", "try_again", "widget_contact"]);
+  assert.doesNotMatch(screen, /\.text\("|\.button\("/);
+  assert.match(screen, /hideSafeScreen\(\);\s*openSafeHome\(1\);/);
+  assert.match(screen, /startActivity\(EmergencyActivity\.intent\(activity\)\)/);
+  const strings = source("android/app/src/main/res/values/strings.xml");
+  assert.match(strings, /<string name="try_again">Try again<\/string>/);
+  assert.ok(source("www/lock.js").includes("Still locked. Try again."));
+  // Drawn at last (or a newer cover): the wait ends and the native screen goes.
+  assert.match(drawn, /coveredUntilDrawn = false;\s*drawWait\+\+;\s*safeHomeWait\+\+;\s*hideSafeScreen\(\);/);
+  assert.match(cover, /safeHomeWait\+\+;/);
+  // A widget's page that has arrived ends any cover, and emergency help drops a widget's page still on its way.
+  assert.match(body(plugin, "private boolean widgetPageArrived("), /widgetFrom = null;\s*(\/\/[^\n]*\n\s*)*coveredUntilDrawn = false;/);
+  // Emergency help no longer loads in the main web view (J01-3), so it has no widget page to drop.
+  assert.match(source("android/app/src/main/java/uk/keepwise/app/MainActivity.java"),
+    /public void onPageCommitVisible\(WebView view, String url\) \{\s*super\.onPageCommitVisible\(view, url\);\s*rules\.pageCommitVisible\(url\);/);
 });
 
 test("a reminder tap or Home note supersedes a queued lock screen on both platforms", () => {
-  assert.match(body(plugin, "public void openCheckIn("), /supersedeQueuedLock\(\);\s*getBridge\(\)\.getWebView\(\)\.loadUrl/);
+  // J01-2: a verified reminder tap drops a queued lock, and a locked page still on screen stays covered until check-in
+  // itself is drawn.
+  assert.match(body(plugin, "public void openCheckIn("), /supersedeQueuedLock\(\);\s*if \(lockedHere\(\)\) coverUntilDrawn\(\);\s*getBridge\(\)\.getWebView\(\)\.loadUrl/);
   assert.match(body(plugin, "void openingShare()"), /supersedeQueuedLock\(\);/);
   assert.match(body(plugin, "private void supersedeQueuedLock()"), /lockLoad\+\+;[\s\S]*awaitingLockPage = false;[\s\S]*pending = null;/);
   assert.match(body(bridge, "@objc func openCheckIn("), /self\.supersedeQueuedLock\(\)\s*webView\.load/);
@@ -165,8 +239,9 @@ test("a reminder tap or Home note supersedes a queued lock screen on both platfo
 });
 test("Help (openEmergency) supersedes a queued lock screen on both platforms, as a reminder tap does", () => {
   // Help pressed while a lock screen is queued: the queued lock.html must not replace emergency help or keep it hidden.
-  assert.match(body(plugin, "public void openEmergency("),
-    /supersedeQueuedLock\(\);\s*getBridge\(\)\.getWebView\(\)\.loadUrl\(getBridge\(\)\.getLocalUrl\(\) \+ "\/emergency\.html"\)/);
+  // J01-3: on Android, Help opens its own screen, so nothing queued in the main web view can touch it.
+  assert.match(body(plugin, "public void openEmergency("), /\(\(MainActivity\) getActivity\(\)\)\.openEmergencyScreen\(\);/);
+  assert.doesNotMatch(body(plugin, "public void openEmergency("), /loadUrl/);
   assert.match(body(bridge, "@objc func openEmergency("),
     /self\.supersedeQueuedLock\(\)\s*webView\.load\(URLRequest\(url: bridge\.config\.appStartServerURL\.appendingPathComponent\("emergency\.html"\)\)\)/);
   // The lock itself stays: superseding only drops the queued load, never unlocks the session.
@@ -214,4 +289,34 @@ test("a Home tap supersedes a queued lock screen on both platforms", () => {
     /supersedeQueuedLock\(\);\s*getBridge\(\)\.getWebView\(\)\.loadUrl\(getBridge\(\)\.getLocalUrl\(\) \+ "\/index\.html"\)/);
   assert.match(body(bridge, "@objc func openHome("),
     /self\.supersedeQueuedLock\(\)\s*webView\.load\(URLRequest\(url: bridge\.config\.appStartServerURL\.appendingPathComponent\("index\.html"\)\)\)/);
+});
+
+test("J01-6: a sub-frame never drives the main page; a protected address there is cancelled, not queued", () => {
+  const load = body(bridge, "override func shouldOverrideLoad(");
+  // iOS: intercept() (which queues the lock screen over the main page) runs only for the main frame.
+  assert.match(load, /guard navigationAction\.targetFrame\?\.isMainFrame == true else \{\s*if HouseholdLock\.requiresUnlock\(url\), !session\.unlocked, enabled \{ return true \}\s*return nil\s*\}\s*if intercept\(url\) \{ return true \}/);
+  assert.ok(load.indexOf("guard navigationAction.targetFrame?.isMainFrame") < load.indexOf("intercept(url)"));
+  // Android: a sub-frame request never reaches the plugins; what it may not open is cancelled there.
+  const main = source("android/app/src/main/java/uk/keepwise/app/MainActivity.java");
+  assert.match(main, /public boolean shouldOverrideUrlLoading\(WebView view, WebResourceRequest request\) \{\s*if \(!request\.isForMainFrame\(\)\) return rules == null \|\| rules\.refuseSubFrame\(request\.getUrl\(\)\.toString\(\)\);\s*boolean handled = super\.shouldOverrideUrlLoading\(view, request\);/);
+  const refuse = body(plugin, "boolean refuseSubFrame(");
+  assert.match(refuse, /return StoreRules\.isBlocked\(target\) \|\|\s*\(HouseholdLock\.requiresUnlock\(target\) && !session\.unlocked && enabled\(\)\);/);
+  assert.doesNotMatch(refuse, /intercept|pending|awaitingLockPage|loadUrl/);
+});
+
+test("J01-7: a buying page reached by pushState (/pricing) is hidden at once and left: back, or Home", () => {
+  // iOS: the address observer checks every change, including pushState, before anything else.
+  const check = body(bridge, "func checkVisiblePage(");
+  assert.match(check, /^func checkVisiblePage\(_ view: WKWebView, finished: Bool = false\) \{\s*(\/\/[^\n]*\n\s*)*if StoreRules\.isBlocked\(view\.url\) \{\s*view\.isHidden = true\s*if view\.canGoBack \{\s*view\.goBack\(\)\s*\} else if let home = bridge\?\.config\.appStartServerURL \{\s*view\.load\(URLRequest\(url: home\.appendingPathComponent\("index\.html"\)\)\)\s*\}\s*return\s*\}/);
+  assert.match(bridge, /urlObserver = webView\?\.observe\(\\\.url, options: \[\.new\]\) \{ \[weak self\] view, _ in\s*self\?\.rules\.checkVisiblePage\(view\)/);
+  // Android: doUpdateVisitedHistory (which pushState also fires) does the same.
+  const history = body(plugin, "void checkHistory(");
+  assert.match(history, /if \(StoreRules\.isBlocked\(url\)\) \{\s*leaveBlockedPage\(\);\s*return;\s*\}/);
+  assert.match(body(plugin, "private void leaveBlockedPage("), /coverUntilDrawn\(\);\s*if \(view\(\)\.canGoBack\(\)\) \{\s*leavingBlocked = true;\s*view\(\)\.goBack\(\);\s*\} else \{\s*leavingBlocked = false;\s*view\(\)\.loadUrl\(local\("index\.html"\)\);/);
+  // Back within the same document draws no page, so the page before is shown there (unless locked).
+  assert.match(history, /if \(leavingBlocked && drawnDocument != null\) \{\s*leavingBlocked = false;\s*coveredUntilDrawn = false;\s*drawWait\+\+;\s*safeHomeWait\+\+;\s*if \(!away\) showUnlessLocked\(\);\s*return;\s*\}/);
+  // The address pushState gives is one the rules block, however it is written.
+  const store = source("android/app/src/main/java/uk/keepwise/app/StoreRules.java");
+  assert.match(store, /"\/pricing"/);
+  assert.match(bridge, /static let blockedPaths = \["\/checkout", "\/pricing", "\/gift", "\/api\/billing"\]/);
 });

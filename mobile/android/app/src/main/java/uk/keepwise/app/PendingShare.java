@@ -6,10 +6,17 @@ package uk.keepwise.app;
  * never after its deadline. Times are SystemClock.elapsedRealtime() values. Main thread only.
  */
 final class PendingShare {
-    enum Outcome { DELIVER, FAILED, DROPPED, NOTHING }
+    /**
+     * LOST (Q03): a page other than the checker opened for this share finished first (the person went elsewhere, or
+     * a redirect or error page): dropped now, and reported on their next Home or return (MainActivity). A newer share
+     * never reaches here: it cancels this one first.
+     */
+    enum Outcome { DELIVER, FAILED, LOST, NOTHING }
 
     private String script = null;
     private long expires = 0L;
+    /** The marker the checker was opened with for this share: #share-image, or #share-text (Q02 J01-8). */
+    private String fragment = ShareImage.FRAGMENT;
     /** The script to run when the last outcome was DELIVER. */
     private String delivered = null;
 
@@ -18,9 +25,14 @@ final class PendingShare {
     }
 
     void await(String script, long expires) {
+        await(script, expires, ShareImage.FRAGMENT);
+    }
+
+    void await(String script, long expires, String fragment) {
         delivered = null;
         this.script = script;
         this.expires = expires;
+        this.fragment = fragment;
     }
 
     void cancel() {
@@ -29,15 +41,16 @@ final class PendingShare {
         delivered = null;
     }
 
-    /** A page finished loading: deliver to the checker page opened with #share-image, in time; otherwise drop it. */
+    /** A page finished loading: deliver to the checker page opened with this share's marker, in time; otherwise it is lost. */
     Outcome pageFinished(String url, String site, long now) {
         delivered = null;
         if (script == null) return Outcome.NOTHING;
         String waiting = script;
         long deadline = expires;
+        String marker = fragment;
         cancel();
         if (now > deadline) return Outcome.FAILED;
-        if (!ShareImage.isCheckerPage(url, site, true)) return Outcome.DROPPED;
+        if (!ShareImage.isCheckerPage(url, site, marker)) return Outcome.LOST;
         delivered = waiting;
         return Outcome.DELIVER;
     }

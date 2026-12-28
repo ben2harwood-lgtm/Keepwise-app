@@ -109,3 +109,24 @@ test("all four pages allow only local fonts and support solid glass fallbacks", 
   assert.match(css, /Newsreader, Georgia, serif/);
   assert.match(css, /Manrope, system-ui, sans-serif/);
 });
+
+test("11b round 2: largest sizes keep cards, header and 999 band inside the screen; hyphenated words stay whole", () => {
+  const css = readFileSync(new URL("../www/app.css", import.meta.url), "utf8");
+  const app = readFileSync(new URL("../www/app.js", import.meta.url), "utf8");
+  const large = css.split("@container (max-width: 14em)")[1];
+  // The header's lock button wraps under the name instead of leaving the screen.
+  assert.match(large, /\.brand \{ flex-wrap: wrap;/);
+  // Both home cards stack and wrap inside the card.
+  assert.match(large, /\.next, \.urgent \{ flex-direction: column;/);
+  assert.match(large, /#family-card:not\(\[hidden\]\) \{ flex-wrap: wrap; \}/);
+  assert.match(css, /\.next > div, #family-card > span, \.urgent > div \{ min-width: 0; \}/);
+  // 999 on its own line above the band's words; the badge never splits.
+  assert.match(large, /\.band a \{ display: flex; flex-direction: column;/);
+  assert.match(css, /content: "999";[^}]*white-space: nowrap/);
+  // A solid strip behind the status bar.
+  assert.match(css, /body::after \{[^}]*position: fixed; top: 0;[^}]*height: env\(safe-area-inset-top\); background: var\(--solid\);/);
+  // "check-in" never breaks at its hyphen; the words are unchanged.
+  assert.match(css, /\.nowrap \{ white-space: nowrap; \}/);
+  assert.match(app, /keepHyphenatedWhole\(document\.body\);/);
+  assert.match(app, /span\.className = "nowrap";\s*span\.textContent = part;/);
+});

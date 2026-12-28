@@ -126,6 +126,15 @@ body::before {
   z-index: -1;
   background: var(--field);
 }
+/* Content scrolling up passes under a solid strip behind the status bar, never bare behind the clock (11b). The home's
+   strip matches its forest header. */
+body::after {
+  content: ""; position: fixed; top: 0; left: 0; right: 0; z-index: 30; pointer-events: none;
+  height: env(safe-area-inset-top); background: var(--solid);
+}
+body:has(.hero)::after { background: var(--forest-solid); }
+/* Hyphenated words ("check-in") stay whole: app.js wraps them, so a line never breaks at the hyphen. */
+.nowrap { white-space: nowrap; }
 .hero {
   margin: calc(-1 * var(--top)) calc(-1 * var(--right)) 0 calc(-1 * var(--left));
   padding: var(--top) var(--right) 20px var(--left);
@@ -198,6 +207,8 @@ svg {
 .button--urgent:active { background: var(--urgent-pressed); color: var(--white); }
 .urgent:focus-within { outline: 3px solid var(--accent); }
 .urgent span { display: block; }
+/* Flex items may shrink below their longest word, so text wraps inside its card instead of running past the edge. */
+.next > div, #family-card > span, .urgent > div { min-width: 0; }
 
 .next p, .reminder .note { font-size: .875rem; color: var(--muted); margin-top: 4px; }
 .ring {
@@ -328,6 +339,36 @@ details p:last-child { margin-bottom: 0; }
 .lock-screen .button { font: 800 1.0625rem Manrope, system-ui, sans-serif; border: 0; min-height: 58px; }
 .lock-screen .help { font-size: .875rem; font-weight: 700; }
 
+/*
+ * iPad and other wide screens: the pages use the width instead of a phone-width column. Measured in rem, so the column
+ * grows with Dynamic Type and fills the screen at the largest sizes. Layout only: the order of everything is unchanged
+ * (on the emergency page 999 stays above the routes, in the same order). Narrower than 760px, every iPhone included,
+ * nothing changes.
+ */
+@media (min-width: 760px) {
+  body { max-width: 52rem; }
+  .tabs { max-width: 40rem; }
+  /* The page's end clears the floating tab bar at the smallest text sizes too (its tabs are at least 50px high). */
+  .foot:has(+ .tabs) { padding-bottom: max(6rem, 56px); }
+  .lock-screen { max-width: 34rem; }
+  /*
+   * The emergency page widens only while its large-text arrangement can't change: at every text size where the old
+   * 640px column put 999 on its own line above the words (narrower than 14em, below), the column stays 640px; at
+   * smaller sizes it widens up to 52rem. So 999, the band and the routes keep their places at every size.
+   */
+  body:has(.band) { max-width: max(640px, min(52rem, calc(1028px - 8.5rem))); }
+  /*
+   * Largest text sizes on a wide screen: the 52rem column is never narrower than 14em, so the rule below can't fire
+   * here. Once the screen is 28em of text wide or less (the biggest Accessibility sizes on every iPad), the tab bar
+   * sits at the page's end, as on iPhone, instead of floating over the page. Same order; only the tab bar changes.
+   */
+  @container (max-width: 28em) {
+    .tabs { position: static; margin-top: 16px; flex-wrap: wrap; border-radius: 24px; }
+    .tabs a { flex: 1 1 auto; min-width: min(100%, 5em); padding: 6px 10px; font-size: .875rem; }
+    .foot:has(+ .tabs) { padding: 8px 0 12px; }
+  }
+}
+
 /* A jump from one emergency card to another shows that card's words without a second tap. Phones too old for the first
    rule still scroll to the card's title, and the outline marks it. */
 details:target::details-content { content-visibility: visible; display: block; }
@@ -342,10 +383,18 @@ details[id], .card[id] { scroll-margin-top: calc(8px + env(safe-area-inset-top))
  * nothing is hidden behind it. Container query units follow the body's own text size, so this tracks Dynamic Type.
  */
 @container (max-width: 14em) {
-  .tabs { position: static; margin-top: 16px; flex-wrap: wrap; }
+  .tabs { position: static; margin-top: 16px; flex-wrap: wrap; border-radius: 24px; }
   .tabs a { flex: 1 1 auto; min-width: min(100%, 5em); padding: 6px 10px; font-size: .875rem; }
   .foot:has(+ .tabs) { padding: 8px 0 12px; }
   .tile { font-size: 1rem; }
   /* Headings grow no wider than the screen allows, so long words still fit whole. */
   h1, h2, #greeting { font-size: min(1em * 1.5, 13cqi); }
+  /* The header's lock button moves under the name rather than off the screen. */
+  .brand { flex-wrap: wrap; border-radius: 24px; font-size: min(1.1875rem, 12cqi); }
+  /* The check-in ring sits above its words, and both cards' words wrap inside the card. */
+  .next, .urgent { flex-direction: column; align-items: flex-start; }
+  .urgent::after { position: absolute; top: 28px; right: 18px; }
+  #family-card:not([hidden]) { flex-wrap: wrap; }
+  /* 999 on its own line above the band's words, which wrap inside the band. */
+  .band a { display: flex; flex-direction: column; align-items: flex-start; text-align: start; }
 }

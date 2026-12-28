@@ -339,8 +339,11 @@ function parse(html: string): El {
     hasAttribute(k) { return this.attrs.has(k); },
     toggleAttribute(k, on) { if (on) this.attrs.set(k, ""); else this.attrs.delete(k); },
     closest(selector) {
-      const name = selector.match(/^\[([\w-]+)\]$/)![1];
-      for (let at: El | null = this; at; at = at.parentElement) if (at.attrs.has(name)) return at;
+      // Attribute selectors and lists of them, as the guard uses; a class selector matches a class attribute word.
+      const parts = selector.split(",").map(part => part.trim());
+      const matches = (el: El) => parts.some(part => part.startsWith(".")
+        ? (el.attrs.get("class") ?? "").split(/\s+/).includes(part.slice(1)) : el.attrs.has(part.match(/^\[([\w-]+)\]$/)![1]));
+      for (let at: El | null = this; at; at = at.parentElement) if (matches(at)) return at;
       return null;
     },
     get textContent() { return this.childNodes.map(c => c.nodeType === 3 ? c.nodeValue : (c as El).textContent).join(""); },
@@ -395,8 +398,9 @@ it("the real store guard keeps StoreKit's price visible only on the iPhone purch
     expect(guarded(html, path, IOS).hidden("£79.99 a year"), path).toBe(true);
   }
   for (const ua of [ANDROID, WEB, "Mozilla/5.0 (ios)"]) expect(guarded(html, "/app/membership", ua).hidden("£79.99 a year"), ua).toBe(true);
-  // Outside the screen's root, the same page and app still hide a membership price.
-  const outside = html.replace("data-kw-apple-paywall=\"\"", "");
+  // Outside the screen's root, the same page and app still hide a membership price. Since Q03 J01-7 (merged with
+  // the Apple subscriptions) the guard hides prices only inside something commercial, so the moved price sits in one.
+  const outside = html.replace("data-kw-apple-paywall=\"\"", "data-kw-commercial=\"\"");
   expect(guarded(outside, "/app/membership", IOS).hidden("£79.99 a year")).toBe(true);
 });
 

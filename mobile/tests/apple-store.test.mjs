@@ -123,7 +123,10 @@ test("Ask to Buy: a pending purchase is remembered on the phone for the account 
   // Cleared wherever a transaction for the product shows up: updates, unfinished and restore.
   assert.equal(count(plugin, /Self\.waiting\.clear\(result\.unsafePayloadValue\)/g), 3);
   assert.match(plugin, /static let maxAge: TimeInterval = 24 \* 60 \* 60/);
-  assert.match(plugin, /marks\.removeAll \{ now\.timeIntervalSince\(\$0\.at\) > Self\.maxAge \}/);
+  // Older than a day, or dated more than a day ahead (the clock moved), is dropped.
+  assert.match(plugin, /marks\.removeAll \{ abs\(now\.timeIntervalSince\(\$0\.at\)\) > Self\.maxAge \}/);
+  // No note without the website's account mark.
+  assert.match(plugin, /func mark\(_ productId: String, token: UUID, account: String, at now: Date = Date\(\)\) \{\s*guard !account\.isEmpty else \{ return \}/);
   // One locked way to the note: no other line reads or writes it.
   const change = plugin.match(/private func change<T>[\s\S]*?\n    \}\n/)[0];
   assert.match(change, /Self\.lock\.lock\(\)\s*defer \{ Self\.lock\.unlock\(\) \}/);

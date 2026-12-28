@@ -51,18 +51,33 @@ The listing text, privacy answers and reviewer notes for version 1 are in `SUBMI
 
 - Bundle id / application id: `uk.keepwise.app`; share extension `uk.keepwise.app.CheckThis`
 - App group: `group.uk.keepwise.app` (register in the Apple developer portal for both ids)
-- iOS sharing stays off. In a future enabled build, only `keepwise://check` can wake the inbox.
-  If the system declines, tap Done and open KeepWise manually. Check pickup on cold launch and return from the background.
+- iOS sharing stays off. In a future enabled build the share extension saves what was shared, shows
+  "Tap Done, then open KeepWise." and never opens the app itself (Apple supports opening the app only from Today
+  and iMessage extensions; review finding J01-13). The person taps Done and opens KeepWise; check pickup on cold
+  launch and on return from the background. `keepwise://check` stays the only address that reaches the inbox.
 
 ## Store listing facts (drafts; copy goes through the claims and content rules)
 
 - Name: KeepWise. Subtitle (30 chars max): "Family safety for the AI age".
-- Category: Lifestyle (primary), Utilities (secondary). Age rating: 4+ / Everyone (the app itself has no
-  user-generated content; the emergency page names services for sexual abuse, so answer the rating questionnaire
-  honestly: "infrequent/mild mature themes" if asked).
+- Category: Lifestyle (primary), Utilities (secondary). Age rating: no fixed rating. Answer Apple's and Google's
+  questionnaires honestly and use the rating they give. The emergency page names services for sexual abuse,
+  blackmail and self-harm, so expect "infrequent mature or suggestive themes", which Apple currently rates **9+**
+  (review finding J01-5; Apple 2.3.6).
 - Privacy labels (iOS) and Data safety (Play): use the recommended answers in
   [STORE-PACK-V1.md section 4](STORE-PACK-V1.md#4-privacy-answers-pre-filled-provisional), which cover the
-  website inside the app, including household sharing. No tracking, no third-party SDKs.
+  website inside the app, including household sharing. No tracking, no ads or analytics SDKs.
+- **Privacy manifests (NOT YET ATTESTED).** `mobile/ios/App/App/PrivacyInfo.xcprivacy` and
+  `CheckThis/PrivacyInfo.xcprivacy` declare the seven collected data types from STORE-PACK-V1 section 4 (email
+  address, user ID, device ID, purchase history, other user content, other usage data, other data types), each
+  linked to the person, not used for tracking, purpose App Functionality. Ben attests them only after his provider
+  checks; until this line says "attested on <date>", they are provisional and App Store Connect must not be filled
+  from them. Required-reason APIs: UserDefaults CA92.1, file timestamps C617.1.
+- **Third-party SDK manifest.** Capacitor (`@capacitor/ios`) is on Apple's list of SDKs that need their own privacy
+  manifest. It ships one (`Capacitor_Capacitor.bundle/PrivacyInfo.xcprivacy`, no collected data, no
+  required-reason APIs). Before each submission, check it is inside the archive
+  (`find App.xcarchive -name PrivacyInfo.xcprivacy` should list the app's and Capacitor's), then in Xcode
+  Organizer use **Generate Privacy Report** on the signed archive and save the PDF in store-apps/. The report
+  needs the Xcode app; there is no command-line equivalent.
 - Support URL `https://keepwise.uk/trust` or a contact page; privacy policy `https://keepwise.uk/privacy`.
 - Account deletion is built and awaiting device checks and Ben’s Apple/Play answers. In R1 the bundled
   page links to `https://keepwise.uk/account/delete` in the sign-in view. Only the website submits the form.
@@ -79,8 +94,12 @@ Keep the checker off. Use no real account data, calls or messages.
 2. Open **Delete my account** offline. Check the connection note, no local form and a working return link.
    Reconnect and tap **Continue to delete my account**. Check the signed-out instructions and email link.
 3. On an R1 test build, sign in with a disposable test account. Verify the same session from home and
-   Account, the running membership block, the cancellation or refund route and, after the membership ends,
-   confirmation, deletion and sign-out. Check for prices or buying links on each deletion screen.
+   Account. With an **active** membership, the deletion page must offer **an option to delete the account
+   immediately** (Apple's account-deletion guidance for subscriptions; review finding J01-2), beside any scheduled
+   deletion at the end of the paid period, and must explain what happens to billing. A running membership must
+   never block deletion, and support email alone is not enough. Walk every step through the app: confirmation,
+   cancel, done and the POST to `/auth/delete-account` (the native guards allow all deletion child routes), then
+   deletion and sign-out. Check for prices or buying links on each deletion screen.
    Keep submission blocked until both devices pass and Team 2 and Ben verify the route and store answers.
 4. Household plan offline (A4, only on an app configured with `--plan-offline` whose site has
    `KEEPWISE_APP_OFFLINE=1`; the plan opens offline only when A3's `householdUnlocked` answers true). Signed in with the test account,
@@ -109,13 +128,17 @@ Keep the checker off. Use no real account data, calls or messages.
 
 ## Notes for Apple's reviewer (paste in App Review Information)
 
-> Family check-in reminders. Read UK contact numbers offline. Calls, texts and websites need service.
-> The scam checker is off in version 1.
-> The app has no sales offers or purchase links. Signed-in members can see their existing renewal terms and paid receipts.
-> Demo member sign-in: [created before submission].
+Withdrawn 28 Dec (outside review Q06, J01-17): the iPhone and iPad app sells the membership as an Apple
+subscription, so "no sales offers" is no longer true there. Use the Apple and Google reviewer notes in
+[STORE-PACK-V1.md section 3](STORE-PACK-V1.md#3-notes-for-the-reviewers) (pending Ben + Astra, CLM-q06-018 and CLM-q06-019).
 
 ## Checks before each submission
 
+- [ ] **HOLD CLM-8502 (release blocker):** the Shout line on the bundled emergency page (`mobile/www/emergency.html`,
+      "Your child is distressed, or at risk of self-harm") changed its link in 16a7a8645 (a blank text to 85258, the
+      visible words unchanged), so its approval lapsed and CLM-8502 is `pending-ben`. Ben must re-approve it himself
+      (`node scripts/approved-wording.mjs CLM-8502`) before this reaches the website branch or any store build. Only
+      Ben runs that command. `mobile/tests/emergency.test.mjs` keeps this line here while the claim is pending.
 - [ ] For the OFF release, confirm there is no share entry on either platform, no Android SEND alias, no
       `CheckThis.appex` or wake-up scheme in the iOS archive, and no checker prompt on the home screen.
       Check the app privacy manifest. Keep share-to-check out of the listing.
@@ -125,10 +148,15 @@ Additional checks for a future checker-enabled release only
 - [ ] `/library/check` (the scam checker, Team 5 PR 41, with its `kw:share-image` listener) is live and on the launch
       list of the site the build points at. Clear the holds below before configuring with `--checker-live`.
       Verify the Android SEND filters, iOS scheme and embedded extension, and both privacy manifests.
-- [ ] Share from Messages, WhatsApp, Mail and Safari on a real iPhone and Android phone opens the checker with the text
+- [ ] Share from Messages, WhatsApp, Mail and Safari on a real iPhone and Android phone. iPhone: the extension
+      says "Tap Done, then open KeepWise."; tap Done, open KeepWise yourself, and the checker opens with the text
+      (the extension never opens the app itself). Android: the checker opens with the text
 - [ ] Share a screenshot on a real iPhone and Android phone: it reaches the checker; a second share while the
       checker is open replaces the first; turning the phone off for a minute mid-share shows "couldn't check the
       picture" and never the old picture; a share that can't be read shows the home-screen note
+- [ ] Text that isn't checked has its own home-screen line (CLM-418-007, pending). Ben approves CLM-418-007 and
+      `SHARE_TEXT_FAILED_APPROVED` in `mobile/www/app.js` is set to true before `--checker-live` is switched on;
+      until then a failed text share shows the picture line.
 
 
 Named holds from Astra's PR 75 review (round 6). Each must be closed before `--checker-live` is switched on:
@@ -148,6 +176,24 @@ Named holds from Astra's PR 75 review (round 6). Each must be closed before `--c
   - [ ] Android CI must pass `ShareReadsTest.ninthShareReportsFailureWhileEightProvidersIgnoreCancellation`,
         `uncooperativeProviderFailsAtSixteenSecondsAndLateResultIsDropped` and both callback-order tests.
 
+Must-fix before the checker is switched on (outside review of 28 Dec, findings J01-8 to J01-12). Not built for the
+January release, which keeps the checker off:
+
+- [ ] **J01-8 (blocker): shared messages on a shared phone.** Returning to KeepWise consumes a waiting share outside
+      the household lock, so the next person to open the phone can see it; shared text also travels in the address
+      fragment. Ask for confirmation or authentication before showing a pending share, hand text over through a
+      one-use, origin-checked handover like the picture flow, and clear pending and shown shares on sign-out.
+- [ ] **J01-9 (blocker): a replacement share can lose the newest item or let an older picture through.** Ownership
+      check and write are separate steps across processes. Coordinate replacement, ownership and publication so a
+      stale writer can't touch a newer request and a failed replacement can't authorise an older delivery.
+- [ ] **J01-10: the message around a link can be lost.** A share with both a link and text gives only the link.
+      Collect text and links separately per item, then deduplicate and apply the length limit.
+- [ ] **J01-11: the share extension can wait forever.** No deadline for an attachment provider that never answers,
+      and Done stays hidden. Add a cancellable read deadline, an independent expiry for the pending picture, and
+      always offer a way to close the extension.
+- [ ] **J01-12: moving the clock back can revive an expired share.** Freshness checks accept negative ages. Reject
+      future-dated records and use elapsed time for delivery deadlines.
+
 Before store submission (with or without the checker):
 
 - [ ] The web `/emergency` page matches the offline copy (PR 71: 999 first, 101 separate, threshold before listening
@@ -160,3 +206,19 @@ Before store submission (with or without the checker):
 - [ ] `npm test` green; offline page matches `app/emergency/page.tsx`
 - [ ] Native unit tests green in CI (Android JUnit + Robolectric, iPhone AppTests)
 - [ ] Screenshots: 6.9" iPhone and 13" iPad (iOS); phone + 7"/10" tablet (Play)
+
+## Open items from the simulator device test (28 Dec 2026, not fixed yet)
+
+Found in the iOS simulator pass (iOS 26.5). Each needs a fix or a decision before submission.
+
+- [ ] **Widgets claimed but not built on iPhone.** The iPhone app has no widget extension yet (README: iPhone
+      "not yet"). LISTING.md and the STORE-PACK-V1 reviewer note now say "Home Screen widgets (Android)". iPhone
+      widgets are planned as N5 (WidgetKit extension `uk.keepwise.app.Widgets`); until it ships, keep the widget
+      section out of the App Store listing and the Apple reviewer note (Apple 2.3).
+- [ ] **Largest text size breaks the layout.** At the largest accessibility text size words break mid-word
+      ("KeepWis/e", tab labels "Hom/e"), the floating tab bar covers content and the "999" badge on Who to contact
+      stacks as 9/9/9. At the largest standard size, the "Show" button breaks as "Sho/w". A CSS fix exists on
+      another branch (a062a173); re-run the check at AX1 and AX5 once it is merged.
+- [ ] **Nothing is shown when the site can't be reached.** With the phone online but keepwise.uk unreachable,
+      tapping Learn (or another website tab) does nothing: no page and no note. The offline note covers only "no
+      connection". Planned as N6 (show the bundled note on a failed main-frame load or no first paint in 8 s).

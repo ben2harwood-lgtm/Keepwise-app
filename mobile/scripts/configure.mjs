@@ -4,7 +4,8 @@
 // Writes www/site.js (read by the home screen) and the allowed hosts in capacitor.config.json.
 // Store builds always use https://keepwise.uk. Test builds may use the preview site.
 // --checker-live: shared messages and screenshots open the scam checker (/library/check). Only pass it once that page
-// is live on the site the build points at. OFF omits both share entries and the iOS wake-up scheme.
+// is live on the site the build points at. OFF omits both share entries. The iOS keepwise:// scheme is registered in
+// every build (Home Screen widget taps use it); the app refuses its wake-up route while the checker is off.
 // --plan-offline: the home's Plan tab stays a link with no connection, so the household plan the site keeps for
 // offline use can open (A4). Only pass it once the site the build points at has KEEPWISE_APP_OFFLINE=1.
 import { accountPathAllowed } from "../../lib/account-release.mjs";
@@ -14,7 +15,22 @@ import { dirname, join } from "node:path";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PRODUCTION = "https://keepwise.uk";
-const ALLOWED = new Set([PRODUCTION, "https://keepwise-preview.ben2harwood.workers.dev"]);
+// The preview site for test builds is never committed: KW_PREVIEW_SITE, or the first line of mobile/preview-site.local
+// (git-ignored; see preview-site.local.example). Without either, only the production site is allowed.
+export function previewSite(env = process.env) {
+  let value = env.KW_PREVIEW_SITE;
+  if (!value) {
+    try {
+      value = readFileSync(join(root, "preview-site.local"), "utf8").split("\n")[0].trim();
+    } catch {
+      value = "";
+    }
+  }
+  if (!value) return null;
+  const url = new URL(value);
+  if (url.protocol !== "https:") throw new Error("The preview site must be an https address");
+  return url.origin;
+}
 
 function shareEntry(xml, name, enabled) {
   const start = "<!-- " + name + " -->\n";
@@ -46,6 +62,8 @@ export function configure(site = PRODUCTION, { checkerLive = false, planOffline 
   const accounts = accountPathAllowed("/sign-in", undefined);
   const url = new URL(site);
   const origin = url.origin;
+  const preview = previewSite();
+  const ALLOWED = new Set(preview ? [PRODUCTION, preview] : [PRODUCTION]);
   if (!ALLOWED.has(origin)) throw new Error(`Unknown KeepWise site: ${origin}. Allowed: ${[...ALLOWED].join(", ")}`);
   const hosts = [url.host];
   configureExtension(checkerLive);
@@ -64,7 +82,7 @@ export function configure(site = PRODUCTION, { checkerLive = false, planOffline 
   const live = (text) => text.replace(/(<key>KWCheckerLive<\/key>\s*)<(true|false)\/>/, `$1<${checkerLive}/>`);
   // A7-1: the StoreKit plugin is registered only in builds made with --apple-iap (off by default).
   const iap = (text) => text.replace(/(<key>KWAppleIAP<\/key>\s*)<(true|false)\/>/, `$1<${appleIap}/>`);
-  writeFileSync(plistPath, shareEntry(iap(live(withSite)), "wake-scheme", checkerLive));
+  writeFileSync(plistPath, iap(live(withSite)));
   // The share extension checks it too, before it reads or saves anything.
   const extPlistPath = join(root, "ios/App/CheckThis/Info.plist");
   writeFileSync(extPlistPath, live(readFileSync(extPlistPath, "utf8")));

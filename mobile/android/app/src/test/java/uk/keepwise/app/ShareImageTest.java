@@ -130,4 +130,19 @@ public class ShareImageTest {
         assertNull(ShareImage.origin("https://keepwise.uk:444"));
         assertNull(ShareImage.handOverScript(t, SITE, JPEG, 0L));
     }
+
+    /** Q03 review: a return to the app shows a lost share's note only on Home or the checker, never over another page. */
+    @Test
+    public void aLostSharesNoteOnAReturnShowsOnlyOnHomeOrTheChecker() {
+        String local = "https://localhost";
+        assertTrue(ShareImage.reportsLostShareOn("https://localhost/index.html", local, SITE));
+        assertTrue(ShareImage.reportsLostShareOn("https://localhost/", local, SITE));
+        assertTrue(ShareImage.reportsLostShareOn("https://keepwise.uk/library/check", local, SITE));
+        assertTrue(ShareImage.reportsLostShareOn("https://keepwise.uk/library/check#share-text", local, SITE));
+        // Back from a picker or a system dialog on another page: the note waits for the next Home.
+        assertFalse(ShareImage.reportsLostShareOn("https://keepwise.uk/account", local, SITE));
+        assertFalse(ShareImage.reportsLostShareOn("https://localhost/check-in.html", local, SITE));
+        assertFalse(ShareImage.reportsLostShareOn("https://localhost/index.html#share-failed", local, SITE));
+        assertFalse(ShareImage.reportsLostShareOn(null, local, SITE));
+    }
 }

@@ -19,6 +19,7 @@ The sharing rows describe the enabled flow. The checker stays off in store build
 | Emergency contacts that work with no connection, with tap-to-call | yes | yes | `www/emergency.html` |
 | Home screen that opens instantly and offline | yes | yes | `www/index.html` |
 | Household plan opens with no connection (A4, off until the site sets `KEEPWISE_APP_OFFLINE=1`; see `docs/KW161.md`) | yes | yes | `lib/pwa/worker.js`, `components/household/SavedOnPhone.tsx`; native `openEmergency`, `setPlanSaved`, `planSaved`; and A3's `householdUnlocked` (true only while the lock is on and passed) |
+| Home Screen widgets (A5): Who to contact, Next family check-in, Your family code word card. Home Screen only; they hold only the reminder choice and show no names, numbers or code word | not yet | yes | `Widgets.java`, `WidgetData.java`, `WidgetsPlugin.java` (`Widgets.update({ checkIn })` from `www/app.js`, bundled pages only) |
 | Share a screenshot or photo into the checker | `CheckThis` accepts one image | `SEND image/*` | `SharedImageInbox`, `ShareImage.java` |
 
 ## Household lock (A3, Tier 2, held for review)
@@ -34,7 +35,32 @@ Turning the setting off or back on requires device authentication.
   because the platform cannot enforce that combination. No new SDK or external plugin.
 - With a device credential the plan lock defaults on. Without one the setting is off and the card is
   unavailable. The app stores only the preference in UserDefaults (CA92.1) or private SharedPreferences.
-  The OS verifies the user. A session ends on cold start or after five minutes in the background.
+  The OS verifies the user. A session ends on cold start, after five minutes in the background, or after
+  five minutes in front with no touch, key or D-pad press while unlocked. On iPhone and iPad, touches and typing both
+  count: typing on a hardware keyboard in the page reaches the app through `KeyActivity`, a keydown listener in
+  its own content world that only restarts the idle count, at most once every five seconds.
+- Account change (Astra Q02 J01-1): the app watches the site's sign-in cookies natively (HttpOnly, so a page can't
+  fake them). Each sign-in has its own `kw_adult_session-<id>`, `kw_adult_renew-<id>` and `kw_adult_kept-<id>`, and
+  `kw_adult_current` names the one in use, by the website's own rule (`lib/auth/renewal.ts`, `signInHere`); the older
+  fixed `kw_adult_session` and `kw_adult_renew` count only while no named cookie is present. It keeps only a SHA-256 of the signed-in account (the
+  session token's `sub`) in memory, so the hourly renewal is not a change. A session that expires counts as
+  signing out. On sign-in, sign-out or another adult:
+  the household re-locks, a Face ID or credential prompt is cancelled, file tickets and print are dropped (and on
+  iPhone an open share sheet or print preview closes), a picture waiting for the checker is dropped, plan-saved,
+  course resume, the lock-off choice (the lock goes back on) and on Android the chosen save folder are cleared, and
+  a protected page on screen is covered and replaced by Home (Android clears Back history once Home loads; iPhone
+  can't clear it, so every Back and Forward page from before the change is recorded: a move to one, including a
+  back-forward cache restore or the site's own Back link, goes to Home, and swipes stay off while any is left,
+  in practice for the rest of the session). The page on screen at the change is recorded too.
+  iOS: WKHTTPCookieStoreObserver, reading only HttpOnly cookies with path "/" on the configured site host; a site
+  page is shown only after the cookies its response set have been read (so a sign-in that redirects to a protected
+  page meets the lock), and again on return to the app. Android: CookieManager, read on each page start, page
+  finish, in-page address change, navigation decision and return to the app (it can't see cookie flags).
+  A code word or check-in widget tap still on its way is dropped too (emergency help is always kept: an expiring
+  session counts as a change, and that page holds no account data), with only its own cover (Android
+  widgetPage; iPhone the widget page waiting for the web view), and every widget tap moves the file generation.
+  On Android the widget cover, a cover waiting for a page to draw and the safe Home screen all count as covered for
+  every file ticket, save, Save as PDF and print check.
 - The bundled family card requires a fresh unlock, even with the plan lock off. It shows the callback
   rule from `components/free-tools/CallbackCard.tsx` and links online to the existing tool. The family
   chooses its word aloud. There is no saved word in the household record or the website tool.
@@ -104,6 +130,25 @@ it never reaches the server or its logs. Cut at 4,000 UTF-16 units; a cut share 
 check, then clears the address. iOS hands the text from the extension to the app through the app group
 `group.uk.keepwise.app` (one item, read once, dropped after 10 minutes).
 
+For the checker-enabled release (Q02 J01-8 to J01-12; the checker stays off until approved). All of this is on
+iPhone; Android has the J01-8 parts, as noted:
+
+- Shared text no longer goes in the address. The app opens `/library/check#share-text` (a marker only) and hands the
+  text over in memory with `www/share-text-handover.js`: a `kw:share-text` event with `{ text, cut, id }`, a one-use
+  id, only on the checker on the app's own site, before a deadline. It uses the same ready flag and cancel script as
+  screenshots. Android does the same (`ShareLink.handOverScript`) and no longer builds a `#share=` link; the Home
+  screen's own check box (`www/logic.js`) still does, for text typed there.
+- A waiting share is shown only after the family answers "Check it" in the app (CLM-418-003 to 005, pending). "Not
+  now", leaving the app, a newer share or an account change drops it. An account change or sign-out also clears the
+  extension's folder and leaves a checker page that is on screen. Android asks the same question with the same
+  approval switch (`ShareHold.APPROVED`), for text and pictures, and drops the held share on leaving the app, a newer
+  share, emergency help, a widget or reminder tap, and an account change (which also leaves a checker page on screen).
+- The extension and the app take a file lock (`share.lock`, flock) in the app group around starting a request and
+  around checking and saving a result. An owner marker that can't be rewritten authorises nothing.
+- The extension collects message text and links separately from every attachment, then removes repeats, then cuts
+  to 4,000. Reading has a 20-second deadline, Done always shows, and a waiting share has its own expiry timer.
+- Freshness uses elapsed time since boot (with the boot id), and records dated in the future are refused.
+
 ## No buying inside the apps
 
 Apple still bans UK apps from linking to web payment (the CMA's steering rule was consulted on in July 2026 and is not
@@ -150,6 +195,30 @@ Before the first submission, walk the app signed out and signed in: no sales off
   (`app/kw-offline.js`) to keep the session to resume and the next one, each with its paper version. Only published
   sessions, fetched without cookies, and only while the offline worker is switched on (`KEEPWISE_PWA=1`).
 
+## Known risks for the first version
+
+Home Screen widgets and reminders (A5, PR 418). Accepted for the first version and written down here; each needs code
+before it is closed.
+
+- **J01-5: the countdown can drift from the reminders actually scheduled.** The check-in widget works its count out
+  from the reminder choice and the last scheduled date, not from each scheduled reminder's own date. After a time zone
+  change the count can be a day out, or end early, until the app home is opened and the reminders are checked again.
+  The reminders themselves carry their own dates (each is checked by id and date, and rescheduled if its date changed).
+- **J01-6: the widget can keep an old count if the app can't reach it.** The app home tries three times, a second
+  apart, to hand the reminder choice to the widget, then stops without telling the family. Until the home is opened
+  again, the widget can still show a countdown after reminders are switched off.
+- **J01-13: with no screen lock, the code word card can't be opened.** The card needs the phone's own unlock. On a phone
+  with no PIN, pattern or password, the code word widget opens a lock screen that says "Still locked. Try again." with
+  no explanation of why. This is acceptable for a pilot on phones that have a screen lock; the explanation needs
+  approved wording first.
+
+When the site can't be reached (N6, PR 418). Accepted for the first version:
+
+- **A CDN 5xx doesn't count as unreachable.** The app opens the bundled Home only when a load of the site fails at the
+  network (no connection, the host can't be found or won't connect, a timeout, a broken secure connection) or gets no
+  answer within 8 seconds. If the site's CDN does answer, with a server error page (a 5xx), that page shows instead.
+  Treating a main-frame 5xx from the site as unreachable is a follow-up.
+
 ## Privacy
 
 - No analytics, no tracking SDKs, no ads. Plugins: `@capacitor/app`, `@capacitor/local-notifications` only.
@@ -168,11 +237,18 @@ cd mobile
 npm ci
 npm test                         # store rules, share link, reminders, offline page vs app/emergency
 node scripts/configure.mjs       # store builds: https://keepwise.uk (default)
-node scripts/configure.mjs https://keepwise-preview.ben2harwood.workers.dev   # test builds only; don't commit
+node scripts/configure.mjs <the preview host's https address>   # test builds only; don't commit the result
 node scripts/configure.mjs --plan-offline   # A4: only once the site sets KEEPWISE_APP_OFFLINE=1; don't commit
 npx cap sync
 node scripts/icons.mjs           # redraw icons and splash from the KeepWise mark (needs Playwright)
 ```
+
+The preview host is never written into the repo. Put its https address on the first line of
+`mobile/preview-site.local` (git-ignored; copy `mobile/preview-site.local.example`) or set `KW_PREVIEW_SITE`.
+`configure.mjs` allows it only then, and writes it into the iOS Info.plist (`KWSite`) and Android strings for that
+test build; Android's Gradle build reads the same file (or `-PkwPreviewHost=<host>`) into `BuildConfig.PREVIEW_HOST`.
+Store builds have neither, so only keepwise.uk is allowed. `tests/no-preview-host.test.mjs` fails if a
+`<name>.<account>.workers.dev` address appears in tracked files.
 
 CI (`.github/workflows/mobile.yml`) runs the tests, builds a debug APK (downloadable from the run for testing on an
 Android phone) and an unsigned iPhone simulator build with Xcode 26 on GitHub's free macOS runner. Signed builds and

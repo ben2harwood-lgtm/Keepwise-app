@@ -8,13 +8,15 @@
   async function listen() {
     await plugins.LocalNotifications.addListener("localNotificationActionPerformed", event => {
       const id = Number(event?.notification?.id);
-      if (!Number.isInteger(id) || id < 1001 || id > 1012) return;
-      openCheckIn();
+      if (!Number.isInteger(id) || id < 1001 || id > 1036) return;
+      // J01-9: the install's token from the reminder's own extra; the app opens check-in only if it matches.
+      const token = event?.notification?.extra?.token;
+      openCheckIn(typeof token === "string" ? token : "");
     });
   }
-  async function openCheckIn() {
+  async function openCheckIn(token) {
     try {
-      await plugins.StoreRules.openCheckIn();
+      await plugins.StoreRules.openCheckIn({ token });
     } catch {
       // The bundled home also offers a direct link if the bridge is unavailable.
       if (location.hostname === "localhost") location.href = "check-in.html";

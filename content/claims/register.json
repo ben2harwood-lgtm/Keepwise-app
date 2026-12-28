@@ -1097,8 +1097,7 @@
       "wording": "Family check-in reminders",
       "sources": [
         "docs/mobile/STORE-HANDOFF.md",
-        "mobile/store/shots.cjs",
-        "docs/mobile/RELEASE.md"
+        "mobile/store/shots.cjs"
       ],
       "surfaces": [
         "Apple subtitle",
@@ -1153,8 +1152,7 @@
       "id": "CLM-980",
       "wording": "Read UK contact numbers offline",
       "sources": [
-        "mobile/store/shots.cjs",
-        "docs/mobile/RELEASE.md"
+        "mobile/store/shots.cjs"
       ],
       "surfaces": [
         "App Store and Google Play screenshots",
@@ -1173,8 +1171,7 @@
       "id": "CLM-981",
       "wording": "Calls, texts and websites need service.",
       "sources": [
-        "mobile/store/shots.cjs",
-        "docs/mobile/RELEASE.md"
+        "mobile/store/shots.cjs"
       ],
       "surfaces": [
         "App Store and Google Play screenshots",
@@ -1220,9 +1217,7 @@
       "evidence": "Store buy markers, mobile/www/store-guard.js and middleware.ts hide offers and block buying routes. Account and receipt rendering retain existing commitments. Signed-device walks outstanding.",
       "scope": "Draft reviewer instructions for the store builds only.",
       "owner": "Team 13 Store apps",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-19",
+      "status": "withdrawn",
       "withdrawWhen": "Purchase controls, renewal terms or receipt visibility change, or a device walk contradicts the note."
     },
     {
@@ -6827,10 +6822,14 @@
       "id": "CLM-4170",
       "wording": "Next family check-in",
       "sources": [
-        "mobile/www/index.html"
+        "mobile/www/index.html",
+        "mobile/android/app/src/main/res/values/strings.xml",
+        "mobile/ios/App/Widgets/WidgetData.swift"
       ],
       "surfaces": [
-        "mobile/www/index.html"
+        "mobile/www/index.html",
+        "Android Home Screen widget",
+        "iPhone Home Screen widget"
       ],
       "kind": "boundary",
       "evidence": "The app shows a countdown only after a verified native schedule. See mobile/tests/reminders.test.mjs.",
@@ -6881,10 +6880,10 @@
         "mobile/ios/App/App/Info.plist"
       ],
       "kind": "boundary",
-      "evidence": "Bundled household lock and device authentication. See docs/mobile/README.md and mobile/tests/household-lock.test.mjs.",
+      "evidence": "Bundled household lock and device authentication. See docs/mobile/README.md and mobile/tests/household-lock.test.mjs. Withdrawn 28 Dec 2026 before approval: the outside review (J01-4) found it left out changing the lock setting; replaced in Info.plist by CLM-414-003.",
       "scope": "Store apps only. Held for approval and device checks before release.",
       "owner": "Team 13 Store apps",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording or the corresponding app behaviour changes."
     },
     {
@@ -6956,10 +6955,14 @@
       "wording": "Your family code word card",
       "sources": [
         "mobile/www/lock-settings.js",
-        "mobile/www/lock.html"
+        "mobile/www/lock.html",
+        "mobile/android/app/src/main/res/values/strings.xml",
+        "mobile/ios/App/Widgets/WidgetData.swift"
       ],
       "surfaces": [
-        "mobile/www/index.html"
+        "mobile/www/index.html",
+        "Android Home Screen widget",
+        "iPhone Home Screen widget"
       ],
       "kind": "boundary",
       "evidence": "Bundled household lock and device authentication. See docs/mobile/README.md and mobile/tests/household-lock.test.mjs.",
@@ -7127,6 +7130,38 @@
       "kind": "boundary",
       "evidence": "Bundled household lock and device authentication. See docs/mobile/README.md and mobile/tests/household-lock.test.mjs.",
       "scope": "Store apps only. Held for approval and device checks before release.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-418-008",
+      "wording": "KeepWise uses the camera only when you choose Take Photo to add a picture to a KeepWise tool.",
+      "sources": [
+        "mobile/ios/App/App/Info.plist"
+      ],
+      "surfaces": [
+        "mobile/ios/App/App/Info.plist"
+      ],
+      "kind": "boundary",
+      "evidence": "Website tools inside the app have picture inputs (accept image/png or image/jpeg); iOS offers Take Photo for them and needs this string. The app has no camera code of its own.",
+      "scope": "iPhone and iPad app only (system permission prompt). New wording, held for approval before release.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-418-009",
+      "wording": "KeepWise saves a picture to Photos only when you choose to save it.",
+      "sources": [
+        "mobile/ios/App/App/Info.plist"
+      ],
+      "surfaces": [
+        "mobile/ios/App/App/Info.plist"
+      ],
+      "kind": "boundary",
+      "evidence": "The iOS web view offers Save to Photos on a long press of a picture; iOS needs this string. The app has no Photos code of its own.",
+      "scope": "iPhone and iPad app only (system permission prompt). New wording, held for approval before release.",
       "owner": "Team 13 Store apps",
       "status": "pending-ben",
       "withdrawWhen": "The wording or the corresponding app behaviour changes."
@@ -31300,7 +31335,7 @@
     },
     {
       "id": "CLM-8502",
-      "wording": "<h2>Your child is distressed, or at risk of self-harm</h2>\n      <p><strong>Call <a href=\"tel:999\" aria-label=\"999 emergency services\">999</a> if their life is at risk: a possible overdose, serious self-injury, or you feel unable to keep them from harm.</strong></p>\n      <p>If your child is thinking about hurting themselves or ending their life and you can keep them from harm for now, stay with them and seek urgent advice today from their GP, out-of-hours service or mental health team. If you become unsure you can keep them from harm, call <a href=\"tel:999\" aria-label=\"999 emergency services\">999</a>.</p>\n      <p>For urgent mental health help in England, Scotland or Wales, call <a href=\"tel:111\" aria-label=\"111 NHS\">111</a> and choose the mental health option. In Northern Ireland, call Lifeline on <a href=\"tel:08088088000\" aria-label=\"0808 808 8000 Lifeline\">0808 808 8000</a>.</p>\n      <p><a href=\"https://www.childline.org.uk/\">Childline</a> (under-19s): <a href=\"tel:08001111\" aria-label=\"0800 1111 Childline\">0800 1111</a></p>\n      <p>Shout (24/7 text): <strong>text SHOUT to <a href=\"sms:85258?body=SHOUT\" aria-label=\"85258 Shout\">85258</a></strong></p>\n      <p>Samaritans (anyone, 24/7): <a href=\"tel:116123\" aria-label=\"116 123 Samaritans\">116 123</a></p>",
+      "wording": "<h2>Your child is distressed, or at risk of self-harm</h2>\n      <p><strong>Call <a href=\"tel:999\" aria-label=\"999 emergency services\">999</a> if their life is at risk: a possible overdose, serious self-injury, or you feel unable to keep them from harm.</strong></p>\n      <p>If your child is thinking about hurting themselves or ending their life and you can keep them from harm for now, stay with them and seek urgent advice today from their GP, out-of-hours service or mental health team. If you become unsure you can keep them from harm, call <a href=\"tel:999\" aria-label=\"999 emergency services\">999</a>.</p>\n      <p>For urgent mental health help in England, Scotland or Wales, call <a href=\"tel:111\" aria-label=\"111 NHS\">111</a> and choose the mental health option. In Northern Ireland, call Lifeline on <a href=\"tel:08088088000\" aria-label=\"0808 808 8000 Lifeline\">0808 808 8000</a>.</p>\n      <p><a href=\"https://www.childline.org.uk/\">Childline</a> (under-19s): <a href=\"tel:08001111\" aria-label=\"0800 1111 Childline\">0800 1111</a></p>\n      <p>Shout (24/7 text): <strong>text SHOUT to <a href=\"sms:85258\" aria-label=\"85258 Shout\">85258</a></strong></p>\n      <p>Samaritans (anyone, 24/7): <a href=\"tel:116123\" aria-label=\"116 123 Samaritans\">116 123</a></p>",
       "sources": [
         "mobile/www/emergency.html"
       ],
@@ -31311,9 +31346,7 @@
       "evidence": "Replaces CLM-905. nidirect and the Public Health Agency: Lifeline 0808 808 8000, everyone in Northern Ireland, every age, free, 24 hours. NHS England, GOV.WALES and NHS inform: call 111 and choose the mental health option, all ages. https://www.nidirect.gov.uk/articles/mental-health-emergency-if-youre-crisis-or-despair https://england.nhs.uk/2024/08/nhs-111-offering-crisis-mental-health-support-for-the-first-time/ https://www.gov.wales/nhs-111-press-2 https://nhsinform.scot/illnesses-and-conditions/mental-health/mental-health-support/get-urgent-mental-health-help Checked 21 Dec 2026.",
       "scope": "UK crisis signposting by nation.",
       "owner": "Team 6 Free tools",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "pending-ben",
       "withdrawWhen": "The official guidance, numbers or coverage change."
     },
     {
@@ -57673,6 +57706,130 @@
       "owner": "Team 13 Store apps",
       "status": "pending-ben",
       "withdrawWhen": "The course no longer has 10 sessions, or the resume card is removed."
+    },
+    {
+      "id": "CLM-418-001",
+      "wording": "KeepWise can't be reached right now. Check your connection, or try again later. If money or a child is at risk, use the routes under \"Something happening now?\".",
+      "sources": ["mobile/www/app.js"],
+      "surfaces": ["mobile/www/index.html"],
+      "kind": "boundary",
+      "evidence": "Store app N6. When a main-frame load of the KeepWise site fails, or nothing is drawn within 8 seconds, the app opens the bundled Home with #site-unreachable (iOS KeepWiseBridge.swift SiteUnreachable, Android StoreRulesPlugin.siteFailed). app.js shows this line only when SITE_UNREACHABLE_APPROVED is true; until then Home opens with no note (the offline note shows only when the phone has no connection). See mobile/tests/offline-home.test.mjs. Real-device checks outstanding.",
+      "scope": "Store apps only, on the bundled Home after the site couldn't be reached. Not shown in any build until approved (SITE_UNREACHABLE_APPROVED in mobile/www/app.js).",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The app no longer falls back to the bundled Home when the site can't be reached."
+    },
+    {
+      "id": "CLM-414-001",
+      "wording": "Save as PDF to print",
+      "sources": ["mobile/android/app/src/main/java/uk/keepwise/app/StoreRulesPlugin.java"],
+      "surfaces": ["Android app, KeepWise site pages the household lock protects"],
+      "kind": "access",
+      "evidence": "Store app A8 (J01-4). On pages the household lock protects, while the lock is on, Android print is off; StoreRulesPlugin.savePdf saves the page as a PDF into a new document in the family's chosen folder, checked against the page, the tap time and the lock. fileSupport hands this label to the website (pdfLabel) only when SAVE_AS_PDF_APPROVED is true. See docs/mobile/SAVE-PRINT-A8.md and mobile/tests/store-rules.test.mjs. Real-device checks outstanding.",
+      "scope": "Android store app only, as the label for Save as PDF on protected pages while the household lock is on. Not offered in any build until approved (SAVE_AS_PDF_APPROVED in StoreRulesPlugin.java).",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "Save as PDF is removed, or Android print returns on protected pages."
+    },
+    {
+      "id": "CLM-414-002",
+      "wording": "Choose a folder for your KeepWise files. Next time they’ll save there.",
+      "sources": ["mobile/android/app/src/main/java/uk/keepwise/app/StoreRulesPlugin.java"],
+      "surfaces": ["Android app, before the system folder picker opens the first time"],
+      "kind": "access",
+      "evidence": "Store app A8 (J01-5). The first save asks for a folder with the system folder picker and keeps the grant; later saves go straight to that folder (StoreRulesPlugin.chooseFolder, savedFolder). Shown only when FOLDER_LINE_APPROVED is true; until then the picker opens with no app text. See docs/mobile/SAVE-PRINT-A8.md. Real-device checks outstanding.",
+      "scope": "Android store app only, once, before the folder picker for the first save. Not shown in any build until approved (FOLDER_LINE_APPROVED in StoreRulesPlugin.java).",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "Saving no longer remembers a folder, or a way to change the folder is added that this line doesn't describe."
+    },
+    {
+      "id": "CLM-418-002",
+      "wording": "You're offline. Website links need a connection. If money or a child is at risk, use the routes under \"Something happening now?\".",
+      "sources": [
+        "mobile/www/index.html"
+      ],
+      "surfaces": [
+        "mobile/www/index.html"
+      ],
+      "kind": "boundary",
+      "evidence": "Existing bundled Home note, registered in review of PR 418. app.js shows it only while the phone reports no connection (navigator.onLine false). See mobile/tests/offline-home.test.mjs.",
+      "scope": "Store apps only, on the bundled Home while the phone is offline.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording changes, or the note shows when the phone has a connection."
+    },
+    {
+      "id": "CLM-418-003",
+      "wording": "Check what was shared with KeepWise?",
+      "sources": ["mobile/ios/App/App/KeepWiseBridge.swift", "mobile/android/app/src/main/java/uk/keepwise/app/ShareHold.java"],
+      "surfaces": ["iPhone app, question before a shared message or screenshot is shown", "Android app, question before a shared message or screenshot is shown"],
+      "kind": "privacy",
+      "evidence": "Store app Q02 J01-8 (checker-enabled release only). When a message or screenshot shared to KeepWise is waiting, the iPhone app keeps it in memory and asks this before showing it; Not now, leaving the app, an account change or a newer share drops it (KeepWiseBridge.swift askBeforeShowing, ShareConfirm). Shown only when ShareConfirm.approved is true and KWCheckerLive is true; until then a waiting share is never shown. Android mirrors this (ShareHold.java, MainActivity.askBeforeShowing; gate ShareHold.APPROVED). See mobile/tests/share-confirm.test.mjs. Real-device checks outstanding.",
+      "scope": "Store apps, when something shared to KeepWise is waiting. Not shown in any build until approved (ShareConfirm.approved in mobile/ios/App/App/KeepWiseBridge.swift, ShareHold.APPROVED in mobile/android/app/src/main/java/uk/keepwise/app/ShareHold.java) and the checker is switched on.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The checker no longer asks before showing a waiting share, or the question's buttons change."
+    },
+    {
+      "id": "CLM-418-004",
+      "wording": "Check it",
+      "sources": ["mobile/ios/App/App/KeepWiseBridge.swift", "mobile/android/app/src/main/java/uk/keepwise/app/ShareHold.java"],
+      "surfaces": ["iPhone app, question before a shared message or screenshot is shown", "Android app, question before a shared message or screenshot is shown"],
+      "kind": "privacy",
+      "evidence": "Store app Q02 J01-8 (checker-enabled release only). When a message or screenshot shared to KeepWise is waiting, the iPhone app keeps it in memory and asks this before showing it; Not now, leaving the app, an account change or a newer share drops it (KeepWiseBridge.swift askBeforeShowing, ShareConfirm). Shown only when ShareConfirm.approved is true and KWCheckerLive is true; until then a waiting share is never shown. Android mirrors this (ShareHold.java, MainActivity.askBeforeShowing; gate ShareHold.APPROVED). See mobile/tests/share-confirm.test.mjs. Real-device checks outstanding.",
+      "scope": "Store apps, when something shared to KeepWise is waiting. Not shown in any build until approved (ShareConfirm.approved in mobile/ios/App/App/KeepWiseBridge.swift, ShareHold.APPROVED in mobile/android/app/src/main/java/uk/keepwise/app/ShareHold.java) and the checker is switched on.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The checker no longer asks before showing a waiting share, or the question's buttons change."
+    },
+    {
+      "id": "CLM-418-005",
+      "wording": "Not now",
+      "sources": ["mobile/ios/App/App/KeepWiseBridge.swift", "mobile/android/app/src/main/java/uk/keepwise/app/ShareHold.java"],
+      "surfaces": ["iPhone app, question before a shared message or screenshot is shown", "Android app, question before a shared message or screenshot is shown"],
+      "kind": "privacy",
+      "evidence": "Store app Q02 J01-8 (checker-enabled release only). When a message or screenshot shared to KeepWise is waiting, the iPhone app keeps it in memory and asks this before showing it; Not now, leaving the app, an account change or a newer share drops it (KeepWiseBridge.swift askBeforeShowing, ShareConfirm). Shown only when ShareConfirm.approved is true and KWCheckerLive is true; until then a waiting share is never shown. Android mirrors this (ShareHold.java, MainActivity.askBeforeShowing; gate ShareHold.APPROVED). See mobile/tests/share-confirm.test.mjs. Real-device checks outstanding.",
+      "scope": "Store apps, when something shared to KeepWise is waiting. Not shown in any build until approved (ShareConfirm.approved in mobile/ios/App/App/KeepWiseBridge.swift, ShareHold.APPROVED in mobile/android/app/src/main/java/uk/keepwise/app/ShareHold.java) and the checker is switched on.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The checker no longer asks before showing a waiting share, or the question's buttons change."
+    },
+    {
+      "id": "CLM-418-006",
+      "wording": "KeepWise couldn't check the message you shared, and it wasn't kept. Please share it again.",
+      "sources": ["mobile/www/share-text-handover.js"],
+      "surfaces": ["KeepWise site /library/check, inside the iPhone and Android apps"],
+      "kind": "privacy",
+      "evidence": "Store app Q02 J01-8 (checker-enabled release only). Shared text reaches the checker in memory (share-text-handover.js), never in the address; if the checker page isn't ready within 10 seconds, or the app's deadline passes, this note shows and the text is dropped. The script runs only after the family answers the question in CLM-418-003, so only when ShareConfirm.approved is true and KWCheckerLive is true. Android mirrors this (ShareHold.java, MainActivity.askBeforeShowing; gate ShareHold.APPROVED). See mobile/tests/share-confirm.test.mjs. Real-device checks outstanding.",
+      "scope": "Store apps, on the checker page after a shared message couldn't be handed over. Not shown in any build until ShareConfirm.approved (iOS) or ShareHold.APPROVED (Android) and the checker are switched on.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "Shared text is no longer handed over in memory, or a failed hand-over is no longer reported on the page."
+    },
+    {
+      "id": "CLM-414-003",
+      "wording": "Use Face ID to unlock your household plan and family code word card, and to change your household lock setting.",
+      "sources": ["mobile/ios/App/App/Info.plist"],
+      "surfaces": ["mobile/ios/App/App/Info.plist"],
+      "kind": "boundary",
+      "evidence": "iOS NSFaceIDUsageDescription (system Face ID prompt). Face ID unlocks the household plan and the family code word card, and authorises turning the household lock off or on (KeepWiseBridge.swift, HouseholdLock). Wording from the outside review (Apple 5.1.1(ii): purpose strings must be complete). Replaces CLM-8800 in Info.plist.",
+      "scope": "iPhone and iPad app only. Info.plist strings cannot be switched off by a flag, so this ships in every iOS build from this change. Held for approval before release.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-418-007",
+      "wording": "KeepWise couldn't check that message, and it wasn't kept. Please try again, or paste the words into the box above.",
+      "sources": ["mobile/www/app.js"],
+      "surfaces": ["mobile/www/index.html"],
+      "kind": "boundary",
+      "evidence": "Store app Q03 (second reading of J01-7). When text shared with the app, or typed into Home's check box, isn't checked (a full page load or another page while the checker page waits for it, or the hand-over running out of time), the app opens the bundled Home with #share-text-failed (iOS CheckerPage.failureNote, Android ShareHold.failureNote), only while shares are open (checker live and the share question approved). app.js shows this line only when SHARE_TEXT_FAILED_APPROVED is true, and its note sits in the checker template, which is not in the page while the checker is off; until then the existing picture line (share-failed-note) shows. See mobile/tests/offline-home.test.mjs and mobile/tests/share-handover.test.mjs. Real-device checks outstanding.",
+      "scope": "Store apps only, on the bundled Home after a text share or typed words weren't checked. Not shown in any build until approved (SHARE_TEXT_FAILED_APPROVED in mobile/www/app.js) and the checker is live.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "Text no longer goes to the checker from the app, or a failed text check no longer returns to Home."
     },
     {
       "id": "CLM-390-001",

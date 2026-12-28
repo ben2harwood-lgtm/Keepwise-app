@@ -12,11 +12,16 @@
   var oldNote = document.getElementById("kw-share-failed");
   if (oldNote && oldNote.parentNode) oldNote.parentNode.removeChild(oldNote);
   var giveUpAt = Math.min(deadline, Date.now() + 10000);
+  // Q03 J01-7 (second reading): where this hand-over is, for the app, which asks while it waits (CheckerPage.stateProbe,
+  // ShareImage.STATE_PROBE): waiting, delivered, gave-up (this page shows its own note), cancelled, or lost (the page
+  // stopped being the checker), which the app reports once with its "couldn't check" note.
+  window.__kwShareState = "waiting";
   function ours() {
     return location.origin === origin && location.pathname === "/library/check";
   }
   function fail() {
     detail = null;
+    window.__kwShareState = "gave-up";
     if (!ours() || !document.body || document.getElementById("kw-share-failed")) return;
     var note = document.createElement("p");
     note.id = "kw-share-failed";
@@ -29,16 +34,21 @@
   function go() {
     window.__kwShareImageTimer = 0;
     if (!detail) return;
-    if (!ours()) { detail = null; return; }
+    if (!ours()) { detail = null; window.__kwShareState = "lost"; return; }
     if (Date.now() > giveUpAt) { fail(); return; }
     if (window.__kwShareImageReady === true) {
       var d = detail;
       detail = null;
+      window.__kwShareState = "delivered";
       window.dispatchEvent(new CustomEvent("kw:share-image", { detail: d }));
       return;
     }
     window.__kwShareImageTimer = setTimeout(go, 500);
   }
-  window.__kwShareImageCancel = function () { detail = null; };
+  window.__kwShareImageCancel = function () { detail = null; window.__kwShareState = "cancelled"; };
+  // Q03 J01-7 (second reading): the app reads this script's result. Run on any page but the checker on the app's own
+  // site, nothing is handed over and the result is "failed", so the app shows its "couldn't check" note.
+  if (!ours()) { detail = null; window.__kwShareState = "reported"; return "failed"; }
   go();
+  return "started";
 })("__KW_ORIGIN__", __KW_DEADLINE__, { type: "image/jpeg", dataUrl: "data:image/jpeg;base64,__KW_JPEG__", id: "__KW_ID__" });

@@ -30,6 +30,34 @@ final class ShareImage {
     static final int MAX_INPUT_BYTES = 40 * 1024 * 1024;
     /** A sharing app that hasn't handed over the whole picture by then is cut off (a cloud photo that never loads). */
     static final long READ_TIMEOUT_MS = 15_000L;
+    /** Q03: the bundled Home with no #note of its own (index.html, or the start page itself). */
+    static boolean isPlainHome(String url, String local) {
+        if (url == null || local == null) return false;
+        return url.equals(local) || url.equals(local + "/") || url.equals(local + "/index.html");
+    }
+
+    /**
+     * Q03: where a return to the app may show a lost share's "couldn't check" note: Home, or the checker. Never over
+     * another page: closing a picker or a system dialog also resumes the app, on whatever page was open, and the note
+     * then waits for the next Home (said on the next Home or return, not over the page they went to).
+     */
+    static boolean reportsLostShareOn(String url, String local, String site) {
+        return isPlainHome(url, local) || isCheckerPage(url, site, (String) null);
+    }
+
+    /** Q03 J01-7 (second reading): evaluateJavascript's JSON answer when a hand-over script ran on an unexpected page. */
+    static boolean handOverFailed(String value) {
+        return "\"failed\"".equals(value);
+    }
+    /**
+     * Q03 J01-7 (second reading): where the page's hand-over is: "failed" once if the page stopped being the checker
+     * while it waited, otherwise its state. Same as iOS CheckerPage.stateProbe.
+     */
+    static final String STATE_PROBE = "(function(){var s=window.__kwShareState;if(s==='lost'){window.__kwShareState='reported';return 'failed';}return typeof s==='string'?s:null;})()";
+    /** Asked this often, for this long: past the script's last try (it waits at most 10 seconds, every 500 ms). */
+    static final long WATCH_EVERY_MS = 500L;
+    static final long WATCH_FOR_MS = 11_000L;
+
     /** Stops a hand-over still waiting in the page (www/share-handover.js), so an older picture never arrives late. */
     static final String CANCEL_SCRIPT = "if(window.__kwShareImageTimer){clearTimeout(window.__kwShareImageTimer);window.__kwShareImageTimer=0;}"
         + "if(window.__kwShareImageCancel){window.__kwShareImageCancel();window.__kwShareImageCancel=null;}";
@@ -65,6 +93,11 @@ final class ShareImage {
      * #share-image the app opened it with (so a redirect elsewhere, or a different page, never gets the image).
      */
     static boolean isCheckerPage(String url, String site, boolean needFragment) {
+        return isCheckerPage(url, site, needFragment ? FRAGMENT : null);
+    }
+
+    /** Q02 J01-8: the same, opened with this marker (#share-image or #share-text); a null marker accepts any. */
+    static boolean isCheckerPage(String url, String site, String fragment) {
         String expected = origin(site);
         if (url == null || expected == null) return false;
         try {
@@ -73,7 +106,7 @@ final class ShareImage {
                 || uri.getRawUserInfo() != null) return false;
             if (!expected.equals("https://" + uri.getHost().toLowerCase(Locale.ROOT))) return false;
             if (!CHECK_PATH.equals(uri.getRawPath())) return false;
-            return !needFragment || FRAGMENT.equals(uri.getRawFragment());
+            return fragment == null || fragment.equals(uri.getRawFragment());
         } catch (Exception e) {
             return false;
         }
