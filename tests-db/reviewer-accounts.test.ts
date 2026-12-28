@@ -15,8 +15,8 @@ const freePort = () => new Promise<number>((resolve, reject) => {
     const { port } = probe.address() as AddressInfo; probe.close(() => resolve(port));
   });
 });
-const ENV = { REVIEWER_NONE_EMAIL: "review-none@keepwise.uk", REVIEWER_EXPIRED_EMAIL: "review-expired@keepwise.uk",
-  REVIEWER_ACTIVE_EMAIL: "review-active@keepwise.uk" };
+const ENV = { REVIEWER_NONE_EMAIL: "review-none4821@keepwise.uk", REVIEWER_EXPIRED_EMAIL: "review-expired4821@keepwise.uk",
+  REVIEWER_ACTIVE_EMAIL: "review-active4821@keepwise.uk" };
 const NOW = new Date();
 
 beforeAll(async () => {
@@ -46,7 +46,8 @@ describe("setting the reviewer accounts", () => {
     expect(await standing(ENV.REVIEWER_ACTIVE_EMAIL)).toMatchObject({ status: "active", open: true, auto_renew: false });
     // Made-up records only: marked Sandbox, for that account alone, numbered so they can never be Apple's.
     const subs = await rows("select original_transaction_id as id, environment, own_only from kwa_subscriptions order by 1");
-    expect(subs).toEqual([{ id: "kwreview-active", environment: "Sandbox", own_only: true }, { id: "kwreview-expired", environment: "Sandbox", own_only: true }]);
+    const [expired, active] = [await adultOf(ENV.REVIEWER_EXPIRED_EMAIL), await adultOf(ENV.REVIEWER_ACTIVE_EMAIL)];
+    expect(subs).toEqual([{ id: `kwreview-active-${active}`, environment: "Sandbox", own_only: true }, { id: `kwreview-expired-${expired}`, environment: "Sandbox", own_only: true }]);
     expect(await rows("select price_milli, currency from kwa_transactions")).toEqual([{ price_milli: null, currency: null }, { price_milli: null, currency: null }]);
     // Nothing for support to look at, and no payment for the daily check to ask Apple about other than its own made-up one.
     expect(await rows("select key from kwa_alerts")).toEqual([]);
@@ -70,6 +71,18 @@ describe("setting the reviewer accounts", () => {
     expect(await standing(ENV.REVIEWER_ACTIVE_EMAIL)).toMatchObject({ status: "active", open: true });
   });
 
+  it("sets a new address for a slot, and two slots that swap addresses are told apart from their right state", async () => {
+    const moved = { ...ENV, REVIEWER_ACTIVE_EMAIL: "review-active9753@keepwise.uk" };
+    const later = (minutes: number) => new Date(NOW.getTime() + minutes * 60_000);
+    expect((await setReviewerAccounts(db, moved, later(3))).results.map(r => r.ok)).toEqual([true, true, true]);
+    expect(await standing(moved.REVIEWER_ACTIVE_EMAIL)).toMatchObject({ status: "active", open: true });
+    expect((await setReviewerAccounts(db, ENV, later(4))).results.map(r => r.ok)).toEqual([true, true, true]); // And back.
+    // Swapped by mistake: the running one can't pass for ended, and is reported.
+    const swapped = { ...ENV, REVIEWER_EXPIRED_EMAIL: ENV.REVIEWER_ACTIVE_EMAIL, REVIEWER_ACTIVE_EMAIL: ENV.REVIEWER_EXPIRED_EMAIL };
+    const { results } = await setReviewerAccounts(db, swapped, later(5));
+    expect(results.find(r => r.slot === "expired")).toMatchObject({ ok: false });
+  });
+
   it("reports a never-had account that has a membership record, and changes nothing for it", async () => {
     const adult = await adultOf(ENV.REVIEWER_NONE_EMAIL);
     await rows(`select kwa_apply(jsonb_build_object('original', 'kwreview-stray', 'environment', 'Sandbox', 'own_only', true, 'plan', 'family-year',
@@ -80,7 +93,7 @@ describe("setting the reviewer accounts", () => {
 
   it("refuses any other address before touching the database", async () => {
     const before = await counts();
-    for (const [slot, email] of [["none", "someone@example.test"], ["active", ENV.REVIEWER_NONE_EMAIL], ["active", "review-other@keepwise.uk"], ["admin", ENV.REVIEWER_ACTIVE_EMAIL]]) {
+    for (const [slot, email] of [["none", "someone@example.test"], ["active", ENV.REVIEWER_NONE_EMAIL], ["active", "review-other4821@keepwise.uk"], ["admin", ENV.REVIEWER_ACTIVE_EMAIL]]) {
       await expect(setAccount(db, ENV, slot, email, NOW), `${slot} ${email}`).rejects.toBeInstanceOf(NotAReviewer);
     }
     await expect(setAccount(db, { REVIEWER_ACTIVE_EMAIL: "someone@example.test" }, "active", "someone@example.test", NOW)).rejects.toBeInstanceOf(NotAReviewer);

@@ -102,15 +102,15 @@ describe("putting it on record", () => {
   });
   it("counts a test purchase on the live site for the reviewer alone", async () => {
     const sandbox = () => says(standing(1, { environment: "Sandbox" }, { environment: "Sandbox" }, { environment: "Sandbox" }));
-    const test = apple.signed(paid({ environment: "Sandbox" })); const db = database({ kwa_apply: { outcome: "recorded" }, users: { id: adult.id, email: "review@keepwise.uk" } });
+    const test = apple.signed(paid({ environment: "Sandbox" })); const db = database({ kwa_apply: { outcome: "recorded" }, users: { id: adult.id, email: "review-first4821@keepwise.uk" } });
     expect(await recordFromApp(db.client, store, test, { adult, restore: false, fresh: true }, sandbox())).toEqual({ outcome: "not_allowed" });
     expect(db.rpc).not.toHaveBeenCalled();
-    vi.stubEnv("REVIEWER_NONE_EMAIL", "review@keepwise.uk"); vi.stubEnv("REVIEWER_NONE_CODE", "1234567890"); vi.stubEnv("REVIEWER_SIGN_IN", "1");
-    vi.stubEnv("REVIEWER_ACTIVE_EMAIL", "review-active@keepwise.uk"); vi.stubEnv("REVIEWER_ACTIVE_CODE", "2345678901");
+    vi.stubEnv("REVIEWER_NONE_EMAIL", "review-first4821@keepwise.uk"); vi.stubEnv("REVIEWER_NONE_CODE", "1234567890"); vi.stubEnv("REVIEWER_SIGN_IN", "1");
+    vi.stubEnv("REVIEWER_ACTIVE_EMAIL", "review-active4821@keepwise.uk"); vi.stubEnv("REVIEWER_ACTIVE_CODE", "2345678901");
     // Not for the "active" reviewer account: only "never had" and "expired" may buy in the test shop.
-    expect(await recordFromApp(db.client, store, test, { adult: { ...adult, email: "review-active@keepwise.uk" }, restore: false, fresh: true }, sandbox())).toEqual({ outcome: "not_allowed" });
+    expect(await recordFromApp(db.client, store, test, { adult: { ...adult, email: "review-active4821@keepwise.uk" }, restore: false, fresh: true }, sandbox())).toEqual({ outcome: "not_allowed" });
     expect(db.rpc).not.toHaveBeenCalled();
-    expect(await recordFromApp(db.client, store, test, { adult: { ...adult, email: "review@keepwise.uk" }, restore: false, fresh: true }, sandbox())).toEqual({ outcome: "recorded" });
+    expect(await recordFromApp(db.client, store, test, { adult: { ...adult, email: "review-first4821@keepwise.uk" }, restore: false, fresh: true }, sandbox())).toEqual({ outcome: "recorded" });
     expect(db.rpc.mock.calls[0][1]!.e).toMatchObject({ own_only: true, environment: "Sandbox" });
     // The other way round, a real purchase never reaches a test site.
     expect(await recordFromApp(db.client, { ...store, world: "Sandbox" }, apple.signed(paid()), { adult, restore: false, fresh: true }, says({}))).toEqual({ outcome: "not_allowed" });
@@ -289,8 +289,8 @@ describe("the doors", () => {
   const here = (ago = 60_000) => ({ status: "authenticated", user: adult, signedInAt: Math.floor((Date.now() - ago) / 1000) });
 
   describe("Apple's reviewer, while sales are closed", () => {
-    const reviewer = { id: randomUUID(), email: "app-review@keepwise.uk" };
-    const active = { id: randomUUID(), email: "review-active@keepwise.uk" };
+    const reviewer = { id: randomUUID(), email: "review-apple4821@keepwise.uk" };
+    const active = { id: randomUUID(), email: "review-active4821@keepwise.uk" };
     const START = "/api/billing/apple/start"; const LIVE = "https://keepwise.uk";
     const record = (more: object = {}) => apple.signed({ receiptType: "Sandbox", bundleId: APPLE_BUNDLE, applicationVersion: "1", receiptCreationDate: NOW, ...more });
     const review = (release = "r0m") => {
@@ -352,6 +352,9 @@ describe("the doors", () => {
       const home = { origin: "https://keepwise.example" };
       expect((await go(in_(adult as typeof reviewer), {}, home)).status).toBe(200); expect((await go(in_(), undefined, home)).status).toBe(200);
       expect((await go(in_(), {}, home)).status).toBe(404); expect((await go(in_(), { appTransaction: record({ receiptType: "Production" }) }, home)).status).toBe(404);
+      // Nor a test purchase from the "active" account, which could otherwise lose its state, or once review sign-in is off.
+      expect((await go(in_(active), undefined, home)).status).toBe(404);
+      vi.stubEnv("REVIEWER_SIGN_IN", ""); expect((await go(in_(), undefined, home)).status).toBe(404);
     });
     it("changes no sign-in cookies on the way to the closed answer", async () => {
       review(); const { middleware } = await import("../middleware"); const left = `kw_adult_session-${"ab".repeat(18)}=x`;

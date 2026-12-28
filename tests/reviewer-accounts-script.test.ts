@@ -7,8 +7,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { reviewerAddresses as scriptAddresses, madeUpRecord } from "../scripts/reviewer-accounts/set.mjs";
 import { isReviewRecord, reviewerAddresses } from "../lib/auth/reviewer";
 
-const ENV = { REVIEWER_NONE_EMAIL: "review-none@keepwise.uk", REVIEWER_EXPIRED_EMAIL: "review-expired@keepwise.uk",
-  REVIEWER_ACTIVE_EMAIL: "review-active@keepwise.uk" };
+const ENV = { REVIEWER_NONE_EMAIL: "review-none4821@keepwise.uk", REVIEWER_EXPIRED_EMAIL: "review-expired4821@keepwise.uk",
+  REVIEWER_ACTIVE_EMAIL: "review-active4821@keepwise.uk" };
 // A clean environment: no database settings, so nothing here can reach one.
 const run = (args: string[], env: Record<string, string> = ENV) =>
   spawnSync(process.execPath, ["scripts/reviewer-accounts.mjs", ...args], { encoding: "utf8", env: { PATH: process.env.PATH ?? "", ...env } as unknown as NodeJS.ProcessEnv });
@@ -18,12 +18,12 @@ describe("the reviewer accounts command", () => {
   it("only says what it would do unless told --write", () => {
     const result = run([]);
     expect(result.status).toBe(0);
-    expect(result.stdout).toContain("none: review-none@keepwise.uk");
-    expect(result.stdout).toContain("active: review-active@keepwise.uk");
+    expect(result.stdout).toContain("none: review-none4821@keepwise.uk");
+    expect(result.stdout).toContain("active: review-active4821@keepwise.uk");
     expect(result.stdout).toContain("Nothing changed");
   });
   it("takes no addresses on the command line and no other option", () => {
-    for (const args of [["someone@example.test"], ["--write", "review-none@keepwise.uk"], ["--force"]]) {
+    for (const args of [["someone@example.test"], ["--write", "review-none4821@keepwise.uk"], ["--force"]]) {
       expect(run(args).status, args.join(" ")).toBe(2);
     }
   });
@@ -44,8 +44,8 @@ describe("the reviewer accounts command", () => {
 describe("the script and the website agree", () => {
   it.each([
     ENV,
-    { ...ENV, REVIEWER_ACTIVE_EMAIL: "Review-None@KeepWise.uk" },
-    { REVIEWER_NONE_EMAIL: "someone@example.test", REVIEWER_ACTIVE_EMAIL: " review-active@keepwise.uk " },
+    { ...ENV, REVIEWER_ACTIVE_EMAIL: "Review-None4821@KeepWise.uk" },
+    { REVIEWER_NONE_EMAIL: "someone@example.test", REVIEWER_ACTIVE_EMAIL: " review-active4821@keepwise.uk " },
     {},
   ])("on which addresses are reviewer accounts: %j", (env) => {
     for (const [name, value] of Object.entries(env)) vi.stubEnv(name, value);

@@ -93,9 +93,9 @@ describe("the gift switch", () => {
   });
 
   it("never lets a store-reviewer account buy a gift, review sign-in on or off (Q06 J01-16)", async () => {
-    f.gifts = true; vi.stubEnv("REVIEWER_EXPIRED_EMAIL", "review-expired@keepwise.uk");
+    f.gifts = true; vi.stubEnv("REVIEWER_EXPIRED_EMAIL", "review-expired4821@keepwise.uk");
     for (const signIn of ["1", ""]) {
-      vi.stubEnv("REVIEWER_SIGN_IN", signIn); f.email = "review-expired@keepwise.uk";
+      vi.stubEnv("REVIEWER_SIGN_IN", signIn); f.email = "review-expired4821@keepwise.uk";
       expect(await buy()).toBe("/gift?result=held");
     }
     expect(f.rpc.mock.calls.some(([name]) => name === "kwa8b_create_intent")).toBe(false);

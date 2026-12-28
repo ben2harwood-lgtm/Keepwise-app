@@ -10,12 +10,14 @@
  *  - "none": writes nothing, and reports a problem if the account has any Apple record (delete the account in the app,
  *    then run this again).
  * Then it reads each account back (kwa_standing) and reports any account that isn't in its state. Running it again
- * gives the same result. It refuses any address that is not one of those settings, and any address off keepwise.uk.
+ * gives the same result. It refuses any address that is not one of those settings, and any that isn't review-<random>@keepwise.uk.
+ * Delete the old account in the app before giving a slot a new address: this script only ever touches the addresses set now,
+ * so an old "active" account would stay a member.
  */
 
 export const SLOTS = ["none", "expired", "active"];
 export const RECORD_PREFIX = "kwreview-";
-const ADDRESS = /^[a-z0-9._-]{3,40}@keepwise\.uk$/;
+const ADDRESS = /^review-[a-z0-9]{8,30}@keepwise\.uk$/;
 
 /** Made-up, fixed dates, so a second run writes exactly what the first did. */
 const STATES = {
@@ -23,7 +25,7 @@ const STATES = {
   active: { status: "active", purchased_at: "2026-12-01T00:00:00.000Z", expires_at: "2099-12-31T00:00:00.000Z" },
 };
 
-/** The same rule as reviewerAddresses() in lib/auth/reviewer.ts: valid keepwise.uk addresses, each used by one slot only. */
+/** The same rule as reviewerAddresses() in lib/auth/reviewer.ts: valid review-<random>@keepwise.uk addresses, each used by one slot only. */
 export function reviewerAddresses(env) {
   const all = SLOTS.map((slot) => ({ slot, email: (env[`REVIEWER_${slot.toUpperCase()}_EMAIL`] ?? "").trim().toLowerCase() }))
     .filter(({ email }) => ADDRESS.test(email));
@@ -46,7 +48,8 @@ export function checkAddress(env, slot, email) {
 /** The made-up Apple record for a slot, in kwa_apply's shape (supabase/migrations/kwa_apple.sql). */
 export function madeUpRecord(slot, adult, now) {
   const state = STATES[slot];
-  const original = `${RECORD_PREFIX}${slot}`;
+  // The account's own number is in it, so a new address, or the same one after a deletion, never meets an older account's record.
+  const original = `${RECORD_PREFIX}${slot}-${adult}`;
   return {
     original, environment: "Sandbox", own_only: true, plan: "family-year", status: state.status, auto_renew: false,
     grace_until: null, signed_at: now.toISOString(), token: adult,

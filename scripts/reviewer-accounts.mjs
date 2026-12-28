@@ -16,7 +16,7 @@ if (args.some((arg) => arg !== "--write")) { console.error("The only option is -
 const write = args.includes("--write");
 
 const accounts = reviewerAddresses(process.env);
-if (!accounts.length) { console.error("No reviewer address is set (REVIEWER_NONE_EMAIL, REVIEWER_EXPIRED_EMAIL, REVIEWER_ACTIVE_EMAIL), or none is a keepwise.uk address."); process.exit(2); }
+if (!accounts.length) { console.error("No reviewer address is set (REVIEWER_NONE_EMAIL, REVIEWER_EXPIRED_EMAIL, REVIEWER_ACTIVE_EMAIL), or none looks like review-<eight or more random letters and digits>@keepwise.uk."); process.exit(2); }
 for (const slot of SLOTS) {
   const account = accounts.find((a) => a.slot === slot);
   console.log(`${slot}: ${account ? account.email : "not set, skipped"}`);

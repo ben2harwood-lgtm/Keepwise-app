@@ -47,8 +47,9 @@ export async function POST(request: Request): Promise<Response> {
     if (session.status === "unavailable") return answer({ reason: "unavailable" }, 503);
     const token = session.status === "authenticated" ? accountToken(session.user.id) : null;
     if (session.status !== "authenticated" || !token) return answer({ reason: "sign_in" }, 401);
-    // No reviewer account ever starts a real purchase, whether or not sales are open or review sign-in is on.
-    if (isReviewerAddress(session.user.email) && !(await fromTestShop(store!, body.appTransaction))) return closed();
+    // No reviewer account ever starts a real purchase, whether or not sales are open or review sign-in is on, and only the
+    // "never had" and "expired" ones start a test purchase.
+    if (isReviewerAddress(session.user.email) && !(isReviewPurchaser(session.user.email) && await fromTestShop(store!, body.appTransaction))) return closed();
     const { data, error } = await db.rpc("kwa_start", { adult: session.user.id, product: body.productId, sharing: syncLive() });
     if (error || (data !== null && !REASONS.has(data))) return answer({ reason: "unavailable" }, 503);
     return data === null ? answer({ accountToken: token, account: accountMark(session.user.id) }) : answer({ reason: data }, 409);

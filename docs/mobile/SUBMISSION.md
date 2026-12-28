@@ -41,8 +41,9 @@ one whose subscription has ended. So up to three synthetic adult accounts sign i
 
 A fourth account, a second adult in a shared household, is left out while household sharing is held.
 
-- **Addresses and codes:** each address is on keepwise.uk (for example app-review-none@keepwise.uk), different for
-  each account. Each code is its own ten random digits. They live only in Worker secrets (`wrangler secret put`),
+- **Addresses and codes:** each address is `review-` and eight or more random letters and digits, on keepwise.uk, different for
+  each account. Anything else is refused. Don't make them guessable: anyone who knows one can keep it locked with wrong codes.
+  Two accounts can't share a code either. Each code is its own ten random digits. They live only in Worker secrets (`wrangler secret put`),
   never in the repo, a file or chat. Setting them is Ben's job.
 - **The switch:** `REVIEWER_SIGN_IN=1` turns review sign-in on. It is off unless set, and turning it on needs Ben's
   yes. There is no end date: leave it on while an app is in review or published, so the accounts work at all times.
@@ -58,7 +59,8 @@ A fourth account, a second adult in a shared household, is left out while househ
   record marked Sandbox, for that account alone, numbered `kwreview-…` (never a real purchase; the daily Apple check
   skips it). It refuses any other address. Run it again before each review, and after a reviewer deletes an account
   (the deletion test): it brings the account back in its state. If it reports that "never had" has a membership record,
-  delete that account in the app and run it again. No website code grants a membership because of who is asking.
+  delete that account in the app and run it again. Before giving a slot a new address, delete its old account in the app:
+  the script only touches the addresses set now, so an old "active" account would stay a member. No website code grants a membership because of who is asking.
 - **Test purchases:** with `KEEPWISE_REVIEW_PURCHASE=1` (docs/launch/APPLE-SUBSCRIPTIONS.md) only the "never had" and
   "expired" accounts can open the purchase screen and start a purchase in Apple's test shop. "active" never can.
 - No email is sent to these addresses while the switch is on.

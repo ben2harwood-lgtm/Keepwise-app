@@ -22,10 +22,10 @@ const DAY = 24 * 3600 * 1000;
 const NONCE = "a".repeat(64);
 const TOKEN = `header.${Buffer.from(JSON.stringify({ exp: NOW / 1000 + 3600 })).toString("base64url")}.signature`;
 // Made-up addresses and codes: the real ones live only in Worker secrets.
-const REVIEWER = "app-review@keepwise.uk";
+const REVIEWER = "review-apple4821@keepwise.uk";
 const CODE = "4829105736";
-const EXPIRED = "review-expired@keepwise.uk", EXPIRED_CODE = "5930216847";
-const ACTIVE = "review-active@keepwise.uk", ACTIVE_CODE = "6041327958";
+const EXPIRED = "review-expired4821@keepwise.uk", EXPIRED_CODE = "5930216847";
+const ACTIVE = "review-active4821@keepwise.uk", ACTIVE_CODE = "6041327958";
 
 function form(path: string, body: string, cookie = "") {
   return new NextRequest(`${ORIGIN}${path}`, { method: "POST", headers: {
@@ -75,10 +75,12 @@ describe("store-review sign-in settings", () => {
     expect(isReviewerEmail(ACTIVE)).toBe(true);
     expect(isReviewerCode(ACTIVE, ACTIVE_CODE)).toBe(true);
   });
-  it.each(["someone@gmail.com", "x@keepwise.uk.evil.test", "ab@keepwise.uk", "a b@keepwise.uk"])("only ever accepts our own domain: %s", (email) => {
+  it.each(["someone@gmail.com", "x@keepwise.uk.evil.test", "hello@keepwise.uk", "app-review@keepwise.uk", "review-short@keepwise.uk", "review-with space1@keepwise.uk"])("only ever signs in review-<random> on our own domain: %s", (email) => {
     on(); vi.stubEnv("REVIEWER_NONE_EMAIL", email);
     expect(reviewerAccount(email)).toBeNull();
-    expect(isReviewerAddress(email)).toBe(false);
+    expect(isReviewerCode(email, CODE)).toBe(false);
+    // The bar on real payments is wider: any address of ours in a setting, even a mistyped one.
+    expect(isReviewerAddress(email)).toBe(email.endsWith("@keepwise.uk"));
   });
   it.each(["123456", "12345678901", "48291057ab", "4829 105736"])("needs a ten-digit code: %s", (code) => {
     on(); vi.stubEnv("REVIEWER_NONE_CODE", code); expect(reviewerAccount(REVIEWER)).toBeNull();
@@ -87,10 +89,15 @@ describe("store-review sign-in settings", () => {
     on(); vi.stubEnv("REVIEWER_ACTIVE_EMAIL", EXPIRED);
     expect(reviewerAccount(EXPIRED)).toBeNull();
     expect(reviewerAddresses().map(a => a.slot)).toEqual(["none"]);
+    expect(isReviewerAddress(EXPIRED)).toBe(true); // Still barred from real payments.
+  });
+  it("refuses a code set for two accounts, for both", () => {
+    on(); vi.stubEnv("REVIEWER_ACTIVE_CODE", ` ${EXPIRED_CODE} `);
+    expect([REVIEWER, EXPIRED, ACTIVE].map(email => reviewerAccount(email)?.slot)).toEqual(["none", undefined, undefined]);
   });
   it("matches the address in any case and each account's own code exactly", () => {
     on();
-    expect(isReviewerEmail("App-Review@KeepWise.uk")).toBe(true);
+    expect(isReviewerEmail("Review-Apple4821@KeepWise.uk")).toBe(true);
     expect(isReviewerEmail("other@keepwise.uk")).toBe(false);
     expect(isReviewerCode(REVIEWER, CODE)).toBe(true);
     expect(isReviewerCode(REVIEWER, "4829105737")).toBe(false);
@@ -106,7 +113,7 @@ describe("store-review sign-in settings", () => {
   it("bars every reviewer address from real payments for good, switch on or off, and the older single address too", () => {
     on(""); vi.stubEnv("REVIEWER_NONE_CODE", ""); vi.stubEnv("REVIEWER_EXPIRED_CODE", ""); vi.stubEnv("REVIEWER_ACTIVE_CODE", "");
     expect([REVIEWER, EXPIRED, ACTIVE].map(isReviewerAddress)).toEqual([true, true, true]);
-    expect(isReviewerAddress("Review-Active@KeepWise.uk ")).toBe(true);
+    expect(isReviewerAddress("Review-Active4821@KeepWise.uk ")).toBe(true);
     expect(isReviewerAddress("adult@example.test")).toBe(false);
     expect(isReviewerAddress("")).toBe(false);
     vi.stubEnv("REVIEWER_EMAIL", "old-review@keepwise.uk");

@@ -13,7 +13,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
  * It is deliberately narrow:
  *  - sign-in is off unless REVIEWER_SIGN_IN is exactly "1" (a separate switch, off by default; turning it on is Ben's call).
  *    There is no end date: Apple and Google want accounts that work at all times while an app is in review or published;
- *  - every address is on our own domain (keepwise.uk), so it can never be a real person's account; two slots can't share one;
+ *  - every address is review-<eight or more random letters and digits>@keepwise.uk: ours, never a staff mailbox by a slip, and
+ *    not guessable, because anyone who knew one could keep it locked. Two slots can't share an address or a code;
  *  - each code is ten digits, compared in constant time, and the real provider still issues the session;
  *  - wrong guesses are counted per account (kws_reviewer_lock_per_account.sql): five lock that account for six hours;
  *  - every reviewer address, and the older REVIEWER_EMAIL, is barred from real payments for good, switch on or off
@@ -34,9 +35,10 @@ export interface ReviewerAccount { slot: ReviewerSlot; email: string; code: stri
 export const REVIEW_RECORD_PREFIX = "kwreview-";
 export const isReviewRecord = (original: string) => original.startsWith(REVIEW_RECORD_PREFIX);
 
-const ADDRESS = /^[a-z0-9._-]{3,40}@keepwise\.uk$/;
+const ADDRESS = /^review-[a-z0-9]{8,30}@keepwise\.uk$/;
 const env = (name: string) => process.env[name]?.trim() ?? "";
 const prefix = (slot: ReviewerSlot) => `REVIEWER_${slot.toUpperCase()}`;
+const slotCode = (slot: ReviewerSlot) => env(`${prefix(slot)}_CODE`);
 const normal = (email: string | undefined | null) => email?.trim().toLowerCase() ?? "";
 
 /** Each slot's address, whether or not sign-in is on. A slot whose address is invalid or used twice has none. */
@@ -53,8 +55,10 @@ export function reviewerAccount(email: string | undefined | null): ReviewerAccou
   if (!reviewerSignInOn() || !email) return null;
   const found = reviewerAddresses().find((account) => account.email === normal(email));
   if (!found) return null;
-  const code = env(`${prefix(found.slot)}_CODE`);
-  return /^[0-9]{10}$/.test(code) ? { ...found, code } : null;
+  const code = slotCode(found.slot);
+  // A code set for two accounts would let one reviewer into the other's: neither works.
+  const shared = REVIEWER_SLOTS.some((slot) => slot !== found.slot && slotCode(slot) === code);
+  return /^[0-9]{10}$/.test(code) && !shared ? { ...found, code } : null;
 }
 
 export const isReviewerEmail = (email: string | undefined | null): boolean => reviewerAccount(email) !== null;
@@ -65,19 +69,17 @@ export const isReviewPurchaser = (email: string | undefined | null): boolean => 
   return !!account && PURCHASE_SLOTS.includes(account.slot);
 };
 
+/** Every address of ours in a reviewer setting, even one that is mistyped or used twice: sign-in refuses those, the bar doesn't. */
+const barred = (): string[] => [...REVIEWER_SLOTS.map((slot) => `${prefix(slot)}_EMAIL`), "REVIEWER_EMAIL"]
+  .map((name) => env(name).toLowerCase()).filter((address) => address.endsWith(REVIEWER_DOMAIN));
+
 /**
  * Every reviewer address, with no switch and no end date, so a reviewer account never takes a real payment, during a
  * review or after it. The older single REVIEWER_EMAIL stays barred too.
  */
-export function isReviewerAddress(email: string | undefined | null): boolean {
-  const address = normal(email);
-  if (!address) return false;
-  const legacy = env("REVIEWER_EMAIL").toLowerCase();
-  return reviewerAddresses().some((account) => account.email === address) || (legacy.endsWith(REVIEWER_DOMAIN) && legacy === address);
-}
+export const isReviewerAddress = (email: string | undefined | null): boolean => barred().includes(normal(email));
 /** Any reviewer address is set (so live payments are checked against them). */
-export const anyReviewerAddress = (): boolean =>
-  reviewerAddresses().length > 0 || env("REVIEWER_EMAIL").toLowerCase().endsWith(REVIEWER_DOMAIN);
+export const anyReviewerAddress = (): boolean => barred().length > 0;
 
 export function isReviewerCode(email: string | undefined | null, code: string): boolean {
   const account = reviewerAccount(email);
