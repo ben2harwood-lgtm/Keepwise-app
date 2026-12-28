@@ -427,12 +427,17 @@ try {
     await ticksGone();
     await tickAgain();
     // Signing out takes them too, and so does another adult signing in on this browser.
-    await page.evaluate(() => window.beginSignOut());
+    // They go when the server says that sign-out is done, not before: one still on its way clears nothing.
+    const here = page.url();
+    const { press, adult: leaver } = await page.evaluate(() => window.beginSignOut());
     adult = null;
     await page.reload();
+    await page.waitForTimeout(300);
+    assert.notEqual(await page.evaluate(k => localStorage.getItem(k), TICKS), null);
+    await page.goto(`${origin}/sign-in?${new URLSearchParams({ signed_out: "1", press, adult: leaver })}`);
     await ticksGone();
     adult = "a";
-    await page.reload();
+    await page.goto(here);
     await page.waitForFunction(() => !!window.seed && localStorage.getItem("keepwise:member-owner:v1") !== null);
     await tickAgain();
     adult = "b";
