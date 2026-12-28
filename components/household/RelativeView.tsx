@@ -13,6 +13,7 @@ import { useViewer } from "./viewer";
 import styles from "./household.module.css";
 import { printPage } from "../../lib/files/output";
 import { urgentLine } from "../../lib/safety/line-fixes";
+import { PrintLabel } from "@/components/files/PrintLabel";
 
 export function RelativeView({ map, person, practice, today, save, onClose }: {
   map: HouseholdMap; person: Person; practice: PlannedAction; today: string; save: (map: HouseholdMap) => unknown; onClose: () => void;
@@ -25,7 +26,7 @@ export function RelativeView({ map, person, practice, today, save, onClose }: {
   return <section className={styles.relative} data-relative-view aria-labelledby="relative-title">
     <div className={`${styles.row} ${styles.noPrint}`}>
       <button type="button" className={`button button-secondary ${styles.button}`} onClick={onClose}>Back to the map</button>
-      <button type="button" className={`button button-primary ${styles.button}`} data-kw-print onClick={() => void printPage()}>Print it</button>
+      <button type="button" className={`button button-primary ${styles.button}`} data-kw-print onClick={() => void printPage()}><PrintLabel>Print it</PrintLabel></button>
     </div>
     <p className={`${styles.muted} ${styles.noPrint}`}>
       {mine ? "Your large-type view. Keep it on your tablet or print it for the fridge."

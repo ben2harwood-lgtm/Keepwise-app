@@ -167,14 +167,14 @@ describe("B34 J03-2, J03-3: saving inside the apps", () => {
   const inApp = (saveFileMock: ReturnType<typeof vi.fn>) => {
     vi.stubGlobal("document", { documentElement: { getAttribute: (name: string) => name === "data-app" ? "1" : null } });
     vi.stubGlobal("window", { Capacitor: { Plugins: { StoreRules: {
-      fileSupport: async () => ({ save: true, print: true }), saveFile: saveFileMock } } }, location: { href: "https://example.test/library", origin: "https://example.test" } });
+      fileSupport: async () => ({ save: true, print: true }), saveFile: saveFileMock, fileTicket: async () => ({ ticket: "t" }) } } }, location: { href: "https://example.test/library", origin: "https://example.test" } });
   };
   it("never hands a file to the share sheet once the account has changed", async () => {
     const native = vi.fn(async () => ({ outcome: "shared" }));
     inApp(native);
-    expect(await saveFile({ name: "household-choices.json", type: "application/json", data: "{}" }, () => false)).toBe("failed");
+    expect(await saveFile({ name: "household-choices.json", type: "application/json", data: "{}" }, undefined, () => false)).toBe("failed");
     expect(native).not.toHaveBeenCalled();
-    expect(await saveFile({ name: "household-choices.json", type: "application/json", data: "{}" }, () => true)).toBe("shared");
+    expect(await saveFile({ name: "household-choices.json", type: "application/json", data: "{}" }, undefined, () => true)).toBe("shared");
     expect(native).toHaveBeenCalledTimes(1);
   });
   it("never saves a sign-in redirect or an error page as a JSON file", async () => {

@@ -16,13 +16,14 @@ import { spokenTime } from "./HouseholdGlance";
 import { useViewer } from "./viewer";
 import { printPage } from "../../lib/files/output";
 import styles from "./household.module.css";
+import { PrintLabel } from "@/components/files/PrintLabel";
 
 const SHEET_HREF = "/library/tools/caregiver-sheet";
 
 function Controls({ onClose, print }: { onClose: () => void; print: string }) {
   return <div className={`${styles.row} ${styles.noPrint}`}>
     <button type="button" className={`button button-secondary ${styles.button}`} onClick={onClose}>Back to the map</button>
-    <button type="button" className={`button button-primary ${styles.button}`} data-kw-print onClick={() => void printPage()}>{print}</button>
+    <button type="button" className={`button button-primary ${styles.button}`} data-kw-print onClick={() => void printPage()}><PrintLabel>{print}</PrintLabel></button>
   </div>;
 }
 

@@ -861,7 +861,15 @@ html[data-app="1"] [data-kw-web-only],
 html:not([data-app="1"]) [data-kw-app-only] { display: none !important; }
 /* Saving and printing in the apps (brief A8): hidden unless the native bridge says it can (components/FileSupport). */
 html[data-app="1"]:not([data-files-save="1"]) [data-kw-save],
-html[data-app="1"]:not([data-files-print="1"]) [data-kw-print] { display: none !important; }
+html[data-app="1"]:not([data-files-print="1"]):not([data-files-pdf="1"]) [data-kw-print] { display: none !important; }
+/* A save that didn't happen in the apps (lib/files/output.ts announce): one status line above the tab bar. Empty until
+   a message arrives, so screen readers announce it; a tap clears it. */
+.kw-file-status {
+  position: fixed; left: 1rem; right: 1rem; bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); z-index: 60;
+  margin: 0 auto; max-width: 32rem; padding: 0.875rem 1rem; border-radius: 0.75rem;
+  background: var(--kw-color-text-strong); color: var(--kw-color-bg); font-size: 1rem; line-height: 1.4;
+}
+.kw-file-status:empty { padding: 0; background: none; pointer-events: none; }
 
 /* What the server made for one adult stays hidden until the browser check says they are still the one signed in
    (components/household/AdultPage.tsx). Without scripts nothing would ever show it, and the page has just been made. */
