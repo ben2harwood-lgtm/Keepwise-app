@@ -192,6 +192,8 @@ test("widgets are big enough for their words and count at larger text sizes (J09
     // Label: 12dp padding each side, a 28dp icon and 10dp gap leave room for the title (was 48dp at 110dp wide).
     for (const info of ["widget_contact.xml", "widget_code_word.xml"]) {
       assert.ok(dp(res(`${dir}/${info}`), "minWidth") - 12 * 2 - 28 - 10 >= 110, `${dir}/${info}`);
+      // J01-12: two lines of the 16sp title at 200% text (1.2 line height), inside 12dp padding top and bottom.
+      assert.ok(dp(res(`${dir}/${info}`), "minHeight") - 12 * 2 >= 2 * 16 * 2 * 1.2, `${dir}/${info}`);
     }
     // Check-in: two title lines and the large count, with padding, at 1.3 times the text size.
     assert.ok(dp(res(`${dir}/widget_check_in.xml`), "minHeight") >= 110, dir);
