@@ -8,7 +8,6 @@
  */
 import { AI_TOOLS, CONSOLES, DEVICES, isMobile, type AiToolId, type DeviceId } from "../household/catalogue";
 import { approved } from "../household/copy";
-import { LANDLINE } from "../free-tools/code-word-fixes";
 import type { Pillar } from "../household/plan";
 import { isViewer, personPhrase, type HouseholdMap, type Person, type PersonId } from "../household/state";
 
@@ -27,7 +26,12 @@ export const OVERNIGHT = {
  * programme-landline open (CLM-422-475, pending); closed, no callback instruction shows at all, so none comes before
  * the precaution. Never before a 999 line: no step that calls back has one.
  */
-const callBack = (step: string): string[] => approved("programme-landline") ? [LANDLINE, step] : [];
+/**
+ * Astra roll-44 Q01 J01-1 (CLM-422-475): the line check rings someone else, never the person whose voice may be copied,
+ * and applies whenever the same landline is used. The same words as the code word page (CLM-422-488, roll-41 J01-1).
+ */
+export const PROGRAMME_LANDLINE = "Use a different phone line if you can. If you use the same landline, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes after hanging up. The scammer may still be connected.";
+const callBack = (step: string): string[] => approved("programme-landline") ? [PROGRAMME_LANDLINE, step] : [];
 
 /**
  * Shared words item 4 (28 Dec), word for word, after the missing-child line, keeping the emergency instruction first

@@ -3,7 +3,7 @@
  * Ireland number (J01-11), and the household plan's account and broadband lines with plan-safety closed (J01-9, J01-10).
  */
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { LANDLINE } from "../../lib/free-tools/code-word-fixes";
+import { PROGRAMME_LANDLINE as LANDLINE } from "../../lib/programmes/catalogue";
 import { buildPlan } from "../../lib/household/plan";
 import { startMap, updatePerson, type HouseholdMap } from "../../lib/household/state";
 import { NI_101, PROGRAMMES, type ProgrammeId } from "../../lib/programmes/catalogue";

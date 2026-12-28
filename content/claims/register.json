@@ -51129,15 +51129,15 @@
     },
     {
       "id": "CLM-422-475",
-      "wording": "Use a different phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to the scammer.",
+      "wording": "Use a different phone line if you can. If you use the same landline, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes after hanging up. The scammer may still be connected.",
       "sources": [
-        "lib/free-tools/code-word-fixes.ts"
+        "lib/programmes/catalogue.ts"
       ],
       "surfaces": [
         "/library/programmes"
       ],
       "kind": "boundary",
-      "evidence": "Ben's signed landline line (CLM-3635, approved 22 Dec for the relative's view), reused from its shared source (LANDLINE in lib/free-tools/code-word-fixes.ts), never retyped, before every instruction to call back in the programmes: new device's numbers step, and both versions of the relative going online's numbers step (callBack in lib/programmes/catalogue.ts). The reasons no longer tell anyone to call back. Astra Q17 J01-8 (28 Dec, blocker; Police.uk, North Wales Police: the scammer can stay on the line). Its own row because /library/programmes is a new place for it. Group programme-landline; closed, no callback instruction shows, so none comes before the precaution. No step that calls back has a 999 line, so the wait never comes before one. tests/programmes/astra-q17.test.ts.",
+      "evidence": "Reworded 28 Dec to Astra roll-44 Q01 J01-1 (the same words as /code-word CLM-422-488, roll-41 J01-1): PROGRAMME_LANDLINE in lib/programmes/catalogue.ts. Earlier: Ben's signed landline line (CLM-3635, approved 22 Dec for the relative's view), reused from its shared source (LANDLINE in lib/free-tools/code-word-fixes.ts), never retyped, before every instruction to call back in the programmes: new device's numbers step, and both versions of the relative going online's numbers step (callBack in lib/programmes/catalogue.ts). The reasons no longer tell anyone to call back. Astra Q17 J01-8 (28 Dec, blocker; Police.uk, North Wales Police: the scammer can stay on the line). Its own row because /library/programmes is a new place for it. Group programme-landline; closed, no callback instruction shows, so none comes before the precaution. No step that calls back has a 999 line, so the wait never comes before one. tests/programmes/astra-q17.test.ts.",
       "scope": "Member programmes page, numbers steps. Adult-held.",
       "owner": "KW-352/programme-landline",
       "status": "pending-ben",
