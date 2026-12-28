@@ -19,6 +19,9 @@ import { allActions, buildPlan, CHECK_IN_DAYS } from "../../lib/household/plan";
 import { addDays, markDone, setLater, startMap, updatePerson } from "../../lib/household/state";
 import { claims } from "../../content/claims/register.json";
 
+// The academy closed: LAUNCH_ALL opens it where a case needs it.
+vi.mock("../../lib/academy/open.mjs", () => ({ ACADEMY_OPEN: [], academyOpens: () => false }));
+
 const day = "2026-12-11";
 const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&#x27;|’/g, "'").replace(/&quot;|“|”/g, '"').replace(/\s+/g, " ");
 const family = () => updatePerson(startMap({ adults: ["partner"], children: ["11-12"], older: ["grandparent"] }, day), "p3", { devices: ["iphone"] });

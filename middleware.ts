@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { academyOpens } from "./lib/academy/open.mjs";
 import { askEnabled } from "./lib/ask/flag";
 import { appCardsEnabled } from "./lib/appcards/flag";
 import { circleEnabled } from "./lib/circle/entitlement";
@@ -122,10 +123,13 @@ export async function middleware(request: NextRequest) {
   return response;
 }
 
-/** KW-ADVLIB is dark: same rule as advancedLibraryEnabled (lib/academy/advanced.ts), kept here so the page's notFound()
- * cannot be turned into a 200 by the streamed /library template. LAUNCH_ALL does not open it. */
-function advancedLibraryDark(path: string) {
+/** KW-ADVLIB: the longer sessions. Same rule as advancedLibraryEnabled (lib/academy/advanced.ts), address by address: open
+ * once it is listed in lib/academy/open.mjs, or as a draft on a development or test server. Kept here so the page's
+ * notFound() cannot be turned into a 200 by the streamed /library template. LAUNCH_ALL does not open it. */
+function advancedLibraryDark(pathname: string) {
+  const path = pathname.replace(/\/+$/, "");
   if (path !== "/library/advanced" && !path.startsWith("/library/advanced/")) return false;
+  if (academyOpens(path)) return false;
   const env = process.env;
   return !(env.ADVANCED_LIBRARY_PREVIEW === "1" && (env.NODE_ENV === "development" || env.NODE_ENV === "test") &&
     !isFreeSiteOnly(env.KEEPWISE_RELEASE) && !isPreviewSite(env.KEEPWISE_PREVIEW));

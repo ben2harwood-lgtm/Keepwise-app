@@ -3,7 +3,7 @@
 // claim in CLM-1600 and up.
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import register from "../content/claims/register.json";
 import { lintText } from "../lib/content-lint.mjs";
 import { isLaunchPath } from "../lib/launch";
@@ -39,6 +39,9 @@ function grade(texts: string[]): number {
   const syllables = list.reduce((n, w) => n + Math.max(1, (w.replace(/([^aeiouyl])e$/, "$1").match(/[aeiouy]+/g) ?? []).length), 0);
   return 0.39 * (list.length / sentences) + 11.8 * (syllables / list.length) - 15.59;
 }
+
+// The draft flag alone: nothing listed as open. tests/academy/open.test.tsx covers listed sessions.
+vi.mock("../lib/academy/open.mjs", () => ({ ACADEMY_OPEN: [], academyOpens: () => false }));
 
 describe("advanced library flag", () => {
   it("is off by default", () => {
