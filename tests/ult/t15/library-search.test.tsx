@@ -403,7 +403,7 @@ describe("every open launch feature, by its everyday words", () => {
   });
 
   it("lists a grouped feature only while its group is open, under the menu's own name", () => {
-    expect(menuPages(() => false).map(({ id }) => id)).toEqual(["menu:copy", "menu:courses", "menu:guides", "menu:checkin", "menu:changed"]);
+    expect(menuPages(() => false).map(({ id }) => id)).toEqual(["menu:copy", "menu:courses", "menu:familycourse", "menu:academy", "menu:guides", "menu:checkin", "menu:changed"]);
     expect(menuPages(() => true).map(({ title }) => title)).toEqual(expect.arrayContaining(["Phone times", "Our rules on paper", "Family updates"]));
     vi.stubEnv("KEEPWISE_RELEASE", "r1");
     expect(findIt("phone times", loadSearchIndex([manifest])).map(({ href }) => href)).not.toContain("/library/household#routines");

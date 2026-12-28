@@ -57094,6 +57094,40 @@
       ]
     },
     {
+      "id": "CLM-422-950",
+      "wording": "AI, Fakes & What to Trust",
+      "sources": [
+        "lib/member/menu.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/*"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/member/menu.ts (memberMenu, itemOpen), lib/release.ts servedPath, features/library-search/index-source.ts menuPages; tests/member/menu.test.tsx.",
+      "scope": "Member side menu, Learn, after Parent courses, and the member search result of the same name. The family course page's own title. Shows only while /course is served (it is off the launch list: LAUNCH_ALL or a study build for the menu; the search lists it only once /course is on the launch list).",
+      "owner": "KW-352/menu",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
+      "id": "CLM-422-951",
+      "wording": "Academy",
+      "sources": [
+        "lib/member/menu.ts"
+      ],
+      "surfaces": [
+        "/library",
+        "/library/*"
+      ],
+      "kind": "boundary",
+      "evidence": "lib/member/menu.ts (memberMenu, itemOpen), lib/release.ts servedPath, features/library-search/index-source.ts menuPages; tests/member/menu.test.tsx.",
+      "scope": "Member side menu, Learn, after the family course, and the member search result of the same name. The academy page's own title. Shows only while /library/academy is served (an academy address is open, lib/academy/open.mjs, or LAUNCH_ALL for the menu).",
+      "owner": "KW-352/menu",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
+    },
+    {
       "id": "CLM-3976",
       "wording": "Find a guide or tool",
       "sources": [
