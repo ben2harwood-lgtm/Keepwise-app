@@ -6,22 +6,37 @@ export const CODE_WORD_SHARE = process.env.NEXT_PUBLIC_CODE_WORD_SHARE === "1";
 export const CODE_WORD_JOIN = "/code-word/join";
 
 /**
+ * The rest of the one full launch (Ben, 28 Dec 2026): pages that are built and join the launch list when their feature
+ * opens, never before, so no page links to one that isn't there. Turn a feature on in its own file and here, in the same
+ * commit: tests/launch-pending.test.ts fails if only one of the two is done.
+ */
+export const LAUNCH_PENDING: Readonly<Record<string, boolean>> = {
+  "/course": false, // app/course: each session page shows its draft.tsx
+  "/library/x/something-happened": false, // these four: features/<name>/manifest.ts, published and enabled
+  "/library/x/ai-apps-compared": false,
+  "/library/x/monitoring-apps": false,
+  "/library/x/clean-up-whats-public": false,
+  "/api/sync": false, // lib/sync/held.ts: sharing a household plan
+};
+
+/**
  * The launch list (rule 6): the pages that are part of the skeleton. Anything else is switched off
  * (404 from middleware.ts), not removed. Set LAUNCH_ALL=1 to see everything. A piece that adds a page
- * a customer should reach adds it here. Academy (all tracks), the family pact and the family course
- * stay off both ordinary lists pending child-facing review. Only the course has a study exception.
+ * a customer should reach adds it here. Academy (all tracks, lib/academy/open.mjs) and the family
+ * course (LAUNCH_PENDING) wait for child-facing review. The family pact stays off. Only the course has a study exception.
  */
 export const LAUNCH_PATHS = [
   ...(CODE_WORD_SHARE ? [CODE_WORD_JOIN] as const : []),
   "/", "/pricing", "/start", "/plan", "/checkout/system", "/sign-in", "/auth", "/api/billing/checkout", "/api/billing/webhook", "/api/billing/local", "/api/billing/apple/start", "/api/billing/apple/transaction", "/api/billing/apple/notifications", "/gift", "/api/billing/gift", "/founding", "/api/billing/founding",
   "/account", "/account/receipt", "/api/account/export", "/api/account/refund", "/api/account/membership", "/api/account/household", "/api/ops/retention", "/checklist", "/sample",
   "/library/courses", "/library/tools", "/library/practice", "/library/platforms", "/library/household", "/library/programmes", "/library/whats-changing",
+  ...Object.keys(LAUNCH_PENDING).filter((path) => LAUNCH_PENDING[path]),
   "/emergency", "/first-hour", "/code-word", "/topics", "/apps", "/everything-we-cover", "/guides", "/trust", "/what-you-get", "/how-it-works", "/terms", "/privacy", "/library", "/library/first-phone", "/library/first-phone/pack",
   "/library/emails", "/emails/unsubscribe", "/api/notices/choices", "/api/notices/unsubscribe", "/api/notices/confirmation", "/api/notices/events", "/api/ops/notices", "/api/ops/apple",
 ] as const;
 
 /** Listed paths that match themselves only, not what sits below them. */
-export const EXACT_ONLY: readonly string[] = ["/", "/library", "/pricing", "/api/billing/checkout", "/api/billing/webhook", "/api/billing/local", "/api/billing/apple/start", "/api/billing/apple/transaction", "/api/billing/apple/notifications", "/gift", "/api/billing/gift", "/founding", "/api/billing/founding", "/account", "/account/receipt", "/api/account/export", "/api/account/refund", "/api/account/membership", "/api/account/household", "/api/ops/retention", "/checklist", "/sample", "/library/whats-changing", "/first-hour", "/code-word", CODE_WORD_JOIN, "/everything-we-cover", "/what-you-get", "/how-it-works", "/library/emails", "/emails/unsubscribe", "/api/notices/choices", "/api/notices/unsubscribe", "/api/notices/confirmation", "/api/notices/events", "/api/ops/notices", "/api/ops/apple"];
+export const EXACT_ONLY: readonly string[] = ["/", "/library", "/pricing", "/api/billing/checkout", "/api/billing/webhook", "/api/billing/local", "/api/billing/apple/start", "/api/billing/apple/transaction", "/api/billing/apple/notifications", "/gift", "/api/billing/gift", "/founding", "/api/billing/founding", "/account", "/account/receipt", "/api/account/export", "/api/account/refund", "/api/account/membership", "/api/account/household", "/api/ops/retention", "/checklist", "/sample", "/library/whats-changing", "/first-hour", "/code-word", CODE_WORD_JOIN, "/everything-we-cover", "/what-you-get", "/how-it-works", "/library/emails", "/emails/unsubscribe", "/api/notices/choices", "/api/notices/unsubscribe", "/api/notices/confirmation", "/api/notices/events", "/api/ops/notices", "/api/ops/apple", "/api/sync"];
 
 /**
  * Check anything (/library/check) stays closed until the shipping engine passes a fresh, independent sealed run
