@@ -35,7 +35,7 @@ export function AdultHelp({ child, young = false }: { child?: "script" | "link";
     </details>
     <details className={styles.help} data-print-open>
       <summary>Is a scam still happening?</summary>
-      <p>Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. Don’t hand anything over. Use a different phone if you can, because the scammer may still be on the landline. If the scam is still happening and it isn’t an emergency, call the police on 101.</p>
+      <p>Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. Don’t hand anything over. Use a different phone if you can, because the scammer may still be on the landline. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. In England, Wales or Northern Ireland, if the scam is still happening and it isn’t an emergency, call the police on 101.</p>
       <p>In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.</p>
     </details>
     <details className={styles.help} data-print-open>

@@ -185,7 +185,7 @@
       "prompt": "In this story, the code stayed private",
       "choices": [],
       "outcome": "completed",
-      "feedback": "You didn’t need the message to find out if the offer was real. Checking in the game and leaving it alone are both good choices. Your plan: If a message asks for my sign-in code, I keep it private. I check in the game I already use, or I leave the message alone. If I have already sent a code, I tell an adult I trust now. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
+      "feedback": "You didn’t need the message to find out if the offer was real. Checking in the game and leaving it alone are both good choices. Your plan: If a message asks for my sign-in code, I keep it private. I check in the game I already use, or I leave the message alone. If I have already sent a code, I tell an adult I trust now. You can keep your practice answer to yourself. If you sent a real code, tell an adult you trust now. Tell them what happened without showing them the code. Try another made-up example next time.",
       "assetIds": []
     },
     {
@@ -193,7 +193,7 @@
       "prompt": "We don’t know if the offer is real",
       "choices": [],
       "outcome": "inconclusive",
-      "feedback": "A reply can’t show you that. Leave the message alone and keep your code private. If you replied or sent anything for real, don’t wait. Tell an adult you trust now. Your plan: If a message asks for my sign-in code, I keep it private. I check in the game I already use, or I leave the message alone. If I have already sent a code, I tell an adult I trust now. Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
+      "feedback": "A reply can’t show you that. Leave the message alone and keep your code private. If you replied or sent anything for real, don’t wait. Tell an adult you trust now. Your plan: If a message asks for my sign-in code, I keep it private. I check in the game I already use, or I leave the message alone. If I have already sent a code, I tell an adult I trust now. You can keep your practice answer to yourself. If you sent a real code, tell an adult you trust now. Tell them what happened without showing them the code. Try another made-up example next time.",
       "assetIds": []
     }
   ],

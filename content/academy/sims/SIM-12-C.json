@@ -131,7 +131,7 @@
         {
           "id": "wait",
           "text": "Wait for the usual helper without checking the card",
-          "feedback": "A lost phone needs action soon, so don't wait for one person. The card gives other ways to get help. Lock the phone through its maker's official help, ask the mobile network to block the SIM, and contact the bank if it has banking apps or payment cards on it. If the theft has just happened or anyone feels unsafe, call 999. For any other theft, call 101.",
+          "feedback": "Call 999 now if the theft is happening or has just happened, or anyone feels unsafe. For any other theft, call 101. A lost phone needs action soon, so don't wait for one person. The card gives other ways to get help. Lock the phone through its maker's official help, ask the mobile network to block the SIM, and contact the bank straight away if it has banking apps or payment cards on it. Don't wait for the lock to work.",
           "nextNodeId": "options",
           "rationale": "The only route chosen so far is currently unavailable.",
           "kind": "uncertain"

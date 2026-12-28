@@ -161,7 +161,7 @@
     },
     {
       "id": "step-3",
-      "instruction": "Decide what to do about comments. You could turn them off, or hold all of them until you or someone you choose has checked them. If nobody has time to check, keep them off. If a channel pretends to be yours, you can report it to YouTube. The link is at the end of this page.",
+      "instruction": "Decide what to do about comments. If comments are available, you can turn them off or choose ‘Hold all’. When you do this for real, check whether anyone is already on your approved users list, because their comments can appear automatically. If nobody has time to check comments, keep them off. If a channel pretends to be yours, you can report it to YouTube. The link is at the end of this page.",
       "alternative": "Keep the project offline, so there are no comments to check. For a copycat channel, the answer is ‘Report it to YouTube’."
     },
     {

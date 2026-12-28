@@ -264,7 +264,7 @@ export const L3_ADULTS: Activity[] = [{
       no("Give it the card number so it can finish", "A helper that holds your card number could spend more than you planned. Keep the number to yourself. If you’ve already shared it and you’re worried, call your bank now, on the number on your card."),
     ] },
     { kind: "choice", title: "Stopping for good", lead: "A week later you’re done with the helper. You delete the app from your phone. Is it finished?", options: [
-      ok("Not yet. I still need to remove its access in each account I linked", "Yes. Open each account on its own website or app, and look for connected apps. Removing the helper there stops it using that link from now on. It may still have copies of what it has already read."),
+      ok("Not yet. I still need to remove its access in each account I linked", "Yes. Open each account on its own website or app, and look for connected apps. Remove the helper’s access there. It can take time for access to stop. The helper may still have copies of what it has already read."),
       no("Yes. No app on my phone means it has no way in to my accounts any more", "Taking an app off your phone isn’t the same as disconnecting it. Open each account you linked, on its own website or app, and remove the helper there. If you can still sign in to the AI service, check its list of connections too."),
       hmm("Change the email password too", "That may not remove the helper’s connection. Look in the account’s connected apps list. Change the password as well if someone else may know it."),
     ] },

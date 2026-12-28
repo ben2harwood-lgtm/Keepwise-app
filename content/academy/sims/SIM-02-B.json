@@ -206,5 +206,5 @@
   ],
   "maxDepth": 2,
   "replay": "allowed",
-  "notice": "This is a made-up message. Don’t say or type any real private details. Already shared a real password or passcode? Stop here. If bank details may be at risk, call your bank first, using the number on your card. Then change the password through the account’s own website or app, and anywhere else you used it."
+  "notice": "This is a made-up message. Don’t say or type any real private details. Already shared a real password or passcode? Stop here. If bank details may be at risk, call your bank first, using the number on your card. Then change the password or passcode you shared, everywhere you used it. Use the account’s own website or app, or your device’s settings for a screen lock."
 }

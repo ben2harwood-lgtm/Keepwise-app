@@ -117,7 +117,7 @@ export const TEENS: AdvancedTrack = {
       "Pick a day this week. Leave real phones and settings closed. Nobody needs to name real people or places.",
       "Imagine a map that three people can see. Would you share it at all? Who could see it, what for, and when would it stop?",
       "Take turns to ask, and to say no. When you hear “no”, say “that’s fine” and leave it there.",
-      "A real check is up to you. If you want to do one, do it on your own, on your own phone. Stop if a change could put you at risk or tip someone off, and talk to an adult you trust first.",
+      "A real check is up to you. Just opening some apps can update the location you’re sharing. If someone might be watching you or a check could put you at risk, leave the app and settings closed. Talk to an adult you trust first, in person or on a device the person you’re worried about can’t check.",
       "Say one if-then each: “If I don’t want to share, then I say no. If I turn it on, then I choose when it stops.”",
     ] },
     talk: ["What can make it hard to say no to sharing where you are?", "How could someone get help if they felt watched?"],
@@ -185,7 +185,7 @@ export const TEENS: AdvancedTrack = {
       "Pick a day this week. Together, list the details you keep back from people you only know online: school, address, where you’ll be.",
       "Teenager: say who you’d tell if something online felt off.",
       "Parent: say how you’ll react calmly if they do tell you.",
-      "Know where to get help. If a child is in danger now, call 999. If you’re worried about how someone is behaving towards a child online, report it to CEOP at ceop.police.uk. For advice, adults can call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm. Anyone under 19 can call Childline free on 0800 1111.",
+      "Know where to get help. If a child is in danger now, call 999. If you’re worried someone is grooming or sexually abusing a child online, report it to CEOP at ceop.police.uk. For bullying, tell an adult you trust and report it in the game or app. For advice, adults can call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm. Anyone under 19 can call Childline free on 0800 1111.",
       "Say it as an if-then: “If someone online asks where to find me, then I say I keep that private. If they ask again, or want to move to another app, I stop and tell an adult.”",
     ] },
     talk: ["How can you tell when an online friend is who they say they are?", "What would make it easier to tell a parent?"],
@@ -207,7 +207,7 @@ export const TEENS: AdvancedTrack = {
     cases: [{ kind: "changed", title: "The mystery box", lead: "You want one rare hat. It isn’t sold on its own. Each mystery box costs two pounds and gives you one random thing. You might never get the hat. Your friend got it on her second go. What do you do?", options: [
       no("Keep opening boxes until the hat turns up", "Your friend’s luck doesn’t tell you what you’ll get. The hat might never turn up. If you’ve already spent more than you meant to, stop there and tell an adult you trust now. What are you sure to get for two pounds?"),
       hmm("Set a limit of one box, whatever you get", "A limit stops it growing. You could still pay two pounds and have no hat. Would you like to keep the two pounds?"),
-      ok("Skip it, as you only want the hat", "Yes. Two pounds buys one try, not the hat. You keep your money, and you haven’t missed anything you were sure to get."),
+      ok("Skip it, as you only want the hat", "Yes. You keep your two pounds. The box would give you one random thing, and you might never get the hat."),
     ] }, { kind: "genuine", title: "The new levels", lead: "You’ve played one game all year. It has new levels for eight pounds. The full cost is on the screen. Your family plan says up to ten pounds a month, from your own gift card. You’ve spent nothing yet. What do you do?", options: [
       hmm("Buy it straight away, as there’s money left in the plan", "It does fit the plan. A quick tap can buy the wrong thing, or something you pay for every month. What would you look at first?"),
       ok("Keep your money, or check the total and the plan, then buy", "Yes. Either is fine. It’s in the plan and it’s your own card. If someone at home says yes to buying, ask them before you tap. You can also save it."),

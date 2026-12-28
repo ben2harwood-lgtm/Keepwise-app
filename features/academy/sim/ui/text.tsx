@@ -13,7 +13,7 @@ export function splitPrompt(prompt: string) {
 /** An ending finishes with an if-then plan to say, or to keep to yourself. */
 export function splitEnding(feedback: string) {
   const [result, plan] = feedback.split(" Your plan: ");
-  const next = plan?.indexOf(" Tell one person") ?? -1;
+  const next = plan?.search(/ (Tell one person|You can keep your practice answer)/) ?? -1;
   return { result, plan: plan && next > 0 ? plan.slice(0, next) : plan ?? null, next: next > 0 ? plan.slice(next + 1) : null };
 }
 

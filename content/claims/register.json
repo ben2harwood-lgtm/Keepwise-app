@@ -45844,7 +45844,7 @@
     },
     {
       "id": "CLM-9042",
-      "wording": "If you live in Scotland, or know the crime happened there, call Police Scotland on 101.",
+      "wording": "If you live in Scotland, or know the crime happened there, call Police Scotland on 101 from Scotland or 0300 426 0101 from elsewhere in the UK.",
       "sources": [
         "lib/academy/tracks-scams-money.ts"
       ],
@@ -45852,7 +45852,7 @@
         "/library/academy/adults"
       ],
       "kind": "sources",
-      "evidence": "Read 2026-12-21. Report Fraud (reportfraud.police.uk/should-i-report-to-report-fraud and /faqs): England, Wales and Northern Ireland use Report Fraud, 0300 123 2040; people based in Scotland, or reporting a crime that happened there, call Police Scotland on 101.",
+      "evidence": "Read 2026-12-21. Report Fraud (reportfraud.police.uk/should-i-report-to-report-fraud and /faqs): England, Wales and Northern Ireland use Report Fraud, 0300 123 2040; people based in Scotland, or reporting a crime that happened there, call Police Scotland on 101. 28 December 2026: the number for callers outside Scotland added, as in the site’s shared scam wording (Police Scotland, contact page).",
       "scope": "Adults academy lesson on the first hour after a loss.",
       "owner": "KW-EDU",
       "status": "pending-ben",
@@ -47119,7 +47119,7 @@
         "Which details did the prompt really need?",
         "How could the person in the story check without sharing the private detail?",
         "You can say your plan, point to it or just think it.",
-        "This is a made-up message. Don’t say or type any real private details. Already shared a real password or passcode? Stop here. If bank details may be at risk, call your bank first, using the number on your card. Then change the password through the account’s own website or app, and anywhere else you used it.",
+        "This is a made-up message. Don’t say or type any real private details. Already shared a real password or passcode? Stop here. If bank details may be at risk, call your bank first, using the number on your card. Then change the password or passcode you shared, everywhere you used it. Use the account’s own website or app, or your device’s settings for a screen lock.",
         "What kind of detail would you leave out of a message to a chatbot?",
         "The made-up draft says ‘Suggest a rainy-day activity for two people, in 20 minutes, using paper and pencils.’ It also has spaces for a full address, a health detail and an account passcode. Choose what to do.",
         "Keep the activity constraints and remove the private details",
@@ -47155,6 +47155,16 @@
       "status": "pending-ben",
       "withdrawWhen": "A line, a number, a service or the law changes.",
       "audienceReviews": [
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/academy-after-ac08-ac24-eee.md",
+          "reviewer": "Claude Opus 5.6 reviewer EEE",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-28"
+        },
         {
           "area": "Academy",
           "audience": [
@@ -47480,7 +47490,7 @@
         "In this story, the code stayed private",
         "You didn’t need the message to find out if the offer was real. Checking in the game and leaving it alone are both good choices.",
         "If a message asks for my sign-in code, I keep it private. I check in the game I already use, or I leave the message alone. If I have already sent a code, I tell an adult I trust now.",
-        "Tell one person you trust if you want to, or keep it to yourself. Try it again on a new made-up example next time.",
+        "You can keep your practice answer to yourself. If you sent a real code, tell an adult you trust now. Tell them what happened without showing them the code. Try another made-up example next time.",
         "We don’t know if the offer is real",
         "A reply can’t show you that. Leave the message alone and keep your code private. If you replied or sent anything for real, don’t wait. Tell an adult you trust now.",
         "Send the sign-in code."
@@ -47499,6 +47509,17 @@
       "status": "pending-ben",
       "withdrawWhen": "A line, a number, a service or the law changes.",
       "audienceReviews": [
+        {
+          "area": "Academy",
+          "audience": [
+            "11-12",
+            "adults"
+          ],
+          "review": "docs/reviews/academy-after-ac08-ac24-eee.md",
+          "reviewer": "Claude Opus 5.6 reviewer EEE",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-28"
+        },
         {
           "area": "Academy",
           "audience": [
@@ -48213,7 +48234,7 @@
         "What was different about this invoice?",
         "What could the person in the story do if the supplier did not answer?",
         "You can say your plan, point to it or just think it.",
-        "This story is made up. If it’s real, don’t pay. Already paid or shared bank details? Contact your bank now, using the number on your card. Then call Report Fraud on 0300 123 2040. In Scotland, call the police on 101. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss. You can stop at any time.",
+        "This story is made up. If it’s real, don’t pay. Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. In Scotland, also call 999 if the scam is happening right now, even if the scammer isn’t there with you. Already paid or shared bank details? Contact your bank now, using the number on your card. Then report it. In England, Wales or Northern Ireland, if the scam is still happening and it isn’t an emergency, call the police on 101. If you live in Scotland or it happened there, and it isn’t happening now, call Police Scotland on 101 from Scotland or 0300 426 0101 from elsewhere in the UK. In Northern Ireland, also call the police on 101 if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person targeted may be vulnerable, or if the police could preserve evidence or prevent a loss. Otherwise, call Report Fraud on 0300 123 2040. You can stop at any time.",
         "Which number would you use to check a change, one in the email or one on file?",
         "The invoice is expected and the amount is familiar. An email in the existing thread asks you to send payment to a different account. The supplier number you already use is in your records. What do you do?",
         "No money moves in this story. You expected the bill, but not the new account. Keep the payment on hold until you have checked. Already paid for real? Call your bank now, using the number on your card. If it’s a work bill, tell the payment team next.",
@@ -48258,19 +48279,19 @@
           "audience": [
             "adults"
           ],
-          "review": "docs/reviews/academy-after-astra-f-corrections.md",
-          "reviewer": "Claude Opus 5.6 reviewer XX",
+          "review": "docs/reviews/academy-after-ac08-ac24-eee.md",
+          "reviewer": "Claude Opus 5.6 reviewer EEE",
           "author": "Claude writers, Academy thread",
-          "on": "2026-12-27"
+          "on": "2026-12-28"
         },
         {
           "area": "Academy",
           "audience": [
             "adults"
           ],
-          "review": "docs/reviews/academy-after-astra-f-shared-sentences.md",
-          "reviewer": "Claude Opus 5.6 reviewer AAA",
-          "author": "Claude writers, emergency and Academy threads",
+          "review": "docs/reviews/academy-after-astra-f-corrections.md",
+          "reviewer": "Claude Opus 5.6 reviewer XX",
+          "author": "Claude writers, Academy thread",
           "on": "2026-12-27"
         },
         {
@@ -48604,7 +48625,7 @@
         "How could someone get help with a lost phone without giving anyone a password?",
         "On a made-up trip, an adult loses their phone and can’t reach their usual helper. They have a card that says who to contact if the phone goes missing, and another device they trust. Choose a next step.",
         "Wait for the usual helper without checking the card",
-        "A lost phone needs action soon, so don’t wait for one person. The card gives other ways to get help. Lock the phone through its maker’s official help, ask the mobile network to block the SIM, and contact the bank if it has banking apps or payment cards on it. If the theft has just happened or anyone feels unsafe, call 999. For any other theft, call 101.",
+        "Call 999 now if the theft is happening or has just happened, or anyone feels unsafe. For any other theft, call 101. A lost phone needs action soon, so don’t wait for one person. The card gives other ways to get help. Lock the phone through its maker’s official help, ask the mobile network to block the SIM, and contact the bank straight away if it has banking apps or payment cards on it. Don’t wait for the lock to work.",
         "Don’t share passwords or codes, even with family. Someone you trust can help you find the right help page without them. First, lock the phone, ask the network to block the SIM and tell the bank.",
         "Use the card to lock the phone, block the SIM and tell the bank",
         "Yes. Those come first, and none of them needs the usual helper. The person who owns the phone chooses who helps and what they see.",
@@ -48635,6 +48656,16 @@
       "status": "pending-ben",
       "withdrawWhen": "A line, a number, a service or the law changes.",
       "audienceReviews": [
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/academy-after-ac08-ac24-eee.md",
+          "reviewer": "Claude Opus 5.6 reviewer EEE",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-28"
+        },
         {
           "area": "Academy",
           "audience": [
@@ -48907,7 +48938,7 @@
         "Where did the drawing loop back on itself?",
         "In this story, who should check the spare device?",
         "How would you put your plan in your own words, aloud or in your head?",
-        "This is a made-up story. You can pause or stop at any time. Is your phone really missing? Stop here. Call 999 now if the theft is happening or has just happened, or anyone feels unsafe. If you’re afraid of someone who may be watching your accounts, get advice first. The help near the top of this page says how. Otherwise, lock the phone from another device you trust, ask your network to block the SIM, and contact your bank if it had banking apps or payment cards on it.",
+        "This is a made-up story. You can pause or stop at any time. Is your phone really missing? Stop here. Call 999 now if anyone feels unsafe, the theft is happening, the thief may still be nearby or you need urgent help. In England and Wales, also call 999 if the theft has only just happened. If you’re afraid of someone who may be watching your accounts, get advice first. The help near the top of this page says how. Otherwise, lock the phone from another device you trust, ask your network to block the SIM, and contact your bank if it had banking apps or payment cards on it.",
         "Lost your phone and can’t sign in to a Google Account? This page lists other ways in. For a work or school account, ask the person who runs it.",
         "Can you still sign in? You can add ways back into your Google Account for next time. You can’t add them while you’re locked out.",
         "What happens if two recovery routes both need the same phone?",
@@ -48946,10 +48977,10 @@
           "audience": [
             "adults"
           ],
-          "review": "docs/reviews/academy-after-astra-f-corrections.md",
-          "reviewer": "Claude Opus 5.6 reviewer XX",
+          "review": "docs/reviews/academy-after-ac08-ac24-eee.md",
+          "reviewer": "Claude Opus 5.6 reviewer EEE",
           "author": "Claude writers, Academy thread",
-          "on": "2026-12-27"
+          "on": "2026-12-28"
         },
         {
           "area": "Academy",
@@ -50747,7 +50778,7 @@
         "A viewer can repeat the fold after seeing it once.",
         "Choose who can watch: nobody yet (keep it offline), only people you invite, anyone with the link, or everyone. On YouTube, anyone with an unlisted link can watch the video and pass the link on. Then check the picture, sound, caption, profile and file details for anything viewers don’t need.",
         "Say “two workshop partners, private preview” and describe replacing the paper label with a blank one.",
-        "Decide what to do about comments. You could turn them off, or hold all of them until you or someone you choose has checked them. If nobody has time to check, keep them off. If a channel pretends to be yours, you can report it to YouTube. The link is at the end of this page.",
+        "Decide what to do about comments. If comments are available, you can turn them off or choose ‘Hold all’. When you do this for real, check whether anyone is already on your approved users list, because their comments can appear automatically. If nobody has time to check comments, keep them off. If a channel pretends to be yours, you can report it to YouTube. The link is at the end of this page.",
         "Keep the project offline, so there are no comments to check. For a copycat channel, the answer is ‘Report it to YouTube’.",
         "Look back at your note. Does it say who the video is for, who can watch, what you left out and what happens with comments? If you’re still not sure who could see it, write ‘Stays offline for now’.",
         "Say, point to or think of four things: who it’s for, who can watch, what you left out, and what you’d do about comments or a copycat.",
@@ -50768,6 +50799,16 @@
       "status": "pending-ben",
       "withdrawWhen": "A line, a number, a service or the law changes.",
       "audienceReviews": [
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/academy-after-ac08-ac24-fff.md",
+          "reviewer": "Claude Opus 5.6 reviewer FFF",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-28"
+        },
         {
           "area": "Academy",
           "audience": [
@@ -53092,9 +53133,9 @@
         "Ignore them and carry on with your song",
         "You don’t owe them an answer. You don’t have to stay either. End the live now, then tell an adult you trust.",
         "Do part of the dare, so that they stay to watch",
-        "It’s hard to say no with people watching. You don’t owe anyone a dare. End the live now, then tell an adult you trust. If anyone is hurt or in danger, call 999 first.",
+        "It’s hard to say no with people watching. You don’t owe anyone a dare. If anyone is badly hurt or in immediate danger, or someone is threatening violence, call 999 first. End the live now, then tell an adult you trust.",
         "End the live straight away, without answering them",
-        "Yes. You can stop at any time, with no reason and no goodbye. If anyone is hurt or in danger, call 999 first. Then tell an adult you trust. They can help you report and block the people pushing you.",
+        "Yes. You can stop at any time, with no reason and no goodbye. If anyone is badly hurt or in immediate danger, or someone is threatening violence, call 999 first. Then tell an adult you trust. They can help you report and block the people pushing you.",
         "Say something nasty back, so that the others can see you’re not scared of them",
         "It’s normal to be angry. A row keeps you there with them, and someone may be recording. End the live now, then tell an adult you trust.",
         "You’re live at your friend Priya’s house. Only people you both know can watch. Priya walks in with wet hair and says, “Wait, am I on this?” Your settings are right, but there’s a new problem. What do you do?",
@@ -53151,6 +53192,16 @@
           "reviewer": "Claude Sonnet 5.6 reviewer C",
           "author": "Claude writers, Academy thread",
           "on": "2026-12-21"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "13-14"
+          ],
+          "review": "docs/reviews/academy-after-ac08-ac24-eee.md",
+          "reviewer": "Claude Opus 5.6 reviewer EEE",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-28"
         },
         {
           "area": "Academy",
@@ -53443,7 +53494,7 @@
         "Good start. The money is still in your account, so call your bank now and tell them what happened. Tell an adult you trust too.",
         "A café you know has a card in the window for Saturday help. You went in with an adult, met the owner and saw where you’d work. The owner is a sole trader, so the café isn’t on Companies House. She offers you the job and gives you a form. It shows your hours and pay, and asks for your name, sort code and account number for your wages.",
         "Check the form with an adult you trust, then take the job if you want it",
-        "Yes. You met her, saw the place, and she hasn’t asked you for money. Check the hours and the pay. If you’re still school age, ask her if she needs a permit for you. Those bank details let her pay you. She never needs your PIN, password or a code.",
+        "Yes. You met her, saw the place, and she hasn’t asked you for money. Check the hours and the pay. If you’re still school age, ask her if she needs a permit for you. Those bank details let her pay you. She never needs your bank PIN, password or a one-time security code from your bank.",
         "Take the job, but tell her a real job never asks for any bank details",
         "It’s good to be careful with bank details. But an employer needs somewhere to pay your wages. Look at what she asks for, and what she leaves out.",
         "Ask her to put the café on Companies House before you decide",
@@ -53475,7 +53526,7 @@
         "Already paid or shared details? See the first steps after a scam",
         "What would a real first job ask you for, and what would it never ask for?",
         "What would you say if a friend wanted someone else’s money paid into your account?",
-        "Adult: if your teen got one wrong, say “that one is tricky, what would you check next?” and move on. Stop if it turns into a row. If they’ve paid, shared bank details or moved money, stop the practice and thank them for telling you. If anyone is in immediate danger or someone is threatening violence, call 999 now. For other threats, call 101. Help them call their bank now, on the number on their card. Then report it: Report Fraud on 0300 123 2040 in England and Wales, or the police on 101 in Scotland and Northern Ireland."
+        "Adult: if your teen got one wrong, say “that one is tricky, what would you check next?” and move on. Stop if it turns into a row. If they’ve paid, shared bank details or moved money, stop the practice and thank them for telling you. If anyone is in immediate danger or someone is threatening violence, call 999 now. In Scotland, also call 999 if the scam is happening right now, even if the scammer isn’t there with you. For other threats, call 101. Help them call their bank now, on the number on their card. If the scam is still happening in England, Wales or Northern Ireland, or someone has tried to use your teen to move money, call the police on 101 now too, even if nobody has threatened them. In Scotland, report all other fraud on 101. In Northern Ireland, also call 101 if it happened within the last 24 hours, you think your teen is vulnerable, you know the suspect and they live in Northern Ireland, or the police could prevent a loss or secure evidence. For other fraud in England, Wales or Northern Ireland, call Report Fraud on 0300 123 2040."
       ],
       "sources": [
         "lib/academy/tracks-13-16.ts"
@@ -53499,6 +53550,26 @@
           "reviewer": "Claude Sonnet 5.6 reviewer D",
           "author": "Claude writers, Academy thread",
           "on": "2026-12-21"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "15-16"
+          ],
+          "review": "docs/reviews/academy-after-ac08-ac24-eee.md",
+          "reviewer": "Claude Opus 5.6 reviewer EEE",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-28"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "15-16"
+          ],
+          "review": "docs/reviews/academy-after-ac08-ac24-fff.md",
+          "reviewer": "Claude Opus 5.6 reviewer FFF",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-28"
         },
         {
           "area": "Academy",
@@ -53749,7 +53820,7 @@
         "Buyer, in the app’s chat (made up)",
         "Hi! Could you post them tomorrow please? It’s for my brother’s birthday on Friday 🎂",
         "Reply that anyone in a hurry must be a scammer",
-        "A hurry can be a clue, but it isn’t proof. Look at what they want you to do. Has anything moved off the app? You can still stop any sale that worries you.",
+        "A hurry can be a clue, but it isn’t proof. Look at what they want you to do. Has anything moved off the app? If the sale worries you, pause before posting. Ask an adult you trust to help you check the app’s cancellation and refund rules.",
         "Ask an adult you trust to go over it with you first",
         "Yes. It’s always fine to ask. Tell them the order shows as paid and the chat is in the app. If you’re both happy, post the parcel the way the app tells you.",
         "Say yes, and post them tomorrow the way the app tells you",
@@ -53802,6 +53873,16 @@
           "reviewer": "Claude Sonnet 5.6 reviewer D",
           "author": "Claude writers, Academy thread",
           "on": "2026-12-21"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "15-16"
+          ],
+          "review": "docs/reviews/academy-after-ac08-ac24-eee.md",
+          "reviewer": "Claude Opus 5.6 reviewer EEE",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-28"
         },
         {
           "area": "Academy",
@@ -54199,7 +54280,7 @@
         "Say it aloud, or think it through on your own. Finish this in your own words: “If someone new asks me to pay, or a message says to hurry, then I ...”",
         "Example: “If someone new asks me to pay, or a message says to hurry, then I hold the payment and check who they are through a contact I already trust. If I can’t check, I don’t pay.”",
         "Recall, aloud or in your head: what do you check before you pay someone new, and what do you do if you can’t check?",
-        "Has this really happened? Call your bank first, then report it. In England, Wales and Northern Ireland, call Report Fraud on 0300 123 2040. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss. In Scotland, call Police Scotland on 101.",
+        "Has this really happened? Call your bank first, then report it. In England, Wales and Northern Ireland, call Report Fraud on 0300 123 2040. In England or Wales, if the person targeted is 17 or under, has a disability or mental health problems, or may be vulnerable, they can call the police on 101 now instead for help with the report. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss. In Scotland, call Police Scotland on 101.",
         "Look back at your if-then. Say it aloud, or think it through on your own. You can skip this.",
         "Next time you open Academy: think of your payment check without looking, then try one scene again.",
         "If someone is helping you, they can ask what made a wrong answer look right. Asking someone you trust for help is never wrong. Stop if it gets tense. Your practice answers aren’t saved.",
@@ -54243,19 +54324,19 @@
           "audience": [
             "17-18"
           ],
-          "review": "docs/reviews/academy-after-astra-f-17-18.md",
-          "reviewer": "Claude Opus 5.6 reviewer SS",
+          "review": "docs/reviews/academy-after-ac08-ac24-eee.md",
+          "reviewer": "Claude Opus 5.6 reviewer EEE",
           "author": "Claude writers, Academy thread",
-          "on": "2026-12-27"
+          "on": "2026-12-28"
         },
         {
           "area": "Academy",
           "audience": [
             "17-18"
           ],
-          "review": "docs/reviews/academy-after-astra-f-shared-sentences.md",
-          "reviewer": "Claude Opus 5.6 reviewer AAA",
-          "author": "Claude writers, emergency and Academy threads",
+          "review": "docs/reviews/academy-after-astra-f-17-18.md",
+          "reviewer": "Claude Opus 5.6 reviewer SS",
+          "author": "Claude writers, Academy thread",
           "on": "2026-12-27"
         }
       ]
@@ -54299,7 +54380,7 @@
         "Yes. You can always say no, even if the ticket turns out to be real. You don’t have to give a reason.",
         "Say it aloud, or think it through on your own. Why is “bank transfer only” a warning sign? Then finish: “If a ticket offer says first to DM or bank transfer only, then I ...”",
         "Example: “It asks me to send money to a stranger before I can check. If a ticket offer says first to DM or bank transfer only, then I walk away and look for official resale. If there isn’t any, I give it a miss.”",
-        "Has this really happened? Call your bank first, then report it. In England, Wales and Northern Ireland, call Report Fraud on 0300 123 2040. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss. In Scotland, call Police Scotland on 101.",
+        "Has this really happened? Call your bank first, then report it. In England, Wales and Northern Ireland, call Report Fraud on 0300 123 2040. In England or Wales, if the person targeted is 17 or under, has a disability or mental health problems, or may be vulnerable, they can call the police on 101 now instead for help with the report. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss. In Scotland, call Police Scotland on 101.",
         "Look back at your if-then. Say it aloud, or think it through on your own. You can skip this.",
         "Next time you open Academy: think of the two warning signs from the post, then look up one more event.",
         "If someone is helping you, they can ask what made a wrong answer look right. Asking someone you trust for help is never wrong. Stop if it gets tense. Your practice answers aren’t saved.",
@@ -54341,6 +54422,16 @@
           "audience": [
             "17-18"
           ],
+          "review": "docs/reviews/academy-after-ac08-ac24-eee.md",
+          "reviewer": "Claude Opus 5.6 reviewer EEE",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-28"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "17-18"
+          ],
           "review": "docs/reviews/academy-after-astra-f-17-18.md",
           "reviewer": "Claude Opus 5.6 reviewer SS",
           "author": "Claude writers, Academy thread",
@@ -54354,16 +54445,6 @@
           "review": "docs/reviews/academy-after-astra-f-corrections.md",
           "reviewer": "Claude Opus 5.6 reviewer XX",
           "author": "Claude writers, Academy thread",
-          "on": "2026-12-27"
-        },
-        {
-          "area": "Academy",
-          "audience": [
-            "17-18"
-          ],
-          "review": "docs/reviews/academy-after-astra-f-shared-sentences.md",
-          "reviewer": "Claude Opus 5.6 reviewer AAA",
-          "author": "Claude writers, emergency and Academy threads",
           "on": "2026-12-27"
         }
       ]
@@ -54381,6 +54462,7 @@
         "Then it can be much harder to get back in if you forget your password. Add your own and check it works before you remove theirs.",
         "Add your own number and leave theirs as a back-up",
         "That’s a fair choice if you both want it. Check what they could see or reset, and talk about it. This is only for someone you’re not worried about.",
+        "Moving out doesn’t change whose account it is. Your own account can have recovery details that only you control. For an account or bill you share with family, check who can make changes and who’s responsible for paying. More than one person can be responsible.",
         "Someone who gets your recovery codes may be able to get into your account. Add a new way in and check it works before you take an old one off.",
         "Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check. That goes for a parent too. The numbers are under “Need help now?” on this page.",
         "Your new house still uses the Wi-Fi password printed on the router. One of your housemates looks after the router for everyone. What do you do?",
@@ -54442,6 +54524,16 @@
           "audience": [
             "17-18"
           ],
+          "review": "docs/reviews/academy-after-ac08-ac24-eee.md",
+          "reviewer": "Claude Opus 5.6 reviewer EEE",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-28"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "17-18"
+          ],
           "review": "docs/reviews/academy-after-astra-f-17-18.md",
           "reviewer": "Claude Opus 5.6 reviewer SS",
           "author": "Claude writers, Academy thread",
@@ -54461,7 +54553,7 @@
     },
     {
       "id": "CLM-9134",
-      "wording": "Has a relative just shared a code, or sent money? Their bank comes first. If someone rang them, they should hang up and use another phone if they can. They can ring the bank now on the number on their card. After this, you can help a relative without taking over or seeing their passwords, and tell them what to do when a caller wants a code.",
+      "wording": "Has a relative just shared a code, or sent money? Their bank comes first. If someone rang them, they should hang up and use another phone if they can. If the landline the caller rang is their only phone, they should first ring someone whose voice they know to check the line is clear, or wait at least 10 to 15 minutes. Then they can ring the bank on the number on their card. After this lesson, you can help a relative without taking over or seeing their passwords, and tell them what to do when a caller wants a code.",
       "lines": [
         "If you’ve done the payments activity, think back first: what do you check before you pay someone new? Now try this. Your grandad is setting up online banking. He asks you to choose a password for him and write it in his diary. What do you do?",
         "Choose it for him and keep a copy in your phone, just in case he forgets",
@@ -54474,7 +54566,7 @@
         "That could give you a way into his account. Use his own email and phone. If he needs more help, his bank can tell him what support it has.",
         "A relative may ask you for help with their phone or online banking. You can help them stay in charge of their own things.",
         "Explain, and let them do it where they can. Look away when they enter anything private. Never keep their passwords or codes. They can always say no, and so can you.",
-        "If they’ve already shared a code, or money has gone, their bank comes first. If someone rang them, they should hang up and use another phone if they can. They can ring the bank now on the number on their card.",
+        "If they’ve already shared a code, or money has gone, their bank comes first. If someone rang them, they should hang up and use another phone if they can. If the landline the caller rang is their only phone, they should first ring someone whose voice they know to check the line is clear, or wait at least 10 to 15 minutes. Then they can ring the bank on the number on their card.",
         "Grandad then says: “Just do it all for me, love.” What do you do?",
         "Do it for him quickly this once, then show him properly next time he asks",
         "Quicker today. But he may not know what you changed. Ask which parts he’d like to do himself, and tell him about each step as you go.",
@@ -54494,7 +54586,7 @@
         "Say it aloud, or think it through on your own. Finish this in your own words: “If a relative asks me to set up or fix something with money or logins, then I ...” Then think how you’d explain the callback rule to a grandparent.",
         "Example: “If a relative asks me to set up something with money or logins, then I explain, they do it, I look away, and I never keep their passwords or codes.”",
         "The callback rule: “If a caller asks for money or a code, hang up. Don’t pay, and don’t share the code. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then ring a number you found yourself, such as the one on your card.”",
-        "Has this really happened? Call your bank first, then report it. In England, Wales and Northern Ireland, call Report Fraud on 0300 123 2040. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss. In Scotland, call Police Scotland on 101.",
+        "Has a relative shared a code, or sent money? Help them call their own bank straight away, on the number on their card, then report it. If someone rang them, they should hang up first and use another phone if they can. If the landline the caller rang is their only phone, they should first ring someone whose voice they know to check the line is clear, or wait at least 10 to 15 minutes. If it happened to you, call your own bank first. In England, Wales and Northern Ireland, call Report Fraud on 0300 123 2040. In England or Wales, if the person targeted is 17 or under, has a disability or mental health problems, or may be vulnerable, they can call the police on 101 now instead for help with the report. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss. In Scotland, call Police Scotland on 101.",
         "Look back at your if-then. Say it aloud, or think it through on your own. You can skip this.",
         "Next time you open Academy: think of the one thing you never keep, and one helpful thing you tried.",
         "If someone is helping you, they can ask what made a wrong answer look right. Asking someone you trust for help is never wrong. Stop if it gets tense. Your practice answers aren’t saved.",
@@ -54536,29 +54628,29 @@
           "audience": [
             "17-18"
           ],
+          "review": "docs/reviews/academy-after-ac08-ac24-eee.md",
+          "reviewer": "Claude Opus 5.6 reviewer EEE",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-28"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "17-18"
+          ],
+          "review": "docs/reviews/academy-after-ac08-ac24-fff.md",
+          "reviewer": "Claude Opus 5.6 reviewer FFF",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-28"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "17-18"
+          ],
           "review": "docs/reviews/academy-after-astra-f-17-18.md",
           "reviewer": "Claude Opus 5.6 reviewer SS",
           "author": "Claude writers, Academy thread",
-          "on": "2026-12-27"
-        },
-        {
-          "area": "Academy",
-          "audience": [
-            "17-18"
-          ],
-          "review": "docs/reviews/academy-after-astra-f-corrections.md",
-          "reviewer": "Claude Opus 5.6 reviewer XX",
-          "author": "Claude writers, Academy thread",
-          "on": "2026-12-27"
-        },
-        {
-          "area": "Academy",
-          "audience": [
-            "17-18"
-          ],
-          "review": "docs/reviews/academy-after-astra-f-shared-sentences.md",
-          "reviewer": "Claude Opus 5.6 reviewer AAA",
-          "author": "Claude writers, emergency and Academy threads",
           "on": "2026-12-27"
         },
         {
@@ -54595,7 +54687,7 @@
         "Call the number in the email signature, because it’s the only number you have for them, and it’s quick",
         "It’s quick, but it’s the number the message gave you, so it can’t check the message. First tell your housemates, so anyone who has paid can call their bank now. Then find the agency another way.",
         "Tell your housemates now so they can call their banks. Hold your own payment, then find the agency another way",
-        "Yes. Tell them first, because time matters. Anyone who has paid, or shared card or bank details, should call their bank straight away on the number on their card. They can also dial 159 themselves, if their bank takes part. 159 will never call you. After the bank, they should report it. In England or Wales, call Report Fraud on 0300 123 2040. In Scotland, call Police Scotland on 101. In Northern Ireland, call the police on 101, because they paid today. Then check with the agency. Use your tenancy agreement, or its own website typed in yourself.",
+        "Yes. Tell them first, because time matters. Anyone who has paid, or shared card or bank details, should call their bank straight away on the number on their card. They can also dial 159 themselves, if their bank takes part. 159 will never call you. After the bank, they should report it. In England or Wales, call Report Fraud on 0300 123 2040. In England or Wales, if the person targeted is 17 or under, has a disability or mental health problems, or may be vulnerable, they can call the police on 101 now instead for help with the report. In Scotland, call Police Scotland on 101. In Northern Ireland, call the police on 101, because they paid today. Then check with the agency. Use your tenancy agreement, or its own website typed in yourself.",
         "Hold your own payment, and leave your housemates to sort theirs",
         "Holding yours is right. They may not know there’s a problem, and time matters. Tell them now, so they can call their bank on the number on their card.",
         "Later, a friend who is organising a group trip sends a message in your chat. It’s from their usual account. What do you do?",
@@ -54618,8 +54710,8 @@
         "Example: “If someone changes where I should pay, then I hold the payment and check it with a number I already had. If I can’t check, I wait.”",
         "Recall, aloud or in your head: where should the number you check with come from?",
         "Come back next month and try it again. Your practice answers aren’t saved.",
-        "Is a scam still happening? Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. Don’t hand anything over. Use a different phone if you can, because the scammer may still be on the landline. If the scam is still happening and it isn’t an emergency, call the police on 101.",
-        "Has this really happened? Call your bank first, then report it. In England, Wales and Northern Ireland, call Report Fraud on 0300 123 2040. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss. In Scotland, call Police Scotland on 101.",
+        "Is a scam still happening? Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. Don’t hand anything over. Use a different phone if you can, because the scammer may still be on the landline. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. In England, Wales or Northern Ireland, if the scam is still happening and it isn’t an emergency, call the police on 101.",
+        "Has this really happened? Call your bank first, then report it. In England, Wales and Northern Ireland, call Report Fraud on 0300 123 2040. In England or Wales, if the person targeted is 17 or under, has a disability or mental health problems, or may be vulnerable, they can call the police on 101 now instead for help with the report. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss. In Scotland, call Police Scotland on 101.",
         "Your mission: plan where you’d find a number you can trust for three made-up bills. Find the steps under “Mission” on this page.",
         "Use three made-up bills: rent, a phone contract and a driving instructor.",
         "For each one, decide where you’d find a number you can trust. It could be in a contract, a letter, or on the firm’s own website, typed in yourself.",
@@ -54658,6 +54750,16 @@
           "audience": [
             "17-18"
           ],
+          "review": "docs/reviews/academy-after-ac08-ac24-eee.md",
+          "reviewer": "Claude Opus 5.6 reviewer EEE",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-28"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "17-18"
+          ],
           "review": "docs/reviews/academy-after-astra-f-17-18.md",
           "reviewer": "Claude Opus 5.6 reviewer SS",
           "author": "Claude writers, Academy thread",
@@ -54671,16 +54773,6 @@
           "review": "docs/reviews/academy-after-astra-f-corrections.md",
           "reviewer": "Claude Opus 5.6 reviewer XX",
           "author": "Claude writers, Academy thread",
-          "on": "2026-12-27"
-        },
-        {
-          "area": "Academy",
-          "audience": [
-            "17-18"
-          ],
-          "review": "docs/reviews/academy-after-astra-f-shared-sentences.md",
-          "reviewer": "Claude Opus 5.6 reviewer AAA",
-          "author": "Claude writers, emergency and Academy threads",
           "on": "2026-12-27"
         },
         {
@@ -54717,7 +54809,7 @@
         "You haven’t told your bank about the £90 yet. Where do you start?",
         "Post about it online to warn others and see if anyone can help with it",
         "It’s natural to want to warn others. But scammers can read what you post, and may offer to “help”. Call your bank first, on the number on your card.",
-        "Yes. Dial 159 yourself: 159 will never call you. The sooner your bank knows, the more it may be able to do. Then report it. In England, Wales and Northern Ireland, report fraud to Report Fraud at reportfraud.police.uk or on 0300 123 2040. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss. In Scotland, call Police Scotland on 101. Some bank transfer scams are covered by refund rules, with limits and exceptions. Ask your bank to explain its decision. If you disagree, you can complain.",
+        "Yes. Dial 159 yourself: 159 will never call you. The sooner your bank knows, the more it may be able to do. Then report it. In England, Wales and Northern Ireland, report fraud to Report Fraud at reportfraud.police.uk or on 0300 123 2040. In England or Wales, if the person targeted is 17 or under, has a disability or mental health problems, or may be vulnerable, they can call the police on 101 now instead for help with the report. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss. In Scotland, call Police Scotland on 101. Some bank transfer scams are covered by refund rules, with limits and exceptions. Ask your bank to explain its decision. If you disagree, you can complain.",
         "Report it to the police first, because it’s a crime",
         "Reporting helps and you should do it. Your bank is the one that can try to stop a payment, so call it first, on the number on your card.",
         "A day later, someone phones. They know your name and the £90. What do you do?",
@@ -54744,8 +54836,8 @@
         "Example: “If someone offers to get my money back, then I stop, don’t pay or share a code, and call my bank on the number on my card. If I’ve already paid or shared a code, I tell the bank that first.”",
         "Recall, aloud or in your head: who do you call first after a loss?",
         "Come back in a week and try it again. Your practice answers aren’t saved.",
-        "Is a scam still happening? Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. Don’t hand anything over. Use a different phone if you can, because the scammer may still be on the landline. If the scam is still happening and it isn’t an emergency, call the police on 101.",
-        "Has this really happened? Call your bank first, then report it. In England, Wales and Northern Ireland, call Report Fraud on 0300 123 2040. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss. In Scotland, call Police Scotland on 101.",
+        "Is a scam still happening? Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. Don’t hand anything over. Use a different phone if you can, because the scammer may still be on the landline. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. In England, Wales or Northern Ireland, if the scam is still happening and it isn’t an emergency, call the police on 101.",
+        "Has this really happened? Call your bank first, then report it. In England, Wales and Northern Ireland, call Report Fraud on 0300 123 2040. In England or Wales, if the person targeted is 17 or under, has a disability or mental health problems, or may be vulnerable, they can call the police on 101 now instead for help with the report. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss. In Scotland, call Police Scotland on 101.",
         "If you may hurt yourself, call 999 now. If this has left you very low, you can call Samaritans free, any time, on 116 123.",
         "Your mission: practise your first-hour steps with a made-up loss. Find the steps under “Mission” on this page.",
         "Has this really happened? If you’re in danger, or afraid of someone who may be watching your accounts, start with “Need help now?” on this page. Otherwise, if your bank doesn’t know yet, call it now. The practice can wait.",
@@ -54786,6 +54878,16 @@
           "audience": [
             "17-18"
           ],
+          "review": "docs/reviews/academy-after-ac08-ac24-eee.md",
+          "reviewer": "Claude Opus 5.6 reviewer EEE",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-28"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "17-18"
+          ],
           "review": "docs/reviews/academy-after-astra-f-17-18.md",
           "reviewer": "Claude Opus 5.6 reviewer SS",
           "author": "Claude writers, Academy thread",
@@ -54809,16 +54911,6 @@
           "review": "docs/reviews/academy-after-astra-f-last.md",
           "reviewer": "Claude Opus 5.6 reviewer YY",
           "author": "Claude writers, Academy thread",
-          "on": "2026-12-27"
-        },
-        {
-          "area": "Academy",
-          "audience": [
-            "17-18"
-          ],
-          "review": "docs/reviews/academy-after-astra-f-shared-sentences.md",
-          "reviewer": "Claude Opus 5.6 reviewer AAA",
-          "author": "Claude writers, emergency and Academy threads",
           "on": "2026-12-27"
         },
         {
@@ -55437,8 +55529,8 @@
         "If they’d like one, help them choose an if-then: “If I’m unsure about a call or message, then I pause and check with someone I choose. If my money or bank details are at risk, I contact my bank first.”",
         "Where do I step in too fast?",
         "What help have they asked for, and where would they like me to step back?",
-        "If anyone is in immediate danger or someone is threatening violence, call 999 now. Is a scam still happening? Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. Don’t hand anything over. Use a different phone if you can, because the scammer may still be on the landline. If the scam is still happening and it isn’t an emergency, call the police on 101.",
-        "After the bank, report it. In England, Wales or Northern Ireland, use Report Fraud on 0300 123 2040. In Scotland, call Police Scotland on 101. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss.",
+        "If anyone is in immediate danger or someone is threatening violence, call 999 now. Is a scam still happening? Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. Don’t hand anything over. Use a different phone if you can, because the scammer may still be on the landline. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. In England, Wales or Northern Ireland, if the scam is still happening and it isn’t an emergency, call the police on 101.",
+        "After the bank, report it. If you live in Scotland or the fraud happened there, call Police Scotland on 101 from Scotland or 0300 426 0101 from elsewhere in the UK. In England or Wales, call 101 if the victim is vulnerable, the suspect is known or easily identified in the UK, or a crime is about to happen. In Northern Ireland, call 101 if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the victim may be vulnerable, or if the police could preserve evidence or prevent a loss. For other cases in England, Wales or Northern Ireland, call Report Fraud on 0300 123 2040. In an emergency, call 999 now.",
         "Who else could I talk to? Someone you choose and trust. It doesn’t have to be a relative, and you don’t have to tell anyone else.",
         "Domestic abuse advice, free, any time: England, for women: 0808 2000 247. England, for anyone, including men: Victim Support, 0808 168 9111. Scotland, for anyone: 0800 027 1234. Wales, for anyone: 0808 80 10 800. Northern Ireland, for anyone aged 18 or over: 0808 802 1414.",
         "“I can do it myself”"
@@ -55481,10 +55573,10 @@
           "audience": [
             "adults"
           ],
-          "review": "docs/reviews/academy-after-astra-f-shared-sentences.md",
-          "reviewer": "Claude Opus 5.6 reviewer AAA",
-          "author": "Claude writers, emergency and Academy threads",
-          "on": "2026-12-27"
+          "review": "docs/reviews/academy-after-ac08-ac24-eee.md",
+          "reviewer": "Claude Opus 5.6 reviewer EEE",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-28"
         },
         {
           "area": "Academy",
@@ -55553,7 +55645,7 @@
         "Example: “If someone changes where I should pay, then I hold the payment and check through a contact I already trust. If I can’t check, I wait.”",
         "Recall, aloud or in your head: where should the number you check with come from?",
         "Next time a bill arrives, glance at the account first. Your practice answers aren’t saved.",
-        "Is a scam still happening? Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. Don’t hand anything over. Use a different phone if you can, because the scammer may still be on the landline. If the scam is still happening and it isn’t an emergency, call the police on 101.",
+        "Is a scam still happening? Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. Don’t hand anything over. Use a different phone if you can, because the scammer may still be on the landline. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. In England, Wales or Northern Ireland, if the scam is still happening and it isn’t an emergency, call the police on 101.",
         "Has this really happened? Call your bank first, then report it. In England, Wales and Northern Ireland, call Report Fraud on 0300 123 2040. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss. In Scotland, call Police Scotland on 101.",
         "Your mission: write down the real number for the next firm you’re due to pay. Find the steps under “Mission” on this page.",
         "Know the number before you need it",
@@ -55604,6 +55696,16 @@
           "audience": [
             "adults"
           ],
+          "review": "docs/reviews/academy-after-ac08-ac24-fff.md",
+          "reviewer": "Claude Opus 5.6 reviewer FFF",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-28"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
           "review": "docs/reviews/academy-after-astra-f-shared-sentences.md",
           "reviewer": "Claude Opus 5.6 reviewer AAA",
           "author": "Claude writers, emergency and Academy threads",
@@ -55647,7 +55749,7 @@
         "Block the sender and leave it there",
         "Blocking is a good step. If your bank doesn’t know about the £120 yet, call it now on the number on your card.",
         "People who have lost money can be targeted again. An unexpected offer to get your money back for a fee is a warning sign of another scam.",
-        "Is a scam still happening? Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. Don’t hand anything over. Use a different phone if you can, because the scammer may still be on the landline. If the scam is still happening and it isn’t an emergency, call the police on 101.",
+        "Is a scam still happening? Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. Don’t hand anything over. Use a different phone if you can, because the scammer may still be on the landline. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. In England, Wales or Northern Ireland, if the scam is still happening and it isn’t an emergency, call the police on 101.",
         "The sooner your bank knows, the more it may be able to do. 159 connects you to your own bank, if your bank takes part. Dial it yourself: 159 will never call you. Real help doesn’t start with a fee to a stranger.",
         "You paid the bike seller by bank transfer. You live in Wales. After you call the bank, who do you report it to?",
         "Report Fraud, at reportfraud.police.uk or on 0300 123 2040",
@@ -55660,7 +55762,7 @@
         "Wait until you know for sure where the seller is, before you do anything at all",
         "You may not find out, and you don’t need to. Call your bank first, then report to Report Fraud.",
         "Call your bank, then report it to Report Fraud",
-        "Yes. Your bank doesn’t need to wait. You live in Wales, so start with Report Fraud, at reportfraud.police.uk or on 0300 123 2040. What the seller says about where they are doesn’t prove where the crime happened. If you live in Scotland, or know the crime happened there, call Police Scotland on 101.",
+        "Yes. Your bank doesn’t need to wait. You live in Wales, so start with Report Fraud, at reportfraud.police.uk or on 0300 123 2040. What the seller says about where they are doesn’t prove where the crime happened. If you live in Scotland, or know the crime happened there, call Police Scotland on 101 from Scotland or 0300 426 0101 from elsewhere in the UK.",
         "Ask the seller where they are and report there once they say",
         "A scammer’s answer won’t help, and you don’t need it to start. Call your bank, then report it to Report Fraud, because you live in Wales.",
         "You complained because your bank wouldn’t refund the £120. Its final letter says no again. It also says you can take your complaint to the Financial Ombudsman Service, for free. What do you do?",
@@ -55730,6 +55832,26 @@
           "reviewer": "Claude Sonnet 5.6 reviewer F",
           "author": "Claude writers, Academy thread",
           "on": "2026-12-21"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/academy-after-ac08-ac24-eee.md",
+          "reviewer": "Claude Opus 5.6 reviewer EEE",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-28"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/academy-after-ac08-ac24-fff.md",
+          "reviewer": "Claude Opus 5.6 reviewer FFF",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-28"
         },
         {
           "area": "Academy",
@@ -56310,7 +56432,7 @@
         "A helper that holds your card number could spend more than you planned. Keep the number to yourself. If you’ve already shared it and you’re worried, call your bank now, on the number on your card.",
         "A week later you’re done with the helper. You delete the app from your phone. Is it finished?",
         "Not yet. I still need to remove its access in each account I linked",
-        "Yes. Open each account on its own website or app, and look for connected apps. Removing the helper there stops it using that link from now on. It may still have copies of what it has already read.",
+        "Yes. Open each account on its own website or app, and look for connected apps. Remove the helper’s access there. It can take time for access to stop. The helper may still have copies of what it has already read.",
         "Yes. No app on my phone means it has no way in to my accounts any more",
         "That may not remove the helper’s connection. Look in the account’s connected apps list. Change the password as well if someone else may know it.",
         "Say it aloud, or think it through: what four things could a helper do, and which would you never hand over? Then finish: “If an AI helper asks for more access, then I ...” If someone is with you, they can ask “what is the worst it could do?”",
@@ -56359,6 +56481,16 @@
           "reviewer": "Claude Sonnet 5.6 reviewer F",
           "author": "Claude writers, Academy thread",
           "on": "2026-12-21"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/academy-after-ac08-ac24-eee.md",
+          "reviewer": "Claude Opus 5.6 reviewer EEE",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-28"
         },
         {
           "area": "Academy",
@@ -56687,7 +56819,7 @@
         "Pick a day this week. Leave real phones and settings closed. Nobody needs to name real people or places.",
         "Imagine a map that three people can see. Would you share it at all? Who could see it, what for, and when would it stop?",
         "Take turns to ask, and to say no. When you hear “no”, say “that’s fine” and leave it there.",
-        "A real check is up to you. If you want to do one, do it on your own, on your own phone. Stop if a change could put you at risk or tip someone off, and talk to an adult you trust first.",
+        "A real check is up to you. Just opening some apps can update the location you’re sharing. If someone might be watching you or a check could put you at risk, leave the app and settings closed. Talk to an adult you trust first, in person or on a device the person you’re worried about can’t check.",
         "Say one if-then each: “If I don’t want to share, then I say no. If I turn it on, then I choose when it stops.”",
         "What can make it hard to say no to sharing where you are?",
         "How could someone get help if they felt watched?",
@@ -56707,6 +56839,19 @@
       "status": "pending-ben",
       "withdrawWhen": "A line, a number, a service or the law changes.",
       "audienceReviews": [
+        {
+          "area": "Academy",
+          "audience": [
+            "13-14",
+            "15-16",
+            "17-18",
+            "adults"
+          ],
+          "review": "docs/reviews/academy-after-ac08-ac24-eee.md",
+          "reviewer": "Claude Opus 5.6 reviewer EEE",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-28"
+        },
         {
           "area": "Academy",
           "audience": [
@@ -56863,7 +57008,7 @@
         "Pick a day this week. Together, list the details you keep back from people you only know online: school, address, where you’ll be.",
         "Teenager: say who you’d tell if something online felt off.",
         "Parent: say how you’ll react calmly if they do tell you.",
-        "Know where to get help. If a child is in danger now, call 999. If you’re worried about how someone is behaving towards a child online, report it to CEOP at ceop.police.uk. For advice, adults can call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm. Anyone under 19 can call Childline free on 0800 1111.",
+        "Know where to get help. If a child is in danger now, call 999. If you’re worried someone is grooming or sexually abusing a child online, report it to CEOP at ceop.police.uk. For bullying, tell an adult you trust and report it in the game or app. For advice, adults can call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm. Anyone under 19 can call Childline free on 0800 1111.",
         "Say it as an if-then: “If someone online asks where to find me, then I say I keep that private. If they ask again, or want to move to another app, I stop and tell an adult.”",
         "How can you tell when an online friend is who they say they are?",
         "What would make it easier to tell a parent?",
@@ -56883,6 +57028,19 @@
       "status": "pending-ben",
       "withdrawWhen": "A line, a number, a service or the law changes.",
       "audienceReviews": [
+        {
+          "area": "Academy",
+          "audience": [
+            "13-14",
+            "15-16",
+            "17-18",
+            "adults"
+          ],
+          "review": "docs/reviews/academy-after-ac08-ac24-eee.md",
+          "reviewer": "Claude Opus 5.6 reviewer EEE",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-28"
+        },
         {
           "area": "Academy",
           "audience": [
@@ -56970,7 +57128,7 @@
         "Set a limit of one box, whatever you get",
         "A limit stops it growing. You could still pay two pounds and have no hat. Would you like to keep the two pounds?",
         "Skip it, as you only want the hat",
-        "Yes. Two pounds buys one try, not the hat. You keep your money, and you haven’t missed anything you were sure to get.",
+        "Yes. You keep your two pounds. The box would give you one random thing, and you might never get the hat.",
         "You’ve played one game all year. It has new levels for eight pounds. The full cost is on the screen. Your family plan says up to ten pounds a month, from your own gift card. You’ve spent nothing yet. What do you do?",
         "Buy it straight away, as there’s money left in the plan",
         "It does fit the plan. A quick tap can buy the wrong thing, or something you pay for every month. What would you look at first?",
@@ -57004,6 +57162,19 @@
       "status": "pending-ben",
       "withdrawWhen": "A line, a number, a service or the law changes.",
       "audienceReviews": [
+        {
+          "area": "Academy",
+          "audience": [
+            "13-14",
+            "15-16",
+            "17-18",
+            "adults"
+          ],
+          "review": "docs/reviews/academy-after-ac08-ac24-eee.md",
+          "reviewer": "Claude Opus 5.6 reviewer EEE",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-28"
+        },
         {
           "area": "Academy",
           "audience": [
@@ -57200,7 +57371,7 @@
         "It may sound exactly like her. A voice can be copied, so it can’t be the check. A code like that isn’t for reading out, whoever asks. How else could you reach Ruth?",
         "You didn’t try to judge the voice. You changed the route, and used a number you already had.",
         "Look at the ask, not the sound: money, a code or something private means you hang up and check. Never read out a sign-in code, even after you’ve checked. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.",
-        "If you’re afraid of someone who may be watching your accounts or phone, get domestic abuse advice first, from a device they can’t check. Otherwise, if it has really happened, act now. For your own money or a bank code, contact your bank first, on the number on your card. For work money, tell the people who handle payments, so the bank hears straight away. For a work code, tell IT. If you think someone at work is involved, use another way to report it there. Then report it. In England, Wales or Northern Ireland, call Report Fraud on 0300 123 2040. In Scotland, call Police Scotland on 101. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss. If the code was for another account of your own, use the real app or site’s official help to change your password and sign out other devices.",
+        "If you’re afraid of someone who may be watching your accounts or phone, get domestic abuse advice first, from a device they can’t check. Otherwise, if it has really happened, act now. For your own money or a bank code, contact your bank first, on the number on your card. For work money, tell the people who handle payments, so the bank hears straight away. For a work code, tell IT. If you think someone at work is involved, use another way to report it there. If you gave out a code for another account of your own, use the real app or site’s official help now to secure the account. Change the password if it has one, and sign out other devices. If you can’t get in, follow the account recovery steps. Then report it. In England, Wales or Northern Ireland, call Report Fraud on 0300 123 2040. In Scotland, call Police Scotland on 101. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss.",
         "It’s a video call this time. You can see the finance director and two people you know. “Set up this new payee now. Don’t bring Sam in, it’s confidential.” Sam always signs off new payees. What do you do?",
         "Go ahead. You can see all three of them, so it must be real",
         "Faces feel like proof. Pictures can be faked as well as voices. What usually happens when there’s a new payee?",
@@ -57255,10 +57426,10 @@
           "audience": [
             "adults"
           ],
-          "review": "docs/reviews/academy-after-astra-f-shared-sentences.md",
-          "reviewer": "Claude Opus 5.6 reviewer AAA",
-          "author": "Claude writers, emergency and Academy threads",
-          "on": "2026-12-27"
+          "review": "docs/reviews/academy-after-ac08-ac24-eee.md",
+          "reviewer": "Claude Opus 5.6 reviewer EEE",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-28"
         },
         {
           "area": "Academy",
@@ -57521,7 +57692,7 @@
         "After this, you can check a message from a new number through someone you already know, then act on the answer.",
         "A text comes in from a number you don’t know: “Hi! Dropped my phone in the sink. This is my new number, can you save it?” It doesn’t ask for anything else. Your granddaughter Lily has just got her first phone. What do you do?",
         "Text back and ask for Lily’s middle name",
-        "It feels like a check. It tells a stranger Lily’s name, though, and answers can be guessed or found out. You don’t have to reply at all. Which number do you already have?",
+        "It feels like a check. You could give a stranger Lily’s name without meaning to, though, and answers can be guessed or found out. You don’t have to reply at all. Which number do you already have?",
         "Save it. It isn’t asking for money, so there’s no harm",
         "It does look harmless. A first message can be there to get you chatting. Notice that it doesn’t give a name. Who could you ring?",
         "Ring Lily’s old number, or one of her parents",
@@ -57584,6 +57755,16 @@
           "audience": [
             "adults"
           ],
+          "review": "docs/reviews/academy-after-ac08-ac24-eee.md",
+          "reviewer": "Claude Opus 5.6 reviewer EEE",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-28"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
           "review": "docs/reviews/academy-after-astra-f-shared-sentences.md",
           "reviewer": "Claude Opus 5.6 reviewer AAA",
           "author": "Claude writers, emergency and Academy threads",
@@ -57613,7 +57794,7 @@
         "Ask for his name and a number to ring him back on",
         "Good, that ends the hurry. He could give you a number that reaches him, though. Where could you find one yourself?",
         "You left the call and picked your own way in: the shop, a bill, the back of a card. It works for a real call too. You can always end it and check.",
-        "Is a scam still happening? Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. Don’t hand anything over. Use a different phone if you can, because the scammer may still be on the landline. If the scam is still happening and it isn’t an emergency, call the police on 101. If you’re afraid of someone who may be watching your accounts or phone, get domestic abuse advice first, from a device they can’t check. Otherwise, if you’ve already paid or shared bank or card details, contact your bank straight away, on the number on your card, before you tell anyone else. Then report it. In England, Wales or Northern Ireland, call Report Fraud on 0300 123 2040. In Scotland, call Police Scotland on 101. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss.",
+        "Is a scam still happening? Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. Don’t hand anything over. Use a different phone if you can, because the scammer may still be on the landline. In Scotland, call 999 if the scam is happening right now, even if the scammer isn’t there with you. In England, Wales or Northern Ireland, if the scam is still happening and it isn’t an emergency, call the police on 101. If you’re afraid of someone who may be watching your accounts or phone, get domestic abuse advice first, from a device they can’t check. Otherwise, if you’ve already paid or shared bank or card details, contact your bank straight away, on the number on your card, before you tell anyone else. Then report it. In England, Wales or Northern Ireland, call Report Fraud on 0300 123 2040. In Scotland, call Police Scotland on 101. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the person is vulnerable, or if the police could preserve evidence or prevent a loss.",
         "Did someone ring you out of the blue? Hang up before you ring your bank or the firm. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then use a number you already trust.",
         "This caller says he’s from your bank. He knows your name and the last thing you paid for. “Don’t hang up. We need to move your money to a new account.” What do you do?",
         "Put the phone down and talk to someone in the family",
@@ -57628,7 +57809,7 @@
         "Ask at the desk next time you’re passing",
         "That works, and you’d get a real answer. Is there a quicker way that you already trust?",
         "Ring the surgery on the number you know, and ask",
-        "Yes. The surgery can tell you if your jab is due, and book it. You used the number you already knew, not the text.",
+        "Yes. You can ask the surgery whether the text is genuine and where to book your jab. You used the number you already knew, not the text.",
         "Practise ending a call politely, aloud or in your head. Then finish: “If someone rings me out of the blue, then I ...” If you’re with someone and you’re both happy to, they can say “please don’t hang up”.",
         "Example: “No thank you, I’ll ring you back myself.” “If someone rings me out of the blue, then I hang up. I use a different phone if I can, and a number I already trust.”",
         "Without scrolling up, name two places to find a number you trust.",
@@ -57680,10 +57861,20 @@
           "audience": [
             "adults"
           ],
-          "review": "docs/reviews/academy-after-astra-f-shared-sentences.md",
-          "reviewer": "Claude Opus 5.6 reviewer AAA",
-          "author": "Claude writers, emergency and Academy threads",
-          "on": "2026-12-27"
+          "review": "docs/reviews/academy-after-ac08-ac24-eee.md",
+          "reviewer": "Claude Opus 5.6 reviewer EEE",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-28"
+        },
+        {
+          "area": "Academy",
+          "audience": [
+            "adults"
+          ],
+          "review": "docs/reviews/academy-after-ac08-ac24-fff.md",
+          "reviewer": "Claude Opus 5.6 reviewer FFF",
+          "author": "Claude writers, Academy thread",
+          "on": "2026-12-28"
         },
         {
           "area": "Academy",
