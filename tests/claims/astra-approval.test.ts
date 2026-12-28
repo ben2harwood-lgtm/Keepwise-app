@@ -346,7 +346,11 @@ describe("wording Astra has checked", () => {
     expect(linked("Call 116 000.", sent)).toContain("with its links");
     // Sent as plain words, a link that rings the whole number may stand, and one that rings part of it may not.
     expect(linked('Call <a href="tel:116000">116 000</a>.', "Call 116 000.")).toBe("");
-    expect(linked('Call <a href="tel:116">116</a> 000.', "Call 116 000.")).toContain("hidden or unusual parts");
+    for (const text of ['<a href="tel:116">116</a> 000', '<a href="tel:116">116</a>&nbsp;000', '<strong><a href="tel:116">116</a></strong> 000', '<a href="tel:116">116</a><br/>000', '<Tel n="116" />&nbsp;000', '<a href="tel:116">116</a>\u2013000', '<a href="tel:116">116</a> <a href="tel:000">000</a>']) {
+      for (const plain of ["Call 116 000.", "Call 116\u2013000."]) expect(linked(`Call ${text}.`, plain), text).toContain("hidden or unusual parts");
+    }
+    expect(linked('<a href="&#116;el:116">116 000</a>', "116 000")).toContain("hidden or unusual parts");
+    for (const [text, plain] of [['<Tel n="0800 1111" /> (24 hours a day)', "0800 1111 (24 hours a day)"], ['Under 18 (<Tel n="0800 1111" />)', "Under 18 (0800 1111)"], ['Call <Tel n="101" />. 18 or over?', "Call 101. 18 or over?"]]) expect(linked(text, plain), text).toBe("");
   });
 
   it("refuses hidden and unusual parts, and doesn't try to read them (Q02 J01-5)", () => {
@@ -369,11 +373,16 @@ describe("wording Astra has checked", () => {
       writeFileSync(path, text.replace(/"doubts":\s*\[\]/, () => twice));
       expect(check(), twice).toContain("has a field twice");
     }
+    for (const [from, to] of [[/"doubts":\s*\[\]/, '"doubts":[],"Doubts":["W1.1"]'], [/^\{/, '{"doubts":["W1.1"],']] as const) {
+      writeFileSync(path, text.replace(from, () => to));
+      expect(check(), to).toContain("a field this check doesn't know");
+    }
   });
 
   it("sends a line to Ben however it is formatted, and takes only a reviewer's name (Q02 J01-2)", () => {
     const where = { id: "CLM-1234", surfaces: ["/sign-up"], reader: "ordinary" };
-    for (const text of ["We keep your child’s [location](/map) history for 30 days.", "We keep your child’s **location** history.", "We keep your child’s loc*ation* history.", "Ring 0345\u2011600\u20110459.", "Ring 0345\u2013600\u20130459.", "Ring [0345](/a) 600 0459.", "Ask the p\u043elice."]) expect(benReads({ ...where, wording: text }), text).not.toBeNull();
+    for (const text of ["We keep your child’s [location](/map) history for 30 days.", "We keep your child’s **location** history.", "We keep your child’s loc*ation* history.", "Ring 0345\u2011600\u20110459.", "Ring 0345\u2013600\u20130459.", "Ring [0345](/a) 600 0459.", "Ask the p\u043elice.",
+      "Turn off live-location sharing.", "Use the first-hour steps.", "Pick a trusted-adult contact.", 'We keep your child’s [location](/map "Our map") history.', "Tell a trusted{' '}adult.", 'Ring 0345{" "}600{" "}0459.', "Ring 0345\\-600\\-0459.", "Ring 0345/600/0459.", "Ring \u0669\u0669\u0669."]) expect(benReads({ ...where, wording: text }), text).not.toBeNull();
     expect(benReads({ ...where, wording: "Open **Settings**, then [Screen Time](/guides) – it’s near the top." })).toBeNull();
     for (const by of ["Pending review", "Awaiting reviewer", "Claude", "Claude reviewer", "Claude reviewer pending", "Reviewer B", "Claude reviewer b", " Claude reviewer B", undefined, null, ["Claude reviewer B"]]) expect(hasName(by), String(by)).toBe(false);
     for (const by of ["Claude reviewer B", "Claude reviewer C12"]) expect(hasName(by)).toBe(true);
@@ -491,6 +500,12 @@ describe("a later failure", () => {
     for (const parts of [{ failed: "W1.1-W1.2" }, { passed: "W1.1", failed: "W1.2" }, { unchecked: "W1.1-W1.2" }]) {
       expect(later({ wording: "Join today. You can cancel at any time." }, ["You can cancel", "at any time. No refunds."], parts)).toContain("no later pass is named");
     }
+    // The same sentence sent on one line, and sentences that start with a gap.
+    expect(later({ wording: "Join today. You can cancel at any time." }, ["You can cancel at any time. No refunds."], { failed: "W1.1" })).toContain("Astra failed");
+    expect(later({ wording: "Join today. You can cancel at any time." }, ["… can cancel at any time. No refunds."], { failed: "W1.1" })).toContain("Astra failed");
+    put("guide.mdx", "Join. … can see your messages. Turn it off.\n");
+    expect(later({ wording: "Join. … can see your messages. Turn it off." }, ["Sam can see your messages."], { failed: "W1.1" })).toContain("Astra failed");
+    put("guide.mdx", "Join today. You can cancel at any time.\n");
     expect(later({ wording: "Join today. You can cancel at any time." }, ["You can cancel", "your order. No refunds."], { failed: "W1.1-W1.2" })).toBe("");
   });
 

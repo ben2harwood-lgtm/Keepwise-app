@@ -143,7 +143,8 @@ function sentForm(text) {
   if (/\p{Cf}/u.test(decoded(raw))) return null;
   let unread = false;
   const digits = (number) => number.replace(/[^\d+*#]/g, "").replace(/^\+44/, "0");
-  const link = (words, to, tag = "") => {
+  const link = (words, coded, tag = "") => {
+    const to = coded === null ? null : decoded(coded);
     const plain = shown(words);
     // Astra sees only the words shown, and a label takes their place for a screen reader. So it must be the same words.
     if ([...tag.replace(/=\s*(?:"[^"]*"|'[^']*'|\{[^{}]*\})/g, " ").matchAll(/[\w:-]+/g)].some(([name]) => !LINK_PARTS.has(name.toLowerCase()))) unread = true;
@@ -162,8 +163,9 @@ function sentForm(text) {
     .replace(/<Tel n="([\d ]+)" ?\/>/g, (_all, number) => link(number, `tel:${number.replace(/ /g, "")}`));
   if (unread || (linked.match(/<[a-z/!?][^>]*>?/gi) ?? []).some((tag) => !PLAIN_TAG.test(tag))) return null;
   // A number that carries on outside its link: tapping "116" in "116 000" rings someone else.
-  if (/\d[\s().-]*\[[^\]]+\]\(tel:|\]\(tel:\d+\)[\s().-]*\d/.test(linked)) return null;
-  return spaced(rendered(linked));
+  const seen = spaced(rendered(linked));
+  if (/[\d+](?:[\s\p{Pd}/]|\.(?=\d|\[))*\[[^\]]+\]\(tel:|\]\(tel:\d+\)(?:[\s\p{Pd}/]|\.(?=\d|\[))*\[?\d/u.test(seen)) return null;
+  return seen;
 }
 /** Without the links that ring a number, for a line that was sent with the number in plain words. */
 const unrung = (text) => text.replace(/\[([^\]]+)\]\(tel:\d+\)/g, "$1");
@@ -202,15 +204,18 @@ export function benReads(claim) {
   if (claim.reader !== undefined && claim.reader !== "ordinary") return "it is marked for Ben to read"; // For meaning that no word list can spot.
   const own = claimText(claim).filter((one) => typeof one === "string");
   const text = [...own, ...own.flatMap((one) => [...one.matchAll(/<[a-z][^>]*>/gi)].flatMap(([tag]) => labels(tag)))].filter((one) => one !== null)
-    // As written, and as people read it: no link addresses or marks for bold, and every kind of dash as a hyphen.
-    .flatMap((one) => [shown(one), plainly(one).replace(/[*_`~]+/g, "")]).join("\n").replace(/[\p{Pd}\u2212]/gu, "-");
+    // As written, and as people read it: no link addresses, marks for bold or spaces put in by code, and every kind of dash as a hyphen.
+    // Then once more with "live-location" as two words.
+    .flatMap((one) => [shown(one), plainly(one.replace(/\{\s*(["'`])\s+\1\s*\}/g, " ").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")).replace(/[*_`~\\]+/g, "")])
+    .map((one) => one.replace(/[\p{Pd}\u2212]/gu, "-").replace(/(?<=\d)\/(?=\d)/g, " ")).flatMap((one) => [one, one.replace(/(?<=\p{L})-(?=\p{L})/gu, " ")]).join("\n");
+  if (/(?!\d)\p{Nd}|\u20e3/u.test(text)) return "it has numbers written in unusual characters";
   if (/(?!\p{Script=Latin})\p{L}/u.test(text)) return "it has letters from another alphabet, which can pass for ours";
   const rule = BEN_READS.find(({ words, places, ids, pages, raw }) => words?.test(raw ? `${text}\n${decoded(own.join("\n"))}` : text) || ids?.has(claim.id) || (pages && ([...claim.surfaces, ...(claim.sources ?? [])].some(unlisted) || claim.surfaces.some((place) => /^(?!\/|https?:).*\b(?:guide|playbook|platform)s?\b/i.test(place))))
     || (places && [...claim.surfaces, ...(claim.sources ?? [])].some((place) => places.test(place))));
   return rule ? `it is ${rule.why}` : null;
 }
 
-const sentences = remember((text) => text.split(/(?<=[.?!][\u201d"'\u2019)]?)\s+/));
+const sentences = remember((text) => text.split(/(?<=[.?!][\u201d"'\u2019)]?)(?<!(?:^|[.?!]\s)\.{3})\s+/));
 /** For failures only: whether the text is the whole line, or whole sentences of it in order. */
 function within(line, text, same = (value) => value) {
   const [all, part] = [sentences(line).map(same), sentences(text).map(same)];
@@ -388,6 +393,8 @@ const moment = (time) => /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?Z$/.test(time
 /** Whether a decision, with its day and perhaps its time, came at or after a time. On the same day, only a time can say. */
 const decidedAfter = (day, time, from) => day > String(from).slice(0, 10) || (String(time).slice(0, 10) === day && moment(time) >= moment(from));
 
+const FIELDS = new Set(["checker", "model", "answeredAt", "sent", "answer", "delivered", "compared", "claims"]);
+const COMPARED = new Set(["by", "writer", "at", "files", "doubts"]);
 /** One record, with what Astra's answer says about each line that was sent. */
 function read(root, path) {
   const problems = [];
@@ -402,6 +409,9 @@ function read(root, path) {
   const need = (ok, problem) => { if (!ok) problems.push(`${path} ${problem}`); };
   // JSON.parse keeps only the last of two fields with one name, so a second "doubts" would wipe out the first.
   need(!twice.length, "has a field twice, so a merge may have joined two records");
+  // A misplaced "doubts", or "Doubts", would otherwise be passed over.
+  const odd = [...Object.keys(record).filter((field) => !FIELDS.has(field)), ...Object.keys(record.compared ?? {}).filter((field) => !COMPARED.has(field))];
+  need(!odd.length, `has a field this check doesn't know: ${odd.join(", ")}`);
   need(record.checker === "Astra" && typeof record.model === "string" && /\bastra\b/i.test(record.model), 'must have checker "Astra" and name the Astra model that answered');
   const at = moment(record.answeredAt);
   need(!Number.isNaN(at), 'needs answeredAt, such as "2026-12-23T09:10:00Z"');
@@ -589,7 +599,7 @@ export function astraProblems(claim, { root, today, files: cache = new Map(), be
   const joins = ({ one, whole, open }, good) => known.has(whole) || gapped.some((mine) => mine(one, whole) && !good.some((line) => line.one === mine.text))
     || (open !== null && (open.length < 4 || starts.has(open)) && template(one) && near(template(one)).some((mine) => !good.some((line) => line.one === mine.one)));
   const same = ({ text, alone, over, good }) => inside(text) || (alone
-    ? around(text) || fills(each(text), gapped) || templates(text).some((fits) => near(fits).length > 0)
+    ? each(text).some(({ whole }) => known.has(whole)) || around(text) || fills(each(text), gapped) || templates(text).some((fits) => near(fits).length > 0)
     : over.some((run) => joins(run, good)));
   for (const [file, { role, items, at, unread }] of all) {
     // Only a later pass clears it, and for a course line, one that read it for the same thing.
