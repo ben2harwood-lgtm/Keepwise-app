@@ -4,7 +4,7 @@
  * configured EmailSender, and records the outcome. A delivered notice is never repeated. One the provider refused
  * is retried on a later run; one whose outcome is unknown is retried inside the provider's 24-hour
  * idempotency window under the same key, so it can't go twice. Opt-in emails stop there (5 attempts).
- * Notices the law requires (purchase confirmation, renewal reminders, renewal notice) are never given up
+ * Notices the law requires (OPTIONAL has the rest) are never given up
  * on: no cap, and past the window under a new key (a second copy does no harm, a missing one does).
  *
  * Order matters: statutory notices (renewal reminders, the cooling-off notice) go first, so the daily
@@ -16,7 +16,9 @@ import { expectedPence, isPlan } from "../pricing";
 import { stripeConfig } from "../billing/fulfilment";
 import { cancelDeadlines } from "../billing/subscription";
 import { addDays, ukDate } from "../billing/uk-days.mjs";
-import { SendFailed, type EmailSender, type SendResult } from "./provider";
+import { checkMessage, SendFailed, type EmailSender, type SendResult } from "./provider";
+import { ackDeadline } from "./ack-deadline";
+import type { RequestBudget } from "./request-budget";
 import { acknowledgement, checkInReminder, coolingOffNotice, giftCancelled, giftPurchaseConfirmation, paymentFailed, purchaseConfirmation, radarEmail, renewalReminder, yearlyRecheckReminder, type Plan, type Rendered } from "./templates";
 import { unsubscribeQuery, type OptInKind } from "./tokens";
 import { DEFAULT_WINDOWS, type NoticeWindows } from "./schedule";
@@ -33,6 +35,15 @@ export type NoticeKind = "purchase_confirmation" | "gift_confirmation" | "acknow
 export { DEFAULT_WINDOWS, type NoticeWindows } from "./schedule";
 /** Resend's free plan allows 100 a day; keep a margin for anything sent by hand. */
 export const DEFAULT_DAILY_CAP = 90;
+/** Emails to our own support inbox share the provider's 100. These few places come out of the margin above the cap. */
+export const SUPPORT_EMAILS_A_DAY = 6;
+/** A place for one support email. False when today's `most` have gone: the run's own answer still says what needs doing. */
+export async function supportPlace(db: SupabaseClient, sender: EmailSender, request: string, now: Date, most = SUPPORT_EMAILS_A_DAY): Promise<boolean> {
+  if (sender.name !== "resend") return true;
+  const { data, error } = await db.rpc("kwn_support_place", { request, at: now.toISOString(), most });
+  if (error || typeof data !== "boolean") throw new Error("notices_kwn_support_place");
+  return data;
+}
 /** Emails no law requires stop once half the day's places are gone, so a quarter's first morning leaves room for the rest. */
 const optionalCap = (cap: number) => Math.floor(cap / 2);
 const LEASE_MINUTES = 15;
@@ -47,6 +58,9 @@ export interface RunOptions {
   cap?: number;
   /** At most this many provider calls in this run, so one run fits the host's request limit. The rest wait for the next. */
   batch?: number;
+  /** Counts the run's calls. `db` must be the one it counts. `keep` calls are left for whatever the caller does next. */
+  budget?: RequestBudget;
+  keep?: number;
   env?: Record<string, string | undefined>;
   radarIssues?: readonly RadarIssue[];
   /** Quick runs after a payment or one successful membership action. Default: everything. */
@@ -67,6 +81,8 @@ export interface RunReport {
   lateReceipts?: { kind: NoticeKind; key: string; provider_id: string; accepted_at: string }[];
   /** The daily run could not clear or read the late receipts, so some may be kept past their 30 days. */
   receiptsNotCleared?: true;
+  /** The provider refused everything (its key, or its rate or daily limit), so the run stopped. */
+  providerRefused?: string;
   skipped: { capped: number; batched: number; claimed: number; noUnsubscribeLink: number; noRadarIssue: boolean; nearMidnight: number; expired: number };
 }
 
@@ -84,19 +100,22 @@ function noticeTiming(row: NoticeDates, basis: Date) {
     deliveredAt: row.cancel_info_at ? new Date(row.cancel_info_at) : basis };
 }
 
-/** Tells two emails apart without keeping any of either. The address and headers count, as they do for Resend. */
-const fingerprint = (d: Due, r: Rendered, headers?: Record<string, string>) =>
-  createHash("sha256").update(JSON.stringify([d.key, d.email, r.subject, r.text, r.html, headers ?? null])).digest("hex");
+/** Tells two emails apart without keeping any of either. Everything the provider is given counts, as it does for Resend. */
+const fingerprint = (sender: EmailSender, d: Due, r: Rendered, headers?: Record<string, string>) =>
+  createHash("sha256").update(JSON.stringify([sender.identity ?? null, d.key, d.email, r.subject, r.text, r.html, headers ?? null])).digest("hex");
 
-interface Due { kind: NoticeKind; userId: string; email: string; key: string; lastSafeDay?: string; render: (basis: Date) => Rendered | null; optIn?: OptInKind }
+interface Due { kind: NoticeKind; userId: string; email: string; key: string; lastSafeDay?: string;
+  /** The moment the law gives, where it is not the end of a day. */
+  deadline?: Date; render: (basis: Date) => Rendered | null; optIn?: OptInKind }
 
 const zero = (): Record<NoticeKind, number> =>
   ({ purchase_confirmation: 0, gift_confirmation: 0, acknowledgement: 0, renewal_early: 0, renewal_late: 0, renewal_monthly: 0, cooling_off: 0, payment_failed: 0, checkin: 0, radar: 0, recheck: 0 });
 
 async function rpc<T>(db: SupabaseClient, name: string, args: Record<string, unknown>): Promise<T[]> {
   const { data, error } = await db.rpc(name, args);
-  if (error) throw new Error(`notices_${name}`);
-  return (data ?? []) as T[];
+  // An empty list is still a list. No answer at all is a fault, or a required notice would be missed in silence.
+  if (error || !Array.isArray(data)) throw new Error(`notices_${name}`);
+  return data as T[];
 }
 
 async function rpcValue<T>(db: SupabaseClient, name: string, args: Record<string, unknown>): Promise<T | null> {
@@ -174,14 +193,19 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
   // A run for these alone answers with the error itself.
   type Ack = { user_id: string; email: string; key: string; action: "cancel" | "end-now" | "refund";
     ends_at: string; past_due: boolean; amount_pence: number | null;
-    ended_on?: string | null; upgrade?: boolean; family_end?: string | null; family_kept?: boolean | null; later_payments?: boolean };
+    ended_on?: string | null; upgrade?: boolean; family_end?: string | null; family_kept?: boolean | null; later_payments?: boolean;
+    notified_at?: string | null; channel?: string | null };
   const ackArgs = { at, only_key: options.only?.acknowledgement ?? null, mode: giftMode() };
   const acks = options.only ? await rpc<Ack>(db, "kwn_due_acks", ackArgs) : await listOf<Ack>("acknowledgement", "kwn_due_acks", ackArgs);
-  for (const r of acks) due.push({ kind: "acknowledgement", userId: r.user_id, email: r.email, key: r.key,
+  for (const r of acks) {
+    const deadline = r.notified_at && Number.isFinite(Date.parse(r.notified_at)) ? ackDeadline(r.channel, new Date(r.notified_at)) : undefined;
+    due.push({ kind: "acknowledgement", userId: r.user_id, email: r.email, key: r.key,
+      ...(deadline ? { deadline, lastSafeDay: ukDate(deadline) } : {}),
     render: () => r.key.startsWith(GIFT_ACK) ? giftCancelled({ reference: r.key.slice(GIFT_ACK.length), askedAt: new Date(r.ends_at), pence: r.amount_pence })
       : acknowledgement({ action: r.action, endsAt: new Date(r.ends_at), pastDue: r.past_due, amountPence: r.amount_pence,
         ...(r.ended_on ? { endedOn: new Date(r.ended_on) } : {}), laterPayments: r.later_payments === true,
         upgrade: r.upgrade === true ? { familyEnd: r.family_end ? new Date(r.family_end) : null, kept: r.family_kept ?? null } : null }) });
+  }
   if (options.only) return send(db, sender, due, report, options);
 
   // 1. Renewal reminders (statutory for contracts from 1 Jan 2027, our promise before; not a choice).
@@ -241,11 +265,12 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
 
   // While a list of required emails can't be read, nobody knows how many places it needs. The optional ones wait.
   const held = report.exceptions.some((e) => e.key === UNREADABLE && !OPTIONAL.has(e.kind));
-  const ready = held ? due.filter((d) => !d.optIn) : due;
-  for (const d of due) if (held && d.optIn) report.backlog[d.kind] += 1;
-  const done = await send(db, sender, ready, report, options);
+  const ready = held ? due.filter((d) => !OPTIONAL.has(d.kind)) : due;
+  for (const d of due) if (held && OPTIONAL.has(d.kind)) report.backlog[d.kind] += 1;
+  // Two calls follow, and support's email takes up to five more.
+  const done = await send(db, sender, ready, report, { ...options, keep: (options.keep ?? 0) + 2 });
   // Check the ledger after sending, including bounces and expired windows that are no longer due.
-  done.renewalSupport = await rpc(db, "kwn_renewal_support", { at, lease_minutes: LEASE_MINUTES });
+  try { done.renewalSupport = await rpc(db, "kwn_renewal_support", { at, lease_minutes: LEASE_MINUTES }); } catch { unreadable(report, "renewal_late", now); }
   // This also clears receipts after 30 days. A fault here must not undo a run that has sent its emails, so it is told
   // apart, and the route answers with an error: the timer tries again and tells support (Astra Q11 J01-8).
   if (!dryRun) {
@@ -258,7 +283,8 @@ export async function runNotices(db: SupabaseClient, sender: EmailSender | null,
   return done;
 }
 
-const OPTIONAL = new Set<NoticeKind>(["checkin", "radar", "recheck"]);
+/** No law requires these (kwn_required has the same split). Only the opt-in ones carry an unsubscribe link. */
+const OPTIONAL = new Set<NoticeKind>(["checkin", "radar", "recheck", "payment_failed"]);
 
 /**
  * A declined renewal's own email about paying, never part of the notice of the 14 days (DMCC s266(3)(b)). No law asks for
@@ -333,7 +359,11 @@ export const nearUkMidnight = (now: Date) => ukDate(now) !== ukDate(new Date(now
 const priority: Record<NoticeKind, number> = {
   purchase_confirmation: 0, gift_confirmation: 0, acknowledgement: 0, cooling_off: 1, renewal_late: 2, renewal_monthly: 2, renewal_early: 3, payment_failed: 4, checkin: 5, radar: 6, recheck: 7,
 };
-function byDeadline(a: Due, b: Due) {
+/** A deadline this close goes before everything else. */
+const CLOSE_MS = 6 * 3_600_000;
+function byDeadline(now: Date, a: Due, b: Due) {
+  const close = (d: Due) => d.deadline && d.deadline.getTime() - now.getTime() <= CLOSE_MS ? 0 : 1;
+  if (close(a) !== close(b)) return close(a) - close(b);
   const tie = priority[a.kind] - priority[b.kind];
   if (!a.lastSafeDay || !b.lastSafeDay || !priority[a.kind] || !priority[b.kind]) return tie;
   return a.lastSafeDay.localeCompare(b.lastSafeDay) || tie;
@@ -344,10 +374,8 @@ async function remainingBudget(db: SupabaseClient, sender: EmailSender | null, o
   // The payment webhook and confirmation retries share the UTC quota with the daily job. This is the first look, so a full
   // day costs no claims. kwn_claim counts again as it takes each place.
   if (sender?.name === "resend") {
-    const midnight = new Date(options.now);
-    midnight.setUTCHours(0, 0, 0, 0);
-    const { count, error } = await db.from("notice_deliveries").select("provider_id", { count: "exact", head: true })
-      .gte("accepted_at", midnight.toISOString());
+    const { count, error } = await db.from("notice_places").select("request", { count: "exact", head: true })
+      .eq("day", options.now.toISOString().slice(0, 10));
     if (error || count == null) throw new Error("notices_daily_usage");
     cap = Math.max(0, cap - count);
   }
@@ -360,12 +388,12 @@ async function send(db: SupabaseClient, sender: EmailSender | null, due: Due[], 
   const env = options.env ?? process.env;
   const today = ukDate(now);
   function reportLate(d: Due) {
-    if (d.lastSafeDay && d.lastSafeDay < today)
+    if (d.lastSafeDay && (d.deadline ? d.deadline <= now : d.lastSafeDay < today))
       report.exceptions.push({ kind: d.kind, key: d.key, lastSafeDay: d.lastSafeDay, reason: dryRun ? "overdue" : "sentLate" });
   }
   function pending(d: Due, reason: ExceptionReason) {
     report.backlog[d.kind] += 1;
-    if (d.lastSafeDay && d.lastSafeDay <= today)
+    if (d.lastSafeDay && (d.deadline ? d.deadline.getTime() - now.getTime() <= CLOSE_MS : d.lastSafeDay <= today))
       report.exceptions.push({ kind: d.kind, key: d.key, lastSafeDay: d.lastSafeDay, reason });
   }
   // The query can still return a reminder on renewal day before the charge.
@@ -390,12 +418,23 @@ async function send(db: SupabaseClient, sender: EmailSender | null, due: Due[], 
   let lost = 0;
   let calls = 0;
   let nextSend = 0;
-  for (const d of due.sort(byDeadline)) {
+  // The most calls one email can take: claim, new words, send, and its result, told twice and delivered (outbox only).
+  const EACH = 5; const keep = options.keep ?? 0;
+  const full = () => options.budget !== undefined && !options.budget.room(EACH + keep);
+  // Ones tried a moment ago can't be taken yet. Knowing that first keeps a queue of them from using up the run.
+  const notYet = new Set<string>();
+  if (sender && !dryRun) try {
+    for (const r of await rpc<{ kind: string; key: string }>(db, "kwn_not_ready", { kinds: due.map((d) => d.kind), keys: due.map((d) => d.key),
+      at: new Date().toISOString(), lease_minutes: LEASE_MINUTES, window_hours: IDEMPOTENCY_WINDOW_HOURS })) notYet.add(`${r.kind} ${r.key}`);
+  } catch { /* Each claim still answers for itself. */ }
+  for (const d of due.sort((a, b) => byDeadline(now, a, b))) {
     if (skipExpiredReminder(d)) continue;
     report.due[d.kind] += 1;
+    const optional = OPTIONAL.has(d.kind);
+    if (notYet.has(`${d.kind} ${d.key}`)) { report.skipped.claimed += 1; pending(d, "claimed"); continue; }
     if (stopped) { pending(d, "providerStopped"); continue; }
-    if (budget <= 0 || (d.optIn && cap - budget >= optionalCap(cap)) || (retries && !retries.has(`${d.kind} ${d.key}`))) { report.skipped.capped += 1; pending(d, "capped"); continue; }
-    if (!dryRun && options.batch !== undefined && calls >= options.batch) { report.skipped.batched += 1; pending(d, "batched"); continue; }
+    if (budget <= 0 || (optional && cap - budget >= optionalCap(cap)) || (retries && !retries.has(`${d.kind} ${d.key}`))) { report.skipped.capped += 1; pending(d, "capped"); continue; }
+    if (!dryRun && ((options.batch !== undefined && calls >= options.batch) || full())) { report.skipped.batched += 1; pending(d, "batched"); continue; }
     if (dryRun) { budget -= 1; reportLate(d); continue; }
     if (!sender) { pending(d, "senderOff"); continue; }
     // Written before the claim, so a record that can't be written never takes a place.
@@ -413,18 +452,25 @@ async function send(db: SupabaseClient, sender: EmailSender | null, due: Due[], 
       report.backlog[d.kind] += 1;
       continue;
     }
+    // Resend would certainly refuse this one (a broken address), so it never takes a place either.
+    try { checkMessage({ to: d.email, subject: rendered.subject, headers }); } catch {
+      report.failed[d.kind] += 1;
+      report.backlog[d.kind] += 1;
+      report.exceptions.push({ kind: d.kind, key: d.key, lastSafeDay: d.lastSafeDay ?? today, reason: "badRecord" });
+      continue;
+    }
     // Leave room under Resend's default 10 requests/second team limit. Wait before taking a lease.
     const wait = nextSend - Date.now();
     if (wait > 0) await new Promise(resolve => setTimeout(resolve, wait));
     // Keep the rendered correction date on the day of dispatch: don't start one
     // that could straddle UK midnight (it waits for the next run, a few minutes later).
     if (DATED_NOTICES.has(d.kind) && nearUkMidnight(new Date())) { report.skipped.nearMidnight += 1; pending(d, "nearMidnight"); continue; }
-    let claimed: { id: string | null; claim: string; basis_at: string; capped?: boolean; words?: string | null };
+    let claimed: { id: string | null; claim: string; basis_at: string; capped?: boolean; words?: string | null; placed?: boolean };
     try {
       [claimed] = await rpc(db, "kwn_claim",
         { adult: d.userId, what: d.kind, send_key: d.key, at: claimedAt.toISOString(), lease_minutes: LEASE_MINUTES,
-          window_hours: IDEMPOTENCY_WINDOW_HOURS, day_cap: sender.name === "resend" ? (d.optIn ? optionalCap(cap) : cap) : null,
-          new_words: fingerprint(d, rendered, headers) });
+          window_hours: IDEMPOTENCY_WINDOW_HOURS, day_cap: sender.name === "resend" ? (optional ? optionalCap(cap) : cap) : null,
+          new_words: fingerprint(sender, d, rendered, headers) });
       lost = 0;
     } catch {
       // One record the ledger refuses never stops the rest. A ledger that refuses several in a row is down.
@@ -441,14 +487,17 @@ async function send(db: SupabaseClient, sender: EmailSender | null, due: Due[], 
       pending(d, "capped");
       if (retries) { budget = 0; continue; }
       try {
-        retries = new Set((await rpc<{ kind: string; key: string }>(db, "kwn_retry_keys", { at: new Date().toISOString(), lease_minutes: LEASE_MINUTES }))
+        retries = new Set((await rpc<{ kind: string; key: string }>(db, "kwn_retry_keys", { at: new Date().toISOString(), lease_minutes: LEASE_MINUTES,
+          window_hours: IDEMPOTENCY_WINDOW_HOURS }))
           .map((r) => `${r.kind} ${r.key}`));
       } catch { budget = 0; }
       continue;
     }
     const claim = claimed?.id;
     if (!claim) { report.skipped.claimed += 1; pending(d, "claimed"); continue; }
-    budget -= 1;
+    // A retry that kept its place costs nothing more today.
+    const placed = claimed.placed !== false;
+    if (placed) budget -= 1;
     calls += 1;
     // True: this claim's outcome is recorded. False: another run has taken the send over, and its outcome stands. Anything
     // else confirms nothing (Astra Q11 J01-1).
@@ -463,46 +512,58 @@ async function send(db: SupabaseClient, sender: EmailSender | null, due: Due[], 
     };
     // Pacing or the claim itself may have crossed UK midnight. No provider call was made.
     if (skipExpiredReminder(d)) {
-      await finish("failed");
+      if (await finish("failed") && placed) budget += 1;
       continue;
     }
     // The ledger's basis stays the same while an earlier try may have gone (an unknown outcome inside the
     // provider's window), so the retry sends the same words under the same key and the provider dedupes it.
     // A new basis (nothing went, or the window has passed) gets a new key.
     let basis = new Date(claimed.basis_at ?? claimedAt);
+    let reworded = false;
     if (basis.getTime() !== claimedAt.getTime()) {
       let before: Rendered | null = null;
       try { before = d.render(basis); } catch { /* It can only be written with today's facts. */ }
-      if (before && (!claimed.words || fingerprint(d, before, headers) === claimed.words)) rendered = before;
+      if (before && fingerprint(sender, d, before, headers) === claimed.words) rendered = before;
       else {
-        // The facts have changed (a payment arrived, a refund settled), and one key can't carry two emails. A required notice
+        // The facts have changed (a payment arrived, a refund settled), or nobody knows what the first try said. One key can't
+        // carry two emails. A required notice
         // goes again now with what is true now, under a new key: the earlier one may never have arrived. It is still the same
         // UK day for a notice that counts one, so no date moves. An optional email is not worth a second copy.
-        let moved = false;
-        if (!d.optIn) try {
-          moved = await rpcValue<boolean>(db, "kwn_reword", { send: claim, claimed: claimed.claim, at: claimedAt.toISOString(),
-            new_words: fingerprint(d, rendered, headers) }) === true;
+        let moved: string | null = null;
+        if (!optional) try {
+          moved = await rpcValue<string>(db, "kwn_reword", { send: claim, claimed: claimed.claim, at: claimedAt.toISOString(),
+            day_cap: sender.name === "resend" ? cap : null, new_words: fingerprint(sender, d, rendered, headers) });
         } catch { ledger(d); }
-        if (!moved) {
+        if (moved !== "moved") {
           await finish("unknown");
-          report.failed[d.kind] += 1;
-          pending(d, "failed");
+          if (moved === "capped") { report.skipped.capped += 1; pending(d, "capped"); }
+          else { report.failed[d.kind] += 1; pending(d, "failed"); }
           continue;
         }
+        // The first try keeps its place, because it may have gone. The new one takes its own.
+        budget -= 1;
+        reworded = true;
         basis = claimedAt;
       }
     }
     let result: SendResult;
     try {
       if (sender.name === "resend") nextSend = Date.now() + 125;
+      options.budget?.spend();
       result = await sender.send({ to: d.email, subject: rendered.subject, text: rendered.text, html: rendered.html,
-        headers, idempotencyKey: `${claim}:${basis.getTime()}` });
+        headers, tags: { send: claim, basis: String(basis.getTime()) }, idempotencyKey: `${claim}:${basis.getTime()}` });
     } catch (error) {
-      const ours = await finish(definitelyNotSent(error) ? "failed" : "unknown");
+      const refused = definitelyNotSent(error);
+      const ours = await finish(refused ? "failed" : "unknown");
+      // Refused, and no earlier try of the same request can have gone: its place is free again, here as in the ledger.
+      if (refused && ours && (placed || reworded)) budget += 1;
       if (ours) { report.failed[d.kind] += 1; pending(d, "failed"); }
       else { report.skipped.claimed += 1; pending(d, "claimed"); }
       // A provider-wide problem (key refused, rate limit) would fail every send: stop and retry next run.
-      if (!(error instanceof SendFailed) || error.reason === "status_401" || error.reason === "status_403" || error.reason === "status_429") stopped = true;
+      if (!(error instanceof SendFailed) || error.reason === "status_401" || error.reason === "status_403" || error.reason === "status_429") {
+        stopped = true;
+        if (error instanceof SendFailed) report.providerRefused = error.reason;
+      }
       continue;
     }
     // The provider has accepted it, so from here a fault is about our record and never sends it again or drops the

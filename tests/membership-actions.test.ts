@@ -424,7 +424,7 @@ describe("KW-S2 account membership actions", () => {
     }));
     expect(after).toHaveBeenCalledOnce();
     f.rpc.mockResolvedValueOnce({ data: [{ key: "ack1", user_id: "adult", email: "adult@example.test",
-      action: "refund", ends_at: new Date(now).toISOString(), amount_pence: 7900, past_due: false }] })
+      action: "refund", ends_at: new Date(now).toISOString(), amount_pence: 7900, past_due: false }] }).mockResolvedValueOnce({ data: [] })
       .mockResolvedValueOnce({ data: [{ id: "claim", basis_at: new Date(now).toISOString() }] });
     const callback = vi.mocked(after).mock.calls[0][0] as () => Promise<void>;
     await callback();
@@ -495,7 +495,7 @@ describe("KW-S2 account membership actions", () => {
     expect(send).not.toHaveBeenCalled();
     expect(after).toHaveBeenCalledOnce();
     f.rpc.mockResolvedValueOnce({ data: [{ key: "ack1", user_id: "adult", email: "adult@example.test",
-      action: "cancel", ends_at: f.subRow.current_period_end, past_due: false }], error: null })
+      action: "cancel", ends_at: f.subRow.current_period_end, past_due: false }], error: null }).mockResolvedValueOnce({ data: [], error: null })
       .mockResolvedValueOnce({ data: [{ id: "claim", basis_at: new Date(now).toISOString() }], error: null });
     const callback = vi.mocked(after).mock.calls[0][0] as () => Promise<void>;
     await callback();

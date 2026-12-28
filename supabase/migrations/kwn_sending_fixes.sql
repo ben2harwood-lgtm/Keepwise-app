@@ -1,6 +1,7 @@
 -- Faults in sending found by the outside checks of 26 December 2026. Apply after kws_buying_fixes.sql, with the notices code
 -- that passes day_cap and new_words to kwn_claim, the claim's id to kwn_finish and calls kwn_confirmation_downloaded.
--- Rollback: apply again the blocks named "As in" below from the files they name, after dropping the changed kwn_finish
+-- Apply it together with kws_gift_fixes.sql, whose list decides who still gets a gift confirmation.
+-- Rollback: drop notice_places and the functions created here, then apply again the blocks named "As in" below from the files they name, after dropping the changed kwn_finish
 -- and kwn_due_acks. Keep notice_renewals: it is the only record of a renewal nobody paid for.
 begin;
 
@@ -224,30 +225,63 @@ end $$;
 -- Names one claim of a send. A new one each time the send is taken.
 alter table notice_sends add column claim uuid not null default gen_random_uuid();
 
--- 3. Sending. As in kwn_confirmation.sql, except that a dated notice tried again on the same UK day now keeps its words and
--- key, so an email that did go is never sent twice. kwn_yearly_recheck.sql has its own copy: change both together.
+-- 3. Sending. Every kind of email is either one the law requires or an optional one. A kind missing from this list is
+-- optional, so a new one can never spend the places or the retries kept for the required ones.
+-- Required ones are never given up on: no try cap, and an unknown outcome past the provider's window is retried under a new
+-- key (a second copy does no harm, a missing one does).
+create function kwn_required(what text) returns boolean
+language sql immutable set search_path = public, pg_temp as $$
+  select what in ('purchase_confirmation','gift_confirmation','acknowledgement','renewal_early','renewal_late','renewal_monthly','cooling_off');
+$$;
+
+-- Is this email still wanted? Asked as the send is taken, because things may have changed since the list was read.
+-- kwn_yearly_recheck.sql replaces this function to add its own kind.
+create function kwn_still_wanted(adult uuid, what text, send_key text, at timestamptz) returns boolean
+language plpgsql set search_path = public, pg_temp as $$
+begin
+  if what in ('checkin', 'radar') then
+    -- The lock makes an unsubscribe under way finish first.
+    perform 1 from notice_choices c join users u on u.id = c.user_id
+      where c.user_id = adult and u.email is not null and kwn_member_open(adult, at)
+        and case what when 'checkin' then c.checkin_since else c.radar_since end <= at
+      for share of c;
+    return found;
+  elsif what = 'payment_failed' then
+    -- The payment may have gone through, or the member may have cancelled.
+    return exists (select 1 from kwn_due_payment_failed(at) d where d.user_id = adult and d.key = send_key);
+  elsif what = 'gift_confirmation' then
+    -- A gift cancelled in between is not told to wait for its code. kws_refund_gift locks the adult first, as kwn_claim
+    -- does, so the two never cross. The list decides who gets one, in one place (kws_gift_fixes.sql).
+    return exists (select 1 from billing_intents i cross join lateral kwn_due_gift_confirmations(at, split_part(i.session_id, '_', 2)) d
+      where i.id::text = send_key and i.user_id = adult and d.key = send_key);
+  end if;
+  return kwn_required(what);
+end $$;
+
+-- Whether a send that has been tried before may be taken again now.
+create function kwn_can_claim(n notice_sends, at timestamptz, lease_minutes integer, window_hours integer) returns boolean
+language sql stable set search_path = public, pg_temp as $$
+  select n.delivered_at is null and (kwn_required(n.kind) or n.attempts < 5)
+    and ((n.state in ('failed','unknown')
+          and n.claimed_at <= at - least(make_interval(mins => 5 * power(2, least(n.attempts, 10) - 1)::integer), interval '6 hours'))
+      or (n.state = 'claimed' and n.claimed_at < at - make_interval(mins => lease_minutes))
+      -- A required notice the provider accepted but never delivered (no delivery event in 24 hours).
+      or (kwn_required(n.kind) and n.state = 'sent' and n.sent_at <= at - interval '24 hours'))
+    and (kwn_required(n.kind) or (n.state = 'failed' and not n.ambiguous) or at < n.first_claimed_at + make_interval(hours => window_hours));
+$$;
+
+-- As in kwn_confirmation.sql, with the rules above, and a dated notice tried again on the same UK day now keeps its words and
+-- key, so an email that did go is never sent twice.
 create or replace function kwn_claim(adult uuid, what text, send_key text, at timestamptz, lease_minutes integer, window_hours integer)
 returns table (id uuid, attempt integer, basis_at timestamptz)
 language plpgsql set search_path = public, pg_temp as $$
 declare claimed uuid; tries integer; basis timestamptz;
-  -- Notices the law requires (the purchase confirmation, renewal reminders, the renewal notice) are never
-  -- given up on: no try cap, and an unknown outcome past the provider's window is retried under a new key
-  -- (a second copy does no harm, a missing one does). Only the opt-in emails stop.
-  statutory boolean := what not in ('checkin', 'radar');
   -- Notices whose words count a deadline from the UK day they are sent. On a later day those words would be wrong.
   dated boolean := what in ('purchase_confirmation', 'cooling_off');
 begin
   -- The adult first, as every deletion does, so the two can't deadlock.
   perform 1 from users u where u.id = adult for key share;
-  -- Someone may have unsubscribed, or their membership ended, since the list was read. The lock makes an unsubscribe
-  -- under way finish first. Required notices never depend on a choice.
-  if not statutory then
-    perform 1 from notice_choices c join users u on u.id = c.user_id
-      where c.user_id = adult and u.email is not null and kwn_member_open(adult, at)
-        and case what when 'checkin' then c.checkin_since else c.radar_since end <= at
-      for share of c;
-    if not found then return; end if;
-  end if;
+  if not kwn_still_wanted(adult, what, send_key, at) then return; end if;
   insert into notice_sends (user_id, kind, key, state, claimed_at, first_claimed_at, basis_at)
     values (adult, what, send_key, 'claimed', at, at, at)
   on conflict (kind, key) do nothing returning notice_sends.id, notice_sends.attempts, notice_sends.basis_at into claimed, tries, basis;
@@ -261,62 +295,112 @@ begin
           or (dated and kwn_days_before(at, coalesce(n.basis_at, n.first_claimed_at)) <> 0)
           or at >= coalesce(n.basis_at, n.first_claimed_at) + make_interval(hours => window_hours)
         then at else coalesce(n.basis_at, n.first_claimed_at) end
-    where n.kind = what and n.key = send_key and n.user_id = adult and (statutory or n.attempts < 5) and n.delivered_at is null
-      and ((n.state in ('failed','unknown')
-            and n.claimed_at <= at - least(make_interval(mins => 5 * power(2, least(n.attempts, 10) - 1)::integer), interval '6 hours'))
-        or (n.state = 'claimed' and n.claimed_at < at - make_interval(mins => lease_minutes))
-        -- A required notice the provider accepted but never delivered (no delivery event in 24 hours).
-        or (statutory and n.state = 'sent' and n.delivered_at is null and n.sent_at <= at - interval '24 hours'))
-      and (statutory or (n.state = 'failed' and not n.ambiguous) or at < n.first_claimed_at + make_interval(hours => window_hours))
+    where n.kind = what and n.key = send_key and n.user_id = adult and kwn_can_claim(n, at, lease_minutes, window_hours)
     returning n.id, n.attempts, n.basis_at into claimed, tries, basis;
   end if;
   if claimed is not null then id := claimed; attempt := tries; basis_at := basis; return next; end if;
 end $$;
 
+-- Of these, the ones that can't be taken yet (tried a moment ago, being sent, or an optional one given up on). Asked once at the
+-- start of a run, so a queue of them never uses up the run's requests.
+create function kwn_not_ready(kinds text[], keys text[], at timestamptz, lease_minutes integer, window_hours integer) returns table (kind text, key text)
+language sql stable set search_path = public, pg_temp as $$
+  select n.kind, n.key from unnest(kinds, keys) k(kind, key) join notice_sends n on n.kind = k.kind and n.key = k.key
+  where not kwn_can_claim(n, at, lease_minutes, window_hours);
+$$;
+
 -- A fingerprint of the exact email the current key was used for, never its words. A retry with other words needs a new key.
+-- Null on a send from before this file: nobody knows its words, so its next try always gets a new key.
 alter table notice_sends add column words text check (words ~ '^[0-9a-f]{64}$');
 
--- The same claim within the day's sending limit, counted and taken as one step so two runs can't spend the same place.
--- Emails still being sent, and those whose outcome is unknown, count too, but never the one being claimed: a retry already
--- has its place. day_cap null means no limit. new_words is the email written for now. words is the one the key belongs to.
+-- The day's places at the provider (UTC days, as Resend counts). One row for each request it may have accepted, named as the
+-- request is: the send and its basis. The same request tried again keeps its place. New words are a new request and take
+-- another, while the first keeps its own, because it may have gone too. No personal data. Kept for two days.
+create table notice_places (
+  request text not null check (length(request) between 1 and 200),
+  day date not null,
+  -- An earlier try of this request may have been accepted, so a refusal now doesn't give the place back.
+  reused boolean not null default false,
+  primary key (request, day)
+);
+alter table notice_places enable row level security;
+revoke all on notice_places from public, anon, authenticated;
+grant select, insert, update, delete on notice_places to service_role;
+
+create function kwn_request(send uuid, basis timestamptz) returns text
+language sql immutable set search_path = public, pg_temp as $$ select send::text || ':' || round(extract(epoch from basis) * 1000)::bigint::text; $$;
+
+-- Today's emails from before this file keep their places.
+insert into notice_places (request, day)
+  select 'accepted:' || d.provider_id, (now() at time zone 'UTC')::date from (select provider_id, accepted_at from notice_deliveries
+      union select provider_id, accepted_at from notice_late_receipts) d
+    where (d.accepted_at at time zone 'UTC')::date = (now() at time zone 'UTC')::date
+  union select kwn_request(n.id, coalesce(n.basis_at, n.claimed_at)), (now() at time zone 'UTC')::date from notice_sends n
+    where n.state in ('claimed','unknown') and n.kind <> 'purchase_confirmation_copy' and (n.claimed_at at time zone 'UTC')::date = (now() at time zone 'UTC')::date;
+
+-- The same claim within the day's sending limit, taken as one step so two runs can't spend the same place. day_cap null means
+-- no limit. new_words is the email written for now. words is the one the key belongs to. placed is true when this claim took
+-- a new place, which comes back if the provider refuses the email.
 create function kwn_claim(adult uuid, what text, send_key text, at timestamptz, lease_minutes integer, window_hours integer, day_cap integer, new_words text)
-returns table (id uuid, claim uuid, basis_at timestamptz, capped boolean, words text)
+returns table (id uuid, claim uuid, basis_at timestamptz, capped boolean, words text, placed boolean)
 language plpgsql set search_path = public, pg_temp as $$
 #variable_conflict use_column
-declare midnight timestamptz := date_trunc('day', at at time zone 'UTC') at time zone 'UTC'; c record;
+declare today date := (at at time zone 'UTC')::date; c record; ours text; held boolean;
 begin
-  if day_cap is not null then
-    perform pg_advisory_xact_lock(hashtext('kwn_day_cap'));
-    if (select count(*) from notice_deliveries d where d.accepted_at >= midnight)
-      -- Accepted, though another run had taken the send over: it used a place all the same.
-      + (select count(*) from notice_late_receipts r where r.accepted_at >= midnight)
-      + (select count(*) from notice_sends n where n.state in ('claimed','unknown') and n.claimed_at >= midnight
-          and n.kind <> 'purchase_confirmation_copy' and (n.kind, n.key) is distinct from (what, send_key)) >= day_cap then
-      return query select null::uuid, null::uuid, null::timestamptz, true, null::text; return;
+  perform pg_advisory_xact_lock(hashtext('kwn_day_cap'));
+  begin
+    select k.id, k.basis_at into c from kwn_claim(adult, what, send_key, at, lease_minutes, window_hours) k;
+    if not found then return; end if;
+    ours := kwn_request(c.id, c.basis_at);
+    update notice_places p set reused = true where p.request = ours and p.day = today;
+    held := found;
+    if not held and (select count(*) from notice_places p where p.day = today) >= day_cap then
+      raise exception 'day_full' using errcode = 'KW001';
     end if;
-  end if;
-  select k.id, k.basis_at into c from kwn_claim(adult, what, send_key, at, lease_minutes, window_hours) k;
-  if not found then return; end if;
+    -- Yesterday's try of the same request may have been accepted. Today's can be too, so it takes a place today.
+    if not held then insert into notice_places (request, day) values (ours, today); end if;
+  exception when sqlstate 'KW001' then
+    -- The claim above is undone with it.
+    return query select null::uuid, null::uuid, null::timestamptz, true, null::text, false; return;
+  end;
   -- A new basis is a new key, so it takes the new words.
   return query update notice_sends n set words = case when c.basis_at = at then new_words else n.words end
-    where n.id = c.id returning n.id, n.claim, c.basis_at, false, n.words;
+    where n.id = c.id returning n.id, n.claim, c.basis_at, false, n.words, not held;
 end $$;
 
--- The facts have changed since the words this key was used for. The claim starts again with the new words and a new key.
-create function kwn_reword(send uuid, claimed uuid, at timestamptz, new_words text) returns boolean
+-- The facts have changed since the words this key was used for. The claim starts again with the new words and a new key, in a
+-- place of its own. 'moved', 'capped' when the day is full, or 'lost' when another run has the send.
+create function kwn_reword(send uuid, claimed uuid, at timestamptz, day_cap integer, new_words text) returns text
 language plpgsql set search_path = public, pg_temp as $$
+declare today date := (at at time zone 'UTC')::date;
 begin
-  update notice_sends n set basis_at = at, words = new_words where n.id = send and n.state = 'claimed' and n.claim = claimed;
-  return found;
+  perform pg_advisory_xact_lock(hashtext('kwn_day_cap'));
+  perform 1 from notice_sends n where n.id = send and n.state = 'claimed' and n.claim = claimed for update;
+  if not found then return 'lost'; end if;
+  if (select count(*) from notice_places p where p.day = today) >= day_cap then return 'capped'; end if;
+  insert into notice_places (request, day) values (kwn_request(send, at), today) on conflict do nothing;
+  update notice_sends n set basis_at = at, words = new_words where n.id = send;
+  return 'moved';
+end $$;
+
+-- A place for an email to our own support inbox, out of the few kept above the members' limit. False when today's have gone.
+create function kwn_support_place(request text, at timestamptz, most integer) returns boolean
+language plpgsql set search_path = public, pg_temp as $$
+declare today date := (at at time zone 'UTC')::date;
+begin
+  perform pg_advisory_xact_lock(hashtext('kwn_day_cap'));
+  if exists (select 1 from notice_places p where p.request = 'support:' || kwn_support_place.request and p.day = today) then return true; end if;
+  if (select count(*) from notice_places p where p.day = today and p.request like 'support:%') >= most then return false; end if;
+  insert into notice_places (request, day) values ('support:' || request, today);
+  return true;
 end $$;
 
 -- Once the day looks full: the sends that already hold a place and are ready to be tried again, oldest first.
-create function kwn_retry_keys(at timestamptz, lease_minutes integer) returns table (kind text, key text)
+create function kwn_retry_keys(at timestamptz, lease_minutes integer, window_hours integer) returns table (kind text, key text)
 language sql stable set search_path = public, pg_temp as $$
-  select n.kind, n.key from notice_sends n
-  where n.claimed_at >= date_trunc('day', at at time zone 'UTC') at time zone 'UTC' and n.kind <> 'purchase_confirmation_copy'
-    and ((n.state = 'unknown' and n.claimed_at <= at - least(make_interval(mins => 5 * power(2, least(n.attempts, 10) - 1)::integer), interval '6 hours'))
-      or (n.state = 'claimed' and n.claimed_at < at - make_interval(mins => lease_minutes)))
+  select n.kind, n.key from notice_places p join notice_sends n on n.id::text = split_part(p.request, ':', 1)
+    and p.request = kwn_request(n.id, coalesce(n.basis_at, n.first_claimed_at))
+  where p.day = (at at time zone 'UTC')::date and kwn_can_claim(n, at, lease_minutes, window_hours)
   order by n.claimed_at limit 200;
 $$;
 
@@ -325,7 +409,7 @@ $$;
 drop function kwn_finish(uuid,text,text,timestamptz,timestamptz);
 create function kwn_finish(send uuid, outcome text, provider text, at timestamptz, claimed uuid) returns boolean
 language plpgsql set search_path = public, pg_temp as $$
-declare basis timestamptz; waiting record;
+declare basis timestamptz; taken_at timestamptz; waiting record;
 begin
   if outcome not in ('sent','failed','unknown') then raise exception 'outcome'; end if;
   -- One at a time with this email's delivery events (kwn_delivery_event, above).
@@ -333,7 +417,7 @@ begin
   update notice_sends set state = outcome,
     sent_at = case when outcome = 'sent' then at end, provider_id = case when outcome = 'sent' then provider end,
     ambiguous = ambiguous or outcome = 'unknown'
-  where id = send and state = 'claimed' and claim = claimed returning coalesce(basis_at, at) into basis;
+  where id = send and state = 'claimed' and claim = claimed returning coalesce(basis_at, first_claimed_at, at), claimed_at into basis, taken_at;
   if not found then
     -- This claim's own receipt told twice, because the first answer was lost: it is recorded.
     if outcome = 'sent' and exists (select 1 from notice_sends n where n.id = send and n.state = 'sent' and n.claim = claimed
@@ -345,6 +429,10 @@ begin
         on conflict (provider_id) do nothing;
     end if;
     return false;
+  end if;
+  -- Refused, and no earlier try of the same request can have gone: its place is free again.
+  if outcome = 'failed' then
+    delete from notice_places p where p.request = kwn_request(send, basis) and p.day = (taken_at at time zone 'UTC')::date and not p.reused;
   end if;
   -- Accepted by the provider only: delivery (and with it cancel_info_at) comes from kwn_delivery_event.
   if outcome = 'sent' then
@@ -359,12 +447,40 @@ begin
   return true;
 end $$;
 
+-- The provider's own event names the request it belongs to, so an accepted email is recorded even when the run that sent it
+-- could not write to the ledger, or never heard back. Harmless when it is already recorded.
+create function kwn_accepted(send uuid, basis_ms bigint, provider text, at timestamptz) returns boolean
+language plpgsql set search_path = public, pg_temp as $$
+declare holder uuid;
+begin
+  perform pg_advisory_xact_lock(hashtextextended('kwn:' || provider, 0));
+  if exists (select 1 from notice_deliveries d where d.provider_id = provider) then return true; end if;
+  update notice_sends n set state = 'claimed' where n.id = send and n.state <> 'sent'
+    and kwn_request(n.id, coalesce(n.basis_at, n.first_claimed_at)) = send::text || ':' || basis_ms::text returning n.claim into holder;
+  -- A newer request has replaced this one: kept as a late receipt, as from a slow run.
+  return kwn_finish(send, 'sent', provider, at, coalesce(holder, gen_random_uuid()));
+end $$;
+
+-- As in kwn_late_receipts.sql, and it clears old places too.
+create or replace function kwn_late_receipts(at timestamptz) returns table (kind text, key text, provider_id text, accepted_at timestamptz)
+language plpgsql set search_path = public, pg_temp as $$
+#variable_conflict use_column
+begin
+  delete from notice_places p where p.day < (at at time zone 'UTC')::date - 1;
+  delete from notice_late_receipts r where r.accepted_at <= at - interval '30 days';
+  return query select n.kind, n.key, r.provider_id, r.accepted_at from notice_late_receipts r join notice_sends n on n.id = r.send_id
+    where n.delivered_at is null order by r.accepted_at limit 200;
+end $$;
+
 -- 4. The refund record now gives the day the membership ended (s261(3)(a)) and knows an upgrade from its own invoice, not its
--- price. As in kwn_cancellation.sql, with the facts for that added.
+-- price. As in kwn_cancellation.sql, with the facts for that added, and when and how the member told us, which sets the
+-- record's own deadline. One the provider accepted but never delivered is due again after 24 hours, like other required
+-- notices. A cancelled gift's record is listed only for the kind of payment this site takes. Without a mode, only real ones.
 drop function kwn_due_acks(timestamptz,text);
-create function kwn_due_acks(at timestamptz, only_key text)
+create function kwn_due_acks(at timestamptz, only_key text, mode text default 'live')
 returns table (key text, user_id uuid, email text, action text, ends_at timestamptz, past_due boolean, amount_pence integer,
-  ended_on timestamptz, upgrade boolean, family_end timestamptz, family_kept boolean, later_payments boolean)
+  ended_on timestamptz, upgrade boolean, family_end timestamptz, family_kept boolean, later_payments boolean,
+  notified_at timestamptz, channel text)
 language sql stable set search_path = public, pg_temp as $$
   select a.key, a.user_id, u.email, a.action, a.ends_at, a.past_due, a.amount_pence,
     -- A refund ends the contract on the day it was asked for, unless it had already ended.
@@ -375,14 +491,16 @@ language sql stable set search_path = public, pg_temp as $$
     -- Null until the refund of a Plus upgrade is confirmed. Only then is it settled whether Family carries on.
     case when p.invoice_id = s.upgrade_invoice and p.refunded then coalesce(s.plan = s.family_plan and s.ended_at > p.refunded_at, false) end,
     coalesce(p.invoice_id is distinct from s.upgrade_invoice and exists (select 1 from billing_payments q
-      where q.subscription_id = s.id and q.invoice_id <> p.invoice_id and q.paid_at >= p.paid_at), false)
+      where q.subscription_id = s.id and q.invoice_id <> p.invoice_id and q.paid_at >= p.paid_at), false),
+    coalesce(a.notified_at, a.recorded_at), coalesce(a.channel, 'account')
   from notice_acknowledgements a join users u on u.id = a.user_id
   left join billing_subscriptions s on s.id = a.subscription_id and a.action = 'refund'
   left join billing_payments p on p.invoice_id = a.invoice_id
   left join billing_payments family on family.invoice_id = s.family_invoice
-  left join notice_sends n on n.kind = 'acknowledgement' and n.key = a.key
   where (only_key is null or a.key = only_key) and u.email is not null
-    and n.delivered_at is null and n.state is distinct from 'sent'
+    and not kwn_notice_done('acknowledgement', a.key, at)
+    and (a.key not like 'gift:%' or exists (select 1 from billing_intents i
+      where a.key = 'gift:' || i.id::text and starts_with(i.session_id, 'cs_' || mode || '_')))
     -- Give the initial provider attempt a chance to confirm the live renewal date.
     and (only_key is not null or a.action <> 'cancel' or a.channel is distinct from 'account'
       or a.completed_at is not null or a.recorded_at <= at - interval '1 minute')
@@ -429,12 +547,18 @@ begin
 end $$;
 
 revoke all on function kwn_note_renewal(), kwn_last_reminder_renewal(timestamptz,timestamptz), kwn_period_edges(uuid),
-  kwn_claim(uuid,text,text,timestamptz,integer,integer,integer,text), kwn_reword(uuid,uuid,timestamptz,text), kwn_retry_keys(timestamptz,integer), kwn_finish(uuid,text,text,timestamptz,uuid),
-  kwn_due_acks(timestamptz,text), kwn_due_payment_failed(timestamptz), kwn_confirmation_downloaded(uuid,text,timestamptz)
+  kwn_required(text), kwn_still_wanted(uuid,text,text,timestamptz), kwn_can_claim(notice_sends,timestamptz,integer,integer),
+  kwn_not_ready(text[],text[],timestamptz,integer,integer), kwn_request(uuid,timestamptz), kwn_support_place(text,timestamptz,integer),
+  kwn_accepted(uuid,bigint,text,timestamptz), kwn_late_receipts(timestamptz),
+  kwn_claim(uuid,text,text,timestamptz,integer,integer,integer,text), kwn_reword(uuid,uuid,timestamptz,integer,text), kwn_retry_keys(timestamptz,integer,integer), kwn_finish(uuid,text,text,timestamptz,uuid),
+  kwn_due_acks(timestamptz,text,text), kwn_due_payment_failed(timestamptz), kwn_confirmation_downloaded(uuid,text,timestamptz)
   from public, anon, authenticated;
 grant execute on function kwn_last_reminder_renewal(timestamptz,timestamptz), kwn_period_edges(uuid),
-  kwn_claim(uuid,text,text,timestamptz,integer,integer,integer,text), kwn_reword(uuid,uuid,timestamptz,text), kwn_retry_keys(timestamptz,integer), kwn_finish(uuid,text,text,timestamptz,uuid),
-  kwn_due_acks(timestamptz,text), kwn_due_payment_failed(timestamptz), kwn_confirmation_downloaded(uuid,text,timestamptz)
+  kwn_required(text), kwn_still_wanted(uuid,text,text,timestamptz), kwn_can_claim(notice_sends,timestamptz,integer,integer),
+  kwn_not_ready(text[],text[],timestamptz,integer,integer), kwn_request(uuid,timestamptz), kwn_support_place(text,timestamptz,integer),
+  kwn_accepted(uuid,bigint,text,timestamptz), kwn_late_receipts(timestamptz),
+  kwn_claim(uuid,text,text,timestamptz,integer,integer,integer,text), kwn_reword(uuid,uuid,timestamptz,integer,text), kwn_retry_keys(timestamptz,integer,integer), kwn_finish(uuid,text,text,timestamptz,uuid),
+  kwn_due_acks(timestamptz,text,text), kwn_due_payment_failed(timestamptz), kwn_confirmation_downloaded(uuid,text,timestamptz)
   to service_role;
 
 commit;

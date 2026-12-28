@@ -5,7 +5,7 @@
  */
 import { createHash } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { RunReport } from "./job";
+import { supportPlace, type RunReport } from "./job";
 import type { EmailSender } from "./provider";
 
 const SUPPORT = "hello@keepwise.uk";
@@ -25,8 +25,8 @@ const listed = (lines: string[]) => lines.length > LISTED ? [...lines.slice(0, L
 export async function alertOwner(db: SupabaseClient, sender: EmailSender | null, report: RunReport, now: Date, deletionStopped = false): Promise<number> {
   const at = now.toISOString();
   const { data, error } = await db.rpc("kwn_note_missed", { at, within_days: MISSED_WITHIN_DAYS });
-  if (error) throw new Error("notices_kwn_note_missed");
-  const missed = (data ?? []) as Missed[];
+  if (error || !Array.isArray(data)) throw new Error("notices_kwn_note_missed");
+  const missed = data as Missed[];
   const unresolved = (report.renewalSupport ?? []).map((r) => `${r.kind}: ${r.unresolved} not confirmed delivered`);
   // One left over from this run's batch goes in the next, a few minutes later.
   const late = report.exceptions.filter((e) => e.reason !== "batched").map((e) => `${e.kind} ${e.key}: ${e.reason}, last safe day ${e.lastSafeDay}`);
@@ -40,9 +40,11 @@ export async function alertOwner(db: SupabaseClient, sender: EmailSender | null,
   if (!lines.length || !sender) return 0;
   const text = ["See docs/notices/NOTICES.md, When a reminder fails.", "", ...lines].join("\n");
   const digest = createHash("sha256").update(text).digest("hex");
-  await sender.send({ to: SUPPORT, subject: "KeepWise jobs need attention", text, html: `<pre>${text}</pre>`,
-    // The same facts on the same day are one email, however often the job runs.
-    idempotencyKey: `renewal-support:${at.slice(0, 10)}:${digest}` });
+  // The same facts on the same day are one email, however often the job runs.
+  const idempotencyKey = `renewal-support:${at.slice(0, 10)}:${digest}`;
+  // Nothing is marked as told, and the run answers with an error, so it is tried again.
+  if (!await supportPlace(db, sender, idempotencyKey, now)) throw new Error("notices_support_limit");
+  await sender.send({ to: SUPPORT, subject: "KeepWise jobs need attention", text, html: `<pre>${text}</pre>`, idempotencyKey });
   if (missed.length) {
     // Only the ones named in the email. The rest go in the next one.
     const marked = await db.rpc("kwn_missed_alerted", { at, keys: missed.slice(0, LISTED).map((m) => `${m.kind} ${m.key}`) });

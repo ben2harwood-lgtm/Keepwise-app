@@ -32,15 +32,16 @@ function ledger(holdDelivery?: string) {
   }
   const db = {
     from(table: string) {
-      expect(table).toBe("notice_deliveries");
-      return { select: () => ({ gte: (column: string, since: string) => {
-        expect(column).toBe("accepted_at");
-        expect(since).toBe(day(offset).toISOString().slice(0, 10) + "T00:00:00.000Z");
+      expect(table).toBe("notice_places");
+      return { select: () => ({ eq: (column: string, since: string) => {
+        expect(column).toBe("day");
+        expect(since).toBe(day(offset).toISOString().slice(0, 10));
         return { count: [...accepted.values()].filter(d => d === offset).length, error: null };
       } }) };
     },
     async rpc(name: string, args: Record<string, string>) {
       switch (name) {
+        case "kwn_not_ready": return { data: [] };
         case "kwn_renewal_support": return { data: [] };
         case "kwn_late_receipts": return { data: [] };
         case "kwn_due_acks": return { data: [] };
@@ -149,14 +150,14 @@ describe("renewal capacity", () => {
   });
 
   it("delivers 300 eligible monthly reminders by D-1 despite competing confirmations and a 429", async () => {
-    const { due, run, attempts, delivered } = ledger();
+    const { due, run, accepted, delivered } = ledger();
     due.renewals = keys.map(key => ({ ...member(key), kind: "renewal_monthly", plan: "family-month" }));
     for (let d = -7; d < 0; d++) {
       due.bought = purchases(d);
       expect((await run(d, { only: "confirmations" })).sent.purchase_confirmation).toBe(2);
       const report = await run(d);
       expect(report.sent.purchase_confirmation).toBe(1);
-      expect(attempts.length + 2).toBeLessThanOrEqual(90);
+      expect([...accepted.values()].filter(a => a === d).length).toBeLessThanOrEqual(90);
       if (d === -7) {
         expect(report.failed.renewal_monthly).toBe(1);
         expect(report.backlog.renewal_monthly).toBe(292);
@@ -166,7 +167,7 @@ describe("renewal capacity", () => {
     for (const key of keys) expect(delivered.get("renewal_monthly/" + key)).toBeLessThanOrEqual(-1);
   });
 
-  it("rehearses a deputy taking over the 214 exceptions with hypothetical same-day capacity", async () => {
+  it("rehearses a deputy taking over the 213 exceptions with hypothetical same-day capacity", async () => {
     const held = "cooling_off/sub0";
     const { due, run, attempts, accepted, delivered, deliver } = ledger(held);
     due.cooling = keys.map(cooling);
@@ -174,10 +175,11 @@ describe("renewal capacity", () => {
     await run(0, { only: "confirmations" });
     const first = await run(0);
     const handover = first.exceptions.map(e => e.kind + "/" + e.key);
-    expect(handover).toHaveLength(214);
+    expect(handover).toHaveLength(213);
     expect(first.failed.cooling_off).toBe(1);
-    expect(first.skipped.capped).toBe(213);
-    expect(accepted.size).toBe(89);
+    expect(first.skipped.capped).toBe(212);
+    // The refused one used no place, so another went instead.
+    expect(accepted.size).toBe(90);
 
     // After the refusal's backoff, rerunning alone still leaves 213. Only the fixture has extra slots.
     const check = await run(0, { dryRun: true }, 15);
@@ -222,7 +224,7 @@ describe("renewal capacity", () => {
         expect(accepted.size).toBe(600 + 30 * 3 + 2);
       }
       const report = await run(d);
-      expect(attempts.length + 2).toBeLessThanOrEqual(90);
+      expect([...accepted.values()].filter(a => a === d).length).toBeLessThanOrEqual(90);
       for (let i = 1; i < attempts.length; i++) expect(attempts[i].at - attempts[i - 1].at).toBeGreaterThanOrEqual(100);
       expect(report.sent.purchase_confirmation).toBe(1);
       for (const row of due.bought) expect(delivered.get("purchase_confirmation/" + row.key)).toBe(d);
@@ -243,9 +245,9 @@ describe("renewal capacity", () => {
         }
       }
       if (d === 0) {
-        expect(report.sent.cooling_off).toBe(86);
-        expect(report.backlog.cooling_off).toBe(214);
-        expect(missed.size).toBe(214);
+        expect(report.sent.cooling_off).toBe(87);
+        expect(report.backlog.cooling_off).toBe(213);
+        expect(missed.size).toBe(213);
         expect(report.exceptions).toEqual(keys.filter(key => !accepted.has("cooling_off/" + key)).map(key =>
           ({ kind: "cooling_off", key, lastSafeDay: "2028-07-01", reason: key === "sub0" ? "failed" : "capped" })));
         expect(JSON.stringify(report)).not.toContain("@example.test");

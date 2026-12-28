@@ -14,9 +14,9 @@ const reminder = (i: number, over = {}) => ({ user_id: USER, email: `p${i}@examp
 type Answer = { data: unknown; error: { message: string } | null };
 function world(lists: Record<string, unknown[]>, answer: (name: string, args: Record<string, unknown>) => Answer | void = () => {}) {
   const calls: { name: string; args: Record<string, unknown> }[] = []; const sent: EmailMessage[] = []; let ids = 0;
-  const db = { from: () => ({ select: () => ({ gte: () => ({ count: 0, error: null }) }) }), rpc: async (name: string, args: Record<string, unknown>) => {
+  const db = { from: () => ({ select: () => ({ eq: () => ({ count: 0, error: null }) }) }), rpc: async (name: string, args: Record<string, unknown>) => {
     calls.push({ name, args });
-    return answer(name, args) ?? (name === "kwn_claim" ? { data: [{ id: `c${++ids}`, claim: "try-3", basis_at: NOW.toISOString(), capped: false }], error: null }
+    return answer(name, args) ?? (name === "kwn_claim" ? { data: [{ id: `c${++ids}`, claim: "try-3", basis_at: args.at, words: args.new_words, capped: false }], error: null }
       : name === "kwn_finish" ? { data: true, error: null } : { data: lists[name === "kwn_due_optin" ? String(args.what) : name] ?? [], error: null });
   } };
   const sender: EmailSender = { name: "outbox", async send(m) { sent.push(m); return { id: `em_${sent.length}` }; } };
@@ -105,7 +105,7 @@ describe("a retry whose facts have changed", () => {
     vi.setSystemTime(NOW);
     const words = one.calls.find((c) => c.name === "kwn_claim")!.args.new_words;
     const w = world({ [lists]: [row] }, (name) => name === "kwn_claim" ? { data: [{ id: "c1", claim: "try-2", basis_at: earlier, capped: false, words }], error: null }
-      : name === "kwn_reword" ? { data: true, error: null } : undefined);
+      : name === "kwn_reword" ? { data: "moved", error: null } : undefined);
     return { one, w, report: await runNotices(w.db, w.sender, options) };
   }
   it("repeats the same email under the same key while nothing changed", async () => {
@@ -121,7 +121,7 @@ describe("a retry whose facts have changed", () => {
     expect(w.sent[0].text).toContain("£99 was paid on 20 December 2027");
     expect(w.sent[0].text).not.toContain("extended");
     const args = w.calls.find((c) => c.name === "kwn_reword")!.args;
-    expect(args).toEqual({ send: "c1", claimed: "try-2", at: NOW.toISOString(), new_words: expect.stringMatching(/^[0-9a-f]{64}$/) });
+    expect(args).toEqual({ send: "c1", claimed: "try-2", at: NOW.toISOString(), day_cap: null, new_words: expect.stringMatching(/^[0-9a-f]{64}$/) });
   });
   it("does the same for an upgrade refund once Family's outcome is settled", async () => {
     const ack = { user_id: USER, email: "a@example.test", key: "ack", action: "refund", ends_at: earlier, past_due: false, amount_pence: 11000, ended_on: earlier,

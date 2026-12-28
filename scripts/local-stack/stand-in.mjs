@@ -38,7 +38,7 @@ const FUNCTIONS = [
   "kwn_record_ack", "kwn_due_acks",
   "kwn_request_cancellation", "kwn_complete_cancellation", "kwn_resume", "kwn_cancellation_work",
   "kwn_claim_renewal", "kwn_release_renewal",
-  "kwn_member_open", "kwn_set_choices", "kwn_unsubscribe", "kwn_due_gift_confirmations", "kwn_due_renewals", "kwn_renewal_support", "kwn_note_missed", "kwn_missed_alerted", "kwn_due_cooling_off", "kwn_due_optin", "kwn_claim", "kwn_finish", "kwn_late_receipts", "kwn_reword", "kwn_retry_keys", "kwn_due_confirmations", "kwn_waiting_confirmation", "kwn_confirmation_saved", "kwn_confirmation_downloaded", "kwn_due_payment_failed", "kwn_purchase_copy", "kwn_delivery_event",
+  "kwn_member_open", "kwn_set_choices", "kwn_unsubscribe", "kwn_due_gift_confirmations", "kwn_due_renewals", "kwn_renewal_support", "kwn_note_missed", "kwn_missed_alerted", "kwn_due_cooling_off", "kwn_due_optin", "kwn_claim", "kwn_finish", "kwn_late_receipts", "kwn_reword", "kwn_retry_keys", "kwn_not_ready", "kwn_accepted", "kwn_support_place", "kwn_due_confirmations", "kwn_waiting_confirmation", "kwn_confirmation_saved", "kwn_confirmation_downloaded", "kwn_due_payment_failed", "kwn_purchase_copy", "kwn_delivery_event",
   // Team 4 sync (supabase/migrations/kwsync_household.sql).
   "kwsync_create", "kwsync_state", "kwsync_recovery", "kwsync_recover", "kwsync_put", "kwsync_invite", "kwsync_cancel_invites",
   "kwsync_join", "kwsync_approve", "kwsync_decline", "kwsync_rotate", "kwsync_leave"];
@@ -343,9 +343,9 @@ export function createStandIn({ sql, asRole, appUrl, outboxDir, now, otpTtlSecon
       : fn.types[i].endsWith("[]") && Array.isArray(args[arg]) ? args[arg].map(String) : String(args[arg]));
     const call = `public."${name}"(${fn.names.map((arg, i) => `"${arg}" := $${i + 1}::${fn.types[i]}`).join(", ")})`;
     if (fn.returns === "void") { await asRole(role, `select ${call}`, values); return { status: 204 }; }
-    // Like PostgREST: return JSON, boolean and whole-number scalars directly. row_to_json requires a record.
-    if (!fn.many && ["jsonb", "json", "boolean", "integer", "bigint"].includes(fn.returns)) {
-      const scalar = await asRole(role, `select (${call})::text as body`, values);
+    // Like PostgREST: return JSON, text, boolean and whole-number scalars directly. row_to_json requires a record.
+    if (!fn.many && ["jsonb", "json", "text", "boolean", "integer", "bigint"].includes(fn.returns)) {
+      const scalar = await asRole(role, `select to_json(${call})::text as body`, values);
       return { status: 200, body: JSON.parse(scalar.rows[0].body) };
     }
     // A single OUT column (kwn_record_ack returns TABLE(key text)) makes a bare

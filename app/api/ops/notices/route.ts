@@ -9,6 +9,7 @@ import { alertOwner } from "../../../../lib/notices/owner-alert";
 import { recoverCancellations } from "../../../../lib/notices/cancellation-recovery";
 import { runNotices, UNREADABLE } from "../../../../lib/notices/job";
 import { senderFromEnv } from "../../../../lib/notices/provider";
+import { RequestBudget } from "../../../../lib/notices/request-budget";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -39,8 +40,10 @@ export async function POST(request: Request) {
     return Response.json({ error: "batch" }, { status: 400, headers: AUTH_HEADERS });
   }
   if (alert !== undefined && typeof alert !== "boolean") return Response.json({ error: "alert" }, { status: 400, headers: AUTH_HEADERS });
-  const db = getDb(); const origin = appOrigin();
-  if (!db || !origin) return Response.json({ error: "unavailable" }, { status: 503, headers: AUTH_HEADERS });
+  const client = getDb(); const origin = appOrigin();
+  if (!client || !origin) return Response.json({ error: "unavailable" }, { status: 503, headers: AUTH_HEADERS });
+  // Counts this request's calls, so it stops starting emails before the host stops it (request-budget.ts).
+  const budget = new RequestBudget(); const db = budget.db(client);
   // Expire even on days without visits. Maintenance must never prevent a notice.
   if (mode === "send" && !only && funnelEnabled()) {
     try {
@@ -52,10 +55,10 @@ export async function POST(request: Request) {
   if (mode === "send" && !sender && only !== "cancellations") return Response.json({ error: "sender_off" }, { status: 503, headers: AUTH_HEADERS });
   try {
     if (only === "cancellations") {
-      const result = await recoverCancellations(db, sender, origin, new Date(), mode === "dry-run");
+      const result = await recoverCancellations(client, sender, origin, new Date(), mode === "dry-run");
       return Response.json(result, { headers: AUTH_HEADERS });
     }
-    const report = await runNotices(db, sender, { origin, now: new Date(), dryRun: mode === "dry-run",
+    const report = await runNotices(db, sender, { origin, now: new Date(), dryRun: mode === "dry-run", budget, keep: alert === true ? 5 : 0,
       ...(batch === undefined ? {} : { batch: batch as number }),
       ...(only === "confirmations" || only === "renewals" ? { only } : {}) });
     if (!report.dryRun && report.renewalSupport?.length) console.error("renewal_delivery_needs_support", report.renewalSupport);
@@ -68,7 +71,8 @@ export async function POST(request: Request) {
     }
     return Response.json(alert === true ? { ...report, alerted } : report,
       // What could be read and recorded was sent. The error makes the timer try again and tell support.
-      { status: alerted === "failed" ? 502 : report.receiptsNotCleared || report.exceptions.some((e) => e.key === UNREADABLE || e.reason === "ledger" || e.reason === "badRecord") ? 503 : 200, headers: AUTH_HEADERS });
+      // The same when the provider refuses everything: no support email can go either, so the timer's own failed run is the record.
+      { status: alerted === "failed" ? 502 : report.receiptsNotCleared || (report.providerRefused && !report.dryRun) || report.exceptions.some((e) => e.key === UNREADABLE || e.reason === "ledger" || e.reason === "badRecord") ? 503 : 200, headers: AUTH_HEADERS });
   } catch {
     return Response.json({ error: "unavailable" }, { status: 503, headers: AUTH_HEADERS });
   }

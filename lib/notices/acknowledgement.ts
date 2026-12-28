@@ -30,29 +30,29 @@ export async function withRenewalClaim<T>(db: SupabaseClient, sub: string, chang
 
 /** The same provider operations for the initial attempt and scheduled recovery. */
 export async function processCancellation(db: SupabaseClient, sub: MemberSubscription, request: Cancellation,
-  attempt: "initial" | "recovery" = "initial") {
+  attempt: "initial" | "recovery" = "initial", fetcher: typeof fetch = fetch) {
   const config = stripeConfig();
   if (!config) throw new Error("billing_unavailable");
-  const apply = () => applyCancellation(db, sub, request, attempt, config);
+  const apply = () => applyCancellation(db, sub, request, attempt, config, fetcher);
   return request.action === "cancel" ? withRenewalClaim(db, sub.id, { request_key: request.key }, apply) : apply();
 }
 
 async function applyCancellation(db: SupabaseClient, sub: MemberSubscription, request: Cancellation,
-  attempt: "initial" | "recovery", config: StripeConfig) {
+  attempt: "initial" | "recovery", config: StripeConfig, fetcher: typeof fetch) {
   const original = new Date(request.notified_at);
   let renewal;
   if (request.action === "cancel") {
-    renewal = await setRenewal(config, sub, true, fetch, attempt);
+    renewal = await setRenewal(config, sub, true, fetcher, attempt);
     // A webhook can advance the local period after notification, even before the first billing read.
-    if (!await refundPaymentsSince(sub.providerSubscription, original, config, db, fetch, "new-renewals")) return false;
+    if (!await refundPaymentsSince(sub.providerSubscription, original, config, db, fetcher, "new-renewals")) return false;
   } else if (request.action === "end-now") {
-    await endNow(db, config, sub, original, fetch, attempt);
+    await endNow(db, config, sub, original, fetcher, attempt);
   } else {
     const payment = sub.payments.find(p => p.invoice === request.invoice_id);
     if (!payment) throw new Error("payment_unknown");
     // A pending refund stays on the work list until success or a verified refund webhook.
-    if (!payment.refunded && !await refundAndEnd(db, config, sub, payment, original)) return false;
-    if (!await refundPaymentsSince(sub.providerSubscription, original, config, db, fetch)) return false;
+    if (!payment.refunded && !await refundAndEnd(db, config, sub, payment, original, fetcher)) return false;
+    if (!await refundPaymentsSince(sub.providerSubscription, original, config, db, fetcher)) return false;
   }
   const { error, data } = await db.rpc("kwn_complete_cancellation", {
     request_key: request.key, live_end: renewal?.endsAt ?? null, unpaid: renewal?.pastDue ?? false,

@@ -64,52 +64,30 @@ language sql stable set search_path = public, pg_temp as $$
   order by c.user_id;
 $$;
 
--- kwn_claim as in kwn_sending_fixes.sql, with the yearly re-check counted as an opt-in email (5 tries and the window
--- rule), not as a notice the law requires. The only changes are the 'recheck' lines.
-create or replace function kwn_claim(adult uuid, what text, send_key text, at timestamptz, lease_minutes integer, window_hours integer)
-returns table (id uuid, attempt integer, basis_at timestamptz)
+-- As in kwn_sending_fixes.sql, with the yearly re-check. The only change is its branch. It is an optional email there already.
+create or replace function kwn_still_wanted(adult uuid, what text, send_key text, at timestamptz) returns boolean
 language plpgsql set search_path = public, pg_temp as $$
-declare claimed uuid; tries integer; basis timestamptz;
-  statutory boolean := what not in ('checkin', 'radar', 'recheck');
-  dated boolean := what in ('purchase_confirmation', 'cooling_off');
 begin
-  -- The adult first, as every deletion does, so the two can't deadlock.
-  perform 1 from users u where u.id = adult for key share;
-  -- Someone may have unsubscribed, or their membership ended, since the list was read. The lock makes an unsubscribe
-  -- under way finish first. Required notices never depend on a choice.
-  if not statutory then
+  if what in ('checkin', 'radar', 'recheck') then
     perform 1 from notice_choices c join users u on u.id = c.user_id
       where c.user_id = adult and u.email is not null and kwn_member_open(adult, at)
         and case what when 'checkin' then c.checkin_since when 'radar' then c.radar_since else c.recheck_since end <= at
         -- Off and on again starts a new yearly series, so an email due in the old one is dropped.
         and (what <> 'recheck' or send_key like adult::text || ':' || to_char(c.recheck_since at time zone 'Europe/London', 'YYYYMMDD') || ':%')
       for share of c;
-    if not found then return; end if;
+    return found;
+  elsif what = 'payment_failed' then
+    return exists (select 1 from kwn_due_payment_failed(at) d where d.user_id = adult and d.key = send_key);
+  elsif what = 'gift_confirmation' then
+    return exists (select 1 from billing_intents i cross join lateral kwn_due_gift_confirmations(at, split_part(i.session_id, '_', 2)) d
+      where i.id::text = send_key and i.user_id = adult and d.key = send_key);
   end if;
-  insert into notice_sends (user_id, kind, key, state, claimed_at, first_claimed_at, basis_at)
-    values (adult, what, send_key, 'claimed', at, at, at)
-  on conflict (kind, key) do nothing returning notice_sends.id, notice_sends.attempts, notice_sends.basis_at into claimed, tries, basis;
-  if claimed is null then
-    update notice_sends n set state = 'claimed', attempts = least(n.attempts + 1, 1000), claim = gen_random_uuid(), claimed_at = at, sent_at = null,
-      ambiguous = n.ambiguous or n.state <> 'failed',
-      basis_at = case when (n.state = 'failed' and not n.ambiguous)
-          or (dated and kwn_days_before(at, coalesce(n.basis_at, n.first_claimed_at)) <> 0)
-          or at >= coalesce(n.basis_at, n.first_claimed_at) + make_interval(hours => window_hours)
-        then at else coalesce(n.basis_at, n.first_claimed_at) end
-    where n.kind = what and n.key = send_key and n.user_id = adult and (statutory or n.attempts < 5) and n.delivered_at is null
-      and ((n.state in ('failed','unknown')
-            and n.claimed_at <= at - least(make_interval(mins => 5 * power(2, least(n.attempts, 10) - 1)::integer), interval '6 hours'))
-        or (n.state = 'claimed' and n.claimed_at < at - make_interval(mins => lease_minutes))
-        or (statutory and n.state = 'sent' and n.delivered_at is null and n.sent_at <= at - interval '24 hours'))
-      and (statutory or (n.state = 'failed' and not n.ambiguous) or at < n.first_claimed_at + make_interval(hours => window_hours))
-    returning n.id, n.attempts, n.basis_at into claimed, tries, basis;
-  end if;
-  if claimed is not null then id := claimed; attempt := tries; basis_at := basis; return next; end if;
+  return kwn_required(what);
 end $$;
 
 revoke all on function kwn_set_recheck(uuid,boolean,timestamptz), kwn_due_recheck(timestamptz,integer),
-  kwn_unsubscribe(uuid,text,timestamptz), kwn_claim(uuid,text,text,timestamptz,integer,integer) from public, anon, authenticated;
+  kwn_unsubscribe(uuid,text,timestamptz), kwn_still_wanted(uuid,text,text,timestamptz) from public, anon, authenticated;
 grant execute on function kwn_set_recheck(uuid,boolean,timestamptz), kwn_due_recheck(timestamptz,integer),
-  kwn_unsubscribe(uuid,text,timestamptz), kwn_claim(uuid,text,text,timestamptz,integer,integer) to service_role;
+  kwn_unsubscribe(uuid,text,timestamptz), kwn_still_wanted(uuid,text,text,timestamptz) to service_role;
 
 commit;

@@ -527,7 +527,7 @@ function fakeDb(due: { missed?: unknown[]; support?: unknown[]; acks?: unknown[]
   onClaim?: () => void) {
   const calls: { name: string; args: Record<string, unknown> }[] = [];
   let ids = 0;
-  const db = { from: () => ({ select: () => ({ gte: () => ({ count: 0, error: null }) }) }),
+  const db = { from: () => ({ select: () => ({ eq: () => ({ count: 0, error: null }) }) }),
     rpc: async (name: string, args: Record<string, unknown>) => {
     calls.push({ name, args });
     if (name === "kwn_due_confirmations") return { data: due.bought ?? [], error: null };
@@ -539,8 +539,10 @@ function fakeDb(due: { missed?: unknown[]; support?: unknown[]; acks?: unknown[]
     if (name === "kwn_due_optin") return { data: (args.what === "checkin" ? due.checkin : due.radar) ?? [], error: null };
     if (name === "kwn_claim") {
       onClaim?.();
-      return { data: [{ id: `claim-${++ids}`, claim: "try-1", basis_at: "2027-12-20T07:00:00Z" }], error: null };
+      return { data: [{ id: `claim-${++ids}`, claim: "try-1", basis_at: "2027-12-20T07:00:00Z", words: args.new_words }], error: null };
     }
+    if (name === "kwn_not_ready") return { data: [], error: null };
+    if (name === "kwn_reword") return { data: "moved", error: null };
     if (name === "kwn_note_missed") return { data: due.missed ?? [], error: null };
     if (name === "kwn_missed_alerted") return { data: 1, error: null };
     if (name === "kwn_late_receipts") return { data: [], error: null };
@@ -744,7 +746,7 @@ describe("notices job", () => {
     const { db, calls } = fakeDb(due);
     const quick = await runNotices(db, sender, { ...options, only: { acknowledgement: ack.key } });
     expect(quick.sent.acknowledgement).toBe(1);
-    expect(calls.map(c => c.name)).toEqual(["kwn_due_acks", "kwn_claim", "kwn_finish"]);
+    expect(calls.map(c => c.name)).toEqual(["kwn_due_acks", "kwn_not_ready", "kwn_claim", "kwn_finish"]);
     expect(calls[0].args.only_key).toBe(ack.key);
   });
   it.each([
@@ -844,9 +846,10 @@ describe("notices job", () => {
       expect(alert).not.toHaveBeenCalled();
       const report = await (await run("send")).json();
       expect(report.renewalSupport).toEqual([]);
-      expect(report.exceptions).toEqual(renewals.slice(90).map(({ key }) =>
-        ({ key, kind: "renewal_late", reason: "capped", lastSafeDay: "2027-12-20" })));
-      expect(alert.mock.calls).toEqual([["notice_deadline_exceptions", 210]]);
+      // One request stops itself before Cloudflare's 50 outgoing calls: 7 to read the lists and 3 an email, with room to finish.
+      expect(report.exceptions).toEqual(renewals.slice(11).map(({ key }) =>
+        ({ key, kind: "renewal_late", reason: "batched", lastSafeDay: "2027-12-20" })));
+      expect(alert.mock.calls).toEqual([["notice_deadline_exceptions", 289]]);
     } finally { vi.restoreAllMocks(); vi.unstubAllEnvs(); }
   });
   it("a batch limits one run and leaves the rest due, without spending the day's budget on them", async () => {

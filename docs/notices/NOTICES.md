@@ -73,12 +73,18 @@ The route then answers 503, so the timer tells support.
 | Yearly final or eligible monthly reminder | 7 days before renewal | Day before renewal, even if the charge is late in the day |
 | Cooling-off notice | At renewal | Renewal day. The 400-day lookback lets the job recover late notices and does not extend this deadline |
 
-The job subtracts earlier Resend acceptances in `notice_deliveries` since midnight UTC from 90, including
-the payment webhook and confirmation retries. Each claim uses one slot during this run, even on failure.
-The [free plan](https://resend.com/pricing) allows 100 emails per UTC day. The margin is shared with other
-traffic such as sign-in codes. `kwn_claim` counts again as it takes each place, with sends under way and unknown
-outcomes, so runs that overlap can't go over 90. The send being retried is not counted, so an outage at Resend never
-blocks its own retries. Check-ins, radar and yearly re-check emails stop at half of the 90, so required emails keep the rest. Mail outside this ledger can still hit the provider limit. The job spaces Resend requests at
+The day's places are kept in `notice_places`, 90 for each UTC day. The [free plan](https://resend.com/pricing) allows
+100 emails per UTC day, and the rest is for other traffic such as sign-in codes. Resend counts received emails too, so
+leave receiving off. `kwn_claim` and `kwn_reword` take a place in the same step as the claim, so runs that overlap can't
+go over 90. A place belongs to one request to the provider: a retry under the same key uses the place it has, a new key
+takes a new one, and a refusal gives its place back. Check-ins, radar, declined-payment and yearly re-check emails
+stop at half of the 90, and wait when a required list can't be read. Support's own emails take at most 6 of their own
+places a day through `kwn_support_place`, beyond the 90. The timer worker's support email isn't counted here.
+
+One run makes at most 45 outgoing calls, database and provider together, because Cloudflare's free plan stops a request
+at 50 (`lib/notices/request-budget.ts`). What is left waits for the next run. `kwn_not_ready` says once per run which
+notices can't be taken yet, so they don't use the calls up. The five-minute cancellation run keeps some calls for billing,
+refunds and gifts and starts further along the list each time. The job spaces Resend requests at
 least 125 ms apart within a run, below the default [team limit of 10 per second](https://resend.com/docs/api-reference/rate-limit).
 A 429 stops further attempts in that run.
 
@@ -94,10 +100,12 @@ timeout can be retried while the notice remains due. A second copy does no harm;
 one does. The purchase confirmation and renewal notice give a deadline counted from the UK day they go. A retry that day
 keeps the words and key. On a later day it works them out afresh (new key), and none starts in the last 10 minutes of a UK
 day. If the facts changed before a retry (a payment arrived, a Plus refund settled), the notice goes again at once with
-what is true now and a new key. `notice_sends.words` holds only a SHA-256 fingerprint of each email, to tell. An optional
+what is true now and a new key. `notice_sends.words` holds only a SHA-256 fingerprint of each email with its sender and reply addresses, to tell. With no
+fingerprint the retry gets a new key. An optional
 email that would differ isn't sent again. `kwn_finish` takes the attempt number, so a slow run can't close a send that another run has since taken over. A renewal notice
 stays due from the renewal date until it is sent; a late one states the later cancellation deadline. A refused
-key also stops the run.
+key also stops the run. Each email carries its ledger id and attempt basis as tags, and Resend's own event brings them back, so an
+email that did go is recorded as accepted (`kwn_accepted`) even when our own record of it was lost.
 
 ## Cancellations
 
@@ -192,7 +200,7 @@ as a failed run. If email itself is down only the failed run shows, so look at t
   when its window opens. Never resend a reminder on the UK renewal day, even before the charge, or after
   cancellation. Unresolved failures remain visible to support even when no longer due.
 - Both run modes report a reminder returned after its window closes as `expired` and exclude it from the
-  send budget. If UK midnight passes during a claim, the claim still costs a slot. The job closes it
+  send budget. If UK midnight passes during a claim, the job closes it
   as `failed` without contacting the provider and reports `expired`. Record the missed window and
   escalate it to Team 2. Check the next eligible notice separately.
 
@@ -231,14 +239,14 @@ with Ben alone. Keep paid sales within what one person can support.
 intervention at the 90 cap. Arrange capacity before that date. In `tests/notices-capacity.test.ts` three
 purchases a day compete with 300 renewals. Both yearly reminder waves clear inside their windows despite
 a refusal and a 429. A separate cohort of 300 eligible monthly reminders also clears by the day before
-renewal. On renewal day the dry run predicts 213 outstanding. One further refusal leaves 86 cooling-off
-notices sent and 214 named exceptions. The test matches each exception to a simulated late delivery over
-the following three days. All 214 missed the renewal-day deadline. The default capacity fails this case.
+renewal. On renewal day the dry run predicts 213 outstanding. One refused email gives its place back, so 87 cooling-off
+notices are sent, with 213 named exceptions. The test matches each exception to a simulated late delivery over
+the following three days. All 213 missed the renewal-day deadline. The default capacity fails this case.
 
 **Offline handover drill.** Give the person taking over the restricted exception list and the time of
-the last attempt. After the retry delay, check usage again. In this fixture 89 acceptances leave one
+the last attempt. After the retry delay, check usage again. In this fixture 90 acceptances leave no
 slot, so a rerun still leaves 213 at risk. Escalate before the deadline. With a hypothetical budget of
-303 acceptances that day, a rerun can retry exactly the 214 outstanding keys. Even when the backlog is
+303 acceptances that day, a rerun can retry exactly the 213 outstanding keys. Even when the backlog is
 zero, one delivery event is still pending. Reconcile each key with its delivery time before closing it.
 The larger budget exists only in the test. Actual capacity and a staffed handover remain unproven.
 
