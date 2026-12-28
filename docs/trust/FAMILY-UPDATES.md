@@ -1,8 +1,8 @@
 # Family updates: from a checked change to a notice
 
 Members see a dated notice when a law, app or device changes in a way that affects someone on their household map.
-It shows on `/library/whats-changing`. The family dashboard names the newest one that matches and isn't answered,
-except on the day the household is set up. The dashboard may leave that line out for something more urgent, such as an
+It shows on `/library/whats-changing`. The family dashboard says how many match and aren't answered, without
+naming the app, device or child, because anyone may see an open screen. It stays quiet on the day the household is set up. The dashboard may leave that line out for something more urgent, such as an
 open problem. Nothing is marked as answered until the parent presses Done or Not for us.
 
 ## Who sees it, and what stays private
@@ -11,6 +11,11 @@ open problem. Nothing is marked as answered until the parent presses Done or Not
   household map already saved there. No request says who matched, and the links don't prefetch, because that would.
 - Changes that don't match are still listed underneath, so a half-finished map never hides one.
 - "Done" and "Not for us" keep the notice's id in the browser (the `family-updates` slice). It isn't shared or sent.
+  Answers to a hidden notice are kept, so it is still answered if it comes back.
+- Coming back to the tab checks again whose household this is. Nothing about the last household stays in the page, even
+  in its markup, until that settles. The reader's place comes back only when the same household is confirmed. For anyone
+  else the page starts again at its heading, and everything it remembered is forgotten (the key in FamilyChanges.tsx).
+- Anyone using the signed-in browser can still open the page and see what matched. The page says so.
 
 ## Adding one
 
@@ -25,11 +30,14 @@ open problem. Nothing is marked as answered until the parent presses Done or Not
 3. A second reader who didn't write it opens every source, then puts their name in `reviewedBy`.
 4. Register the words: one claim, owner `KW-CHANGES/<id>`, `wording` is the title and `lines` are `changeLines(entry)`.
    `tests/changes` fails until they match word for word.
-5. Ben approves it. Set the claim to approved with the date, then run `node scripts/approved-wording.mjs <claim id>` and
+5. Ben approves it himself. A pass from the outside check alone doesn't open it (`lib/changes/published.ts`). Set the claim to approved with the date, then run `node scripts/approved-wording.mjs <claim id>` and
    commit both files.
 
 It then shows on the next deploy. If a word, its date, who it is shown to or a source changes later,
 it closes until he approves it again. Updating only `checkedOn` and `reviewBy` keeps it open.
+
+If the advice itself changes once members have seen it, withdraw the entry and add a new one with a new id. Someone who
+pressed Done on the old advice would otherwise never be told. Fixing a typo or a link can keep the id.
 
 ## Held entries
 
@@ -48,7 +56,8 @@ for it. If the public already has an earlier version, release this with that cla
 
 - `node scripts/changes/notices.mjs` lists what is live, waiting, due a check or hidden. Run it with the weekly source check.
 - After `reviewBy` a notice hides itself. Check the sources, update `checkedOn` and `reviewBy`, and it comes back.
-- If a source has an open recheck, the notice leaves the dashboard and the page says we're looking at it again.
+- If a source has an open recheck, the notice leaves the dashboard. The page keeps its title and official pages,
+  says we're checking it, and holds back the advice, the link and the answer buttons.
 - That only happens once the watcher's results are merged, and some official sites refuse the watcher. The report names
   the pages it hasn't read. Check those by hand, because "no open recheck" says nothing about them.
 - To take one down, set `withdrawnOn`. If it was wrong, also add an entry to the [correction log](CORRECTIONS.md).

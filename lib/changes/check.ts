@@ -28,7 +28,7 @@ export function entryProblems(raw: unknown): string[] {
   if (sources.some((s) => !s?.title?.trim() || !httpsUrl(s.url) || !validDay(s.checkedOn))) problems.push("each source needs a title, an https address and the day it was checked");
 
   // An outside link has to be one of the official pages that were read.
-  if (e.link && (!e.link.label?.trim() || !(/^\/[a-z0-9/-]+(#[a-z0-9-]+)?$/.test(e.link.href ?? "") || sources.some((s) => s?.url === e.link!.href)))) {
+  if (e.link && (!e.link.label?.trim() || !(/^(\/[a-z0-9-]+)+(#[a-z0-9-]+)?$/.test(e.link.href ?? "") || sources.some((s) => s?.url === e.link!.href)))) {
     problems.push("link needs a label, and a KeepWise path or one of its own sources");
   }
 
