@@ -29945,7 +29945,7 @@
       "evidence": "app/library/tools/family-worries/journeys.ts (VIOLENCE_999): worry 20, \"I passed on a bullying post\", before \"Harassment, threats or hate: UK police 101.\" Practice check A18 F8 (25 Dec): threats went to 101 here and to 999 on the bullying card and path. The same sentence is in the approved offline emergency page row CLM-324-001. Shown only when the worries-999 group is open; closed, the page reads as before. tests/family-worries-practice-25-dec.test.ts.",
       "scope": "Members' What is worrying your family? page, UK. Emergency wording: Ben signs it after Astra.",
       "owner": "KW-352/worries-999",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -29961,7 +29961,7 @@
       "evidence": "app/library/tools/family-worries/journeys.ts (FREEZE_CARDS): worry 17, \"Lost phone or tablet\", after marking the phone as lost, in the same words as the pending /first-hour line. Practice check A18 F9 (25 Dec): the Met says to contact any banks so they can cancel or freeze accounts linked to the phone: https://www.met.police.uk/cp/crime-prevention/personal-safety-how-to-stay-safe/mobile-phone-advice/ . Shown only when the worries-bank group is open; closed, the page reads as before. tests/family-worries-practice-25-dec.test.ts.",
       "scope": "Members' What is worrying your family? page, UK. Money safety after a lost or stolen phone.",
       "owner": "KW-352/worries-bank",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -29977,7 +29977,7 @@
       "evidence": "app/library/tools/family-worries/journeys.ts (UNDER_13): worry 20, \"I passed on a bullying post\", in place of \"If under 13, use platform reporting and Childline (under-19s)\", which implied a parent can't use Report Harmful Content for a child under 13. Report Harmful Content's own page: it can't take information from children under 13, who should \"ask your parent or guardian to complete the following form on your behalf\"; UK residents only: https://reportharmfulcontent.com/advice/what-to-remember-when-reporting-to-us/ (read 25 Dec). Practice check A19 F2. Shown only when the worries-rhc group is open; closed, the page reads as before. tests/family-worries-practice-25-dec.test.ts.",
       "scope": "Members' What is worrying your family? page, UK. Child-safety wording: Ben signs it after Astra.",
       "owner": "KW-352/worries-rhc",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the editor withdraws sign-off."
     },
     {
@@ -52305,7 +52305,7 @@
     },
     {
       "id": "CLM-415-002",
-      "wording": "Does the data protection law stop me taking photographs of my children at school?",
+      "wording": "Taking photos in schools",
       "sources": [
         "lib/member/sources.ts"
       ],
@@ -52313,7 +52313,7 @@
         "/library/courses/privacy-photos-and-digital-footprints"
       ],
       "kind": "boundary",
-      "evidence": "Title of the source at https://ico.org.uk/for-the-public/schools/photos/, checked on 23 December 2026.",
+      "evidence": "Title of the source at https://ico.org.uk/for-the-public/schools/photos/, corrected on 26 December 2026 after the outside check.",
       "scope": "Source link under a member course. It names the page and claims nothing more.",
       "owner": "PR 415 course sources",
       "status": "pending-ben",
@@ -52321,7 +52321,7 @@
     },
     {
       "id": "CLM-415-003",
-      "wording": "Mobile phones: guidance for Scotland’s schools - updated 2026",
+      "wording": "Mobile phones: guidance for Scotland's schools - updated 2026",
       "sources": [
         "lib/member/sources.ts"
       ],
@@ -52329,7 +52329,7 @@
         "/library/courses/starting-secondary-school"
       ],
       "kind": "boundary",
-      "evidence": "Title of the source at https://www.gov.scot/publications/guidance-mobile-phones-scotlands-schools-update-2026/, checked on 23 December 2026.",
+      "evidence": "Title of the source at https://www.gov.scot/publications/guidance-mobile-phones-scotlands-schools-update-2026/, corrected on 26 December 2026 after the outside check.",
       "scope": "Source link under a member course. It names the page and claims nothing more.",
       "owner": "PR 415 course sources",
       "status": "pending-ben",
@@ -52385,7 +52385,7 @@
     },
     {
       "id": "CLM-415-007",
-      "wording": "A family guide to talking about screen time",
+      "wording": "Balancing Screen Time",
       "sources": [
         "lib/member/sources.ts"
       ],
@@ -52393,7 +52393,7 @@
         "/library/courses/screen-routines"
       ],
       "kind": "boundary",
-      "evidence": "Title of the source at https://hwb.gov.wales/keeping-safe-online/resources/a-family-guide-to-talking-about-screen-time, checked on 23 December 2026.",
+      "evidence": "Title of the source at https://www.gov.wales/parenting-give-it-time/balancing-screen-time, corrected on 26 December 2026 after the outside check.",
       "scope": "Source link under a member course. It names the page and claims nothing more.",
       "owner": "PR 415 course sources",
       "status": "pending-ben",
@@ -52409,7 +52409,7 @@
         "/library/courses/screen-routines"
       ],
       "kind": "boundary",
-      "evidence": "Title of the source at https://pmc.ncbi.nlm.nih.gov/articles/PMC5380441/, checked on 23 December 2026.",
+      "evidence": "Title of the source at https://pubmed.ncbi.nlm.nih.gov/27802500/, corrected on 26 December 2026 after the outside check.",
       "scope": "Source link under a member course. It names the page and claims nothing more.",
       "owner": "PR 415 course sources",
       "status": "pending-ben",
@@ -52465,7 +52465,7 @@
     },
     {
       "id": "CLM-415-012",
-      "wording": "A family guide to talking about misinformation and deepfakes",
+      "wording": "Misinformation",
       "sources": [
         "lib/member/sources.ts"
       ],
@@ -52473,7 +52473,7 @@
         "/library/courses/scams-deepfakes-and-persuasive-content"
       ],
       "kind": "boundary",
-      "evidence": "Title of the source at https://hwb.gov.wales/keeping-safe-online/resources/a-family-guide-to-talking-about-misinformation-and-deepfakes, checked on 23 December 2026.",
+      "evidence": "Title of the source at https://hwb.gov.wales/keeping-safe-online/parents-and-carers/topics/misinformation/, corrected on 26 December 2026 after the outside check.",
       "scope": "Source link under a member course. It names the page and claims nothing more.",
       "owner": "PR 415 course sources",
       "status": "pending-ben",
@@ -52526,6 +52526,1402 @@
       "owner": "PR 415 course sources",
       "status": "pending-ben",
       "withdrawWhen": "The page changes its title, moves or is withdrawn."
+    },
+    {
+      "id": "CLM-415-018",
+      "wording": "Practising with a made-up situation? Don’t call, sign in or change anything. If this is really happening, follow the steps below now.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A09 J01-35). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worries 8, 16 and 17, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-019",
+      "wording": "Worried about your child? Call 999 now if there may have been an overdose or serious self-injury, or if you can’t keep them from harm. If none of those applies, stay with them and get urgent advice today. Open “Someone needs human help” above.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A18 J01-15, shared words part 10). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worry 4, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-020",
+      "wording": "Hang up now. Stop replying and don’t send more money. Can someone see or control your screen, or did you install an app they told you to? Disconnect that device from the internet now. Turn off Wi-Fi and mobile data and unplug any network cable. Then use a different phone if you can.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A09 J01-21). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worries 8 and 16, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-021",
+      "wording": "Then report it, using the links below. In Northern Ireland, call the police on 101 instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the victim may be vulnerable, or if the police could preserve evidence or prevent a loss.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A09 J01-23, shared words part 11). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worries 8 and 16, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-022",
+      "wording": "Sent money, approved a payment, or shared a bank login, bank code or card details? Call your bank or card provider now on the number on your card or statement, or dial 159 yourself, even if nothing has left your account.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A09 question 5 (159)). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worries 8 and 16, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-023",
+      "wording": "If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don’t hand anything over. If the scam is still happening and it isn’t an emergency, call the police on 101.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A09 J01-23). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worries 8 and 16, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-024",
+      "wording": "Open the fraud reporting steps for your UK nation",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A09 J01-23). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worries 8 and 16, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-025",
+      "wording": "Call 999 now if the theft is happening or has just happened, the person who took the phone may still be nearby, someone has been hurt or threatened, or anyone feels unsafe.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A18 J01-3 and A19). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worry 17, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-026",
+      "wording": "Is a child missing? Call 999 now if they’re a young child, may be in danger, or you’re not sure. Otherwise call 101 now. You don’t have to wait 24 hours.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A09 J01-33, shared words). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worry 17, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-027",
+      "wording": "If the missing phone or tablet has banking apps or payment cards on it, or a bank card was with it, contact each bank, card and payment provider linked to it straight away, whether the phone was lost or stolen. Use another phone and the number on your card or statement. Ask them to secure banking access on the missing phone or tablet and suspend its wallet payments. If a physical card is missing too, report it lost or stolen and ask them to block it. Report any payment you don’t recognise. Don’t wait for the lock to work.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A18 J01-4, shared words). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worry 17, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-028",
+      "wording": "Ask your mobile network to block the SIM or eSIM, even if you couldn’t lock the device.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A09 J01-32). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worry 17, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-029",
+      "wording": "From a device you trust, secure your email, device account and banking access.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A09 J01-32). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worry 17, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-030",
+      "wording": "For a theft that isn’t an emergency, call 101 or report it on your police force’s website.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A18 J01-3, shared words). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worry 17, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-031",
+      "wording": "If a map shows where it is, don’t go there yourself. If you think it was stolen, tell the police what the map shows.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A18 J01-4, shared words). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worry 17, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-032",
+      "wording": "In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A09 J01-14: nidirect.gov.uk/articles/reporting-crime). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worries 8, 16, 17 and 20, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-033",
+      "wording": "Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you’re afraid of them, get domestic abuse advice first, from a device they can’t check.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A18 J01-5, shared words part 2). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worry 17, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-034",
+      "wording": "Otherwise, if money or bank details may be at risk, call your bank now. Use the number on your card or statement, even if nothing has left your account.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A18 J01-5, shared words part 2). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worry 17, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-035",
+      "wording": "From a trusted device, open the provider’s own website or app yourself. If your email may be affected, secure it first. Check recovery details and unfamiliar forwarding rules. Change compromised and reused passwords, sign out other sessions and turn on two-step verification. Follow only the recovery process you started yourself.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A09 J01-25). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worry 17, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-036",
+      "wording": "Call the police if your child has been hurt, if there are threats, or if frightening or harassing messages keep coming. Call them too if your child is targeted because of their race, religion, disability, sexuality or being transgender, if someone is pushing them for money, pictures or a meeting, or if you suspect abuse. You don’t need to collect evidence first. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn’t an emergency, call the police on 101 now.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A18 J01-24, shared words part 3). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worry 20, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-037",
+      "wording": "If any of the police warnings above apply, contact the police first. Otherwise, report the bullying in the app. In the UK, Report Harmful Content, run by SWGfL, offers advice about non-criminal harmful content. If the problem continues, check its reporting page to see whether it covers the app and how long to wait before asking for a review.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A19 J01-3, shared words part 8). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worry 20, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-038",
+      "wording": "Anyone aged 13 or over can report for themselves. For a child under 13, a parent or guardian can fill in the form for them. The service has limited capacity, may not reply and cannot take reports of sexual images of under-18s.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A19 J01-3, shared words part 8). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worry 20, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-039",
+      "wording": "Under-19s in the UK can also talk to Childline. Outside the UK, use the app’s reporting tools and local official support. Don’t wait for an app or a review if someone is in danger.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A19 J01-3, shared words part 8). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worry 20, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-040",
+      "wording": "Don’t open, save, screenshot, copy, download or forward a nude or sexual image or video of an under-18, and don’t ask a child to show or resend it.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A18 J01-18, shared words part 5). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worry 20, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-041",
+      "wording": "If an adult asked a child for the picture or video, or you suspect pressure, blackmail or abuse, contact the police now, even if the child says they agreed. Contact the police too if it shows another child or was shared without everyone pictured agreeing. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn’t an emergency, call the police on 101 now. You can report without seeing the picture or video.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (A18 J01-20). Astra's official sources are listed with that finding in its answer. Shown only while worries-help is open.",
+      "scope": "Worry 20, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-042",
+      "wording": "If an adult is doing this, it may be abuse. Don’t speak to that person about it. Call the police now: 999 in an emergency, or 101 if it isn’t one.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Rewritten after Astra's answer of 26 Dec 2026 (A18 J01-24, shared words part 3). Shown only while worries-help is open.",
+      "scope": "Worry 20, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-043",
+      "wording": "The link below is a police contact route, not an image-removal service. Outside the UK, use your local police contact route.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Rewritten after Astra's answer of 26 Dec 2026 (A18 item 136). Shown only while worries-help is open.",
+      "scope": "Worry 20, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-044",
+      "wording": "England, for women: 0808 2000 247",
+      "sources": [
+        "lib/safety/home-abuse-help.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. The same helpline line as the held abuse at home card on /emergency (lib/safety/home-abuse-help.ts), registered here so worries-help can't open before it is approved. Shown only while worries-help is open.",
+      "scope": "Worry 17, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-045",
+      "wording": "England, for anyone, including men: Victim Support, 0808 168 9111",
+      "sources": [
+        "lib/safety/home-abuse-help.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. The same helpline line as the held abuse at home card on /emergency (lib/safety/home-abuse-help.ts), registered here so worries-help can't open before it is approved. Shown only while worries-help is open.",
+      "scope": "Worry 17, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-046",
+      "wording": "Scotland, for anyone: 0800 027 1234",
+      "sources": [
+        "lib/safety/home-abuse-help.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. The same helpline line as the held abuse at home card on /emergency (lib/safety/home-abuse-help.ts), registered here so worries-help can't open before it is approved. Shown only while worries-help is open.",
+      "scope": "Worry 17, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-047",
+      "wording": "Wales, for anyone: 0808 80 10 800",
+      "sources": [
+        "lib/safety/home-abuse-help.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. The same helpline line as the held abuse at home card on /emergency (lib/safety/home-abuse-help.ts), registered here so worries-help can't open before it is approved. Shown only while worries-help is open.",
+      "scope": "Worry 17, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-048",
+      "wording": "Northern Ireland, for anyone aged 18 or over: 0808 802 1414",
+      "sources": [
+        "lib/safety/home-abuse-help.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. The same helpline line as the held abuse at home card on /emergency (lib/safety/home-abuse-help.ts), registered here so worries-help can't open before it is approved. Shown only while worries-help is open.",
+      "scope": "Worry 17, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-049",
+      "wording": "Agree a simple way to ask for help.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/their-first-tablet"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-050",
+      "wording": "Try “If something confuses or worries you, put the tablet down and tell me. You won’t be in trouble for asking.”",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/their-first-tablet"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer). Child safety or emergency: Ben reads it after the second check.",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-051",
+      "wording": "Say what happens and when.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/starting-secondary-school"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-052",
+      "wording": "Agree how to stop before a match starts.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/understanding-gaming"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-053",
+      "wording": "Check the account’s age requirements, even if it already exists.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/group-chats-and-messaging"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-054",
+      "wording": "Agree one adult response, such as “Thanks for telling me. Tell me what happened. You don’t need to show me anything. We’ll work out what to do together.”",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/group-chats-and-messaging"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer). Child safety or emergency: Ben reads it after the second check.",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-055",
+      "wording": "Name one part of the day you want to improve.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/screen-routines"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-056",
+      "wording": "Find out the reason first, then look for a way to meet it.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/social-media-and-online-pressure"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-057",
+      "wording": "Check the current UK rules and the provider’s age requirements before opening or continuing an account.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/social-media-and-online-pressure"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-058",
+      "wording": "If your child isn’t eligible, choose another way to meet the need. If they are, decide whether to wait or try a limited use. Check again when the rules change.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/social-media-and-online-pressure"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-059",
+      "wording": "Before using an AI tool, check its age and account rules. Follow the school’s instructions where relevant. Keep names, photographs, private information and identifiable schoolwork out of practice prompts. You can do this exercise on paper.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/ai-explained-for-parents",
+        "/library/courses/ai-and-homework",
+        "/library/courses/getting-more-from-technology"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-060",
+      "wording": "For assessed work, check the school’s instructions and the awarding body’s rules. Ask before using AI if anything is unclear.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/ai-and-homework"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-061",
+      "wording": "For assessed work where AI is allowed, first keep the prompts, the replies, the original work and a note of how the tool was used. Then close the tool and ask the learner to explain the idea or try a fresh example.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/ai-and-homework"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-062",
+      "wording": "Keep personal details, intimate pictures and private worries out of companion apps.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/ai-companions"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer). Child safety or emergency: Ben reads it after the second check.",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-063",
+      "wording": "If the app is unsuitable for their age or makes them uncomfortable, stop using it and talk together. Don’t rely on notification settings to make it suitable.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/ai-companions"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer). Child safety or emergency: Ben reads it after the second check.",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-064",
+      "wording": "Imagine a message saying “Account Support: send us your login code now or your account will close.” Never give anyone a one-time login or security code.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/scams-deepfakes-and-persuasive-content"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-065",
+      "wording": "In the made-up message, find the claimed sender, the threat and the request.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/scams-deepfakes-and-persuasive-content"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-066",
+      "wording": "Decide how you’d contact the organisation separately, using details you already trust.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/scams-deepfakes-and-persuasive-content"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-067",
+      "wording": "Agree a rule: never share a code, and check separately before sending money or forwarding a claim.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/scams-deepfakes-and-persuasive-content"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-068",
+      "wording": "A rule for refusing security-code requests and checking urgent messages.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/scams-deepfakes-and-persuasive-content"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-069",
+      "wording": "A deepfake is an AI-made or altered picture, recording or video that can make something appear to have happened. Check through a separate channel, such as calling a number you already know.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/scams-deepfakes-and-persuasive-content"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-070",
+      "wording": "Knowing who sent it doesn’t prove it’s true. If you can’t confirm the claim, don’t forward it or send money.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/scams-deepfakes-and-persuasive-content"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-071",
+      "wording": "Make a card: “Pause. Check independently. If unsure, don’t share or pay.”",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/scams-deepfakes-and-persuasive-content"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-072",
+      "wording": "Talk about online life on ordinary days too.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/conversations-without-the-lecture"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-073",
+      "wording": "Try “I’ll hear you out first”. Don’t promise that every conversation will be easy.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/conversations-without-the-lecture"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-074",
+      "wording": "Start with one specific task.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/more-independence-less-guesswork"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-075",
+      "wording": "Make clear that they can ask for help at any time. Agree how you’ll respond and who else they can contact.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/more-independence-less-guesswork"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer). Child safety or emergency: Ben reads it after the second check.",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-076",
+      "wording": "Different services change at different ages. At 13, a UK child can update a supervised Google Account and keep supervision. TikTok currently makes direct messages available from 16, depending on its settings.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/more-independence-less-guesswork"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-077",
+      "wording": "Check the current UK rules and each provider’s age requirements now, at each birthday and when the rules change.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/more-independence-less-guesswork"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-078",
+      "wording": "Give the tool one clear job.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/getting-more-from-technology"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-079",
+      "wording": "Many schools restrict phone use during the school day. Ask the school office how to get an urgent message to your child, and agree separately how you’ll stay in touch on the journey.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/starting-secondary-school"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-080",
+      "wording": "If someone online threatens your child, asks them for sexual pictures or tells them to keep the contact secret, listen without blame. Don’t ask to see any sexual pictures. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn’t an emergency, call the police on 101 now. Stop replying. Don’t pay, don’t send any more images or videos, and don’t agree to meet. For suspected online child sexual abuse or grooming, you can also report to CEOP. If you’ve already told the police or children’s social services, you don’t need to tell CEOP as well. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/understanding-gaming",
+        "/library/courses/social-media-and-online-pressure",
+        "/library/courses/conversations-without-the-lecture"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer). Child safety or emergency: Ben reads it after the second check.",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-081",
+      "wording": "Don’t open, save, screenshot, copy, download or forward a nude or sexual image or video of an under-18, and don’t ask a child to show or resend it. If a chat has a nude or sexual picture or video of an under-18, contact the police. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn’t an emergency, call the police on 101 now.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/group-chats-and-messaging"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer). Child safety or emergency: Ben reads it after the second check.",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-082",
+      "wording": "Many AI companion apps aren’t meant for under-18s. Some can introduce sexual or harmful content without being asked. Check the age limit first. Use the fictional example below without opening an app.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/ai-companions"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer). Child safety or emergency: Ben reads it after the second check.",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-083",
+      "wording": "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. Also call 999 now if a child may have taken an overdose or seriously injured themselves, or you can’t keep them from harm. If you suspect abuse and it isn’t an emergency, call the police on 101 now. If you’re worried about self-harm and none of the reasons to call 999 apply, stay with the child and get urgent medical advice today. If a reply encourages harm, sexual activity or secrecy, stop the conversation, listen without blame and report the content in the app. A child can call Childline free, any time, on 0800 1111.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/ai-companions"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer). Child safety or emergency: Ben reads it after the second check.",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-084",
+      "wording": "Already shared bank details or a banking code? Contact your bank immediately, on the number on your card or statement.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/scams-deepfakes-and-persuasive-content"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer). Child safety or emergency: Ben reads it after the second check.",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-085",
+      "wording": "AI Use in Assessments: Your role in protecting the integrity of qualifications",
+      "sources": [
+        "lib/member/sources.ts"
+      ],
+      "surfaces": [
+        "/library/courses/ai-and-homework"
+      ],
+      "kind": "boundary",
+      "evidence": "Title of the source at https://www.jcq.org.uk/knowledge-hub/ai-use-in-assessments-your-role-in-protecting-the-integrity-of-qualifications/, checked on 26 December 2026.",
+      "scope": "Source link under a member course. It names the page and claims nothing more.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-086",
+      "wording": "Teen privacy and safety settings",
+      "sources": [
+        "lib/member/sources.ts"
+      ],
+      "surfaces": [
+        "/library/courses/more-independence-less-guesswork"
+      ],
+      "kind": "boundary",
+      "evidence": "Title of the source at https://support.tiktok.com/en/account-and-privacy/account-privacy-settings/privacy-and-safety-settings-for-users-under-age-18, checked on 26 December 2026.",
+      "scope": "Source link under a member course. It names the page and claims nothing more.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-087",
+      "wording": "For each extra app, check whether it allows messages, purchases or requests.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/their-first-phone"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-088",
+      "wording": "Choose an ask-first rule for images of other people, and respect a refusal.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/privacy-photos-and-digital-footprints"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-089",
+      "wording": "If your child asks you to remove a photo you posted, take it down.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/privacy-photos-and-digital-footprints"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces or adds to a line in the prepared course after the outside check of 26 December 2026 (B25; the finding and its official sources are in that answer).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-097",
+      "wording": "Family tech agreements",
+      "sources": [
+        "lib/member/sources.ts"
+      ],
+      "surfaces": [
+        "/library/courses/screen-routines"
+      ],
+      "kind": "boundary",
+      "evidence": "Title of the source at https://esafety.gov.au/parents/resources/family-tech-agreement, checked on 27 December 2026. Added because it says to review an agreement regularly.",
+      "scope": "Source link under a member course. It names the page and claims nothing more.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The page changes its title, moves or is withdrawn."
+    },
+    {
+      "id": "CLM-415-098",
+      "wording": "Fake news, hoaxes and misinformation",
+      "sources": [
+        "lib/member/sources.ts"
+      ],
+      "surfaces": [
+        "/library/courses/scams-deepfakes-and-persuasive-content"
+      ],
+      "kind": "boundary",
+      "evidence": "Title of the source at https://www.nspcc.org.uk/keeping-children-safe/online-safety/inappropriate-explicit-content/fake-news/, checked on 27 December 2026. Added because it says to check before sharing.",
+      "scope": "Source link under a member course. It names the page and claims nothing more.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The page changes its title, moves or is withdrawn."
+    },
+    {
+      "id": "CLM-415-099",
+      "wording": "Choose a reminder everyone involved can use, such as a charging place, a spoken reminder or an agreed signal.",
+      "sources": [
+        "lib/member/course-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/courses/screen-routines"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces a line in the prepared course after the outside check of 26 December 2026 (B25 J04-18, in its own words).",
+      "scope": "Member course page. Member courses stay closed until every row of this owner is approved.",
+      "owner": "PR 415 course sources",
+      "status": "pending-ben",
+      "withdrawWhen": "The course, the shared safety words or the source changes."
+    },
+    {
+      "id": "CLM-415-090",
+      "wording": "Mute the chat, and keep the calls you need switched on. In WhatsApp, an @all message can still alert someone who has muted the group, so look for @all in the notification settings and mute that too if you need to. Check whether group calls can still ring. Try it before a school night.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces words Astra failed on 26 Dec 2026 (B14 E14.20). Meta, 'We’re upgrading your WhatsApp group chats' (August 2026): @all alerts people in muted groups, and can be muted in notification settings. Shown only while worries-help is open.",
+      "scope": "Worry 2, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-091",
+      "wording": "Choose who approves purchases on the store account. On paper, write down the coins needed, the bundles, the total cost in pounds and any coins left over. If you can’t find out the full cost, don’t buy yet.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces words Astra failed on 26 Dec 2026 (B14 E14.96). CMA209 price transparency guidance: the total price must be clear. Shown only while worries-help is open.",
+      "scope": "Worry 11, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-092",
+      "wording": "Don’t pay a fee to get a job. Don’t send ID, bank details or other personal documents while you’re unsure about the offer. Look up the employer yourself and contact them through their official website, not through the details in the message. Ask an adult you trust to help check it.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (B14 E14.138). Report Fraud, recruitment scams; GOV.UK, agency workers: fees. Shown only while worries-help is open.",
+      "scope": "Worry 16, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-093",
+      "wording": "Never let anyone use your bank account to receive or move their money, even if they call it a job. It could be money from crime, and moving it can be a crime too. If money has already arrived, don’t spend it, move it on or send it back yourself. Already moved some? Stop. Call your bank now, on the number on your card or statement.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (B14 E14.140). National Crime Agency, money muling; Report Fraud, money muling (reportfraud.police.uk/money-muling); NatWest, money mules (don't move the money on, call the bank). Shown only while worries-help is open.",
+      "scope": "Worry 16, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-094",
+      "wording": "For any other offer, check the platform’s age and payment rules in its official help, and confirm for yourself who made the offer.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Replaces words Astra failed on 26 Dec 2026 (B14 E14.140). The same finding. Shown only while worries-help is open.",
+      "scope": "Worry 16, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-095",
+      "wording": "Don’t send any more details either. If you shared a password, change it from a device you trust, everywhere you use it, starting with your email.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (B14 E14.142). Report Fraud, recruitment scams; Stop! Think Fraud, if you've shared personal information. Shown only while worries-help is open.",
+      "scope": "Worry 16, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-096",
+      "wording": "Find the app’s block and report controls",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. Replaces words Astra failed on 26 Dec 2026 (B14 E14.169). The link no longer says 'first', which could override the police and 999 lines above it. Shown only while worries-help is open.",
+      "scope": "Worry 20, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-100",
+      "wording": "Could someone who hurts or controls you be watching this device or your accounts? If you’re afraid of them, don’t change anything yet. Use a device they can’t check and get domestic abuse advice first.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. The emergency thread's shared abuse line (rolling/shared-words.md, item 1, 27 December 2026), which goes before any step that disconnects a device, locks a phone or calls the bank. Shown only while worries-help is open.",
+      "scope": "Worries 8, 16 and 17, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
+    },
+    {
+      "id": "CLM-415-101",
+      "wording": "Contact every bank or other financial provider linked to the phone or its number straight away, even if it only sends you codes.",
+      "sources": [
+        "app/library/tools/family-worries/words.ts"
+      ],
+      "surfaces": [
+        "/library/tools/family-worries"
+      ],
+      "kind": "boundary",
+      "evidence": "Emergency or child safety: Ben reads it after the outside check. The emergency thread's shared line (rolling/shared-words.md, item 10, 28 December 2026), straight after the bank line for a missing phone. Shown only while worries-help is open.",
+      "scope": "Worry 17, members' What is worrying your family? page, UK.",
+      "owner": "KW-352/worries-help",
+      "status": "pending-ben",
+      "reader": "Ben",
+      "withdrawWhen": "The shared safety words, the page or the service changes."
     },
     {
       "id": "CLM-9900",
@@ -54432,18 +55828,17 @@
       "evidence": "Marked emergency: Ben reads it after the outside check. Points to the free emergency page.",
       "scope": "Worry 4, alarming feeds.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The page, the emergency page or the first-hour page changes these steps."
     },
     {
       "id": "CLM-8554",
-      "wording": "Then open the emergency help page and find “A scam, fraud, or money lost”.",
-      "lines": ["Then open the emergency help page and find “A scam, fraud, or money lost”.", "It covers how to report it.", "We can’t promise you’ll get money back."],
+      "wording": "We can’t promise you’ll get money back.",
       "sources": ["app/library/tools/family-worries/journeys.ts"],
       "surfaces": ["/library/tools/family-worries"],
       "kind": "boundary",
-      "evidence": "Marked emergency: Ben reads it after the outside check. The first four steps copy the scam card on /emergency; the last names that card. Sentences that already show on a live page are left out.",
-      "scope": "Worry 8, already paid.",
+      "evidence": "Worry 8: we make no promise about getting money back. Passed in Astra's A09 answer (H1.6 failed only for where it sent people). The other lines were withdrawn on 26 Dec 2026.",
+      "scope": "Worries 8 and 16, already paid.",
       "owner": "Team 6 Free tools",
       "status": "pending-ben",
       "withdrawWhen": "The page, the emergency page or the first-hour page changes these steps."
@@ -54469,17 +55864,17 @@
       "evidence": "Ordinary line. Shown while the earnings practice is closed.",
       "scope": "Worry 16, earning.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The page, the emergency page or the first-hour page changes these steps."
     },
     {
       "id": "CLM-8557",
-      "wording": "Was someone hurt or threatened, is it happening now, or is a child missing?",
-      "lines": ["Was someone hurt or threatened, is it happening now, or is a child missing?", "Call 999.", "Open Find My for an iPhone or iPad, or Find Hub for Android, and mark the device as lost.", "If it has a SIM, call your mobile network to block it, even if you couldn’t lock the device.", "If you see it on the map, tell the police where it is.", "Don’t go there yourself.", "KeepWise can’t find or lock a device for you."],
+      "wording": "Open Find My for an iPhone or iPad, or Find Hub for Android, and mark the device as lost.",
+      "lines": ["Open Find My for an iPhone or iPad, or Find Hub for Android, and mark the device as lost.", "KeepWise can’t find or lock a device for you."],
       "sources": ["app/library/tools/family-worries/journeys.ts"],
       "surfaces": ["/library/tools/family-worries"],
       "kind": "boundary",
-      "evidence": "Marked emergency: Ben reads it after the outside check. Also child safety: it asks if a child is missing. Steps come from /first-hour and the free lost phone guide. Sentences that already show on a live page are left out.",
+      "evidence": "Worry 17, lost phone. Passed the outside check on 26 Dec 2026 (A09 H1.8 and H1.11). The other lines failed and are replaced by CLM-415-018 on.",
       "scope": "Worry 17, lost phone.",
       "owner": "Team 6 Free tools",
       "status": "pending-ben",
@@ -54495,7 +55890,7 @@
       "evidence": "Marked emergency: Ben reads it after the outside check. Steps come from /first-hour and the free hacked account guide. Sentences that already show on a live page are left out.",
       "scope": "Worry 17, hacked account.",
       "owner": "Team 6 Free tools",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The page, the emergency page or the first-hour page changes these steps."
     },
     {
