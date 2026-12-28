@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { memberButton } from "../../../lib/member/ui";
 import { sliceTextSpan } from "../../_kit/text-span";
 import styles from "./prompt.module.css";
+import { WatchedDevice } from "../../../components/safety/WatchedDevice";
 import { checkPrompt, MAX_PROMPT_LENGTH, NEXT_STEP, REPLACEMENTS, replaceFinding, type PromptCheck } from "../logic/check";
 
 const example = "Help me write a polite note to the club. My contact is organiser@example.test. Login code: 123456.";
@@ -69,6 +70,11 @@ export default function PromptPrivacyScreen() {
       : "No supported pattern was found. That does not mean it is fine to share. Read through the whole extract for other private details."
     : result ? statusCopy[result.status] : message;
 
+  // Text about self-harm or suicide gets the shared 999 and Childline line (shared-words.md item 14), word for word, through
+  // its shared component. It stays hidden until Ben signs it (lib/safety/watched-device.ts).
+  const crisis = result?.status === "complete"
+    && result.findings.some((finding) => /self[- ]?harm|suicid/i.test(sliceTextSpan(text, finding) ?? ""));
+
   return <section aria-label="Check text before you share it">
     <p>Paste the text you are about to give an AI tool, such as a message, an email or notes about your child. It stays in this browser. KeepWise does not store it or send it anywhere, and leaving the page clears it.</p>
     <p>The check runs on this page only when you choose Check this text. It does not read other text or send your extract to an AI service.</p>
@@ -100,6 +106,7 @@ export default function PromptPrivacyScreen() {
       }}>Clear text and results</button>
     </div>
     <p role="status">{summary}</p>
+    {crisis && <WatchedDevice />}
     {result?.status === "complete" && <section className={`kw-glass ${styles.findings} ${styles.gap}`} aria-labelledby="prompt-privacy-cannot">
       <h2 id="prompt-privacy-cannot">What this check can’t spot</h2>
       <ul className={styles.list}>{cannotSpot.map((line) => <li key={line}>{line}</li>)}</ul>

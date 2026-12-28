@@ -66,7 +66,7 @@ describe("QR comparison lifecycle", () => {
       ["club.example", "This matches the web address you gave."],
       ["other.example", "This link does not go to the web address you gave."],
       ["???", "Enter a name, such as Royal Mail, or a web address."],
-      ["", "This link goes to club.example."],
+      ["", "This link starts at club.example."],
     ]) {
       screen().expected(expected);
       expect(screen().observations).toContain(observation);

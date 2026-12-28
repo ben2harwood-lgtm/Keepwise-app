@@ -44,7 +44,12 @@ const namePlaces: Record<NamePlace, (name: string) => string> = {
   elsewhere: (name) => `“${name}” is in this link, but not in the main web address. Fake links often do this.`,
   absent: (name) => `“${name}” is not in the main web address. Some organisations use an address unlike their name.`,
   unsure: (name) => `“${name}” is in this link. We can't tell if it is in the main web address.`,
+  copy: (name) => `The main web address may be a copy of “${name}”, with letters changed or swapped for lookalikes. Fake links often do this.`,
 };
+
+/** gov.uk, nhs.uk and the like: not anyone can register these, so the "anyone can" line would be false. */
+const restrictedMain = (name: string, ending: string) =>
+  `“${name}” is in the main web address. Only approved organisations can get an address ending in ${ending}. Check it is the one you expect.`;
 
 // Warnings a parent should see at once. The other notes sit with the address details.
 const warnings = ["user-info", "international-host", "mixed-scripts", "similar-characters", "non-standard-port", "http"] as const;
@@ -59,18 +64,28 @@ export function reportAddress(result: LinkResult): Report {
   const host = result.host.replace(/\.$/, "");
   const main = result.domain?.domain ?? host;
   const front = result.domain?.sure ? host.slice(0, -main.length).replace(/\.$/, "") : "";
+  const unsure = Boolean(result.domain && !result.domain.sure);
+  // Every link may pass you on, so the first line says where it starts, never where it ends up.
   const lead = !result.domain
-    ? `This link goes to a numbered internet address, not a named site: ${host}`
-    : `This link goes to ${main}`;
+    ? `This link starts at a numbered internet address, not a named site: ${host}`
+    : unsure
+      ? "We can't tell which site this link goes to. Its full address is under Address details."
+      : `This link starts at ${main}.`;
   const isWarning = (note: string) => (warnings as readonly string[]).includes(note);
+  const name = result.name;
   return {
     lines: [
       // An IP address ends the line without a full stop, so the stop isn't read as part of the number.
-      result.domain ? `${lead}.` : lead,
+      lead,
+      ...(result.redirect ? ["It may send you on to another site, and we can't see where."] : []),
       linkNextStep,
-      ...(result.domain && !result.domain.sure ? ["We aren't sure which part of that is the main web address."] : []),
       ...(front && front !== "www" ? [`The words in front of ${main} can say anything.`] : []),
-      ...(result.name ? [namePlaces[result.name.place](result.name.text), "Check their real web address yourself."] : []),
+      ...(name ? [
+        name.place === "main" && result.domain?.restricted
+          ? restrictedMain(name.text, result.domain.restricted)
+          : namePlaces[name.place](name.text),
+        "Check their real web address yourself.",
+      ] : []),
       ...(result.relationship ? [relationships[result.relationship]] : []),
       // Straight after a match, so the match is never read as the site being genuine.
       ...(result.relationship === "exact" ? [EXACT_HOST_LIMIT] : []),

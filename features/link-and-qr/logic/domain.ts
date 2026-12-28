@@ -39,6 +39,8 @@ export type Domain = {
   /** How many of those labels are the owner's own choice to match a name against. */
   nameLabels: number;
   sure: boolean;
+  /** The ending, when only approved public bodies can register under it (gov.uk, nhs.uk and the like). */
+  restricted?: string;
 };
 
 /** `host` is a parsed (ASCII, lower case) host name, not an IP address. */
@@ -66,5 +68,6 @@ export function registrableDomain(host: string): Domain {
     labels: count,
     nameLabels: PUBLIC_BODY.has(suffix) ? count - 1 : 1,
     sure: true,
+    ...(PUBLIC_BODY.has(suffix) ? { restricted: suffix } : {}),
   };
 }

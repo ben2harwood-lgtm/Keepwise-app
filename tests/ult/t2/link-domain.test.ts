@@ -29,12 +29,15 @@ describe("registrable domain", () => {
 
   it.each(["shop.example.unlisted", "a.shop.co.ke", "www.example.br"])("says it is unsure about %s", (host) => {
     expect(registrableDomain(host)).toMatchObject({ domain: host, sure: false });
-    expect(lines(`https://${host}/`)).toContain("We aren't sure which part of that is the main web address.");
+    const result = lines(`https://${host}/`);
+    expect(result[0]).toBe("We can't tell which site this link goes to. Its full address is under Address details.");
+    expect(result.join(" ")).not.toContain("This link starts at");
+    expect(reportAddress(explainAddress(`https://${host}/`)).details).toContain(`Full address: ${host}`);
   });
 
   it("leads with the real destination, then the next step", () => {
     const result = lines("https://royalmail-redelivery.co.pay-info.top/track", "");
-    expect(result.slice(0, 2)).toEqual(["This link goes to pay-info.top.", linkNextStep]);
+    expect(result.slice(0, 2)).toEqual(["This link starts at pay-info.top.", linkNextStep]);
     expect(result).toContain("The words in front of pay-info.top can say anything.");
     expect(result.at(-1)).toBe("That doesn't show who runs the site.");
   });
@@ -42,13 +45,14 @@ describe("registrable domain", () => {
   it.each(["http://203.0.113.5/pay", "https://[2001:db8::1]/"])("has no domain for the IP address %s", (address) => {
     const result = explainAddress(address);
     expect(result).toMatchObject({ kind: "web", domain: null });
-    expect(reportAddress(result).lines[0]).toMatch(/^This link goes to a numbered internet address, not a named site: /);
+    expect(reportAddress(result).lines[0]).toMatch(/^This link starts at a numbered internet address, not a named site: /);
   });
 
   it("shows Punycode in its encoded form with a warning", () => {
     const result = lines("https://rоyalmail.com/", "Royal Mail"); // Cyrillic o
-    expect(result[0]).toMatch(/^This link goes to xn--.*\.com\.$/);
-    expect(result).toContain("“Royal Mail” is not in the main web address. Some organisations use an address unlike their name.");
+    expect(result[0]).toMatch(/^This link starts at xn--.*\.com\.$/);
+    expect(result).toContain("The main web address may be a copy of “Royal Mail”, with letters changed or swapped for lookalikes. Fake links often do this.");
+    expect(result.join(" ")).not.toContain("Some organisations use an address unlike their name.");
     expect(result.join(" ")).toContain("Some can look like other letters.");
   });
 });
@@ -68,6 +72,11 @@ describe("matching a plain name", () => {
     ["https://coffee.example/", "EE", "absent"],
     ["https://dvla.gov.uk.pay-info.top/", "DVLA", "elsewhere"],
     ["https://royalmail.example.unlisted/", "Royal Mail", "unsure"],
+    ["https://pаypal.com/", "PayPal", "copy"], // Cyrillic a
+    ["https://rnicrosoft.com/", "Microsoft", "copy"],
+    ["https://royalrnail.co.uk/", "Royal Mail", "copy"],
+    ["https://paypa1.com/login", "PayPal", "copy"],
+    ["https://pay-info.top/", "PayPal", "absent"],
   ])("places the name for %s", (address, name, place) => {
     expect(explainAddress(address, name)).toMatchObject({
       kind: "web", name: { place }, expected: null, relationship: null, invalidExpected: false,
@@ -92,5 +101,41 @@ describe("matching a plain name", () => {
       expect([...report.lines, ...report.details].join(" ")).not.toMatch(/\bsafe\b|genuine|verified/i);
       expect(report.lines).toContain("That doesn't show who runs the site.");
     }
+  });
+});
+
+describe("lookalikes, public bodies and redirects", () => {
+  it.each([["https://pаypal.com", "PayPal"], ["https://rnicrosoft.com", "Microsoft"], ["https://royalrnail.co.uk", "Royal Mail"]])(
+    "never reassures about the lookalike %s", (address, name) => {
+      const result = lines(address, name).join(" ");
+      expect(result).toContain(`may be a copy of “${name}”`);
+      expect(result).not.toContain("Some organisations use an address unlike their name.");
+    });
+
+  it("doesn't say anyone can register a gov.uk or nhs.uk address", () => {
+    for (const [address, name, ending] of [["https://www.dvla.gov.uk/", "DVLA", "gov.uk"], ["https://www.nhs.uk/", "NHS", "nhs.uk"]]) {
+      const result = lines(address, name);
+      expect(result).toContain(`“${name}” is in the main web address. Only approved organisations can get an address ending in ${ending}. Check it is the one you expect.`);
+      expect(result.join(" ")).not.toContain("Anyone can register");
+    }
+    expect(lines("https://royalmail-fees.co.uk/", "Royal Mail")).toContain("“Royal Mail” is in the main web address. Anyone can register an address with a name in it.");
+  });
+
+  it.each(["https://tinyurl.com/abc", "https://bit.ly/x1", "https://www.google.com/url?q=https://pay-info.top/", "https://example.com/out?url=https%3A%2F%2Fpay-info.top"])(
+    "says %s may send you somewhere else", (address) => {
+      const result = lines(address);
+      // bit.ly has an ending this tool doesn't list, so it says it can't tell the site; the redirect line still follows.
+      expect(result[0]).toMatch(/^This link starts at |^We can't tell which site/);
+      expect(result[1]).toBe("It may send you on to another site, and we can't see where.");
+    });
+
+  it("doesn't flag an ordinary link as a redirect", () => {
+    expect(lines("https://www.royalmail.com/track-your-item")).not.toContain("It may send you on to another site, and we can't see where.");
+  });
+
+  it("says when it can't tell which site, without naming the whole host as the site", () => {
+    const result = lines("https://paypal.com.account-verify.ly/", "PayPal");
+    expect(result[0]).toBe("We can't tell which site this link goes to. Its full address is under Address details.");
+    expect(result.join(" ")).not.toContain("starts at paypal.com.account-verify.ly");
   });
 });

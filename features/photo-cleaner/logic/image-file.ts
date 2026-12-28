@@ -188,6 +188,26 @@ async function redraw(decoded: ImageBitmap, target: Size, orientation: number) {
   }
 }
 
+// A 2 × 1 white JPEG whose Exif says "turn a quarter". A browser that applies Exif orientation opens it as 1 × 2.
+const ORIENTATION_PROBE = "/9j/4AAQSkZJRgABAQAAAQABAAD/4QAiRXhpZgAATU0AKgAAAAgAAQESAAMAAAABAAYAAAAAAAD/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAABAAIDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAf/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFAEBAAAAAAAAAAAAAAAAAAAAAP/EABQRAQAAAAAAAAAAAAAAAAAAAAD/2gAMAwEAAhEDEQA/AKAAD//Z";
+let turnsJpegs: Promise<boolean> | undefined;
+
+/** Whether this browser applies Exif orientation to JPEGs. Decoded once, in this browser, from the bytes above. */
+export function browserTurnsJpegs(): Promise<boolean> {
+  turnsJpegs ??= (async () => {
+    try {
+      const bytes = Uint8Array.from(atob(ORIENTATION_PROBE), (c) => c.charCodeAt(0));
+      const probe = await createImageBitmap(new Blob([bytes], { type: "image/jpeg" }), { imageOrientation: "from-image" });
+      const turned = probe.width === 1 && probe.height === 2;
+      probe.close();
+      return turned;
+    } catch {
+      return true; // Unknown: leave the photo as the browser drew it.
+    }
+  })();
+  return turnsJpegs;
+}
+
 export async function openPhoto(file: File): Promise<OpenedPhoto> {
   if (file.size > PHOTO_LIMITS.mib * 1024 * 1024) {
     throw new PhotoError(`Choose an image file of ${PHOTO_LIMITS.mib} MiB or less.`);
@@ -206,8 +226,10 @@ export async function openPhoto(file: File): Promise<OpenedPhoto> {
 
   const orientation = info.orientation ?? 1;
   // Browsers apply Exif orientation when decoding. If one didn't, a quarter-turned photo arrives with its stored
-  // width and height, and this tool turns it upright itself.
+  // width and height, and this tool turns it upright itself. A mirrored or upside-down photo (2 to 4) keeps its size,
+  // so for a JPEG a tiny built-in test photo shows whether this browser applies the orientation at all.
   let manual = 1;
+  const flipOnly = orientation >= 2 && orientation <= 4;
   if (info.format === "HEIC") {
     if (decoded.width > SOURCE_LIMITS.edge || decoded.height > SOURCE_LIMITS.edge
       || decoded.width * decoded.height > SOURCE_LIMITS.pixels) {
@@ -222,6 +244,8 @@ export async function openPhoto(file: File): Promise<OpenedPhoto> {
       invalid();
     }
     if (swapsSides(orientation) && sameSize && info.width !== info.height) manual = orientation;
+    else if (info.format === "JPEG" && (flipOnly || (swapsSides(orientation) && info.width === info.height))
+      && !(await browserTurnsJpegs())) manual = orientation;
   }
 
   const original = swapsSides(manual)

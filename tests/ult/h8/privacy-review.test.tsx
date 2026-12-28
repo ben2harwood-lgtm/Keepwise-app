@@ -46,7 +46,8 @@ describe("privacy checklist catalogue", () => {
     for (const check of checks) {
       if (check.guide.startsWith("https://")) expect(facts, check.id).toContain(check.guide.split("?")[0]);
       else {
-        const [, , kind, slug] = check.guide.split("/");
+        // /library/<kind>/<slug>, or a public guide at /guides/<slug>.
+        const [kind, slug] = check.guide.startsWith("/guides/") ? ["guides", check.guide.split("/")[2]] : check.guide.split("/").slice(2);
         expect(existsSync(`content/${kind}/${slug}.mdx`), check.guide).toBe(true);
       }
     }

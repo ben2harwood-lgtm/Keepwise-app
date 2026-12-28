@@ -159,7 +159,7 @@ export const checks = [
   {
     id: "snap-map", area: "location", title: "Snap Map", guide: "/library/platforms/snapchat", forChild: true,
     steps: [
-      { id: "ghost", title: LOCATION, instruction: "Open the Map, then the settings cog, and check Ghost Mode is on. This hides live location." },
+      { id: "ghost", title: LOCATION, instruction: "Open the Map, then the settings cog, and check Ghost Mode is on. This stops friends seeing their location on the Map." },
     ],
   },
   {
@@ -199,7 +199,7 @@ export const checks = [
     ],
   },
   {
-    id: "family-computer", area: "device", title: "Family computer", guide: "/library/platforms/steam",
+    id: "family-computer", area: "device", title: "Family computer", guide: "/guides/windows-pc",
     steps: [
       { id: "accounts", title: "Separate accounts", instruction: "Give each child their own standard user account, not an administrator account." },
     ],

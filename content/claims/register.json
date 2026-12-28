@@ -35779,12 +35779,10 @@
         "/library/x/privacy-review"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/fin-h8/privacy-boundaries.test.tsx and tests/ult/h8/privacy-review.test.tsx",
+      "evidence": "tests/ult/fin-h8/privacy-boundaries.test.tsx and tests/ult/h8/privacy-review.test.tsx Withdrawn 28 Dec 2026: the marks are radio buttons, so the line now says mark (CLM-422-521). Was approved by Ben on 2026-12-22 before it was withdrawn.",
       "scope": "Member tool privacy-review. Adult-held.",
       "owner": "KW-tools/privacy-review",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-22",
+      "status": "withdrawn",
       "editor": "Ben",
       "editedOn": "2026-12-22",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
@@ -37120,7 +37118,7 @@
       "id": "CLM-3685",
       "wording": "Open the Map, then the settings cog, and check Ghost Mode is on.",
       "fixedParts": [
-        "This hides live location.",
+        "This stops friends seeing their location on the Map.",
         "Location on iPhone"
       ],
       "sources": [
@@ -37831,6 +37829,22 @@
       "owner": "KW-tools/privacy-review",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes, or the shared words change."
+    },
+    {
+      "id": "CLM-422-521",
+      "wording": "A mark records your choice only: it changes no setting, and removal may not happen.",
+      "sources": [
+        "features/privacy-review/ui/checklist.tsx"
+      ],
+      "surfaces": [
+        "/library/x/privacy-review"
+      ],
+      "kind": "boundary",
+      "evidence": "tests/ult/fin-h8/privacy-boundaries.test.tsx",
+      "scope": "Member tool privacy-review. Adult-held. Replaces approved CLM-3607: the marks are radio buttons, not ticks.",
+      "owner": "KW-tools/privacy-review",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
       "id": "CLM-6450",
@@ -39935,10 +39949,10 @@
         "/library/x/link-and-qr"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/t2/link-domain.test.ts, tests/ult/t2/address.test.ts and tests/ult/fin-t2/comparison.test.tsx",
+      "evidence": "tests/ult/t2/link-domain.test.ts, tests/ult/t2/address.test.ts and tests/ult/fin-t2/comparison.test.tsx Withdrawn 28 Dec 2026: replaced by CLM-422-512 (fresh reader's check of 3c439f0b9).",
       "scope": "Member tool link-and-qr. Adult-held.",
       "owner": "KW-tools/link-and-qr",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -39983,10 +39997,10 @@
         "/library/x/link-and-qr"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/t2/link-domain.test.ts, tests/ult/t2/address.test.ts and tests/ult/fin-t2/comparison.test.tsx",
+      "evidence": "tests/ult/t2/link-domain.test.ts, tests/ult/t2/address.test.ts and tests/ult/fin-t2/comparison.test.tsx Withdrawn 28 Dec 2026: replaced by CLM-422-513 (fresh reader's check of 3c439f0b9).",
       "scope": "Member tool link-and-qr. Adult-held.",
       "owner": "KW-tools/link-and-qr",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -39999,10 +40013,10 @@
         "/library/x/link-and-qr"
       ],
       "kind": "boundary",
-      "evidence": "tests/ult/t2/link-domain.test.ts, tests/ult/t2/address.test.ts and tests/ult/fin-t2/comparison.test.tsx",
+      "evidence": "tests/ult/t2/link-domain.test.ts, tests/ult/t2/address.test.ts and tests/ult/fin-t2/comparison.test.tsx Withdrawn 28 Dec 2026: replaced by CLM-422-514 (fresh reader's check of 3c439f0b9).",
       "scope": "Member tool link-and-qr. Adult-held.",
       "owner": "KW-tools/link-and-qr",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -40257,6 +40271,150 @@
       "kind": "boundary",
       "evidence": "tests/ult/t2/link-domain.test.ts, tests/ult/t2/address.test.ts and tests/ult/fin-t2/comparison.test.tsx",
       "scope": "Member tool link-and-qr. Adult-held.",
+      "owner": "KW-tools/link-and-qr",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-512",
+      "wording": "This link starts at",
+      "sources": [
+        "features/link-and-qr/ui/report.ts"
+      ],
+      "surfaces": [
+        "/library/x/link-and-qr"
+      ],
+      "kind": "boundary",
+      "evidence": "tests/ult/t2/link-domain.test.ts and tests/ult/fin-t2/comparison.test.tsx",
+      "scope": "Member tool link-and-qr. Adult-held. First line of a web address result; the registrable domain and a full stop follow. Replaces CLM-3830: a link can pass you on, so it says where it starts.",
+      "owner": "KW-tools/link-and-qr",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-513",
+      "wording": "This link starts at a numbered internet address, not a named site:",
+      "sources": [
+        "features/link-and-qr/ui/report.ts"
+      ],
+      "surfaces": [
+        "/library/x/link-and-qr"
+      ],
+      "kind": "boundary",
+      "evidence": "tests/ult/t2/link-domain.test.ts and tests/ult/fin-t2/comparison.test.tsx",
+      "scope": "Member tool link-and-qr. Adult-held. First line when the link is an IP address; the address follows. Replaces CLM-3833.",
+      "owner": "KW-tools/link-and-qr",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-514",
+      "wording": "We can't tell which site this link goes to.",
+      "sources": [
+        "features/link-and-qr/ui/report.ts"
+      ],
+      "surfaces": [
+        "/library/x/link-and-qr"
+      ],
+      "kind": "boundary",
+      "evidence": "tests/ult/t2/link-domain.test.ts and tests/ult/fin-t2/comparison.test.tsx",
+      "scope": "Member tool link-and-qr. Adult-held. First line when the address ending isn't in the tool's list, so the main web address can't be worked out. Replaces CLM-3834.",
+      "owner": "KW-tools/link-and-qr",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-515",
+      "wording": "Its full address is under Address details.",
+      "sources": [
+        "features/link-and-qr/ui/report.ts"
+      ],
+      "surfaces": [
+        "/library/x/link-and-qr"
+      ],
+      "kind": "boundary",
+      "evidence": "tests/ult/t2/link-domain.test.ts and tests/ult/fin-t2/comparison.test.tsx",
+      "scope": "Member tool link-and-qr. Adult-held. Follows CLM-422-514.",
+      "owner": "KW-tools/link-and-qr",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-516",
+      "wording": "It may send you on to another site, and we can't see where.",
+      "sources": [
+        "features/link-and-qr/ui/report.ts"
+      ],
+      "surfaces": [
+        "/library/x/link-and-qr"
+      ],
+      "kind": "boundary",
+      "evidence": "tests/ult/t2/link-domain.test.ts and tests/ult/fin-t2/comparison.test.tsx",
+      "scope": "Member tool link-and-qr. Adult-held. Second line when the link is a known link shortener, or carries another address in it (logic/sender.ts readLink, redirect).",
+      "owner": "KW-tools/link-and-qr",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-517",
+      "wording": "The main web address may be a copy of",
+      "sources": [
+        "features/link-and-qr/ui/report.ts"
+      ],
+      "surfaces": [
+        "/library/x/link-and-qr"
+      ],
+      "kind": "boundary",
+      "evidence": "tests/ult/t2/link-domain.test.ts and tests/ult/fin-t2/comparison.test.tsx",
+      "scope": "Member tool link-and-qr. Adult-held. Shown when a typed name such as PayPal looks like the main web address with letters changed or swapped for lookalikes, or the address uses letters from other alphabets (logic/sender.ts, place copy). The name follows in quotation marks.",
+      "owner": "KW-tools/link-and-qr",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-518",
+      "wording": "with letters changed or swapped for lookalikes.",
+      "sources": [
+        "features/link-and-qr/ui/report.ts"
+      ],
+      "surfaces": [
+        "/library/x/link-and-qr"
+      ],
+      "kind": "boundary",
+      "evidence": "tests/ult/t2/link-domain.test.ts and tests/ult/fin-t2/comparison.test.tsx",
+      "scope": "Member tool link-and-qr. Adult-held. Ends the CLM-422-517 sentence; Fake links often do this. (CLM-3840) follows.",
+      "owner": "KW-tools/link-and-qr",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-519",
+      "wording": "Only approved organisations can get an address ending in",
+      "sources": [
+        "features/link-and-qr/ui/report.ts"
+      ],
+      "surfaces": [
+        "/library/x/link-and-qr"
+      ],
+      "kind": "boundary",
+      "evidence": "tests/ult/t2/link-domain.test.ts and tests/ult/fin-t2/comparison.test.tsx",
+      "scope": "Member tool link-and-qr. Adult-held. Shown in place of CLM-3838 when the name is in a main web address ending in gov.uk, nhs.uk, police.uk, mod.uk, ac.uk or sch.uk (logic/domain.ts PUBLIC_BODY); the ending follows.",
+      "owner": "KW-tools/link-and-qr",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+    },
+    {
+      "id": "CLM-422-520",
+      "wording": "Check it is the one you expect.",
+      "sources": [
+        "features/link-and-qr/ui/report.ts"
+      ],
+      "surfaces": [
+        "/library/x/link-and-qr"
+      ],
+      "kind": "boundary",
+      "evidence": "tests/ult/t2/link-domain.test.ts and tests/ult/fin-t2/comparison.test.tsx",
+      "scope": "Member tool link-and-qr. Adult-held. Follows CLM-422-519.",
       "owner": "KW-tools/link-and-qr",
       "status": "pending-ben",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
@@ -71124,10 +71282,21 @@
     {
       "id": "CLM-423-162",
       "wording": "If you're in immediate danger, call 999. Someone who checks this device may see pages you visit or calls you make. If you can, use a device they can't check. If you're under 19, you can call Childline free on 0800 1111, day or night.",
-      "sources": ["lib/safety/watched-device.ts"],
-      "surfaces": ["/emergency", "/first-hour", "/topics/online-harms", "/guides/cyberbullying", "/guides/ai-photo-apps", "/guides/picture-help", "/guides/ai-companions"],
+      "sources": [
+        "lib/safety/watched-device.ts"
+      ],
+      "surfaces": [
+        "/emergency",
+        "/first-hour",
+        "/topics/online-harms",
+        "/guides/cyberbullying",
+        "/guides/ai-photo-apps",
+        "/guides/picture-help",
+        "/guides/ai-companions",
+        "/library/x/prompt-privacy"
+      ],
       "kind": "boundary",
-      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held, so it shows on no page. Asked for by Astra's check of the children's privacy assessment on 27 December 2026 (R09 J01-1, answer 3). Childline's number and hours: childline.org.uk/get-support/talking-childline-counsellor.",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held, so it shows on no page. Asked for by Astra's check of the children's privacy assessment on 27 December 2026 (R09 J01-1, answer 3). Childline's number and hours: childline.org.uk/get-support/talking-childline-counsellor. Also shown, held like everywhere else, in the prompt privacy check when the checked text mentions self-harm or suicide (features/prompt-privacy/ui/index.tsx, crisis).",
       "scope": "Held safety warning beside sensitive help.",
       "owner": "Team 6 Free tools",
       "status": "pending-ben",

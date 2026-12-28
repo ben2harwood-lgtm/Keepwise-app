@@ -43,7 +43,7 @@ export function ChecklistView({ ready, map, unreadable = false }: { ready: boole
 
   return <>
     <p><strong>Your family’s privacy checklist.</strong> Work through it on your family’s own accounts and devices, starting with each child’s apps.</p>
-    <p>A tick records your choice only: it changes no setting, and removal may not happen.</p>
+    <p>A mark records your choice only: it changes no setting, and removal may not happen.</p>
     {/* Shared abuse question, word for word (shared-words.md item 1): these steps change contact and location
         settings, which someone controlling the household could notice. CLM-422-506. */}
     <p>{PLAN_SAFETY.watched}</p>

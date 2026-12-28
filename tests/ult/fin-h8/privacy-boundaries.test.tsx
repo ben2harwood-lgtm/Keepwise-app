@@ -11,7 +11,7 @@ describe("FIN-H8 checklist boundaries", () => {
   it("shows the no-live-operation and nothing-stored boundary before any choice, including print", () => {
     const html = renderToStaticMarkup(<PrivacyReviewScreen />);
     expect(html.indexOf("Your family’s privacy checklist.")).toBeLessThan(html.indexOf("<input"));
-    expect(html).toContain("A tick records your choice only: it changes no setting, and removal may not happen.");
+    expect(html).toContain("A mark records your choice only: it changes no setting, and removal may not happen.");
     expect(html).toContain("Your marks stay on this page only. Nothing new is saved or sent.");
     // These limits precede the no-print parts so a printed plan retains them.
     expect(html.indexOf("Nothing new is saved or sent")).toBeLessThan(html.indexOf("no-print"));
