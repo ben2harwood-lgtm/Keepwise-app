@@ -151,6 +151,10 @@ it("asks the abuse question before starting, joining, inviting, approving, remov
   }
   // No browser dialog: the removal is confirmed on the page, after the question.
   expect(source).not.toContain("window.confirm");
+  // The account page can leave every household at once, so it asks first too, above the button.
+  const account = readFileSync("app/account/page.tsx", "utf8");
+  expect(account.indexOf('<AbuseFirst id="leave-watched" />')).toBeGreaterThan(0);
+  expect(account.indexOf('<AbuseFirst id="leave-watched" />')).toBeLessThan(account.indexOf("Leave shared households"));
   // Word for word the shared item 1, as the household plan's safety copy has it.
   expect(WATCHED).toBe(PLAN_SAFETY.watched);
 });
