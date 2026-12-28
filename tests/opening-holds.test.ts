@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 const LIVE = { NEXT_PUBLIC_APP_URL: "https://keepwise.uk", APP_URL: "https://keepwise.uk", KEEPWISE_RELEASE: "r0", KEEPWISE_HOLDING: "off", KEEPWISE_PREVIEW: "", LAUNCH_ALL: "" };
 const HOLDS = ["free-tools/code-word-fixes:codeWordFixesHeld", "safety/help-page-lines:helpPageLinesHeld", "safety/missing-child-help:missingChildHelpHeld",
-  "safety/picture-help:pictureHelpHeld", "safety/watched-device:watchedDeviceHeld"];
+  "safety/picture-help:pictureHelpHeld", "safety/help-pages-held:helpPagesHeld", "safety/watched-device:watchedDeviceHeld"];
 
 /** Loads the switches with only these corrections still held. */
 async function load(held: string[]) {
@@ -27,7 +27,7 @@ afterEach(() => {
 });
 
 describe("a page never opens with old words while its correction is off", () => {
-  it.each(["codeWordFixesHeld", "helpPageLinesHeld", "missingChildHelpHeld", "pictureHelpHeld", "watchedDeviceHeld", "ONLINE_HARMS"])("keeps keepwise.uk closed while %s", async name => {
+  it.each(["codeWordFixesHeld", "helpPageLinesHeld", "missingChildHelpHeld", "pictureHelpHeld", "helpPagesHeld", "watchedDeviceHeld", "ONLINE_HARMS"])("keeps keepwise.uk closed while %s", async name => {
     const site = await load([name]);
     expect(site.siteOpened("off")).toBe(false);
     expect(site.holdingAnswer("/", false, "keepwise.uk")).toBe("page");

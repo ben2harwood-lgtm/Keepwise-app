@@ -4,15 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
-  <title>Who to contact right now</title>
+  <title>Get help now</title>
   <link rel="stylesheet" href="app.css">
 </head>
 <body>
-  <!-- HELD, not in the apps: the offline page with every held card and correction on. It replaces mobile/www/emergency.html
-       in the change that takes helpPageLinesHeld(), missingChildHelpHeld(), pictureHelpHeld() and watchedDeviceHeld() off, once Ben has signed the lines.
-       Offline copy of the website's /emergency page (app/emergency/page.tsx).
-       See tests/mobile/emergency-parity.test.ts and mobile/tests/emergency.test.mjs for card and call checks.
-       A card that a link leads to is always open. The others fold away.
+  <!-- Built by scripts/build-offline-emergency.mjs from the website's words (lib/safety/help-pages.ts). Don't edit it by hand.
+       Every card is open, because older phones can't open a folded one from a link.
        Routing only: no advice beyond the website's page, nothing to sell. -->
   <header class="top">
     <div class="toolbar">
@@ -22,142 +19,247 @@
         Works offline
       </span>
     </div>
-    <p class="band"><a href="tel:999" aria-label="If anyone is in immediate danger or someone is threatening violence, call 999 now. Emergency services">If anyone is in immediate danger or someone is threatening violence, call 999 now.</a></p>
-    <h1>Who to contact <span>right now</span></h1>
-    <p class="lede">Otherwise, find your situation below. KeepWise doesn't handle emergencies. This page points you to the services set up to help. It works without a connection.</p>
+    <p class="band"><a href="tel:999" aria-label="Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. Emergency services">Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened.</a></p>
+    <h1>Get help now</h1>
+    <p><a href="#no-voice">Can't speak or hear?</a></p>
+    <p>KeepWise can't take reports or send help.</p>
+    <p><strong>Call <a href="tel:999" aria-label="999 emergency services">999</a> now for a serious injury or possible overdose, even if the person seems well. Call <a href="tel:999" aria-label="999 emergency services">999</a> if you can't keep yourself or someone else safe.</strong></p>
+    <p>Worried about self-harm but safe for now? <a href="#distress">Get urgent help now</a>.</p>
     <p><strong>Think your child is missing? Call <a href="tel:999" aria-label="999 emergency services">999</a> now if they're a young child, may be in danger, or you're not sure. Otherwise call <a href="tel:101" aria-label="101 police">101</a> now. You don't have to wait 24 hours. Then read the <a href="#missing">missing child help</a>.</strong></p>
     <p>In Northern Ireland, Tesco Mobile and giffgaff customers should call <a href="tel:02890650222" aria-label="028 9065 0222 police in Northern Ireland">028 9065 0222</a> instead of 101.</p>
-    <p>If you're in immediate danger, call <a href="tel:999" aria-label="999 emergency services">999</a>. Someone who checks this device may see pages you visit or calls you make. If you can, use a device they can't check. If you're under 19, you can call Childline free on <a href="tel:08001111" aria-label="0800 1111 Childline">0800 1111</a>, day or night.</p>
+    <p>Someone checking this device or account may see visits and calls. Use one they can't check or ask someone safe in person. <a href="#support-options">Other ways to get help</a>. Under 19? Call Childline free any time on <a href="tel:08001111" aria-label="0800 1111 Childline">0800 1111</a>.</p>
   </header>
   <main>
+    <nav class="card" aria-labelledby="situations-title">
+      <h2 id="situations-title">Find your situation</h2>
+      <ul>
+        <li><a href="#child-threatened">Blackmail, sexual pressure or threats to share pictures, videos or secrets</a></li>
+        <li><a href="#missing">You think your child is missing</a></li>
+        <li><a href="#hurt">Your child has been hurt or sexually assaulted</a></li>
+        <li><a href="#image-shared">A child's picture is being shared or threatened</a></li>
+        <li><a href="#bullying">Bullying or hate directed at your child</a></li>
+        <li><a href="#grooming">Grooming, secret chats or pressure to meet</a></li>
+        <li><a href="#scam">A scam, fraud, or money lost</a></li>
+        <li><a href="#platform">Harmful content or abuse on a platform</a></li>
+        <li><a href="#distress">Self-harm or distress for you or a child</a></li>
+        <li><a href="#school">A concern connected to school</a></li>
+        <li><a href="#worried">Worried about a child in general</a></li>
+        <li><a href="#support-options">Other ways to get help</a></li>
+      </ul>
+    </nav>
+    <section class="card" id="no-voice">
+      <h2>Need police but can't speak safely?</h2>
+      <p>Call <a href="tel:999" aria-label="999 emergency services">999</a> and listen. On a mobile, press 55 when asked. This connects you to police. Pressing 55 doesn't tell them where you are.</p>
+      <p>On a landline, stay on the line. Make a sound or give your location only if safe.</p>
+      <p><strong>British Sign Language?</strong> Use <a href="https://999bsl.co.uk/">999bsl.co.uk</a> or the 999 BSL app with internet access.</p>
+      <p><strong>Relay UK set up?</strong> Tap 999 in the app, confirm, then Join when asked.</p>
+      <p><strong>Textphone?</strong> Dial 18000.</p>
+      <p>If one way fails, try another now or ask someone safe to call <a href="tel:999" aria-label="999 emergency services">999</a>.</p>
+      <p>Only if your mobile is already registered and nothing else works, text 999 with the service, emergency and location. A delivery report isn't confirmation. No reply after a couple of minutes? Try another route now.</p>
+      <p>Need another language? If safe, ask police for an interpreter.</p>
+      <p>Under 19? <a href="https://www.childline.org.uk/get-support/1-2-1-counsellor-chat/">Childline chat</a> needs an account. Calls and chats can leave traces.</p>
+    </section>
     <section class="card" id="child-threatened">
-      <h2>Sextortion or blackmail in progress</h2>
-      <p>Someone is threatening you or your child, or threatening to share a picture, a video or a secret, unless you pay or do what they want.</p>
-      <p><strong>If anyone is in immediate danger, call <a href="tel:999" aria-label="999 emergency services">999</a> now. If someone is threatening violence, call <a href="tel:999" aria-label="999 emergency services">999</a> now.</strong></p>
-      <p>If you're in immediate danger, call <a href="tel:999" aria-label="999 emergency services">999</a>. Someone who checks this device may see pages you visit or calls you make. If you can, use a device they can't check. If you're under 19, you can call Childline free on <a href="tel:08001111" aria-label="0800 1111 Childline">0800 1111</a>, day or night.</p>
-      <p>Call <a href="tel:999" aria-label="999 emergency services">999</a> now if there may have been an overdose or serious self-injury, or if you can't keep yourself or someone else from harm. If you or your child are struggling to cope, call Samaritans free, any time, on <a href="tel:116123" aria-label="116 123 Samaritans">116 123</a>. It is not your fault, or your child's.</p>
-      <p><strong>Stop replying. Don't pay, don't send any more images or videos, and don't agree to meet.</strong> Paying tends to invite more demands.</p>
-      <p>If you're afraid of someone who watches your accounts or phone, get <a href="#scam">domestic abuse advice</a> first, from a device they can't check. If you've paid or shared bank details, call your bank on the number on your card or statement as soon as you can do that without risk.</p>
-      <p>You can report it without evidence. If you can do it without opening any pictures or videos, write down their usernames, what they said and any payment details. Then report the account in the app and block them. Don't put off blocking to collect evidence. Don't delete the chat, and never screenshot a nude or sexual image or video.</p>
-      <p>If there is no immediate danger, report the blackmail to police on <a href="tel:101" aria-label="101 police">101</a> now. You can report the threat even if you have never seen the image or video. If you've already blocked them or deleted the chat, still report it.</p>
+      <h2>Blackmail, sexual pressure or threats to share pictures, videos or secrets</h2>
+      <p><strong>Call <a href="tel:999" aria-label="999 emergency services">999</a> now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened.</strong></p>
+      <p><a href="#no-voice">Can't speak or hear?</a></p>
+      <p><strong>Call <a href="tel:999" aria-label="999 emergency services">999</a> now for a serious injury or possible overdose, even if the person seems well. Call <a href="tel:999" aria-label="999 emergency services">999</a> if you can't keep yourself or someone else safe.</strong></p>
+      <p>Worried about self-harm but safe for now? <a href="#distress">Get urgent help now</a>.</p>
+      <p><strong>Pressured to meet? If you or your child are going there, already there or the child is missing, call <a href="tel:999" aria-label="999 emergency services">999</a> now. Don't go to the meeting.</strong></p>
+      <p>Someone checking this device or account may see visits and calls. Use one they can't check or ask someone safe in person. <a href="#support-options">Other ways to get help</a>. Under 19? Call Childline free any time on <a href="tel:08001111" aria-label="0800 1111 Childline">0800 1111</a>.</p>
+      <p><strong>Don't pay, send anything or meet. You can get help even if you paid or sent pictures.</strong></p>
+      <p><strong>Tell an adult you trust now. If they don't help, try another. Don't tell anyone you fear. You can ask who might be told without explaining the secret.</strong></p>
+      <p>If you or your child are struggling to cope, call Samaritans free, any time, on <a href="tel:116123" aria-label="116 123 Samaritans">116 123</a>.</p>
+      <p>It is not your fault, or your child's.</p>
+      <p>If it isn't an emergency, call the police on <a href="tel:101" aria-label="101 police">101</a> now. Report threats even without a demand, picture or chat.</p>
+      <p>In Northern Ireland, Tesco Mobile and giffgaff customers should call <a href="tel:02890650222" aria-label="028 9065 0222 police in Northern Ireland">028 9065 0222</a> instead of 101.</p>
+      <p>If stopping contact, reporting or blocking could put you at risk, <a href="#support-options">get help privately first</a>. Otherwise stop replying and block them. Only report the account if safe without sending images. No proof needed.</p>
+      <p>Paid or shared bank details? When safe, call your bank now using your card or statement.</p>
+      <p><strong>Don't ask to see pictures. Could it be a nude or sexual picture or video of someone under 18 when it was made, even a fake? Don't open, save, screenshot, record, copy, download, show or share it. Already have it? Ask police now what to do. Follow their instructions.</strong></p>
       <h3>If you're under 18, or anyone pictured was under 18 when it was taken</h3>
-      <p>Don't open, save, screenshot, copy, download or forward a nude or sexual image or video of an under-18, and don't ask a child to show or resend it. If you already have it, in a message or on your device, ask the police straight away what to do with it, and don't keep it longer than they tell you to.</p>
-      <p>If you're under 18, tell an adult you trust, such as a teacher. If they don't help, or you're afraid of someone at home or school, tell a different adult you trust. Don't tell the person you're afraid of. <a href="https://www.childline.org.uk/">Childline</a> (under-19s): <a href="tel:08001111" aria-label="0800 1111 Childline">0800 1111</a>.</p>
-      <p>For suspected online child sexual abuse or grooming, you can also report to <a href="https://www.ceop.police.uk/ceop-reporting/">CEOP</a>.</p>
-      <p><a href="https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/">Report Remove</a> (Childline + Internet Watch Foundation) can help under-18s remove a sexual image or video of themselves that is online. <a href="https://takeitdown.ncmec.org/">Take It Down</a> can help the person pictured stop a sexual image or video spreading on platforms that take part, if they were under 18 when it was taken. That includes one they're worried will be shared. They need to have it on their own device already. Never get another copy to use it.</p>
+      <p><strong>Help to take down a nude or sexual picture or video of you</strong></p>
+      <p>Is it of you? Under 18 and it's online? <a href="https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/">Report Remove</a> can help with a Childline account. Under 18 when pictured, even if older now? <a href="https://takeitdown.ncmec.org/">Take It Down</a> may help on participating sites if it's already on the original device. Never open it or get another copy to report it. Unsure? Ask police.</p>
+      <p>Neither service removes copies from phones or encrypted chats. You can still ask Childline for help.</p>
+      <p>For suspected online child sexual abuse or grooming, you can also report to <a href="https://www.ceop.police.uk/ceop-reporting/">CEOP</a>. If police or children's social services already know, you don't need to.</p>
       <h3>If you're 18 or over, and everyone pictured was 18 or over when it was taken</h3>
-      <p>The Revenge Porn Helpline supports adults anywhere in the UK: <a href="tel:03456000459" aria-label="0345 6000 459 Revenge Porn Helpline">0345 6000 459</a>, 10am to 4pm, Monday to Thursday. On Fridays it may only answer emails. It closes on bank holidays and for longer at Christmas, so <a href="https://revengepornhelpline.org.uk/">check its website</a> before you call. Don't wait for it to open before you call the police.</p>
+      <p>The Revenge Porn Helpline supports adults anywhere in the UK: <a href="tel:03456000459" aria-label="0345 6000 459 Revenge Porn Helpline">0345 6000 459</a>, 10am to 4pm, Monday to Thursday. On Fridays it may only answer emails. It closes on bank holidays and for longer at Christmas. <a href="https://revengepornhelpline.org.uk/">Check the Revenge Porn Helpline's opening times</a> before you call. Don't wait for it to open before you call the police.</p>
       <p><a href="https://stopncii.org/">StopNCII</a> can help stop an intimate image or video of you being shared on platforms that take part, even if it is only a threat so far. You need to already have a copy (don't ask the blackmailer for one), and to have been 18 or over when it was taken. If you were under 18 when it was taken, use <a href="https://takeitdown.ncmec.org/">Take It Down</a> instead.</p>
     </section>
     <section class="card" id="missing">
       <h2>You think your child is missing</h2>
       <p><strong>Call <a href="tel:999" aria-label="999 emergency services">999</a> now if they're a young child, may be in danger, might hurt themselves, could easily come to harm, or may be with someone they only know online. If you're not sure whether they're in danger, call <a href="tel:999" aria-label="999 emergency services">999</a>.</strong></p>
+      <p><a href="#no-voice">Can't speak or hear?</a></p>
       <p>For a young child, call <a href="tel:999" aria-label="999 emergency services">999</a> first. Then check small spaces nearby.</p>
-      <p>If you're sure none of that applies, quickly try calling your child, check messages, and contact friends and family. If they're still missing, call the police on <a href="tel:101" aria-label="101 police">101</a> now. Don't wait until you've finished searching. If you become worried that they're in danger, call <a href="tel:999" aria-label="999 emergency services">999</a> straight away.</p>
+      <p>Sure none of those risks apply? Call <a href="tel:101" aria-label="101 police">101</a> now. Then try your child's number, check messages sent to you and contact only safe people. Any doubt about danger? Call <a href="tel:999" aria-label="999 emergency services">999</a> now.</p>
+      <p>In Northern Ireland, Tesco Mobile and giffgaff customers should call <a href="tel:02890650222" aria-label="028 9065 0222 police in Northern Ireland">028 9065 0222</a> instead of 101.</p>
       <p>You don't have to wait 24 hours to report a child missing.</p>
     </section>
-    <details id="hurt">
-      <summary>Your child has been hurt or sexually assaulted</summary>
-      <section class="card">
+    <section class="card" id="hurt">
       <h2>Your child has been hurt or sexually assaulted</h2>
       <p><strong>Call <a href="tel:999" aria-label="999 emergency services">999</a> now if they're seriously hurt, anyone is in danger, the person who did it is still there, or a sexual assault is happening now or has just happened.</strong></p>
-      <p>Is this happening to you, or has it happened? It isn't your fault. Tell an adult you trust, such as a teacher. If they don't help, or you're afraid of someone at home or school, tell a different adult you trust. Don't tell the person you're afraid of. Childline (under-19s): <a href="tel:08001111" aria-label="0800 1111 Childline">0800 1111</a>.</p>
-      <p>Otherwise, get medical help today, and call the police on <a href="tel:101" aria-label="101 police">101</a> or your local children's social services now. After a sexual assault, ask them about specialist medical care. You don't need evidence, and don't wait for the school.</p>
-      <p>Tell your child you believe them and it isn't their fault. Don't promise to keep it secret, and don't speak to the person who did it.</p>
+      <p><a href="#no-voice">Can't speak or hear?</a></p>
+      <p>Is this happening to you or has it happened? It isn't your fault.</p>
+      <p>Tell an adult you trust now. If they don't help, try another. Don't tell anyone you fear. You can sign or use a communication aid. Under 19? Call Childline on <a href="tel:08001111" aria-label="0800 1111 Childline">0800 1111</a>. Ask who might be told.</p>
+      <p><strong>Get medical help today for yourself or your child. After sexual assault, ask police or a doctor now for specialist medical care. If it isn't an emergency, call police on <a href="tel:101" aria-label="101 police">101</a> or children's social services now. Don't wait for school or proof.</strong></p>
+      <p>In Northern Ireland, Tesco Mobile and giffgaff customers should call <a href="tel:02890650222" aria-label="028 9065 0222 police in Northern Ireland">028 9065 0222</a> instead of 101.</p>
+      <p>In Northern Ireland, tell police about suspected serious crime against a child even if you've told social services.</p>
+      <p>Adults, listen, believe them and say it's not their fault. Don't promise secrecy or confront anyone. Still seek help if they take it back.</p>
+      <p><a href="#when-you-call">See what to say when you call</a>, and how to stay safe tonight.</p>
     </section>
-    </details>
     <section class="card" id="image-shared">
       <h2>A child's picture is being shared or threatened</h2>
-      <p><strong>If anyone is in immediate danger or someone is threatening violence, call <a href="tel:999" aria-label="999 emergency services">999</a> now.</strong></p>
-      <p>Is your child talking about hurting themselves, or are you worried they might? Call <a href="tel:999" aria-label="999 emergency services">999</a> now if there may have been an overdose or serious self-injury, or if you can't keep them from harm. <a href="#distress">If not, go to the help for a child at risk of self-harm first.</a></p>
-      <p>Is someone threatening you or your child, or pushing for money, more pictures or anything else? Don't pay, send anything or agree to meet. <a href="#child-threatened">Go to the blackmail help now.</a></p>
-      <p>It is not your child's fault. If you're under 18, tell an adult you trust, such as a teacher. If they don't help, or you're afraid of someone at home or school, tell a different adult you trust. Don't tell the person you're afraid of. Childline (under-19s): <a href="tel:08001111" aria-label="0800 1111 Childline">0800 1111</a>.</p>
-      <p><strong>Sure there's nothing nude or sexual in the picture?</strong> If there are threats or you suspect abuse, call the police. Call <a href="tel:999" aria-label="999 emergency services">999</a> now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on <a href="tel:101" aria-label="101 police">101</a> now. If none of that applies, write down what happened, report it in the app and ask for it to be taken down. If other pupils are involved, talk to your child about telling the school. You can stop here, or for bullying <a href="#bullying">go to the bullying help</a>.</p>
-      <p><strong>Not sure what it shows?</strong> Ask what happened, but don't ask to see it. Then follow the advice below. It's for nude or sexual pictures and videos, including fake, AI-generated or "nudify" ones.</p>
-      <p><strong>Don't open, save, screenshot, copy, download or forward a nude or sexual image or video of an under-18, and don't ask a child to show or resend it.</strong></p>
-      <p>If you already have it, in a message or on your device, ask the police straight away what to do with it, and don't keep it longer than they tell you to.</p>
-      <p><strong>Call the police</strong> if there are threats, pressure or suspected abuse, or if an adult asked for, made or shared a nude or sexual picture of a child. Don't wait for the school. Call <a href="tel:999" aria-label="999 emergency services">999</a> now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on <a href="tel:101" aria-label="101 police">101</a> now.</p>
+      <p><strong>Call <a href="tel:999" aria-label="999 emergency services">999</a> now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened.</strong></p>
+      <p><a href="#no-voice">Can't speak or hear?</a></p>
+      <p><strong>Call <a href="tel:999" aria-label="999 emergency services">999</a> now for a serious injury or possible overdose, even if the person seems well. Call <a href="tel:999" aria-label="999 emergency services">999</a> if you can't keep yourself or someone else safe.</strong></p>
+      <p>Worried about self-harm but safe for now? <a href="#distress">Get urgent help now</a>.</p>
+      <p><strong>Pressured to meet? If you or your child are going there, already there or the child is missing, call <a href="tel:999" aria-label="999 emergency services">999</a> now. Don't go to the meeting.</strong></p>
+      <p>Threats or pressure for money, pictures or a meeting? Don't pay, send anything or meet. <a href="#child-threatened">Get blackmail help now</a>.</p>
+      <p>Threats or sharing without permission aren't your fault, however often you sent it. You can ask police for help.</p>
+      <p>Tell an adult you trust now. If they don't help, try another. Don't tell anyone you fear. You can sign or use a communication aid. Under 19? Call Childline on <a href="tel:08001111" aria-label="0800 1111 Childline">0800 1111</a>. Ask who might be told.</p>
+      <p>If contacting home could put you in danger, tell someone outside your family first. <a href="https://www.gov.uk/stop-forced-marriage">Worried about forced marriage? Get help here</a>.</p>
+      <p><strong>Don't ask to see pictures. Could it be a nude or sexual picture or video of someone under 18 when it was made, even a fake? Don't open, save, screenshot, record, copy, download, show or share it. Already have it? Ask police now what to do. Follow their instructions.</strong></p>
+      <p>Unsure? Ask what happened without looking.</p>
+      <p>If school staff may be involved or contacting school could put someone at risk, ask police now who it's safe to tell. Don't contact school until then.</p>
+      <p>Already sure it's not nude or sexual? For threats or suspected abuse use the police advice below now. Otherwise, if safe, report it in the app and request removal. If pupils are involved, discuss telling a teacher only if safe. For bullying, <a href="#bullying">get bullying help</a>.</p>
+      <p><strong>If there are threats, pressure or suspected abuse, or an adult asked for, received, made or shared a nude or sexual picture of a child, call police. Don't wait for school. If it isn't an emergency, call the police on <a href="tel:101" aria-label="101 police">101</a> now.</strong></p>
+      <p>In Northern Ireland, Tesco Mobile and giffgaff customers should call <a href="tel:02890650222" aria-label="028 9065 0222 police in Northern Ireland">028 9065 0222</a> instead of 101.</p>
       <p>Also call <a href="tel:101" aria-label="101 police">101</a> for advice if a child in the picture is under 13, or if it was passed on without their agreement. You don't need to see it first.</p>
-      <p><strong>Are you the child in the picture?</strong> If someone shared it without your permission, that isn't your fault, even if you took it or sent it to one person. You can ask the police for help. They're there to protect you.</p>
-      <p>If someone who works at the school may be involved, don't tell the school first. Call the police now: <a href="tel:999" aria-label="999 emergency services">999</a> in an emergency, or <a href="tel:101" aria-label="101 police">101</a> if it isn't one.</p>
-      <p><strong>If other children are sharing it,</strong> talk to your child about telling the school's safeguarding or child-protection lead today. Explain that the school may tell the police or social services. In Northern Ireland, the school has to get safeguarding advice about a nude or semi-nude picture. If your child agrees, tell the lead together. Don't send anyone the picture or video.</p>
-      <p>If your child says no, nobody is at risk and none of the reasons above to call the police applies, ask what worries them, remind them about Childline and ask again soon. In Northern Ireland, call <a href="tel:101" aria-label="101 police">101</a> for advice if a child has shared a nude or semi-nude picture or video, even if everyone agreed. Elsewhere, you can still call <a href="tel:101" aria-label="101 police">101</a> for advice. If any child may be unsafe, tell the school today anyway, and explain who you're telling and why. If it can't wait, or school staff may be involved, call the police instead: <a href="tel:999" aria-label="999 emergency services">999</a> in an emergency, or <a href="tel:101" aria-label="101 police">101</a> if it isn't one.</p>
-      <p><a href="https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/">Report Remove</a> (Childline + Internet Watch Foundation) can help under-18s remove a sexual image or video of themselves that is online. <a href="https://takeitdown.ncmec.org/">Take It Down</a> can help the person pictured stop a sexual image or video spreading on platforms that take part, if they were under 18 when it was taken. That includes one they're worried will be shared. They need to have it on their own device already. Never get another copy to use it.</p>
-      <p>Report Remove can't delete copies on other people's phones or in encrypted chats such as WhatsApp.</p>
+      <p>In Northern Ireland call <a href="tel:101" aria-label="101 police">101</a> for advice about children sharing nude or semi-nude pictures or videos, even by agreement. Elsewhere you can also call <a href="tel:101" aria-label="101 police">101</a> for advice.</p>
+      <p>In Northern Ireland, the school has to get safeguarding advice about a nude or semi-nude picture.</p>
+      <p>If safe, discuss telling the safeguarding lead together about other pupils today. School may involve police or social services. Describe it. Never show or send it.</p>
+      <p>If any child may be unsafe, tell the safeguarding lead today if safe, even without agreement. Explain why. If it can't wait, call police now.</p>
+      <p>Child says no? Only if nobody's at risk and no police advice applies, ask why, mention Childline and ask again soon.</p>
+      <p><strong>Help to take down a nude or sexual picture or video of you</strong></p>
+      <p>Is it of you? Under 18 and it's online? <a href="https://www.childline.org.uk/info-advice/bullying-abuse-safety/online-mobile-safety/report-remove/">Report Remove</a> can help with a Childline account. Under 18 when pictured, even if older now? <a href="https://takeitdown.ncmec.org/">Take It Down</a> may help on participating sites if it's already on the original device. Never open it or get another copy to report it. Unsure? Ask police.</p>
+      <p>Neither service removes copies from phones or encrypted chats. You can still ask Childline for help.</p>
     </section>
     <section class="card" id="bullying">
       <h2>Your child is being bullied online</h2>
-      <p><strong>If there are threats of violence, or someone is in danger now, call <a href="tel:999" aria-label="999 emergency services">999</a>.</strong></p>
-      <p>Is your child talking about hurting themselves, or are you worried they might? Call <a href="tel:999" aria-label="999 emergency services">999</a> now if there may have been an overdose or serious self-injury, or if you can't keep them from harm. <a href="#distress">If not, go to the help for a child at risk of self-harm first.</a></p>
-      <p>Is someone pushing your child for money, pictures or a meeting? Stop replying. Don't pay, send anything or agree to meet. <a href="#child-threatened">Go to the blackmail help now.</a></p>
-      <p>Are you the one being bullied? Tell an adult you trust, such as a teacher. If they don't help, or you're afraid of someone at home or school, tell a different adult you trust. Don't tell the person you're afraid of. You can call Childline free, any time, on <a href="tel:08001111" aria-label="0800 1111 Childline">0800 1111</a>.</p>
-      <p><strong>Call the police</strong> if your child has been hurt, if there are threats, or if frightening or harassing messages keep coming. Call them too if your child is targeted because of their race, religion, disability, sexuality or being transgender, if someone is pushing them for money, pictures or a meeting, or if you suspect abuse. You don't need to collect evidence first. Call <a href="tel:999" aria-label="999 emergency services">999</a> now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on <a href="tel:101" aria-label="101 police">101</a> now.</p>
+      <p><strong>Call <a href="tel:999" aria-label="999 emergency services">999</a> now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened.</strong></p>
+      <p><a href="#no-voice">Can't speak or hear?</a></p>
+      <p><strong>Call <a href="tel:999" aria-label="999 emergency services">999</a> now for a serious injury or possible overdose, even if the person seems well. Call <a href="tel:999" aria-label="999 emergency services">999</a> if you can't keep yourself or someone else safe.</strong></p>
+      <p>Worried about self-harm but safe for now? <a href="#distress">Get urgent help now</a>.</p>
+      <p><strong>Pressured to meet? If you or your child are going there, already there or the child is missing, call <a href="tel:999" aria-label="999 emergency services">999</a> now. Don't go to the meeting.</strong></p>
+      <p>Threats or pressure for money, pictures or a meeting? Don't pay, send anything or meet. <a href="#child-threatened">Get blackmail help now</a>.</p>
+      <p>Are you the one being bullied? It isn't your fault.</p>
+      <p>Tell an adult you trust now. If they don't help, try another. Don't tell anyone you fear. You can sign or use a communication aid. Under 19? Call Childline on <a href="tel:08001111" aria-label="0800 1111 Childline">0800 1111</a>. Ask who might be told.</p>
+      <p><strong>Call the police if your child has been hurt, if there are threats, or if frightening or harassing messages keep coming. Call them too if your child is targeted because of their race, religion, disability, sexuality or being transgender, if someone is pushing them for money, pictures or a meeting, or if you suspect abuse. You don't need to collect evidence first. If it isn't an emergency, call the police on <a href="tel:101" aria-label="101 police">101</a> now.</strong></p>
+      <p>In Northern Ireland, Tesco Mobile and giffgaff customers should call <a href="tel:02890650222" aria-label="028 9065 0222 police in Northern Ireland">028 9065 0222</a> instead of 101.</p>
       <p>If an adult is doing this, it may be abuse. Don't speak to that person about it. Call the police now: <a href="tel:999" aria-label="999 emergency services">999</a> in an emergency, or <a href="tel:101" aria-label="101 police">101</a> if it isn't one.</p>
       <p>Tell your child you're glad they told you, and that it isn't their fault. Ask what they'd like to happen. Don't promise to keep it secret. If your child may be unsafe, you'll need to tell someone who can help, even if they don't want you to.</p>
-      <p><strong>Could there be a nude or sexual picture or video of anyone under 18, even a fake one? Don't open, save, screenshot, copy, download or forward it, or ask your child to show or resend it.</strong> <a href="#image-shared">Go to the help for that instead.</a></p>
-      <p>For anything else, don't reply. If you can do it without risk, write down what happened, when, on which app and the usernames involved, and keep the messages. Then report it in the app and block them. Don't put off blocking to collect evidence.</p>
-      <p>If other pupils are involved, talk to your child about telling the class teacher, form tutor or head of year. If any child may be unsafe, tell the school's safeguarding or child-protection lead today, even if your child says no, and explain who you're telling and why. If that lead may be involved, don't contact them. Ask the police or children's social services who to tell at school instead. If it can't wait, call the police now: <a href="tel:999" aria-label="999 emergency services">999</a> in an emergency, or <a href="tel:101" aria-label="101 police">101</a> if it isn't one.</p>
+      <p><strong>Don't ask to see pictures. Could it be a nude or sexual picture or video of someone under 18 when it was made, even a fake? Don't open, save, screenshot, record, copy, download, show or share it. Already have it? Ask police now what to do. Follow their instructions.</strong></p>
+      <p><a href="#image-shared">Get picture help</a>. Don't open anything to check.</p>
+      <p>Other bullying? If stopping contact, reporting or blocking could put you at risk, <a href="#support-options">get help privately first</a>. Otherwise stop replying and block them. Only report the account if safe without sending images. No proof needed.</p>
+      <p>If school staff may be involved or contacting school could put someone at risk, ask police now who it's safe to tell. Don't contact school until then.</p>
+      <p>Otherwise, discuss telling a teacher about pupils involved. If any child may be unsafe, tell the safeguarding lead today if safe, even without agreement. Explain why. If it can't wait, call police now.</p>
       <p>Your child can talk to Childline free, any time, on <a href="tel:08001111" aria-label="0800 1111 Childline">0800 1111</a>. Adults can call the NSPCC on <a href="tel:08088005000" aria-label="0808 800 5000 NSPCC Helpline">0808 800 5000</a>, 10am to 4pm, Monday to Friday.</p>
     </section>
-    <details id="grooming">
-      <summary>Suspected grooming</summary>
-      <section class="card">
-      <h2>Suspected grooming</h2>
-      <p>Someone contacting a child sexually, or pressuring them to move to a private or secret app. It could be a stranger, someone they know or someone their own age.</p>
-      <p><strong>Is the abuse happening now, or is your child going to meet them, already with them, or missing? Call <a href="tel:999" aria-label="999 emergency services">999</a> now. Don't confront the person, and don't arrange a meeting yourself.</strong></p>
-      <p>Is this happening to you, or has it happened? It isn't your fault. Tell an adult you trust, such as a teacher. If they don't help, or you're afraid of someone at home or school, tell a different adult you trust. Don't tell the person you're afraid of. Childline (under-19s): <a href="tel:08001111" aria-label="0800 1111 Childline">0800 1111</a>.</p>
+    <section class="card" id="grooming">
+      <h2>Grooming, secret chats or pressure to meet</h2>
+      <p><strong>Call <a href="tel:999" aria-label="999 emergency services">999</a> now if abuse is happening, you or your child are going to meet them or with them, or the child is missing. Don't go to the meeting or confront them.</strong></p>
+      <p><a href="#no-voice">Can't speak or hear?</a></p>
+      <p>Sexual messages or pressure to keep chats secret can come from someone you like or someone your age.</p>
+      <p>Is this happening to you or has it happened? It isn't your fault.</p>
+      <p>Tell an adult you trust now. If they don't help, try another. Don't tell anyone you fear. You can sign or use a communication aid. Under 19? Call Childline on <a href="tel:08001111" aria-label="0800 1111 Childline">0800 1111</a>. Ask who might be told.</p>
+      <p><strong>Don't ask to see pictures. Could it be a nude or sexual picture or video of someone under 18 when it was made, even a fake? Don't open, save, screenshot, record, copy, download, show or share it. Already have it? Ask police now what to do. Follow their instructions.</strong></p>
       <p><strong>If you suspect abuse, call the police. Call <a href="tel:999" aria-label="999 emergency services">999</a> now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on <a href="tel:101" aria-label="101 police">101</a> now.</strong></p>
-      <p>You can also report to <a href="https://www.ceop.police.uk/ceop-reporting/">CEOP</a>. CEOP is for online child sexual abuse and grooming. If you've already told the police or children's social services, you don't need to tell CEOP as well. For bullying on its own, use the <a href="#bullying">bullying help</a>. For a fake or hacked account on its own, use the <a href="#platform">harmful content help</a>.</p>
+      <p>In Northern Ireland, Tesco Mobile and giffgaff customers should call <a href="tel:02890650222" aria-label="028 9065 0222 police in Northern Ireland">028 9065 0222</a> instead of 101.</p>
+      <p>For suspected online child sexual abuse or grooming, you can also report to <a href="https://www.ceop.police.uk/ceop-reporting/">CEOP</a>. If police or children's social services already know, you don't need to.</p>
+      <p><a href="#when-you-call">See what to say when you call</a>, and how to stay safe tonight.</p>
     </section>
-    </details>
     <section class="card" id="scam">
       <h2>A scam, fraud, or money lost</h2>
-      <p><strong>If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call <a href="tel:999" aria-label="999 emergency services">999</a> now. Don't hand anything over. If the scam is still happening and it isn't an emergency, call the police on <a href="tel:101" aria-label="101 police">101</a>.</strong></p>
-      <p>Hang up, stop replying and don't send any more money.</p>
-      <p>Could someone who hurts or controls you be watching this device or your accounts? If you're afraid of them, don't change anything yet. Use a device they can't check and get domestic abuse advice first.</p>
-      <p>England, for women: <a href="tel:08082000247" aria-label="0808 2000 247 National Domestic Abuse Helpline">0808 2000 247</a>. England, for anyone, including men: Victim Support, <a href="tel:08081689111" aria-label="0808 168 9111 Victim Support">0808 168 9111</a>. Scotland, for anyone: <a href="tel:08000271234" aria-label="0800 027 1234 Scottish domestic abuse helpline">0800 027 1234</a>. Wales, for anyone: <a href="tel:08088010800" aria-label="0808 80 10 800 Welsh domestic abuse helpline">0808 80 10 800</a>. Northern Ireland, for anyone aged 18 or over: <a href="tel:08088021414" aria-label="0808 802 1414 Northern Ireland domestic abuse helpline">0808 802 1414</a>. If you're under 19: Childline, <a href="tel:08001111" aria-label="0800 1111 Childline">0800 1111</a>.</p>
-      <p>Can someone see or control your screen, or did you install an app they told you to? Disconnect that device from the internet now.</p>
-      <p>On a call with them? Hang up. Use a different phone line if you can. If you call your bank on the landline they rang, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes after hanging up, because the scammer may still be connected.</p>
-      <p><strong>Sent money, approved a payment, or shared a bank login, bank code or card details? Call your bank or card provider now on the number on your card or statement, even if nothing has left your account.</strong></p>
-      <p>Money arrived that you weren't expecting, and someone wants it passed on? Don't send it. Tell your bank now.</p>
-      <p>Then report it: <a href="https://www.reportfraud.police.uk/">Report Fraud (formerly Action Fraud)</a> · <a href="tel:03001232040" aria-label="0300 123 2040 Report Fraud">0300 123 2040</a> (England, Wales, Northern Ireland). If you live in Scotland or it happened there, call Police Scotland on <a href="tel:101" aria-label="101 Police Scotland">101</a> from Scotland or <a href="tel:03004260101" aria-label="0300 426 0101 Police Scotland">0300 426 0101</a> from elsewhere in the UK.</p>
-      <p>In Northern Ireland, call the police on <a href="tel:101" aria-label="101 police">101</a> instead if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the victim may be vulnerable, or if the police could preserve evidence or prevent a loss.</p>
+      <p><strong>Danger, threats of violence or can't stay safe? Scammer there or someone coming for cash, cards or valuables? If so, hang up on the scammer. Call <a href="tel:999" aria-label="999 emergency services">999</a> now, on another line if possible. Give nothing. Can't get through or still connected? If safe, ask someone nearby to call <a href="tel:999" aria-label="999 emergency services">999</a>.</strong></p>
+      <p><a href="#no-voice">Can't speak or hear?</a></p>
+      <p>Worried about self-harm but safe for now? <a href="#distress">Get urgent help now</a>.</p>
+      <p><strong>Threats to share a picture, video or secret, or sexual pressure? Don't pay or send anything. <a href="#child-threatened">Get blackmail help now</a>.</strong></p>
+      <p><strong>Could a call or change alert someone you fear? Stop here. <a href="#support-options">Get help privately</a> before non-emergency calls, blocking or changes.</strong></p>
+      <p>If safe, hang up and stop replying. Don't send money or codes.</p>
+      <p>Can the scammer see or control your screen, or did you install an app they suggested? Keep a way to get help. If safe, disconnect now. Turn off Wi-Fi and mobile data. Unplug any network cable. Don't bank on that device.</p>
+      <p>Hang up. Try another line. Calling your bank on the landline the scammer rang? They may still be connected. Call someone else whose voice you know first to check, or wait at least 10 to 15 minutes after hanging up. Never wait to call <a href="tel:999" aria-label="999 emergency services">999</a>.</p>
+      <p><strong>Payment you don't recognise, money sent, bank details or codes shared, or account at risk? Call your bank or card provider now, even if nothing's missing. Use the number on your card or statement.</strong></p>
+      <p>Asked to lend your account or pass on money? Even if you agreed, don't move or spend it. Tell your bank and police now. Children, tell a trusted adult too.</p>
+      <p>No safe phone or credit? Ask someone safe in person to help you call.</p>
+      <p id="another-adult">Worried someone is taking another adult's money or putting them under pressure? If safe, speak to them privately and ask what help they want. Don't confront the person you're worried about or use someone else's banking details. You can tell adult safeguarding services where they live.</p>
+      <p>Find adult safeguarding services in <a href="https://www.nhs.uk/social-care-and-support/help-from-social-services-and-charities/abuse-and-neglect-adults-at-risk/">England</a>, <a href="https://www.gov.wales/safeguarding-adults-reporting-suspected-abuse-neglect-or-harm">Wales</a>, <a href="https://www.careinfoscotland.scot/topics/your-rights/adult-support-and-protection/further-information/">Scotland</a> or <a href="https://www.nidirect.gov.uk/articles/who-contact-if-you-suspect-abuse-exploitation-or-neglect">Northern Ireland</a>.</p>
+      <p><strong>Emergency? Call <a href="tel:999" aria-label="999 emergency services">999</a> now.</strong></p>
+      <p><strong>Live in Scotland or did it happen there?</strong> Call Police Scotland on <a href="tel:101" aria-label="101 police">101</a> in Scotland or <a href="tel:03004260101" aria-label="0300 426 0101 Police Scotland">0300 426 0101</a> elsewhere in the UK.</p>
+      <p>Elsewhere call <a href="tel:101" aria-label="101 police">101</a> for ongoing non-emergency scams.</p>
+      <p><strong>England and Wales.</strong> Also call <a href="tel:101" aria-label="101 police">101</a> if a crime is about to happen, the suspect is known or easily identified in the UK, or someone may be vulnerable.</p>
+      <p><strong>Northern Ireland.</strong> Also call <a href="tel:101" aria-label="101 police">101</a> if it happened in the last 24 hours, you know the suspect and they live there, someone may be vulnerable or police could preserve evidence or prevent loss.</p>
+      <p>On Tesco Mobile or giffgaff in Northern Ireland use <a href="tel:02890650222" aria-label="028 9065 0222 police in Northern Ireland">028 9065 0222</a> instead of 101.</p>
+      <p>Otherwise use <a href="https://www.reportfraud.police.uk/">Report Fraud online</a> or call <a href="tel:03001232040" aria-label="0300 123 2040 Report Fraud">0300 123 2040</a>.</p>
     </section>
     <section class="card" id="platform">
       <h2>Harmful content or abuse on a platform</h2>
-      <p>Fake accounts or harmful material. For bullying, use the <a href="#bullying">bullying help</a>.</p>
-      <p>If someone is threatening a child, or may be abusing one, contact the police first. Call <a href="tel:999" aria-label="999 emergency services">999</a> now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on <a href="tel:101" aria-label="101 police">101</a> now. Have you come across what looks like a sexual picture or video of a child? Don't open, save or share it. If you already know the public web address, report it to the <a href="https://www.iwf.org.uk/en/uk-report/">Internet Watch Foundation</a> at iwf.org.uk/report. Don't search for it or open it to find the address. If you don't have the address, report the account in the app. You can still tell the police without a link or a copy.</p>
-      <p>For anything else, report it to the platform first. If that doesn't resolve it, use <a href="https://reportharmfulcontent.com/">Report Harmful Content</a> for platform-reporting guidance. It is not the route for sexual images of under-18s; use the <a href="#image-shared">picture help</a> for that.</p>
+      <p>Fake accounts or harmful material.</p>
+      <p>If someone is threatening a child, or may be abusing one, contact the police first.</p>
+      <p><strong>Call <a href="tel:999" aria-label="999 emergency services">999</a> now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened.</strong></p>
+      <p><a href="#no-voice">Can't speak or hear?</a></p>
+      <p>If it isn't an emergency, call the police on <a href="tel:101" aria-label="101 police">101</a> now.</p>
+      <p>In Northern Ireland, Tesco Mobile and giffgaff customers should call <a href="tel:02890650222" aria-label="028 9065 0222 police in Northern Ireland">028 9065 0222</a> instead of 101.</p>
+      <p>Worried about self-harm but safe for now? <a href="#distress">Get urgent help now</a>.</p>
+      <p>Pressured to hurt yourself, someone else or an animal? Don't do it. Tell police and someone you trust now.</p>
+      <p>Worried someone is drawing a child into terrorism? In an emergency call <a href="tel:999" aria-label="999 emergency services">999</a>. Otherwise ask the police or children's social services for help.</p>
+      <p><strong>Don't ask to see pictures. Could it be a nude or sexual picture or video of someone under 18 when it was made, even a fake? Don't open, save, screenshot, record, copy, download, show or share it. Already have it? Ask police now what to do. Follow their instructions.</strong></p>
+      <p><a href="#image-shared">Get picture help</a>. Don't open anything to check.</p>
+      <p>Already know the picture's public address? Report it to the Internet Watch Foundation at <a href="https://www.iwf.org.uk/report/">www.iwf.org.uk/report/</a>. Never search for it. No link? Tell police without a copy.</p>
+      <p>For bullying, <a href="#bullying">get bullying help</a>.</p>
+      <p>For anything else, report it to the platform first if safe.</p>
+      <p>If that doesn't resolve it, use <a href="https://reportharmfulcontent.com/">Report Harmful Content for</a> platform-reporting guidance.</p>
+      <p>Could a call or change alert someone you fear? Stop here. <a href="#support-options">Get help privately</a> before non-emergency calls, blocking or changes.</p>
       <p>Hacked account? Use the service's own account recovery, from a device you trust. Report Harmful Content does not review hacked accounts.</p>
     </section>
     <section class="card" id="distress">
-      <h2>Your child is distressed, or at risk of self-harm</h2>
-      <p><strong>Call <a href="tel:999" aria-label="999 emergency services">999</a> if their life is at risk: a possible overdose, serious self-injury, or you feel unable to keep them from harm.</strong></p>
-      <p>If your child is thinking about hurting themselves or ending their life and you can keep them from harm for now, stay with them and seek urgent advice today from their GP, out-of-hours service or mental health team. If you become unsure you can keep them from harm, call <a href="tel:999" aria-label="999 emergency services">999</a>.</p>
+      <h2>Self-harm or distress for you or a child</h2>
+      <p><strong>Call <a href="tel:999" aria-label="999 emergency services">999</a> now for a serious injury or possible overdose, even if the person seems well. Call <a href="tel:999" aria-label="999 emergency services">999</a> if you can't keep yourself or someone else safe.</strong></p>
+      <p><a href="#no-voice">Can't speak or hear?</a></p>
+      <p>If safe, stay with the child until help takes over. Alone? Ask someone safe to stay. If you're worried about self-harm but safe for now, get urgent help now from a GP, out-of-hours team or the services below. Calls and visits may show on this device.</p>
+      <p>Listen calmly. You can ask, “Are you thinking about suicide now?” If they can't answer and you're worried, get help anyway.</p>
       <p>For urgent mental health help in England, Scotland or Wales, call <a href="tel:111" aria-label="111 NHS">111</a> and choose the mental health option. In Northern Ireland, call Lifeline on <a href="tel:08088088000" aria-label="0808 808 8000 Lifeline">0808 808 8000</a>.</p>
-      <p><a href="https://www.childline.org.uk/">Childline</a> (under-19s): <a href="tel:08001111" aria-label="0800 1111 Childline">0800 1111</a></p>
-      <p>Shout (24/7 text): <strong>text SHOUT to <a href="sms:85258" aria-label="85258 Shout">85258</a></strong></p>
+      <p>Even if it happened before and they say they're all right now, ask their GP for advice. Get medical help for any injury that worries you.</p>
+      <p>Childline (under-19s): <a href="tel:08001111" aria-label="0800 1111 Childline">0800 1111</a></p>
+      <p>Shout (24/7 text): text SHOUT to <a href="sms:85258" aria-label="85258 Shout">85258</a></p>
       <p>Samaritans (anyone, 24/7): <a href="tel:116123" aria-label="116 123 Samaritans">116 123</a></p>
+      <p>Can't get through? Try another service here. If you can't stay safe, call <a href="tel:999" aria-label="999 emergency services">999</a> now.</p>
     </section>
-    <details id="school">
-      <summary>A concern connected to school</summary>
-      <section class="card">
+    <section class="card" id="school">
       <h2>A concern connected to school</h2>
-      <p>Peer-on-peer abuse or image-sharing among classmates. For bullying, use the <a href="#bullying">bullying help</a>.</p>
-      <p>If you suspect abuse, blackmail or sexual pressure, call the police. Don't wait for the school. Call <a href="tel:999" aria-label="999 emergency services">999</a> now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on <a href="tel:101" aria-label="101 police">101</a> now.</p>
-      <p>If someone who works at the school may be involved, don't speak to that person about it. If you suspect abuse, there are threats, a child may be unsafe, or there may be a nude or sexual picture of a child, call the police first. Call <a href="tel:999" aria-label="999 emergency services">999</a> now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on <a href="tel:101" aria-label="101 police">101</a> now. If none of that applies, tell the head teacher, unless they may be involved. If they may be involved, follow the school's published procedure for reporting concerns about the head teacher. In Scotland, you can also contact your council's education department.</p>
-      <p>If pupils are sharing a picture of a child, <a href="#image-shared">go to the picture help</a>. For other concerns involving pupils, talk to your child about telling the school's safeguarding or child-protection lead today. If any child may be unsafe, tell the lead today, even if your child doesn't agree. If it can't wait, call the police now: <a href="tel:999" aria-label="999 emergency services">999</a> in an emergency, or <a href="tel:101" aria-label="101 police">101</a> if it isn't one. If you need to report a child-protection concern, contact children's social services where the child lives. In Northern Ireland, contact the Gateway team at the child's Health and Social Care Trust in office hours, or call the Regional Emergency Social Work Service on <a href="tel:08001979995" aria-label="0800 197 9995 Regional Emergency Social Work Service">0800 197 9995</a> at other times. Use CEOP for online sexual abuse or grooming.</p>
+      <p><strong>Call <a href="tel:999" aria-label="999 emergency services">999</a> now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened.</strong></p>
+      <p><a href="#no-voice">Can't speak or hear?</a></p>
+      <p>Peer-on-peer abuse or image-sharing among classmates.</p>
+      <p><strong>For suspected abuse, blackmail, sexual pressure, threats, a child at risk or staff involvement with possible nude or sexual pictures of a child, call police first. If it isn't an emergency, call the police on <a href="tel:101" aria-label="101 police">101</a> now.</strong></p>
+      <p>In Northern Ireland, Tesco Mobile and giffgaff customers should call <a href="tel:02890650222" aria-label="028 9065 0222 police in Northern Ireland">028 9065 0222</a> instead of 101.</p>
+      <p><strong>Staff involved? Don't approach them. If any of these risks apply, ask police who it's safe to tell before contacting school.</strong></p>
+      <p>For other staff concerns tell the head, or follow the school's reporting procedure if the head may be involved. In Scotland you can also contact the council's education department.</p>
+      <p>For bullying, <a href="#bullying">get bullying help</a>.</p>
+      <p>Pupils sharing pictures? <a href="#image-shared">Get picture help</a>. For other pupil concerns, if safe, discuss telling the safeguarding lead today.</p>
+      <p>If any child may be unsafe, tell the safeguarding lead today if safe, even without agreement. Explain why. If it can't wait, call police now.</p>
+      <p>For children's social services see <a href="#worried">worried about a child</a>. For online sexual abuse see <a href="#grooming">grooming help</a>.</p>
+      <p><a href="#when-you-call">See what to say when you call</a>, and how to stay safe tonight.</p>
     </section>
-    </details>
-    <details id="worried">
-      <summary>Worried about a child in general</summary>
-      <section class="card">
+    <section class="card" id="worried">
       <h2>Worried about a child in general</h2>
       <p><strong>If a child may be unsafe, don't wait for a helpline to open. Call <a href="tel:999" aria-label="999 emergency services">999</a> now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on <a href="tel:101" aria-label="101 police">101</a> now, or contact children's social services where the child lives. In Northern Ireland, that's the Gateway team in office hours, and the Regional Emergency Social Work Service on <a href="tel:08001979995" aria-label="0800 197 9995 Regional Emergency Social Work Service">0800 197 9995</a> at other times.</strong></p>
+      <p><a href="#no-voice">Can't speak or hear?</a></p>
+      <p>In Northern Ireland, Tesco Mobile and giffgaff customers should call <a href="tel:02890650222" aria-label="028 9065 0222 police in Northern Ireland">028 9065 0222</a> instead of 101.</p>
+      <p>Find children's social services in <a href="https://www.gov.uk/report-child-abuse-to-local-council">England</a>, <a href="https://www.mygov.scot/report-child-protection-concern">Scotland</a>, <a href="https://www.gov.wales/report-suspected-abuse-neglect-or-harm-child-or-young-person">Wales</a> or <a href="https://www.nidirect.gov.uk/publications/gateway-service-teams-contact-details">Northern Ireland</a>.</p>
+      <p>Can't reach social services? Call police now.</p>
+      <p>In Northern Ireland, tell police about suspected serious crime against a child even if you've told social services.</p>
+      <p id="when-you-call">When you call, say when the child might next see the person, including any handover. Ask what to do tonight. If another child was involved, ask how to keep both safe.</p>
+      <p>Worried about what might happen to your family? You can tell children's social services what you're afraid of and ask what happens next.</p>
       <p><a href="https://www.nspcc.org.uk/">NSPCC Helpline</a>: <a href="tel:08088005000" aria-label="0808 800 5000 NSPCC Helpline">0808 800 5000</a> (phone Mon–Fri 10am–4pm).</p>
+      <p>Adults can ask the NSPCC for advice without giving their name. They can ask for an interpreter. Say if a call back could put someone at risk.</p>
       <p>The NSPCC receives email at help@nspcc.org.uk from 11am to 4pm every day. Email sent outside those hours will not be received.</p>
     </section>
-    </details>
+    <section class="card" id="support-options">
+      <h2>Other ways to get help</h2>
+      <p><strong>Call <a href="tel:999" aria-label="999 emergency services">999</a> now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened.</strong></p>
+      <p><a href="#no-voice">Can't speak or hear?</a></p>
+      <p>Afraid of someone who hurts or controls you? Use a device they can't check. For free domestic abuse help at any time of day:</p>
+      <p>England, for women: <a href="tel:08082000247" aria-label="0808 2000 247 National Domestic Abuse Helpline">0808 2000 247</a>. England, for anyone, including men: Victim Support, <a href="tel:08081689111" aria-label="0808 168 9111 Victim Support">0808 168 9111</a>. Scotland, for anyone: <a href="tel:08000271234" aria-label="0800 027 1234 Scottish domestic abuse helpline">0800 027 1234</a>. Wales, for anyone: <a href="tel:08088010800" aria-label="0808 80 10 800 Welsh domestic abuse helpline">0808 80 10 800</a>. Northern Ireland, for anyone aged 18 or over: <a href="tel:08088021414" aria-label="0808 802 1414 Northern Ireland domestic abuse helpline">0808 802 1414</a>. If you're under 19: Childline, <a href="tel:08001111" aria-label="0800 1111 Childline">0800 1111</a>.</p>
+      <p>Afraid someone will force you to marry or take you abroad? Ask for help away from your family. Get help from the <a href="https://www.gov.uk/stop-forced-marriage">Forced Marriage Unit</a>. Call <a href="tel:02070080151" aria-label="020 7008 0151 Forced Marriage Unit">020 7008 0151</a>, or <a href="tel:02070085000" aria-label="020 7008 5000 Forced Marriage Unit outside office hours">020 7008 5000</a> outside office hours.</p>
+    </section>
   </main>
   <footer class="foot"><p>General signposting, not legal or professional advice. Checked against the website's emergency page when this version of the app was built.</p></footer>
 </body>

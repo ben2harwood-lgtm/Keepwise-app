@@ -70066,7 +70066,7 @@
     },
     {
       "id": "CLM-1227-009",
-      "wording": "Immediate danger, a risk to life or a serious crime happening now: call 999. Can’t speak? Call 999 from a mobile, listen, and press 55 when you’re asked to. To report a crime that isn’t an emergency, call the police on 101. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 wherever this sheet says 101.",
+      "wording": "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. Can’t speak? Call 999 and listen. On a mobile, press 55 when asked. This connects you to police. Pressing 55 doesn’t tell them where you are. On a landline, stay on the line. Make a sound or give your location only if safe. British Sign Language? Use 999bsl.co.uk or the 999 BSL app with internet access. Textphone? Dial 18000. If it isn’t an emergency, call the police on 101 now. In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 wherever this sheet says 101.",
       "sources": ["lib/safety/printed-pack-lines.ts"],
       "surfaces": ["/library/first-phone/pack"],
       "kind": "boundary",
@@ -70114,7 +70114,7 @@
     },
     {
       "id": "CLM-1227-013",
-      "wording": "A nude or sexual picture or video of you online, and you’re under 18? That includes fakes. Use Report Remove: childline.org.uk. Worried it will be shared? Use takeitdown.ncmec.org only if you already have it on your own device. Never get another copy to use it. Report Remove can’t remove copies on other people’s phones or in encrypted chats. An adult can sit with you while you do it. Never open, save, copy or forward a picture like this, or get another copy, to report it.",
+      "wording": "A nude or sexual picture or video? Is it of you? Under 18 and it’s online? Report Remove can help with a Childline account. Under 18 when pictured, even if older now? Take It Down may help on participating sites if it’s already on the original device. Never open it or get another copy to report it. Unsure? Ask police. Report Remove: childline.org.uk. Take It Down: takeitdown.ncmec.org. Don’t ask to see pictures. Could it be a nude or sexual picture or video of someone under 18 when it was made, even a fake? Don’t open, save, screenshot, record, copy, download, show or share it. Already have it? Ask police now what to do. Follow their instructions. Neither service removes copies from phones or encrypted chats. You can still ask Childline for help.",
       "sources": ["lib/safety/printed-pack-lines.ts"],
       "surfaces": ["/library/first-phone/pack"],
       "kind": "boundary",
@@ -70138,7 +70138,7 @@
     },
     {
       "id": "CLM-1227-015",
-      "wording": "Worried about a child? NSPCC Helpline 0808 800 5000, Monday to Friday, 10am to 4pm. Email help@nspcc.org.uk only between 11am and 4pm, any day. Email sent outside those hours will not be received. If it can’t wait, call the police on 101 or your local children’s social services.",
+      "wording": "Worried a child may be unsafe? Don’t wait for a helpline to open. Call 999 in an emergency. Otherwise call the police on 101 or children’s social services now. You don’t need proof. In Northern Ireland, tell police about suspected serious crime against a child even if you’ve told social services. NSPCC Helpline 0808 800 5000, Monday to Friday, 10am to 4pm. Email help@nspcc.org.uk only between 11am and 4pm, any day. Email sent outside those hours will not be received.",
       "sources": ["lib/safety/printed-pack-lines.ts"],
       "surfaces": ["/library/first-phone/pack"],
       "kind": "boundary",
@@ -70162,7 +70162,7 @@
     },
     {
       "id": "CLM-1227-017",
-      "wording": "Lost money or shared bank details in a scam? Hang up on the scammer. Use a different phone if you can, because the scammer may still be on the landline. Call 999 now if the scammer is there with you, or if someone is coming to collect cash, cards or valuables. Don’t wait to call 999. Don’t hand anything over. Could someone who hurts or controls you be watching this device or your accounts? If you’re afraid of them, don’t change anything yet. Use a device they can’t check and get domestic abuse advice first. Otherwise, call your bank on the number on your card or statement. If you must call your bank on the same landline, wait at least 10 to 15 minutes after hanging up.",
+      "wording": "Lost money or shared bank details in a scam? Danger, threats of violence or can’t stay safe? Scammer there or someone coming for cash, cards or valuables? If so, hang up on the scammer. Call 999 now, on another line if possible. Give nothing. Can’t get through or still connected? If safe, ask someone nearby to call 999. Could a call or change alert someone you fear? Stop here. Use a device they can’t check and get domestic abuse advice before non-emergency calls, blocking or changes. If safe, hang up and stop replying. Don’t send money or codes. Can the scammer see or control your screen, or did you install an app they suggested? Keep a way to get help. If safe, disconnect now. Turn off Wi-Fi and mobile data. Unplug any network cable. Don’t bank on that device. Hang up. Try another line. Calling your bank on the landline the scammer rang? They may still be connected. Call someone else whose voice you know first to check, or wait at least 10 to 15 minutes after hanging up. Never wait to call 999. Payment you don’t recognise, money sent, bank details or codes shared, or account at risk? Call your bank or card provider now, even if nothing’s missing. Use the number on your card or statement. Asked to lend your account or pass on money? Even if you agreed, don’t move or spend it. Tell your bank and police now. Children, tell a trusted adult too.",
       "sources": ["lib/safety/printed-pack-lines.ts"],
       "surfaces": ["/library/first-phone/pack"],
       "kind": "boundary",
@@ -70174,7 +70174,7 @@
     },
     {
       "id": "CLM-1227-018",
-      "wording": "Reporting a scam: call 999 now in an emergency, including if the scammer is there or someone is coming to collect cash, cards or valuables. The following advice is for non-emergencies. If it’s still happening, call 101. If you live in Scotland or it happened there, call Police Scotland on 101 from Scotland or 0300 426 0101 from elsewhere in the UK. In England and Wales, call 101 if the victim is vulnerable, the suspect is known or easily identified in the UK, or a crime is about to happen. In Northern Ireland, call the police on 101 if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the victim may be vulnerable, or if the police could preserve evidence or prevent a loss. For other scams in England, Wales or Northern Ireland, report to Report Fraud at reportfraud.police.uk or on 0300 123 2040.",
+      "wording": "Reporting a scam: Emergency? Call 999 now. Live in Scotland or did it happen there? Call Police Scotland on 101 in Scotland or 0300 426 0101 elsewhere in the UK. Elsewhere call 101 for ongoing non-emergency scams. England and Wales. Also call 101 if a crime is about to happen, the suspect is known or easily identified in the UK, or someone may be vulnerable. Northern Ireland. Also call 101 if it happened in the last 24 hours, you know the suspect and they live there, someone may be vulnerable or police could preserve evidence or prevent loss. On Tesco Mobile or giffgaff in Northern Ireland use 028 9065 0222 instead of 101. Otherwise use Report Fraud online or call 0300 123 2040. Report Fraud: reportfraud.police.uk.",
       "sources": ["lib/safety/printed-pack-lines.ts"],
       "surfaces": ["/library/first-phone/pack"],
       "kind": "boundary",
@@ -91951,6 +91951,2319 @@
       "owner": "Content: members' app guides, Astra 28 Dec fixes",
       "status": "pending-ben",
       "withdrawWhen": "The platform changes the setting, rule or wording this sentence relies on, or a recheck finds it no longer matches."
+    },
+    {
+      "id": "CLM-423-182",
+      "wording": "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line HELP.THRESHOLD. Astra's joined safeguarding check, roll-26 Q01 J01-2.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-183",
+      "wording": "If it isn't an emergency, call the police on 101 now.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line HELP.POLICE_101. Astra's joined safeguarding check, roll-26 Q01 J01-2.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-184",
+      "wording": "Can't speak or hear?",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency",
+        "/first-hour",
+        "/topics/online-harms"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line HELP.NO_VOICE. Astra's joined safeguarding check, roll-26 Q01 J01-1.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-185",
+      "wording": "Call 999 now for a serious injury or possible overdose, even if the person seems well. Call 999 if you can't keep yourself or someone else safe.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line HELP.MEDICAL. Astra's joined safeguarding check, roll-26 Q01 J01-2.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-186",
+      "wording": "Worried about self-harm but safe for now? Get urgent help now.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency",
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line HELP.LOW. Astra's joined safeguarding check, roll-26 Q01 J01-2.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-187",
+      "wording": "Someone checking this device or account may see visits and calls. Use one they can't check or ask someone safe in person. Other ways to get help. Under 19? Call Childline free any time on 0800 1111.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency",
+        "/first-hour",
+        "/topics/online-harms"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line HELP.CHECKED. Astra's joined safeguarding check, roll-26 Q01 J01-5.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-188",
+      "wording": "Could a call or change alert someone you fear? Stop here. Get help privately before non-emergency calls, blocking or changes.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency",
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line HELP.PRIVATE. Astra's joined safeguarding check, roll-26 Q01 J01-5.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-189",
+      "wording": "Pressured to meet? If you or your child are going there, already there or the child is missing, call 999 now. Don't go to the meeting.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line HELP.MEET. Astra's joined safeguarding check, roll-26 Q01 J01-3.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-190",
+      "wording": "Tell an adult you trust now. If they don't help, try another. Don't tell anyone you fear. You can sign or use a communication aid. Under 19? Call Childline on 0800 1111. Ask who might be told.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line HELP.TRUSTED. Astra's joined safeguarding check, roll-26 Q01 J01-3.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-191",
+      "wording": "Threats or pressure for money, pictures or a meeting? Don't pay, send anything or meet. Get blackmail help now.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line HELP.PRESSURE. Astra's joined safeguarding check, roll-26 Q01 J01-3.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-192",
+      "wording": "Threats to share a picture, video or secret, or sexual pressure? Don't pay or send anything. Get blackmail help now.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency",
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line HELP.THREATS. Astra's joined safeguarding check, roll-26 Q01 J01-3.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-193",
+      "wording": "Don't ask to see pictures. Could it be a nude or sexual picture or video of someone under 18 when it was made, even a fake? Don't open, save, screenshot, record, copy, download, show or share it. Already have it? Ask police now what to do. Follow their instructions.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency",
+        "/first-hour",
+        "/topics/online-harms"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line HELP.PICTURE_RULE. Astra's joined safeguarding check, roll-26 Q01 J01-6.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-194",
+      "wording": "Get picture help. Don't open anything to check.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency",
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line HELP.PICTURE. Astra's joined safeguarding check, roll-26 Q01 J01-6.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-195",
+      "wording": "If school staff may be involved or contacting school could put someone at risk, ask police now who it's safe to tell. Don't contact school until then.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line HELP.STAFF. Astra's joined safeguarding check, roll-26 Q01 J01-7.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-196",
+      "wording": "If any child may be unsafe, tell the safeguarding lead today if safe, even without agreement. Explain why. If it can't wait, call police now.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line HELP.LEAD. Astra's joined safeguarding check, roll-26 Q01 J01-7.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-197",
+      "wording": "Danger, threats of violence or can't stay safe? Scammer there or someone coming for cash, cards or valuables? If so, hang up on the scammer. Call 999 now, on another line if possible. Give nothing. Can't get through or still connected? If safe, ask someone nearby to call 999.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency",
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line HELP.COLLECTOR. Astra's joined safeguarding check, roll-26 Q01 J01-4.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-198",
+      "wording": "If safe, hang up and stop replying. Don't send money or codes.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency",
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line HELP.HANG_UP. Astra's joined safeguarding check, roll-26 Q01 J01-5.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-199",
+      "wording": "Can the scammer see or control your screen, or did you install an app they suggested? Keep a way to get help. If safe, disconnect now. Turn off Wi-Fi and mobile data. Unplug any network cable. Don't bank on that device.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency",
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line HELP.SCREEN. Astra's joined safeguarding check, roll-26 Q01 J01-5.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-200",
+      "wording": "Hang up. Try another line. Calling your bank on the landline the scammer rang? They may still be connected. Call someone else whose voice you know first to check, or wait at least 10 to 15 minutes after hanging up. Never wait to call 999.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency",
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line HELP.LANDLINE. Astra's joined safeguarding check, roll-26 Q01 J01-4.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-201",
+      "wording": "Asked to lend your account or pass on money? Even if you agreed, don't move or spend it. Tell your bank and police now. Children, tell a trusted adult too.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency",
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line HELP.MULE. Astra's joined safeguarding check, roll-26 Q01 J01-9.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-202",
+      "wording": "If safe, remove only the scammer's app. Unsure? Get help first. Keep communication aids.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line HELP.REMOVE_APP. Astra's joined safeguarding check, roll-26 Q01 J01-5.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-203",
+      "wording": "If safe, warn people at risk. Skip anyone you fear.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line HELP.WARN. Astra's joined safeguarding check, roll-26 Q01 J01-5.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-204",
+      "wording": "No safe phone or credit? Ask someone safe in person to help you call.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency",
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line HELP.NO_PHONE. Astra's joined safeguarding check, roll-26 Q01 J01-9.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-205",
+      "wording": "Tell the bank what happened in a way that works for you. Ask for more time or another way to answer if you need it.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line HELP.TELL_BANK. Astra's joined safeguarding check, roll-26 Q01 J01-15.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-206",
+      "wording": "If safe and already sure it's text only, forward a scam text to 7726 free.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line HELP.TEXT_7726. Astra's joined safeguarding check, roll-26 Q01 J01-6.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-207",
+      "wording": "Other bullying? If stopping contact, reporting or blocking could put you at risk, get help privately first. Otherwise stop replying and block them. Only report the account if safe without sending images. No proof needed.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line HELP.OTHER_BULLYING. Astra's joined safeguarding check, roll-26 Q01 J01-6.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-208",
+      "wording": "See what to say when you call, and how to stay safe tonight.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line HELP.NEXT_STEPS. Astra's joined safeguarding check, roll-26 Q01 J01-8.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-209",
+      "wording": "Need police but can't speak safely?",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line NO_VOICE_HELP.TITLE. Astra's joined safeguarding check, roll-26 Q01 J01-1.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-210",
+      "wording": "Call 999 and listen. On a mobile, press 55 when asked. This connects you to police. Pressing 55 doesn't tell them where you are.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line NO_VOICE_HELP.MOBILE. Astra's joined safeguarding check, roll-26 Q01 J01-1.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-211",
+      "wording": "On a landline, stay on the line. Make a sound or give your location only if safe.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line NO_VOICE_HELP.LANDLINE. Astra's joined safeguarding check, roll-26 Q01 J01-1.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-212",
+      "wording": "British Sign Language?",
+      "lines": [
+        "Use 999bsl.co.uk or the 999 BSL app with internet access."
+      ],
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line NO_VOICE_HELP.BSL. Astra's joined safeguarding check, roll-26 Q01 J01-1.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-213",
+      "wording": "Relay UK set up?",
+      "lines": [
+        "Tap 999 in the app, confirm, then Join when asked."
+      ],
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line NO_VOICE_HELP.RELAY. Astra's joined safeguarding check, roll-26 Q01 J01-1.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-214",
+      "wording": "Textphone?",
+      "lines": [
+        "Dial 18000."
+      ],
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line NO_VOICE_HELP.TEXTPHONE. Astra's joined safeguarding check, roll-26 Q01 J01-1.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-215",
+      "wording": "If one way fails, try another now or ask someone safe to call 999.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line NO_VOICE_HELP.FAILS. Astra's joined safeguarding check, roll-26 Q01 J01-1.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-216",
+      "wording": "Only if your mobile is already registered and nothing else works, text 999 with the service, emergency and location. A delivery report isn't confirmation. No reply after a couple of minutes? Try another route now.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line NO_VOICE_HELP.TEXT. Astra's joined safeguarding check, roll-26 Q01 J01-1.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-217",
+      "wording": "Need another language? If safe, ask police for an interpreter.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line NO_VOICE_HELP.LANGUAGE. Astra's joined safeguarding check, roll-26 Q01 J01-1.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-218",
+      "wording": "Under 19? Childline chat needs an account. Calls and chats can leave traces.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line NO_VOICE_HELP.CHILD. Astra's joined safeguarding check, roll-26 Q01 J01-1.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-219",
+      "wording": "Emergency? Call 999 now.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency",
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line REPORT.EMERGENCY. Astra's joined safeguarding check, roll-26 Q01 J01-10.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-220",
+      "wording": "Live in Scotland or did it happen there?",
+      "lines": [
+        "Call Police Scotland on 101 in Scotland or 0300 426 0101 elsewhere in the UK."
+      ],
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency",
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line REPORT.SCOTLAND. Astra's joined safeguarding check, roll-26 Q01 J01-10.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-221",
+      "wording": "Elsewhere call 101 for ongoing non-emergency scams.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency",
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line REPORT.ONGOING. Astra's joined safeguarding check, roll-26 Q01 J01-10.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-222",
+      "wording": "England and Wales.",
+      "lines": [
+        "Also call 101 if a crime is about to happen, the suspect is known or easily identified in the UK, or someone may be vulnerable."
+      ],
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency",
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line REPORT.ENGLAND_WALES. Astra's joined safeguarding check, roll-26 Q01 J01-10.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-223",
+      "wording": "Northern Ireland.",
+      "lines": [
+        "Also call 101 if it happened in the last 24 hours, you know the suspect and they live there, someone may be vulnerable or police could preserve evidence or prevent loss."
+      ],
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency",
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line REPORT.NI. Astra's joined safeguarding check, roll-26 Q01 J01-10.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-224",
+      "wording": "On Tesco Mobile or giffgaff in Northern Ireland use 028 9065 0222 instead of 101.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency",
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line REPORT.NI_101. Astra's joined safeguarding check, roll-26 Q01 J01-10.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-225",
+      "wording": "Otherwise use Report Fraud online or call 0300 123 2040.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency",
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line REPORT.OTHERWISE. Astra's joined safeguarding check, roll-26 Q01 J01-10.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-226",
+      "wording": "Get help now",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.TITLE. Astra's joined safeguarding check, roll-26 Q01 J01-3.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-227",
+      "wording": "KeepWise can't take reports or send help.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.INTRO. Astra's joined safeguarding check, roll-26 Q01 J01-3.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-228",
+      "wording": "Other ways to get help",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.OTHER_WAYS. Astra's joined safeguarding check, roll-26 Q01 J01-5.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-229",
+      "wording": "Afraid of someone who hurts or controls you? Use a device they can't check. For free domestic abuse help at any time of day:",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.AFRAID. Astra's joined safeguarding check, roll-26 Q01 J01-5.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-230",
+      "wording": "Blackmail, sexual pressure or threats to share pictures, videos or secrets",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.BLACKMAIL. Astra's joined safeguarding check, roll-26 Q01 J01-3.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-231",
+      "wording": "Bullying or hate directed at your child",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.BULLYING_LINK. Astra's joined safeguarding check, roll-26 Q01 J01-13.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-232",
+      "wording": "Grooming, secret chats or pressure to meet",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.GROOMING. Astra's joined safeguarding check, roll-26 Q01 J01-3.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-233",
+      "wording": "Self-harm or distress for you or a child",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.DISTRESS. Astra's joined safeguarding check, roll-26 Q01 J01-2.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-234",
+      "wording": "Don't pay, send anything or meet. You can get help even if you paid or sent pictures.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.DONT_PAY. Astra's joined safeguarding check, roll-26 Q01 J01-3.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-235",
+      "wording": "Tell an adult you trust now. If they don't help, try another. Don't tell anyone you fear. You can ask who might be told without explaining the secret.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.TELL. Astra's joined safeguarding check, roll-26 Q01 J01-3.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-236",
+      "wording": "If it isn't an emergency, call the police on 101 now. Report threats even without a demand, picture or chat.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.REPORT_THREATS. Astra's joined safeguarding check, roll-26 Q01 J01-3.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-237",
+      "wording": "If stopping contact, reporting or blocking could put you at risk, get help privately first. Otherwise stop replying and block them. Only report the account if safe without sending images. No proof needed.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.BLOCK. Astra's joined safeguarding check, roll-26 Q01 J01-3.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-238",
+      "wording": "Paid or shared bank details? When safe, call your bank now using your card or statement.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.PAID. Astra's joined safeguarding check, roll-26 Q01 J01-3.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-239",
+      "wording": "Help to take down a nude or sexual picture or video of you",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.REMOVAL_TITLE. Astra's joined safeguarding check, roll-26 Q01 J01-6.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-240",
+      "wording": "Is it of you? Under 18 and it's online? Report Remove can help with a Childline account. Under 18 when pictured, even if older now? Take It Down may help on participating sites if it's already on the original device. Never open it or get another copy to report it. Unsure? Ask police.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.REMOVAL. Astra's joined safeguarding check, roll-26 Q01 J01-6.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-241",
+      "wording": "Neither service removes copies from phones or encrypted chats. You can still ask Childline for help.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.REMOVAL_LIMIT. Astra's joined safeguarding check, roll-26 Q01 J01-6.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-242",
+      "wording": "The Revenge Porn Helpline supports adults anywhere in the UK: 0345 6000 459, 10am to 4pm, Monday to Thursday. On Fridays it may only answer emails. It closes on bank holidays and for longer at Christmas. Check the Revenge Porn Helpline's opening times before you call. Don't wait for it to open before you call the police.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.ADULT_HELPLINE. Astra's joined safeguarding check, roll-26 Q01 J01-15.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-243",
+      "wording": "For suspected online child sexual abuse or grooming, you can also report to CEOP. If police or children's social services already know, you don't need to.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.CEOP. Astra's joined safeguarding check, roll-26 Q01 J01-3.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-244",
+      "wording": "Sure none of those risks apply? Call 101 now. Then try your child's number, check messages sent to you and contact only safe people. Any doubt about danger? Call 999 now.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.MISSING_CHECK. Astra's joined safeguarding check, roll-26 Q01 J01-5.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-245",
+      "wording": "Is this happening to you or has it happened? It isn't your fault.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.ARE_YOU. Astra's joined safeguarding check, roll-26 Q01 J01-8.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-246",
+      "wording": "Get medical help today for yourself or your child. After sexual assault, ask police or a doctor now for specialist medical care. If it isn't an emergency, call police on 101 or children's social services now. Don't wait for school or proof.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.CARE. Astra's joined safeguarding check, roll-26 Q01 J01-8.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-247",
+      "wording": "Adults, listen, believe them and say it's not their fault. Don't promise secrecy or confront anyone. Still seek help if they take it back.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.ADULTS. Astra's joined safeguarding check, roll-26 Q01 J01-8.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-248",
+      "wording": "Threats or sharing without permission aren't your fault, however often you sent it. You can ask police for help.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.PICTURED. Astra's joined safeguarding check, roll-26 Q01 J01-3.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-249",
+      "wording": "If contacting home could put you in danger, tell someone outside your family first. Worried about forced marriage? Get help here.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.HOME. Astra's joined safeguarding check, roll-26 Q01 J01-5.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-250",
+      "wording": "Unsure? Ask what happened without looking.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.UNSURE. Astra's joined safeguarding check, roll-26 Q01 J01-6.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-251",
+      "wording": "Already sure it's not nude or sexual? For threats or suspected abuse use the police advice below now. Otherwise, if safe, report it in the app and request removal. If pupils are involved, discuss telling a teacher only if safe. For bullying, get bullying help.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.ORDINARY. Astra's joined safeguarding check, roll-26 Q01 J01-7.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-252",
+      "wording": "If there are threats, pressure or suspected abuse, or an adult asked for, received, made or shared a nude or sexual picture of a child, call police. Don't wait for school. If it isn't an emergency, call the police on 101 now.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.PICTURE_POLICE. Astra's joined safeguarding check, roll-26 Q01 J01-7.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-253",
+      "wording": "In Northern Ireland call 101 for advice about children sharing nude or semi-nude pictures or videos, even by agreement. Elsewhere you can also call 101 for advice.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.NI_ADVICE. Astra's joined safeguarding check, roll-26 Q01 J01-7.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-254",
+      "wording": "If safe, discuss telling the safeguarding lead together about other pupils today. School may involve police or social services. Describe it. Never show or send it.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.PUPILS. Astra's joined safeguarding check, roll-26 Q01 J01-7.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-255",
+      "wording": "Child says no? Only if nobody's at risk and no police advice applies, ask why, mention Childline and ask again soon.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.SAYS_NO. Astra's joined safeguarding check, roll-26 Q01 J01-7.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-256",
+      "wording": "Are you the one being bullied? It isn't your fault.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.BULLIED. Astra's joined safeguarding check, roll-26 Q01 J01-3.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-257",
+      "wording": "Call the police if your child has been hurt, if there are threats, or if frightening or harassing messages keep coming. Call them too if your child is targeted because of their race, religion, disability, sexuality or being transgender, if someone is pushing them for money, pictures or a meeting, or if you suspect abuse. You don't need to collect evidence first. If it isn't an emergency, call the police on 101 now.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.BULLYING_POLICE. Astra's joined safeguarding check, roll-26 Q01 J01-2.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-258",
+      "wording": "Otherwise, discuss telling a teacher about pupils involved. If any child may be unsafe, tell the safeguarding lead today if safe, even without agreement. Explain why. If it can't wait, call police now.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.BULLYING_TEACHER. Astra's joined safeguarding check, roll-26 Q01 J01-7.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-259",
+      "wording": "Call 999 now if abuse is happening, you or your child are going to meet them or with them, or the child is missing. Don't go to the meeting or confront them.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.GROOMING_NOW. Astra's joined safeguarding check, roll-26 Q01 J01-3.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-260",
+      "wording": "Sexual messages or pressure to keep chats secret can come from someone you like or someone your age.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.GROOMING_WHO. Astra's joined safeguarding check, roll-26 Q01 J01-3.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-261",
+      "wording": "Payment you don't recognise, money sent, bank details or codes shared, or account at risk? Call your bank or card provider now, even if nothing's missing. Use the number on your card or statement.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.BANK. Astra's joined safeguarding check, roll-26 Q01 J01-9.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-262",
+      "wording": "If someone is threatening a child, or may be abusing one, contact the police first.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.PLATFORM_POLICE. Astra's joined safeguarding check, roll-26 Q01 J01-3.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-263",
+      "wording": "Pressured to hurt yourself, someone else or an animal? Don't do it. Tell police and someone you trust now.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.FORCED. Astra's joined safeguarding check, roll-26 Q01 J01-3.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-264",
+      "wording": "Already know the picture's public address? Report it to the Internet Watch Foundation at www.iwf.org.uk/report/. Never search for it. No link? Tell police without a copy.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.IWF. Astra's joined safeguarding check, roll-26 Q01 J01-6.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-265",
+      "wording": "For bullying, get bullying help.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.PLATFORM_BULLYING. Astra's joined safeguarding check, roll-26 Q01 J01-7.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-266",
+      "wording": "For anything else, report it to the platform first if safe.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.PLATFORM_OTHER. Astra's joined safeguarding check, roll-26 Q01 J01-6.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-267",
+      "wording": "If safe, stay with the child until help takes over. Alone? Ask someone safe to stay. If you're worried about self-harm but safe for now, get urgent help now from a GP, out-of-hours team or the services below. Calls and visits may show on this device.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.STAY. Astra's joined safeguarding check, roll-26 Q01 J01-2.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-268",
+      "wording": "For suspected abuse, blackmail, sexual pressure, threats, a child at risk or staff involvement with possible nude or sexual pictures of a child, call police first. If it isn't an emergency, call the police on 101 now.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.SCHOOL_POLICE. Astra's joined safeguarding check, roll-26 Q01 J01-7.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-269",
+      "wording": "Staff involved? Don't approach them. If any of these risks apply, ask police who it's safe to tell before contacting school.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.SCHOOL_STAFF. Astra's joined safeguarding check, roll-26 Q01 J01-7.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-270",
+      "wording": "For other staff concerns tell the head, or follow the school's reporting procedure if the head may be involved. In Scotland you can also contact the council's education department.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.SCHOOL_HEAD. Astra's joined safeguarding check, roll-26 Q01 J01-7.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-271",
+      "wording": "Pupils sharing pictures? Get picture help. For other pupil concerns, if safe, discuss telling the safeguarding lead today.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.SCHOOL_PUPILS. Astra's joined safeguarding check, roll-26 Q01 J01-7.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-272",
+      "wording": "For children's social services see worried about a child. For online sexual abuse see grooming help.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.SCHOOL_ELSEWHERE. Astra's joined safeguarding check, roll-26 Q01 J01-7.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-273",
+      "wording": "Find children's social services in England, Scotland, Wales or Northern Ireland.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.SERVICES. Astra's joined safeguarding check, roll-26 Q01 J01-11.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-274",
+      "wording": "Can't reach social services? Call police now.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.NO_ANSWER. Astra's joined safeguarding check, roll-26 Q01 J01-8.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-275",
+      "wording": "When you call, say when the child might next see the person, including any handover. Ask what to do tonight. If another child was involved, ask how to keep both safe.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.WHEN_YOU_CALL. Astra's joined safeguarding check, roll-26 Q01 J01-8.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-276",
+      "wording": "Adults can ask the NSPCC for advice without giving their name. They can ask for an interpreter. Say if a call back could put someone at risk.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line EMERGENCY_PAGE.NSPCC. Astra's joined safeguarding check, roll-26 Q01 J01-15.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-277",
+      "wording": "Get help with a lost phone or hacked account.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line FIRST_HOUR_PAGE.LOST. Astra's joined safeguarding check, roll-26 Q01 J01-15.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-278",
+      "wording": "Short steps after a scam. Do one at a time. It is not your fault.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line FIRST_HOUR_PAGE.SHORT. Astra's joined safeguarding check, roll-26 Q01 J01-15.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-279",
+      "wording": "This isn't your fault.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line FIRST_HOUR_PAGE.NOT_FAULT. Astra's joined safeguarding check, roll-26 Q01 J01-4.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-280",
+      "wording": "Scammer has screen access or asked you to install an app? Follow step 1 first.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line FIRST_HOUR_PAGE.BANK_LINK. Astra's joined safeguarding check, roll-26 Q01 J01-4.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-281",
+      "wording": "Stop contact with the scammer",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line FIRST_HOUR_PAGE.STOP_TITLE. Astra's joined safeguarding check, roll-26 Q01 J01-5.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-282",
+      "wording": "If safe, hang up on callers claiming to be police, lawyers or your bank. Don't use refund links, approve payments or share codes.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line FIRST_HOUR_PAGE.CALLERS. Astra's joined safeguarding check, roll-26 Q01 J01-9.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-283",
+      "wording": "From a trusted phone call the number on your card or statement. Ignore numbers callers give you. Or dial 159 yourself. It covers most UK current accounts. Charges vary by provider. If unsuccessful, use your card or statement. 159 never calls you.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line FIRST_HOUR_PAGE.CALL. Astra's joined safeguarding check, roll-26 Q01 J01-9.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-284",
+      "wording": "Call even if nothing's missing. Mention unfamiliar payments, shared details or codes.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line FIRST_HOUR_PAGE.CALL_EVEN_IF. Astra's joined safeguarding check, roll-26 Q01 J01-9.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-285",
+      "wording": "Tell the bank if illness, grief, fear, pressure or anything else made it harder to protect yourself when you paid.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line FIRST_HOUR_PAGE.VULNERABLE. Astra's joined safeguarding check, roll-26 Q01 J01-14.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-286",
+      "wording": "If private, note when, who and any reference.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line FIRST_HOUR_PAGE.NOTE. Astra's joined safeguarding check, roll-26 Q01 J01-9.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-287",
+      "wording": "Worried about another adult's money? Get help here.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line FIRST_HOUR_PAGE.ANOTHER_ADULT. Astra's joined safeguarding check, roll-26 Q01 J01-13.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-288",
+      "wording": "Ongoing non-emergency scam? Call police now. See reporting numbers.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line FIRST_HOUR_PAGE.ONGOING. Astra's joined safeguarding check, roll-26 Q01 J01-4.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-289",
+      "wording": "On a trusted device, change exposed passwords, email first. Could they have a sign-in code?",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line FIRST_HOUR_PAGE.PASSWORDS. Astra's joined safeguarding check, roll-26 Q01 J01-9.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-290",
+      "wording": "If you can still get in, change the password if there is one, then sign out all other devices. If you can't, start the service's own account recovery now. Type its address yourself.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line FIRST_HOUR_PAGE.SIGN_IN. Astra's joined safeguarding check, roll-26 Q01 J01-9.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-291",
+      "wording": "Don't use online banking on a device the scammer may have reached until it has been checked.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line FIRST_HOUR_PAGE.NO_BANKING. Astra's joined safeguarding check, roll-26 Q01 J01-5.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-292",
+      "wording": "If private, note what happened, when, who called and where the money went. No screenshot needed.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line FIRST_HOUR_PAGE.DETAILS. Astra's joined safeguarding check, roll-26 Q01 J01-6.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-293",
+      "wording": "If safe and already sure it's text only, forward a scam email to report@phishing.gov.uk.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line FIRST_HOUR_PAGE.EMAIL. Astra's joined safeguarding check, roll-26 Q01 J01-6.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-294",
+      "wording": "Unsure? Don't check or forward. If safe, report the account without sending pictures.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line FIRST_HOUR_PAGE.UNSURE. Astra's joined safeguarding check, roll-26 Q01 J01-6.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-295",
+      "wording": "Watch for a second scam. Don't trust anyone who contacts you offering a refund or to get your money back, by any route, even if they don't ask for a fee. It's very likely another scam.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line FIRST_HOUR_PAGE.SECOND. Astra's joined safeguarding check, roll-26 Q01 J01-14.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-296",
+      "wording": "If safe, tell someone you trust and warn people at risk. Skip anyone you fear. A code word and callback rule are optional.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line FIRST_HOUR_PAGE.TELL. Astra's joined safeguarding check, roll-26 Q01 J01-5.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-297",
+      "wording": "Worried about someone who believes the relationship is real? Listen without blaming them. Ask if you can pause the next payment and speak to their bank together. Keep in touch even if they say no.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line FIRST_HOUR_PAGE.ROMANCE. Astra's joined safeguarding check, roll-26 Q01 J01-13.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-298",
+      "wording": "On another trusted device mark your own phone lost in Find My or Find Hub. Don't wait for the lock. Contact every bank or other financial provider linked to the phone or its number straight away, even if it only sends you codes. Include any cards lost too. Use another phone and the number on your card or statement. Ask them to secure access, suspend wallet payments and block missing cards. Report unfamiliar payments. Ask your network to block the SIM even if locking failed. Change email and banking passwords.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line FIRST_HOUR_PAGE.LOST_PHONE. Astra's joined safeguarding check, roll-26 Q01 J01-5.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-299",
+      "wording": "Private picture shared or threatened?",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line FIRST_HOUR_PAGE.PICTURE_TITLE. Astra's joined safeguarding check, roll-26 Q01 J01-6.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-300",
+      "wording": "Threats? Get blackmail help now. Don't pay. Don't save, screenshot or forward it.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line FIRST_HOUR_PAGE.PICTURE_THREATS. Astra's joined safeguarding check, roll-26 Q01 J01-6.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-301",
+      "wording": "Under 18 now or anyone under 18 when pictured? Get picture help.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line FIRST_HOUR_PAGE.PICTURE_CHILD. Astra's joined safeguarding check, roll-26 Q01 J01-6.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-302",
+      "wording": "Ask your bank to protect your account and stop payment.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line FIRST_HOUR_PAGE.PROTECT. Astra's joined safeguarding check, roll-26 Q01 J01-9.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-303",
+      "wording": "Could changes put you at risk? Get help privately first.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line FIRST_HOUR_PAGE.CHANGES. Astra's joined safeguarding check, roll-26 Q01 J01-5.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-304",
+      "wording": "Use another trusted device. Change email then bank passwords. Shared a code? Change that password. Sign out other devices. Locked out? Use official account recovery. Turn on 2-step checks.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line FIRST_HOUR_PAGE.SHORT_PASSWORDS. Astra's joined safeguarding check, roll-26 Q01 J01-9.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-305",
+      "wording": "No safe phone? Ask someone safe privately.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line FIRST_HOUR_PAGE.SHORT_NO_PHONE. Astra's joined safeguarding check, roll-26 Q01 J01-9.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-306",
+      "wording": "Note details only if private",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line FIRST_HOUR_PAGE.NOTES_TITLE. Astra's joined safeguarding check, roll-26 Q01 J01-6.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-307",
+      "wording": "If safe, tell someone you trust. Children, choose a safe adult.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line FIRST_HOUR_PAGE.SHORT_TELL. Astra's joined safeguarding check, roll-26 Q01 J01-5.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-308",
+      "wording": "Print only if safe",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line FIRST_HOUR_PAGE.PRINT. Astra's joined safeguarding check, roll-26 Q01 J01-5.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-309",
+      "wording": "Tell a trusted adult. You need no proof. Get help now. Grooming, secret chats or pressure to meet.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/topics/online-harms"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line ONLINE_HARMS_PAGE.TELL. Astra's joined safeguarding check, roll-26 Q01 J01-3.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-310",
+      "wording": "In Northern Ireland, tell police about suspected serious crime against a child even if you've told social services.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line SPECIALIST_LINES.NI_REPORT. Astra's joined safeguarding check, roll-26 Q01 J01-8, 12 to 14. Astra asked for a Northern Ireland criminal solicitor. Ben is the reviewer (27 Dec 2026), so record it as the owner's review, never as an independent or professional one.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-311",
+      "wording": "Listen calmly. You can ask, “Are you thinking about suicide now?” If they can't answer and you're worried, get help anyway.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line SPECIALIST_LINES.ASK_SUICIDE. Astra's joined safeguarding check, roll-26 Q01 J01-8, 12 to 14. Astra asked for a paediatric emergency clinician and a child mental health crisis specialist. Ben is the reviewer (27 Dec 2026), so record it as the owner's review, never as an independent or professional one.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-312",
+      "wording": "Even if it happened before and they say they're all right now, ask their GP for advice. Get medical help for any injury that worries you.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line SPECIALIST_LINES.EARLIER_HARM. Astra's joined safeguarding check, roll-26 Q01 J01-8, 12 to 14. Astra asked for the same two clinicians. Ben is the reviewer (27 Dec 2026), so record it as the owner's review, never as an independent or professional one.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-313",
+      "wording": "Can't get through? Try another service here. If you can't stay safe, call 999 now.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line SPECIALIST_LINES.NO_REPLY. Astra's joined safeguarding check, roll-26 Q01 J01-8, 12 to 14. Astra asked for the same two clinicians. Ben is the reviewer (27 Dec 2026), so record it as the owner's review, never as an independent or professional one.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-314",
+      "wording": "Worried someone is taking another adult's money or putting them under pressure? If safe, speak to them privately and ask what help they want. Don't confront the person you're worried about or use someone else's banking details. You can tell adult safeguarding services where they live.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line SPECIALIST_LINES.ADULT_AT_RISK. Astra's joined safeguarding check, roll-26 Q01 J01-8, 12 to 14. Astra asked for child exploitation and adult safeguarding specialists. Ben is the reviewer (27 Dec 2026), so record it as the owner's review, never as an independent or professional one.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-315",
+      "wording": "Find adult safeguarding services in England, Wales, Scotland or Northern Ireland.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line SPECIALIST_LINES.ADULT_SERVICES. Astra's joined safeguarding check, roll-26 Q01 J01-8, 12 to 14. Astra asked for child exploitation and adult safeguarding specialists. Ben is the reviewer (27 Dec 2026), so record it as the owner's review, never as an independent or professional one.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-316",
+      "wording": "Worried someone is drawing a child into terrorism? In an emergency call 999. Otherwise ask the police or children's social services for help.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line SPECIALIST_LINES.TERRORISM. Astra's joined safeguarding check, roll-26 Q01 J01-8, 12 to 14. Astra asked for child exploitation and adult safeguarding specialists. Ben is the reviewer (27 Dec 2026), so record it as the owner's review, never as an independent or professional one.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-317",
+      "wording": "Afraid someone will force you to marry or take you abroad? Ask for help away from your family. Get help from the Forced Marriage Unit. Call 020 7008 0151, or 020 7008 5000 outside office hours.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line SPECIALIST_LINES.FORCED_MARRIAGE. Astra's joined safeguarding check, roll-26 Q01 J01-8, 12 to 14. Astra asked for a forced marriage specialist. Ben is the reviewer (27 Dec 2026), so record it as the owner's review, never as an independent or professional one.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-318",
+      "wording": "Worried about what might happen to your family? You can tell children's social services what you're afraid of and ask what happens next.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line SPECIALIST_LINES.FAMILY_FEAR. Astra's joined safeguarding check, roll-26 Q01 J01-8, 12 to 14. Astra asked for a children's rights and immigration practitioner. Ben is the reviewer (27 Dec 2026), so record it as the owner's review, never as an independent or professional one.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-319",
+      "wording": "Tell your bank now. Some UK bank transfers must be refunded. For those rules, report within 13 months of the last payment in your claim. Even if it's been longer, still ask your bank for help. Other payments have different rules.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line SPECIALIST_LINES.REFUND. Astra's joined safeguarding check, roll-26 Q01 J01-8, 12 to 14. Astra asked for a payments solicitor or regulated complaints specialist. Ben is the reviewer (27 Dec 2026), so record it as the owner's review, never as an independent or professional one.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-320",
+      "wording": "Tell your bank what made it harder to protect yourself when you paid.",
+      "sources": [
+        "lib/safety/help-pages.ts"
+      ],
+      "surfaces": [
+        "/first-hour"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: helpPagesHeld() keeps it off every page. Line SPECIALIST_LINES.REFUND_CLAIM. Astra's joined safeguarding check, roll-26 Q01 J01-8, 12 to 14. Astra asked for a payments solicitor or regulated complaints specialist. Ben is the reviewer (27 Dec 2026), so record it as the owner's review, never as an independent or professional one.",
+      "scope": "Rebuilt help pages, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-321",
+      "wording": "Using a textphone? Dial 18000.",
+      "sources": [
+        "lib/safety/home-abuse-help.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: homeAbuseHelpHeld() keeps it off every page. Line TEXTPHONE. Astra's joined safeguarding check, roll-26 Q01 J01-11.",
+      "scope": "Abuse at home card, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-322",
+      "wording": "You need a Childline account to chat online. You can phone without one.",
+      "sources": [
+        "lib/safety/home-abuse-help.ts"
+      ],
+      "surfaces": [
+        "/emergency"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: homeAbuseHelpHeld() keeps it off every page. Line CHILDLINE_ACCOUNT. Astra's joined safeguarding check, roll-26 Q01 J01-11.",
+      "scope": "Abuse at home card, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
+    },
+    {
+      "id": "CLM-423-323",
+      "wording": "Under 19? Call Childline free on 0800 1111. You can ask for help even if there’s no adult you can tell.",
+      "sources": [
+        "lib/safety/line-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency and child safety: Ben reads it after the outside check. Held: QUICK_EXIT_LINE.held keeps it off every page. Line UNDER_19. Astra's joined safeguarding check, roll-26 Q01 J01-11.",
+      "scope": "Support panel in household sharing, held.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
     }
   ]
 }
