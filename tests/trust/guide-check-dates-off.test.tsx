@@ -82,3 +82,16 @@ it("shows no check date and makes no promise of one, even with every line signed
     expect(html, name).not.toContain(`dateTime="${DATED}"`);
   }
 });
+
+it("keeps the Sourced card on home and how-it-works, with words that are true while dates are off", () => {
+  // Ben's rule: the home page keeps its layout; only the words change (CLM-433-014, Astra roll-20 Q02).
+  const card = "<h3>Sourced</h3><p>Each guide lists its sources. If we correct published advice, we record it in our public correction log.</p>";
+  for (const [name, html] of [["home", render(<Home />)], ["how it works", render(HowItWorksPage())]] as const) {
+    expect(html, name).toContain(card);
+    expect(html, name).not.toContain("<h3>Sourced and dated</h3>");
+    expect(html, name).not.toContain("Every step links to its source");
+  }
+  // What the words rest on: every free guide lists at least one source, and the correction log is served.
+  for (const g of guides.getGuides()) expect(g.sourceLinks.length, g.slug).toBeGreaterThan(0);
+  expect(isLaunchPath("/trust/corrections")).toBe(true);
+});
