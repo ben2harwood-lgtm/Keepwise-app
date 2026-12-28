@@ -1,4 +1,5 @@
 import XCTest
+import WebKit
 @testable import App
 
 /// S3/B3: a shared picture stays in the app until the checker on our site, opened for it, says it is ready; it is
@@ -279,6 +280,35 @@ final class HouseholdLockTests: XCTestCase {
         XCTAssertTrue(away.unlocked)
         XCTAssertFalse(away.idle(now.advanced(by: .seconds(699))))
         XCTAssertTrue(away.idle(now.advanced(by: .seconds(700))))
+    }
+
+    /// Q02: typing on a hardware keyboard in the page counts as activity, at most once every five seconds.
+    @MainActor
+    func testHardwareKeyboardTypingInThePageCountsAsActivity() async throws {
+        var keys = 0
+        let webView = WKWebView(frame: CGRect(x: 0, y: 0, width: 320, height: 480))
+        KeyActivity.install(on: webView.configuration.userContentController) { keys += 1 }
+        let loaded = expectation(description: "page loaded")
+        let waiter = LoadWaiter { loaded.fulfill() }
+        webView.navigationDelegate = waiter
+        webView.loadHTMLString("<!doctype html><input id=f>", baseURL: URL(string: "https://keepwise.uk/"))
+        await fulfillment(of: [loaded], timeout: 10)
+        let press = "document.getElementById('f').dispatchEvent(new KeyboardEvent('keydown', {key: 'a', bubbles: true})); 1"
+        _ = try await webView.evaluateJavaScript(press)
+        for _ in 0..<50 where keys == 0 { try await Task.sleep(nanoseconds: 100_000_000) }
+        XCTAssertEqual(keys, 1, "a key typed in the page restarts the idle count")
+        _ = try await webView.evaluateJavaScript(press)
+        try await Task.sleep(nanoseconds: 500_000_000)
+        XCTAssertEqual(keys, 1, "at most one message every five seconds")
+        // The page cannot pretend to be a touch any other way: only this one handler, only from the main frame.
+        XCTAssertTrue(KeyActivity.script.contains("addEventListener(\"keydown\""))
+        withExtendedLifetime(waiter) {}
+    }
+
+    private final class LoadWaiter: NSObject, WKNavigationDelegate {
+        let done: () -> Void
+        init(done: @escaping () -> Void) { self.done = done }
+        func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) { done() }
     }
 
     private func token(_ sub: String, _ iat: Int) -> String {

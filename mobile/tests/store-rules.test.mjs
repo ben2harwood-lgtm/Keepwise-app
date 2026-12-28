@@ -293,8 +293,55 @@ test("native unit tests are wired into the projects and CI", () => {
   assert.match(read("ios/App/App.xcodeproj/xcshareddata/xcschemes/App.xcscheme"), /App\.app/);
   assert.match(read("android/app/build.gradle"), /testImplementation "org\.robolectric:robolectric:/);
   const ci = read("../.github/workflows/mobile.yml");
-  assert.match(ci, /-scheme AppTests[\s\S]{0,200} test /);
+  assert.match(ci, /-scheme AppTests[\s\S]{0,400} test /);
   assert.match(ci, /testDebugUnitTest/);
+});
+
+test("iOS CI runs AppTests signed to run locally with the StoreKit testing entitlements, and fails on a skip", () => {
+  const ci = read("../.github/workflows/mobile.yml");
+  const step = ci.slice(ci.indexOf("- name: Native unit tests (AppTests"));
+  assert.match(step, /CODE_SIGN_IDENTITY=- CODE_SIGN_ENTITLEMENTS="\$PWD\/AppTests\/StoreKitTesting\.entitlements" test/);
+  assert.match(step, /-parallel-testing-enabled NO/);
+  assert.match(step, /if grep -E "Test Case \.\* skipped" apptests\.log; then echo "::error::AppTests skipped a test"; exit 1; fi/);
+  assert.doesNotMatch(ci.slice(ci.indexOf("\n  ios:")), /\$\{\{\s*secrets/); // No team, no certificate, no secrets.
+  const entitlements = read("ios/App/AppTests/StoreKitTesting.entitlements");
+  assert.match(entitlements, /<key>get-task-allow<\/key>\s*<true\/>/);
+  assert.match(entitlements, /<string>group\.uk\.keepwise\.app<\/string>/);
+  // Only the test run uses it: the shipped app keeps its own entitlements, with no get-task-allow.
+  assert.doesNotMatch(read("ios/App/App/App.entitlements"), /get-task-allow/);
+  assert.doesNotMatch(read("ios/App/App.xcodeproj/project.pbxproj"), /StoreKitTesting\.entitlements/);
+});
+
+test("Q02: hardware keyboard typing in the page counts for the idle re-lock, throttled, main frame only", async () => {
+  const bridge = read("ios/App/App/KeepWiseBridge.swift");
+  assert.match(bridge, /KeyActivity\.install\(on: webView\?\.configuration\.userContentController\) \{ \[weak self\] in self\?\.rules\.touched\(\) \}/);
+  assert.match(bridge, /guard message\.name == Self\.name, message\.frameInfo\.isMainFrame else \{ return \}\s*onKey\(\)/);
+  assert.match(bridge, /WKUserScript\(source: script, injectionTime: \.atDocumentStart, forMainFrameOnly: true\)/);
+  assert.match(bridge, /override func pressesBegan\(_ presses: Set<UIPress>, with event: UIPressesEvent\) \{\s*onTouch\(\)/);
+  // The injected script itself: a capturing keydown listener, once per page, at most one message every 5 seconds.
+  const script = bridge.match(/static let script = """\n([\s\S]*?)\n    """/)[1];
+  const { runInNewContext } = await import("node:vm");
+  let listener = null;
+  let capture = null;
+  const posted = [];
+  let now = 1_000_000;
+  const context = {
+    Date: { now: () => now },
+    document: { addEventListener(type, fn, useCapture) { if (type === "keydown") { listener = fn; capture = useCapture; } } },
+    window: { webkit: { messageHandlers: { kwKeyActivity: { postMessage: value => posted.push(value) } } } },
+  };
+  runInNewContext(script, context);
+  runInNewContext(script, context); // A second injection adds nothing.
+  assert.equal(capture, true);
+  listener(); listener();
+  assert.equal(posted.length, 1);
+  now += 4_999; listener();
+  assert.equal(posted.length, 1);
+  now += 1; listener();
+  assert.equal(posted.length, 2);
+  delete context.window.webkit; // A page without the handler: never throws.
+  now += 10_000;
+  assert.doesNotThrow(() => listener());
 });
 
 test("Android wipes every share payload from the Activity's Intent, checker on or off", () => {

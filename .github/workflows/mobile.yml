@@ -77,12 +77,19 @@ jobs:
           # The checker is OFF by default, so the share extension must not ship in this build.
           test -f build/Build/Products/Debug-iphonesimulator/App.app/PrivacyInfo.xcprivacy
           test ! -e build/Build/Products/Debug-iphonesimulator/App.app/PlugIns/CheckThis.appex
-      - name: Native unit tests (AppTests on an iPhone simulator, unsigned)
+      - name: Native unit tests (AppTests on an iPhone simulator, signed to run locally, StoreKit testing on)
         working-directory: mobile/ios/App
+        # Ad hoc "Sign to Run Locally": no team, no certificate, no secrets. StoreKitTesting.entitlements adds
+        # get-task-allow (and keeps the app group), without which SKTestSession fails ("not installed for
+        # development") and the StoreKit tests skip. The path must be absolute: a relative one breaks the Swift
+        # package targets. Tests run one at a time because StoreKit test state is shared.
         run: |
           set -o pipefail
           DEVICE=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; print(next(x["udid"] for k in sorted(d, reverse=True) if "iOS" in k for x in d[k] if x["name"].startswith("iPhone")))')
           echo "Simulator: $DEVICE"
           xcodebuild -project App.xcodeproj -scheme AppTests -configuration Debug \
-            -destination "id=$DEVICE" -derivedDataPath build CODE_SIGNING_ALLOWED=NO test 2>&1 \
-            | grep -E "Test Case|Executed|error:|failed|TEST (SUCCEEDED|FAILED)" | tail -n 120
+            -destination "id=$DEVICE" -derivedDataPath build-tests -parallel-testing-enabled NO \
+            CODE_SIGN_IDENTITY=- CODE_SIGN_ENTITLEMENTS="$PWD/AppTests/StoreKitTesting.entitlements" test 2>&1 \
+            | tee apptests.log | grep -E "Test Case|Executed|error:|failed|TEST (SUCCEEDED|FAILED)" | tail -n 160
+          # With the testing entitlements nothing may skip: a skip means StoreKit testing is not running here.
+          if grep -E "Test Case .* skipped" apptests.log; then echo "::error::AppTests skipped a test"; exit 1; fi

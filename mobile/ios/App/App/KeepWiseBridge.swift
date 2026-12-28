@@ -133,6 +133,8 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
             let script = WKUserScript(source: source, injectionTime: .atDocumentStart, forMainFrameOnly: true)
             webView?.configuration.userContentController.addUserScript(script)
         }
+        // Q02: hardware keyboard typing in the page counts for the idle re-lock (KeyActivity).
+        KeyActivity.install(on: webView?.configuration.userContentController) { [weak self] in self?.rules.touched() }
         // Register for taps on subsequent pages too, including offline help and member pages.
         if let tapURL = Bundle.main.url(forResource: "reminder-tap", withExtension: "js", subdirectory: "public"),
            let source = try? String(contentsOf: tapURL, encoding: .utf8) {
@@ -422,8 +424,53 @@ final class TouchWatcher: UIGestureRecognizer, UIGestureRecognizerDelegate {
         state = .failed
     }
 
+    /// A hardware keyboard press on a native control. Presses typed into the page go to WebKit and never reach a
+    /// window gesture recognizer (checked on the simulator), so KeyActivity below counts those.
+    override func pressesBegan(_ presses: Set<UIPress>, with event: UIPressesEvent) {
+        onTouch()
+        state = .failed
+    }
+
     func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer,
                            shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer) -> Bool { true }
+}
+
+/// Q02: typing on an iPhone or iPad hardware keyboard counts as activity for the idle re-lock, like a touch. Keys
+/// typed into the page go to WebKit, not to UIKit, so a capturing keydown listener in the main frame tells the app,
+/// at most once every five seconds. Only main-frame messages count, and all a message can do is restart the
+/// five-minute idle count; it never unlocks anything.
+final class KeyActivity: NSObject, WKScriptMessageHandler {
+    static let name = "kwKeyActivity"
+    static let script = """
+    (function () {
+      if (window.__kwKeyActivity) return;
+      window.__kwKeyActivity = true;
+      var last = 0;
+      document.addEventListener("keydown", function () {
+        var now = Date.now();
+        if (now - last < 5000) return;
+        last = now;
+        try { window.webkit.messageHandlers.kwKeyActivity.postMessage(1); } catch (e) {}
+      }, true);
+    })();
+    """
+    private let onKey: () -> Void
+
+    init(onKey: @escaping () -> Void) {
+        self.onKey = onKey
+    }
+
+    static func install(on controller: WKUserContentController?, onKey: @escaping () -> Void) {
+        guard let controller else { return }
+        controller.removeScriptMessageHandler(forName: name)
+        controller.add(KeyActivity(onKey: onKey), name: name)
+        controller.addUserScript(WKUserScript(source: script, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+    }
+
+    func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
+        guard message.name == Self.name, message.frameInfo.isMainFrame else { return }
+        onKey()
+    }
 }
 
 /// A shared picture waiting to be handed to the checker, in memory only. Pure logic, unit-tested (AppTests).
