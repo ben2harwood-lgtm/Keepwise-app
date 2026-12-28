@@ -103,7 +103,8 @@ export async function applyFileSupport(): Promise<void> {
   const page = currentPage();
   if (marked !== page) for (const name of ["data-files-pdf", "data-files-save", "data-files-print"]) root.removeAttribute(name);
   const { save, print, pdf } = await fileSupport();
-  if (currentPage() !== page) return; // Moved on meanwhile: that page's own call sets them.
+  // Moved on meanwhile: ask for the page now on screen. A change of only the ?part makes no call of its own.
+  if (currentPage() !== page) return applyFileSupport();
   marked = page;
   // Print controls stay visible where the page can be saved as a PDF instead (see printPage).
   if (pdf) root.setAttribute("data-files-pdf", "1"); else root.removeAttribute("data-files-pdf");

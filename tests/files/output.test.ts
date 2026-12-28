@@ -410,6 +410,20 @@ describe("a change of page without a full load (roll-46 Q01 J01-15)", () => {
     expect(ask).toHaveBeenCalledTimes(2);
   });
 
+  it("shows the controls after the ?part changes while the app is still answering", async () => {
+    let answer!: (reply: { save: boolean; print: boolean }) => void;
+    const ask = vi.fn()
+      .mockImplementationOnce(() => new Promise((resolve) => { answer = resolve; }))
+      .mockResolvedValue({ save: true, print: true });
+    const { attrs } = setup({ app: true, bridge: { fileSupport: ask } });
+    const applying = applyFileSupport();
+    go("https://keepwise.uk/plan?agreement=shorts");
+    answer({ save: false, print: false });
+    await applying;
+    expect(attrs.get("data-files-print")).toBe("1");
+    expect(attrs.get("data-files-save")).toBe("1");
+  });
+
   it("never applies an answer for a page that is no longer on screen", async () => {
     let late!: (reply: { save: boolean; print: boolean }) => void;
     const ask = vi.fn()
