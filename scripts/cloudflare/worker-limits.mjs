@@ -36,7 +36,8 @@ export const verdict = (value, limit) => !(value <= limit) ? "over" : value >= l
 function main() {
   const folder = mkdtempSync(join(tmpdir(), "kw-worker-")), profile = join(folder, "startup.cpuprofile");
   const wrangler = (...args) => execFileSync("npx", ["wrangler", ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "inherit"], maxBuffer: 64 * 1024 * 1024 });
-  const mib = uploadMib(wrangler("deploy", "--dry-run", "--outdir", join(folder, "upload")));
+  // `validate-content --check-bundle` reads the packaged Worker from this folder next.
+  const mib = uploadMib(wrangler("deploy", "--dry-run", "--outdir", ".wrangler/dry-run"));
   wrangler("check", "startup", "--outfile", profile);
   const start = startMs(JSON.parse(readFileSync(profile, "utf8")));
   for (const [name, value, limit, unit] of [["Worker size, uncompressed", mib, LIMITS.mib, "MiB"], ["Worker start, on this machine", start, LIMITS.startMs, "ms"]]) {
