@@ -5,8 +5,10 @@
  *  - POST /api/billing/apple/transaction {signedTransaction, restore}: 200 {recorded: true, access, until, account}
  *    means finish it, 409 {recorded: false, reason} means keep it and say so, 401 means sign in, 5xx means keep it,
  *    say confirmation is outstanding and retry later.
- * The app finishes a StoreKit transaction only on 200 {recorded: true} whose account is exactly the signed-in
- * account's hash (from the purchase screen, the start answer, or else the server's first answer in this session). Nothing here ever offers another purchase.
+ * The app finishes a StoreKit transaction only on 200 {recorded: true} with a well-formed account. The server records a
+ * purchase only for the account the request is signed in as, and compares Apple's token itself. Only the purchase
+ * screen, which knows who is signed in, also compares the account with its own. Nothing is kept in the browser's
+ * storage, so a sign-out and sign-in never leave an old account behind. Nothing here ever offers another purchase.
  */
 import { APPLE_TRANSACTION_PATH, isIosStoreApp } from "../../lib/apple-iap/config";
 import { APPLE_START_PATH } from "../../lib/apple-iap/paths";
@@ -42,27 +44,25 @@ export function removeListener(listening: Promise<ListenerHandle> | ListenerHand
 
 /** The account hash is 16 lowercase hex characters, compared as plain text, exactly. */
 const HASH = /^[0-9a-f]{16}$/;
-const HASH_KEY = "kw-apple-account-hash";
+/** appAccountToken is a UUID (lib/apple-iap/config.ts accountToken). Anything else opens no sheet. */
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-/** The signed-in account's hash, from this session's start answer. Null when unknown. */
-export function signedInHash(): string | null {
-  try {
-    const hash = window.sessionStorage?.getItem(HASH_KEY) ?? null;
-    return hash !== null && HASH.test(hash) ? hash : null;
-  } catch {
-    return null;
+/**
+ * Which purchase a signed transaction is: the transactionId in its payload, read as AppleStorePlugin.transactionId
+ * does. StoreKit signs the same transaction afresh each time it hands it over, so the JWS text can't say this.
+ * Unreadable: the text itself. Read only to tell deliveries apart; the server checks the signature.
+ */
+export function transactionKey(signedTransaction: string): string {
+  const parts = signedTransaction.split(".");
+  if (parts.length === 3) {
+    try {
+      const b64 = parts[1].replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(parts[1].length / 4) * 4, "=");
+      const payload: unknown = JSON.parse(atob(b64));
+      const id = payload && typeof payload === "object" ? (payload as { transactionId?: unknown }).transactionId : undefined;
+      if (typeof id === "string" && /^\d+$/.test(id)) return `id:${id}`;
+    } catch { /* Not a readable payload: told apart by its text. */ }
   }
-}
-
-/** Forgets the hash (signed out, or the server said sign in): the next answer says who is signed in. */
-export function forgetHash(): void {
-  try { window.sessionStorage?.removeItem(HASH_KEY); } catch { /* No storage: nothing to forget. */ }
-}
-
-/** The signed-in account's hash, when the page knows it (the purchase screen) or a start answer gives it. */
-export function rememberHash(hash: string): void {
-  if (!HASH.test(hash)) return;
-  try { window.sessionStorage?.setItem(HASH_KEY, hash); } catch { /* No storage: nothing will be finished. */ }
+  return `jws:${signedTransaction}`;
 }
 
 async function post(path: string, body: object): Promise<{ status: number; answer: Record<string, unknown> } | null> {
@@ -82,54 +82,50 @@ async function post(path: string, body: object): Promise<{ status: number; answe
   }
 }
 
-/** What the start answer allows: open Apple's sheet with this token, ask to sign in, or no sheet. */
-export type Start = { kind: "go"; accountToken: string } | { kind: "sign-in" } | { kind: "refused"; reason: string } | { kind: "unavailable" };
+/**
+ * What the start answer allows: open Apple's sheet with this token, ask to sign in, or no sheet. "failed" (no answer,
+ * 5xx, a malformed account) is worth trying again; "unavailable" (a token that isn't a UUID) is not.
+ */
+export type Start = { kind: "go"; accountToken: string; account: string } | { kind: "sign-in" } |
+  { kind: "refused"; reason: string } | { kind: "failed" } | { kind: "unavailable" };
 
-/** Asked before Apple's sheet. Only a 200 with a token and a well-formed hash opens it. */
+/** Asked before Apple's sheet. Only a 200 with a UUID token and a well-formed hash opens it. */
 export async function startPurchase(productId: string): Promise<Start> {
   const reply = await post(APPLE_START_PATH, { productId });
-  if (!reply) return { kind: "unavailable" };
-  if (reply.status === 401) {
-    forgetHash();
-    return { kind: "sign-in" };
-  }
+  if (!reply) return { kind: "failed" };
+  if (reply.status === 401) return { kind: "sign-in" };
   if (reply.status === 409) return { kind: "refused", reason: typeof reply.answer.reason === "string" ? reply.answer.reason : "" };
-  const { accountToken, account: accountHash } = reply.answer;
-  if (reply.status === 200 && typeof accountToken === "string" && accountToken && typeof accountHash === "string" && HASH.test(accountHash)) {
-    rememberHash(accountHash);
-    return { kind: "go", accountToken };
-  }
-  return { kind: "unavailable" };
+  const { accountToken, account } = reply.answer;
+  if (reply.status !== 200 || typeof account !== "string" || !HASH.test(account)) return { kind: "failed" };
+  if (typeof accountToken !== "string" || !UUID.test(accountToken)) return { kind: "unavailable" };
+  return { kind: "go", accountToken, account };
 }
 
 /**
  * What one send of a transaction came to:
- *  - recorded: 200 {recorded: true} for the signed-in account's hash, so the app may finish it;
- *  - kept: 409 {recorded: false, reason} (other_account, needs_support), or recorded for another hash: keep it;
- *  - unconfirmed: recorded, but the answer names no account: keep it, finish nothing;
+ *  - recorded: 200 {recorded: true} with a well-formed account (and, where the caller knows who is signed in, that
+ *    account), so the app may finish it;
+ *  - kept: 409 {recorded: false, reason} (other_account, needs_support), or recorded for another account than the
+ *    purchase screen's, or for an account it can't read: keep it;
+ *  - unconfirmed: recorded, but the answer names no well-formed account: keep it, finish nothing;
  *  - sign-in: 401, or the server asks to sign in again: keep it and send the person to sign in;
- *  - retry: 5xx, the A7-1 stub's 404 or 501, offline: keep it and try again later.
+ *  - retry: 5xx, a 404 while the server has no Apple keys, offline: keep it and try again later.
  */
 export type Sent = { kind: "recorded" } | { kind: "kept"; reason: string } | { kind: "unconfirmed" } | { kind: "sign-in" } |
   { kind: "retry" };
 
-export async function sendTransaction(signedTransaction: string, restore = false): Promise<Sent> {
+/** expected: the signed-in account's hash, when the caller knows it (the purchase screen). Null: the server's word. */
+export async function sendTransaction(signedTransaction: string, restore = false, expected: string | null = null): Promise<Sent> {
   const reply = await post(APPLE_TRANSACTION_PATH, { signedTransaction, restore });
   if (!reply) return { kind: "retry" };
   const reason = typeof reply.answer.reason === "string" ? reply.answer.reason : "";
-  if (reply.status === 401 || (reply.status === 409 && reason === "sign_in_again")) {
-    forgetHash();
-    return { kind: "sign-in" };
-  }
+  if (reply.status === 401 || (reply.status === 409 && reason === "sign_in_again")) return { kind: "sign-in" };
   if (reply.status === 409) return { kind: "kept", reason };
   if (reply.status === 200 && reply.answer.recorded === true) {
     const answered = reply.answer.account;
-    const hash = signedInHash();
-    if (typeof answered !== "string" || !HASH.test(answered)) return hash === null ? { kind: "unconfirmed" } : { kind: "kept", reason: "other_account" };
-    // The server names whoever this request was signed in as. A new session, or a page that can't know, learns it here.
-    rememberHash(answered);
-    // Someone else was signed in when this page last knew. Kept this once, and finished the next time it is sent.
-    return hash === null || hash === answered ? { kind: "recorded" } : { kind: "kept", reason: "other_account" };
+    // Malformed: the purchase screen can't tell it is about this account, so it keeps it as someone else's.
+    if (typeof answered !== "string" || !HASH.test(answered)) return expected === null ? { kind: "unconfirmed" } : { kind: "kept", reason: "other_account" };
+    return expected === null || expected === answered ? { kind: "recorded" } : { kind: "kept", reason: "other_account" };
   }
   return { kind: "retry" };
 }
@@ -137,19 +133,28 @@ export async function sendTransaction(signedTransaction: string, restore = false
 /** Retry delays: 2 s doubling to at most 5 minutes, for as long as the page is open. */
 export const RETRY_FIRST_MS = 2_000;
 export const RETRY_MAX_MS = 300_000;
-const delivering = new Map<string, Promise<Sent>>();
+type Delivery = { promise: Promise<Sent>; restore: boolean; expected: string | null };
+const delivering = new Map<string, Delivery>();
 
 /**
  * Delivers a transaction: retries with backoff while the answer is "retry" and the page is open, and finishes it in
- * StoreKit only once recorded for the signed-in account. One delivery per transaction at a time, whoever asks.
+ * StoreKit only once recorded. One delivery per transaction (by transactionId) at a time, whoever asks: the purchase
+ * screen and AppleTransactionSync never both send it. A later caller's restore and account join the running delivery
+ * and go with its next send.
  */
 export function deliverTransaction(store: AppleStore, signedTransaction: string, restore = false,
-  stopped: () => boolean = () => false): Promise<Sent> {
-  const running = delivering.get(signedTransaction);
-  if (running) return running;
-  const attempt = (async (): Promise<Sent> => {
+  stopped: () => boolean = () => false, expected: string | null = null): Promise<Sent> {
+  const key = transactionKey(signedTransaction);
+  const running = delivering.get(key);
+  if (running) {
+    running.restore ||= restore;
+    running.expected ??= expected;
+    return running.promise;
+  }
+  const delivery: Delivery = { promise: Promise.resolve({ kind: "retry" }), restore, expected };
+  delivery.promise = (async (): Promise<Sent> => {
     for (let wait = RETRY_FIRST_MS; ; wait = Math.min(wait * 2, RETRY_MAX_MS)) {
-      const sent = await sendTransaction(signedTransaction, restore);
+      const sent = await sendTransaction(signedTransaction, delivery.restore, delivery.expected);
       if (sent.kind === "recorded") {
         try { await store.finish({ signedTransaction }); } catch { /* Left unfinished: redelivered and recorded again. */ }
         return sent;
@@ -158,22 +163,29 @@ export function deliverTransaction(store: AppleStore, signedTransaction: string,
       await new Promise(resolve => setTimeout(resolve, wait));
       if (stopped()) return sent;
     }
-  })().finally(() => delivering.delete(signedTransaction));
-  delivering.set(signedTransaction, attempt);
-  return attempt;
+  })().finally(() => delivering.delete(key));
+  delivering.set(key, delivery);
+  return delivery.promise;
 }
 
 /** J01-7: what one sweep found. Unverified transactions are counted and never sent. */
 export type SweepResult = { found: number; recorded: number; unverified: number; signIn: boolean };
+let sweeping: Promise<SweepResult> | null = null;
 
-/** J01-7: sends every transaction StoreKit still holds unfinished (bought, renewed, approved after Ask to Buy). */
-export async function sweepUnfinished(store: AppleStore, stopped: () => boolean = () => false): Promise<SweepResult> {
-  try {
-    const { signedTransactions, unverified } = await store.unfinished();
-    const results = await Promise.all(signedTransactions.map(jws => deliverTransaction(store, jws, false, stopped)));
-    return { found: signedTransactions.length, recorded: results.filter(r => r.kind === "recorded").length, unverified,
-      signIn: results.some(r => r.kind === "sign-in") };
-  } catch {
-    return { found: 0, recorded: 0, unverified: 0, signIn: false }; // Switched off or unavailable: nothing held, nothing sent.
-  }
+/**
+ * J01-7: sends every transaction StoreKit still holds unfinished (bought, renewed, approved after Ask to Buy). A sweep
+ * asked for while one is running gets that one.
+ */
+export function sweepUnfinished(store: AppleStore, stopped: () => boolean = () => false): Promise<SweepResult> {
+  sweeping ??= (async (): Promise<SweepResult> => {
+    try {
+      const { signedTransactions, unverified } = await store.unfinished();
+      const results = await Promise.all(signedTransactions.map(jws => deliverTransaction(store, jws, false, stopped)));
+      return { found: signedTransactions.length, recorded: results.filter(r => r.kind === "recorded").length, unverified,
+        signIn: results.some(r => r.kind === "sign-in") };
+    } catch {
+      return { found: 0, recorded: 0, unverified: 0, signIn: false }; // Switched off or unavailable: nothing held, nothing sent.
+    }
+  })().finally(() => { sweeping = null; });
+  return sweeping;
 }

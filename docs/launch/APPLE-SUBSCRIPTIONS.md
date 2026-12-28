@@ -38,6 +38,19 @@ Family Sharing off for these subscriptions. One membership already covers a hous
 - We send no renewal reminders to people who pay Apple (Ben, 22 December 2026). Whether any duty is ours still needs a legal answer.
 - Test purchases on the live site count only for the app reviewer's account, and cover nobody else.
 
+## The iPhone app's side
+- The app finishes a purchase with Apple only after the transaction route answers `recorded: true` with a well-formed `account`. Only the
+  purchase screen, which knows who is signed in, also checks that `account` is its own. Nothing about the account is kept on the phone.
+- Each purchase is sent once at a time, told apart by the transactionId in what Apple signed (Apple re-signs it each time it hands it over),
+  so the purchase screen and the every-page check never both send it. One check of unfinished purchases runs at a time.
+- A purchase Apple took but the phone couldn't verify is never sent. The screen keeps saying it is waiting, and the server learns of it from
+  Apple's notifications and the catch-up timer instead.
+- No buy button shows until the UK pre-purchase information and the renewal line (CLM-393-021, CLM-393-022) are approved, except on the preview.
+- While their wording waits for Ben, "waiting to be confirmed" (CLM-393-014) shows the approved "We're confirming your purchase" line instead.
+  "Linked to a different account", "we need to check this purchase", "can't start a subscription right now" and "nothing to restore"
+  (CLM-393-015 to 018) show no line at all until approved. The buy buttons stay hidden in each of those states.
+- The server renews the sign-in cookie when the app sends these two requests. That is harmless.
+
 ## When support is told
 The email names our own record, never a person or an Apple number. Find it in Supabase, `kwa_alerts` and `kwa_subscriptions`.
 

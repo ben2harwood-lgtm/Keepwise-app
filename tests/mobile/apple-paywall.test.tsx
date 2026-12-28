@@ -423,7 +423,10 @@ function server(start: Reply = STARTED, transaction: Reply = RECORDED) {
   return { fetch, answers, sent };
 }
 
-async function screen(store: ReturnType<typeof plugin>, { signedIn = true, gated = GATED_OFF as object, accountHash = null as string | null } = {}) {
+// The preview site shows the buy buttons with the J01-2 and J01-3 slots still empty; live builds need them filled.
+async function screen(store: ReturnType<typeof plugin>, { signedIn = true, gated = GATED_OFF as object, accountHash = null as string | null,
+  preview = true } = {}) {
+  vi.stubEnv("KEEPWISE_PREVIEW", preview ? "1" : "");
   const { ApplePaywall } = await import("@/components/apple/ApplePaywall");
   const props = { copy, gated: gated as typeof GATED_OFF, productIds: APPLE_PRODUCT_IDS, signedIn, accountHash };
   page.at = 0;
@@ -529,38 +532,60 @@ it("J01-5: 409, another account's hash, 401 and sign-in-again keep the transacti
   }
 });
 
-it("J01-5: a new session learns the account from the server's answer, and an answer about someone else finishes nothing", async () => {
-  const { sendTransaction, rememberHash, forgetHash, signedInHash } = await import("@/components/apple/transactions");
+it("J01-5: finished on the server's word for its signed-in account; only the purchase screen also compares, and nothing is stored", async () => {
+  const { sendTransaction } = await import("@/components/apple/transactions");
   stubDevice(IOS, plugin());
   server(STARTED, { status: 200, body: { recorded: true, access: "open" } });
   expect(await sendTransaction("jws")).toEqual({ kind: "unconfirmed" }); // Names no account.
+  expect(await sendTransaction("jws", false, HASH)).toEqual({ kind: "kept", reason: "other_account" });
+  server(STARTED, { status: 200, body: { recorded: true, access: "open", account: "not hex" } });
+  expect(await sendTransaction("jws")).toEqual({ kind: "unconfirmed" });
   server(STARTED, RECORDED);
   expect(await sendTransaction("jws")).toEqual({ kind: "recorded" });
-  expect(signedInHash()).toBe(HASH);
-  // Someone else has signed in since: kept once, then finished for them the next time.
-  rememberHash("fedcba9876543210");
-  expect(await sendTransaction("jws")).toEqual({ kind: "kept", reason: "other_account" });
-  expect(await sendTransaction("jws")).toEqual({ kind: "recorded" });
-  forgetHash();
-  rememberHash("not hex");
-  expect(signedInHash()).toBeNull();
-  rememberHash(HASH);
-  expect(await sendTransaction("jws", true)).toEqual({ kind: "recorded" });
-  forgetHash();
-  expect(signedInHash()).toBeNull();
-  // A signed-out screen forgets an earlier account's hash; a page that knows the hash passes it.
-  const store = plugin();
-  rememberHash(HASH);
-  await screen(store, { signedIn: false });
-  expect(signedInHash()).toBeNull();
-  page.states = [];
-  await screen(store, { accountHash: HASH });
-  expect(signedInHash()).toBe(HASH);
+  expect(await sendTransaction("jws", true, HASH)).toEqual({ kind: "recorded" });
+  expect(await sendTransaction("jws", false, "fedcba9876543210")).toEqual({ kind: "kept", reason: "other_account" });
+  // Nothing in the browser's storage: a sign-out and sign-in can't leave an old account behind.
+  const window = stubDevice(IOS, plugin());
+  const setItem = vi.spyOn(window.sessionStorage, "setItem");
+  server();
+  await buyFirst(await screen(plugin(), { accountHash: HASH }));
+  expect(setItem).not.toHaveBeenCalled();
+  expect(readFileSync("components/apple/transactions.ts", "utf8")).not.toMatch(/sessionStorage|localStorage/);
+  expect(readFileSync("components/apple/ApplePaywall.tsx", "utf8")).not.toMatch(/sessionStorage|localStorage/);
   vi.stubGlobal("fetch", vi.fn(async () => { throw new Error("offline"); }));
   expect(await sendTransaction("jws")).toEqual({ kind: "retry" });
 });
 
-it("J01-6: pending and unverified show nothing new and never a buy button; only failed shows the failure line", async () => {
+it("J01-5: the purchase screen compares with its own account, or else with this purchase's start answer", async () => {
+  for (const [accountHash, answered, finished] of [[HASH, HASH, true], [HASH, "fedcba9876543210", false], [null, HASH, true],
+    [null, "fedcba9876543210", false]] as const) {
+    page.states = [];
+    const store = plugin();
+    stubDevice(IOS, store);
+    server(STARTED, { status: 200, body: { recorded: true, access: "open", account: answered } });
+    await buyFirst(await screen(store, { accountHash }));
+    expect(store.finish.mock.calls.length > 0, `${accountHash} ${answered}`).toBe(finished);
+  }
+});
+
+it("J01-5: a start token that isn't a UUID opens no sheet and says subscriptions aren't available, not try again", async () => {
+  for (const token of ["not-a-uuid", "", "6f1d2c3b-4a59-4e68-9d7c-8b6a5f4e3d2", "6f1d2c3b4a594e689d7c8b6a5f4e3d2c"]) {
+    page.states = [];
+    const store = plugin();
+    stubDevice(IOS, store);
+    server({ status: 200, body: { accountToken: token, account: HASH } });
+    const { html, button } = await buyFirst(await screen(store));
+    expect(store.purchase, token).not.toHaveBeenCalled();
+    expect(html, token).toContain(copy.unavailable);
+    expect(html, token).not.toContain(copy.failed);
+    expect(button(copy.subscribe), token).toBeUndefined();
+  }
+  const { startPurchase } = await import("@/components/apple/transactions");
+  server({ status: 200, body: { accountToken: TOKEN.toUpperCase(), account: HASH } });
+  expect(await startPurchase("p")).toEqual({ kind: "go", accountToken: TOKEN.toUpperCase(), account: HASH });
+});
+
+it("J01-6: pending and unverified show the awaiting line (or confirming while it is pending) and never a buy button; only failed shows the failure line", async () => {
   for (const [outcome, gated] of [["pending", GATED_OFF], ["purchased-unverified", GATED_OFF], ["pending", GATED_ON],
     ["purchased-unverified", GATED_ON]] as const) {
     page.states = [];
@@ -570,8 +595,10 @@ it("J01-6: pending and unverified show nothing new and never a buy button; only 
     const { sent } = server();
     const { html, button } = await buyFirst(await screen(store, { gated }));
     expect(button(copy.subscribe), outcome).toBeUndefined();
-    for (const line of [copy.failed, copy.confirming]) expect(html, outcome).not.toContain(line);
+    expect(html, outcome).not.toContain(copy.failed);
     expect(html.includes(GATED_ON.awaiting), outcome).toBe(gated === GATED_ON);
+    // While its own line is pending, the approved "confirming" line stands in, so the person is never left with nothing.
+    expect(html.includes(copy.confirming), outcome).toBe(gated === GATED_OFF);
     expect(sent()).toHaveLength(0);
   }
   for (const outcome of ["cancelled", "failed", "thrown"]) {
@@ -678,11 +705,10 @@ it("J01-7: Restore works when products fail to load, needs a signed-in account, 
 
 it("J01-7: every page sweeps unfinished transactions at start and on reconnect, and sends renewals, in the iPhone app only", async () => {
   const { AppleTransactionSync } = await import("@/components/apple/AppleTransactionSync");
-  const { rememberHash, sweepUnfinished } = await import("@/components/apple/transactions");
+  const { sweepUnfinished } = await import("@/components/apple/transactions");
   const store = plugin();
   store.unfinished.mockResolvedValue({ signedTransactions: ["jws.held"], unverified: 1 });
   const window = stubDevice(IOS, store);
-  rememberHash(HASH);
   const { sent } = server(STARTED, RECORDED);
   expect(AppleTransactionSync()).toBeNull(); // Shows nothing.
   await settle();
@@ -750,4 +776,81 @@ it("J01-10: listener cleanup works whether addListener returns a Promise or the 
       expect(remove, `${shape} ${mount}`).toHaveBeenCalled();
     }
   }
+});
+
+it("J01-2, J01-3: live builds show no buy button until the UK information and renewal slots are approved; the preview does", async () => {
+  const filled = (keys: (keyof typeof GATED_ON)[]) => ({ ...GATED_OFF, ...Object.fromEntries(keys.map(k => [k, GATED_ON[k]])) });
+  for (const [gated, preview, shown] of [[GATED_OFF, false, false], [filled(["prePurchase"]), false, false],
+    [filled(["renewal"]), false, false], [filled(["prePurchase", "renewal"]), false, true], [GATED_ON, false, true],
+    [GATED_OFF, true, true]] as const) {
+    page.states = [];
+    const store = plugin();
+    stubDevice(IOS, store);
+    const { fetch } = server();
+    const view = await screen(store, { gated, preview });
+    const label = `${Object.keys(gated).filter(k => (gated as Record<string, unknown>)[k]).join(",")} preview=${preview}`;
+    expect(view().button(copy.subscribe) !== undefined, label).toBe(shown);
+    expect(view().html.includes("Family monthly"), label).toBe(true); // Prices still show.
+    expect(view().button(copy.restore), label).toBeDefined(); // Restore and Manage never depend on the slots.
+    expect(view().button(copy.manage), label).toBeDefined();
+    if (!shown) expect(fetch, label).not.toHaveBeenCalled();
+  }
+});
+
+/** A signed transaction as StoreKit hands it over: the payload names the purchase, the signature differs each time. */
+const jws = (transactionId: string, signature: string) =>
+  `eyJhbGciOiJFUzI1NiJ9.${Buffer.from(JSON.stringify({ transactionId, productId: "p" })).toString("base64url")}.${signature}`;
+
+it("J01-7: one delivery per transactionId, whoever asks and however StoreKit signed it; one sweep at a time", async () => {
+  const { deliverTransaction, sweepUnfinished, transactionKey } = await import("@/components/apple/transactions");
+  expect(transactionKey(jws("2000000123", "a"))).toBe(transactionKey(jws("2000000123", "b")));
+  expect(transactionKey(jws("2000000123", "a"))).not.toBe(transactionKey(jws("2000000124", "a")));
+  expect(transactionKey("jws.signed.tx")).toBe("jws:jws.signed.tx"); // Unreadable: told apart by its text.
+  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+  const store = plugin();
+  stubDevice(IOS, store);
+  const { answers, sent } = server(STARTED, OUTSTANDING);
+  const first = deliverTransaction(store as never, jws("2000000123", "a"));
+  const again = deliverTransaction(store as never, jws("2000000123", "b"), true, undefined, HASH);
+  await settle();
+  expect(sent()).toHaveLength(1);
+  expect(sent()[0].restore).toBe(false);
+  // The later caller's restore goes with the next send of the running delivery.
+  answers.transaction = RECORDED;
+  await vi.advanceTimersByTimeAsync(2_000);
+  await settle();
+  expect(sent()).toHaveLength(2);
+  expect(sent()[1]).toEqual({ signedTransaction: jws("2000000123", "a"), restore: true });
+  expect(await first).toEqual({ kind: "recorded" });
+  expect(await again).toEqual({ kind: "recorded" });
+  expect(store.finish).toHaveBeenCalledTimes(1);
+
+  // A sweep asked for while one runs gets that one.
+  let release = () => {};
+  store.unfinished.mockImplementation(() => new Promise(resolve => { release = () => resolve({ signedTransactions: [jws("2000000125", "a")], unverified: 0 }); }));
+  const one = sweepUnfinished(store as never);
+  const two = sweepUnfinished(store as never);
+  expect(two).toBe(one);
+  release();
+  expect(await one).toEqual({ found: 1, recorded: 1, unverified: 0, signIn: false });
+  expect(store.unfinished).toHaveBeenCalledTimes(1);
+  store.unfinished.mockResolvedValue({ signedTransactions: [], unverified: 0 });
+  await sweepUnfinished(store as never);
+  expect(store.unfinished).toHaveBeenCalledTimes(2); // Once it has finished, the next sweep runs.
+});
+
+it("J01-7: the purchase screen and the every-page sync never both send the same transaction", async () => {
+  const { AppleTransactionSync } = await import("@/components/apple/AppleTransactionSync");
+  const store = plugin();
+  stubDevice(IOS, store);
+  const { sent } = server(STARTED, OUTSTANDING);
+  AppleTransactionSync();
+  await screen(store, { accountHash: HASH });
+  const listeners = (store.addListener.mock.calls as unknown as [string, (e: { signedTransaction: string }) => void][]).map(([, l]) => l);
+  expect(listeners).toHaveLength(2);
+  listeners[0]({ signedTransaction: jws("2000000200", "a") });
+  listeners[1]({ signedTransaction: jws("2000000200", "b") });
+  await settle();
+  expect(sent()).toHaveLength(1);
+  for (const cleanup of page.cleanup.splice(0)) cleanup(); // Stops the retries.
 });
