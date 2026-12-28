@@ -8,7 +8,7 @@ import styles from "./FreeTools.module.css";
 import { PrintButton } from "./PrintButton";
 import { printPage } from "../../lib/files/output";
 import { forgetOnLeave } from "../../features/library-search/ui/forget";
-import { CODE_WORD_FIXES as FIX, HELD_BANK, HELD_CALLBACK, LANDLINE, SIGNED_999 } from "../../lib/free-tools/code-word-fixes";
+import { CODE_WORD_FIXES as FIX, HELD_BANK, LANDLINE, SIGNED_999 } from "../../lib/free-tools/code-word-fixes";
 
 /**
  * Family code word and callback card (signature moment 1, free, no account).
@@ -63,25 +63,49 @@ export { CALLBACK_RULE };
 export const halfFilled = (p: Person) => !p.name.trim() !== !p.number.trim();
 
 /**
- * A number nobody could dial, or one that isn't complete (Astra R41 J01-13, Q18 J01-5, Q03 J01-5). Spaces, dashes, dots
- * and brackets are allowed. Accepted: a UK number of 11 digits starting 02, 03 or 07, or 10 or 11 digits starting 01
- * (a few areas, such as 016977, have 10; Ofcom's numbering: "020 7946" and "020 7946 000" are too short), the same after +44 or 0044 with or without the domestic zero ("+44 (0)" or "+44 0"),
- * which comes off on the cards (cardNumber), or + or 00 and another country code with 7 to 15 digits in all.
- * type="tel" checks none of this. Blank is fine.
+ * A complete UK number's national digits, without the domestic zero ("7700900123"), or null (Astra R41 J01-13, Q18
+ * J01-5, Q03 J01-5, roll-39 Q02 J01-2 to J01-4). Spaces, dashes, dots and brackets are allowed. Accepted: 0 then 10
+ * digits starting 2, 3 or 7, or 9 or 10 digits starting 1 (some 01 areas, such as 016977, have 10 digits in all;
+ * Ofcom's numbering), or the same after +44 or 0044, with or without the domestic zero ("+44 (0)", "+44 (020)").
+ * Other countries aren't accepted: their lengths need numbering data this page doesn't carry (FIX.UK_ONLY says so).
  */
-export function unusableNumber(number: string): boolean {
+export function ukNational(number: string): string | null {
   const n = number.trim();
-  if (!n) return false;
-  if (!/^\+?[\d\s().-]+$/.test(n)) return true;
+  if (!/^\+?[\d\s().-]+$/.test(n)) return null;
   const digits = n.replace(/\D/g, "");
   const international = n.startsWith("+") ? digits : digits.startsWith("00") ? digits.slice(2) : null;
-  if (international === null) return !/^(?:0[237]\d{9}|01\d{8,9})$/.test(digits);
-  if (international.startsWith("44")) return !/^0?(?:[237]\d{9}|1\d{8,9})$/.test(international.slice(2));
-  return /^0/.test(international) || international.length < 7 || international.length > 15;
+  let national: string;
+  if (international === null) {
+    if (!digits.startsWith("0")) return null;
+    national = digits.slice(1);
+  } else {
+    if (!international.startsWith("44")) return null;
+    national = international.slice(2).replace(/^0/, "");
+  }
+  return /^(?:[237]\d{9}|1\d{8,9})$/.test(national) ? national : null;
 }
 
-/** A number as the cards print it: a UK number in international format loses the domestic zero, "+44 (0)7700" to "+44 7700" (Astra Q03 J01-5). */
-export const cardNumber = (number: string) => number.trim().replace(/^(\+|00)\s*44[\s.-]*(?:\(\s*0\s*\)|0)[\s.-]*/, "$144 ");
+/** A number nobody could dial, or one that isn't a complete UK number. Blank is fine. type="tel" checks none of this. */
+export function unusableNumber(number: string): boolean {
+  const n = number.trim();
+  return n !== "" && ukNational(n) === null;
+}
+
+const grouped = (d: string) => d.startsWith("7") ? `${d.slice(0, 4)} ${d.slice(4)}`
+  : d.startsWith("2") ? `${d.slice(0, 2)} ${d.slice(2, 6)} ${d.slice(6)}`
+  : d.startsWith("3") ? `${d.slice(0, 3)} ${d.slice(3, 6)} ${d.slice(6)}`
+  : d.length === 9 ? `${d.slice(0, 5)} ${d.slice(5)}` : `${d.slice(0, 4)} ${d.slice(4)}`;
+
+/**
+ * A number as the cards print it, from the same digits the check reads (Astra roll-39 Q02 J01-3): "+44 (0)7700 900123"
+ * and "+44 (07700) 900123" print as "+44 7700 900123", "020.7946.0000" as "020 7946 0000". Anything else as typed.
+ */
+export function cardNumber(number: string): string {
+  const n = number.trim();
+  const national = ukNational(n);
+  if (!national) return n;
+  return n.startsWith("+") || n.replace(/\D/g, "").startsWith("00") ? `+44 ${grouped(national)}` : `0${grouped(national)}`;
+}
 
 /** A row to check before printing: half filled, or a number that can't be dialled. Blank rows are fine. */
 export const needsCheck = (p: Person) => halfFilled(p) || unusableNumber(p.number);
@@ -225,6 +249,7 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
           <p>
             Copy them from your own contacts, not from a message. Up to four people. These go on the cards only, so leave out anyone who shouldn&apos;t be on a card that might be seen by others.
           </p>
+          {fixed && <p className={styles.privacyNote}>{FIX.UK_ONLY}</p>}
           <label className={styles.field}>
             <span>Card title (optional)</span>
             <input className={styles.input} value={family} onChange={(e) => setFamily(e.target.value)} placeholder="For example: The Okafor family" autoComplete="off" {...quiet} maxLength={40} />
@@ -285,10 +310,10 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
                   </div>
                   <div className={styles.walletFace}>
                     <p>{FIX.PAID}</p>
-                    <p>{HELD_CALLBACK}</p>
+                    <p>{FIX.ORIGINAL}</p>
                     <Numbers people={filled} fixed />
                     {backup.trim() && <p>Can&apos;t reach them? Call {backup.trim()}.</p>}
-                    <p>{FIX.NO_ANSWER}</p>
+                    {/* No room for the "No answer?" line with Astra's longer bank and callback lines (roll-39 Q01): it stays on the fridge card. */}
                     <p>{FIX.NEVER_TELL}</p>
                   </div>
                 </div>
@@ -315,7 +340,7 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
                     <p>{FIX.WALLET_ASKED}</p>
                     <p>{LANDLINE}</p>
                     <p>{FIX.PAID}</p>
-                    <p>{HELD_CALLBACK}</p>
+                    <p>{FIX.ORIGINAL}</p>
                     <Numbers people={filled} fixed />
                     {backup.trim() && <p>If we can&apos;t reach them, we call {backup.trim()}.</p>}
                     <p>{FIX.NO_ANSWER}</p>

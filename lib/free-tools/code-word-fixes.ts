@@ -21,8 +21,6 @@ export const LANDLINE = "Use a different phone if you can. If the landline they 
 export const BANK = "Use a different phone if you can. Call your bank on the number on your card or statement, or dial 159 yourself.";
 /** Approved for the relative's view (CLM-3648). The held cards' bank line: 159 alone doesn't cover every bank (Astra R41 J01-10). */
 export const HELD_BANK = "Worried about your bank? Use a different phone if you can. Call your bank on the number on your card or statement, or dial 159 yourself.";
-/** On the held wallet card already (CLM-8950): the callback on both corrected cards, after the bank (Astra Q03 J01-3). */
-export const HELD_CALLBACK = "Call back on a saved number, even if they know our word.";
 /** Approved for /first-hour (CLM-8313): compromised-password recovery, near the top with the bank (Astra R41 J01-10). */
 export const SIGN_IN_CODE = "Gave away a sign-in code? If you can still get in, change the password and sign out all other devices. If you can't, start the service's own account recovery now. Type its address yourself.";
 
@@ -36,7 +34,14 @@ export const CODE_WORD_FIXES = {
    * sentence is left out: 101 comes only after the line check.
    */
   EMERGENCY: {
-    now: "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened.",
+    /** Astra roll-39 Q01 J01-1 (W1.1), her words: a suspect still at the scene too. The emergency thread is settling it site-wide. */
+    now: "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened.",
+    /**
+     * The page: Astra roll-39 Q01 J01-2 (W1.2), her words, shared words item 2 word for word, 101 sentence included, with
+     * the network line (NI_NETWORK) straight after it.
+     */
+    collectPage: "If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don't hand anything over. If the scam is still happening and it isn't an emergency, call the police on 101.",
+    /** Both cards: the same words without the 101 sentence, so no 101 comes before the line check on a card (Astra Q03 J01-1; Q02 roll-39 answer 1). */
     collect: "If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don't hand anything over.",
   },
   /**
@@ -45,10 +50,18 @@ export const CODE_WORD_FIXES = {
    */
   ON_A_CALL: {
     now: "Otherwise, if a call worries you, hang up.",
-    callBack: "Call the person on a number you already know.",
+    /** Astra roll-39 Q01 J01-3 (W1.4), her words: the callback only once the line is clear. */
+    callBack: "Use a different phone line if you can. On the same landline, first ring someone else whose voice you know to check the line is clear, or wait at least 10 to 15 minutes after hanging up. Call the person on their usual number.",
   },
-  /** Both cards, after the line check and before the callback (Astra Q03 J01-3). CLM-8821 and CLM-8822, as passed on this page. */
-  PAID: "Sent money or shared bank details? Call your bank now on the number on your card or statement.",
+  /**
+   * Both cards, after the line check and before the callback (Astra Q03 J01-3). Astra roll-39 Q01 J01-4 (W1.5), her words,
+   * except "as soon as you can do so safely", which is shared words item 9's "as soon as you can do that without risk".
+   */
+  PAID: "Sent money or shared bank details? If you're afraid of someone who watches your accounts or phone, get domestic abuse advice first from a device they can't check. Call your bank on the number on your card or statement as soon as you can do that without risk. Use another line or check the landline is clear first.",
+  /** Both cards, after the bank: Astra roll-39 Q01 J01-5 (W1.9), her words. The number they had before, not a new one. */
+  ORIGINAL: "Call their original number, even if they know our word. If they rang your landline, use another line or check it's clear first.",
+  /** Step 3, before the boxes: the cards take complete UK numbers only (Astra roll-39 Q02 J01-4: no numbering data for other countries here). */
+  UK_ONLY: "Use UK numbers only, starting 01, 02, 03 or 07, or +44. A number from another country can't be checked here, so leave it off the card.",
   /**
    * Before the suggestion and before the boxes (Astra Q03 J01-4): scoped to KeepWise, because a keyboard or screen reader
    * can keep what it reads or learns. Replaces every "nothing saved or sent" in the corrected version.

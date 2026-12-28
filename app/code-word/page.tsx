@@ -52,9 +52,12 @@ export default function CodeWordPage() {
               <div className={styles.panelBody}>
                 {/* 999 first, a crime happening now and someone coming to collect included (Astra Q03 J01-2). Then hang up and
                     Ben's landline line. Then, before ringing anyone, the bank for money sent or details shared (Q03 J01-3), after the
-                    watching question (shared words item 1). Then the callback. 101, Report Fraud and Northern Ireland come only
-                    after the line check, with the network line beside the 101s (Q03 J01-1, J01-2). */}
-                <p className={styles.doFirst}><strong>{FIX.EMERGENCY.now}</strong> {FIX.EMERGENCY.collect}</p>
+                    watching question (shared words item 1). Then the callback. The 999 step ends with shared words item 2's 101
+                    sentence (Astra roll-39 Q01 J01-2); the rest of reporting comes after the callback. The network line sits
+                    beside each 101 (Q03 J01-2). */}
+                <p className={styles.doFirst}><strong>{FIX.EMERGENCY.now}</strong> {FIX.EMERGENCY.collectPage}</p>
+                {/* Shared words item 4 beside every 101 (Astra Q03 J01-2). */}
+                <p>{FIX.NI_NETWORK}</p>
                 <p>{FIX.ON_A_CALL.now} {LANDLINE}</p>
                 <p>{FIX.WATCHING}</p>
                 <p>{FIX.OTHERWISE} {BANK}</p>

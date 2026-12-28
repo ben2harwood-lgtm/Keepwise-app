@@ -541,11 +541,12 @@ textarea.input {
   .walletFixed .numbers div {
     line-height: 1.1;
   }
-  /* Folded: each face is exactly 85.6 x 54 mm, so the folded card is too, at 7.5pt. */
+  /* Folded: each face is exactly 85.6 x 54 mm, so the folded card is too, at 7pt: Astra's longer bank and callback lines
+     (roll-39 Q01 W1.5, W1.9) fit the second face only at that size (tests/free-tools/code-word-print-fit.mjs). */
   .walletCard.walletFold {
     height: auto;
     padding: 0;
-    font-size: 7.5pt;
+    font-size: 7pt;
   }
   .walletFold .walletFace {
     box-sizing: border-box;
