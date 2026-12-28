@@ -52304,6 +52304,18 @@
       "withdrawWhen": "What either download holds changes."
     },
     {
+      "id": "CLM-400-097",
+      "wording": "Your saved answers changed in another tab, so they weren’t cleared. Check the answers saved now. To clear them, press the button again.",
+      "sources": ["app/plan/page.tsx"],
+      "surfaces": ["/plan"],
+      "kind": "privacy",
+      "evidence": "lib/first-phone/browser.ts clearAnswersFrom removes nothing when the saved record isn't the one the page showed. tests/first-phone-browser-storage.test.ts and tests/saved-answers-two-tabs.browser.test.ts. Asked for by the outside check Q18 (J01-10).",
+      "scope": "Beside the answers buttons, only after Clear stopped because another tab had saved other answers. The page has just been redrawn with the answers saved now. Until approved the older line shows: This browser could not change saved answers. Check the site data in your browser settings. Renumber to the real pull request.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "How saved answers are cleared changes."
+    },
+    {
       "id": "CLM-415-002",
       "wording": "Does the data protection law stop me taking photographs of my children at school?",
       "sources": [

@@ -20,6 +20,7 @@ vi.mock("react", async original => ({
   useReducer: (_: unknown, initial: unknown) => [initial, vi.fn()],
   useState: vi.fn((initial: unknown) => [initial, vi.fn()]),
   useRef: (current: unknown) => ({ current }),
+  useCallback: (work: unknown) => work,
   useEffect: vi.fn(),
 }));
 afterEach(() => { vi.unstubAllGlobals(); vi.clearAllMocks(); });
@@ -83,7 +84,7 @@ function browser() {
     getItem: (key: string) => data.get(key) ?? null,
     setItem: (key: string, value: string) => data.set(key, value),
     removeItem: (key: string) => data.delete(key),
-  } });
+  }, addEventListener: vi.fn(), removeEventListener: vi.fn() });
   return data;
 }
 

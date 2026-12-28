@@ -650,7 +650,7 @@ describe("KW-A2 /plan", () => {
     expect(html).not.toContain("data-pairing");
     expect(text(html)).toContain("Before you hand it over");
     const src = read("components/FirstPhonePlan.tsx");
-    expect(src).toMatch(/if \(!saved\) \{\s*window\.location\.replace\("\/start#no-plan"\);/);
+    expect(src).toMatch(/if \(!saved\) \{\s*showing\.current = null;\s*setPlan\(null\);\s*window\.location\.replace\("\/start#no-plan"\);/);
   });
 
   it("shows the pairing note first, in its own box, then steps with title, purpose and time", () => {

@@ -28,9 +28,10 @@ import { usePageFlags, useViewer } from "./viewer";
 import { Chips, formatDay } from "./parts";
 import { HouseholdRecord, WhoDoesWhat } from "./WhoDoesWhat";
 import { Fold, SOLO_LEAVE, revealFolds, useSolo } from "./Fold";
+import { afterSave, type Saving } from "../../lib/member/saving";
 import styles from "./household.module.css";
 
-type Save = (next: HouseholdMap | null) => boolean;
+type Save = (next: HouseholdMap | null) => Saving;
 /** The step link already opened on this page (a sharing check can remount the map; it must not jump again). */
 let openedHash: string | null = null;
 type Apply = (next: HouseholdMap) => unknown;
@@ -51,13 +52,17 @@ export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] 
   const added = useRef(0);
   const repeated = (event: React.MouseEvent) => event.detail > 1 || Date.now() - added.current < REPEAT_MS;
   /** Add an adult or an older relative and open them for editing; false for the second press of a double press. */
-  const addSomeone = (event: Pick<React.MouseEvent, "detail">, role: "adult" | "older"): boolean => {
+  const addSomeone = (event: Pick<React.MouseEvent, "detail">, role: "adult" | "older"): Saving => {
     if (repeated(event as React.MouseEvent)) return false;
     const next = addPerson(map, role, today);
-    if (!save(next)) return false;
+    const before = added.current;
+    // Counted from the press, as the save may wait its turn. One that fails doesn't count.
     added.current = Date.now();
-    setEditing(next.people[next.people.length - 1].id);
-    return true;
+    return afterSave(save(next), (saved) => {
+      if (saved) setEditing(next.people[next.people.length - 1].id);
+      else added.current = before;
+      return saved;
+    });
   };
   const [editing, setEditing] = useState<Person["id"] | null>(null);
   const [firstDone, setFirstDone] = useState(false);
@@ -126,7 +131,8 @@ export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] 
   // The first action counts as finished only once it is done or answered, never for a deferral or a change of owner.
   const finished = (next: HouseholdMap, key: string) => { const after = buildPlan(next, today, allActions(next, viewer)).actions.find((a) => a.key === key); return !after || after.status === "done"; };
   const act = (action: PlannedAction, next: HouseholdMap) => {
-    if (save(next) && justMade && action.key === first?.key && finished(next, action.key)) setFirstDone(true);
+    const last = justMade && action.key === first?.key && finished(next, action.key);
+    void afterSave(save(next), (saved) => { if (saved && last) setFirstDone(true); });
   };
   const olderPeople = map.people.filter((p) => p.role === "older");
   const children = map.people.filter((p) => p.role === "child");
@@ -257,9 +263,10 @@ export function MapHome({ map, today, justMade, save, clear, onOpen, sheet = [] 
         </button>)}
       </div>
       {adding && <AddChild map={map} today={today} close={() => setAdding(false)} save={(next) => {
-        const saved = save(next);
-        if (saved) added.current = Date.now();
-        return saved;
+        return afterSave(save(next), (saved) => {
+          if (saved) added.current = Date.now();
+          return saved;
+        });
       }} />}
       <div className={styles.glass} style={{ marginTop: "var(--kw-space-4)" }}>
         <Chips label="Shared at home" options={keys(SHARED)} labels={SHARED} selected={map.shared}
@@ -512,7 +519,7 @@ export function PersonCard({ map, person, open, editing, onEdit, save, today, on
   const askButton = useRef<HTMLButtonElement>(null);
   useEffect(() => { if (!editing) setRemoving(false); }, [editing]);
   useEffect(() => { if (removing) question.current?.focus(); }, [removing]);
-  const remove = () => { if (save(removePerson(map, person.id))) document.getElementById("the-map")?.focus(); };
+  const remove = () => { void afterSave(save(removePerson(map, person.id)), (saved) => { if (saved) document.getElementById("the-map")?.focus(); }); };
   // Keep it or Escape: focus goes back to Remove from the map once React has put that button back in the page. A timer
   // could run first and find no button, and focus fell to the page body (Ben's Mac, 23 Dec).
   const returnFocus = useRef(false);
@@ -548,7 +555,7 @@ export function PersonCard({ map, person, open, editing, onEdit, save, today, on
       <PhoneChange map={map} person={person} today={today} save={save} onAdd={onAdd} />
       {bandDue && <div className={styles.row}>
         <span className={`${styles.tag} ${styles.tagDue}`}>Still age {AGE_BAND_LABELS[person.ageBand!]}?</span>
-        <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => { if (save(confirmBand(map, person.id, today))) onConfirmed?.(person.id); }}>Yes, still right</button>
+        <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => { void afterSave(save(confirmBand(map, person.id, today)), (saved) => { if (saved) onConfirmed?.(person.id); }); }}>Yes, still right</button>
       </div>}
       {open > 0 ? <p className={styles.open} style={{ margin: 0 }}>{open} {open === 1 ? "action" : "actions"} to do</p> : null}
     </> : <div ref={fields}>

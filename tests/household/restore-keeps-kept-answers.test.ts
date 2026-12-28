@@ -77,6 +77,24 @@ describe("Restoring a household copy keeps first-phone answers kept on this devi
     expect(answers.readAnswers()).toBeNull();
   });
 
+  it("a restore changes nothing after a removal the browser wouldn't confirm (Astra Q18 J01-2)", async () => {
+    const { answers, member } = await modules();
+    answers.setAnswers(kept, true);
+    const { getItem, removeItem } = window.localStorage;
+    window.localStorage.getItem = window.localStorage.removeItem = () => { throw new Error("blocked"); };
+    expect(() => answers.setAnswers(null)).toThrow("Could not confirm");
+    Object.assign(window.localStorage, { getItem, removeItem });
+    // Another tab has saved healthy answers since.
+    const healthy = JSON.stringify({ keep: true, choices: other });
+    data.set(STORAGE_KEY, healthy);
+    const before = new Map(data);
+    expect(() => member.readBackup(schema)).toThrow();
+    expect(() => member.restoreBackup(emptyBackup(schema), schema)).toThrow("Could not read");
+    expect(data).toEqual(before);
+    member.restoreBackup(emptyBackup(schema), schema, { clear: true });
+    expect(data.has(STORAGE_KEY)).toBe(false);
+  });
+
   it("a restore still clears a kept record that can't be read, as the error message promises", async () => {
     const { answers, member } = await modules();
     data.set(STORAGE_KEY, "{not json");

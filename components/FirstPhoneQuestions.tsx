@@ -1,8 +1,9 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { answersNow, changeAnswers } from "../lib/first-phone/browser";
+import { answersNow, changeAnswers, markShown } from "../lib/first-phone/browser";
 import { inTurn } from "../lib/first-phone/lock";
+import { onStoredChange } from "../lib/first-phone/stored-change";
 import React, { useEffect, useReducer, useRef, useState } from "react";
 import { OFFLINE_QUESTIONS } from "./OfflineNote";
 import {
@@ -16,6 +17,7 @@ import {
   NO_APPS_LABEL,
   PARENT_PHONES,
   PARENT_PHONE_LABELS,
+  STORAGE_KEY,
   parseChoices,
   type AgeBand,
   type AppId,
@@ -54,7 +56,8 @@ export type QuestionsAction =
   | { type: "toggle-app"; id: AppId }
   | { type: "no-apps" }
   | { type: "back" }
-  | { type: "restore"; choices: FirstPhoneChoices };
+  | { type: "restore"; choices: FirstPhoneChoices }
+  | { type: "forget" };
 
 export const initialQuestionsState: QuestionsState = {
   step: 0, ageBand: null, childPhone: null, parentPhone: null, apps: [], noApps: false,
@@ -89,6 +92,8 @@ export function questionsReducer(state: QuestionsState, action: QuestionsAction)
         apps: action.choices.apps,
         noApps: action.choices.apps.length === 0,
       };
+    case "forget":
+      return initialQuestionsState;
   }
 }
 
@@ -244,13 +249,25 @@ export function FirstPhoneQuestions() {
 
   // The kept answers this parent began from. Only those may be replaced at the end.
   const started = useRef<string | null>(null);
+  // Whether these questions were filled in from answers this browser held.
+  const filled = useRef(false);
 
   // Start from the answers already kept on this device, if there are any.
   useEffect(() => {
     // Storage that can't be read does not prevent making a temporary plan.
     const now = answersNow();
     started.current = now.started;
+    filled.current = now.choices !== null;
     if (now.choices) dispatch({ type: "restore", choices: now.choices });
+    if (now.started !== null) markShown(now.started);
+    // Cleared since, in another tab or while this page was in the browser's history: they go from here too.
+    return onStoredChange(() => {
+      const { choices, problem } = answersNow();
+      if (!filled.current || choices || problem) return;
+      filled.current = false;
+      started.current = null;
+      dispatch({ type: "forget" });
+    }, [STORAGE_KEY]);
   }, []);
 
   // Move focus to the new question when the screen changes.
@@ -264,9 +281,10 @@ export function FirstPhoneQuestions() {
 
   async function finish(choices: FirstPhoneChoices) {
     try {
-      await inTurn(() => changeAnswers(choices, started.current));
+      await inTurn((alone) => changeAnswers(choices, started.current, alone));
       // Pressed again, after being offline or going back, these are the answers it began from.
       started.current = answersNow().started;
+      filled.current = true;
     } catch {
       // The answers are still available in memory when storage is blocked.
     }

@@ -17,7 +17,7 @@ import { fileDone } from "../lib/files/output";
 import { copyIsOlder } from "../lib/member/copy-date";
 import { formatDay } from "../lib/first-phone/assemble";
 import { keptOnDevice } from "../lib/first-phone/browser";
-import { MEMBER_CHANGE_EVENT, NotPutBack, SavedChoicesChanged, downloadBackup, readBackup, restoreBackup, savedState, updateMember, withHouseholdLock } from "../lib/member/browser";
+import { MEMBER_CHANGE_EVENT, NotPutBack, SavedChoicesChanged, downloadBackup, readBackup, restoreBackup, savedState, updateMemberHeld, withHouseholdLock } from "../lib/member/browser";
 import { inTurn } from "../lib/first-phone/lock";
 import { answersBelong } from "../lib/member/first-phone";
 import { recordBackup } from "../lib/household/storage-keep";
@@ -49,6 +49,9 @@ export function incidentLine(records: boolean | null): string | null {
   return records ? "Your Something’s happened records, with their dates and reference numbers (the household download leaves this out)" : null;
 }
 
+/** Records are still here, or may be. Trying again lists them. */
+const INCIDENTS_LEFT = "Household choices were cleared, but we couldn’t clear your Something’s happened records. Try again.";
+
 /**
  * Clear everything's last two parts, each tried whatever happened to the other, so a course progress failure never
  * leaves Something's happened records behind (Astra B03 J03-2, B34 J03-8). An unreadable check counts as records that
@@ -62,7 +65,8 @@ export function clearRest(forgetCourses: () => boolean = forgetCourseProgress, i
   // Records are deleted only when the dialog listed them (Astra R40 J01-5): with clear-words closed and storage that
   // can't be read, the dialog leaves them out, so they stay. `listed` is what the dialog showed when it opened.
   const shown = listed ?? incidentLine(found) !== null;
-  if (found !== false && shown && !deleteIncidents()) left.push("Household choices were cleared, but we couldn’t clear your Something’s happened records. Try again.");
+  // Never left without a word: the next confirmation lists them (Q18 J01-14).
+  if (found !== false && (!shown || !deleteIncidents())) left.push(INCIDENTS_LEFT);
   return left;
 }
 
@@ -194,6 +198,8 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
   const [recovering, setRecovering] = useState(false);
   // Clear everything's line for Something's happened records, fixed when the dialog opens (Astra R40 J01-5).
   const [incidents, setIncidents] = useState<string | null>(null);
+  // The last clear may have left some: the next one names them even if the browser won't say (Astra Q18 J01-14).
+  const incidentsLeft = useRef(false);
   const [ready, setReady] = useState(false);
   const [message, setMessage] = useState("");
   const [scope, setScope] = useState<ClearScope | null>(null);
@@ -301,7 +307,7 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
   }
   function askToClear(value: ClearScope) {
     if (ready) setMessage("");
-    setIncidents(value === "all" ? incidentLine(hasIncidents()) : null);
+    setIncidents(value === "all" ? incidentLine(hasIncidents() ?? (incidentsLeft.current || null)) : null);
     setScope(value);
   }
   async function clear() {
@@ -325,7 +331,7 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
         if (!sameAdult(adult)) return null;
         if (scope === "map") {
           // Match storeHousehold(slices, null) without importing the plan's corrections JSON into this client.
-          updateMember(schema, (member) => {
+          updateMemberHeld(schema, (member) => {
             if (member.version !== 2) return member;
             const slices = { ...member.slices };
             delete slices[SLICE];
@@ -344,6 +350,7 @@ export function MemberHousehold({ schema, facts, courses, tools, forgetKept }: {
       })));
       if (cleared === null) { setMessage(""); return; }
       const left = cleared;
+      if (scope === "all") incidentsLeft.current = left.includes(INCIDENTS_LEFT);
       if (left.length) { setMessage(left.join(" ") + pause); return; }
       setMessage((scope === "map"
         ? "Household map, done marks and programme progress cleared. Your other choices are still here."

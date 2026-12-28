@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { BuyBox } from "./BuyBox";
-import { answersKept, besideKept, keepAnswersFrom, keptChoices, keptOnDevice, readAnswers, savedUnreadable, setAnswers, setTabAnswers } from "../lib/first-phone/browser";
+import { answersKept, besideKept, clearAnswersFrom, keepAnswersFrom, keptOnDevice, keptRecord, markShown, readAnswers, sameChoices, savedUnreadable, setTabAnswers, shownRecord } from "../lib/first-phone/browser";
 import { inTurn } from "../lib/first-phone/lock";
+import { onStoredChange } from "../lib/first-phone/stored-change";
 import { DEVICE_ONLY_LINE, STORAGE_PROBLEM } from "./FirstPhoneQuestions";
 import {
   assemblePlan,
@@ -15,6 +16,7 @@ import {
 } from "../lib/first-phone/assemble";
 import {
   MAX_ANSWERS_FILE_CHARS,
+  STORAGE_KEY,
   parseAnswersFile,
   serialiseChoices,
   type FirstPhoneChoices,
@@ -271,9 +273,11 @@ export function FirstPhonePlanView({
   );
 }
 
-export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote, removeProblem, notice = null, sales }: {
+export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote, removeProblem, clearChanged, notice = null, sales }: {
   /** Said when saved answers may still be here after the parent unticked Keep or cleared them. Null until approved. */
   removeProblem?: string | null;
+  /** Said when Clear stopped because another tab had saved other answers. Null until approved. */
+  clearChanged?: string | null;
   storedNote?: React.ReactNode;
   keepNote?: React.ReactNode;
   children?: React.ReactNode;
@@ -287,11 +291,19 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote
   const [kept, setKept] = useState(false);
   const [stored, setStored] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
-  // The kept answers this page last knew of. Only those are ever replaced or removed by the Keep box.
-  const seen = useRef<FirstPhoneChoices | null>(null);
+  // The kept record this page last knew of. Only that one is ever replaced or removed from here. While this tab's own
+  // answers are on show, a record saved by another tab isn't known until it has been shown.
+  const seen = useRef<string | null>(null);
+  // Another tab's record that the note beside "Save these answers instead" has told the parent about.
+  const told = useRef<string | null>(null);
+  // The answers on show.
+  const showing = useRef<FirstPhoneChoices | null>(null);
+  // A clear that didn't finish: the plan stays off the page, whatever is still stored.
+  const [unfinished, setUnfinished] = useState(false);
+  const clearing = useRef(false);
 
   // The plan is made here, on the device, from the saved answers. With none saved, go to the questions.
-  useEffect(() => {
+  const look = useCallback(() => {
     let saved: FirstPhoneChoices | null = null;
     try {
       saved = readAnswers();
@@ -299,20 +311,38 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote
       saved = null;
     }
     if (!saved) {
+      showing.current = null;
+      setPlan(null);
       window.location.replace("/start#no-plan");
       return;
     }
+    if (clearing.current) return;
     const beside = besideKept();
-    seen.current = keptChoices();
+    if (beside === null) {
+      markShown(keptRecord());
+      told.current = null;
+    }
+    seen.current = shownRecord();
     setKept(answersKept() || beside !== null);
     setStored(beside !== null);
-    if (beside === "file" || beside === "unsaved") setMessage(beside === "file" ? LOADED_MESSAGE : STORAGE_PROBLEM);
-    else if (savedUnreadable()) setMessage(STORAGE_PROBLEM);
+    if (sameChoices(saved, showing.current)) return;
+    showing.current = saved;
+    setMessage(beside === "file" ? LOADED_MESSAGE : beside === "unsaved" || savedUnreadable() ? STORAGE_PROBLEM : null);
     setPlan(assemblePlan(facts, saved, todayLocal()));
   }, [facts]);
 
+  useEffect(() => {
+    showing.current = null;
+    look();
+    // Another tab cleared or changed the answers, or the page came back from the browser's history.
+    return onStoredChange(look, [STORAGE_KEY]);
+  }, [look]);
+
   function download() {
     if (!plan) return;
+    // Never a copy of answers that have been cleared or changed since they were shown.
+    look();
+    if (!sameChoices(showing.current, plan.choices)) return;
     void saveFile({ name: ANSWERS_FILE_NAME, type: "application/json", data: serialiseChoices(plan.choices) });
   }
 
@@ -323,12 +353,12 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote
       setMessage(BAD_FILE_MESSAGE);
       return;
     }
+    showing.current = loaded;
     setPlan(assemblePlan(facts, loaded, todayLocal()));
     try {
       setTabAnswers(loaded);
       // The box stays ticked while answers are saved here: unticking it removes them.
       const onDevice = keptOnDevice();
-      seen.current = keptChoices();
       setKept(onDevice);
       setStored(onDevice);
       setMessage(LOADED_MESSAGE);
@@ -339,28 +369,54 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote
 
   async function keepAnswers(keep: boolean) {
     if (!plan) return;
+    // What the parent knew when they pressed, not after waiting for the lock.
+    const from = told.current ?? seen.current;
     try {
-      const done = await inTurn(() => keepAnswersFrom(plan.choices, keep, seen.current));
-      seen.current = keptChoices();
+      const done = await inTurn(() => keepAnswersFrom(plan.choices, keep, from));
+      if (done === "gone") return look();
       // Another tab has kept other answers since. They stay, and the parent is asked which to save.
+      told.current = done === "changed" && storedNote ? keptRecord() : null;
+      if (done === "done") seen.current = keptRecord();
       setKept(done === "changed" || keep);
       setStored(done === "changed");
-      setMessage(null);
+      setMessage(done === "changed" && !storedNote ? STORAGE_PROBLEM : null);
     } catch {
       setMessage(keep ? STORAGE_PROBLEM : removeProblem || STORAGE_PROBLEM);
     }
   }
 
   async function clear() {
+    const from = seen.current;
     try {
-      await inTurn(() => setAnswers(null));
+      if (await inTurn(() => clearAnswersFrom(from)) === "changed") {
+        // What is saved now is shown first, and only a new press clears it.
+        clearing.current = false;
+        setUnfinished(false);
+        look();
+        setMessage(clearChanged || STORAGE_PROBLEM);
+        return;
+      }
     } catch {
+      clearing.current = true;
+      showing.current = null;
+      setPlan(null);
+      setUnfinished(true);
       setMessage(removeProblem || STORAGE_PROBLEM);
       return;
     }
     window.location.assign("/start");
   }
 
+  if (unfinished) {
+    return (
+      <div data-clear-unfinished>
+        <p className="fp-problem" role="alert">{message}</p>
+        <button type="button" className="button button-secondary" onClick={() => { void clear(); }}>
+          Clear my answers from this device
+        </button>
+      </div>
+    );
+  }
   if (!plan) {
     return (
       <p className="fp-summary" data-plan-waiting>

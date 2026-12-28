@@ -15,7 +15,7 @@ import { printPage } from "../../lib/files/output";
 import { urgentLine } from "../../lib/safety/line-fixes";
 
 export function RelativeView({ map, person, practice, today, save, onClose }: {
-  map: HouseholdMap; person: Person; practice: PlannedAction; today: string; save: (map: HouseholdMap) => boolean; onClose: () => void;
+  map: HouseholdMap; person: Person; practice: PlannedAction; today: string; save: (map: HouseholdMap) => unknown; onClose: () => void;
 }) {
   const { label, phrase, me } = useViewer(map);
   const mine = me(person);

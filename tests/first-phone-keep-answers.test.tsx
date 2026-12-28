@@ -34,7 +34,9 @@ beforeEach(() => {
   vi.resetModules();
   hooks.slots = []; push.mockClear();
   data = new Map();
-  vi.stubGlobal("window", { setTimeout, localStorage: {
+  // Kept answers are replaced without asking only while this tab holds the lock (Astra Q18 J01-1).
+  vi.stubGlobal("navigator", { locks: { request: async (_: string, work: () => unknown) => work() } });
+  vi.stubGlobal("window", { setTimeout, addEventListener: vi.fn(), removeEventListener: vi.fn(), localStorage: {
     getItem: (k: string) => data.get(k) ?? null,
     setItem: (k: string, v: string) => { data.set(k, v); },
     removeItem: (k: string) => { data.delete(k); },
@@ -106,6 +108,16 @@ describe("Change my answers keeps the Keep choice (flow review, 23 Dec)", () => 
     expect(browser.besideKept()).toBe("unsaved");
     expect(JSON.parse(data.get(STORAGE_KEY)!).choices).toEqual(before);
   });
+
+  it.each([["has no locks", {}], ["refuses the lock", { locks: { request: async () => { throw new Error("SecurityError"); } } }]])(
+    "leaves the saved answers alone in a browser that %s, and says so (Astra Q18 J01-1)", async (_, navigator) => {
+      vi.stubGlobal("navigator", navigator);
+      const browser = await import("../lib/first-phone/browser");
+      browser.setAnswers(before, true);
+      const kept = data.get(STORAGE_KEY);
+      await answerAgain(after);
+      expect([browser.readAnswers(), browser.besideKept(), data.get(STORAGE_KEY)]).toEqual([after, "unsaved", kept]);
+    });
 
   it("never saves answers whose box was unticked, even when another tab has kept others", async () => {
     const browser = await import("../lib/first-phone/browser");

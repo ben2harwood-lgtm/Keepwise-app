@@ -11,6 +11,7 @@ import { YEARLY as Y } from "../../lib/household/yearly-copy";
 import { servedPath } from "../../lib/release";
 import { ActionState, withdrawn } from "./ActionState";
 import { formatDay } from "./parts";
+import { afterSave, type Saving } from "../../lib/member/saving";
 import styles from "./household.module.css";
 import { useViewer } from "./viewer";
 import { fileMessage } from "../../lib/files/output";
@@ -23,7 +24,7 @@ const Y_PHONES = "/library/first-phone";
 const Y_AGREEMENT = "/library/tools/family-agreement";
 
 export function CheckIn({ map, plan, today, save, onEdit, onConfirmed }: {
-  map: HouseholdMap; plan: Plan; today: string; save: (next: HouseholdMap) => boolean; onEdit: (id: Person["id"]) => void;
+  map: HouseholdMap; plan: Plan; today: string; save: (next: HouseholdMap) => Saving; onEdit: (id: Person["id"]) => void;
   /** After the adult confirms a child's band: leads into that child's rules review (components/household/AgeUp.tsx). */
   onConfirmed?: (id: Person["id"]) => void;
 }) {
@@ -77,12 +78,14 @@ export function CheckIn({ map, plan, today, save, onEdit, onConfirmed }: {
 
   const ageGroups = bands.map((p) => <div key={p.id} className={styles.row}>
     <span className={styles.rowLabel}>Is {fuller ? phrase(p) : label(p)} still age {AGE_BAND_LABELS[p.ageBand!]}?</span>
-    <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => { if (save(confirmBand(map, p.id, today))) onConfirmed?.(p.id); }}>Yes, still right</button>
+    <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => { void afterSave(save(confirmBand(map, p.id, today)), (saved) => { if (saved) onConfirmed?.(p.id); }); }}>Yes, still right</button>
     <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => onEdit(p.id)}>Change it</button>
   </div>);
 
   function finish() {
-    if (!save(finishCheckIn(map, today))) return;
+    void afterSave(save(finishCheckIn(map, today)), (saved) => { if (saved) recordFinished(); });
+  }
+  function recordFinished() {
     const recorded = `Check-in recorded. The next one is on ${formatDay(addDays(today, CHECK_IN_DAYS))}.`;
     setOpen(false);
     if (!fuller) return setNote(recorded);
