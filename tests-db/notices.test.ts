@@ -307,6 +307,39 @@ describe("kwn_notices", () => {
     }
   });
 
+  it("a delivery event that arrives while the send is being recorded is never lost, whichever is first (Astra roll-43 Q06 J01-1)", async () => {
+    for (const eventFirst of [true, false]) {
+      const u = await adult(); const mail = `em_${pid("race")}`; const when = NOW.toISOString();
+      const [taken] = await rows<{ id: string; claim: string }>("select * from kwn_claim($1, 'renewal_late', $2, $3, 15, 23, null, null)", [u, `${u}:race`, when]);
+      const [one, two] = [await stack.connect(), await stack.connect()];
+      const record = (c: typeof one) => c.query("select kwn_finish($1, 'sent', $2, $3, $4)", [taken.id, mail, when, taken.claim]);
+      const event = (c: typeof one) => c.query("select kwn_delivery_event($1, 'delivered', $2)", [mail, when]);
+      try {
+        await one.query("begin");
+        await (eventFirst ? event : record)(one);
+        const second = (eventFirst ? record : event)(two);
+        await vi.waitFor(async () => expect(await rows("select 1 from pg_stat_activity where wait_event = 'advisory' and pid <> pg_backend_pid()")).toHaveLength(1));
+        await one.query("commit"); await second;
+      } finally { await one.end(); await two.end(); }
+      expect(await rows("select delivered_at is not null as delivered from notice_sends where id = $1", [taken.id])).toEqual([{ delivered: true }]);
+      expect(await rows("select 1 from notice_events_waiting where provider_id = $1", [mail])).toHaveLength(0);
+    }
+  });
+
+  it("a claim keeps its own id however many tries there have been (Astra roll-43 Q06 J01-5)", async () => {
+    const u = await adult(); const key = `${u}:many`; const mins = (m: number) => new Date(NOW.getTime() + m * 60_000).toISOString();
+    const take = async (m: number) => (await rows<{ id: string; claim: string }>("select * from kwn_claim($1, 'renewal_late', $2, $3, 15, 23, null, null)", [u, key, mins(m)]))[0];
+    const first = await take(0);
+    await rows("update notice_sends set attempts = 1000 where id = $1", [first.id]);
+    const second = await take(500); const third = await take(1000);
+    expect(new Set([first.claim, second.claim, third.claim]).size).toBe(3);
+    for (const old of [first.claim, second.claim, null]) {
+      expect(await rows("select kwn_finish($1, 'failed', null, $2, $3) as ok", [first.id, mins(1001), old])).toEqual([{ ok: false }]);
+      expect(await rows("select kwn_reword($1, $2, $3, 90, $4) as got", [first.id, old, mins(1001), "a".repeat(64)])).toEqual([{ got: "lost" }]);
+    }
+    expect(await rows("select kwn_finish($1, 'failed', null, $2, $3) as ok", [first.id, mins(1001), third.claim])).toEqual([{ ok: true }]);
+  });
+
   it("waits longer between each retry, so a burst of runs during an outage can't use up the tries", async () => {
     const u = await adult(); const key = `test:${pid("k")}`;
     const mins = (m: number) => new Date(NOW.getTime() + m * 60_000).toISOString();
