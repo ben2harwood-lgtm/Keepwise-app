@@ -164,25 +164,37 @@ export async function sendTransaction(signedTransaction: string, restore = false
 /** Retry delays: 2 s doubling to at most 5 minutes, for as long as the page is open. */
 export const RETRY_FIRST_MS = 2_000;
 export const RETRY_MAX_MS = 300_000;
-type Delivery = { promise: Promise<Sent>; restore: boolean; expected: string | null };
+type Delivery = {
+  promise: Promise<Sent>; restore: boolean; expected: string | null;
+  /** One stop check per caller. Retrying ends only once every caller has stopped (left its page). */
+  stops: Set<() => boolean>;
+  /** Ends the current wait early: Restore was pressed during a backoff. */
+  wake: () => void;
+};
 const delivering = new Map<string, Delivery>();
 
 /**
- * Delivers a transaction: retries with backoff while the answer is "retry" and the page is open, and finishes it in
+ * Delivers a transaction: retries with backoff while the answer is "retry" and someone still wants it, and finishes it in
  * StoreKit only once recorded. One delivery per transaction (by transactionId) at a time, whoever asks: the purchase
  * screen and AppleTransactionSync never both send it. A later caller's restore and account join the running delivery
- * and go with its next send.
+ * and go with its next send; a restore pressed during a wait sends it at once. The purchase screen closing stops only
+ * its own interest: the every-page sync's keeps the delivery going.
  */
 export function deliverTransaction(store: AppleStore, signedTransaction: string, restore = false,
   stopped: () => boolean = () => false, expected: string | null = null): Promise<Sent> {
   const key = transactionKey(signedTransaction);
   const running = delivering.get(key);
   if (running) {
-    running.restore ||= restore;
+    running.stops.add(stopped);
     running.expected ??= expected;
+    if (restore && !running.restore) {
+      running.restore = true;
+      running.wake();
+    }
     return running.promise;
   }
-  const delivery: Delivery = { promise: Promise.resolve({ kind: "retry" }), restore, expected };
+  const delivery: Delivery = { promise: Promise.resolve({ kind: "retry" }), restore, expected, stops: new Set([stopped]), wake: () => {} };
+  const allStopped = () => [...delivery.stops].every(stop => stop());
   delivery.promise = (async (): Promise<Sent> => {
     for (let wait = RETRY_FIRST_MS; ; wait = Math.min(wait * 2, RETRY_MAX_MS)) {
       const restoring = delivery.restore;
@@ -193,9 +205,13 @@ export function deliverTransaction(store: AppleStore, signedTransaction: string,
       }
       // Restore was pressed while this was on its way, and may be answered differently. Sent once more, as a restore.
       if (sent.kind !== "retry" && delivery.restore && !restoring) continue;
-      if (sent.kind !== "retry" || stopped()) return sent;
-      await new Promise(resolve => setTimeout(resolve, wait));
-      if (stopped()) return sent;
+      if (sent.kind !== "retry" || allStopped()) return sent;
+      await new Promise<void>(resolve => {
+        const timer = setTimeout(resolve, wait);
+        delivery.wake = () => { clearTimeout(timer); resolve(); };
+      });
+      delivery.wake = () => {};
+      if (allStopped()) return sent;
     }
   })().finally(() => delivering.delete(key));
   delivering.set(key, delivery);
@@ -204,22 +220,30 @@ export function deliverTransaction(store: AppleStore, signedTransaction: string,
 
 /** J01-7: what one sweep found. Unverified transactions are counted and never sent. */
 export type SweepResult = { found: number; recorded: number; unverified: number; signIn: boolean };
-let sweeping: Promise<SweepResult> | null = null;
+let sweeping: { promise: Promise<SweepResult>; stops: Set<() => boolean> } | null = null;
 
 /**
  * J01-7: sends every transaction StoreKit still holds unfinished (bought, renewed, approved after Ask to Buy). A sweep
- * asked for while one is running gets that one.
+ * asked for while one is running gets that one, and its stop check joins it: the sweep's deliveries stop only once every
+ * caller has stopped.
  */
 export function sweepUnfinished(store: AppleStore, stopped: () => boolean = () => false): Promise<SweepResult> {
-  sweeping ??= (async (): Promise<SweepResult> => {
+  if (sweeping) {
+    sweeping.stops.add(stopped);
+    return sweeping.promise;
+  }
+  const stops = new Set([stopped]);
+  const allStopped = () => [...stops].every(stop => stop());
+  const promise = (async (): Promise<SweepResult> => {
     try {
       const { signedTransactions, unverified } = await store.unfinished();
-      const results = await Promise.all(signedTransactions.map(jws => deliverTransaction(store, jws, false, stopped)));
+      const results = await Promise.all(signedTransactions.map(jws => deliverTransaction(store, jws, false, allStopped)));
       return { found: signedTransactions.length, recorded: results.filter(r => r.kind === "recorded").length, unverified,
         signIn: results.some(r => r.kind === "sign-in") };
     } catch {
       return { found: 0, recorded: 0, unverified: 0, signIn: false }; // Switched off or unavailable: nothing held, nothing sent.
     }
   })().finally(() => { sweeping = null; });
-  return sweeping;
+  sweeping = { promise, stops };
+  return promise;
 }
