@@ -6,6 +6,34 @@
 
   function online() { return navigator.onLine === true; }
 
+  // 11b: a hyphenated word ("check-in") is never split at its hyphen. Each is wrapped whole in a .nowrap span; the
+  // words themselves are unchanged.
+  function keepHyphenatedWhole(root) {
+    if (!root || typeof document.createTreeWalker !== "function") return;
+    var walker = document.createTreeWalker(root, 4);
+    var nodes = [];
+    for (var node = walker.nextNode(); node; node = walker.nextNode()) {
+      var parent = node.parentNode;
+      if (/\w-\w/.test(node.nodeValue) && parent && !/^(SCRIPT|STYLE|TEXTAREA|TITLE)$/.test(parent.nodeName) &&
+        !(parent.classList && parent.classList.contains("nowrap"))) nodes.push(node);
+    }
+    nodes.forEach(function (text) {
+      var parts = text.nodeValue.split(/([A-Za-z0-9]+(?:-[A-Za-z0-9]+)+)/);
+      // One wrapper for the whole text, so a flex parent (a button) keeps the spaces around the word.
+      var wrapper = document.createElement("span");
+      parts.forEach(function (part, i) {
+        if (i % 2) {
+          var span = document.createElement("span");
+          span.className = "nowrap";
+          span.textContent = part;
+          wrapper.appendChild(span);
+        } else if (part) wrapper.appendChild(document.createTextNode(part));
+      });
+      text.parentNode.replaceChild(wrapper, text);
+    });
+  }
+  keepHyphenatedWhole(document.body);
+
   var accounts = window.KW_ACCOUNTS === true;
   // A4: the site keeps the household plan for offline use, so its link may stay live with no connection.
   // Only once the website has told the app it holds a saved plan (StoreRules.planSaved); unknown means no.

@@ -126,6 +126,15 @@ body::before {
   z-index: -1;
   background: var(--field);
 }
+/* Content scrolling up passes under a solid strip behind the status bar, never bare behind the clock (11b). The home's
+   strip matches its forest header. */
+body::after {
+  content: ""; position: fixed; top: 0; left: 0; right: 0; z-index: 30; pointer-events: none;
+  height: env(safe-area-inset-top); background: var(--solid);
+}
+body:has(.hero)::after { background: var(--forest-solid); }
+/* Hyphenated words ("check-in") stay whole: app.js wraps them, so a line never breaks at the hyphen. */
+.nowrap { white-space: nowrap; }
 .hero {
   margin: calc(-1 * var(--top)) calc(-1 * var(--right)) 0 calc(-1 * var(--left));
   padding: var(--top) var(--right) 20px var(--left);
@@ -197,6 +206,8 @@ svg {
 .button--urgent:active { background: var(--urgent-pressed); color: var(--white); }
 .urgent:focus-within { outline: 3px solid var(--accent); }
 .urgent span { display: block; }
+/* Flex items may shrink below their longest word, so text wraps inside its card instead of running past the edge. */
+.next > div, #family-card > span, .urgent > div { min-width: 0; }
 
 .next p, .reminder .note { font-size: .875rem; color: var(--muted); margin-top: 4px; }
 .ring {
@@ -332,10 +343,18 @@ details p:last-child { margin-bottom: 0; }
  * nothing is hidden behind it. Container query units follow the body's own text size, so this tracks Dynamic Type.
  */
 @container (max-width: 14em) {
-  .tabs { position: static; margin-top: 16px; flex-wrap: wrap; }
+  .tabs { position: static; margin-top: 16px; flex-wrap: wrap; border-radius: 24px; }
   .tabs a { flex: 1 1 auto; min-width: min(100%, 5em); padding: 6px 10px; font-size: .875rem; }
   .foot:has(+ .tabs) { padding: 8px 0 12px; }
   .tile { font-size: 1rem; }
   /* Headings grow no wider than the screen allows, so long words still fit whole. */
   h1, h2, #greeting { font-size: min(1em * 1.5, 13cqi); }
+  /* The header's lock button moves under the name rather than off the screen. */
+  .brand { flex-wrap: wrap; border-radius: 24px; font-size: min(1.1875rem, 12cqi); }
+  /* The check-in ring sits above its words, and both cards' words wrap inside the card. */
+  .next, .urgent { flex-direction: column; align-items: flex-start; }
+  .urgent::after { position: absolute; top: 28px; right: 18px; }
+  #family-card:not([hidden]) { flex-wrap: wrap; }
+  /* 999 on its own line above the band's words, which wrap inside the band. */
+  .band a { display: flex; flex-direction: column; align-items: flex-start; text-align: start; }
 }
