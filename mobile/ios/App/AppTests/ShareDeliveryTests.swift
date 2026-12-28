@@ -943,7 +943,7 @@ final class LockGlyphTests: XCTestCase {
     func testEachBiometryHasItsOwnGlyph() {
         XCTAssertEqual(LockGlyph.kind(.faceID, usable: true), "face")
         XCTAssertEqual(LockGlyph.kind(.touchID, usable: true), "touch")
-        if #available(iOS 17, *) { XCTAssertEqual(LockGlyph.kind(.opticID, usable: true), "optic") }
+        XCTAssertEqual(LockGlyph.kind(.opticID, usable: true), "optic")
     }
 
     func testNoBiometryShowsThePlainLock() {
@@ -953,9 +953,7 @@ final class LockGlyphTests: XCTestCase {
 
     func testBiometryNotSetUpShowsThePlainLock() {
         // The passcode unlocks then, so no face or finger is drawn.
-        var types: [LABiometryType] = [.faceID, .touchID]
-        if #available(iOS 17, *) { types.append(.opticID) }
-        for type in types { XCTAssertEqual(LockGlyph.kind(type, usable: false), "lock") }
+        for type in [LABiometryType.faceID, .touchID, .opticID] { XCTAssertEqual(LockGlyph.kind(type, usable: false), "lock") }
     }
 }
 

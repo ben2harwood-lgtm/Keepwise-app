@@ -51,11 +51,7 @@ final class AppleStoreTests: XCTestCase {
         var ready = false
         Task {
             do {
-                if #available(iOS 17.0, *) {
-                    _ = try await session.buyProduct(identifier: Self.family)
-                } else {
-                    try session.buyProduct(productIdentifier: Self.family)
-                }
+                _ = try await session.buyProduct(identifier: Self.family)
                 session.clearTransactions()
                 _ = await entitled { $0.isEmpty }
                 ready = true
@@ -286,7 +282,6 @@ final class AppleStoreTests: XCTestCase {
     /// J01-6: Apple took the payment but the transaction failed verification on the phone. Never "failed".
     func testPurchaseThatFailsVerificationIsPurchasedUnverified() async throws {
         try requireStoreKit()
-        guard #available(iOS 17.0, *) else { throw XCTSkip("simulated StoreKit errors need iOS 17") }
         try await session.setSimulatedError(.verification(.invalidSignature), forAPI: .verification)
         let outcome = await purchase(Self.family, token: account)
         try await session.setSimulatedError(nil, forAPI: .verification)
@@ -298,7 +293,6 @@ final class AppleStoreTests: XCTestCase {
     /// J01-6: StoreKit throws, so nothing was bought: the only outcome the website shows as a failure.
     func testPurchaseErrorIsFailedAndBuysNothing() async throws {
         try requireStoreKit()
-        guard #available(iOS 17.0, *) else { throw XCTSkip("simulated StoreKit errors need iOS 17") }
         try await session.setSimulatedError(.purchase(.purchaseNotAllowed), forAPI: .purchase)
         let outcome = await purchase(Self.family, token: account)
         try await session.setSimulatedError(nil, forAPI: .purchase)
@@ -378,11 +372,7 @@ final class AppleStoreTests: XCTestCase {
     func testRestoreReturnsASubscriptionBoughtElsewhere() async throws {
         try requireStoreKit()
         // Bought outside this app session (another device, same Apple account).
-        if #available(iOS 17.0, *) {
-            _ = try await session.buyProduct(identifier: Self.plus)
-        } else {
-            try session.buyProduct(productIdentifier: Self.plus)
-        }
+        _ = try await session.buyProduct(identifier: Self.plus)
         let outcome = await restore()
         let signed = try XCTUnwrap(outcome.data?["signedTransactions"] as? [String], "restore rejected: \(outcome.message ?? "")")
         XCTAssertEqual(signed.count, 1)

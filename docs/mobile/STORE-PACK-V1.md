@@ -14,6 +14,8 @@ evidence or a real device, it is a named checklist item in SUBMISSION.md, not so
 A Capacitor app (`uk.keepwise.app`) with its own glass home, offline "Who to contact", check-in reminders and
 native features, and the keepwise.uk website inside it in app mode (no site header or footer, glass tab bar).
 
+Requires iOS 17 or later (iPhone and iPad), the deployment target of the app, its widgets and its tests.
+
 **One release, everything together (Q06 J01-19).** The website, the Android app and the iPhone and iPad app open
 together in January, once Apple has approved the app and its subscriptions. There is no minimal fallback build, no
 early-January store opening, and no separate later iPhone date. The public opening waits for Apple's approval; see

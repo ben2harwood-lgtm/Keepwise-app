@@ -741,3 +741,38 @@ test("Robolectric bridge tests stand in for the WebView provider Robolectric lac
   assert.match(t, /@Implements\(ServiceWorkerController\.class\)\s*public static class NoServiceWorkers \{\s*@Implementation\s*public static ServiceWorkerController getInstance\(\)/);
   assert.match(t, /@Before\s*public void installWebView\(\) \{[\s\S]{0,300}ShadowWebView\.setCurrentWebViewPackage\(webView\);/);
 });
+
+// Release check 6e610161e: share deadlines (ShareClock, compiled into App and CheckThis) and the household lock
+// (ContinuousClock, App) measure time since boot. Declared as SystemBootTime, reason 35F9.1. Widgets uses neither.
+test("App and CheckThis declare the time since boot (35F9.1); Widgets has no reason to", () => {
+  for (const target of ["App", "CheckThis"]) {
+    assert.match(read(`ios/App/${target}/PrivacyInfo.xcprivacy`), /<string>NSPrivacyAccessedAPICategorySystemBootTime<\/string>\s*<key>NSPrivacyAccessedAPITypeReasons<\/key>\s*<array>\s*<string>35F9\.1<\/string>\s*<\/array>/, target);
+  }
+  for (const file of ["KeepWiseWidgets.swift", "WidgetData.swift"]) {
+    assert.doesNotMatch(read(`ios/App/Widgets/${file}`), /ShareClock|ContinuousClock|clock_gettime|systemUptime|mach_absolute_time/);
+  }
+  assert.doesNotMatch(read("ios/App/Widgets/PrivacyInfo.xcprivacy"), /SystemBootTime/);
+});
+
+// Release check 6e610161e: the app (and its test host) needs iOS 17 or later, as the widgets already did. Every build
+// configuration of those targets says so, and the store pack says it.
+test("the app, its widgets and its tests need iOS 17 or later in every configuration", () => {
+  const project = read("ios/App/App.xcodeproj/project.pbxproj");
+  const configs = [...project.matchAll(/isa = XCBuildConfiguration;([\s\S]*?)name = (\w+);/g)];
+  for (const id of ["uk.keepwise.app", "uk.keepwise.app.Widgets", "uk.keepwise.app.AppTests"]) {
+    const mine = configs.filter(([, body]) => body.includes(`PRODUCT_BUNDLE_IDENTIFIER = ${id};`));
+    assert.deepEqual(mine.map(([, , name]) => name).sort(), ["Debug", "Release"], id);
+    for (const [, body, name] of mine) assert.match(body, /IPHONEOS_DEPLOYMENT_TARGET = 17\.0;/, `${id} ${name}`);
+  }
+  assert.match(read("../docs/mobile/STORE-PACK-V1.md"), /Requires iOS 17 or later/);
+});
+
+// Release check 6e610161e: the signed archive is checked for debug entitlements, and every upload gets a new build number.
+test("the signed archive check and the build-number rule are written down", () => {
+  const submission = read("../docs/mobile/SUBMISSION.md");
+  assert.match(submission, /Signed archive check[\s\S]{0,200}codesign -d --entitlements -[\s\S]{0,300}get-task-allow[\s\S]{0,300}aps-environment/);
+  const release = read("../docs/mobile/RELEASE.md");
+  assert.match(release, /Build number rule[\s\S]{0,400}CURRENT_PROJECT_VERSION=<run number>/);
+  assert.match(read("../.github/workflows/mobile-release.yml"), /CURRENT_PROJECT_VERSION="\$BUILD_NUMBER"/);
+  assert.match(release, /system boot time 35F9\.1/);
+});

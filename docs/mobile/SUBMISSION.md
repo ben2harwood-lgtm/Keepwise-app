@@ -105,6 +105,11 @@ Each item below names who does it. Nothing here is claimed as done until its evi
 13. **SDKs and manifests.** Archive privacy report, app and widget extension manifests (and the share extension's if
     the checker ships), Capacitor's manifest and signature, required-reason APIs, and a record of every network
     connection (STORE-PACK-V1.md section 4). **Who:** engineering on the Mac; Ben attests the labels after.
+    - **Signed archive check.** After Ben signs, check the signed app and every extension in it:
+      `codesign -d --entitlements - App.app` and the same for `App.app/PlugIns/*.appex`. Pass: `get-task-allow` is
+      false or absent; the only app group is `group.uk.keepwise.app`; `aps-environment` is absent (the app has no
+      push, only local reminders; it appears only if push is ever added). Record the output with the build number.
+      **Who:** engineering on the Mac, on Ben's signed build.
 14. **Checker decision.** Off (no extension in the archive) or on (holds closed, disclosed and tested); never
     embedded and hidden (STORE-PACK-V1.md section 1). **Who:** Ben.
 15. Play: App content declarations in the Console; internal testing; follow what the console asks for testing

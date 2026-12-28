@@ -24,6 +24,13 @@ with the checker OFF. The signing jobs wait for Ben's approval in `store-release
 to off. When selected, Android goes to Play internal testing as a draft and iOS goes to TestFlight.
 The run number sets the version code and build number.
 
+**Build number rule (each upload).** Every upload needs a build number higher than any already uploaded for that
+version, or App Store Connect and Play refuse it. The signed archive step passes
+`CURRENT_PROJECT_VERSION=<run number>` (and Android's version code), so start a **new** dispatch for every upload:
+GitHub's "Re-run" keeps the old run number and its upload is refused. Never upload an archive made by hand from the
+committed project, whose `CURRENT_PROJECT_VERSION` stays 1; if one is ever needed, raise `CURRENT_PROJECT_VERSION`
+above the last uploaded build first.
+
 Ben runs `mobile/scripts/setup-store-release.sh` on his Mac with GitHub CLI and `jq` installed.
 Sign in as Ben and export `BEN_GITHUB_ID` using Ben's independently confirmed numeric GitHub user ID.
 Do not derive it from the active CLI session. Setup reads back the sole required reviewer and checks
@@ -71,7 +78,8 @@ The listing text, privacy answers and reviewer notes for version 1 are in `SUBMI
   address, user ID, device ID, purchase history, other user content, other usage data, other data types), each
   linked to the person, not used for tracking, purpose App Functionality. Ben attests them only after his provider
   checks; until this line says "attested on <date>", they are provisional and App Store Connect must not be filled
-  from them. Required-reason APIs: UserDefaults CA92.1, file timestamps C617.1.
+  from them. Required-reason APIs: UserDefaults CA92.1, file timestamps C617.1, system boot time 35F9.1 (share deadlines and the
+  household lock measure time between events).
 - **Third-party SDK manifest.** Capacitor (`@capacitor/ios`) is on Apple's list of SDKs that need their own privacy
   manifest. It ships one (`Capacitor_Capacitor.bundle/PrivacyInfo.xcprivacy`, no collected data, no
   required-reason APIs). Before each submission, check it is inside the archive

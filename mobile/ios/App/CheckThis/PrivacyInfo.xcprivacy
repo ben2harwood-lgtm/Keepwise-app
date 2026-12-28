@@ -114,6 +114,16 @@
 				<string>C617.1</string>
 			</array>
 		</dict>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<!-- ShareClock (CheckThis/SharedInbox.swift): share deadlines use the time since boot (CLOCK_MONOTONIC), only
+			     to measure time between events in the app; never sent off the device. -->
+			<string>NSPrivacyAccessedAPICategorySystemBootTime</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>35F9.1</string>
+			</array>
+		</dict>
 	</array>
 </dict>
 </plist>

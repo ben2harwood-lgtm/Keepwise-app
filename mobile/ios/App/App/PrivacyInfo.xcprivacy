@@ -116,6 +116,16 @@
 		</dict>
 		<dict>
 			<key>NSPrivacyAccessedAPIType</key>
+			<!-- ShareClock (CheckThis/SharedInbox.swift): share deadlines use the time since boot (CLOCK_MONOTONIC), and the household lock's timers use ContinuousClock, only
+			     to measure time between events in the app; never sent off the device. -->
+			<string>NSPrivacyAccessedAPICategorySystemBootTime</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>35F9.1</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
 			<!-- Household lock preference, and the widgets' reminder choice (N5). LocalAuthentication returns a decision, no biometric data. -->
 			<string>NSPrivacyAccessedAPICategoryUserDefaults</string>
 			<key>NSPrivacyAccessedAPITypeReasons</key>
