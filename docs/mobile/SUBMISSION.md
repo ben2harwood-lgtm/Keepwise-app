@@ -5,7 +5,7 @@ Revised 28 Dec 2026 after the outside review Q06 (Astra). This replaces the old 
 the website, Android, and iPhone and iPad with the Apple in-app subscription, opening together once Apple approves
 (STORE-PACK-V1.md sections 1 and 7).
 
-- Store text: [LISTING.md](LISTING.md) **version 3** only (pending Ben + Astra, CLM-5414 to CLM-5432). No "What's
+- Store text: [LISTING.md](LISTING.md) **version 3** only (pending Ben + Astra, CLM-q06-001 to CLM-q06-019). No "What's
   New" for 1.0. Keywords as listed there (no two-letter keywords).
 - Privacy answers, reviewer notes, release order and device test: [STORE-PACK-V1.md](STORE-PACK-V1.md).
 - Screenshots: the single specification in [LISTING.md](LISTING.md#screenshots-the-one-specification-submissionmd-follows-it).
@@ -42,13 +42,13 @@ Each item below names who does it. Nothing here is claimed as done until its evi
    states Apple asks for (a lapsed subscription; active and shared membership) or a note saying which can't be
    shown; `KEEPWISE_REVIEW_PURCHASE=1` only with Ben's yes and only during the Apple review. **Who:** engineering
    (more than one reviewer address; whether the 45-day limit is lifted) and Ben (settings, decisions).
-6. **Claims.** Ben and Astra approve LISTING.md version 3 (CLM-5414 to CLM-5430), the screenshot captions and the
-   reviewer notes (CLM-5431, CLM-5432). Ben decides each line in "Emergency wording held for Ben" in LISTING.md;
+6. **Claims.** Ben and Astra approve LISTING.md version 3 (CLM-q06-001 to CLM-q06-017), the screenshot captions and the
+   reviewer notes (CLM-q06-018, CLM-q06-019). Ben decides each line in "Emergency wording held for Ben" in LISTING.md;
    nothing in these papers changes emergency wording. **Who:** Ben, Astra.
 7. **UK subscription rules for contracts from 1 January 2027.** For each way to pay, write down who the trader is
    and how each duty is met: pre-contract information, reminders, easy cancellation, end-of-contract notices,
    cooling-off and refunds, and the annual price shown more prominently than any monthly equivalent. Apple is the
-   seller of the in-app subscription (docs/launch/APPLE-SUBSCRIPTIONS.md on the Apple branch), but Apple taking the
+   seller of the in-app subscription (docs/launch/APPLE-SUBSCRIPTIONS.md on the Apple subscriptions branch (commit 0ccfd42ee)), but Apple taking the
    payment does not by itself show every duty is met. Ben decided on 22 Dec to send no renewal reminders to people
    who pay Apple; whether any duty stays with KeepWise needs the legal answer. The purchase screen slots for the UK
    pre-purchase information and renewal line (CLM-393-021, CLM-393-022) stay empty, and no buy button shows, until
@@ -62,7 +62,9 @@ Each item below names who does it. Nothing here is claimed as done until its evi
    the Android sources. Engineering completes the inventory (including the share extension if the checker ships);
    Ben, as declarant, records the answer and any document (including Apple's France declaration if France is a
    storefront) before upload. **Who:** engineering, then Ben. Not done.
-9. **Household sharing disclosures and children's data.** Sharing is on in January, so the screens shown before
+9. **Household sharing disclosures and children's data.** Sharing is held in code (`lib/sync/held.ts`) until the
+   sharing work lands and Ben approves it. If it ships in January this is a blocker; otherwise it must pass before
+   sharing opens. The screens shown before
    Start sharing, Ask to join and Approve must say what other adults see, that adults approved later by someone else
    also see it and can invite others, and that changes are sent automatically. The children's section of the notice
    needs a child-readable line about this. Sharing stays optional and off by default for each household. The
@@ -101,7 +103,7 @@ allows at most 45 days ahead and then switches itself off).
   again on the next sign-in, without any subscription state it had.
 - During the Apple review only, and with Ben's yes, `KEEPWISE_REVIEW_PURCHASE=1` lets this account, and nobody else,
   start a sandbox purchase while sales are closed (docs/launch/APPLE-SUBSCRIPTIONS.md, "While Apple reviews the
-  app"). Take it off when the review ends; keep `REVIEWER_EMAIL` set so a real payment never counts for that account.
+  app"). This route is on the Apple subscriptions branch (commit 0ccfd42ee), which joins the launch build before submission. Take it off when the review ends; keep `REVIEWER_EMAIL` set so a real payment never counts for that account.
 - Put the address and code in App Review Information (Apple) and App access (Play), with the notes from
   STORE-PACK-V1.md section 3.
 

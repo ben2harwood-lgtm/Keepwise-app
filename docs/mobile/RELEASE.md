@@ -130,7 +130,7 @@ Keep the checker off. Use no real account data, calls or messages.
 
 Withdrawn 28 Dec (outside review Q06, J01-17): the iPhone and iPad app sells the membership as an Apple
 subscription, so "no sales offers" is no longer true there. Use the Apple and Google reviewer notes in
-[STORE-PACK-V1.md section 3](STORE-PACK-V1.md#3-notes-for-the-reviewers) (pending Ben + Astra, CLM-5431 and CLM-5432).
+[STORE-PACK-V1.md section 3](STORE-PACK-V1.md#3-notes-for-the-reviewers) (pending Ben + Astra, CLM-q06-018 and CLM-q06-019).
 
 ## Checks before each submission
 

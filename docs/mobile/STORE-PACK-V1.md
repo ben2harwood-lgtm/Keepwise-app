@@ -26,10 +26,19 @@ section 7 for how the stores' release controls allow that.
 | Household plan readable offline | Yes | Yes | Step 8 |
 | Home Screen widgets | Yes (N5, WidgetKit, in 2351a56b8) | Yes (A5) | Step 9 |
 | Sign-in that stays, course resume | Yes | Yes | Steps 6, 5a |
-| Household sharing (invite, approve, remove, leave) | Yes | Yes | Step 6a |
-| Membership | Sold as an Apple auto-renewing subscription in the app (A7; `KEEPWISE_APPLE_IAP`, sales open only when `appleSalesOpen`) | Not sold: consumption-only. Members who joined on the web sign in | Steps 12, 13 |
+| Household sharing (invite, approve, remove, leave) | Only if it ships: held in code (`lib/sync/held.ts`) until the sharing work lands and Ben approves it | Same | Step 6a, only if it ships |
+| Membership | Sold as an Apple auto-renewing subscription in the app (A7, on the Apple subscriptions branch, see below) | Not sold: consumption-only. Members who joined on the web sign in | Steps 12, 13 |
 | Account deletion, immediate and at the end of the paid period | Yes | Yes | Step 10 |
 | Share-to-check (the checker, `CheckThis` extension) | Ben decides (see below) | Ben decides | Checker list in RELEASE.md |
+
+**Where the Apple purchase code lives.** At 2351a56b8 none of it is in this branch. It is on the Apple
+subscriptions branch (commit 0ccfd42ee), which joins the launch build before submission: the purchase screen
+`/app/membership`; `appleIapEnabled()` (needs `KEEPWISE_APPLE_IAP=1`, and Ben's yes in the code) and
+`appleSalesOpen()` (that, plus the release and holding-page checks, `lib/apple-iap/review.ts`); the reviewer purchase
+route `KEEPWISE_REVIEW_PURCHASE` with the reviewer-only Account link "Membership in the KeepWise app"; and
+docs/launch/APPLE-SUBSCRIPTIONS.md ("While Apple reviews the app"). A link to the purchase screen for ordinary buyers
+once sales open is **not built yet**: it is an engineering dependency (in progress on the membership work, commit
+1d461654c, on the Mac) and must be in the build before submission.
 
 **The checker.** At 2351a56b8 the checker is built but off (`KWCheckerLive` false), and RELEASE.md's OFF check
 requires that the iOS archive has no `CheckThis.appex` and Android has no SEND alias. So there are exactly two
@@ -50,8 +59,8 @@ before LISTING.md version 3 is approved, and the reviewer note names it.
 | Apple 4.2 minimum functionality | Low to medium with the full offering. A web view of a website is the classic rejection; Apple 4.2 asks for more than "a repackaged website". | Ship the native features (lock, widgets, offline pages, local reminders) and prove each on the signed build (section 6). Reviewer note lists them. Never submit the bare shell. |
 | Apple 3.1.1 in-app purchase | **High if not met.** The app opens member courses and the member library. 3.1.1 says unlocking "access to premium content" must use in-app purchase. 3.1.3(f) does not fit KeepWise (section 2a). | **Decided 22 Dec (Ben): Plan B1.** The membership is sold as an Apple auto-renewing subscription on iPhone and iPad (A7). The purchase screen is `/app/membership`. Since 28 Dec the plan is one January release of everything once Apple approves (section 1); the older "Android late January, iPhone early February" split is withdrawn. |
 | Apple 2.3.2 metadata for paid items | The listing must say which features need a purchase and that the membership is an auto-renewing subscription. | LISTING.md version 3 has a MEMBERSHIP section and Terms of Use and privacy links (pending Ben + Astra). |
-| Apple subscription page and metadata | Apple asks for links to the Terms of Use and privacy policy in the app and in the App Store metadata, and a purchase screen that shows the product, period, benefits, full renewal price and how to restore. | Purchase screen (A7): Apple's price per period, the renewal terms line (CLM-393-002), Restore purchases, Manage subscription, and links to /terms and /privacy (`components/apple/ApplePaywall.tsx` on the Apple branch). Still missing: what each tier includes (CLM-393-019, 020), the UK pre-purchase information (CLM-393-021) and the renewal line by the buttons (CLM-393-022), which wait for Ben and the legal check; no buy button shows until they are approved. |
-| Apple 5.1.1(v) account deletion | Required because the app lets people sign in. With a subscription, Apple accepts scheduled deletion only beside an option to delete the account immediately; Apple billing goes on after a KeepWise account is deleted unless the person cancels with Apple. | The deletion page must offer immediate deletion and, optionally, deletion at the end of the paid period, say that an Apple subscription must also be cancelled in Apple's settings (CLM-400-121, Apple branch), and link to managing it. RELEASE.md (commit c7ef4389) makes the immediate option a device-test requirement. The website deletion page at 2351a56b8 still offers "End my membership now and continue" or "Delete my account when my membership ends": the immediate route for an Apple subscriber, and the shared-plan treatment, are website work (Q04) and are tested in section 6, step 10. |
+| Apple subscription page and metadata | Apple asks for links to the Terms of Use and privacy policy in the app and in the App Store metadata, and a purchase screen that shows the product, period, benefits, full renewal price and how to restore. | Purchase screen (A7): Apple's price per period, the renewal terms line (CLM-393-002), Restore purchases, Manage subscription, and links to /terms and /privacy (`components/apple/ApplePaywall.tsx` on the Apple subscriptions branch (commit 0ccfd42ee)). Still missing: what each tier includes (CLM-393-019, 020), the UK pre-purchase information (CLM-393-021) and the renewal line by the buttons (CLM-393-022), which wait for Ben and the legal check; no buy button shows until they are approved. |
+| Apple 5.1.1(v) account deletion | Required because the app lets people sign in. With a subscription, Apple accepts scheduled deletion only beside an option to delete the account immediately; Apple billing goes on after a KeepWise account is deleted unless the person cancels with Apple. | The deletion page must offer immediate deletion and, optionally, deletion at the end of the paid period, say that an Apple subscription must also be cancelled in Apple's settings (CLM-400-121, on the Apple subscriptions branch (commit 0ccfd42ee)), and link to managing it. RELEASE.md (commit c7ef4389) makes the immediate option a device-test requirement. The website deletion page at 2351a56b8 still offers "End my membership now and continue" or "Delete my account when my membership ends": the immediate route for an Apple subscriber, and the shared-plan treatment, are website work (Q04) and are tested in section 6, step 10. |
 | Apple 2.1 reviewer access | Reviewers can't read an inbox. Apple says the demo account must not expire and asks for an account with an expired subscription; Google needs credentials that work at all times. | One synthetic reviewer account (`lib/auth/reviewer.ts`, fixed code, at most 45 days per setting). It must stay valid for the whole review and any resubmission, and for Play for as long as the app is published. Accounts in other states (expired, active and shared membership) are not supported by the code yet. See section 3 and SUBMISSION.md. |
 | Apple 2.3 accurate metadata | Listing must match the build. | LISTING.md version 3: a section stays out until its section 6 step passes on the signed release build. |
 | Apple Kids category, Play Families policy | Content is about children but accounts and purchases are for adults. Choosing Kids or a child audience brings strict ads, data and parental-gate rules. The course and guides are written so a child can use them with an adult, and the privacy notice speaks to children, so "adults only" is about accounts, not every reader. | Apple: never the Kids category, no "Made for Kids". Play target audience: 18 and over only (Ben's decision); "not designed for children". Ben answers Google's audience questions truthfully about the child-facing course: if Google's form treats it as appealing to children, the Families policy question goes to Ben before submission, not after. |
@@ -152,7 +161,7 @@ temporary content", so:
 
 ## 3. Notes for the reviewers
 
-Google Play (App access, "All or some functionality is restricted"). Proposed CLM-5432, pending Ben + Astra. It is
+Google Play (App access, "All or some functionality is restricted"). Proposed CLM-q06-019, pending Ben + Astra. It is
 not the base for Apple's note any more; Apple's is below.
 
 > KeepWise is a free companion to the KeepWise household plan. Families set up and pay for their plan on keepwise.uk; the app has no purchase offers or purchase links.
@@ -163,7 +172,7 @@ not the base for Apple's note any more; Apple's is below.
 The Play note's "offline reading of the plan and course lessons" and "Home Screen widgets" (the line commit
 c7ef4389 also edits) stay only once section 6 steps 5a, 8 and 9 pass on the signed Android build; otherwise cut them.
 
-Apple (App Review Information, Notes; at most 4,000 bytes). Proposed CLM-5431, pending Ben + Astra; replaces
+Apple (App Review Information, Notes; at most 4,000 bytes). Proposed CLM-q06-018, pending Ben + Astra; replaces
 CLM-5413 for Apple. Fill every bracket with real, tested details before submission; never put the code or
 contact details in the repo.
 
@@ -184,7 +193,7 @@ contact details in the repo.
 > Widgets: add KeepWise from the widget gallery. The code word widget opens the app's locked code word screen and never shows the word.
 > Reminders: [exact route], choose Every month or Every three months.
 > Course: Learn, Courses, open a session, leave, and reopen to resume.
-> Household sharing: [the steps between the two adult accounts, or "not reviewable with one account" if only one is supplied].
+> [Only if household sharing ships in this build. Household sharing: the steps between the two adult accounts.]
 > [Checker: only if Ben ships it; how to test it with harmless sample text.]
 > Account deletion: Account, Delete my account. It offers deletion now or at the end of the paid period, and says an Apple subscription must also be cancelled in Apple's settings.
 > [While the holding page is up: keepwise.uk shows a short holding page to visitors until our public opening. The app, the reviewer sign-in, and the support, privacy, terms and account-deletion pages are the full, live service.]
@@ -197,8 +206,8 @@ Connect by Ben, not here.
 **Review accounts (Q06 J01-16): what the code does and what is still open.** `lib/auth/reviewer.ts` supports one
 synthetic address on keepwise.uk with a fixed ten-digit code, switched off after `REVIEWER_UNTIL` (at most 45 days
 per setting). `KEEPWISE_REVIEW_PURCHASE=1` (Ben's yes) lets that account, and nobody else, start a purchase in
-Apple's sandbox while sales are closed (docs/launch/APPLE-SUBSCRIPTIONS.md, "While Apple reviews the app", on the
-Apple branch). Open items:
+Apple's sandbox while sales are closed (docs/launch/APPLE-SUBSCRIPTIONS.md, "While Apple reviews the app"). Both are
+on the Apple subscriptions branch (commit 0ccfd42ee), not in 2351a56b8. Open items:
 - Apple says the demo account must not expire, and Google needs working access at all times. Until the code
   changes, Ben keeps `REVIEWER_UNTIL` set beyond the end of the review and any resubmission and renews it before it
   lapses, and keeps the reviewer sign-in on while the Android app is published. Whether to lift the 45-day limit
@@ -215,8 +224,9 @@ Apple branch). Open items:
 ## 4. Privacy answers (full-launch inventory, provisional)
 
 **Not yet attested.** Ben has not approved or attested these answers. They are the working inventory for the
-January release, with household sharing, Apple purchases and every other launch feature switched on (Q06 J01-8).
-There is no "sharing-off" version any more, and no change after launch is exempt: if a later release, website-only
+January release, covering Apple purchases, every other launch feature and household sharing (Q06 J01-8). At
+2351a56b8 household sharing is held in code (`lib/sync/held.ts`: `sharingHeld` returns true) until the sharing work lands and Ben approves it; the answers still cover it, so they hold whether or not it ships in
+January. There is no "sharing-off" version any more, and no change after launch is exempt: if a later release, website-only
 or not, changes what is collected or who can see it, these answers, both iOS privacy manifests and the privacy
 notice are checked again and Ben re-attests before that change goes live. Both stores require the declarations to
 be accurate; declaring something the app does not collect is not a safe default either.
@@ -252,7 +262,7 @@ security, and compliance".
 | Email choices, opt-in dates and notice delivery records | Usage data: Other usage data; Other data types for delivery records | App activity: App interactions; Personal info: Other info for delivery records (Account management; Developer communications) | Used to retry notices and work out cancellation and refund deadlines. |
 | "I am an adult signing in to my own account" tick | Not collected (checked, then discarded) | **Declare** as Personal info: Other info, and mark it ephemeral only if nothing else under that type is stored | Google counts data sent off the device even if discarded at once (Q06 J01-11). |
 | Deletion receipts and account references kept after deletion | Identifiers: User ID or Other data types, where linkable | User IDs or Other info, where linkable | Account administration, security and legal compliance. |
-| Kept only on the device: course progress and resume point, reminders and notification text, code word (native secure storage), saved answers, incident notes, offline plan copy, widget data in the App Group | Not collected | Not collected | Only while nothing of it reaches KeepWise: confirm no backup, sync or telemetry sends it. The privacy notice still has to describe it (change list item P6). |
+| Kept only on the device: course progress and resume point, reminders and notification text, saved answers, incident notes, offline plan copy, widget data in the App Group | Not collected | Not collected | Only while nothing of it reaches KeepWise: confirm no backup, sync or telemetry sends it. The privacy notice still has to describe it (change list item P6). |
 | Face ID, Touch ID, fingerprint | Not collected | Not collected | The system checks it; the app receives only yes or no (`deviceOwnerAuthentication` on iOS, `BIOMETRIC_STRONG` or `DEVICE_CREDENTIAL` on Android). |
 | Checker inputs (shared text, pictures, links) | **NOT CHECKED** | **NOT CHECKED** | Only if Ben ships the checker (section 1). Then every input that leaves the phone, and any outside processing or AI provider, is assessed before attestation. |
 | Support email from the phone's mail app | Not collected by the app | Not collected by the app | Correspondence is still covered in the privacy notice. Reassess if an in-app form is added. |
@@ -335,12 +345,13 @@ Google Play Data safety:
   here); and inside a household, what other adults see is a user-initiated transfer (the adult reads
   what is shared, then presses Start sharing, Ask to join or Approve). The privacy notice still explains household
   disclosure. Any recipient that is not acting on KeepWise's instructions is listed and assessed.
-- Household sharing is on in the January release, so this gate is a **submission blocker**, not a later switch:
+- Household sharing is held in code until the sharing work lands and Ben approves it. If it ships in January,
+  this gate is a **submission blocker**; if it opens later, it must pass before that release, not after:
   the list shown before the sharing buttons (`WhatIsShared` in `components/sync/SharingApp.tsx`) must name each
   browser's short code and waiting or approved status, the access end date a covered adult sees, that adults
   approved later by someone else also see these details and can invite others, and that changes are sent
   automatically while sharing is on. The drafted lines and the child-readable line go to Ben (SUBMISSION.md,
-  blocker 9), and must be live before submission. Sharing stays optional and off by default for each household.
+  blocker 9), and must be live before sharing opens. Sharing stays optional and off by default for each household.
 - Encrypted in transit: answer Yes only after checking every connection (app, web view, sign-in, Stripe, Apple,
   sharing and each supplier) uses TLS.
 - Deletion: yes, in the app (Account, Delete my account) and at https://keepwise.uk/account/delete, which works
@@ -404,7 +415,8 @@ it proves (LISTING.md version 3); a line whose step fails or isn't run comes out
    buy buttons (iPhone and iPad: none except the A7 purchase screen), and (once hidden in app mode) no past-payment
    amounts; the renewal terms line and receipts still read; pricing, gift and checkout addresses are refused (both
    platforms). With "Keep me signed in", close the app and reopen it the next day: still signed in.
-6a. Household sharing with two test adults on two phones: start sharing, invite, ask to join, approve, see the
+6a. Only if household sharing ships in this build (it is held in code until the sharing work lands and Ben
+   approves it). Household sharing with two test adults on two phones: start sharing, invite, ask to join, approve, see the
    other adult's details as the sharing screens say, remove, leave. Check the lines shown before each button match
    section 4's sharing gate.
 7. Face ID, Touch ID or fingerprint: the plan and code word ask to unlock; cancel keeps them locked; failed
