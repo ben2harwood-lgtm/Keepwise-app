@@ -1,0 +1,28 @@
+{
+  "id": "g3-victim-support-da",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "domestic-abuse-england-anyone"
+  ],
+  "url": "https://www.victimsupport.org.uk/crime-info/types-crime/domestic-abuse/",
+  "supportingSection": "Victim Support's free, 24-hour Supportline, 08 08 16 89 111; its services are available to anyone who has experienced domestic violence.",
+  "consulted": "2026-12-28",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-03-28",
+  "review": null,
+  "contentHash": "d962147ba543f630bba5eb525cc5e010b2644cde51162fa13a537c20e07c6792",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

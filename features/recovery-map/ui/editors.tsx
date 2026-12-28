@@ -6,6 +6,7 @@ import {
   accessKey, certainty, items, MAX_ACCESS, MAX_ROUTES, owners, purposes, recipients, resources, routeKey, startingPoints,
   type Access, type ItemId, type RecoveryMap, type Route,
 } from "../state";
+import { CHILDLINE_UNDER_19, TOOL_SAFETY_LINES } from "../../../lib/safety/tool-lines";
 import { AccessResult, RouteDescription } from "./results";
 import type { ChangeMap, LocationSource } from "./screen";
 import styles from "./screen.module.css";
@@ -26,6 +27,7 @@ export function RecoveryRoutes({ map, change }: EditorProps) {
   const [point, setPoint] = useState<ItemId>("primary-phone");
   const [edit, setEdit] = useState<string | null>(null);
   const [error, setError] = useState("");
+  const [open, setOpen] = useState(false);
   const editor = useRef<HTMLFormElement>(null);
   useEffect(() => { if (edit) editor.current?.querySelector("select")?.focus(); }, [edit]);
   const route = map.routes.find((entry) => routeKey(entry) === edit);
@@ -58,6 +60,13 @@ export function RecoveryRoutes({ map, change }: EditorProps) {
         return <li key={id}>{items[id]} · {start ? startingPoints[start] : "Starting availability unrecorded"}</li>;
       })}
     </ul>}
+    {/* Closed until wanted, so the results stay near the top (21 Dec review: the page was 5,700px tall). */}
+    <details className={styles.editor} open={open || !!route} onToggle={(event) => {
+      const now = event.currentTarget.open;
+      setOpen(now);
+      if (!now && route) { setEdit(null); setError(""); }
+    }}>
+    <summary>{route ? "Change this route" : "Add a recovery route"}</summary>
     <form ref={editor} className={styles.fields} key={route ? JSON.stringify(route) : "new-route"} onSubmit={(event) => {
       const form = fields(event);
       const next: Route = {
@@ -99,6 +108,7 @@ export function RecoveryRoutes({ map, change }: EditorProps) {
       {route && <button type="button" onClick={() => { setEdit(null); setError(""); }}>Cancel route edit</button>}
       <p role="status">{error || (map.routes.length >= MAX_ROUTES ? "Your map has the maximum of 24 routes." : "")}</p>
     </form>
+    </details>
     <ul>
       {map.routes.map((entry) => {
         const key = routeKey(entry);
@@ -126,6 +136,7 @@ export function AccessMap({ map, change, locationSources }: EditorProps & { loca
   const [preview, setPreview] = useState<string | null>(null);
   const [support, setSupport] = useState(false);
   const [error, setError] = useState("");
+  const [open, setOpen] = useState(false);
   const editor = useRef<HTMLFormElement>(null);
   useEffect(() => { if (edit && !support) editor.current?.querySelector("select")?.focus(); }, [edit, support]);
   const edited = map.access.find((entry) => accessKey(entry) === edit);
@@ -133,6 +144,8 @@ export function AccessMap({ map, change, locationSources }: EditorProps & { loca
 
   return <section aria-labelledby={heading}>
     <h2 id={heading}>Access connections</h2>
+    {/* shared-words.md item 1, word for word, before anything here that leads to a real change of access. */}
+    <p><strong>{TOOL_SAFETY_LINES.WATCHED}</strong></p>
     <p>Record what a role can access, who owns that access, why it exists and when to review it. A review date is a reminder to check; it does not send a notification.</p>
     {support ? <div>
       {/* Astra A10 J01-12 (26 Dec): Wales first, with its own number, and direct links to each nation's service in
@@ -146,10 +159,17 @@ export function AccessMap({ map, change, locationSources }: EditorProps & { loca
         <li><a href="https://sdafmh.org.uk/" rel="noreferrer">Scotland, for anyone: 0800 027 1234</a></li>
         <li><a href="https://dsahelpline.org/" rel="noreferrer">Northern Ireland, for anyone aged 18 or over: 0808 802 1414</a></li>
       </ul>
+      <p>{CHILDLINE_UNDER_19}</p>
       <p><a href="/emergency">Get urgent help</a></p>
       <button type="button" onClick={() => setSupport(false)}>Return to access map</button>
     </div> : <>
       <button type="button" onClick={() => { setPreview(null); setSupport(true); }}>Find specialist support for a sensitive change</button>
+      <details className={styles.editor} open={open || !!edited} onToggle={(event) => {
+        const now = event.currentTarget.open;
+        setOpen(now);
+        if (!now && edited) { setEdit(null); setError(""); }
+      }}>
+      <summary>{edited ? "Change this connection" : "Add an access connection"}</summary>
       <form ref={editor} className={styles.fields} key={edited ? JSON.stringify(edited) : "new-access"} onSubmit={(event) => {
         const form = fields(event);
         const next: Access = {
@@ -187,6 +207,7 @@ export function AccessMap({ map, change, locationSources }: EditorProps & { loca
         {edited && <button type="button" onClick={() => { setEdit(null); setError(""); }}>Cancel connection edit</button>}
         <p role="status">{error || (map.access.length >= MAX_ACCESS ? "Your map has the maximum of 16 access connections." : "")}</p>
       </form>
+      </details>
       <ul>
         {map.access.map((entry) => {
           const key = accessKey(entry);

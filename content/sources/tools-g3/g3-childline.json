@@ -1,0 +1,28 @@
+{
+  "id": "g3-childline",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "childline-under-19"
+  ],
+  "url": "https://www.childline.org.uk/about/about-childline/",
+  "supportingSection": "Childline is here to help anyone under 19 in the UK with any issue they're going through. Contacting Childline page: call free on 0800 1111, 24 hours a day, 7 days a week (https://www.childline.org.uk/get-support/contacting-childline/).",
+  "consulted": "2026-12-28",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-03-28",
+  "review": null,
+  "contentHash": "23a76ed59d1042c14c2af185e46bb1bff10964d36155964998a85f31d8127a69",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

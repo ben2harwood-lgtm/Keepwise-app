@@ -1,0 +1,28 @@
+{
+  "id": "g3-shout",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "shout-85258"
+  ],
+  "url": "https://giveusashout.org/",
+  "supportingSection": "Text 'Shout' to 85258 for free, confidential support anytime, anywhere; a 24/7 text service.",
+  "consulted": "2026-12-28",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-03-28",
+  "review": null,
+  "contentHash": "33e5027c7adb54a115a05d11eabfd41cec584e1f29e1e54fc6b557ee185b5fef",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

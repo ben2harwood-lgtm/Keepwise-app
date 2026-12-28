@@ -1,0 +1,28 @@
+{
+  "id": "g3-psni-contact",
+  "version": 1,
+  "status": "draft",
+  "claims": [
+    "psni-101-alternative"
+  ],
+  "url": "https://www.psni.police.uk/contact-us",
+  "supportingSection": "Call 999 in an emergency where you need immediate assistance or feel threatened. 028 9065 0222 (shown as +44 28 9065 0222 for callers outside the UK) is for a non-emergency where you need assistance or advice. The page does not name Tesco Mobile or giffgaff; that instruction comes from the emergency thread's shared wording.",
+  "consulted": "2026-12-28",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-03-28",
+  "review": null,
+  "contentHash": "84b66843575651b772134c6a6fc85fd107a95788dd4e3eb88bf2dc65e0c717f9",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

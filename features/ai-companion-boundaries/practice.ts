@@ -1,5 +1,6 @@
 import type { Simulation } from "../../contracts/simulation";
 import { createSimulationPlayer } from "../academy/sim/logic/player";
+import { GROOMING_LEAD } from "../../lib/safety/tool-lines";
 
 const correctEnd = {
   id: "boundary", prompt: "The person has chosen a boundary.", choices: [], assetIds: [],
@@ -77,7 +78,13 @@ export const adultNotes = [
   "There is no score. You can skip or leave any story.",
   "If an answer misses something, say what it gets right, then ask what else the person in the story could do.",
   "Pause if the talk moves to a real chat or relationship. Stop the practice if anyone is upset, and listen first.",
-  "Stop the practice and call 999 now if anyone is in immediate danger.",
+  "Stop the practice straight away if something real comes up, and use the help below.",
 ] as const;
+/** Leads for the shared help lines (lib/safety/tool-lines.ts). The lines themselves are never retyped here. */
+export const helpLeads = {
+  heading: "If something real comes up",
+  grooming: GROOMING_LEAD,
+  selfHarm: "Has a chat turned to self-harm or suicide?",
+} as const;
 export const urgentHelpLink = "Open urgent help for 101, CEOP, Childline, Samaritans and other routes";
 export const exits = ["Close the app and take a break", "Discuss the prompt with a trusted person", "Ask someone to help review reminders or paid settings"] as const;

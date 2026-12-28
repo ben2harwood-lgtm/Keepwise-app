@@ -58,7 +58,8 @@ describe("ways to use it", () => {
     if (pack.state !== "available") throw new Error("Expected a pack");
     expect(pack.document).toContain("Example public card · version 2");
     expect(pack.document).toContain(`Created ${day}`);
-    expect(pack.document).toContain(`Reviewed ${day}`);
+    expect(pack.document).toContain(`Checked against it ${day}`);
+    expect(pack.document).toContain("KeepWise can’t receive reports or give emergency help.");
     expect(pack.document).toContain(item.correctionUrl);
     expect(pack.document).toContain("United Kingdom");
     expect(pack.bytes).toBeLessThan(MAX_PACK_BYTES);
