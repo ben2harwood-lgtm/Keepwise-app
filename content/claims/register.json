@@ -36324,10 +36324,10 @@
         "/library/household/sharing"
       ],
       "kind": "boundary",
-      "evidence": "Each number was read on 22 Dec 2026 on the service's own page: sdafmh.org.uk, gov.wales/live-fear-free/contact-live-fear-free and dsahelpline.org. GOV.UK's domestic abuse page gives a wrong Wales number, so it is not the source. tests/sync/help-numbers.test.tsx.",
+      "evidence": "Each number was read on 22 Dec 2026 on the service's own page: sdafmh.org.uk, gov.wales/live-fear-free/contact-live-fear-free and dsahelpline.org. GOV.UK's domestic abuse page gives a wrong Wales number, so it is not the source. tests/sync/help-numbers.test.tsx. Withdrawn 28 Dec 2026: the older panel is deleted. The panel shows only the lines in QUICK_EXIT_LINE.",
       "scope": "Emergency wording: Ben signs it after Astra's check (job A10, item C). In the support panel of the sharing page, which stays closed until then.",
       "owner": "KW-R0M",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "A number, a service or the page changes, or Ben withdraws sign-off."
     },
     {
@@ -65538,7 +65538,7 @@
       "sources": ["lib/safety/line-fixes.ts"],
       "surfaces": ["/library/household/sharing"],
       "kind": "boundary",
-      "evidence": "Marked emergency: Ben reads it after the outside check. Held in QUICK_EXIT_LINE: the panel keeps its old line, and the button its old behaviour, until this is signed. The panel shows even while sharing is off. Reworded 26 Dec 2026 after Astra (A09, A10, A18 and A23): emergency-pages/after-astra-26-dec/.",
+      "evidence": "Marked emergency: Ben reads it after the outside check. Held in QUICK_EXIT_LINE: the panel isn't shown until this is signed, and keepwise.uk stays closed (lib/opening-holds.ts). Reworded 26 Dec 2026 after Astra (A09, A10, A18 and A23): emergency-pages/after-astra-26-dec/.",
       "scope": "Household sharing, support panel.",
       "owner": "Team 6 Free tools",
       "status": "pending-ben",
@@ -163689,10 +163689,10 @@
         "/library/household/sharing"
       ],
       "kind": "boundary",
-      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync. Withdrawn 28 Dec 2026: the older panel is deleted. The panel shows only the lines in QUICK_EXIT_LINE.",
       "scope": "Support and quick exit fold on the Sharing page. Emergency thread's file and words, registered so the page's lines have ids; not changed here. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
       "owner": "Emergency thread (components/sync/HelpIfWorried.tsx)",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The sharing screens or what sharing does change."
     },
     {
@@ -163708,10 +163708,10 @@
         "/library/household/sharing"
       ],
       "kind": "boundary",
-      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync. Withdrawn 28 Dec 2026: the older panel is deleted. The panel shows only the lines in QUICK_EXIT_LINE.",
       "scope": "Support and quick exit fold on the Sharing page. Emergency thread's file and words, registered so the page's lines have ids; not changed here. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
       "owner": "Emergency thread (components/sync/HelpIfWorried.tsx)",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The sharing screens or what sharing does change."
     },
     {
@@ -163724,10 +163724,10 @@
         "/library/household/sharing"
       ],
       "kind": "boundary",
-      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync. Withdrawn 28 Dec 2026: the older panel is deleted. The panel shows only the lines in QUICK_EXIT_LINE.",
       "scope": "Support and quick exit fold on the Sharing page. Emergency thread's file and words, registered so the page's lines have ids; not changed here. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
       "owner": "Emergency thread (components/sync/HelpIfWorried.tsx)",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The sharing screens or what sharing does change."
     },
     {
@@ -163880,6 +163880,22 @@
       "owner": "Team 4 Sync",
       "status": "pending-ben",
       "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-423-330",
+      "wording": "Can't speak or hear? See other ways to reach 999.",
+      "sources": [
+        "lib/safety/line-fixes.ts"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Marked emergency: Ben reads it after the outside check. Held: QUICK_EXIT_LINE.held keeps the panel off the page. Line NO_VOICE, a link to the card on /emergency for someone who can't speak or hear. Astra's joined safeguarding check, roll-26 Q01 J01-1, SP-001 to 003.",
+      "scope": "Household sharing, support panel.",
+      "owner": "Team 6 Free tools",
+      "status": "pending-ben",
+      "withdrawWhen": "The outside check or Ben changes the line, or the official guidance changes."
     }
   ]
 }

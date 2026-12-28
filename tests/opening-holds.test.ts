@@ -16,7 +16,7 @@ async function load(held: string[], env: Record<string, string> = {}) {
   }
   vi.doMock("../lib/safety/line-fixes", async original => {
     const real = await original<typeof import("../lib/safety/line-fixes")>();
-    return { ...real, LINE_FIXES: { ...real.LINE_FIXES, ONLINE_HARMS: { ...real.LINE_FIXES.ONLINE_HARMS, held: held.includes("ONLINE_HARMS") } } };
+    return { ...real, QUICK_EXIT_LINE: { ...real.QUICK_EXIT_LINE, held: held.includes("QUICK_EXIT_LINE") }, LINE_FIXES: { ...real.LINE_FIXES, ONLINE_HARMS: { ...real.LINE_FIXES.ONLINE_HARMS, held: held.includes("ONLINE_HARMS") } } };
   });
   return { ...(await import("../lib/holding")) };
 }
@@ -27,7 +27,7 @@ afterEach(() => {
 });
 
 describe("a page never opens with old words while its correction is off", () => {
-  it.each(["codeWordFixesHeld", "helpPageLinesHeld", "missingChildHelpHeld", "pictureHelpHeld", "helpPagesHeld", "watchedDeviceHeld", "ONLINE_HARMS"])("keeps keepwise.uk closed while %s", async name => {
+  it.each(["codeWordFixesHeld", "helpPageLinesHeld", "missingChildHelpHeld", "pictureHelpHeld", "helpPagesHeld", "watchedDeviceHeld", "ONLINE_HARMS", "QUICK_EXIT_LINE"])("keeps keepwise.uk closed while %s", async name => {
     const site = await load([name]);
     expect(site.siteOpened("off")).toBe(false);
     expect(site.holdingAnswer("/", false, "keepwise.uk")).toBe("page");

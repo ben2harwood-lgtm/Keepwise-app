@@ -2,7 +2,7 @@ import { codeWordFixesHeld } from "./free-tools/code-word-fixes";
 import { homeAbuseHelpHeld } from "./safety/home-abuse-help";
 import { helpPagesHeld } from "./safety/help-pages-held";
 import { helpPageLinesHeld } from "./safety/help-page-lines";
-import { LINE_FIXES } from "./safety/line-fixes";
+import { LINE_FIXES, QUICK_EXIT_LINE } from "./safety/line-fixes";
 import { missingChildHelpHeld } from "./safety/missing-child-help";
 import { pictureHelpHeld } from "./safety/picture-help";
 import { watchedDeviceHeld } from "./safety/watched-device";
@@ -21,6 +21,7 @@ export const CORRECTION_HOLDS = {
   "/emergency: a missing child": missingChildHelpHeld,
   "/emergency: a child's picture, and bullying": pictureHelpHeld,
   "/topics/online-harms: the line about evidence": () => LINE_FIXES.ONLINE_HARMS.held,
+  "/library/household/sharing: support and quick exit": () => QUICK_EXIT_LINE.held,
   "/emergency, /first-hour and /topics/online-harms: the rebuilt help": helpPagesHeld,
   "beside sensitive help: a checked device": watchedDeviceHeld,
 } as const;
