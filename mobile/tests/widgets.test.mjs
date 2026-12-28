@@ -139,7 +139,11 @@ test("taps are explicit, immutable and go to fixed bundled pages", () => {
   // J09-4: shown once drawn (pageCommitVisible) or by its own check, never by the page-loaded path.
   assert.match(plugin.split("void pageLoaded(WebView web) {")[1], /^[\s\S]*?if \(widgetPage != null\) return;\s*if \(awaitingLockPage\)/);
   assert.match(plugin.split("void pageCommitVisible(String url) {")[1], /^\s*if \(widgetPageArrived\(url\)\) return;/);
-  assert.match(plugin.split("private void checkWidgetPage(")[1].split("\n    }")[0], /view\(\)\.loadUrl\(local\("index\.html"\)\)/);
+  const wait = plugin.split("private void checkWidgetPage(")[1].split("\n    }")[0];
+  // J01-2: if it never arrives, the bundled Home, covered until drawn (openSafeHome). Without a draw signal only a
+  // #fragment change within the page already on screen counts as arrived.
+  assert.match(wait, /default:\s*openSafeHome\(\);/);
+  assert.match(wait, /target\.equals\(view\(\)\.getUrl\(\)\) && HouseholdLock\.sameDocument\(widgetFrom, target\)/);
 });
 
 test("the check-in widget redraws when the date, time or time zone changes, with no new permission", () => {

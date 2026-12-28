@@ -171,7 +171,9 @@ test("Android: a share that only changes the #fragment never leaves the web view
   assert.match(resume, /if \(HouseholdLock\.awaitingNewPage\(shareNavigation, lockedHere\(\), SystemClock\.elapsedRealtime\(\) - shareAt\)\)/);
   assert.match(source("android/app/src/main/java/uk/keepwise/app/HouseholdLock.java"),
     /return navigating && lockedHere && sinceStart >= 0 && sinceStart < 2_000;/);
-  assert.match(resume, /postDelayed\([\s\S]*shareAt == at && !away[\s\S]*showUnlessLocked\(\)/);
+  // J01-2: stays covered until the share's page is drawn, never lifted on a timer.
+  assert.match(resume, /- shareAt\)\) \{\s*(\/\/[^\n]*\n\s*)*coverUntilDrawn\(\);\s*return;/);
+  assert.doesNotMatch(resume, /postDelayed/);
   assert.match(plugin, /private boolean lockedHere\(\) \{\s*return HouseholdLock\.requiresUnlock\(view\(\)\.getUrl\(\)\) && !session\.unlocked && enabled\(\);/);
   const history = body(plugin, "void checkHistory(");
   assert.match(history, /if \(!intercept\(url\) && shareArrived && !away && !coveredUntilDrawn\) view\(\)\.setVisibility\(View\.VISIBLE\);/);
@@ -187,7 +189,14 @@ test("Android (J09-4): a page replacing a locked one shows only once drawn, neve
   const drawn = body(plugin, "void pageCommitVisible(");
   assert.match(drawn, /if \(HouseholdLock\.requiresUnlock\(url\) && !session\.unlocked && enabled\(\)\) return;/);
   assert.match(drawn, /coveredUntilDrawn = false;[\s\S]*showUnlessLocked\(\)/);
-  assert.match(body(plugin, "private void coverUntilDrawn()"), /postDelayed\([\s\S]*showUnlessLocked\(\)/);
+  // J01-2: a page that never says it is drawn never has its cover lifted on a timer: the bundled Home opens instead,
+  // itself covered until drawn.
+  const cover = body(plugin, "private void coverUntilDrawn()");
+  assert.match(cover, /postDelayed\(\(\) -> \{\s*if \(draw == drawWait && coveredUntilDrawn\) openSafeHome\(\);\s*\}/);
+  assert.doesNotMatch(cover, /showUnlessLocked|setVisibility\(View\.VISIBLE\)|coveredUntilDrawn = false/);
+  const safe = body(plugin, "private void openSafeHome()");
+  assert.match(safe, /coveredUntilDrawn = true;[\s\S]*setVisibility\(View\.INVISIBLE\);\s*view\(\)\.loadUrl\(local\("index\.html"\)\);/);
+  assert.doesNotMatch(safe, /postDelayed|View\.VISIBLE/);
   assert.match(source("android/app/src/main/java/uk/keepwise/app/MainActivity.java"),
     /public void onPageCommitVisible\(WebView view, String url\) \{\s*super\.onPageCommitVisible\(view, url\);\s*rules\.pageCommitVisible\(url\);/);
 });
