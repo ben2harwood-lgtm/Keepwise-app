@@ -291,6 +291,11 @@ test("J01-11: the check-in count shows only on a Home Screen host, never on a lo
   assert.match(provider, /onAppWidgetOptionsChanged[\s\S]*Widgets\.checkInViews\(context, Widgets\.onHomeScreen\(options\)\)/);
 });
 
+test("J01-1: if the emergency page's renderer dies, the view goes and the call buttons show", () => {
+  const screen = java("EmergencyActivity");
+  assert.match(screen, /public boolean onRenderProcessGone\(WebView v, RenderProcessGoneDetail detail\) \{[\s\S]*?removeView\(v\);\s*v\.destroy\(\);\s*showCalls\(\);\s*return true;\s*\}/);
+});
+
 test("J01-1: with no working WebView, Who to contact shows the bundled page's own numbers as call buttons", () => {
   const screen = java("EmergencyActivity");
   assert.match(screen, /try \{\s*view = new WebView\(this\);\s*\} catch \(RuntimeException noWebView\) \{\s*(\/\/[^\n]*\n\s*)*showCalls\(\);\s*return;/);
