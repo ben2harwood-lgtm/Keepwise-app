@@ -12,14 +12,15 @@
        See tests/mobile/emergency-parity.test.ts and mobile/tests/emergency.test.mjs for card and call checks.
        Routing only: no advice beyond the website's page, nothing to sell. -->
   <header class="top">
+    <!-- 999 comes first in the page so VoiceOver reads it first; app.css keeps the toolbar above it on screen. -->
+    <p class="band"><a href="tel:999" aria-label="If a child is in immediate danger, call 999 now. Emergency services">If a child is in immediate danger, call 999 now.</a></p>
     <div class="toolbar">
-      <a class="back" href="index.html">‹ KeepWise</a>
+      <a class="back" href="index.html" aria-label="KeepWise">‹ KeepWise</a>
       <span class="offline-chip">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2l20 20M3 11a14 14 0 0 1 4-2m5-1a14 14 0 0 1 9 3M7 15a8 8 0 0 1 8-1M12 19v.1"/></svg>
         Works offline
       </span>
     </div>
-    <p class="band"><a href="tel:999" aria-label="If a child is in immediate danger, call 999 now. Emergency services">If a child is in immediate danger, call 999 now.</a></p>
     <h1>Who to contact <span>right now</span></h1>
     <p class="lede">KeepWise doesn't handle emergencies. This page points you to the services set up to help. It works without a connection.</p>
   </header>

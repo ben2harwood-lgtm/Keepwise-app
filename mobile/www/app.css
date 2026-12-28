@@ -229,7 +229,7 @@ svg {
   border: 1px solid var(--edge); border-radius: 24px; font-size: .8125rem; font-weight: 700;
   min-height: 44px; padding: 4px 7px;
 }
-.choices input { accent-color: var(--ink); margin: 0; flex: none; }
+.choices input { accent-color: var(--ink); margin: 0; flex: none; font-size: inherit; width: max(12px, .86em); height: max(12px, .86em); }
 .choices label:has(:checked), .tabs [aria-current], .card a:is([href^="tel:"], [href^="sms:"]) {
   background: var(--pill); color: var(--ink);
   box-shadow: var(--pill-shadow);
@@ -289,6 +289,12 @@ li::marker { font-weight: 800; }
   flex: none; border-radius: 999px; background: var(--urgent-pressed); white-space: nowrap;
 }
 .band a:focus-visible { outline-color: currentColor; outline-offset: -5px; }
+/* The 999 band is first in the emergency page so screen readers reach it first; on screen the toolbar stays above it.
+   A flex column keeps the margins from collapsing, so the lede's bottom margin drops by the 10px it used to share. */
+.top:has(> .band) { display: flex; flex-direction: column; }
+.top:has(> .band) > .toolbar { order: -1; }
+.top:has(> .band) > .band { z-index: 1; } /* still painted over the toolbar, as before */
+.top:has(> .band) > .lede { margin-bottom: 8px; }
 details { margin: 10px 0; }
 summary {
   list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px;
@@ -315,7 +321,10 @@ details p:last-child { margin-bottom: 0; }
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   min-height: 48px; font-weight: 800; color: inherit; text-decoration: none;
 }
-.lock-choice input { flex: none; width: 24px; height: 24px; accent-color: var(--ink); }
+.lock-choice input { flex: none; font-size: inherit; width: max(24px, 1em); height: max(24px, 1em); accent-color: var(--ink); }
+/* Form controls don't take the page's text size by themselves: the checker's box and button follow it. */
+#check-form :is(textarea, button) { font: inherit; }
+#check-form textarea { max-width: 100%; }
 #lock-note:empty, .lock-screen [hidden] { display: none; }
 #family-label { display: block; text-transform: uppercase; font-size: .75rem; color: var(--accent); letter-spacing: .1em; }
 #family-card [aria-hidden] { font-size: 1.625rem; letter-spacing: .12em; line-height: 1; }
