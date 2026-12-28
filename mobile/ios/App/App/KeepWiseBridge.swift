@@ -32,6 +32,10 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     /// Q03: a share lost before the checker was ready (ShareDelivery.Outcome.lost), reported once on the next Home.
     /// Not private so AppTests can see an account change forget it.
     var lostShare = LostShare()
+    /// A hand-over still under way when the last run ended (LostAfterRestart): whether it was text, until reported.
+    /// Not private so AppTests can see an account change forget it.
+    var leftOver: Bool?
+    private let restart = LostAfterRestart(defaults: .standard)
     let rules = StoreRulesPlugin()
     /// A7-1: StoreKit 2 subscriptions (AppleStore.swift). Unused until the website's KEEPWISE_APPLE_IAP flag is on.
     let appleStore = AppleStorePlugin()
@@ -58,6 +62,8 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     func allowsWake(_ url: URL) -> Bool { KeepWiseLink.route(url, checkerLive: checkerLive) == .wake }
 
     override func capacitorDidLoad() {
+        // A hand-over the last run didn't finish (it was closed meanwhile): reported once the sign-in has been read.
+        leftOver = restart.takeLeftOver(newestRequest: ShareRequest.current()?.id)
         super.capacitorDidLoad()
         bridge?.registerPluginInstance(rules)
         bridge?.registerPluginInstance(WidgetsPlugin())
@@ -218,6 +224,13 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
             guard let self, let webView else { return }
             self.reportLostShare(webView)
         }
+        // A hand-over the last run didn't finish: the same wait for the sign-in cookies (LostAfterRestart).
+        if leftOver != nil {
+            rules.readSignIn(webView.configuration.websiteDataStore.httpCookieStore) { [weak self, weak webView] in
+                guard let self, let webView else { return }
+                self.reportLeftOver(webView)
+            }
+        }
         // A newer share request started (even one that failed): nothing older may be delivered or asked about.
         let newest = ShareRequest.current()
         if let id = newest?.id, id != lastShareRequest {
@@ -291,6 +304,7 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         // The share stays here, in memory, until the checker page says it is ready (ShareDelivery).
         delivery.wait(held.payload, expires: expires, request: held.request)
         startExpiry(expires, webView)
+        restart.started(held.request, text: held.payload.isText)
         // Already on the checker: changing only the #fragment wouldn't reload the page, so start asking it now.
         if !webView.isLoading, CheckerPage.matches(webView.url, site: site, needFragment: false) {
             act(on: delivery.checkerAlreadyOpen(newestRequest: ShareRequest.current()?.id, now: ShareClock.now()), webView)
@@ -332,6 +346,8 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         SharedImageInbox.discard()
         // A lost share's "couldn't check" note goes too: the next Home is the new account's.
         lostShare = LostShare()
+        leftOver = nil
+        restart.ended()
         guard let webView else { return }
         cancelWaitingHandOver(webView)
         if let site, CheckerPage.matches(webView.url, site: site, needFragment: false),
@@ -347,6 +363,7 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         heldShare = nil
         shareQuestion?.dismiss(animated: false)
         shareQuestion = nil
+        restart.ended()
         stopPolling()
         stopWatching()
         webView.evaluateJavaScript(CheckerPage.cancelScript, completionHandler: nil)
@@ -359,11 +376,12 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         case .deliverText(let text, let cut, let cutoff): handOver(text: text, cut: cut, cutoff: cutoff, request: request, webView)
         // Too late: say the picture wasn't checked rather than dropping it silently.
         case .failed: stopPolling(); shareFailed(webView)
-        case .dropped: stopPolling()
+        case .dropped: stopPolling(); restart.ended()
         // Left the checker before it was ready: said on the next Home or return, not over the page they went to.
         case .lost:
             stopPolling()
             if let id = request ?? ShareRequest.current()?.id { lostShare.lost(id, text: shareIsText) }
+            restart.ended()
         case .nothing: break
         }
     }
@@ -450,6 +468,7 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
                 case .stop: self.stopWatching()
                 case .note: self.stopWatching(); self.shareFailed(webView)
                 }
+                if self.handOverWatch.request == nil { self.restart.ended() }
             }
         }
     }
@@ -478,6 +497,17 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     /// (#share-text-failed, CLM-418-007), only while shares are open; the picture line is unchanged.
     private func shareFailed(_ webView: WKWebView) {
         loadHomeNote(webView, CheckerPage.failureNote(text: shareIsText, sharesOpen: sharesOpen))
+        restart.ended()
+    }
+
+    /// A hand-over the last run didn't finish, reported once after this run's first look at the sign-in cookies (an
+    /// account that changed while closed has dropped it by then). Its note's words await approval: until then, nothing.
+    private func reportLeftOver(_ webView: WKWebView) {
+        guard rules.signIn.looked, let text = leftOver else { return }
+        leftOver = nil
+        guard ShareLostNote.approved, sharesOpen else { return }
+        shareIsText = text
+        loadHomeNote(webView, ShareLostNote.note)
     }
 
     /// The app is going into the background (App.swift). A waiting picture is dropped; the note shows on return.
@@ -686,6 +716,46 @@ enum LockGlyph {
         default: return "lock"
         }
     }
+}
+
+/// Dry run 28 Dec: a share handed to the checker, then KeepWise closed (swiped away, or stopped by the system) before
+/// the checker had it, was lost without a word. Between runs the app keeps only that a hand-over was under way: its
+/// request id, whether it was text, and when (UserDefaults). Never what was shared, and nothing about the account.
+/// At the next start it is taken once, and only while no newer share has started and within an hour, by elapsed time
+/// from the same boot (ShareClock, J01-12: moving the phone's clock can't revive it). Unit-tested.
+struct LostAfterRestart {
+    static let key = "kw.shareUnderWay"
+    static let maxAge: TimeInterval = 3600
+    let defaults: UserDefaults
+
+    func started(_ request: String, text: Bool, boot: String? = ShareClock.boot, at: Double = ShareClock.seconds()) {
+        defaults.set("\(request)|\(text ? 1 : 0)|\(boot ?? "-")|\(at)", forKey: Self.key)
+    }
+
+    func ended() {
+        defaults.removeObject(forKey: Self.key)
+    }
+
+    /// What the last run left: whether it was text, or nil (nothing, damaged, from another boot, too old, or a newer
+    /// share started since). Once.
+    func takeLeftOver(newestRequest: String?, boot: String? = ShareClock.boot, at: Double = ShareClock.seconds()) -> Bool? {
+        guard let value = defaults.string(forKey: Self.key) else { return nil }
+        ended()
+        let parts = value.split(separator: "|", omittingEmptySubsequences: false).map(String.init)
+        guard parts.count == 4, !parts[0].isEmpty, parts[1] == "0" || parts[1] == "1", let boot, parts[2] == boot,
+              let stamped = Double(parts[3]) else { return nil }
+        let age = at - stamped
+        guard age >= 0, age <= Self.maxAge else { return nil }
+        if let newestRequest, newestRequest != parts[0] { return nil }
+        return parts[1] == "1"
+    }
+}
+
+/// The note for a share lost because KeepWise was closed (CLM-9322, www/app.js #share-lost). Its words await
+/// approval: until then the app shows nothing.
+enum ShareLostNote {
+    static let approved = false
+    static let note = "share-lost"
 }
 
 /// Q03: a share that was lost before the checker said it was ready (the person went to another page, or a new load

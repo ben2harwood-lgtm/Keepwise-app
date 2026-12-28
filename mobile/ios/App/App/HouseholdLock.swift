@@ -113,6 +113,9 @@ struct SignInWatch {
     /// A main-frame response from the site has come in: WebKit's saved cookies are loaded by now.
     mutating func siteResponded() { siteAnswered = true }
 
+    /// Whether this run's first look has happened (an account that changed while closed has been acted on).
+    var looked: Bool { last != nil }
+
     /// True when the account in these cookie values differs from the one seen last time (or, on the first look of a
     /// run, from the stored mark). After acting on a change, call commit().
     mutating func changed(session: String?, renew: String?) -> Bool {

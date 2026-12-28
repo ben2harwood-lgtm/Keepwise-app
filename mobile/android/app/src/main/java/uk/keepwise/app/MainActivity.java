@@ -10,6 +10,7 @@ import android.content.res.AssetFileDescriptor;
 import android.os.Bundle;
 import android.os.CancellationSignal;
 import android.os.SystemClock;
+import android.provider.Settings;
 import android.webkit.CookieManager;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
@@ -56,6 +57,12 @@ public class MainActivity extends BridgeActivity {
      */
     private int lostGeneration = -1;
     private boolean lostWasText = false;
+    /**
+     * Dry run 28 Dec: a hand-over the last run didn't finish (LostAfterRestart): whether it was text (null for none),
+     * reported once after the account check on the first return, unless a new share or an account change drops it.
+     */
+    private Boolean leftOver = null;
+    private LostAfterRestart leftOvers;
     /** Q03 J01-7 (second reading): a hand-over the checker page still has (HandOverWatch). */
     private final HandOverWatch handOverWatch = new HandOverWatch();
     private android.app.AlertDialog shareQuestion = null;
@@ -71,6 +78,9 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        // Before the plugins load: what the last run left is taken first, so an account check can drop it.
+        leftOvers = LostAfterRestart.in(getSharedPreferences(StoreRulesPlugin.PREFS, MODE_PRIVATE));
+        leftOver = leftOvers.takeLeftOver(bootCount(), SystemClock.elapsedRealtime());
         registerPlugin(WidgetsPlugin.class);
         registerPlugin(StoreRulesPlugin.class);
         super.onCreate(savedInstanceState);
@@ -226,6 +236,9 @@ public class MainActivity extends BridgeActivity {
         dropHeldShare();
         pending.cancel();
         reads.replace(bridge == null ? null : bridge.getWebView());
+        // A hand-over the last run didn't finish goes too: the next Home is the new account's.
+        leftOver = null;
+        leftOvers.ended();
         if (bridge == null) return;
         WebView webView = bridge.getWebView();
         String site = getString(R.string.keepwise_site);
@@ -260,6 +273,8 @@ public class MainActivity extends BridgeActivity {
                 getString(R.string.keepwise_site))) {
             reportLostShare();
         }
+        // After the account check above (rules.resume): a hand-over the last run didn't finish.
+        reportLeftOver();
         // The font size changed in Settings while the app was away: later pages and the page showing now follow it.
         if (bridge != null) textSize.refresh(bridge.getWebView(), textSizeOrigins, getResources().getConfiguration());
     }
@@ -359,6 +374,9 @@ public class MainActivity extends BridgeActivity {
         // picture link), before anything else, so nothing shared stays behind whatever happens next.
         SharedPayload shared = SharedPayload.take(intent);
         if (shared == null) return;
+        // A new share: one the last run didn't finish is never reported over it.
+        leftOver = null;
+        leftOvers.ended();
         // A new share replaces anything still waiting: in the app, in a read still running, and in the page, and
         // a reminder tap that hasn't opened check-in yet (J01-3).
         ReminderTaps.superseded();
@@ -408,6 +426,7 @@ public class MainActivity extends BridgeActivity {
         ShareHold share = ShareHold.typed(text, cut, SystemClock.elapsedRealtime());
         if (share == null) return false;
         shareIsText = true;
+        leftOver = null;
         ReminderTaps.superseded();
         dropHeldShare();
         pending.cancel();
@@ -574,6 +593,8 @@ public class MainActivity extends BridgeActivity {
             shareFailed();
             return;
         }
+        // Kept until the share ends: if KeepWise closes first, the next start says so (LostAfterRestart).
+        leftOvers.started(shareIsText, bootCount(), SystemClock.elapsedRealtime());
         WebView webView = bridge.getWebView();
         // Already on the checker: changing only the #fragment wouldn't reload the page, so hand it over directly.
         if (webView.getProgress() == 100 && ShareImage.isCheckerPage(webView.getUrl(), site, false)) {
@@ -616,7 +637,7 @@ public class MainActivity extends BridgeActivity {
                 switch (handOverWatch.answer(generation, value, SystemClock.elapsedRealtime())) {
                     case NOTE: shareFailed(); break;
                     case KEEP: watchHandOver(view, generation); break;
-                    default: break;
+                    default: leftOvers.ended(); break;
                 }
             });
         }, ShareImage.WATCH_EVERY_MS);
@@ -635,6 +656,33 @@ public class MainActivity extends BridgeActivity {
     private void shareFailed() {
         boolean sharesOpen = Boolean.parseBoolean(getString(R.string.keepwise_checker_live)) && ShareHold.APPROVED;
         showHomeNote(ShareHold.failureNote(shareIsText, sharesOpen));
+        leftOvers.ended();
+    }
+
+    /**
+     * Dry run 28 Dec: a hand-over the last run didn't finish, reported once after the account check (an account that
+     * changed while closed has dropped it by then). Its note's words await approval: until then, nothing.
+     */
+    private void reportLeftOver() {
+        Boolean text = leftOver;
+        leftOver = null;
+        if (text == null || bridge == null || isFinishing()) return;
+        if (!LostAfterRestart.APPROVED || !sharesOpen()) return;
+        shareIsText = text;
+        showHomeNote(LostAfterRestart.NOTE);
+    }
+
+    private boolean sharesOpen() {
+        return Boolean.parseBoolean(getString(R.string.keepwise_checker_live)) && ShareHold.APPROVED;
+    }
+
+    /** Which boot this is (Settings.Global.BOOT_COUNT), or -1: elapsed time is only compared within one boot. */
+    private int bootCount() {
+        try {
+            return Settings.Global.getInt(getContentResolver(), Settings.Global.BOOT_COUNT, -1);
+        } catch (RuntimeException e) {
+            return -1;
+        }
     }
 
     /** The bundled home screen with one of its notes showing (#offline-share, #share-failed, #checker-soon, and

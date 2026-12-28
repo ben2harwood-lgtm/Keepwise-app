@@ -958,3 +958,79 @@ final class LockGlyphTests: XCTestCase {
         for type in types { XCTAssertEqual(LockGlyph.kind(type, usable: false), "lock") }
     }
 }
+
+/// Dry run 28 Dec: a share handed to the checker, then KeepWise closed (swiped away) before the checker had it, was
+/// lost without a word. Between runs the app keeps only that a hand-over was under way: its request, whether it was
+/// text, and when. Never what was shared, and nothing about the account.
+final class LostAfterRestartTests: XCTestCase {
+    private var defaults: UserDefaults!
+    private var suite = ""
+
+    override func setUp() {
+        suite = "LostAfterRestartTests-" + UUID().uuidString
+        defaults = UserDefaults(suiteName: suite)
+    }
+
+    override func tearDown() {
+        defaults.removePersistentDomain(forName: suite)
+    }
+
+    func testAHandOverStillUnderWayAtTheNextStartIsReportedOnce() {
+        let restart = LostAfterRestart(defaults: defaults)
+        restart.started("A", text: true, boot: "B1", at: 100)
+        XCTAssertEqual(restart.takeLeftOver(newestRequest: "A", boot: "B1", at: 160), true)
+        XCTAssertNil(restart.takeLeftOver(newestRequest: "A", boot: "B1", at: 161), "once")
+        restart.started("A", text: false, boot: "B1", at: 100)
+        XCTAssertEqual(restart.takeLeftOver(newestRequest: nil, boot: "B1", at: 160), false)
+    }
+
+    func testAHandOverThatEndedLeavesNothing() {
+        let restart = LostAfterRestart(defaults: defaults)
+        restart.started("A", text: true, boot: "B1", at: 100)
+        restart.ended()
+        XCTAssertNil(restart.takeLeftOver(newestRequest: "A", boot: "B1", at: 100))
+    }
+
+    func testANewerShareAnotherBootOrAnHourLaterDropsIt() {
+        let restart = LostAfterRestart(defaults: defaults)
+        restart.started("A", text: true, boot: "B1", at: 100)
+        XCTAssertNil(restart.takeLeftOver(newestRequest: "B", boot: "B1", at: 100), "a newer share started")
+        restart.started("A", text: true, boot: "B1", at: 100)
+        XCTAssertNil(restart.takeLeftOver(newestRequest: "A", boot: "B1", at: 3701), "too old")
+        restart.started("A", text: true, boot: "B1", at: 100)
+        XCTAssertNil(restart.takeLeftOver(newestRequest: "A", boot: "B2", at: 101), "the phone restarted")
+        restart.started("A", text: true, boot: nil, at: 100)
+        XCTAssertNil(restart.takeLeftOver(newestRequest: "A", boot: nil, at: 101), "no boot to compare")
+        restart.started("A", text: true, boot: "B1", at: 100)
+        XCTAssertNil(restart.takeLeftOver(newestRequest: "A", boot: "B1", at: 99), "earlier than it started")
+    }
+
+    func testOnlyTheRequestTheKindAndTheTimeAreKept() {
+        LostAfterRestart(defaults: defaults).started("A", text: true, boot: "B1", at: 100)
+        XCTAssertEqual(defaults.dictionaryRepresentation().keys.filter { $0.hasPrefix("kw.") }, [LostAfterRestart.key])
+        XCTAssertEqual(defaults.string(forKey: LostAfterRestart.key), "A|1|B1|100.0")
+        defaults.set("damaged", forKey: LostAfterRestart.key)
+        XCTAssertNil(LostAfterRestart(defaults: defaults).takeLeftOver(newestRequest: "A", boot: "B1", at: 100))
+    }
+
+    /// Never to another account: an account that changed while the app was closed drops it (accountChanged calls
+    /// dropWaitingShare during the first look at the sign-in cookies, before the note may show).
+    func testAnAccountChangeDropsItSoItNeverReachesTheNextAccount() {
+        let bridge = KeepWiseBridgeViewController()
+        bridge.leftOver = true
+        bridge.dropWaitingShare()
+        XCTAssertNil(bridge.leftOver)
+    }
+
+    func testItWaitsForTheFirstLookAtTheSignInCookies() {
+        var watch = SignInWatch()
+        XCTAssertFalse(watch.looked)
+        _ = watch.changed(session: nil, renew: nil)
+        XCTAssertTrue(watch.looked)
+    }
+
+    func testTheNoteStaysOffUntilItsWordsAreApproved() {
+        XCTAssertFalse(ShareLostNote.approved)
+        XCTAssertEqual(ShareLostNote.note, "share-lost")
+    }
+}
