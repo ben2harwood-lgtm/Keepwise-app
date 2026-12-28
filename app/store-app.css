@@ -161,11 +161,8 @@ html[data-app="1"] .app-tabs {
 html[data-app="1"] .app-tabs a {
   font-size: calc(.7rem / var(--kw-type-scale, 1));
 }
-/* Android at a large font scale (pass 2): the WebView zooms the labels with the rest of the text. They wrap only
-   between words, and stop growing at 15px, as the iPhone's stay put. --kw-text-zoom is Android's text zoom
-   (app/layout.tsx); dividing by it keeps the cap where it is after the zoom. On iPhone the labels stay 11.2px. */
+/* Tab labels wrap only between words, centred (both apps; they keep 11.2px at every text size, above). */
 html[data-app="1"] .app-tabs a {
-  font-size: min(calc(.7rem / var(--kw-type-scale, 1)), calc(15px / var(--kw-text-zoom, 1)));
   overflow-wrap: normal;
   text-align: center;
 }
@@ -235,26 +232,7 @@ html[data-app="1"] a[href^="tel:"] {
 html[data-app="1"] .kw-b-hero .kw-home-phone__frame {
   transform: rotate(calc(-4deg * clamp(0, 2 - var(--kw-type-scale, 1), 1)));
 }
-/* The home page's picture of a phone keeps its size in the Android app at every font scale (pass 2): its text is
-   held at the web sizes below (in px, so neither a larger root nor the WebView's text zoom grows it). On iPhone it
-   still follows the phone's text size (--kw-type-scale), as before. Its caption, outside the picture, follows the
-   phone like all other text. Sizes match app/brand.css and app/glass.css at the default text size. */
-html[data-app="1"] .kw-b-hero .kw-home-phone__frame {
-  --kw-picture-px: calc(1px * var(--kw-type-scale, 1) / var(--kw-text-zoom, 1));
-}
-html[data-app="1"] .kw-b-hero .kw-home-phone__frame :is(.kw-home-phone__bar, .kw-home-tells li) {
-  font-size: calc(13 * var(--kw-picture-px));
-}
-html[data-app="1"] .kw-b-hero .kw-home-phone__frame .kw-home-bubble :is(p, .kw-mark) {
-  font-size: calc(17 * var(--kw-picture-px));
-}
-html[data-app="1"] .kw-b-hero .kw-home-phone__frame .kw-home-rule__label {
-  font-size: calc(11 * var(--kw-picture-px));
-}
 /* The picture's clock never splits ("19:" over "42") when the picture is narrow at a large text size, as on iPad. */
 html[data-app="1"] .kw-home-phone__time {
   white-space: nowrap;
-}
-html[data-app="1"] .kw-b-hero .kw-home-phone__frame .kw-home-rule__text {
-  font-size: calc(19 * var(--kw-picture-px));
 }
