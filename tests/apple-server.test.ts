@@ -339,9 +339,11 @@ describe("the doors", () => {
       expect((await go(in_(), {}, home)).status).toBe(404); expect((await go(in_(), { appTransaction: record({ receiptType: "Production" }) }, home)).status).toBe(404);
     });
     it("changes no sign-in cookies on the way to the closed answer", async () => {
-      review(); const { middleware } = await import("../middleware");
-      const answer = await middleware(new NextRequest(`${LIVE}${START}`, { method: "POST", headers: { "user-agent": IOS, host: "keepwise.uk", cookie: "kw_adult_session-old=x; kw_adult_over-old=1" } }));
+      review(); const { middleware } = await import("../middleware"); const left = `kw_adult_session-${"ab".repeat(18)}=x`;
+      const answer = await middleware(new NextRequest(`${LIVE}${START}`, { method: "POST", headers: { "user-agent": IOS, host: "keepwise.uk", cookie: left } }));
       expect(answer.headers.get("set-cookie")).toBeNull();
+      // The same leftovers are cleared on any other page of theirs.
+      expect((await middleware(new NextRequest(`${LIVE}/account`, { headers: { host: "keepwise.uk", cookie: left } }))).headers.get("set-cookie")).toContain("kw_adult_session-");
     });
     it("opens that one address and nothing else", () => {
       review(); const shut = (path: string, method?: string, agent?: string) => expect(door(path, method, agent).status, `${method} ${path}`).toBe(404);

@@ -83,6 +83,7 @@ reviewer's account, and nobody else, start one in Apple's test shop. **Setting i
   as long as `REVIEWER_EMAIL` stays set. So when a review ends, remove `REVIEWER_CODE` and `REVIEWER_UNTIL` and leave the address.
 - During the review, point both notification addresses in App Store Connect at the live site. The test shop renews every few minutes, and the live
   site has to hear about it. Test purchases by anyone else are ignored there. Afterwards, point Sandbox back at the test site.
-- Tell Apple in the review notes: sign in, open Your account, then “Membership in the KeepWise app”.
+- Tell Apple in the review notes: sign in, open Your account, then “Membership in the KeepWise app”. If a purchase won't start, go back to
+  Your account and open that screen again.
 - Take the setting off when the review ends. `npm run release:ready` refuses the full launch while it is on. It can only see the settings it is
   run with, so check the Worker's settings too.
