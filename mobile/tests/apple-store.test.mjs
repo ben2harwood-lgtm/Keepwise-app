@@ -13,11 +13,11 @@ test("the plugin is registered once, with each method listed once", () => {
   assert.equal(count(bridge, /registerPluginInstance\(appleStore\)/g), 1);
   assert.equal(count(bridge, /let appleStore = AppleStorePlugin\(\)/g), 1);
   assert.match(plugin, /let jsName = "AppleStore"/);
-  for (const method of ["products", "purchase", "restore", "unfinished", "finish", "manageSubscriptions"]) {
+  for (const method of ["products", "purchase", "restore", "unfinished", "finish", "manageSubscriptions", "appTransaction"]) {
     assert.equal(count(plugin, new RegExp(`CAPPluginMethod\\(name: "${method}"`, "g")), 1, method);
     assert.equal(count(plugin, new RegExp(`@objc func ${method}\\(_ call: CAPPluginCall\\)`, "g")), 1, method);
   }
-  assert.equal(count(plugin, /CAPPluginMethod\(/g), 6);
+  assert.equal(count(plugin, /CAPPluginMethod\(/g), 7);
   assert.equal(count(project, /AppleStore\.swift in Sources \*\/,/g), 1);
 });
 
@@ -102,7 +102,16 @@ test("KWAppleIAP is off by default: plugin not registered, every method rejects,
   assert.match(plugin, /static var enabled: Bool \{ \(Bundle\.main\.object\(forInfoDictionaryKey: "KWAppleIAP"\) as\? Bool\) \?\? false \}/);
   assert.match(bridge, /if AppleStorePlugin\.enabled \{ bridge\?\.registerPluginInstance\(appleStore\) \}/);
   assert.match(plugin, /override public func load\(\) \{\s*guard Self\.enabled else \{ return \}\s*updates = Task/);
-  for (const method of ["products", "purchase", "restore", "unfinished", "finish", "manageSubscriptions"]) {
+  for (const method of ["products", "purchase", "restore", "unfinished", "finish", "manageSubscriptions", "appTransaction"]) {
     assert.match(plugin, new RegExp(`@objc func ${method}\\(_ call: CAPPluginCall\\) \\{\\s*if refuseWhenOff\\(call\\) \\{ return \\}`), method);
   }
+});
+
+test("the app's signed record comes from AppTransaction.shared only, never refresh(), and is left out when unavailable", () => {
+  const method = plugin.match(/@objc func appTransaction\(_ call: CAPPluginCall\) \{[\s\S]*?\n    \}\n/)[0];
+  assert.match(method, /guard let result = try\? await AppTransaction\.shared else \{\s*call\.resolve\(\[:\]\)\s*return/);
+  // Verified or unverified, both go: the server checks it.
+  assert.match(method, /call\.resolve\(\["appTransaction": result\.jwsRepresentation\]\)/);
+  assert.doesNotMatch(method, /case \.verified|case \.unverified|call\.reject\("(?!Unavailable)/);
+  assert.doesNotMatch(plugin, /\.refresh\(/);
 });

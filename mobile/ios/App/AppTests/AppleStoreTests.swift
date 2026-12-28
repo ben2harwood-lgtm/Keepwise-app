@@ -145,6 +145,7 @@ final class AppleStoreTests: XCTestCase {
         let u = await unfinished(); XCTAssertEqual(u.message, "Unavailable")
         let f = await finish("jws"); XCTAssertEqual(f.message, "Unavailable")
         let m = await call("manageSubscriptions") { $0.manageSubscriptions($1) }; XCTAssertEqual(m.message, "Unavailable")
+        let a = await call("appTransaction") { $0.appTransaction($1) }; XCTAssertEqual(a.message, "Unavailable")
         let held = await entitled()
         XCTAssertTrue(held.isEmpty)
     }
@@ -282,6 +283,23 @@ final class AppleStoreTests: XCTestCase {
         let outcome = await unfinished()
         XCTAssertEqual((outcome.data?["signedTransactions"] as? [String])?.count, 0)
         XCTAssertEqual(outcome.data?["unverified"] as? Int, 0)
+    }
+
+    // MARK: The app's signed record (sent with the start request)
+
+    /// AppTransaction.shared, never refresh(): it resolves, with the signed record when StoreKit has one, and never
+    /// rejects, so a purchase always goes ahead without it.
+    func testAppTransactionResolvesWithTheSignedRecordOrNothing() async throws {
+        try requireStoreKit()
+        let outcome = await call("appTransaction") { $0.appTransaction($1) }
+        let data = try XCTUnwrap(outcome.data, "appTransaction rejected: \(outcome.message ?? "")")
+        if let record = data["appTransaction"] {
+            let jws = try XCTUnwrap(record as? String)
+            XCTAssertEqual(jws.split(separator: ".").count, 3)
+            XCTAssertNotNil(try payload(jws)["bundleId"])
+        } else {
+            XCTAssertTrue(data.isEmpty)
+        }
     }
 
     // MARK: Restore

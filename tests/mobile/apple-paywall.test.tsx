@@ -463,6 +463,42 @@ it("J01-5: asks the server before Apple's sheet, buys with its token, finishes o
   expect(window.location.assign).toHaveBeenCalledWith("/account");
 });
 
+it("sends the app's signed record with the start request when the plugin has one, and buys without it when not", async () => {
+  const body = (fetch: ReturnType<typeof server>["fetch"]) => JSON.parse(String(fetch.mock.calls[0][1]?.body));
+  type WithRecord = ReturnType<typeof plugin> & { appTransaction?: () => Promise<{ appTransaction?: string }> };
+  // Given: the record goes with the product, as the app really sends it.
+  let store: WithRecord = plugin();
+  store.appTransaction = vi.fn(async () => ({ appTransaction: "app.signed.record" }));
+  stubDevice(IOS, store);
+  let fake = server();
+  await buyFirst(await screen(store));
+  expect(body(fake.fetch)).toEqual({ productId: "uk.keepwise.family.monthly", appTransaction: "app.signed.record" });
+  expect(store.purchase).toHaveBeenCalledTimes(1);
+  // Not given (none, empty, refused, an older app without the method): left out, and the purchase goes ahead.
+  const answers: (undefined | (() => Promise<{ appTransaction?: string }>))[] = [async () => ({}), async () => ({ appTransaction: "" }),
+    async () => { throw new Error("Unavailable"); }, undefined];
+  for (const answer of answers) {
+    page.states = [];
+    store = plugin();
+    if (answer) store.appTransaction = vi.fn(answer);
+    stubDevice(IOS, store);
+    fake = server();
+    await buyFirst(await screen(store));
+    expect(body(fake.fetch), String(answer)).toEqual({ productId: "uk.keepwise.family.monthly" });
+    expect(store.purchase, String(answer)).toHaveBeenCalledWith({ productId: "uk.keepwise.family.monthly", appAccountToken: TOKEN });
+  }
+  // StoreKit never answers: the request goes without it after a short wait.
+  const { startPurchase, APP_RECORD_WAIT_MS } = await import("@/components/apple/transactions");
+  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+  store = plugin();
+  store.appTransaction = vi.fn(() => new Promise<never>(() => undefined));
+  fake = server();
+  const started = startPurchase("uk.keepwise.family.monthly", store as never);
+  await vi.advanceTimersByTimeAsync(APP_RECORD_WAIT_MS);
+  expect(await started).toEqual({ kind: "go", accountToken: TOKEN, account: HASH });
+  expect(body(fake.fetch)).toEqual({ productId: "uk.keepwise.family.monthly" });
+});
+
 it("opened again while an earlier purchase is still waiting, it shows that and never a buy button", async () => {
   const store = plugin(); stubDevice(IOS, store);
   const { sent } = server(STARTED, OUTSTANDING);

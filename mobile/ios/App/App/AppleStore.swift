@@ -20,7 +20,8 @@ final class AppleStorePlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "restore", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "unfinished", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "finish", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "manageSubscriptions", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "manageSubscriptions", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "appTransaction", returnType: CAPPluginReturnPromise)
     ]
 
     private var updates: Task<Void, Never>?
@@ -181,6 +182,21 @@ final class AppleStorePlugin: CAPPlugin, CAPBridgedPlugin {
               let payload = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               let id = payload["transactionId"] as? String else { return nil }
         return UInt64(id)
+    }
+
+    /// The App Store's signed record of this app on this phone (AppTransaction), sent with the start request so the server
+    /// can tell Apple's test shop from a real one. Only what StoreKit already has or fetches without asking anything:
+    /// AppTransaction.shared, verified or not. Never refresh(), which can ask the person to sign in to Apple. Not
+    /// available: resolves with nothing, and the purchase goes ahead without it.
+    @objc func appTransaction(_ call: CAPPluginCall) {
+        if refuseWhenOff(call) { return }
+        Task {
+            guard let result = try? await AppTransaction.shared else {
+                call.resolve([:])
+                return
+            }
+            call.resolve(["appTransaction": result.jwsRepresentation])
+        }
     }
 
     /// Apple's own manage-subscription sheet.

@@ -105,7 +105,7 @@ export function ApplePaywall({ copy, gated, productIds, signedIn, accountHash = 
     setBusy(true);
     try {
       // J01-5: the server first says whether this account may buy, and gives the token Apple links the purchase to.
-      const start = await startPurchase(productId);
+      const start = await startPurchase(productId, store);
       if (start.kind === "sign-in") return setStatus("signIn");
       if (start.kind === "refused") return setStatus("notNow");
       if (start.kind === "unavailable") return setStatus("unavailable"); // The server's token is unusable: no sheet.

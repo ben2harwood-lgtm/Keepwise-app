@@ -1,6 +1,6 @@
 /**
  * The iPhone app's side of Apple purchases (A7 client, roll-46 J01-5, J01-7, J01-10), against membership's contract:
- *  - POST /api/billing/apple/start {productId} before Apple's sheet: 200 {accountToken, account} gives the
+ *  - POST /api/billing/apple/start {productId, appTransaction?} before Apple's sheet: 200 {accountToken, account} gives the
  *    appAccountToken, 409 {reason} means no sheet, 401 means sign in.
  *  - POST /api/billing/apple/transaction {signedTransaction, restore}: 200 {recorded: true, access, until, account}
  *    means finish it, 409 {recorded: false, reason} means keep it and say so, 401 means sign in, 5xx means keep it,
@@ -26,6 +26,8 @@ export type AppleStore = {
   unfinished(): Promise<{ signedTransactions: string[]; unverified: number }>;
   finish(options: { signedTransaction: string }): Promise<{ finished: boolean }>;
   manageSubscriptions(): Promise<void>;
+  /** The App Store's signed record of this app (AppTransaction.shared). Missing from app builds made before it. */
+  appTransaction?(): Promise<{ appTransaction?: string }>;
   // J01-10: Capacitor's registered plugin returns a Promise, the raw native bridge returns the handle itself.
   addListener(event: "transaction", listener: (event: { signedTransaction: string }) => void): Promise<ListenerHandle> | ListenerHandle;
 };
@@ -89,9 +91,37 @@ async function post(path: string, body: object): Promise<{ status: number; answe
 export type Start = { kind: "go"; accountToken: string; account: string } | { kind: "sign-in" } |
   { kind: "refused"; reason: string } | { kind: "failed" } | { kind: "unavailable" };
 
-/** Asked before Apple's sheet. Only a 200 with a UUID token and a well-formed hash opens it. */
-export async function startPurchase(productId: string): Promise<Start> {
-  const reply = await post(APPLE_START_PATH, { productId });
+/** How long the start request waits for the app's signed record before it goes without it. */
+export const APP_RECORD_WAIT_MS = 3_000;
+
+/**
+ * The App Store's signed record of this app, as the plugin gives it, or undefined: not in this build, refused, empty,
+ * or slower than APP_RECORD_WAIT_MS. Only the server reads it (to tell Apple's test shop apart); its absence never stops a
+ * purchase.
+ */
+export async function appRecord(store: AppleStore | null | undefined): Promise<string | undefined> {
+  if (typeof store?.appTransaction !== "function") return undefined;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    const record = await Promise.race([
+      Promise.resolve(store.appTransaction()).then(answer => answer?.appTransaction),
+      new Promise<undefined>(resolve => { timer = setTimeout(() => resolve(undefined), APP_RECORD_WAIT_MS); }),
+    ]);
+    return typeof record === "string" && record.length > 0 ? record : undefined;
+  } catch {
+    return undefined;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/**
+ * Asked before Apple's sheet. Only a 200 with a UUID token and a well-formed hash opens it. With the plugin, the app's
+ * signed record goes too, when StoreKit has one; without it the request is {productId} alone.
+ */
+export async function startPurchase(productId: string, store: AppleStore | null = null): Promise<Start> {
+  const appTransaction = await appRecord(store);
+  const reply = await post(APPLE_START_PATH, appTransaction === undefined ? { productId } : { productId, appTransaction });
   if (!reply) return { kind: "failed" };
   if (reply.status === 401) return { kind: "sign-in" };
   if (reply.status === 409) return { kind: "refused", reason: typeof reply.answer.reason === "string" ? reply.answer.reason : "" };
