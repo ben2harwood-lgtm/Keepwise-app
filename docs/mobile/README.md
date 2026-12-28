@@ -35,16 +35,21 @@ Turning the setting off or back on requires device authentication.
 - With a device credential the plan lock defaults on. Without one the setting is off and the card is
   unavailable. The app stores only the preference in UserDefaults (CA92.1) or private SharedPreferences.
   The OS verifies the user. A session ends on cold start, after five minutes in the background, or after
-  five minutes in front with no touch while unlocked.
+  five minutes in front with no touch, key or D-pad press while unlocked (iPhone counts touches only).
 - Account change (Astra Q02 J01-1): the app watches the site's sign-in cookies natively (`kw_adult_session`,
   `kw_adult_renew`; HttpOnly, so a page can't fake them), keeping only a SHA-256 of the signed-in account (the
-  session token's `sub`) in memory, so the hourly renewal is not a change. On sign-in, sign-out or another adult:
+  session token's `sub`) in memory, so the hourly renewal is not a change. A session that expires counts as
+  signing out. On sign-in, sign-out or another adult:
   the household re-locks, a Face ID or credential prompt is cancelled, file tickets and print are dropped (and on
   iPhone an open share sheet or print preview closes), a picture waiting for the checker is dropped, plan-saved,
-  course resume and the lock-off choice are cleared (the lock goes back on), and a protected page on screen is
-  covered and replaced by Home (Android clears Back history once Home loads; on iPhone Back onto a protected page
-  meets the lock and swipes stay off). iOS: WKHTTPCookieStoreObserver. Android: CookieManager, read on each page
-  start, page finish and return to the app. Widgets aren't on this branch; their hand-overs need the same drop
+  course resume, the lock-off choice (the lock goes back on) and on Android the chosen save folder are cleared, and
+  a protected page on screen is covered and replaced by Home (Android clears Back history once Home loads; iPhone
+  can't clear it, so every Back and Forward page from before the change is recorded: a move to one, including a
+  back-forward cache restore or the site's own Back link, goes to Home, and swipes stay off while any is left).
+  iOS: WKHTTPCookieStoreObserver, reading only HttpOnly cookies with path "/" on the configured site host; a site
+  page is shown only after the cookies its response set have been read (so a sign-in that redirects to a protected
+  page meets the lock), and again on return to the app. Android: CookieManager, read on each page start, page
+  finish, in-page address change, navigation decision and return to the app (it can't see cookie flags). Widgets aren't on this branch; their hand-overs need the same drop
   when they merge.
 - The bundled family card requires a fresh unlock, even with the plan lock off. It shows the callback
   rule from `components/free-tools/CallbackCard.tsx` and links online to the existing tool. The family

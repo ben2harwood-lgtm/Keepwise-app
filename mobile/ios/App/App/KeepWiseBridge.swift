@@ -24,6 +24,8 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     private var failedWhileAway = false
     /// Q02: sees every touch in the window, for the idle re-lock.
     private var touchWatcher: TouchWatcher?
+    /// The web view keeps its navigation delegate weakly.
+    private let signInResponses = SignInResponseWatch()
     private var site: String? { Bundle.main.object(forInfoDictionaryKey: "KWSite") as? String }
     /// Written by scripts/configure.mjs: true only once /library/check is live on the release site.
     var checkerLive: Bool { (Bundle.main.object(forInfoDictionaryKey: "KWCheckerLive") as? Bool) ?? false }
@@ -59,6 +61,13 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         if let cookies = webView?.configuration.websiteDataStore.httpCookieStore {
             cookies.add(rules)
             rules.readSignIn(cookies)
+            // A site page is shown only once the cookies its response set have been read (a sign-in that redirects).
+            signInResponses.inner = webView?.navigationDelegate
+            webView?.navigationDelegate = signInResponses
+            signInResponses.check = { [weak self] view, url, answer in
+                guard let self else { return answer(true) }
+                self.rules.readSignIn(cookies) { answer(self.rules.mayShow(url)) }
+            }
         }
         // Redirects and in-document history changes can bypass the action delegate.
         urlObserver = webView?.observe(\.url, options: [.new]) { [weak self] view, _ in
@@ -587,6 +596,8 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
     private var sheetCover: UIView?
     /// Q02 J01-1: who is signed in (a SHA-256 only, in memory).
     var signIn = SignInWatch()
+    /// Q02 J01-1: Back and Forward pages from before the last account change.
+    private var lastAccountPages = LastAccountPages<WKBackForwardListItem> { [$0.url, $0.initialURL] }
     /// Q02: checks every 30 seconds, while unlocked, for five minutes in front with no touch.
     private var idleTimer: Timer?
 
@@ -654,6 +665,8 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
         let wasUnlocked = session.unlocked
         session.resume(.now)
         watchIdle()
+        // Q02 J01-1: the cookies may have changed while away (a sign-in or sign-out elsewhere, or expiry).
+        if let store = bridge?.webView?.configuration.websiteDataStore.httpCookieStore { readSignIn(store) }
         if wasUnlocked && !session.unlocked {
             // J01-4: re-locked. Close any open share sheet or print preview before the cover comes off.
             moved()
@@ -682,15 +695,33 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
         CourseResume.save(0)
         UserDefaults.standard.removeObject(forKey: preference)
         guard let bridge, let view = bridge.webView else { return }
+        // WKWebView history can't be cleared: every page in Back and Forward is recorded instead and never shown
+        // again (shouldOverrideLoad, checkVisiblePage), and swiping stays off while any is left.
+        let history = view.backForwardList
+        lastAccountPages.record(history.backList + history.forwardList)
+        view.allowsBackForwardNavigationGestures = false
         if HouseholdLock.requiresUnlock(view.url) {
             supersedeQueuedLock()
             view.isHidden = true
             view.load(URLRequest(url: bridge.config.appStartServerURL.appendingPathComponent("index.html")))
         }
-        let history = view.backForwardList
-        if (history.backList + history.forwardList).contains(where: { HouseholdLock.requiresUnlock($0.url) }) {
-            view.allowsBackForwardNavigationGestures = false
-        }
+    }
+
+    /// Q02 J01-1: a site page may be shown now that the sign-in cookies are read: not a protected page once the account
+    /// change has re-locked (its own lock screen is opened instead).
+    func mayShow(_ url: URL) -> Bool {
+        guard HouseholdLock.requiresUnlock(url), !session.unlocked, enabled else { return true }
+        DispatchQueue.main.async { [weak self] in _ = self?.intercept(url) }
+        return false
+    }
+
+    /// Q02 J01-1: a page from before the account change was reached (Back, Forward, a back-forward cache restore, or
+    /// the site's own Back link): Home instead.
+    private func leaveLastAccountPage(_ view: WKWebView) {
+        guard let home = bridge?.config.appStartServerURL else { return }
+        supersedeQueuedLock()
+        view.isHidden = true
+        view.load(URLRequest(url: home.appendingPathComponent("index.html")))
     }
 
     /// Q02: a touch anywhere in the window while the app is in front.
@@ -720,6 +751,7 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
             guard finished, bundled(view.url, "lock.html") else { return }
             awaitingLockPage = false
         }
+        if lastAccountPages.holds(view.backForwardList.currentItem) { return leaveLastAccountPage(view) }
         if intercept(view.url) { return }
         // Back, Forward (or a swipe) onto a lock screen whose unlock already happened: its destination is spent, so
         // Unlock could only fail. Keep going the way the family was going: on Back, past it to the page before (or
@@ -739,8 +771,9 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
         if finished { lastPage = view.backForwardList.currentItem }
         // A swipe can show a cached snapshot before its navigation is checked.
         let history = view.backForwardList
-        view.allowsBackForwardNavigationGestures = session.unlocked ||
-            !(history.backList + history.forwardList).contains { HouseholdLock.requiresUnlock($0.url) } || !enabled
+        let around = history.backList + history.forwardList
+        view.allowsBackForwardNavigationGestures = !lastAccountPages.anyIn(around) && (session.unlocked ||
+            !around.contains { HouseholdLock.requiresUnlock($0.url) } || !enabled)
         view.isHidden = covered
     }
 
@@ -768,6 +801,11 @@ final class StoreRulesPlugin: CAPPlugin, CAPBridgedPlugin {
     override func shouldOverrideLoad(_ navigationAction: WKNavigationAction) -> NSNumber? {
         let url = navigationAction.request.url
         if StoreRules.isBlocked(url) { return true }
+        if navigationAction.navigationType == .backForward, navigationAction.targetFrame?.isMainFrame != false,
+           lastAccountPages.holds(url: url), let view = bridge?.webView {
+            DispatchQueue.main.async { [weak self] in self?.leaveLastAccountPage(view) }
+            return true
+        }
         if intercept(url) { return true }
         if navigationAction.targetFrame?.isMainFrame == true, !bundled(url, "lock.html") {
             pending = nil

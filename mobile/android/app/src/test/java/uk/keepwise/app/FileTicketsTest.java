@@ -10,7 +10,9 @@ import android.os.CancellationSignal;
 import android.os.ParcelFileDescriptor;
 import android.print.PageRange;
 import android.print.PrintAttributes;
+import android.print.PdfWriter;
 import android.print.PrintDocumentAdapter;
+import android.print.PrintDocumentInfo;
 import android.print.PrintResults;
 import java.security.SecureRandom;
 import org.junit.Test;
@@ -127,5 +129,55 @@ public class FileTicketsTest {
             .onWrite(new PageRange[] { PageRange.ALL_PAGES }, null, spooler, new PrintResults.Write());
         spooler.cancel();
         assertTrue(other.writeSignal.isCanceled());
+    }
+
+    /** Stands in for the WebView's adapter whose render is still under way: it answers only when told to. */
+    private static final class SlowPage extends PrintDocumentAdapter {
+        LayoutResultCallback layout;
+        WriteResultCallback write;
+
+        @Override public void onLayout(PrintAttributes oldAttributes, PrintAttributes newAttributes,
+                CancellationSignal cancel, LayoutResultCallback callback, Bundle extras) {
+            layout = callback;
+        }
+
+        @Override public void onWrite(PageRange[] pages, ParcelFileDescriptor destination, CancellationSignal cancel,
+                WriteResultCallback callback) {
+            write = callback;
+        }
+    }
+
+    @Test
+    public void aRenderThatFinishesAfterANavigationFails() {
+        FileTickets tickets = new FileTickets(new SecureRandom());
+        long operation = tickets.use(tickets.issue());
+        SlowPage page = new SlowPage();
+        BoundPrintAdapter adapter = new BoundPrintAdapter(page, tickets, operation, null);
+        PrintResults.Layout layout = new PrintResults.Layout();
+        adapter.onLayout(null, new PrintAttributes.Builder().build(), new CancellationSignal(), layout, null);
+        PrintResults.Write write = new PrintResults.Write();
+        adapter.onWrite(new PageRange[] { PageRange.ALL_PAGES }, null, new CancellationSignal(), write);
+        tickets.bump(); // the page navigated while the render was under way, and the exporter didn't stop
+        page.layout.onLayoutFinished(new PrintDocumentInfo.Builder("KeepWise").build(), true);
+        page.write.onWriteFinished(new PageRange[] { PageRange.ALL_PAGES });
+        assertTrue(layout.failed);
+        assertFalse(layout.finished);
+        assertTrue(write.failed);
+        assertFalse("never spooled or kept", write.finished);
+    }
+
+    @Test
+    public void aPdfThatFinishesAfterANavigationIsNotWritten() {
+        FileTickets tickets = new FileTickets(new SecureRandom());
+        long operation = tickets.use(tickets.issue());
+        SlowPage page = new SlowPage();
+        Boolean[] written = { null };
+        PdfWriter.write(new BoundPrintAdapter(page, tickets, operation, null), new PrintAttributes.Builder().build(),
+            null, new CancellationSignal(), result -> written[0] = result);
+        page.layout.onLayoutFinished(new PrintDocumentInfo.Builder("KeepWise").build(), true);
+        tickets.bump();
+        page.write.onWriteFinished(new PageRange[] { PageRange.ALL_PAGES });
+        // Not written: savePdfInto's pdfDone then closes the file with an error and deletes it.
+        assertEquals(Boolean.FALSE, written[0]);
     }
 }

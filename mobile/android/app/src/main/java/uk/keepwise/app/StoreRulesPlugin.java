@@ -242,6 +242,8 @@ public class StoreRulesPlugin extends Plugin {
     }
 
     @Override public Boolean shouldOverrideLoad(Uri url) {
+        // Q02 J01-1: an account change is acted on before the lock decides this navigation.
+        checkAccount();
         String target = url == null ? null : url.toString();
         if (StoreRules.isBlocked(target)) return Boolean.TRUE;
         return intercept(target) ? Boolean.TRUE : null;
@@ -300,6 +302,7 @@ public class StoreRulesPlugin extends Plugin {
     void checkHistory(String url) {
         // Same-document address changes (pushState, #fragment) and reloads come here too.
         moved();
+        checkAccount();
         // A share to the open checker or Home only changes the #fragment, which never calls onPageStarted or
         // onPageLoaded: clear the flag here too, and show the page, or nothing else would.
         boolean shareArrived = shareNavigation && !local("lock.html").equals(url);
@@ -329,6 +332,9 @@ public class StoreRulesPlugin extends Plugin {
     void cover() {
         away = true;
         // Behind our own folder picker or print sheet the page stays as it was; anything else moves the generation.
+        // Not moved there on purpose: opening them stops this activity, so moving it would refuse every save and print
+        // that uses them. Leaving the app from them is still covered: a re-lock on return moves it (resume()), and the
+        // picked folder and the drawing are checked against the generation again then.
         if (!pickerOpen && printing == null) moved();
         view().setVisibility(View.INVISIBLE);
     }
@@ -397,6 +403,9 @@ public class StoreRulesPlugin extends Plugin {
         MainActivity activity = (MainActivity) getActivity();
         activity.dropWaitingShare();
         prefs().edit().remove(PLAN_SAVED).remove(COURSE).apply();
+        // The folder the last adult chose for saves: the next adult picks their own.
+        String folder = prefs().getString(SAVE_FOLDER, null);
+        if (folder != null) forgetFolder(getContext(), Uri.parse(folder));
         activity.getPreferences(Context.MODE_PRIVATE).edit().remove("lockDisabled").apply();
         WebView web = view();
         if (HouseholdLock.requiresUnlock(web.getUrl())) {
@@ -409,7 +418,7 @@ public class StoreRulesPlugin extends Plugin {
         }
     }
 
-    /** Q02: a touch anywhere in the app while it is in front (MainActivity.dispatchTouchEvent). */
+    /** Q02: a touch, key or D-pad press anywhere in the app while it is in front (MainActivity). */
     void touched() {
         session.touched(SystemClock.elapsedRealtime());
     }
@@ -421,8 +430,9 @@ public class StoreRulesPlugin extends Plugin {
 
     /** Q02: five minutes in front with no touch while unlocked re-locks, as five minutes away does. */
     private void checkIdle() {
-        if (!session.unlocked) return;
-        if (!away && session.idle(SystemClock.elapsedRealtime())) {
+        // Not re-posted while in the background or locked; resume() starts it again.
+        if (!session.unlocked || away) return;
+        if (session.idle(SystemClock.elapsedRealtime())) {
             moved();
             if (enabled() && view().canGoBack()) view().clearHistory();
             showUnlessLocked();
@@ -876,10 +886,13 @@ public class StoreRulesPlugin extends Plugin {
                     .setResolution(new PrintAttributes.Resolution("pdf", "pdf", 600, 600))
                     .setMinMargins(PrintAttributes.Margins.NO_MARGINS)
                     .build();
+                long generation = savingGeneration;
                 android.print.PdfWriter.write(page, attributes, copy, cancel, written -> {
                     closeQuietly(copy);
                     view().removeCallbacks(timeLimit);
-                    if (answered.compareAndSet(false, true)) pdfDone(activity, call, document, written, null);
+                    // J01-13: written after the page moved on is not kept (the file is deleted).
+                    boolean kept = written && tickets.current(generation);
+                    if (answered.compareAndSet(false, true)) pdfDone(activity, call, document, kept, null);
                 });
             });
         });
@@ -1110,7 +1123,10 @@ public class StoreRulesPlugin extends Plugin {
             PrintManager manager = getContext().getSystemService(PrintManager.class);
             String jobName = "KeepWise";
             PrintDocumentAdapter adapter = new BoundPrintAdapter(view().createPrintDocumentAdapter(jobName), tickets,
-                operation, () -> getActivity().runOnUiThread(() -> printSheetClosed(call)));
+                operation, () -> {
+                    Activity activity = getActivity();
+                    if (activity != null) activity.runOnUiThread(() -> printSheetClosed(call));
+                });
             printing = call;
             PrintJob job;
             try {

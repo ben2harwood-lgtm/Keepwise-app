@@ -116,11 +116,17 @@ public class MainActivity extends BridgeActivity {
         openShared(getIntent());
     }
 
-    /** Q02: the idle re-lock counts touches anywhere in the app. */
+    /** Q02: the idle re-lock counts touches anywhere in the app, and key and D-pad presses (below). */
     @Override
     public boolean dispatchTouchEvent(android.view.MotionEvent event) {
         if (rules != null) rules.touched();
         return super.dispatchTouchEvent(event);
+    }
+
+    @Override
+    public boolean dispatchKeyEvent(android.view.KeyEvent event) {
+        if (rules != null) rules.touched();
+        return super.dispatchKeyEvent(event);
     }
 
     /** Q02 J01-1: the account changed, so a shared picture waiting for the checker (here or in the page) is dropped. */

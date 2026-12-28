@@ -111,23 +111,93 @@ struct SignInWatch {
               let sub = claims["sub"] as? String, !sub.isEmpty else { return nil }
         return sub
     }
+
+    /// The sign-in cookies the site itself set: HttpOnly, path "/", on the configured site's host only. A cookie a
+    /// page script could write (not HttpOnly), or one for another host or path, is ignored.
+    static func pick(_ cookies: [HTTPCookie], host: String?) -> (session: String?, renew: String?) {
+        guard let host = host?.lowercased() else { return (nil, nil) }
+        let ours = cookies.filter { cookie in
+            var domain = cookie.domain.lowercased()
+            if domain.hasPrefix(".") { domain.removeFirst() }
+            return cookie.isHTTPOnly && cookie.path == "/" && domain == host
+        }
+        return (ours.first { $0.name == session }?.value, ours.first { $0.name == renew }?.value)
+    }
+}
+
+/// Q02 J01-1: the Back and Forward pages from before the last account change. None is shown again: a move to one
+/// goes to Home instead, and swiping stays off while any is left. Pure logic, unit-tested (AppTests).
+struct LastAccountPages<Item: AnyObject> {
+    private(set) var items: [Item] = []
+    private let address: (Item) -> [URL?]
+
+    init(address: @escaping (Item) -> [URL?]) {
+        self.address = address
+    }
+
+    mutating func record(_ pages: [Item]) {
+        items = pages
+    }
+
+    func holds(_ item: Item?) -> Bool {
+        guard let item else { return false }
+        return items.contains { $0 === item }
+    }
+
+    /// A Back or Forward move to this address may be to one of them.
+    func holds(url: URL?) -> Bool {
+        guard let url else { return false }
+        return items.contains { address($0).contains(url) }
+    }
+
+    func anyIn(_ pages: [Item]) -> Bool {
+        pages.contains { holds($0) }
+    }
+}
+
+/// Q02 J01-1: holds each KeepWise main-frame response until the sign-in cookies have been read, so a page from a newly
+/// signed-in account is never shown while the last account's unlock still holds. Everything else goes straight to
+/// Capacitor's own delegate.
+final class SignInResponseWatch: NSObject, WKNavigationDelegate {
+    weak var inner: WKNavigationDelegate?
+    /// Reads the cookies, acts on a change, then answers whether this response may be shown.
+    var check: ((WKWebView, URL, @escaping (Bool) -> Void) -> Void)?
+
+    override func responds(to aSelector: Selector!) -> Bool {
+        super.responds(to: aSelector) || (inner?.responds(to: aSelector) ?? false)
+    }
+
+    override func forwardingTarget(for aSelector: Selector!) -> Any? {
+        inner?.responds(to: aSelector) == true ? inner : nil
+    }
+
+    func webView(_ webView: WKWebView, decidePolicyFor navigationResponse: WKNavigationResponse,
+                 decisionHandler: @escaping (WKNavigationResponsePolicy) -> Void) {
+        let pass = { [weak self] in
+            // Capacitor's delegate doesn't decide responses today; if it ever does, it decides.
+            if self?.inner?.webView?(webView, decidePolicyFor: navigationResponse, decisionHandler: decisionHandler) == nil {
+                decisionHandler(.allow)
+            }
+        }
+        guard navigationResponse.isForMainFrame, let url = navigationResponse.response.url,
+              let host = url.host?.lowercased(), url.scheme == "https", StoreRules.keepwiseHosts.contains(host),
+              let check else { return pass() }
+        check(webView, url) { allowed in
+            if allowed { pass() } else { decisionHandler(.cancel) }
+        }
+    }
 }
 
 /// Q02 J01-1: the app only reads the sign-in cookies here; it never sets, changes or extends one.
 extension StoreRulesPlugin: WKHTTPCookieStoreObserver {
     /// Q02 J01-1: reads the sign-in cookies for the KeepWise hosts and acts if the account has changed.
-    func readSignIn(_ store: WKHTTPCookieStore) {
+    func readSignIn(_ store: WKHTTPCookieStore, then: (() -> Void)? = nil) {
+        let site = (Bundle.main.object(forInfoDictionaryKey: "KWSite") as? String).flatMap { URL(string: $0)?.host }
         store.getAllCookies { [weak self] cookies in
-            let ours = cookies.filter { cookie in
-                var domain = cookie.domain.lowercased()
-                if domain.hasPrefix(".") { domain.removeFirst() }
-                return StoreRules.keepwiseHosts.contains(domain)
-            }
-            let session = ours.first { $0.name == SignInWatch.session }?.value
-            let renew = ours.first { $0.name == SignInWatch.renew }?.value
+            let (session, renew) = SignInWatch.pick(cookies, host: site)
             DispatchQueue.main.async {
-                guard let self, self.signIn.changed(session: session, renew: renew) else { return }
-                self.accountChanged()
+                if let self, self.signIn.changed(session: session, renew: renew) { self.accountChanged() }
+                then?()
             }
         }
     }

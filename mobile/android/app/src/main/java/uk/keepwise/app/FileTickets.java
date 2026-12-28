@@ -76,6 +76,7 @@ final class FileTickets {
      */
     CancellationSignal bind(CancellationSignal outer) {
         CancellationSignal own = new CancellationSignal();
+        drawing.removeIf(CancellationSignal::isCanceled);
         drawing.add(own);
         if (outer != null) outer.setOnCancelListener(own::cancel);
         return own;

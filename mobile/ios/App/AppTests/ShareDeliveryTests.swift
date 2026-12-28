@@ -291,4 +291,49 @@ final class HouseholdLockTests: XCTestCase {
         _ = cleared.changed(session: token("adult-a", 1), renew: "renew-1")
         XCTAssertTrue(cleared.changed(session: "", renew: ""), "empty values count as no session")
     }
+
+    private func cookie(_ name: String, _ value: String, domain: String = "keepwise.uk", path: String = "/",
+                        httpOnly: Bool = true) -> HTTPCookie {
+        var properties: [HTTPCookiePropertyKey: Any] = [.name: name, .value: value, .domain: domain, .path: path]
+        if httpOnly { properties[HTTPCookiePropertyKey("HttpOnly")] = "TRUE" }
+        return HTTPCookie(properties: properties)!
+    }
+
+    func testOnlyTheSitesOwnSignInCookiesCount() {
+        let real = cookie(SignInWatch.session, "real")
+        XCTAssertTrue(real.isHTTPOnly)
+        XCTAssertEqual(SignInWatch.pick([real], host: "keepwise.uk").session, "real")
+        // A cookie a page script wrote (not HttpOnly) can't hide a sign-out, nor one for another host or path.
+        let forged = cookie(SignInWatch.session, "forged", httpOnly: false)
+        XCTAssertNil(SignInWatch.pick([forged], host: "keepwise.uk").session)
+        XCTAssertEqual(SignInWatch.pick([forged, real], host: "keepwise.uk").session, "real")
+        XCTAssertNil(SignInWatch.pick([cookie(SignInWatch.session, "x", domain: "www.keepwise.uk")], host: "keepwise.uk").session)
+        XCTAssertNil(SignInWatch.pick([cookie(SignInWatch.session, "x", path: "/library")], host: "keepwise.uk").session)
+        XCTAssertEqual(SignInWatch.pick([cookie(SignInWatch.renew, "r", domain: ".keepwise.uk")], host: "keepwise.uk").renew, "r")
+        XCTAssertNil(SignInWatch.pick([real], host: nil).session)
+    }
+
+    private final class Page {
+        let url: URL
+        init(_ address: String) { url = URL(string: address)! }
+    }
+
+    func testPagesFromBeforeAnAccountChangeAreNeverShownAgain() {
+        var pages = LastAccountPages<Page> { [$0.url] }
+        let account = Page("https://keepwise.uk/account")
+        let plan = Page("https://keepwise.uk/plan")
+        let later = Page("https://keepwise.uk/library")
+        XCTAssertFalse(pages.holds(account))
+        pages.record([account, plan])
+        XCTAssertTrue(pages.holds(account))
+        XCTAssertTrue(pages.holds(plan))
+        XCTAssertFalse(pages.holds(later), "a page opened after the change is the new adult's")
+        XCTAssertFalse(pages.holds(nil))
+        XCTAssertTrue(pages.holds(url: URL(string: "https://keepwise.uk/plan")))
+        XCTAssertFalse(pages.holds(url: URL(string: "https://keepwise.uk/library")))
+        XCTAssertTrue(pages.anyIn([later, plan]), "swiping stays off while any is left")
+        XCTAssertFalse(pages.anyIn([later]))
+        pages.record([])
+        XCTAssertFalse(pages.holds(account))
+    }
 }

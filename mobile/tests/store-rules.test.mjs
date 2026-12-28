@@ -386,7 +386,7 @@ test("A8 (J08-12): the native save and print guards stay in place", () => {
   assert.match(android, /void checkHistory\(String url\) \{\s*\/\/[^\n]*\n\s*moved\(\);/);
   assert.match(android, /if \(wasUnlocked && !session\.unlocked\) moved\(\);/);
   assert.match(android, /if \(session\.unlocked\) moved\(\);/);
-  assert.match(android, /away = true;\s*\/\/[^\n]*\n\s*if \(!pickerOpen && printing == null\) moved\(\);/);
+  assert.match(android, /away = true;\s*(\/\/[^\n]*\n\s*)+if \(!pickerOpen && printing == null\) moved\(\);/);
   assert.match(android, /awaitingLockPage = true;\s*moved\(\);/);
   assert.match(read("android/app/src/main/java/uk/keepwise/app/MainActivity.java"), /doUpdateVisitedHistory[\s\S]{0,200}rules\.checkHistory\(url\);/);
   // J01-13: print and PDF draw only through the adapter bound to the ticket's generation.
@@ -432,7 +432,7 @@ test("A8 (J08-12): the native save and print guards stay in place", () => {
   // J08-4: a print that never opens is answered at once.
   assert.match(android, /if \(job == null\) \{\s*printing = null;/);
   // J08-5: each print's adapter answers only its own call.
-  assert.match(android, /new BoundPrintAdapter\(view\(\)\.createPrintDocumentAdapter\(jobName\), tickets,\s*operation, \(\) -> getActivity\(\)\.runOnUiThread\(\(\) -> printSheetClosed\(call\)\)\);/);
+  assert.match(android, /new BoundPrintAdapter\(view\(\)\.createPrintDocumentAdapter\(jobName\), tickets,\s*operation, \(\) -> \{\s*Activity activity = getActivity\(\);\s*if \(activity != null\) activity\.runOnUiThread\(\(\) -> printSheetClosed\(call\)\);\s*\}\);/);
   assert.match(android, /if \(call == null \|\| printing != call\) return;/);
   // J01-10: a print job still only "created" when the sheet finishes is checked again, not called cancelled at once.
   assert.match(read("android/app/src/main/java/uk/keepwise/app/BoundPrintAdapter.java"), /inner\.onFinish\(\);\s*if \(finished != null\) finished\.run\(\);/);
@@ -534,10 +534,47 @@ test("Q02 J01-1: an account change locks everything, natively, and an idle app r
   }
   // Five minutes in front with no touch, while unlocked.
   assert.match(main, /public boolean dispatchTouchEvent\(android\.view\.MotionEvent event\) \{\s*if \(rules != null\) rules\.touched\(\);/);
-  assert.match(android, /if \(!away && session\.idle\(SystemClock\.elapsedRealtime\(\)\)\) \{\s*moved\(\);/);
+  assert.match(android, /if \(!session\.unlocked \|\| away\) return;\s*if \(session\.idle\(SystemClock\.elapsedRealtime\(\)\)\) \{\s*moved\(\);/);
   assert.match(read("android/app/src/main/java/uk/keepwise/app/HouseholdLock.java"), /if \(now - lastTouch < 300_000\) return false;\s*unlocked = false;/);
   assert.match(lock, /guard lastTouch\.duration\(to: now\) >= \.seconds\(300\) else \{ return false \}\s*unlocked = false/);
   assert.match(bridge, /guard !covered, session\.idle\(\.now\) else \{ return \}/);
   assert.match(bridge, /window\.addGestureRecognizer\(watcher\)/);
 });
 
+
+test("PR 414 review: a late render fails, old-account pages stay unreachable, cookies are read before a site page shows", () => {
+  const android = read("android/app/src/main/java/uk/keepwise/app/StoreRulesPlugin.java");
+  const adapter = read("android/app/src/main/java/uk/keepwise/app/BoundPrintAdapter.java");
+  const callbacks = read("android/app/src/main/java/android/print/BoundCallbacks.java");
+  const activity = read("android/app/src/main/java/uk/keepwise/app/MainActivity.java");
+  const bridge = read("ios/App/App/KeepWiseBridge.swift");
+  const lock = read("ios/App/App/HouseholdLock.swift");
+  // BLOCKER 1: a layout or write finishing after the page moved on is a failure; a late PDF is not kept.
+  assert.match(adapter, /BoundCallbacks\.layout\(callback, \(\) -> tickets\.current\(generation\)\)/);
+  assert.match(adapter, /BoundCallbacks\.write\(callback, \(\) -> tickets\.current\(generation\)\)/);
+  assert.match(callbacks, /if \(current\.still\(\)\) inner\.onLayoutFinished\(info, changed\);\s*else inner\.onLayoutFailed\(null\);/);
+  assert.match(callbacks, /if \(current\.still\(\)\) inner\.onWriteFinished\(pages\);\s*else inner\.onWriteFailed\(null\);/);
+  assert.match(android, /boolean kept = written && tickets\.current\(generation\);\s*if \(answered\.compareAndSet\(false, true\)\) pdfDone\(activity, call, document, kept, null\);/);
+  // BLOCKER 2: every Back and Forward page is recorded at the change, swiping goes off, and none is shown again.
+  const changed = bridge.slice(bridge.indexOf("func accountChanged()"), bridge.indexOf("func mayShow("));
+  assert.match(changed, /lastAccountPages\.record\(history\.backList \+ history\.forwardList\)\s*view\.allowsBackForwardNavigationGestures = false/);
+  assert.match(bridge, /navigationAction\.navigationType == \.backForward[\s\S]{0,120}lastAccountPages\.holds\(url: url\)[\s\S]{0,140}leaveLastAccountPage\(view\)[\s\S]{0,20}return true/);
+  assert.match(bridge, /if lastAccountPages\.holds\(view\.backForwardList\.currentItem\) \{ return leaveLastAccountPage\(view\) \}/);
+  assert.match(bridge, /allowsBackForwardNavigationGestures = !lastAccountPages\.anyIn\(around\) &&/);
+  // SHOULD-FIX 3: a site response waits for the cookie read; resume reads them too.
+  assert.match(lock, /decidePolicyFor navigationResponse: WKNavigationResponse[\s\S]{0,900}check\(webView, url\) \{ allowed in\s*if allowed \{ pass\(\) \} else \{ decisionHandler\(\.cancel\) \}/);
+  assert.match(bridge, /self\.rules\.readSignIn\(cookies\) \{ answer\(self\.rules\.mayShow\(url\)\) \}/);
+  assert.match(bridge, /func resume\(\) \{[\s\S]{0,300}readSignIn\(store\)/);
+  // Minor: only HttpOnly, path "/" cookies on the configured site host.
+  assert.match(lock, /cookie\.isHTTPOnly && cookie\.path == "\/" && domain == host/);
+  // SHOULD-FIX 4: same-document moves and navigation decisions check the account first (Android).
+  assert.match(android, /void checkHistory\(String url\) \{\s*(\/\/[^\n]*\n\s*)*moved\(\);\s*checkAccount\(\);/);
+  assert.match(android, /public Boolean shouldOverrideLoad\(Uri url\) \{\s*(\/\/[^\n]*\n\s*)*checkAccount\(\);/);
+  // SHOULD-FIX 5: the save folder goes with the account (Android).
+  const away = android.slice(android.indexOf("private void accountChanged()"), android.indexOf("void touched()"));
+  assert.match(away, /String folder = prefs\(\)\.getString\(SAVE_FOLDER, null\);\s*if \(folder != null\) forgetFolder\(getContext\(\), Uri\.parse\(folder\)\);/);
+  // Minor: keys count for the idle re-lock; the idle check stops while away; onFinish survives a destroyed activity.
+  assert.match(activity, /public boolean dispatchKeyEvent\(android\.view\.KeyEvent event\) \{\s*if \(rules != null\) rules\.touched\(\);/);
+  assert.match(android, /private void checkIdle\(\) \{\s*(\/\/[^\n]*\n\s*)*if \(!session\.unlocked \|\| away\) return;/);
+  assert.match(android, /Activity activity = getActivity\(\);\s*if \(activity != null\) activity\.runOnUiThread\(\(\) -> printSheetClosed\(call\)\);/);
+});
