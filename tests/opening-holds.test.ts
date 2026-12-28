@@ -27,12 +27,22 @@ afterEach(() => {
 });
 
 describe("a page never opens with old words while its correction is off", () => {
-  it.each(["codeWordFixesHeld", "helpPageLinesHeld", "missingChildHelpHeld", "pictureHelpHeld", "helpPagesHeld", "watchedDeviceHeld", "ONLINE_HARMS", "QUICK_EXIT_LINE"])("keeps keepwise.uk closed while %s", async name => {
+  it.each(["codeWordFixesHeld", "helpPageLinesHeld", "missingChildHelpHeld", "pictureHelpHeld", "helpPagesHeld", "watchedDeviceHeld", "QUICK_EXIT_LINE"])("keeps keepwise.uk closed while %s", async name => {
     const site = await load([name]);
     expect(site.siteOpened("off")).toBe(false);
     expect(site.holdingAnswer("/", false, "keepwise.uk")).toBe("page");
     // Urgent help stays reachable behind the "opening soon" page.
     expect(site.holdingAnswer("/emergency", false, "keepwise.uk")).toBeNull();
+  });
+
+  it("waits for the online harms line only while the rebuilt help, which takes its place, is off", async () => {
+    const waits = "/topics/online-harms: the line about evidence";
+    await load(["helpPagesHeld", "ONLINE_HARMS"]);
+    expect((await import("../lib/opening-holds")).correctionsHeld()).toContain(waits);
+    expect((await load(["ONLINE_HARMS"])).siteOpened("off")).toBe(true);
+    // Its words don't show then, so nothing old or unapproved is left on the page.
+    const { AREAS } = await import("../lib/topics/areas");
+    expect(AREAS.find(({ slug }) => slug === "online-harms")!.aiAge).toBe("AI has added new forms of old harms, such as fake images of real people.");
   });
 
   it("opens once every correction is on, and only with the setting", async () => {

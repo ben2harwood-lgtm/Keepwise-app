@@ -1,3 +1,4 @@
+import { helpPagesHeld } from "../../lib/safety/help-pages-held";
 import React from "react";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
@@ -92,7 +93,9 @@ interface RenderedPage {
 
 const topicAreaPages: Array<RenderedPage & { area: (typeof AREAS)[number] }> = AREAS.map((area) => {
   const html = renderToStaticMarkup(<TopicAreaPage area={area} />);
-  return { label: `/topics/${area.slug}`, html, main: mainHtml(html), area };
+  // "Someone safe in person" is advice about who to ask, not a claim about KeepWise. Only that sentence is let through.
+  const exemptTexts = area.slug === "online-harms" && !helpPagesHeld() ? ["Use one they can't check or ask someone safe in person."] : [];
+  return { label: `/topics/${area.slug}`, html, main: mainHtml(html), area, exemptTexts };
 });
 
 const platformPages: RenderedPage[] = getPlatformEntries().map((entry) => {

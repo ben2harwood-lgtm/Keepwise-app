@@ -4,6 +4,11 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { unapproved } from "./approved";
 import { parsePage } from "../../scripts/content/free-launch-link-audit.mjs";
 
+/** These tests describe the page before the rebuilt help. tests/safety/help-pages.test.tsx checks the page that replaces it, so this one stays pinned until the old page is deleted. */
+vi.mock("../../lib/safety/help-pages-held", () => ({ helpPagesHeld: () => true }));
+/** The real switch. Once it is off, only the rebuilt pages show, and help-pages.test.tsx wants an approval for every line on them. */
+const rebuilt = async () => !(await vi.importActual<typeof import("../../lib/safety/help-pages-held")>("../../lib/safety/help-pages-held")).helpPagesHeld();
+
 type Help = typeof import("../../lib/safety/missing-child-help");
 type Link = { getAttribute(name: string): string };
 const load = async (held: boolean) => {
@@ -18,7 +23,7 @@ afterEach(() => { vi.doUnmock("../../lib/safety/missing-child-help"); vi.resetMo
 describe("help for a missing child", () => {
   it("comes off hold only once Ben has approved every line", async () => {
     const { missingChildHelpHeld, MISSING_CHILD_HELP_LINES } = await import("../../lib/safety/missing-child-help");
-    if (missingChildHelpHeld()) return;
+    if (missingChildHelpHeld() || await rebuilt()) return;
     expect(unapproved(MISSING_CHILD_HELP_LINES)).toEqual([]);
   });
 

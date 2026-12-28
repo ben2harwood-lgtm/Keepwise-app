@@ -1,5 +1,6 @@
 import React from "react";
 import { plain, type Block } from "../../lib/safety/help-pages";
+import { Dial, withStops } from "./Dial";
 
 /** Words that open an official page, or a card on /emergency. A line keeps its exact words; only what a tap does changes. */
 const LINKS: Record<string, string> = {
@@ -74,10 +75,10 @@ const address = (to: string, page: HelpPage) => {
 /** One line, word for word, with its numbers and links made tappable. `links` adds words that are links only in this line. */
 export function HelpText({ line, page, tel, links = {} }: { line: string; page: HelpPage; tel?: string; links?: Record<string, string> }) {
   const all = { ...LINKS, ...(line.startsWith("Find children's social services") ? NATIONS : line.startsWith("Find adult safeguarding services") ? ADULT_NATIONS : {}), ...links };
-  return line.split(splitter(all)).map((part, i) => {
+  // The apps' own page has no `tel` style, and allows no inline ones.
+  return withStops(line.split(splitter(all)), (part) => Boolean(tel) && !all[part]).map(({ part, after }, i) => {
     if (i % 2 === 0) return part;
-    const to = all[part];
-    return to ? <a key={i} href={address(to, page)}>{part}</a> : <a key={i} className={tel} href={`tel:${part.replace(/ /g, "")}`}>{part}</a>;
+    return all[part] ? <a key={i} href={address(all[part], page)}>{part}</a> : <Dial key={i} n={part} className={tel} after={after} />;
   });
 }
 

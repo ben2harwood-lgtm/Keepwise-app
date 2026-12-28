@@ -3,6 +3,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import EmergencyPage from "../../app/emergency/page";
 import FirstHourPage from "../../app/first-hour/page";
+import { helpPagesHeld } from "../../lib/safety/help-pages";
 import { parsePage } from "../../scripts/content/free-launch-link-audit.mjs";
 
 const pages = {
@@ -25,12 +26,15 @@ const CALL = ["999", "101", "111", "159", "116 123", "0300 123 2040", "0345 6000
   // The corrections held in lib/safety/help-page-lines.ts: 101 in Northern Ireland from two networks, and social work there at night.
   "028 9065 0222", "0800 197 9995",
   // Police Scotland from the rest of the UK: scotland.police.uk/contact-us/non-emergencies, checked 27 December 2026.
-  "0300 426 0101"];
+  "0300 426 0101",
+  // The Forced Marriage Unit, in and out of office hours, on the rebuilt page: gov.uk/stop-forced-marriage, checked 28 December 2026.
+  "020 7008 0151", "020 7008 5000"];
 
 /** Which service owns which number, and the pages that must show them side by side. */
 const SERVICES = [
   ["Samaritans", "116 123", ["/emergency", "/first-hour"]],
-  ["Childline", "0800 1111", ["/emergency"]],
+  // The rebuilt /first-hour gives it too, beside the warning about a checked device.
+  ["Childline", "0800 1111", helpPagesHeld() ? ["/emergency"] : ["/emergency", "/first-hour"]],
   ["NSPCC Helpline", "0808 800 5000", ["/emergency"]],
   ["Lifeline", "0808 808 8000", ["/emergency"]],
   ["Shout", "85258", ["/emergency"]],
@@ -79,7 +83,10 @@ describe.each(Object.entries(pages))("%s phone numbers", (route, page) => {
     for (const node of main.querySelectorAll("#more-help p") as Node[]) if (/^(Deaf,|If you've set up Relay UK|Only text 999|Registering to text 999)/.test(text(node))) node.remove();
     // 159 is plain text on purpose: see app/first-hour/numbers.tsx.
     expect(page.querySelector('a[href="tel:159"]')).toBeFalsy();
-    const left = text(main).match(/\b(999|101|111|116 123|0[38]\d\d(?: \d{3,4}){1,2})\b/g) ?? [];
+    // On the rebuilt pages these are plain words on purpose: 101 where another number replaces it, the textphone number, and 999
+    // where the reader texts it or taps it in another app. A call link there would start a call they can't make.
+    const words = helpPagesHeld() ? text(main) : text(main).replace(/(?:instead of |18001 )101\b|\b(?:text |Tap )999\b|\b999 BSL\b/g, "");
+    const left = words.match(/\b(999|101|111|116 123|0[38]\d\d(?: \d{3,4}){1,2})\b/g) ?? [];
     expect(left).toEqual([]);
   });
 });

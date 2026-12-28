@@ -4,6 +4,10 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { unapproved } from "./approved";
 import { parsePage } from "../../scripts/content/free-launch-link-audit.mjs";
 
+/** These tests describe the page before the rebuilt help. tests/safety/help-pages.test.tsx checks the page that replaces it, so this one stays pinned until the old page is deleted. */
+vi.mock("../../lib/safety/help-pages-held", () => ({ helpPagesHeld: () => true }));
+vi.mock("../../lib/safety/help-page-lines", async (original) => ({ ...(await original<object>()), helpPageLinesHeld: () => true }));
+
 type Order = typeof import("../../lib/safety/emergency-order");
 type Node = ReturnType<typeof parsePage>;
 

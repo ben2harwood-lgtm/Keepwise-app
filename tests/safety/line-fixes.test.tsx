@@ -4,6 +4,11 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { unapproved } from "./approved";
 import { parsePage } from "../../scripts/content/free-launch-link-audit.mjs";
 
+/** These tests describe the page before the rebuilt help. tests/safety/help-pages.test.tsx checks the page that replaces it, so this one stays pinned until the old page is deleted. */
+vi.mock("../../lib/safety/help-pages-held", () => ({ helpPagesHeld: () => true }));
+/** The real switch. Once it is off, only the rebuilt pages show, and help-pages.test.tsx wants an approval for every line on them. */
+const rebuilt = async () => !(await vi.importActual<typeof import("../../lib/safety/help-pages-held")>("../../lib/safety/help-pages-held")).helpPagesHeld();
+
 type Fixes = typeof import("../../lib/safety/line-fixes");
 const fixes = async (held: boolean) => {
   vi.resetModules();
@@ -19,7 +24,9 @@ afterEach(() => { vi.doUnmock("../../lib/safety/line-fixes"); vi.resetModules();
 describe("corrections to safety lines on the site", () => {
   it("shows a new line only once Ben has approved it", async () => {
     const { LINE_FIXES, QUICK_EXIT_LINE } = await import("../../lib/safety/line-fixes");
-    expect(unapproved([...Object.values(LINE_FIXES), QUICK_EXIT_LINE].filter((line) => !line.held).flatMap(words))).toEqual([]);
+    // The rebuilt help takes the place of the line about evidence.
+    const shown = [...(await rebuilt() ? [] : Object.values(LINE_FIXES)), QUICK_EXIT_LINE];
+    expect(unapproved(shown.filter((line) => !line.held).flatMap(words))).toEqual([]);
   });
 
   it("opens both pages with the 999 line Ben has signed", async () => {

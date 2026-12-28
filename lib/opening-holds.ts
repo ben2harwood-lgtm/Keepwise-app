@@ -20,7 +20,8 @@ export const CORRECTION_HOLDS = {
   "/emergency and /first-hour: corrected lines": helpPageLinesHeld,
   "/emergency: a missing child": missingChildHelpHeld,
   "/emergency: a child's picture, and bullying": pictureHelpHeld,
-  "/topics/online-harms: the line about evidence": () => LINE_FIXES.ONLINE_HARMS.held,
+  // The rebuilt help takes this line's place, so once that is on nothing waits for it.
+  "/topics/online-harms: the line about evidence": () => helpPagesHeld() && LINE_FIXES.ONLINE_HARMS.held,
   "/library/household/sharing: support and quick exit": () => QUICK_EXIT_LINE.held,
   "/emergency, /first-hour and /topics/online-harms: the rebuilt help": helpPagesHeld,
   "beside sensitive help: a checked device": watchedDeviceHeld,

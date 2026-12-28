@@ -57,10 +57,14 @@ const missingHeld = /missingChildHelpHeld = \(\): boolean => true;/.test(read(".
 const linesHeld = /helpPageLinesHeld = \(\): boolean => true;/.test(read("../lib/safety/help-page-lines.ts"));
 const warningHeld = /watchedDeviceHeld = \(\): boolean => true;/.test(read("../lib/safety/watched-device.ts"));
 test("the held cards, corrections and warning go on together", () => assert.ok([missingHeld, linesHeld, warningHeld].every((one) => one === held)));
-test("the page in the apps has the warning only once it is off hold", () =>
-  assert.equal(read("www/emergency.html").includes("Someone who checks this device"), !warningHeld));
 /** The rebuilt page is made by scripts/build-offline-emergency.mjs, from the website's words. */
 const isRebuilt = (help) => help.includes("scripts/build-offline-emergency.mjs");
+test("the page in the apps has the warning only once it is off hold", () => {
+  const help = read("www/emergency.html");
+  // The rebuilt page has its own warning in this one's place, and never both.
+  assert.equal(help.includes("Someone who checks this device"), !warningHeld && !isRebuilt(help));
+  assert.equal(help.includes("Someone checking this device or account may see visits and calls."), isRebuilt(help));
+});
 test("the rebuilt page is in the apps only once it is off hold", () =>
   assert.equal(isRebuilt(read("www/emergency.html")), !/helpPagesHeld = \(\): boolean => true;/.test(read("../lib/safety/help-pages-held.ts"))));
 for (const [name, help] of [["in the apps", read("www/emergency.html")], ["held", read("held/emergency.html")]])

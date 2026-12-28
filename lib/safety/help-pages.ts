@@ -276,6 +276,10 @@ export const FIRST_HOUR_KEPT = {
   SHORT_VERY_LOW: "Feeling very low? Samaritans, any time: 116 123.",
 } as const;
 
+/** The corrected lines of /first-hour that the rebuilt page still shows. The page takes them from here, so it can't show one that isn't checked below. */
+const { ADULT_IMAGE, CARD, DISAGREE, EASY_LOW, HACKED, LOW, NOT_AGREED, ORDINARY_IMAGE, OTHER_MONEY, OUTCOME, PAID_BY_CARD, TELL_TITLE, THEFT, THEFT_REPORT, TRANSFER } = FIRST_HOUR_LINES;
+export const FIRST_HOUR_REUSED = { ADULT_IMAGE, CARD, DISAGREE, EASY_LOW, HACKED, LOW, NOT_AGREED, ORDINARY_IMAGE, OTHER_MONEY, OUTCOME, PAID_BY_CARD, TELL_TITLE, THEFT, THEFT_REPORT, TRANSFER } as const;
+
 /** The blocks of the scam reporting list, for /first-hour and its short steps. */
 export const REPORT_LIST: readonly Block[] = REPORT_BLOCKS;
 /** What a block reads like on the page. */
@@ -286,9 +290,9 @@ export const plain = (block: Block): string =>
 export const HELP_PAGES_LINES: readonly string[] = [...new Set([HELP, NO_VOICE_HELP, REPORT, EMERGENCY_PAGE, FIRST_HOUR_PAGE, ONLINE_HARMS_PAGE, SPECIALIST_LINES]
   .flatMap((group) => Object.values(group) as Block[]).map(plain))];
 /**
- * Every line on the /emergency cards, their titles, and the kept sentences of /first-hour, wherever the words are written.
+ * Every line on the /emergency cards, their titles, the missing child line at the top, and the kept sentences of /first-hour, wherever the words are written.
  * They need a recorded approval too, so a changed phone number or opening hour can't reach either platform unread.
  */
 export const HELP_PAGES_KEPT_LINES = (): readonly string[] => [...new Set([
-  ...EMERGENCY_CARDS().flatMap((card) => [card.title, ...card.blocks.map(plain)]), ...Object.values(FIRST_HOUR_KEPT), ...Object.values(FIRST_HOUR_LINES),
+  ...EMERGENCY_CARDS().flatMap((card) => [card.title, ...card.blocks.map(plain)]), EMERGENCY_LINES.MISSING, ...Object.values(FIRST_HOUR_KEPT), ...Object.values(FIRST_HOUR_REUSED),
 ])].filter((line) => !HELP_PAGES_LINES.includes(line));

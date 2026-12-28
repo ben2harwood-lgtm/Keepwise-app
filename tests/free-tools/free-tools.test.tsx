@@ -13,6 +13,10 @@ import { suggestWord, CALLBACK_RULE } from "../../components/free-tools/CodeWord
 import { CODE_WORD_FIXES as FIX, codeWordFixesHeld } from "../../lib/free-tools/code-word-fixes";
 import { PACT_SECTIONS, defaultsFor } from "../../components/free-tools/pact-content";
 
+/** These read the older pages, word for word. The rebuilt ones have the same rules in tests/safety/help-pages.test.tsx. */
+vi.mock("../../lib/safety/help-pages-held", () => ({ helpPagesHeld: () => true }));
+vi.mock("../../lib/safety/help-page-lines", async (original) => ({ ...(await original<object>()), helpPageLinesHeld: () => true }));
+
 const ROOT = join(__dirname, "../..");
 const ROUTES = ["/code-word", "/first-hour"];
 const status = (path: string) => middleware(new NextRequest(new URL(path, "https://example.invalid"))).status;
@@ -53,6 +57,10 @@ describe("nothing typed into the tools is stored or sent", () => {
     "app/code-word/page.tsx",
     "app/family-pact/page.tsx",
     "app/first-hour/page.tsx",
+    "app/first-hour/FirstHourHelp.tsx",
+    "app/emergency/EmergencyHelp.tsx",
+    "components/safety/HelpText.tsx",
+    "components/safety/Dial.tsx",
   ];
   it.each(files)("%s has no storage, network or analytics calls", (file) => {
     const src = readFileSync(join(ROOT, file), "utf8");
@@ -118,7 +126,7 @@ describe("the first hour after a scam", () => {
   });
 
   it("is ungated and non-monetised, like the emergency signpost", () => {
-    const src = readFileSync(join(ROOT, "app/first-hour/page.tsx"), "utf8");
+    const src = ["page.tsx", "FirstHourHelp.tsx"].map((file) => readFileSync(join(ROOT, "app/first-hour", file), "utf8")).join("\n");
     expect(src).not.toMatch(/<SiteHeader\b/);
     expect(src).not.toMatch(/salesShown|BuyBox|button-primary/);
   });

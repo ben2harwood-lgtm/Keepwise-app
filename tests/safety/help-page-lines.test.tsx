@@ -5,6 +5,11 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { unapproved } from "./approved";
 import { parsePage } from "../../scripts/content/free-launch-link-audit.mjs";
 
+/** These tests describe the page before the rebuilt help. tests/safety/help-pages.test.tsx checks the page that replaces it, so this one stays pinned until the old page is deleted. */
+vi.mock("../../lib/safety/help-pages-held", () => ({ helpPagesHeld: () => true }));
+/** The real switch. Once it is off, only the rebuilt pages show, and help-pages.test.tsx wants an approval for every line on them. */
+const rebuilt = async () => !(await vi.importActual<typeof import("../../lib/safety/help-pages-held")>("../../lib/safety/help-pages-held")).helpPagesHeld();
+
 type Node = ReturnType<typeof parsePage>;
 const CARDS = [["missing-child-help", "missingChildHelpHeld"], ["picture-help", "pictureHelpHeld"], ["home-abuse-help", "homeAbuseHelpHeld"]];
 /** Both help pages with the corrections held or on. The other held cards go with them, as they will on the day. */
@@ -32,7 +37,7 @@ afterEach(() => {
 describe("corrections to /emergency and /first-hour after Astra's answers of 26 December", () => {
   it("come off hold only once Ben has approved every line", async () => {
     const { helpPageLinesHeld, HELP_PAGE_LINES } = await import("../../lib/safety/help-page-lines");
-    if (helpPageLinesHeld()) return;
+    if (helpPageLinesHeld() || await rebuilt()) return;
     expect(unapproved(HELP_PAGE_LINES)).toEqual([]);
   });
 

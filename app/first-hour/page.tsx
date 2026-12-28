@@ -177,10 +177,10 @@ export default function FirstHourPage() {
             <p className={styles.doFirst}>Reporting helps police link cases, and your bank may ask for the reference.</p>
             <ul>
               <li>
-                <strong>England, Wales and Northern Ireland:</strong> <a href="https://www.reportfraud.police.uk/">Report Fraud</a> online, or call <Tel n="0300 123 2040" />.
+                <strong>England, Wales and Northern Ireland:</strong> <a href="https://www.reportfraud.police.uk/">Report Fraud</a> online, or call <Tel n="0300 123 2040" after="." />
               </li>
               <li>
-                <strong>Scotland:</strong> {fixed ? <Line text={NEW.SCOTLAND} /> : <>call Police Scotland on <Tel n="101" />.</>}
+                <strong>Scotland:</strong> {fixed ? <Line text={NEW.SCOTLAND} /> : <>call Police Scotland on <Tel n="101" after="." /></>}
               </li>
               {fixed && <li><Line text={NEW.NI_POLICE} /> <Line text={NEW.NI_101} /></li>}
               <li><strong>{fixed ? NEW.IMAGE_WARNING : IMAGE_WARNING}</strong> Only forward messages that contain text alone.</li>
@@ -222,7 +222,7 @@ export default function FirstHourPage() {
               <li>Warn family and friends if the scammer used your name, number or accounts.</li>
               <li>When you&apos;re ready, agree a <Link href="/code-word">family code word and callback rule</Link> together, so the next call is easier to check.</li>
               <li>
-                {fixed && <><Line text={NEW.LOW} /> </>}If this has left you very low, talk to someone now: Samaritans, any time, on <Tel n="116 123" />.
+                {fixed && <><Line text={NEW.LOW} /> </>}If this has left you very low, talk to someone now: Samaritans, any time, on <Tel n="116 123" after="." />
               </li>
             </ul>
           </Step>
@@ -251,7 +251,7 @@ export default function FirstHourPage() {
               </p>
               {fixed && <p>{NEW.ORDINARY_IMAGE}</p>}
               <p>
-                {fixed ? <Line text={NEW.ADULT_IMAGE} /> : <>{"If you're 18 or over and everyone in it was 18 or over when it was taken, report it to police on"} <Tel n="101" /> and contact the <a href="https://revengepornhelpline.org.uk/">Revenge Porn Helpline</a> (<Tel n="0345 6000 459" />); if the person pictured already has a copy, they can also use <a href="https://stopncii.org/">StopNCII</a> to help stop it spreading on platforms that take part.</>}
+                {fixed ? <Line text={NEW.ADULT_IMAGE} /> : <>{"If you're 18 or over and everyone in it was 18 or over when it was taken, report it to police on"} <Tel n="101" /> and contact the <a href="https://revengepornhelpline.org.uk/">Revenge Porn Helpline</a> (<Tel n="0345 6000 459" after=");" /> if the person pictured already has a copy, they can also use <a href="https://stopncii.org/">StopNCII</a> to help stop it spreading on platforms that take part.</>}
               </p>
             </div>
           </section>

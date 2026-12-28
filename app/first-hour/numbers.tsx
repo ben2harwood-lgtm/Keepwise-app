@@ -1,9 +1,10 @@
 import React from "react";
+import { Dial, withStops } from "../../components/safety/Dial";
 import styles from "../../components/free-tools/FreeTools.module.css";
 
 /** A phone number that opens the phone's dialler. The visible text is always the number dialled. */
-export function Tel({ n }: { n: string }) {
-  return <a className={`${styles.number} ${styles.tel}`} href={`tel:${n.replace(/ /g, "")}`}>{n}</a>;
+export function Tel({ n, after }: { n: string; after?: string }) {
+  return <Dial n={n} className={`${styles.number} ${styles.tel}`} after={after} />;
 }
 
 /** Services a line names, each linked to its own site. */
@@ -19,8 +20,8 @@ const SITES: Record<string, string> = {
  * In the line that gives another number instead of 101, that 101 is plain text, so nobody taps the one that fails.
  */
 export function Line({ text }: { text: string }) {
-  return text.split(/\b(999|(?<!instead of |, not )101|116 123|0300 123 2040|0300 426 0101|028 9065 0222|0808 2000 247|0808 168 9111|0800 1111|0800 027 1234|0808 80 10 800|0808 802 1414|0345 6000 459|Revenge Porn Helpline|StopNCII)\b/).map((part, i) => {
+  return withStops(text.split(/\b(999|(?<!instead of |, not )101|116 123|0300 123 2040|0300 426 0101|028 9065 0222|0808 2000 247|0808 168 9111|0800 1111|0800 027 1234|0808 80 10 800|0808 802 1414|0345 6000 459|Revenge Porn Helpline|StopNCII)\b/), (part) => !SITES[part]).map(({ part, after }, i) => {
     if (i % 2 === 0) return part;
-    return SITES[part] ? <a key={i} href={SITES[part]}>{part}</a> : <Tel key={i} n={part} />;
+    return SITES[part] ? <a key={i} href={SITES[part]}>{part}</a> : <Tel key={i} n={part} after={after} />;
   });
 }
