@@ -4,6 +4,8 @@
  * start (https://developers.cloudflare.com/workers/platform/limits/). Cloudflare dropped the 3 MB compressed limit on
  * 4 September 2026 (https://developers.cloudflare.com/changelog/post/2026-09-04-increased-worker-size-limit/).
  * It warns from half of each limit, so growth shows long before a deploy is refused.
+ * It measures only. A Worker that crashes while starting still gets a time here, so open a page of the built site as well
+ * (npm run preview:cloudflare).
  *   npm run build:cloudflare && node scripts/cloudflare/worker-limits.mjs
  */
 import { execFileSync } from "node:child_process";

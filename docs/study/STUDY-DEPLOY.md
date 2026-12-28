@@ -7,7 +7,7 @@ touches the `keepwise` or `keepwise-preview` Workers, the production sign-in pro
 
 Everything below that needs code is built: `wrangler.study.jsonc`, `scripts/study/deploy.sh`,
 `scripts/study/supabase-setup.sh`, `scripts/study/check.mjs`, `scripts/study/study.env`. A dry run on 7 Dec 2026
-packaged the Worker at 1.85 MiB gzip (Workers Free limit 3 MiB). What's left needs your sign-ins.
+packaged the Worker at 1.85 MiB gzip (`scripts/cloudflare/worker-limits.mjs` holds the current limits). What's left needs your sign-ins.
 
 Run everything from a clone of `Keepwise-app` on branch `ultimate`, on your Mac.
 
