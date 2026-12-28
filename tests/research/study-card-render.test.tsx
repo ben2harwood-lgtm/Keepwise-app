@@ -8,7 +8,13 @@ const approval = { on: true };
 // Approve this one study there, so the card's layout can be checked. With approval off, the real (pending) register shape is kept.
 const slimMock = async (importOriginal: () => Promise<unknown>) => {
   const real: any = await importOriginal();
-  if (!approval.on) return real;
+  // Off: this study's lines wait for Ben, whatever the register says now.
+  if (!approval.on) {
+    const { sources } = await import("../../content/research/library/wellbeing.json");
+    const headline = (sources as any[]).find((s) => s.id === STUDY).headline;
+    const claims = (real.claims ?? real.default?.claims ?? []).map((c: any) => c.wording === headline ? { ...c, status: "pending-ben" } : c);
+    return { ...real, claims, default: { ...(real.default ?? real), claims } };
+  }
   const { sources } = await import("../../content/research/library/wellbeing.json");
   const approved = (sources as any[])
     .filter((s) => s.id === STUDY)

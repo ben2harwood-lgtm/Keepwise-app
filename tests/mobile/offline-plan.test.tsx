@@ -5,6 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, expect, it, vi } from "vitest";
 import { claims } from "@/content/claims/register.json";
 import { OFFLINE_PLAN_COPY, offlinePlanCopy } from "@/lib/household/offline-copy";
+import { waitingUntouchedOrApproved } from "../helpers/switch-state";
 
 const page = vi.hoisted(() => ({ path: "/library/household", states: [] as unknown[], at: 0, cleanup: [] as (() => void)[], open: true, timers: [] as (() => void)[] }));
 vi.mock("next/navigation", () => ({ usePathname: () => page.path }));
@@ -61,14 +62,17 @@ afterEach(() => {
   vi.resetModules();
 });
 
+const OFFLINE_SIGNED = Object.values(OFFLINE_PLAN_COPY).every(({ id }) => claims.find((c) => c.id === id)?.status === "approved");
 it("registers every line as pending and shows them on the preview only until Ben approves", () => {
   for (const { id, wording } of Object.values(OFFLINE_PLAN_COPY)) {
     const entry = claims.filter(c => c.id === id);
     expect(entry).toHaveLength(1);
-    expect(entry[0]).toMatchObject({ wording, status: "pending-ben", sources: ["lib/household/offline-copy.ts"] });
+    expect(entry[0]).toMatchObject({ wording, status: OFFLINE_SIGNED ? "approved" : "pending-ben", sources: ["lib/household/offline-copy.ts"] });
+    expect(waitingUntouchedOrApproved(entry[0] as never), id).toBe(true);
   }
   vi.stubEnv("KEEPWISE_PREVIEW", "");
-  expect(offlinePlanCopy()).toEqual({});
+  // Waiting: only the preview shows them. Approved, every line by name and date: the live app shows all of them.
+  expect(offlinePlanCopy()).toEqual(OFFLINE_SIGNED ? copy : {});
   vi.stubEnv("KEEPWISE_PREVIEW", "1");
   expect(offlinePlanCopy()).toEqual(copy);
 });

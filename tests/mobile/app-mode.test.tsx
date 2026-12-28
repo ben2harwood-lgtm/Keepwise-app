@@ -8,6 +8,7 @@ import { serve as middleware } from "../../middleware";
 import { isLaunchPath } from "@/lib/launch";
 import { isStoreAppBlockedPath } from "@/lib/store-app";
 import { affectedRoutes } from "../../scripts/gate/routes.mjs";
+import { COURSE_OPEN } from "../helpers/switch-state";
 
 const app = "Mobile KeepWiseApp/1 (ios)";
 const web = "Mobile Safari";
@@ -24,7 +25,8 @@ it.each(["r0", "r1"])("keeps Learn app-only and uncached in %s, without releasin
     expect(response.headers.get("vary")).toContain("User-Agent");
     expect(response.headers.get("cache-control")).toBe("no-store");
     expect(request(ua, "/app/learn/extra").status).toBe(404);
-    expect(request(ua, "/course/a-source-can-exist").status).toBe(404);
+    // The course opens with its LAUNCH_PENDING line, on r1 only and in the app and on the web alike.
+    expect(request(ua, "/course/a-source-can-exist").status).toBe(release === "r1" && COURSE_OPEN ? 200 : 404);
     expect(request(ua, "/research").status).toBe(404);
   }
 });

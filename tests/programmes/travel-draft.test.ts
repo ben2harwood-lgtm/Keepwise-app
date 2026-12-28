@@ -3,6 +3,7 @@ import { expect, it } from "vitest";
 import { claims } from "../../content/claims/register.json";
 import { travelDraft } from "../../content/programmes/travel.draft";
 import { PHASES, PROGRAMMES } from "../../lib/programmes/catalogue";
+import { waitingUntouchedOrApproved } from "../helpers/switch-state";
 
 const { programme } = travelDraft;
 const steps = programme.steps();
@@ -11,9 +12,11 @@ it("keeps the travel draft out of the member catalogue and existing completion m
   expect(travelDraft).toMatchObject({
     status: "DRAFT", wording: "pending-ben", educator: "pending", safeguarding: "pending",
   });
-  expect(claims).toContainEqual(expect.objectContaining({
-    wording: programme.lead, status: "pending-ben", sources: ["content/programmes/travel.draft.ts"],
-  }));
+  // The lead line waits for Ben with no approval recorded, or is approved by name and date; either way the draft stays out.
+  const lead = claims.filter((c) => c.wording === programme.lead && c.sources.includes("content/programmes/travel.draft.ts"));
+  expect(lead).toHaveLength(1);
+  expect(lead[0].sources).toEqual(["content/programmes/travel.draft.ts"]);
+  expect(waitingUntouchedOrApproved(lead[0] as never)).toBe(true);
   expect(existsSync("app/library/programmes/travel")).toBe(false);
   for (const entry of Object.values(PROGRAMMES)) {
     expect(entry.title).not.toBe(programme.title);

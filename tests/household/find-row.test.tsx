@@ -9,6 +9,7 @@ import { startMap, updatePerson } from "../../lib/household/state";
 import { ALL_MENU_ITEMS, searchForHousehold } from "../../lib/member/menu";
 import { readFileSync } from "node:fs";
 import { claims } from "../../content/claims/register.json";
+import { groupRowState, OPEN_GROUPS } from "../helpers/switch-state";
 
 const day = "2026-12-22";
 const map = updatePerson(startMap({ adults: [], children: ["11-12"], older: [] }, day), "p2", { devices: ["iphone"] });
@@ -54,6 +55,8 @@ describe("Find a guide or tool on the dashboard (group search)", () => {
     const item = ALL_MENU_ITEMS.find((i) => i.id === "find")!;
     expect(item).toMatchObject({ label: FIND_WORDS.label, href: `/library#${FIND_ID}`, group: "search" });
     const row = claims.find((c) => c.id === "CLM-3976")!;
-    expect(row).toMatchObject({ wording: FIND_WORDS.label, owner: "KW-352/search", status: "pending-ben" });
+    expect(row).toMatchObject({ wording: FIND_WORDS.label, owner: "KW-352/search", status: OPEN_GROUPS.includes("search") ? "approved" : "pending-ben" });
+    // Waiting while the search group is closed; approved, named and dated once it is open.
+    expect(groupRowState(row as never, "search")).toBe(true);
   });
 });

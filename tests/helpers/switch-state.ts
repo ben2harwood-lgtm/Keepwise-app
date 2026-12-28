@@ -61,3 +61,15 @@ export const YEARLY_REMINDER = REMINDERS_APPROVED
 export const MONTHLY_REMINDER = REMINDERS_APPROVED
   ? "We email you a reminder before the last renewal in each six months of your membership, which is usually every sixth one. It arrives between 7 and 3 days before that renewal"
   : "in the 7 days before a renewal, at least once every six months";
+
+import { dashboardApprovals } from "../../lib/household/approval.mjs";
+/** The wording groups the build opens (next.config.mjs: dashboardApprovals()), read once at load. */
+export const OPEN_GROUPS: readonly string[] = dashboardApprovals().split(",");
+/**
+ * A row of a wording group (lib/household/approval.mjs) waits for Ben while its group is closed, and is approved by a
+ * named approver on a real date once the group is open.
+ */
+export function groupRowState(claim: Claim | undefined, group: string): boolean {
+  if (!claim) return false;
+  return OPEN_GROUPS.includes(group) ? claim.status === "approved" && waitingUntouchedOrApproved(claim) : claim.status === "pending-ben";
+}

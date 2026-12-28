@@ -5,7 +5,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 // Digests render only once Ben approves their register entry (lib/research/briefs.ts). Page tests switch approval on.
-const approval = vi.hoisted(() => ({ all: false }));
+// all: every digest approved (true), every one still waiting (false), or as the real register has them (null).
+const approval = vi.hoisted(() => ({ all: null as boolean | null }));
 // The watcher raises real rechecks in this file. Tests that need one pass their own.
 vi.mock("../../content/watch/rechecks.json", () => ({ default: { rechecks: [] } }));
 vi.mock("../../lib/research/briefs", async (orig) => {
@@ -13,8 +14,8 @@ vi.mock("../../lib/research/briefs", async (orig) => {
   const lib = await import("../../lib/research/library");
   return {
     ...m,
-    isApprovedDigest: (...a: Parameters<typeof m.isApprovedDigest>) => approval.all || m.isApprovedDigest(...a),
-    approvedDigests: () => (approval.all ? lib.getDigests() : m.approvedDigests()),
+    isApprovedDigest: (...a: Parameters<typeof m.isApprovedDigest>) => approval.all ?? m.isApprovedDigest(...a),
+    approvedDigests: () => (approval.all === true ? lib.getDigests() : approval.all === false ? [] : m.approvedDigests()),
   };
 });
 import { FIGURES, NEVER } from "../../scripts/gate/claims-lint.mjs";
@@ -197,6 +198,9 @@ function deadLinks(html: string): string[] {
 }
 
 describe("pages while summaries await Ben's approval", () => {
+  // Every summary still waiting, whatever the register says now (the approved pages are checked below).
+  beforeEach(() => { approval.all = false; });
+  afterEach(() => { approval.all = null; });
   it("lists no digest on the hub home and sends digest pages to their topic page", async () => {
     const html = renderToStaticMarkup(<ResearchLibrary />);
     for (const d of getDigests()) expect(html).not.toContain(d.answers[0].text);
@@ -207,7 +211,7 @@ describe("pages while summaries await Ben's approval", () => {
 
 describe("pages", () => {
   beforeEach(() => { approval.all = true; });
-  afterEach(() => { approval.all = false; });
+  afterEach(() => { approval.all = null; });
 
   it("renders the library home with every digest and the held shelf note", () => {
     const html = renderToStaticMarkup(<ResearchLibrary />);

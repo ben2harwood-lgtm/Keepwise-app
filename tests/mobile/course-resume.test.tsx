@@ -4,9 +4,11 @@ import { runInNewContext } from "node:vm";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { COURSE_PROGRESS_KEY, type CourseProgress } from "@/lib/course/progress";
 import { offlineCoursePaths, resumeSession } from "@/lib/course/resume";
+import { COURSE_OPEN } from "../helpers/switch-state";
 
 // Store app A6: course resume on the app home and the current and next sessions kept for offline reading.
-const page = vi.hoisted(() => ({ path: "/app/learn", served: false }));
+// served: the course pages open (true), closed (false), or as the real launch list has them (null).
+const page = vi.hoisted(() => ({ path: "/app/learn", served: null as boolean | null }));
 vi.mock("next/navigation", () => ({ usePathname: () => page.path }));
 vi.mock("react", async original => ({
   ...await original<typeof import("react")>(),
@@ -14,7 +16,7 @@ vi.mock("react", async original => ({
 }));
 vi.mock("@/lib/release", async original => {
   const real = await original<typeof import("@/lib/release")>();
-  return { ...real, servedPath: (href?: string) => (page.served && href?.startsWith("/course/") ? href : real.servedPath(href)) };
+  return { ...real, servedPath: (href?: string) => (page.served !== null && href?.startsWith("/course/") ? (page.served ? href : undefined) : real.servedPath(href)) };
 });
 
 const done = (...ids: string[]): CourseProgress => ({ version: 1, done: Object.fromEntries(ids.map(id => [id, "2026-12-20"])) });
@@ -29,7 +31,7 @@ beforeEach(() => {
 });
 afterEach(() => {
   page.path = "/app/learn";
-  page.served = false;
+  page.served = null;
   vi.unstubAllGlobals();
   vi.unstubAllEnvs();
 });
@@ -110,9 +112,16 @@ async function worker() {
 }
 
 it("saves published course sessions only, as public copies", async () => {
+  page.served = false;
   const closed = await worker();
   await closed.save("/course/a-source-can-exist");
   expect(closed.network).not.toHaveBeenCalled();
+  // As built: the real launch list saves a session only once /course is open (COURSE_OPEN), as the open case below.
+  page.served = null;
+  const real = await worker();
+  await real.save("/course/a-source-can-exist");
+  expect([...real.store.keys()]).toEqual(COURSE_OPEN ? ["https://family.test/course/a-source-can-exist"] : []);
+  expect(real.network).toHaveBeenCalledTimes(COURSE_OPEN ? 1 : 0);
 
   page.served = true;
   const open = await worker();

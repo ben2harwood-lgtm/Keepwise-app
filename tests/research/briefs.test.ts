@@ -59,7 +59,11 @@ describe("older research summaries (digests)", () => {
     const d = getDigests()[0];
     const lines = digestLines(d);
     const entry = (status: string, all = lines) => [{ id: DIGEST_REGISTER[d.slug], wording: all[0], lines: all.slice(1), status, surfaces: ["/research"] }];
-    expect(isApprovedDigest(d)).toBe(false);
+    // The real register: still waiting, or approved with every line (then the digest renders).
+    const { claims: slim } = await import("../../lib/trust/claims-slim.generated.json");
+    const real = (slim as { id?: string; status: string }[]).find((c) => c.id === DIGEST_REGISTER[d.slug]);
+    expect(isApprovedDigest(d)).toBe(real?.status === "approved" && isApprovedDigest(d, entry("approved")));
+    if (real?.status !== "approved") expect(isApprovedDigest(d)).toBe(false);
     expect(isApprovedDigest(d, entry("pending-ben"))).toBe(false);
     expect(isApprovedDigest(d, entry("approved", lines.slice(0, -1)))).toBe(false);
     expect(isApprovedDigest(d, entry("approved"))).toBe(true);

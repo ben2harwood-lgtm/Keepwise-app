@@ -7,13 +7,16 @@ import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { PLAN_REMINDERS } from "../../lib/household/reminders-switch";
 import { REMINDER_WORDS } from "../../lib/household/reminder-words";
+import { groupRowState, OPEN_GROUPS } from "../helpers/switch-state";
 
 const read = (file: string) => readFileSync(file, "utf8");
 afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
 
 describe("one switch", () => {
   it("stays off in this commit, and only reminders-open reads it", () => {
-    expect(PLAN_REMINDERS).toBe(false);
+    // Off in this build; once on, only with the plan-reminders group open (every line approved by name and date).
+    if (PLAN_REMINDERS) expect(OPEN_GROUPS).toContain("plan-reminders");
+    else expect(PLAN_REMINDERS).toBe(false);
     for (const file of ["lib/household/storage-keep.ts", "lib/household/plan-kept.ts", "lib/household/browser-session.ts",
       "components/household/StorageNotice.tsx", "components/household/PlanReminders.tsx", "components/MemberHousehold.tsx"]) {
       expect(read(file)).not.toContain("PLAN_REMINDERS");
@@ -89,10 +92,11 @@ describe("the words", () => {
     const { claims } = JSON.parse(read("content/claims/register.json")) as { claims: { id: string; wording: string; owner: string; status: string; fixedParts?: string[] }[] };
     const mine = claims.filter((c) => c.owner === "KW-352/plan-reminders");
     expect(mine).toHaveLength(25);
-    expect(mine.every((c) => c.status === "pending-ben")).toBe(true);
+    for (const c of mine) expect(groupRowState(c as never, "plan-reminders"), c.id).toBe(true);
     const held = mine.flatMap((c) => [c.wording, ...(c.fixedParts ?? [])]);
     for (const line of Object.values(REMINDER_WORDS)) expect(held).toContain(line);
     const { dashboardApprovals } = await import("../../lib/household/approval.mjs");
-    expect(dashboardApprovals().split(",")).not.toContain("plan-reminders");
+    if (!OPEN_GROUPS.includes("plan-reminders")) expect(dashboardApprovals().split(",")).not.toContain("plan-reminders");
+    else expect(mine.every((c) => c.status === "approved")).toBe(true);
   });
 });

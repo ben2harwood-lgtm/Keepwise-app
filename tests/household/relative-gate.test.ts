@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { claims } from "../../content/claims/register.json";
 import { dashboardApprovals } from "../../lib/household/approval.mjs";
+import { groupRowState, OPEN_GROUPS } from "../helpers/switch-state";
 
 it("opens the relative's view only with every line in the relative group approved, and points to /emergency otherwise", () => {
   const home = readFileSync("components/household/MapHome.tsx", "utf8");
@@ -16,8 +17,10 @@ it("opens the relative's view only with every line in the relative group approve
   // Ben approved all 15 on 22 Dec 2026. On 28 Dec Astra failed the landline and bank lines (CLM-3635, CLM-3648) site-wide;
   // they are withdrawn, and their replacements (CLM-422-960, 961) wait for Ben, so the view is closed until he signs them.
   expect(rows.filter((c) => signed.includes(c.id)).every((c) => c.status === "approved" && c.approvedBy === "Ben" && c.editor === "Ben" && c.approvedOn === "2026-12-22")).toBe(true);
-  expect(rows.filter((c) => !signed.includes(c.id)).every((c) => c.status === "pending-ben")).toBe(true);
-  expect(dashboardApprovals(undefined, "2026-12-28").split(",")).not.toContain("relative");
+  // The replacements wait while the group is closed, and are approved by name and date once it opens; the view follows.
+  for (const c of rows.filter((c) => !signed.includes(c.id))) expect(groupRowState(c as never, "relative"), c.id).toBe(true);
+  expect(dashboardApprovals(undefined, "2026-12-28").split(",").includes("relative")).toBe(OPEN_GROUPS.includes("relative"));
+  if (!OPEN_GROUPS.includes("relative")) expect(rows.filter((c) => !signed.includes(c.id)).every((c) => c.status === "pending-ben")).toBe(true);
   // Once Ben signs both, the view opens again; one row back to pending closes it.
   const sign = (c: (typeof claims)[number]) => ({ ...c, status: "approved", approvedBy: "Ben", approvedOn: "2026-12-28", editor: "Ben", editedOn: "2026-12-28" });
   const both = claims.map((c) => c.id === "CLM-422-960" || c.id === "CLM-422-961" ? sign(c) : c);

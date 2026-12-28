@@ -12,6 +12,7 @@ import { ViewerProvider } from "../../components/household/viewer";
 import { rememberConcern } from "../../lib/household/today";
 import type { HouseholdMap } from "../../lib/household/state";
 import { DESIGN_CHANGES, type DesignChanges } from "../../lib/household/design-changes";
+import { pendingOpen } from "../helpers/switch-state";
 
 const day = "2026-12-11"; // a Friday
 const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&#x27;|’/g, "'").replace(/\s+/g, " ");
@@ -270,7 +271,15 @@ describe("Today's first step, step links and slots (22 Dec)", () => {
 
   it("shows Something's happened as one line above the picture, never naming the problem, only when its page is open", () => {
     const map = family();
-    expect(text(html(map, { problem: { on: "2026-12-12" } }))).not.toContain("Carry on where you left off");
+    // Closed, nothing; once /library/x/something-happened is on the launch list it shows exactly as below.
+    if (!pendingOpen("/library/x/something-happened")) expect(text(html(map, { problem: { on: "2026-12-12" } }))).not.toContain("Carry on where you left off");
+    else {
+      const open = text(html(map, { problem: { on: "2026-12-12" } }));
+      expect(open.match(/Carry on where you left off/g)).toHaveLength(1);
+      expect(open).toContain("Carry on where you left off · 12 Dec");
+      expect(open.indexOf("Carry on where you left off")).toBeLessThan(open.indexOf("Tonight"));
+      expect(open).not.toMatch(/money|phone stolen|hacked|bullying|picture shared|spending/i);
+    }
     vi.stubEnv("LAUNCH_ALL", "1");
     const page = html(map, { problem: { on: "2026-12-12" }, updates: <p>Family updates line</p> });
     const words = text(page);

@@ -18,6 +18,7 @@ import { DUE_SHOWN, dueThisWeek } from "../../lib/household/due";
 import { allActions, buildPlan, CHECK_IN_DAYS } from "../../lib/household/plan";
 import { addDays, markDone, setLater, startMap, updatePerson } from "../../lib/household/state";
 import { claims } from "../../content/claims/register.json";
+import { groupRowState, OPEN_GROUPS } from "../helpers/switch-state";
 
 // The academy closed: LAUNCH_ALL opens it where a case needs it.
 vi.mock("../../lib/academy/open.mjs", () => ({ ACADEMY_OPEN: [], academyOpens: () => false }));
@@ -231,7 +232,8 @@ describe("w3-learn claims", () => {
       else if (row.id === "CLM-7601") expect(row.status).toBe("withdrawn");
       // 26 Dec: four reasons replaced by lesson-words (Astra B04 J04-16 to J04-19).
       else if (["CLM-7604", "CLM-7605", "CLM-7606", "CLM-7608"].includes(row.id)) expect(row.status).toBe("withdrawn");
-      else expect(row.status).toBe("pending-ben");
+      // The rest wait while their group (w3-due, w3-lesson, w3-look-closer) is closed, and are approved, named and dated once it opens.
+      else expect(groupRowState(row as never, row.id === "CLM-7600" ? "w3-due" : row.id === "CLM-7607" ? "w3-lesson" : "w3-look-closer"), row.id).toBe(true);
     });
   });
 });

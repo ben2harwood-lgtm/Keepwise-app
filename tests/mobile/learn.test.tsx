@@ -7,6 +7,7 @@ import { COURSE_PROGRESS_KEY } from "@/lib/course/progress";
 import { COURSE_SESSIONS } from "@/lib/course/sessions";
 import { isLaunchPath } from "@/lib/launch";
 import { openHome, StoreTabs } from "@/components/StoreTabs";
+import { COURSE_OPEN } from "../helpers/switch-state";
 
 vi.mock("next/navigation", () => ({ usePathname: () => window.location.pathname }));
 // Run the mount effect and render the resulting state on the next pass.
@@ -67,8 +68,17 @@ it("opens the bundled home without passing any URL to native code", async () => 
 
 it.each(["r0", "r1"])("does not surface unpublished sessions or preview wording on %s", release => {
   vi.stubEnv("KEEPWISE_RELEASE", release);
+  // A fresh app with no course progress yet (the course card reads it on mount).
+  vi.stubGlobal("window", { localStorage: { getItem: () => null }, addEventListener: vi.fn(), removeEventListener: vi.fn() });
   const html = renderToStaticMarkup(<LearnPage />);
-  expect(html).not.toContain("/course/");
+  if (release === "r1" && COURSE_OPEN) {
+    // The published course (/course on the launch list): the card that starts at session 1, then each session once, in
+    // order, every one on the launch list.
+    expect(html.match(/href="\/course[^"]*"/g)).toEqual([COURSE_SESSIONS[0], ...COURSE_SESSIONS].map(({ href }) => `href="${href}"`));
+    for (const { href } of COURSE_SESSIONS) expect(isLaunchPath(href!), href).toBe(true);
+    expect(html).toContain(`Start · session 1 of ${COURSE_SESSIONS.length}`);
+    expect(isLaunchPath(COURSE_SESSIONS[0].href!)).toBe(true);
+  } else expect(html).not.toContain("/course/");
   expect(html).not.toContain("Learn together.");
   expect(html.includes("/library/courses")).toBe(release === "r1");
   if (release === "r0") expect(html).toContain("/guides/");

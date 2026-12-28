@@ -11,6 +11,7 @@ import { APPLE_START_PATH, APPLE_SUBSCRIPTIONS_URL } from "@/lib/apple-iap/paths
 import { APPLE_PAYWALL_COPY, APPLE_PAYWALL_GATED_COPY, applePaywallCopy, applePaywallGatedCopy, type ApplePaywallCopy } from "@/lib/apple-iap/copy";
 import { STORE_APP_BLOCKED, isStoreAppBlockedPath } from "@/lib/store-app";
 import { serve as middleware } from "../../middleware";
+import { waitingUntouchedOrApproved } from "../helpers/switch-state";
 
 const page = vi.hoisted(() => ({
   states: [] as unknown[], at: 0, cleanup: [] as (() => void)[], ua: "", session: { status: "absent", user: null } as unknown,
@@ -39,6 +40,9 @@ const ACCOUNT = "0b0c6f3e-6a4b-4c1e-9f7a-2d3e4f5a6b7c";
 const copy = Object.fromEntries(Object.entries(APPLE_PAYWALL_COPY).map(([k, v]) => [k, v.wording])) as ApplePaywallCopy;
 // The gated lines as they are today (pending Ben: shown nowhere), and as they would be once approved.
 const GATED_OFF = Object.fromEntries(Object.keys(APPLE_PAYWALL_GATED_COPY).map(k => [k, null])) as Record<keyof typeof APPLE_PAYWALL_GATED_COPY, string | null>;
+/** Every line approved (by name and date), or still waiting: the two states these tests check. */
+const PAYWALL_SIGNED = Object.values(APPLE_PAYWALL_COPY).every(({ id }) => claims.find((c) => c.id === id)?.status === "approved");
+const GATED_SIGNED = Object.values(APPLE_PAYWALL_GATED_COPY).every(({ id }) => claims.find((c) => c.id === id)?.status === "approved");
 const GATED_ON = Object.fromEntries(Object.entries(APPLE_PAYWALL_GATED_COPY).map(([k, v]) => [k, v.wording])) as Record<keyof typeof APPLE_PAYWALL_GATED_COPY, string>;
 const PRODUCTS = [
   { id: "uk.keepwise.family.yearly", displayName: "Family yearly", displayPrice: "£12.34 test", monthlyPrice: "£1.03 test", periodUnit: "year", periodValue: 1 },
@@ -162,10 +166,13 @@ it("registers every line as pending and shows the screen's wording on the previe
     expect(id).toMatch(/^CLM-393-\d{3}$/);
     const entry = claims.filter(c => c.id === id);
     expect(entry).toHaveLength(1);
-    expect(entry[0]).toMatchObject({ wording, status: "pending-ben", sources: ["lib/apple-iap/copy.ts"] });
+    expect(entry[0]).toMatchObject({ wording, status: PAYWALL_SIGNED ? "approved" : "pending-ben", sources: ["lib/apple-iap/copy.ts"] });
+    expect(waitingUntouchedOrApproved(entry[0] as never), id).toBe(true);
   }
   vi.stubEnv("KEEPWISE_PREVIEW", "");
-  expect(applePaywallCopy()).toBeNull();
+  // Waiting: only the preview shows it. Approved, every line by name and date: the live screen shows all of it.
+  if (!PAYWALL_SIGNED) expect(applePaywallCopy()).toBeNull();
+  else expect(applePaywallCopy()).toEqual(copy);
   vi.stubEnv("KEEPWISE_PREVIEW", "1");
   expect(applePaywallCopy()).toEqual(copy);
 });
@@ -758,7 +765,8 @@ it("J01-1, J01-2, J01-3 and the outcome lines: registered pending Ben, slots mar
   for (const { id, wording } of Object.values(APPLE_PAYWALL_GATED_COPY)) {
     const entry = claims.filter(c => c.id === id);
     expect(entry, id).toHaveLength(1);
-    expect(entry[0]).toMatchObject({ wording, status: "pending-ben", sources: ["lib/apple-iap/copy.ts"] });
+    expect(entry[0]).toMatchObject({ wording, status: GATED_SIGNED ? "approved" : "pending-ben", sources: ["lib/apple-iap/copy.ts"] });
+    expect(waitingUntouchedOrApproved(entry[0] as never), id).toBe(true);
   }
   // Only Family Plus, which isn't on sale, still waits for its words.
   for (const [key, { wording }] of Object.entries(APPLE_PAYWALL_GATED_COPY)) {
@@ -766,7 +774,9 @@ it("J01-1, J01-2, J01-3 and the outcome lines: registered pending Ben, slots mar
   }
   for (const preview of ["", "1"]) {
     vi.stubEnv("KEEPWISE_PREVIEW", preview);
-    expect(applePaywallGatedCopy()).toEqual(GATED_OFF);
+    // Waiting: shown nowhere. Approved: every line, but never a placeholder (Family Plus isn't on sale).
+    if (!GATED_SIGNED) expect(applePaywallGatedCopy()).toEqual(GATED_OFF);
+    else expect(applePaywallGatedCopy()).toEqual({ ...GATED_ON, tierPlus: null });
   }
   // The slots sit on the screen: under each plan, before the plans, and by the buy buttons, once approved.
   const store = plugin();

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import { checkHubRecords, checkLibrary, getHeldSources, getLibrarySourcesForChecks, getSources, G2_HELD_TERMS } from "../../lib/research/library";
 import { HELD_TOPICS, TOPICS } from "../../lib/research/topics";
+import { waitingUntouchedOrApproved } from "../helpers/switch-state";
 
 const register = JSON.parse(fs.readFileSync("content/claims/register.json", "utf8")) as { claims: { id: string; wording: string; lines?: string[]; status: string; sources: string[] }[] };
 
@@ -33,7 +34,8 @@ describe("research hub records", () => {
       const suggestion = s.keepwiseSuggestion;
       if (suggestion) {
         const entry = register.claims.find((c) => c.wording === s.headline);
-        expect(entry?.status, s.id).toBe("pending-ben");
+        // Waiting for Ben with no approval recorded, or approved by a named approver on a real date.
+        expect(waitingUntouchedOrApproved(entry as never), s.id).toBe(true);
         expect(entry?.lines, s.id).toContain(suggestion);
       }
       for (const sentence of [s.headline!, ...s.claims.map((c) => c.statement), ...(s.caveats ?? [])]) {

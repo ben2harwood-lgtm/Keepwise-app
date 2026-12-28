@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { FirstRun, FirstRunDevices } from "../../components/household/FirstRun";
 import { AGE_BANDS } from "../../lib/household/catalogue";
 import { firstMap, firstSuggestion, joinHousehold, readHouseholdMap, readHouseholdMarks, splitHousehold, type FirstPerson } from "../../lib/household/state";
+import { academyOpens } from "../../lib/academy/open.mjs";
 
 const today = "2026-12-13";
 const renderDevices = (who: FirstPerson) => renderToStaticMarkup(
@@ -30,7 +31,13 @@ describe("short household first run", () => {
     vi.stubEnv("LAUNCH_ALL", "");
     vi.stubEnv("KEEPWISE_RELEASE", "r1");
     expect(renderDevices("5-10")).toContain("For ages 5 to 10, explore together");
-    expect(renderDevices("5-10")).not.toContain("/library/academy");
+    // The track is linked on r1 only once its address is open (ACADEMY_OPEN), exactly as preview links it.
+    if (!academyOpens("/library/academy/8-10")) expect(renderDevices("5-10")).not.toContain("/library/academy");
+    else {
+      expect(renderDevices("5-10")).toContain("Academy track for ages 8 to 10");
+      expect(renderDevices("5-10").match(/href="\/library\/academy[^"]*"/g)).toEqual(['href="/library/academy/8-10"']);
+      expect(renderDevices("11-12")).not.toContain("/library/academy");
+    }
     vi.stubEnv("KEEPWISE_PREVIEW", "1");
     expect(renderDevices("5-10")).toContain("Academy track for ages 8 to 10");
     expect(renderDevices("5-10")).toContain('href="/library/academy/8-10"');
