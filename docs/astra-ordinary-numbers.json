@@ -1,0 +1,4 @@
+{
+  "about": "Claims with three digits or more that a named reviewer has read by hand: the number is a price, a finding or a version, never one to ring. Each entry holds the fingerprint of the exact words (scripts/approved-wording.mjs), so changed words need another look.",
+  "claims": {}
+}
