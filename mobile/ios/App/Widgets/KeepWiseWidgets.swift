@@ -47,6 +47,8 @@ struct CheckInProvider: TimelineProvider {
     }
 }
 
+/// Text sizes: a small widget is the same size at every text size, so the icon stops growing at xLarge, titles wrap and
+/// then shrink to fit, and from Accessibility 3 up nothing grows further (larger sizes would cut the words off).
 /// A widget that only names where it goes, with an icon.
 struct LabelView: View {
     let title: String
@@ -55,11 +57,12 @@ struct LabelView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Image(systemName: symbol).font(.title2).accessibilityHidden(true)
+            Image(systemName: symbol).font(.title2).dynamicTypeSize(...DynamicTypeSize.xLarge).accessibilityHidden(true)
             Spacer(minLength: 0)
-            Text(title).font(.headline).minimumScaleFactor(0.7)
+            Text(title).font(.headline).lineLimit(4).minimumScaleFactor(0.4).layoutPriority(1)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility3)
         .accessibilityElement(children: .combine)
         .accessibilityLabel(title)
         .widgetURL(WidgetData.link(widget))
@@ -90,15 +93,20 @@ struct CheckInView: View {
         // The count only on an unlocked Home Screen; otherwise the label alone, as on Android.
         let showCount = entry.days >= 0 && !redaction.contains(.privacy)
         VStack(alignment: .leading, spacing: 4) {
-            Image(systemName: "calendar").font(.title2).accessibilityHidden(true)
+            Image(systemName: "calendar").font(.title2).dynamicTypeSize(...DynamicTypeSize.xLarge).accessibilityHidden(true)
             Spacer(minLength: 0)
             if showCount {
-                Text(String(entry.days)).font(.largeTitle.bold()).privacySensitive()
-                Text(WidgetData.unit(entry.days)).font(.subheadline).privacySensitive()
+                // The count and its unit on one line, so the title keeps its room (LabelView: text sizes).
+                HStack(alignment: .firstTextBaseline, spacing: 4) {
+                    Text(String(entry.days)).font(.largeTitle.bold())
+                    Text(WidgetData.unit(entry.days)).font(.subheadline)
+                }
+                .lineLimit(1).minimumScaleFactor(0.4).privacySensitive()
             }
-            Text(WidgetData.checkInTitle).font(.headline).minimumScaleFactor(0.7)
+            Text(WidgetData.checkInTitle).font(.headline).lineLimit(3).minimumScaleFactor(0.4).layoutPriority(1)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility3)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(showCount ? "\(WidgetData.checkInTitle), \(entry.days) \(WidgetData.unit(entry.days))" : WidgetData.checkInTitle)
         .widgetURL(WidgetData.link(WidgetData.checkIn))
