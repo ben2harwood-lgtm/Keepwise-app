@@ -181,7 +181,10 @@ describe("the answer", () => {
       expect(see(small[1]), words).toContain("Astra didn't pass");
     }
     put("guide.mdx", wording);
-    for (const words of ["So does CLM-12345.", "1230 - 14 days isn't in the source.", "The page gives 14 days, or £1,234.50."]) expect(after(words), words).toBe("");
+    record("one", { claims: [other("Tap Done.", { id: "CLM-123-965" }), claim({ id: "CLM-500" })], said: ["FAILED 1", "PASSED"], findings: "CLM-123-965 - blocker - x" });
+    read(claim({ id: "CLM-500" }));
+    expect(check({ id: "CLM-500" })).toBe("");
+    for (const words of ["So does CLM-12345.",  "1230 - 14 days isn't in the source.", "The page gives 14 days, or £1,234.50."]) expect(after(words), words).toBe("");
   });
 
   it("takes back a pass that the reviewer's doubts name, and needs that list", () => {

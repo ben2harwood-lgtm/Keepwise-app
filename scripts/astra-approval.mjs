@@ -172,7 +172,7 @@ function verdicts(answer, { run, code, items }) {
     const ends = claimNumbers(plain, items);
     const mine = (id) => { const [, group = "", n] = /^CLM-(?:(\d+)-)?(\d+)$/.exec(id); return [group, +n]; };
     const at = items.flatMap(({ id }, i) => { const [group, n] = mine(id); return ends.some((one) => one[0] === group && one[1] === n) ? [i] : []; });
-    const spans = [...plain.matchAll(/(?<!\d)(\d{3,})\s*(?:-|to|through|until)\s*(\d{3,})/gi)].map(([, from, to]) => [+from, +to]);
+    const spans = [...plain.replace(/CLM\W?\d+(?:\W\d+)?/gi, " ").matchAll(/(?<!\d)(\d{3,})\s*(?:-|to|through|until)\s*(\d{3,})/gi)].map(([, from, to]) => [+from, +to]);
     for (const [i, { id }] of items.entries()) {
       const [group, n] = mine(id);
       const near = ends.filter((one) => one[0] === group).map((one) => one[1]);
