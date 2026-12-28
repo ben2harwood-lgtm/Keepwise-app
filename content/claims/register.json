@@ -7147,7 +7147,9 @@
       "evidence": "Website tools inside the app have picture inputs (accept image/png or image/jpeg); iOS offers Take Photo for them and needs this string. The app has no camera code of its own.",
       "scope": "iPhone and iPad app only (system permission prompt). New wording, held for approval before release.",
       "owner": "Team 13 Store apps",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-28",
       "withdrawWhen": "The wording or the corresponding app behaviour changes."
     },
     {
@@ -7163,7 +7165,9 @@
       "evidence": "The iOS web view offers Save to Photos on a long press of a picture; iOS needs this string. The app has no Photos code of its own.",
       "scope": "iPhone and iPad app only (system permission prompt). New wording, held for approval before release.",
       "owner": "Team 13 Store apps",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-28",
       "withdrawWhen": "The wording or the corresponding app behaviour changes."
     },
     {
@@ -58352,7 +58356,9 @@
       "evidence": "iOS NSFaceIDUsageDescription (system Face ID prompt). Face ID unlocks the household plan and the family code word card, and authorises turning the household lock off or on (KeepWiseBridge.swift, HouseholdLock). Wording from the outside review (Apple 5.1.1(ii): purpose strings must be complete). Replaces CLM-8800 in Info.plist.",
       "scope": "iPhone and iPad app only. Info.plist strings cannot be switched off by a flag, so this ships in every iOS build from this change. Held for approval before release.",
       "owner": "Team 13 Store apps",
-      "status": "pending-ben",
+      "status": "approved",
+      "approvedBy": "Ben",
+      "approvedOn": "2026-12-28",
       "withdrawWhen": "The wording or the corresponding app behaviour changes."
     },
     {
