@@ -36,7 +36,9 @@ test("J01-8: a waiting share is held in memory and shown only after Check it; le
   assert.match(ask, /UIAlertAction\(title: ShareConfirm\.notNow, style: \.cancel\) \{ \[weak self\] _ in\s*self\?\.heldShare = nil/);
   assert.match(ask, /UIAlertAction\(title: ShareConfirm\.check, style: \.default\) \{ \[weak self\] _ in\s*self\?\.showHeldShare\(\)/);
   const show = bridge.slice(bridge.indexOf("private func showHeldShare"), bridge.indexOf("private func startExpiry"));
-  assert.match(show, /guard sharesOpen, let newest = ShareRequest\.current\(\), newest\.id == held\.request else \{ return \}/);
+  // Q03 J01-6: words typed on the bundled Home skip the question (confirmed), so they need only the checker live.
+  assert.match(show, /guard confirmed \? checkerLive : sharesOpen, let newest = ShareRequest\.current\(\), newest\.id == held\.request else \{ return \}/);
+  assert.match(bridge, /UIAlertAction\(title: ShareConfirm\.check, style: \.default\) \{ \[weak self\] _ in\s*self\?\.showHeldShare\(\)\s*\}/);
   assert.match(bridge, /private func cancelWaitingHandOver\(_ webView: WKWebView\) \{\s*delivery\.cancel\(\)\s*heldShare = nil\s*shareQuestion\?\.dismiss\(animated: false\)/);
   assert.match(bridge, /if let held = heldShare, newest\?\.id != held\.request \{ cancelWaitingHandOver\(webView\) \}/);
   assert.match(bridge, /func appLeft\(\) \{\s*rules\.leave\(\)[\s\S]{0,120}if heldShare != nil, let webView \{ cancelWaitingHandOver\(webView\) \}/);

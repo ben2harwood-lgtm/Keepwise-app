@@ -150,7 +150,7 @@ public class MainActivity extends BridgeActivity {
                 // site, opened with #share-image, before the picture's deadline, gets it. A redirect, an error, a
                 // different page or a late load drops it.
                 switch (pending.pageFinished(view.getUrl(), getString(R.string.keepwise_site), SystemClock.elapsedRealtime())) {
-                    case DELIVER: view.evaluateJavascript(pending.takeDeliveredScript(), null); break;
+                    case DELIVER: runHandOver(view, pending.takeDeliveredScript()); break;
                     // Too late: say the picture wasn't checked rather than dropping it silently.
                     case FAILED: showHomeNote("share-failed"); break;
                     default: break;
@@ -360,6 +360,24 @@ public class MainActivity extends BridgeActivity {
         question.show();
     }
 
+    /**
+     * Q03 J01-6: words typed into the bundled Home's check box go to the checker the same way as a share: held in
+     * memory and handed over once by share-text-handover.js, never in the address. Anything older still waiting is
+     * replaced. The family typed it themselves, so there is no "Check it" question. False if it can't go.
+     */
+    boolean checkTypedText(String text, boolean cut) {
+        if (bridge == null || isFinishing() || !Boolean.parseBoolean(getString(R.string.keepwise_checker_live))) return false;
+        ShareHold share = ShareHold.typed(text, cut, SystemClock.elapsedRealtime());
+        if (share == null) return false;
+        ReminderTaps.superseded();
+        dropHeldShare();
+        pending.cancel();
+        reads.replace(bridge.getWebView());
+        held = share;
+        showHeldShare();
+        return true;
+    }
+
     /** "Check it": the held share goes to the checker in memory, if it is still in time and the phone is online. */
     private void showHeldShare() {
         ShareHold share = held;
@@ -520,7 +538,7 @@ public class MainActivity extends BridgeActivity {
         WebView webView = bridge.getWebView();
         // Already on the checker: changing only the #fragment wouldn't reload the page, so hand it over directly.
         if (webView.getProgress() == 100 && ShareImage.isCheckerPage(webView.getUrl(), site, false)) {
-            webView.evaluateJavascript(script, null);
+            runHandOver(webView, script);
             return;
         }
         pending.await(script, expires, fragment);
@@ -530,6 +548,25 @@ public class MainActivity extends BridgeActivity {
             rules.siteLoadRequested(checker);
         }
         webView.loadUrl(checker);
+    }
+
+    /**
+     * Q03 J01-7 (second reading): runs a filled-in hand-over script (www/share-handover.js, share-text-handover.js).
+     * The script answers "failed" when the page is not the checker on the app's own site (an unexpected path); the
+     * share was not checked, so the home screen's existing "couldn't check" note shows.
+     */
+    private void runHandOver(WebView view, String script) {
+        int generation = reads.shareGeneration;
+        view.evaluateJavascript(script, value -> {
+            if (ShareImage.handOverFailed(value) && generation == reads.shareGeneration) showHomeNote("share-failed");
+        });
+        // The page can also stop being the checker while the script waits for it: looked at once after its last try.
+        view.postDelayed(() -> {
+            if (generation != reads.shareGeneration || bridge == null || isFinishing()) return;
+            view.evaluateJavascript(ShareImage.LOST_PROBE, value -> {
+                if (ShareImage.handOverFailed(value) && generation == reads.shareGeneration) showHomeNote("share-failed");
+            });
+        }, ShareImage.LOST_CHECK_DELAY_MS);
     }
 
     /** The bundled home screen with one of its notes showing (#offline-share, #share-failed, #checker-soon, and

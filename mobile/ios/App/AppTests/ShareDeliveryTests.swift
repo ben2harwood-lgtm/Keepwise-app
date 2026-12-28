@@ -532,3 +532,16 @@ final class ShareTimersTests: XCTestCase {
         XCTAssertNil(timers.readyPoll)
     }
 }
+
+/// Q03 J01-7 (second reading): only the hand-over scripts' own "failed" answer shows the "couldn't check" note.
+extension ShareDeliveryTests {
+    func testOnlyAFailedAnswerReportsALostHandOver() {
+        XCTAssertTrue(CheckerPage.handOverFailed("failed"))
+        XCTAssertFalse(CheckerPage.handOverFailed("started"))
+        XCTAssertFalse(CheckerPage.handOverFailed(nil))
+        XCTAssertFalse(CheckerPage.handOverFailed(true))
+        XCTAssertFalse(CheckerPage.handOverFailed(NSNull()))
+        XCTAssertTrue(CheckerPage.lostProbe.contains("window.__kwShareLost=false"))
+        XCTAssertGreaterThan(CheckerPage.lostCheckDelay, 0.25 + 0.5)
+    }
+}

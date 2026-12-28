@@ -37,6 +37,17 @@ public class ShareHoldTest {
     }
 
     @Test
+    public void typedTextKeepsTheCutHomeMadeAndIsNeverEmpty() {
+        ShareHold cutAtHome = ShareHold.typed("Pay now", true, 0);
+        assertEquals("Pay now", cutAtHome.content);
+        assertTrue(cutAtHome.cut);
+        assertEquals(ShareHold.Kind.TEXT, cutAtHome.kind);
+        assertFalse(ShareHold.typed("Pay now", false, 0).cut);
+        assertNull(ShareHold.typed("   ", false, 0));
+        assertNull(ShareHold.typed(null, true, 0));
+    }
+
+    @Test
     public void heldOnlyWhileInTimeAndNeverFromTheFuture() {
         ShareHold text = ShareHold.text("Pay now", 1_000);
         assertTrue(text.inTime(1_000 + ShareHold.TEXT_MAX_WAIT_MS));

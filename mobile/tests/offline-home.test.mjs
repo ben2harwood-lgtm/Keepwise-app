@@ -357,3 +357,86 @@ test("PR 418 review: on iPhone, swipe-back is off on the Home opened with the si
   assert.match(swift, /if finished, homeNoteLoading, bundled\(view\.url, "index\.html"\) \{\s*homeNoteLoading = false\s*freshHome = view\.backForwardList\.currentItem\s*\}/);
   assert.match(swift, /view\.allowsBackForwardNavigationGestures = !onFreshHome && (!lastAccountPages\.anyIn\(around\) && )?\(session\.unlocked \|\|/);
 });
+
+// Q03 J01-6: with the checker live, the bundled Home's check box hands the words to the app (the one-use in-memory
+// hand-over, as a share does) and never puts them in the address. The box is cleared once the app has them.
+function liveHome({ onLine = true, checkText } = {}) {
+  const elements = {};
+  let submit;
+  const location = { hash: "", pathname: "/index.html", href: "capacitor://localhost/index.html" };
+  const calls = [];
+  const context = vm.createContext({
+    navigator: { onLine }, location, localStorage: { getItem: () => null }, scrollTo() {}, Promise,
+    history: { replaceState() {} },
+    addEventListener() {},
+    Capacitor: { Plugins: { StoreRules: checkText === undefined ? {} : { checkText: async (args) => { calls.push(args); return checkText(args); } } } },
+    document: {
+      getElementById(id) {
+        if (id === "check-form") return elements[id] ??= { addEventListener(name, fn) { if (name === "submit") submit = fn; } };
+        if (id === "checker-template") return null;
+        return elements[id] ??= { addEventListener() {}, value: "" };
+      },
+      querySelectorAll: () => [],
+    },
+  });
+  context.window = context;
+  vm.runInContext(read("site.js"), context);
+  context.KW_CHECKER_LIVE = true;
+  for (const file of ["logic.js", "app.js"]) vm.runInContext(read(file), context);
+  const box = elements["check-text"];
+  return {
+    box, calls, location,
+    async send(text) { box.value = text; submit({ preventDefault() {} }); for (let i = 0; i < 5; i++) await Promise.resolve(); },
+  };
+}
+
+test("Q03 J01-6: Home hands typed words to the app, never in the address, and clears the box after", async () => {
+  const home = liveHome({ checkText: () => undefined });
+  await home.send("Hi Mum, my phone broke. Text me on 07700 900123");
+  assert.deepEqual(home.calls.map(c => c.text), ["Hi Mum, my phone broke. Text me on 07700 900123"]);
+  assert.equal(home.box.value, "");
+  assert.equal(home.location.href, "capacitor://localhost/index.html");
+  assert.equal(home.location.hash, "");
+  assert.doesNotMatch(read("app.js"), /logic\.checkUrl|#share=/);
+  assert.match(read("index.html"), /<textarea id="check-text" rows="4" autocomplete="off"/);
+  // Q03 J01-9: sent cleaned, cut to the agreed length and marked cut, with lone surrogates as U+FFFD.
+  const long = liveHome({ checkText: () => undefined });
+  await long.send("a\udc00\udc00b" + "x".repeat(5000));
+  assert.equal(long.calls[0].text, "a\ufffd\ufffdb" + "x".repeat(3996));
+  assert.equal(long.calls[0].cut, true);
+  assert.equal(home.calls[0].cut, false);
+});
+
+test("Q03 J01-6: if the app can't take the words, they stay in the box and nothing opens", async () => {
+  const refused = liveHome({ checkText: () => { throw new Error("unavailable"); } });
+  await refused.send("a message");
+  assert.equal(refused.calls.length, 1);
+  assert.equal(refused.box.value, "a message");
+  assert.equal(refused.location.href, "capacitor://localhost/index.html");
+  // No app plugin: nothing is sent anywhere, and the words stay.
+  const none = liveHome();
+  await none.send("a message");
+  assert.equal(none.box.value, "a message");
+  assert.equal(none.location.href, "capacitor://localhost/index.html");
+  // Offline: the app isn't asked; the offline note shows (updateConnection) and the words stay.
+  const offline = liveHome({ onLine: false, checkText: () => undefined });
+  await offline.send("a message");
+  assert.equal(offline.calls.length, 0);
+  assert.equal(offline.box.value, "a message");
+  // An empty box sends nothing.
+  const empty = liveHome({ checkText: () => undefined });
+  await empty.send("   ");
+  assert.equal(empty.calls.length, 0);
+});
+
+test("Q03 J01-6: both apps take Home's words only from the bundled Home and use the share hand-over", () => {
+  const swift = readFileSync(new URL("../ios/App/App/KeepWiseBridge.swift", import.meta.url), "utf8");
+  const java = readFileSync(new URL("../android/app/src/main/java/uk/keepwise/app/StoreRulesPlugin.java", import.meta.url), "utf8");
+  const main = readFileSync(new URL("../android/app/src/main/java/uk/keepwise/app/MainActivity.java", import.meta.url), "utf8");
+  assert.match(swift, /CAPPluginMethod\(name: "checkText", returnType: CAPPluginReturnPromise\)/);
+  assert.match(swift, /@objc func checkText\(_ call: CAPPluginCall\) \{[\s\S]{0,400}page\.scheme == home\.scheme, page\.host == home\.host, page\.port == home\.port,\s*page\.path == "\/" \|\| page\.path == "\/index\.html"/);
+  assert.match(swift, /func checkTypedText\(_ text: String, cut: Bool\) -> Bool \{\s*guard checkerLive, let webView, site != nil, let clean = SharedInbox\.clean\(text\) else \{ return false \}\s*cancelWaitingHandOver\(webView\)\s*let request = ShareRequest\.begin\(\)/);
+  assert.match(swift, /heldShare = \(\.text\(clean, cut: cut \|\| SharedInbox\.isCut\(text\)\), request\)\s*showHeldShare\(confirmed: true\)/);
+  assert.match(java, /public void checkText\(PluginCall call\) \{[\s\S]{0,240}if \(!home\(view\(\)\.getUrl\(\)\)\) \{ call\.reject\("Not available here"\); return; \}/);
+  assert.match(main, /boolean checkTypedText\(String text, boolean cut\) \{[\s\S]{0,200}ShareHold share = ShareHold\.typed\(text, cut, SystemClock\.elapsedRealtime\(\)\);[\s\S]{0,200}reads\.replace\(bridge\.getWebView\(\)\);\s*held = share;\s*showHeldShare\(\);/);
+});

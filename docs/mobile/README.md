@@ -36,7 +36,9 @@ Turning the setting off or back on requires device authentication.
 - With a device credential the plan lock defaults on. Without one the setting is off and the card is
   unavailable. The app stores only the preference in UserDefaults (CA92.1) or private SharedPreferences.
   The OS verifies the user. A session ends on cold start, after five minutes in the background, or after
-  five minutes in front with no touch, key or D-pad press while unlocked (iPhone counts touches only).
+  five minutes in front with no touch, key or D-pad press while unlocked. On iPhone and iPad, touches and typing both
+  count: typing on a hardware keyboard in the page reaches the app through `KeyActivity`, a keydown listener in
+  its own content world that only restarts the idle count, at most once every five seconds.
 - Account change (Astra Q02 J01-1): the app watches the site's sign-in cookies natively (`kw_adult_session`,
   `kw_adult_renew`; HttpOnly, so a page can't fake them), keeping only a SHA-256 of the signed-in account (the
   session token's `sub`) in memory, so the hourly renewal is not a change. A session that expires counts as
