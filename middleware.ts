@@ -14,6 +14,7 @@ import { workerPath } from "./lib/pwa/config";
 import { renamedGuide } from "./lib/guide-renames";
 import { KEPT_COOKIE, keptSignIn, needsRenewal, RENEW_COOKIE, renewCookieValue, renewSession, SESSION_COOKIE, overHere, signInHere, signIns } from "./lib/auth/renewal";
 import { APPLE_PAYWALL_PATH, appleIapEnabled, isAppleAppRequest, isIosStoreApp } from "./lib/apple-iap/config";
+import { isReviewStart, reviewPurchaseOn } from "./lib/apple-iap/review";
 
 /** Switches off every page that is not on the launch list (lib/launch.ts). LAUNCH_ALL=1 turns them all back on.
  * The renewal checkout is served only while MEMBERSHIP_ACCESS_DAYS is set (KW-A8D). */
@@ -57,9 +58,9 @@ export function serve(request: NextRequest) {
     storeApp || signInHere(request.cookies) !== null, request.headers.get("host"));
   let response: NextResponse;
   if (holding === "page") response = holdingPage();
-  else if (holding === "closed" || (storeAppPath && storeApp)) response = notFound();
+  else if ((holding === "closed" && !reviewStart(request)) || (storeAppPath && storeApp)) response = notFound();
   // With it on, the screen still goes through every release gate (R0, the launch list, preview) like any other page.
-  else if (applePaywall) response = appleIapEnabled() && isIosStoreApp(request.headers.get("user-agent")) ? releaseResponse(request) : notFound();
+  else if (applePaywall) response = (appleIapEnabled() || reviewPurchaseOn()) && isIosStoreApp(request.headers.get("user-agent")) ? releaseResponse(request) : notFound();
   else if (learn && !isPreviewSite()) response = storeApp ? NextResponse.next() : notFound();
   else response = releaseResponse(request);
   // Keep both variants of buying routes and all store app refusals out of shared caches.
@@ -137,6 +138,9 @@ function advancedLibraryDark(path: string) {
     !isFreeSiteOnly(env.KEEPWISE_RELEASE) && !isPreviewSite(env.KEEPWISE_PREVIEW));
 }
 
+/** The one exception to closed sales, off unless set. Its route turns away everyone but Apple's reviewer (lib/apple-iap/review.ts). */
+const reviewStart = (request: NextRequest) => isReviewStart(request.nextUrl.pathname, request.method, request.headers.get("user-agent"));
+
 function releaseResponse(request: NextRequest) {
   if (advancedLibraryDark(request.nextUrl.pathname)) return notFound();
   // The streamed /library template turns the page's notFound() into a 200, so answer the dark app cards here too.
@@ -165,7 +169,7 @@ function releaseResponse(request: NextRequest) {
   if (isFreeSiteOnly() && !isFreeSitePath(path) &&
       !(path === "/account/delete" && deletionRollback() && ["GET", "HEAD"].includes(request.method))) return notFound();
   // Members, no checkout (r0m): every route that can start a purchase is closed.
-  if (isMembersNoCheckout() && isSalesPath(path)) return notFound();
+  if (isMembersNoCheckout() && isSalesPath(path) && !reviewStart(request)) return notFound();
   const study = isStudyBuild();
   if (shouldServe(request.nextUrl.pathname, process.env.LAUNCH_ALL, membershipAccessDays() !== null, study)) {
     const response = NextResponse.next();

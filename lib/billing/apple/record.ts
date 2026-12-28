@@ -1,6 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { AccessUser } from "../../access";
-import { isReviewerEmail } from "../../auth/reviewer";
+import { isReviewerEmail, reviewerConfig } from "../../auth/reviewer";
 import { currentSubscription, nameAccount, readNotice, readPayment, type AppleStore, type AppleWorld } from "./store";
 
 /**
@@ -25,14 +25,15 @@ export async function recordSubscription(db: SupabaseClient, store: AppleStore, 
   const { payment } = now;
   // Test purchases cost nothing. On the live site they count for the app reviewer's account and nobody else.
   const test = where === "Sandbox" && store.world === "Production";
-  if (test && !known) {
+  // And while that account exists a real payment never counts for it, so a review can't become a sale.
+  if ((test || (where === "Production" && reviewerConfig())) && !known) {
     let email = claim && (payment.token ?? claim.adult.id) === claim.adult.id ? claim.adult.email : null;
     if (!email && payment.token) {
       const { data, error } = await db.from("users").select("id,email").eq("id", payment.token).maybeSingle();
       if (error) throw fault();
       email = (data?.id === payment.token ? data.email as string | null : null) ?? null;
     }
-    if (!isReviewerEmail(email)) return { outcome: "not_allowed" };
+    if (isReviewerEmail(email) !== test) return { outcome: "not_allowed" };
   }
   const { data, error } = await db.rpc("kwa_apply", { e: { original, environment: where, own_only: test, plan: payment.plan, status: now.status,
     auto_renew: now.auto_renew, grace_until: now.grace_until, signed_at: now.signed_at, token: payment.token, transactions: [payment],

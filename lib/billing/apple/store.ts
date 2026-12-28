@@ -135,3 +135,11 @@ export async function nameAccount(store: AppleStore, original: string, where: Ap
   if (!await ask(store, where, "PUT", `/inApps/v1/transactions/${encodeURIComponent(text(original, NUMBER))}/appAccountToken`, { appAccountToken: text(account, UUID) }, fetcher)) throw new AppleUnavailable(404);
 }
 
+
+/** Whether Apple signed that this copy of the app came from its test shop. Only used to let Apple's reviewer try a purchase. */
+export async function fromTestShop(store: AppleStore, signed: unknown): Promise<boolean> {
+  try {
+    const app = await readSigned(signed, { root: store.root ?? APPLE_ROOT, dated: "receiptCreationDate" });
+    return app.bundleId === APPLE_BUNDLE && app.receiptType === "Sandbox";
+  } catch { return false; }
+}

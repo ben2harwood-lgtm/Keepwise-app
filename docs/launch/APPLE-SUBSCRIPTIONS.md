@@ -73,6 +73,11 @@ number stays, so a later message can't rebuild the record and nobody else can cl
 Buy, renew, change plan both ways, cancel, let it lapse, buy again, refund, a failed payment with and without grace time, Ask to Buy, buying in Settings with
 no app open, Restore on a second phone, two adults buying at the same moment, no connection straight after paying, and deleting the account while subscribed.
 
-## Still open
-- App review happens while the site may still be closed. Starting a purchase is closed with every other sale then, so Apple's reviewer
-  couldn't buy. Decide how before the app is sent in.
+## While Apple reviews the app
+Apple tries a purchase before the app is let into the App Store, when our sales are still closed. `KEEPWISE_REVIEW_PURCHASE=1` lets the
+reviewer's account, and nobody else, start one in Apple's test shop. **Setting it needs Ben's yes.** It needs the reviewer sign-in
+(docs/mobile/SUBMISSION.md, which switches itself off), the Apple keys above and the purchase screen's lines approved.
+- The server decides: the account from its sign-in, and the shop from the app record Apple signs. Everyone else gets the same closed answer as before.
+- The purchase opens the reviewer's own pages and covers nobody else. A real payment never counts for that account.
+- Take the setting off when the review ends. `npm run release:ready` refuses the full launch while it is on. It can only see the settings it is
+  run with, so check the Worker's settings too.

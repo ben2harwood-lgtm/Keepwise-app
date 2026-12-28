@@ -3,7 +3,7 @@ import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { forTheRealSite, launchChecked, settingsCode } from "../scripts/release-ready.mjs";
+import { forTheRealSite, launchChecked, leftOn, settingsCode } from "../scripts/release-ready.mjs";
 
 const saved = (text: string) => { const note = join(mkdtempSync(join(tmpdir(), "kw-ready-")), "note.json"); writeFileSync(note, text); return note; };
 const at = (note: string, commit = "abc", changes = "") => ({ note, commit: () => commit, changes: () => changes, settings: () => "s" });
@@ -40,6 +40,11 @@ describe("a build for keepwise.uk needs every launch check to have passed", () =
       expect(forTheRealSite({ NEXT_PUBLIC_APP_URL: address } as never), address).toBe(true);
     }
     for (const address of ["", undefined, "keepwise", "https://notkeepwise.uk", "https://keepwise.uk.example", "http://localhost:3000"]) expect(forTheRealSite({ APP_URL: address } as never), String(address)).toBe(false);
+  });
+
+  it("refuses the full launch while Apple's review setting is on", () => {
+    expect(leftOn({ KEEPWISE_REVIEW_PURCHASE: "1" } as never)).toEqual(["KEEPWISE_REVIEW_PURCHASE"]);
+    expect([leftOn({} as never), leftOn({ KEEPWISE_REVIEW_PURCHASE: "" } as never)]).toEqual([[], []]);
   });
 
   it("stops a live build that hasn't passed", () => {
