@@ -17,3 +17,4 @@ CLM-1236 NOT CHECKED
 - Write every claim id in full, never a range and never shortened. Don't put another number straight after an id.
 - RECORD has every claim in this job, once, in the order they stand below. FAILED says which of the claim's words are wrong.
 - Every claim that failed needs a finding.
+- A claim that opens a finding, stands after ALSO or is named by its number in a finding loses its pass. Leave out small remarks on claims that pass.
