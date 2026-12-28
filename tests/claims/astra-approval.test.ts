@@ -893,7 +893,9 @@ describe("only plain forms (roll-32 Q01)", () => {
   });
 
   it("finds a failed line in a job outside the layout, however it is numbered", () => {
-    for (const row of ["**[W1.1]** You can cancel at any time.", "[W1.1]: You can cancel at any time.", "W1.1 You can cancel at any time.", "1. [W1.1] You can cancel at any time.", "| W1.1 | You can cancel at any time. |", "- [W1.1] You can cancel at any time."]) {
+    for (const row of ["**[W1.1]** You can cancel at any time.", "[W1.1]: You can cancel at any time.", "W1.1 You can cancel at any time.", "1. [W1.1] You can cancel at any time.", "| W1.1 | You can cancel at any time. |", "- [W1.1] You can cancel at any time.",
+      "[W1.1]\n\nYou can cancel at any time.", "**W1.1**\nYou can cancel at any time.", "| 1 | [W1.1] | You can cancel at any time. |", "Line W1.1: You can cancel at any time.", "(heading) [W1.1] You can cancel at any time.", "a) [W1.1] You can cancel at any time.", "<li>[W1.1] You can cancel at any time.</li>", "w1.1 You can cancel at any time.", "You can cancel at any time. [W1.1]", "(W1.1) You can cancel at any time.",
+      "| Page A | W1.1 | You can cancel at any time. |", "| You can cancel at any time. | W1.1 |", "[W1.1]\n```\nYou can cancel at any time.\n```", "[W1.1]\n---\nYou can cancel at any time.", "[W1.1]\n(CLM-1234. Note.)\nYou can cancel at any time.", "[W1.1] (heading)\nYou can cancel at any time.", "Heading W1.1\nYou can cancel at any time."]) {
       const words = "You can cancel at any time.";
       put("guide.mdx", `${words}\n`);
       record("one", { pages: [["/guides/tablets", words]], parts: { passed: "W1.1" }, ...lines(line(words, "W1.1")) });
@@ -910,7 +912,7 @@ describe("only plain forms (roll-32 Q01)", () => {
   it("reads all of a claim's texts as one, and sends any number of three digits or more to Ben (J01-2)", () => {
     const where = { ...base, scope: "An ordinary line.", surfaces: ["/guides/tablets"] };
     expect(benReads({ ...where, wording: "We keep location", lines: ["history for 30 days."] })).not.toBeNull();
-    for (const text of ["Ring 0345 / 6000 / 459.", "Ring 0345&hyphen;6000.", "Ring 0 3 4 5.", "Ring 03-45.", "Ring (03) 45.", "Ring 2020 2021.", "Ring 0345 … 6000.", "Ring 2026 5.", "Pay £199.", "Call 1955 any day.", "Text HELP to 2020.", "Message us on [WhatsApp](https://wa.me/447700900123)."]) expect(benReads({ ...where, wording: text }), text).not.toBeNull();
+    for (const text of ["Ring 0345 / 6000 / 459.", "Ring 0345&hyphen;6000.", "Ring 0 3 4 5.", "Ring 03-45.", "Ring (03) 45.", "Ring 2020 2021.", "Ring 0345 … 6000.", "Ring 2026 5.", "Pay £199.", "Call 1955 any day.", "Text HELP to 2020.", "Telephone 1955.", "Txt HELP to 2020.", "Reach us on 1955.", "Message us on [WhatsApp](https://wa.me/447700900123)."]) expect(benReads({ ...where, wording: text }), text).not.toBeNull();
     for (const [first, second] of [["We never share your child\u2019s:", "location"], ["Do this if your child stops:", "breathing"], ["We keep location.", "History for 30 days."]]) expect(benReads({ ...where, wording: first, lines: [second] }), second).not.toBeNull();
     expect(benReads({ ...where, wording: "Ring 03", lines: ["45 now."] })).toContain("three digits or more");
     expect(benReads({ ...where, wording: "This changed in May 2026." })).toBeNull();
