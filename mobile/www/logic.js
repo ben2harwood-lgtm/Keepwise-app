@@ -4,7 +4,9 @@
   "use strict";
 
   var MAX_SHARE = 4000;
-  var REMINDER_IDS = { first: 1001, count: 12 };
+  // J01-4: one id per month over three years, so a new date never reuses the id of a reminder still showing (the
+  // plugin dismisses a notification when its id is scheduled again). Quarterly dates span two years.
+  var REMINDER_IDS = { first: 1001, count: 36 };
   var EVERY = { monthly: 1, quarterly: 3 };
 
   /** The scam checker URL for some shared text. The text goes in the fragment, so it never reaches the server. */
@@ -58,13 +60,19 @@
     return { days: day(due) - day(now), interval: day(due) - day(previous) };
   }
 
+  /** The reminder id for a reminder date: fixed by its month, so the same date always has the same id. */
+  function reminderId(date) {
+    var month = date.getFullYear() * 12 + date.getMonth();
+    return REMINDER_IDS.first + (month % REMINDER_IDS.count + REMINDER_IDS.count) % REMINDER_IDS.count;
+  }
+
   function reminderIds() {
     var ids = [];
     for (var i = 0; i < REMINDER_IDS.count; i++) ids.push(REMINDER_IDS.first + i);
     return ids;
   }
 
-  var api = { checkUrl, siteUrl, reminderDates, reminderProgress, reminderIds, MAX_SHARE };
+  var api = { checkUrl, siteUrl, reminderDates, reminderProgress, reminderIds, reminderId, MAX_SHARE };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.KWLogic = api;
 })(this);

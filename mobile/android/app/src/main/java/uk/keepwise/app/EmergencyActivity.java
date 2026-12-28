@@ -11,7 +11,7 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
-import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 import androidx.webkit.WebViewAssetLoader;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
@@ -73,23 +73,33 @@ public class EmergencyActivity extends Activity {
                 return true;
             }
         });
-        FrameLayout root = new FrameLayout(this);
+        // J01-1: the call buttons are native and always on top, so they work whatever the web view does. The page's
+        // top line goes above them; the page itself, for the detail, below.
+        NativeScreen calls = callButtons(readPage(), false);
+        calls.root.setFitsSystemWindows(false);
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
         root.setFitsSystemWindows(true);
-        root.addView(view);
+        root.addView(calls.view(), new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1));
+        root.addView(view, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1));
         setContentView(root);
         view.loadUrl(PAGE);
     }
 
     /** J01-1: no WebView. The bundled page's title, its 999 line and a button for each of its numbers (EmergencyCalls). */
     private void showCalls() {
-        String html = readPage();
-        NativeScreen screen = new NativeScreen(this)
-            .text(EmergencyCalls.title(html), 24)
-            .text(EmergencyCalls.band(html), 18);
+        setContentView(callButtons(readPage(), true).view());
+    }
+
+    /** The page's top line, then a button for each of its numbers, 999 first (EmergencyCalls). Its title if alone. */
+    private NativeScreen callButtons(String html, boolean alone) {
+        NativeScreen screen = new NativeScreen(this);
+        if (alone) screen.text(EmergencyCalls.title(html), 24);
+        screen.text(EmergencyCalls.band(html), 18);
         for (EmergencyCalls.Call call : EmergencyCalls.calls(html)) {
             screen.button(call.label, () -> open(Uri.parse(call.uri)));
         }
-        setContentView(screen.view());
+        return screen;
     }
 
     private String readPage() {

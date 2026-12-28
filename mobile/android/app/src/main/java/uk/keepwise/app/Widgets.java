@@ -2,11 +2,11 @@ package uk.keepwise.app;
 
 import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
-import android.appwidget.AppWidgetProviderInfo;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.view.View;
@@ -146,19 +146,20 @@ final class Widgets {
     }
 
     /**
-     * J01-11: the count shows only where the host says it is a Home Screen. A lock-screen host (keyguard, such as a
-     * tablet's hub before Android 16), or one that doesn't say, gets no count: the reminder timing stays private.
+     * J01-11: the count shows only where the widget is certainly not on a lock screen or hub (WidgetData.countSafe):
+     * the host must say Home Screen, and the device must be one where the widget can't be on a lock screen or hub.
+     * Otherwise, or if the host doesn't say, the label only: the reminder timing stays private.
      */
-    static boolean onHomeScreen(Bundle options) {
+    static boolean onHomeScreen(Context context, Bundle options) {
         int category = options == null ? -1 : options.getInt(AppWidgetManager.OPTION_APPWIDGET_HOST_CATEGORY, -1);
-        return (category & AppWidgetProviderInfo.WIDGET_CATEGORY_KEYGUARD) == 0 &&
-            (category & AppWidgetProviderInfo.WIDGET_CATEGORY_HOME_SCREEN) != 0;
+        int smallest = context.getResources().getConfiguration().smallestScreenWidthDp;
+        return WidgetData.countSafe(Build.VERSION.SDK_INT, smallest, category);
     }
 
     /** Draw these check-in widgets, each with a count only if it is on a Home Screen (J01-11). */
     static void drawCheckIn(Context context, AppWidgetManager manager, int[] ids) {
         if (ids == null) return;
-        for (int id : ids) manager.updateAppWidget(id, checkInViews(context, onHomeScreen(manager.getAppWidgetOptions(id))));
+        for (int id : ids) manager.updateAppWidget(id, checkInViews(context, onHomeScreen(context, manager.getAppWidgetOptions(id))));
     }
 
     /** Redraw the check-in widgets after the app changes the reminder. The other two never change. */

@@ -87,15 +87,34 @@ public class StoreRulesPlugin extends Plugin {
 
     @PluginMethod
     public void openCheckIn(PluginCall call) {
+        String token = call.getString("token");
         getActivity().runOnUiThread(() -> {
+            // Resolved either way, so the page never falls back to opening check-in itself.
             call.resolve();
-            // J01-3: only for the latest reminder tap, once, and never after a newer share, widget tap or emergency
-            // help. Resolved either way, so the page never falls back to opening check-in itself.
-            if (!ReminderTaps.take()) return;
-            // A reminder tap replaces the page: a lock screen still queued for the page being left must not
-            // overwrite check-in, nor leave the view hidden waiting for a lock screen that never comes.
+            // J01-9: only a reminder carrying this install's token, as the latest tap with nothing newer since (J01-3).
+            // The launcher is exported, so an action without the token may be forged: it does nothing at all.
+            if (!ReminderToken.matches(prefs(), token) || !ReminderTaps.take()) return;
+            ((MainActivity) getActivity()).dropWaitingPicture();
+            // A reminder tap replaces the page: a lock screen still queued for the page being left must not overwrite
+            // check-in. J01-2: a locked page still on screen stays covered until check-in itself is drawn.
             supersedeQueuedLock();
+            if (lockedHere()) coverUntilDrawn();
             getBridge().getWebView().loadUrl(getBridge().getLocalUrl() + "/check-in.html");
+        });
+    }
+
+    /** J01-9: this install's reminder token, for the bundled home to put in each reminder. Bundled pages only. */
+    @PluginMethod
+    public void reminderToken(PluginCall call) {
+        getActivity().runOnUiThread(() -> {
+            String page = view().getUrl();
+            if (page == null || !page.startsWith(getBridge().getLocalUrl() + "/")) {
+                call.reject("Not available here");
+                return;
+            }
+            JSObject result = new JSObject();
+            result.put("token", ReminderToken.get(prefs()));
+            call.resolve(result);
         });
     }
 
@@ -104,14 +123,8 @@ public class StoreRulesPlugin extends Plugin {
     public void openEmergency(PluginCall call) {
         getActivity().runOnUiThread(() -> {
             call.resolve();
-            // J01-3: a reminder tap still waiting for a page must not replace emergency help.
-            ReminderTaps.superseded();
-            // Nor may a widget's page still on its way (or its own check) replace it.
-            widgetPage = null;
-            widgetFrom = null;
-            // Help replaces the page: a queued lock screen must not overwrite emergency help or keep it hidden.
-            supersedeQueuedLock();
-            getBridge().getWebView().loadUrl(getBridge().getLocalUrl() + "/emergency.html");
+            // J01-3: its own screen, never the main web view, so nothing queued here can cover or replace it.
+            ((MainActivity) getActivity()).openEmergencyScreen();
         });
     }
 
@@ -149,7 +162,19 @@ public class StoreRulesPlugin extends Plugin {
     @Override public Boolean shouldOverrideLoad(Uri url) {
         String target = url == null ? null : url.toString();
         if (StoreRules.isBlocked(target)) return Boolean.TRUE;
+        // J01-3: any link to the bundled emergency page (Home's included) opens emergency help's own screen.
+        if (HouseholdLock.sameDocument(local("emergency.html"), stripQuery(target))) {
+            ((MainActivity) getActivity()).openEmergencyScreen();
+            return Boolean.TRUE;
+        }
         return intercept(target) ? Boolean.TRUE : null;
+    }
+
+    private static String stripQuery(String url) {
+        if (url == null) return null;
+        int query = url.indexOf('?');
+        int hash = url.indexOf('#');
+        return query < 0 || (hash >= 0 && hash < query) ? url : url.substring(0, query) + (hash < 0 ? "" : url.substring(hash));
     }
 
     private boolean intercept(String target) {
@@ -161,7 +186,8 @@ public class StoreRulesPlugin extends Plugin {
                 !target.startsWith(getContext().getString(R.string.keepwise_site) + "/")) return true;
         pending = target;
         awaitingLockPage = true;
-        view().setVisibility(View.INVISIBLE);
+        // J01-2: covered until the lock screen itself is drawn (pageCommitVisible), never just loaded.
+        coverUntilDrawn();
         int token = ++lockLoad;
         view().post(() -> { if (token == lockLoad && awaitingLockPage) view().loadUrl(local("lock.html")); });
         return true;
@@ -249,6 +275,12 @@ public class StoreRulesPlugin extends Plugin {
 
     /** J09-4: a page has been drawn (onPageCommitVisible). Only now does a page replacing a locked one show. */
     void pageCommitVisible(String url) {
+        // J01-2: the one document known to be drawn. A #fragment-only change counts only from this one.
+        drawnDocument = url;
+        if (awaitingLockPage && local("lock.html").equals(url)) {
+            awaitingLockPage = false;
+            view().clearHistory();
+        }
         if (widgetPageArrived(url)) return;
         if (!coveredUntilDrawn || widgetPage != null) return;
         // The locked page itself redrawing: still covered.
@@ -274,7 +306,11 @@ public class StoreRulesPlugin extends Plugin {
         return HouseholdLock.requiresUnlock(view().getUrl()) && !session.unlocked && enabled();
     }
 
+    // J01-2: the page last drawn (onPageCommitVisible), until another document starts loading.
+    private String drawnDocument;
+
     void pageStarted(String url) {
+        drawnDocument = null;
         if (prompt != null) cancelPrompt();
         if (shareNavigation && !local("lock.html").equals(url)) shareNavigation = false;
         if (awaitingLockPage) return;
@@ -284,7 +320,8 @@ public class StoreRulesPlugin extends Plugin {
 
     void checkHistory(String url) {
         // J09-1: a widget's page that only changed the #fragment fires no page events: it has arrived now.
-        if (widgetPage != null && widgetPage.equals(url) && HouseholdLock.sameDocument(widgetFrom, url)) {
+        if (widgetPage != null && widgetPage.equals(url) && HouseholdLock.sameDocument(widgetFrom, url) &&
+                HouseholdLock.sameDocument(drawnDocument, url)) {
             widgetPageArrived(url);
             return;
         }
@@ -293,7 +330,8 @@ public class StoreRulesPlugin extends Plugin {
         boolean shareArrived = shareNavigation && !local("lock.html").equals(url);
         if (shareArrived) shareNavigation = false;
         if (awaitingLockPage || StoreRules.isBlocked(url)) return;
-        if (!intercept(url) && shareArrived && !away && !coveredUntilDrawn) view().setVisibility(View.VISIBLE);
+        if (!intercept(url) && shareArrived && !away && !coveredUntilDrawn &&
+                HouseholdLock.sameDocument(drawnDocument, url)) view().setVisibility(View.VISIBLE);
     }
 
     void pageLoaded(WebView web) {
@@ -301,14 +339,10 @@ public class StoreRulesPlugin extends Plugin {
             afterUnlock = null;
             web.clearHistory();
         }
-        // J09-4: a widget's page shows once drawn (pageCommitVisible), or after its check (checkWidgetPage).
-        if (widgetPage != null) return;
-        if (awaitingLockPage) {
-            if (!local("lock.html").equals(web.getUrl())) return;
-            awaitingLockPage = false;
-            web.clearHistory();
-        }
-        if (!intercept(web.getUrl()) && !away && !coveredUntilDrawn) web.setVisibility(View.VISIBLE);
+        // J01-2: a loaded page never lifts the cover; only a drawn one does (pageCommitVisible). Here only a page that
+        // turned out to be protected (a redirect, say) gets the lock screen queued.
+        if (widgetPage != null || awaitingLockPage) return;
+        intercept(web.getUrl());
     }
 
     // J09-1: the bundled page a widget tap is opening (none of the three is protected), from the tap until that page
@@ -327,7 +361,11 @@ public class StoreRulesPlugin extends Plugin {
         String target = local(page);
         int tap = ++widgetTap;
         widgetPage = target;
-        widgetFrom = view().getUrl();
+        // J01-2: only a document confirmed drawn counts for a #fragment-only arrival, never the URL on screen.
+        widgetFrom = drawnDocument;
+        // J01-15: the widget's own cover replaces a share's: its timer is retired.
+        coveredUntilDrawn = false;
+        drawWait++;
         shareNavigation = false;
         supersedeQueuedLock();
         view().setVisibility(View.INVISIBLE);
@@ -359,7 +397,8 @@ public class StoreRulesPlugin extends Plugin {
             if (tap != widgetTap || !target.equals(widgetPage)) return;
             // J01-2: only a #fragment change within the page already on screen (lock.html to lock.html#card) counts
             // as arrived without a draw signal. A new document must say it is drawn (pageCommitVisible).
-            boolean arrived = target.equals(view().getUrl()) && HouseholdLock.sameDocument(widgetFrom, target);
+            boolean arrived = target.equals(view().getUrl()) && HouseholdLock.sameDocument(widgetFrom, target) &&
+                HouseholdLock.sameDocument(drawnDocument, target);
             switch (HouseholdLock.widgetWait(arrived, attempt)) {
                 case SHOW:
                     widgetPageArrived(target);

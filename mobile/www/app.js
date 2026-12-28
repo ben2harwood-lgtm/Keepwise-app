@@ -156,16 +156,76 @@
     return;
   }
 
-  // J01-4: only reminders still to come. getPending() can also return reminders that have already fired (Android
-  // keeps their records), which can never be cancelled away; those are left alone in the notification shade.
+  // J01-4: KeepWise reminders still to come, by id, with what each was scheduled with (its extra: date and token).
+  // getPending() can also list reminders that have fired; those are left alone in the notification shade.
   async function scheduled() {
     const { notifications } = await notes.getAll({ state: "SCHEDULED" });
-    return notifications.map(n => Number(n.id)).filter(id => ids.includes(id));
+    const found = new Map();
+    notifications.forEach(n => { if (ids.includes(Number(n.id))) found.set(Number(n.id), n.extra || {}); });
+    return found;
   }
 
-  function matches(value, existing) {
-    const count = window.KWLogic.reminderDates(value, new Date()).length;
-    return count === existing.length && ids.slice(0, count).every(id => existing.includes(id));
+  // Reminders that have fired and may still be showing. The plugin dismisses one if its id is scheduled again.
+  async function delivered() {
+    const { notifications } = await notes.getAll({ state: "TRIGGERED" });
+    return new Set(notifications.map(n => Number(n.id)).filter(id => ids.includes(id)));
+  }
+
+  // J01-9: this install's reminder token (Android), carried by each reminder so a tap on it can be told from a
+  // forged one. None where the app has no such token (iPhone): reminders still go out, without it.
+  let token;
+  async function reminderToken() {
+    if (token) return token;
+    const rules = window.Capacitor?.Plugins?.StoreRules;
+    try {
+      const result = typeof rules?.reminderToken === "function" ? await rules.reminderToken() : null;
+      token = typeof result?.token === "string" && result.token ? result.token : null;
+    } catch {
+      token = null;
+    }
+    return token;
+  }
+
+  // What a choice needs now: each date under its own id (KWLogic.reminderId), never an id still showing.
+  function wanted(value, shown) {
+    return window.KWLogic.reminderDates(value, new Date())
+      .map(at => ({ id: window.KWLogic.reminderId(at), at }))
+      .filter(w => !shown.has(w.id));
+  }
+
+  // This reminder is scheduled as wanted: same date, and the current token where there is one.
+  function current(w, extra, tok) {
+    return extra !== undefined && Number(extra.at) === w.at.getTime() && (!tok || extra.token === tok);
+  }
+
+  // Exactly these reminders, as wanted, and no other KeepWise reminder.
+  function exactly(list, found, tok) {
+    return found.size === list.length && list.every(w => current(w, found.get(w.id), tok));
+  }
+
+  function reminder({ id, at }, tok) {
+    return {
+      id,
+      title: "Family check-in",
+      body: "Ten minutes together: anything new on phones, apps or messages this month?",
+      // J01-7: never ask for exact alarms (the manifest removes that permission); timing can vary.
+      schedule: { at, allowWhileIdle: true },
+      isExactNotification: false,
+      extra: tok ? { at: at.getTime(), token: tok } : { at: at.getTime() },
+    };
+  }
+
+  // J01-8: on Android the reminders' channel can be switched off in the phone's settings while notifications are
+  // still allowed. Unknown counts as off, so reminders are never reported as set when they may not show.
+  async function channelBlocked() {
+    if (window.Capacitor?.getPlatform?.() !== "android") return false;
+    try {
+      const { channels } = await notes.listChannels();
+      const channel = channels.find(c => c.id === "default");
+      return !channel || !(channel.importance > 0);
+    } catch {
+      return true;
+    }
   }
 
   function describe(value) {
@@ -190,29 +250,37 @@
       // J01-4: the family's choice is kept from here on, whatever happens below, so a failed or interrupted change
       // is tried again when the app next opens or comes back.
       localStorage.setItem(key, value);
-      const existing = await scheduled();
-      // Resume can also follow a permission dialog. Leave a complete batch undisturbed.
-      if (resume && value !== "off" && matches(value, existing)) return [value, describe(value), true];
-      const wanted = window.KWLogic.reminderDates(value, new Date()).map((at, i) => ({
-        id: ids[i],
-        title: "Family check-in",
-        body: "Ten minutes together: anything new on phones, apps or messages this month?",
-        // J01-7: never ask for exact alarms (the manifest removes that permission); timing can vary.
-        schedule: { at, allowWhileIdle: true },
-        isExactNotification: false,
-      }));
-      // J01-4: the new dates replace the old ones under the same ids. Only reminders the new choice doesn't use
-      // are cancelled, after the new ones are scheduled, so a failure never leaves the family with none.
-      if (wanted.length) await notes.schedule({ notifications: wanted });
-      const extra = existing.filter(id => !wanted.some(n => n.id === id));
-      if (extra.length) await notes.cancel({ notifications: extra.map(id => ({ id })) });
-      if (!matches(value, await scheduled())) throw new Error("Schedule incomplete");
-      return [value, message || describe(value), value !== "off"];
+      if (value === "off") {
+        // J01-4: every KeepWise reminder id, whatever the plugin lists as scheduled.
+        await notes.cancel({ notifications: ids.map(id => ({ id })) });
+        if ((await scheduled()).size) throw new Error("Cancellation incomplete");
+        return ["off", message || describe("off"), false];
+      }
+      const tok = await reminderToken();
+      const found = await scheduled();
+      const list = wanted(value, await delivered());
+      // Resume can also follow a permission dialog. A complete batch is left undisturbed.
+      if (!(resume && exactly(list, found, tok))) {
+        // J01-4: only ids that are missing or whose date (or token) changed are scheduled. The new schedule is
+        // checked (ids and dates) before any reminder the choice no longer uses is retired.
+        const missing = list.filter(w => !current(w, found.get(w.id), tok));
+        if (missing.length) await notes.schedule({ notifications: missing.map(w => reminder(w, tok)) });
+        const now = await scheduled();
+        if (!list.every(w => current(w, now.get(w.id), tok))) throw new Error("Schedule incomplete");
+        const old = [...now.keys()].filter(id => !list.some(w => w.id === id));
+        if (old.length) await notes.cancel({ notifications: old.map(id => ({ id })) });
+        if (!exactly(list, await scheduled(), tok)) throw new Error("Schedule incomplete");
+      }
+      // J01-8: the channel is switched off: the reminders stay scheduled but aren't reported as set (no count). The
+      // line saying how to turn them back on waits for approved wording; until then the status line is left empty.
+      if (await channelBlocked()) return [value, "", false];
+      return [value, message || describe(value), true];
     } catch {
       // A rejection can happen after a partial native write. Only show a verified state.
       const remaining = await scheduled();
-      if (!remaining.length) return ["off", retry];
-      if (matches(previous, remaining)) return [previous, retry];
+      if (!remaining.size) return ["off", retry];
+      const shown = await delivered().catch(() => new Set());
+      if (previous !== "off" && exactly(wanted(previous, shown), remaining, token)) return [previous, retry];
       return [null, unknown];
     }
   }

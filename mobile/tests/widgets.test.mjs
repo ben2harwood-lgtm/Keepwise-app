@@ -20,7 +20,7 @@ function home(saved, Widgets, extra = {}) {
     requestPermissions: async () => ({ display: "granted" }),
     checkPermissions: async () => ({ display: "granted" }),
     getPending: async () => ({ notifications: [...pending.values()] }),
-    getAll: async () => ({ notifications: [...pending.values()] }),
+    getAll: async ({ state } = {}) => ({ notifications: state === "TRIGGERED" ? [] : [...pending.values()] }),
     async cancel({ notifications }) { notifications.forEach(n => pending.delete(n.id)); },
     async schedule({ notifications }) { notifications.forEach(n => pending.set(n.id, n)); },
   };
@@ -137,8 +137,10 @@ test("taps are explicit, immutable and go to fixed bundled pages", () => {
   assert.match(intercept, /if \(!HouseholdLock\.requiresUnlock\(target\) \|\| session\.unlocked \|\| !enabled\(\)\) return false;\s*(\/\/[^\n]*\n\s*)*if \(widgetPage != null( \|\| coveredUntilDrawn)?\) return true;/);
   // It is shown only once it has arrived, and if it never does, Home opens (never the lock screen).
   // J09-4: shown once drawn (pageCommitVisible) or by its own check, never by the page-loaded path.
-  assert.match(plugin.split("void pageLoaded(WebView web) {")[1], /^[\s\S]*?if \(widgetPage != null\) return;\s*if \(awaitingLockPage\)/);
-  assert.match(plugin.split("void pageCommitVisible(String url) {")[1], /^\s*if \(widgetPageArrived\(url\)\) return;/);
+  assert.match(plugin.split("void pageLoaded(WebView web) {")[1], /^[\s\S]*?if \(widgetPage != null \|\| awaitingLockPage\) return;\s*intercept\(web\.getUrl\(\)\);\s*\}/);
+  // J01-15: a newer widget tap retires a share's cover and its timer, keeping its own.
+  assert.match(open, /widgetFrom = drawnDocument;\s*(\/\/[^\n]*\n\s*)*coveredUntilDrawn = false;\s*drawWait\+\+;/);
+  assert.match(plugin.split("void pageCommitVisible(String url) {")[1], /^\s*(\/\/[^\n]*\n\s*)*drawnDocument = url;[\s\S]*?if \(widgetPageArrived\(url\)\) return;/);
   const wait = plugin.split("private void checkWidgetPage(")[1].split("\n    }")[0];
   // J01-2: if it never arrives, the bundled Home, covered until drawn (openSafeHome). Without a draw signal only a
   // #fragment change within the page already on screen counts as arrived.
@@ -259,36 +261,67 @@ test("J01-1: Who to contact opens the bundled offline help page in its own scree
   assert.match(manifest, /<activity\s+android:name="\.EmergencyActivity"[^>]*android:exported="false" \/>/);
 });
 
-test("J01-3: a reminder tap opens check-in only if nothing newer has happened, like a shared picture", () => {
+test("J01-3: any link to the bundled emergency page opens its own screen and drops a waiting picture", () => {
   const main = java("MainActivity");
   const plugin = java("StoreRulesPlugin");
-  // The tap gets its turn before Capacitor passes it to the notification plugin, and drops a waiting picture.
-  assert.match(main, /protected void onNewIntent\(Intent intent\) \{\s*(\/\/[^\n]*\n\s*)*openReminder\(intent\);\s*super\.onNewIntent\(intent\);/);
-  const reminder = main.split("private void openReminder(Intent intent) {")[1].split("\n    }")[0];
-  assert.match(reminder, /Intent\.ACTION_MAIN\.equals\(intent\.getAction\(\)\) &&\s*intent\.hasExtra\("LocalNotificationId"\)/);
-  assert.match(reminder, /pending\.cancel\(\);\s*reads\.replace\([^;]*\);\s*ReminderTaps\.tapped\(\);/);
-  // A share, a widget tap or emergency help (from the site or the widget) drops a reminder tap still waiting.
-  assert.match(main.split("private void openShared(Intent intent) {")[1].split("\n    }")[0], /ReminderTaps\.superseded\(\);/);
-  assert.match(main.split("private void openWidget(Intent intent) {")[1].split("\n    }")[0], /ReminderTaps\.superseded\(\);/);
-  assert.match(plugin.split("public void openEmergency(PluginCall call) {")[1].split("\n    }")[0], /ReminderTaps\.superseded\(\);/);
-  assert.match(java("EmergencyActivity"), /super\.onCreate\(savedInstanceState\);\s*(\/\/[^\n]*\n\s*)*ReminderTaps\.superseded\(\);/);
-  // check-in opens only for the latest tap, once; the call still resolves, so the page never opens it itself.
-  assert.match(plugin.split("public void openCheckIn(PluginCall call) {")[1].split("\n    }")[0],
-    /call\.resolve\(\);\s*(\/\/[^\n]*\n\s*)*if \(!ReminderTaps\.take\(\)\) return;\s*(\/\/[^\n]*\n\s*)*supersedeQueuedLock\(\);/);
-  const taps = java("ReminderTaps");
-  assert.match(taps, /static synchronized void tapped\(\) \{ ticket = \+\+turn; \}/);
-  assert.match(taps, /static synchronized void superseded\(\) \{ turn\+\+; \}/);
-  assert.match(taps, /boolean current = ticket != 0 && ticket == turn;\s*ticket = 0;\s*return current;/);
+  const screen = main.split("void openEmergencyScreen() {")[1].split("\n    }")[0];
+  assert.match(screen, /pending\.cancel\(\);\s*reads\.replace\([^;]*\);\s*startActivity\(new Intent\(this, EmergencyActivity\.class\)\);/);
+  const override = plugin.split("public Boolean shouldOverrideLoad(Uri url) {")[1].split("\n    }")[0];
+  assert.match(override, /if \(HouseholdLock\.sameDocument\(local\("emergency\.html"\), stripQuery\(target\)\)\) \{\s*\(\(MainActivity\) getActivity\(\)\)\.openEmergencyScreen\(\);\s*return Boolean\.TRUE;/);
+  // Home's own Who to contact button is such a link.
+  assert.match(read("www/index.html"), /href="emergency\.html"/);
 });
 
-test("J01-11: the check-in count shows only on a Home Screen host, never on a lock screen or an unknown one", () => {
+test("J01-9: a reminder action opens check-in only with this install's token; a forged launcher intent does nothing", async () => {
+  const main = java("MainActivity");
+  const plugin = java("StoreRulesPlugin");
+  // MainActivity cancels nothing for an intent that only claims to be a notification action: it just takes a turn.
+  const reminder = main.split("private static void openReminder(Intent intent) {")[1].split("\n    }")[0];
+  assert.match(reminder, /if \(reminder\) ReminderTaps\.tapped\(\);/);
+  assert.doesNotMatch(reminder, /cancel|replace|loadUrl/);
+  // Only after the token is verified is a waiting picture dropped and check-in opened.
+  const open = plugin.split("public void openCheckIn(PluginCall call) {")[1].split("\n    }")[0];
+  assert.match(open, /call\.resolve\(\);[\s\S]*if \(!ReminderToken\.matches\(prefs\(\), token\) \|\| !ReminderTaps\.take\(\)\) return;\s*\(\(MainActivity\) getActivity\(\)\)\.dropWaitingPicture\(\);/);
+  const token = java("ReminderToken");
+  assert.match(token, /new SecureRandom\(\)\.nextBytes\(bytes\)/);
+  assert.match(token, /MessageDigest\.isEqual/);
+  assert.match(plugin.split("public void reminderToken(PluginCall call) {")[1].split("\n    }")[0],
+    /if \(page == null \|\| !page\.startsWith\(getBridge\(\)\.getLocalUrl\(\) \+ "\/"\)\) \{\s*call\.reject/);
+  // The page hands on only the token from the reminder's own extra. A forged launcher intent (another app's notification
+  // data, no token) sends none, and an id outside KeepWise's reminders sends nothing at all.
+  const sent = [];
+  let tap;
+  const context = vm.createContext({
+    location: { hostname: "localhost" },
+    Capacitor: { Plugins: {
+      LocalNotifications: { addListener(name, fn) { tap = fn; } },
+      StoreRules: { async openCheckIn(args) { sent.push(args.token); } },
+    } },
+  });
+  context.window = context;
+  vm.runInContext(read("www/reminder-tap.js"), context);
+  await settle();
+  tap({ notification: { id: 1001, extra: { token: "b".repeat(32), at: 1 } } });
+  tap({ notification: { id: 1001, extra: { path: "/library/household" } } });
+  tap({ notification: { id: 1005 } });
+  tap({ notification: { id: 4242, extra: { token: "b".repeat(32) } } });
+  await settle();
+  assert.deepEqual(sent, ["b".repeat(32), "", ""]);
+});
+
+test("J01-11: the check-in count shows only where the widget certainly isn't on a lock screen or hub", () => {
+  const data = java("WidgetData");
+  const safe = data.split("static boolean countSafe(int sdk, int smallestWidthDp, int hostCategory) {")[1].split("\n    }")[0];
+  assert.match(safe, /boolean home = hostCategory >= 0 && \(hostCategory & HOME_SCREEN\) != 0 && \(hostCategory & KEYGUARD\) == 0;\s*if \(!home\) return false;/);
+  assert.match(safe, /if \(sdk >= 36\) return true;\s*if \(sdk >= 34\) return smallestWidthDp > 0 && smallestWidthDp < 600;/);
+  // The JVM constants are Android's own values.
+  assert.match(data, /static final int HOME_SCREEN = 1;\s*static final int KEYGUARD = 2;/);
+  // Android 16 and later: not_keyguard in the v36 info.
+  assert.match(res("xml-v36/widget_check_in.xml"), /android:widgetCategory="home_screen\|not_keyguard"/);
   const widgets = java("Widgets");
-  assert.match(widgets, /OPTION_APPWIDGET_HOST_CATEGORY, -1\);\s*return \(category & AppWidgetProviderInfo\.WIDGET_CATEGORY_KEYGUARD\) == 0 &&\s*\(category & AppWidgetProviderInfo\.WIDGET_CATEGORY_HOME_SCREEN\) != 0;/);
+  assert.match(widgets, /WidgetData\.countSafe\(Build\.VERSION\.SDK_INT, smallest, category\)/);
   assert.match(widgets, /int days = showCount \? WidgetData\.daysUntil\([^;]*\) : -1;/);
-  assert.match(widgets, /checkInViews\(context, onHomeScreen\(manager\.getAppWidgetOptions\(id\)\)\)/);
-  const provider = java("CheckInWidget");
-  assert.match(provider, /Widgets\.drawCheckIn\(context, manager, ids\);/);
-  assert.match(provider, /onAppWidgetOptionsChanged[\s\S]*Widgets\.checkInViews\(context, Widgets\.onHomeScreen\(options\)\)/);
+  assert.match(java("CheckInWidget"), /onAppWidgetOptionsChanged[\s\S]*Widgets\.onHomeScreen\(context, options\)/);
 });
 
 test("J01-1: if the emergency page's renderer dies, the view goes and the call buttons show", () => {
@@ -315,4 +348,14 @@ test("J01-1: with no working WebView, Who to contact shows the bundled page's ow
   assert.equal(labels.size, 10);
   assert.ok(labels.has("999 emergency services") && labels.has("116 123 Samaritans"));
   assert.match(read("android/app/src/main/AndroidManifest.xml"), /android:name="\.EmergencyActivity"[^>]*android:launchMode="singleTop"/);
+});
+
+test("J01-1: the emergency screen always has the page's 999 line and native call buttons on top, the page below", () => {
+  const screen = java("EmergencyActivity");
+  const create = screen.split("protected void onCreate(Bundle savedInstanceState) {")[1].split("\n    }\n")[0];
+  assert.match(create, /NativeScreen calls = callButtons\(readPage\(\), false\);/);
+  assert.match(create, /root\.addView\(calls\.view\(\)[^;]*\);\s*root\.addView\(view,/);
+  const buttons = screen.split("private NativeScreen callButtons(String html, boolean alone) {")[1].split("\n    }")[0];
+  assert.match(buttons, /if \(alone\) screen\.text\(EmergencyCalls\.title\(html\), 24\);\s*screen\.text\(EmergencyCalls\.band\(html\), 18\);\s*for \(EmergencyCalls\.Call call : EmergencyCalls\.calls\(html\)\)/);
+  assert.doesNotMatch(buttons, /\.text\("|\.button\("/);
 });

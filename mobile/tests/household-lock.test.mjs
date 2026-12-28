@@ -176,14 +176,22 @@ test("Android: a share that only changes the #fragment never leaves the web view
   assert.doesNotMatch(resume, /postDelayed/);
   assert.match(plugin, /private boolean lockedHere\(\) \{\s*return HouseholdLock\.requiresUnlock\(view\(\)\.getUrl\(\)\) && !session\.unlocked && enabled\(\);/);
   const history = body(plugin, "void checkHistory(");
-  assert.match(history, /if \(!intercept\(url\) && shareArrived && !away && !coveredUntilDrawn\) view\(\)\.setVisibility\(View\.VISIBLE\);/);
+  // J01-2: a #fragment-only arrival shows only on a document already confirmed drawn.
+  assert.match(history, /if \(!intercept\(url\) && shareArrived && !away && !coveredUntilDrawn &&\s*HouseholdLock\.sameDocument\(drawnDocument, url\)\) view\(\)\.setVisibility\(View\.VISIBLE\);/);
 });
 
 test("Android (J09-4): a page replacing a locked one shows only once drawn, never at start or commit", () => {
   assert.match(body(plugin, "void openingShare()"), /supersedeQueuedLock\(\);\s*if \(lockedHere\(\)\) coverUntilDrawn\(\);/);
   // While it is covered: no other path shows the view, and no lock screen is queued over the page that is coming.
   assert.match(body(plugin, "private boolean intercept("), /if \(widgetPage != null \|\| coveredUntilDrawn\) return true;/);
-  assert.match(body(plugin, "void pageLoaded("), /!away && !coveredUntilDrawn\) web\.setVisibility\(View\.VISIBLE\);/);
+  // J01-2: a loaded page never lifts the cover; only a drawn one does.
+  assert.doesNotMatch(body(plugin, "void pageLoaded("), /setVisibility/);
+  // The queued lock screen is itself covered until drawn, and shown from its own visual commit.
+  assert.match(body(plugin, "private boolean intercept("), /awaitingLockPage = true;\s*(\/\/[^\n]*\n\s*)*coverUntilDrawn\(\);/);
+  assert.doesNotMatch(body(plugin, "private boolean intercept("), /View\.VISIBLE/);
+  // Only a drawn document counts for #fragment-only shortcuts; a new document forgets it as it starts.
+  assert.match(body(plugin, "void pageStarted("), /drawnDocument = null;/);
+  assert.match(plugin, /void pageCommitVisible\(String url\) \{\s*(\/\/[^\n]*\n\s*)*drawnDocument = url;\s*if \(awaitingLockPage && local\("lock\.html"\)\.equals\(url\)\) \{\s*awaitingLockPage = false;/);
   assert.match(body(plugin, "private void showUnlessLocked()"), /!coveredUntilDrawn && widgetPage == null/);
   // Shown from onPageCommitVisible, unless it is the locked page itself; a page that never draws falls back in time.
   const drawn = body(plugin, "void pageCommitVisible(");
@@ -213,13 +221,15 @@ test("Android (J09-4): a page replacing a locked one shows only once drawn, neve
   assert.match(cover, /safeHomeWait\+\+;/);
   // A widget's page that has arrived ends any cover, and emergency help drops a widget's page still on its way.
   assert.match(body(plugin, "private boolean widgetPageArrived("), /widgetFrom = null;\s*(\/\/[^\n]*\n\s*)*coveredUntilDrawn = false;/);
-  assert.match(body(plugin, "public void openEmergency("), /widgetPage = null;\s*widgetFrom = null;[\s\S]*loadUrl\(getBridge\(\)\.getLocalUrl\(\) \+ "\/emergency\.html"\)/);
+  // Emergency help no longer loads in the main web view (J01-3), so it has no widget page to drop.
   assert.match(source("android/app/src/main/java/uk/keepwise/app/MainActivity.java"),
     /public void onPageCommitVisible\(WebView view, String url\) \{\s*super\.onPageCommitVisible\(view, url\);\s*rules\.pageCommitVisible\(url\);/);
 });
 
 test("a reminder tap or Home note supersedes a queued lock screen on both platforms", () => {
-  assert.match(body(plugin, "public void openCheckIn("), /supersedeQueuedLock\(\);\s*getBridge\(\)\.getWebView\(\)\.loadUrl/);
+  // J01-2: a verified reminder tap drops a queued lock, and a locked page still on screen stays covered until check-in
+  // itself is drawn.
+  assert.match(body(plugin, "public void openCheckIn("), /supersedeQueuedLock\(\);\s*if \(lockedHere\(\)\) coverUntilDrawn\(\);\s*getBridge\(\)\.getWebView\(\)\.loadUrl/);
   assert.match(body(plugin, "void openingShare()"), /supersedeQueuedLock\(\);/);
   assert.match(body(plugin, "private void supersedeQueuedLock()"), /lockLoad\+\+;[\s\S]*awaitingLockPage = false;[\s\S]*pending = null;/);
   assert.match(body(bridge, "@objc func openCheckIn("), /self\.supersedeQueuedLock\(\)\s*webView\.load/);
@@ -229,8 +239,9 @@ test("a reminder tap or Home note supersedes a queued lock screen on both platfo
 });
 test("Help (openEmergency) supersedes a queued lock screen on both platforms, as a reminder tap does", () => {
   // Help pressed while a lock screen is queued: the queued lock.html must not replace emergency help or keep it hidden.
-  assert.match(body(plugin, "public void openEmergency("),
-    /supersedeQueuedLock\(\);\s*getBridge\(\)\.getWebView\(\)\.loadUrl\(getBridge\(\)\.getLocalUrl\(\) \+ "\/emergency\.html"\)/);
+  // J01-3: on Android, Help opens its own screen, so nothing queued in the main web view can touch it.
+  assert.match(body(plugin, "public void openEmergency("), /\(\(MainActivity\) getActivity\(\)\)\.openEmergencyScreen\(\);/);
+  assert.doesNotMatch(body(plugin, "public void openEmergency("), /loadUrl/);
   assert.match(body(bridge, "@objc func openEmergency("),
     /self\.supersedeQueuedLock\(\)\s*webView\.load\(URLRequest\(url: bridge\.config\.appStartServerURL\.appendingPathComponent\("emergency\.html"\)\)\)/);
   // The lock itself stays: superseding only drops the queued load, never unlocks the session.

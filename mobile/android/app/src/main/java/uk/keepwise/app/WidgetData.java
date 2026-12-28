@@ -83,6 +83,26 @@ final class WidgetData {
         return due;
     }
 
+    /**
+     * J01-11: whether the check-in count may show. Only on a host that says Home Screen and not lock screen, and only
+     * where the widget certainly can't be on a lock screen or hub:
+     * - Android 16 and later (API 36): the widget's res/xml-v36 info says not_keyguard.
+     * - Android 14 and 15 (API 34, 35): tablets can have the hub (Pixel Tablet and the like), so no tablet
+     *   (smallest width 600dp or more, or unknown) gets the count. Phones have no lock-screen widgets there.
+     * - Before Android 14: no lock-screen widgets (keyguard widgets went in Android 5).
+     */
+    static boolean countSafe(int sdk, int smallestWidthDp, int hostCategory) {
+        boolean home = hostCategory >= 0 && (hostCategory & HOME_SCREEN) != 0 && (hostCategory & KEYGUARD) == 0;
+        if (!home) return false;
+        if (sdk >= 36) return true;
+        if (sdk >= 34) return smallestWidthDp > 0 && smallestWidthDp < 600;
+        return true;
+    }
+
+    // AppWidgetProviderInfo.WIDGET_CATEGORY_HOME_SCREEN and WIDGET_CATEGORY_KEYGUARD, here so this tests on the JVM.
+    static final int HOME_SCREEN = 1;
+    static final int KEYGUARD = 2;
+
     /** J09-5: how long WidgetTapActivity's in-process hand-off stays good for MainActivity to pick up. */
     static final long HAND_OFF_MS = 10_000;
 

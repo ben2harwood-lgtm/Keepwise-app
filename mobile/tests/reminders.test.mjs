@@ -15,18 +15,26 @@ function home(saved = "off", overrides = {}, App) {
   }));
   const pending = new Map([[22, { id: 22 }]]);
   // Like the Android plugin: a reminder that has fired keeps its record, so getPending() still lists it and
-  // cancel() can't remove it. getAll({ state: "SCHEDULED" }) lists only the ones still to come.
+  // cancel() can't remove it. getAll({ state: "SCHEDULED" }) lists only the ones still to come, "TRIGGERED" the
+  // fired ones. Scheduling an id that is still showing dismisses it (recorded in dismissed).
   const delivered = new Map();
+  const dismissed = [];
   const plugin = {
     addListener: listen,
     requestPermissions: async () => ({ display: "granted" }),
     checkPermissions: async () => ({ display: "granted" }),
     getPending: async () => ({ notifications: [...pending.values(), ...delivered.values()] }),
     getAll: async ({ state } = {}) => ({
-      notifications: state === "SCHEDULED" ? [...pending.values()] : [...pending.values(), ...delivered.values()],
+      notifications: state === "SCHEDULED" ? [...pending.values()] : state === "TRIGGERED" ? [...delivered.values()]
+        : [...pending.values(), ...delivered.values()],
     }),
     async cancel({ notifications }) { notifications.forEach(n => pending.delete(n.id)); },
-    async schedule({ notifications }) { notifications.forEach(n => pending.set(n.id, n)); },
+    async schedule({ notifications }) {
+      notifications.forEach(n => {
+        if (delivered.delete(n.id)) dismissed.push(n.id);
+        pending.set(n.id, n);
+      });
+    },
     ...overrides,
   };
   const context = vm.createContext({
@@ -45,7 +53,9 @@ function home(saved = "off", overrides = {}, App) {
     vm.runInContext(read("www/" + file), context);
   }
   return {
-    context, plugin, pending, delivered, events, elements,
+    context, plugin, pending, delivered, dismissed, events, elements,
+    // Our reminders still to come, soonest first.
+    ours: () => [...pending.values()].filter(n => n.id !== 22).sort((a, b) => a.schedule.at - b.schedule.at),
     saved: () => saved,
     status: () => elements["remind-status"].textContent,
     choose(value) {
@@ -125,8 +135,11 @@ test("failed reschedule keeps the old batch and the family's choice, and a retry
   };
   app.choose("quarterly");
   await settle();
-  // J01-4: nothing was cancelled before the new batch was in place, and the choice is still saved for a retry.
-  assert.equal(app.pending.size - 1, 12);
+  // J01-4: nothing was cancelled before the new batch was in place (the 12 monthly ones are all still there), and
+  // the choice is still saved for a retry.
+  const logic = app.context.KWLogic;
+  const monthly = logic.reminderDates("monthly", new Date()).map(logic.reminderId);
+  assert.ok(monthly.every(id => app.pending.has(id)));
   assert.equal(app.saved(), "quarterly");
   assert.match(app.status(), /try again/i);
   app.plugin.schedule = schedule;
@@ -154,7 +167,7 @@ test("on status describes a finite batch with variable delivery time", async () 
     assert.match(app.status(), new RegExp(String(count)));
     assert.match(app.status(), /timing can vary/i);
     assert.doesNotMatch(app.status(), /6pm/);
-    assert.doesNotMatch(JSON.stringify(app.pending.get(1001)), /library/);
+    assert.doesNotMatch(JSON.stringify(app.ours()), /library/);
   }
 });
 
@@ -179,7 +192,9 @@ test("the same tap handler runs when browsing away from home", () => {
   const ios = read("ios/App/App/KeepWiseBridge.swift");
   assert.match(android, /public\/reminder-tap\.js/);
   assert.match(android, /onPageLoaded[\s\S]*evaluateJavascript\(reminderTap/);
-  assert.match(read("android/app/src/main/java/uk/keepwise/app/StoreRulesPlugin.java"), /openCheckIn[\s\S]*getLocalUrl\(\).*check-in\.html/);
+  // J01-9: on Android, check-in opens only for a reminder carrying this install's token.
+  const openCheckIn = read("android/app/src/main/java/uk/keepwise/app/StoreRulesPlugin.java").split("public void openCheckIn(")[1].split("\n    }")[0];
+  assert.match(openCheckIn, /if \(!ReminderToken\.matches\(prefs\(\), token\) \|\| !ReminderTaps\.take\(\)\) return;[\s\S]*getLocalUrl\(\) \+ "\/check-in\.html"/);
   assert.match(ios, /"reminder-tap"[\s\S]*\.atDocumentEnd/);
   assert.match(ios, /func openCheckIn[\s\S]*appStartServerURL[\s\S]*"check-in\.html"/);
 });
@@ -250,11 +265,11 @@ test("failed inspection does not claim success and a retry reconciles", async ()
 test("resuming with a full batch and unchanged permissions leaves the dates alone", async () => {
   const app = home("monthly");
   await settle();
-  const first = app.pending.get(1001);
+  const first = app.ours()[0];
   app.events.visibilitychange();
   await settle();
   app.check("monthly", 12);
-  assert.equal(app.pending.get(1001), first);
+  assert.equal(app.pending.get(first.id), first);
 });
 
 test("a retained tap and subsequent taps work in a non-home document with no home state", async () => {
@@ -288,7 +303,7 @@ test("the ring counts calendar days to the first verified reminder and clears on
   for (const choice of ["monthly", "quarterly"]) {
     const app = home(choice);
     await settle();
-    const date = app.pending.get(1001).schedule.at;
+    const date = app.ours()[0].schedule.at;
     const day = d => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
     const days = (day(date) - day(new Date())) / 86400000;
     assert.equal(app.elements["ring-count"].textContent, String(days));
@@ -301,27 +316,42 @@ test("the ring counts calendar days to the first verified reminder and clears on
   }
 });
 
-test("J01-4: a reminder that has fired and is still in the shade doesn't stop the top-up", async () => {
+test("J01-4: a reminder that has fired and is still in the shade is never dismissed by the top-up", async () => {
   const app = home("monthly");
   await settle();
   app.check("monthly", 12);
   // The first reminder fires and stays unread: Android keeps its record, outside the scheduled ones.
-  app.delivered.set(1001, app.pending.get(1001));
-  app.pending.delete(1001);
+  const fired = app.ours()[0];
+  app.delivered.set(fired.id, fired);
+  app.pending.delete(fired.id);
+  const scheduled = [];
+  const schedule = app.plugin.schedule;
+  app.plugin.schedule = async args => { scheduled.push(...args.notifications.map(n => n.id)); await schedule(args); };
   app.plugin.cancel = async ({ notifications }) => {
-    assert.ok(notifications.every(n => !app.delivered.has(n.id)), "never tries to cancel a delivered reminder");
+    assert.ok(notifications.every(n => !app.delivered.has(n.id)), "never cancels a delivered reminder");
     notifications.forEach(n => app.pending.delete(n.id));
   };
+  // A month later: the next twelve are the eleven still scheduled and one new one, under a new id.
+  const later = new Date(fired.schedule.at.getTime() + 60_000);
+  const RealDate = vm.runInContext("Date", app.context);
+  app.context.Date = class extends RealDate { constructor(...a) { super(...(a.length ? a : [later.getTime()])); } };
   app.events.visibilitychange();
   await settle();
+  app.context.Date = RealDate;
   app.check("monthly", 12);
-  assert.equal(app.status(), "12 monthly reminders scheduled. Timing can vary.");
-  assert.ok(app.delivered.has(1001), "the unread reminder stays where it is");
+  assert.equal(scheduled.length, 1, "only the missing reminder is scheduled");
+  assert.notEqual(scheduled[0], fired.id);
+  assert.deepEqual(app.dismissed, []);
+  assert.ok(app.delivered.has(fired.id), "the unread reminder stays where it is");
 });
 
-test("J01-4: the old batch is cancelled only after the new one is scheduled, and only the ids it no longer uses", async () => {
+test("J01-4: only missing reminders are scheduled; the old ones go only after the new schedule is checked", async () => {
   const app = home("monthly");
   await settle();
+  const logic = app.context.KWLogic;
+  const now = new Date();
+  const monthly = logic.reminderDates("monthly", now).map(logic.reminderId);
+  const quarterly = logic.reminderDates("quarterly", now).map(logic.reminderId);
   const calls = [];
   const { schedule, cancel } = app.plugin;
   app.plugin.schedule = async args => { calls.push(["schedule", args.notifications.map(n => n.id)]); await schedule(args); };
@@ -330,9 +360,68 @@ test("J01-4: the old batch is cancelled only after the new one is scheduled, and
   await settle();
   app.check("quarterly", 8);
   assert.equal(JSON.stringify(calls), JSON.stringify([
-    ["schedule", [1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008]],
-    ["cancel", [1009, 1010, 1011, 1012]],
+    ["schedule", quarterly.filter(id => !monthly.includes(id))],
+    ["cancel", monthly.filter(id => !quarterly.includes(id))],
   ]));
+  assert.deepEqual(app.dismissed, []);
+});
+
+test("J01-4: switching Off cancels every KeepWise reminder id, whatever the plugin lists", async () => {
+  const app = home("monthly");
+  await settle();
+  let cancelled;
+  const cancel = app.plugin.cancel;
+  app.plugin.cancel = async args => { cancelled = args.notifications.map(n => n.id); await cancel(args); };
+  app.choose("off");
+  await settle();
+  app.check("off", 0);
+  assert.equal(JSON.stringify(cancelled), JSON.stringify(app.context.KWLogic.reminderIds()));
+});
+
+test("J01-4: each reminder carries its date, and a changed date is scheduled again", async () => {
+  const app = home("monthly");
+  await settle();
+  const first = app.ours()[0];
+  assert.equal(first.extra.at, first.schedule.at.getTime());
+  // The record says another date (a time zone change, say): only that one is scheduled again.
+  app.pending.set(first.id, { ...first, extra: { at: first.extra.at - 3600_000 } });
+  const scheduled = [];
+  const schedule = app.plugin.schedule;
+  app.plugin.schedule = async args => { scheduled.push(...args.notifications.map(n => n.id)); await schedule(args); };
+  app.choose("monthly");
+  await settle();
+  app.check("monthly", 12);
+  assert.deepEqual(scheduled, [first.id]);
+});
+
+test("J01-8: a reminder channel switched off in Android settings never reports reminders as set", async () => {
+  for (const importance of [0, undefined]) {
+    const app = home("monthly", {
+      listChannels: async () => ({ channels: importance === undefined ? [] : [{ id: "default", importance }] }),
+    });
+    app.context.Capacitor.getPlatform = () => "android";
+    await settle();
+    app.events.visibilitychange();
+    await settle();
+    // The choice and the reminders are kept, but no count and no "scheduled" line; no new wording either.
+    assert.equal(app.saved(), "monthly");
+    assert.equal(app.ours().length, 12);
+    assert.equal(app.elements["ring-count"].textContent, "");
+    assert.equal(app.status(), "");
+  }
+  const on = home("monthly", { listChannels: async () => ({ channels: [{ id: "default", importance: 3 }] }) });
+  on.context.Capacitor.getPlatform = () => "android";
+  await settle();
+  assert.match(on.status(), /12 monthly reminders scheduled/);
+});
+
+test("J01-9: each Android reminder carries this install's token, and old ones without it are scheduled again", async () => {
+  const app = home("monthly");
+  app.context.Capacitor.Plugins.StoreRules = { reminderToken: async () => ({ token: "a".repeat(32) }) };
+  app.events.visibilitychange();
+  await settle();
+  app.check("monthly", 12);
+  assert.ok(app.ours().every(n => n.extra.token === "a".repeat(32)));
 });
 
 test("J01-7: every reminder is scheduled as inexact, so Android never opens the exact-alarm settings", async () => {

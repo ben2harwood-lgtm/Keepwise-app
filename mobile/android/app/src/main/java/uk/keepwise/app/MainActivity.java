@@ -161,7 +161,7 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     protected void onNewIntent(Intent intent) {
-        // Before Capacitor passes the tap to the notification plugin (BridgeActivity also calls this at launch).
+        // Before Capacitor passes the intent to the plugins (BridgeActivity also calls this at launch).
         openReminder(intent);
         super.onNewIntent(intent);
         setIntent(intent);
@@ -170,11 +170,11 @@ public class MainActivity extends BridgeActivity {
     }
 
     /**
-     * J01-3: a reminder notification tap. Like a new share, it drops a picture still waiting or being read, and it
-     * gets its turn (ReminderTaps): a share, widget tap or emergency help after it stops it opening check-in later.
-     * The same test the notification plugin uses: the launcher action with a notification id.
+     * J01-3: what looks like a reminder tap gets its turn (ReminderTaps): a share, widget tap or emergency help after
+     * it stops it opening check-in later. Nothing is cancelled here: the launcher is exported, so this intent may be
+     * forged. Only StoreRules.openCheckIn, once the reminder's token is verified (J01-9), drops a waiting picture.
      */
-    private void openReminder(Intent intent) {
+    private static void openReminder(Intent intent) {
         boolean reminder;
         try {
             reminder = intent != null && Intent.ACTION_MAIN.equals(intent.getAction()) &&
@@ -182,10 +182,25 @@ public class MainActivity extends BridgeActivity {
         } catch (RuntimeException unreadable) {
             reminder = false;
         }
-        if (!reminder) return;
+        if (reminder) ReminderTaps.tapped();
+    }
+
+    /** J01-9: a verified reminder tap replaces the page: a picture still waiting or being read is dropped. */
+    void dropWaitingPicture() {
         pending.cancel();
         reads.replace(bridge == null ? null : bridge.getWebView());
-        ReminderTaps.tapped();
+    }
+
+    /**
+     * J01-3: emergency help (Home's link, any link to the bundled emergency.html, or Help from the site) opens its own
+     * screen, EmergencyActivity, never the main web view. A picture still waiting or being read is dropped, so its
+     * delivery or failure note can't land afterwards.
+     */
+    void openEmergencyScreen() {
+        ReminderTaps.superseded();
+        pending.cancel();
+        reads.replace(bridge == null ? null : bridge.getWebView());
+        startActivity(new Intent(this, EmergencyActivity.class));
     }
 
     /**

@@ -205,7 +205,9 @@ test("A4: Help opens the bundled contacts, and the saved-plan flag is a yes or n
   const java = readFileSync(new URL("../android/app/src/main/java/uk/keepwise/app/StoreRulesPlugin.java", import.meta.url), "utf8");
   for (const name of ["openEmergency", "setPlanSaved", "planSaved"]) assert.match(swift, new RegExp(`CAPPluginMethod\\(name: "${name}"`));
   assert.match(swift, /func openEmergency[\s\S]*?appStartServerURL\.appendingPathComponent\("emergency\.html"\)/);
-  assert.match(java, /public void openEmergency[\s\S]*?getLocalUrl\(\) \+ "\/emergency\.html"/);
+  // J01-3: on Android, Help opens the bundled contacts in their own screen (EmergencyActivity, emergency.html).
+  assert.match(java, /public void openEmergency\(PluginCall call\) \{[\s\S]*?\(\(MainActivity\) getActivity\(\)\)\.openEmergencyScreen\(\);/);
+  assert.match(readFileSync(new URL("../android/app/src/main/java/uk/keepwise/app/EmergencyActivity.java", import.meta.url), "utf8"), /"\/assets\/public\/emergency\.html"/);
   assert.match(swift, /func setPlanSaved[\s\S]*?call\.getBool\("saved"\) == true/);
   assert.match(java, /public void setPlanSaved[\s\S]*?Boolean\.TRUE\.equals\(call\.getBoolean\("saved"\)\)/);
   for (const source of [swift, java]) {

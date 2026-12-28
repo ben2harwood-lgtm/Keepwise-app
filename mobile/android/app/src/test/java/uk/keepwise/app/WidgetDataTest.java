@@ -117,4 +117,21 @@ public class WidgetDataTest {
         assertEquals(WidgetData.OFF, WidgetData.stored(Collections.singleton("monthly")));
         assertEquals("quarterly", WidgetData.stored((Object) "quarterly"));
     }
+
+    @org.junit.Test
+    public void theCountShowsOnlyWhereItCannotBeOnALockScreenOrHub() {
+        int home = WidgetData.HOME_SCREEN;
+        // Android 16+: not_keyguard. Before 14: no lock-screen widgets.
+        org.junit.Assert.assertTrue(WidgetData.countSafe(36, 900, home));
+        org.junit.Assert.assertTrue(WidgetData.countSafe(33, 900, home));
+        // Android 14 and 15: phones yes; tablets (hub) and unknown sizes no.
+        org.junit.Assert.assertTrue(WidgetData.countSafe(35, 411, home));
+        org.junit.Assert.assertFalse(WidgetData.countSafe(35, 800, home));
+        org.junit.Assert.assertFalse(WidgetData.countSafe(34, 0, home));
+        // A host that says lock screen, or doesn't say: never.
+        org.junit.Assert.assertFalse(WidgetData.countSafe(36, 411, WidgetData.KEYGUARD));
+        org.junit.Assert.assertFalse(WidgetData.countSafe(36, 411, home | WidgetData.KEYGUARD));
+        org.junit.Assert.assertFalse(WidgetData.countSafe(36, 411, -1));
+        org.junit.Assert.assertFalse(WidgetData.countSafe(36, 411, 0));
+    }
 }

@@ -151,6 +151,23 @@ Before the first submission, walk the app signed out and signed in: no sales off
   (`app/kw-offline.js`) to keep the session to resume and the next one, each with its paper version. Only published
   sessions, fetched without cookies, and only while the offline worker is switched on (`KEEPWISE_PWA=1`).
 
+## Known risks for the first version
+
+Home Screen widgets and reminders (A5, PR 418). Accepted for the first version and written down here; each needs code
+before it is closed.
+
+- **J01-5: the countdown can drift from the reminders actually scheduled.** The check-in widget works its count out
+  from the reminder choice and the last scheduled date, not from each scheduled reminder's own date. After a time zone
+  change the count can be a day out, or end early, until the app home is opened and the reminders are checked again.
+  The reminders themselves carry their own dates (each is checked by id and date, and rescheduled if its date changed).
+- **J01-6: the widget can keep an old count if the app can't reach it.** The app home tries three times, a second
+  apart, to hand the reminder choice to the widget, then stops without telling the family. Until the home is opened
+  again, the widget can still show a countdown after reminders are switched off.
+- **J01-13: with no screen lock, the code word card can't be opened.** The card needs the phone's own unlock. On a phone
+  with no PIN, pattern or password, the code word widget opens a lock screen that says "Still locked. Try again." with
+  no explanation of why. This is acceptable for a pilot on phones that have a screen lock; the explanation needs
+  approved wording first.
+
 ## Privacy
 
 - No analytics, no tracking SDKs, no ads. Plugins: `@capacitor/app`, `@capacitor/local-notifications` only.

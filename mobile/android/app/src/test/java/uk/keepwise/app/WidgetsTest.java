@@ -70,15 +70,21 @@ public class WidgetsTest {
     }
 
     @Test
-    public void theCountShowsOnlyOnAHomeScreenHost() {
-        android.os.Bundle options = new android.os.Bundle();
-        assertFalse(Widgets.onHomeScreen(null));
-        assertFalse(Widgets.onHomeScreen(options));
-        options.putInt(android.appwidget.AppWidgetManager.OPTION_APPWIDGET_HOST_CATEGORY,
-            android.appwidget.AppWidgetProviderInfo.WIDGET_CATEGORY_KEYGUARD);
-        assertFalse(Widgets.onHomeScreen(options));
-        options.putInt(android.appwidget.AppWidgetManager.OPTION_APPWIDGET_HOST_CATEGORY,
-            android.appwidget.AppWidgetProviderInfo.WIDGET_CATEGORY_HOME_SCREEN);
-        org.junit.Assert.assertTrue(Widgets.onHomeScreen(options));
+    @Config(sdk = 35)
+    public void noCountWhereTheHostDoesNotSay() {
+        assertFalse(Widgets.onHomeScreen(context(), null));
+        assertFalse(Widgets.onHomeScreen(context(), new android.os.Bundle()));
+    }
+
+    @Test
+    public void theReminderTokenIsMadeOnceAndOnlyItMatches() {
+        android.content.SharedPreferences prefs = context().getSharedPreferences("token_test", Context.MODE_PRIVATE);
+        assertFalse(ReminderToken.matches(prefs, ""));
+        String token = ReminderToken.get(prefs);
+        assertEquals(token, ReminderToken.get(prefs));
+        org.junit.Assert.assertTrue(ReminderToken.matches(prefs, token));
+        // A forged reminder action: no token, or a guess.
+        assertFalse(ReminderToken.matches(prefs, null));
+        assertFalse(ReminderToken.matches(prefs, "0123456789abcdef0123456789abcdef"));
     }
 }

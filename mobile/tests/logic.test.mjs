@@ -61,8 +61,22 @@ test("quarterly reminders land on January, April, July and October", () => {
 
 test("off means no reminders, and every reminder has a fixed id to cancel", () => {
   assert.deepEqual(logic.reminderDates("off", new Date()), []);
-  assert.equal(logic.reminderIds().length, 12);
+  assert.equal(logic.reminderIds().length, 36);
   assert.ok(logic.reminderDates("monthly", new Date()).length <= logic.reminderIds().length);
+});
+
+test("J01-4: each reminder date has its own id, fixed by its month, never reused within three years", () => {
+  const ids = logic.reminderIds();
+  for (const choice of ["monthly", "quarterly"]) {
+    const dates = logic.reminderDates(choice, new Date(2026, 11, 28));
+    const own = dates.map(logic.reminderId);
+    assert.equal(new Set(own).size, dates.length, choice);
+    assert.ok(own.every(id => ids.includes(id)), choice);
+  }
+  assert.equal(logic.reminderId(new Date(2027, 0, 1, 18)), logic.reminderId(new Date(2027, 0, 1, 18)));
+  assert.notEqual(logic.reminderId(new Date(2027, 0, 1, 18)), logic.reminderId(new Date(2028, 0, 1, 18)));
+  assert.notEqual(logic.reminderId(new Date(2027, 0, 1, 18)), logic.reminderId(new Date(2029, 0, 1, 18)));
+  assert.equal(logic.reminderId(new Date(2027, 0, 1, 18)), logic.reminderId(new Date(2030, 0, 1, 18)));
 });
 
 test("an emoji at the 4,000 cut is dropped whole, never split", () => {
