@@ -139,6 +139,10 @@ subscription, so "no sales offers" is no longer true there. Use the Apple and Go
       visible words unchanged), so its approval lapsed and CLM-8502 is `pending-ben`. Ben must re-approve it himself
       (`node scripts/approved-wording.mjs CLM-8502`) before this reaches the website branch or any store build. Only
       Ben runs that command. `mobile/tests/emergency.test.mjs` keeps this line here while the claim is pending.
+- [ ] **HOLD "offers deletion now" (CLM-400-120, CLM-400-121, CLM-400-123):** Apple's reviewer note
+      (STORE-PACK-V1.md section 3) says the deletion page "offers deletion now or at the end of the paid period".
+      That is true only once the delete-now wording (CLM-400-120, 121 and 123, all `pending-ben`) is approved and
+      live. Until then, cut that sentence from the note or hold the submission.
 - [ ] For the OFF release, confirm there is no share entry on either platform, no Android SEND alias, no
       `CheckThis.appex` or wake-up scheme in the iOS archive, and no checker prompt on the home screen.
       Check the app privacy manifest. Keep share-to-check out of the listing.
