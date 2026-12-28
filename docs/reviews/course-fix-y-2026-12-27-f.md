@@ -48,11 +48,11 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-011 approved for course 8-11, 12-14, 15-18, adults: The timetable matches the plan you agreed. You don’t have to reply.
 - CLM-349-011 approved for course 8-11, 12-14, 15-18, adults: The chatbot gave you somewhere to start. A reliable record can support the date, and you do the writing.
 - CLM-349-011 approved for course 8-11, 12-14, 15-18, adults: You can tell a trusted adult what it asked for.
-- CLM-349-050 approved for course 12-14, 15-18, adults: Make up a new name and check with an adult I trust
-- CLM-349-050 approved for course 12-14, 15-18, adults: Leave out the screenshot and ask a general question
-- CLM-349-050 approved for course 12-14, 15-18, adults: Jordan’s personal information could reach other people.
-- CLM-349-056 approved for course 15-18, adults: Yes. Check and cite the original sources yourself. Where JCQ rules apply, name the tool and the date it generated the material, and hand in a fixed copy of your prompts and its replies with your work, explaining how you used them.
-- CLM-349-073 approved for course 12-14, 15-18, adults: Check with Mum on her saved number, or ask another adult I trust
-- CLM-349-073 approved for course 12-14, 15-18, adults: You check without using the new number.
-- CLM-349-074 approved for course 15-18, adults: We don’t know who would answer. Don’t reply or use redial. Hang up. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then call the bank on the number on your card.
-- CLM-349-074 approved for course 15-18, adults: Already gave bank details? Call your bank now, then payroll on the usual work number.
+- CLM-349-053 approved for course 12-14, 15-18, adults: Make up a new name and check with an adult I trust
+- CLM-349-053 approved for course 12-14, 15-18, adults: Leave out the screenshot and ask a general question
+- CLM-349-053 approved for course 12-14, 15-18, adults: Jordan’s personal information could reach other people.
+- CLM-349-059 approved for course 15-18, adults: Yes. Check and cite the original sources yourself. Where JCQ rules apply, name the tool and the date it generated the material, and hand in a fixed copy of your prompts and its replies with your work, explaining how you used them.
+- CLM-349-076 approved for course 12-14, 15-18, adults: Check with Mum on her saved number, or ask another adult I trust
+- CLM-349-076 approved for course 12-14, 15-18, adults: You check without using the new number.
+- CLM-349-077 approved for course 15-18, adults: We don’t know who would answer. Don’t reply or use redial. Hang up. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Then call the bank on the number on your card.
+- CLM-349-077 approved for course 15-18, adults: Already gave bank details? Call your bank now, then payroll on the usual work number.

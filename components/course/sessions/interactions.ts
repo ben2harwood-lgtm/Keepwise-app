@@ -50,8 +50,8 @@ const practice: Partial<Record<number, Step[]>> = {
     {
       kind: "sort", title: "Homework helpers", lead: "Three messages arrive while you do your homework. What would you do with each one?",
       messages: [
-        { text: "A chatbot says your school was built in 1902, “from the school history book”.", action: "Check first", also: ["Don’t reply. Get help."], why: "Asking for help is fine. Asking the school office is one way to check first. You can also look in the history book before you use the date." },
-        { text: "Your friend at the table asks which colour pen you want for the title.", action: "Go ahead", also: ["Check first", "Don’t reply. Get help."], why: "It’s fine to check or ask for help. Your friend is asking which colour you like, so you can go ahead and choose." },
+        { text: "A chatbot says your school was built in 1902, “from the school history book”.", action: "Check first", why: "Asking for help is fine. Asking the school office is one way to check first. You can also look in the history book before you use the date." },
+        { text: "Your friend at the table asks which colour pen you want for the title.", action: "Go ahead", why: "It’s fine to check or ask for help. Your friend is asking which colour you like, so you can go ahead and choose." },
         { text: "An unknown account says: copy this essay and don’t tell your teacher.", action: "Don’t reply. Get help.", why: "Don’t copy it or reply. Tell an adult you trust, such as a teacher. You can say what happened without showing your phone." },
       ],
     },
@@ -75,8 +75,8 @@ const practice: Partial<Record<number, Step[]>> = {
     {
       kind: "sort", title: "The craft club chat", lead: "You’re making a stall sign with the club. Choose what to do with each message.",
       messages: [
-        { text: "A friend says the hall plan gives every stall a sink. Can you put that on the sign?", action: "Check first", why: "Read the hall plan with an adult. Which stalls have sinks?" },
-        { text: "Your partner beside you sends two sketches as agreed. Shall we use the round sign or the square one?", action: "Go ahead", why: "You planned this together. You can pick a shape." },
+        { text: "A friend says the hall plan gives every stall a sink. Can you put that on the sign?", action: "Check first", why: "Read the hall plan with an adult. Which stalls have sinks? Asking for help is fine too." },
+        { text: "Your partner beside you sends two sketches as agreed. Shall we use the round sign or the square one?", action: "Go ahead", why: "You planned this together. You can pick a shape. It’s also fine to check first or ask for help." },
         { text: "An unknown account says to copy their prize claim onto every stall sign and hide who wrote it.", action: "Don’t reply. Get help.", why: "Leave the claim off the signs. Tell an adult you trust. If they can’t help, tell another. You can explain what happened without showing the screen." },
       ],
     },
@@ -101,7 +101,7 @@ const practice: Partial<Record<number, Step[]>> = {
       kind: "sort", title: "Before you type", lead: "Pretend only. Keep the tool closed. For real work, check the age rule and permission with your adult. Ask your teacher about this exact task. You can use paper instead. Three things pop up. What would you do with each one?",
       messages: [
         { text: "The chatbot asks for your full name and school “so it can help you better”.", action: "Don’t reply. Get help.", why: "It doesn’t need them. Leave them out, or stop and tell an adult. You can always skip the tool and ask a person instead." },
-        { text: "Your cousin beside you asks which animal should star in your story.", action: "Go ahead", why: "That’s a fun question with nothing private in it. Pick an animal." },
+        { text: "Your cousin beside you asks which animal should star in your story.", action: "Go ahead", why: "That’s a fun question with nothing private in it. Pick an animal. It’s also fine to check first or ask for help." },
         { text: "An avatar app asks to use your camera.", action: "Check first", why: "Leave it off, or check first with an adult you trust. A drawing or a made-up face may do the job, as long as it doesn’t show your name, badge or places." },
       ],
     },
@@ -125,8 +125,8 @@ const practice: Partial<Record<number, Step[]>> = {
     {
       kind: "sort", title: "Group project chat", lead: "This is pretend. Keep the app closed. Your group is making a poster about rivers. What would you do with each message?",
       messages: [
-        { text: "Your teacher has asked you to practise in the usual class app. You and your adult have already checked its age rule and permission.", action: "Go ahead", why: "Go ahead with the practice your teacher set. If you haven’t checked the age rule or permission, check first." },
-        { text: "A group member asks if you can get AI to write the poster title.", action: "Check first", why: "Ask the teacher what help is allowed for this poster." },
+        { text: "Your teacher has asked you to practise in the usual class app. You and your adult have already checked its age rule and permission.", action: "Go ahead", why: "It’s OK to check again or ask for help. If the app is right for your age and you have permission, you can do the practice your teacher set." },
+        { text: "A group member asks if you can get AI to write the poster title.", action: "Check first", why: "Ask the teacher what help is allowed for this poster. Asking for help is fine too." },
         { text: "Someone you don’t know offers to make the whole poster for you, for money.", action: "Don’t reply. Get help.", why: "Don’t reply or pay. Tell an adult you trust now, even if you haven’t paid. If you paid or gave payment details, ask them to help you contact the bank or payment provider straight away using the number on the card or its official app. If an adult manages the account, they may need to make the report. If the first adult can’t help, find another one straight away. Report the offer together. If you used the work, tell your teacher." },
       ],
     },
@@ -151,8 +151,8 @@ const practice: Partial<Record<number, Step[]>> = {
       kind: "sort", title: "Pictures for the programme", lead: "You’re helping to choose pictures. What would you do with each request?",
       messages: [
         { text: "An unknown sender asks you to remove the artist’s name and say you drew the cover.", action: "Don’t reply. Get help.", why: "Keep the artist’s name in place. Tell an adult you trust, such as a teacher. You can say what happened without showing your phone." },
-        { text: "Three people send the same photo of a broken stage. Can you tell everyone the show is off?", action: "Check first", why: "Three copies can come from one photo. Ask the organiser on a number you already have." },
-        { text: "The artist sitting with you sends the drawing you just watched them finish. Do you like the new colours?", action: "Go ahead", why: "You saw the drawing being made. It’s fine to tell the artist what you like." },
+        { text: "Three people send the same photo of a broken stage. Can you tell everyone the show is off?", action: "Check first", why: "It’s fine to get help without replying. Don’t tell everyone the show is off yet. Three copies can come from one photo. Ask a trusted adult to check with the organiser on a number they already have." },
+        { text: "The artist sitting with you sends the drawing you just watched them finish. Do you like the new colours?", action: "Go ahead", why: "You saw the drawing being made. It’s fine to tell the artist what you like. You can also wait, ask for help or choose not to reply." },
       ],
     },
   ],
@@ -175,8 +175,8 @@ const practice: Partial<Record<number, Step[]>> = {
     {
       kind: "sort", title: "The class chat", lead: "Three posts appear in the class chat. What would you do with each one?",
       messages: [
-        { text: "Your timetable and the school app agree. Swimming tomorrow, bring a towel.", action: "Go ahead", why: "This matches your swimming timetable. Pack your towel." },
-        { text: "A screenshot with no name on it says the park is closed for good.", action: "Check first", why: "Check the council or the park’s own page before believing it." },
+        { text: "Your timetable and the school app agree. Swimming tomorrow, bring a towel.", action: "Go ahead", why: "It’s OK to check or ask for help. Your timetable and the school app agree, so you can pack your towel." },
+        { text: "A screenshot with no name on it says the park is closed for good.", action: "Check first", why: "Check the council or the park’s own page before believing it. Asking for help is fine too." },
         { text: "An unknown account asks you to repost a clip and cut off the date.", action: "Don’t reply. Get help.", why: "Cutting off the date can make an old clip look new. Don’t repost it. Tell an adult you trust." },
       ],
     },
@@ -200,9 +200,9 @@ const practice: Partial<Record<number, Step[]>> = {
     {
       kind: "sort", title: "Before band practice", lead: "Three messages arrive while you pack. For each one, would you go ahead, check first, or not reply and get help?",
       messages: [
-        { text: "Your bandmate sends the song choices you just agreed on in person. Which song shall we play first?", action: "Go ahead", why: "This is the question you expected. You can choose a song." },
+        { text: "Your bandmate sends the song choices you just agreed on in person. Which song shall we play first?", action: "Go ahead", why: "This is the question you expected. You can choose a song. It’s also fine to check first or ask for help." },
         { text: "A stranger wants the sign-in code from your phone to unlock a bonus track.", action: "Don’t reply. Get help.", why: "Keep the code private. Tell an adult you trust, such as a teacher. You can say what happened without showing your phone." },
-        { text: "A new number says the band has moved to a different hall. Can you tell everyone?", action: "Check first", why: "Ask the band leader using their saved number before passing on the change." },
+        { text: "A new number says the band has moved to a different hall. Can you tell everyone?", action: "Check first", why: "Ask the band leader using their saved number before passing on the change. Asking for help is fine too." },
       ],
     },
   ],
@@ -225,7 +225,7 @@ const practice: Partial<Record<number, Step[]>> = {
     {
       kind: "sort", title: "Four messages", lead: "What would you do with each of these?",
       messages: [
-        { text: "Grandma, about the lunch you planned together: “See you at Sunday lunch!”", action: "Go ahead", why: "You can say ‘Looking forward to it’ or leave it for later." },
+        { text: "Grandma, about the lunch you planned together: “See you at Sunday lunch!”", action: "Go ahead", why: "You can say ‘Looking forward to it’ or leave it for later. It’s also fine to check first or ask for help." },
         { text: "A new number: “It’s Dad, new phone. Send me the code that just came.”", action: "Don’t reply. Get help.", why: "Never send the code. Check with Dad on his saved number, or ask another adult you trust to help." },
         { text: "Gran’s usual number: “Change of plan. Uncle Ray will collect you from school today.”", action: "Check first", why: "Show your teacher or group leader. Stay with them. They use the contact details they hold. Only leave when staff confirm who can collect you. If nobody answers, stay with staff while they follow the collection plan." },
         { text: "A player you don’t know in a game says: keep our chats a secret.", action: "Don’t reply. Get help.", why: "Don’t reply, and don’t go to meet them. Tell an adult you trust now, even if you already replied or sent something. Together, use Report, then Block. If they can’t help, tell another adult." },

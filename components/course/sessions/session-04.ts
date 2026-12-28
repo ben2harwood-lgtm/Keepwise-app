@@ -10,7 +10,7 @@ const VOICE_REPAIR = "Already uploaded a real voice message? Stop the practice a
 /** A work file with colleagues' details already uploaded (Astra J11-B4: no bank worry here). */
 const ROTA_REPAIR = "Already uploaded a work file with other people’s details? Tell your manager or the person responsible for data protection immediately what you shared, where and when.";
 /** The invoice already uploaded: it had your bank details (Astra J11-B4). */
-const INVOICE_REPAIR = "Already uploaded it? Your bank details were on the invoice, so contact your bank now using the number on your card or statement. Tell your placement manager or data lead immediately what you shared, where and when.";
+const INVOICE_REPAIR = "If anyone is in immediate danger or someone is threatening violence, call 999 now. Already uploaded it? Your bank details were on the invoice. If you’re afraid of someone who watches your accounts or phone, get domestic abuse advice first, from a device they can’t check. Contact your bank as soon as you can do that without risk. Use the number on your card or statement. Tell your placement manager or data lead immediately what you shared, where and when.";
 
 const OPENING: Step[] = [
   {
@@ -342,7 +342,7 @@ export const ROUTES: readonly Route[] = [
           hmm("Hide the phone column and upload the file", "The file still includes reasons people are away.",
             ["The planner could still receive the hidden column.", "Leave the whole file at work."], ROTA_REPAIR),
           hmm("Upload just Friday’s rows", "That still shares other people’s information.",
-            ["Friday’s rows still show colleagues’ shifts.", "Keep the export private and ask about your own shift."], ROTA_REPAIR),
+            ["Friday’s rows still show colleagues’ shifts.", "Keep the export private and ask about your own shift. Already uploaded even part of the rota? Tell your manager or the person responsible for data protection immediately what you shared, where and when."], ROTA_REPAIR),
           ok("Keep the file at work and ask about cover", "You can arrange a swap without passing on anyone’s private details.",
             ["The rota stays at work.", "You can ask how to arrange cover for your shift."]),
         ],

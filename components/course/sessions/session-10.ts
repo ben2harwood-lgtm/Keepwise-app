@@ -134,9 +134,9 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "read",
-        title: "What you just did",
+        title: "What to remember",
         body: [
-          "You didn't guess who wrote it. You kept private things private, and you asked someone you already knew. That is the pattern from sessions 1 to 9: pause, then check another way.",
+          "One good way: don’t guess who wrote it. Keep private things private and ask someone you already know. That is the pattern from sessions 1 to 9: pause, then check another way.",
           "Next: eight more cases, and a week later. Some are genuine. Decide each one before you talk it over.",
         ],
       },
@@ -337,9 +337,9 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "read",
-        title: "What you just did",
+        title: "What to remember",
         body: [
-          "You didn't try to work out who was speaking. You kept private things private and checked another way. That is the pattern from sessions 1 to 9.",
+          "One good way: don’t try to work out who is speaking. Keep private things private and check another way. That is the pattern from sessions 1 to 9.",
           "Eight more cases. Some are genuine. Decide each one before discussing it.",
         ],
       },
@@ -504,9 +504,9 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "read",
-        title: "What you just did",
+        title: "What to remember",
         body: [
-          "You didn't try to judge the caller. You kept the code and birthday private and used a number you found yourself. That's the pattern from sessions 1 to 9.",
+          "One good way: don’t try to judge the caller. Keep the code and birthday private and use a number you find yourself. That’s the pattern from sessions 1 to 9.",
           "Eight more cases. Some are genuine. Decide each one first.",
         ],
       },

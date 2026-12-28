@@ -19,7 +19,7 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-2977 approved for course adults: For the adult: for under-16s, also check agreement from someone with parental responsibility. At 16 and 17, consider the young person’s circumstances, the activity and the organisation’s rules.
 - CLM-3010 approved for course 8-11, 12-14, 15-18, adults: Already let someone in? Stop chatting. Ask a trusted adult and the host to remove them, check access and report any pressure.
 - CLM-3015 approved for course 8-11, 12-14, 15-18, adults: You never have to reply. If money, a login or private details have gone, get help now.
-- CLM-349-091 approved for course 8-11, 12-14, 15-18, adults: Someone can see or control my screen
+- CLM-349-501 approved for course 8-11, 12-14, 15-18, adults: Someone can see or control my screen
 - CLM-6009 approved for course 8-11, 12-14, 15-18, adults: Sign out other sessions and turn on two-step verification. Check purchases and bank activity, and tell your bank about anything unfamiliar. Warn contacts another way.
 - CLM-6016 approved for course 8-11, 12-14, 15-18, adults: Shared a photo of yourself or someone else, or a picture of an ID? Tell a trusted adult now.
 - CLM-6018 approved for course 8-11, 12-14, 15-18, adults: For an ID document, tell the organisation that issued it. Ask your bank to watch for anything unusual.
@@ -30,14 +30,13 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-6243 approved for course 12-14, 15-18, adults: Paid or shared payment details? Call your bank or payment provider now. Haven’t paid? Don’t reply or buy it. Report the offer in the app or forward an ordinary scam text to 7726. If you used the work, keep your draft and tell your teacher now, even after submission.
 - CLM-6247 approved for course 15-18, adults: Already gave bank details? Call your bank now. Contact payroll on the usual work number straight away too. Ask where your wages are going. If that changed without your agreement, ask payroll to stop payment or contact its bank immediately if sent.
 - CLM-6248 approved for course 15-18, adults: Tell your manager now and keep the receipt.
-- CLM-6249 approved for course 12-14, 15-18, adults: Paid or shared payment details? Call your bank or payment provider now. Then report the offer and tell your teacher, even if you handed the work in.
 - CLM-6293 approved for course 12-14, 15-18, adults: Already happened? Do the first step now. Help now has the rest.
-- CLM-349-140 approved for course 12-14, 15-18, adults: My photo or ID: tell a trusted adult now.
+- CLM-349-550 approved for course 12-14, 15-18, adults: My photo or ID: tell a trusted adult now.
 - CLM-6300 approved for course 8-11, adults: Already happened? Do this now. Help now has the rest.
 - CLM-6305 approved for course 8-11, adults: A photo or ID? Tell a trusted adult now.
 - CLM-6310 approved for course 8-11, 12-14, 15-18, adults: Threats, blackmail or someone in danger? Get police help now: 999 in an emergency, otherwise 101.
-- CLM-349-144 approved for course 8-11, 12-14, 15-18, adults: A suspicious call to your mobile? Text the word “Call” and their number to 7726.
+- CLM-349-554 approved for course 8-11, 12-14, 15-18, adults: A suspicious call to your mobile? Text the word “Call” and their number to 7726.
 - CLM-6315 approved for course adults: Afterwards, write down what they said, in their words, and when.
 - CLM-6325 approved for course 12-14, 15-18, adults: Already left it? Tell the owner straight away so they can check the door. Don’t go back for it alone.
 - CLM-6370 approved for course 8-11, 12-14, 15-18, adults: Hang up. Use another phone if possible. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them.
-- CLM-349-031 approved for course adults: If you suspect abuse, contact your local children’s services or the police. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.
+- CLM-349-034 approved for course adults: If you suspect abuse, contact your local children’s services or the police. For advice about a child, call the NSPCC Helpline on 0808 800 5000, Monday to Friday, 10am to 4pm.

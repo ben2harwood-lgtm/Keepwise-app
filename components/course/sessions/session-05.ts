@@ -6,7 +6,7 @@ import { ALONGSIDE, HARD_CASES, TOGETHER, fine, hmm, no, ok, type Route, type St
 /** Session 5: AI and schoolwork. Script: docs/content/course/session-05-ai-and-schoolwork.md */
 
 /** Paid coursework offer, already acted on (Astra J12-B3, J13-B3): the bank comes first, on its own number. */
-const ESSAY_PAID = "Already paid or shared payment details? Call your bank or payment provider now using the number on your card or statement. Don’t use a number the seller gave you. Don’t reply or pay anything more. Tell an adult you trust if you need help, and report the seller. If you used the work, keep your own draft and tell your teacher now, even if you handed it in.";
+const ESSAY_PAID = "Already paid or shared payment details? If you can contact the bank or payment provider yourself without risk, do it now using the number on the card or statement, or the official app. Some banks need the adult who holds the account to report it. If so, ask them now if you can do that without risk. If you’re afraid of them, get help privately from another adult you trust straight away. Don’t use a number the seller gave you. Don’t reply or pay anything more. Tell an adult you trust if you need help, and report the seller. If you used the work, keep your own draft and tell your teacher now, even if you handed it in.";
 
 const OPENING: Step[] = [
   {

@@ -6,6 +6,11 @@ function prompt(question: string, answerReason: string) {
   return courseHints ? { hints: [question], answerReason } : {};
 }
 
+/** The same prompt with a reason that fits this one case (Astra CO52: the shared reason didn't explain every answer). */
+export function because<T extends { hints?: string[]; answerReason?: string }>(hint: T, answerReason: string): T {
+  return hint.hints ? { ...hint, answerReason } : hint;
+}
+
 // Each decision opts into a prompt for the particular error it rehearses.
 // A separate reason works even where the original success feedback just says “Yes”.
 export const help = {
@@ -31,7 +36,7 @@ export const help = {
   practice: prompt("Which part will you still do yourself?", "You can practise a skill while getting help with a small part of it."),
   group: prompt("Whose words would change?", "Check the task rules and ask everyone in the group before using AI to change shared work."),
   image: prompt("What do you know so far about where this came from?", "A picture or clip alone may not tell you how it was made or changed."),
-  trace: prompt("What is the earliest copy shown here, and what date does it give?", "An old post can look new when someone shares it again."),
+  trace: prompt("What is the earliest copy shown here, and what date does it give?", "Find the first post and check who posted it and when."),
   correction: prompt("Where did you share the first version?", "A correction can reach people who saw the first post."),
   app: prompt("What would you do if this message had never arrived?", "You can check with a trusted adult. Use the usual app, website or phone number instead of following the message."),
   account: prompt("Whose account would the money pass through?", "Someone else would be using your account to move money."),

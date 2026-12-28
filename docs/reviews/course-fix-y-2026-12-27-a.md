@@ -58,39 +58,39 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-003 approved for course 8-11, 12-14, 15-18, adults: Find the named book or another reliable source.
 - CLM-349-003 approved for course 8-11, 12-14, 15-18, adults: What must you find before you can put the fact on the poster?
 - CLM-349-003 approved for course 8-11, 12-14, 15-18, adults: Don’t copy it or reply. Tell an adult you trust, such as a teacher. You can say what happened without showing your phone.
-- CLM-349-032 approved for course 8-11, adults: Think of a grown-up you trust and a day next week. You can keep your choice in your head. You don’t have to say who it is. If they’re busy or you’d rather ask someone else, choose another grown-up you trust. Practise with a pretend contact. Don’t make a real call. If nobody can practise with you, point to the pretend contact instead. Try a different made-up case before you look at the answer.
-- CLM-349-032 approved for course 8-11, adults: Tell a grown-up you trust now. If the grown-up with you is part of the worry, tell another, such as a teacher. Show them which service sent the code. Don’t read the code out. The account owner needs to act.
-- CLM-349-032 approved for course 8-11, adults: Sent a photo of a voucher or gift card? Tell a grown-up you trust now. If the grown-up with you is part of the worry, tell another. They can contact the shop or service that sold it, and the card brand if it’s different, and keep the card and receipt.
-- CLM-349-032 approved for course 8-11, adults: A photo or ID? Tell a trusted adult now. If the grown-up with you is part of the worry, tell another, such as a teacher.
-- CLM-349-032 approved for course 8-11, adults: Want to tell someone? Tell a grown-up you trust. If they can’t help, or they’re part of the worry, tell another.
-- CLM-349-034 approved for course 12-14, adults: If you’re comfortable asking Dad, he might help you check, on a number you already had. You can also ask another adult you trust.
-- CLM-349-034 approved for course 12-14, adults: You can ask him to help check that Mum is OK.
-- CLM-349-034 approved for course 12-14, adults: If you called Dad or school, a first sentence could be: "I got a message saying Mum’s in trouble. Can you help me check?"
-- CLM-349-034 approved for course 12-14, adults: Let’s try that choice again. They want money urgently. Neither chat can prove who’s asking.
-- CLM-349-034 approved for course 12-14, adults: Example: "If a message asks me for money, a code or a password, I stop and check another way. I keep codes and passwords private, even if there’s no rush."
-- CLM-349-036 approved for course 12-14, 15-18, adults: Choose a trusted adult and a day next week. You don’t have to tell the person with you who you’ve chosen or write it down. If your first choice is unavailable or doesn’t feel right, choose someone else you trust. Practise the callback using a pretend contact, without making a real call. If nobody is available, point to the pretend contact instead. Try a different made-up case before looking at the answer.
-- CLM-349-036 approved for course 12-14, 15-18, adults: A link: close it. Entered details? Use the money or account step. Leave any download closed.
-- CLM-349-036 approved for course 12-14, 15-18, adults: My photo or ID: tell a trusted adult now. Someone pressuring or threatening you? Stop replying and don’t send anything else.
-- CLM-349-036 approved for course 12-14, 15-18, adults: Report it: tell an adult you trust. If they can’t help, or they’re part of the worry, tell another.
-- CLM-349-037 approved for course 15-18, adults: Yes. If you think someone is in immediate danger, call 999 first. Otherwise, hang up. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Call school on its usual number. If nobody answers or someone else may have the phone, try another trusted person. Don’t pay while you check.
-- CLM-349-037 approved for course 15-18, adults: Your turn to decide first: case 1
-- CLM-349-037 approved for course 15-18, adults: There's a second account using your name and photos, messaging people we know.
-- CLM-349-037 approved for course 15-18, adults: Your turn to decide first: case 2
-- CLM-349-037 approved for course 15-18, adults: Your turn to decide first: case 3
-- CLM-349-037 approved for course 15-18, adults: That works. Sam says, “Any shop. Semi-skimmed, please.” You can sort out the errand without sharing a picture.
-- CLM-349-037 approved for course 15-18, adults: Sam replies with the details.
-- CLM-349-039 approved for course 8-11, adults: Aquarium fact sheet (practice), from the octopus keeper
-- CLM-349-039 approved for course 8-11, adults: I look after the aquarium’s octopuses and check their health. An octopus has three hearts: two pump blood to the gills and one pumps it around the body.
-- CLM-349-039 approved for course 8-11, adults: Let’s try that choice again. We haven't checked it yet. We haven't found the book. Which card could back it?
-- CLM-349-039 approved for course 8-11, adults: Keep the fact. Name the sheet we checked.
-- CLM-349-040 approved for course 12-14, adults: Yes. The card says Wren designed it. It doesn't tell us who did the building work, when the fire started or where it began, so those wait until we find them somewhere we trust.
-- CLM-349-040 approved for course 12-14, adults: This is a practice draft an AI wrote. For real homework, write your own answer and cite a source you have actually read. Decide first: what do you do with this draft?
-- CLM-349-040 approved for course 12-14, adults: Practice Encyclopedia of Landmarks, entry “Eiffel Tower”
-- CLM-349-040 approved for course 12-14, adults: Keep it, with a footnote to the encyclopedia entry
-- CLM-349-040 approved for course 12-14, adults: Yes. The encyclopedia entry supports it.
-- CLM-349-040 approved for course 12-14, adults: A reader can find the “Eiffel Tower” entry in the Practice Encyclopedia of Landmarks.
-- CLM-349-040 approved for course 12-14, adults: Only the chatbot mentions the diary. Neither source confirms the quotation.
-- CLM-349-040 approved for course 12-14, adults: Yes. Neither source confirms the quotation, so leave it out until you find a trustworthy record of those words.
-- CLM-349-040 approved for course 12-14, adults: Someone might think the museum checked the bakery claim too.
-- CLM-349-040 approved for course 12-14, adults: Keep that old St Paul's was destroyed, say Wren designed the new cathedral, hold the rest
+- CLM-349-035 approved for course 8-11, adults: Think of a grown-up you trust and a day next week. You can keep your choice in your head. You don’t have to say who it is. If they’re busy or you’d rather ask someone else, choose another grown-up you trust. Practise with a pretend contact. Don’t make a real call. If nobody can practise with you, point to the pretend contact instead. Try a different made-up case before you look at the answer.
+- CLM-349-035 approved for course 8-11, adults: Tell a grown-up you trust now. If the grown-up with you is part of the worry, tell another, such as a teacher. Show them which service sent the code. Don’t read the code out. The account owner needs to act.
+- CLM-349-035 approved for course 8-11, adults: Sent a photo of a voucher or gift card? Tell a grown-up you trust now. If the grown-up with you is part of the worry, tell another. They can contact the shop or service that sold it, and the card brand if it’s different, and keep the card and receipt.
+- CLM-349-035 approved for course 8-11, adults: A photo or ID? Tell a trusted adult now. If the grown-up with you is part of the worry, tell another, such as a teacher.
+- CLM-349-035 approved for course 8-11, adults: Want to tell someone? Tell a grown-up you trust. If they can’t help, or they’re part of the worry, tell another.
+- CLM-349-037 approved for course 12-14, adults: If you’re comfortable asking Dad, he might help you check, on a number you already had. You can also ask another adult you trust.
+- CLM-349-037 approved for course 12-14, adults: You can ask him to help check that Mum is OK.
+- CLM-349-037 approved for course 12-14, adults: If you called Dad or school, a first sentence could be: "I got a message saying Mum’s in trouble. Can you help me check?"
+- CLM-349-037 approved for course 12-14, adults: Let’s try that choice again. They want money urgently. Neither chat can prove who’s asking.
+- CLM-349-037 approved for course 12-14, adults: Example: "If a message asks me for money, a code or a password, I stop and check another way. I keep codes and passwords private, even if there’s no rush."
+- CLM-349-039 approved for course 12-14, 15-18, adults: Choose a trusted adult and a day next week. You don’t have to tell the person with you who you’ve chosen or write it down. If your first choice is unavailable or doesn’t feel right, choose someone else you trust. Practise the callback using a pretend contact, without making a real call. If nobody is available, point to the pretend contact instead. Try a different made-up case before looking at the answer.
+- CLM-349-039 approved for course 12-14, 15-18, adults: A link: close it. Entered details? Use the money or account step. Leave any download closed.
+- CLM-349-039 approved for course 12-14, 15-18, adults: My photo or ID: tell a trusted adult now. Someone pressuring or threatening you? Stop replying and don’t send anything else.
+- CLM-349-039 approved for course 12-14, 15-18, adults: Report it: tell an adult you trust. If they can’t help, or they’re part of the worry, tell another.
+- CLM-349-040 approved for course 15-18, adults: Yes. If you think someone is in immediate danger, call 999 first. Otherwise, hang up. Use another phone if you can. If the landline they rang is your only phone, first ring someone whose voice you know to check the line is clear, or wait at least 10 to 15 minutes, because the line can stay connected to them. Call school on its usual number. If nobody answers or someone else may have the phone, try another trusted person. Don’t pay while you check.
+- CLM-349-040 approved for course 15-18, adults: Your turn to decide first: case 1
+- CLM-349-040 approved for course 15-18, adults: There's a second account using your name and photos, messaging people we know.
+- CLM-349-040 approved for course 15-18, adults: Your turn to decide first: case 2
+- CLM-349-040 approved for course 15-18, adults: Your turn to decide first: case 3
+- CLM-349-040 approved for course 15-18, adults: That works. Sam says, “Any shop. Semi-skimmed, please.” You can sort out the errand without sharing a picture.
+- CLM-349-040 approved for course 15-18, adults: Sam replies with the details.
+- CLM-349-042 approved for course 8-11, adults: Aquarium fact sheet (practice), from the octopus keeper
+- CLM-349-042 approved for course 8-11, adults: I look after the aquarium’s octopuses and check their health. An octopus has three hearts: two pump blood to the gills and one pumps it around the body.
+- CLM-349-042 approved for course 8-11, adults: Let’s try that choice again. We haven't checked it yet. We haven't found the book. Which card could back it?
+- CLM-349-042 approved for course 8-11, adults: Keep the fact. Name the sheet we checked.
+- CLM-349-043 approved for course 12-14, adults: Yes. The card says Wren designed it. It doesn't tell us who did the building work, when the fire started or where it began, so those wait until we find them somewhere we trust.
+- CLM-349-043 approved for course 12-14, adults: This is a practice draft an AI wrote. For real homework, write your own answer and cite a source you have actually read. Decide first: what do you do with this draft?
+- CLM-349-043 approved for course 12-14, adults: Practice Encyclopedia of Landmarks, entry “Eiffel Tower”
+- CLM-349-043 approved for course 12-14, adults: Keep it, with a footnote to the encyclopedia entry
+- CLM-349-043 approved for course 12-14, adults: Yes. The encyclopedia entry supports it.
+- CLM-349-043 approved for course 12-14, adults: A reader can find the “Eiffel Tower” entry in the Practice Encyclopedia of Landmarks.
+- CLM-349-043 approved for course 12-14, adults: Only the chatbot mentions the diary. Neither source confirms the quotation.
+- CLM-349-043 approved for course 12-14, adults: Yes. Neither source confirms the quotation, so leave it out until you find a trustworthy record of those words.
+- CLM-349-043 approved for course 12-14, adults: Someone might think the museum checked the bakery claim too.
+- CLM-349-043 approved for course 12-14, adults: Keep that old St Paul's was destroyed, say Wren designed the new cathedral, hold the rest
 - CLM-349-002 approved for course 8-11, 12-14, 15-18, adults: If anyone is in immediate danger or someone is threatening violence, call 999 now.

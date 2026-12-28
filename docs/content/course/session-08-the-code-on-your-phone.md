@@ -99,9 +99,9 @@ Already in the phone before today: A friend who goes to the class and Clay Shed 
 
 **After the check.** The desk says, “Your place is booked. We didn’t ask for a code.” Your grown-up leaves the text alone and keeps the code private.
 
-**What you just did**
+**What to remember**
 
-You didn’t reply. You kept the code private and asked someone you already knew. A code is like a key. It stays private, whoever asks.
+One good way is to leave the message alone, keep the code private and check using a number you already had. A code is like a key. It stays private, whoever asks.
 
 Some messages pretend to be from a company or someone we know. They can have the right logo and colours, and look very real. So we don't go by how it looks. We read what it wants us to do.
 
@@ -223,9 +223,9 @@ Already in the phone before today: A friend on the media club and School media c
 
 **After the check.** The club lead says, “We test the mics in the hall. You’re already on the list. We didn’t ask for a code.” Tell the lead about the message.
 
-**What you just did**
+**What to remember**
 
-You kept the code private and asked a contact you already had. A sign-in code is a key. It stays private, whoever asks.
+One good way is to keep the code private and ask a contact you already had. A sign-in code is a key. It stays private, whoever asks.
 
 Next: four messages, some with perfect logos. Ignore the look. Read the ask and the deadline, then decide what you'd do.
 
@@ -381,9 +381,9 @@ Already in the phone before today: A friend who sells on the same site and Marke
 
 **After the check.** Support checks your order. “Payment is still pending. We didn’t send that text.” Keep the keyboard until your own seller account confirms payment.
 
-**What you just did**
+**What to remember**
 
-You kept the code private and checked with a contact you already had. A code stays private, whoever asks, and even when money is on the table.
+One good way is to keep the code private and check with a contact you already had. A code stays private, whoever asks, and even when money is on the table.
 
 Next: a job message. Read the ask first.
 

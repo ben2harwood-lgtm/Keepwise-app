@@ -90,9 +90,9 @@ export const ROUTES: readonly Route[] = [
       ...OPENING,
       {
         kind: "read",
-        title: "What you just did",
+        title: "What to remember",
         body: [
-          "You didn’t reply. You kept the code private and asked someone you already knew. A code is like a key. It stays private, whoever asks.",
+          "One good way is to leave the message alone, keep the code private and check using a number you already had. A code is like a key. It stays private, whoever asks.",
           "Some messages pretend to be from a company or someone we know. They can have the right logo and colours, and look very real. So we don't go by how it looks. We read what it wants us to do.",
         ],
       },
@@ -189,9 +189,9 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "read",
-        title: "What you just did",
+        title: "What to remember",
         body: [
-          "You kept the code private and asked a contact you already had. A sign-in code is a key. It stays private, whoever asks.",
+          "One good way is to keep the code private and ask a contact you already had. A sign-in code is a key. It stays private, whoever asks.",
           "Next: four messages, some that look official. Ignore the look. Read the ask and the deadline, then decide what you'd do.",
         ],
       },
@@ -359,9 +359,9 @@ export const ROUTES: readonly Route[] = [
       },
       {
         kind: "read",
-        title: "What you just did",
+        title: "What to remember",
         body: [
-          "You kept the code private and checked with a contact you already had. A code stays private, whoever asks, and even when money is on the table.",
+          "One good way is to keep the code private and check with a contact you already had. A code stays private, whoever asks, and even when money is on the table.",
           "Next: a job message. Read the ask first.",
         ],
       },

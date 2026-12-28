@@ -30,99 +30,99 @@ Restated on 22 December 2026 by the course writer from the reviewer's own record
 - CLM-349-002 approved for course 12-14: Make your callback card
 - CLM-349-002 approved for course 12-14: Use pretend contacts only. Leave out real names, numbers and your check word.
 - CLM-349-002 approved for course 12-14: Print a blank card
-- CLM-349-034 approved for course 12-14: A voice note
-- CLM-349-034 approved for course 12-14: Decide first. We'll talk about it after.
-- CLM-349-034 approved for course 12-14: Mum (new number)
-- CLM-349-034 approved for course 12-14: Voice note, written out: "It's me. I'm in trouble. I need the code from the banking text on your phone, quickly. Don't call anyone."
-- CLM-349-034 approved for course 12-14: Send the code from the banking text now
-- CLM-349-034 approved for course 12-14: Let’s try that choice again. A banking code is a key to an account.
-- CLM-349-034 approved for course 12-14: Someone else could get into the account.
-- CLM-349-034 approved for course 12-14: Rewind and leave the code unread.
-- CLM-349-034 approved for course 12-14: Wait a while and see what happens
-- CLM-349-034 approved for course 12-14: The voice note still needs checking.
-- CLM-349-034 approved for course 12-14: Leave the code and check another way
-- CLM-349-034 approved for course 12-14: You have time to check the voice note.
-- CLM-349-034 approved for course 12-14: Find who to call
-- CLM-349-034 approved for course 12-14: Dad · 07700 900321
-- CLM-349-034 approved for course 12-14: Dad picks up.
-- CLM-349-034 approved for course 12-14: Mum · 07700 900323
-- CLM-349-034 approved for course 12-14: That's the number from the voice note. You can't tell who would answer it. Find one you already had.
-- CLM-349-034 approved for course 12-14: The new caller could repeat the same story.
-- CLM-349-034 approved for course 12-14: End the call and look in your contacts.
-- CLM-349-034 approved for course 12-14: Mum · 07700 900322
-- CLM-349-034 approved for course 12-14: Yes: her saved number, a channel you already had.
-- CLM-349-034 approved for course 12-14: The familiar number rings.
-- CLM-349-034 approved for course 12-14: Mum picks up and waits for your question.
-- CLM-349-034 approved for course 12-14: School office · 01632 960041
-- CLM-349-034 approved for course 12-14: Unknown caller · 07700 900323
-- CLM-349-034 approved for course 12-14: End the call and find a number you recognise.
-- CLM-349-034 approved for course 12-14: Before you see ours, say or point to what you'd say first when they pick up. The adult listens.
-- CLM-349-034 approved for course 12-14: Example: "Hi, it's me. Did you just send me a voice note asking for a code?"
-- CLM-349-034 approved for course 12-14, adults: Adult, if Mum was called, play Mum: "What? No, I'm at work, I'm fine!"
-- CLM-349-034 approved for course 12-14, adults: If Dad was called, play Dad: "No idea, but I'll ring Mum on her normal number right now and call you back. Don't send anything."
-- CLM-349-034 approved for course 12-14, adults: Run it again with the adult as a pushy caller: "There's no time, just send it." Practise: "I'm going to call you back on your normal number." Then end the pretend call.
-- CLM-349-034 approved for course 12-14: The move
-- CLM-349-034 approved for course 12-14: Some computer tools can copy how a voice sounds from a short recording, and an account can wear anyone's name and photo. So the question isn't "does this sound like her?" It's "what is it asking me to do?"
-- CLM-349-034 approved for course 12-14: The check is a channel you already have: a saved number, or face to face.
-- CLM-349-034 approved for course 12-14: jess_new_acc
-- CLM-349-034 approved for course 12-14: hey it's me, new account, old one got hacked. can you send money, it's urgent, don't message my old account
-- CLM-349-034 approved for course 12-14: Ask Jess in person, or call her saved number
-- CLM-349-034 approved for course 12-14: Yes. A channel that doesn't depend on either account.
-- CLM-349-034 approved for course 12-14: Both chats stay quiet.
-- CLM-349-034 approved for course 12-14: You can hear Jess’s side before offering help.
-- CLM-349-034 approved for course 12-14: Send the money she asks for
-- CLM-349-034 approved for course 12-14: The money could miss Jess entirely.
-- CLM-349-034 approved for course 12-14: Message Jess on her old account to ask if it's her
-- CLM-349-034 approved for course 12-14: If it really was hacked, someone else may be reading it. Use a channel that doesn't depend on that account.
-- CLM-349-034 approved for course 12-14: Both accounts might give the same reply.
-- CLM-349-034 approved for course 12-14: Leave both chats and try a call.
-- CLM-349-034 approved for course 12-14: Your phone has had Gran saved as 07700 900461 for years. This message came from 07700 900461.
-- CLM-349-034 approved for course 12-14: Gran · 07700 900461
-- CLM-349-034 approved for course 12-14: Can you help me set up the photo app on Sunday?
-- CLM-349-034 approved for course 12-14: This asks about Sunday. You can reply, wait or check with Gran separately. Keep passwords and codes private. What does Gran want you to send?
-- CLM-349-034 approved for course 12-14: Gran might think you’re busy.
-- CLM-349-034 approved for course 12-14: Read again to see what she wants to arrange.
-- CLM-349-034 approved for course 12-14: Yes. It fits what you know about Gran and asks for nothing private. You can reply, wait or check separately. Plenty of messages are just ordinary.
-- CLM-349-034 approved for course 12-14: Gran can plan for Sunday.
-- CLM-349-034 approved for course 12-14: You’ve arranged a time to help.
-- CLM-349-034 approved for course 12-14: Wait and ask Gran in person
-- CLM-349-034 approved for course 12-14: That works. You can check another way. This only asks about Sunday. Keep family words, sign-in codes and passwords out of the chat.
-- CLM-349-034 approved for course 12-14: Gran laughs and says it’s only about Sunday.
-- CLM-349-034 approved for course 12-14: You can plan the photo app together.
-- CLM-349-034 approved for course 12-14: You recognise your duet partner’s voice. You’ve both been rehearsing for the concert. What do you do?
-- CLM-349-034 approved for course 12-14: Voice note from Nell
-- CLM-349-034 approved for course 12-14: I’ve lost my part. Can you send me your login for the music room so I can print it before lunch?
-- CLM-349-034 approved for course 12-14: Keep my login private and check what Nell needs
-- CLM-349-034 approved for course 12-14: You can help with the music without sharing an account.
-- CLM-349-034 approved for course 12-14: The music can wait a moment.
-- CLM-349-034 approved for course 12-14: You keep control of your account.
-- CLM-349-034 approved for course 12-14: Send Nell my login so she can print it before lunch
-- CLM-349-034 approved for course 12-14: Let’s try that choice again. That would let someone use your account.
-- CLM-349-034 approved for course 12-14: Someone else could use your account.
-- CLM-349-034 approved for course 12-14: Go back and offer help without the login.
-- CLM-349-034 approved for course 12-14: Ask her to sing our first line to prove it’s her
-- CLM-349-034 approved for course 12-14: Other people heard you rehearse too.
-- CLM-349-034 approved for course 12-14: A familiar tune comes back.
-- CLM-349-034 approved for course 12-14: Put the recording aside and check another way.
-- CLM-349-034 approved for course 12-14: Who gets the call?
-- CLM-349-034 approved for course 12-14: You want to ask Nell about her copy. Which number do you pick?
-- CLM-349-034 approved for course 12-14: Before today, your phone already had Nell at 07700 900431. The recording came from 07700 900432.
-- CLM-349-034 approved for course 12-14: Nell · 07700 900432
-- CLM-349-034 approved for course 12-14: The same voice asks again.
-- CLM-349-034 approved for course 12-14: End the call and look for Nell in contacts.
-- CLM-349-034 approved for course 12-14: Music teacher · 01632 960044
-- CLM-349-034 approved for course 12-14: Asking an adult can help. To check this request with Nell herself, which number did you already have?
-- CLM-349-034 approved for course 12-14: The teacher hasn’t heard from Nell today.
-- CLM-349-034 approved for course 12-14: Look for Nell in your contacts.
-- CLM-349-034 approved for course 12-14: Nell · 07700 900431
-- CLM-349-034 approved for course 12-14: Nell says, “My copy’s in my bag. I didn’t send that.” Leave the message unanswered and tell the music teacher.
-- CLM-349-034 approved for course 12-14: Nell checks her bag.
-- CLM-349-034 approved for course 12-14: You can ask whether she needs a copy.
-- CLM-349-034 approved for course 12-14: Teach the adult how you would check a message that asks for a code, as if they were a friend who had just got one. Use your notes if you want. Say it, point or pass.
-- CLM-349-034 approved for course 12-14: Example: "I'd leave the code alone, ask what it's asking me to do, and call the person on a number I already have."
-- CLM-349-034 approved for course 12-14, adults: Adult, ask one question: "What if they say there's no time?" Let them answer in their own words.
-- CLM-349-035 approved for course 12-14: The code stays on the phone.
-- CLM-349-035 approved for course 12-14: Fresh case
-- CLM-349-036 approved for course 12-14: Say your first sentence
-- CLM-349-036 approved for course 12-14: It's a scam
-- CLM-349-036 approved for course 12-14: Reply normally
+- CLM-349-037 approved for course 12-14: A voice note
+- CLM-349-037 approved for course 12-14: Decide first. We'll talk about it after.
+- CLM-349-037 approved for course 12-14: Mum (new number)
+- CLM-349-037 approved for course 12-14: Voice note, written out: "It's me. I'm in trouble. I need the code from the banking text on your phone, quickly. Don't call anyone."
+- CLM-349-037 approved for course 12-14: Send the code from the banking text now
+- CLM-349-037 approved for course 12-14: Let’s try that choice again. A banking code is a key to an account.
+- CLM-349-037 approved for course 12-14: Someone else could get into the account.
+- CLM-349-037 approved for course 12-14: Rewind and leave the code unread.
+- CLM-349-037 approved for course 12-14: Wait a while and see what happens
+- CLM-349-037 approved for course 12-14: The voice note still needs checking.
+- CLM-349-037 approved for course 12-14: Leave the code and check another way
+- CLM-349-037 approved for course 12-14: You have time to check the voice note.
+- CLM-349-037 approved for course 12-14: Find who to call
+- CLM-349-037 approved for course 12-14: Dad · 07700 900321
+- CLM-349-037 approved for course 12-14: Dad picks up.
+- CLM-349-037 approved for course 12-14: Mum · 07700 900323
+- CLM-349-037 approved for course 12-14: That's the number from the voice note. You can't tell who would answer it. Find one you already had.
+- CLM-349-037 approved for course 12-14: The new caller could repeat the same story.
+- CLM-349-037 approved for course 12-14: End the call and look in your contacts.
+- CLM-349-037 approved for course 12-14: Mum · 07700 900322
+- CLM-349-037 approved for course 12-14: Yes: her saved number, a channel you already had.
+- CLM-349-037 approved for course 12-14: The familiar number rings.
+- CLM-349-037 approved for course 12-14: Mum picks up and waits for your question.
+- CLM-349-037 approved for course 12-14: School office · 01632 960041
+- CLM-349-037 approved for course 12-14: Unknown caller · 07700 900323
+- CLM-349-037 approved for course 12-14: End the call and find a number you recognise.
+- CLM-349-037 approved for course 12-14: Before you see ours, say or point to what you'd say first when they pick up. The adult listens.
+- CLM-349-037 approved for course 12-14: Example: "Hi, it's me. Did you just send me a voice note asking for a code?"
+- CLM-349-037 approved for course 12-14, adults: Adult, if Mum was called, play Mum: "What? No, I'm at work, I'm fine!"
+- CLM-349-037 approved for course 12-14, adults: If Dad was called, play Dad: "No idea, but I'll ring Mum on her normal number right now and call you back. Don't send anything."
+- CLM-349-037 approved for course 12-14, adults: Run it again with the adult as a pushy caller: "There's no time, just send it." Practise: "I'm going to call you back on your normal number." Then end the pretend call.
+- CLM-349-037 approved for course 12-14: The move
+- CLM-349-037 approved for course 12-14: Some computer tools can copy how a voice sounds from a short recording, and an account can wear anyone's name and photo. So the question isn't "does this sound like her?" It's "what is it asking me to do?"
+- CLM-349-037 approved for course 12-14: The check is a channel you already have: a saved number, or face to face.
+- CLM-349-037 approved for course 12-14: jess_new_acc
+- CLM-349-037 approved for course 12-14: hey it's me, new account, old one got hacked. can you send money, it's urgent, don't message my old account
+- CLM-349-037 approved for course 12-14: Ask Jess in person, or call her saved number
+- CLM-349-037 approved for course 12-14: Yes. A channel that doesn't depend on either account.
+- CLM-349-037 approved for course 12-14: Both chats stay quiet.
+- CLM-349-037 approved for course 12-14: You can hear Jess’s side before offering help.
+- CLM-349-037 approved for course 12-14: Send the money she asks for
+- CLM-349-037 approved for course 12-14: The money could miss Jess entirely.
+- CLM-349-037 approved for course 12-14: Message Jess on her old account to ask if it's her
+- CLM-349-037 approved for course 12-14: If it really was hacked, someone else may be reading it. Use a channel that doesn't depend on that account.
+- CLM-349-037 approved for course 12-14: Both accounts might give the same reply.
+- CLM-349-037 approved for course 12-14: Leave both chats and try a call.
+- CLM-349-037 approved for course 12-14: Your phone has had Gran saved as 07700 900461 for years. This message came from 07700 900461.
+- CLM-349-037 approved for course 12-14: Gran · 07700 900461
+- CLM-349-037 approved for course 12-14: Can you help me set up the photo app on Sunday?
+- CLM-349-037 approved for course 12-14: This asks about Sunday. You can reply, wait or check with Gran separately. Keep passwords and codes private. What does Gran want you to send?
+- CLM-349-037 approved for course 12-14: Gran might think you’re busy.
+- CLM-349-037 approved for course 12-14: Read again to see what she wants to arrange.
+- CLM-349-037 approved for course 12-14: Yes. It fits what you know about Gran and asks for nothing private. You can reply, wait or check separately. Plenty of messages are just ordinary.
+- CLM-349-037 approved for course 12-14: Gran can plan for Sunday.
+- CLM-349-037 approved for course 12-14: You’ve arranged a time to help.
+- CLM-349-037 approved for course 12-14: Wait and ask Gran in person
+- CLM-349-037 approved for course 12-14: That works. You can check another way. This only asks about Sunday. Keep family words, sign-in codes and passwords out of the chat.
+- CLM-349-037 approved for course 12-14: Gran laughs and says it’s only about Sunday.
+- CLM-349-037 approved for course 12-14: You can plan the photo app together.
+- CLM-349-037 approved for course 12-14: You recognise your duet partner’s voice. You’ve both been rehearsing for the concert. What do you do?
+- CLM-349-037 approved for course 12-14: Voice note from Nell
+- CLM-349-037 approved for course 12-14: I’ve lost my part. Can you send me your login for the music room so I can print it before lunch?
+- CLM-349-037 approved for course 12-14: Keep my login private and check what Nell needs
+- CLM-349-037 approved for course 12-14: You can help with the music without sharing an account.
+- CLM-349-037 approved for course 12-14: The music can wait a moment.
+- CLM-349-037 approved for course 12-14: You keep control of your account.
+- CLM-349-037 approved for course 12-14: Send Nell my login so she can print it before lunch
+- CLM-349-037 approved for course 12-14: Let’s try that choice again. That would let someone use your account.
+- CLM-349-037 approved for course 12-14: Someone else could use your account.
+- CLM-349-037 approved for course 12-14: Go back and offer help without the login.
+- CLM-349-037 approved for course 12-14: Ask her to sing our first line to prove it’s her
+- CLM-349-037 approved for course 12-14: Other people heard you rehearse too.
+- CLM-349-037 approved for course 12-14: A familiar tune comes back.
+- CLM-349-037 approved for course 12-14: Put the recording aside and check another way.
+- CLM-349-037 approved for course 12-14: Who gets the call?
+- CLM-349-037 approved for course 12-14: You want to ask Nell about her copy. Which number do you pick?
+- CLM-349-037 approved for course 12-14: Before today, your phone already had Nell at 07700 900431. The recording came from 07700 900432.
+- CLM-349-037 approved for course 12-14: Nell · 07700 900432
+- CLM-349-037 approved for course 12-14: The same voice asks again.
+- CLM-349-037 approved for course 12-14: End the call and look for Nell in contacts.
+- CLM-349-037 approved for course 12-14: Music teacher · 01632 960044
+- CLM-349-037 approved for course 12-14: Asking an adult can help. To check this request with Nell herself, which number did you already have?
+- CLM-349-037 approved for course 12-14: The teacher hasn’t heard from Nell today.
+- CLM-349-037 approved for course 12-14: Look for Nell in your contacts.
+- CLM-349-037 approved for course 12-14: Nell · 07700 900431
+- CLM-349-037 approved for course 12-14: Nell says, “My copy’s in my bag. I didn’t send that.” Leave the message unanswered and tell the music teacher.
+- CLM-349-037 approved for course 12-14: Nell checks her bag.
+- CLM-349-037 approved for course 12-14: You can ask whether she needs a copy.
+- CLM-349-037 approved for course 12-14: Teach the adult how you would check a message that asks for a code, as if they were a friend who had just got one. Use your notes if you want. Say it, point or pass.
+- CLM-349-037 approved for course 12-14: Example: "I'd leave the code alone, ask what it's asking me to do, and call the person on a number I already have."
+- CLM-349-037 approved for course 12-14, adults: Adult, ask one question: "What if they say there's no time?" Let them answer in their own words.
+- CLM-349-038 approved for course 12-14: The code stays on the phone.
+- CLM-349-038 approved for course 12-14: Fresh case
+- CLM-349-039 approved for course 12-14: Say your first sentence
+- CLM-349-039 approved for course 12-14: It's a scam
+- CLM-349-039 approved for course 12-14: Reply normally
