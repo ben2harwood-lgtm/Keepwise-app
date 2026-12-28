@@ -42,7 +42,7 @@ What's stored is the only copy: the page never holds a tick to save later.
 
 - **Which check-in.** The plan's own random tag (the `k` of the adult who made it, given in `startMap`), and the day of the check-in before,
   or the day the plan was made and that there was none. Finishing always changes this, and so does making another plan, so old ticks
-  are refused even if the browser wouldn't delete them. Plans made before 28 December 2026 have no tag: they work without one, and keep their ticks when sharing gives them one. A second
+  are refused even if the browser wouldn't delete them. Plans made before 28 December 2026 have no tag: they work without one, and keep their ticks when sharing gives them one, apart from the phone step, which is asked again. A second
   check-in can't be opened or finished on the day of the last.
 - **30 days** from the first tick. After that they're ignored, and deleted the next time the household page opens, as damaged and
   finished ones are. If a delete fails, for any reason, the page says so and offers to try again. So does the Sharing page when

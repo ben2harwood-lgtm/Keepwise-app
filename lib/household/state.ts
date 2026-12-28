@@ -358,11 +358,11 @@ export function firstMap(who: FirstPerson, devices: DeviceId[], confirmed: Retur
   return map;
 }
 
-/** "You" is always first. */
+/** "You" is always first. Everyone has a tag from the start, so turning on sharing never makes a child look like a new one. */
 export function startMap(draft: Draft, today: string): HouseholdMap {
   const people: Person[] = [{ ...blank("p1", "you"), k: personTag() }];
   const add = (person: Omit<Person, "id">) => {
-    if (people.length < MAX_PEOPLE) people.push({ ...person, id: `p${people.length + 1}` as PersonId });
+    if (people.length < MAX_PEOPLE) people.push({ ...person, id: `p${people.length + 1}` as PersonId, k: personTag() });
   };
   for (const relation of draft.adults) add({ ...blank("p0", "adult"), relation });
   for (const ageBand of draft.children) add({ ...blank("p0", "child"), ageBand, bandOn: today });
@@ -388,7 +388,7 @@ export function nextPersonId(map: HouseholdMap): PersonId | null {
   return null;
 }
 
-/** Everyone gets a tag (most people from the first questions have none), so a shared plan never has untagged people. */
+/** Everyone gets a tag (people from the first questions had none before 28 December 2026), so a shared plan never has untagged people. */
 export function tagEveryone(map: StoredMap): StoredMap {
   return map.people.every((person) => person.k !== undefined) ? map
     : { ...map, people: map.people.map((person) => (person.k === undefined ? { ...person, k: personTag() } : person)) };

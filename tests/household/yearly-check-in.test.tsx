@@ -319,6 +319,16 @@ describe("ticks", () => {
     expect(loadTicks(tagged, made).ticks?.done).toEqual(["changed", "ai"]);
     expect(await clearFinished(tagged)).toBe("cleared");
   });
+  it("keep the phone step when sharing starts, as everyone in a new plan has a tag already", async () => {
+    const at = browser(map);
+    expect(map.people.every(p => p.k)).toBe(true);
+    expect(await saveTick(map, "phones", true, made)).toBe("saved");
+    const shared = tagEveryone(map) as HouseholdMap;
+    at.put(shared);
+    const kept = loadTicks(shared, made).ticks;
+    expect(kidsChanged(kept, phoneKids(shared))).toBe(false);
+    expect(settled(kept, phoneKids(shared))?.done).toEqual(["phones"]);
+  });
   it("made again the same are kept when an earlier clear is tried again", async () => {
     const at = browser(map);
     await saveTick(map, "ai", true, made);
