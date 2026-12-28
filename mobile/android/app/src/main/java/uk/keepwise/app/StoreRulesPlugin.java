@@ -86,8 +86,19 @@ public class StoreRulesPlugin extends Plugin {
     // J01-5: the checked name and type of the file being saved, for createDocument.
     private String savingName;
     private String savingType;
+    // J01-4: the save in progress is the page itself as a PDF (savePdf), not bytes from the web.
+    private boolean savingPdf;
     // J01-5: the folder the family chose once (a tree URI with a persisted grant), in app-private preferences.
     private static final String SAVE_FOLDER = "kw.saveFolder";
+
+    // Wording pending Ben's approval (content/claims/register.json). Neither shows, and Save as PDF isn't offered,
+    // until its claim is approved; flip each flag only then (mobile/tests/store-rules.test.mjs checks they match).
+    // CLM-414-001: the label the website shows for Save as PDF, handed over by fileSupport.
+    static final boolean SAVE_AS_PDF_APPROVED = false;
+    static final String SAVE_AS_PDF_LABEL = "Save as PDF to print";
+    // CLM-414-002: the line shown before the folder picker opens the first time.
+    static final boolean FOLDER_LINE_APPROVED = false;
+    static final String FOLDER_LINE = "Choose a folder for your KeepWise files. Next time they’ll save there.";
     // J01-12: wall-clock time of the last re-lock (System.currentTimeMillis), 0 if none.
     private long relockedAt;
     private Uri picked;
@@ -100,7 +111,7 @@ public class StoreRulesPlugin extends Plugin {
     // origins only), by callback id, with the page they came from. Capacitor falls back to a JavascriptInterface (any
     // frame) if the listener can't be registered; those calls arrive on another thread and are never recorded here.
     private static final Map<String, Integer> received = new ConcurrentHashMap<>();
-    private static final Set<String> FILE_METHODS = new HashSet<>(Arrays.asList("fileSupport", "saveFile", "print"));
+    private static final Set<String> FILE_METHODS = new HashSet<>(Arrays.asList("fileSupport", "saveFile", "print", "savePdf"));
 
     /** MainActivity runs this on every plugin call message before Capacitor's own handling. */
     static void received(JSObject message) {
@@ -484,6 +495,11 @@ public class StoreRulesPlugin extends Plugin {
         return HouseholdLock.requiresUnlock(view().getUrl()) && enabled();
     }
 
+    /** J01-4: Save as PDF is offered where print is off, once its label (CLM-414-001) is approved. UI thread. */
+    private boolean pdfHere() {
+        return SAVE_AS_PDF_APPROVED && printOffHere();
+    }
+
     /** Save and print may start: main-frame bridge, the KeepWise site on screen, nothing locked or covered. */
     private boolean filesAllowed() {
         return mainFrameOnlyBridge() && onKeepWiseSite() && !filesBlocked();
@@ -498,6 +514,10 @@ public class StoreRulesPlugin extends Plugin {
             response.put("save", true);
             // J08-10: only offer print where the device can actually print. J01-4: and not where print is off.
             response.put("print", canPrint() && !printOffHere());
+            // J01-4: where print is off, the page can be saved as a PDF instead, once its label is approved.
+            boolean pdf = pdfHere();
+            response.put("pdf", pdf);
+            if (pdf) response.put("pdfLabel", SAVE_AS_PDF_LABEL);
             call.resolve(response);
         });
     }
@@ -522,6 +542,7 @@ public class StoreRulesPlugin extends Plugin {
             saving = call;
             savingPage = from;
             savingSince = since;
+            savingPdf = false;
             String name = call.getString("name");
             String requested = call.getString("type");
             String base64 = call.getString("base64");
@@ -543,26 +564,83 @@ public class StoreRulesPlugin extends Plugin {
                     }
                     savingName = name;
                     savingType = type;
-                    // J01-5: a folder chosen before, still granted: create the file there now (the same checks).
-                    Uri folder = savedFolder();
-                    if (folder != null) {
-                        picked = folder;
-                        acceptPickedSave();
-                        return;
-                    }
-                    // Starts in Documents where the device has it (only where the picker opens; the family can move).
-                    Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE)
-                        .putExtra(DocumentsContract.EXTRA_INITIAL_URI, DocumentsContract.buildDocumentUri(
-                            "com.android.externalstorage.documents", "primary:Documents"));
-                    try {
-                        savePicker.launch(intent);
-                    } catch (ActivityNotFoundException | IllegalStateException e) {
-                        saving = null;
-                        call.reject("unavailable");
-                    }
+                    chooseFolder(call);
                 });
             });
         });
+    }
+
+    /**
+     * J01-4: on a page the household lock protects (where print is off), saves the page itself as a PDF, made by the
+     * WebView's own print adapter with no preview, into a new document in the chosen folder: the same tied-down save
+     * as backups (page, since and the lock are checked again before the page is drawn into the file). The family
+     * prints it from Files or Drive. Offered only once its label is approved (pdfHere).
+     */
+    @PluginMethod public void savePdf(PluginCall call) {
+        Integer page = takeReceived(call.getCallbackId());
+        String from = call.getString("page");
+        Long since = call.getLong("since");
+        getActivity().runOnUiThread(() -> {
+            if (page == null || page != pages || !pdfHere()) { call.reject("unavailable"); return; }
+            if (!StoreRules.saveStillWanted(from, since, view().getUrl(), relockedAt) || !filesAllowed()) {
+                call.reject("unavailable");
+                return;
+            }
+            if (sheetOpen()) { call.reject("busy"); return; }
+            saving = call;
+            savingPage = from;
+            savingSince = since;
+            savingPdf = true;
+            savingName = "KeepWise.pdf";
+            savingType = "application/pdf";
+            chooseFolder(call);
+        });
+    }
+
+    /** J01-5: the remembered folder at once, or the folder picker (after the approved folder line, if any). UI thread. */
+    private void chooseFolder(PluginCall call) {
+        // A folder chosen before, still granted: create the file there now (the same checks).
+        Uri folder = savedFolder();
+        if (folder != null) {
+            picked = folder;
+            acceptPickedSave();
+            return;
+        }
+        if (!FOLDER_LINE_APPROVED) { openFolderPicker(call); return; }
+        // CLM-414-002, once approved: one line first. The buttons are the system's own OK and Cancel.
+        new android.app.AlertDialog.Builder(getActivity())
+            .setMessage(FOLDER_LINE)
+            .setPositiveButton(android.R.string.ok, (dialog, which) -> {
+                if (saving != call) return;
+                if (!filesAllowed() || !StoreRules.saveStillWanted(savingPage, savingSince, view().getUrl(), relockedAt)) {
+                    saving = null;
+                    call.reject("unavailable");
+                    return;
+                }
+                openFolderPicker(call);
+            })
+            .setNegativeButton(android.R.string.cancel, (dialog, which) -> dialog.cancel())
+            .setOnCancelListener(dialog -> {
+                if (saving != call) return;
+                saving = null;
+                JSObject response = new JSObject();
+                response.put("outcome", "cancelled");
+                call.resolve(response);
+            })
+            .show();
+    }
+
+    private void openFolderPicker(PluginCall call) {
+        // Starts in Documents where the device has it (only where the picker opens; the family can move).
+        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE)
+            .putExtra(DocumentsContract.EXTRA_INITIAL_URI, DocumentsContract.buildDocumentUri(
+                "com.android.externalstorage.documents", "primary:Documents"));
+        try {
+            savePicker.launch(intent);
+        } catch (ActivityNotFoundException | IllegalStateException e) {
+            saving = null;
+            call.reject("unavailable");
+        }
     }
 
     private void saveResult(ActivityResult result) {
@@ -613,6 +691,7 @@ public class StoreRulesPlugin extends Plugin {
         // A write left running by an earlier, rebuilt activity: never two at once.
         if (!WRITING.compareAndSet(false, true)) { saving = null; call.reject("busy"); return; }
         // The next save waits until this write has finished (saving stays set).
+        if (savingPdf) { savePdfInto(call, target); return; }
         Context context = getContext().getApplicationContext();
         Activity activity = getActivity();
         String base64 = call.getString("base64");
@@ -643,6 +722,54 @@ public class StoreRulesPlugin extends Plugin {
     }
 
     /**
+     * J01-4: the PDF half of acceptPickedSave (WRITING is held). The new document is made and opened on the worker;
+     * the page is drawn into it on the UI thread, after page, since and the lock are checked once more.
+     */
+    private void savePdfInto(PluginCall call, Uri folder) {
+        Context context = getContext().getApplicationContext();
+        Activity activity = getActivity();
+        String name = savingName;
+        FILE_WRITER.execute(() -> {
+            ParcelFileDescriptor file = openNewDocument(context, folder, name, "application/pdf");
+            if (activity.isFinishing() || activity.isDestroyed()) { pdfDone(activity, call, file, false, null); return; }
+            activity.runOnUiThread(() -> {
+                if (file == null || saving != call) { pdfDone(activity, call, file, false, null); return; }
+                if (!filesAllowed() || !StoreRules.saveStillWanted(savingPage, savingSince, view().getUrl(), relockedAt)) {
+                    pdfDone(activity, call, file, false, "unavailable");
+                    return;
+                }
+                PrintAttributes attributes = new PrintAttributes.Builder()
+                    .setMediaSize(PrintAttributes.MediaSize.ISO_A4)
+                    .setResolution(new PrintAttributes.Resolution("pdf", "pdf", 600, 600))
+                    .setMinMargins(PrintAttributes.Margins.NO_MARGINS)
+                    .build();
+                android.print.PdfWriter.write(view().createPrintDocumentAdapter("KeepWise"), attributes, file,
+                    written -> pdfDone(activity, call, file, written, null));
+            });
+        });
+    }
+
+    /** J01-4: closes the PDF (on the worker), lets the next save or print start, and answers the call once. */
+    private void pdfDone(Activity activity, PluginCall call, ParcelFileDescriptor file, boolean written, String refusal) {
+        FILE_WRITER.execute(() -> {
+            boolean done = file != null && closeDocument(file, written);
+            WRITING.set(false);
+            if (activity.isFinishing() || activity.isDestroyed()) return;
+            activity.runOnUiThread(() -> {
+                if (saving != call) return;
+                saving = null;
+                if (done) {
+                    JSObject response = new JSObject();
+                    response.put("outcome", "shared");
+                    call.resolve(response);
+                } else {
+                    call.reject(refusal != null ? refusal : "failed");
+                }
+            });
+        });
+    }
+
+    /**
      * J01-5: the folder chosen before, if this app still holds a persisted write grant for it (the family may have
      * taken it away, or the folder may have gone), else null and the folder is asked for again. UI thread.
      */
@@ -665,8 +792,33 @@ public class StoreRulesPlugin extends Plugin {
      * where it supports it) and the call fails; nothing is deleted. Worker thread only.
      */
     private static boolean writeNewDocument(Context context, Uri folder, String name, String type, String base64) {
-        // J08-2: only a content:// folder that this app holds a write grant for, and never one of the app's own
-        // providers (where the app's own access would apply).
+        byte[] bytes;
+        try {
+            bytes = StoreRules.decodeFile(base64);
+        } catch (OutOfMemoryError e) {
+            bytes = null;
+        }
+        if (bytes == null) return false;
+        ParcelFileDescriptor file = openNewDocument(context, folder, name, type);
+        if (file == null) return false;
+        boolean written;
+        try {
+            // Not closed itself: the descriptor stays owned by `file`, which is closed (or closed with an error) below.
+            FileOutputStream out = new FileOutputStream(file.getFileDescriptor());
+            out.write(bytes);
+            out.flush();
+            written = true;
+        } catch (Exception | OutOfMemoryError e) {
+            written = false;
+        }
+        return closeDocument(file, written);
+    }
+
+    /**
+     * J01-5: a new document in the chosen folder, opened with "w", or null. Only a content:// folder that this app
+     * holds a write grant for, and never one of the app's own providers (J08-2). Worker thread only.
+     */
+    private static ParcelFileDescriptor openNewDocument(Context context, Uri folder, String name, String type) {
         boolean tree;
         try {
             tree = DocumentsContract.isTreeUri(folder);
@@ -676,51 +828,38 @@ public class StoreRulesPlugin extends Plugin {
         boolean granted = context.checkUriPermission(folder, Process.myPid(), Process.myUid(),
             Intent.FLAG_GRANT_WRITE_URI_PERMISSION) == PackageManager.PERMISSION_GRANTED;
         if (!StoreRules.isSaveTarget(folder.getScheme(), folder.getAuthority(), tree, granted, ownAuthorities(context))) {
-            return false;
+            return null;
         }
-        if (name == null || type == null) return false;
+        if (name == null || type == null) return null;
         ContentResolver resolver = context.getContentResolver();
         Uri parent;
         try {
             parent = DocumentsContract.buildDocumentUriUsingTree(folder, DocumentsContract.getTreeDocumentId(folder));
         } catch (RuntimeException e) {
-            return false;
+            return null;
         }
         // The provider must say it can create documents in this folder. If it can't (or the folder has gone), the
         // folder is forgotten, and the next save asks for one again.
         if (!StoreRules.canCreateIn(documentFlags(resolver, parent))) {
             forgetFolder(context, folder);
-            return false;
+            return null;
         }
-        byte[] bytes;
-        try {
-            bytes = StoreRules.decodeFile(base64);
-        } catch (OutOfMemoryError e) {
-            bytes = null;
-        }
-        if (bytes == null) return false;
         Uri target;
         try {
             target = DocumentsContract.createDocument(resolver, parent, type, name);
         } catch (Exception e) {
             target = null;
         }
-        if (target == null) return false;
-        ParcelFileDescriptor file = null;
-        boolean written = false;
+        if (target == null) return null;
         try {
-            file = resolver.openFileDescriptor(target, "w");
-            if (file != null) {
-                // Not closed itself: the descriptor stays owned by `file`, which is closed (or closed with an error) below.
-                FileOutputStream out = new FileOutputStream(file.getFileDescriptor());
-                out.write(bytes);
-                out.flush();
-                written = true;
-            }
-        } catch (Exception | OutOfMemoryError e) {
-            written = false;
+            return resolver.openFileDescriptor(target, "w");
+        } catch (Exception e) {
+            return null;
         }
-        if (file == null) return false;
+    }
+
+    /** Closes a written document, or tells the provider the write failed (closeWithError). True if it was written. */
+    private static boolean closeDocument(ParcelFileDescriptor file, boolean written) {
         try {
             if (written) file.close();
             else file.closeWithError("Save failed");

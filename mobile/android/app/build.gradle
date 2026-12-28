@@ -65,6 +65,17 @@ dependencies {
 
 apply from: 'capacitor.build.gradle'
 
+// BridgeFileCallsTest starts the real Capacitor bridge, which reads capacitor.config.json from the app's assets.
+// `npx cap sync` writes that file; a debug build or unit-test run without a sync gets the project's own config (the
+// file cap sync starts from). A file a sync wrote is never replaced, and release builds are untouched.
+def capConfig = file('src/main/assets/capacitor.config.json')
+def copyCapConfig = tasks.register('copyCapConfigForDebug', Copy) {
+    from('../../capacitor.config.json')
+    into('src/main/assets')
+    onlyIf { !capConfig.exists() }
+}
+tasks.matching { it.name == 'mergeDebugAssets' }.configureEach { dependsOn copyCapConfig }
+
 try {
     def servicesJSON = file('google-services.json')
     if (servicesJSON.text) {

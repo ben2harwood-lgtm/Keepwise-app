@@ -417,3 +417,32 @@ test("A8 (J08-12): the native save and print guards stay in place", () => {
     }
   }
 });
+
+test("A8: Save as PDF and the folder line are registered, and stay off until Ben approves them", () => {
+  const android = read("android/app/src/main/java/uk/keepwise/app/StoreRulesPlugin.java");
+  const { claims } = JSON.parse(read("../content/claims/register.json"));
+  const gates = [
+    ["CLM-414-001", "SAVE_AS_PDF_APPROVED", "SAVE_AS_PDF_LABEL"],
+    ["CLM-414-002", "FOLDER_LINE_APPROVED", "FOLDER_LINE"],
+  ];
+  for (const [id, flag, text] of gates) {
+    const claim = claims.find(c => c.id === id);
+    assert.ok(claim, id);
+    assert.ok(claim.sources.includes("mobile/android/app/src/main/java/uk/keepwise/app/StoreRulesPlugin.java"), id);
+    const wording = android.match(new RegExp(`static final String ${text} = "([^"]*)";`))?.[1];
+    assert.equal(wording, claim.wording, `${id}: the shipped words are the registered words`);
+    const approved = android.match(new RegExp(`static final boolean ${flag} = (true|false);`))?.[1];
+    assert.equal(approved, String(claim.status === "approved"), `${id}: flip ${flag} only once the claim is approved`);
+  }
+  // Each text is used only behind its flag.
+  assert.match(android, /return SAVE_AS_PDF_APPROVED && printOffHere\(\);/);
+  assert.match(android, /if \(pdf\) response\.put\("pdfLabel", SAVE_AS_PDF_LABEL\);/);
+  assert.match(android, /if \(page == null \|\| page != pages \|\| !pdfHere\(\)\) \{ call\.reject\("unavailable"\); return; \}/);
+  assert.match(android, /if \(!FOLDER_LINE_APPROVED\) \{ openFolderPicker\(call\); return; \}\s*\/\/[^\n]*\n\s*new android\.app\.AlertDialog\.Builder\(getActivity\(\)\)\s*\.setMessage\(FOLDER_LINE\)/);
+  assert.equal((android.match(/SAVE_AS_PDF_LABEL|FOLDER_LINE\b/g) ?? []).length, 4, "each text declared once and used once");
+  // Save as PDF goes through the same tied-down save: a new document in the chosen folder, checked again before drawing.
+  const pdf = android.slice(android.indexOf("private void savePdfInto("), android.indexOf("private void pdfDone("));
+  assert.match(pdf, /openNewDocument\(context, folder, name, "application\/pdf"\)/);
+  assert.match(pdf, /if \(!filesAllowed\(\) \|\| !StoreRules\.saveStillWanted\(savingPage, savingSince, view\(\)\.getUrl\(\), relockedAt\)\)/);
+  assert.match(pdf, /PdfWriter\.write\(view\(\)\.createPrintDocumentAdapter\("KeepWise"\), attributes, file,/);
+});

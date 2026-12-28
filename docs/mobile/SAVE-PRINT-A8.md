@@ -28,16 +28,23 @@ answers `print: false` there and `print()` rejects "unavailable". Print works ev
 when the lock is off. Wrapping the print adapter, bringing the app back in front and cancelling the job on a re-lock
 were looked at and can't be made reliable: the system print preview runs in the print spooler above the app, so the
 app only notices a re-lock when it comes back itself; Android blocks an app from bringing itself to the front from
-the background; and pages already rendered in the preview (and a PDF saved from them) don't ask the app again. On
-iPhone a
-re-lock closes an open share sheet or print preview (answered "cancelled"); while the app is away the open sheet is
+the background; and pages already rendered in the preview (and a PDF saved from them) don't ask the app again.
+Instead, on those pages the print action becomes Save as PDF (`savePdf`): the WebView's own print adapter writes the
+page as a PDF, with no preview, into a new document in the family's chosen folder, through the same save as backups
+(the record, `page`, `since`, the lock and the page on screen are checked before the folder is used and again just
+before the page is drawn into the file). The family prints it from Files or Drive. Its label, "Save as PDF to print",
+is wording pending Ben's approval (CLM-414-001): until it is approved `fileSupport` answers `pdf: false`, `savePdf`
+refuses, and the web side shows no Save as PDF control (print stays off there, as above). Once approved,
+`SAVE_AS_PDF_APPROVED` in StoreRulesPlugin.java is set to true and `fileSupport` hands the label over as `pdfLabel`.
+On iPhone a re-lock closes an open share sheet or print preview (answered "cancelled"); while the app is away the open sheet is
 covered too. A file a destination already took, or a job already sent, is not affected.
 
 | Call | Answer |
 |---|---|
-| `fileSupport()` | `{ save: true, print: <the device can print, and print isn't off on this page> }`, or rejects ("unavailable") |
+| `fileSupport()` | `{ save: true, print: <the device can print, and print isn't off on this page>, pdf: <Android: Save as PDF is offered here>, pdfLabel? }`, or rejects ("unavailable") |
 | `saveFile({ name, type, base64, page, since })` | `{ outcome: "shared" }` or `{ outcome: "cancelled" }`; rejects with "busy", "unavailable" or "failed" |
 | `print()` | `{ outcome: "opened" }` or `{ outcome: "cancelled" }`; rejects with "busy", "unavailable" or "failed" |
+| `savePdf({ page, since })` (Android) | `{ outcome: "shared" }` or `{ outcome: "cancelled" }`; rejects with "busy", "unavailable" or "failed" |
 
 The rejection's message is exactly one of those three words; the web helper (`lib/files/output.ts`) reads it.
 
@@ -71,8 +78,11 @@ One sheet at a time: a second save or print while one is open rejects with "busy
   the base64 is decoded only once the folder is known, written straight into the new file, then dropped. Only
   content:// folders the app holds write access to (never its own providers) are used. Known behaviour: on Android
   11 and later the system picker won't allow the top of Downloads or the top of the phone's storage; choose a folder
-  inside them (for example Documents, or a new folder in Downloads). The app has no control yet to choose a different
-  folder later (that needs new wording). A failed save may leave an empty or incomplete file. Keep your previous backup until you have checked the new one. If the app is killed while the picker is open, the save is lost and nothing is written later. Print uses the system print sheet with
+  inside them (for example Documents, or a new folder in Downloads). Before the picker opens the first time, the app
+  will show one line, "Choose a folder for your KeepWise files. Next time they’ll save there.", with the system's own
+  OK and Cancel; that line is wording pending Ben's approval (CLM-414-002), so until `FOLDER_LINE_APPROVED` is set the
+  picker opens with no app text. The app has no control yet to choose a different folder later (that needs new
+  wording). A failed save may leave an empty or incomplete file. Keep your previous backup until you have checked the new one. If the app is killed while the picker is open, the save is lost and nothing is written later. Print uses the system print sheet with
   the page itself; no file.
 
 ## Manual device test (both apps)
@@ -96,6 +106,11 @@ Use a signed-in member on the KeepWise site, with the web side's save and print 
 6. **Temporary folder (iPhone).** After each of 1 to 3, `tmp/KeepWiseFiles` holds nothing.
 7. **Print.** Print a household plan page (Android: with the household lock off; with it on, print isn't offered
    there and `print()` is refused).
+7a. **Save as PDF (Android, once CLM-414-001 is approved).** With the lock on and unlocked, on a household plan page,
+   `fileSupport()` answers `pdf: true` with the label. Save as PDF: a new PDF of the page appears in the chosen folder
+   (a second one gets " (1)"); it opens and prints from Files or Drive. Before approval: `pdf: false` and `savePdf()`
+   is refused. Tap Save as PDF, then lock and stay away past the lock time while the folder picker is open: nothing
+   is written ("unavailable").
    Expect the print sheet, the page's print layout, "opened" after printing or saving as PDF, and "cancelled" after
    closing it. No file is left behind.
 8. **iPad.** The share and print sheets appear centred on the page in both orientations.
