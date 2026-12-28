@@ -144,3 +144,23 @@ records no confirmed date for any guide whatever this folder holds, and no page
 shows a check date, a check gap, the guide check list or a line promising
 them. Turning it on is its own commit, after the records and this checker pass
 Astra again and Ben agrees.
+
+### Locked until Astra passes the checker (added 28 December 2026, Astra roll-25 Q01)
+
+`GUIDE_CHECK_DATES_OPEN` is `GUIDE_CHECK_DATES_SWITCH` and a valid named
+approval in lib/trust/guide-check-dates-approval.mjs (the Astra run that passed,
+its PASS verdict, the commit it passed, the day it passed and the day Ben
+agreed). Turning the switch on without that record stops the build, and
+tests/trust/guide-check-dates-lock.test.ts fails. The record stays empty while
+any of these Astra findings on this checker is open:
+
+- **J01-1 (open):** literal asterisks. `12*#*34` shows as typed, but the
+  bold and italics rule strips the pair, so "Type 12#34" matches. Strip only
+  emphasis CommonMark would really render, and refuse uncertain pairs.
+- **J01-2 (open):** uneven sibling indentation. `1. Open Settings.`, a blank
+  line, then `  2. Tap Family.` are two items in CommonMark, but they read as
+  one step. Work out nesting from the first item's content position (marker
+  and following space), and refuse uncertain indentation.
+- **J01-4 (open):** a review row's Source must be one of the guide's sources
+  that carries the claimed consultation date. Today any guide source counts, so
+  a copied wrong link can stand beside an unrelated dated one.

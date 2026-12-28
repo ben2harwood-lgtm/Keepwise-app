@@ -1,4 +1,5 @@
 import { accountPathAllowed } from "./account-release.mjs";
+import { GUIDE_CHECK_DATES_APPROVAL, guideCheckDatesApproved } from "./trust/guide-check-dates-approval.mjs";
 // One build-time opt-in for the invitation and its exact destination in both releases.
 export const CODE_WORD_SHARE = process.env.NEXT_PUBLIC_CODE_WORD_SHARE === "1";
 export const CODE_WORD_JOIN = "/code-word/join";
@@ -42,10 +43,19 @@ export const FRESHNESS_PATH = "/trust/freshness";
  * Confirmed guide check dates (lib/trust/source-review.ts) are off for opening on 3 January (Astra roll-20 Q02): while
  * this is false the build records no confirmed date for any guide (scripts/generate-mdx.mjs), lib/content.ts returns
  * none even from an older generated file, and nothing that shows a check date, a check gap or the check list, or
- * promises them, renders (guide page, member what's-changed pages, trust page, footer, home and how-it-works). Flip
- * to true in its own commit once the review records and their checker have passed Astra again and Ben agrees.
+ * promises them, renders (guide page, member what's-changed pages, trust page and footer). Flip to true in its own
+ * commit once the review records and their checker have passed Astra again and Ben agrees, with the approval record.
  */
-export const GUIDE_CHECK_DATES_OPEN: boolean = false;
+const GUIDE_CHECK_DATES_SWITCH: boolean = false;
+/**
+ * Locked (Astra roll-25 Q01): the switch counts only with a valid named approval in
+ * lib/trust/guide-check-dates-approval.mjs. Turning the switch on without one stops the build here, so dates can't
+ * open by a one-word edit.
+ */
+if (GUIDE_CHECK_DATES_SWITCH && !guideCheckDatesApproved(GUIDE_CHECK_DATES_APPROVAL)) {
+  throw new Error("GUIDE_CHECK_DATES_SWITCH is on without a valid approval in lib/trust/guide-check-dates-approval.mjs");
+}
+export const GUIDE_CHECK_DATES_OPEN: boolean = GUIDE_CHECK_DATES_SWITCH && guideCheckDatesApproved(GUIDE_CHECK_DATES_APPROVAL);
 
 /** The on-device screenshot reader's own files, served from public/ocr. Listed by name, nothing else under /ocr. */
 export const OCR_ASSETS: readonly string[] = [

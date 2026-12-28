@@ -12,9 +12,8 @@ import { displayItems, servedPath } from "../../components/marketing/served";
 import { brand } from "../../lib/brand";
 import { offer } from "../../lib/offer";
 import { salesShown } from "../../lib/release";
-import { GUIDE_CHECK_DATES_OPEN } from "../../lib/launch";
 
-/** The Sourced card while guide check dates are off (CLM-433-014). */
+/** The Sourced card (CLM-433-014). */
 const SOURCED = "Each guide lists its sources. If we correct published advice, we record it in our public correction log.";
 
 export const metadata: Metadata = {
@@ -115,11 +114,9 @@ export default function HowItWorksPage() {
             </div>
             <div className="kw-home-trust">
               <div><h3>Your data</h3><p>{offer.data}</p></div>
-              {/* The dated words promise check dates, so while those are off (lib/launch.ts) the card says only what is
-                  true today (CLM-433-014, Astra roll-20 Q02). */}
-              {GUIDE_CHECK_DATES_OPEN
-                ? <div><h3>Sourced and dated</h3><p>Every step links to its source and shows when it was last checked. When something changes, we correct it and say so.</p></div>
-                : <div><h3>Sourced</h3><p>{SOURCED}</p></div>}
+              {/* Only what is true for every free guide (CLM-433-014). The old "Sourced and dated" words promised a check
+                  date on every step, which isn't true even with check dates on (Astra roll-25 Q01, J01-5). */}
+              <div><h3>Sourced</h3><p>{SOURCED}</p></div>
               <div><h3>What it isn&apos;t</h3><p>{offer.isnt}</p></div>
             </div>
           </div>
