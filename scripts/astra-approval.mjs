@@ -192,7 +192,7 @@ function within(line, text, same = (value) => value) {
 const GAP = /\u2026|\.{3}|\[[\w ]{1,30}\]|\$\{[^}]*\}/;
 const pieces = remember((text) => text.split(GAP).map(letters));
 /** Without spaces, or marks around it: "(\u00a399/yr)," is \u00a399/yr. */
-const bare = remember((value) => value.replace(/\s+/g, "").replace(/^[([{*_"'\u2018\u201c]+|[)\]}*_"'\u2019\u201d.,:;?!]+$/g, "").toLowerCase());
+const bare = remember((value) => value.replace(/\s+/g, "").replace(/^[-([{*_"'\u2018\u201c\u2013\u2014]+|[)\]}*_"'\u2019\u201d.,:;?!]+$/g, "").toLowerCase());
 /** How to tell whether a text with values left out, such as "Pay £\u2026 now.", could be another text once a page puts them in. Null when it leaves none out. */
 const template = remember((text) => {
   const bits = GAP.test(text) ? pieces(text) : [];
@@ -200,7 +200,7 @@ const template = remember((text) => {
   // With almost no letters, as in "£\u2026/yr" or "\u2026%", the signs decide, and only a number can fill the gap.
   if (bits.join("").length < 3) {
     const signs = text.replace(/\s+/g, "").toLowerCase().split(GAP);
-    signs[0] = signs[0].replace(/^[([{*_"'\u2018\u201c]+/, "");
+    signs[0] = signs[0].replace(/^[-([{*_"'\u2018\u201c\u2013\u2014]+/, "");
     signs[signs.length - 1] = signs.at(-1).replace(/[)\]}*_"'\u2019\u201d.,:;?!]+$/, "");
     if (!signs.join("")) return null;
     const whole = new RegExp(`^${signs.map((bit) => bit.replace(/[\\^$.*+?()[\]{}|/]/g, "\\$&")).join("[\u00a3$\u20ac]?[\\d.,]*\\d")}$`);
@@ -217,7 +217,7 @@ const template = remember((text) => {
       from = found + bit.length;
     }
     return true;
-  }, { start: first.slice(0, 4) });
+  }, { start: first.slice(0, 4), fixed: bits.join("") });
 });
 /** A line and each of its sentences, with their letters. */
 const each = remember((text) => [...new Set([text, ...sentences(text)])].map((one) => ({ one, whole: letters(one) })));
@@ -315,8 +315,11 @@ function verdict(answer, job) {
     if (/\bBETWEEN W\d|\bW\s+\d+\.\d|\b(?:LINES?|PAGES?)\s+\.\d|\bW\d+(?:\.\d+)?\s+(?:ONWARDS?|UPWARDS?|DOWNWARDS?|AND (?:ON|UP|AFTER|BELOW|ABOVE|DOWN)\s*(?:[.,;:]|$)|AND (?:THE|EVERYTHING|ALL)\b[^.\n]{0,20}\b(?:NEXT|AFTER|BELOW|ABOVE|FOLLOWING|REST)\b|(?:UP )?TO THE (?:END|LAST|BOTTOM|FINAL|REST)\b)/m.test(plain)) return null;
     // "W1.3 and those before it", "W1.3, plus the two above": lines given only by where they stand, straight after a number.
     // Further away, such words are mostly about the page ("a step above the price"). The reviewer's "doubts" hold the rest.
-    const placed = String.raw`(?:(?:(?:THOSE|THESE|THEM|THE|ANY|ONES?|LINES?|OTHERS?|EVERYTHING|ANYTHING|EACH|EVERY|ALL|BOTH|ITS)\b[^.\n]{0,30}\b)?(?:BEFORE|AFTER|ABOVE|BELOW|EARLIER|LATER|PREVIOUS|PRECEDING|PRIOR|FOLLOWING|NEXT|AROUND|EITHER SIDE|BESIDE|ADJOINING|ADJACENT|NEIGHBOU?R(?:S|ING)?|PREDECESSORS?|SUCCESSORS?|UPWARDS?|DOWNWARDS?|ONWARDS?)\b)`;
-    if (new RegExp(String.raw`\bW\d+(?:\.\d+)?\s*(?:[,;&+]\s*)?(?:AND|OR|PLUS|WITH|AS WELL AS|ALONG WITH|TOGETHER WITH|[,;&+])\s*${placed}`).test(plain) || /\b(?:EVERYTHING|ANYTHING|ALL|LINES?|THOSE|ONES?)\b[^.\n]{0,20}\b(?:UP TO|UNTIL|BEFORE|AFTER|ABOVE|BELOW|PRECEDING|FOLLOWING)\s+W\d/.test(plain)) return null;
+    const side = "(?:BEFORE|AFTER|ABOVE|BELOW|EARLIER|LATER|PREVIOUS|PRECEDING|PRIOR|FOLLOWING|NEXT|AROUND|EITHER SIDE|BESIDE|ADJOINING|ADJACENT|UPWARDS?|DOWNWARDS?|ONWARDS?)";
+    const some = String.raw`(?:THOSE|THESE|THEM|ONES|LINES?|OTHERS|EVERYTHING|ANYTHING|EACH|EVERY ONE|ALL|BOTH|THE (?:ONES?|TWO|THREE|FOUR|FIVE|SIX|\d+|FEW|LINES?|OTHERS?|REST))`;
+    const placed = String.raw`(?:${some}\b[^.\n]{0,30}\b${side}\b|(?:THE |ALL |ANY )?${side}\s+(?:ONES?|LINES?|TWO|THREE|FOUR|FIVE|\d+)\b|(?:THE |ITS |ANY )?(?:IMMEDIATE )?(?:NEIGHBOU?RS?|PREDECESSORS?|SUCCESSORS?)\b|(?:NEIGHBOU?RING|ADJOINING|ADJACENT) LINES?\b)`;
+    if (new RegExp(String.raw`\bW\d+(?:\.\d+)?\s*(?:[,;]\s*)?(?:(?:AND|OR|PLUS|WITH|AS WELL AS|ALONG WITH|TOGETHER WITH|[,;&+])\s*${placed}|(?:AND|OR|PLUS|&|\+)\s*(?:THE )?${side}\s*(?:[.,;:]|$))`, "m").test(plain)
+      || /\b(?:EVERYTHING|ANYTHING|ALL|LINES|THOSE|ONES)\b[^.\n]{0,20}\b(?:UP TO|UNTIL|BEFORE|AFTER|ABOVE|BELOW|PRECEDING|FOLLOWING)\s+W\d/.test(plain)) return null;
     // "W1.1, 2 and 3", "line 1 is wrong" or "page 2 is unsafe", with a number this job has. Page 26 of a source, line 300 of a
     // file, 999 and 14 days are something else.
     const unit = String.raw`(?!\d|\s*(?:%|(?:MINUTE|HOUR|DAY|WEEK|MONTH|YEAR)S?\b|[AP]M\b))`;
@@ -545,8 +548,10 @@ export function astraProblems(claim, { root, today, files: cache = new Map(), be
   const fills = (all, some) => some.length > 0 && all.some(({ one, whole }) => some.some((fits) => fits(one, whole)));
   const near = (fits) => (fits.start?.length === 4 ? starts.get(fits.start) ?? [] : every).filter(({ one, whole }) => fits(one, whole));
   // A gap at either end of a text would swallow the line next to it. So joined lines don't count when a line among them that passed has this text by itself.
-  const joins = ({ one, whole, open }, good) => wholes.has(whole) || gapped.some((mine) => mine(one, whole) && !fills(good, [mine]))
-    || (open !== null && (open.length < 4 || starts.has(open)) && template(one) && near(template(one)).some((mine) => !good.some((line) => line.whole === mine.whole || template(mine.one)?.(line.one, line.whole))));
+  // By itself means with its gap filled, or left open in the line too. "Pay" alone isn't "Pay \u00a3\u2026" when the \u00a399 after it failed.
+  const byItself = (fits, { one, whole }) => Boolean(fits?.(one, whole)) && (GAP.test(one) || whole !== fits.fixed);
+  const joins = ({ one, whole, open }, good) => wholes.has(whole) || gapped.some((mine) => mine(one, whole) && !good.some((line) => byItself(mine, line)))
+    || (open !== null && (open.length < 4 || starts.has(open)) && template(one) && near(template(one)).some((mine) => !good.some((line) => line.whole === mine.whole || byItself(template(mine.one), line))));
   const same = ({ text, alone, over, good }) => inside(text) || (alone
     ? around(text) || fills(each(text), gapped) || templates(text).some((fits) => near(fits).length > 0)
     : over.some((run) => joins(run, good)));

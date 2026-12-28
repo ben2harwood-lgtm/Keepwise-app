@@ -425,6 +425,11 @@ describe("a later failure", () => {
     // A line that passed isn't blocked by the failure of the line next to it, even when it starts or ends with a gap.
     put("guide.mdx", "Open the app.\nLast checked [date]\n[name]'s tablet\n");
     for (const [wordingNow, sent] of [["Last checked [date]", "Last checked [date]"], ["Last checked [date]", "Last checked 3 May 2026"], ["Open the app.", "Open the app."]]) for (const next of ["Cancel any time.", "[removed]"]) expect(later({ wording: wordingNow }, [sent, next], { passed: "W1.1", failed: "W1.2" }), `${sent} ${next}`).toBe("");
+    for (const [wordingNow, sent, parts] of [["Pay £…", ["Pay", "£99"], { passed: "W1.1", failed: "W1.2" }], ["Renews on [date]", ["Renews on", "3 May 2026"], { passed: "W1.1", failed: "W1.2" }], ["[name] can see your messages", ["Sam", "can see your messages"], { passed: "W1.2", failed: "W1.1" }]] as [string, string[], Parts][]) {
+      put("guide.mdx", wordingNow);
+      expect(later({ wording: wordingNow }, sent, parts), wordingNow).toContain("Astra failed");
+    }
+    put("guide.mdx", "Open the app.\n[name]'s tablet\n");
     expect(later({ wording: "[name]'s tablet" }, ["Cancel any time.", "[name]'s tablet"], { passed: "W1.2", failed: "W1.1" })).toBe("");
     expect(later({ wording: "Open the app." }, ["Open the app.", "Then close it."], { passed: "W1.1", failed: "W1.2" })).toBe("");
   });
@@ -439,7 +444,7 @@ describe("a later failure", () => {
   it("blocks a price or a figure whose template failed, however few letters it has (Q17 J01-7)", () => {
     record("one", { claims: [] });
     put("guide.mdx", "£99/yr\n£8.99\n40%\n£99/mo\n");
-    for (const [text, sent] of [["£99/yr", "£…/yr"], ["£1,099/yr", "£…/yr"], ["£99/yr", "Only £5. £…/yr"], ["£…/yr", "£99/yr"], ["£8.99", "£…"], ["40%", "…%"], ["£99/yr", "£${price}/yr"], ["£99/yr", "[price]/yr"], ["£99/yr", "…/yr"], ["£99/yr", "(£…/yr)"], ["£99/yr", "£…/yr,"], ["£99/yr", "**£…/yr**"]]) expect(later({ wording: text }, [sent], { failed: "W1.1" }), `${text} ${sent}`).toContain("Astra failed W1.1");
+    for (const [text, sent] of [["£99/yr", "£…/yr"], ["£1,099/yr", "£…/yr"], ["£99/yr", "Only £5. £…/yr"], ["£…/yr", "£99/yr"], ["£8.99", "£…"], ["40%", "…%"], ["£99/yr", "£${price}/yr"], ["£99/yr", "[price]/yr"], ["£99/yr", "…/yr"], ["£99/yr", "(£…/yr)"], ["£99/yr", "£…/yr,"], ["£99/yr", "**£…/yr**"], ["£99/yr", "– £…/yr"]]) expect(later({ wording: text }, [sent], { failed: "W1.1" }), `${text} ${sent}`).toContain("Astra failed W1.1");
     for (const [text, sent] of [["£99/mo", "£…/yr"], ["40%", "£…"]]) expect(later({ wording: text }, [sent], { failed: "W1.1" }), `${text} ${sent}`).toBe("");
   });
 });
@@ -536,11 +541,11 @@ describe("what the answer's words point at", () => {
     return check();
   };
   it("refuses lines given only by where they stand, and a range with an end that wasn't sent (Q17 J01-1)", () => {
-    for (const words of ["W1.3 and those before it.", "W1.3, plus the two above.", "W1.3 and everything before it.", "W1.3 and its neighbours.", "W1.3 and the preceding lines.", "W1.3 (and all above).", "W1.0–W1.3.", "W1.0 to W1.3", "W1.3 to W1.9", "W1.3 and its predecessors"]) expect(said(words), words).toContain("Astra did not pass W1.1");
+    for (const words of ["W1.3 and those before it.", "W1.3, plus the two above.", "W1.3 and everything before it.", "W1.3 and its neighbours.", "W1.3 and the preceding lines.", "W1.3 (and all above).", "W1.0–W1.3.", "W1.0 to W1.3", "W1.3 to W1.9", "W1.3 and its predecessors", "W1.3 and earlier.", "W1.3 and upwards", "Everything up to W1.3.", "W1.3, those above"]) expect(said(words), words).toContain("Astra did not pass W1.1");
     expect(said("W1.3 (reminder settings and sending rules). The supplied material does not establish it.")).toBe("");
   });
   it("still reads an answer whose words only talk about places on a page", () => {
-    for (const words of ["The line asks parents to pay before checking.", "Put this line above the button.", "Ask them to turn off all alerts before bed.", "Check them before clearing anything.", "Several plans cost more, including one below £100."]) {
+    for (const words of ["The line asks parents to pay before checking.", "Put this line above the button.", "Ask them to turn off all alerts before bed.", "Check them before clearing anything.", "In W1.3, after the first step, add a warning.", "In W1.3, the parent pays before checking.", "Add a line above W1.3 saying who pays.", "Merge W1.3 with the button below.", "Several plans cost more, including one below £100."]) {
       record("one", { pages: wide, parts: { passed: "W1.1-W1.2, W1.4", failed: "W1.3", findings: `J01-1 — blocker — W1.3. ${words}` } });
       expect(check(), words).toBe("");
     }
