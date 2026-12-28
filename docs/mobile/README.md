@@ -168,6 +168,13 @@ before it is closed.
   no explanation of why. This is acceptable for a pilot on phones that have a screen lock; the explanation needs
   approved wording first.
 
+When the site can't be reached (N6, PR 418). Accepted for the first version:
+
+- **A CDN 5xx doesn't count as unreachable.** The app opens the bundled Home only when a load of the site fails at the
+  network (no connection, the host can't be found or won't connect, a timeout, a broken secure connection) or gets no
+  answer within 8 seconds. If the site's CDN does answer, with a server error page (a 5xx), that page shows instead.
+  Treating a main-frame 5xx from the site as unreachable is a follow-up.
+
 ## Privacy
 
 - No analytics, no tracking SDKs, no ads. Plugins: `@capacitor/app`, `@capacitor/local-notifications` only.

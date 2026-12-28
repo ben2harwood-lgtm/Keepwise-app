@@ -426,7 +426,7 @@ test("N5: iPhone widgets match Android's: three fixed pages, the approved words,
   // The app: taps open only the fixed page; the home's Widgets.update is checked and from the bundled pages only.
   assert.match(swift("App/App.swift"), /if KeepWiseBridgeViewController\.openWidget\(url\) \{ return \}/);
   const bridge = swift("App/KeepWiseBridge.swift");
-  assert.match(bridge, /guard let widget = WidgetData\.widget\(from: url\), let page = WidgetData\.page\(widget\) else \{ return false \}/);
+  assert.match(bridge, /guard case \.widget\(let widget\)\? = KeepWiseLink\.route\(url, checkerLive: false\), let page = WidgetData\.page\(widget\) else \{\s*return false\s*\}/);
   assert.match(bridge, /bridge\?\.registerPluginInstance\(WidgetsPlugin\(\)\)/);
   assert.match(bridge, /guard let checked = WidgetData\.checkIn\(\(call\.options as\? \[String: Any\]\) \?\? \[:\]\) else \{\s*call\.reject\("Invalid widget data"\)/);
   assert.match(bridge, /url\.scheme == home\.scheme, url\.host == home\.host, url\.port == home\.port else \{\s*call\.reject\("Not available here"\)/);

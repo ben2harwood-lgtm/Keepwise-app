@@ -53,7 +53,9 @@ test("only the isolated ON fixture advertises shares, OFF restores every committ
     const target = read(projectPath).match(/\/\* App \*\/ = \{\s*isa = PBXNativeTarget;[\s\S]*?name = App;/)[0];
     assert.equal((target.match(/^\s*95C0BDA17FCACFEFE638BDFF .*,$/gm) || []).length, Number(checkerLive));
     assert.equal((target.match(/^\s*7B8B6A47D7900FA29A85F946 .*,$/gm) || []).length, Number(checkerLive));
-    assert.equal((plist.match(/<key>CFBundleURLTypes<\/key>/g) || []).length, Number(checkerLive));
+    // The keepwise:// scheme is registered in every build (widget taps); only the share entries switch.
+    assert.equal((plist.match(/<key>CFBundleURLTypes<\/key>/g) || []).length, 1);
+    assert.match(plist, /<key>CFBundleURLSchemes<\/key>\s*<array>\s*<string>keepwise<\/string>/);
     assert.equal((manifest.match(/<activity-alias/g) || []).length, Number(checkerLive));
     if (checkerLive) {
       assert.match(read("www/site.js"), /KW_CHECKER_LIVE = true;/);

@@ -25,8 +25,9 @@ def check_app(app):
         sys.exit("Archived site.js disagrees with KWCheckerLive")
     schemes = [scheme for item in info.get("CFBundleURLTypes", [])
                for scheme in item.get("CFBundleURLSchemes", [])]
-    if ("keepwise" in schemes) != live:
-        sys.exit("Archived wake-up scheme disagrees with KWCheckerLive")
+    # Registered in every build: widget taps use it. The app refuses the wake-up route while the checker is off.
+    if "keepwise" not in schemes:
+        sys.exit("Archived app is missing the keepwise:// scheme (widget taps)")
     extension = app / "PlugIns/CheckThis.appex"
     if (live and not extension.is_dir()) or (not live and extension.exists()):
         sys.exit(f"CheckThis.appex presence disagrees with KWCheckerLive={live}")

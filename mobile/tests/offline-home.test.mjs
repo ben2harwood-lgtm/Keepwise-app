@@ -336,3 +336,23 @@ test("N6: a failed or stalled main-frame load of the site opens Home with #site-
   assert.match(plugin.split("void pageCommitVisible(String url) {")[1].split("\n    }\n")[0], /siteWait\+\+;/);
   assert.match(src("android/app/src/main/java/uk/keepwise/app/StoreRules.java"), /static final long FIRST_PAINT_TIMEOUT_MS = 8_000;/);
 });
+
+test("PR 418 review: Back from Home never returns to the page that failed (site-unreachable or offline note)", () => {
+  const src = path => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+  const main = src("android/app/src/main/java/uk/keepwise/app/MainActivity.java");
+  const plugin = src("android/app/src/main/java/uk/keepwise/app/StoreRulesPlugin.java");
+  assert.match(main, /void showHomeNote\(String note\) \{[\s\S]{0,200}rules\.homeNoteRequested\(note\);/);
+  assert.match(main, /if \(!target\.equals\(url\)\) rules\.homeNoteRequested\("offline-share"\);/);
+  assert.match(plugin, /forgetHistoryAtHome = "site-unreachable"\.equals\(note\) \|\| "offline-share"\.equals\(note\);/);
+  // Only once Home itself is drawn, so the current entry is Home and only what was behind it goes.
+  const drawn = plugin.split("void pageCommitVisible(String url) {")[1].split("\n    }\n")[0];
+  assert.match(drawn, /if \(forgetHistoryAtHome && url != null && url\.startsWith\(local\("index\.html"\)\)\) \{\s*forgetHistoryAtHome = false;\s*view\(\)\.clearHistory\(\);\s*\}/);
+});
+
+test("PR 418 review: on iPhone, swipe-back is off on the Home opened with the site-unreachable or offline note", () => {
+  const swift = readFileSync(new URL("../ios/App/App/KeepWiseBridge.swift", import.meta.url), "utf8");
+  assert.match(swift, /guard let target = parts\?\.url else \{ return \}\s*rules\.homeNoteRequested\(note\)/);
+  assert.match(swift, /homeNoteLoading = note == SiteUnreachable\.note \|\| note == "offline-share"/);
+  assert.match(swift, /if finished, homeNoteLoading, bundled\(view\.url, "index\.html"\) \{\s*homeNoteLoading = false\s*freshHome = view\.backForwardList\.currentItem\s*\}/);
+  assert.match(swift, /view\.allowsBackForwardNavigationGestures = !onFreshHome && \(session\.unlocked \|\|/);
+});

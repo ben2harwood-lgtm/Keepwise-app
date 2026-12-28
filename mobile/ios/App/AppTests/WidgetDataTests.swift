@@ -89,6 +89,22 @@ final class WidgetDataTests: XCTestCase {
                        date("2027-02-02T00:00:00"))
     }
 
+    func testKeepWiseLinksOpenOnlyTheThreeWidgetsAndTheWakeOnlyWithTheCheckerOn() {
+        for live in [false, true] {
+            XCTAssertEqual(KeepWiseLink.route(URL(string: "keepwise://widget/contact")!, checkerLive: live), .widget("contact"))
+            XCTAssertEqual(KeepWiseLink.route(URL(string: "keepwise://widget/checkin")!, checkerLive: live), .widget("checkin"))
+            XCTAssertEqual(KeepWiseLink.route(URL(string: "keepwise://widget/codeword")!, checkerLive: live), .widget("codeword"))
+            for other in ["keepwise://widget/household", "keepwise://widget/contact?x=1", "keepwise://plan",
+                          "keepwise://check?x=1", "KEEPWISE://widget/lock"] {
+                XCTAssertEqual(KeepWiseLink.route(URL(string: other)!, checkerLive: live), .ignore, other)
+            }
+            XCTAssertNil(KeepWiseLink.route(URL(string: "https://keepwise.uk/widget/contact")!, checkerLive: live))
+        }
+        // The share extension's wake-up is refused while the checker is off.
+        XCTAssertEqual(KeepWiseLink.route(SharedInbox.wakeURL, checkerLive: false), .ignore)
+        XCTAssertEqual(KeepWiseLink.route(SharedInbox.wakeURL, checkerLive: true), .wake)
+    }
+
     func testTheAndroidWidgetsWords() {
         XCTAssertEqual(WidgetData.contactTitle, "Who to contact")
         XCTAssertEqual(WidgetData.checkInTitle, "Next family check-in")

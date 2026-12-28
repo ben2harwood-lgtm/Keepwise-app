@@ -31,14 +31,17 @@ test("guard compares the archived switch, bundled settings, wake scheme and actu
   const app = join(directory(t), "App.app");
   const extension = join(app, "PlugIns/CheckThis.appex");
   mkdirSync(join(app, "public"), { recursive: true });
-  function settings(live, registered = live) {
+  function settings(live, registered = true) {
     const scheme = registered ? "<key>CFBundleURLTypes</key><array><dict><key>CFBundleURLSchemes</key><array><string>keepwise</string></array></dict></array>" : "";
     writeFileSync(join(app, "Info.plist"), '<plist version="1.0"><dict><key>KWCheckerLive</key><' + live + '/>' + scheme + '</dict></plist>');
     writeFileSync(join(app, "public/site.js"), "window.KW_CHECKER_LIVE = " + live + ";\n");
   }
   settings(false);
   check(app, 0);
-  settings(false, true);
+  // The keepwise:// scheme is registered in every build (widget taps); missing it fails, checker on or off.
+  settings(false, false);
+  assert.match(check(app, 1), /scheme/);
+  settings(true, false);
   assert.match(check(app, 1), /scheme/);
   settings(true);
   assert.match(check(app, 1), /CheckThis.appex/);
