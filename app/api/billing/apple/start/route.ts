@@ -1,0 +1,37 @@
+import { getAdultSession } from "../../../../../lib/auth/session";
+import { AUTH_HEADERS, sameOriginPost } from "../../../../../lib/auth/policy";
+import { accountMark } from "../../../../../lib/billing/apple/record";
+import { appleStore } from "../../../../../lib/billing/apple/store";
+import { APPLE_PRODUCT_IDS, accountToken, appleIapEnabled, isIosStoreApp } from "../../../../../lib/apple-iap/config";
+import { getDb } from "../../../../../lib/db";
+import { syncLive } from "../../../../../lib/sync/switch";
+import { readAppPost } from "../../../../../lib/billing/apple/app-post";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+const REASONS = new Set(["stripe", "apple", "gift", "founding", "household", "checkout_open", "pending"]);
+const answer = (body: object, status = 200) => Response.json(body, { status, headers: AUTH_HEADERS });
+
+/**
+ * The iPhone app asks this just before Apple's payment sheet. It says no when the household already has a membership, or
+ * another way to buy is open, and otherwise holds the household's place for 30 minutes. It takes no payment and grants nothing.
+ */
+export async function POST(request: Request): Promise<Response> {
+  if (!appleIapEnabled() || !isIosStoreApp(request.headers.get("user-agent"))) return new Response("Not found", { status: 404, headers: AUTH_HEADERS });
+  if (!sameOriginPost(request)) return answer({ reason: "origin" }, 403);
+  // Nobody can start to pay unless we could also receive it.
+  const db = appleStore() ? getDb() : null;
+  if (!db) return answer({ reason: "unavailable" }, 503);
+  try {
+    const body = await readAppPost(request);
+    if (typeof body?.productId !== "string" || !APPLE_PRODUCT_IDS.includes(body.productId)) return answer({ reason: "product" }, 400);
+    const session = await getAdultSession();
+    if (session.status === "unavailable") return answer({ reason: "unavailable" }, 503);
+    const token = session.status === "authenticated" ? accountToken(session.user.id) : null;
+    if (session.status !== "authenticated" || !token) return answer({ reason: "sign_in" }, 401);
+    const { data, error } = await db.rpc("kwa_start", { adult: session.user.id, product: body.productId, sharing: syncLive() });
+    if (error || (data !== null && !REASONS.has(data))) return answer({ reason: "unavailable" }, 503);
+    return data === null ? answer({ accountToken: token, account: accountMark(session.user.id) }) : answer({ reason: data }, 409);
+  } catch { return answer({ reason: "unavailable" }, 503); }
+}

@@ -100,7 +100,7 @@ it("is off unless KEEPWISE_APPLE_IAP=1, and stays off in study, LAUNCH_ALL and R
   expect(appleIapEnabled()).toBe(true);
 });
 
-it("holds until A7-3: never on outside the preview site, whatever else is set", () => {
+it("never on outside the preview site until Ben's switch in the code, whatever else is set", () => {
   vi.stubEnv("KEEPWISE_APPLE_IAP", "1");
   for (const release of ["", "r1"]) {
     vi.stubEnv("KEEPWISE_RELEASE", release);
@@ -109,7 +109,7 @@ it("holds until A7-3: never on outside the preview site, whatever else is set", 
     vi.stubEnv("KEEPWISE_PREVIEW", "1");
     expect(appleIapEnabled()).toBe(true);
   }
-  expect(readFileSync("lib/apple-iap/config.ts", "utf8")).toMatch(/HOLD, remove in A7-3/);
+  expect(readFileSync("lib/apple-iap/config.ts", "utf8")).toMatch(/APPLE_SALES_READY \|\| isPreviewSite/);
 });
 
 it("knows the iPhone app only, and takes only a UUID account id as appAccountToken", () => {
@@ -257,17 +257,10 @@ it("makes no StoreKit call on Android or in a browser", async () => {
   }
 });
 
-it("the transaction route is a stub: 404 with the flag off, 501 with it on, granting nothing", async () => {
+it("the transaction route is closed until our server is set up with Apple's keys", async () => {
   const { POST } = await import("@/app/api/billing/apple/transaction/route");
-  vi.stubEnv("KEEPWISE_APPLE_IAP", "");
-  expect((await POST()).status).toBe(404);
-  vi.stubEnv("KEEPWISE_APPLE_IAP", "1");
-  expect((await POST()).status).toBe(404); // The hold: not outside preview.
-  vi.stubEnv("KEEPWISE_PREVIEW", "1");
-  const response = await POST();
-  expect(response.status).toBe(501);
-  expect(await response.json()).toEqual({ error: "not yet" });
-  expect(readFileSync("app/api/billing/apple/transaction/route.ts", "utf8")).not.toMatch(/getDb|supabase|request\.(json|text)/);
+  vi.stubEnv("KEEPWISE_APPLE_IAP", "1"); vi.stubEnv("KEEPWISE_PREVIEW", "1");
+  expect((await POST(new Request("https://keepwise.uk" + APPLE_TRANSACTION_PATH, { method: "POST", headers: { "user-agent": IOS } }))).status).toBe(404);
 });
 
 it("leaves the four web-buying guard layers unchanged", () => {

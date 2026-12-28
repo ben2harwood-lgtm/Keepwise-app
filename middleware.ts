@@ -13,7 +13,7 @@ import { allowHeader, clientIp, isLimitedPath, methodSupported, overLimit } from
 import { workerPath } from "./lib/pwa/config";
 import { renamedGuide } from "./lib/guide-renames";
 import { KEPT_COOKIE, keptSignIn, needsRenewal, RENEW_COOKIE, renewCookieValue, renewSession, SESSION_COOKIE, overHere, signInHere, signIns } from "./lib/auth/renewal";
-import { APPLE_PAYWALL_PATH, appleIapEnabled, isIosStoreApp } from "./lib/apple-iap/config";
+import { APPLE_PAYWALL_PATH, appleIapEnabled, isAppleAppRequest, isIosStoreApp } from "./lib/apple-iap/config";
 
 /** Switches off every page that is not on the launch list (lib/launch.ts). LAUNCH_ALL=1 turns them all back on.
  * The renewal checkout is served only while MEMBERSHIP_ACCESS_DAYS is set (KW-A8D). */
@@ -46,7 +46,8 @@ export function serve(request: NextRequest) {
   // Keep the retirement script reachable on rollback, including in R0.
   if (request.nextUrl.pathname === workerPath) return NextResponse.next();
   // Block purchases before any release or preview exceptions, including client-side navigations.
-  const storeAppPath = isStoreAppBlockedPath(request.nextUrl.pathname);
+  const storeAppPath = isStoreAppBlockedPath(request.nextUrl.pathname) &&
+    !isAppleAppRequest(request.nextUrl.pathname, request.method, request.headers.get("user-agent"));
   const storeApp = isStoreApp(request.headers.get("user-agent"));
   const learn = request.nextUrl.pathname.replace(/\/+$/, "") === "/app/learn";
   // A7-1: the iPhone purchase screen exists only in the iPhone app with appleIapEnabled() (lib/apple-iap/config.ts).

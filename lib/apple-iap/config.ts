@@ -1,4 +1,4 @@
-import { isFreeSiteOnly } from "../account-release.mjs";
+import { APPLE_SALES_READY, isFreeSiteOnly } from "../account-release.mjs";
 import { isStudyBuild } from "../launch";
 import { isPreviewSite } from "../preview";
 
@@ -9,8 +9,8 @@ import { isPreviewSite } from "../preview";
  */
 export function appleIapEnabled() {
   return process.env.KEEPWISE_APPLE_IAP === "1" && !isStudyBuild() && process.env.LAUNCH_ALL !== "1" && !isFreeSiteOnly() &&
-    // HOLD, remove in A7-3: until the server can verify and accept a transaction, only the preview site.
-    isPreviewSite();
+    // Outside the preview it also needs the switch in the code, which changes only with Ben's yes to selling in the app.
+    (APPLE_SALES_READY || isPreviewSite());
 }
 
 /**
@@ -37,6 +37,15 @@ export function accountToken(id: string | null | undefined): string | null {
     ? id.toLowerCase() : null;
 }
 
-/** The iPhone purchase screen (app only) and the one endpoint it sends signed transactions to (a stub until A7-3). */
+/** The iPhone purchase screen (app only), and the two requests it makes: may I buy, and here is what Apple signed. */
 export const APPLE_PAYWALL_PATH = "/app/membership";
+export const APPLE_START_PATH = "/api/billing/apple/start";
 export const APPLE_TRANSACTION_PATH = "/api/billing/apple/transaction";
+
+/**
+ * Those two requests, and only as a POST from the iPhone app. lib/store-app.ts blocks everything else under /api/billing in
+ * the apps. They take no payment and show no price: Apple does both.
+ */
+export function isAppleAppRequest(pathname: string, method: string, userAgent: string | null | undefined): boolean {
+  return method === "POST" && isIosStoreApp(userAgent) && (pathname === APPLE_START_PATH || pathname === APPLE_TRANSACTION_PATH);
+}

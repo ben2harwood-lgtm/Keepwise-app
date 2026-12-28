@@ -154632,6 +154632,44 @@
       "withdrawWhen": "What opens a membership changes."
     },
     {
+      "id": "CLM-400-236",
+      "wording": "You pay for this subscription through Apple.",
+      "lines": ["It renews automatically. Your current period ends on", "It will not renew. It ends on", "Apple could not take your last payment. Check your payment details with Apple to keep your membership.", "Apple could not take your last payment, so your membership is paused. Check your payment details with Apple.", "It has ended.", "Manage or cancel with Apple", "Ask Apple for a refund"],
+      "sources": ["lib/billing/apple/standing.ts"],
+      "surfaces": ["/account"],
+      "kind": "access",
+      "evidence": "kwa_standing (supabase/migrations/kwa_apple.sql) reads what Apple's server last said. Apple alone bills, cancels and refunds it: https://support.apple.com/118428 and https://support.apple.com/118223. tests/apple-server.test.ts and tests-db/apple.test.ts.",
+      "scope": "The account page, only for someone who pays through Apple. Approve before Apple sales. Renumber to the real pull request.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "Apple sales are dropped, or the account page changes."
+    },
+    {
+      "id": "CLM-400-237",
+      "wording": "You’re paying for KeepWise twice: through Apple and another way. Cancel one of them. If you need help, email us.",
+      "sources": ["lib/billing/apple/standing.ts"],
+      "surfaces": ["/account"],
+      "kind": "access",
+      "evidence": "kwa_paid_elsewhere (supabase/migrations/kwa_apple.sql): a web subscription set to renew, or another adult's Apple subscription in the same household. Astra roll-46 Q05 J01-4.",
+      "scope": "The account page, only while it is true. Approve before Apple sales. Renumber to the real pull request.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "What counts as paying twice changes."
+    },
+    {
+      "id": "CLM-400-238",
+      "wording": "If you subscribe in our iPhone app, Apple tells us your plan, the price and dates of each payment, its references, and whether it was refunded or will renew. Apple doesn’t give us your card details. We give Apple a random account number, so it can tell us whose payment it is.",
+      "lines": ["What we get from Apple.", "If you delete your account, we delete these records. We keep only a coded form of Apple’s reference, so nobody else can claim your subscription, until 24 months after Apple last tells us about it."],
+      "sources": ["app/privacy/page.tsx"],
+      "surfaces": ["/privacy"],
+      "kind": "privacy",
+      "evidence": "The columns of kwa_subscriptions, kwa_transactions and kwa_forgotten, and kwa_forget_trg and kwa_tidy (supabase/migrations/kwa_apple.sql). lib/billing/apple/store.ts reads nothing else. Apple's fields: https://developer.apple.com/documentation/appstoreserverapi/jwstransactiondecodedpayload.",
+      "scope": "Privacy notice, only once the server has Apple's keys. Approve before Apple sales. Renumber to the real pull request.",
+      "owner": "Team 2 Money, account and legal",
+      "status": "pending-ben",
+      "withdrawWhen": "What we keep about Apple purchases changes."
+    },
+    {
       "id": "CLM-393-001",
       "wording": "Membership in the KeepWise app",
       "sources": ["lib/apple-iap/copy.ts"],

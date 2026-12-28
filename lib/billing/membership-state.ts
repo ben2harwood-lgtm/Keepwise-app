@@ -18,6 +18,9 @@ export type MembershipState = { message: string } & (
   | { kind: "active"; source: "automatic"; control: typeof cancel; amount: string | null; date: string }
   | { kind: "active" | "expired"; source: "manual"; control: null; canRenew: boolean }
   | { kind: "active" | "expired"; source: "covered"; control: null }
+  /** Paid through Apple, which alone can renew, cancel or refund it (lib/billing/apple/standing.ts). */
+  | { kind: "active"; source: "apple"; control: null }
+  | { kind: "ended"; source: "apple"; control: null; endedAt: string | null }
   | { kind: "cancelling"; source: "automatic"; control: typeof resume }
   | { kind: "past_due"; source: "automatic"; control: Control | null; paused?: true }
   | { kind: "ended"; source: "automatic"; control: null; endedAt: string | null }
@@ -111,6 +114,9 @@ export function membershipState(adult: AccessUser, sub: MemberSubscription | nul
       ? { kind: "waiting", source: "manual", control: null, message: waiting }
       : { kind: "unpaid", source: "none", control: null, message: "" };
     const open = accessOpen(end, now);
+    if (adult.viaApple && end) return open
+      ? { kind: "active", source: "apple", control: null, message: `Your library access runs until ${endDateWords(end)}.` }
+      : { kind: "ended", source: "apple", control: null, endedAt: end, message: `Your membership has ended (${ukDay(end)}).` };
     const message = end == null ? "Your library access has no set end date."
       : !(Date.parse(end) > 0) ? "We could not confirm the end date for your library access."
       : open ? `Your library access runs until ${endDateWords(end)}.` : `Your library access ended on ${endDateWords(end)}.`;
@@ -203,7 +209,7 @@ export function renewalMarker(state: MembershipState) {
   if (state.kind === "refunded") return "ended";
   if (state.kind === "cancelling") return "ends";
   if (state.kind !== "active") return state.kind;
-  return state.source === "automatic" ? "renews" : state.source === "manual" ? "one-off" : "covered";
+  return state.source === "automatic" ? "renews" : state.source === "manual" ? "one-off" : state.source;
 }
 
 /** A recorded invoice has a positive amount, a payment date and a real period end. */

@@ -36,6 +36,8 @@ import { householdBrowsers } from "../../lib/sync/leave";
 import { AdultField } from "../../components/household/AdultField";
 import { AdultPage } from "../../components/household/AdultPage";
 import { adultTag } from "../../lib/household/adult-tag";
+import { APPLE_ACCOUNT, APPLE_MANAGE, APPLE_REFUND, appleLine, appleLinesReady, appleStanding, appleTwiceReady, type AppleStanding } from "../../lib/billing/apple/standing";
+import { appleStore } from "../../lib/billing/apple/store";
 import AppSaveLink from "../../components/AppSaveLink";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Your account" };
@@ -168,6 +170,9 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   let founding: string | null = null;
   if (session.user.viaGift) { const db = getDb(); if (db) founding = await foundingEnds(db, session.user.id).catch(() => null); }
   if (syncDisclosed()) { const db = getDb(); if (db) browsers = await householdBrowsers(db, session.user.id).catch(() => -1); }
+  // Paid through Apple, even while a free year or someone else's membership is what opens the pages.
+  let apple: AppleStanding | null = null;
+  if (session.user.viaApple || appleStore()) { const db = getDb(); if (db) apple = await appleStanding(db, session.user.id).catch(() => null); }
   const local = Boolean(localBillingUrl());
   const purchase = purchases.find(p => membership ? p.id === membership.intentId : p.tier === "system");
   const state = membershipState(session.user, membership, { purchase, endedNow: !!progress });
@@ -219,7 +224,8 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   const unconfirmed = result && Object.prototype.hasOwnProperty.call(messages, result) && !confirmed;
   const earlier = past.map(sub => ({ sub, state: membershipState(session.user, sub, { purchase: purchases.find(p => p.id === sub.intentId), own: true }) }));
   if (membership) purchases = purchases.filter(p => p.id !== membership.intentId && !past.some(sub => sub.intentId === p.id));
-  const accessNote = state.source === "covered" || (!membership && state.kind !== "refunded") ? state.message : null;
+  const showApple = apple && appleLinesReady() ? apple : null;
+  const accessNote = showApple && state.source === "apple" ? null : state.source === "covered" || (!membership && state.kind !== "refunded") ? state.message : null;
   // Beside both buttons, because either one clears this browser. Hidden until the register has it signed off.
   const clearsHere = claimSignedOff("CLM-400-010") && <p>Signing out here normally clears the plans and progress linked to your account in this browser. Answers saved before signing in may still be here. If clearing fails, use this browser’s site-data settings. To keep your plans, first download a copy under “Saved plans and progress on this browser”. For your first-phone plan, choose “Download my answers” on its page. That file makes the plan again, but not your ticks. On a shared device, a download may not be safe either.{CLEARING_WARNING}</p>;
   return <><SiteHeader /><AdultPage owner={adultTag(session.user.id)}><main className={`kw-backdrop ${styles.screen}`} data-membership-state={unavailable ? undefined : state.kind}>
@@ -249,6 +255,13 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
       queued={!!queue?.due} canUpgrade={!queue?.due && !unavailable && !session.user.viaHousehold && session.user.isCurrent && session.user.hasPaidPurchase && searchParams?.result !== "upgrading"} />}
     {earlier.map(({ sub, state }) => <Membership key={sub.id} sub={sub} state={state} progress={null} storeApp={storeApp} payments={payments} queued={false} canUpgrade={false} />)}
     {rejoin && <p data-kw-buy><Link prefetch={false} href="/checkout/system">See the membership</Link></p>}
+    {showApple && <article className="kw-glass" data-apple-membership={showApple.status}>
+      <h2>{plans[showApple.plan].name}</h2>
+      <p>{APPLE_ACCOUNT.paid} {appleLine(showApple)}</p>
+      {showApple.twice && appleTwiceReady() && <p role="status">{APPLE_ACCOUNT.twice.split("email us")[0]}<a href={`mailto:${brand.supportEmail}`}>email us</a>.</p>}
+      <p><a href={APPLE_MANAGE}>{APPLE_ACCOUNT.manage}</a></p>
+      <p><a href={APPLE_REFUND}>{APPLE_ACCOUNT.refund}</a></p>
+    </article>}
     {founding && <p>Your free Founding Families year runs until {ukDay(founding)}. It ends by itself and never charges you.</p>}
     {session.user.viaGift && session.user.accessEndsAt && giftCoversAccess(session.user.accessEndsAt, founding) &&
       <p>Your gift covers library access until {ukDay(session.user.accessEndsAt)}. It does not renew.</p>}
