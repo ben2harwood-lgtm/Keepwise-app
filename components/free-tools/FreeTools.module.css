@@ -280,6 +280,14 @@ textarea.input {
   cursor: pointer;
 }
 
+/* In the app, these labels sit in grids where a minimum height keeps stale row heights after the window narrows
+   (WebKit). Their own padding, border and 22px box already make them taller than 44px, so the app drops the minimum
+   for them and for the field labels (a caption over a 44px field). */
+:global(html[data-app="1"]) .choice,
+:global(html[data-app="1"]) .field {
+  min-height: auto;
+}
+
 .choice:has(input:checked) {
   border-color: var(--kw-color-accent);
   background: var(--kw-color-accent-soft);

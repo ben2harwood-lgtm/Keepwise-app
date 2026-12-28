@@ -55,3 +55,20 @@ it("keeps launch pages available to the app except for buying routes", () => {
     expect(request(app, path).status, path).toBe(isStoreAppBlockedPath(path) ? 404 : 200);
   }
 });
+
+it("keeps 44px tap targets in the app, and lifts the minimum only from card links that are always taller", () => {
+  const css = readFileSync("app/store-app.css", "utf8");
+  // Every link, button, summary, field and control label keeps the 44px minimum.
+  expect(css).toMatch(/html\[data-app="1"\] :where\(a\[href\], button, summary, select, input:not\(\[type=hidden\]\), label:has\(input\)\) \{\s*min-height: 44px;\s*min-width: 44px;/);
+  // Only these card links lose it (WebKit keeps stale grid rows after the window narrows when grid items that are
+  // flex or grid links have a minimum height). Each is far taller than 44px from its own padding and content.
+  const lifted = [...css.matchAll(/([^{}]+)\{\s*min-height: auto;\s*\}/g)].map((m) => m[1].replace(/\/\*[\s\S]*?\*\//g, "").trim());
+  expect(lifted).toEqual(['html[data-app="1"] :is(a.kw-b-door, .app-learn a.learn-course, .app-learn a.learn-row)']);
+  const learn = readFileSync("app/app/learn/learn.css", "utf8");
+  expect(learn).toMatch(/\.app-learn \.learn-row \{\s*min-height: 56px;\s*padding: 12px 14px;/);
+  expect(learn).toMatch(/\.app-learn \.learn-course \{\s*display: grid;\s*gap: 10px;\s*padding: 18px;/);
+  expect(readFileSync("app/glass.css", "utf8")).toMatch(/\.kw-b-door \{[^}]*padding: 28px 28px 26px;/);
+  const tools = readFileSync("components/free-tools/FreeTools.module.css", "utf8");
+  expect(tools).toMatch(/:global\(html\[data-app="1"\]\) \.choice,\s*:global\(html\[data-app="1"\]\) \.field \{\s*min-height: auto;\s*\}/);
+  expect(tools).toMatch(/\.choice \{[^}]*padding: var\(--kw-space-3\);/);
+});
