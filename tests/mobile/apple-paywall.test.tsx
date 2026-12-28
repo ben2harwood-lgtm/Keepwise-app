@@ -208,7 +208,7 @@ it("middleware answers the screen only for the iPhone app with the flag on, unca
   expect(request(IOS).status).toBe(404);
 });
 
-it("with the flag on outside preview (after the hold), the screen is on the launch list, and still closed on the web", async () => {
+it("with the flag on outside preview (after the hold), the screen opens in the iPhone app alone, by its own switches", async () => {
   vi.doMock("@/lib/apple-iap/config", async original => ({
     ...await original<typeof import("@/lib/apple-iap/config")>(), appleIapEnabled: () => true,
   }));
@@ -216,8 +216,13 @@ it("with the flag on outside preview (after the hold), the screen is on the laun
   const { serve: gated } = await import("../../middleware");
   const { isLaunchPath } = await import("@/lib/launch");
   vi.stubEnv("KEEPWISE_RELEASE", "r1");
-  expect(isLaunchPath("/app/membership")).toBe(true);
-  expect(isLaunchPath("/app/membership/x")).toBe(false);
+  expect(isLaunchPath("/app/membership")).toBe(false); // Not a page of the website.
+  const status = () => gated(new NextRequest("https://keepwise.uk/app/membership", { headers: { "user-agent": IOS, host: "keepwise.uk" } })).status;
+  expect(status()).toBe(404); // The site hasn't opened.
+  vi.stubEnv("KEEPWISE_RELEASE", "r0m");
+  expect(gated(new NextRequest("https://keepwise.uk/app/membership", { headers: { "user-agent": IOS } })).status).toBe(404);
+  vi.stubEnv("KEEPWISE_RELEASE", "r1");
+  expect(gated(new NextRequest("https://keepwise.uk/app/membership/x", { headers: { "user-agent": IOS } })).status).toBe(404);
   for (const ua of [ANDROID, WEB]) expect(gated(new NextRequest("https://keepwise.uk/app/membership", { headers: { "user-agent": ua } })).status).toBe(404);
   expect(gated(new NextRequest("https://keepwise.uk/app/membership", { headers: { "user-agent": IOS } })).status).toBe(200);
   vi.doUnmock("@/lib/apple-iap/config");

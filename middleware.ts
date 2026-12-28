@@ -59,10 +59,11 @@ export function serve(request: NextRequest) {
   let response: NextResponse;
   if (holding === "page") response = holdingPage();
   else if ((holding === "closed" && !isReviewStart(request)) || (storeAppPath && storeApp)) response = notFound();
-  // With it on, the screen still goes through every release gate (R0, the launch list, preview) like any other page.
   else if (applePaywall) response = !isIosStoreApp(request.headers.get("user-agent")) ? notFound()
-    // While sales are closed the page itself turns away everyone but Apple's reviewer.
-    : appleSalesOpen(request.headers.get("host")) ? releaseResponse(request) : reviewPurchaseOn() ? NextResponse.next() : notFound();
+    // Its own switches decide, not the launch list, because no website visitor can open it. While sales are closed the page
+    // itself turns away everyone but Apple's reviewer.
+    : isPreviewSite() ? (appleSalesOpen(request.headers.get("host")) ? releaseResponse(request) : notFound())
+      : appleSalesOpen(request.headers.get("host")) || reviewPurchaseOn() ? NextResponse.next() : notFound();
   else if (learn && !isPreviewSite()) response = storeApp ? NextResponse.next() : notFound();
   else response = releaseResponse(request);
   // Keep both variants of buying routes and all store app refusals out of shared caches.
