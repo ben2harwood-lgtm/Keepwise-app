@@ -4,12 +4,14 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 /** The notice, as an adult with an account sees it, with these claims approved on top of the real register. */
-async function notice(approved: string[], { sharing = false, apple = false, accounts = true, page = "privacy", checked = false } = {}) {
+// waiting: these lines still wait for Ben, whatever the real register says now (a switched-on register approves them).
+async function notice(approved: string[], { sharing = false, apple = false, accounts = true, page = "privacy", checked = false, waiting = false } = {}) {
   vi.resetModules();
   const extra = new Set(approved);
   vi.doMock("../lib/trust/claims", async (original) => {
     const real = await original<typeof import("../lib/trust/claims")>();
-    return { ...real, claimSignedOff: (id: string) => extra.has(id) || real.claimSignedOff(id) };
+    const held = new Set<string>(waiting ? all.map(({ id }) => id) : []);
+    return { ...real, claimSignedOff: (id: string) => extra.has(id) || (!held.has(id) && real.claimSignedOff(id)) };
   });
   vi.doMock("../lib/billing/apple/store", () => ({ appleStore: () => (apple ? {} : null) }));
   // Checked: as the notice stands once every company it names has been checked (lib/legal.ts privacyChecked).
@@ -31,7 +33,7 @@ afterEach(() => { vi.doUnmock("../lib/trust/claims"); vi.doUnmock("../lib/billin
 
 describe("lines the outside check asked the privacy notice to add", () => {
   it("shows none of them before they are approved", async () => {
-    const html = await notice([], { sharing: true, apple: true });
+    const html = await notice([], { sharing: true, apple: true, waiting: true });
     for (const line of all.flatMap(one => [...one.lines])) expect(html).not.toContain(line);
   });
 

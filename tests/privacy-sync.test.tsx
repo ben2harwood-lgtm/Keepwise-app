@@ -2,29 +2,41 @@ import React from "react";
 import { describe, expect, it, vi, afterEach } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
+import { pendingOpen } from "./helpers/switch-state";
 // Describes the legal pages as they will be once the sharing pull request lifts the hold (lib/sync/held.ts).
 vi.mock("../lib/sync/held", () => ({ sharingHeld: () => false }));
 const ran = vi.hoisted(() => ({ recently: true }));
 vi.mock("../lib/billing/retention-run", async () => ({ deletionRuns: async () => ran.recently && (await import("../lib/legal")).retentionRunning() }));
 
 afterEach(() => { vi.unstubAllEnvs(); vi.resetModules(); });
+/** /api/sync on the launch list (lib/launch.ts LAUNCH_PENDING): sharing is live in an ordinary r1 build. */
+const SYNC_OPEN = pendingOpen("/api/sync");
 
 describe("privacy notice: household sharing", () => {
   it("is described only when the sync route is served, never on the free site (R0)", async () => {
     const { default: Page } = await import("../app/privacy/page");
     const { syncLive, syncPaused } = await import("../lib/sync/switch");
-    expect(syncLive(undefined, undefined, undefined)).toBe(false);
+    // The ordinary build follows /api/sync's LAUNCH_PENDING line (SYNC_OPEN).
+    expect(syncLive(undefined, undefined, undefined)).toBe(SYNC_OPEN);
     expect(syncLive("1", undefined, undefined)).toBe(true);
     expect(syncLive("1", "r0", undefined)).toBe(false);
     expect(syncLive("1", undefined, "1")).toBe(false);
-    expect(syncPaused("1", undefined, undefined, undefined)).toBe(true);
+    expect(syncPaused("1", undefined, undefined, undefined)).toBe(!SYNC_OPEN);
     expect(syncPaused("1", "1", undefined, undefined)).toBe(false);
     expect(syncPaused("1", undefined, "r0", undefined)).toBe(false);
     expect(syncPaused("1", undefined, undefined, "1")).toBe(false);
     expect(syncPaused(undefined, undefined, undefined, undefined)).toBe(false);
     const html = renderToStaticMarkup(await Page());
-    expect(html).not.toContain("household-sharing");
-    expect(html).not.toContain("The one exception is the household plan");
+    // Closed, not a word of it; open, the section once, saying what we can and can't see (as with LAUNCH_ALL below).
+    if (!SYNC_OPEN) {
+      expect(html).not.toContain("household-sharing");
+      expect(html).not.toContain("The one exception is the household plan");
+    } else {
+      expect(html.match(/id="household-sharing"/g)).toHaveLength(1);
+      for (const words of ["We cannot read the plan", "We can see which accounts share a household", "there is no administrator"]) expect(html).toContain(words);
+      expect(html).not.toContain("The one exception is the household plan");
+      expect(html).not.toContain("Sharing is paused");
+    }
   });
   it("is built on each request, so it always matches the running site's switches", () => {
     expect(readFileSync("app/privacy/page.tsx", "utf8")).toContain('export const dynamic = "force-dynamic";');
@@ -50,14 +62,15 @@ describe("privacy notice: household sharing", () => {
   });
   it("matches the API in default, preview, study, paused and R0 builds, for both legal pages", async () => {
     const cases: Array<[Record<string, string>, boolean, boolean]> = [
-      [{}, false, false],
+      [{}, SYNC_OPEN, false],
       [{ LAUNCH_ALL: "1", KEEPWISE_PREVIEW: "1" }, false, false],
       [{ SYNC_PAUSED: "1", KEEPWISE_PREVIEW: "1" }, false, false],
       [{ LAUNCH_ALL: "1", KEEPWISE_RELEASE: "r0" }, false, false],
       [{ SYNC_PAUSED: "1", KEEPWISE_RELEASE: "r0" }, false, false],
-      [{ KEEPWISE_STUDY: "1" }, false, false],
+      [{ KEEPWISE_STUDY: "1" }, SYNC_OPEN, false],
       [{ KEEPWISE_STUDY: "1", LAUNCH_ALL: "1" }, true, false],
-      [{ SYNC_PAUSED: "1" }, true, true],
+      // Paused applies only while sharing isn't live: once /api/sync is open, live wins.
+      [{ SYNC_PAUSED: "1" }, true, !SYNC_OPEN],
       [{ LAUNCH_ALL: "1" }, true, false],
     ];
     const SWITCHES = ["LAUNCH_ALL", "KEEPWISE_PREVIEW", "KEEPWISE_RELEASE", "KEEPWISE_STUDY", "SYNC_PAUSED"];

@@ -25,6 +25,9 @@ import { shouldServe } from "../lib/launch";
 import { LibraryLockedView } from "../components/LibraryLocked";
 import { salesShown } from "../lib/release";
 import CheckoutPage from "../app/checkout/[tier]/page";
+import { claims } from "../content/claims/register.json";
+import { gbpPence, plans } from "../lib/pricing";
+import { waitingUntouchedOrApproved } from "./helpers/switch-state";
 
 const DAY = 86_400_000;
 const NOW = Date.parse("2027-06-01T12:00:00.000Z");
@@ -288,7 +291,13 @@ describe("KW-A8D page words", () => {
     const html = renderToStaticMarkup(await CheckoutPage({ params: Promise.resolve({ tier: "stay-current" }) }));
     expect(html).toContain('name="tier" value="stay-current"');
     expect(text(html)).toContain(`Your membership runs until ${endDateWords(near)}. The new period starts on that date.`);
-    expect(text(html)).toContain("One more year of the same household membership.");
+    // Until CLM-400-087 is approved, the short line; once approved (by name and date), the full one-payment line.
+    const full = claims.find(c => c.id === "CLM-400-087");
+    if (full?.status === "approved") {
+      expect(waitingUntouchedOrApproved(full as never)).toBe(true);
+      expect(text(html)).toContain(`One payment of ${gbpPence(plans["family-year"].pence)} extends your household membership by 365 days. It does not renew automatically.`);
+      expect(text(html)).not.toContain("One more year of the same household membership.");
+    } else expect(text(html)).toContain("One more year of the same household membership.");
     for (const page of [closed, text(html)]) expect(page).not.toMatch(banned);
   });
 

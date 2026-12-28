@@ -6,6 +6,7 @@ vi.mock("../../lib/trust/claims", async original => ({ ...await original<typeof 
 import { acknowledgement, coolingOffNotice, purchaseConfirmation, renewalReminder, START_NOW_WORDINGS, type Rendered } from "../../lib/notices/templates";
 import { GIFT, GIFT_SALE, PAYMENT_FAILED_CLAIMS, REQUIRED_EMAIL_CLAIMS } from "../../lib/notices/wording";
 import { expectedPence } from "../../lib/pricing";
+import { waitingUntouchedOrApproved } from "../helpers/switch-state";
 
 type Claim = { id: string; wording: string; status: string; sources: string[] };
 const claims = (JSON.parse(readFileSync("content/claims/register.json", "utf8")).claims as Claim[]);
@@ -40,7 +41,15 @@ function everyEmail(): Rendered[] {
 it("lists every line not yet approved that a required membership email can show", () => {
   const text = [...new Set(everyEmail().flatMap(r => [r.subject, ...r.text.split("\n")]).map(flat))].join("\n");
   const used = open.filter(c => c.wording.length > 12 && text.includes(flat(c.wording))).map(c => c.id);
-  expect(used).toEqual(expect.arrayContaining(["CLM-160", "CLM-400-130", "CLM-400-219", "CLM-400-233"]));
+  // Each of these lines is in a required email either way. Still waiting, it is on the list; approved, by a named
+  // approver on a real date, it no longer needs to be.
+  for (const id of ["CLM-160", "CLM-400-130", "CLM-400-219", "CLM-400-233"]) {
+    const claim = claims.filter(c => c.id === id);
+    expect(claim, id).toHaveLength(1);
+    expect(text.includes(flat(claim[0].wording)), id).toBe(true);
+    if (claim[0].status === "approved") expect(waitingUntouchedOrApproved(claim[0] as never), id).toBe(true);
+    else expect(used, id).toContain(id);
+  }
   expect(used.filter(id => !REQUIRED_EMAIL_CLAIMS.includes(id))).toEqual([]);
 });
 

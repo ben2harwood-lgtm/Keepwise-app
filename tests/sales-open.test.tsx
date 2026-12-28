@@ -27,6 +27,8 @@ import { salesOpen } from "../lib/sales-open";
 import { claimSignedOff } from "../lib/trust/claims";
 import EmailsPage from "../app/library/emails/page";
 import PlanPage from "../app/plan/page";
+import { SUBSCRIPTION_BILLING_READY } from "../lib/account-release.mjs";
+import { correctionsHeld } from "../lib/opening-holds";
 
 // These tests are about the setting and the release. tests/opening-holds.test.ts covers corrections that still wait.
 vi.mock("../lib/opening-holds", async original => ({ ...(await original<object>()), correctionsHeld: () => [], codeWordWaits: () => false }));
@@ -49,7 +51,8 @@ describe("whether anything may be offered", () => {
   it.each([
     ["the setting is missing", "keepwise.uk", "", false], ["the setting is mistyped", "keepwise.uk", "of", false],
     ["the page is forced on", "localhost:3000", "1", false], ["the site is open", "keepwise.test", "off", true],
-    ["live buying is still shut in code", "keepwise.uk", "off", false],
+    // Live buying opens in code once subscription billing is ready and no correction holds the opening (lib/opening-holds).
+    ["live buying is still shut in code", "keepwise.uk", "off", SUBSCRIPTION_BILLING_READY && correctionsHeld().length === 0],
     ["it is a test build", "localhost:3000", "", true],
   ])("when %s", async (_, host, setting, open) => {
     request.host = host; vi.stubEnv("KEEPWISE_HOLDING", setting); vi.stubEnv("APP_URL", host === "localhost:3000" ? "" : `https://${host}`);

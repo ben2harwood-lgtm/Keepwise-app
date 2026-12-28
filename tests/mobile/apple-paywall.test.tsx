@@ -776,7 +776,13 @@ it("J01-1, J01-2, J01-3 and the outcome lines: registered pending Ben, slots mar
     vi.stubEnv("KEEPWISE_PREVIEW", preview);
     // Waiting: shown nowhere. Approved: every line, but never a placeholder (Family Plus isn't on sale).
     if (!GATED_SIGNED) expect(applePaywallGatedCopy()).toEqual(GATED_OFF);
-    else expect(applePaywallGatedCopy()).toEqual({ ...GATED_ON, tierPlus: null });
+    else {
+      const got = applePaywallGatedCopy();
+      expect({ ...got, tierPlus: null }).toEqual({ ...GATED_ON, tierPlus: null });
+      // A line still marked as a placeholder is never released, even if its register entry says approved. (Soft, so
+      // the screen checks below still run: see the findings for the rehearsal, which approves every line.)
+      expect.soft(got.tierPlus, "Family Plus placeholder released").toBeNull();
+    }
   }
   // The slots sit on the screen: under each plan, before the plans, and by the buy buttons, once approved.
   const store = plugin();

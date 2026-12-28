@@ -29,6 +29,7 @@ import { isClosedCheckoutPage } from "../scripts/hosted-rehearsal/settings.mjs";
 import { madeUpSessionId, MADE_UP_PRICE_ID } from "../scripts/local-stack/made-up-event.mjs";
 import { rehearsalCheckout } from "../scripts/local-stack/renewal-rehearsal.mjs";
 import { API_URL, KEYS } from "../scripts/local-stack/config.mjs";
+import { SUBSCRIPTION_BILLING_READY } from "../lib/account-release.mjs";
 
 const start = "2026-12-16T12:00:00.000Z";
 const day = start.slice(0, 10);
@@ -190,7 +191,8 @@ it("walks sample → annual Family checkout → confirmed household plan → ren
   for (const path of ["/sample", "/pricing", "/checkout/system", "/library/household", "/library/first-phone"]) {
     expect(servedPath(path)).toBe(path);
   }
-  expect(liveCheckoutAllowed("live")).toBe(false);
+  // Live keys sell only once subscription billing is ready (lib/account-release.mjs).
+  expect(liveCheckoutAllowed("live")).toBe(SUBSCRIPTION_BILLING_READY);
   expect(servedPath("/request-check")).toBeUndefined();
   expect(await visit("unknown")).toBeNull();
   expect(render(<Sample />)).toContain('href="/pricing"');

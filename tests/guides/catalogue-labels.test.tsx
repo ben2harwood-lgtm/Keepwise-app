@@ -26,6 +26,9 @@ import { TopicAreaPage } from "../../components/topics/TopicAreaPage";
 import { AREAS } from "../../lib/topics/areas";
 
 vi.mock("../../lib/guard", () => ({ requireLibraryAccess: vi.fn(), canAccessLibrary: vi.fn(async () => true) }));
+// Pages that show dated guide checks wait for a request (next/server connection) once GUIDE_CHECK_DATES_OPEN is on.
+// These renders stand in for one request, so connection resolves as it would inside it.
+vi.mock("next/server", async (original) => ({ ...(await original<typeof import("next/server")>()), connection: async () => {} }));
 
 afterEach(() => {
   vi.restoreAllMocks();
