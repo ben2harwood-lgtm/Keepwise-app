@@ -697,3 +697,10 @@ test("Q02 J01-1 with the widgets: an account change drops a widget tap and its c
   const ios = bridge.slice(bridge.indexOf("func accountChanged()"), bridge.indexOf("func touched()"));
   assert.match(ios, /KeepWiseBridgeViewController\.dropWaitingWidget\(\)/);
 });
+
+test("Robolectric bridge tests stand in for the WebView provider Robolectric lacks (service worker controller, WebView version)", () => {
+  const t = read("android/app/src/test/java/uk/keepwise/app/BridgeFileCallsTest.java");
+  assert.match(t, /shadows = \{[^}]*BridgeFileCallsTest\.NoServiceWorkers\.class \}/);
+  assert.match(t, /@Implements\(ServiceWorkerController\.class\)\s*public static class NoServiceWorkers \{\s*@Implementation\s*public static ServiceWorkerController getInstance\(\)/);
+  assert.match(t, /@Before\s*public void installWebView\(\) \{[\s\S]{0,300}ShadowWebView\.setCurrentWebViewPackage\(webView\);/);
+});

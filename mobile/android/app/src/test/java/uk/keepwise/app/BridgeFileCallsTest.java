@@ -8,7 +8,11 @@ import static org.junit.Assert.assertTrue;
 import static org.robolectric.Shadows.shadowOf;
 
 import android.content.Intent;
+import android.content.pm.PackageInfo;
 import android.os.Looper;
+import android.webkit.ServiceWorkerClient;
+import android.webkit.ServiceWorkerController;
+import android.webkit.ServiceWorkerWebSettings;
 import android.webkit.WebView;
 import androidx.webkit.WebViewCompat;
 import androidx.webkit.WebViewFeature;
@@ -16,6 +20,7 @@ import com.getcapacitor.Bridge;
 import com.getcapacitor.MessageHandler;
 import java.lang.reflect.Field;
 import java.util.Set;
+import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.Robolectric;
@@ -35,7 +40,8 @@ import org.robolectric.shadows.ShadowWebView;
  * capacitor.config.json: `npx cap sync` writes it; without a sync, app/build.gradle copies the project's own.
  */
 @RunWith(RobolectricTestRunner.class)
-@Config(sdk = 35, shadows = { BridgeFileCallsTest.ListenerWebView.class, BridgeFileCallsTest.FailingRegistration.class },
+@Config(sdk = 35, shadows = { BridgeFileCallsTest.ListenerWebView.class, BridgeFileCallsTest.FailingRegistration.class,
+    BridgeFileCallsTest.NoServiceWorkers.class },
     instrumentedPackages = "androidx.webkit")
 public class BridgeFileCallsTest {
 
@@ -56,6 +62,41 @@ public class BridgeFileCallsTest {
                 WebViewCompat.WebMessageListener listener) {
             throw new UnsupportedOperationException("listener registration failed");
         }
+    }
+
+    /**
+     * Robolectric has no WebView provider, so the real ServiceWorkerController.getInstance() throws
+     * UnsupportedOperationException (WebViewFactory.getProvider). Capacitor's Bridge.loadWebView asks for it when
+     * resolveServiceWorkerRequests is on (the default), before it loads the app. Here it gets a controller that
+     * accepts the client and does nothing; these tests never use a service worker.
+     */
+    @Implements(ServiceWorkerController.class)
+    public static class NoServiceWorkers {
+        @Implementation
+        public static ServiceWorkerController getInstance() {
+            return new ServiceWorkerController() {
+                @Override
+                public ServiceWorkerWebSettings getServiceWorkerWebSettings() {
+                    return null;
+                }
+
+                @Override
+                public void setServiceWorkerClient(ServiceWorkerClient client) {}
+            };
+        }
+    }
+
+    /**
+     * Bridge.loadWebView next checks the installed WebView's version (isMinimumWebViewInstalled reads
+     * WebView.getCurrentWebViewPackage().versionName). Robolectric's ShadowWebView returns null unless one is set,
+     * and resets it after every test, so set a current one before each.
+     */
+    @Before
+    public void installWebView() {
+        PackageInfo webView = new PackageInfo();
+        webView.packageName = "com.google.android.webview";
+        webView.versionName = "131.0.6778.135";
+        ShadowWebView.setCurrentWebViewPackage(webView);
     }
 
     private static final String PAGE = "https://keepwise.uk/account";
