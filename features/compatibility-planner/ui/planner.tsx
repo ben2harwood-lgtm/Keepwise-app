@@ -39,7 +39,7 @@ function SupportSchedule({ model, day }: { model: Device["model"]; day: string }
     {schedule.month ? <p>Google lists <time dateTime={schedule.month}>{monthName.format(new Date(schedule.month + "-01T00:00:00Z"))}</time> for this model. The table gives a month only.</p>
       : models[model].updateMonth ? <p>Unknown. The source is due for another check.</p>
         : <p>Unknown. There is no date for this exact model in this planner.</p>}
-    {schedule.month && schedule.requiresOptIn && <p>{"Google gives this month only for devices an administrator has opted into extended updates in the Google Admin console. Opting in erases Android data and removes Google Play. Without it, the month doesn’t apply, so check the date on the device itself."} <a href={extendedUpdates.url} rel="noreferrer">{"Read Google’s extended update conditions"}</a>.</p>}
+    {schedule.month && schedule.requiresOptIn && <p>{"Google gives this month only if the Chromebook is opted into extended updates. On an eligible Chromebook you can opt in in Settings, under About ChromeOS. It can’t be undone: it erases all Android data on the device and removes Google Play and its Android apps. Without opting in, the month doesn’t apply, so check the date on the device itself. A school or work Chromebook is opted in by its administrator."} <a href={extendedUpdates.url} rel="noreferrer">{"Read Google’s extended updates help"}</a>.</p>}
     {schedule.state === "listed" && <p>Review the schedule again before handing over or replacing this device.</p>}
     {schedule.state === "approaching" && <p>The listed update month is within six months. Plan a backup, and think about a replacement before updates stop.</p>}
     {schedule.state === "this-month" && <p>This is the listed update month. Plan a backup, and a replacement or a narrower use for the device.</p>}
@@ -158,8 +158,8 @@ export function CompatibilityPlanner({ baseSchema }: { baseSchema: MemberSchema 
   const { state, ready, message, update } = useMember(schema);
   const [cleared, setCleared] = useState(false);
   const stored = state.version === 2 ? state.slices[SLICE] : undefined;
-  // A saved planner this version can't read is kept as it is: nothing here overwrites it except Clear.
-  const unreadable = stored !== undefined && readSlice(stored) === null;
+  // Saved choices that can't be read never reach here: useMember rejects the whole record, says so, and changes
+  // nothing. change() below still refuses to overwrite a planner it can't read.
   const planner = (stored !== undefined && readSlice(stored)) || emptyPlanner;
 
   function change(edit: (current: Planner) => Planner): Saving {
@@ -187,7 +187,6 @@ export function CompatibilityPlanner({ baseSchema }: { baseSchema: MemberSchema 
   return <>
     <p>{"This planner uses Google’s and Cloudflare’s own documentation and the choices you enter. Update dates cover four Acer Chromebook model families. For any other device the date stays unknown."}</p>
     <p>{"What this browser keeps: the models, answers, goal, subscription choice and cost estimates you enter here. They are included in the household backup file when you download it from Household. Anyone who uses this browser profile can see them. To remove them, choose “Clear the planner”."}</p>
-    {unreadable && <p role="alert">{"The planner saved in this browser can’t be read, so nothing here will change it. Choose “Clear the planner” to start again."}</p>}
     <section className={styles.panel} aria-labelledby="devices-heading">
       <h2 id="devices-heading">Device list</h2>
       <p>Select exact model codes. Changing a model clears its version and account answers.</p>
@@ -198,7 +197,7 @@ export function CompatibilityPlanner({ baseSchema }: { baseSchema: MemberSchema 
           }))}
           remove={() => void change((current) => ({ ...current, devices: current.devices.filter((item) => item.slot !== device.slot) }))} />,
       )}
-      <button type="button" className={BUTTON} disabled={unreadable || planner.devices.length >= slots.length} onClick={() => void change((current) => {
+      <button type="button" className={BUTTON} disabled={planner.devices.length >= slots.length} onClick={() => void change((current) => {
         const slot = slots.find((key) => !current.devices.some((device) => device.slot === key));
         return slot ? { ...current, devices: [...current.devices, newDevice(slot)] } : current;
       })}>Add a device</button>

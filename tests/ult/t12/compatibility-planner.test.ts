@@ -8,6 +8,7 @@ import type { MemberSchema } from "../../../lib/member/types";
 import chromePolicy from "../../../content/sources/compatibility-planner/t12-chromeos-update-policy.json";
 import chromeSchedule from "../../../content/sources/compatibility-planner/t12-chromeos-update-schedule.json";
 import extendedSupport from "../../../content/sources/compatibility-planner/t12-chromeos-extended-updates.json";
+import extendedHelp from "../../../content/sources/compatibility-planner/t12-chromebook-extended-updates-help.json";
 import familyLink from "../../../content/sources/compatibility-planner/t12-google-family-link.json";
 import router from "../../../content/sources/compatibility-planner/t12-cloudflare-router.json";
 import resolver from "../../../content/sources/compatibility-planner/t12-cloudflare-resolver.json";
@@ -96,7 +97,7 @@ describe("planner draft and household storage boundary", () => {
   });
 
   it("registers the dark screen and keeps each applicable source in draft without a reviewer", () => {
-    const sources = [chromePolicy, chromeSchedule, extendedSupport, familyLink, router, resolver];
+    const sources = [chromePolicy, chromeSchedule, extendedSupport, extendedHelp, familyLink, router, resolver];
     expect(parseCapabilityManifest(manifest)).toMatchObject({ reviewStatus: "draft", release: "dark" });
     expect(sources.map((source) => parseSourceRecord(source)?.id)).toEqual(manifest.sourceIds);
     for (const { title: _title, ...reference } of previewSources) {
@@ -122,7 +123,9 @@ describe("planner page (21 Dec review fixes)", () => {
     expect(manifest.limitations.join(" ")).toContain("four Acer Chromebook model families");
   });
 
-  it("says extended updates need an administrator", () => {
-    expect(extendedSupport.supportingSection).toContain("Only an administrator can opt in");
+  it("says a family can opt in on the device, that it can't be undone, and what it removes", () => {
+    expect(extendedHelp.supportingSection).toContain("under About ChromeOS");
+    expect(extendedHelp.supportingSection).toContain("can't be reversed");
+    expect(extendedSupport.supportingSection).toContain("school and work Chromebooks");
   });
 });

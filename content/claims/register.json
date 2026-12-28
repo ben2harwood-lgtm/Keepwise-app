@@ -155308,7 +155308,7 @@
     },
     {
       "id": "CLM-422-560",
-      "wording": "This browser keeps your last 10 results (the network you chose, the browser’s name, the time and what was seen) and the router steps you tick, until you clear them. They aren’t in your household backup and aren’t shared. Anyone who uses this browser profile can see them.",
+      "wording": "This browser keeps your last 10 results (the filter and network you chose, the browser’s name, the time and what was seen) and the router steps you tick, until you clear them. They aren’t in your household backup and aren’t shared. Anyone who uses this browser profile can see them.",
       "sources": [
         "features/browser-check/ui/index.tsx"
       ],
@@ -155316,7 +155316,7 @@
         "/library/x/browser-check"
       ],
       "kind": "privacy",
-      "evidence": "features/browser-check/ui/index.tsx:158 (<p>{\"This browser keeps your last 10 results (the network you chose, the browser’s name, the time and what was seen) and the router steps you tick, until you clear them. They aren’t in your household ). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx.",
+      "evidence": "features/browser-check/ui/index.tsx:158 (<p>{\"This browser keeps your last 10 results (the network you chose, the browser’s name, the time and what was seen) and the router steps you tick, until you clear them. They aren’t in your household ). Sources read 28 Dec 2026: content/sources/browser-check/*.json (Cloudflare 1.1.1.1 for Families set-up, router, Android and iPhone pages). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/device-checks/browser-check.test.tsx. Fresh reader fixes, 28 Dec 2026 (tools group 2b). Now names the saved filter choice (SavedRun.expectation).",
       "scope": "Member tool browser-check. Adult-held.",
       "owner": "KW-tools/browser-check",
       "status": "pending-ben",
@@ -156416,9 +156416,9 @@
     },
     {
       "id": "CLM-422-627",
-      "wording": "Google gives this month only for devices an administrator has opted into extended updates in the Google Admin console.",
+      "wording": "Google gives this month only if the Chromebook is opted into extended updates. On an eligible Chromebook you can opt in in Settings, under About ChromeOS. It can’t be undone: it erases all Android data on the device and removes Google Play and its Android apps. Without opting in, the month doesn’t apply, so check the date on the device itself. A school or work Chromebook is opted in by its administrator.",
       "fixedParts": [
-        "Google gives this month only for devices an administrator has opted into extended updates in the Google Admin console. Opting in erases Android data and removes Google Play. Without it, the month doesn’t apply, so check the date on the device itself. Read Google’s extended update conditions."
+        "Google gives this month only if the Chromebook is opted into extended updates. On an eligible Chromebook you can opt in in Settings, under About ChromeOS. It can’t be undone: it erases all Android data on the device and removes Google Play and its Android apps. Without opting in, the month doesn’t apply, so check the date on the device itself. A school or work Chromebook is opted in by its administrator. Read Google’s extended updates help."
       ],
       "sources": [
         "features/compatibility-planner/ui/planner.tsx"
@@ -156427,7 +156427,7 @@
         "/library/x/compatibility-planner"
       ],
       "kind": "boundary",
-      "evidence": "features/compatibility-planner/ui/planner.tsx:42 ({schedule.month && schedule.requiresOptIn && <p>{\"Google gives this month only for devices an administrator has opted into extended updates in the Google Admin console. Opting in erases Android data a). Sources reread 28 Dec 2026: content/sources/compatibility-planner/*.json (Google automatic-update table, update schedule, extended updates, Family Link on Chromebook; Cloudflare router and resolver). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/ult/t12/compatibility-planner.test.ts.",
+      "evidence": "features/compatibility-planner/ui/planner.tsx:42 ({schedule.month && schedule.requiresOptIn && <p>{\"Google gives this month only for devices an administrator has opted into extended updates in the Google Admin console. Opting in erases Android data a). Sources reread 28 Dec 2026: content/sources/compatibility-planner/*.json (Google automatic-update table, update schedule, extended updates, Family Link on Chromebook; Cloudflare router and resolver). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/ult/t12/compatibility-planner.test.ts. Fresh reader fixes, 28 Dec 2026 (tools group 2b). Rewritten: Google's Chromebook help (support.google.com/chromebook/answer/14514725, record t12-chromebook-extended-updates-help, read 28 Dec 2026) says an eligible Chromebook opts in under About ChromeOS, that it can't be reversed, and that Android data, Android apps and Google Play are removed; the admin route is t12-chromeos-extended-updates.",
       "scope": "Member tool compatibility-planner. Adult-held.",
       "owner": "KW-tools/compatibility-planner",
       "status": "pending-ben",
@@ -156865,10 +156865,10 @@
         "/library/x/compatibility-planner"
       ],
       "kind": "privacy",
-      "evidence": "features/compatibility-planner/ui/planner.tsx:190 ({unreadable && <p role=\"alert\">{\"The planner saved in this browser can’t be read, so nothing here will change it. Choose “Clear the planner” to start again.\"}</p>}). Sources reread 28 Dec 2026: content/sources/compatibility-planner/*.json (Google automatic-update table, update schedule, extended updates, Family Link on Chromebook; Cloudflare router and resolver). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/ult/t12/compatibility-planner.test.ts.",
+      "evidence": "features/compatibility-planner/ui/planner.tsx:190 ({unreadable && <p role=\"alert\">{\"The planner saved in this browser can’t be read, so nothing here will change it. Choose “Clear the planner” to start again.\"}</p>}). Sources reread 28 Dec 2026: content/sources/compatibility-planner/*.json (Google automatic-update table, update schedule, extended updates, Family Link on Chromebook; Cloudflare router and resolver). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/ult/t12/compatibility-planner.test.ts. Fresh reader fixes, 28 Dec 2026 (tools group 2b). Withdrawn: the line could never show, because useMember rejects a member record whose slice can't be read (lib/member/state.ts parseSlices) and shows its own message, CLM-422-670.",
       "scope": "Member tool compatibility-planner. Adult-held.",
       "owner": "KW-tools/compatibility-planner",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, audience or behaviour changes."
     },
     {
@@ -157052,7 +157052,7 @@
     },
     {
       "id": "CLM-422-666",
-      "wording": "Google’s extended-update conditions for older devices",
+      "wording": "Google’s extended-update conditions for school and work Chromebooks",
       "sources": [
         "features/compatibility-planner/preview-sources.ts"
       ],
@@ -157060,11 +157060,14 @@
         "/library/x/compatibility-planner"
       ],
       "kind": "sources",
-      "evidence": "features/compatibility-planner/preview-sources.ts:15 (id: \"t12-chromeos-extended-updates\", title: \"Google’s extended-update conditions for older devices\",). Sources reread 28 Dec 2026: content/sources/compatibility-planner/*.json (Google automatic-update table, update schedule, extended updates, Family Link on Chromebook; Cloudflare router and resolver). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/ult/t12/compatibility-planner.test.ts.",
+      "evidence": "features/compatibility-planner/preview-sources.ts:15 (id: \"t12-chromeos-extended-updates\", title: \"Google’s extended-update conditions for older devices\",). Sources reread 28 Dec 2026: content/sources/compatibility-planner/*.json (Google automatic-update table, update schedule, extended updates, Family Link on Chromebook; Cloudflare router and resolver). Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/ult/t12/compatibility-planner.test.ts. Fresh reader fixes, 28 Dec 2026 (tools group 2b). The second title is the new consumer source t12-chromebook-extended-updates-help.",
       "scope": "Member tool compatibility-planner. Adult-held.",
       "owner": "KW-tools/compatibility-planner",
       "status": "pending-ben",
-      "withdrawWhen": "The wording, evidence, audience or behaviour changes."
+      "withdrawWhen": "The wording, evidence, audience or behaviour changes.",
+      "fixedParts": [
+        "Google’s extended updates help for Chromebook users"
+      ]
     },
     {
       "id": "CLM-422-667",
@@ -157276,7 +157279,7 @@
     },
     {
       "id": "CLM-422-680",
-      "wording": "A handover card is not legal authority and gives no account access. In England and Wales, a lasting power of attorney is the legal way to let someone make decisions for you if you can’t.",
+      "wording": "A handover card is not legal authority and gives no account access. In England and Wales, a lasting power of attorney is a legal document that lets people you choose make decisions for you.",
       "sources": [
         "features/continuity-pack/pack.ts"
       ],
@@ -157284,7 +157287,7 @@
         "/library/x/continuity-pack"
       ],
       "kind": "boundary",
-      "evidence": "features/continuity-pack/pack.ts:30 (export const NOT_AUTHORITY = \"A handover card is not legal authority and gives no account access. In England and Wales, a lasting power of attorney is the legal way to let someone make decisions for y). Source read 28 Dec 2026: content/sources/continuity-pack/continuity-govuk-lasting-power-of-attorney.json (GOV.UK). The cards and drill are fictional. Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/ult/h13/continuity.test.tsx.",
+      "evidence": "features/continuity-pack/pack.ts:30 (export const NOT_AUTHORITY = \"A handover card is not legal authority and gives no account access. In England and Wales, a lasting power of attorney is the legal way to let someone make decisions for y). Source read 28 Dec 2026: content/sources/continuity-pack/continuity-govuk-lasting-power-of-attorney.json (GOV.UK). The cards and drill are fictional. Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/ult/h13/continuity.test.tsx. Fresh reader fixes, 28 Dec 2026 (tools group 2b). Words now follow GOV.UK's definition (record continuity-govuk-lasting-power-of-attorney).",
       "scope": "Member tool continuity-pack. Adult-held.",
       "owner": "KW-tools/continuity-pack",
       "status": "pending-ben",
@@ -157436,7 +157439,7 @@
     },
     {
       "id": "CLM-422-690",
-      "wording": "This pack can’t give anyone authority to act for an organiser who can’t make decisions. In England and Wales, a lasting power of attorney is the legal way to arrange that in advance. The drill is paused.",
+      "wording": "This pack can’t give anyone authority to act for an organiser who can’t make decisions. In England and Wales, a lasting power of attorney is a legal document that lets people you choose make decisions for you. The drill is paused.",
       "sources": [
         "features/continuity-pack/pack.ts"
       ],
@@ -157444,7 +157447,7 @@
         "/library/x/continuity-pack"
       ],
       "kind": "boundary",
-      "evidence": "features/continuity-pack/pack.ts:62 (if (scenario === \"incapacity\") return \"This pack can’t give anyone authority to act for an organiser who can’t make decisions. In England and Wales, a lasting power of attorney is the legal way to arr). Shows only if DEATH_AND_INCAPACITY_SCENARIOS_ENABLED (features/continuity-pack/pack.ts) is switched on, which waits for Ben's decision; with it off this line never shows. Source read 28 Dec 2026: content/sources/continuity-pack/continuity-govuk-lasting-power-of-attorney.json (GOV.UK). The cards and drill are fictional. Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/ult/h13/continuity.test.tsx.",
+      "evidence": "features/continuity-pack/pack.ts:62 (if (scenario === \"incapacity\") return \"This pack can’t give anyone authority to act for an organiser who can’t make decisions. In England and Wales, a lasting power of attorney is the legal way to arr). Shows only if DEATH_AND_INCAPACITY_SCENARIOS_ENABLED (features/continuity-pack/pack.ts) is switched on, which waits for Ben's decision; with it off this line never shows. Source read 28 Dec 2026: content/sources/continuity-pack/continuity-govuk-lasting-power-of-attorney.json (GOV.UK). The cards and drill are fictional. Full launch, tools group 2 (28 Dec 2026): whole feature on e8e6f96af, kept draft and dark until Astra and Ben pass it. Tests: tests/ult/h13/continuity.test.tsx. Fresh reader fixes, 28 Dec 2026 (tools group 2b). Words now match CLM-422-680's GOV.UK definition.",
       "scope": "Member tool continuity-pack. Adult-held.",
       "owner": "KW-tools/continuity-pack",
       "status": "pending-ben",

@@ -1,5 +1,5 @@
 import type { SiteOutcome } from "./classify";
-import type { Category } from "./sites";
+import { ACTIVE_CATEGORIES, type Category } from "./sites";
 import type { SavedRun } from "./history";
 
 export type Pattern = "both-filtered" | "home-only" | "mobile-only" | "neither";
@@ -32,13 +32,13 @@ const clear = (outcome: SiteOutcome): outcome is "blocked" | "reached" => outcom
  * malware couldn't be read on both.
  * The result is an inference about where filtering happens, never an observation of the router or phone settings.
  */
-export function compareNetworks(runs: readonly SavedRun[]): NetworkComparison {
+export function compareNetworks(runs: readonly SavedRun[], active: readonly Category[] = ACTIVE_CATEGORIES): NetworkComparison {
   const home = latest(runs, "home-wifi");
   const mobile = latest(runs, "mobile-data");
   if (!home || !mobile) {
     return { kind: "needs-run", missing: [!home && "home-wifi", !mobile && "mobile-data"].filter(Boolean) as ("home-wifi" | "mobile-data")[] };
   }
-  const category = (["malware", "adult"] as const).find((name) => clear(home.sites[name]) && clear(mobile.sites[name]));
+  const category = active.find((name) => clear(home.sites[name]) && clear(mobile.sites[name]));
   if (!category) return { kind: "needs-clear-result", category: "malware" };
   const pattern = (name: Category): Pattern => {
     const atHome = home.sites[name] === "blocked";
@@ -46,7 +46,8 @@ export function compareNetworks(runs: readonly SavedRun[]): NetworkComparison {
     return atHome && onMobile ? "both-filtered" : atHome ? "home-only" : onMobile ? "mobile-only" : "neither";
   };
   const kind = pattern(category);
-  const other: Category = category === "malware" ? "adult" : "malware";
-  const otherKind = clear(home.sites[other]) && clear(mobile.sites[other]) ? pattern(other) : null;
-  return { kind, category, home, mobile, otherCategory: otherKind && otherKind !== kind ? { category: other, kind: otherKind } : null };
+  // The other site is compared only while it is switched on.
+  const other = active.find((name) => name !== category);
+  const otherKind = other && clear(home.sites[other]) && clear(mobile.sites[other]) ? pattern(other) : null;
+  return { kind, category, home, mobile, otherCategory: other && otherKind && otherKind !== kind ? { category: other, kind: otherKind } : null };
 }

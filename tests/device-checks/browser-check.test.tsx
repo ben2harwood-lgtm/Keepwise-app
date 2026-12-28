@@ -14,7 +14,9 @@ import { REFERENCE_FRESH_MS, REFERENCE_MAX_BYTES, REFERENCE_RETRY_MS, createRefe
 import { ACTIVE_CATEGORIES, ADULT_FILTER_TEST_ENABLED, CATEGORIES, PROBE_BUDGET } from "@/features/browser-check/logic/sites";
 import { manifest } from "@/features/browser-check/manifest";
 import BrowserCheckScreen from "@/features/browser-check/ui";
-import { comparisonText, headlines, nextSteps } from "@/features/browser-check/ui/copy";
+import { GET as referenceGet } from "@/app/api/set-up-check/reference/route";
+import { referenceOpen } from "@/features/browser-check/gate";
+import { comparisonText, headlines, nextSteps, runSummary } from "@/features/browser-check/ui/copy";
 import { ROUTER_STEP_IDS } from "@/features/browser-check/ui/setup-steps";
 
 /** The adult-content test switched on, so its logic stays tested while ADULT_FILTER_TEST_ENABLED is false. */
@@ -156,12 +158,12 @@ describe("home network check", () => {
       run("mobile-data", "2026-12-07T10:05:00Z", "reached", "reached"),
       run("other-wifi", "2026-12-07T11:00:00Z", "blocked"),
     ];
-    expect(compareNetworks(runs)).toMatchObject({ kind: "home-only", category: "adult" });
+    expect(compareNetworks(runs, BOTH)).toMatchObject({ kind: "home-only", category: "adult" });
   });
 
   it("never lets one site's result stand for the other", () => {
     const runs = [run("home-wifi", "2026-12-07T10:00:00Z", "reached", "blocked"), run("mobile-data", "2026-12-07T10:05:00Z", "reached", "reached")];
-    const result = compareNetworks(runs);
+    const result = compareNetworks(runs, BOTH);
     expect(result).toMatchObject({ kind: "neither", category: "malware", otherCategory: { category: "adult", kind: "home-only" } });
     const text = comparisonText(result);
     expect(text.title).toBe("Cloudflare’s malware test site: not blocked on either network");
@@ -197,7 +199,7 @@ describe("results kept in this browser", () => {
       at: "2026-12-07T10:00:00.000Z", network: "home-wifi", browser: "Chrome", expectation: "cloudflare-family",
       headline: "block-observed", sites: { malware: "blocked", adult: "blocked" },
     });
-    expect(parseHistory(JSON.stringify([saved]))).toEqual([saved]);
+    expect(parseHistory(JSON.stringify([saved]), BOTH)).toEqual([saved]);
   });
 
   it("drops malformed or unexpected entries and never throws", () => {
@@ -205,9 +207,9 @@ describe("results kept in this browser", () => {
     expect(parseHistory("not json")).toEqual([]);
     expect(parseHistory(null)).toEqual([]);
     expect(parseHistory(JSON.stringify({ a: 1 }))).toEqual([]);
-    expect(parseHistory(JSON.stringify([good, { ...good, browser: "Chrome 131 on Pixel 9" }, { ...good, network: "BT-Hub-1234" }, { ...good, sites: { malware: "blocked" } }, { ...good, at: "7 Dec 2026" }])))
+    expect(parseHistory(JSON.stringify([good, { ...good, browser: "Chrome 131 on Pixel 9" }, { ...good, network: "BT-Hub-1234" }, { ...good, sites: { malware: "blocked" } }, { ...good, at: "7 Dec 2026" }]), BOTH))
       .toEqual([good]);
-    const extra = parseHistory(JSON.stringify([{ ...good, ssid: "Smith family", sites: { ...good.sites, note: "x" } }]));
+    const extra = parseHistory(JSON.stringify([{ ...good, ssid: "Smith family", sites: { ...good.sites, note: "x" } }]), BOTH);
     expect(extra).toEqual([good]);
     expect(Object.keys(extra[0])).not.toContain("ssid");
     expect(parseHistory("x".repeat(20_001))).toEqual([]);
@@ -492,10 +494,38 @@ describe("the adult-content filter test stays off until Ben decides", () => {
     expect(`${manifest.jobToBeDone} ${manifest.limitations.join(" ")}`).not.toMatch(/adult-content test|test sites/);
     expect(html).toContain("It never asks a child to visit or test anything.");
     expect(html).toContain("The images load in the background and are never shown.");
+    expect(html).toContain("the filter and network you chose");
+  });
+
+  it("hides an older run's adult-test result and works its headline out again", () => {
+    const old: SavedRun = { at: "2026-12-07T10:00:00.000Z", network: "home-wifi", browser: "Safari", expectation: "cloudflare-family",
+      headline: "expected-block-absent", sites: { malware: "blocked", adult: "reached" } };
+    expect(parseHistory(JSON.stringify([old]))).toEqual([{ ...old, headline: "block-observed", sites: { malware: "blocked", adult: "not-checked" } }]);
+    const other = { ...old, expectation: "other" as const, headline: "block-observed" as const, sites: { malware: "reached", adult: "blocked" } as const };
+    expect(parseHistory(JSON.stringify([other]))[0]).toMatchObject({ headline: "no-block-observed", sites: { adult: "not-checked" } });
+    const runs = [run("home-wifi", "2026-12-07T10:00:00Z", "could-not-verify", "blocked"), run("mobile-data", "2026-12-07T10:05:00Z", "reached", "reached")];
+    expect(compareNetworks(runs)).toEqual({ kind: "needs-clear-result", category: "malware" });
+    const both = [run("home-wifi", "2026-12-07T10:00:00Z", "reached", "blocked"), run("mobile-data", "2026-12-07T10:05:00Z", "reached", "reached")];
+    expect(compareNetworks(both)).toMatchObject({ kind: "neither", category: "malware", otherCategory: null });
+    expect(runSummary(parseHistory(JSON.stringify([old]))[0])).not.toMatch(/adult|Expected block absent/i);
   });
 
   it("doesn't compare networks on a site no run loaded", () => {
     const runs = [run("home-wifi", "2026-12-28T10:00:00Z", "could-not-verify", "not-checked"), run("mobile-data", "2026-12-28T10:05:00Z", "blocked", "not-checked")];
     expect(compareNetworks(runs)).toEqual({ kind: "needs-clear-result", category: "malware" });
+  });
+});
+
+describe("the server reference route", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("is closed while the tool is dark, and open only in all-routes preview", async () => {
+    expect(manifest.release).toBe("dark");
+    expect(referenceOpen(false)).toBe(false);
+    expect(referenceOpen(true)).toBe(true);
+    vi.stubEnv("LAUNCH_ALL", "");
+    const response = await referenceGet();
+    expect(response.status).toBe(404);
+    expect(response.headers.get("Cache-Control")).toBe("no-store");
   });
 });

@@ -84,7 +84,8 @@ export function classifyRun(observations: RunObservations, expectation: Expectat
   return { headline: headlineFor(sites, expectation, active), expectation, sites };
 }
 
-function headlineFor(sites: Record<Category, SiteResult>, expectation: Expectation, active: readonly Category[]): Headline {
+/** The headline from each site's outcome. Only the active sites count, so a switched-off site never decides it. */
+export function headlineFor(sites: Readonly<Record<Category, Pick<SiteResult, "outcome">>>, expectation: Expectation, active: readonly Category[] = ACTIVE_CATEGORIES): Headline {
   const blocks: readonly Category[] | null = EXPECTATIONS[expectation].blocks;
   const expected = blocks && blocks.filter((category) => active.includes(category));
   if (expected) {

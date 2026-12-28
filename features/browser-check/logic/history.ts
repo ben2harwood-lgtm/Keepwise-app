@@ -1,5 +1,5 @@
-import type { CheckDecision, Headline, SiteOutcome } from "./classify";
-import { CATEGORIES, EXPECTATIONS, NETWORKS, type Category, type Expectation, type NetworkLabel } from "./sites";
+import { headlineFor, type CheckDecision, type Headline, type SiteOutcome } from "./classify";
+import { ACTIVE_CATEGORIES, CATEGORIES, EXPECTATIONS, NETWORKS, type Category, type Expectation, type NetworkLabel } from "./sites";
 
 /**
  * A finished run as kept in this browser (localStorage) so the home network check can compare networks.
@@ -63,17 +63,23 @@ function isSavedRun(value: unknown): value is SavedRun {
     && CATEGORIES.every((category) => OUTCOMES.includes(sites[category] as SiteOutcome));
 }
 
+/** A saved result for a test site that is switched off now reads "not-checked", so an older run can't show it. */
+const shown = (category: Category, outcome: SiteOutcome, active: readonly Category[]): SiteOutcome =>
+  active.includes(category) ? outcome : "not-checked";
+
 /** Reads saved runs, dropping anything malformed. Never throws. */
-export function parseHistory(text: string | null): SavedRun[] {
+export function parseHistory(text: string | null, active: readonly Category[] = ACTIVE_CATEGORIES): SavedRun[] {
   if (!text || text.length > 20_000) return [];
   try {
     const value: unknown = JSON.parse(text);
     // Rebuilt field by field, so nothing else stored under the key is ever kept or written back.
     return Array.isArray(value)
-      ? value.filter(isSavedRun).slice(0, MAX_RUNS).map((run) => ({
-        at: run.at, network: run.network, browser: run.browser, expectation: run.expectation, headline: run.headline,
-        sites: { malware: run.sites.malware, adult: run.sites.adult },
-      }))
+      ? value.filter(isSavedRun).slice(0, MAX_RUNS).map((run) => {
+        const sites = { malware: shown("malware", run.sites.malware, active), adult: shown("adult", run.sites.adult, active) };
+        // Worked out again from the sites shown now, so an older run's headline can't rest on a switched-off site.
+        const headline = headlineFor({ malware: { outcome: sites.malware }, adult: { outcome: sites.adult } }, run.expectation, active);
+        return { at: run.at, network: run.network, browser: run.browser, expectation: run.expectation, headline, sites };
+      })
       : [];
   } catch {
     return [];

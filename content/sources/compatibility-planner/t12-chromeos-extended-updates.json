@@ -6,7 +6,7 @@
     "t12-conditional-extended-updates"
   ],
   "url": "https://support.google.com/chrome/a/answer/14328032",
-  "supportingSection": "Older models marked with an asterisk must opt in to receive extended updates. Only an administrator can opt in, through the Extended Auto-update policy in the Google Admin console. On opt-in, all Android-related data is erased and the Google Play Store is removed. Devices released in 2021 or later get extended updates automatically.",
+  "supportingSection": "For school and work Chromebooks: an administrator opts older models into extended updates through the Extended Auto-update policy in the Google Admin console. On opt-in, all Android-related data is erased and the Google Play Store is removed. Devices released in 2021 or later get extended updates automatically. Family-owned Chromebooks opt in themselves: see t12-chromebook-extended-updates-help.",
   "consulted": "2026-12-28",
   "sourceUpdated": null,
   "applicability": [
@@ -21,7 +21,7 @@
   ],
   "reviewBy": "2027-03-28",
   "review": null,
-  "contentHash": "eed7ae85a6a97bcd409cc264452fcc2caaf2386a98ecf588086c775210798929",
+  "contentHash": "f85e9b9f0c55ccdab9227985b61f7baeba6ce429a1af5adbe93ec2b59b14015c",
   "replacement": null,
   "withdrawalReason": null,
   "licence": "Primary reference for factual support. No source material bundled."

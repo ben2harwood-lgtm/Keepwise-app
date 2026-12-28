@@ -155,7 +155,7 @@ export default function BrowserCheckScreen() {
         <h3>{comparison.title}</h3>
         <p>{comparison.body}</p>
         <p>{"This is an inference from two runs in this browser. It doesn’t read your router or phone settings."}</p>
-        <p>{"This browser keeps your last 10 results (the network you chose, the browser’s name, the time and what was seen) and the router steps you tick, until you clear them. They aren’t in your household backup and aren’t shared. Anyone who uses this browser profile can see them."}</p>
+        <p>{"This browser keeps your last 10 results (the filter and network you chose, the browser’s name, the time and what was seen) and the router steps you tick, until you clear them. They aren’t in your household backup and aren’t shared. Anyone who uses this browser profile can see them."}</p>
         {(history.length > 0 || Object.keys(marks).length > 0) && <>
           <h3>Kept in this browser</h3>
           <ul className={styles.list}>
