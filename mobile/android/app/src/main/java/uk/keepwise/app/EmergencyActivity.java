@@ -107,9 +107,11 @@ public class EmergencyActivity extends Activity {
         for (EmergencyCalls.Call call : calls) {
             if (EmergencyCalls.EMERGENCY.uri.equals(call.uri)) { first = call; break; }
         }
-        NativeScreen header = new NativeScreen(this, false).text(EmergencyCalls.band(html), 18);
+        // 999 first, then the page's top line: if huge text makes the header taller than the screen, 999 still shows.
+        NativeScreen header = new NativeScreen(this, false);
         EmergencyCalls.Call call999 = first;
         header.button(call999.label, () -> open(Uri.parse(call999.uri)));
+        header.text(EmergencyCalls.band(html), 18);
         NativeScreen rest = new NativeScreen(this);
         if (alone) rest.text(EmergencyCalls.title(html), 24);
         for (EmergencyCalls.Call call : calls) {

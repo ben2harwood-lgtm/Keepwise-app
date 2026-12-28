@@ -369,7 +369,7 @@ test("J01-1: the emergency screen always has the page's 999 line and native call
   // S3: the 999 line and the 999 button sit in a fixed header sized to its content; the other numbers and the page
   // share the rest, so 999 never scrolls out of sight.
   assert.match(layout, /if \(EmergencyCalls\.EMERGENCY\.uri\.equals\(call\.uri\)\) \{ first = call; break; \}/);
-  assert.match(layout, /NativeScreen header = new NativeScreen\(this, false\)\.text\(EmergencyCalls\.band\(html\), 18\);/);
+  assert.match(layout, /NativeScreen header = new NativeScreen\(this, false\);\s*EmergencyCalls\.Call call999 = first;\s*header\.button\(call999\.label[^\n]*\n\s*header\.text\(EmergencyCalls\.band\(html\), 18\);/);
   assert.match(layout, /header\.button\(call999\.label,/);
   assert.match(layout, /if \(alone\) rest\.text\(EmergencyCalls\.title\(html\), 24\);/);
   assert.match(layout, /if \(call != first\) rest\.button\(call\.label,/);
