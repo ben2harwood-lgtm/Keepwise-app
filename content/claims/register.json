@@ -1117,8 +1117,7 @@
       "wording": "Family check-in reminders",
       "sources": [
         "docs/mobile/STORE-HANDOFF.md",
-        "mobile/store/shots.cjs",
-        "docs/mobile/RELEASE.md"
+        "mobile/store/shots.cjs"
       ],
       "surfaces": [
         "Apple subtitle",
@@ -1173,8 +1172,7 @@
       "id": "CLM-980",
       "wording": "Read UK contact numbers offline",
       "sources": [
-        "mobile/store/shots.cjs",
-        "docs/mobile/RELEASE.md"
+        "mobile/store/shots.cjs"
       ],
       "surfaces": [
         "App Store and Google Play screenshots",
@@ -1193,8 +1191,7 @@
       "id": "CLM-981",
       "wording": "Calls, texts and websites need service.",
       "sources": [
-        "mobile/store/shots.cjs",
-        "docs/mobile/RELEASE.md"
+        "mobile/store/shots.cjs"
       ],
       "surfaces": [
         "App Store and Google Play screenshots",
@@ -1240,9 +1237,7 @@
       "evidence": "Store buy markers, mobile/www/store-guard.js and middleware.ts hide offers and block buying routes. Account and receipt rendering retain existing commitments. Signed-device walks outstanding.",
       "scope": "Draft reviewer instructions for the store builds only.",
       "owner": "Team 13 Store apps",
-      "status": "approved",
-      "approvedBy": "Ben",
-      "approvedOn": "2026-12-19",
+      "status": "withdrawn",
       "withdrawWhen": "Purchase controls, renewal terms or receipt visibility change, or a device walk contradicts the note."
     },
     {
