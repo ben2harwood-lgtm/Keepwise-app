@@ -32,13 +32,13 @@ export default async function FamilyWorriesPage() {
         <h2 id={`title-${journey.id}`}>{journey.title}</h2>
         {journey.task && <p>{journey.task}</p>}
         {journey.choices.map((choice) => {
-          const destination = choice.practice && capability?.Screen && journey.capability
+          const destination = choice.practice && capability?.hasScreen && journey.capability
             ? { href: `/library/x/${journey.capability.slug}`, next: journey.capability.label }
             : choiceDestination(choice, preview);
           return <details key={choice.label}>
-          <summary>{choice.practice && capability?.Screen ? "Adult fictional companion practice" : choice.label}</summary>
+          <summary>{choice.practice && capability?.hasScreen ? "Adult fictional companion practice" : choice.label}</summary>
           {choice.routeGroup && approved("worries-help") && <p>{WORDS.practising}</p>}
-          {(capability?.Screen && choice.withTool || choice.action || "").split("\n").filter(Boolean).map((line) => <p key={line}><Numbers>{line}</Numbers></p>)}
+          {(capability?.hasScreen && choice.withTool || choice.action || "").split("\n").filter(Boolean).map((line) => <p key={line}><Numbers>{line}</Numbers></p>)}
           <p><a href={destination.href} rel={destination.href.startsWith("https:") ? "noreferrer" : undefined} referrerPolicy="no-referrer">{destination.next}</a></p>
           {journey.id >= 18 && <p><a href="/emergency">All official-help routes and eligibility context</a></p>}
           {(choice.routeGroup === "device" || choice.routeGroup === "account") && <ul>{Object.values(choice.routeGroup === "device" ? deviceRoutes : accountRoutes).map((route) =>
@@ -52,7 +52,7 @@ export default async function FamilyWorriesPage() {
           {journey.id <= 2 && <p><a href={agreementRoute(journey.id)}>Print the plan and agree when to review it</a></p>}
         </details>;
         })}
-        {capability?.Screen && journey.capability && <p><a href={`/library/x/${journey.capability.slug}`}>{journey.capability.label}</a></p>}
+        {capability?.hasScreen && journey.capability && <p><a href={`/library/x/${journey.capability.slug}`}>{journey.capability.label}</a></p>}
         {journey.review.split("\n").filter(Boolean).map((line) => <p key={line}><Numbers>{line}</Numbers></p>)}
         <p className="no-print"><a href="#top">Choose another worry</a></p>
       </section>;

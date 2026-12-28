@@ -1,6 +1,7 @@
 import React from "react";
 import { notFound } from "next/navigation";
 import { getCapability } from "../../../../features/_shell";
+import { screens } from "../../../../features/_shell/generated-screens";
 import { LeaveNow } from "../../../../features/something-happened/ui/leave";
 import { requireLibraryAccess } from "../../../../lib/guard";
 import { tabTitle } from "../../../../lib/member/tab-titles";
@@ -21,7 +22,9 @@ export default async function CapabilityPage({ params }: Props) {
   const capability = getCapability(feature, process.env.LAUNCH_ALL === "1");
   if (!capability) notFound();
 
-  const { manifest, Screen } = capability;
+  const { manifest, hasScreen } = capability;
+  // Only this page imports the screens (features/_shell/generate-index.mjs), and only after the capability check above.
+  const Screen = hasScreen ? screens[feature] : undefined;
   return <MemberFrame title={manifest.title} first={feature === "something-happened" && <LeaveNow />}>
     {manifest.release === "dark" && !manifest.realInformation && <p>Preview · use fictional examples.</p>}
     <p>{manifest.jobToBeDone}</p>

@@ -95,9 +95,12 @@ it("registers the screen and its state reader only for preview", async () => {
     await mkdir(join(directory, "_shell"));
     await cp(join("features", sliceKey), join(directory, sliceKey), { recursive: true });
     const state = new URL("_shell/generated-state.ts", root);
+    const screens = new URL("_shell/generated-screens.ts", root);
     expect(await readFile(await generateCapabilityIndex(root), "utf8")).not.toContain(sliceKey);
     expect(await readFile(state, "utf8")).not.toContain(sliceKey);
-    expect(await readFile(await generateCapabilityIndex(root, true), "utf8")).toContain("../real-cost-lab/ui");
+    expect(await readFile(screens, "utf8")).not.toContain(sliceKey);
+    expect(await readFile(await generateCapabilityIndex(root, true), "utf8")).toContain(`directory: "${sliceKey}", manifest: manifest0, hasScreen: true`);
+    expect(await readFile(screens, "utf8")).toContain("../real-cost-lab/ui");
     expect(await readFile(state, "utf8")).toContain("../real-cost-lab/state");
   } finally {
     await rm(directory, { recursive: true });

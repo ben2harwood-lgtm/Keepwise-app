@@ -50,7 +50,7 @@ describe("draft simulation player", () => {
   it("keeps the crosswalk IDs withdrawn from every catalogue and outside the launch list", () => {
     const catalogue = createCatalogue([
       { directory: lesson.slug, manifest: lesson },
-      { directory: simulation.slug, manifest: simulation, Screen: SimulationPlayerScreen },
+      { directory: simulation.slug, manifest: simulation, hasScreen: true },
     ]);
     expect([lesson.id, simulation.id]).toEqual(["KW049", "KW058"]);
     // Both are withdrawn (folded into the Academy), so even preview lists neither.

@@ -63,16 +63,29 @@ describe("Ultimate capability catalogue", () => {
 
       const release = await readFile(await generateCapabilityIndex(root), "utf8");
       const releaseState = await readFile(new URL("_shell/generated-state.ts", root), "utf8");
-      expect(release).toContain("../published-screen/ui");
+      const releaseScreens = await readFile(new URL("_shell/generated-screens.ts", root), "utf8");
+      expect(release).toContain('directory: "published-screen"');
+      expect(release).toContain("hasScreen: true");
+      expect(release).not.toContain("/ui");
+      expect(releaseScreens).toContain("../published-screen/ui");
       expect(releaseState).toContain("../published-screen/state");
       for (const slug of ["draft-screen", "published-preview", "held-screen", "withdrawn-screen"]) {
         expect(release).not.toContain(slug);
         expect(releaseState).not.toContain(slug);
+        expect(releaseScreens).not.toContain(slug);
       }
 
       const preview = await readFile(await generateCapabilityIndex(root, true), "utf8");
-      for (const slug of ["draft-screen", "published-preview", "published-screen"]) expect(preview).toContain(`../${slug}/ui`);
-      for (const slug of ["held-screen", "withdrawn-screen"]) expect(preview).not.toContain(slug);
+      const previewScreens = await readFile(new URL("_shell/generated-screens.ts", root), "utf8");
+      expect(preview).not.toContain("/ui");
+      for (const slug of ["draft-screen", "published-preview", "published-screen"]) {
+        expect(preview).toContain(`directory: "${slug}"`);
+        expect(previewScreens).toContain(`../${slug}/ui`);
+      }
+      for (const slug of ["held-screen", "withdrawn-screen"]) {
+        expect(preview).not.toContain(slug);
+        expect(previewScreens).not.toContain(slug);
+      }
     } finally {
       await rm(directory, { recursive: true });
     }

@@ -58,7 +58,7 @@ it("uses actual registered availability and a usable fallback for every unavaila
     expect(row.choices.some((choice) => choice.href === "/emergency" || choice.action.length > 0)).toBe(true);
   }
   vi.stubEnv("LAUNCH_ALL", "1");
-  mocks.capability.mockImplementation((slug) => slug === "ai-companion-boundaries" ? { manifest: {}, Screen: () => null } : undefined);
+  mocks.capability.mockImplementation((slug) => slug === "ai-companion-boundaries" ? { manifest: {}, hasScreen: true } : undefined);
   const preview = renderToStaticMarkup(await FamilyWorriesPage());
   expect(preview).toContain('href="/library/x/ai-companion-boundaries"');
   expect(preview).not.toContain('href="/library/x/situation-help"');
@@ -67,7 +67,7 @@ it("uses actual registered availability and a usable fallback for every unavaila
 
 it("never links Help by situation, even with every capability open: its worries go to pages with the steps", async () => {
   vi.stubEnv("LAUNCH_ALL", "1");
-  mocks.capability.mockReturnValue({ manifest: {}, Screen: () => null });
+  mocks.capability.mockReturnValue({ manifest: {}, hasScreen: true });
   const html = renderToStaticMarkup(await FamilyWorriesPage());
   expect(html).not.toContain("situation-help");
   expect(journeys.some((row) => row.capability?.slug === "situation-help")).toBe(false);
@@ -87,7 +87,7 @@ it("keeps Help by situation closed in every release, and sends money, lost phone
   }
   // Even where every built tool is on, this page never links to it.
   vi.stubEnv("LAUNCH_ALL", "1");
-  mocks.capability.mockImplementation((slug) => ({ manifest: { slug }, Screen: () => null }));
+  mocks.capability.mockImplementation((slug) => ({ manifest: { slug }, hasScreen: true }));
   expect(renderToStaticMarkup(await FamilyWorriesPage())).not.toContain("situation-help");
   const routed = journeys.flatMap((row) => row.choices).filter((choice) => choice.routeGroup);
   expect(routed.map((choice) => choice.routeGroup)).toEqual(["money", "money", "device", "account"]);
@@ -110,7 +110,7 @@ it("serves ordinary entitled navigation separately from preview-only features an
     const target = choiceDestination(choice, false).href;
     if (target.startsWith("/")) expect(shouldServe(new URL(target, "https://example.invalid").pathname, undefined), target).toBe(true);
   }
-  mocks.capability.mockReturnValue({ Screen: () => null });
+  mocks.capability.mockReturnValue({ hasScreen: true });
   expect(renderToStaticMarkup(await FamilyWorriesPage())).not.toContain('href="/library/x/');
   vi.stubEnv("LAUNCH_ALL", "1");
   expect(renderToStaticMarkup(await FamilyWorriesPage())).toContain('href="/library/playbooks/');
@@ -190,7 +190,7 @@ it("makes the primary companion choice deliver eligible practice or accurately n
   expect(fallback).not.toContain("Adult fictional companion practice");
   expect(fallback).toContain('href="/emergency"');
   vi.stubEnv("LAUNCH_ALL", "1");
-  mocks.capability.mockImplementation((slug) => slug === "ai-companion-boundaries" ? { Screen: () => null } : undefined);
+  mocks.capability.mockImplementation((slug) => slug === "ai-companion-boundaries" ? { hasScreen: true } : undefined);
   const eligible = rowMarkup(renderToStaticMarkup(await FamilyWorriesPage()), 7).split("</details>")[0];
   expect(eligible).toContain("Adult fictional companion practice");
   expect(eligible).toContain('href="/library/x/ai-companion-boundaries"');
@@ -305,7 +305,7 @@ it("shows parents no internal or editorial note, and names a practice tool only 
   expect(rowMarkup(closed, 11)).toContain("Write item coins, bundles needed, pounds charged and leftover coins on paper.");
   expect(rowMarkup(closed, 16)).not.toContain("earnings practice");
   vi.stubEnv("LAUNCH_ALL", "1");
-  mocks.capability.mockImplementation((slug) => ({ manifest: { slug }, Screen: () => null }));
+  mocks.capability.mockImplementation((slug) => ({ manifest: { slug }, hasScreen: true }));
   const open = renderToStaticMarkup(await FamilyWorriesPage());
   expect(text(open)).not.toMatch(notes);
   expect(rowMarkup(open, 11)).toContain("Use the cost lab for fictional bundles");
