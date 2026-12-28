@@ -29,6 +29,7 @@ import {
 import { HelpIfWorried, QuickExit } from "./HelpIfWorried";
 import { AbuseFirst } from "./AbuseFirst";
 import { approved } from "../../lib/household/copy";
+import { formatDay } from "../household/parts";
 import { noticeText } from "./notices";
 import styles from "./sharing.module.css";
 import { printPage } from "../../lib/files/output";
@@ -285,7 +286,7 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
 
     {status?.kind === "removed" && <section className={styles.glass} aria-labelledby="removed-h">
       <h2 id="removed-h" className={styles.h2}>This browser no longer shares a household plan</h2>
-      <p>Someone in the household removed this browser, the request was declined, or you left from another browser or your account page. The plan already here stays in this browser. New changes won’t reach it. Use Stop sharing below to tidy up.</p>
+      <p>Someone in the household removed this browser, the request was declined, or you left from another browser or your account page. The copy of the plan already here stays in this browser, but opening it needs a KeepWise membership of your own. New changes won’t reach it. Use Stop sharing below to tidy up.</p>
     </section>}
 
     {status?.kind === "synced" && <>
@@ -307,7 +308,7 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
       {status.members.filter((member) => member.status === "pending").map((member) =>
         <section key={member.id} className={`${styles.glass} ${styles.tinted}`} aria-labelledby={`req-${member.id}`}>
           <h2 id={`req-${member.id}`} className={styles.h2}>{member.mine ? "One of your own browsers wants to join" : "Someone wants to join"}</h2>
-          <p>{member.adult} asked on {member.joined} from browser {tags[member.id] ?? "…"}. Their screen shows a code. Only say yes if it matches this one exactly:</p>
+          <p>{member.adult} asked on {formatDay(member.joined)} from browser {tags[member.id] ?? "…"}. Their screen shows a code. Only say yes if it matches this one exactly:</p>
           <p className={styles.code}>{codes[member.id] ?? "…"}</p>
           <ul className={styles.points}>
             <li>Check in person, or on a call you start yourself. A message or email isn’t enough.</li>
@@ -341,7 +342,7 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
               {member.id === status.device && <span className={styles.tag}>This browser</span>}
               {member.mine && member.id !== status.device && <span className={styles.tag}>Your account</span>}
               {member.status === "pending" && <span className={styles.tag}>Asking to join</span>}
-              <span className={`${styles.small} ${styles.muted}`}> · since {member.joined}</span>
+              <span className={`${styles.small} ${styles.muted}`}> · since {formatDay(member.joined)}</span>
             </span>
             {member.id !== status.device && <button type="button" className={button()} disabled={busy}
               onClick={() => setRemoving({ device: member.id, label: tags[member.id] ?? "" })}>Remove this browser</button>}
@@ -355,7 +356,7 @@ export function SharingApp({ baseSchema, canStart, signedIn }: { baseSchema: Mem
             : "Removed. The plan now has a new key, so any printed recovery code no longer works.");
         }} /> : <>
         <h3 className={styles.h3}>Recovery code</h3>
-        <p className={styles.small}>{status.hasRecovery ? <>This household has a printed recovery code for its current key, made by {status.recoveryMine ? "you" : "another adult"}{status.recoveryMadeOn ? ` on ${status.recoveryMadeOn}` : ""}. Making a new one stops the old one working.</>
+        <p className={styles.small}>{status.hasRecovery ? <>This household has a printed recovery code for its current key, made by {status.recoveryMine ? "you" : "another adult"}{status.recoveryMadeOn ? ` on ${formatDay(status.recoveryMadeOn)}` : ""}. Making a new one stops the old one working.</>
           : "This household has no working recovery code. If every browser is lost, the plan can’t be read by anyone, including us."}{" "}
           Every adult in the household can see whether there is one, when it was made and whether they made it.</p>
         <div className={styles.actions}>

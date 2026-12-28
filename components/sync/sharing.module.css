@@ -14,7 +14,7 @@
 .tinted { background: var(--kw-glass-tinted-bg); color: var(--kw-glass-tinted-text); }
 .tinted a { color: inherit; }
 .h2 { margin: 0 0 var(--kw-space-3); font-family: var(--kw-font-display); font-size: var(--kw-text-title-2); line-height: var(--kw-leading-title); color: var(--kw-color-text-strong); }
-.tinted .h2 { color: inherit; }
+.tinted .h2, .tinted .h3, .tinted .code { color: inherit; }
 .h3 { margin: var(--kw-space-4) 0 var(--kw-space-2); font-size: var(--kw-text-title-3); line-height: var(--kw-leading-tight); color: var(--kw-color-text-strong); }
 .muted { color: var(--kw-color-text-muted); }
 .small { font-size: var(--kw-text-small); }
@@ -47,5 +47,8 @@
 .quickExit { font-size: var(--kw-text-small); }
 .linkButton { min-height: 44px; padding: 0 var(--kw-space-1); font: inherit; color: var(--kw-color-accent); background: none; border: 0; text-decoration: underline; cursor: pointer; }
 .linkButton:focus-visible { outline: 3px solid var(--kw-color-focus); outline-offset: 2px; }
-.abuseFirst { margin: var(--kw-space-4) 0; padding: var(--kw-space-4); border-left: 4px solid var(--kw-color-border-strong); background: var(--kw-color-surface); border-radius: var(--kw-radius-sm); }
+.abuseFirst { margin: var(--kw-space-4) 0; padding: var(--kw-space-4); border-left: 4px solid var(--kw-color-border-strong); background: var(--kw-color-surface); border-radius: var(--kw-radius-sm); color: var(--kw-color-text); }
+/* Its own light surface, so on a tinted card it keeps the page's text and link colours, not the card's light text. */
+.abuseFirst strong { color: var(--kw-color-text-strong); }
+.tinted .abuseFirst a { color: var(--kw-color-link); }
 .abuseFirst p { margin: 0 0 var(--kw-space-2); max-width: var(--kw-measure-text); }

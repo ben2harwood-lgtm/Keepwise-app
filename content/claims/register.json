@@ -162081,10 +162081,10 @@
         "/library/household/sharing"
       ],
       "kind": "boundary",
-      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync.",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync. Withdrawn 28 Dec 2026: replaced by CLM-424-186. A browser that is no longer in the household keeps its copy, but the Household page opens only with a membership of its own adult (sharing walk, 28 Dec 2026).",
       "scope": "Shown when the server no longer lists this browser. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
       "owner": "Team 4 Sync",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The sharing screens or what sharing does change."
     },
     {
@@ -163877,6 +163877,22 @@
       "kind": "boundary",
       "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync, tests-db/sync.test.ts.",
       "scope": "Button label in the household list section. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
+      "owner": "Team 4 Sync",
+      "status": "pending-ben",
+      "withdrawWhen": "The sharing screens or what sharing does change."
+    },
+    {
+      "id": "CLM-424-186",
+      "wording": "Someone in the household removed this browser, the request was declined, or you left from another browser or your account page. The copy of the plan already here stays in this browser, but opening it needs a KeepWise membership of your own. New changes won’t reach it. Use Stop sharing below to tidy up.",
+      "sources": [
+        "components/sync/SharingApp.tsx"
+      ],
+      "surfaces": [
+        "/library/household/sharing"
+      ],
+      "kind": "boundary",
+      "evidence": "Household sharing code: lib/sync/client.ts, lib/sync/crypto.ts, lib/sync/server.ts, supabase/migrations/kwsync_household.sql and kwsync_set_recovery.sql. tests/sync. Household access ends with the household (kws_household_access.sql, kws_household_window); the plan copy is not cleared on removal (lib/sync/client.ts). Replaces CLM-424-079.",
+      "scope": "Shown when the server no longer lists this browser. Household sharing is held (lib/sync/held.ts) until Astra and Ben pass it.",
       "owner": "Team 4 Sync",
       "status": "pending-ben",
       "withdrawWhen": "The sharing screens or what sharing does change."
