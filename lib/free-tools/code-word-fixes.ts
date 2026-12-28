@@ -37,11 +37,9 @@ export const CODE_WORD_FIXES = {
     /** Astra roll-39 Q01 J01-1 (W1.1), her words: a suspect still at the scene too. The emergency thread is settling it site-wide. */
     now: "Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened.",
     /**
-     * The page: Astra roll-39 Q01 J01-2 (W1.2), her words, shared words item 2 word for word, 101 sentence included, with
-     * the network line (NI_NETWORK) straight after it.
+     * The page and both cards: shared words item 2's first four sentences, word for word (Astra roll-39 Q01 J01-2). Its
+     * 101 sentence is STILL_101, on the page only, after the line check (Astra Q03 J01-1).
      */
-    collectPage: "If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don't hand anything over. If the scam is still happening and it isn't an emergency, call the police on 101.",
-    /** Both cards: the same words without the 101 sentence, so no 101 comes before the line check on a card (Astra Q03 J01-1; Q02 roll-39 answer 1). */
     collect: "If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don't hand anything over.",
   },
   /**
@@ -97,7 +95,8 @@ export const CODE_WORD_FIXES = {
   /** Step 3, replacing "Close the page and it's gone, so print before you leave." (Astra R41 J01-14). */
   COPIES: "Press Clear everything when you're done. Printed cards and any saved copy keep these details.",
   /** Step 4 (Astra R41 J01-16): no size promise, a check instead. */
-  PREVIEW: "Check the print preview before you print, and choose actual size or 100%. Cut out the wallet card and fold it on the dotted line.",
+  /** Three folded faces on the wallet card now, so two dotted lines (fresh reader on e264201c8: no type below 7.5pt). */
+  PREVIEW: "Check the print preview before you print, and choose actual size or 100%. Cut out the wallet card and fold it on the dotted lines.",
   /** Step 4 buttons and the clear control (Astra R41 J01-12, J01-14). Labels. */
   PRINT: { wallet: "Print the wallet card", fridge: "Print the fridge card", clear: "Clear everything" },
   /** Both cards, straight after the 999 lines and before Ben's landline line: hang up, then check the line (B35 J01-B10, Astra Q03 J01-1). */
@@ -109,7 +108,12 @@ export const CODE_WORD_FIXES = {
   REPORT: "Call 999 in an emergency, including if a crime is happening now or a serious crime is about to happen. For other ongoing scams, call 101. If you live in Scotland or it happened there, call Police Scotland on 101 from Scotland or 0300 426 0101 from elsewhere in the UK. For non-emergencies in England and Wales, call 101 if the victim is vulnerable, the suspect is known or easily identified in the UK, or a crime is about to happen. In Northern Ireland, call the police on 101 if it happened in the last 24 hours, if you know who did it and they live in Northern Ireland, if the victim may be vulnerable, or if the police could preserve evidence or prevent a loss. For other scams in England, Wales or Northern Ireland, report to Report Fraud at reportfraud.police.uk or on 0300 123 2040.",
   /** Both cards, last (B36 J02-B4). */
   NEVER_TELL: "Never tell anyone a password, PIN or one-time login code, even if you recognise them.",
-  /** The page, right after REPORT's 101s: shared words item 4, the page version, word for word (Astra Q03 J01-2). */
+  /**
+   * The page only, straight after the line check: shared words item 2's 101 sentence, word for word (Astra roll-39 Q01
+   * J01-2), followed by NI_NETWORK. Never before the line check (Astra Q03 J01-1), never on the cards.
+   */
+  STILL_101: "If the scam is still happening and it isn't an emergency, call the police on 101.",
+  /** The page, right after each 101: shared words item 4, the page version, word for word (Astra Q03 J01-2). */
   NI_NETWORK: "In Northern Ireland, Tesco Mobile and giffgaff customers should call 028 9065 0222 instead of 101.",
   /** The practice call (B35 J01-B3, B36 J02-B1 and J02-B2: no "two-minute delay", no "call straight back"). */
   /** The right answer in the hang-up, check-the-line, call-back order, with no callback first (Astra Q18 J01-1). */

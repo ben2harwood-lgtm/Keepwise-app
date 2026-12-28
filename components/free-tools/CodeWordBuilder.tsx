@@ -91,10 +91,15 @@ export function unusableNumber(number: string): boolean {
   return n !== "" && ukNational(n) === null;
 }
 
+/**
+ * UK grouping of the national digits (no leading zero), the same digits in every case: 020 xxxx xxxx, 03xx xxx xxxx,
+ * 07xxx xxxxxx, 011x and 01x1 as 0121 xxx xxxx, other 01 as 01xxx xxxxxx, and 10-digit 01 as 016977 xxxx.
+ */
 const grouped = (d: string) => d.startsWith("7") ? `${d.slice(0, 4)} ${d.slice(4)}`
   : d.startsWith("2") ? `${d.slice(0, 2)} ${d.slice(2, 6)} ${d.slice(6)}`
   : d.startsWith("3") ? `${d.slice(0, 3)} ${d.slice(3, 6)} ${d.slice(6)}`
-  : d.length === 9 ? `${d.slice(0, 5)} ${d.slice(5)}` : `${d.slice(0, 4)} ${d.slice(4)}`;
+  : d.length === 9 ? `${d.slice(0, 5)} ${d.slice(5)}`
+  : /^1(?:1\d|\d1)/.test(d) ? `${d.slice(0, 3)} ${d.slice(3, 6)} ${d.slice(6)}` : `${d.slice(0, 4)} ${d.slice(4)}`;
 
 /**
  * A number as the cards print it, from the same digits the check reads (Astra roll-39 Q02 J01-3): "+44 (0)7700 900123"
@@ -297,8 +302,8 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
             <div className={styles.walletSlot}>
               {/* Both versions: Ben's signed 999 line comes before anything else (Astra R41 J01-7, B36 J02-B1). */}
               {fixed ? (
-                // Corrected: two faces, each 85.6 x 54 mm, folded on the dotted line. Every line a relative needs fits at a
-                // readable size only that way (Astra R41 J01-9, J01-16; tests/free-tools/code-word-print-fit.mjs).
+                // Corrected: three faces, each 85.6 x 54 mm, folded on the dotted lines. Every line a relative needs fits at a
+                // readable 8pt only that way (Astra R41 J01-9, J01-16; fresh reader on e264201c8; tests/free-tools/code-word-print-fit.mjs).
                 <div className={`${styles.printCard} ${styles.walletCard} ${styles.walletFixed} ${styles.walletFold}`} aria-label="Wallet card preview">
                   {/* Both cards, short, in this order and nothing else about reporting (Astra Q03 J01-1 to J01-3): 999, crimes
                       happening now and someone coming to collect included; hang up and check the line; the bank if money or
@@ -311,9 +316,11 @@ export function CodeWordBuilder({ fixed = false }: { fixed?: boolean } = {}) {
                   <div className={styles.walletFace}>
                     <p>{FIX.PAID}</p>
                     <p>{FIX.ORIGINAL}</p>
+                  </div>
+                  <div className={styles.walletFace}>
                     <Numbers people={filled} fixed />
                     {backup.trim() && <p>Can&apos;t reach them? Call {backup.trim()}.</p>}
-                    {/* No room for the "No answer?" line with Astra's longer bank and callback lines (roll-39 Q01): it stays on the fridge card. */}
+                    <p>{FIX.NO_ANSWER}</p>
                     <p>{FIX.NEVER_TELL}</p>
                   </div>
                 </div>

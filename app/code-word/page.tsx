@@ -52,13 +52,14 @@ export default function CodeWordPage() {
               <div className={styles.panelBody}>
                 {/* 999 first, a crime happening now and someone coming to collect included (Astra Q03 J01-2). Then hang up and
                     Ben's landline line. Then, before ringing anyone, the bank for money sent or details shared (Q03 J01-3), after the
-                    watching question (shared words item 1). Then the callback. The 999 step ends with shared words item 2's 101
-                    sentence (Astra roll-39 Q01 J01-2); the rest of reporting comes after the callback. The network line sits
-                    beside each 101 (Q03 J01-2). */}
-                <p className={styles.doFirst}><strong>{FIX.EMERGENCY.now}</strong> {FIX.EMERGENCY.collectPage}</p>
+                    watching question (shared words item 1). Then the callback. No 101 before the line check (Astra Q03 J01-1):
+                    shared words item 2's 101 sentence comes straight after it (roll-39 Q01 J01-2), and the rest of reporting
+                    after the callback. The network line sits beside each 101 (Q03 J01-2). */}
+                <p className={styles.doFirst}><strong>{FIX.EMERGENCY.now}</strong> {FIX.EMERGENCY.collect}</p>
+                <p>{FIX.ON_A_CALL.now} {LANDLINE}</p>
+                <p>{FIX.STILL_101}</p>
                 {/* Shared words item 4 beside every 101 (Astra Q03 J01-2). */}
                 <p>{FIX.NI_NETWORK}</p>
-                <p>{FIX.ON_A_CALL.now} {LANDLINE}</p>
                 <p>{FIX.WATCHING}</p>
                 <p>{FIX.OTHERWISE} {BANK}</p>
                 <p>{FIX.PASSWORD_OR_CODE}</p>
@@ -92,10 +93,11 @@ export default function CodeWordPage() {
                 }
                 question="What do you do?"
                 options={fixed ? [
-                  // Every answer: Ben's 999 line first, then hang up, his landline line, and only then the callback (Astra R41 J01-8, Q18 J01-1).
-                  { label: "Send the money. He knew our word.", right: false, why: `${SIGNED_999} ${FIX.WORD_WHY.lead} ${LANDLINE} ${FIX.WORD_WHY.callBack}` },
-                  { label: "Keep him talking and ask more questions.", right: false, why: `${SIGNED_999} ${FIX.KEEP_TALKING.lead} ${LANDLINE} ${FIX.KEEP_TALKING.callBack}` },
-                  { label: FIX.RIGHT_LABEL, right: true, why: `${SIGNED_999} ${FIX.RIGHT_WHY} ${LANDLINE} ${FIX.NO_ANSWER}` },
+                  // Every answer: the page's 999 sentence first (one 999 list per screen, shared words item 0), then hang up, the
+                  // landline line, and only then the callback (Astra R41 J01-8, Q18 J01-1).
+                  { label: "Send the money. He knew our word.", right: false, why: `${FIX.EMERGENCY.now} ${FIX.WORD_WHY.lead} ${LANDLINE} ${FIX.WORD_WHY.callBack}` },
+                  { label: "Keep him talking and ask more questions.", right: false, why: `${FIX.EMERGENCY.now} ${FIX.KEEP_TALKING.lead} ${LANDLINE} ${FIX.KEEP_TALKING.callBack}` },
+                  { label: FIX.RIGHT_LABEL, right: true, why: `${FIX.EMERGENCY.now} ${FIX.RIGHT_WHY} ${LANDLINE} ${FIX.NO_ANSWER}` },
                 ] : [
                   { label: "Send the money. He knew our word.", right: false, why: "The word can be overheard, guessed or said under pressure, and he said it before you asked. A request for money is the signal to stop, whatever they know. Hang up and call back on his saved number, then on someone who's with him." },
                   { label: "Keep him talking and ask more questions.", right: false, why: "Questions buy the caller time to build pressure, and a cloned voice can be convincing. Ending the call takes the pressure off: then call back on a number you already have." },
