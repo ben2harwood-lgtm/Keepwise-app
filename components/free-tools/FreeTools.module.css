@@ -625,6 +625,13 @@ textarea.input {
     padding: 0;
   }
 
+  .firstHour .hero p {
+    max-width: none;
+    margin: 3pt 0 0;
+    font: 10.5pt/1.17 Arial, sans-serif;
+    letter-spacing: normal;
+  }
+
   .firstHour .title {
     max-width: none;
     margin-top: 6pt;

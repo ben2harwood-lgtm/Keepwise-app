@@ -1,5 +1,6 @@
 // Run with node tests/free-tools/print.mjs. Render the actual pages and styles without a server.
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { build } from "esbuild";
 import { chromium } from "playwright-core";
 
@@ -9,6 +10,7 @@ async function a4Pages(page) {
   return pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)?.length ?? 0;
 }
 
+const held = /helpPagesHeld = \(\): boolean => true;/.test(readFileSync(new URL("../../lib/safety/help-pages-held.ts", import.meta.url), "utf8"));
 const browser = await chromium.launch({
   executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE,
   args: process.argv.slice(2),
@@ -35,6 +37,8 @@ try {
     await page.addScriptTag({ content: js });
     await page.locator("header nav").waitFor();
     const firstHour = route === "/first-hour";
+    // The rebuilt help (held in lib/safety/help-pages-held.ts) has a card for someone who can't speak, which the old pages don't.
+    const rebuilt = !held;
     // Seven steps, other incidents and easy-read, or eight emergency contacts.
     // The missing child card (held in lib/safety/missing-child-help.ts) adds one more, and also needs the third sheet. So does the hurt child card (lib/safety/help-page-lines.ts).
     // The abuse at home card (held in lib/safety/home-abuse-help.ts) is for the screen only.
@@ -49,24 +53,26 @@ try {
     const banner = page.locator(firstHour ? '[aria-label="Urgent help"]' : ".emergency-band");
     const urgentText = await banner.innerText();
     // The warning about a checked device is for screens only. The hero keeps its copy, which print must hide.
-    await sections.locator("p.no-print").evaluateAll((lines) => lines.forEach((line) => line.remove()));
+    await sections.locator(rebuilt ? "p.no-print, [class*=screenOnly]" : "p.no-print").evaluateAll((lines) => lines.forEach((line) => line.remove()));
     const screenText = await sections.allInnerTexts();
     if (firstHour) {
       const ids = await sections.evaluateAll(nodes => nodes.map(node => node.id || node.getAttribute("aria-labelledby")));
       assert.deepEqual(ids, ["stop", "bank", "secure", "evidence", "report", "rules", "family", "other", "easy-read"]);
-      assert.match(screenText.at(-1), /^Short steps, in this order\..*1\. Stop all contact.*5\. Report it/s);
+      assert.match(screenText.at(-1), rebuilt ? /^Short steps after a scam\..*1\. Stop contact.*5\. Report it/s : /^Short steps, in this order\..*1\. Stop all contact.*5\. Report it/s);
     } else {
-      assert.equal(screenText.length, 8 + bullying + missing + hurt, route);
+      assert.equal(screenText.length, rebuilt ? 13 : 8 + bullying + missing + hurt, route);
     }
 
     await page.emulateMedia({ media: "print" });
     const text = await page.locator("body").innerText();
     assert.ok(text.startsWith(urgentText), route);
-    assert.match(text, /^If [^\n]+call 999/, route);
-    assert.match(text, firstHour ? /Stop all contact.*Call your bank.*159/s : /Sextortion or blackmail in progress.*Stop replying\. Don't pay,(?: and)? don't send any more images or videos.*101 now/s);
+    assert.match(text, /^(?:If [^\n]+call|Call) 999/, route);
+    if (rebuilt) assert.match(text, firstHour ? /Stop contact with the scammer.*Call your bank.*159/s : /Need police but can't speak safely\?.*Blackmail, sexual pressure.*Don't pay, send anything or meet.*101 now/s);
+    else assert.match(text, firstHour ? /Stop all contact.*Call your bank.*159/s : /Sextortion or blackmail in progress.*Stop replying\. Don't pay,(?: and)? don't send any more images or videos.*101 now/s);
     assert.match(text, /Last checked/);
-    assert.doesNotMatch(text, /Afraid of someone at home|Someone who checks this device/, route);
-    if (firstHour) {
+    assert.doesNotMatch(text, /Afraid of someone at home|Someone who checks this device|Someone checking this device/, route);
+    if (rebuilt) assert.match(text, /Don't ask to see pictures\./);
+    else if (firstHour) {
       assert.match(text, /Never (?:screenshot, save or forward a nude or sexual image or video of anyone under 18|open, screenshot, record, save or share a nude or sexual image or video of anyone who may have been under 18).*Only if no image or video is visible, and never an image or video of anyone under 18: screenshot the messages/s);
     }
     assert.doesNotMatch(text, /nothing to (buy|sell)|everything here is free/i);

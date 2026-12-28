@@ -10,8 +10,11 @@ import { EMERGENCY_ORDER } from "../../lib/safety/emergency-order";
 import { EMERGENCY_LINES as NEW, HURT_CHILD_HELP, helpPageLinesHeld } from "../../lib/safety/help-page-lines";
 import { urgentLine } from "../../lib/safety/line-fixes";
 import { MISSING_CHILD_HELP, missingChildHelpHeld } from "../../lib/safety/missing-child-help";
-import { LeavePage } from "../../components/free-tools/LeavePage";
 import { WhatNext } from "../../components/free-tools/WhatNext";
+import { helpPagesHeld } from "../../lib/safety/help-pages";
+import { EmergencyHelp } from "./EmergencyHelp";
+import { HomeAbuseCard } from "./HomeAbuseCard";
+import { Tappable, Tel } from "./Tappable";
 import styles from "./print.module.css";
 
 export const metadata: Metadata = {
@@ -74,44 +77,6 @@ const COPY = fixed ? { ...NOW, SUPPORT: NEW.SUPPORT, STOP: NEW.STOP, PROOF: NEW.
  * Do not add tracking beyond the plain global pageview, and do not add any
  * purchase prompt to this file — both are tested guardrails.
  */
-/** A phone number that dials when tapped. The visible text is always the number dialled. */
-function Tel({ n }: { n: string }) {
-  return <a className={styles.tel} href={`tel:${n.replace(/ /g, "")}`}>{n}</a>;
-}
-
-/** Words in the lines above that open an official page, or another card on this one. */
-const LINKS: Record<string, string> = {
-  "check its website": "https://revengepornhelpline.org.uk/",
-  "StopNCII": "https://stopncii.org/",
-  "Take It Down": "https://takeitdown.ncmec.org/",
-  "victimsupport.org.uk": "https://www.victimsupport.org.uk/help-and-support/get-help/support-near-you/live-chat/",
-  "dsahelpline.org": "https://dsahelpline.org/",
-  "999bsl.co.uk": "https://999bsl.co.uk/",
-  "childline.org.uk": "https://www.childline.org.uk/get-support/1-2-1-counsellor-chat/",
-  "Internet Watch Foundation": "https://www.iwf.org.uk/en/uk-report/",
-  "picture help": "#image-shared",
-  "bullying help": "#bullying",
-  "harmful content help": "#platform",
-  "missing child help": "#missing",
-  "domestic abuse advice": "#support-options",
-};
-
-/** Numbers that take texts here, so tapping one never starts a call. */
-const TEXTS: Record<string, string> = {
-  "85258": "sms:85258",
-  "07860 077333": "sms:07860077333",
-  "07401 288595": "sms:07401288595",
-};
-
-/** One of the lines above, word for word, with its phone numbers and official sites made tappable. */
-function Tappable({ line }: { line: string }) {
-  return line.split(/\b(999|(?<!instead of |, not )101|111|116 123|0345 6000 459|0808 808 8000|0800 1111|0808 800 5000|0808 2000 247|0800 027 1234|0808 80 10 800|0808 802 1414|0808 801 0327|0808 168 9111|0800 197 9995|028 9065 0222|0300 426 0101|07860 077333|07401 288595|85258|check its website|StopNCII|Take It Down|victimsupport\.org\.uk|dsahelpline\.org|childline\.org\.uk|Internet Watch Foundation|picture help|bullying help|harmful content help|missing child help|domestic abuse advice)\b/).map((part, i) => {
-    if (i % 2 === 0) return part;
-    if (TEXTS[part]) return <a key={i} className={styles.tel} href={TEXTS[part]}>{part}</a>;
-    return LINKS[part] ? <a key={i} href={LINKS[part]}>{part}</a> : <Tel key={i} n={part} />;
-  });
-}
-
 const SITUATIONS = [
   { id: "image-shared", label: "A nude or sexual image or video of an under-18 — shared or threatened" },
   { id: "grooming", label: "Suspected grooming" },
@@ -142,7 +107,35 @@ function Situations() {
   );
 }
 
+/** What the page was checked against, and what it isn't. */
+function Sources() {
+  return (
+    <footer className={`footer ${styles.sources}`}>
+      <div className="container footer-grid">
+        <p>
+          Last checked 3 July 2026 against the National Crime Agency / CEOP,
+          Internet Watch Foundation, NSPCC, Childline, Samaritans, Shout,
+          Report Fraud, GOV.UK police guidance, and the UK Safer Internet
+          Centre. Distress routes (Childline, Shout, Samaritans, NSPCC)
+          re-checked 20 November 2026. Scam, image, grooming and harmful
+          content cards re-checked 21 December 2026, including Take It Down
+          and Report Harmful Content. This is general signposting, not
+          professional, legal, clinical, or emergency advice. {brand.name} is
+          not an emergency service, safeguarding authority, legal adviser or
+          clinical service.
+        </p>
+        <p className="no-print">
+          <Link href="/">Home</Link>
+          {" / "}
+          <Link href="/privacy">Privacy</Link>
+        </p>
+      </div>
+    </footer>
+  );
+}
+
 export default function EmergencyPage() {
+  if (!helpPagesHeld()) return <EmergencyHelp><Sources /></EmergencyHelp>;
   const linksFirst = !EMERGENCY_ORDER.linksFirst.held;
   return (
     <>
@@ -447,34 +440,7 @@ export default function EmergencyPage() {
             {/* Not printed: its button and its line about browser history only make sense on a screen, and a sheet at home can be seen. */}
             {/* The id can show in the address bar and the browser history, so it doesn't say what the card is about. */}
             {!homeAbuseHelpHeld() && (
-              <article id="more-help" className="emergency-card no-print">
-                <h3>{HOME_ABUSE_HELP.TITLE}</h3>
-                {/* Stays in view while the card is on screen, so there is always a way out. */}
-                <p className={styles.leave}>
-                  <LeavePage className="button button-dark">{HOME_ABUSE_HELP.LEAVE}</LeavePage>
-                </p>
-                <p><strong><Tappable line={HOME_ABUSE_HELP.DANGER.lead} /></strong> {HOME_ABUSE_HELP.DANGER.rest}</p>
-                <p>{HOME_ABUSE_HELP.SILENT}</p>
-                <p>{HOME_ABUSE_HELP.ADDRESS}</p>
-                <p>{HOME_ABUSE_HELP.TRACES}</p>
-                {/* Only the sign language site is a link. A tap on 999 would start a voice call, and this is for people who can't make one. */}
-                <p>
-                  {HOME_ABUSE_HELP.BSL.split("999bsl.co.uk")[0]}<a href={LINKS["999bsl.co.uk"]}>999bsl.co.uk</a>
-                  {HOME_ABUSE_HELP.BSL.split("999bsl.co.uk").slice(1).join("999bsl.co.uk")}
-                </p>
-                <p>{HOME_ABUSE_HELP.RELAY}</p>
-                <p>{HOME_ABUSE_HELP.TEXT_999}</p>
-                <p>{HOME_ABUSE_HELP.ANY_TIME}</p>
-                <ul>
-                  {[HOME_ABUSE_HELP.ENGLAND, HOME_ABUSE_HELP.ENGLAND_ANYONE, HOME_ABUSE_HELP.SCOTLAND, HOME_ABUSE_HELP.WALES, HOME_ABUSE_HELP.NI].map((line) => (
-                    <li key={line}><Tappable line={line} /></li>
-                  ))}
-                </ul>
-                <p><Tappable line={HOME_ABUSE_HELP.MEN} /></p>
-                <p><Tappable line={HOME_ABUSE_HELP.NO_CALL} /></p>
-                <p><Tappable line={HOME_ABUSE_HELP.UNDER_18} /></p>
-                <p><strong>{HOME_ABUSE_HELP.REGISTER.lead}</strong> {HOME_ABUSE_HELP.REGISTER.rest}</p>
-              </article>
+              <HomeAbuseCard />
             )}
           </div>
         </section>
@@ -497,27 +463,7 @@ export default function EmergencyPage() {
         </section>
       </main>
 
-      <footer className={`footer ${styles.sources}`}>
-        <div className="container footer-grid">
-          <p>
-            Last checked 3 July 2026 against the National Crime Agency / CEOP,
-            Internet Watch Foundation, NSPCC, Childline, Samaritans, Shout,
-            Report Fraud, GOV.UK police guidance, and the UK Safer Internet
-            Centre. Distress routes (Childline, Shout, Samaritans, NSPCC)
-            re-checked 20 November 2026. Scam, image, grooming and harmful
-            content cards re-checked 21 December 2026, including Take It Down
-            and Report Harmful Content. This is general signposting, not
-            professional, legal, clinical, or emergency advice. {brand.name} is
-            not an emergency service, safeguarding authority, legal adviser or
-            clinical service.
-          </p>
-          <p className="no-print">
-            <Link href="/">Home</Link>
-            {" / "}
-            <Link href="/privacy">Privacy</Link>
-          </p>
-        </div>
-      </footer>
+      <Sources />
     </>
   );
 }

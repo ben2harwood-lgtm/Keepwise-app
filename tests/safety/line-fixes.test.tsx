@@ -48,6 +48,7 @@ describe("corrections to safety lines on the site", () => {
         "Wales, for anyone: 0808 80 10 800",
         "Northern Ireland, for anyone aged 18 or over: 0808 802 1414",
         "Men’s Advice Line: 0808 801 0327, 10am to 5pm, Monday to Friday",
+        "Under 19? Call Childline free on 0800 1111. You can ask for help even if there’s no adult you can tell.",
       ]
     `);
   });

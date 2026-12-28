@@ -35,6 +35,7 @@ describe("help for abuse at home", () => {
         "Leaving this page doesn't erase your browser history, and Back may still bring you here. Calls, texts and chats can leave traces too. If you can, use a device the other person can't use or check.",
         "Deaf, hard of hearing or have a speech impairment? If you're Deaf and use British Sign Language, make a video call with the 999 BSL app or at 999bsl.co.uk. You don't need to register. If the app doesn't work, try 999bsl.co.uk. If neither works, use the next steps straight away.",
         "If you've set up Relay UK, tap 999 in the app and confirm, or dial 18000 on your phone. Tap Join when you're asked.",
+        "Using a textphone? Dial 18000.",
         "Only text 999 if you have no other option and your mobile is already registered. Say which service you need, what's happening and exactly where help is needed. A delivery report isn't a reply, so don't assume help is coming until they confirm it. Can't get the 999 BSL app or website to work? Or no reply to your emergency text to 999 after a couple of minutes? If you've set up Relay UK or have a textphone, dial 18000. Otherwise, ask someone you trust to call 999 if you can.",
         "For free help at any time of day:",
         "England, for women: 0808 2000 247",
@@ -45,6 +46,7 @@ describe("help for abuse at home", () => {
         "Men can also call the Men's Advice Line on 0808 801 0327, 10am to 5pm, Monday to Friday. It may close on bank holidays.",
         "Can't call a helpline? Use a phone the other person can't check, because a reply may come later. In Wales, text 07860 077333. Standard text charges apply, and a reply can take up to four hours. In Scotland, text 07401 288595. They aim to reply within two hours. Both send an automatic reply. In England, chat at victimsupport.org.uk. In Northern Ireland, if you're 18 or over, chat at dsahelpline.org.",
         "If you're under 19, you can call Childline free, any time, on 0800 1111, or chat at childline.org.uk.",
+        "You need a Childline account to chat online. You can phone without one.",
         "Registering to text 999 in future. Only register when it's safe. Someone monitoring your phone may see these messages. Text REGISTER to 999, read the whole reply, then text YES. Wait for the message that says you're registered. These messages can stay on your phone.",
       ]
     `);
