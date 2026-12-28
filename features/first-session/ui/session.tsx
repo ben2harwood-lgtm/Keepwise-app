@@ -2,6 +2,7 @@
 
 import React, { useId, useMemo, useRef, useState, type FormEvent } from "react";
 import { useMember } from "../../../lib/member/browser";
+import { afterSave } from "../../../lib/member/saving";
 import type { MemberSchema } from "../../../lib/member/types";
 import { sliceReaders } from "../../_shell/generated-state";
 import { readSlice } from "../../household-home/state";
@@ -90,9 +91,11 @@ export function FirstSession({ baseSchema }: { baseSchema: MemberSchema }) {
             changed = true;
             return { ...current, slices: { ...current.slices, [HOME]: home } };
           });
-          const saved = stored && changed;
-          setKept(saved);
-          setMessage(saved ? "Kept in your household plan, in this browser only." : "Could not keep this card in your household plan.");
+          void afterSave(stored, (done) => {
+            const saved = done && changed;
+            setKept(saved);
+            setMessage(saved ? "Kept in your household plan, in this browser only." : "Could not keep this card in your household plan.");
+          });
         }}>{kept ? "Kept in your household plan" : "Keep it in your household plan"}</button>
       </p>
       {kept && <p className="no-print"><a href="/library/x/household-home">Open your household plan</a></p>}

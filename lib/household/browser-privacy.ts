@@ -290,8 +290,9 @@ async function clearSavedChoices(check: () => void) {
   // The sharing database also holds a readable merge base, a viewer and this browser's keys.
   if (marked === "marked") await records.forgetDevice();
   still();
-  // In turn with ticks being saved, so none is written just after its record has gone. Asked again once it is our turn.
-  await records.inTurn(() => { still(); for (const key of savedKeys(records)) window.localStorage.removeItem(key); });
+  // In turn with household choices and ticks being saved, so none is written just after its record has gone. Asked again
+  // once it is our turn.
+  await records.withHouseholdLock(() => records.inTurn(() => { still(); for (const key of savedKeys(records)) window.localStorage.removeItem(key); }));
   // The last adult's backup date (lib/household/storage-keep.ts) goes with their choices. The plan-here mark stays:
   // this clear was on purpose, so no adult is later told their plan has gone.
   window.localStorage.removeItem("keepwise:backup-at:v1");

@@ -16,10 +16,10 @@ export const manifest = {
     "Schools and workplaces can have their own versions of these apps, with different rules.",
   ],
   sourceIds: [
-    "ai-chatgpt-age", "ai-chatgpt-parental-controls", "ai-chatgpt-teens", "ai-family-link-web", "ai-gemini-families", "ai-gemini-signed-out",
-    "ai-google-account-age", "ai-copilot-young-people", "ai-family-safety-block-apps", "ai-meta-terms",
+    "ai-chatgpt-age", "ai-chatgpt-parental-controls", "ai-chatgpt-teens", "ai-family-link-web", "ai-gemini-families", "ai-gemini-school", "ai-gemini-signed-out",
+    "ai-google-account-age", "ai-copilot-young-people", "ai-microsoft-agreement", "ai-family-safety-block-apps", "ai-meta-terms",
     "ai-meta-parent-insights", "ai-meta-parent-alerts", "ai-meta-characters", "ai-snapchat-terms", "ai-snapchat-my-ai",
-    "ai-character-terms", "ai-character-under-18", "ai-character-insights", "ai-grok-terms", "ai-grok-faq", "ai-grok-kids-mode", "ai-csm-grok", "ai-csm-chatgpt", "ai-claude-age",
+    "ai-character-terms", "ai-character-new-owner", "ai-whatsapp-teens", "ai-whatsapp-managed", "ai-character-reading-mode", "ai-character-under-18", "ai-character-insights", "ai-grok-terms", "ai-grok-faq", "ai-grok-kids-mode", "ai-csm-grok", "ai-csm-chatgpt", "ai-claude-age",
     "ai-common-sense",
   ],
   reviewStatus: "draft",

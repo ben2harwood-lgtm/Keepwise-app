@@ -3,6 +3,8 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { readMember, updateMember } from "../../../lib/member/browser";
+import { settle } from "../../../lib/member/saving";
+import type { MemberState } from "../../../lib/member/state";
 import type { MemberSchema } from "../../../lib/member/types";
 import { sliceReaders } from "../../_shell/generated-state";
 import { ACTIONS, type ActionId } from "../../household-home/journeys";
@@ -86,18 +88,17 @@ export function PortablePackView({ baseSchema }: { baseSchema: MemberSchema }) {
 
   function apply() {
     if (!incoming) return;
-    try {
-      const next = updateMember(schema, (current) => {
-        if (current.version !== 2) throw new Error();
-        const destination = readSlice(current.slices[packSlug]);
-        const merged = applyPack(incoming, local, destination, selected, importDates);
-        if (!merged) {
-          setLocal(destination);
-          setSelected([]);
-          throw new Error();
-        }
-        return { ...current, slices: { ...current.slices, [packSlug]: merged } };
-      });
+    void settle<MemberState, void>(() => updateMember(schema, (current) => {
+      if (current.version !== 2) throw new Error();
+      const destination = readSlice(current.slices[packSlug]);
+      const merged = applyPack(incoming, local, destination, selected, importDates);
+      if (!merged) {
+        setLocal(destination);
+        setSelected([]);
+        throw new Error();
+      }
+      return { ...current, slices: { ...current.slices, [packSlug]: merged } };
+    }), (next) => {
       flushSync(() => {
         if (next.version === 2) setLocal(readSlice(next.slices[packSlug]));
         setIncoming(null);
@@ -105,9 +106,7 @@ export function PortablePackView({ baseSchema }: { baseSchema: MemberSchema }) {
         setNotice("Selected tasks added to this browser’s pack. Any included dates are historical.");
       });
       addedHeading.current?.focus();
-    } catch {
-      setNotice("Could not add these items. Check the preview and choose the tasks again.");
-    }
+    }, () => setNotice("Could not add these items. Check the preview and choose the tasks again."));
   }
 
   return <>

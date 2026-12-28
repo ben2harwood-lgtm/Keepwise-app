@@ -14,7 +14,7 @@ import * as sharing from "../../lib/sync/viewer";
 const day = "2026-12-22";
 const change = (id: string, affects: FamilyChange["affects"], more: Partial<FamilyChange> = {}): FamilyChange => ({
   id, kind: "app", state: "changed", date: "2026-12-01", title: `Title ${id}`, changed: "It changed.", means: "It matters.", todo: "Look together.",
-  affects, sources: [{ title: "Official page", url: "https://example.org/a", checkedOn: day }], rechecking: false, ...more,
+  affects, sources: [{ title: "Official page", url: "https://example.org/a", checkedOn: day }], reviewBy: "2099-01-01", rechecking: false, ...more,
 });
 const roblox = change("CHG-901", { who: "children", uses: ["app:roblox"] }, { link: { href: "/guides/roblox-chat-and-spending", label: "Open the guide" } });
 const twitch = change("CHG-902", { who: "children", uses: ["app:twitch"] });
@@ -24,19 +24,20 @@ function family() {
   map.people[1].apps = ["roblox"];
   return map;
 }
-function render(Screen: typeof FamilyChanges | typeof FamilyChangesGlance, map: HouseholdMap | null, { done = [] as string[], notForUs = [] as string[], ready = true, readError = false, unknown = false, changes = [roblox, twitch] } = {}) {
+function render(Screen: typeof FamilyChanges | typeof FamilyChangesGlance, map: HouseholdMap | null, { done = [] as string[], notForUs = [] as string[], ready = true, readError = false, unknown = false, loaded = true, changes = [roblox, twitch] } = {}) {
   const slices = { ...storeHousehold({}, map), ...(done.length + notForUs.length ? { "family-updates": { version: 1, done, notForUs } } : {}) };
   vi.spyOn(member, "useMember").mockReturnValue({
     state: { ...emptyMember(), version: 2, slices } as never, ready, readError, message: "", update: vi.fn(),
   });
-  vi.spyOn(sharing, "useSharingHere").mockReturnValue({ shared: false, viewer: null, loaded: true, unknown });
+  vi.spyOn(sharing, "useSharingHere").mockReturnValue({ shared: false, viewer: null, loaded, unknown });
   return renderToStaticMarkup(createElement(Screen as typeof FamilyChanges, { changes, baseSchema: getMemberSchema(), sharingEnabled: false }, Screen === FamilyChanges && "Older content"));
 }
 afterEach(() => vi.restoreAllMocks());
 
 it("puts the family's own changes first, says why, and keeps the rest", () => {
   const html = render(FamilyChanges, family());
-  expect(html).toContain("Your child (Roblox)");
+  // Said only once someone opens it, so an open page doesn't announce which child uses what.
+  expect(html).toMatch(new RegExp(`<details[^>]*><summary>${COPY.why}</summary><p>Your child \\(Roblox\\)</p></details>`));
   expect(html.indexOf("Title CHG-901")).toBeLessThan(html.indexOf(COPY.others));
   expect(html.indexOf("Title CHG-902")).toBeGreaterThan(html.indexOf(COPY.others));
 });
@@ -54,12 +55,21 @@ it("shows the full list when the sharing record can't be read", () => {
   const html = render(FamilyChanges, family(), { unknown: true });
   expect(html).toContain("Title CHG-902");
   expect(html).toContain(COPY.unmatched);
+  // We don't know whose household this is, so nothing can be answered.
+  expect(html).not.toContain("aria-pressed");
 });
 
 it("shows no household detail before the browser has been read", () => {
   const html = render(FamilyChanges, family(), { ready: false });
   expect(html).toContain(COPY.checking);
   expect(html).not.toContain("Your child");
+});
+
+it("puts no saved answer in the markup unless we know whose household this is", () => {
+  expect(render(FamilyChanges, family(), { done: ["CHG-901"] })).toContain('data-answer="done"');
+  for (const more of [{ unknown: true }, { loaded: false }, { ready: false }, { readError: true }]) {
+    expect(render(FamilyChanges, family(), { done: ["CHG-901"], ...more })).not.toMatch(/data-answer|Your child|aria-pressed/);
+  }
 });
 
 it("folds the page's older content for a family with a map, and leaves it open for everyone else", () => {
@@ -83,16 +93,29 @@ it("stays off the dashboard on the day the household is set up", () => {
   expect(render(FamilyChangesGlance, { ...family(), madeOn: today })).toBe("");
 });
 
-it("names one unanswered match on the dashboard, and nothing when there are none", () => {
+it("holds back advice that is being checked again, but not its official pages", () => {
+  const html = render(FamilyChanges, family(), { changes: [{ ...roblox, rechecking: true }] });
+  expect(html).toContain("Title CHG-901");
+  expect(html).toContain(COPY.rechecking);
+  expect(html).toContain("https://example.org/a");
+  for (const gone of ["It changed.", "Look together.", "Open the guide", "aria-pressed"]) expect(html).not.toContain(gone);
+});
+
+it("stops showing a change after its last day, in a page left open", () => {
+  const old = [{ ...roblox, reviewBy: "2020-01-01" }];
+  expect(render(FamilyChanges, family(), { changes: old })).not.toContain("Title CHG-901");
+  expect(render(FamilyChangesGlance, family(), { changes: old })).toBe("");
+});
+
+it("counts unanswered matches on the dashboard without naming a child, an app or a device", () => {
   const html = render(FamilyChangesGlance, family());
-  expect(html).toContain('href="/library/whats-changing#chg-901"');
-  expect(html).not.toContain("CHG-902");
-  expect(html).not.toContain(COPY.seeAll);
-  const two = render(FamilyChangesGlance, family(), { changes: [roblox, { ...roblox, id: "CHG-903", title: "Title CHG-903" }] });
-  expect(two).toContain(`${COPY.seeAll} 2`);
-  expect(two).not.toContain("CHG-903");
+  expect(html).toContain('href="/library/whats-changing"');
+  expect(html).toContain(COPY.toCheckOne);
+  expect(html).not.toMatch(/CHG-90|child|Roblox/i);
+  expect(render(FamilyChangesGlance, family(), { changes: [roblox, { ...roblox, id: "CHG-903" }] })).toContain(`2 ${COPY.toCheck}`);
   expect(render(FamilyChangesGlance, family(), { done: ["CHG-901"] })).toBe("");
   expect(render(FamilyChangesGlance, family(), { notForUs: ["CHG-901"] })).toBe("");
   expect(render(FamilyChangesGlance, family(), { changes: [{ ...roblox, rechecking: true }] })).toBe("");
+  expect(render(FamilyChangesGlance, family(), { loaded: false })).toBe("");
   expect(render(FamilyChangesGlance, null)).toBe("");
 });

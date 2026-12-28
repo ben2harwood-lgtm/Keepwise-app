@@ -1,0 +1,28 @@
+{
+  "id": "mon-qustodio-plans",
+  "version": 1,
+  "status": "draft",
+  "url": "https://www.qustodio.com/en/difference-between-qustodio-free-and-qustodio-premium/",
+  "supportingSection": "Two paid plans, Basic and Complete; both block apps; app time limits, seeing messages and message alerts come with Complete.",
+  "claims": [
+    "monitoring-apps"
+  ],
+  "consulted": "2026-12-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-09",
+  "review": null,
+  "contentHash": "b2fd126dad9cdd726c041f17942f5b8164f3246fc8f15ed5561c0c68811fabb4",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

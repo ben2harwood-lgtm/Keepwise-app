@@ -37,5 +37,6 @@ it.each<[string, Partial<ChangeEntry>]>([
 
 it.each<[string, Record<string, unknown>[]]>([
   ["nobody has approved it", []], ["someone other than Ben has", [{ ...claim, approvedBy: "Claude" }]],
+  ["only the outside check has passed it", [{ ...claim, approvedBy: "Astra" }]], ["the approval has run out", [{ ...claim, endsOn: "2026-12-21" }]],
   ["the approval is dated later", [{ ...claim, approvedOn: "2026-12-23" }]], ["two claims compete", [claim, { ...claim, id: "CLM-2" }]],
 ])("stays closed when %s", (_, rows) => { claims.splice(0, claims.length, ...rows); expect(shown()).toBe(false); });

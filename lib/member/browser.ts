@@ -1,11 +1,13 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SLICE, portableMap, readHouseholdMap } from "../household/state";
 import { checkMember, currentAccount } from "../household/browser-privacy";
+import { HOUSEHOLD_LOCK, withHouseholdLock } from "../household/lock";
 import { belongsToAccount, sealBackup } from "../household/backup";
 import { answersToBackUp, restoreTemporaryAnswers, storedAnswers } from "../first-phone/browser";
 import { STORAGE_KEY } from "../first-phone/choices";
 import { PROGRESS_KEY, todayLocal } from "../first-phone/progress";
+import type { Saving } from "./saving";
 import type { MemberSchema } from "./types";
 import { MEMBER_CHANGE_EVENT } from "./change-event";
 import { saveFile as saveOutput, type SaveOutcome } from "../files/output";
@@ -114,7 +116,8 @@ export function restoreBackup(backup: MemberBackup, schema: MemberSchema, { clea
   if (expected !== undefined && savedState(schema) !== expected) throw new SavedChoicesChanged();
   // When the browser won't say what first-phone answers are kept, nothing changes (Astra roll-6 J01-2).
   const stored = storedAnswers();
-  if (stored.state === "blocked") throw new Error("Could not read saved choices");
+  // Nor when a removal couldn't be confirmed: what is there may be another tab's healthy answers (Q18 J01-2).
+  if (stored.state === "blocked" || (stored.state === "withdrawn" && !clear)) throw new Error("Could not read saved choices");
   const keep = !clear && stored.state === "kept";
   replaceEntries([
     ...memberEntries(parsed.member),
@@ -124,25 +127,33 @@ export function restoreBackup(backup: MemberBackup, schema: MemberSchema, { clea
   restoreTemporaryAnswers(keep ? null : parsed.choices, { keepStored: true });
   announce();
 }
-/** The Web Lock that household restores and clears hold across this browser's tabs (Astra R40 J01-1). */
-export const HOUSEHOLD_LOCK = "keepwise-household";
-/**
- * Runs a check-and-write while holding HOUSEHOLD_LOCK, so a restore or clear in another tab of this browser waits for it
- * (Astra R40 J01-1). Where the browser has no Web Locks, it runs at once, as one step with nothing awaited inside.
- * `work`'s checks and writes must be one synchronous step. It may return a promise only to take the first-phone writers'
- * turn inside this lock (lib/first-phone/lock inTurn); the lock is held until that promise settles.
- */
-export function withHouseholdLock<T>(work: () => T): T | Promise<T> {
-  const locks = typeof navigator === "undefined" ? undefined : (navigator as { locks?: { request?: unknown } }).locks;
-  if (!locks || typeof locks.request !== "function") return work();
-  return (locks as LockManager).request(HOUSEHOLD_LOCK, { mode: "exclusive" }, () => work());
-}
+export { HOUSEHOLD_LOCK, withHouseholdLock };
 /** restoreBackup found saved choices other than the ones the adult confirmed, and wrote nothing. */
 export class SavedChoicesChanged extends Error {
   constructor() { super("Saved choices changed"); }
 }
-export function updateMember(schema: MemberSchema, change: (current: MemberState) => MemberState): MemberState {
+/** What this page was showing has been cleared since, here or in another tab. A late save must not bring it back. */
+export class MemberCleared extends Error {
+  constructor() { super("Saved choices were cleared"); }
+}
+const some = (record: object) => Object.keys(record).length > 0;
+/** Whether a whole part that was on show (the map, lessons, a tool's choices) has gone from what is stored now. */
+function clearedSince(seen: MemberState, now: MemberState): boolean {
+  return (["lessons", "tools", "practice"] as const).some((part) => some(seen[part]) && !some(now[part])) ||
+    (seen.version === 2 && now.version === 2 && Object.keys(seen.slices).some((slug) => !(slug in now.slices)));
+}
+/**
+ * Reads, changes and writes in one step, in the household lock, so a save never overlaps a clear or restore in another
+ * tab (Astra Q18 J01-13). `seen` is what the page was showing when the adult chose: if part of it has been cleared since,
+ * nothing is written, because `change` may carry the cleared part. A promise where the browser has locks.
+ */
+export function updateMember(schema: MemberSchema, change: (current: MemberState) => MemberState, seen?: MemberState): MemberState | Promise<MemberState> {
+  return withHouseholdLock(() => updateMemberHeld(schema, change, seen));
+}
+/** The same, for a caller that already holds the household lock. */
+export function updateMemberHeld(schema: MemberSchema, change: (current: MemberState) => MemberState, seen?: MemberState): MemberState {
   const current = readMember(schema);
+  if (seen && clearedSince(seen, current)) throw new MemberCleared();
   const candidate = change(current);
   const next = candidate.version === current.version ? parseMember(candidate, schema) : null;
   if (!next) throw new Error("Invalid choice");
@@ -176,30 +187,48 @@ export function downloadBackup(backup: MemberBackup, schema: MemberSchema): Prom
 function saveBackupFile(file: string, stillValid?: () => boolean): Promise<SaveOutcome> {
   return saveOutput({ name: "household-choices.json", type: "application/json", data: file }, stillValid);
 }
+const NOT_SAVED = "Could not save this choice. Your saved choices were not replaced.";
+/** Putting things back failed too, so nothing may be said about what is saved (Astra Q18 J01-15). */
+export const NOT_VERIFIED = "Could not save this choice. We couldn’t verify your previous data. Reload to check your saved choices.";
 export function useMember(schema: MemberSchema) {
   const [state, setState] = useState<MemberState>(() => emptyMember(schema));
   const [readError, setReadError] = useState(false);
   const [ready, setReady] = useState(false);
   const [message, setMessage] = useState("");
+  // What the page shows now, for a change that waits its turn. Null until something has been read.
+  const shown = useRef<MemberState | null>(null);
+  const show = (next: MemberState) => { shown.current = next; setState(next); };
+  const reload = useRef(() => {});
   useEffect(() => {
     const load = () => {
-      try { setState(readMember(schema)); setReadError(false); setMessage(""); }
-      catch { setState(emptyMember(schema)); setReadError(true); setMessage("Saved choices could not be read. Nothing was changed. Use Household to clear them or restore a valid download."); }
+      try { show(readMember(schema)); setReadError(false); setMessage(""); }
+      catch { shown.current = null; setState(emptyMember(schema)); setReadError(true); setMessage("Saved choices could not be read. Nothing was changed. Use Household to clear them or restore a valid download."); }
       setReady(true);
     };
+    reload.current = load;
     load(); window.addEventListener("storage", load); window.addEventListener(MEMBER_CHANGE_EVENT, load);
     return () => { window.removeEventListener("storage", load); window.removeEventListener(MEMBER_CHANGE_EVENT, load); };
   }, [schema]);
-  /** Returns true only once the change is stored. */
-  function update(change: (current: MemberState) => MemberState): boolean {
-    try {
-      const next = updateMember(schema, change);
-      setState(next); setMessage("Saved in this browser only.");
-      return true;
-    } catch {
-      setMessage("Could not save this choice. Your saved choices were not replaced.");
+  /** True only once the change is stored. While it waits its turn the choice shows (unless `early` is off), but nothing says that it is saved. */
+  function update(change: (current: MemberState) => MemberState, early = true): Saving {
+    const seen = shown.current ?? undefined;
+    const saved = (next: MemberState) => { show(next); setMessage("Saved in this browser only."); return true; };
+    const failed = (error: unknown) => {
+      // The page goes back to what is stored.
+      if (error instanceof MemberCleared || shown.current !== (seen ?? null)) reload.current();
+      setMessage(error instanceof NotPutBack ? NOT_VERIFIED : NOT_SAVED);
       return false;
-    }
+    };
+    try {
+      const saving = updateMember(schema, change, seen);
+      if (!(saving instanceof Promise)) return saved(saving);
+      setMessage("");
+      if (early) try {
+        const next = seen && parseMember(change(seen), schema);
+        if (next) show(next);
+      } catch { /* The save will say so. */ }
+      return saving.then(saved, failed);
+    } catch (error) { return failed(error); }
   }
   return { state, ready, readError, message, update };
 }

@@ -1,11 +1,13 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { BuyBox } from "./BuyBox";
-import { answersKept, besideKept, keepAnswersFrom, keptChoices, keptOnDevice, readAnswers, savedUnreadable, setAnswers, setTabAnswers } from "../lib/first-phone/browser";
+import { answersKept, besideKept, clearAnswersFrom, keepAnswersFrom, keptOnDevice, keptRecord, markShown, readAnswers, sameChoices, savedUnreadable, setTabAnswers, shownRecord } from "../lib/first-phone/browser";
+import { KEEP_ANSWERS } from "../lib/first-phone/keep-switch";
 import { inTurn } from "../lib/first-phone/lock";
-import { DEVICE_ONLY_LINE, STORAGE_PROBLEM } from "./FirstPhoneQuestions";
+import { onStoredChange } from "../lib/first-phone/stored-change";
+import { BAD_FILE_MESSAGE, DEVICE_ONLY_LINE, STORAGE_PROBLEM } from "./FirstPhoneQuestions";
 import {
   assemblePlan,
   formatDay,
@@ -15,6 +17,7 @@ import {
 } from "../lib/first-phone/assemble";
 import {
   MAX_ANSWERS_FILE_CHARS,
+  STORAGE_KEY,
   parseAnswersFile,
   serialiseChoices,
   type FirstPhoneChoices,
@@ -33,8 +36,11 @@ import { saveFile } from "../lib/files/output";
 export const MEMBER_LINE =
   "Membership shows you how to do each step and run the checks where available. It also includes your family agreement and printable pack.";
 export const ANSWERS_FILE_NAME = "first-phone-answers.json";
-export const BAD_FILE_MESSAGE = "That file is not a first-phone answers file. Nothing was loaded.";
+export { BAD_FILE_MESSAGE };
 export const LOADED_MESSAGE = "Answers loaded from your file.";
+
+/** A maker's page opens beside the plan while answers can't be kept: leaving this tab would lose them. */
+const away = { rel: "noopener noreferrer", ...(!KEEP_ANSWERS && { target: "_blank" }) };
 
 function host(url: string): string {
   return new URL(url).hostname.replace(/^www\./, "");
@@ -46,7 +52,7 @@ function NotSaidList({ items }: { items: NotSaid[] }) {
       {items.map((item) => (
         <li key={item.text}>
           {item.text}{" "}
-          <a href={item.link.url} rel="noopener noreferrer">
+          <a href={item.link.url} {...away}>
             {item.link.label}
           </a>
         </li>
@@ -81,7 +87,7 @@ export function PairingNote({ pairing, maker }: { pairing: Pairing; maker: "Appl
       )}
       <p className="fine">
         From {maker}&apos;s own pages, last checked {formatDay(pairing.lastChecked)}.{" "}
-        <a href={pairing.source} rel="noopener noreferrer">
+        <a href={pairing.source} {...away}>
           Open {maker}&apos;s page
         </a>
       </p>
@@ -117,7 +123,7 @@ export function FirstPhonePlanView({
   onClear?: () => void;
   kept?: boolean;
   onKeep?: (keep: boolean) => void;
-  /** Server-made: what leaving does to answers that aren't kept. */
+  /** Server-made: what leaving does to answers that aren't kept. The page picks the words that fit keep-switch.ts. */
   keepNote?: React.ReactNode;
   /** Shown while other answers than this tab's are saved on this device. */
   storedNote?: React.ReactNode;
@@ -139,7 +145,7 @@ export function FirstPhonePlanView({
       </label>}
       {onKeep && storedNote && <>{storedNote}
         <button className="button button-secondary" type="button" onClick={() => onKeep(true)}>Save these answers instead</button></>}
-      {onKeep && !kept && !isMember && keepNote}
+      {!KEEP_ANSWERS ? keepNote : onKeep && !kept && !isMember && keepNote}
 
       <PairingNote pairing={pairing} maker={maker} />
 
@@ -189,14 +195,14 @@ export function FirstPhonePlanView({
                     {app.parentPages.map((page, i) => (
                       <span key={page.url}>
                         {i > 0 && ", "}
-                        <a href={page.url} rel="noopener noreferrer">{page.label}</a>
+                        <a href={page.url} {...away}>{page.label}</a>
                       </span>
                     ))}
                   </li>
                   {app.notSaid && (
                     <li>
                       {app.notSaid.text}{" "}
-                      <a href={app.notSaid.link.url} rel="noopener noreferrer">{app.notSaid.link.label}</a>
+                      <a href={app.notSaid.link.url} {...away}>{app.notSaid.link.label}</a>
                     </li>
                   )}
                 </ul>
@@ -225,7 +231,7 @@ export function FirstPhonePlanView({
         <ul className="fp-list fp-sources">
           {plan.sources.map((group) => (
             <li key={group.label}>
-              <a href={group.urls[0]} rel="noopener noreferrer">{group.label}</a> ({host(group.urls[0])})
+              <a href={group.urls[0]} {...away}>{group.label}</a> ({host(group.urls[0])})
             </li>
           ))}
         </ul>
@@ -239,7 +245,7 @@ export function FirstPhonePlanView({
                   {group.urls.slice(1).map((url, i) => (
                     <span key={url}>
                       {i > 0 && ", "}
-                      <a href={url} rel="noopener noreferrer" aria-label={`${host(url)} (${i + 2}), ${group.label}`}>{host(url)} ({i + 2})</a>
+                      <a href={url} {...away} aria-label={`${host(url)} (${i + 2}), ${group.label}`}>{host(url)} ({i + 2})</a>
                     </span>
                   ))}
                 </li>
@@ -271,9 +277,11 @@ export function FirstPhonePlanView({
   );
 }
 
-export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote, removeProblem, notice = null, sales }: {
+export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote, removeProblem, clearChanged, notice = null, sales }: {
   /** Said when saved answers may still be here after the parent unticked Keep or cleared them. Null until approved. */
   removeProblem?: string | null;
+  /** Said when Clear stopped because another tab had saved other answers. Null until approved. */
+  clearChanged?: string | null;
   storedNote?: React.ReactNode;
   keepNote?: React.ReactNode;
   children?: React.ReactNode;
@@ -287,11 +295,19 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote
   const [kept, setKept] = useState(false);
   const [stored, setStored] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
-  // The kept answers this page last knew of. Only those are ever replaced or removed by the Keep box.
-  const seen = useRef<FirstPhoneChoices | null>(null);
+  // The kept record this page last knew of. Only that one is ever replaced or removed from here. While this tab's own
+  // answers are on show, a record saved by another tab isn't known until it has been shown.
+  const seen = useRef<string | null>(null);
+  // Another tab's record that the note beside "Save these answers instead" has told the parent about.
+  const told = useRef<string | null>(null);
+  // The answers on show.
+  const showing = useRef<FirstPhoneChoices | null>(null);
+  // A clear that didn't finish: the plan stays off the page, whatever is still stored.
+  const [unfinished, setUnfinished] = useState(false);
+  const clearing = useRef(false);
 
   // The plan is made here, on the device, from the saved answers. With none saved, go to the questions.
-  useEffect(() => {
+  const look = useCallback(() => {
     let saved: FirstPhoneChoices | null = null;
     try {
       saved = readAnswers();
@@ -299,36 +315,54 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote
       saved = null;
     }
     if (!saved) {
+      showing.current = null;
+      setPlan(null);
       window.location.replace("/start#no-plan");
       return;
     }
+    if (clearing.current) return;
     const beside = besideKept();
-    seen.current = keptChoices();
+    if (beside === null) {
+      markShown(keptRecord());
+      told.current = null;
+    }
+    seen.current = shownRecord();
     setKept(answersKept() || beside !== null);
     setStored(beside !== null);
-    if (beside === "file" || beside === "unsaved") setMessage(beside === "file" ? LOADED_MESSAGE : STORAGE_PROBLEM);
-    else if (savedUnreadable()) setMessage(STORAGE_PROBLEM);
+    if (sameChoices(saved, showing.current)) return;
+    showing.current = saved;
+    setMessage(beside === "file" ? LOADED_MESSAGE : beside === "unsaved" || savedUnreadable() ? STORAGE_PROBLEM : null);
     setPlan(assemblePlan(facts, saved, todayLocal()));
   }, [facts]);
 
+  useEffect(() => {
+    showing.current = null;
+    look();
+    // Another tab cleared or changed the answers, or the page came back from the browser's history.
+    return onStoredChange(look, [STORAGE_KEY]);
+  }, [look]);
+
   function download() {
     if (!plan) return;
+    // Never a copy of answers that have been cleared or changed since they were shown.
+    look();
+    if (!sameChoices(showing.current, plan.choices)) return;
     void saveFile({ name: ANSWERS_FILE_NAME, type: "application/json", data: serialiseChoices(plan.choices) });
   }
 
   async function load(file: File | undefined) {
     if (!file) return;
-    const loaded = file.size > MAX_ANSWERS_FILE_CHARS ? null : parseAnswersFile(await file.text());
+    const loaded = file.size > MAX_ANSWERS_FILE_CHARS ? null : parseAnswersFile(await file.text().catch(() => ""));
     if (!loaded) {
       setMessage(BAD_FILE_MESSAGE);
       return;
     }
+    showing.current = loaded;
     setPlan(assemblePlan(facts, loaded, todayLocal()));
     try {
       setTabAnswers(loaded);
       // The box stays ticked while answers are saved here: unticking it removes them.
       const onDevice = keptOnDevice();
-      seen.current = keptChoices();
       setKept(onDevice);
       setStored(onDevice);
       setMessage(LOADED_MESSAGE);
@@ -339,28 +373,54 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote
 
   async function keepAnswers(keep: boolean) {
     if (!plan) return;
+    // What the parent knew when they pressed, not after waiting for the lock.
+    const from = told.current ?? seen.current;
     try {
-      const done = await inTurn(() => keepAnswersFrom(plan.choices, keep, seen.current));
-      seen.current = keptChoices();
+      const done = await inTurn(() => keepAnswersFrom(plan.choices, keep, from));
+      if (done === "gone") return look();
       // Another tab has kept other answers since. They stay, and the parent is asked which to save.
+      told.current = done === "changed" && storedNote ? keptRecord() : null;
+      if (done === "done") seen.current = keptRecord();
       setKept(done === "changed" || keep);
       setStored(done === "changed");
-      setMessage(null);
+      setMessage(done === "changed" && !storedNote ? STORAGE_PROBLEM : null);
     } catch {
       setMessage(keep ? STORAGE_PROBLEM : removeProblem || STORAGE_PROBLEM);
     }
   }
 
   async function clear() {
+    const from = seen.current;
     try {
-      await inTurn(() => setAnswers(null));
+      if (await inTurn(() => clearAnswersFrom(from)) === "changed") {
+        // What is saved now is shown first, and only a new press clears it.
+        clearing.current = false;
+        setUnfinished(false);
+        look();
+        setMessage(clearChanged || STORAGE_PROBLEM);
+        return;
+      }
     } catch {
+      clearing.current = true;
+      showing.current = null;
+      setPlan(null);
+      setUnfinished(true);
       setMessage(removeProblem || STORAGE_PROBLEM);
       return;
     }
     window.location.assign("/start");
   }
 
+  if (unfinished) {
+    return (
+      <div data-clear-unfinished>
+        <p className="fp-problem" role="alert">{message}</p>
+        <button type="button" className="button button-secondary" onClick={() => { void clear(); }}>
+          Clear my answers from this device
+        </button>
+      </div>
+    );
+  }
   if (!plan) {
     return (
       <p className="fp-summary" data-plan-waiting>
@@ -382,7 +442,7 @@ export function FirstPhonePlan({ children, facts, isMember, keepNote, storedNote
         onLoad={() => fileInput.current?.click()}
         onClear={() => { void clear(); }}
         kept={kept}
-        onKeep={(keep) => { void keepAnswers(keep); }}
+        onKeep={KEEP_ANSWERS ? (keep) => { void keepAnswers(keep); } : undefined}
         keepNote={keepNote}
         storedNote={stored && storedNote}
       >

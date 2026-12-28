@@ -7,6 +7,7 @@ import { getCorrections } from "../../lib/trust/corrections";
 import { freshnessSummary } from "../../lib/trust/freshness";
 import { templateClaim } from "../../lib/trust/claims";
 import { freshnessListAvailable } from "../../lib/trust/freshness-page";
+import { GUIDE_CHECK_DATES_OPEN } from "../../lib/launch";
 import { checkedLabel } from "./GuideLabels";
 import { NextHouseholdTask } from "./NextHouseholdTask";
 
@@ -75,9 +76,10 @@ export function MemberGuideChanges({ route, showRecent = false }: { route: Chang
           ))}
         </ol>
       )}
-      <CheckStatus today={today} ok={ok} />
+      {/* Guide check dates are off for opening (lib/launch.ts): no check status, dates or list. */}
+      {GUIDE_CHECK_DATES_OPEN && <CheckStatus today={today} ok={ok} />}
       <p><a href="/trust/corrections">See the full correction log</a></p>
-      {showRecent && <RecentChecks checkedGuides={checkedGuides} ok={ok} />}
+      {GUIDE_CHECK_DATES_OPEN && showRecent && <RecentChecks checkedGuides={checkedGuides} ok={ok} />}
     </div>
   );
 }

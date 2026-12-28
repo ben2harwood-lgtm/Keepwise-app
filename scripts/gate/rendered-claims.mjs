@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { chromium } from "playwright-core";
-import { serialiseKeptChoices, STORAGE_KEY } from "../../lib/first-phone/choices.ts";
+import { serialiseChoices } from "../../lib/first-phone/choices.ts";
 import { isLaunchPath } from "../../lib/launch.ts";
 import { claimText } from "../approved-wording.mjs";
 import { checkRegister } from "../claims-check.mjs";
@@ -94,13 +94,17 @@ export const CRASH_COPY = "This page couldn’t load";
 
 export async function checkPage(page, base, route, claims) {
   const url = new URL(route, base);
-  // Without saved answers /plan sends visitors back to /start. Use the fictional /sample pairing.
-  if (route === "/plan") {
-    const answers = serialiseKeptChoices({ ageBand: "11-12", childPhone: "android", parentPhone: "iphone", apps: [] });
-    await page.addInitScript(({ key, answers }) => localStorage.setItem(key, answers), { key: STORAGE_KEY, answers });
-  }
-  const response = await page.goto(url.href, { waitUntil: "networkidle" });
+  // Answers last only for their tab (lib/first-phone/keep-switch.ts), so /plan is reached by loading an answers file on
+  // /start. Use the fictional /sample pairing.
+  const response = await page.goto(route === "/plan" ? new URL("/start", base).href : url.href, { waitUntil: "networkidle" });
   if (!response?.ok()) return [`${route}: HTTP ${response?.status() ?? "no response"}`];
+  if (route === "/plan") {
+    // Once the page has been checked and runs. A file chosen before that is heard by nobody.
+    await page.locator("[data-kw-checking]").waitFor({ state: "detached" });
+    await page.locator("input[type=file]").setInputFiles({ name: "first-phone-answers.json", mimeType: "application/json",
+      buffer: Buffer.from(serialiseChoices({ ageBand: "11-12", childPhone: "android", parentPhone: "iphone", apps: [] })) });
+    await page.waitForURL(url.href);
+  }
   if (page.url() !== url.href) return [`${route}: landed on ${page.url()}`];
   if (route === "/plan") await page.locator("[data-pairing]").waitFor();
   const copy = await page.locator("body").innerText();

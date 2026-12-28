@@ -5,3 +5,4 @@ export { PROGRESS_KEY } from "../first-phone/progress";
 export { inTurn } from "../first-phone/lock";
 export { COURSE_PROGRESS_KEY } from "../course/progress";
 export { sharingState, markClearedHere, forgetDevice } from "../sync/client";
+export { withHouseholdLock } from "./lock";

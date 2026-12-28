@@ -105,7 +105,7 @@ describe("corrections to /emergency and /first-hour after Astra's answers of 26 
     const { PICTURE_HELP_LINES, BULLYING_HELP_LINES } = await import("../../lib/safety/picture-help");
     for (const line of [...HELP_PAGE_LINES, ...PICTURE_HELP_LINES, ...BULLYING_HELP_LINES]) {
       if (!/immediate danger/.test(line) || !/\b101\b/.test(line)) continue;
-      expect(line).toContain("Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened.");
+      expect(line).toContain("Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened.");
     }
   });
 });

@@ -22,6 +22,7 @@ import { ViewerProvider } from "./viewer";
 import { ChildCard } from "./ChildCard";
 import { MapHome } from "./MapHome";
 import { SHEET, sheetLines } from "../../lib/household/carer";
+import { afterSave, type Saving } from "../../lib/member/saving";
 import styles from "./household.module.css";
 
 export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, childCard = false }: { baseSchema: MemberSchema; syncOn?: boolean; syncPaused?: boolean; corrections?: boolean; childCard?: boolean }) {
@@ -70,8 +71,8 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
   const [cleared, setCleared] = useState<string | null>(null);
   // A browser that stopped sharing but couldn't tell the household (offline): its id, to try again.
   const [unlisted, setUnlisted] = useState<string | null>(null);
-  /** Store a new map, dropping marks for actions that no longer apply. Returns true once saved. */
-  function save(next: HouseholdMap | null): boolean {
+  /** Store a new map, dropping marks for actions that no longer apply. True once saved. */
+  function save(next: HouseholdMap | null, early = true): Saving {
     // This page still says "kept in this browser only", but another window has started sharing: look again, and
     // keep nothing made under that promise (it would be sent).
     if (!here.shared && sharingHint() !== null) {
@@ -86,7 +87,7 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
       if (display.view !== "map" && next && member.slices[SLICE] !== undefined) throw new Error("Household already started");
       const slices = storeHousehold(member.slices, next);
       return { ...member, slices };
-    });
+    }, early);
   }
 
   /**
@@ -107,7 +108,7 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
         setCleared("Couldn’t check whether this browser shares the plan, so nothing was cleared. Try again, or open the Sharing page.");
         return;
       }
-      save(null); return;
+      await save(null); return;
     }
     const result = await stopSharing(schema, false, clearPlan);
     setUnlisted(result.local !== "failed" && result.server === "failed" ? result.device ?? null : null);
@@ -130,10 +131,16 @@ export function HouseholdApp({ baseSchema, syncOn = false, corrections = false, 
     else if (!rechecking) setDrafting(false);
   }, [firstRunView, rechecking]);
   /** True once the new map is saved. */
-  function start(made: HouseholdMap): boolean {
-    if (display.view !== "empty" || !save(made)) return false;
-    setJustMade(true);
-    return true;
+  function start(made: HouseholdMap): Saving {
+    if (display.view !== "empty") return false;
+    // Not shown early: the questions, and the answers in them, stay until the map is stored.
+    const saving = save(made, false);
+    // Known before the map shows, so the page opens it as a new one.
+    if (saving !== false) setJustMade(true);
+    return afterSave(saving, (saved) => {
+      if (!saved) setJustMade(false);
+      return saved;
+    });
   }
 
   return <div className={styles.root} data-household>

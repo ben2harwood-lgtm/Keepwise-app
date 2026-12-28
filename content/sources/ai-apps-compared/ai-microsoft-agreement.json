@@ -1,0 +1,28 @@
+{
+  "id": "ai-microsoft-agreement",
+  "version": 1,
+  "status": "draft",
+  "url": "https://www.microsoft.com/en-gb/servicesagreement",
+  "supportingSection": "For anyone under the age of majority, a parent or legal guardian agrees to the terms on their behalf.",
+  "claims": [
+    "ai-apps-compared"
+  ],
+  "consulted": "2026-12-28",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-09",
+  "review": null,
+  "contentHash": "3f789936e86af2a4bf01d16c0a206514e55217504dc378989de1ca5346e7b3a2",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

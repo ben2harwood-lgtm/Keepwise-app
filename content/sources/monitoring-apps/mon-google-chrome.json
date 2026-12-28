@@ -1,0 +1,28 @@
+{
+  "id": "mon-google-chrome",
+  "version": 1,
+  "status": "draft",
+  "url": "https://support.google.com/families/answer/7087030?hl=en-GB",
+  "supportingSection": "On iPhone and iPad, filters work while a child is signed in to Chrome, not when signed out or in another browser.",
+  "claims": [
+    "monitoring-apps"
+  ],
+  "consulted": "2026-12-28",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-09",
+  "review": null,
+  "contentHash": "0c480c924fb773194a32429b5789e6424b6fc7734b77ddbf80767a1c812ce7a1",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

@@ -5,6 +5,8 @@ import type { Metadata } from "next";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { urgentLine } from "../../lib/safety/line-fixes";
+import { TabOnlyNote } from "../../components/TrustNotes";
+import { KEEP_ANSWERS } from "../../lib/first-phone/keep-switch";
 import { FirstPhoneQuestions } from "../../components/FirstPhoneQuestions";
 
 export const metadata: Metadata = {
@@ -41,7 +43,7 @@ export default function StartPage() {
         </section>
         <section className="section fp-section">
           <div className="container narrow">
-            <FirstPhoneQuestions />
+            <FirstPhoneQuestions tabNote={!KEEP_ANSWERS && <TabOnlyNote />} />
           </div>
         </section>
       </main>

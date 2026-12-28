@@ -1,8 +1,7 @@
 "use client";
 
-import { useMemo } from "react";
-import { bandCheckOn } from "../../lib/household/age-up";
-import { AI_TOOLS, DEVICES, type AgeBand, type AiToolId, type DeviceId } from "../../lib/household/catalogue";
+import { useMemo, type CSSProperties } from "react";
+import { AI_TOOLS, DEVICES, type AiToolId, type DeviceId } from "../../lib/household/catalogue";
 import { SLICE, readHouseholdMap } from "../../lib/household/state";
 import { useMember } from "../../lib/member/browser";
 import type { MemberState } from "../../lib/member/state";
@@ -13,8 +12,6 @@ import { sliceReaders } from "../_shell/generated-state";
 export interface ChildrenUse {
   ai: AiToolId[];
   devices: DeviceId[];
-  /** Each child's band and the day an adult should check it again. */
-  bands: { band: AgeBand; checkOn: string }[];
 }
 
 export function childrenUse(state: MemberState): ChildrenUse | null {
@@ -26,7 +23,6 @@ export function childrenUse(state: MemberState): ChildrenUse | null {
   return {
     ai: used<AiToolId>(AI_TOOLS, ({ ai }) => ai),
     devices: used<DeviceId>(DEVICES, ({ devices }) => devices),
-    bands: children.map((child) => ({ band: child.ageBand!, checkOn: bandCheckOn(child)! })),
   };
 }
 
@@ -41,3 +37,6 @@ export function useChildrenUse(baseSchema: MemberSchema) {
 /** Matching entries first, otherwise in the order given. */
 export const firstMatching = <T>(items: readonly T[], match: (item: T) => boolean): T[] =>
   [...items.filter(match), ...items.filter((item) => !match(item))];
+
+/** Where an entry sits without the household map, for the printed copy (fact-guide.module.css). */
+export const usualOrder = (index: number) => ({ "--usual": index }) as CSSProperties;

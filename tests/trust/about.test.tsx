@@ -29,6 +29,13 @@ import { company } from "../../lib/company";
 import { trustViolations } from "../../scripts/trust-lint.mjs";
 
 vi.mock("../../components/Mdx", () => ({ Mdx: () => null }));
+// Guide check dates are off for opening (lib/launch.ts, Astra roll-20 Q02). A test can switch them on to check the
+// lines that show when they are.
+const dates = vi.hoisted(() => ({ open: false }));
+vi.mock("../../lib/launch", async (load) => {
+  const launch = await load<typeof import("../../lib/launch")>();
+  return { ...launch, get GUIDE_CHECK_DATES_OPEN() { return dates.open; } };
+});
 
 addPendingClaims(claims);
 const original = claims.slice();
@@ -37,6 +44,7 @@ const guide = getGuides()[0];
 const headline = "Built by an educator and a father, for families facing the AI age.";
 
 afterEach(() => {
+  dates.open = false;
   claims.splice(0, claims.length, ...original);
   vi.restoreAllMocks();
 });
@@ -180,7 +188,11 @@ it("links the reachable page, research, company and recorded checks only after c
   // The date links to the guide check list, so it waits for that list to be served (Astra R21, J01-4).
   expect(render(<SiteFooter />)).not.toContain("Sources checked");
   vi.spyOn(freshnessPage, "freshnessListAvailable").mockReturnValue(true);
+  // While guide check dates are off, not even a list and a dated guide give the footer a date.
+  expect(render(<SiteFooter />)).not.toContain("Sources checked");
+  dates.open = true;
   expect(render(<SiteFooter />)).toContain('Sources checked <time dateTime="2026-12-01"');
+  dates.open = false;
   vi.mocked(guides.getGuides).mockRestore();
   expect(footer).toContain("KeepWise is a trading name of FRM SYSTEMS LTD, registered in England and Wales, no. 17364736");
   expect(footer).toContain(`mailto:${company.contactEmail}`);
@@ -189,7 +201,11 @@ it("links the reachable page, research, company and recorded checks only after c
   // The edit date is "Updated", never a check. A check date shows only when a review confirms this version.
   expect(page).toContain(`Updated <time dateTime="${guide.updatedAt}"`);
   expect(page).not.toMatch(/Last checked|AI checked/);
-  expect(page).toContain("No full source check confirmed for this version.");
+  // Off for opening: no check date and no line about a missing one, even for a guide that has a date.
+  expect(page).not.toContain("No full source check confirmed");
+  expect(render(<GuidePage guide={{ ...guide, sourcesCheckedOn: "2026-12-01" }} />)).not.toMatch(/AI checked|No full source check|Checked against/);
+  dates.open = true;
+  expect(render(<GuidePage guide={guide} />)).toContain("No full source check confirmed for this version.");
   expect(render(<GuidePage guide={{ ...guide, updatedAt: "2999-12-01" }} />)).not.toContain("Updated <time");
   const checked = render(<GuidePage guide={{ ...guide, sourcesCheckedOn: "2026-12-01" }} />);
   expect(checked).toContain('AI checked the product instructions against official sources on <time dateTime="2026-12-01">1 December 2026</time>.');

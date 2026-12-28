@@ -421,8 +421,8 @@ it.each(["r0", "r1"])("%s proves the December claims on signed-out pages", async
   });
 
   // A negative scan alone passes even if an entire claim or its page disappears.
-  // CLM-010 was withdrawn. CLM-004 belongs to the membership section, absent on R0.
-  for (const n of [1, 2, 3, 4, 5, 6, 7, 8, 9, 11]) {
+  // CLM-010 was withdrawn, and CLM-002, which CLM-1227-024 replaced. CLM-004 belongs to the membership section, absent on R0.
+  for (const n of [1, 3, 4, 5, 6, 7, 8, 9, 11]) {
     const id = `CLM-${String(n).padStart(3, "0")}`;
     const claim = claims.find(c => c.id === id)!;
     expect(claim, id).toMatchObject({ status: "approved", approvedBy: "Ben" });

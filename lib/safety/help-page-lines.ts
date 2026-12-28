@@ -41,8 +41,9 @@ export const EMERGENCY_LINES = {
   // The other cards.
   GROOMING_NOW: "Is the abuse happening now, or is your child going to meet them, already with them, or missing? Call 999 now. Don't confront the person, and don't arrange a meeting yourself.",
   ARE_YOU_THE_CHILD,
-  GROOMING_POLICE: "If you suspect abuse, call the police. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now.",
-  SCHOOL_POLICE: "If you suspect abuse, blackmail or sexual pressure, call the police. Don't wait for the school. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now.",
+  GROOMING_POLICE: "If you suspect abuse, call the police. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now.",
+  SCHOOL_POLICE: "If you suspect abuse, blackmail or sexual pressure, call the police. Don't wait for the school. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now.",
+  SCHOOL_SERVICES: "If you need to report a child-protection concern, contact children's social services where the child lives. In Northern Ireland, contact the Gateway team at the child's Health and Social Care Trust in office hours, or call the Regional Emergency Social Work Service on 0800 197 9995 at other times. Use CEOP for online sexual abuse or grooming.",
   SCAM_STOP: "Hang up, stop replying and don't send any more money.",
   WATCHED,
   ABUSE_LINES,
@@ -51,16 +52,16 @@ export const EMERGENCY_LINES = {
   SCAM_PHONE: `On a call with them? ${LANDLINE}`,
   SCOTLAND,
   NI_POLICE,
-  HARM_FIRST: "If someone is threatening a child, or may be abusing one, contact the police first. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now. Have you come across what looks like a sexual picture or video of a child? Don't open, save or share it. If you already know the public web address, report it to the Internet Watch Foundation at iwf.org.uk/report. Don't search for it or open it to find the address. If you don't have the address, report the account in the app. You can still tell the police without a link or a copy.",
+  HARM_FIRST: "If someone is threatening a child, or may be abusing one, contact the police first. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now. Have you come across what looks like a sexual picture or video of a child? Don't open, save or share it. If you already know the public web address, report it to the Internet Watch Foundation at iwf.org.uk/report. Don't search for it or open it to find the address. If you don't have the address, report the account in the app. You can still tell the police without a link or a copy.",
   HARM_OTHER: "For anything else, report it to the platform first.",
-  NIGHT: "If a child may be unsafe, don't wait for a helpline to open. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now, or contact children's social services where the child lives. In Northern Ireland, that's the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times.",
+  NIGHT: "If a child may be unsafe, don't wait for a helpline to open. Call 999 now if anyone is in immediate danger, someone is using or threatening violence, a crime is happening now, the suspect is still at the scene, or a serious crime is about to happen or has just happened. If it isn't an emergency, call the police on 101 now, or contact children's social services where the child lives. In Northern Ireland, that's the Gateway team in office hours, and the Regional Emergency Social Work Service on 0800 197 9995 at other times.",
 } as const;
 
 /** A situation the page had no card for. It opens with the lines above. */
 export const HURT_CHILD_HELP = {
   TITLE: "Your child has been hurt or sexually assaulted",
   /** GOV.UK, report a rape or sexual assault: call 999 as soon as possible after the crime. */
-  EMERGENCY: "Call 999 now if they're seriously hurt, anyone is in danger, or a sexual assault is happening now or has just happened.",
+  EMERGENCY: "Call 999 now if they're seriously hurt, anyone is in danger, the person who did it is still there, or a sexual assault is happening now or has just happened.",
   OTHERWISE: "Otherwise, get medical help today, and call the police on 101 or your local children's social services now. After a sexual assault, ask them about specialist medical care. You don't need evidence, and don't wait for the school.",
   CHILD: "Tell your child you believe them and it isn't their fault. Don't promise to keep it secret, and don't speak to the person who did it.",
 } as const;
@@ -73,6 +74,8 @@ export const FIRST_HOUR_LINES = {
   ABUSE_LINES,
   LANDLINE,
   SCOTLAND,
+  /** Some accounts have no password. */
+  CODE: "Gave away a sign-in code? If you can still get in, change the password if there is one, then sign out all other devices. If you can't, start the service's own account recovery now. Type its address yourself.",
   EMAIL_FIRST: "Once you've dealt with the bank, secure your email first, because it can be used to reset many other accounts. Then banking, then anything that uses the same password. Turn on 2-step verification wherever you can.",
   DONT_REOPEN: "Don't reopen links, attachments or pictures to collect evidence.",
   NI_POLICE,
@@ -86,7 +89,7 @@ export const FIRST_HOUR_LINES = {
   TELL_TITLE: "Tell someone you trust",
   LOW: "If you may hurt yourself, or can't keep yourself safe, call 999 now.",
   HACKED_WATCHED: "Could a partner, an ex or someone close to you be watching your accounts or your phone? Changing a password, signing out a device or calling the bank could show them that you know. If you're afraid of them, get domestic abuse advice first, from a device they can't check. Otherwise, if money or bank details may be at risk, call your bank now.",
-  HACKED: "On a device you trust, start recovery in the service's own app or type its website address yourself. Don't use links from unexpected messages. If the service sends a reset link you just requested, check it's genuine before using it. Start with your email account. Change the password, sign out all other devices, turn on 2-step verification, and check the recovery phone and email. In your email settings, remove any forwarding rules or filters you didn't set up. Then tell your contacts not to trust messages from that account for now.",
+  HACKED: "On a device you trust, start recovery in the service's own app or type its website address yourself. Don't use links from unexpected messages. If the service sends a reset link you just requested, check it's genuine before using it. Start with your email account. Change the password if there is one, sign out all other devices, turn on 2-step verification, and check the recovery phone and email. In your email settings, remove any forwarding rules or filters you didn't set up. Then tell your contacts not to trust messages from that account for now.",
   IMAGE_WARNING: "Never open, screenshot, record, save or share a nude or sexual image or video of anyone who may have been under 18 when it was taken, even as evidence. That includes fakes.",
   ORDINARY_IMAGE: "If there's nothing nude, sexual or intimate in it, ask the app or website to take it down.",
   ADULT_IMAGE: "If it's nude, sexual or intimate and was shared without your permission, you're 18 or over and everyone in it was 18 or over when it was taken, report it to police on 101 and contact the Revenge Porn Helpline (0345 6000 459); if the person pictured already has a copy, they can also use StopNCII to help stop it spreading on platforms that take part.",

@@ -1,4 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+// The full version, for when keeping answers is switched on.
+vi.mock("../../../lib/first-phone/keep-switch", () => ({ KEEP_ANSWERS: true }));
 import { restoreTemporaryAnswers } from "../../../lib/first-phone/browser";
 import { PROGRESS_KEY } from "../../../lib/first-phone/progress";
 import { STORAGE_KEY } from "../../../lib/first-phone/choices";

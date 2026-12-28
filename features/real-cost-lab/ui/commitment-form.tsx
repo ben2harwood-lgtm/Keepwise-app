@@ -1,5 +1,6 @@
 "use client";
 
+import { afterSave, type Saving } from "../../../lib/member/saving";
 import React, { useId, useState, type FormEvent } from "react";
 import { memberButton, memberInput } from "../../../lib/member/ui";
 import { parsePounds, poundDigits } from "../logic/cost";
@@ -12,7 +13,7 @@ export const billerLabels = { unknown: "Unsure", apple: "Apple App Store", googl
 export function CommitmentForm({ entry, disabled, onSave }: {
   entry?: Commitment;
   disabled?: boolean;
-  onSave: (entry: Commitment) => boolean;
+  onSave: (entry: Commitment) => Saving;
 }) {
   const [error, setError] = useState("");
   const errorId = useId();
@@ -44,7 +45,7 @@ export function CommitmentForm({ entry, disabled, onSave }: {
       return;
     }
     setError("");
-    if (onSave(commitment) && !entry) form.reset();
+    void afterSave(onSave(commitment), (saved) => { if (saved && !entry) form.reset(); });
   }
 
   const amount = entry?.amount == null ? "" : poundDigits(entry.amount);

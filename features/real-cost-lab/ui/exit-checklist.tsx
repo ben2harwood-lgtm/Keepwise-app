@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { oneOf } from "../../../contracts/primitives";
 import { readMember, updateMember } from "../../../lib/member/browser";
+import { afterSave, settle, type Saving } from "../../../lib/member/saving";
 import type { MemberState } from "../../../lib/member/state";
 import type { MemberSchema } from "../../../lib/member/types";
 import { memberButton, memberInput } from "../../../lib/member/ui";
@@ -47,16 +48,19 @@ function RouteHelp({ billedBy }: { billedBy: Commitment["billedBy"] }) {
 // Keep the snapshot aligned with the uncontrolled form until a successful save.
 function CommitmentEditor({ entry, onSave }: {
   entry: Commitment;
-  onSave: (before: Commitment, edited: Commitment) => Commitment | null;
+  onSave: (before: Commitment, edited: Commitment) => Commitment | null | Promise<Commitment | null>;
 }) {
   const [before, setBefore] = useState(entry);
   const [revision, setRevision] = useState(0);
   return <CommitmentForm key={revision} entry={before} onSave={(edited) => {
-    const saved = onSave(before, edited);
-    if (!saved) return false;
-    setBefore(saved);
-    setRevision((value) => value + 1);
-    return true;
+    const kept = (saved: Commitment | null) => {
+      if (!saved) return false;
+      setBefore(saved);
+      setRevision((value) => value + 1);
+      return true;
+    };
+    const saving = onSave(before, edited);
+    return saving instanceof Promise ? saving.then(kept) : kept(saving);
   }} />;
 }
 
@@ -64,7 +68,7 @@ function CommitmentEditor({ entry, onSave }: {
 // changed it while closed), then keep that snapshot for the three-way merge while the person edits.
 function EditDisclosure({ entry, onSave }: {
   entry: Commitment;
-  onSave: (before: Commitment, edited: Commitment) => Commitment | null;
+  onSave: (before: Commitment, edited: Commitment) => Commitment | null | Promise<Commitment | null>;
 }) {
   const [open, setOpen] = useState(false);
   return <details open={open} onToggle={(event) => setOpen(event.currentTarget.open)}>
@@ -95,23 +99,22 @@ export function ExitChecklist({ schema }: { schema: MemberSchema }) {
     return () => window.removeEventListener("storage", load);
   }, [memberSchema]);
 
-  function save(change: (current: Commitment[]) => Commitment[]) {
-    try {
-      const saved = updateMember(memberSchema, (member) => {
-        if (member.version !== 2) throw new Error("Checklist storage is unavailable");
-        const commitments = change(commitmentsOf(member));
-        const slices = { ...member.slices };
-        if (commitments.length) slices[sliceKey] = { commitments };
-        else delete slices[sliceKey];
-        return { ...member, slices };
-      });
+  function save(change: (current: Commitment[]) => Commitment[]): Saving {
+    return settle<MemberState, boolean>(() => updateMember(memberSchema, (member) => {
+      if (member.version !== 2) throw new Error("Checklist storage is unavailable");
+      const commitments = change(commitmentsOf(member));
+      const slices = { ...member.slices };
+      if (commitments.length) slices[sliceKey] = { commitments };
+      else delete slices[sliceKey];
+      return { ...member, slices };
+    }), (saved) => {
       setEntries(commitmentsOf(saved));
       setMessage("Checklist updated in this browser.");
       return true;
-    } catch {
+    }, () => {
       setMessage("The checklist could not be updated. Reopen this page to see the saved list.");
       return false;
-    }
+    });
   }
 
   function changeEntry(id: string, change: (entry: Commitment) => Commitment) {
@@ -157,14 +160,13 @@ export function ExitChecklist({ schema }: { schema: MemberSchema }) {
         <p id={`stage-${entry.id}`}>{stageDetails[entry.stage]}</p>
         <EditDisclosure entry={entry} onSave={(before, edited) => {
           let merged: Commitment | null = null;
-          const saved = changeEntry(entry.id, (current) => {
+          return afterSave(changeEntry(entry.id, (current) => {
             merged = mergeCommitmentEdit(before, edited, current);
             return merged;
-          });
-          return saved ? merged : null;
+          }), (saved) => saved ? merged : null);
         }} />
         <button type="button" className="button button-secondary" style={memberButton} onClick={() => {
-          if (save((current) => current.filter((item) => item.id !== entry.id))) heading.current?.focus();
+          void afterSave(save((current) => current.filter((item) => item.id !== entry.id)), (saved) => { if (saved) heading.current?.focus(); });
         }}>Remove commitment</button>
       </li>)}
     </ol>}

@@ -4,7 +4,7 @@ import path from "node:path";
 import { validDay } from "../../contracts/primitives";
 
 /**
- * Evidence for a guide's full source check (Astra B61, J01-2). A date in a guide's frontmatter is not enough: it
+ * Evidence for a guide's full source check (Astra B61, J01-2; Astra Q22). A date in a guide's frontmatter is not enough: it
  * counts only when docs/content/source-reviews/<slug>.md records a passing review, on that same day, of this exact
  * version of the guide, with no step left open, and every dated source link in the guide was read that day.
  * Anything missing or different and the guide has no confirmed check. It fails closed, so a build that can't read
@@ -34,6 +34,14 @@ function isoDay(text: string): string | null {
   return validDay(day) ? day : null;
 }
 
+export interface ReviewRow {
+  step: string;
+  says: string;
+  advice: boolean;
+  /** The row's result, lower case without a final full stop: "match", "corrected", "removed" and so on. */
+  result: string;
+}
+
 export interface SourceReview {
   date: string | null;
   /** The overall result is exactly "PASS" or "PASS after corrections": nothing qualified or pending. */
@@ -46,8 +54,13 @@ export interface SourceReview {
   openSteps: number;
   /** Steps with a resolved product result (Advice rows not counted). */
   steps: number;
-  /** Each step's "Says" cell. confirmedCheck requires every one to appear word for word in the guide. */
+  /** Each step's "Says" cell, in order (Advice rows included). */
   says: string[];
+  /**
+   * Every readable row (Advice included): its Step cell, its Says cell and whether it is Advice. confirmedCheck pairs
+   * each row with exactly one of the guide's steps, by number and full text (Astra Q22, J01-5 and J01-6).
+   */
+  rows: ReviewRow[];
   /** Each step's Source link. confirmedCheck requires every one to be among the guide's own source links. */
   sources: string[];
 }
@@ -71,7 +84,8 @@ const COLUMNS = new Set(["step", "says", "what the guide says", "source", "sourc
 const PASSED = /^PASS(?: after corrections)?\.?$/;
 const AI_REVIEWER = /^AI model \(Claude [A-Za-z]+ \d+(?:\.\d+)?\), reading official (?:help )?pages(?: and legislation)? through a web reader\.?$/;
 const TITLE = /^# Source review: [a-z0-9-]+$/;
-const STEP = /^\d+[a-z]?$/;
+/** A step number such as 3 or 3a, or "—" for a block with no number: the intro or an unnumbered section (Astra Q22). */
+const STEP = /^(?:\d+[a-z]?|—)$/;
 /** The Source cell is one bare https link and nothing else; it must be one of the guide's own source links. */
 const SOURCE = /^https:\/\/\S+$/;
 /** The Says cell quotes the guide: no brackets, semicolons or colons to hang a qualification on. */
@@ -95,6 +109,7 @@ export function parseReview(markdown: string): SourceReview {
   let tables = 0;
   const says: string[] = [];
   const sources: string[] = [];
+  const reviewRows: ReviewRow[] = [];
 
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
@@ -145,6 +160,7 @@ export function parseReview(markdown: string): SourceReview {
           !sourceOk || !quoted || SAYS_BANNED.test(quoted)) unreadable++;
         else {
           says.push(quoted);
+          reviewRows.push({ step: row[step], says: quoted, advice, result: status });
           if (!advice) sources.push(rawRow[source]);
           if (!advice) steps++;
         }
@@ -165,12 +181,152 @@ export function parseReview(markdown: string): SourceReview {
   const reviewer = value("Reviewer");
   const fingerprint = /^sha256 ([0-9a-f]{64})$/.exec(value("Guide text") ?? "")?.[1] ?? null;
   const aiOnly = !!reviewer && AI_REVIEWER.test(reviewer);
-  return { date: date ? isoDay(date) : null, passed: PASSED.test(value("Result") ?? ""), reviewer, aiOnly, fingerprint, openSteps: unreadable, steps, says, sources };
+  return { date: date ? isoDay(date) : null, passed: PASSED.test(value("Result") ?? ""), reviewer, aiOnly, fingerprint, openSteps: unreadable, steps, says, sources, rows: reviewRows };
+}
+
+/**
+ * The guide's text as a reader sees it, for matching a review against: Windows line endings made "\n", a leading
+ * byte-order mark dropped and the frontmatter removed. Null when the file opens a frontmatter block that never closes,
+ * so the body can't be told apart from it (fails closed). Astra Q22, J01-7.
+ */
+export function guideBody(raw: string): string | null {
+  const text = raw.replace(/\r\n?/g, "\n").replace(/^\uFEFF/, "");
+  if (!/^---\n/.test(text)) return text;
+  const m = /^---\n[\s\S]*?\n---[ \t]*(?:\n|$)/.exec(text);
+  return m ? text.slice(m[0].length) : null;
+}
+
+/** One step of a guide: the number it shows and its full text. */
+export interface GuideStep {
+  number: string;
+  text: string;
+}
+
+/**
+ * A step's text as a reader sees it, or null when that can't be told for sure (Astra roll-20 Q02, J01-1). Only genuine
+ * formatting is taken out: **bold**, *italics* and a link written [words](https://address), which reads as its words.
+ * Runs of whitespace become one space and one full stop at the end is dropped. Anything else that Markdown could
+ * read as formatting, or as text, depending on the renderer gives null, so the step can't be matched and the guide
+ * gets no date: a bracket left over (such as [Allow](only on your own device), which shows as typed), a backslash
+ * escape (@school\_help), a backtick, a tilde, an angle bracket, an HTML entity, a * left over, or an underscore that
+ * isn't between two letters or digits. Every visible character otherwise stays, so a dropped "not", a dropped
+ * condition or a changed handle no longer matches (Astra Q22, J01-6).
+ */
+export function stepText(text: string): string | null {
+  const shown = text
+    .replace(/\[([^\[\]\n]+)\]\((https:\/\/[^\s()<>]+)\)/g, "$1")
+    .replace(/\*\*(?=\S)([^*\n]+?)(?<=\S)\*\*/g, "$1")
+    .replace(/\*(?=\S)([^*\n]+?)(?<=\S)\*/g, "$1");
+  if (/[\[\]\\`~<>*]|&[#a-zA-Z0-9]+;/.test(shown)) return null;
+  if (/(?:^|[^\p{L}\p{N}])_|_(?:$|[^\p{L}\p{N}])/u.test(shown)) return null;
+  return shown
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/\.$/, "")
+    .trim();
+}
+
+const HEADING = /^ {0,3}(#{1,6})[ \t]+(.*?)(?:[ \t]+#+)?[ \t]*$/;
+const NUMBERED = /^(\d{1,9})[.)](?:[ \t]+(.*))?$/;
+const ITEM = /^([ \t]*)(\d{1,9})[.)](?:[ \t]+(.*))?$/;
+const BULLET = /^[ \t]{0,3}[-*+][ \t]/;
+const FENCE = /^[ \t]{0,3}(```|~~~)/;
+
+/**
+ * The guide's steps (docs/content/source-reviews/README.md, "Which lines are steps"). Every line of the body belongs
+ * to at least one step, so nothing a family reads goes unreviewed (Astra Q22, second review). A step is
+ * - the intro: everything before the first heading, if it has any words. Its number is "—";
+ * - an unnumbered section, "## What this does and doesn't do": the heading words and every line under it up to the
+ *   next heading. Its number is "—";
+ * and, outside fenced code,
+ * - a numbered heading, "## 2. Turn off guest browsing" (any level, "2." or "2)"): its text is the heading words and
+ *   every line under it up to the next heading; or
+ * - a numbered list item, "3. Turn off Guest browsing." (or "3)"): its text is the item's words and every line that
+ *   belongs to it, that is lines straight after it (no blank line between) and indented lines, up to the next
+ *   numbered item at its own level, a bullet that isn't indented, a heading, or an unindented line after a blank line.
+ * A numbered list nested inside a step belongs to that step's text. Numbers can repeat when each section restarts its
+ * list, so a step is the pair of its number and its text. Null when two steps have the same number and the same text,
+ * because a review row could not say which one it covers (fails closed).
+ */
+export function guideSteps(body: string): GuideStep[] | null {
+  const lines = body.replace(/\r\n?/g, "\n").split("\n");
+  const steps: { number: string; lines: string[] }[] = [];
+  // The intro is a block of its own; it is dropped at the end only if it has no words.
+  const intro = { number: "—", lines: [] as string[] };
+  let section: { number: string; lines: string[] } | null = intro;
+  steps.push(intro);
+  let item: { number: string; indent: number; lines: string[] } | null = null;
+  let blank = false;
+  let fence: string | null = null;
+
+  for (const line of lines) {
+    if (fence) {
+      section?.lines.push(line);
+      item?.lines.push(line);
+      if (line.trim().startsWith(fence)) fence = null;
+      continue;
+    }
+    const fenced = FENCE.exec(line);
+    if (fenced) {
+      fence = fenced[1];
+      section?.lines.push(line);
+      if (item && (blank && !/^[ \t]/.test(line))) item = null;
+      item?.lines.push(line);
+      blank = false;
+      continue;
+    }
+    const heading = HEADING.exec(line);
+    if (heading) {
+      item = null;
+      blank = false;
+      const numbered = NUMBERED.exec(heading[2]);
+      // Every heading opens a block: numbered ones carry their number, the rest "—".
+      section = numbered ? { number: numbered[1], lines: [numbered[2] ?? ""] } : { number: "—", lines: [heading[2]] };
+      steps.push(section);
+      continue;
+    }
+    if (!section) return null; // A line outside every block: never the case, but fail closed if it were.
+    section.lines.push(line);
+    if (line.trim() === "") {
+      blank = true;
+      item?.lines.push(line);
+      continue;
+    }
+    const indented = /^[ \t]/.test(line);
+    const numberedItem = ITEM.exec(line);
+    // A numbered item indented no deeper than the open one is the next step at its level, not part of it
+    // (Astra roll-20 Q02, J01-2). Tabs count as four spaces.
+    const indent = numberedItem ? numberedItem[1].replace(/\t/g, "    ").length : 0;
+    if (item && indented && !(numberedItem && indent <= item.indent)) {
+      item.lines.push(line); // Deeper indented lines, nested lists included, belong to the open step.
+    } else if (numberedItem) {
+      item = { number: numberedItem[2], indent, lines: [numberedItem[3] ?? ""] };
+      steps.push(item);
+    } else if (item && !blank && !BULLET.test(line)) {
+      item.lines.push(line); // A line straight after the item continues it.
+    } else {
+      item = null;
+    }
+    blank = false;
+  }
+
+  const texts = steps.map((s) => ({ number: s.number, text: stepText(s.lines.join("\n")) }));
+  // A step whose text can't be read for sure means the guide can't be matched at all (fails closed).
+  if (texts.some((s) => s.text === null)) return null;
+  const result = (texts as GuideStep[]).filter((s, k) => !(k === 0 && s.text === "")); // No intro.
+  const seen = new Set<string>();
+  for (const s of result) {
+    const key = `${s.number}\n${s.text}`;
+    if (seen.has(key)) return null;
+    seen.add(key);
+  }
+  return result;
 }
 
 /**
  * The confirmed full-check day for a guide, or undefined. `claimed` is the guide's own sourcesCheckedOn; `raw` its
- * whole file; `links` its source links.
+ * whole file; `links` its source links; `body` the guide's content as gray-matter parsed it (frontmatter removed).
+ * Without `body`, the body is worked out from `raw` (guideBody).
  */
 export function confirmedCheck(
   slug: string,
@@ -178,6 +334,7 @@ export function confirmedCheck(
   raw: string,
   links: { url?: string; consultedOn?: string }[],
   read: (slug: string) => string | null = readReview,
+  body?: string,
 ): string | undefined {
   if (!validDay(claimed)) return undefined;
   const markdown = read(slug);
@@ -185,11 +342,29 @@ export function confirmedCheck(
   const review = parseReview(markdown);
   if (review.date !== claimed || !review.passed || !review.aiOnly || review.steps === 0 || review.openSteps > 0) return undefined;
   if (review.fingerprint !== guideFingerprint(raw)) return undefined;
-  // Each step quotes the guide word for word, so the table can't describe a different or unfinished check.
-  // Quotes come from the guide's body, not its frontmatter.
-  const words = (text: string) => text.replace(/\s+/g, " ");
-  const body = words(raw.replace(/^---\n[\s\S]*?\n---\n/, ""));
-  if (!review.says.every((quoted) => body.includes(words(quoted)))) return undefined;
+  // The review covers every step of the guide, once each, quoting the step's whole text (Astra Q22, J01-5 to J01-7):
+  // each row names one step by its number and full text, and each step has exactly one row. A missing step, a
+  // repeated row, a row that quotes only part of a step or a step that is not there gives no date.
+  // gray-matter's content has no frontmatter left in it, so only its line endings are made "\n".
+  const text = body === undefined ? guideBody(raw) : body.replace(/\r\n?/g, "\n");
+  if (text === null) return undefined;
+  const steps = guideSteps(text);
+  if (!steps || steps.length === 0 || review.rows.length !== steps.length) return undefined;
+  // The guide doesn't mark which blocks are advice, so an Advice row can't stand in for a step: every block, intro
+  // and unnumbered sections included, is checked against a source (fails closed, Astra Q22 second review).
+  if (review.rows.some((row) => row.advice)) return undefined;
+  // Every row stands for a step that is still in the guide, so a Removed row confirms nothing: a forgotten deletion
+  // would otherwise be dated (Astra roll-20 Q02, J01-3).
+  if (review.rows.some((row) => row.result === "removed")) return undefined;
+  const covered = new Array<number>(steps.length).fill(0);
+  for (const row of review.rows) {
+    const says = stepText(row.says);
+    if (says === null) return undefined;
+    const at = steps.flatMap((s, k) => (s.number === row.step && s.text === says ? [k] : []));
+    if (at.length !== 1) return undefined;
+    covered[at[0]]++;
+  }
+  if (!covered.every((n) => n === 1)) return undefined;
   // Every source read is one of the guide's own source links, exactly as its frontmatter lists it.
   const urls = new Set(links.map((l) => l.url).filter(Boolean));
   if (!review.sources.every((url) => urls.has(url))) return undefined;

@@ -141,7 +141,7 @@ describe("family code word: Astra B35 and B36", () => {
 
   it("uses the reviewer's words exactly (R39 J01-4, J01-5 and J01-2; shared words part 3 and 4)", async () => {
     const { CODE_WORD_FIXES: FIX } = await import("../../lib/free-tools/code-word-fixes");
-    expect(`${FIX.ON_A_CALL.now} ${FIX.ON_A_CALL.callBack}`).toBe("If anyone is in immediate danger or someone is threatening violence, call 999 now. Otherwise, if a call worries you, hang up. Call the person on a number you already know.");
+    expect(`${FIX.ON_A_CALL.now} ${FIX.ON_A_CALL.callBack}`).toBe("If anyone is in immediate danger or someone is threatening violence, call 999 now. If the scammer is there with you or someone is coming to collect cash, cards or valuables, hang up on any scam call. Use a different phone line if you can. Call 999 now. Don't hand anything over. Otherwise, if a call worries you, hang up. Call the person on a number you already know.");
     // Shared words item 1, word for word, as the household plan has it (CLM-422-401).
     const { PLAN_SAFETY } = await import("../../lib/household/plan-safety-copy");
     expect(FIX.WATCHING).toBe(PLAN_SAFETY.watched);

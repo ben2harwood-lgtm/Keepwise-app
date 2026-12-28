@@ -159,7 +159,7 @@ export default function FirstHourPage() {
             {fixed && <p><Line text={NEW.WATCHED} /></p>}
             <p className={styles.doFirst}>{COPY.PASSWORD}</p>
             <ul>
-              <li>{COPY.CODE}</li>
+              <li>{fixed ? NEW.CODE : COPY.CODE}</li>
               <li>{fixed ? NEW.EMAIL_FIRST : "Your email can reset everything else, so do it first. Then banking, then anything that uses the same password."}</li>
               {!fixed && <li>Turn on 2-step verification wherever you can.</li>}
               <li>{REMOVE_APP}</li>

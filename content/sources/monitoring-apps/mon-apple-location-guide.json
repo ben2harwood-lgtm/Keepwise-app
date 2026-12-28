@@ -1,0 +1,28 @@
+{
+  "id": "mon-apple-location-guide",
+  "version": 1,
+  "status": "draft",
+  "url": "https://support.apple.com/en-gb/guide/iphone/iph6231f621a/ios",
+  "supportingSection": "The organiser's location is shared automatically; others choose; Screen Time can stop a child or teenager changing location sharing.",
+  "claims": [
+    "monitoring-apps"
+  ],
+  "consulted": "2026-12-27",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-09",
+  "review": null,
+  "contentHash": "6821be4c745156540e7e57ff84347734714b0214634d9af936a7a356589defe4",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

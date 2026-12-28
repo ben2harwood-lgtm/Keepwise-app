@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, expect, it, onTestFinished, vi } from "vitest";
+
+// The full version, for when keeping answers is switched on.
+vi.mock("../lib/first-phone/keep-switch", () => ({ KEEP_ANSWERS: true }));
 import { FirstPhoneQuestions } from "../components/FirstPhoneQuestions";
 import { FirstPhonePlan, FirstPhonePlanView } from "../components/FirstPhonePlan";
 import { assemblePlan } from "../lib/first-phone/assemble";
@@ -20,6 +23,7 @@ vi.mock("react", async original => ({
   useReducer: (_: unknown, initial: unknown) => [initial, vi.fn()],
   useState: vi.fn((initial: unknown) => [initial, vi.fn()]),
   useRef: (current: unknown) => ({ current }),
+  useCallback: (work: unknown) => work,
   useEffect: vi.fn(),
 }));
 afterEach(() => { vi.unstubAllGlobals(); vi.clearAllMocks(); });
@@ -83,7 +87,7 @@ function browser() {
     getItem: (key: string) => data.get(key) ?? null,
     setItem: (key: string, value: string) => data.set(key, value),
     removeItem: (key: string) => data.delete(key),
-  } });
+  }, addEventListener: vi.fn(), removeEventListener: vi.fn() });
   return data;
 }
 

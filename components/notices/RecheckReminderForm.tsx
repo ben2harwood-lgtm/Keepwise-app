@@ -5,9 +5,10 @@ import { RECHECK_MONTHS, monthsLater, recheckCalendar, type RecheckMonths } from
 
 /**
  * "Remind me to recheck" on a free guide (Team 12). Makes a calendar file in this browser. Nothing is
- * sent to KeepWise or kept here, and no email address is asked for.
+ * sent to KeepWise or kept here, and no email address is asked for. The file itself may sync to other devices, so the
+ * result line never says that nothing left the browser. `done` is the fuller line, once it is approved.
  */
-export function RecheckReminderForm({ title, path, warning }: { title: string; path: string; warning?: string }) {
+export function RecheckReminderForm({ title, path, warning, done }: { title: string; path: string; warning?: string; done?: string }) {
   const id = useId();
   const [months, setMonths] = useState<RecheckMonths>(6);
   const [note, setNote] = useState("");
@@ -18,7 +19,7 @@ export function RecheckReminderForm({ title, path, warning }: { title: string; p
       const outcome = await saveFile({ name: "keepwise-recheck.ics", type: "text/calendar", data: ics });
       const when = new Date(`${day}T12:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
       setNote(fileMessage(outcome,
-        `Calendar file ready for ${when}. Open it to add the reminder to your calendar. Nothing was sent anywhere.`,
+        done ?? `Calendar file ready for ${when}. Open it to add the reminder to your calendar.`,
         "We couldn’t make a calendar file in this browser."));
     } catch { setNote("We couldn’t make a calendar file in this browser."); }
   }

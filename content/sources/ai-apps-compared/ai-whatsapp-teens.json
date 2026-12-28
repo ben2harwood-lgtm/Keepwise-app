@@ -1,0 +1,28 @@
+{
+  "id": "ai-whatsapp-teens",
+  "version": 1,
+  "status": "draft",
+  "url": "https://blog.whatsapp.com/new-controls-to-help-parents-guide-their-teens-on-whatsapp",
+  "supportingSection": "Announced on 30 September 2026: parents can choose a stricter Meta AI setting for a teen.",
+  "claims": [
+    "ai-apps-compared"
+  ],
+  "consulted": "2026-12-26",
+  "sourceUpdated": null,
+  "applicability": [
+    {
+      "platform": "web",
+      "versions": [],
+      "locales": [
+        "en-GB"
+      ],
+      "region": "GB"
+    }
+  ],
+  "reviewBy": "2027-02-09",
+  "review": null,
+  "contentHash": "8b87e50701bc8aecb69609501fe6692839b31a9f14ced2b62cf60fd165255f62",
+  "replacement": null,
+  "withdrawalReason": null,
+  "licence": "Official source linked; summaries are original wording."
+}

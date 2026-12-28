@@ -105,6 +105,9 @@ export const PROVIDER_WORDS = {
   emailSender: "We use approved contract terms with the UK Addendum to protect these transfers.",
 } as const;
 
+/** What Cloudflare publishes about its standard agreement, for the notice before we have checked our own account. */
+export const INTERIM_TRANSFER_WORDS = "Cloudflare may handle information in the EU, the United States and other countries. The UK recognises the EU’s data protection arrangements. Cloudflare’s standard agreement covers transfers from the UK. For the US it relies on the UK Extension to the EU-US Data Privacy Framework, and elsewhere on approved contract terms with the UK Addendum.";
+
 /** A check older than this counts as not done: companies change their terms, plans and regions. */
 export const RECHECK_DAYS = 365;
 /** A deletion run proves the job works only if it is this recent when the sign-in checks are dated. */

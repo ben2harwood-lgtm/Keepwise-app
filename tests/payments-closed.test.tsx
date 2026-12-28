@@ -26,6 +26,9 @@ import { paymentsAvailable } from "../lib/billing/available";
 import { unsubscribeQuery, type OptInKind } from "../lib/notices/tokens";
 import { checkoutOpenNow, startNowWording } from "../lib/checkout";
 
+// These tests are about sales. tests/opening-holds.test.ts covers corrections that still wait.
+vi.mock("../lib/opening-holds", async original => ({ ...(await original<object>()), correctionsHeld: () => [], codeWordWaits: () => false }));
+
 const CLOSED = "Checkout is closed. We plan to offer membership, but you cannot buy it here yet.";
 const post = (route: typeof buy, path: string, body: Record<string, string>, host?: string) => route(new Request(`https://keepwise.test${path}`, {
   method: "POST", body: new URLSearchParams(body), headers: { origin: process.env.APP_URL || process.env.NEXT_PUBLIC_APP_URL || "https://keepwise.test", ...(host && { host }) } }));

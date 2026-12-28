@@ -1,13 +1,13 @@
 {
-  "id": "mon-qustodio-hide",
+  "id": "mon-google-location",
   "version": 1,
   "status": "draft",
-  "url": "https://help.qustodio.com/hc/en-us/articles/360005216477-How-can-I-hide-Qustodio-on-my-devices",
-  "supportingSection": "It can be hidden on Windows and Mac but not on phones; Qustodio suggests talking it through.",
+  "url": "https://support.google.com/families/answer/7103413?hl=en-GB",
+  "supportingSection": "Shows the location of a child's Android device or compatible Fitbit.",
   "claims": [
     "monitoring-apps"
   ],
-  "consulted": "2026-12-22",
+  "consulted": "2026-12-28",
   "sourceUpdated": null,
   "applicability": [
     {
@@ -19,9 +19,9 @@
       "region": "GB"
     }
   ],
-  "reviewBy": "2027-02-05",
+  "reviewBy": "2027-02-09",
   "review": null,
-  "contentHash": "a5d4ee32253856960957a9c7ef5259661dc6764b4b36348c99ac261e2617724f",
+  "contentHash": "9a8aff8a76f854f666bf2cae3fc60571eb9e6d0db122c5bc3d1a4567bab57d35",
   "replacement": null,
   "withdrawalReason": null,
   "licence": "Official source linked; summaries are original wording."

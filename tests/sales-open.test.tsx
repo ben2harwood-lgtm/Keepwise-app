@@ -28,6 +28,9 @@ import { claimSignedOff } from "../lib/trust/claims";
 import EmailsPage from "../app/library/emails/page";
 import PlanPage from "../app/plan/page";
 
+// These tests are about the setting and the release. tests/opening-holds.test.ts covers corrections that still wait.
+vi.mock("../lib/opening-holds", async original => ({ ...(await original<object>()), correctionsHeld: () => [], codeWordWaits: () => false }));
+
 const user = { id: "adult", email: "adult@example.test", hasPaidPurchase: false, isCurrent: false, isAdmin: false };
 const BUY = /href="\/(pricing|checkout|gift)|value="resume"|Keep my membership/;
 

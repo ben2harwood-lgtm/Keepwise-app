@@ -109,7 +109,7 @@ describe("legal notices by release", () => {
     if (release === "r0") {
       expect(terms + privacy).not.toMatch(/£|membership|checkout|refund|renewal|purchase|sign-in code|your account|household-sharing|href="\/(account|pricing|library)/i);
       expect(terms).toContain("we take no payments");
-      expect(privacy).toContain("Clear my answers from this device");
+      expect(privacy).toContain("An answers file holds only your four answers");
       expect(privacy).toContain("callback card");
     } else {
       const { planPrices } = await import("../lib/offer");
@@ -134,7 +134,8 @@ describe("legal notices by release", () => {
     expect(privacy).toContain("<h2>Your right to object");
     expect(privacy).toContain("automatically");
     expect(privacy).toContain("consent or a contract");
-    expect(privacy).toContain("Keep my answers on this device");
+    // Off for the opening (lib/first-phone/keep-switch.ts).
+    expect(privacy).not.toContain("Keep my answers on this device");
   });
 
   it.each(["r0", "r1"])("suppresses Cloudflare evidence on a different host in %s", async release => {
@@ -613,6 +614,27 @@ describe("companies nobody has checked", () => {
 });
 
 describe("what the notice says about complaints and messages", () => {
+  it("says who runs the site, what they receive and where, before our own checks are recorded", async () => {
+    fixture(); vi.stubEnv("KEEPWISE_RELEASE", "r0"); verified.value = false;
+    const privacy = text((await notices()).privacy);
+    expect(privacy).toContain("Draft. We are still checking");
+    expect(privacy).toContain("Cloudflare runs this website for us. It receives details such as your internet address");
+    expect(privacy).toContain("Cloudflare’s standard agreement covers transfers from the UK.");
+    expect(privacy).toContain("Zoho runs our inbox for us. It may handle your message outside the UK.");
+    expect(privacy).toContain("Cloudflare handles information for us, as described above. So does Zoho, if you email us.");
+    expect(privacy).toContain("It may keep records of this and may use computers outside the UK.");
+    // Nothing that only our own checks can show.
+    expect(privacy).not.toMatch(/not yet confirmed|up to \d+ days|in the EU\. Zoho|under written agreements/);
+  });
+
+  it("offers no email route anywhere when the inbox isn't open", async () => {
+    fixture(); vi.stubEnv("KEEPWISE_RELEASE", "r0"); vi.stubEnv("NEXT_PUBLIC_SUPPORT_EMAIL", "");
+    const privacy = text((await notices()).privacy);
+    expect(privacy).toContain("You can complain to us by post, at the address at the top of this notice.");
+    expect(privacy).toContain("We share only what they need to know. We cannot give emergency help.");
+    expect(privacy).not.toMatch(/email us|by email|Zoho|email address is/i);
+  });
+
   it.each(["r0", "r1"])("tells people they can complain to us and to the ICO on %s", async release => {
     fixture();
     vi.stubEnv("KEEPWISE_RELEASE", release);
