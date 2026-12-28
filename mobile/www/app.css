@@ -287,6 +287,12 @@ li::marker { font-weight: 800; }
   flex: none; border-radius: 999px; background: var(--urgent-pressed); white-space: nowrap;
 }
 .band a:focus-visible { outline-color: currentColor; outline-offset: -5px; }
+/* The 999 band is first in the emergency page so screen readers reach it first; on screen the toolbar stays above it.
+   A flex column keeps the margins from collapsing, so the lede's bottom margin drops by the 10px it used to share. */
+.top:has(> .band) { display: flex; flex-direction: column; }
+.top:has(> .band) > .toolbar { order: -1; }
+.top:has(> .band) > .band { z-index: 1; } /* still painted over the toolbar, as before */
+.top:has(> .band) > .lede { margin-bottom: 8px; }
 details { margin: 10px 0; }
 summary {
   list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px;
