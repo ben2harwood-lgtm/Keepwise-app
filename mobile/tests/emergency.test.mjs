@@ -98,3 +98,11 @@ test("Q03 J01-1: the Shout link opens a blank message to 85258, with the visible
   assert.equal(shout[1], "sms:85258");
   assert.doesNotMatch(offline, /sms:[^"]*\?body=|sms:[^"]*&body=/);
 });
+
+test("the 999 band comes before the toolbar in the page source, so screen readers reach it first", () => {
+  const band = offline.indexOf('<p class="band">');
+  const toolbar = offline.indexOf('<div class="toolbar">');
+  assert.ok(band >= 0 && toolbar >= 0);
+  assert.ok(band < toolbar, "the 999 band must come before the toolbar");
+  assert.ok(offline.slice(band, toolbar).includes('href="tel:999"'));
+});
