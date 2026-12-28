@@ -24,12 +24,13 @@ it.each([undefined, "1"])("serves deletion in R1 and refuses it in R0 with LAUNC
       if (!launchAll) expect(status("GET", "/account/delete")).toBe(404);
       if (ua !== SAFARI_UA) {
         vi.stubEnv("KEEPWISE_RELEASE", "r1");
-        expect(status("GET", "/account/delete/extra")).toBe(404);
-        expect(status("POST", "/auth/delete-account/extra")).toBe(404);
+        // Only the ordinary list of pages refuses these, in the app and in a browser alike.
+        expect(status("GET", "/account/delete/extra")).toBe(launchAll ? 200 : 404);
+        expect(status("POST", "/auth/delete-account/extra")).toBe(launchAll ? 200 : 404);
         expect(status("POST", "/auth/%64elete-account/")).toBe(launchAll ? 200 : 404);
       }
     }
-    for (const path of ["/account", "/auth/sign-out", "/emergency"]) {
+    for (const path of ["/account", "/auth/sign-out", "/emergency", "/account/delete/confirm", "/auth/delete-account/confirm"]) {
       expect(isStoreAppBlockedPath(path), path).toBe(false);
     }
   } finally {

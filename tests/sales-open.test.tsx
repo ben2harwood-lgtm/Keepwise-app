@@ -6,9 +6,9 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { configureTestSales } from "./setup/legal-sales";
 
-const request = vi.hoisted(() => ({ host: "keepwise.uk" as string | null, session: vi.fn(), purchase: vi.fn(), own: vi.fn() }));
+const request = vi.hoisted(() => ({ host: "keepwise.uk" as string | null, agent: "Safari", session: vi.fn(), purchase: vi.fn(), own: vi.fn() }));
 vi.mock("next/headers", () => ({
-  headers: async () => new Headers(request.host ? { host: request.host } : {}), cookies: async () => ({ get: () => undefined, getAll: () => [] }),
+  headers: async () => new Headers({ ...(request.host ? { host: request.host } : {}), "user-agent": request.agent }), cookies: async () => ({ get: () => undefined, getAll: () => [] }),
 }));
 vi.mock("../lib/auth/session", () => ({ getAdultSession: request.session }));
 vi.mock("../lib/db", () => ({ getDb: () => ({}) }));
@@ -38,7 +38,7 @@ beforeEach(() => {
   for (const key of ["KEEPWISE_PREVIEW", "KEEPWISE_STUDY", "LAUNCH_ALL", "SUPPORT_EMAIL", "APP_URL"]) vi.stubEnv(key, "");
   configureTestSales();
   vi.stubEnv("KEEPWISE_RELEASE", "r1"); vi.stubEnv("KEEPWISE_HOLDING", ""); vi.stubEnv("KEEPWISE_READY", "1");
-  request.host = "keepwise.uk";
+  request.host = "keepwise.uk"; request.agent = "Safari";
   request.session.mockReset().mockResolvedValue({ status: "authenticated", user, expiresAt: Date.now() / 1000 + 600 });
   request.purchase.mockReset().mockResolvedValue(null);
   request.own.mockReset();
@@ -131,6 +131,29 @@ describe.each([["closed", "", false], ["open", "off", true]])("with sales built 
     expect(terms.includes("Membership at a glance")).toBe(open);
     expect(terms.includes("Checkout is closed.")).toBe(!open);
   });
+});
+
+it("the store apps are never sent an offer, or a word about buying, while buying is open on the website (Astra roll-46 Q04)", async () => {
+  vi.stubEnv("KEEPWISE_HOLDING", "off"); request.host = "keepwise.test"; vi.stubEnv("APP_URL", "https://keepwise.test");
+  request.own.mockResolvedValue({ sub: null, state: { kind: "unpaid" } });
+  const soon = new Date(Date.now() + 86_400_000).toISOString();
+  const pages = async () => [
+    renderToStaticMarkup(await LibraryLocked({})),
+    renderToStaticMarkup(await renewalNotice({ ...user, viaGift: true, accessEndsAt: soon })),
+    JSON.stringify(await PlanPage(), (key, value) => key === "_owner" ? undefined : value),
+  ];
+  const [locked, gift, plan] = await pages();
+  expect(locked).toMatch(BUY); expect(gift).toMatch(BUY); expect(plan).toContain('"sales":true');
+  for (const agent of ["KeepWiseApp/1 (ios)", "KeepWiseApp/1 (android)"]) {
+    request.agent = agent;
+    const [locked, gift, plan] = await pages();
+    expect(locked).toContain("999");
+    expect(locked).toContain("Signed in as adult@example.test");
+    expect(locked).not.toMatch(/data-kw-buy|data-buy=|href="\/(pricing|checkout|gift|founding)|bought/);
+    expect(gift).toContain("Your gift covers library access");
+    expect(gift).not.toMatch(BUY);
+    expect(plan).toContain('"sales":false');
+  }
 });
 
 /**

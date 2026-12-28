@@ -2,7 +2,6 @@ import React from "react";
 import { claimSignedOff } from "../../lib/trust/claims";
 import styles from "../member.module.css";
 import Link from "next/link";
-import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
@@ -13,11 +12,11 @@ import { START_NOW_FIELD, GIFT_SALES_READY, SUBSCRIPTION_BILLING_READY, upgradeS
 import { accountPurchases, refundEligible, type AccountPurchase } from "../../lib/billing/account";
 import { localBillingRequest, localBillingUrl } from "../../lib/billing/local";
 import { salesOpen } from "../../lib/sales-open";
+import { inStoreApp } from "../../lib/billing/offers";
 import { paymentsHere } from "../../lib/billing/available";
 import { purchaseDetails } from "../../lib/billing/standing";
 import { servedPath } from "../../lib/release";
 import { brand } from "../../lib/brand";
-import { isStoreApp } from "../../lib/store-app";
 import { membershipState, refundDeadline, refundMessage, renewalMarker, unpaidMessage, type MembershipState } from "../../lib/billing/membership-state";
 import { MONTHLY_BILLING } from "../../lib/offer";
 import { monthlyReminders, yearlyReminders } from "../../lib/notices/schedule";
@@ -173,9 +172,9 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   const purchase = purchases.find(p => membership ? p.id === membership.intentId : p.tier === "system");
   const state = membershipState(session.user, membership, { purchase, endedNow: !!progress });
   // The store apps leave past payment amounts out. The renewal price and receipts stay (docs/mobile/README.md).
-  const storeApp = (membership !== null || purchases.length > 0) && isStoreApp((await headers()).get("user-agent"));
+  const storeApp = await inStoreApp();
   // During the quiet opening buying and restarting a renewal are closed, as in r0m (app/api/account/membership/route.ts).
-  const sales = await salesOpen();
+  const sales = !storeApp && await salesOpen();
   // The same check as the POST behind each button that starts or restarts a charge.
   const payments = !!(await paymentsHere());
   // A covered adult can still manage their own previous subscription. Never borrow the payer's controls.
@@ -183,7 +182,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     ? membershipState(session.user, membership, { purchase, own: true, endedNow: !!progress }) : state;
   const billing = !unavailable && own.kind === "ended" && getDb();
   // The same check as the other pages, so a new payment still being taken is not followed by an offer to pay again.
-  const rejoin = !!billing && (await purchaseDetails(session.user, billing)).rejoin === true;
+  const rejoin = !storeApp && !!billing && (await purchaseDetails(session.user, billing)).rejoin === true;
   // A redirect can be replayed or arrive before the billing webhook. Confirm against this adult's records.
   const result = searchParams?.result;
   const renewable = own.control && membership?.status !== "incomplete" ? membership : null;

@@ -7,6 +7,7 @@ import { RENEWAL_PATH } from "../lib/launch";
 import { endDateWords, renewalOpen } from "../lib/membership";
 import { foundingEnds, giftCoversAccess } from "../lib/billing/founding";
 import { salesOpen } from "../lib/sales-open";
+import { offersAllowed } from "../lib/billing/offers";
 import { paymentsHere } from "../lib/billing/available";
 import { stripePriceId } from "../lib/billing/fulfilment";
 
@@ -17,7 +18,7 @@ import { stripePriceId } from "../lib/billing/fulfilment";
  */
 export async function renewalNotice(user: AccessUser | null, { accountLinked = false }: { accountLinked?: boolean } = {}) {
   if (!user) return null;
-  const sales = await salesOpen();
+  const sales = await salesOpen() && await offersAllowed();
   let state: MembershipState;
   if (user.viaHousehold) {
     state = membershipState(user, null);

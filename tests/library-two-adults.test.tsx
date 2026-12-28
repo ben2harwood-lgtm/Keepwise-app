@@ -3,6 +3,7 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 
 const now = vi.hoisted(() => ({ session: null as unknown, reads: [] as string[] }));
+vi.mock("../lib/billing/offers", () => ({ offersAllowed: async () => true }));
 vi.mock("../lib/auth/session", () => ({ getAdultSession: async () => now.session }));
 vi.mock("../components/RefreshWhileConfirming", () => ({ RefreshWhileConfirming: () => null }));
 const rows: Record<string, Record<string, unknown>[]> = {
