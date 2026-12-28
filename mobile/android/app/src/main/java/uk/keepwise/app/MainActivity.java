@@ -151,10 +151,31 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     protected void onNewIntent(Intent intent) {
+        // Before Capacitor passes the tap to the notification plugin (BridgeActivity also calls this at launch).
+        openReminder(intent);
         super.onNewIntent(intent);
         setIntent(intent);
         openShared(intent);
         openWidget(intent);
+    }
+
+    /**
+     * J01-3: a reminder notification tap. Like a new share, it drops a picture still waiting or being read, and it
+     * gets its turn (ReminderTaps): a share, widget tap or emergency help after it stops it opening check-in later.
+     * The same test the notification plugin uses: the launcher action with a notification id.
+     */
+    private void openReminder(Intent intent) {
+        boolean reminder;
+        try {
+            reminder = intent != null && Intent.ACTION_MAIN.equals(intent.getAction()) &&
+                intent.hasExtra("LocalNotificationId");
+        } catch (RuntimeException unreadable) {
+            reminder = false;
+        }
+        if (!reminder) return;
+        pending.cancel();
+        reads.replace(bridge == null ? null : bridge.getWebView());
+        ReminderTaps.tapped();
     }
 
     /**
@@ -164,6 +185,7 @@ public class MainActivity extends BridgeActivity {
     private void openWidget(Intent intent) {
         String page = Widgets.take(intent);
         if (page == null || rules == null) return;
+        ReminderTaps.superseded();
         // J09-9: a picture still waiting or being read, or its failure note, must not replace the widget's page
         // (emergency help) afterwards. Drop it, as a newer share would.
         pending.cancel();
@@ -180,7 +202,9 @@ public class MainActivity extends BridgeActivity {
         // picture link), before anything else, so nothing shared stays behind whatever happens next.
         SharedPayload shared = SharedPayload.take(intent);
         if (shared == null) return;
-        // A new share replaces anything still waiting: in the app, in a read still running, and in the page.
+        // A new share replaces anything still waiting: in the app, in a read still running, and in the page, and
+        // a reminder tap that hasn't opened check-in yet (J01-3).
+        ReminderTaps.superseded();
         pending.cancel();
         reads.replace(bridge == null ? null : bridge.getWebView());
         // Until the checker is live on the release site, say so instead of opening a page that isn't there.

@@ -88,6 +88,9 @@ public class StoreRulesPlugin extends Plugin {
     public void openCheckIn(PluginCall call) {
         getActivity().runOnUiThread(() -> {
             call.resolve();
+            // J01-3: only for the latest reminder tap, once, and never after a newer share, widget tap or emergency
+            // help. Resolved either way, so the page never falls back to opening check-in itself.
+            if (!ReminderTaps.take()) return;
             // A reminder tap replaces the page: a lock screen still queued for the page being left must not
             // overwrite check-in, nor leave the view hidden waiting for a lock screen that never comes.
             supersedeQueuedLock();
@@ -100,6 +103,8 @@ public class StoreRulesPlugin extends Plugin {
     public void openEmergency(PluginCall call) {
         getActivity().runOnUiThread(() -> {
             call.resolve();
+            // J01-3: a reminder tap still waiting for a page must not replace emergency help.
+            ReminderTaps.superseded();
             // Help replaces the page: a queued lock screen must not overwrite emergency help or keep it hidden.
             supersedeQueuedLock();
             getBridge().getWebView().loadUrl(getBridge().getLocalUrl() + "/emergency.html");

@@ -107,6 +107,8 @@ test("taps are explicit, immutable and go to fixed bundled pages", () => {
   const tap = java("WidgetTapActivity");
   assert.match(tap, /WidgetData\.page\(getIntent\(\)\.getStringExtra\(WidgetData\.EXTRA\)\)/);
   assert.match(tap, /Widgets\.handOff\(page\);/);
+  // J01-1: Who to contact opens its own offline screen straight away, never through the hand-off or the main web view.
+  assert.match(tap, /if \(WidgetData\.CONTACT_PAGE\.equals\(page\)\) \{[\s\S]*?new Intent\(this, EmergencyActivity\.class\)[\s\S]*?\} else if \(page != null\) \{\s*Widgets\.handOff\(page\);/);
   const manifest = read("android/app/src/main/AndroidManifest.xml");
   assert.match(manifest, /android:name="\.WidgetTapActivity"[^>]*android:exported="false"/);
   // MainActivity is exported (the launcher): there the action alone opens nothing and no extra chooses a page.
@@ -226,4 +228,44 @@ test("widget lines are the home screen's own, with their claims", () => {
   for (const name of ["widget_check_in", "widget_code_word", "widget_day", "widget_days"]) {
     assert.ok((index + read("www/lock-settings.js") + read("www/app.js")).includes(wording(name)), name);
   }
+});
+
+test("J01-1: Who to contact opens the bundled offline help page in its own screen, with nothing to wait for", () => {
+  const screen = java("EmergencyActivity");
+  // The approved offline copy of the website's /emergency page, from the app's own files; no new wording.
+  assert.match(screen, /PAGE = "https:\/\/" \+ HOST \+ "\/assets\/public\/emergency\.html"/);
+  assert.ok(read("www/emergency.html").includes("Who to contact <span>right now</span>"));
+  assert.match(screen, /new WebViewAssetLoader\.AssetsPathHandler\(this\)/);
+  assert.match(screen, /setJavaScriptEnabled\(false\)/);
+  assert.match(screen, /setAllowFileAccess\(false\)/);
+  assert.match(screen, /setAllowContentAccess\(false\)/);
+  // Only the app's own files load; never the network. Links leave the view: numbers to the dialer to confirm.
+  assert.match(screen, /return file != null \? file : new WebResourceResponse\("text\/plain", "utf-8", null\);/);
+  assert.match(screen, /shouldOverrideUrlLoading[\s\S]*open\(request\.getUrl\(\)\);\s*return true;/);
+  assert.match(screen, /"tel"\.equals\(scheme\)\) \{\s*intent = new Intent\(Intent\.ACTION_DIAL, url\);/);
+  assert.doesNotMatch(screen, /ACTION_CALL|Widgets\.handOff|HAND_OFF|StoreRules|getBridge/);
+  const manifest = read("android/app/src/main/AndroidManifest.xml");
+  assert.match(manifest, /<activity\s+android:name="\.EmergencyActivity"[^>]*android:exported="false" \/>/);
+});
+
+test("J01-3: a reminder tap opens check-in only if nothing newer has happened, like a shared picture", () => {
+  const main = java("MainActivity");
+  const plugin = java("StoreRulesPlugin");
+  // The tap gets its turn before Capacitor passes it to the notification plugin, and drops a waiting picture.
+  assert.match(main, /protected void onNewIntent\(Intent intent\) \{\s*(\/\/[^\n]*\n\s*)*openReminder\(intent\);\s*super\.onNewIntent\(intent\);/);
+  const reminder = main.split("private void openReminder(Intent intent) {")[1].split("\n    }")[0];
+  assert.match(reminder, /Intent\.ACTION_MAIN\.equals\(intent\.getAction\(\)\) &&\s*intent\.hasExtra\("LocalNotificationId"\)/);
+  assert.match(reminder, /pending\.cancel\(\);\s*reads\.replace\([^;]*\);\s*ReminderTaps\.tapped\(\);/);
+  // A share, a widget tap or emergency help (from the site or the widget) drops a reminder tap still waiting.
+  assert.match(main.split("private void openShared(Intent intent) {")[1].split("\n    }")[0], /ReminderTaps\.superseded\(\);/);
+  assert.match(main.split("private void openWidget(Intent intent) {")[1].split("\n    }")[0], /ReminderTaps\.superseded\(\);/);
+  assert.match(plugin.split("public void openEmergency(PluginCall call) {")[1].split("\n    }")[0], /ReminderTaps\.superseded\(\);/);
+  assert.match(java("EmergencyActivity"), /super\.onCreate\(savedInstanceState\);\s*(\/\/[^\n]*\n\s*)*ReminderTaps\.superseded\(\);/);
+  // check-in opens only for the latest tap, once; the call still resolves, so the page never opens it itself.
+  assert.match(plugin.split("public void openCheckIn(PluginCall call) {")[1].split("\n    }")[0],
+    /call\.resolve\(\);\s*(\/\/[^\n]*\n\s*)*if \(!ReminderTaps\.take\(\)\) return;\s*(\/\/[^\n]*\n\s*)*supersedeQueuedLock\(\);/);
+  const taps = java("ReminderTaps");
+  assert.match(taps, /static synchronized void tapped\(\) \{ ticket = \+\+turn; \}/);
+  assert.match(taps, /static synchronized void superseded\(\) \{ turn\+\+; \}/);
+  assert.match(taps, /boolean current = ticket != 0 && ticket == turn;\s*ticket = 0;\s*return current;/);
 });

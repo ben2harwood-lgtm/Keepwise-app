@@ -66,6 +66,13 @@
             android:noHistory="true"
             android:exported="false" />
 
+        <!-- J01-1: Who to contact from the widget. Its own offline screen; only WidgetTapActivity starts it. -->
+        <activity
+            android:name=".EmergencyActivity"
+            android:theme="@style/AppTheme.NoActionBar"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation|density"
+            android:exported="false" />
+
         <!-- send-alias -->
         <!-- /send-alias -->
     </application>

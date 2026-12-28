@@ -90,9 +90,12 @@ final class WidgetData {
         return ageMs >= 0 && ageMs < HAND_OFF_MS;
     }
 
+    /** J01-1: Who to contact. WidgetTapActivity opens it in its own screen (EmergencyActivity), not the main web view. */
+    static final String CONTACT_PAGE = "emergency.html";
+
     /** The bundled page each widget opens. Fixed here; nothing in the intent chooses a page. Unknown: null. */
     static String page(String widget) {
-        if (CONTACT.equals(widget)) return "emergency.html";
+        if (CONTACT.equals(widget)) return CONTACT_PAGE;
         if (CHECK_IN.equals(widget)) return "check-in.html";
         // The code word card is on the lock screen page and shows only after the device unlock (A3).
         if (CODE_WORD.equals(widget)) return "lock.html#card";
