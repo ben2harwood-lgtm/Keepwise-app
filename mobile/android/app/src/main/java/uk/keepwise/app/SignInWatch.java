@@ -169,8 +169,11 @@ final class SignInWatch {
      * The session and renewal values of the sign-in the site uses now, by the website's own rule (lib/auth/renewal.ts,
      * signInHere). Each sign-in has its own cookies, kw_adult_{session,renew,kept}-<36 hex id>. The one in use is the
      * newest id with a session or renewal cookie that kw_adult_current names (its first 20 characters) and that hasn't
-     * signed out since. None: signed out (kw_adult_current alone never means signed in). Only while no named cookie is
-     * here at all, the older fixed names count instead. Mirrors SignInWatch.choose in HouseholdLock.swift.
+     * signed out since. None: signed out (kw_adult_current alone never means signed in). Only while no named cookie and
+     * no kw_adult_current is here (today's preview site), the older fixed names count instead: the joined site never
+     * clears them, so after its sign-out a leftover one must not hide it. A repeated name: the last one counts, as on
+     * the site. Values are used as they are, never URL-decoded, which is right for hex ids, marks, JWTs and renewal
+     * tokens. Mirrors SignInWatch.choose in HouseholdLock.swift.
      */
     static String[] choose(String cookies) {
         Map<String, Map<String, String>> found = new TreeMap<>(Collections.reverseOrder());
@@ -186,8 +189,10 @@ final class SignInWatch {
                 signIn.put(named[0], pair.substring(equals + 1));
             }
         }
-        if (found.isEmpty()) return new String[] { cookieValue(cookies, SESSION), cookieValue(cookies, RENEW) };
-        String inUse = cookieValue(cookies, CURRENT);
+        String inUse = lastCookieValue(cookies, CURRENT);
+        if (found.isEmpty() && inUse == null) {
+            return new String[] { lastCookieValue(cookies, SESSION), lastCookieValue(cookies, RENEW) };
+        }
         for (Map.Entry<String, Map<String, String>> entry : found.entrySet()) {
             Map<String, String> signIn = entry.getValue();
             String session = signIn.get("session");
@@ -229,6 +234,18 @@ final class SignInWatch {
             if (!((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f'))) return false;
         }
         return true;
+    }
+
+    /** The last value of a cookie in a Cookie header (a repeated name: the last one counts), or null. */
+    static String lastCookieValue(String cookies, String name) {
+        if (cookies == null) return null;
+        String value = null;
+        for (String part : cookies.split(";")) {
+            String pair = part.trim();
+            int equals = pair.indexOf('=');
+            if (equals > 0 && pair.substring(0, equals).equals(name)) value = pair.substring(equals + 1);
+        }
+        return value;
     }
 
     /** One cookie's value from a Cookie header, or null. */
