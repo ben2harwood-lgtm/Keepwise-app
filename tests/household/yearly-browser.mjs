@@ -107,27 +107,23 @@ try {
     await page.waitForFunction(() => document.activeElement?.id === "check-in-finish");
     assert.equal(await stored(), before);
     assert.equal(await card.locator("input:checked").count(), 2);
-    // This browser stops saving for one tick, then saves again: neither tick is lost.
+    // This browser stops saving: the box goes back to what's stored, says so, and nothing is held to save later.
     await page.evaluate(k => { const set = Storage.prototype.setItem; window.full = true;
       Storage.prototype.setItem = function (key, value) { if (window.full && key === k) throw new Error("full"); return set.call(this, key, value); }; }, TICKS);
-    await card.getByRole("checkbox", { name: /One practice round/ }).check();
+    const practice = card.getByRole("checkbox", { name: /One practice round/ });
+    await practice.click();
     const warning = card.getByText("This change hasn’t been saved. Keep this page open and try again.");
     await warning.waitFor(); await fits(); await picture("unsaved", card);
-    await card.getByRole("checkbox", { name: /Look over your whole plan/ }).check();
-    await warning.nth(1).waitFor();
-    // Going to another app and coming back takes the card off the page for a moment. The changes are still there.
+    assert.equal(await practice.isChecked(), false);
+    assert.equal(await page.evaluate(() => document.activeElement?.tagName), "INPUT");
+    await page.evaluate(() => { window.full = false; });
+    // Going to another app and coming back takes the card off the page for a moment. The saved ticks are still there.
     await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
     await page.waitForTimeout(300);
-    assert.equal(await warning.count(), 2);
-    assert.equal(await card.locator("input:checked").count(), 4);
-    await page.evaluate(() => { window.full = false; });
-    await card.getByRole("button", { name: "Try saving again" }).first().click();
-    await warning.first().waitFor({ state: "detached" });
-    assert.equal(await page.evaluate(() => document.activeElement?.tagName), "INPUT");
-    await card.getByRole("checkbox", { name: /Talk about using AI/ }).check();
-    await warning.first().waitFor({ state: "detached" });
-    await page.waitForFunction(k => JSON.parse(localStorage.getItem(k)).done.length === 5, TICKS);
-    assert.equal(JSON.parse(await page.evaluate(k => localStorage.getItem(k), TICKS)).done.length, 5);
+    assert.equal(await card.locator("input:checked").count(), 2);
+    await practice.check();
+    await page.waitForFunction(k => JSON.parse(localStorage.getItem(k)).done.length === 3, TICKS);
+    assert.equal(await warning.count(), 0);
     await card.getByRole("button", { name: "Clear my ticks" }).click();
     await page.waitForFunction(k => localStorage.getItem(k) === null && !document.querySelector("section[aria-labelledby=check-in] input:checked"), TICKS);
     await card.getByRole("checkbox").first().check();
@@ -274,6 +270,64 @@ try {
     await page.waitForFunction(k => localStorage.getItem(k) === null, TICKS);
     await card.getByRole("button", { name: "Start one now" }).click();
     assert.equal(await card.locator("input:checked").count(), 0);
+    // A step ticked the day after a check-in, then the device's date goes back a day: the steps don't open and can't be finished again.
+    await page.evaluate(k => { localStorage.removeItem(k); window.seed(["2027-10-03", "2028-01-01"]); }, TICKS);
+    await page.clock.setFixedTime(new Date("2028-01-02T18:00:00Z"));
+    await page.reload();
+    await card.getByRole("button", { name: "Start one now" }).click();
+    await card.getByRole("checkbox").first().check();
+    await page.waitForFunction(k => localStorage.getItem(k) !== null, TICKS);
+    await page.clock.setFixedTime(new Date("2028-01-01T18:00:00Z"));
+    await page.reload();
+    await card.getByText(/^Last done 1 January 2028/).waitFor();
+    assert.equal(await card.getByRole("checkbox").count(), 0);
+    assert.equal(await card.getByRole("button", { name: "Finish check-in" }).count(), 0);
+    // Set aside and opened again in one window: the ticks clear, and no other window is blamed.
+    await page.evaluate(k => { localStorage.removeItem(k); window.seed(["2027-10-03", "2027-12-20"]); }, TICKS);
+    await page.reload();
+    const start = card.getByRole("button", { name: "Start one now" });
+    await start.click();
+    await card.getByRole("checkbox").first().check();
+    await card.getByRole("button", { name: "Not now" }).click();
+    await page.waitForFunction(k => JSON.parse(localStorage.getItem(k) ?? "null")?.open === false, TICKS);
+    await start.click();
+    assert.equal(await card.locator("input:checked").count(), 1);
+    await card.getByRole("button", { name: "Clear my ticks" }).click();
+    await page.waitForFunction(k => localStorage.getItem(k) === null && !document.querySelector("section[aria-labelledby=check-in] input:checked"), TICKS);
+    assert.equal(await card.getByRole("alert").count(), 0);
+    // Old ticks that won't delete are reported. Days later on the same page the delete works, so the message goes with them.
+    const jam = on => page.evaluate(([k, on]) => { const remove = window.remove ??= Storage.prototype.removeItem;
+      Storage.prototype.removeItem = function (key) { if (on && key === k) throw new Error("stuck"); return remove.call(this, key); }; }, [TICKS, on]);
+    await page.evaluate(k => localStorage.setItem(k, JSON.stringify({ v: 2, since: "2027-12-20", first: false, day: "2027-11-01", open: true, done: ["ai"], kids: [] })), TICKS);
+    await page.addInitScript(k => { if (!sessionStorage.getItem("jam")) return; const remove = window.remove = Storage.prototype.removeItem;
+      Storage.prototype.removeItem = function (key) { if (key === k) throw new Error("stuck"); return remove.call(this, key); }; }, TICKS);
+    await page.evaluate(() => sessionStorage.setItem("jam", "1"));
+    await page.reload();
+    const stuck = card.getByText("We couldn’t clear your ticks from this browser. Try clearing them again.");
+    await stuck.waitFor();
+    await jam(false);
+    await page.clock.setFixedTime(new Date("2028-01-04T18:00:00Z"));
+    await page.evaluate(() => { window.dispatchEvent(new Event("focus")); document.dispatchEvent(new Event("visibilitychange")); });
+    await page.waitForFunction(k => localStorage.getItem(k) === null, TICKS);
+    await stuck.waitFor({ state: "detached" });
+    await page.evaluate(() => sessionStorage.removeItem("jam"));
+    // The second window would delete them itself, so it closes first.
+    await other.close();
+    // Ticks that wouldn't go with their plan aren't picked up by one made the same day.
+    await page.evaluate(() => window.seed([], "2028-01-04"));
+    await page.reload();
+    await start.click();
+    await card.getByRole("checkbox").first().check();
+    await page.waitForFunction(k => localStorage.getItem(k) !== null, TICKS);
+    await jam(true);
+    await page.evaluate(() => { localStorage.setItem("member:slices:v2", "{}"); window.dispatchEvent(new StorageEvent("storage", { key: "member:slices:v2" })); });
+    await page.getByText("We couldn’t clear your ticks from this browser. Try clearing them again.").waitFor();
+    await jam(false);
+    await page.evaluate(() => window.seed([], "2028-01-04"));
+    await page.waitForFunction(k => localStorage.getItem(k) === null, TICKS);
+    await card.getByRole("checkbox").first().waitFor();
+    await page.waitForFunction(() => !document.querySelector("section[aria-labelledby=check-in] input:checked"));
+    await page.clock.setFixedTime(new Date("2028-01-02T18:00:00Z"));
     // Another child with a phone in place of the one whose phone was reviewed: that step is asked again.
     await page.clock.setFixedTime(new Date("2028-01-02T18:00:00Z"));
     await page.evaluate(() => window.seed());
@@ -292,7 +346,6 @@ try {
     await fits(); await picture("other-child", card);
     await phoneStep.check();
     await card.getByText("The children with phones have changed. Review this step again.").waitFor({ state: "detached" });
-    await other.close();
     await page.evaluate(k => localStorage.removeItem(k), TICKS);
     await page.clock.setFixedTime(new Date("2028-01-03T18:00:00Z"));
     // Clearing the map takes the ticks with it, from this page's button or anywhere else that removes the map.
@@ -322,6 +375,26 @@ try {
     adult = "b";
     await page.reload();
     await page.waitForFunction(k => localStorage.getItem(k) === null, TICKS);
+    // A browser whose windows can't take turns: the steps without ticks, nothing stored, and finishing works.
+    const older = await browser.newContext({ timezoneId: "Europe/London", viewport: { width, height: 812 }, colorScheme });
+    const plain = await older.newPage();
+    plain.setDefaultTimeout(5000);
+    await plain.addInitScript(() => { Object.defineProperty(Navigator.prototype, "locks", { value: undefined }); });
+    await plain.exposeFunction("testSession", () => ({ owner: "a", backup: btoa("a".repeat(32)), expires: Date.parse("2028-06-01") }));
+    await plain.route("**/*", route => route.request().isNavigationRequest() ? route.fulfill({ contentType: "text/html", body: html }) : route.abort());
+    await plain.clock.install({ time: new Date("2028-01-02T18:00:00Z") });
+    await plain.goto(origin + "/library/household#check-in");
+    await plain.waitForFunction(() => !!window.seed && localStorage.getItem("keepwise:member-owner:v1") !== null);
+    await plain.evaluate(() => window.seed());
+    const without = plain.locator("section", { has: plain.locator("#check-in") });
+    await without.getByRole("button", { name: "Finish check-in" }).waitFor();
+    assert.equal(await without.getByRole("checkbox").count(), 0);
+    assert.equal(await without.getByText("You can tick each step").count(), 0);
+    if (shots) await without.screenshot({ path: `${shots}/no-ticks-${width}-${colorScheme}.png` });
+    await without.getByRole("button", { name: "Finish check-in" }).click();
+    await without.getByText(/^Check-in recorded\./).waitFor();
+    assert.equal(await plain.evaluate(k => localStorage.getItem(k), TICKS), null);
+    await older.close();
     // With the wording not approved: no ticks, the earlier words, and "Not now" sets aside steps opened by an age group alone.
     shown = closed;
     await page.goto(origin + "/library/household");

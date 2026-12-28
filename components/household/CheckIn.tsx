@@ -1,10 +1,10 @@
 "use client";
 import Link from "next/link";
-import React, { useEffect, useRef, useState, type ReactNode } from "react";
+import React, { useEffect, useState, type ReactNode } from "react";
 import { downloadCalendarReminder } from "../../features/calendar-reminders/download";
 import { AGE_BAND_LABELS, PHONES } from "../../lib/household/catalogue";
 import { CHECK_IN_DAYS, bandsToConfirm, checkInState, rechecks, withdrawnGuide, yearlyCheckIn, type Plan } from "../../lib/household/plan";
-import { clearFinished, clearTicks, heldFor, kidsChanged, loadTicks, phoneKids, saveHeld, settled, tidyTicks, withPending, TICKS_KEY, type Step, type Ticks } from "../../lib/household/check-in-ticks";
+import { canTick, clearFinished, clearTicks, keepOpen, kidsChanged, loadTicks, openFor, phoneKids, saveAside, saveTick, saving, settled, tidyTicks, TICKS_KEY, type Cleared, type Step, type Ticks } from "../../lib/household/check-in-ticks";
 import { approved } from "../../lib/household/copy";
 import { addDays, confirmBand, finishCheckIn, type HouseholdMap, type Person } from "../../lib/household/state";
 import { YEARLY as Y } from "../../lib/household/yearly-copy";
@@ -46,40 +46,44 @@ export function CheckIn({ map, plan, today, save, onEdit, onConfirmed }: {
   // The yearly steps and the ticks open together, once their wording is approved.
   const fuller = approved("yearly-check-in");
   // A child's age group alone is one question, asked on the closed card: a finished check-in must look finished.
-  const showSteps = state.due || open || (!fuller && !aside && bandsToConfirm(map, today).length > 0);
+  // Finishing twice on one day would change nothing, and its ticks couldn't be told from the first one's, whatever opened it.
+  const doneToday = fuller && state.last === today;
+  const showSteps = state.due || (open && !doneToday) || (!fuller && !aside && bandsToConfirm(map, today).length > 0);
   const yearly = fuller && yearlyCheckIn(map, today);
   // Age groups are confirmed a year after they were set, often the day after this. Ask now, so it isn't a second visit.
   const bands = bandsToConfirm(map, yearly && showSteps ? addDays(today, CHECK_IN_DAYS) : today);
   const yearlyNext = fuller && yearlyCheckIn(map, state.dueOn);
-  const [shown, setTicks] = useState<Ticks | null>(null);
-  const covered = phoneKids(map);
-  const ticks = settled(shown, covered);
-  // The record as last read, so clearing never deletes one another window has saved since.
-  const seen = useRef<string | null>(null);
-  // A save that's under way, so a clear pressed straight after a tick waits for it.
-  const saving = useRef<Promise<void>>(Promise.resolve());
-  // The check-in this page has just finished. A tick still being saved for it is let go without a message.
-  const finished = useRef("");
+  const ticking = fuller && canTick();
+  // What's stored, as last read. The screen shows nothing else, apart from a change in the moment it's being saved.
+  const [stored, setStored] = useState<{ ticks: Ticks | null; raw: string | null }>({ ticks: null, raw: null });
+  const [trying, setTrying] = useState<Partial<Record<Step, boolean>>>({});
+  const busy = Object.keys(trying).length > 0;
   const [unsaved, setUnsaved] = useState<Step[]>([]);
-  // A problem with clearing or saving ticks. `raw` is a record this browser wouldn't delete, to try again.
-  const [problem, setProblem] = useState<{ text: string; raw?: string } | null>(null);
+  const covered = phoneKids(map);
+  const ticks = settled(stored.ticks, covered);
+  const ticked = (step: Step) => trying[step] ?? ticks?.done.includes(step) ?? false;
+  // A message about the ticks, and what its button tries again. `tidy`: old ticks the page couldn't delete by itself.
+  const [problem, setProblem] = useState<{ text: string; retry?: () => Promise<Cleared>; tidy?: true } | null>(null);
   const [asking, setAsking] = useState(false);
   const begun = `${map.madeOn} ${state.last ?? ""}`;
   function read() {
-    const { ticks: saved, raw } = loadTicks(map, today);
-    const kept = heldFor(map, today);
-    seen.current = raw;
-    setTicks(withPending(saved, kept.pending, map, today));
-    setUnsaved(kept.failed ? Object.keys(kept.pending!.changes) as Step[] : []);
-    return saved;
+    const latest = loadTicks(map, today);
+    setStored(latest);
+    return latest.ticks;
   }
   useEffect(() => {
     if (!fuller) return;
     let gone = false;
     setAsking(false);
+    setUnsaved([]);
     const saved = read();
-    setOpen(heldFor(map, today).open ?? !!saved?.open);
-    void tidyTicks(map, today).then(raw => { if (raw && !gone) setProblem(now => now ?? { text: Y.notCleared, raw }); });
+    setOpen(openFor(map) ?? !!saved?.open);
+    // A save this card started before it was taken off the page and put back.
+    void saving().then(() => { if (!gone) read(); });
+    // Tried again for this day and check-in, so an earlier failure's message and button never outlast it.
+    const tidy = () => tidyTicks(map, today);
+    setProblem(now => now?.tidy ? null : now);
+    void tidy().then(result => { if (result === "failed" && !gone) setProblem(now => now ?? { text: Y.notCleared, retry: tidy, tidy: true }); });
     const onStorage = (event: StorageEvent) => {
       if (event.key !== TICKS_KEY && event.key !== null) return;
       const latest = read();
@@ -93,7 +97,7 @@ export function CheckIn({ map, plan, today, save, onEdit, onConfirmed }: {
 
   function show(isOpen: boolean) {
     setOpen(isOpen);
-    heldFor(map, today).open = isOpen;
+    keepOpen(map, isOpen);
   }
   const toHeading = () => requestAnimationFrame(() => document.getElementById("check-in")?.focus({ preventScroll: true }));
   /** To the top of the card, where its messages are: the button or tick that led to one can be a long way below. */
@@ -102,55 +106,40 @@ export function CheckIn({ map, plan, today, save, onEdit, onConfirmed }: {
     heading?.focus({ preventScroll: true });
     heading?.scrollIntoView({ block: "start" });
   });
-  function keep() { saving.current = store(); }
-  async function store() {
-    const saved = await saveHeld(map, today);
-    if (finished.current === begun) return;
-    if (saved.result === "newer") {
-      // This window was showing an older check-in. Its change is let go, and the latest plan is shown.
-      Object.assign(heldFor(map, today), { pending: null, failed: false });
-      setProblem({ text: Y.newer });
-      window.dispatchEvent(new Event(MEMBER_CHANGE_EVENT));
-      toTop();
-    }
-    read();
-  }
-  function tick(step: Step, on: boolean) {
-    const kept = heldFor(map, today);
-    kept.pending = { day: kept.pending?.day ?? today, changes: { ...kept.pending?.changes, [step]: on },
-      kids: step === "phones" || !kept.pending ? covered : kept.pending.kids };
-    setTicks(withPending(shown, kept.pending, map, today));
+  async function tick(step: Step, on: boolean) {
+    setTrying(now => ({ ...now, [step]: on }));
+    setUnsaved(now => now.filter(other => other !== step));
     setAsking(false);
     setProblem(null);
     show(true);
-    keep();
-  }
-  /** Clear the ticks on screen, or try again to delete a record that wouldn't go. */
-  async function clear(retry?: string) {
-    const { pending } = heldFor(map, today);
-    await saving.current;
-    const result = await clearTicks(retry ?? seen.current);
-    if (result === "failed") setProblem({ text: problem?.raw ? problem.text : Y.notCleared, raw: retry ?? seen.current ?? "" });
-    else {
-      // A step ticked while this was under way isn't part of what was cleared.
-      if (!retry && result === "cleared" && heldFor(map, today).pending === pending) Object.assign(heldFor(map, today), { pending: null, failed: false });
-      setProblem(result === "changed" ? { text: Y.changedTicks } : null);
-      read();
+    const result = await saveTick(map, step, on, today);
+    read();
+    setTrying(now => Object.fromEntries(Object.entries(now).filter(([other]) => other !== step)));
+    setUnsaved(now => [...now.filter(other => other !== step), ...(result === "failed" ? [step] : [])]);
+    if (result === "older" || result === "children") {
+      // Another window has changed the plan. The tick is let go, and the latest plan is shown.
+      setProblem({ text: result === "older" ? Y.newer : Y.kidsChanged });
+      window.dispatchEvent(new Event(MEMBER_CHANGE_EVENT));
+      toTop();
     }
+  }
+  /** Delete ticks, and say so if they're still there. `text` is what to say if the browser won't. */
+  async function clear(attempt: () => Promise<Cleared>, text: string) {
+    const result = await attempt();
+    setProblem(result === "failed" ? { ...problem, text, retry: attempt } : result === "changed" ? { text: Y.changedTicks } : null);
+    setUnsaved([]);
+    read();
     // The button that was pressed has gone, so the keyboard goes to the card's heading.
     toTop();
   }
-  const done = (step: Step, title: string): ReactNode => fuller && <div className={styles.noPrint}>
+  const clearButton = (attempt: () => Promise<Cleared>, text: string) => <button type="button" disabled={busy}
+    className={`button button-secondary ${styles.button} ${styles.noPrint}`} onClick={() => void clear(attempt, text)}>{Y.clear}</button>;
+  const done = (step: Step, title: string): ReactNode => ticking && <div className={styles.noPrint}>
     <label className={styles.tick}>
-      <input type="checkbox" aria-label={`${Y.done}: ${title}`} checked={ticks?.done.includes(step) ?? false} onChange={event => tick(step, event.target.checked)} />{Y.done}
+      <input type="checkbox" aria-label={`${Y.done}: ${title}`} checked={ticked(step)} onChange={event => void tick(step, event.target.checked)} />{Y.done}
     </label>
-    {unsaved.includes(step) && <p role="alert" className={styles.small} style={{ margin: 0 }}>{Y.unsaved}{" "}
-      <button type="button" className={`button button-secondary ${styles.button}`} onClick={event => {
-        // The button goes once the save works, so the keyboard goes back to the tick.
-        event.currentTarget.closest("li")?.querySelector("input")?.focus();
-        keep();
-      }}>{Y.saveAgain}</button></p>}
-    {step === "phones" && kidsChanged(shown, covered) && <p className={styles.small} style={{ margin: 0 }}>{Y.kidsChanged}</p>}
+    {unsaved.includes(step) && <p role="alert" className={styles.small} style={{ margin: 0 }}>{Y.unsaved}</p>}
+    {step === "phones" && kidsChanged(stored.ticks, covered) && <p className={styles.small} style={{ margin: 0 }}>{Y.kidsChanged}</p>}
   </div>;
   const phones = map.people.some(p => p.role === "child" && p.devices.some(d => PHONES.includes(d)));
   const kids = map.people.some(p => p.role === "child");
@@ -161,7 +150,7 @@ export function CheckIn({ map, plan, today, save, onEdit, onConfirmed }: {
   ];
 
   const steps: Step[] = [...USUAL, ...extra.map(e => e.step)];
-  const allTicked = steps.every(step => ticks?.done.includes(step));
+  const allTicked = steps.every(ticked);
 
   const ageGroups = bands.map((p) => <div key={p.id} className={styles.row} role="group" aria-labelledby={`age-group-${p.id}`}>
     <span id={`age-group-${p.id}`} className={styles.rowLabel}>Is {fuller ? phrase(p) : label(p)} still age {AGE_BAND_LABELS[p.ageBand!]}?</span>
@@ -171,11 +160,13 @@ export function CheckIn({ map, plan, today, save, onEdit, onConfirmed }: {
 
   const focusOn = (id: string) => requestAnimationFrame(() => document.getElementById(id)?.focus());
   function finish(anyway = false) {
-    if (fuller && !allTicked && !anyway) {
+    if (ticking && !allTicked && !anyway) {
       setAsking(true);
       return focusOn("check-in-confirm");
     }
     setAsking(false);
+    // Once a day, however the steps came to be open.
+    if (doneToday) return setOpen(false);
     // A device whose date has gone back would lose the check-ins recorded after it (finishCheckIn keeps earlier ones only).
     if (state.last && state.last > today) {
       setNote(fuller ? Y.datedLater : "");
@@ -189,12 +180,12 @@ export function CheckIn({ map, plan, today, save, onEdit, onConfirmed }: {
     setNote("");
     setFinishedOn(today);
     if (!fuller) return;
-    finished.current = begun;
-    Object.assign(heldFor(map, today), { pending: null, failed: false, open: false });
-    setTicks(null);
+    keepOpen(map, false);
+    setStored({ ticks: null, raw: null });
     setUnsaved([]);
     setProblem(null);
-    void clearFinished(map).then(raw => { if (raw) setProblem({ text: Y.recordedNotCleared, raw }); });
+    const attempt = () => clearFinished(map);
+    void attempt().then(result => { if (result === "failed") setProblem({ text: Y.recordedNotCleared, retry: attempt }); });
     // The steps have gone, so the page is much shorter: take the adult to the top of the card, where it says so.
     toTop();
   }
@@ -206,13 +197,12 @@ export function CheckIn({ map, plan, today, save, onEdit, onConfirmed }: {
     } catch { setNote("Could not prepare a calendar file in this browser."); }
   }
   const nextLine = `Check-in recorded. The next one is on ${formatDay(state.dueOn)}.`;
-  const clearButton = (retry?: string) => <button type="button" className={`button button-secondary ${styles.button} ${styles.noPrint}`} onClick={() => void clear(retry)}>{Y.clear}</button>;
   const [beforeNumber, afterNumber] = Y.danger.split("999");
 
   return <section className={`${styles.glass} ${state.due ? styles.tinted : ""}`} aria-labelledby="check-in">
     <h2 tabIndex={-1} id="check-in" className={styles.h2}>{state.due ? (yearly ? Y.due : "Time for your family check-in") : (showSteps ? yearly : yearlyNext && !recorded) ? Y.heading : "Family check-in"}</h2>
     {fuller && <p role="status" className={styles.small} style={{ marginTop: 0 }}>{recorded && `${nextLine}${yearlyNext ? ` ${Y.next}` : ""} ${Y.others}`}</p>}
-    {fuller && problem && <p role="alert" className={styles.small}>{problem.text} {problem.raw !== undefined && clearButton(problem.raw)}</p>}
+    {fuller && problem && <p role="alert" className={styles.small}>{problem.text} {problem.retry && clearButton(problem.retry, problem.text)}</p>}
     {!showSteps ? <>
       {ageGroups}
       {!(fuller && recorded) && <p style={{ marginTop: 0 }}>
@@ -223,14 +213,13 @@ export function CheckIn({ map, plan, today, save, onEdit, onConfirmed }: {
       {fuller && <p className={`${styles.small} ${styles.noPrint}`}>{Y.calendar.before}</p>}
       <div className={`${styles.row} ${styles.noPrint}`}>
         <button type="button" className={`button button-secondary ${styles.button}`} data-kw-save onClick={() => void calendar(state.dueOn)}>{fuller ? Y.calendar.button : "Add it to your calendar"}</button>
-        {/* Finishing twice on one day would change nothing, and its ticks couldn't be told from the first one's. */}
-        {!(fuller && state.last === today) && <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => { show(true); setAside(false); setFinishedOn(""); setNote(""); }}>{yearlyNext && !yearlyCheckIn(map, today) ? Y.startShorter : "Start one now"}</button>}
+        {!doneToday && <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => { show(true); setAside(false); setFinishedOn(""); setNote(""); }}>{yearlyNext && !yearlyCheckIn(map, today) ? Y.startShorter : "Start one now"}</button>}
       </div>
     </> : <>
       <p style={{ marginTop: 0 }}>{!fuller ? "Fifteen minutes, ideally together. Four steps." : `${yearly ? Y.intro : Y.usual} ${Y.freely}${state.due || (state.last ?? map.madeOn) >= today ? "" : ` ${Y.early}`}`}</p>
       {fuller && <>
         <p>{beforeNumber}<a href="tel:999">999</a>{afterNumber} {Y.told} <Link href="/emergency">{Y.help}</Link></p>
-        <p className={`${styles.small} ${styles.noPrint}`}>{Y.ticks}</p>
+        {ticking && <p className={`${styles.small} ${styles.noPrint}`}>{Y.ticks}</p>}
       </>}
       <ol className={styles.week}>
         <li className={styles.task}>
@@ -277,12 +266,12 @@ export function CheckIn({ map, plan, today, save, onEdit, onConfirmed }: {
         <p id="check-in-confirm" tabIndex={-1} style={{ fontWeight: 700 }}>{Y.confirm}</p>
         <div className={styles.actions}>
           <button type="button" className={`button button-primary ${styles.button}`} onClick={() => { setAsking(false); focusOn("check-in-finish"); }}>{Y.keepGoing}</button>
-          <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => finish(true)}>{Y.finishAnyway}</button>
+          <button type="button" className={`button button-secondary ${styles.button}`} disabled={busy} onClick={() => finish(true)}>{Y.finishAnyway}</button>
         </div>
       </div> : <div className={`${styles.actions} ${styles.noPrint}`}>
-        <button type="button" id="check-in-finish" className={`button button-primary ${styles.button}`} onClick={() => finish()}>{fuller ? Y.finish : "We’ve done our check-in"}</button>
-        {!state.due && <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => { show(false); setAside(true); if (ticks) keep(); }}>Not now</button>}
-        {fuller && !!shown && problem?.raw === undefined && clearButton()}
+        <button type="button" id="check-in-finish" className={`button button-primary ${styles.button}`} disabled={busy} onClick={() => finish()}>{fuller ? Y.finish : "We’ve done our check-in"}</button>
+        {!state.due && <button type="button" className={`button button-secondary ${styles.button}`} onClick={() => { show(false); setAside(true); void saveAside(map, today).then(read); }}>Not now</button>}
+        {fuller && !!stored.ticks && !problem?.retry && clearButton(() => clearTicks(stored.raw), Y.notCleared)}
       </div>}
     </>}
     <p role="status" aria-live="polite" className={styles.small} style={{ marginBottom: 0 }}>{note || (!fuller && recorded ? nextLine : "")}</p>
