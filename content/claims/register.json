@@ -159731,7 +159731,7 @@
     },
     {
       "id": "CLM-1227-058",
-      "wording": "When you sign out in the app, or your sign-in there ends, the app’s lock goes back on. The app also forgets which course session to go back to, whether a plan is saved and any folder you chose. Your reminders stay until you turn them off in the app or delete the app, even if you delete your account. Deleting the app doesn’t delete your KeepWise account.",
+      "wording": "When you sign out in the app, its lock goes back on. The app also forgets which course session to go back to, whether a plan is saved and any folder you chose. If your sign-in runs out while the app is closed, these may stay as they were, so sign out in the app if someone else uses your phone. Your reminders stay until you turn them off in the app or delete the app, even if you delete your account. Deleting the app doesn’t delete your KeepWise account.",
       "sources": [
         "lib/privacy-app-words.ts"
       ],
@@ -159739,7 +159739,7 @@
         "/privacy"
       ],
       "kind": "privacy",
-      "evidence": "accountChanged() in KeepWiseBridge.swift and StoreRulesPlugin.java (local/apps-launch, fa6860c78) runs when the sign-in cookies change or end. It clears the lock-off choice, the course number, the saved-plan mark and, on Android, the save folder. It leaves the reminders.",
+      "evidence": "accountChanged() in KeepWiseBridge.swift and StoreRulesPlugin.java (local/apps-launch, fa6860c78) runs when the sign-in cookies change or end. It clears the lock-off choice, the course number, the saved-plan mark and, on Android, the save folder. It leaves the reminders. The apps remember the last sign-in in memory only (SignInWatch.java, HouseholdLock.swift), so an end while the app is closed isn't noticed.",
       "scope": "Privacy notice, hidden until approved (lib/privacy-app-words.ts). From the outside check roll-46 Q06. Renumber to the real pull request.",
       "owner": "Project review",
       "status": "pending-ben",

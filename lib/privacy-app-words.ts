@@ -26,7 +26,7 @@ export const NOTICE_ADDITIONS = {
   },
   appAccount: {
     id: "CLM-1227-058",
-    lines: ["When you sign out in the app, or your sign-in there ends, the app’s lock goes back on. The app also forgets which course session to go back to, whether a plan is saved and any folder you chose. Your reminders stay until you turn them off in the app or delete the app, even if you delete your account. Deleting the app doesn’t delete your KeepWise account."],
+    lines: ["When you sign out in the app, its lock goes back on. The app also forgets which course session to go back to, whether a plan is saved and any folder you chose. If your sign-in runs out while the app is closed, these may stay as they were, so sign out in the app if someone else uses your phone. Your reminders stay until you turn them off in the app or delete the app, even if you delete your account. Deleting the app doesn’t delete your KeepWise account."],
   },
   applePays: {
     id: "CLM-1227-047",
