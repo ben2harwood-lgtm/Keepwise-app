@@ -466,6 +466,57 @@ final class HouseholdLockTests: XCTestCase {
         XCTAssertNil(SignInMarkFile(url: url).get(SignInWatch.markKey))
     }
 
+    /// Review of 1ff5cc40f: a mark file that is there but can't be decoded (damaged), with the phone unlocked, is a
+    /// change of account, never a first start that records the account and clears nothing.
+    func testADamagedMarkFileIsAChangeNotAFirstStart() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let url = folder.appendingPathComponent("sign-in-mark.json")
+        try Data("{not json".utf8).write(to: url)
+        var watch = SignInWatch(memory: SignInMarkFile(url: url))
+        XCTAssertTrue(watch.changed(session: token("adult-a", 1), renew: nil))
+        watch.commit()
+        // Started again, now holding this account.
+        let file = SignInMarkFile(url: url)
+        XCTAssertTrue(file.readable)
+        let salt = try XCTUnwrap(file.get(SignInWatch.saltKey))
+        XCTAssertEqual(file.get(SignInWatch.markKey), SignInWatch.mark(salt: salt, sub: "adult-a"))
+        // No file at all is still the first start ever.
+        var first = SignInWatch(memory: SignInMarkFile(url: folder.appendingPathComponent("none.json")))
+        XCTAssertFalse(first.changed(session: token("adult-a", 1), renew: nil))
+    }
+
+    /// Review of 1ff5cc40f: before the phone's first unlock the mark file can't be read. Nothing is looked at or
+    /// written; the next look tries again, and compares once it can read the file.
+    func testAMarkFileUnreadableBeforeTheFirstUnlockIsLeftAndReadAgainLater() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let url = folder.appendingPathComponent("sign-in-mark.json")
+        var earlier = SignInWatch(memory: SignInMarkFile(url: url))
+        XCTAssertFalse(earlier.changed(session: token("adult-a", 1), renew: nil), "the first start ever")
+        let before = try Data(contentsOf: url)
+        // File protection: the file is there, but reading it fails.
+        try FileManager.default.setAttributes([.posixPermissions: 0o000], ofItemAtPath: url.path)
+        defer { try? FileManager.default.setAttributes([.posixPermissions: 0o644], ofItemAtPath: url.path) }
+        let file = SignInMarkFile(url: url)
+        XCTAssertFalse(file.readable)
+        var unlocked = false
+        var watch = SignInWatch(memory: file, deviceUnlocked: { unlocked })
+        XCTAssertFalse(watch.changed(session: token("adult-b", 2), renew: nil), "not looked at yet")
+        XCTAssertFalse(watch.changed(session: nil, renew: nil), "still not")
+        file.set("x", for: SignInWatch.markKey)
+        try FileManager.default.setAttributes([.posixPermissions: 0o644], ofItemAtPath: url.path)
+        XCTAssertEqual(try Data(contentsOf: url), before, "never written over")
+        // Readable again (the phone was unlocked): the next look compares with what was stored.
+        XCTAssertTrue(watch.changed(session: token("adult-b", 3), renew: nil), "another adult than the stored one")
+        // Still unreadable after the unlock: a change.
+        try FileManager.default.setAttributes([.posixPermissions: 0o000], ofItemAtPath: url.path)
+        unlocked = true
+        var damaged = SignInWatch(memory: SignInMarkFile(url: url), deviceUnlocked: { unlocked })
+        XCTAssertTrue(damaged.changed(session: token("adult-a", 4), renew: nil))
+    }
+
     private func cookie(_ name: String, _ value: String, domain: String = "keepwise.uk", path: String = "/",
                         httpOnly: Bool = true) -> HTTPCookie {
         var properties: [HTTPCookiePropertyKey: Any] = [.name: name, .value: value, .domain: domain, .path: path]

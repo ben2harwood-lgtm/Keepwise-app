@@ -622,7 +622,7 @@ test("Q02 J01-1: an account change locks everything, natively, and an idle app r
   assert.match(watch, /return sha256\(salt \+ "\\n" \+ "account:" \+ sub\);/);
   assert.match(lock, /SHA256\.hash\(data: Data\(\(salt \+ "\\n" \+ "account:" \+ sub\)\.utf8\)\)/);
   assert.match(lock, /excluded\.isExcludedFromBackup = true/);
-  assert.match(bridge, /var signIn = SignInWatch\(memory: SignInMarkFile\.standard\(\)\)/);
+  assert.match(bridge, /var signIn = SignInWatch\(memory: SignInMarkFile\.standard\(\), deviceUnlocked: \{ UIApplication\.shared\.isProtectedDataAvailable \}\)/);
   // Android: the app's own preferences, which never go to cloud backup or a new phone.
   assert.match(android, /@Override public void put\(String key, String value\) \{ prefs\(\)\.edit\(\)\.putString\(key, value\)\.apply\(\); \}/);
   const rules = read("android/app/src/main/res/xml/data_extraction_rules.xml");

@@ -77,7 +77,10 @@ struct HouseholdLock {
 /// excluded from backup (SignInMarkFile). The first look of a run compares with it:
 ///  - no salt yet (the first start ever, or the first with this version): the account is recorded, nothing is cleared;
 ///  - signed in as another account, or signed in with no mark left (the last run ended signed out): a change;
-///  - signed out with a mark stored (the sign-in ran out or was ended while closed): a change, and the mark goes.
+///  - signed out with a mark stored (the sign-in ran out or was ended while closed): a change, and the mark goes;
+///  - the file is there but can't be read: before the phone's first unlock (file protection), nothing is looked at or
+///    written, and the next look (a return to the app, a cookie change) tries again; still unreadable with the phone
+///    unlocked (a damaged file), a change, and the file starts again.
 /// A change is acted on first, and the mark updated after (commit()), so a stop in between means clearing again.
 struct SignInWatch {
     /// The older site's fixed names, read only while no named sign-in cookie is present (pick).
@@ -90,10 +93,15 @@ struct SignInWatch {
     static let saltKey = "signInSalt"
     private var last: String?
     private let memory: SignInMemory?
+    /// Whether the phone has been unlocked since it started (protected files can be read).
+    private let deviceUnlocked: () -> Bool
     /// What commit() writes: a new mark, "" to remove it, or nil for nothing.
     private var pending: String?
 
-    init(memory: SignInMemory? = nil) { self.memory = memory }
+    init(memory: SignInMemory? = nil, deviceUnlocked: @escaping () -> Bool = { true }) {
+        self.memory = memory
+        self.deviceUnlocked = deviceUnlocked
+    }
 
     /// True when the account in these cookie values differs from the one seen last time (or, on the first look of a
     /// run, from the stored mark). After acting on a change, call commit().
@@ -102,6 +110,18 @@ struct SignInWatch {
         let signedOut = session?.isEmpty ?? true
         let sub = signedOut ? nil : session.flatMap(Self.subject)
         guard let last else {
+            if let memory, !memory.readable {
+                memory.reload()
+                if !memory.readable {
+                    // Before the phone's first unlock: no first look yet and nothing written; the next look tries again.
+                    guard deviceUnlocked() else { return false }
+                    // Still unreadable with the phone unlocked (damaged): a change, never a first start.
+                    memory.reset()
+                    self.last = now
+                    pending = remembered(sub: sub, signedOut: signedOut)
+                    return true
+                }
+            }
             self.last = now
             return firstLook(sub: sub, signedOut: signedOut)
         }
@@ -256,17 +276,53 @@ protocol SignInMemory: AnyObject {
     func get(_ key: String) -> String?
     func set(_ value: String, for key: String)
     func remove(_ key: String)
+    /// False when the stored items are there but can't be read (before the phone's first unlock, or damaged).
+    var readable: Bool { get }
+    /// Reads them again.
+    func reload()
+    /// Starts again with nothing stored, after a damaged file, so it can be written.
+    func reset()
+}
+
+extension SignInMemory {
+    var readable: Bool { true }
+    func reload() {}
+    func reset() {}
 }
 
 /// Brief D item 1: the mark's own small file, Library/Application Support/KeepWise/sign-in-mark.json, excluded from
 /// iCloud and computer backups (app preferences can't be). Holds only signInMark and signInSalt.
 final class SignInMarkFile: SignInMemory {
     private let url: URL
-    private var values: [String: String]
+    private var values: [String: String] = [:]
+    /// False when the file is there but can't be read or decoded. Never written over meanwhile.
+    private(set) var readable = true
 
     init(url: URL) {
         self.url = url
-        values = (try? Data(contentsOf: url)).flatMap { try? JSONDecoder().decode([String: String].self, from: $0) } ?? [:]
+        reload()
+    }
+
+    /// No file: nothing stored yet. A file that can't be read (file protection before the phone's first unlock, or
+    /// damaged) is not the same: it is left as it is.
+    func reload() {
+        guard FileManager.default.fileExists(atPath: url.path) else {
+            values = [:]
+            readable = true
+            return
+        }
+        if let data = try? Data(contentsOf: url), let decoded = try? JSONDecoder().decode([String: String].self, from: data) {
+            values = decoded
+            readable = true
+        } else {
+            values = [:]
+            readable = false
+        }
+    }
+
+    func reset() {
+        values = [:]
+        readable = true
     }
 
     static func standard() -> SignInMarkFile? {
@@ -279,6 +335,7 @@ final class SignInMarkFile: SignInMemory {
     func remove(_ key: String) { values.removeValue(forKey: key); save() }
 
     private func save() {
+        guard readable else { return }
         let folder = url.deletingLastPathComponent()
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         guard let data = try? JSONEncoder().encode(values) else { return }
