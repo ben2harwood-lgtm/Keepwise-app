@@ -50,7 +50,8 @@ jobs:
       - name: Unit tests (store rules, share link) and builds
         working-directory: mobile/android
         # Debug APK to install for testing; unsigned release build so R8 (minify) runs as it will for the store.
-        run: ./gradlew --no-daemon testDebugUnitTest assembleDebug assembleRelease
+        # assembleDebugAndroidTest only compiles the emulator tests (AccessibilityAuditTest); nothing runs them here.
+        run: ./gradlew --no-daemon testDebugUnitTest assembleDebug assembleRelease assembleDebugAndroidTest
       - uses: actions/upload-artifact@v4
         with:
           name: keepwise-android-debug

@@ -224,7 +224,28 @@ svg {
 .ring circle { stroke-width: 6; }
 .ring circle:first-of-type { opacity: .22; }
 #ring-arc { transform: rotate(-90deg); transform-origin: center; }
-.ring:has(strong:empty) #ring-arc, .ring:has(strong:not(:empty)) path { display: none; }
+.ring:has(strong:empty) #ring-arc, .ring:has(strong:not(:empty)) .calendar { display: none; }
+/*
+ * The calendar mark inside the ring, drawn with CSS (no text, aria-hidden), the same shape the ring's 66-unit drawing
+ * had: a 22 x 20 box at (22, 24) with a line at y 31, two rings on top and two short marks at y 37. --u is one unit.
+ */
+.calendar {
+  --u: calc(4.125rem / 66); --b: calc(var(--u) * 1.9);
+  position: absolute; box-sizing: border-box; color: var(--icon);
+  left: calc(var(--u) * 22 - var(--b) / 2); top: calc(var(--u) * 24 - var(--b) / 2);
+  width: calc(var(--u) * 22 + var(--b)); height: calc(var(--u) * 20 + var(--b));
+  border: var(--b) solid currentColor; border-radius: calc(var(--b) / 2);
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 calc(var(--u) * 7 - var(--b)) / 100% var(--b);
+}
+.calendar::before, .calendar::after { content: ""; position: absolute; border-radius: var(--b); background: currentColor; }
+.calendar::before {
+  left: calc(var(--u) * 5 - var(--b)); top: calc(var(--u) * -3 - var(--b));
+  width: var(--b); height: calc(var(--u) * 6 + var(--b)); box-shadow: calc(var(--u) * 12) 0 currentColor;
+}
+.calendar::after {
+  left: calc(var(--u) * 6 - var(--b)); top: calc(var(--u) * 13 - var(--b));
+  width: calc(var(--u) * 3 + var(--b)); height: var(--b); box-shadow: calc(var(--u) * 7) 0 currentColor;
+}
 .ring strong { font-size: 1.3125rem; }
 .ring span { color: var(--muted); font-size: .75rem; }
 .choices { display: flex; flex-wrap: wrap; border: 0; min-width: 0; margin: 14px 0 8px; padding: 0; gap: 4px; }
@@ -334,7 +355,11 @@ details p:last-child { margin-bottom: 0; }
 #check-form textarea { max-width: 100%; }
 #lock-note:empty, .lock-screen [hidden] { display: none; }
 #family-label { display: block; text-transform: uppercase; font-size: .75rem; color: var(--accent); letter-spacing: .1em; }
-#family-card [aria-hidden] { font-size: 1.625rem; letter-spacing: .12em; line-height: 1; }
+/* The hidden code word's six dots, drawn with CSS (no text, aria-hidden), at the size the six bullets had. */
+#family-card .dots {
+  display: block; font-size: 1.625rem; width: calc(6 * .84em); height: 1.36em;
+  background: radial-gradient(circle, currentColor 0 .15em, transparent .16em) -.03em 46% / .84em 100% repeat-x;
+}
 #family-card .back { background: var(--pill); color: var(--ink); box-shadow: var(--pill-shadow); }
 .lock-screen {
   display: flex; flex-direction: column; gap: 24px; text-align: center;

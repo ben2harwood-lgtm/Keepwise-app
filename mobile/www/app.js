@@ -19,8 +19,10 @@
     }
     nodes.forEach(function (text) {
       var parts = text.nodeValue.split(/([A-Za-z0-9]+(?:-[A-Za-z0-9]+)+)/);
-      // One wrapper for the whole text, so a flex parent (a button) keeps the spaces around the word.
+      // One wrapper for the whole text, so a flex parent (a button) keeps the spaces around the word. role="text"
+      // keeps it one piece for VoiceOver, which would otherwise stop on "check-in" and the full stop after it alone.
       var wrapper = document.createElement("span");
+      wrapper.setAttribute("role", "text");
       parts.forEach(function (part, i) {
         if (i % 2) {
           var span = document.createElement("span");
