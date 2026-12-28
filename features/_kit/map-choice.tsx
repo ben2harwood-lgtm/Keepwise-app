@@ -3,18 +3,29 @@
 import React, { useEffect } from "react";
 import { memberButton } from "../../lib/member/ui";
 
-/** Someone else may be able to see this screen, so nothing from the household map shows until it's asked for, and leaving hides it again. */
-export function MapChoice({ what, shown, onChange }: { what: "apps" | "devices"; shown: boolean; onChange: (shown: boolean) => void }) {
-  useEffect(() => {
-    if (!shown) return;
-    const hide = () => onChange(false);
-    window.addEventListener("pagehide", hide);
-    return () => window.removeEventListener("pagehide", hide);
-  }, [shown, onChange]);
+/** Calls back when someone switches tab or app, locks the screen or leaves the page. Returns a function that stops listening. */
+export function whenLeft(callback: () => void) {
+  const hidden = () => { if (document.visibilityState === "hidden") callback(); };
+  document.addEventListener("visibilitychange", hidden);
+  window.addEventListener("pagehide", callback);
+  return () => {
+    document.removeEventListener("visibilitychange", hidden);
+    window.removeEventListener("pagehide", callback);
+  };
+}
+
+/**
+ * Someone else may be able to see this screen, so nothing from the household map shows until it's asked for, and leaving hides it again.
+ * Show this whatever the map holds: a missing button would say that nothing matches.
+ */
+export function MapChoice({ what, shown, found, onChange }: { what: "apps" | "devices"; shown: boolean; found: boolean; onChange: (shown: boolean) => void }) {
+  useEffect(() => shown ? whenLeft(() => onChange(false)) : undefined, [shown, onChange]);
   return <div className="no-print">
-    <p role="status">{shown
-      ? <>The {what} on your household map come first. We read the map saved in this browser. This page doesn’t send it anywhere.</>
-      : <>We can put the {what} on your household map first. Anyone who can see this screen will see which ones they are.</>}</p>
+    <p role="status">{!shown
+      ? <>We can put the {what} on your household map first. Anyone who can see this screen will see which ones they are.</>
+      : found
+        ? <>The {what} on your household map come first. We read the map saved in this browser. This page doesn’t send it anywhere.</>
+        : <>We didn’t find any matching {what} for a child on a household map in this browser.</>}</p>
     <button type="button" className="button button-secondary" style={memberButton} onClick={() => onChange(!shown)}>{shown ? "Hide my household details" : "Use my household map"}</button>
   </div>;
 }

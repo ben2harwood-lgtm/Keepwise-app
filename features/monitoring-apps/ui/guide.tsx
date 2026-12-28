@@ -48,7 +48,7 @@ export function MonitoringApps({ today, initialNeed = null, mapDevices = [], ini
     </div>
     <p className={styles.summary}>No app shows you everything, and none replaces your child being able to come to you. The controls already on the phone are free, so start there.</p>
     <div id="set-up-guides" className="no-print">
-    {mapDevices.length > 0 && <MapChoice what="devices" shown={showMap} onChange={setShowMap} />}
+    <MapChoice what="devices" shown={showMap} found={matched || tools.some(onMap)} onChange={setShowMap} />
     <p>{matched ? "These guides may help with the devices on your household map:" : "Our guides show you how to set them up:"}</p>
     <GuideLinks guides={first} />
     <details className={styles.more}><summary>Set-up guides for other devices</summary><GuideLinks guides={SETUP_GUIDES.filter((guide) => !first.includes(guide))} /></details>

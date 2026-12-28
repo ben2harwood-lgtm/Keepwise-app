@@ -2,11 +2,12 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { capabilityId, parseCapabilityManifest } from "../../contracts/capability";
 import { parseSourceRecord } from "../../contracts/source";
 import { FRESH_DAYS, isStale, londonToday, type CheckedSource } from "../../features/_kit/checked";
 import { childrenUse } from "../../features/_kit/family-map";
+import { whenLeft } from "../../features/_kit/map-choice";
 import { capabilityVisible } from "../../features/_shell/catalogue";
 import * as ai from "../../features/ai-apps-compared/apps";
 import { manifest as aiManifest } from "../../features/ai-apps-compared/manifest";
@@ -133,9 +134,38 @@ describe("the family map", () => {
       expect(open).toContain("Hide my household details");
       expect(open.match(/We read the map saved in this browser/g)).toHaveLength(1);
     }
-    expect(renderToStaticMarkup(<AiAppsCompared today={today} />)).not.toContain("household map");
+    // The page looks the same whether or not anything matches, until the button is pressed.
+    expect(renderToStaticMarkup(<AiAppsCompared today={today} onMap={["grok"]} />)).toBe(renderToStaticMarkup(<AiAppsCompared today={today} />));
+    expect(renderToStaticMarkup(<MonitoringApps today={today} mapDevices={["iphone"]} />)).toBe(renderToStaticMarkup(<MonitoringApps today={today} />));
+    expect(renderToStaticMarkup(<AiAppsCompared today={today} initialShowMap />)).toContain("We didn’t find any matching apps for a child on a household map in this browser.");
+    expect(renderToStaticMarkup(<MonitoringApps today={today} initialShowMap />)).toContain("We didn’t find any matching devices for a child on a household map in this browser.");
     const order = (html: string) => [...html.matchAll(/<h3>([^<]+)<\/h3>/g)].map(([, name]) => name);
     expect(order(renderToStaticMarkup(<AiAppsCompared today={today} onMap={["grok"]} />))).toEqual(order(renderToStaticMarkup(<AiAppsCompared today={today} />)));
+  });
+  it("hides the map's details when the page is hidden or left, and they stay hidden on return", () => {
+    const page = Object.assign(new EventTarget(), { visibilityState: "visible" });
+    const tab = new EventTarget();
+    vi.stubGlobal("document", page);
+    vi.stubGlobal("window", tab);
+    try {
+      let shown = true;
+      const stop = whenLeft(() => { shown = false; });
+      const turn = (state: string) => { page.visibilityState = state; page.dispatchEvent(new Event("visibilitychange")); };
+      turn("visible");
+      expect(shown).toBe(true);
+      turn("hidden");
+      expect(shown).toBe(false);
+      turn("visible");
+      expect(shown).toBe(false);
+      shown = true;
+      tab.dispatchEvent(new Event("pagehide"));
+      expect(shown).toBe(false);
+      stop();
+      shown = true;
+      turn("hidden");
+      tab.dispatchEvent(new Event("pagehide"));
+      expect(shown).toBe(true);
+    } finally { vi.unstubAllGlobals(); }
   });
   it("prints the age only when a parent chose one, and offers a copy without it", () => {
     const chosen = renderToStaticMarkup(<AiAppsCompared today={today} initialAge="under-13" />);

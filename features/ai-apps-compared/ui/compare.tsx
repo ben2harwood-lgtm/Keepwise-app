@@ -83,7 +83,7 @@ export function AiAppsCompared({ today, initialAge = null, onMap = [], initialSh
       <SourceLinks ids={app.sources} sources={sources} />
     </details>)}
   </div>;
-  const cards = <><p>{LINK_CARE}</p>{onMap.length > 0 && <MapChoice what="apps" shown={showMap} onChange={setShowMap} />}{list}</>;
+  const cards = <><p>{LINK_CARE}</p><MapChoice what="apps" shown={showMap} found={used.length > 0} onChange={setShowMap} />{list}</>;
 
   return <div ref={root} className={styles.guide}>
     <CheckedOn checkedOn={checkedOn} today={today} />
