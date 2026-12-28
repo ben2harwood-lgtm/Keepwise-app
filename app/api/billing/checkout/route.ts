@@ -1,6 +1,7 @@
 import { sameOriginPost, readAuthForm, AUTH_HEADERS, appOrigin } from "../../../../lib/auth/policy";
 import { PAY_FRESH_SECONDS, recentlyProved } from "../../../../lib/auth/renewal";
 import { getAdultSession } from "../../../../lib/auth/session";
+import { isReviewerAddress } from "../../../../lib/auth/reviewer";
 import { isOfferedPlan, plans } from "../../../../lib/pricing";
 import { checkoutPath, isCheckoutTier, prepareCheckout, databaseCheckoutIo, BUYER_FIELD, buyerTag, START_NOW_FIELD, START_NOW_VERSIONS, startNowWording, checkoutOpenNow } from "../../../../lib/checkout";
 import { getDb } from "../../../../lib/db";
@@ -33,6 +34,8 @@ export async function POST(request: Request): Promise<Response> {
     // Live payments also wait for subscription billing: the offer promises renewal and cancel (lib/checkout.ts).
     const session = await getAdultSession();
     if (session.status !== "authenticated") return refused(`/sign-in?next=${encodeURIComponent(path)}`);
+    // A store-reviewer account never pays for real, during a review or after it (lib/auth/reviewer.ts).
+    if (isReviewerAddress(session.user.email)) return refused(back);
     const config = paymentsAvailable(requestHost(request)); const priceId = stripePriceId(tier, plan); const origin = appOrigin();
     const db = config && priceId && origin ? getDb() : null;
     if (!config || !priceId || !origin || !db) return refused(back);

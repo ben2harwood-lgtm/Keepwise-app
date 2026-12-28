@@ -148,6 +148,19 @@ function nativePost(tier = "system", extra = `&start_now=${startNowWording().ver
     origin: "https://keepwise.test", "content-type": "application/x-www-form-urlencoded",
   } });
 }
+describe("store-reviewer accounts (Q06 J01-16)", () => {
+  it("never reach Stripe, review sign-in on or off", async () => {
+    nativeEnv(); vi.stubGlobal("fetch", vi.fn());
+    vi.stubEnv("REVIEWER_ACTIVE_EMAIL", "review-active@keepwise.uk"); vi.stubEnv("REVIEWER_NONE_EMAIL", "review-none@keepwise.uk");
+    for (const [email, signIn] of [["review-active@keepwise.uk", "1"], ["Review-None@KeepWise.uk", ""], ["review-none@keepwise.uk", "1"]]) {
+      vi.stubEnv("REVIEWER_SIGN_IN", signIn);
+      vi.mocked(getAdultSession).mockResolvedValueOnce({ status: "authenticated", signedInAt: Math.floor(Date.now() / 1000),
+        user: { id: "adult", email } } as never);
+      expectRefused(await POST(nativePost()));
+    }
+    expect(getDb).not.toHaveBeenCalled(); expect(fetch).not.toHaveBeenCalled();
+  });
+});
 describe("native test-mode checkout route and REST adapter (no network)", () => {
   it.each([
     ["family-year", 9900, "year", "STRIPE_PRICE_SYSTEM"],
