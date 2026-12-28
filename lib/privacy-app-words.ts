@@ -58,7 +58,7 @@ export const NOTICE_ADDITIONS = {
   },
   deleteNow: {
     id: "CLM-1227-054",
-    lines: ["If you pay us through Stripe, you can end a running membership and then confirm that you want your account deleted. You lose any time you have left, and the deletion page tells you about refunds first. Or you can have your account deleted when the time you’ve paid for ends. In other cases, including if you pay through Apple or have a gift or a free year, we delete your account as soon as you confirm."],
+    lines: ["If you pay us through Stripe, you can end a running membership and then confirm that you want your account deleted. You lose any time you have left, and the deletion page tells you about refunds first. Or you can have your account deleted when the time you’ve paid for ends. In other cases, including if you pay through Apple or have a gift or a free year, we delete your account as soon as you confirm, and you lose any time you have left."],
   },
   deleteApple: {
     id: "CLM-1227-055",
@@ -75,7 +75,7 @@ export const NOTICE_ADDITIONS = {
   /** On /terms, which promises reminder emails before a renewal. */
   termsApple: {
     id: "CLM-1227-059",
-    lines: ["If you pay through Apple, Apple takes your payments, renews your membership and sends its own messages about it. We don’t send renewal reminders for those payments. Cancel in your Apple subscriptions settings, and ask Apple for any refund. The payment, renewal, cancelling and refund steps below are for memberships bought on keepwise.uk. None of this takes away your legal rights."],
+    lines: ["If you pay through Apple, Apple takes your payments, renews your membership and sends its own messages about it. We don’t send renewal reminders for those payments. Cancel in your Apple subscriptions settings, and ask Apple for any refund. The rest of this section, section 6 (including our own 14-day refund promise) and the purchase and renewal emails in section 7 are for memberships bought on keepwise.uk. The rest of these terms still apply to you, including our promises in sections 11 and 12. Nothing here takes away your legal rights, whether against us or Apple."],
   },
 } as const;
 
