@@ -29,9 +29,9 @@ export function childrenUse(state: MemberState): ChildrenUse | null {
 /** Reads the map saved in this browser. It never writes to it or sends it anywhere. */
 export function useChildrenUse(baseSchema: MemberSchema) {
   const schema = useMemo(() => ({ ...baseSchema, sliceReaders }), [baseSchema]);
-  const { state, ready } = useMember(schema);
+  const { state, ready, readError } = useMember(schema);
   const use = useMemo(() => childrenUse(state), [state]);
-  return { ready, use };
+  return { ready, readError, use };
 }
 
 /** Matching entries first, otherwise in the order given. */
