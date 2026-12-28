@@ -324,20 +324,30 @@ public class StoreRulesPlugin extends Plugin {
         ((MainActivity) getActivity()).showHomeNote("site-unreachable");
     }
 
-    /** N6: a load of the site that draws nothing (pageCommitVisible) within 8 seconds gets the same note. */
-    private void watchSiteLoad(String url) {
+    /**
+     * N6: a main-frame load of the site was asked for (a link, a redirect, or the app's own loadUrl). If the server
+     * hasn't answered (doUpdateVisitedHistory) within 8 seconds, the same note. A slow page that has answered is never
+     * stopped, and nothing fires while KeepWise is in the background.
+     */
+    void siteLoadRequested(String url) {
         int wait = ++siteWait;
         if (!StoreRules.isSite(url)) return;
         view().postDelayed(() -> {
-            if (wait != siteWait) return;
+            if (wait != siteWait || away) return;
             siteWait++;
-            view().stopLoading();
             ((MainActivity) getActivity()).showHomeNote("site-unreachable");
         }, StoreRules.FIRST_PAINT_TIMEOUT_MS);
     }
 
+    /** N6: any history change (a commit, or a #fragment-only change such as a widget tap) ends the wait. */
+    void siteCommitted() {
+        siteWait++;
+    }
+
     void pageStarted(String url) {
-        watchSiteLoad(url);
+        // N6: another page starting (Home with a note, say) ends the wait for the site; the site itself starting is
+        // its commit on current WebViews, and doUpdateVisitedHistory ends the wait then.
+        if (!StoreRules.isSite(url)) siteWait++;
         drawnDocument = null;
         if (prompt != null) cancelPrompt();
         if (shareNavigation && !local("lock.html").equals(url)) shareNavigation = false;
@@ -614,6 +624,7 @@ public class StoreRulesPlugin extends Plugin {
                 // Also forgets time spent in the system credential screen (API 26-29), so onResume() can't re-lock.
                 session.unlock();
                 afterUnlock = pending;
+                siteLoadRequested(pending);
                 view().loadUrl(pending);
                 pending = null;
             }

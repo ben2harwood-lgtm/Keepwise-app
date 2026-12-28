@@ -239,12 +239,12 @@ test("A4: returning to the home asks again, so a plan removed by sign-out turns 
   assert.equal(link.href, undefined);
 });
 
-test("N6: when the site can't be reached, Home opens with the approved offline note, even with a connection", () => {
+function unreachableHome(onLine, approved) {
   const listeners = {};
   const elements = {};
   const replaced = [];
   const context = vm.createContext({
-    navigator: { onLine: true }, location: { hash: "#site-unreachable", pathname: "/index.html" },
+    navigator: { onLine }, location: { hash: "#site-unreachable", pathname: "/index.html" },
     localStorage: { getItem: () => null }, scrollTo() {},
     history: { replaceState(_, __, path) { replaced.push(path); context.location.hash = ""; } },
     addEventListener(name, fn) { (listeners[name] ??= []).push(fn); },
@@ -254,15 +254,35 @@ test("N6: when the site can't be reached, Home opens with the approved offline n
     },
   });
   context.window = context;
-  for (const file of ["site.js", "logic.js", "app.js"]) vm.runInContext(read(file), context);
-  const note = elements["offline-note"];
-  assert.equal(note.hidden, false);
-  // Until CLM-418-001 is approved, the note keeps its own approved words.
+  const app = approved ? read("app.js").replace("var SITE_UNREACHABLE_APPROVED = false;", "var SITE_UNREACHABLE_APPROVED = true;") : read("app.js");
+  for (const source of [read("site.js"), read("logic.js"), app]) vm.runInContext(source, context);
+  return { listeners, note: elements["offline-note"], replaced };
+}
+
+test("N6: until its line is approved, an unreachable site never shows \"You're offline\" on a working connection", () => {
+  const { listeners, note, replaced } = unreachableHome(true, false);
+  assert.equal(note.hidden, true);
   assert.equal(note.textContent, "approved");
   assert.deepEqual(replaced, ["/index.html"]);
-  // It stays up while the page is open, whatever the connection does.
+  for (const event of ["online", "pageshow"]) listeners[event].forEach(fn => fn());
+  assert.equal(note.hidden, true);
+  // With no connection the offline note is right, and shows.
+  assert.equal(unreachableHome(false, false).note.hidden, false);
+});
+
+test("N6: once approved, the site-unreachable line shows and stays up whatever the connection does", () => {
+  const { listeners, note } = unreachableHome(true, true);
+  assert.equal(note.hidden, false);
+  assert.match(note.textContent, /^KeepWise can't be reached right now\./);
   for (const event of ["online", "pageshow", "offline", "online"]) listeners[event].forEach(fn => fn());
   assert.equal(note.hidden, false);
+});
+
+test("PR 418 review: the existing offline note is registered, pending", () => {
+  const { claims } = JSON.parse(readFileSync(new URL("../../content/claims/register.json", import.meta.url), "utf8"));
+  const claim = claims.find(c => c.id === "CLM-418-002");
+  assert.equal(claim.status, "pending-ben");
+  assert.ok(home.includes(`id="offline-note" role="status" hidden>${claim.wording}</p>`));
 });
 
 test("N6: the site-unreachable line is registered, pending, and stays off until Ben approves it", () => {
@@ -295,13 +315,24 @@ test("N6: a failed or stalled main-frame load of the site opens Home with #site-
   assert.match(bridge, /guard let self, let view, self\.siteWait == wait else \{ return \}[\s\S]*?self\.loadHomeNote\(view, SiteUnreachable\.note\)/);
   assert.match(bridge, /siteLoads\.committed = \{ \[weak self\] _ in self\?\.siteWait \+= 1 \}/);
   assert.match(bridge, /static let note = "site-unreachable"/);
-  // Android: onReceivedError for the main frame, and nothing drawn (onPageCommitVisible) within 8 seconds.
+  // Android: onReceivedError for the main frame (unreachable errors only), and no answer within 8 seconds.
   const main = src("android/app/src/main/java/uk/keepwise/app/MainActivity.java");
-  assert.match(main, /public void onReceivedError\(WebView view, WebResourceRequest request, WebResourceError error\) \{\s*super\.onReceivedError\(view, request, error\);\s*if \(request\.isForMainFrame\(\) && rules != null\) rules\.siteFailed\(request\.getUrl\(\)\.toString\(\)\);/);
+  assert.match(main, /public void onReceivedError\(WebView view, WebResourceRequest request, WebResourceError error\) \{\s*super\.onReceivedError\(view, request, error\);\s*if \(request\.isForMainFrame\(\) && rules != null && StoreRules\.isUnreachableError\(error\.getErrorCode\(\)\)\) \{\s*rules\.siteFailed\(request\.getUrl\(\)\.toString\(\)\);/);
   const plugin = src("android/app/src/main/java/uk/keepwise/app/StoreRulesPlugin.java");
   assert.match(plugin, /void siteFailed\(String url\) \{\s*if \(!StoreRules\.isSite\(url\)\) return;\s*siteWait\+\+;\s*\(\(MainActivity\) getActivity\(\)\)\.showHomeNote\("site-unreachable"\);/);
-  assert.match(plugin, /void pageStarted\(String url\) \{\s*watchSiteLoad\(url\);/);
-  assert.match(plugin, /if \(wait != siteWait\) return;[\s\S]*?showHomeNote\("site-unreachable"\);\s*\}, StoreRules\.FIRST_PAINT_TIMEOUT_MS\);/);
+  // PR 418 review: the wait starts when the load is asked for (links, redirects, the app's own loads), ends at the
+  // server's answer or any history change, never stops a page, and never fires in the background.
+  assert.match(main, /boolean handled = super\.shouldOverrideUrlLoading\(view, request\);[\s\S]{0,160}if \(!handled && rules != null\) rules\.siteLoadRequested\(request\.getUrl\(\)\.toString\(\)\);\s*return handled;/);
+  assert.match(main, /rules\.siteLoadRequested\(target\);\s*bridge\.getWebView\(\)\.loadUrl\(target\);/);
+  assert.match(main, /rules\.siteLoadRequested\(ShareImage\.checkUrl\(site\)\);\s*\}\s*webView\.loadUrl\(ShareImage\.checkUrl\(site\)\);/);
+  assert.match(main, /super\.doUpdateVisitedHistory\(view, url, reload\);[\s\S]{0,140}rules\.siteCommitted\(\);/);
+  assert.match(plugin, /void siteCommitted\(\) \{\s*siteWait\+\+;\s*\}/);
+  assert.match(plugin, /if \(wait != siteWait \|\| away\) return;\s*siteWait\+\+;\s*\(\(MainActivity\) getActivity\(\)\)\.showHomeNote\("site-unreachable"\);\s*\}, StoreRules\.FIRST_PAINT_TIMEOUT_MS\);/);
+  assert.doesNotMatch(plugin, /stopLoading\(\)/);
+  assert.match(plugin, /void pageStarted\(String url\) \{[\s\S]{0,300}if \(!StoreRules\.isSite\(url\)\) siteWait\+\+;/);
+  for (const name of ["HOST_LOOKUP", "CONNECT", "TIMEOUT", "IO", "FAILED_SSL_HANDSHAKE", "PROXY_AUTHENTICATION"]) {
+    assert.match(src("android/app/src/main/java/uk/keepwise/app/StoreRules.java"), new RegExp(`case android\\.webkit\\.WebViewClient\\.ERROR_${name}:`));
+  }
   assert.match(plugin.split("void pageCommitVisible(String url) {")[1].split("\n    }\n")[0], /siteWait\+\+;/);
   assert.match(src("android/app/src/main/java/uk/keepwise/app/StoreRules.java"), /static final long FIRST_PAINT_TIMEOUT_MS = 8_000;/);
 });

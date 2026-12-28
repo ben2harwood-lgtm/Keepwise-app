@@ -16,8 +16,27 @@ final class StoreRules {
 
     private StoreRules() {}
 
-    /** N6: how long a load of the site may go without drawing anything before the bundled Home's note shows. */
+    /** N6: how long a load of the site may go without the server answering before the bundled Home's note shows. */
     static final long FIRST_PAINT_TIMEOUT_MS = 8_000;
+
+    /**
+     * N6: the WebView errors that mean the site couldn't be reached (WebViewClient.ERROR_*): host lookup, connect,
+     * timeout, I/O, SSL handshake and proxy authentication. Others (a bad URL, too many redirects, an unsupported
+     * scheme) are not "unreachable".
+     */
+    static boolean isUnreachableError(int code) {
+        switch (code) {
+            case android.webkit.WebViewClient.ERROR_HOST_LOOKUP:
+            case android.webkit.WebViewClient.ERROR_CONNECT:
+            case android.webkit.WebViewClient.ERROR_TIMEOUT:
+            case android.webkit.WebViewClient.ERROR_IO:
+            case android.webkit.WebViewClient.ERROR_FAILED_SSL_HANDSHAKE:
+            case android.webkit.WebViewClient.ERROR_PROXY_AUTHENTICATION:
+                return true;
+            default:
+                return false;
+        }
+    }
 
     /** N6: a KeepWise site address over https (not the app's own bundled pages, nor another site). */
     static boolean isSite(String url) {

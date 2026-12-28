@@ -120,6 +120,15 @@ enum WidgetData {
         return calendar.dateComponents([.day], from: from, to: to).day ?? -1
     }
 
+    /// When the check-in widget redraws next: midnight, or just after the next reminder if that comes first.
+    static func nextRefresh(now: Date, calendar: Calendar = .current, defaults: UserDefaults? = shared) -> Date {
+        let midnight = calendar.nextDate(after: now, matching: DateComponents(hour: 0, minute: 0), matchingPolicy: .nextTime)
+            ?? now.addingTimeInterval(3600)
+        let stored = load(from: defaults)
+        guard let due = nextDue(stored.choice, now: now, calendar: calendar)?.addingTimeInterval(1) else { return midnight }
+        return min(midnight, due)
+    }
+
     /// "3 days", "1 day": the Android widget's unit words.
     static func unit(_ count: Int) -> String { count == 1 ? day : days }
 }

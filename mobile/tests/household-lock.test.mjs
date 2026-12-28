@@ -298,7 +298,7 @@ test("J01-6: a sub-frame never drives the main page; a protected address there i
   assert.ok(load.indexOf("guard navigationAction.targetFrame?.isMainFrame") < load.indexOf("intercept(url)"));
   // Android: a sub-frame request never reaches the plugins; what it may not open is cancelled there.
   const main = source("android/app/src/main/java/uk/keepwise/app/MainActivity.java");
-  assert.match(main, /public boolean shouldOverrideUrlLoading\(WebView view, WebResourceRequest request\) \{\s*if \(!request\.isForMainFrame\(\)\) return rules == null \|\| rules\.refuseSubFrame\(request\.getUrl\(\)\.toString\(\)\);\s*return super\.shouldOverrideUrlLoading\(view, request\);/);
+  assert.match(main, /public boolean shouldOverrideUrlLoading\(WebView view, WebResourceRequest request\) \{\s*if \(!request\.isForMainFrame\(\)\) return rules == null \|\| rules\.refuseSubFrame\(request\.getUrl\(\)\.toString\(\)\);\s*boolean handled = super\.shouldOverrideUrlLoading\(view, request\);/);
   const refuse = body(plugin, "boolean refuseSubFrame(");
   assert.match(refuse, /return StoreRules\.isBlocked\(target\) \|\|\s*\(HouseholdLock\.requiresUnlock\(target\) && !session\.unlocked && enabled\(\)\);/);
   assert.doesNotMatch(refuse, /intercept|pending|awaitingLockPage|loadUrl/);

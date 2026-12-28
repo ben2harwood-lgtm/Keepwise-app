@@ -99,19 +99,26 @@ public class MainActivity extends BridgeActivity {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 if (!request.isForMainFrame()) return rules == null || rules.refuseSubFrame(request.getUrl().toString());
-                return super.shouldOverrideUrlLoading(view, request);
+                boolean handled = super.shouldOverrideUrlLoading(view, request);
+                // N6: the 8 s wait for the site starts when the load is asked for, not when it commits.
+                if (!handled && rules != null) rules.siteLoadRequested(request.getUrl().toString());
+                return handled;
             }
 
             // N6: the site couldn't be reached for the page itself: the bundled Home's offline note instead.
             @Override
             public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
                 super.onReceivedError(view, request, error);
-                if (request.isForMainFrame() && rules != null) rules.siteFailed(request.getUrl().toString());
+                if (request.isForMainFrame() && rules != null && StoreRules.isUnreachableError(error.getErrorCode())) {
+                    rules.siteFailed(request.getUrl().toString());
+                }
             }
 
             @Override
             public void doUpdateVisitedHistory(WebView view, String url, boolean reload) {
                 super.doUpdateVisitedHistory(view, url, reload);
+                // N6: the server answered (or only the #fragment changed): no "can't be reached" note for this load.
+                rules.siteCommitted();
                 rules.checkHistory(url);
             }
 
@@ -279,7 +286,10 @@ public class MainActivity extends BridgeActivity {
         // screen's offline note instead; the shared text is dropped.
         final String target = isOnline() ? url : bridge.getLocalUrl() + "/index.html#offline-share";
         if (rules != null) rules.openingShare();
-        bridge.getWebView().post(() -> bridge.getWebView().loadUrl(target));
+        bridge.getWebView().post(() -> {
+            if (rules != null) rules.siteLoadRequested(target);
+            bridge.getWebView().loadUrl(target);
+        });
     }
 
     /** A screenshot or photo: shrink it on the phone (off the main thread), keep it in memory, hand it to the checker. */
@@ -406,7 +416,10 @@ public class MainActivity extends BridgeActivity {
             return;
         }
         pending.await(script, expires);
-        if (rules != null) rules.openingShare();
+        if (rules != null) {
+            rules.openingShare();
+            rules.siteLoadRequested(ShareImage.checkUrl(site));
+        }
         webView.loadUrl(ShareImage.checkUrl(site));
     }
 

@@ -74,6 +74,21 @@ final class WidgetDataTests: XCTestCase {
         XCTAssertEqual(WidgetData.unit(4), "days")
     }
 
+    func testRedrawsJustAfterTheReminderWhenThatComesBeforeMidnight() {
+        let defaults = UserDefaults(suiteName: "widget-refresh-tests")!
+        defaults.removePersistentDomain(forName: "widget-refresh-tests")
+        WidgetData.save("monthly", until: 1_900_000_000_000, to: defaults)
+        // 1 February, 5pm: the reminder at 6pm comes before midnight.
+        XCTAssertEqual(WidgetData.nextRefresh(now: date("2027-02-01T17:00:00"), calendar: london, defaults: defaults),
+                       date("2027-02-01T18:00:01"))
+        // Any other day: midnight.
+        XCTAssertEqual(WidgetData.nextRefresh(now: date("2027-02-10T17:00:00"), calendar: london, defaults: defaults),
+                       date("2027-02-11T00:00:00"))
+        WidgetData.save("off", until: nil, to: defaults)
+        XCTAssertEqual(WidgetData.nextRefresh(now: date("2027-02-01T17:00:00"), calendar: london, defaults: defaults),
+                       date("2027-02-02T00:00:00"))
+    }
+
     func testTheAndroidWidgetsWords() {
         XCTAssertEqual(WidgetData.contactTitle, "Who to contact")
         XCTAssertEqual(WidgetData.checkInTitle, "Next family check-in")

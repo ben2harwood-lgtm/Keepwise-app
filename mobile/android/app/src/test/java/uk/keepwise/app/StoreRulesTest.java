@@ -101,4 +101,17 @@ public class StoreRulesTest {
         assertFalse(StoreRules.isSite("not a url"));
         assertFalse(StoreRules.isSite(null));
     }
+
+    @Test
+    public void onlyNetworkErrorsCountAsUnreachable() {
+        assertTrue(StoreRules.isUnreachableError(android.webkit.WebViewClient.ERROR_HOST_LOOKUP));
+        assertTrue(StoreRules.isUnreachableError(android.webkit.WebViewClient.ERROR_CONNECT));
+        assertTrue(StoreRules.isUnreachableError(android.webkit.WebViewClient.ERROR_TIMEOUT));
+        assertTrue(StoreRules.isUnreachableError(android.webkit.WebViewClient.ERROR_IO));
+        assertTrue(StoreRules.isUnreachableError(android.webkit.WebViewClient.ERROR_FAILED_SSL_HANDSHAKE));
+        assertTrue(StoreRules.isUnreachableError(android.webkit.WebViewClient.ERROR_PROXY_AUTHENTICATION));
+        assertFalse(StoreRules.isUnreachableError(android.webkit.WebViewClient.ERROR_BAD_URL));
+        assertFalse(StoreRules.isUnreachableError(android.webkit.WebViewClient.ERROR_REDIRECT_LOOP));
+        assertFalse(StoreRules.isUnreachableError(android.webkit.WebViewClient.ERROR_UNSUPPORTED_SCHEME));
+    }
 }

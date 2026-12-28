@@ -416,10 +416,10 @@ test("N5: iPhone widgets match Android's: three fixed pages, the approved words,
   assert.doesNotMatch(widgets + data, /tel:|Link\(|openURL/);
   assert.match(data, /static let appGroup = "group\.uk\.keepwise\.app"/);
   assert.match(swift("Widgets/Widgets.entitlements"), /<string>group\.uk\.keepwise\.app<\/string>/);
-  // Home Screen only: small Home Screen widgets, not offered for StandBy; the code word card shows nothing when
+  // Home Screen only: small Home Screen widgets, not offered for the (iPad) Lock Screen or StandBy; the code word card shows nothing when
   // the phone is locked, and the check-in count hides then too.
   assert.equal((widgets.match(/\.supportedFamilies\(\[\.systemSmall\]\)/g) || []).length, 3);
-  assert.equal((widgets.match(/\.disfavoredLocations\(\[\.standBy, \.iPhoneWidgetsOnMac\], for: \[\.systemSmall\]\)/g) || []).length, 3);
+  assert.equal((widgets.match(/\.disfavoredLocations\(\[\.lockScreen, \.standBy, \.iPhoneWidgetsOnMac\], for: \[\.systemSmall\]\)/g) || []).length, 3);
   assert.doesNotMatch(widgets, /accessory/);
   assert.match(widgets, /if redaction\.contains\(\.privacy\) \{\s*Color\.clear\s*\} else \{\s*LabelView\(title: WidgetData\.codeWordTitle, symbol: "lock", widget: WidgetData\.codeWord\)\.privacySensitive\(\)/);
   assert.match(widgets, /let showCount = entry\.days >= 0 && !redaction\.contains\(\.privacy\)/);
@@ -441,4 +441,16 @@ test("N5: iPhone widgets match Android's: three fixed pages, the approved words,
   assert.match(swift("Widgets/Info.plist"), /<string>com\.apple\.widgetkit-extension<\/string>/);
   assert.match(swift("Widgets/PrivacyInfo.xcprivacy"), /NSPrivacyAccessedAPICategoryUserDefaults[\s\S]*?<string>1C8F\.1<\/string>/);
   assert.match(swift("App/PrivacyInfo.xcprivacy"), /<string>1C8F\.1<\/string>/);
+});
+
+test("PR 418 review: the iOS widget words are registered to the widget source, and the count redraws after the reminder", () => {
+  const { claims } = JSON.parse(read("../content/claims/register.json"));
+  for (const id of ["CLM-4170", "CLM-8805"]) {
+    const claim = claims.find(c => c.id === id);
+    assert.ok(claim.sources.includes("mobile/ios/App/Widgets/WidgetData.swift"), id);
+    assert.ok(claim.surfaces.includes("iPhone Home Screen widget"), id);
+    assert.ok(read("ios/App/Widgets/WidgetData.swift").includes(`"${claim.wording}"`), id);
+  }
+  assert.match(read("ios/App/Widgets/KeepWiseWidgets.swift"), /policy: \.after\(WidgetData\.nextRefresh\(now: now\)\)/);
+  assert.match(read("ios/App/Widgets/WidgetData.swift"), /return min\(midnight, due\)/);
 });

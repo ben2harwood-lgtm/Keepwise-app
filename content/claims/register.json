@@ -3975,11 +3975,13 @@
       "wording": "Next family check-in",
       "sources": [
         "mobile/www/index.html",
-        "mobile/android/app/src/main/res/values/strings.xml"
+        "mobile/android/app/src/main/res/values/strings.xml",
+        "mobile/ios/App/Widgets/WidgetData.swift"
       ],
       "surfaces": [
         "mobile/www/index.html",
-        "Android Home Screen widget"
+        "Android Home Screen widget",
+        "iPhone Home Screen widget"
       ],
       "kind": "boundary",
       "evidence": "The app shows a countdown only after a verified native schedule. See mobile/tests/reminders.test.mjs.",
@@ -4106,11 +4108,13 @@
       "sources": [
         "mobile/www/lock-settings.js",
         "mobile/www/lock.html",
-        "mobile/android/app/src/main/res/values/strings.xml"
+        "mobile/android/app/src/main/res/values/strings.xml",
+        "mobile/ios/App/Widgets/WidgetData.swift"
       ],
       "surfaces": [
         "mobile/www/index.html",
-        "Android Home Screen widget"
+        "Android Home Screen widget",
+        "iPhone Home Screen widget"
       ],
       "kind": "boundary",
       "evidence": "Bundled household lock and device authentication. See docs/mobile/README.md and mobile/tests/household-lock.test.mjs.",
@@ -44040,11 +44044,27 @@
       "sources": ["mobile/www/app.js"],
       "surfaces": ["mobile/www/index.html"],
       "kind": "boundary",
-      "evidence": "Store app N6. When a main-frame load of the KeepWise site fails, or nothing is drawn within 8 seconds, the app opens the bundled Home with #site-unreachable (iOS KeepWiseBridge.swift SiteUnreachable, Android StoreRulesPlugin.siteFailed). app.js shows this line only when SITE_UNREACHABLE_APPROVED is true; until then the approved offline note shows. See mobile/tests/offline-home.test.mjs. Real-device checks outstanding.",
+      "evidence": "Store app N6. When a main-frame load of the KeepWise site fails, or nothing is drawn within 8 seconds, the app opens the bundled Home with #site-unreachable (iOS KeepWiseBridge.swift SiteUnreachable, Android StoreRulesPlugin.siteFailed). app.js shows this line only when SITE_UNREACHABLE_APPROVED is true; until then Home opens with no note (the offline note shows only when the phone has no connection). See mobile/tests/offline-home.test.mjs. Real-device checks outstanding.",
       "scope": "Store apps only, on the bundled Home after the site couldn't be reached. Not shown in any build until approved (SITE_UNREACHABLE_APPROVED in mobile/www/app.js).",
       "owner": "Team 13 Store apps",
       "status": "pending-ben",
       "withdrawWhen": "The app no longer falls back to the bundled Home when the site can't be reached."
+    },
+    {
+      "id": "CLM-418-002",
+      "wording": "You're offline. Website links need a connection. If money or a child is at risk, use the routes under \"Something happening now?\".",
+      "sources": [
+        "mobile/www/index.html"
+      ],
+      "surfaces": [
+        "mobile/www/index.html"
+      ],
+      "kind": "boundary",
+      "evidence": "Existing bundled Home note, registered in review of PR 418. app.js shows it only while the phone reports no connection (navigator.onLine false). See mobile/tests/offline-home.test.mjs.",
+      "scope": "Store apps only, on the bundled Home while the phone is offline.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The wording changes, or the note shows when the phone has a connection."
     }
   ]
 }

@@ -2,8 +2,8 @@ import SwiftUI
 import WidgetKit
 
 /// N5: the iPhone Home Screen widgets, matching Android's (A5). No network, no account, nothing from the household
-/// plan. Each tap opens one of three fixed bundled pages in the app (WidgetData.page). None of them appears on the
-/// Lock Screen, and none is offered for StandBy; the check-in count and the code word card hide when the phone is
+/// plan. Each tap opens one of three fixed bundled pages in the app (WidgetData.page). None of them is offered for the
+/// Lock Screen (the iPad's takes small widgets too) or StandBy; the check-in count and the code word card hide when the phone is
 /// locked (privacy redaction), as Android shows them only where the widget can't be on a lock screen.
 @main
 struct KeepWiseWidgets: WidgetBundle {
@@ -40,11 +40,10 @@ struct CheckInProvider: TimelineProvider {
     func placeholder(in context: Context) -> CheckInEntry { CheckInEntry(date: Date(), days: -1) }
     func getSnapshot(in context: Context, completion: @escaping (CheckInEntry) -> Void) { completion(entry(at: Date())) }
     func getTimeline(in context: Context, completion: @escaping (Timeline<CheckInEntry>) -> Void) {
-        // Redrawn at midnight, when the count changes, and whenever the app changes the reminder.
+        // Redrawn at midnight, when the count changes, just after the reminder itself (so "0 days" doesn't stay up),
+        // and whenever the app changes the reminder.
         let now = Date()
-        let midnight = Calendar.current.nextDate(after: now, matching: DateComponents(hour: 0, minute: 0), matchingPolicy: .nextTime)
-            ?? now.addingTimeInterval(3600)
-        completion(Timeline(entries: [entry(at: now)], policy: .after(midnight)))
+        completion(Timeline(entries: [entry(at: now)], policy: .after(WidgetData.nextRefresh(now: now))))
     }
 }
 
@@ -115,7 +114,7 @@ struct ContactWidget: Widget {
         }
         .configurationDisplayName(WidgetData.contactTitle)
         .supportedFamilies([.systemSmall])
-        .disfavoredLocations([.standBy, .iPhoneWidgetsOnMac], for: [.systemSmall])
+        .disfavoredLocations([.lockScreen, .standBy, .iPhoneWidgetsOnMac], for: [.systemSmall])
     }
 }
 
@@ -126,7 +125,7 @@ struct CheckInWidget: Widget {
         }
         .configurationDisplayName(WidgetData.checkInTitle)
         .supportedFamilies([.systemSmall])
-        .disfavoredLocations([.standBy, .iPhoneWidgetsOnMac], for: [.systemSmall])
+        .disfavoredLocations([.lockScreen, .standBy, .iPhoneWidgetsOnMac], for: [.systemSmall])
     }
 }
 
@@ -138,6 +137,6 @@ struct CodeWordWidget: Widget {
         .configurationDisplayName(WidgetData.codeWordTitle)
         // Home Screen only: no Lock Screen families, and not offered for StandBy.
         .supportedFamilies([.systemSmall])
-        .disfavoredLocations([.standBy, .iPhoneWidgetsOnMac], for: [.systemSmall])
+        .disfavoredLocations([.lockScreen, .standBy, .iPhoneWidgetsOnMac], for: [.systemSmall])
     }
 }
