@@ -97,7 +97,7 @@ Google Play). Until then, delete it, as the note at the top of this file says.*
 > Add a widget to open Who to contact, see your next check-in or go to your family code word card.
 >
 > MEMBERSHIP
-> KeepWise is free to download. The family code word, check-in reminders and some guides work without a membership. The full guide library and member course lessons need an active membership. You can subscribe in the app through Apple. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period, and you can manage or cancel them in your Apple Account settings. If you already have a membership, sign in to use it.
+> KeepWise is free to download. The family code word, check-in reminders and some guides work without a membership. The full guide library and member course lessons need an active membership. You can subscribe in the app through Apple. Subscriptions renew automatically, and you keep paying, until you cancel. You can cancel at any time in your Apple Account settings, with no notice period. To avoid the next payment, it’s best to cancel at least 24 hours before the renewal date, because Apple may take the payment up to 24 hours early. Cancelling later doesn’t take away your legal rights. If you already have a membership, sign in to use it.
 >
 > PRIVATE BY DESIGN
 > No ads, and no tracking across other companies' apps or websites.
