@@ -2,9 +2,9 @@ import { getAdultSession } from "../../../../../lib/auth/session";
 import { AUTH_HEADERS, sameOriginPost } from "../../../../../lib/auth/policy";
 import { accountMark } from "../../../../../lib/billing/apple/account-mark";
 import { appleStore, fromTestShop } from "../../../../../lib/billing/apple/store";
-import { APPLE_PRODUCT_IDS, accountToken, appleIapEnabled, isIosStoreApp } from "../../../../../lib/apple-iap/config";
-import { reviewPurchaseOn } from "../../../../../lib/apple-iap/review";
-import { isReviewerEmail } from "../../../../../lib/auth/reviewer";
+import { APPLE_PRODUCT_IDS, accountToken, isIosStoreApp } from "../../../../../lib/apple-iap/config";
+import { appleSalesOpen, reviewPurchaseOn } from "../../../../../lib/apple-iap/review";
+import { isReviewerAddress, isReviewerEmail } from "../../../../../lib/auth/reviewer";
 import { getDb } from "../../../../../lib/db";
 import { syncLive } from "../../../../../lib/sync/switch";
 import { readAppPost } from "../../../../../lib/billing/apple/app-post";
@@ -34,10 +34,10 @@ async function reviewing(request: Request): Promise<boolean> {
  * another way to buy is open, and otherwise holds the household's place for 30 minutes. It takes no payment and grants nothing.
  */
 export async function POST(request: Request): Promise<Response> {
-  if (!isIosStoreApp(request.headers.get("user-agent")) || !(appleIapEnabled() || await reviewing(request))) return closed();
+  if (!isIosStoreApp(request.headers.get("user-agent")) || !(appleSalesOpen(request.headers.get("host")) || await reviewing(request))) return closed();
   if (!sameOriginPost(request)) return answer({ reason: "origin" }, 403);
   // Nobody can start to pay unless we could also receive it.
-  const db = appleStore() ? getDb() : null;
+  const store = appleStore(); const db = store ? getDb() : null;
   if (!db) return answer({ reason: "unavailable" }, 503);
   try {
     const body = await readAppPost(request);
@@ -46,6 +46,8 @@ export async function POST(request: Request): Promise<Response> {
     if (session.status === "unavailable") return answer({ reason: "unavailable" }, 503);
     const token = session.status === "authenticated" ? accountToken(session.user.id) : null;
     if (session.status !== "authenticated" || !token) return answer({ reason: "sign_in" }, 401);
+    // The reviewer's account never starts a real purchase, whether or not sales are open.
+    if (isReviewerAddress(session.user.email) && !(await fromTestShop(store!, body.appTransaction))) return closed();
     const { data, error } = await db.rpc("kwa_start", { adult: session.user.id, product: body.productId, sharing: syncLive() });
     if (error || (data !== null && !REASONS.has(data))) return answer({ reason: "unavailable" }, 503);
     return data === null ? answer({ accountToken: token, account: accountMark(session.user.id) }) : answer({ reason: data }, 409);

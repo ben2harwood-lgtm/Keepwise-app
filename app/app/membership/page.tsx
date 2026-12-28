@@ -1,12 +1,12 @@
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { ApplePaywall } from "@/components/apple/ApplePaywall";
-import { APPLE_PRODUCT_IDS, accountToken, appleIapEnabled, isIosStoreApp } from "@/lib/apple-iap/config";
+import { APPLE_PRODUCT_IDS, accountToken, isIosStoreApp } from "@/lib/apple-iap/config";
 import { applePaywallCopy, applePaywallGatedCopy } from "@/lib/apple-iap/copy";
 import { AdultPage } from "@/components/household/AdultPage";
 import { adultTag } from "@/lib/household/adult-tag";
 import { accountMark } from "@/lib/billing/apple/account-mark";
-import { reviewPurchaseOn } from "@/lib/apple-iap/review";
+import { appleSalesOpen, reviewPurchaseOn } from "@/lib/apple-iap/review";
 import { isReviewerEmail } from "@/lib/auth/reviewer";
 import { getAdultSession } from "@/lib/auth/session";
 
@@ -16,12 +16,13 @@ export const metadata = { title: "Membership", robots: { index: false, follow: f
 /** A7-1: the iPhone purchase screen. Only inside the iPhone app, only with KEEPWISE_APPLE_IAP=1, only with its wording. */
 export default async function AppleMembershipPage() {
   if (!isIosStoreApp((await headers()).get("user-agent"))) notFound();
-  if (!appleIapEnabled() && !reviewPurchaseOn()) notFound();
+  const open = appleSalesOpen((await headers()).get("host"));
+  if (!open && !reviewPurchaseOn()) notFound();
   const copy = applePaywallCopy();
   if (!copy) notFound();
   const session = await getAdultSession();
   // While sales are closed only Apple's reviewer sees it (lib/apple-iap/review.ts).
-  if (!appleIapEnabled() && !(session.status === "authenticated" && isReviewerEmail(session.user.email))) notFound();
+  if (!open && !(session.status === "authenticated" && isReviewerEmail(session.user.email))) notFound();
   // Never buys without a signed-in account: signed out, the screen asks the person to sign in first. The token Apple
   // links a purchase to comes from POST /api/billing/apple/start, asked just before Apple's sheet.
   const user = session.status === "authenticated" && accountToken(session.user.id) !== null ? session.user : null;

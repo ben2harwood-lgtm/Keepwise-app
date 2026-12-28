@@ -30,6 +30,13 @@ export function isReviewerEmail(email: string | undefined | null, now = Date.now
   return !!config && !!email && email.trim().toLowerCase() === config.email;
 }
 
+/** The same address with no end date, so what must never be true of that account stays so after the review. */
+export function reviewerAddress(): string | null {
+  const email = process.env.REVIEWER_EMAIL?.trim().toLowerCase() ?? "";
+  return email.endsWith(REVIEWER_DOMAIN) ? email : null;
+}
+export const isReviewerAddress = (email: string | undefined | null) => !!email && email.trim().toLowerCase() === reviewerAddress();
+
 export function isReviewerCode(email: string | undefined | null, code: string, now = Date.now()): boolean {
   const config = reviewerConfig(now);
   if (!config || !email || email.trim().toLowerCase() !== config.email) return false;

@@ -1,3 +1,4 @@
+import { headers } from "next/headers";
 import React from "react";
 import { claimSignedOff } from "../../lib/trust/claims";
 import styles from "../member.module.css";
@@ -35,6 +36,10 @@ import { syncDisclosed } from "../../lib/sync/switch";
 import { householdBrowsers } from "../../lib/sync/leave";
 import { AdultField } from "../../components/household/AdultField";
 import { AdultPage } from "../../components/household/AdultPage";
+import { APPLE_PAYWALL_PATH, isIosStoreApp } from "../../lib/apple-iap/config";
+import { applePaywallCopy } from "../../lib/apple-iap/copy";
+import { reviewPurchaseOn } from "../../lib/apple-iap/review";
+import { isReviewerEmail } from "../../lib/auth/reviewer";
 import { adultTag } from "../../lib/household/adult-tag";
 import { APPLE_ACCOUNT, APPLE_MANAGE, APPLE_REFUND, appleLine, appleLinesReady, appleStanding, appleTwiceReady, type AppleStanding } from "../../lib/billing/apple/standing";
 import { appleStore } from "../../lib/billing/apple/store";
@@ -224,6 +229,8 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
   const unconfirmed = result && Object.prototype.hasOwnProperty.call(messages, result) && !confirmed;
   const earlier = past.map(sub => ({ sub, state: membershipState(session.user, sub, { purchase: purchases.find(p => p.id === sub.intentId), own: true }) }));
   if (membership) purchases = purchases.filter(p => p.id !== membership.intentId && !past.some(sub => sub.intentId === p.id));
+  // Apple's reviewer has no other way to the purchase screen while sales are closed (lib/apple-iap/review.ts).
+  const reviewScreen = reviewPurchaseOn() && isReviewerEmail(session.user.email) && isIosStoreApp((await headers()).get("user-agent")) ? applePaywallCopy()?.heading : null;
   const showApple = apple && appleLinesReady() ? apple : null;
   const accessNote = showApple && state.source === "apple" ? null : state.source === "covered" || (!membership && state.kind !== "refunded") ? state.message : null;
   // Beside both buttons, because either one clears this browser. Hidden until the register has it signed off.
@@ -254,6 +261,7 @@ export default async function AccountPage(props: { searchParams?: Promise<{ resu
     {membership && <Membership sub={membership} state={own} progress={progress} storeApp={storeApp} payments={payments}
       queued={!!queue?.due} canUpgrade={!queue?.due && !unavailable && !session.user.viaHousehold && session.user.isCurrent && session.user.hasPaidPurchase && searchParams?.result !== "upgrading"} />}
     {earlier.map(({ sub, state }) => <Membership key={sub.id} sub={sub} state={state} progress={null} storeApp={storeApp} payments={payments} queued={false} canUpgrade={false} />)}
+    {reviewScreen && <p><Link prefetch={false} href={APPLE_PAYWALL_PATH}>{reviewScreen}</Link></p>}
     {rejoin && <p data-kw-buy><Link prefetch={false} href="/checkout/system">See the membership</Link></p>}
     {showApple && <article className="kw-glass" data-apple-membership={showApple.status}>
       <h2>{plans[showApple.plan].name}</h2>

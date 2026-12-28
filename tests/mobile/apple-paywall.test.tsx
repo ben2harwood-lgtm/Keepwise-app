@@ -768,7 +768,7 @@ it("J01-7: every page sweeps unfinished transactions at start and on reconnect, 
     expect(other.unfinished).not.toHaveBeenCalled();
     expect(other.addListener).not.toHaveBeenCalled();
   }
-  expect(readFileSync("app/layout.tsx", "utf8")).toMatch(/\{appleIapEnabled\(\) \? <AppleTransactionSync \/> : null\}/);
+  expect(readFileSync("app/layout.tsx", "utf8")).toMatch(/\{appleIapEnabled\(\) \|\| reviewPurchaseOn\(\) \? <AppleTransactionSync \/> : null\}/);
 });
 
 it("J01-9: if Apple's manage sheet fails, Apple's subscriptions page opens instead", async () => {

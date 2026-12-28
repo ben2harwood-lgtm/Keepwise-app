@@ -7,7 +7,8 @@ server records what Apple has signed and opens the pages. Nothing is on sale unt
 1. Ben has said yes to selling in the app, and `APPLE_SALES_READY` in `lib/account-release.mjs` is true.
 2. `KEEPWISE_APPLE_IAP=1` and the release is r1.
 3. The keys below are set, and every line in `lib/apple-iap/copy.ts` is approved, with CLM-400-121 and CLM-400-236 to 238.
-4. `kwa_apple.sql` is applied, and the real-phone sandbox tests at the end of this page have passed.
+4. `/app/membership` is on the launch list (`lib/launch.ts`), and the app has a link to it. It has neither yet.
+5. `kwa_apple.sql` is applied, and the real-phone sandbox tests at the end of this page have passed.
 
 ## Settings
 Ben sets the key straight into Cloudflare. It never goes through chat, a file or the code.
@@ -78,6 +79,10 @@ Apple tries a purchase before the app is let into the App Store, when our sales 
 reviewer's account, and nobody else, start one in Apple's test shop. **Setting it needs Ben's yes.** It needs the reviewer sign-in
 (docs/mobile/SUBMISSION.md, which switches itself off), the Apple keys above and the purchase screen's lines approved.
 - The server decides: the account from its sign-in, and the shop from the app record Apple signs. Everyone else gets the same closed answer as before.
-- The purchase opens the reviewer's own pages and covers nobody else. A real payment never counts for that account.
+- The purchase opens the reviewer's own pages and covers nobody else. A real payment never counts for that account,
+  as long as `REVIEWER_EMAIL` stays set. So when a review ends, remove `REVIEWER_CODE` and `REVIEWER_UNTIL` and leave the address.
+- During the review, point both notification addresses in App Store Connect at the live site. The test shop renews every few minutes, and the live
+  site has to hear about it. Test purchases by anyone else are ignored there. Afterwards, point Sandbox back at the test site.
+- Tell Apple in the review notes: sign in, open Your account, then “Membership in the KeepWise app”.
 - Take the setting off when the review ends. `npm run release:ready` refuses the full launch while it is on. It can only see the settings it is
   run with, so check the Worker's settings too.

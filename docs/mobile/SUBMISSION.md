@@ -30,7 +30,7 @@ for the emergency page, which names services for sexual abuse and blackmail.
 ## Reviewer sign-in (store review account)
 
 Reviewers cannot read an inbox, so one synthetic adult account signs in with a fixed code (`lib/auth/reviewer.ts`).
-Set three server settings only for the review window, and remove them when it ends:
+Set three server settings for the review window. When it ends, remove the code and the date and leave the address:
 `REVIEWER_EMAIL` (an address on keepwise.uk, for example app-review@keepwise.uk), `REVIEWER_CODE` (ten random digits,
 never written in the repo or chat) and `REVIEWER_UNTIL` (an ISO date at most 45 days ahead; it switches itself off).
 No email is sent for it, it holds no membership, and if a reviewer deletes it (the deletion test) it is created

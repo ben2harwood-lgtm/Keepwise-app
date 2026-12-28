@@ -318,10 +318,36 @@ describe("the doors", () => {
       review("r0"); await same(go(in_())); expect(door(START).status).toBe(404);
       review(); vi.stubEnv("APPLE_IAP_KEY", ""); await same(go(in_()));
     });
+    it("stays shut to members when sales are switched on in the code but the site hasn't opened", async () => {
+      for (const release of ["r0m", "r1"]) {
+        review(release); vi.stubEnv("KEEPWISE_APPLE_IAP", "1"); vi.resetModules();
+        vi.doMock("../lib/account-release.mjs", async (real) => ({ ...await real<object>(), APPLE_SALES_READY: true }));
+        expect((await import("../lib/apple-iap/config")).appleIapEnabled()).toBe(true);
+        const { serve: again } = await import("../middleware");
+        const ask = () => again(new NextRequest(`${LIVE}${START}`, { method: "POST", headers: { "user-agent": IOS, host: "keepwise.uk" } })).headers.get("x-middleware-next");
+        expect(ask()).toBe("1"); // To the route, which turns them away:
+        const member = await go(in_(adult as typeof reviewer)); expect([member.status, member.body]).toEqual([404, "Not found"]); expect(member.db.rpc).not.toHaveBeenCalled();
+        expect((await go(in_())).status).toBe(200);
+        vi.stubEnv("KEEPWISE_REVIEW_PURCHASE", ""); expect(ask()).toBeNull();
+        vi.doUnmock("../lib/account-release.mjs"); vi.resetModules();
+      }
+    });
+    it("never starts a real purchase, even once sales are open", async () => {
+      review(); vi.stubEnv("KEEPWISE_REVIEW_PURCHASE", ""); vi.stubEnv("KEEPWISE_PREVIEW", "1"); vi.stubEnv("KEEPWISE_APPLE_IAP", "1"); vi.stubEnv("KEEPWISE_HOLDING", "off"); vi.stubEnv("APP_URL", "https://keepwise.example"); vi.stubEnv("APPLE_IAP_ENVIRONMENT", "Sandbox");
+      const home = { origin: "https://keepwise.example" };
+      expect((await go(in_(adult as typeof reviewer), {}, home)).status).toBe(200); expect((await go(in_(), undefined, home)).status).toBe(200);
+      expect((await go(in_(), {}, home)).status).toBe(404); expect((await go(in_(), { appTransaction: record({ receiptType: "Production" }) }, home)).status).toBe(404);
+    });
+    it("changes no sign-in cookies on the way to the closed answer", async () => {
+      review(); const { middleware } = await import("../middleware");
+      const answer = await middleware(new NextRequest(`${LIVE}${START}`, { method: "POST", headers: { "user-agent": IOS, host: "keepwise.uk", cookie: "kw_adult_session-old=x; kw_adult_over-old=1" } }));
+      expect(answer.headers.get("set-cookie")).toBeNull();
+    });
     it("opens that one address and nothing else", () => {
       review(); const shut = (path: string, method?: string, agent?: string) => expect(door(path, method, agent).status, `${method} ${path}`).toBe(404);
       for (const method of ["GET", "HEAD", "PUT", "DELETE", "PATCH"]) shut(START, method);
       for (const path of [`${START}/`, `${START}/x`, "/api/billing/apple", "/api/billing/apple/other", "/api/billing/checkout", "/api/billing/gift", "/checkout/system", "/pricing", "/gift"]) { shut(path); shut(path, "GET"); }
+      expect(door("/app/membership", "GET").headers.get("x-middleware-next")).toBe("1"); // The page itself turns everyone else away, below.
       shut(START, "POST", ANDROID); shut(START, "POST", "Mozilla/5.0");
       expect(door("/pricing", "GET", "Mozilla/5.0").headers.get("x-middleware-next")).toBeNull(); shut("/app/membership", "GET", ANDROID); expect(door("/app/membership", "GET", "Mozilla/5.0").headers.get("x-middleware-next")).toBeNull();
     });
@@ -342,6 +368,8 @@ describe("the doors", () => {
       expect(await recordSubscription(theirs.client, store, ORIGINAL, "Production", { claim, fetcher: real })).toEqual({ outcome: "not_allowed" });
       expect(await recordSubscription(theirs.client, store, ORIGINAL, "Production", { fetcher: real })).toEqual({ outcome: "not_allowed" });
       expect(theirs.rpc).not.toHaveBeenCalled();
+      vi.stubEnv("REVIEWER_CODE", ""); vi.stubEnv("REVIEWER_UNTIL", ""); // And after the review.
+      expect(await recordSubscription(theirs.client, store, ORIGINAL, "Production", { fetcher: real })).toEqual({ outcome: "not_allowed" });
       const others = database({ ...recorded, users: adult });
       expect(await recordSubscription(others.client, store, ORIGINAL, "Production", { fetcher: says(standing()) })).toEqual({ outcome: "recorded" });
     });
