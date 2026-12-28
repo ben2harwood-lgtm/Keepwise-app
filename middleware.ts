@@ -63,7 +63,7 @@ export function serve(request: NextRequest) {
   else if (learn && !isPreviewSite()) response = storeApp ? NextResponse.next() : notFound();
   else response = releaseResponse(request);
   // Keep both variants of buying routes and all store app refusals out of shared caches.
-  if (learn || applePaywall || storeAppPath || (storeApp && response.status === 404)) {
+  if (learn || applePaywall || isStoreAppBlockedPath(request.nextUrl.pathname) || (storeApp && response.status === 404)) {
     response.headers.append("Vary", "User-Agent");
     response.headers.set("Cache-Control", "no-store");
   }

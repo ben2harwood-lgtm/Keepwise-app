@@ -1,6 +1,6 @@
 import { getAdultSession } from "../../../../../lib/auth/session";
 import { AUTH_HEADERS, sameOriginPost } from "../../../../../lib/auth/policy";
-import { accountMark } from "../../../../../lib/billing/apple/record";
+import { accountMark } from "../../../../../lib/billing/apple/account-mark";
 import { appleStore } from "../../../../../lib/billing/apple/store";
 import { APPLE_PRODUCT_IDS, accountToken, appleIapEnabled, isIosStoreApp } from "../../../../../lib/apple-iap/config";
 import { getDb } from "../../../../../lib/db";

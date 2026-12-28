@@ -13,17 +13,23 @@ test("the plugin is registered once, with each method listed once", () => {
   assert.equal(count(bridge, /registerPluginInstance\(appleStore\)/g), 1);
   assert.equal(count(bridge, /let appleStore = AppleStorePlugin\(\)/g), 1);
   assert.match(plugin, /let jsName = "AppleStore"/);
-  for (const method of ["products", "purchase", "restore", "manageSubscriptions"]) {
+  for (const method of ["products", "purchase", "restore", "unfinished", "finish", "manageSubscriptions"]) {
     assert.equal(count(plugin, new RegExp(`CAPPluginMethod\\(name: "${method}"`, "g")), 1, method);
     assert.equal(count(plugin, new RegExp(`@objc func ${method}\\(_ call: CAPPluginCall\\)`, "g")), 1, method);
   }
-  assert.equal(count(plugin, /CAPPluginMethod\(/g), 4);
+  assert.equal(count(plugin, /CAPPluginMethod\(/g), 6);
   assert.equal(count(project, /AppleStore\.swift in Sources \*\/,/g), 1);
 });
 
-test("no transaction is finished before the server accepts it (A7-1 never finishes one)", () => {
-  assert.doesNotMatch(plugin, /\.finish\(\)/);
-  assert.match(plugin, /never finishes a transaction/);
+test("a transaction is finished only by finish(), which the website calls after the server recorded it", () => {
+  // Exactly one finish, inside finish(_:), of the unfinished verified transaction whose signed form the website names.
+  assert.equal(count(plugin, /\.finish\(\)/g), 1);
+  const finish = plugin.match(/@objc func finish\(_ call: CAPPluginCall\) \{[\s\S]*?\n    \}\n/)[0];
+  assert.match(finish, /for await result in Transaction\.unfinished \{\s*guard case \.verified\(let transaction\) = result, transaction\.id == id else \{ continue \}\s*await transaction\.finish\(\)/);
+  assert.match(plugin, /The plugin never finishes one by itself/);
+  assert.match(finish, /guard let signed = call\.getString\("signedTransaction"\), let id = Self\.transactionId\(signed\) else/);
+  assert.match(source("../components/apple/transactions.ts"),
+    /if \(sent\.kind === "recorded"\) \{\s*try \{ await store\.finish\(\{ signedTransaction \}\); \}/);
   // Renewals and redelivered unfinished transactions reach the website, verified ones only.
   assert.match(plugin, /for await result in Transaction\.updates \{\s*guard case \.verified = result else \{ continue \}/);
 });
@@ -32,6 +38,33 @@ test("every purchase carries the account id as appAccountToken", () => {
   assert.equal(count(plugin, /\.purchase\(/g), 1);
   assert.match(plugin, /product\.purchase\(options: \[\.appAccountToken\(token\)\]\)/);
   assert.match(plugin, /guard let token = call\.getString\("appAccountToken"\)\.flatMap\(UUID\.init\(uuidString:\)\) else \{\s*call\.reject\("Sign in first"\)\s*return/);
+});
+
+test("J01-6: a purchase has five distinct outcomes, and only a thrown error is a failure", () => {
+  const purchase = plugin.match(/@objc func purchase\(_ call: CAPPluginCall\) \{[\s\S]*?\n    \}\n/)[0];
+  const outcomes = [...purchase.matchAll(/call\.resolve\(\["status": "([\w-]+)"/g)].map(m => m[1]);
+  assert.deepEqual([...new Set(outcomes)].sort(), ["cancelled", "failed", "pending", "purchased-unverified", "purchased-verified"]);
+  assert.match(purchase, /guard case \.verified = result else \{\s*call\.resolve\(\["status": "purchased-unverified"\]\)/);
+  assert.match(purchase, /case \.pending:\s*call\.resolve\(\["status": "pending"\]\)/);
+  assert.match(purchase, /@unknown default:[^\n]*\n[^\n]*\n\s*call\.resolve\(\["status": "pending"\]\)/);
+  assert.match(purchase, /\} catch \{\s*call\.resolve\(\["status": "failed"\]\)/);
+  assert.doesNotMatch(purchase, /"unknown"|"verified"|"unverified"|Purchase failed/);
+});
+
+test("J01-7: unfinished transactions are listed for the website, verified ones sent, unverified only counted, none finished", () => {
+  assert.match(plugin, /for await result in Transaction\.unfinished \{\s*if case \.verified = result \{ signed\.append\(result\.jwsRepresentation\) \} else \{ unverified \+= 1 \}/);
+  assert.match(plugin, /call\.resolve\(\["signedTransactions": signed, "unverified": unverified\]\)/);
+});
+
+test("A7: the iPhone app opens exactly the two Apple POST routes, only with KWAppleIAP on, nothing else under /api/billing", () => {
+  assert.match(bridge, /static let appleAppPosts: Set<String> = \["\/api\/billing\/apple\/start", "\/api\/billing\/apple\/transaction"\]/);
+  assert.match(bridge, /if method\?\.uppercased\(\) == "POST", AppleStorePlugin\.enabled, let url,/);
+  assert.match(bridge, /parts\.port == nil, parts\.query == nil,\s*parts\.fragment == nil, appleAppPosts\.contains\(parts\.percentEncodedPath\)/);
+  assert.match(bridge, /if StoreRules\.isBlocked\(url, method: navigationAction\.request\.httpMethod\) \{ return true \}/);
+  assert.match(bridge, /static let blockedPaths = \["\/checkout", "\/pricing", "\/gift", "\/api\/billing"\]/);
+  const config = source("../lib/apple-iap/config.ts");
+  assert.match(config, /APPLE_START_PATH = "\/api\/billing\/apple\/start"/);
+  assert.match(config, /method === "POST" && isIosStoreApp\(userAgent\) && \(pathname === APPLE_START_PATH \|\| pathname === APPLE_TRANSACTION_PATH\)/);
 });
 
 test("StoreKit 2 only: no third-party SDK, no analytics, Apple's own manage sheet", () => {
@@ -69,7 +102,7 @@ test("KWAppleIAP is off by default: plugin not registered, every method rejects,
   assert.match(plugin, /static var enabled: Bool \{ \(Bundle\.main\.object\(forInfoDictionaryKey: "KWAppleIAP"\) as\? Bool\) \?\? false \}/);
   assert.match(bridge, /if AppleStorePlugin\.enabled \{ bridge\?\.registerPluginInstance\(appleStore\) \}/);
   assert.match(plugin, /override public func load\(\) \{\s*guard Self\.enabled else \{ return \}\s*updates = Task/);
-  for (const method of ["products", "purchase", "restore", "manageSubscriptions"]) {
+  for (const method of ["products", "purchase", "restore", "unfinished", "finish", "manageSubscriptions"]) {
     assert.match(plugin, new RegExp(`@objc func ${method}\\(_ call: CAPPluginCall\\) \\{\\s*if refuseWhenOff\\(call\\) \\{ return \\}`), method);
   }
 });

@@ -154824,6 +154824,114 @@
       "owner": "Team 13 Store apps",
       "status": "pending-ben",
       "withdrawWhen": "Apple in-app subscriptions are removed from the iPhone app, or Apple's subscription terms change."
+    },
+    {
+      "id": "CLM-393-014",
+      "wording": "Your purchase is waiting to be confirmed. There’s no need to buy again.",
+      "sources": ["lib/apple-iap/copy.ts"],
+      "surfaces": ["/app/membership"],
+      "kind": "access",
+      "evidence": "Store app A7 iPhone purchase screen, roll-46 J01-6: pending (Ask to Buy), or Apple took the payment but the phone could not verify it. Gated off: lib/apple-iap/copy.ts applePaywallGatedCopy() returns it only once this claim is approved by Ben with this exact wording, on every site including preview; until then components/apple/ApplePaywall.tsx shows nothing in its place. Tests: tests/mobile/apple-paywall.test.tsx.",
+      "scope": "The KeepWise iPhone app's purchase screen only. Never on Android or the website. Shown nowhere until approved.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "Apple in-app subscriptions are removed from the iPhone app, or the outcome it describes changes."
+    },
+    {
+      "id": "CLM-393-015",
+      "wording": "We didn’t find a subscription to restore.",
+      "sources": ["lib/apple-iap/copy.ts"],
+      "surfaces": ["/app/membership"],
+      "kind": "access",
+      "evidence": "Store app A7 iPhone purchase screen, roll-46 J01-7: Restore found nothing for this Apple Account. Gated off: lib/apple-iap/copy.ts applePaywallGatedCopy() returns it only once this claim is approved by Ben with this exact wording, on every site including preview; until then components/apple/ApplePaywall.tsx shows nothing in its place. Tests: tests/mobile/apple-paywall.test.tsx.",
+      "scope": "The KeepWise iPhone app's purchase screen only. Never on Android or the website. Shown nowhere until approved.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "Apple in-app subscriptions are removed from the iPhone app, or the outcome it describes changes."
+    },
+    {
+      "id": "CLM-393-016",
+      "wording": "This purchase is linked to a different KeepWise account. Sign in to that account to use it.",
+      "sources": ["lib/apple-iap/copy.ts"],
+      "surfaces": ["/app/membership"],
+      "kind": "access",
+      "evidence": "Store app A7 iPhone purchase screen, roll-46 J01-5: the server kept the purchase because it belongs to another KeepWise account (409 other_account). Gated off: lib/apple-iap/copy.ts applePaywallGatedCopy() returns it only once this claim is approved by Ben with this exact wording, on every site including preview; until then components/apple/ApplePaywall.tsx shows nothing in its place. Tests: tests/mobile/apple-paywall.test.tsx.",
+      "scope": "The KeepWise iPhone app's purchase screen only. Never on Android or the website. Shown nowhere until approved.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "Apple in-app subscriptions are removed from the iPhone app, or the outcome it describes changes."
+    },
+    {
+      "id": "CLM-393-017",
+      "wording": "We need to check this purchase before your membership starts. There’s no need to buy again.",
+      "sources": ["lib/apple-iap/copy.ts"],
+      "surfaces": ["/app/membership"],
+      "kind": "access",
+      "evidence": "Store app A7 iPhone purchase screen, roll-46 J01-5: the server kept the purchase for a person to look at (409 needs_support). Gated off: lib/apple-iap/copy.ts applePaywallGatedCopy() returns it only once this claim is approved by Ben with this exact wording, on every site including preview; until then components/apple/ApplePaywall.tsx shows nothing in its place. Tests: tests/mobile/apple-paywall.test.tsx.",
+      "scope": "The KeepWise iPhone app's purchase screen only. Never on Android or the website. Shown nowhere until approved.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "Apple in-app subscriptions are removed from the iPhone app, or the outcome it describes changes."
+    },
+    {
+      "id": "CLM-393-018",
+      "wording": "You can’t start an Apple subscription on this account right now.",
+      "sources": ["lib/apple-iap/copy.ts"],
+      "surfaces": ["/app/membership"],
+      "kind": "access",
+      "evidence": "Store app A7 iPhone purchase screen, roll-46 J01-5: start answered 409 (already a member, a purchase in progress, or another way of paying): no sheet. Gated off: lib/apple-iap/copy.ts applePaywallGatedCopy() returns it only once this claim is approved by Ben with this exact wording, on every site including preview; until then components/apple/ApplePaywall.tsx shows nothing in its place. Tests: tests/mobile/apple-paywall.test.tsx.",
+      "scope": "The KeepWise iPhone app's purchase screen only. Never on Android or the website. Shown nowhere until approved.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "Apple in-app subscriptions are removed from the iPhone app, or the outcome it describes changes."
+    },
+    {
+      "id": "CLM-393-019",
+      "wording": "PLACEHOLDER, NOT FOR RELEASE: what Family membership includes.",
+      "sources": ["lib/apple-iap/copy.ts"],
+      "surfaces": ["/app/membership"],
+      "kind": "access",
+      "evidence": "Store app A7 iPhone purchase screen, roll-46 J01-1: what each tier includes, under its plans (Family). Gated off: lib/apple-iap/copy.ts applePaywallGatedCopy() returns it only once this claim is approved by Ben with this exact wording, on every site including preview; until then components/apple/ApplePaywall.tsx shows nothing in its place. A placeholder marking the slot: never to be approved as written; Ben and a legal check write the real words, which replace it. Tests: tests/mobile/apple-paywall.test.tsx.",
+      "scope": "The KeepWise iPhone app's purchase screen only. Never on Android or the website. Shown nowhere until approved.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The real wording replaces this placeholder, or Apple in-app subscriptions are removed from the iPhone app."
+    },
+    {
+      "id": "CLM-393-020",
+      "wording": "PLACEHOLDER, NOT FOR RELEASE: what Family Plus membership includes.",
+      "sources": ["lib/apple-iap/copy.ts"],
+      "surfaces": ["/app/membership"],
+      "kind": "access",
+      "evidence": "Store app A7 iPhone purchase screen, roll-46 J01-1: what each tier includes, under its plans (Family Plus). Gated off: lib/apple-iap/copy.ts applePaywallGatedCopy() returns it only once this claim is approved by Ben with this exact wording, on every site including preview; until then components/apple/ApplePaywall.tsx shows nothing in its place. A placeholder marking the slot: never to be approved as written; Ben and a legal check write the real words, which replace it. Tests: tests/mobile/apple-paywall.test.tsx.",
+      "scope": "The KeepWise iPhone app's purchase screen only. Never on Android or the website. Shown nowhere until approved.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The real wording replaces this placeholder, or Apple in-app subscriptions are removed from the iPhone app."
+    },
+    {
+      "id": "CLM-393-021",
+      "wording": "PLACEHOLDER, NOT FOR RELEASE: UK pre-purchase information.",
+      "sources": ["lib/apple-iap/copy.ts"],
+      "surfaces": ["/app/membership"],
+      "kind": "access",
+      "evidence": "Store app A7 iPhone purchase screen, roll-46 J01-2: the UK information a buyer must have before the purchase. Gated off: lib/apple-iap/copy.ts applePaywallGatedCopy() returns it only once this claim is approved by Ben with this exact wording, on every site including preview; until then components/apple/ApplePaywall.tsx shows nothing in its place. A placeholder marking the slot: never to be approved as written; Ben and a legal check write the real words, which replace it. Tests: tests/mobile/apple-paywall.test.tsx.",
+      "scope": "The KeepWise iPhone app's purchase screen only. Never on Android or the website. Shown nowhere until approved.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The real wording replaces this placeholder, or Apple in-app subscriptions are removed from the iPhone app."
+    },
+    {
+      "id": "CLM-393-022",
+      "wording": "PLACEHOLDER, NOT FOR RELEASE: the renewal and 24-hour cancellation line.",
+      "sources": ["lib/apple-iap/copy.ts"],
+      "surfaces": ["/app/membership"],
+      "kind": "access",
+      "evidence": "Store app A7 iPhone purchase screen, roll-46 J01-3: the renewal line next to the buy buttons. Gated off: lib/apple-iap/copy.ts applePaywallGatedCopy() returns it only once this claim is approved by Ben with this exact wording, on every site including preview; until then components/apple/ApplePaywall.tsx shows nothing in its place. A placeholder marking the slot: never to be approved as written; Ben and a legal check write the real words, which replace it. Tests: tests/mobile/apple-paywall.test.tsx.",
+      "scope": "The KeepWise iPhone app's purchase screen only. Never on Android or the website. Shown nowhere until approved.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "The real wording replaces this placeholder, or Apple in-app subscriptions are removed from the iPhone app."
     }
   ]
 }

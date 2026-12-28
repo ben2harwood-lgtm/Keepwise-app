@@ -1,4 +1,3 @@
-import { createHash } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { AccessUser } from "../../access";
 import { isReviewerEmail } from "../../auth/reviewer";
@@ -12,9 +11,6 @@ export interface Claim { adult: Pick<AccessUser, "id" | "email">; restore: boole
 export type Recorded =
   | { outcome: "recorded" | "unclaimed"; access: "open" | "ended"; until: string | null; name_account: boolean }
   | { outcome: "repeat" | "forgotten" | "other_account" | "needs_support" | "sign_in_again" | "not_allowed" };
-
-/** Short, one way, and the same each time: it lets the app see that the answer is about the account it asked for. */
-export const accountMark = (id: string) => createHash("sha256").update(`keepwise:apple-account:v1:${id}`).digest("hex").slice(0, 16);
 
 const fault = () => new Error("apple_record_unavailable");
 
