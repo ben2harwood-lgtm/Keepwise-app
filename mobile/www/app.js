@@ -87,13 +87,23 @@
   // The app lands here with #offline-share when something was shared while offline.
   // ...with #share-failed when a shared picture couldn't be read, and #checker-soon before the checker is live.
   // The app can land here again while this page is open (only the #fragment changes), so listen for that too.
-  var notes = { "#offline-share": "offline-share-note", "#share-failed": "share-failed-note", "#checker-soon": "checker-soon-note" };
+  // Q03: text (shared, or typed here) that wasn't checked lands with #share-text-failed. Its own line (CLM-418-007)
+  // shows only once approved, and only with the checker live (its empty note sits in the checker template, and the
+  // apps send #share-text-failed only while shares are open). Until then the existing line shows, as before.
+  var SHARE_TEXT_FAILED_APPROVED = false;
+  var SHARE_TEXT_FAILED_NOTE = "KeepWise couldn't check that message, and it wasn't kept. Please try again, or paste the words into the box above.";
+  var textFailedNote = document.getElementById("share-text-failed-note");
+  if (SHARE_TEXT_FAILED_APPROVED && textFailedNote) textFailedNote.textContent = SHARE_TEXT_FAILED_NOTE;
+  var notes = {
+    "#offline-share": "offline-share-note", "#share-failed": "share-failed-note", "#checker-soon": "checker-soon-note",
+    "#share-text-failed": SHARE_TEXT_FAILED_APPROVED ? "share-text-failed-note" : "share-failed-note"
+  };
   function showShareNote() {
     var hash = window.location.hash;
     if (!Object.prototype.hasOwnProperty.call(notes, hash)) return;
     Object.keys(notes).forEach(function (key) {
       var note = document.getElementById(notes[key]);
-      if (note) note.hidden = key !== hash;
+      if (note) note.hidden = notes[key] !== notes[hash];
     });
     history.replaceState(null, "", window.location.pathname);
   }

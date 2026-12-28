@@ -224,9 +224,9 @@ test("screenshot sharing: images go to the checker in memory, never in the URL",
   assert.match(bridge, /let image = SharedImageInbox\.take\(\)\s*SharedImageInbox\.dropIfStale\(\)/);
   assert.equal((bridge.match(/SharedImageInbox\.dropIfStale\(\)/g) || []).length, 1);
   // A picture that misses its deadline is reported, not dropped silently.
-  assert.match(main, /case FAILED: showHomeNote\("share-failed"\)/);
-  assert.match(bridge, /case \.failed: stopPolling\(\); loadHomeNote\(webView, "share-failed"\)/);
-  assert.match(main, /public void onResume\(\) \{[\s\S]{0,300}showHomeNote\("share-failed"\)/);
+  assert.match(main, /case FAILED: shareFailed\(\)/);
+  assert.match(bridge, /case \.failed: stopPolling\(\); shareFailed\(webView\)/);
+  assert.match(main, /public void onResume\(\) \{[\s\S]{0,300}shareFailed\(\)/);
   // iOS: the deadline runs from when the picture was shared, and old pictures aren't picked up at all.
   // Q02 J01-12: on the elapsed-time clock, from when the request started.
   assert.match(bridge, /ShareDelivery\.deadline\(requestStarted: now\.addingTimeInterval\(-newest\.elapsed\), now: now,/);
@@ -266,7 +266,7 @@ test("screenshot sharing: images go to the checker in memory, never in the URL",
   assert.match(pendingJava, /if \(now > deadline\) return Outcome\.FAILED;/);
   assert.match(main, /public void onResume\(\) \{[\s\S]{0,300}pending\.resumed\(SystemClock\.elapsedRealtime\(\)\) == PendingShare\.Outcome\.FAILED/);
   assert.match(bridge, /if now > expires \{ cancel\(\); return \.failed \}/);
-  assert.match(bridge, /func openPendingShare\(\) \{[\s\S]{0,400}if delivery\.resumed\(now: ShareClock\.now\(\)\) == \.failed \{ stopPolling\(\); loadHomeNote\(webView, "share-failed"\) \}/);
+  assert.match(bridge, /func openPendingShare\(\) \{[\s\S]{0,400}if delivery\.resumed\(now: ShareClock\.now\(\)\) == \.failed \{ stopPolling\(\); shareFailed\(webView\) \}/);
   // Android: user-qualified authorities refused, and our own provider refused by owner, not by name.
   assert.match(main, /ownsProvider\(stream\.getAuthority\(\)\)/);
   assert.match(main, /resolveContentProvider\(authority, 0\)[\s\S]{0,80}getPackageName\(\)\.equals\(info\.packageName\)/);

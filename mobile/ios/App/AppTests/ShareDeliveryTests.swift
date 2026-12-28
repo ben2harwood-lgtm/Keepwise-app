@@ -541,7 +541,48 @@ extension ShareDeliveryTests {
         XCTAssertFalse(CheckerPage.handOverFailed(nil))
         XCTAssertFalse(CheckerPage.handOverFailed(true))
         XCTAssertFalse(CheckerPage.handOverFailed(NSNull()))
-        XCTAssertTrue(CheckerPage.lostProbe.contains("window.__kwShareLost=false"))
-        XCTAssertGreaterThan(CheckerPage.lostCheckDelay, 0.25 + 0.5)
+        XCTAssertTrue(CheckerPage.stateProbe.contains("window.__kwShareState='reported'"))
+        XCTAssertGreaterThan(CheckerPage.watchFor, 0.25 + 0.5)
+    }
+
+    /// Q03 J01-7 (second reading): a full page load while the page still has the hand-over is a failure.
+    func testAPageLoadWhileTheHandOverWaitsEndsItWithTheNote() {
+        let start = Date(timeIntervalSince1970: 1_800_000_000)
+        var watch = HandOverWatch()
+        XCTAssertEqual(watch.navigationStarted(), .stop, "nothing watched: a load is just a load")
+        watch.start("A", until: start.addingTimeInterval(1.5))
+        XCTAssertEqual(watch.answer("waiting", now: start), .keep)
+        XCTAssertEqual(watch.answer(nil, now: start), .keep)
+        XCTAssertEqual(watch.navigationStarted(), .note)
+        XCTAssertNil(watch.request)
+        XCTAssertEqual(watch.navigationStarted(), .stop, "reported once")
+    }
+
+    func testTheWatchEndsWhenThePageAnswers() {
+        let start = Date(timeIntervalSince1970: 1_800_000_000)
+        var watch = HandOverWatch()
+        watch.start("A", until: start.addingTimeInterval(1.5))
+        XCTAssertEqual(watch.answer("failed", now: start), .note)
+        XCTAssertEqual(watch.answer("failed", now: start), .stop, "reported once")
+        for done in ["delivered", "gave-up", "cancelled", "reported"] {
+            watch.start("A", until: start.addingTimeInterval(1.5))
+            XCTAssertEqual(watch.answer(done, now: start), .stop, done)
+            XCTAssertEqual(watch.navigationStarted(), .stop, "a load after \(done) is not a failure")
+        }
+        watch.start("A", until: start.addingTimeInterval(1.5))
+        XCTAssertEqual(watch.answer("waiting", now: start.addingTimeInterval(1.6)), .stop)
+        watch.start("A", until: start.addingTimeInterval(1.5))
+        watch.stop()
+        XCTAssertEqual(watch.navigationStarted(), .stop, "stopped by a newer share or Home's own note")
+    }
+
+    /// Q03: text has its own "couldn't check" line, only while shares are open; pictures keep theirs.
+    func testTheTextFailureNoteOnlyWhileSharesAreOpen() {
+        XCTAssertEqual(CheckerPage.failureNote(text: true, sharesOpen: true), "share-text-failed")
+        XCTAssertEqual(CheckerPage.failureNote(text: true, sharesOpen: false), "share-failed")
+        XCTAssertEqual(CheckerPage.failureNote(text: false, sharesOpen: true), "share-failed")
+        XCTAssertEqual(CheckerPage.failureNote(text: false, sharesOpen: false), "share-failed")
+        XCTAssertTrue(ShareDelivery.Payload.text("hi", cut: false).isText)
+        XCTAssertFalse(ShareDelivery.Payload.image(Data([1])).isText)
     }
 }

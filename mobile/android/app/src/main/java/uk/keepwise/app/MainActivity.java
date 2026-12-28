@@ -48,6 +48,10 @@ public class MainActivity extends BridgeActivity {
     private String textHandOverTemplate = null;
     /** Q02 J01-8: a share held in memory while the family is asked whether to show it (ShareHold), and the question. */
     private ShareHold held = null;
+    /** Whether the newest share is text (typed or shared), for the right "couldn't check" note. */
+    private boolean shareIsText = false;
+    /** Q03 J01-7 (second reading): a hand-over the checker page still has (HandOverWatch). */
+    private final HandOverWatch handOverWatch = new HandOverWatch();
     private android.app.AlertDialog shareQuestion = null;
     private int smallestWidth = Configuration.SMALLEST_SCREEN_WIDTH_DP_UNDEFINED;
     private final ScheduledExecutorService shareTimer = Executors.newSingleThreadScheduledExecutor();
@@ -101,6 +105,8 @@ public class MainActivity extends BridgeActivity {
                 super.onPageStarted(view, url, icon);
                 WidgetsPlugin.pageStarted();
                 rules.pageStarted(url);
+                // A new page while the old one still had a hand-over to take: it never will.
+                if (handOverWatch.navigationStarted(reads.shareGeneration) == HandOverWatch.Step.NOTE) shareFailed();
             }
 
             // J01-6: a sub-frame never drives the main page. What it may not open is cancelled there; anything else
@@ -152,7 +158,7 @@ public class MainActivity extends BridgeActivity {
                 switch (pending.pageFinished(view.getUrl(), getString(R.string.keepwise_site), SystemClock.elapsedRealtime())) {
                     case DELIVER: runHandOver(view, pending.takeDeliveredScript()); break;
                     // Too late: say the picture wasn't checked rather than dropping it silently.
-                    case FAILED: showHomeNote("share-failed"); break;
+                    case FAILED: shareFailed(); break;
                     default: break;
                 }
             }
@@ -223,7 +229,7 @@ public class MainActivity extends BridgeActivity {
         if (rules != null) rules.resume();
         // Back from the background: a picture that missed its deadline is dropped, never delivered late.
         if (pending.resumed(SystemClock.elapsedRealtime()) == PendingShare.Outcome.FAILED && bridge != null) {
-            showHomeNote("share-failed");
+            shareFailed();
         }
     }
 
@@ -349,6 +355,7 @@ public class MainActivity extends BridgeActivity {
         dropHeldShare();
         if (share == null || bridge == null || isFinishing()) return;
         held = share;
+        shareIsText = share.kind == ShareHold.Kind.TEXT;
         android.app.AlertDialog question = new android.app.AlertDialog.Builder(this)
             .setTitle(ShareHold.TITLE)
             .setNegativeButton(ShareHold.NOT_NOW, (dialog, which) -> held = null)
@@ -369,6 +376,7 @@ public class MainActivity extends BridgeActivity {
         if (bridge == null || isFinishing() || !Boolean.parseBoolean(getString(R.string.keepwise_checker_live))) return false;
         ShareHold share = ShareHold.typed(text, cut, SystemClock.elapsedRealtime());
         if (share == null) return false;
+        shareIsText = true;
         ReminderTaps.superseded();
         dropHeldShare();
         pending.cancel();
@@ -384,7 +392,7 @@ public class MainActivity extends BridgeActivity {
         held = null;
         if (share == null || bridge == null || isFinishing()) return;
         if (!share.inTime(SystemClock.elapsedRealtime())) {
-            showHomeNote("share-failed");
+            shareFailed();
             return;
         }
         // Offline: don't load the checker; show the home screen's offline note. The share is dropped.
@@ -532,7 +540,7 @@ public class MainActivity extends BridgeActivity {
     private void deliverShare(String site, String script, long expires, String fragment) {
         if (bridge == null || isFinishing()) return;
         if (script == null || SystemClock.elapsedRealtime() > expires) {
-            showHomeNote("share-failed");
+            shareFailed();
             return;
         }
         WebView webView = bridge.getWebView();
@@ -557,16 +565,36 @@ public class MainActivity extends BridgeActivity {
      */
     private void runHandOver(WebView view, String script) {
         int generation = reads.shareGeneration;
+        handOverWatch.start(generation, SystemClock.elapsedRealtime() + ShareImage.WATCH_FOR_MS);
         view.evaluateJavascript(script, value -> {
-            if (ShareImage.handOverFailed(value) && generation == reads.shareGeneration) showHomeNote("share-failed");
+            if (generation != reads.shareGeneration) return;
+            if (!ShareImage.handOverFailed(value)) { watchHandOver(view, generation); return; }
+            handOverWatch.stop();
+            shareFailed();
         });
-        // The page can also stop being the checker while the script waits for it: looked at once after its last try.
+    }
+
+    /**
+     * Keeps asking the page (ShareImage.STATE_PROBE) until the share is delivered or the page gives up. A page that
+     * stops being the checker, or a main-frame load meanwhile (onPageStarted), ends it with the "couldn't check" note.
+     */
+    private void watchHandOver(WebView view, int generation) {
         view.postDelayed(() -> {
-            if (generation != reads.shareGeneration || bridge == null || isFinishing()) return;
-            view.evaluateJavascript(ShareImage.LOST_PROBE, value -> {
-                if (ShareImage.handOverFailed(value) && generation == reads.shareGeneration) showHomeNote("share-failed");
+            if (!handOverWatch.watching(generation) || generation != reads.shareGeneration || bridge == null || isFinishing()) return;
+            view.evaluateJavascript(ShareImage.STATE_PROBE, value -> {
+                switch (handOverWatch.answer(generation, value, SystemClock.elapsedRealtime())) {
+                    case NOTE: shareFailed(); break;
+                    case KEEP: watchHandOver(view, generation); break;
+                    default: break;
+                }
             });
-        }, ShareImage.LOST_CHECK_DELAY_MS);
+        }, ShareImage.WATCH_EVERY_MS);
+    }
+
+    /** The share wasn't checked: the home screen's "couldn't check" note (text has its own line, ShareHold). */
+    private void shareFailed() {
+        boolean sharesOpen = Boolean.parseBoolean(getString(R.string.keepwise_checker_live)) && ShareHold.APPROVED;
+        showHomeNote(ShareHold.failureNote(shareIsText, sharesOpen));
     }
 
     /** The bundled home screen with one of its notes showing (#offline-share, #share-failed, #checker-soon, and
@@ -578,6 +606,8 @@ public class MainActivity extends BridgeActivity {
             rules.openingShare();
             rules.homeNoteRequested(note);
         }
+        // Home replaces the page: whatever a hand-over was still waiting for is over (and isn't reported twice).
+        handOverWatch.stop();
         bridge.getWebView().post(() -> {
             if (generation == reads.shareGeneration && bridge != null && !isFinishing()) {
                 bridge.getWebView().loadUrl(bridge.getLocalUrl() + "/index.html#" + note);

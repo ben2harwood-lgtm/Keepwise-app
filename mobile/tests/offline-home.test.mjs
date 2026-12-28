@@ -440,3 +440,89 @@ test("Q03 J01-6: both apps take Home's words only from the bundled Home and use 
   assert.match(java, /public void checkText\(PluginCall call\) \{[\s\S]{0,240}if \(!home\(view\(\)\.getUrl\(\)\)\) \{ call\.reject\("Not available here"\); return; \}/);
   assert.match(main, /boolean checkTypedText\(String text, boolean cut\) \{[\s\S]{0,200}ShareHold share = ShareHold\.typed\(text, cut, SystemClock\.elapsedRealtime\(\)\);[\s\S]{0,200}reads\.replace\(bridge\.getWebView\(\)\);\s*held = share;\s*showHeldShare\(\);/);
 });
+
+// Q03: a text share (or words typed on Home) that wasn't checked lands with #share-text-failed. Its own line
+// (CLM-418-007) is pending: until approved the existing line shows, and with the checker off the note isn't there.
+function failedHome(hash, { approved = false, live = true } = {}) {
+  const elements = {};
+  const context = vm.createContext({
+    navigator: { onLine: true }, location: { hash, pathname: "/index.html" },
+    localStorage: { getItem: () => null }, scrollTo() {}, Promise,
+    history: { replaceState() { context.location.hash = ""; } },
+    addEventListener() {},
+    document: {
+      getElementById(id) {
+        // The checker template's notes are in the page only once the checker is live.
+        if (!live && /^(share-failed-note|share-text-failed-note|offline-share-note|check-form)$/.test(id)) return null;
+        if (id === "checker-template") return null;
+        return elements[id] ??= { addEventListener() {}, textContent: "", hidden: true, value: "" };
+      },
+      querySelectorAll() { return []; },
+    },
+  });
+  context.window = context;
+  let app = read("app.js");
+  if (approved) app = app.replace("var SHARE_TEXT_FAILED_APPROVED = false;", "var SHARE_TEXT_FAILED_APPROVED = true;");
+  vm.runInContext(read("site.js"), context);
+  if (live) context.KW_CHECKER_LIVE = true;
+  for (const source of [read("logic.js"), app]) vm.runInContext(source, context);
+  return elements;
+}
+
+test("Q03: a text that wasn't checked gets its own line once approved; until then the existing line, as before", () => {
+  const app = read("app.js");
+  const { claims } = JSON.parse(readFileSync(new URL("../../content/claims/register.json", import.meta.url), "utf8"));
+  const claim = claims.find(c => c.id === "CLM-418-007");
+  assert.ok(claim);
+  assert.equal(claim.status, "pending-ben");
+  assert.deepEqual(claim.sources, ["mobile/www/app.js"]);
+  const wording = app.match(/var SHARE_TEXT_FAILED_NOTE = "([^"\\]*)";/)[1];
+  assert.equal(wording, claim.wording, "the shipped words are the registered words");
+  const approved = app.match(/var SHARE_TEXT_FAILED_APPROVED = (true|false);/)[1];
+  assert.equal(approved, String(claim.status === "approved"), "flip the flag only once the claim is approved");
+  assert.match(app, /if \(SHARE_TEXT_FAILED_APPROVED && textFailedNote\) textFailedNote\.textContent = SHARE_TEXT_FAILED_NOTE;/);
+  assert.equal(app.match(/SHARE_TEXT_FAILED_NOTE/g).length, 2, "declared once and used once, behind its flag");
+  // The note is empty in the page, inside the checker template (not in the page while the checker is off).
+  const template = home.slice(home.indexOf('<template id="checker-template">'), home.indexOf("</template>", home.indexOf('<template id="checker-template">')));
+  assert.ok(template.includes('<p class="note" id="share-text-failed-note" role="status" hidden></p>'));
+  assert.ok(!home.includes(claim.wording));
+  // The picture line is unchanged.
+  assert.ok(template.includes(`<p class="note" id="share-failed-note" role="status" hidden>KeepWise couldn't read that picture, and it wasn't kept. Try sharing a screenshot, or type the words into the box above.</p>`));
+
+  // Pending: #share-text-failed shows the existing line, and the new note stays empty and hidden.
+  let page = failedHome("#share-text-failed");
+  assert.equal(page["share-failed-note"].hidden, false);
+  assert.equal(page["share-text-failed-note"].hidden, true);
+  assert.equal(page["share-text-failed-note"].textContent, "");
+  // Approved: its own line shows instead.
+  page = failedHome("#share-text-failed", { approved: true });
+  assert.equal(page["share-text-failed-note"].hidden, false);
+  assert.equal(page["share-text-failed-note"].textContent, claim.wording);
+  assert.equal(page["share-failed-note"].hidden, true);
+  // A picture still gets the picture line, approved or not.
+  page = failedHome("#share-failed", { approved: true });
+  assert.equal(page["share-failed-note"].hidden, false);
+  assert.equal(page["share-text-failed-note"].hidden, true);
+  // Checker off: nothing of it renders, even if the flag were on.
+  page = failedHome("#share-text-failed", { approved: true, live: false });
+  assert.equal(page["share-text-failed-note"], undefined);
+});
+
+test("Q03: the apps send #share-text-failed only for text, and only while shares are open", () => {
+  const swift = readFileSync(new URL("../ios/App/App/KeepWiseBridge.swift", import.meta.url), "utf8");
+  const hold = readFileSync(new URL("../android/app/src/main/java/uk/keepwise/app/ShareHold.java", import.meta.url), "utf8");
+  const main = readFileSync(new URL("../android/app/src/main/java/uk/keepwise/app/MainActivity.java", import.meta.url), "utf8");
+  assert.match(swift, /static func failureNote\(text: Bool, sharesOpen: Bool\) -> String \{\s*text && sharesOpen \? "share-text-failed" : "share-failed"\s*\}/);
+  assert.match(swift, /private func shareFailed\(_ webView: WKWebView\) \{\s*loadHomeNote\(webView, CheckerPage\.failureNote\(text: shareIsText, sharesOpen: sharesOpen\)\)/);
+  assert.match(hold, /static String failureNote\(boolean text, boolean sharesOpen\) \{\s*return text && sharesOpen \? "share-text-failed" : "share-failed";/);
+  assert.match(main, /boolean sharesOpen = Boolean\.parseBoolean\(getString\(R\.string\.keepwise_checker_live\)\) && ShareHold\.APPROVED;\s*showHomeNote\(ShareHold\.failureNote\(shareIsText, sharesOpen\)\);/);
+  // Which kind: set when a share is held (or words typed), never left over from a picture.
+  assert.match(swift, /heldShare = \(payload, request\)\s*shareIsText = payload\.isText/);
+  assert.match(main, /held = share;\s*shareIsText = share\.kind == ShareHold\.Kind\.TEXT;/);
+  // A picture that can't be read keeps the picture line directly.
+  assert.ok((swift.match(/loadHomeNote\(webView, "share-failed"\)/g) || []).length >= 2);
+  assert.ok((main.match(/showHomeNote\("share-failed"\)/g) || []).length >= 4);
+  // The switches stay off.
+  assert.match(swift, /static let approved = false/);
+  assert.match(hold, /static final boolean APPROVED = false;/);
+});

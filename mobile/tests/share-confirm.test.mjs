@@ -188,7 +188,8 @@ test("Android J01-8: text and pictures are held, asked about, then handed over i
   assert.match(ask, /\.setPositiveButton\(ShareHold\.CHECK, \(dialog, which\) -> showHeldShare\(\)\)/);
   assert.match(ask, /\.setOnCancelListener\(dialog -> held = null\)/);
   const show = main.slice(main.indexOf("private void showHeldShare"), main.indexOf("/** A screenshot or photo"));
-  assert.match(show, /if \(!share\.inTime\(SystemClock\.elapsedRealtime\(\)\)\) \{\s*showHomeNote\("share-failed"\);/);
+  // Q03: through shareFailed, which keeps the picture line and gives text its own (gated) line.
+  assert.match(show, /if \(!share\.inTime\(SystemClock\.elapsedRealtime\(\)\)\) \{\s*shareFailed\(\);/);
   assert.match(show, /ShareLink\.handOverScript\(textHandOverTemplate, site, share\.content, share\.cut, deadline\)/);
   assert.match(show, /deliverShare\(site, script, SystemClock\.elapsedRealtime\(\) \+ ShareImage\.DELIVERY_WINDOW_MS, share\.fragment\(\)\)/);
   assert.match(main, /pending\.await\(script, expires, fragment\);\s*String checker = site \+ ShareImage\.CHECK_PATH \+ "#" \+ fragment;/);

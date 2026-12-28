@@ -44174,6 +44174,18 @@
       "owner": "Team 13 Store apps",
       "status": "pending-ben",
       "withdrawWhen": "The wording or the corresponding app behaviour changes."
+    },
+    {
+      "id": "CLM-418-007",
+      "wording": "KeepWise couldn't check that message, and it wasn't kept. Please try again, or paste the words into the box above.",
+      "sources": ["mobile/www/app.js"],
+      "surfaces": ["mobile/www/index.html"],
+      "kind": "boundary",
+      "evidence": "Store app Q03 (second reading of J01-7). When text shared with the app, or typed into Home's check box, isn't checked (a full page load or another page while the checker page waits for it, or the hand-over running out of time), the app opens the bundled Home with #share-text-failed (iOS CheckerPage.failureNote, Android ShareHold.failureNote), only while shares are open (checker live and the share question approved). app.js shows this line only when SHARE_TEXT_FAILED_APPROVED is true, and its note sits in the checker template, which is not in the page while the checker is off; until then the existing picture line (share-failed-note) shows. See mobile/tests/offline-home.test.mjs and mobile/tests/share-handover.test.mjs. Real-device checks outstanding.",
+      "scope": "Store apps only, on the bundled Home after a text share or typed words weren't checked. Not shown in any build until approved (SHARE_TEXT_FAILED_APPROVED in mobile/www/app.js) and the checker is live.",
+      "owner": "Team 13 Store apps",
+      "status": "pending-ben",
+      "withdrawWhen": "Text no longer goes to the checker from the app, or a failed text check no longer returns to Home."
     }
   ]
 }

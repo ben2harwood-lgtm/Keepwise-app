@@ -23,6 +23,12 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     /// The ready poll, and (Q02 J01-11) the waiting share's own expiry, which ends it at its deadline even if no page
     /// callback, poll answer or return ever comes. Starting the poll never touches the expiry (ShareTimers).
     private var shareTimers = ShareTimers()
+    /// Q03 J01-7 (second reading): a hand-over the page still has, watched until it is delivered or gives up
+    /// (HandOverWatch). A main-frame load meanwhile means it can never arrive: the "couldn't check" note shows.
+    private var handOverWatch = HandOverWatch()
+    private var handOverTimer: Timer?
+    /// Whether the newest share is text (typed or shared), for the right "couldn't check" note.
+    private var shareIsText = false
     let rules = StoreRulesPlugin()
     private var urlObserver: NSKeyValueObservation?
     /// N6: sits in front of Capacitor's navigation delegate to see failed or stalled loads of the site.
@@ -153,6 +159,11 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         loadingObserver = webView?.observe(\.isLoading, options: [.new]) { [weak self] webView, _ in
             // J01-12: a main-frame load starting moves the generation, a reload of the same address too.
             if webView.isLoading { self?.rules.moved() }
+            // A new page while the old one still had a hand-over to take: it never will.
+            if webView.isLoading, let self, self.handOverWatch.navigationStarted() == .note {
+                self.stopWatching()
+                self.shareFailed(webView)
+            }
             guard let self, !webView.isLoading, let site = self.site else { return }
             self.rules.checkVisiblePage(webView, finished: true)
             self.act(on: self.delivery.pageFinished(url: webView.url, site: site, newestRequest: ShareRequest.current()?.id, now: ShareClock.now()), webView)
@@ -179,11 +190,11 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         SharedInbox.dropIfStale()
         // Back from the background: a picture that missed its deadline is dropped, never delivered late.
         guard ready, let webView, site != nil else { return }
-        if delivery.resumed(now: ShareClock.now()) == .failed { stopPolling(); loadHomeNote(webView, "share-failed") }
+        if delivery.resumed(now: ShareClock.now()) == .failed { stopPolling(); shareFailed(webView) }
         if failedWhileAway {
             failedWhileAway = false
             cancelWaitingHandOver(webView)
-            loadHomeNote(webView, "share-failed")
+            shareFailed(webView)
         }
         // A newer share request started (even one that failed): nothing older may be delivered or asked about.
         let newest = ShareRequest.current()
@@ -227,6 +238,7 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     /// newer share drops it.
     private func askBeforeShowing(_ payload: ShareDelivery.Payload, request: String) {
         heldShare = (payload, request)
+        shareIsText = payload.isText
         let question = UIAlertController(title: ShareConfirm.title, message: nil, preferredStyle: .alert)
         question.addAction(UIAlertAction(title: ShareConfirm.notNow, style: .cancel) { [weak self] _ in
             self?.heldShare = nil
@@ -251,7 +263,7 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         let expires = ShareDelivery.deadline(requestStarted: now.addingTimeInterval(-newest.elapsed), now: now,
                                              maxAge: held.payload.maxAge)
         guard now < expires, let url = URL(string: site + CheckerPage.path + "#" + held.payload.marker) else {
-            loadHomeNote(webView, "share-failed")
+            shareFailed(webView)
             return
         }
         // The share stays here, in memory, until the checker page says it is ready (ShareDelivery).
@@ -275,6 +287,7 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         let request = ShareRequest.begin()
         lastShareRequest = request
         guard ShareRequest.current()?.id == request else { return false }
+        shareIsText = true
         heldShare = (.text(clean, cut: cut || SharedInbox.isCut(text)), request)
         showHeldShare(confirmed: true)
         return true
@@ -311,6 +324,7 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         shareQuestion?.dismiss(animated: false)
         shareQuestion = nil
         stopPolling()
+        stopWatching()
         webView.evaluateJavaScript(CheckerPage.cancelScript, completionHandler: nil)
     }
 
@@ -320,7 +334,7 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         case .deliver(let jpeg, let cutoff): handOver(jpeg, cutoff: cutoff, request: request, webView)
         case .deliverText(let text, let cut, let cutoff): handOver(text: text, cut: cut, cutoff: cutoff, request: request, webView)
         // Too late: say the picture wasn't checked rather than dropping it silently.
-        case .failed: stopPolling(); loadHomeNote(webView, "share-failed")
+        case .failed: stopPolling(); shareFailed(webView)
         case .dropped: stopPolling()
         case .nothing: break
         }
@@ -356,7 +370,7 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         // J01-12: the page's own give-up time, moved from the elapsed-time clock onto the page's clock.
         guard deadline > now, let site,
               let script = CheckerPage.handOverScript(jpeg, site: site, deadline: Date().addingTimeInterval(deadline.timeIntervalSince(now))) else {
-            loadHomeNote(webView, "share-failed")
+            shareFailed(webView)
             return
         }
         // The extension can replace the request while we encode the picture.
@@ -372,7 +386,7 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
         guard deadline > now, let site,
               let script = CheckerPage.textHandOverScript(text, cut: cut, site: site,
                                                           deadline: Date().addingTimeInterval(deadline.timeIntervalSince(now))) else {
-            loadHomeNote(webView, "share-failed")
+            shareFailed(webView)
             return
         }
         guard let request, ShareRequest.isCurrent(request) else { return }
@@ -381,20 +395,47 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
 
     /// Q03 J01-7 (second reading): runs a filled-in hand-over script. The script answers "failed" when the page is not
     /// the checker on the app's own site (an unexpected path); then the share was not checked, so the home screen's
-    /// existing "couldn't check" note shows, as long as this share is still the current one.
+    /// "couldn't check" note shows, as long as this share is still the current one. Otherwise the app keeps asking
+    /// the page (CheckerPage.stateProbe) until the share is delivered or the page gives up: a page that stops being
+    /// the checker, or a main-frame load meanwhile (the observer above), ends it with the same note.
     private func runHandOver(_ script: String, request: String, _ webView: WKWebView) {
+        stopWatching()
+        handOverWatch.start(request, until: ShareClock.now().addingTimeInterval(CheckerPage.watchFor))
         webView.evaluateJavaScript(script) { [weak self, weak webView] result, _ in
-            guard let self, let webView, CheckerPage.handOverFailed(result), ShareRequest.isCurrent(request) else { return }
-            self.loadHomeNote(webView, "share-failed")
-        }
-        // The page can also stop being the checker while the script waits for it: looked at once after its last try.
-        DispatchQueue.main.asyncAfter(deadline: .now() + CheckerPage.lostCheckDelay) { [weak self, weak webView] in
             guard let self, let webView, ShareRequest.isCurrent(request) else { return }
-            webView.evaluateJavaScript(CheckerPage.lostProbe) { [weak self, weak webView] result, _ in
-                guard let self, let webView, CheckerPage.handOverFailed(result), ShareRequest.isCurrent(request) else { return }
-                self.loadHomeNote(webView, "share-failed")
+            guard CheckerPage.handOverFailed(result) else { return self.watchHandOver(request, webView) }
+            self.stopWatching()
+            self.shareFailed(webView)
+        }
+    }
+
+    private func watchHandOver(_ request: String, _ webView: WKWebView) {
+        guard handOverWatch.request == request else { return }
+        handOverTimer?.invalidate()
+        handOverTimer = Timer.scheduledTimer(withTimeInterval: CheckerPage.watchEvery, repeats: true) { [weak self, weak webView] _ in
+            guard let self, let webView else { return }
+            guard self.handOverWatch.request == request, ShareRequest.isCurrent(request) else { return self.stopWatching() }
+            webView.evaluateJavaScript(CheckerPage.stateProbe) { [weak self, weak webView] result, _ in
+                guard let self, let webView, self.handOverWatch.request == request else { return }
+                switch self.handOverWatch.answer(result, now: ShareClock.now()) {
+                case .keep: break
+                case .stop: self.stopWatching()
+                case .note: self.stopWatching(); self.shareFailed(webView)
+                }
             }
         }
+    }
+
+    private func stopWatching() {
+        handOverWatch.stop()
+        handOverTimer?.invalidate()
+        handOverTimer = nil
+    }
+
+    /// The share wasn't checked: the home screen's "couldn't check" note. Q03: text has its own line
+    /// (#share-text-failed, CLM-418-007), only while shares are open; the picture line is unchanged.
+    private func shareFailed(_ webView: WKWebView) {
+        loadHomeNote(webView, CheckerPage.failureNote(text: shareIsText, sharesOpen: sharesOpen))
     }
 
     /// The app is going into the background (App.swift). A waiting picture is dropped; the note shows on return.
@@ -423,6 +464,8 @@ final class KeepWiseBridgeViewController: CAPBridgeViewController {
     /// The bundled home screen with one of its notes showing (#offline-share, #share-failed), instead of an error
     /// page holding what was shared.
     private func loadHomeNote(_ webView: WKWebView, _ note: String) {
+        // Home replaces the page: whatever a hand-over was still waiting for is over (and isn't reported twice).
+        stopWatching()
         guard let home = bridge?.config.appStartServerURL else { return }
         var parts = URLComponents(url: home.appendingPathComponent("index.html"), resolvingAgainstBaseURL: false)
         parts?.fragment = note
@@ -587,6 +630,45 @@ final class KeyActivity: NSObject, WKScriptMessageHandler {
     }
 }
 
+/// Q03 J01-7 (second reading): a hand-over the checker page still has. Ends when the page says it was delivered,
+/// gave up (and showed its own note) or was cancelled, or after `until`. A page that stopped being the checker
+/// ("failed"), or a main-frame load while it is watched, ends it with the "couldn't check" note. Unit-tested.
+struct HandOverWatch {
+    enum Step: Equatable { case keep, stop, note }
+    private(set) var request: String?
+    private var until = Date.distantPast
+
+    mutating func start(_ request: String, until: Date) {
+        self.request = request
+        self.until = until
+    }
+
+    mutating func stop() { request = nil }
+
+    /// The page's answer to CheckerPage.stateProbe.
+    mutating func answer(_ result: Any?, now: Date) -> Step {
+        guard request != nil else { return .stop }
+        switch result as? String {
+        case "failed"?:
+            request = nil
+            return .note
+        case "delivered"?, "gave-up"?, "cancelled"?, "reported"?:
+            request = nil
+            return .stop
+        default:
+            if now > until { request = nil; return .stop }
+            return .keep
+        }
+    }
+
+    /// A main-frame load started: a hand-over the old page still had can never arrive.
+    mutating func navigationStarted() -> Step {
+        guard request != nil else { return .stop }
+        request = nil
+        return .note
+    }
+}
+
 /// Q02 J01-11: the two timers of a waiting share. The ready poll is restarted on every page answer; the share's own
 /// expiry is not touched by that, only by a new expiry or by the share ending. Unit-tested (AppTests).
 struct ShareTimers {
@@ -631,6 +713,11 @@ struct ShareDelivery {
             case .image: return "share-image"
             case .text: return "share-text"
             }
+        }
+
+        var isText: Bool {
+            if case .text = self { return true }
+            return false
         }
 
         /// How long after its share request started it may still be handed over.
@@ -770,11 +857,18 @@ enum CheckerPage {
     static func handOverFailed(_ result: Any?) -> Bool {
         (result as? String) == "failed"
     }
-    /// Q03 J01-7 (second reading): "failed" once if the page stopped being the checker while a hand-over waited.
-    /// Same as ShareImage.LOST_PROBE.
-    static let lostProbe = "(function(){var l=window.__kwShareLost===true;window.__kwShareLost=false;return l?'failed':null;})()"
-    /// After the script's last try (its give-up time here is at most a quarter of a second, tried every 500 ms).
-    static let lostCheckDelay: TimeInterval = 1.5
+    /// Q03 J01-7 (second reading): where the page's hand-over is (www/share-handover.js): "failed" once if the page
+    /// stopped being the checker while it waited, otherwise its state. Same as ShareImage.STATE_PROBE.
+    static let stateProbe = "(function(){var s=window.__kwShareState;if(s==='lost'){window.__kwShareState='reported';return 'failed';}return typeof s==='string'?s:null;})()"
+    /// Asked this often, for this long: past the script's last try (its give-up time here is at most a quarter of a
+    /// second, tried every 500 ms).
+    static let watchEvery: TimeInterval = 0.25
+    static let watchFor: TimeInterval = 1.5
+
+    /// Q03: Home's note for a share that wasn't checked. Text has its own line, only while shares are open.
+    static func failureNote(text: Bool, sharesOpen: Bool) -> String {
+        text && sharesOpen ? "share-text-failed" : "share-failed"
+    }
 
     /// Stops a hand-over still waiting in the page (www/share-handover.js). Same as ShareImage.CANCEL_SCRIPT.
     /// True only when the checker on our site has said it is ready for a picture (contract with Team 5).

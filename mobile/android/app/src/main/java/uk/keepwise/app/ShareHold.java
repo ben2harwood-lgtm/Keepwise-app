@@ -31,6 +31,14 @@ final class ShareHold {
         this.sharedAt = sharedAt;
     }
 
+    /**
+     * Q03: Home's note for a share that wasn't checked. Text has its own line (#share-text-failed, CLM-418-007), only
+     * while shares are open; otherwise, and for pictures, the existing line.
+     */
+    static String failureNote(boolean text, boolean sharesOpen) {
+        return text && sharesOpen ? "share-text-failed" : "share-failed";
+    }
+
     /** Shared text, cut to the agreed length (and marked cut if it was); null if there is nothing to check. */
     static ShareHold text(String text, long sharedAt) {
         String clean = ShareLink.clean(text);
