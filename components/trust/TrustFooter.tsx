@@ -3,10 +3,12 @@ import Link from "next/link";
 import { company } from "../../lib/company";
 import { servedPath } from "../../lib/release";
 import { trustClaim } from "../../lib/trust/claims";
-import { freshnessSummary } from "../../lib/trust/freshness";
+import { getGuides } from "../../lib/guides";
+import { shownCheck } from "../../lib/trust/check-rule";
+import { FooterCheckDate } from "./FooterCheckDate";
 import { freshnessListAvailable } from "../../lib/trust/freshness-page";
 import { GUIDE_CHECK_DATES_OPEN } from "../../lib/launch";
-import { checkedLabel, recordedDay } from "../guides/GuideLabels";
+import { checkedLabel } from "../guides/GuideLabels";
 
 const corrections = "Report a mistake / see corrections";
 const sources = "Sources checked [date]";
@@ -29,14 +31,14 @@ function CompanyFacts({ surface }: { surface: string }) {
 }
 
 function SourceDate() {
-  // Guide check dates are off for opening (lib/launch.ts).
+  // Locked until the approval record unlocks dates (lib/launch.ts).
   if (!GUIDE_CHECK_DATES_OPEN || !trustClaim(sources, "footer")) return null;
   const today = new Date().toISOString().slice(0, 10);
-  const latest = freshnessSummary(today).guides.map(g => g.checkedOn).filter(recordedDay).sort().at(-1);
+  // The newest check that is current by the rule (lib/trust/check-rule.ts); the reader's browser checks it again.
+  const latest = getGuides().map(g => shownCheck(g, today)).flatMap(c => (c.state === "current" ? [c] : []))
+    .sort((a, b) => a.on.localeCompare(b.on)).at(-1);
   if (!latest || !freshnessListAvailable()) return null;
-  return (
-    <> · <Link href="/trust/freshness">Sources checked <time dateTime={latest}>{checkedLabel(latest)}</time></Link></>
-  );
+  return <FooterCheckDate on={latest.on} dueOn={latest.dueOn} label={checkedLabel(latest.on)} />;
 }
 
 export type CompanySurface = "/about" | "/checkout/[tier]" | "/terms";

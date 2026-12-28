@@ -190,8 +190,10 @@ it("links the reachable page, research, company and recorded checks only after c
   vi.spyOn(freshnessPage, "freshnessListAvailable").mockReturnValue(true);
   // While guide check dates are off, not even a list and a dated guide give the footer a date.
   expect(render(<SiteFooter />)).not.toContain("Sources checked");
+  // Unlocked, the footer's date is drawn in the reader's browser, and only while that check is current there
+  // (components/trust/FooterCheckDate.tsx), so the page built ahead of time never carries it.
   dates.open = true;
-  expect(render(<SiteFooter />)).toContain('Sources checked <time dateTime="2026-12-01"');
+  expect(render(<SiteFooter />)).not.toContain("Sources checked");
   dates.open = false;
   vi.mocked(guides.getGuides).mockRestore();
   expect(footer).toContain("KeepWise is a trading name of FRM SYSTEMS LTD, registered in England and Wales, no. 17364736");
@@ -207,10 +209,14 @@ it("links the reachable page, research, company and recorded checks only after c
   dates.open = true;
   expect(render(<GuidePage guide={guide} />)).toContain("No full source check confirmed for this version.");
   expect(render(<GuidePage guide={{ ...guide, updatedAt: "2999-12-01" }} />)).not.toContain("Updated <time");
-  const checked = render(<GuidePage guide={{ ...guide, sourcesCheckedOn: "2026-12-01" }} />);
-  expect(checked).toContain('AI checked the product instructions against official sources on <time dateTime="2026-12-01">1 December 2026</time>.');
+  // The one guide check rule (lib/trust/check-rule.ts): current, overdue or none.
+  const checked = render(<GuidePage guide={{ ...guide, sourcesCheckedOn: "2026-12-01" }} today="2026-12-21" />);
+  expect(checked).toContain('An AI model checked every part of this version of the guide against the sources it lists on <time dateTime="2026-12-01">1 December 2026</time>.');
   expect(checked).not.toContain("No full source check confirmed");
-  expect(render(<GuidePage guide={{ ...guide, sourcesCheckedOn: "2999-12-01" }} />)).not.toContain("AI checked");
+  const overdue = render(<GuidePage guide={{ ...guide, sourcesCheckedOn: "2026-12-01" }} today="2027-06-01" />);
+  expect(overdue).toContain("This guide&#x27;s source check is overdue, so we no longer show its date.");
+  expect(overdue).not.toMatch(/An AI model checked|dateTime="2026-12-01"|Checked against/);
+  expect(render(<GuidePage guide={{ ...guide, sourcesCheckedOn: "2999-12-01" }} />)).not.toContain("An AI model checked");
   for (const html of [about, render(<Trust />), page]) {
     expect(html).toContain("Research we draw on");
     expect(html).toContain("We cite these sources. None of them endorse KeepWise.");

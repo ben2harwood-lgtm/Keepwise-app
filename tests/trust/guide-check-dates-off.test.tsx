@@ -13,10 +13,12 @@ import { GUIDE_CHECK_DATES_OPEN, isLaunchPath } from "../../lib/launch";
 import * as trustClaims from "../../lib/trust/claims";
 import * as freshnessPage from "../../lib/trust/freshness-page";
 import { collectMdx } from "../../scripts/generate-mdx.mjs";
+import { CHECK_RULE } from "../../lib/trust/check-rule";
 
 /**
- * Guide check dates are off for opening on 3 January (Astra roll-20 Q02): no guide shows a confirmed check date
- * anywhere, and nothing promises one, even with every line signed and a guide carrying a date.
+ * Guide check dates are locked until the approval record is valid (lib/launch.ts; Astra roll-20 Q02, roll-25 Q01):
+ * with the record null, no guide shows a confirmed check date anywhere, and nothing promises one, even with every
+ * line signed and a guide carrying a date. tests/trust/guide-check-dates-unlocked.test.tsx covers a valid record.
  */
 
 vi.mock("../../components/Mdx", () => ({ Mdx: () => null }));
@@ -37,6 +39,8 @@ const PROMISES = [
   "Our check was due",
   "See confirmed guide checks and gaps.",
   "Checked against",
+  // The one guide check rule's words (lib/trust/check-rule.ts).
+  ...Object.values(CHECK_RULE).map((words) => words.split("[date]")[0]),
 ];
 
 function everythingSigned() {
@@ -44,6 +48,8 @@ function everythingSigned() {
   vi.spyOn(trustClaims, "templateClaim").mockReturnValue(true);
   vi.spyOn(trustClaims, "guideTemplateClaim").mockReturnValue(true);
   vi.spyOn(trustClaims, "trustClaim").mockReturnValue(true);
+  vi.spyOn(trustClaims, "checkRuleClaim").mockReturnValue(true);
+  vi.spyOn(trustClaims, "claimSignedOff").mockReturnValue(true);
   vi.spyOn(freshnessPage, "freshnessListAvailable").mockReturnValue(true);
 }
 
@@ -77,7 +83,8 @@ it("shows no check date and makes no promise of one, even with every line signed
     ["what's changed", render(<MemberGuideChanges route="/library/whats-changed" showRecent />)],
     ["what's changing", render(<MemberGuideChanges route="/library/whats-changing" />)],
   ];
-  for (const [name, html] of pages) {
+  for (const [name, built] of pages) {
+    const html = built.replace(/&#x27;/g, "'");
     for (const promise of PROMISES) expect(html, `${name}: ${promise}`).not.toContain(promise);
     expect(html, name).not.toContain(`dateTime="${DATED}"`);
   }

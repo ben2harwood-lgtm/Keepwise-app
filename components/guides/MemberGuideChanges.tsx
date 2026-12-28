@@ -8,6 +8,8 @@ import { freshnessSummary } from "../../lib/trust/freshness";
 import { templateClaim } from "../../lib/trust/claims";
 import { freshnessListAvailable } from "../../lib/trust/freshness-page";
 import { GUIDE_CHECK_DATES_OPEN } from "../../lib/launch";
+import { CHECK_RULE, CHECK_RULE_CLAIMS, shownCheck } from "../../lib/trust/check-rule";
+import { checkRuleClaim } from "../../lib/trust/claims";
 import { checkedLabel } from "./GuideLabels";
 import { NextHouseholdTask } from "./NextHouseholdTask";
 
@@ -18,9 +20,7 @@ const SOURCE = "components/guides/MemberGuideChanges.tsx";
 const NONE = "No full source checks are confirmed for the current guides.";
 const NEXT = "Next source review due on [date] for [guide].";
 const OVERDUE = "Our check was due on [date] for [guide].";
-const WHAT = "These dates show when the product instructions were checked against their sources.";
 const EDITS = "Editing a guide doesn't count.";
-const CHECKED = "AI checked the product instructions against official sources on [date].";
 const SEE = "See confirmed guide checks and gaps.";
 
 function Day({ date }: { date: string }) {
@@ -57,8 +57,9 @@ export function MemberGuideChanges({ route, showRecent = false }: { route: Chang
   const ok = (wording: string) => templateClaim(wording, SOURCE, route);
   const today = new Date().toISOString().slice(0, 10);
   const corrections = getCorrections().filter((c) => c.fixedOn <= today).slice(0, RECENT_LIMIT);
-  // Only a confirmed full source check counts (lib/trust/source-review.ts). An edit date is not a check.
-  const checkedGuides = getGuides().filter((g) => g.sourcesCheckedOn && g.sourcesCheckedOn <= today);
+  // Only a current confirmed check counts (lib/trust/check-rule.ts): an overdue one is left out of recent checks, and
+  // an edit date is never a check.
+  const checkedGuides = getGuides().filter((g) => shownCheck(g, today).state === "current");
   return (
     <div className="doc mt-8">
       <h2>Corrections and withdrawals</h2>
@@ -79,29 +80,31 @@ export function MemberGuideChanges({ route, showRecent = false }: { route: Chang
       {/* Guide check dates are off for opening (lib/launch.ts): no check status, dates or list. */}
       {GUIDE_CHECK_DATES_OPEN && <CheckStatus today={today} ok={ok} />}
       <p><a href="/trust/corrections">See the full correction log</a></p>
-      {GUIDE_CHECK_DATES_OPEN && showRecent && <RecentChecks checkedGuides={checkedGuides} ok={ok} />}
+      {GUIDE_CHECK_DATES_OPEN && showRecent && <RecentChecks checkedGuides={checkedGuides} ok={ok} route={route} />}
     </div>
   );
 }
 
-function RecentChecks({ checkedGuides, ok }: { checkedGuides: Guide[]; ok: (wording: string) => boolean }) {
+function RecentChecks({ checkedGuides, ok, route }: { checkedGuides: Guide[]; ok: (wording: string) => boolean; route: ChangesRoute }) {
   const guides = checkedGuides
     .sort((a, b) => b.sourcesCheckedOn!.localeCompare(a.sourcesCheckedOn!) || a.title.localeCompare(b.title))
     .slice(0, RECENT_LIMIT);
   // Dates never show without the line that says what they mean. With none, the status above already says so.
-  const explained = ok(WHAT) && ok(EDITS) && ok(CHECKED);
+  const rule = (key: keyof typeof CHECK_RULE) => checkRuleClaim(CHECK_RULE_CLAIMS[key], CHECK_RULE[key], route);
+  const explained = rule("meaning") && ok(EDITS) && rule("guideChecked");
+  const [before, after] = CHECK_RULE.guideChecked.split("[date]");
 
   return (
     <>
       <h2>Recent guide checks</h2>
       {explained && guides.length > 0 && (
         <>
-          <p>{WHAT} {EDITS}</p>
+          <p>{CHECK_RULE.meaning} {EDITS}</p>
           <ol>
             {guides.map((g) => (
               <li key={g.slug}>
                 <a href={`/guides/${g.slug}`}>{g.title}</a>
-                <div className="text-kw-muted">AI checked the product instructions against official sources on <Day date={g.sourcesCheckedOn!} />.</div>
+                <div className="text-kw-muted">{before}<Day date={g.sourcesCheckedOn!} />{after}</div>
               </li>
             ))}
           </ol>

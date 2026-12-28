@@ -68426,10 +68426,10 @@
         "/library/whats-changed"
       ],
       "kind": "sources",
-      "evidence": "Guide frontmatter sourcesCheckedOn, set only after a recorded review of every step the guide relies on against its sources. Reworded 27 Dec 2026 after Astra B61 J01-2, J01-6 (shown only when the review record confirms this version: lib/trust/source-review.ts). Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/docs/content/source-reviews/README.md. Ben has not read this wording.",
+      "evidence": "Guide frontmatter sourcesCheckedOn, set only after a recorded review of every step the guide relies on against its sources. Reworded 27 Dec 2026 after Astra B61 J01-2, J01-6 (shown only when the review record confirms this version: lib/trust/source-review.ts). Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/docs/content/source-reviews/README.md. Ben has not read this wording. Withdrawn 28 Dec 2026: replaced by CLM-433-015, the one guide check rule (lib/trust/check-rule.ts).",
       "scope": "Shown only when a full source review is recorded for this guide.",
       "owner": "KW-TRUST-A",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The wording, evidence, permission or relevant source changes."
     },
     {
@@ -68476,10 +68476,10 @@
         "/trust"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026 after Astra's round 6 review (B4): the trust page describes what a dated link and a full source check mean, and the recheck windows in lib/trust/freshness.ts (FRESHNESS_DAYS). Ben has not checked it yet. Reworded 27 Dec 2026 after Astra B61 J01-4. Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/docs/content/source-reviews/README.md. Ben has not read this wording.",
+      "evidence": "Added 20 Dec 2026 after Astra's round 6 review (B4): the trust page describes what a dated link and a full source check mean, and the recheck windows in lib/trust/freshness.ts (FRESHNESS_DAYS). Ben has not checked it yet. Reworded 27 Dec 2026 after Astra B61 J01-4. Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/docs/content/source-reviews/README.md. Ben has not read this wording. Withdrawn 28 Dec 2026: replaced by CLM-433-016, the one guide check rule (lib/trust/check-rule.ts).",
       "scope": "How KeepWise records guide source checks, as of the trust page edition date.",
       "owner": "Team 10 Trust and sources",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The way source checks are recorded or the recheck windows change."
     },
     {
@@ -68734,10 +68734,10 @@
         "/library/whats-changing"
       ],
       "kind": "sources",
-      "evidence": "Added 20 Dec 2026. Member page explanation: only sourcesCheckedOn counts (Astra round 5, B7; round 6, B4). Ben has not checked it yet. Reworded 27 Dec 2026 after Astra B61 J01-4. Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/docs/content/source-reviews/README.md. Ben has not read this wording.",
+      "evidence": "Added 20 Dec 2026. Member page explanation: only sourcesCheckedOn counts (Astra round 5, B7; round 6, B4). Ben has not checked it yet. Reworded 27 Dec 2026 after Astra B61 J01-4. Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/docs/content/source-reviews/README.md. Ben has not read this wording. Withdrawn 28 Dec 2026: replaced by CLM-433-016, the one guide check rule (lib/trust/check-rule.ts).",
       "scope": "Page template copy, as of 20 December 2026.",
       "owner": "KW-TRUST-A",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The template changes or the line no longer describes what the page does."
     },
     {
@@ -68783,10 +68783,10 @@
         "/trust"
       ],
       "kind": "sources",
-      "evidence": "Added 27 Dec 2026 after Astra B61 J01-4, using Astra's words. Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/docs/content/source-reviews/README.md. Ben has not read this wording.",
+      "evidence": "Added 27 Dec 2026 after Astra B61 J01-4, using Astra's words. Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/docs/content/source-reviews/README.md. Ben has not read this wording. Withdrawn 28 Dec 2026: replaced by CLM-433-016, the one guide check rule (lib/trust/check-rule.ts).",
       "scope": "How KeepWise records guide source checks, as of the trust page edition date.",
       "owner": "Team 10 Trust and sources",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The way source checks are recorded or the recheck windows change."
     },
     {
@@ -68831,10 +68831,10 @@
         "/trust"
       ],
       "kind": "sources",
-      "evidence": "Added 27 Dec 2026 after Astra B61 J01-8, using Astra's words. Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/app/trust/freshness/page.tsx. Ben has not read this wording.",
+      "evidence": "Added 27 Dec 2026 after Astra B61 J01-8, using Astra's words. Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/app/trust/freshness/page.tsx. Ben has not read this wording. Withdrawn 28 Dec 2026: replaced by CLM-433-017, the one guide check rule (lib/trust/check-rule.ts).",
       "scope": "How KeepWise records guide source checks, as of the trust page edition date.",
       "owner": "Team 10 Trust and sources",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The way source checks are recorded or the recheck windows change."
     },
     {
@@ -68863,10 +68863,10 @@
         "/trust/freshness"
       ],
       "kind": "sources",
-      "evidence": "Added 27 Dec 2026 after Astra B61 J01-6 (beside the dates), using Astra's words. Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/docs/content/source-reviews/README.md. Ben has not read this wording.",
+      "evidence": "Added 27 Dec 2026 after Astra B61 J01-6 (beside the dates), using Astra's words. Source checked: https://github.com/ben2harwood-lgtm/Keepwise-app/blob/7b6bd978/docs/content/source-reviews/README.md. Ben has not read this wording. Withdrawn 28 Dec 2026: replaced by CLM-433-016, the one guide check rule (lib/trust/check-rule.ts).",
       "scope": "Page template copy, as of 27 December 2026.",
       "owner": "KW-TRUST-A",
-      "status": "pending-ben",
+      "status": "withdrawn",
       "withdrawWhen": "The template changes or the line no longer describes what the page does."
     },
     {
@@ -68999,6 +68999,89 @@
       "owner": "Team 10 Trust and sources",
       "status": "pending-ben",
       "withdrawWhen": "A free guide has no source links, or the public correction log is withdrawn."
+    },
+    {
+      "id": "CLM-433-015",
+      "wording": "An AI model checked every part of this version of the guide against the sources it lists on [date].",
+      "sources": [
+        "lib/trust/check-rule.ts"
+      ],
+      "surfaces": [
+        "/guides/[slug]",
+        "/library/whats-changed"
+      ],
+      "kind": "sources",
+      "evidence": "Added 28 Dec 2026 for the one guide check rule (lib/trust/check-rule.ts, docs/content/source-reviews/README.md), full launch. Replaces CLM-366-626. Shown for a guide whose confirmed check is current by the rule (within 60 days for AI guides, 90 for others), in place of its date line, on the guide page and in recent checks. Ben has not read this wording.",
+      "scope": "Shown only while the guide's check is current and dates are unlocked.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The review checker stops requiring every part of the guide, or reviews stop being AI-only."
+    },
+    {
+      "id": "CLM-433-016",
+      "wording": "A check date means an AI model checked every part of that version of the guide against the sources it lists, on that day.",
+      "sources": [
+        "lib/trust/check-rule.ts"
+      ],
+      "surfaces": [
+        "/trust",
+        "/trust/freshness",
+        "/library/whats-changed"
+      ],
+      "kind": "sources",
+      "evidence": "Added 28 Dec 2026 for the one guide check rule (lib/trust/check-rule.ts, docs/content/source-reviews/README.md), full launch. Replaces CLM-7487 and CLM-433-001 on /trust, CLM-433-006 on /trust/freshness and CLM-8183 on /library/whats-changed. lib/trust/source-review.ts confirms a date only when the record covers the intro, every section and every numbered step in full, each against a guide source consulted that day, with an AI-only reviewer; Advice rows confirm nothing, so family advice is no longer recorded separately. Ben has not read this wording.",
+      "scope": "What any guide check date means, wherever dates show.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The review checker changes what a confirmed check covers."
+    },
+    {
+      "id": "CLM-433-017",
+      "wording": "A check is overdue once it is more than 60 days old for an AI guide or more than 90 days old for any other guide, and then we stop showing its date.",
+      "sources": [
+        "lib/trust/check-rule.ts"
+      ],
+      "surfaces": [
+        "/trust"
+      ],
+      "kind": "sources",
+      "evidence": "Added 28 Dec 2026 for the one guide check rule (lib/trust/check-rule.ts, docs/content/source-reviews/README.md), full launch. Replaces CLM-433-004. Windows from FRESHNESS_DAYS in lib/trust/freshness.ts (AI guide 60, setup, scam and family guides 90), checked by tests/trust/check-rule.test.ts. Overdue dates are hidden on the guide page, recent checks, the footer and the guide list. Ben has not read this wording.",
+      "scope": "The overdue rule for every guide check date.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The windows in lib/trust/freshness.ts change."
+    },
+    {
+      "id": "CLM-433-018",
+      "wording": "This guide's source check is overdue, so we no longer show its date. Until it is rechecked, compare each step with the sources it lists.",
+      "sources": [
+        "lib/trust/check-rule.ts"
+      ],
+      "surfaces": [
+        "/guides/[slug]"
+      ],
+      "kind": "sources",
+      "evidence": "Added 28 Dec 2026 for the one guide check rule (lib/trust/check-rule.ts, docs/content/source-reviews/README.md), full launch. New. Shown on a guide page in place of the check date once its check is overdue by the rule. Ben has not read this wording.",
+      "scope": "Shown only on a guide whose confirmed check is overdue.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The overdue rule changes."
+    },
+    {
+      "id": "CLM-433-019",
+      "wording": "Check overdue",
+      "sources": [
+        "lib/trust/check-rule.ts"
+      ],
+      "surfaces": [
+        "/trust/freshness"
+      ],
+      "kind": "sources",
+      "evidence": "Added 28 Dec 2026 for the one guide check rule (lib/trust/check-rule.ts, docs/content/source-reviews/README.md), full launch. New. Shown in the guide list's Sources checked column in place of an overdue check's date; the Recheck due column still shows the day it was due. Ben has not read this wording.",
+      "scope": "Shown only for a guide whose confirmed check is overdue.",
+      "owner": "KW-TRUST-A",
+      "status": "pending-ben",
+      "withdrawWhen": "The overdue rule changes."
     },
     {
       "id": "CLM-4714",

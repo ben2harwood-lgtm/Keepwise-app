@@ -19,7 +19,7 @@ const review = (changes: Record<string, string | null> = {}, rows = "| 1 | Open 
   const head = Object.entries(fields).filter(([, v]) => v !== null).map(([k, v]) => `- ${k}: ${v}`).join("\n");
   return `# Source review: example\n\n${head}\n\n| Step | Says | Source | Result |\n|---|---|---|---|\n${rows}\n`;
 };
-const links = [{ url: "https://support.example.org/help-1", consultedOn: "2026-12-21" }, { url: "https://support.example.org/help-2" }];
+const links: { url: string; consultedOn?: string }[] = [{ url: "https://support.example.org/help-1", consultedOn: "2026-12-21" }, { url: "https://support.example.org/help-2", consultedOn: "2026-12-21" }];
 const check = (md: string | null, claimed: unknown = "2026-12-21", text = raw, l = links) => confirmedCheck("example", claimed, text, l, () => md);
 
 describe("confirmed source checks", () => {
@@ -375,6 +375,45 @@ describe("confirmed source checks", () => {
         expect(ok(text, [row("—", "Apple approves every purchase for you", H1, "Removed"), full[1]])).toBeUndefined();
         expect(ok(text, [row("—", "Apple approves every purchase for you", H1, "**Removed.**"), full[1]])).toBeUndefined();
         expect(ok(guide(body, "\r\n"), [row("—", "Apple approves every purchase for you", H1, "Removed"), full[1]])).toBeUndefined();
+      });
+    });
+
+    // Astra roll-25 Q01: the three findings left open when dates were locked off.
+    describe("literal asterisks, uneven indentation and dated citations (Astra roll-25 Q01)", () => {
+      it("J01-1: literal asterisks stay, so a step with them can't be matched; genuine emphasis is still read", () => {
+        const text = guide("## 1. Type 12*#*34.\n");
+        expect(guideSteps(guideBody(text)!)).toBeNull();
+        expect(ok(text, [row("1", "Type 12#34")])).toBeUndefined();
+        expect(ok(text, [row("1", "Type 12*#*34")])).toBeUndefined();
+        for (const step of ["Type 2*3*4", "Tap *Allow *now", "Tap * Allow *", "a**b**c", "Tap **Allow*", "Tap ***Allow***", "Tap *Allow*now"]) {
+          expect(guideSteps(`1. ${step}.\n`), step).toBeNull();
+        }
+        expect(guideSteps("1. Tap **Allow**, then *Done*. Then (*Save*).\n")!.at(-1)).toEqual({ number: "1", text: "Tap Allow, then Done. Then (Save)" });
+      });
+
+      it("J01-2: an item not indented to the open item's words is a separate step, and a tab refuses", () => {
+        const text = guide("1. Open Settings.\n\n  2. Tap Family.\n");
+        expect(guideSteps(guideBody(text)!)!.filter((s) => s.number !== "—")).toEqual([{ number: "1", text: "Open Settings" }, { number: "2", text: "Tap Family" }]);
+        const all = intro("1. Open Settings. 2. Tap Family");
+        expect(ok(text, [all, row("1", "Open Settings. 2. Tap Family")])).toBeUndefined();
+        expect(ok(text, [all, row("1", "Open Settings"), row("2", "Tap Family", H2)])).toBe("2026-12-21");
+        // Indented to the words (three columns for "1. "), it is nested; wider markers move the column.
+        expect(guideSteps("1. Open Settings.\n\n   2. Nested.\n")!.filter((s) => s.number !== "—")).toEqual([{ number: "1", text: "Open Settings. 2. Nested" }]);
+        expect(guideSteps("10. Open Settings.\n\n   2. Tap Family.\n")!.filter((s) => s.number !== "—")).toEqual([{ number: "10", text: "Open Settings" }, { number: "2", text: "Tap Family" }]);
+        // An unindented paragraph after a blank line ends the item; one indented short of the words does too.
+        expect(guideSteps("1. Open Settings.\n\n  Then talk.\n")!.filter((s) => s.number !== "—")).toEqual([{ number: "1", text: "Open Settings" }]);
+        for (const odd of ["1. Open Settings.\n\t2. Tap Family.\n", "1.\tOpen Settings.\n", "1.      Open Settings.\n"]) expect(guideSteps(odd), JSON.stringify(odd)).toBeNull();
+      });
+
+      it("J01-4: each row's source must be a guide source consulted on the claimed day", () => {
+        const text = guide("1. Turn on Ask to Buy.\n");
+        const rows = [row("1", "Turn on Ask to Buy", H2), row("—", "1. Turn on Ask to Buy", H2)];
+        const dated = (h1?: string, h2?: string) => [{ url: url(H1), consultedOn: h1 }, { url: url(H2), consultedOn: h2 }];
+        const check2 = (l: { url: string; consultedOn?: string }[]) => confirmedCheck("example", "2026-12-21", text, l, () => recordFor(text, rows.join("\n")));
+        expect(check2(dated(undefined, "2026-12-21"))).toBe("2026-12-21");
+        // The cited source has no date, and an unrelated source carries it: no date.
+        expect(check2(dated("2026-12-21", undefined))).toBeUndefined();
+        expect(check2(dated(undefined, "2026-12-20"))).toBeUndefined();
       });
     });
 
